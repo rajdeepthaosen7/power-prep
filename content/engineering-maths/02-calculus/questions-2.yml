@@ -216,7 +216,7 @@
 
     The magnitude of the line integral of the vector field $F = -y\hat{i} + x\hat{j}$ around the closed curve is ____________ (Round off to 2 decimal places).
 
-    (The figure shows a heart-shaped curve, a cardioid, with its point at the origin and reaching out to $x = 2$.)
+    ![A heart-shaped curve, a cardioid, with its point at the origin and reaching out to x = 2.](fig:q-gate2023-62)
   options:
     - {label: A, md: '4.71'}
     - {label: B, md: '9.42', correct: true}
@@ -360,7 +360,7 @@
   stem: |
     Let $I = c\displaystyle\iint_R xy^2\,dx\,dy$, where $R$ is the region shown in the figure and $c = 6 \times 10^{-4}$. The value of $I$ equals ________. (Give the answer up to two decimal places.)
 
-    (The figure shows $R$: the region between the lines $x = 1$ and $x = 5$, above the $x$-axis and below the line $y = 2x$, which runs from $(1, 2)$ to $(5, 10)$.)
+    ![R: the region between the lines x = 1 and x = 5, above the x-axis and below the line y = 2x, which runs from (1, 2) to (5, 10).](fig:q-gate2017-1-17)
   options:
     - {label: A, md: '1.00', correct: true}
     - {label: B, md: '0.50'}

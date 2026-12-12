@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="295" viewBox="0 0 295 180">
+<rect x="62.0" y="28.0" width="56.0" height="44.0" fill="none" stroke="currentColor" stroke-width="1.6"/><text x="90.0" y="50.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">XOR</text>
+<rect x="62.0" y="118.0" width="56.0" height="44.0" fill="none" stroke="currentColor" stroke-width="1.6"/><text x="90.0" y="140.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">XOR</text>
+<rect x="182.0" y="73.0" width="56.0" height="44.0" fill="none" stroke="currentColor" stroke-width="1.6"/><text x="210.0" y="95.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">XOR</text>
+<line x1="30.0" y1="38.0" x2="62.0" y2="38.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="24.0" y="38.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">A</text>
+<line x1="30.0" y1="62.0" x2="62.0" y2="62.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="24.0" y="62.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">B</text>
+<line x1="30.0" y1="128.0" x2="62.0" y2="128.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="24.0" y="128.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">C</text>
+<line x1="30.0" y1="152.0" x2="62.0" y2="152.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="24.0" y="152.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">D</text>
+<line x1="118.0" y1="50.0" x2="150.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="150.0" y1="50.0" x2="150.0" y2="83.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="150.0" y1="83.0" x2="182.0" y2="83.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="118.0" y1="140.0" x2="150.0" y2="140.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="150.0" y1="140.0" x2="150.0" y2="107.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="150.0" y1="107.0" x2="182.0" y2="107.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="238.0" y1="95.0" x2="268.0" y2="95.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="275.0" y="95.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">Y</text>
+</svg>

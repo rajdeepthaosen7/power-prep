@@ -146,9 +146,7 @@
     Power is transferred from system A to system B by an HVDC link as shown in the figure. If the voltages $V_{AB}$ and
     $V_{CD}$ are as indicated in the figure, and $I > 0$, then
 
-    (Figure in words: a rectifier at system A has output terminals A (top) and B (bottom); an inverter at system B has dc
-    terminals C (top) and D (bottom). The top line A–C has the series inductance and resistance and carries current I from A to
-    C. $V_{AB}$ is A with respect to B, $V_{CD}$ is C with respect to D.)
+    ![A rectifier at system A has output terminals A (top) and B (bottom); an inverter at system B has dc terminals C (top) and D (bottom). The top line A–C has the series inductance and resistance and carries current I from A to C. V_AB is A with respect to B, V_CD is C with respect to D.](fig:q-gate2010-14)
   options:
   - label: A
     md: $V_{AB} < 0$, $V_{CD} < 0$, $V_{AB} > V_{CD}$

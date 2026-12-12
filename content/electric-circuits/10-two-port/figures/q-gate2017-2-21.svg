@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="345" viewBox="0 0 345 230">
+<line x1="80.0" y1="110.0" x2="80.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="80.0" y1="40.0" x2="145.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="145.0,40.0 162.5,40.0 165.4,45.0 171.2,35.0 177.1,45.0 182.9,35.0 188.8,45.0 194.6,35.0 197.5,40.0 215.0,40.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="215.0" y1="40.0" x2="280.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="280.0" y1="40.0" x2="280.0" y2="110.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="180.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2 Ω</text>
+<circle cx="50.0" cy="110.0" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="42.0" y="110.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="53.0" y1="110.0" x2="80.0" y2="110.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="80.0" cy="110.0" r="3" fill="currentColor"/>
+<line x1="80.0" y1="110.0" x2="100.0" y2="110.0" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="100.0,110.0 115.0,110.0 117.5,115.0 122.5,105.0 127.5,115.0 132.5,105.0 137.5,115.0 142.5,105.0 145.0,110.0 160.0,110.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="160.0" y1="110.0" x2="180.0" y2="110.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="130.0" y="130.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4 Ω</text>
+<circle cx="180.0" cy="110.0" r="3" fill="currentColor"/>
+<line x1="180.0" y1="110.0" x2="200.0" y2="110.0" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="200.0,110.0 215.0,110.0 217.5,115.0 222.5,105.0 227.5,115.0 232.5,105.0 237.5,115.0 242.5,105.0 245.0,110.0 260.0,110.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="260.0" y1="110.0" x2="280.0" y2="110.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="230.0" y="130.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2 Ω</text>
+<circle cx="280.0" cy="110.0" r="3" fill="currentColor"/>
+<line x1="280.0" y1="110.0" x2="307.0" y2="110.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="310.0" cy="110.0" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="318.0" y="110.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">2</text>
+<polyline points="180.0,110.0 180.0,135.0 175.0,139.2 185.0,147.5 175.0,155.8 185.0,164.2 175.0,172.5 185.0,180.8 180.0,185.0 180.0,210.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="194.0" y="160.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">2 Ω</text>
+<circle cx="50.0" cy="210.0" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="42.0" y="210.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">1′</text>
+<line x1="53.0" y1="210.0" x2="307.0" y2="210.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="180.0" cy="210.0" r="3" fill="currentColor"/>
+<circle cx="310.0" cy="210.0" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="318.0" y="210.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">2′</text>
+</svg>

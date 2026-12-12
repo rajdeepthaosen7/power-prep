@@ -283,7 +283,7 @@
   stem: |
     In the figure, the vectors $u$ and $v$ are related as: $Au = v$ by a transformation matrix $A$. The correct choice of $A$ is
 
-    (Figure in words: $u$ goes from the origin to the point $(4, 3)$; $v$ goes from the origin to the point $(5, 0)$.)
+    ![u goes from the origin to the point (4, 3); v goes from the origin to the point (5, 0).](fig:q-gate2023-24)
   options:
     - {label: A, md: '$\begin{bmatrix} \frac45 & \frac35 \\ -\frac35 & \frac45 \end{bmatrix}$', correct: true}
     - {label: B, md: '$\begin{bmatrix} \frac45 & -\frac35 \\ \frac35 & \frac45 \end{bmatrix}$'}

@@ -16,7 +16,7 @@
   stem: |
     Consider the line integral $I = \displaystyle\int_C (x^2 + iy^2)\,dz$, where $z = x + iy$. The line $C$ is shown in the figure below.
 
-    *(Figure: the straight line $C$ from $(0, 0)$ to the point $(1, i)$, that is from $z = 0$ to $z = 1 + i$.)*
+    ![The straight line C from (0, 0) to the point (1, i), that is from z = 0 to z = 1 + i.](fig:q-gate2017-1-28)
 
     The value of $I$ is
   options:

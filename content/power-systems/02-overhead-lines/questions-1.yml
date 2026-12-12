@@ -91,7 +91,7 @@
   stem: |
     Consider a three-phase, 50 Hz, 11 kV distribution system. Each of the conductors is suspended by an insulator string having two identical porcelain insulators. The self capacitance of the insulator is 5 times the shunt capacitance between the link and the ground, as shown in the figure. The voltages across the two insulators are
 
-    *(Figure, in words: two discs of capacitance 5C in series from the earthed cross-arm down to the conductor; a capacitance C from the link between them to the tower. $e_1$ is the voltage across the lower disc, next to the conductor; $e_2$ across the upper disc, next to the cross-arm.)*
+    ![Two discs of capacitance 5C in series from the earthed cross-arm down to the conductor; a capacitance C from the link between them to the tower. e_1 is the voltage across the lower disc, next to the conductor; e_2 across the upper disc, next to the cross-arm.](fig:q-gate2010-42)
   options:
     - {label: A, md: '$e_1 = 3.74$ kV, $e_2 = 2.61$ kV'}
     - {label: B, md: '$e_1 = 3.46$ kV, $e_2 = 2.89$ kV', correct: true}

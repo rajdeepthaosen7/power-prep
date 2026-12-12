@@ -2448,7 +2448,7 @@ $4 = 0100$, $F = 1111$, $A = 1010$, $D = 1101$.
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A state diagram of a logic gate which exhibits a delay in the output is shown in the figure, where X is the don''t care condition, and Q is the output...', 'A state diagram of a logic gate which exhibits a delay in the output is shown in the figure, where X is the don''t care condition, and Q is the output representing the state.
 
-*(Figure, in words: from either state, inputs 0X or 10 lead to (or keep) Q = 1, and input 11 leads to (or keeps) Q = 0.)*
+![From either state, inputs 0X or 10 lead to (or keep) Q = 1, and input 11 leads to (or keeps) Q = 0.](fig:q-gate2014-s3-q21)
 
 The logic gate represented by the state diagram is
 ', '**Idea used:** the output is 0 only for input 11 (see *Logic gates → The basic gates*).
@@ -2460,7 +2460,7 @@ Inputs 00, 01, 10 give 1; input 11 gives 0: that is NAND.
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A state diagram of a logic gate which exhibits a delay in the output is shown in the figure, where X is the don''t care condition, and Q is the output...'), stem_md = 'A state diagram of a logic gate which exhibits a delay in the output is shown in the figure, where X is the don''t care condition, and Q is the output representing the state.
 
-*(Figure, in words: from either state, inputs 0X or 10 lead to (or keep) Q = 1, and input 11 leads to (or keeps) Q = 0.)*
+![From either state, inputs 0X or 10 lead to (or keep) Q = 1, and input 11 leads to (or keeps) Q = 0.](fig:q-gate2014-s3-q21)
 
 The logic gate represented by the state diagram is
 ', solution_md = '**Idea used:** the output is 0 only for input 11 (see *Logic gates → The basic gates*).
@@ -2478,6 +2478,25 @@ Inputs 00, 01, 10 give 1; input 11 gives 0: that is NAND.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'AND', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'NAND', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2014-s3-q21', '<svg xmlns="http://www.w3.org/2000/svg" width="380" viewBox="0 0 380 175">
+<circle cx="90" cy="110" r="32" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="90.0" y="110.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Q = 0</text>
+<circle cx="290" cy="110" r="32" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="290.0" y="110.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Q = 1</text>
+<path d="M 74 82 C 50 20, 130 20, 106 82" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="112.0" y1="70.0" x2="106.0" y2="82.0" stroke="currentColor" stroke-width="1.3"/><polygon points="106.0,82.0 106.3,75.0 111.4,77.6" fill="currentColor"/>
+<text x="90.0" y="22.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">11/0</text>
+<path d="M 274 82 C 250 20, 330 20, 306 82" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="312.0" y1="70.0" x2="306.0" y2="82.0" stroke="currentColor" stroke-width="1.3"/><polygon points="306.0,82.0 306.3,75.0 311.4,77.6" fill="currentColor"/>
+<text x="290.0" y="14.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0X/1, 10/1</text>
+<path d="M 120 98 Q 190 70 260 98" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="250.0" y1="94.0" x2="260.0" y2="98.0" stroke="currentColor" stroke-width="1.3"/><polygon points="260.0,98.0 253.0,98.3 255.1,93.0" fill="currentColor"/>
+<text x="190.0" y="66.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0X/1, 10/1</text>
+<path d="M 260 122 Q 190 150 120 122" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="130.0" y1="126.0" x2="120.0" y2="122.0" stroke="currentColor" stroke-width="1.3"/><polygon points="120.0,122.0 127.0,121.7 124.9,127.0" fill="currentColor"/>
+<text x="190.0" y="156.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">11/0</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad1-logic-gates');
   SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
@@ -2492,17 +2511,17 @@ Inputs 00, 01, 10 give 1; input 11 gives 0: that is NAND.
   IF qid IS NULL THEN
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', 'The output Y of the logic circuit given below is (Figure, in words: X goes to one input of an XOR gate directly and to the other input through a NOT gate.)', 'The output Y of the logic circuit given below is
+    VALUES (subj, tid, 'THEORY', 'The output Y of the logic circuit given below is', 'The output Y of the logic circuit given below is
 
-*(Figure, in words: X goes to one input of an XOR gate directly and to the other input through a NOT gate.)*
+![X goes to one input of an XOR gate directly and to the other input through a NOT gate.](fig:q-gate2011-24)
 ', '**Idea used:** $X \oplus \bar X = 1$ (see *Logic gates → XOR: parity and special properties*, Worked example 1, which is this circuit).
 
 **Answer: (A).** *(Our solution; GATE 2011 key not in the dump.)*
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2011-24', 'PYQ') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The output Y of the logic circuit given below is (Figure, in words: X goes to one input of an XOR gate directly and to the other input through a NOT gate.)'), stem_md = 'The output Y of the logic circuit given below is
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The output Y of the logic circuit given below is'), stem_md = 'The output Y of the logic circuit given below is
 
-*(Figure, in words: X goes to one input of an XOR gate directly and to the other input through a NOT gate.)*
+![X goes to one input of an XOR gate directly and to the other input through a NOT gate.](fig:q-gate2011-24)
 ', solution_md = '**Idea used:** $X \oplus \bar X = 1$ (see *Logic gates → XOR: parity and special properties*, Worked example 1, which is this circuit).
 
 **Answer: (A).** *(Our solution; GATE 2011 key not in the dump.)*
@@ -2516,6 +2535,24 @@ Inputs 00, 01, 10 give 1; input 11 gives 0: that is NAND.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'X', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\bar X$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2011-24', '<svg xmlns="http://www.w3.org/2000/svg" width="240" viewBox="0 0 240 110">
+<text x="22.0" y="50.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">X</text>
+<line x1="28.0" y1="50.0" x2="50.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="50.0" cy="50.0" r="3" fill="currentColor"/>
+<line x1="50.0" y1="50.0" x2="50.0" y2="30.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="50.0" y1="30.0" x2="154.0" y2="30.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="50.0" y1="50.0" x2="50.0" y2="90.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="50.0" y1="90.0" x2="80.0" y2="90.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="80.0,80.0 80.0,100.0 104.0,90.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="108.0" cy="90.0" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<line x1="112.0" y1="90.0" x2="140.0" y2="90.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="140.0" y1="90.0" x2="140.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="140.0" y1="50.0" x2="154.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 150 23.0 Q 161.2 40 150 57.0 Q 174.8 57.0 190 40 Q 174.8 23.0 150 23.0 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M 144 23.0 Q 155.2 40 144 57.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="190.0" y1="40.0" x2="215.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="222.0" y="40.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">Y</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad1-logic-gates');
   SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
@@ -2532,7 +2569,7 @@ Inputs 00, 01, 10 give 1; input 11 gives 0: that is NAND.
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A, B, C and D are input bits, and Y is the output bit in the XOR gate circuit of the figure below. Which of the following statements about the sum S of A,...', 'A, B, C and D are input bits, and Y is the output bit in the XOR gate circuit of the figure below. Which of the following statements about the sum S of A, B, C, D and Y is correct?
 
-*(Figure, in words: A XOR B and C XOR D feed a third XOR gate whose output is Y.)*
+![A XOR B and C XOR D feed a third XOR gate whose output is Y.](fig:q-gate2007-22)
 ', '**Idea used:** $Y = A \oplus B \oplus C \oplus D$ is 1 when an odd number of inputs are 1 (see *Logic gates → XOR: parity and special properties*).
 
 ```example Working
@@ -2552,7 +2589,7 @@ Y is an even-parity bit.
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A, B, C and D are input bits, and Y is the output bit in the XOR gate circuit of the figure below. Which of the following statements about the sum S of A,...'), stem_md = 'A, B, C and D are input bits, and Y is the output bit in the XOR gate circuit of the figure below. Which of the following statements about the sum S of A, B, C, D and Y is correct?
 
-*(Figure, in words: A XOR B and C XOR D feed a third XOR gate whose output is Y.)*
+![A XOR B and C XOR D feed a third XOR gate whose output is Y.](fig:q-gate2007-22)
 ', solution_md = '**Idea used:** $Y = A \oplus B \oplus C \oplus D$ is 1 when an odd number of inputs are 1 (see *Logic gates → XOR: parity and special properties*).
 
 ```example Working
@@ -2578,6 +2615,28 @@ Y is an even-parity bit.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'S = 1 only if the sum of A, B, C and D is even', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'S = 1 only if the sum of A, B, C and D is odd', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2007-22', '<svg xmlns="http://www.w3.org/2000/svg" width="295" viewBox="0 0 295 180">
+<rect x="62.0" y="28.0" width="56.0" height="44.0" fill="none" stroke="currentColor" stroke-width="1.6"/><text x="90.0" y="50.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">XOR</text>
+<rect x="62.0" y="118.0" width="56.0" height="44.0" fill="none" stroke="currentColor" stroke-width="1.6"/><text x="90.0" y="140.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">XOR</text>
+<rect x="182.0" y="73.0" width="56.0" height="44.0" fill="none" stroke="currentColor" stroke-width="1.6"/><text x="210.0" y="95.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">XOR</text>
+<line x1="30.0" y1="38.0" x2="62.0" y2="38.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="24.0" y="38.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">A</text>
+<line x1="30.0" y1="62.0" x2="62.0" y2="62.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="24.0" y="62.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">B</text>
+<line x1="30.0" y1="128.0" x2="62.0" y2="128.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="24.0" y="128.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">C</text>
+<line x1="30.0" y1="152.0" x2="62.0" y2="152.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="24.0" y="152.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">D</text>
+<line x1="118.0" y1="50.0" x2="150.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="150.0" y1="50.0" x2="150.0" y2="83.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="150.0" y1="83.0" x2="182.0" y2="83.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="118.0" y1="140.0" x2="150.0" y2="140.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="150.0" y1="140.0" x2="150.0" y2="107.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="150.0" y1="107.0" x2="182.0" y2="107.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="238.0" y1="95.0" x2="268.0" y2="95.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="275.0" y="95.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">Y</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad1-logic-gates');
   SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
@@ -2592,17 +2651,17 @@ Y is an even-parity bit.
   IF qid IS NULL THEN
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', 'In the circuit shown below, X and Y are digital inputs, and Z is a digital output. The equivalent circuit is a (Figure, in words: one AND gate gets $\bar X$...', 'In the circuit shown below, X and Y are digital inputs, and Z is a digital output. The equivalent circuit is a
+    VALUES (subj, tid, 'THEORY', 'In the circuit shown below, X and Y are digital inputs, and Z is a digital output. The equivalent circuit is a', 'In the circuit shown below, X and Y are digital inputs, and Z is a digital output. The equivalent circuit is a
 
-*(Figure, in words: one AND gate gets $\bar X$ (X through a NOT gate) and Y; a second AND gate gets X and $\bar Y$ (Y through a NOT gate); an OR gate combines the two AND outputs to give Z.)*
+![One AND gate gets X-bar (X through a NOT gate) and Y; a second AND gate gets X and Y-bar (Y through a NOT gate); an OR gate combines the two AND outputs to give Z.](fig:q-gate2019-36)
 ', '**Idea used:** $\bar XY + X\bar Y = X \oplus Y$ (see *Logic gates → The basic gates*).
 
 **Answer: (C).** *(Our solution; GATE 2019 key not in the dump.)*
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2019-36', 'PYQ') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In the circuit shown below, X and Y are digital inputs, and Z is a digital output. The equivalent circuit is a (Figure, in words: one AND gate gets $\bar X$...'), stem_md = 'In the circuit shown below, X and Y are digital inputs, and Z is a digital output. The equivalent circuit is a
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In the circuit shown below, X and Y are digital inputs, and Z is a digital output. The equivalent circuit is a'), stem_md = 'In the circuit shown below, X and Y are digital inputs, and Z is a digital output. The equivalent circuit is a
 
-*(Figure, in words: one AND gate gets $\bar X$ (X through a NOT gate) and Y; a second AND gate gets X and $\bar Y$ (Y through a NOT gate); an OR gate combines the two AND outputs to give Z.)*
+![One AND gate gets X-bar (X through a NOT gate) and Y; a second AND gate gets X and Y-bar (Y through a NOT gate); an OR gate combines the two AND outputs to give Z.](fig:q-gate2019-36)
 ', solution_md = '**Idea used:** $\bar XY + X\bar Y = X \oplus Y$ (see *Logic gates → The basic gates*).
 
 **Answer: (C).** *(Our solution; GATE 2019 key not in the dump.)*
@@ -2616,6 +2675,34 @@ Y is an even-parity bit.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'XOR gate', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'XNOR gate', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2019-36', '<svg xmlns="http://www.w3.org/2000/svg" width="320" viewBox="0 0 320 195">
+<text x="22.0" y="30.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">X</text>
+<line x1="28.0" y1="30.0" x2="60.0" y2="30.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="40.0" cy="30.0" r="3" fill="currentColor"/>
+<polygon points="60.0,20.0 60.0,40.0 84.0,30.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="88.0" cy="30.0" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<line x1="92.0" y1="30.0" x2="150.0" y2="30.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="22.0" y="70.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">Y</text>
+<line x1="28.0" y1="70.0" x2="150.0" y2="70.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="55.0" cy="70.0" r="3" fill="currentColor"/>
+<line x1="40.0" y1="30.0" x2="40.0" y2="130.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="40.0" y1="130.0" x2="150.0" y2="130.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="55.0" y1="70.0" x2="55.0" y2="170.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="55.0" y1="170.0" x2="90.0" y2="170.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="90.0,160.0 90.0,180.0 114.0,170.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="118.0" cy="170.0" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<line x1="122.0" y1="170.0" x2="150.0" y2="170.0" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 150 22.0 L 158.0 22.0 A 28.0 28.0 0 0 1 158.0 78.0 L 150 78.0 Z" fill="none" stroke="currentColor" stroke-width="1.6"/>
+<path d="M 150 122.0 L 158.0 122.0 A 28.0 28.0 0 0 1 158.0 178.0 L 150 178.0 Z" fill="none" stroke="currentColor" stroke-width="1.6"/>
+<line x1="186.0" y1="50.0" x2="210.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="210.0" y1="50.0" x2="210.0" y2="90.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="210.0" y1="90.0" x2="234.0" y2="90.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="186.0" y1="150.0" x2="210.0" y2="150.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="210.0" y1="150.0" x2="210.0" y2="110.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="210.0" y1="110.0" x2="234.0" y2="110.0" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 230 83.0 Q 241.2 100 230 117.0 Q 254.8 117.0 270 100 Q 254.8 83.0 230 83.0 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="270.0" y1="100.0" x2="295.0" y2="100.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="302.0" y="100.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">Z</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad1-logic-gates');
   SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
@@ -2630,9 +2717,9 @@ Y is an even-parity bit.
   IF qid IS NULL THEN
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', 'In the logic circuit shown in the figure, Y is given by (Figure, in words: one NAND gate gets A and B, another gets C and D, and a third NAND gate combines...', 'In the logic circuit shown in the figure, Y is given by
+    VALUES (subj, tid, 'THEORY', 'In the logic circuit shown in the figure, Y is given by', 'In the logic circuit shown in the figure, Y is given by
 
-*(Figure, in words: one NAND gate gets A and B, another gets C and D, and a third NAND gate combines their outputs to give Y.)*
+![One NAND gate gets A and B, another gets C and D, and a third NAND gate combines their outputs to give Y.](fig:q-gate2018-14)
 ', '**Idea used:** NAND–NAND = AND–OR (see *Logic gates → Universal gates*).
 
 $Y = \overline{\overline{AB}\cdot\overline{CD}} = AB + CD$ by De Morgan.
@@ -2640,9 +2727,9 @@ $Y = \overline{\overline{AB}\cdot\overline{CD}} = AB + CD$ by De Morgan.
 **Answer: (D).** *(Official GATE 2018 key.)*
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2018-14', 'PYQ') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In the logic circuit shown in the figure, Y is given by (Figure, in words: one NAND gate gets A and B, another gets C and D, and a third NAND gate combines...'), stem_md = 'In the logic circuit shown in the figure, Y is given by
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In the logic circuit shown in the figure, Y is given by'), stem_md = 'In the logic circuit shown in the figure, Y is given by
 
-*(Figure, in words: one NAND gate gets A and B, another gets C and D, and a third NAND gate combines their outputs to give Y.)*
+![One NAND gate gets A and B, another gets C and D, and a third NAND gate combines their outputs to give Y.](fig:q-gate2018-14)
 ', solution_md = '**Idea used:** NAND–NAND = AND–OR (see *Logic gates → Universal gates*).
 
 $Y = \overline{\overline{AB}\cdot\overline{CD}} = AB + CD$ by De Morgan.
@@ -2658,6 +2745,31 @@ $Y = \overline{\overline{AB}\cdot\overline{CD}} = AB + CD$ by De Morgan.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Y = A + B + C + D', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Y = AB + CD', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2018-14', '<svg xmlns="http://www.w3.org/2000/svg" width="275" viewBox="0 0 275 160">
+<path d="M 60 23.0 L 79.0 23.0 A 17.0 17.0 0 0 1 79.0 57.0 L 60 57.0 Z" fill="none" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="100" cy="40" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 60 103.0 L 79.0 103.0 A 17.0 17.0 0 0 1 79.0 137.0 L 60 137.0 Z" fill="none" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="100" cy="120" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 170 63.0 L 189.0 63.0 A 17.0 17.0 0 0 1 189.0 97.0 L 170 97.0 Z" fill="none" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="210" cy="80" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<line x1="30.0" y1="30.0" x2="60.0" y2="30.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="24.0" y="30.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">A</text>
+<line x1="30.0" y1="50.0" x2="60.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="24.0" y="50.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">B</text>
+<line x1="30.0" y1="110.0" x2="60.0" y2="110.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="24.0" y="110.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">C</text>
+<line x1="30.0" y1="130.0" x2="60.0" y2="130.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="24.0" y="130.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">D</text>
+<line x1="104.0" y1="40.0" x2="135.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="135.0" y1="40.0" x2="135.0" y2="70.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="135.0" y1="70.0" x2="170.0" y2="70.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="104.0" y1="120.0" x2="135.0" y2="120.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="135.0" y1="120.0" x2="135.0" y2="90.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="135.0" y1="90.0" x2="170.0" y2="90.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="214.0" y1="80.0" x2="245.0" y2="80.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="252.0" y="80.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">Y</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad1-logic-gates');
   SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
@@ -2706,9 +2818,9 @@ $Y = \overline{\overline{AB}\cdot\overline{CD}} = AB + CD$ by De Morgan.
   IF qid IS NULL THEN
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'NUMERICAL', 'The digital circuit shown has 3 inputs (x, y, and z). (Figure, in words: a 3-input NOR gate gets x, y and z. A NOT gate makes $\bar y$. One AND gate gets...', 'The digital circuit shown has 3 inputs (x, y, and z).
+    VALUES (subj, tid, 'NUMERICAL', 'The digital circuit shown has 3 inputs (x, y, and z). The simplified logical expression for the output (OUT) is:', 'The digital circuit shown has 3 inputs (x, y, and z).
 
-*(Figure, in words: a 3-input NOR gate gets x, y and z. A NOT gate makes $\bar y$. One AND gate gets $\bar y$ and x; a second AND gate gets $\bar y$ and z; an OR gate combines the two AND outputs. A final AND gate combines the NOR output and the OR output to give OUT.)*
+![A 3-input NOR gate gets x, y and z. A NOT gate makes y-bar. One AND gate gets y-bar and x; a second AND gate gets y-bar and z; an OR gate combines the two AND outputs. A final AND gate combines the NOR output and the OR output to give OUT.](fig:q-gate2026-45)
 
 The simplified logical expression for the output (OUT) is:
 ', '**Idea used:** an AND output can be 1 only when every input is 1 (see *Logic gates → The basic gates*).
@@ -2728,9 +2840,9 @@ $\text{OUT} = \bar x\bar y\bar z\,(x\bar y + \bar yz) = 0$
 **Answer: (B).** *(Our solution from our reading of the figure; GATE 2026 key not in the dump.)*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2026-45', 'PYQ') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The digital circuit shown has 3 inputs (x, y, and z). (Figure, in words: a 3-input NOR gate gets x, y and z. A NOT gate makes $\bar y$. One AND gate gets...'), stem_md = 'The digital circuit shown has 3 inputs (x, y, and z).
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The digital circuit shown has 3 inputs (x, y, and z). The simplified logical expression for the output (OUT) is:'), stem_md = 'The digital circuit shown has 3 inputs (x, y, and z).
 
-*(Figure, in words: a 3-input NOR gate gets x, y and z. A NOT gate makes $\bar y$. One AND gate gets $\bar y$ and x; a second AND gate gets $\bar y$ and z; an OR gate combines the two AND outputs. A final AND gate combines the NOR output and the OR output to give OUT.)*
+![A 3-input NOR gate gets x, y and z. A NOT gate makes y-bar. One AND gate gets y-bar and x; a second AND gate gets y-bar and z; an OR gate combines the two AND outputs. A final AND gate combines the NOR output and the OR output to give OUT.](fig:q-gate2026-45)
 
 The simplified logical expression for the output (OUT) is:
 ', solution_md = '**Idea used:** an AND output can be 1 only when every input is 1 (see *Logic gates → The basic gates*).
@@ -2758,6 +2870,51 @@ $\text{OUT} = \bar x\bar y\bar z\,(x\bar y + \bar yz) = 0$
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\bar x(y + z)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '1', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2026-45', '<svg xmlns="http://www.w3.org/2000/svg" width="470" viewBox="0 0 470 228">
+<text x="16.0" y="30.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">x</text>
+<line x1="22.0" y1="30.0" x2="194.0" y2="30.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="16.0" y="60.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">y</text>
+<line x1="22.0" y1="60.0" x2="194.0" y2="60.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="16.0" y="90.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">z</text>
+<line x1="22.0" y1="90.0" x2="194.0" y2="90.0" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 190 22.0 Q 201.2 60 190 98.0 Q 214.8 98.0 230 60 Q 214.8 22.0 190 22.0 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="234" cy="60" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="40.0" cy="30.0" r="3" fill="currentColor"/>
+<line x1="40.0" y1="30.0" x2="40.0" y2="119.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="40.0" y1="119.0" x2="200.0" y2="119.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="60.0" cy="60.0" r="3" fill="currentColor"/>
+<line x1="60.0" y1="60.0" x2="60.0" y2="163.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="60.0" y1="163.0" x2="80.0" y2="163.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="80.0,153.0 80.0,173.0 104.0,163.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="108.0" cy="163.0" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<line x1="112.0" y1="163.0" x2="140.0" y2="163.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="140.0" cy="163.0" r="3" fill="currentColor"/>
+<line x1="140.0" y1="163.0" x2="140.0" y2="137.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="140.0" y1="137.0" x2="200.0" y2="137.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="140.0" y1="163.0" x2="140.0" y2="189.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="140.0" y1="189.0" x2="200.0" y2="189.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="50.0" cy="90.0" r="3" fill="currentColor"/>
+<line x1="50.0" y1="90.0" x2="50.0" y2="207.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="50.0" y1="207.0" x2="200.0" y2="207.0" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 200 111.0 L 219.0 111.0 A 17.0 17.0 0 0 1 219.0 145.0 L 200 145.0 Z" fill="none" stroke="currentColor" stroke-width="1.6"/>
+<path d="M 200 181.0 L 219.0 181.0 A 17.0 17.0 0 0 1 219.0 215.0 L 200 215.0 Z" fill="none" stroke="currentColor" stroke-width="1.6"/>
+<line x1="236.0" y1="128.0" x2="255.0" y2="128.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="255.0" y1="128.0" x2="255.0" y2="154.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="255.0" y1="154.0" x2="274.0" y2="154.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="236.0" y1="198.0" x2="255.0" y2="198.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="255.0" y1="198.0" x2="255.0" y2="172.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="255.0" y1="172.0" x2="274.0" y2="172.0" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 270 146.0 Q 281.2 163 270 180.0 Q 294.8 180.0 310 163 Q 294.8 146.0 270 146.0 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="238.0" y1="60.0" x2="330.0" y2="60.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="330.0" y1="60.0" x2="330.0" y2="100.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="330.0" y1="100.0" x2="360.0" y2="100.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="310.0" y1="163.0" x2="340.0" y2="163.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="340.0" y1="163.0" x2="340.0" y2="118.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="340.0" y1="118.0" x2="360.0" y2="118.0" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 360 92.0 L 379.0 92.0 A 17.0 17.0 0 0 1 379.0 126.0 L 360 126.0 Z" fill="none" stroke="currentColor" stroke-width="1.6"/>
+<line x1="396.0" y1="109.0" x2="420.0" y2="109.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="426.0" y="109.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">OUT</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad1-logic-gates');
   SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
@@ -3050,8 +3207,6 @@ Check (A) at $x = 1, y = 0$: it gives 1, but $f = 0$ there. Wrong.
     VALUES (subj, tid, 'NUMERICAL', 'A Boolean function is given as $$f = (\bar u + \bar v + \bar w + \bar x)\cdot(\bar u + \bar v + \bar w + x)\cdot(\bar u + v + \bar w + \bar x)\cdot(\bar u +...', 'A Boolean function is given as
 $$f = (\bar u + \bar v + \bar w + \bar x)\cdot(\bar u + \bar v + \bar w + x)\cdot(\bar u + v + \bar w + \bar x)\cdot(\bar u + v + \bar w + x)$$
 The simplified form of this function is represented by
-
-*(The options are gate drawings; in words:)*
 ', '**Idea used:** $(P + x)(P + \bar x) = P$ (see *Boolean algebra → Laws of Boolean algebra*: $A + BC = (A + B)(A + C)$ with $B\bar B = 0$).
 
 ```example Working
@@ -3074,8 +3229,6 @@ That is an OR gate fed with $\bar u$ and $\bar w$.
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A Boolean function is given as $$f = (\bar u + \bar v + \bar w + \bar x)\cdot(\bar u + \bar v + \bar w + x)\cdot(\bar u + v + \bar w + \bar x)\cdot(\bar u +...'), stem_md = 'A Boolean function is given as
 $$f = (\bar u + \bar v + \bar w + \bar x)\cdot(\bar u + \bar v + \bar w + x)\cdot(\bar u + v + \bar w + \bar x)\cdot(\bar u + v + \bar w + x)$$
 The simplified form of this function is represented by
-
-*(The options are gate drawings; in words:)*
 ', solution_md = '**Idea used:** $(P + x)(P + \bar x) = P$ (see *Boolean algebra → Laws of Boolean algebra*: $A + BC = (A + B)(A + C)$ with $B\bar B = 0$).
 
 ```example Working
@@ -3098,11 +3251,75 @@ That is an OR gate fed with $\bar u$ and $\bar w$.
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2025'), '37', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('37');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'an OR gate whose inputs are u and w, each through a NOT gate', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'an OR gate whose inputs are u and w', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'an OR gate whose inputs are v and x, each through a NOT gate', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'an OR gate whose inputs are v and x', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '![Option A: An OR gate whose inputs are u and w, each through a NOT gate](fig:q-gate2025-37-a)', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '![Option B: An OR gate whose inputs are u and w](fig:q-gate2025-37-b)', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '![Option C: An OR gate whose inputs are v and x, each through a NOT gate](fig:q-gate2025-37-c)', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '![Option D: An OR gate whose inputs are v and x](fig:q-gate2025-37-d)', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2025-37-a', '<svg xmlns="http://www.w3.org/2000/svg" width="210" viewBox="0 0 210 100">
+<text x="22.0" y="40.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">u</text>
+<line x1="28.0" y1="40.0" x2="50.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="50.0,30.0 50.0,50.0 74.0,40.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="78.0" cy="40.0" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<line x1="82.0" y1="40.0" x2="104.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="104.0" y1="40.0" x2="104.0" y2="55.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="104.0" y1="55.0" x2="124.0" y2="55.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="22.0" y="80.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">w</text>
+<line x1="28.0" y1="80.0" x2="50.0" y2="80.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="50.0,70.0 50.0,90.0 74.0,80.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="78.0" cy="80.0" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<line x1="82.0" y1="80.0" x2="104.0" y2="80.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="104.0" y1="80.0" x2="104.0" y2="65.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="104.0" y1="65.0" x2="124.0" y2="65.0" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 120 43.0 Q 131.2 60 120 77.0 Q 144.8 77.0 160 60 Q 144.8 43.0 120 43.0 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="160.0" y1="60.0" x2="185.0" y2="60.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="192.0" y="60.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">f</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2025-37-b', '<svg xmlns="http://www.w3.org/2000/svg" width="210" viewBox="0 0 210 100">
+<text x="22.0" y="40.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">u</text>
+<line x1="28.0" y1="40.0" x2="104.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="104.0" y1="40.0" x2="104.0" y2="55.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="104.0" y1="55.0" x2="124.0" y2="55.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="22.0" y="80.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">w</text>
+<line x1="28.0" y1="80.0" x2="104.0" y2="80.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="104.0" y1="80.0" x2="104.0" y2="65.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="104.0" y1="65.0" x2="124.0" y2="65.0" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 120 43.0 Q 131.2 60 120 77.0 Q 144.8 77.0 160 60 Q 144.8 43.0 120 43.0 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="160.0" y1="60.0" x2="185.0" y2="60.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="192.0" y="60.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">f</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2025-37-c', '<svg xmlns="http://www.w3.org/2000/svg" width="210" viewBox="0 0 210 100">
+<text x="22.0" y="40.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">v</text>
+<line x1="28.0" y1="40.0" x2="50.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="50.0,30.0 50.0,50.0 74.0,40.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="78.0" cy="40.0" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<line x1="82.0" y1="40.0" x2="104.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="104.0" y1="40.0" x2="104.0" y2="55.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="104.0" y1="55.0" x2="124.0" y2="55.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="22.0" y="80.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">x</text>
+<line x1="28.0" y1="80.0" x2="50.0" y2="80.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="50.0,70.0 50.0,90.0 74.0,80.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="78.0" cy="80.0" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<line x1="82.0" y1="80.0" x2="104.0" y2="80.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="104.0" y1="80.0" x2="104.0" y2="65.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="104.0" y1="65.0" x2="124.0" y2="65.0" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 120 43.0 Q 131.2 60 120 77.0 Q 144.8 77.0 160 60 Q 144.8 43.0 120 43.0 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="160.0" y1="60.0" x2="185.0" y2="60.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="192.0" y="60.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">f</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2025-37-d', '<svg xmlns="http://www.w3.org/2000/svg" width="210" viewBox="0 0 210 100">
+<text x="22.0" y="40.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">v</text>
+<line x1="28.0" y1="40.0" x2="104.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="104.0" y1="40.0" x2="104.0" y2="55.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="104.0" y1="55.0" x2="124.0" y2="55.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="22.0" y="80.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">x</text>
+<line x1="28.0" y1="80.0" x2="104.0" y2="80.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="104.0" y1="80.0" x2="104.0" y2="65.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="104.0" y1="65.0" x2="124.0" y2="65.0" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 120 43.0 Q 131.2 60 120 77.0 Q 144.8 77.0 160 60 Q 144.8 43.0 120 43.0 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="160.0" y1="60.0" x2="185.0" y2="60.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="192.0" y="60.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">f</text>
+</svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad1-boolean-algebra');
   SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
@@ -3451,9 +3668,9 @@ $ABC$
   IF qid IS NULL THEN
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'NUMERICAL', 'For a 3-input logic circuit shown below, the output Z can be expressed as (Figure, in words: a NAND gate gets P and $\bar Q$ (Q through a NOT gate); a...', 'For a 3-input logic circuit shown below, the output Z can be expressed as
+    VALUES (subj, tid, 'NUMERICAL', 'For a 3-input logic circuit shown below, the output Z can be expressed as', 'For a 3-input logic circuit shown below, the output Z can be expressed as
 
-*(Figure, in words: a NAND gate gets P and $\bar Q$ (Q through a NOT gate); a second NAND gate gets Q and R; a 3-input NAND gate gets the two NAND outputs and Q, and gives Z.)*
+![A NAND gate gets P and Q-bar (Q through a NOT gate); a second NAND gate gets Q and R; a 3-input NAND gate gets the two NAND outputs and Q, and gives Z.](fig:q-gate2017-2-10)
 ', '**Idea used:** De Morgan on the output NAND (see *Logic gates → XOR: parity and special properties*, Worked example 2, which is this circuit).
 
 $Z = P\bar Q + \bar Q + QR = \bar Q + QR = \bar Q + R$.
@@ -3461,9 +3678,9 @@ $Z = P\bar Q + \bar Q + QR = \bar Q + QR = \bar Q + R$.
 **Answer: (C).** *(Our solution; GATE 2017 key not in the dump.)*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2017_2-10', 'PYQ') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'For a 3-input logic circuit shown below, the output Z can be expressed as (Figure, in words: a NAND gate gets P and $\bar Q$ (Q through a NOT gate); a...'), stem_md = 'For a 3-input logic circuit shown below, the output Z can be expressed as
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'For a 3-input logic circuit shown below, the output Z can be expressed as'), stem_md = 'For a 3-input logic circuit shown below, the output Z can be expressed as
 
-*(Figure, in words: a NAND gate gets P and $\bar Q$ (Q through a NOT gate); a second NAND gate gets Q and R; a 3-input NAND gate gets the two NAND outputs and Q, and gives Z.)*
+![A NAND gate gets P and Q-bar (Q through a NOT gate); a second NAND gate gets Q and R; a 3-input NAND gate gets the two NAND outputs and Q, and gives Z.](fig:q-gate2017-2-10)
 ', solution_md = '**Idea used:** De Morgan on the output NAND (see *Logic gates → XOR: parity and special properties*, Worked example 2, which is this circuit).
 
 $Z = P\bar Q + \bar Q + QR = \bar Q + QR = \bar Q + R$.
@@ -3479,6 +3696,38 @@ $Z = P\bar Q + \bar Q + QR = \bar Q + QR = \bar Q + R$.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\bar Q + R$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$P + \bar Q + R$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2017-2-10', '<svg xmlns="http://www.w3.org/2000/svg" width="325" viewBox="0 0 325 180">
+<text x="22.0" y="40.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">P</text>
+<line x1="28.0" y1="40.0" x2="150.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="22.0" y="100.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">Q</text>
+<line x1="28.0" y1="100.0" x2="60.0" y2="100.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="60.0" cy="100.0" r="3" fill="currentColor"/>
+<line x1="60.0" y1="100.0" x2="60.0" y2="60.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="60.0" y1="60.0" x2="80.0" y2="60.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="80.0,50.0 80.0,70.0 104.0,60.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="108.0" cy="60.0" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<line x1="112.0" y1="60.0" x2="150.0" y2="60.0" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 150 30.0 L 166.0 30.0 A 20.0 20.0 0 0 1 166.0 70.0 L 150 70.0 Z" fill="none" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="190" cy="50" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<line x1="60.0" y1="100.0" x2="230.0" y2="100.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="60.0" y1="100.0" x2="60.0" y2="140.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="60.0" cy="140.0" r="3" fill="currentColor"/>
+<line x1="60.0" y1="140.0" x2="150.0" y2="140.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="22.0" y="160.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">R</text>
+<line x1="28.0" y1="160.0" x2="150.0" y2="160.0" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 150 130.0 L 166.0 130.0 A 20.0 20.0 0 0 1 166.0 170.0 L 150 170.0 Z" fill="none" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="190" cy="150" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<line x1="194.0" y1="50.0" x2="210.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="210.0" y1="50.0" x2="210.0" y2="88.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="210.0" y1="88.0" x2="230.0" y2="88.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="194.0" y1="150.0" x2="210.0" y2="150.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="210.0" y1="150.0" x2="210.0" y2="112.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="210.0" y1="112.0" x2="230.0" y2="112.0" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 230 78.0 L 244.0 78.0 A 22.0 22.0 0 0 1 244.0 122.0 L 230 122.0 Z" fill="none" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="270" cy="100" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<line x1="274.0" y1="100.0" x2="300.0" y2="100.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="307.0" y="100.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">Z</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad1-k-maps');
   SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
@@ -7320,7 +7569,7 @@ bias of +3 V is applied to the gate contact with respect to the body contact. Th
 is then measured to be $+Q$. The total charge contained within the dashed box shown, upon application of bias, expressed as
 a multiple of $Q$ (absolute value in Coulombs, rounded off to the nearest integer) is ______.
 
-(In words: the dashed box encloses the whole stack: gate metal, silicon dioxide, silicon and the body contact.)
+![The dashed box encloses the whole stack: gate metal, silicon dioxide, silicon and the body contact.](fig:q-gate2020-25)
 ', '**Idea:** Charge is conserved. The bias source only **moves** charge from one contact to the other; both contacts and everything between them are inside the box.
 
 **Steps:**
@@ -7338,7 +7587,7 @@ bias of +3 V is applied to the gate contact with respect to the body contact. Th
 is then measured to be $+Q$. The total charge contained within the dashed box shown, upon application of bias, expressed as
 a multiple of $Q$ (absolute value in Coulombs, rounded off to the nearest integer) is ______.
 
-(In words: the dashed box encloses the whole stack: gate metal, silicon dioxide, silicon and the body contact.)
+![The dashed box encloses the whole stack: gate metal, silicon dioxide, silicon and the body contact.](fig:q-gate2020-25)
 ', solution_md = '**Idea:** Charge is conserved. The bias source only **moves** charge from one contact to the other; both contacts and everything between them are inside the box.
 
 **Steps:**
@@ -7359,6 +7608,18 @@ a multiple of $Q$ (absolute value in Coulombs, rounded off to the nearest intege
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '2', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '3', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2020-25', '<svg xmlns="http://www.w3.org/2000/svg" width="340" viewBox="0 0 340 245">
+<rect x="70.0" y="30.0" width="200.0" height="20.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="170.0" y="40.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">GATE</text>
+<rect x="70.0" y="50.0" width="200.0" height="40.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="170.0" y="70.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Silicon Dioxide</text>
+<rect x="70.0" y="90.0" width="200.0" height="100.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="170.0" y="140.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Si</text>
+<rect x="70.0" y="190.0" width="200.0" height="30.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="170.0" y="205.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">BODY</text>
+<rect x="50.0" y="11.0" width="240.0" height="222.0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="5 4"/>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad6-mosfet-feedback');
   SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';

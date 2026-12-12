@@ -2693,7 +2693,7 @@ No option is exactly this. Only (A) brackets the nominal 3.333 Ω with about the
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The measurement system shown in the figure uses three sub-systems in cascade whose gains are specified as $G1$, $G2$ and $1/G3$. The relative small errors...', 'The measurement system shown in the figure uses three sub-systems in cascade whose gains are specified as $G_1$, $G_2$ and $1/G_3$. The relative small errors associated with each respective subsystem $G_1$, $G_2$ and $G_3$ are $\varepsilon_1$, $\varepsilon_2$ and $\varepsilon_3$. The error associated with the output is:
 
-*(Figure: input → $G_1$ → $G_2$ → $1/G_3$ → output, in a chain.)*
+![Input → G_1 → G_2 → 1/G_3 → output, in a chain.](fig:q-gate2009-2)
 ', '**Idea used:** for a product or a quotient, relative (percentage) errors **add** in the worst case (see *Errors, limiting error and combination of errors → How errors combine (limiting errors)*).
 
 ```example Working
@@ -2713,7 +2713,7 @@ Option (C) is what you get if each $\varepsilon$ is a **signed** error with a kn
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The measurement system shown in the figure uses three sub-systems in cascade whose gains are specified as $G1$, $G2$ and $1/G3$. The relative small errors...'), stem_md = 'The measurement system shown in the figure uses three sub-systems in cascade whose gains are specified as $G_1$, $G_2$ and $1/G_3$. The relative small errors associated with each respective subsystem $G_1$, $G_2$ and $G_3$ are $\varepsilon_1$, $\varepsilon_2$ and $\varepsilon_3$. The error associated with the output is:
 
-*(Figure: input → $G_1$ → $G_2$ → $1/G_3$ → output, in a chain.)*
+![Input → G_1 → G_2 → 1/G_3 → output, in a chain.](fig:q-gate2009-2)
 ', solution_md = '**Idea used:** for a product or a quotient, relative (percentage) errors **add** in the worst case (see *Errors, limiting error and combination of errors → How errors combine (limiting errors)*).
 
 ```example Working
@@ -2739,6 +2739,21 @@ Option (C) is what you get if each $\varepsilon$ is a **signed** error with a kn
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\varepsilon_1 + \varepsilon_2 - \varepsilon_3$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\varepsilon_1 + \varepsilon_2 + \varepsilon_3$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2009-2', '<svg xmlns="http://www.w3.org/2000/svg" width="410" viewBox="0 0 410 80">
+<text x="10.0" y="40.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">Input</text>
+<line x1="52.0" y1="40.0" x2="80.0" y2="40.0" stroke="currentColor" stroke-width="1.3"/><polygon points="80.0,40.0 74.5,42.4 74.5,37.6" fill="currentColor"/>
+<rect x="80.0" y="20.0" width="60.0" height="40.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="110.0" y="40.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">G<tspan baseline-shift="sub" font-size="10">1</tspan></text>
+<line x1="140.0" y1="40.0" x2="170.0" y2="40.0" stroke="currentColor" stroke-width="1.3"/><polygon points="170.0,40.0 164.5,42.4 164.5,37.6" fill="currentColor"/>
+<rect x="170.0" y="20.0" width="60.0" height="40.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="200.0" y="40.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">G<tspan baseline-shift="sub" font-size="10">2</tspan></text>
+<line x1="230.0" y1="40.0" x2="260.0" y2="40.0" stroke="currentColor" stroke-width="1.3"/><polygon points="260.0,40.0 254.5,42.4 254.5,37.6" fill="currentColor"/>
+<rect x="260.0" y="20.0" width="60.0" height="40.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="290.0" y="30.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text><line x1="279.3" y1="40.0" x2="300.7" y2="40.0" stroke="currentColor" stroke-width="1.2"/><text x="290.0" y="51.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">G<tspan baseline-shift="sub" font-size="10">3</tspan></text>
+<line x1="320.0" y1="40.0" x2="350.0" y2="40.0" stroke="currentColor" stroke-width="1.3"/><polygon points="350.0,40.0 344.5,42.4 344.5,37.6" fill="currentColor"/>
+<text x="356.0" y="40.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">Output</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me1-errors');
   SELECT id INTO subj FROM subject WHERE slug = 'measurements';

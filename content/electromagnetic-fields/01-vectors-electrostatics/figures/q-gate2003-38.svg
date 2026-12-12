@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="270" viewBox="0 0 270 140">
+<circle cx="70" cy="110" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="58.0" y="110.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">+1 nC</text>
+<line x1="77.0" y1="110.0" x2="230.0" y2="110.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="230.0" cy="110.0" r="3" fill="currentColor"/>
+<text x="240.0" y="110.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">P</text>
+<text x="150.0" y="126.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">40 mm</text>
+<line x1="76.0" y1="106.0" x2="160.0" y2="55.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="160.0" cy="55.0" r="3" fill="currentColor"/>
+<text x="168.0" y="48.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">Q</text>
+<text x="105.0" y="66.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">20 mm</text>
+</svg>

@@ -122,7 +122,7 @@
   stem: |
     A state diagram of a logic gate which exhibits a delay in the output is shown in the figure, where X is the don't care condition, and Q is the output representing the state.
 
-    *(Figure, in words: from either state, inputs 0X or 10 lead to (or keep) Q = 1, and input 11 leads to (or keeps) Q = 0.)*
+    ![From either state, inputs 0X or 10 lead to (or keep) Q = 1, and input 11 leads to (or keeps) Q = 0.](fig:q-gate2014-s3-q21)
 
     The logic gate represented by the state diagram is
   options:
@@ -147,7 +147,7 @@
   stem: |
     The output Y of the logic circuit given below is
 
-    *(Figure, in words: X goes to one input of an XOR gate directly and to the other input through a NOT gate.)*
+    ![X goes to one input of an XOR gate directly and to the other input through a NOT gate.](fig:q-gate2011-24)
   options:
     - {label: A, md: "1", correct: true}
     - {label: B, md: "0"}
@@ -168,7 +168,7 @@
   stem: |
     A, B, C and D are input bits, and Y is the output bit in the XOR gate circuit of the figure below. Which of the following statements about the sum S of A, B, C, D and Y is correct?
 
-    *(Figure, in words: A XOR B and C XOR D feed a third XOR gate whose output is Y.)*
+    ![A XOR B and C XOR D feed a third XOR gate whose output is Y.](fig:q-gate2007-22)
   options:
     - {label: A, md: "S is always either zero or odd"}
     - {label: B, md: "S is always either zero or even", correct: true}
@@ -201,7 +201,7 @@
   stem: |
     In the circuit shown below, X and Y are digital inputs, and Z is a digital output. The equivalent circuit is a
 
-    *(Figure, in words: one AND gate gets $\bar X$ (X through a NOT gate) and Y; a second AND gate gets X and $\bar Y$ (Y through a NOT gate); an OR gate combines the two AND outputs to give Z.)*
+    ![One AND gate gets X-bar (X through a NOT gate) and Y; a second AND gate gets X and Y-bar (Y through a NOT gate); an OR gate combines the two AND outputs to give Z.](fig:q-gate2019-36)
   options:
     - {label: A, md: "NAND gate"}
     - {label: B, md: "NOR gate"}
@@ -222,7 +222,7 @@
   stem: |
     In the logic circuit shown in the figure, Y is given by
 
-    *(Figure, in words: one NAND gate gets A and B, another gets C and D, and a third NAND gate combines their outputs to give Y.)*
+    ![One NAND gate gets A and B, another gets C and D, and a third NAND gate combines their outputs to give Y.](fig:q-gate2018-14)
   options:
     - {label: A, md: "Y = ABCD"}
     - {label: B, md: "Y = (A + B)(C + D)"}
@@ -264,7 +264,7 @@
   stem: |
     The digital circuit shown has 3 inputs (x, y, and z).
 
-    *(Figure, in words: a 3-input NOR gate gets x, y and z. A NOT gate makes $\bar y$. One AND gate gets $\bar y$ and x; a second AND gate gets $\bar y$ and z; an OR gate combines the two AND outputs. A final AND gate combines the NOR output and the OR output to give OUT.)*
+    ![A 3-input NOR gate gets x, y and z. A NOT gate makes y-bar. One AND gate gets y-bar and x; a second AND gate gets y-bar and z; an OR gate combines the two AND outputs. A final AND gate combines the NOR output and the OR output to give OUT.](fig:q-gate2026-45)
 
     The simplified logical expression for the output (OUT) is:
   options:

@@ -472,7 +472,7 @@
     is then measured to be $+Q$. The total charge contained within the dashed box shown, upon application of bias, expressed as
     a multiple of $Q$ (absolute value in Coulombs, rounded off to the nearest integer) is ______.
 
-    (In words: the dashed box encloses the whole stack: gate metal, silicon dioxide, silicon and the body contact.)
+    ![The dashed box encloses the whole stack: gate metal, silicon dioxide, silicon and the body contact.](fig:q-gate2020-25)
   nat:
     min: 0
     max: 0

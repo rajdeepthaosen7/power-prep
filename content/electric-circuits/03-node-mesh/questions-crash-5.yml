@@ -80,9 +80,7 @@
   stem: |
     The number of chords in the graph of the given circuit will be
 
-    (Circuit in words: four nodes, top-left (TL), top-right (TR), middle (M) and bottom (B). The six elements are: a voltage
-    source from B to TL; an inductor from TL to TR along the top; a resistor from TL to M and another from M to TR (the two
-    resistors sit below the inductor); a capacitor from M to B; a current source from B to TR.)
+    ![Four nodes, top-left (TL), top-right (TR), middle (M) and bottom (B). The six elements are: a voltage source from B to TL; an inductor from TL to TR along the top; a resistor from TL to M and another from M to TR (the two resistors sit below the inductor); a capacitor from M to B; a current source from B to TR.](fig:q-gate2008-1)
   options:
   - label: A
     md: '3'
@@ -161,9 +159,7 @@
   stem: |
     The current I flowing in the circuit shown below in amperes (round off to one decimal place) is ______
 
-    (Circuit in words: a 20 V source (+ at top) feeds node X through a 2 Ω resistor; I is the current in this 2 Ω resistor,
-    flowing towards X. A 2 A current source pushes current up from the bottom wire into X. From X a 3 Ω resistor goes to a
-    dependent voltage source $5I$ (+ at top), whose other end is the bottom wire.)
+    ![A 20 V source (+ at top) feeds node X through a 2 Ω resistor; I is the current in this 2 Ω resistor, flowing towards X. A 2 A current source pushes current up from the bottom wire into X. From X a 3 Ω resistor goes to a dependent voltage source 5I (+ at top), whose other end is the bottom wire.](fig:q-gate2019-19)
   nat:
     min: 1.4
     max: 1.4
@@ -203,9 +199,7 @@
   stem: |
     In the given circuit, for voltage $V_y$ to be zero, the value of β should be ______ (Round off to 2 decimal places).
 
-    (Circuit in words: a 6 V source (+ at top) feeds node $V_x$ through 1 Ω. A 4 Ω resistor goes from $V_x$ to ground and a
-    2 Ω resistor from $V_x$ to node $V_y$. A 2 A current source pushes current from ground into $V_y$. From $V_y$ a 3 Ω
-    resistor goes to a dependent voltage source $\beta V_x$ (+ at top) whose other end is ground.)
+    ![A 6 V source (+ at top) feeds node V_x through 1 Ω. A 4 Ω resistor goes from V_x to ground and a 2 Ω resistor from V_x to node V_y. A 2 A current source pushes current from ground into V_y. From V_y a 3 Ω resistor goes to a dependent voltage source beta V_x (+ at top) whose other end is ground.](fig:q-gate2021-16)
   nat:
     min: -3.25
     max: -3.25

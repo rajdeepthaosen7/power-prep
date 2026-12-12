@@ -144,8 +144,7 @@
     load bus (marked as arrows) is equal to I pu, where $I \ne 0$. If the network is to operate with minimum loss, the branch
     that should be opened is
 
-    (Network in words: a ring of four buses. The source bus S is at the top. $b_1$ joins S to load bus L (left), $b_2$ joins S
-    to load bus R (right), $b_3$ joins L to load bus D (bottom) and $b_4$ joins R to D. Each of L, R and D draws I.)
+    ![A ring of four buses. The source bus S is at the top. b_1 joins S to load bus L (left), b_2 joins S to load bus R (right), b_3 joins L to load bus D (bottom) and b_4 joins R to D. Each of L, R and D draws I.](fig:q-gate2024-19)
   options:
   - label: A
     md: $b_1$

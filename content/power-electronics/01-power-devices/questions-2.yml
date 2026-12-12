@@ -55,7 +55,7 @@
   stem: |
     Fig.Q27 shows a thyristor with the standard terminations of anode (A), cathode (K), gate (G) and the different junctions named J1, J2 and J3. When the thyristor is turned on and conducting
 
-    *(Figure, in words: layers from the anode down: P, N, P (gate), N (cathode). J3 is the junction next to the anode, J2 the middle one, J1 the junction next to the cathode.)*
+    ![Layers from the anode down: P, N, P (gate), N (cathode). J3 is the junction next to the anode, J2 the middle one, J1 the junction next to the cathode.](fig:q-gate2003-27)
   options:
     - {label: A, md: "J1 and J2 are forward biased and J3 is reverse biased"}
     - {label: B, md: "J1 and J3 are forward biased and J2 is reverse biased"}
@@ -156,7 +156,7 @@
   stem: |
     The SCR in the circuit shown has a latching current of 40 mA. A gate pulse of 50 μs is applied to the SCR. The maximum value of R in Ω to ensure successful firing of the SCR is _________.
 
-    *(Figure, in words: a 100 V dc source, the SCR, and then two branches in parallel back to the source: 500 Ω in series with 200 mH, and R.)*
+    ![A 100 V dc source, the SCR, and then two branches in parallel back to the source: 500 Ω in series with 200 mH, and R.](fig:q-gate2014-s2-q55)
   options:
     - {label: A, md: "2500"}
     - {label: B, md: "4000"}
@@ -193,7 +193,7 @@
   stem: |
     **Common data for Questions 74 and 75:** A 1:1 Pulse Transformer (PT) is used to trigger the SCR in the adjacent figure. The SCR is rated at 1.5 kV, 250 A with $I_L$ = 250 mA, $I_H$ = 150 mA, and $I_{Gmax}$ = 150 mA, $I_{Gmin}$ = 100 mA. The SCR is connected to an inductive load, where L = 150 mH in series with a small resistance and the supply voltage is 200 V dc. The forward drops of all transistors/diodes and gate-cathode junction during ON state are 1.0 V.
 
-    *(Figure, in words: a +10 V supply feeds the pulse transformer's primary, switched by a transistor; the secondary feeds the gate through a diode and the resistance R; the SCR is in series with 1.0 Ω and L across 200 V dc.)*
+    ![A +10 V supply feeds the pulse transformer's primary, switched by a transistor; the secondary feeds the gate through a diode and the resistance R; the SCR is in series with 1.0 Ω and L across 200 V dc.](fig:q-gate2007-74)
 
     The resistance R should be
   options:
@@ -263,7 +263,7 @@
   stem: |
     The triggering circuit of a thyristor is shown in figure. The thyristor requires a gate current of 10 mA, for guaranteed turn-on. The value of R required for the thyristor to turn on reliably under all conditions of $V_b$ variation is
 
-    *(Figure, in words: the gate is fed from a supply $V_b = 12 \pm 4$ V through the resistance R; the thyristor controls a load on 100 V.)*
+    ![The gate is fed from a supply V_b = 12 ± 4 V through the resistance R; the thyristor controls a load on 100 V.](fig:q-gate2004-29)
   options:
     - {label: A, md: "10000 Ω"}
     - {label: B, md: "1600 Ω"}
@@ -473,7 +473,7 @@
   stem: |
     Thyristor T in the figure below is initially off and is triggered with a single pulse of width 10 μs. It is given that $L = \left(\dfrac{100}{\pi}\right)$ μH and $C = \left(\dfrac{100}{\pi}\right)$ μF. Assuming latching and holding currents of the thyristor are both zero and the initial charge on C is zero, T conducts for
 
-    *(Figure, in words: a 15 V dc source in series with the thyristor T, the inductor L and the capacitor C.)*
+    ![A 15 V dc source in series with the thyristor T, the inductor L and the capacitor C.](fig:q-gate2013-44)
   options:
     - {label: A, md: "10 μs"}
     - {label: B, md: "50 μs"}

@@ -3868,7 +3868,7 @@ $90 - 45$
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A point charge of +1 nC is placed in a space with a permitivity of $8.85 \times 10^{-12}$ F/m as shown in the figure. The potential difference $V{PQ}$...', 'A point charge of +1 nC is placed in a space with a permitivity of $8.85 \times 10^{-12}$ F/m as shown in the figure. The potential difference $V_{PQ}$ between two points P and Q at distances of 40 mm and 20 mm respectively from the point charge is
 
-*(Figure, in words: the 1 nC charge with point Q 20 mm away and point P 40 mm away, in different directions.)*
+![The 1 nC charge with point Q 20 mm away and point P 40 mm away, in different directions.](fig:q-gate2003-38)
 ', '**Idea used:** potential depends only on the distance from the charge, not on the direction (see *Electric potential → Potential and potential difference*).
 
 ```example Working
@@ -3890,7 +3890,7 @@ P is farther from the positive charge, so it is at the lower potential: $V_{PQ}$
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A point charge of +1 nC is placed in a space with a permitivity of $8.85 \times 10^{-12}$ F/m as shown in the figure. The potential difference $V{PQ}$...'), stem_md = 'A point charge of +1 nC is placed in a space with a permitivity of $8.85 \times 10^{-12}$ F/m as shown in the figure. The potential difference $V_{PQ}$ between two points P and Q at distances of 40 mm and 20 mm respectively from the point charge is
 
-*(Figure, in words: the 1 nC charge with point Q 20 mm away and point P 40 mm away, in different directions.)*
+![The 1 nC charge with point Q 20 mm away and point P 40 mm away, in different directions.](fig:q-gate2003-38)
 ', solution_md = '**Idea used:** potential depends only on the distance from the charge, not on the direction (see *Electric potential → Potential and potential difference*).
 
 ```example Working
@@ -3918,6 +3918,19 @@ P is farther from the positive charge, so it is at the lower potential: $V_{PQ}$
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '−2.24 kV', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '15 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2003-38', '<svg xmlns="http://www.w3.org/2000/svg" width="270" viewBox="0 0 270 140">
+<circle cx="70" cy="110" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="58.0" y="110.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">+1 nC</text>
+<line x1="77.0" y1="110.0" x2="230.0" y2="110.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="230.0" cy="110.0" r="3" fill="currentColor"/>
+<text x="240.0" y="110.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">P</text>
+<text x="150.0" y="126.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">40 mm</text>
+<line x1="76.0" y1="106.0" x2="160.0" y2="55.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="160.0" cy="55.0" r="3" fill="currentColor"/>
+<text x="168.0" y="48.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">Q</text>
+<text x="105.0" y="66.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">20 mm</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ef1-potential');
   SELECT id INTO subj FROM subject WHERE slug = 'electromagnetic-fields';

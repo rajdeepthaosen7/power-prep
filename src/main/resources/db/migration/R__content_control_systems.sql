@@ -8150,9 +8150,9 @@ I: Overdamped; II: Critically damped; III: Underdamped
   IF qid IS NULL THEN
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', 'The system shown in the figure is In words: input $u1$ enters summer 1 with a + sign. The output of summer 1 passes through the block $\dfrac{s - 1}{s + 2}$...', 'The system shown in the figure is
+    VALUES (subj, tid, 'THEORY', 'The system shown in the figure is', 'The system shown in the figure is
 
-In words: input $u_1$ enters summer 1 with a + sign. The output of summer 1 passes through the block $\dfrac{s - 1}{s + 2}$ and enters summer 2 with a + sign, where a second input $u_2$ is also added (+). The output of summer 2 passes through the block $\dfrac{1}{s - 1}$ and is fed back to summer 1 with a − sign.
+![Input u_1 enters summer 1 with a + sign. The output of summer 1 passes through the block (s - 1)/(s + 2) and enters summer 2 with a + sign, where a second input u_2 is also added (+). The output of summer 2 passes through the block (1)/(s - 1) and is fed back to summer 1 with a − sign.](fig:q-gate2007-8)
 ', '**Idea:** Find the transfer function from **each** input. A pole that cancels on one path may still show up on another path (hidden, internal instability).
 
 **Steps:**
@@ -8167,9 +8167,9 @@ In words: input $u_1$ enters summer 1 with a + sign. The output of summer 1 pass
 **Also remember:** never cancel a RHP pole with a RHP zero in a design; the system is not internally stable.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2007-8', 'PYQ') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The system shown in the figure is In words: input $u1$ enters summer 1 with a + sign. The output of summer 1 passes through the block $\dfrac{s - 1}{s + 2}$...'), stem_md = 'The system shown in the figure is
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The system shown in the figure is'), stem_md = 'The system shown in the figure is
 
-In words: input $u_1$ enters summer 1 with a + sign. The output of summer 1 passes through the block $\dfrac{s - 1}{s + 2}$ and enters summer 2 with a + sign, where a second input $u_2$ is also added (+). The output of summer 2 passes through the block $\dfrac{1}{s - 1}$ and is fed back to summer 1 with a − sign.
+![Input u_1 enters summer 1 with a + sign. The output of summer 1 passes through the block (s - 1)/(s + 2) and enters summer 2 with a + sign, where a second input u_2 is also added (+). The output of summer 2 passes through the block (1)/(s - 1) and is fed back to summer 1 with a − sign.](fig:q-gate2007-8)
 ', solution_md = '**Idea:** Find the transfer function from **each** input. A pole that cancels on one path may still show up on another path (hidden, internal instability).
 
 **Steps:**
@@ -8192,6 +8192,29 @@ In words: input $u_1$ enters summer 1 with a + sign. The output of summer 1 pass
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'conditionally stable', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'stable for input $u_1$, but unstable for input $u_2$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2007-8', '<svg xmlns="http://www.w3.org/2000/svg" width="390" viewBox="0 0 390 175">
+<text x="4.0" y="50.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">u<tspan baseline-shift="sub" font-size="10">1</tspan></text>
+<line x1="28.0" y1="50.0" x2="68.0" y2="50.0" stroke="currentColor" stroke-width="1.3"/><polygon points="68.0,50.0 62.5,52.4 62.5,47.6" fill="currentColor"/>
+<circle cx="80" cy="50" r="12" fill="none" stroke="currentColor" stroke-width="1.5"/><line x1="71.6" y1="41.6" x2="88.4" y2="58.4" stroke="currentColor" stroke-width="1.2"/><line x1="71.6" y1="58.4" x2="88.4" y2="41.6" stroke="currentColor" stroke-width="1.2"/>
+<text x="60.0" y="38.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<line x1="92.0" y1="50.0" x2="135.0" y2="50.0" stroke="currentColor" stroke-width="1.3"/><polygon points="135.0,50.0 129.5,52.4 129.5,47.6" fill="currentColor"/>
+<rect x="135.0" y="27.0" width="90.0" height="46.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="180.0" y="40.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">s − 1</text><line x1="162.1" y1="50.0" x2="197.9" y2="50.0" stroke="currentColor" stroke-width="1.2"/><text x="180.0" y="61.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">s + 2</text>
+<line x1="225.0" y1="50.0" x2="280.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="280.0" y1="50.0" x2="280.0" y2="128.0" stroke="currentColor" stroke-width="1.3"/><polygon points="280.0,128.0 277.6,122.5 282.4,122.5" fill="currentColor"/>
+<text x="290.0" y="118.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">+</text>
+<circle cx="280" cy="140" r="12" fill="none" stroke="currentColor" stroke-width="1.5"/><line x1="271.6" y1="131.6" x2="288.4" y2="148.4" stroke="currentColor" stroke-width="1.2"/><line x1="271.6" y1="148.4" x2="288.4" y2="131.6" stroke="currentColor" stroke-width="1.2"/>
+<line x1="350.0" y1="140.0" x2="292.0" y2="140.0" stroke="currentColor" stroke-width="1.3"/><polygon points="292.0,140.0 297.5,137.6 297.5,142.4" fill="currentColor"/>
+<text x="356.0" y="140.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">u<tspan baseline-shift="sub" font-size="10">2</tspan></text>
+<text x="300.0" y="154.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">+</text>
+<line x1="268.0" y1="140.0" x2="225.0" y2="140.0" stroke="currentColor" stroke-width="1.3"/><polygon points="225.0,140.0 230.5,137.6 230.5,142.4" fill="currentColor"/>
+<rect x="135.0" y="117.0" width="90.0" height="46.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="180.0" y="130.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text><line x1="162.1" y1="140.0" x2="197.9" y2="140.0" stroke="currentColor" stroke-width="1.2"/><text x="180.0" y="151.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">s − 1</text>
+<line x1="135.0" y1="140.0" x2="80.0" y2="140.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="80.0" y1="140.0" x2="80.0" y2="62.0" stroke="currentColor" stroke-width="1.3"/><polygon points="80.0,62.0 82.4,67.5 77.6,67.5" fill="currentColor"/>
+<text x="90.0" y="74.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">−</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct3-stability');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
@@ -9268,8 +9291,9 @@ Nyquist plot of the product of $G_1(s)$ and $G_2(s)$ is
   IF qid IS NULL THEN
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', 'The asymptotic Bode magnitude plot of a system is shown. In words: the magnitude falls at −20 dB/decade at low frequency, reaches 0 dB at $\omega0$, and...', 'The asymptotic Bode magnitude plot of a system is shown. In words: the magnitude falls at −20 dB/decade at low frequency,
-reaches 0 dB at $\omega_0$, and stays flat at 0 dB for all $\omega > \omega_0$.
+    VALUES (subj, tid, 'THEORY', 'The asymptotic Bode magnitude plot of a system is shown. Which one of the following options best represents the transfer function of the system?', 'The asymptotic Bode magnitude plot of a system is shown.
+
+![The magnitude falls at −20 dB/decade at low frequency, reaches 0 dB at omega_0, and stays flat at 0 dB for all omega > omega_0.](fig:q-gate2026-29)
 
 Which one of the following options best represents the transfer function of the system?
 ', '**Idea:** −20 dB/decade from the start → a pole at the origin. The slope becomes 0 at $\omega_0$ → a zero at $\omega_0$ cancels it.
@@ -9284,8 +9308,9 @@ Which one of the following options best represents the transfer function of the 
 **Also remember:** this is a PI controller, $K_p + \dfrac{K_i}{s}$ with $K_p = 1$, $K_i = \omega_0$.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2026-29', 'PYQ') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The asymptotic Bode magnitude plot of a system is shown. In words: the magnitude falls at −20 dB/decade at low frequency, reaches 0 dB at $\omega0$, and...'), stem_md = 'The asymptotic Bode magnitude plot of a system is shown. In words: the magnitude falls at −20 dB/decade at low frequency,
-reaches 0 dB at $\omega_0$, and stays flat at 0 dB for all $\omega > \omega_0$.
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The asymptotic Bode magnitude plot of a system is shown. Which one of the following options best represents the transfer function of the system?'), stem_md = 'The asymptotic Bode magnitude plot of a system is shown.
+
+![The magnitude falls at −20 dB/decade at low frequency, reaches 0 dB at omega_0, and stays flat at 0 dB for all omega > omega_0.](fig:q-gate2026-29)
 
 Which one of the following options best represents the transfer function of the system?
 ', solution_md = '**Idea:** −20 dB/decade from the start → a pole at the origin. The slope becomes 0 at $\omega_0$ → a zero at $\omega_0$ cancels it.
@@ -9308,6 +9333,19 @@ Which one of the following options best represents the transfer function of the 
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$G(s) = \dfrac{1 + \dfrac{s}{\omega_0}}{1 - \dfrac{s}{\omega_0}}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$G(s) = \dfrac{1 - \dfrac{s}{\omega_0}}{1 + \dfrac{s}{\omega_0}}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2026-29', '<svg xmlns="http://www.w3.org/2000/svg" width="390" viewBox="0 0 390 215">
+<line x1="60.0" y1="150.0" x2="360.0" y2="150.0" stroke="currentColor" stroke-width="1.3"/><polygon points="360.0,150.0 353.6,152.9 353.6,147.1" fill="currentColor"/>
+<line x1="60.0" y1="200.0" x2="60.0" y2="25.0" stroke="currentColor" stroke-width="1.3"/><polygon points="60.0,25.0 62.9,31.4 57.1,31.4" fill="currentColor"/>
+<text x="366.0" y="152.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">ω</text>
+<text x="60.0" y="15.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">|G(jω)| (dB)</text>
+<text x="52.0" y="150.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">0 dB</text>
+<line x1="70.0" y1="40.0" x2="210.0" y2="150.0" stroke="currentColor" stroke-width="2.4"/>
+<line x1="210.0" y1="150.0" x2="345.0" y2="150.0" stroke="currentColor" stroke-width="2.4"/>
+<line x1="210.0" y1="146.0" x2="210.0" y2="154.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="210.0" y="168.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">ω<tspan baseline-shift="sub" font-size="10">0</tspan></text>
+<text x="160.0" y="62.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">−20 dB/decade</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct5-bode');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';

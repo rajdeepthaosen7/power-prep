@@ -46,9 +46,7 @@
   stem: |
     For the given 2-port network, the value of transfer impedance $z_{21}$ in ohms is ______
 
-    (Network in words: from terminal 1, a 4 Ω resistor goes to an internal node N and a 2 Ω resistor goes from N to terminal 2.
-    A 2 Ω resistor goes from N down to the common bottom wire (1′–2′). Another 2 Ω resistor connects terminal 1 directly to
-    terminal 2, bridging the 4 Ω and 2 Ω.)
+    ![From terminal 1, a 4 Ω resistor goes to an internal node N and a 2 Ω resistor goes from N to terminal 2. A 2 Ω resistor goes from N down to the common bottom wire (1′–2′). Another 2 Ω resistor connects terminal 1 directly to terminal 2, bridging the 4 Ω and 2 Ω.](fig:q-gate2017-2-21)
   nat:
     min: 3
     max: 3
@@ -87,9 +85,7 @@
     In the two-port network shown, the $h_{11}$ parameter (where $h_{11} = \dfrac{V_1}{I_1}$ when $V_2 = 0$) in ohms is ______
     (up to 2 decimal places).
 
-    (Network in words: from the + terminal of port 1, a 1 Ω resistor carries $I_1$ to node X. From X, a 1 Ω resistor goes down
-    to the common bottom wire and another 1 Ω resistor goes to the + terminal of port 2. A current-controlled current source
-    of value $2I_1$ is connected across this last 1 Ω, pushing current from X towards port 2.)
+    ![From the + terminal of port 1, a 1 Ω resistor carries I_1 to node X. From X, a 1 Ω resistor goes down to the common bottom wire and another 1 Ω resistor goes to the + terminal of port 2. A current-controlled current source of value 2I_1 is connected across this last 1 Ω, pushing current from X towards port 2.](fig:q-gate2018-19)
   nat:
     min: 0.49
     max: 0.51

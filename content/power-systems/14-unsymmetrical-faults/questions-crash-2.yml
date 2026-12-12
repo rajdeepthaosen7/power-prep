@@ -369,17 +369,19 @@
   stem: |
     The zero-sequence circuit of the three phase transformer shown in the figure is
 
-    The figure: the primary (R, Y, B) is connected in **star with the star point not earthed**; the secondary (r, y, b) is connected in **delta**. In the options, $Z_0$ is the transformer's zero-sequence impedance and G is the reference (ground) bus.
+    ![The primary (R, Y, B) is connected in star with the star point not earthed; the secondary (r, y, b) is connected in delta.](fig:q-gate2010-20)
+
+    In the options, $Z_0$ is the transformer's zero-sequence impedance and G is the reference (ground) bus.
   options:
   - label: A
-    md: R is joined to r through $Z_0$; nothing is joined to G
+    md: "![Option A: R is joined to r through Z_0; nothing is joined to G](fig:q-gate2010-20-a)"
   - label: B
-    md: R is joined to one end of $Z_0$, whose other end is open; r is open; nothing is joined to G
+    md: "![Option B: R is joined to one end of Z_0, whose other end is open; r is open; nothing is joined to G](fig:q-gate2010-20-b)"
     correct: true
   - label: C
-    md: R is joined to G through $Z_0$; r is open
+    md: "![Option C: R is joined to G through Z_0; r is open](fig:q-gate2010-20-c)"
   - label: D
-    md: R is open; r is joined to G through $Z_0$
+    md: "![Option D: R is open; r is joined to G through Z_0](fig:q-gate2010-20-d)"
   solution: |
     **Idea:** Zero-sequence current needs a return path: an earthed star gives one; an unearthed star does not; a delta lets it circulate inside but not enter its lines.
 

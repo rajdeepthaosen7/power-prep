@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="275" viewBox="0 0 275 160">
+<path d="M 60 23.0 L 79.0 23.0 A 17.0 17.0 0 0 1 79.0 57.0 L 60 57.0 Z" fill="none" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="100" cy="40" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 60 103.0 L 79.0 103.0 A 17.0 17.0 0 0 1 79.0 137.0 L 60 137.0 Z" fill="none" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="100" cy="120" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 170 63.0 L 189.0 63.0 A 17.0 17.0 0 0 1 189.0 97.0 L 170 97.0 Z" fill="none" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="210" cy="80" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<line x1="30.0" y1="30.0" x2="60.0" y2="30.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="24.0" y="30.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">A</text>
+<line x1="30.0" y1="50.0" x2="60.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="24.0" y="50.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">B</text>
+<line x1="30.0" y1="110.0" x2="60.0" y2="110.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="24.0" y="110.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">C</text>
+<line x1="30.0" y1="130.0" x2="60.0" y2="130.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="24.0" y="130.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">D</text>
+<line x1="104.0" y1="40.0" x2="135.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="135.0" y1="40.0" x2="135.0" y2="70.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="135.0" y1="70.0" x2="170.0" y2="70.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="104.0" y1="120.0" x2="135.0" y2="120.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="135.0" y1="120.0" x2="135.0" y2="90.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="135.0" y1="90.0" x2="170.0" y2="90.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="214.0" y1="80.0" x2="245.0" y2="80.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="252.0" y="80.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">Y</text>
+</svg>

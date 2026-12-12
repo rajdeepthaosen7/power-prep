@@ -192,7 +192,7 @@
   stem: |
     The measurement system shown in the figure uses three sub-systems in cascade whose gains are specified as $G_1$, $G_2$ and $1/G_3$. The relative small errors associated with each respective subsystem $G_1$, $G_2$ and $G_3$ are $\varepsilon_1$, $\varepsilon_2$ and $\varepsilon_3$. The error associated with the output is:
 
-    *(Figure: input → $G_1$ → $G_2$ → $1/G_3$ → output, in a chain.)*
+    ![Input → G_1 → G_2 → 1/G_3 → output, in a chain.](fig:q-gate2009-2)
   options:
     - {label: A, md: '$\varepsilon_1 + \varepsilon_2 + \dfrac{1}{\varepsilon_3}$'}
     - {label: B, md: '$\dfrac{\varepsilon_1\varepsilon_2}{\varepsilon_3}$'}
