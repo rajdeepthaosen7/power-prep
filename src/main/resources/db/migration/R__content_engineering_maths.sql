@@ -68,7 +68,12 @@ INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELEC
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'engineering-maths'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'vector-calculus'), 'Flux and the divergence theorem', 'vec-gauss-divergence', 4) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'engineering-maths'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'vector-calculus'), 'Green''s and Stokes'' theorems', 'vec-green-stokes', 5) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'engineering-maths'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'vector-calculus'), 'Vector calculus at a glance', 'vec-chapter-summary', 6) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
-UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'complex-variables'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug IN ('complex-variables-residue-30', 'complex-variables-analytic-functions-29', 'complex-variables-complex-numbers-236', 'complex-variables-complex-plane-229', 'complex-variables-contour-integral-186', 'complex-variables-line-integral-300');
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'engineering-maths'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'complex-variables'), 'Complex numbers and the complex plane', 'cv-complex-numbers', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'engineering-maths'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'complex-variables'), 'Analytic functions and the Cauchy-Riemann equations', 'cv-analytic-functions', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'engineering-maths'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'complex-variables'), 'Contour integrals and Cauchy''s theorem', 'cv-cauchy-theorem', 3) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'engineering-maths'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'complex-variables'), 'Cauchy''s integral formula', 'cv-integral-formula', 4) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'engineering-maths'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'complex-variables'), 'Series, residues and the residue theorem', 'cv-residues', 5) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'engineering-maths'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'complex-variables'), 'Complex variables at a glance', 'cv-chapter-summary', 6) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'differential-equations'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug IN ('differential-equations-27');
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'numerical-methods'), updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug IN ('numerical-methods-newton-raphson-206', 'numerical-methods-bisection-302', 'numerical-methods-root-bracketing-264', 'numerical-methods-trapezoidal-rule-208', 'numerical-methods-euler-method-180', 'numerical-methods-least-squares-348');
 -- notes
@@ -3454,6 +3459,596 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ### How marks are spread
 
 Vector calculus has carried about 2 marks a paper in GATE EE from 2021 to 2026 (2022 alone had three 2-mark questions), and about 1.5 marks a paper before that. Line integrals and directional derivatives make up most of the questions.
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'cv-complex-numbers'), 1, 'Complex numbers and the complex plane', 'A complex number is a point in a plane: one step along the real axis and one step up the imaginary axis. Electrical engineers already use them as phasors, so most of this lesson will feel familiar. GATE asks about them as quick 1-mark questions: roots, powers like $i^i$, and where a point moves under $1/z$.
+
+## Forms of a complex number
+
+```definition
+- $z = x + iy$, where $i = \sqrt{-1}$ (engineers often write $j$). $x = \text{Re}(z)$ is the real part and $y = \text{Im}(z)$ is the imaginary part. Both are real numbers.
+- **Conjugate:** $\bar z = z^* = x - iy$. It is the mirror image of $z$ in the real axis.
+- **Modulus:** $|z| = r = \sqrt{x^2 + y^2}$, the distance of $z$ from the origin.
+- **Argument:** $\arg z = \theta$, the angle from the positive real axis, with $\tan\theta = y/x$ (pick the quadrant by the signs of $x$ and $y$). The **principal** argument lies in $(-\pi, \pi]$.
+- **Polar form:** $z = r(\cos\theta + i\sin\theta) = re^{i\theta}$ (Euler''s formula).
+```
+
+```formula
+- $z\bar z = |z|^2$, $\quad z + \bar z = 2\,\text{Re}(z)$, $\quad z - \bar z = 2i\,\text{Im}(z)$.
+- $|z_1 z_2| = |z_1||z_2|$ and $\arg(z_1 z_2) = \arg z_1 + \arg z_2$.
+- $\dfrac1z = \dfrac{\bar z}{|z|^2} = \dfrac1r e^{-i\theta}$: the modulus becomes $1/r$ and the angle changes sign.
+- **De Moivre:** $(\cos\theta + i\sin\theta)^n = \cos n\theta + i\sin n\theta$, that is $(re^{i\theta})^n = r^n e^{in\theta}$.
+- $i = e^{i\pi/2}$, $\quad -1 = e^{i\pi}$, $\quad -i = e^{-i\pi/2}$, $\quad 1 = e^{i\cdot 0} = e^{i2k\pi}$.
+- $|z - a| = r$ is a circle of radius $r$ with centre at the point $a$.
+```
+
+```example Worked example 1: into polar form
+Write $z = 1 + i\sqrt3$ in polar form.
+:::given $x = 1$, $y = \sqrt3$
+:::find $r$ and $\theta$
+:::step Modulus and angle.
+$r = \sqrt{1 + 3} = 2$, $\quad \tan\theta = \sqrt3$ with $x, y > 0$, so $\theta = \pi/3$
+:::answer $\ans{z = 2e^{i\pi/3} = 2\left(\cos\tfrac\pi3 + i\sin\tfrac\pi3\right)}$
+```
+
+```example Worked example 2: where does $1/z$ go?
+$z = 3 + 4i$. Find $1/z$ and say where it lies.
+:::given $|z| = 5$, $z$ in the first quadrant
+:::find $1/z$
+:::step Multiply top and bottom by $\bar z$.
+$\dfrac{1}{3 + 4i} = \dfrac{3 - 4i}{25} = 0.12 - 0.16i$
+:::answer $\ans{0.12 - 0.16i}$. Its modulus is $1/5$ and its angle is minus the angle of $z$, so it lies in the **fourth** quadrant, closer to the origin.
+```
+
+```remember
+A point **inside** the unit circle ($r < 1$) goes **outside** under $1/z$ ($1/r > 1$), and the reverse. A point in the first quadrant goes to the fourth, because the angle changes sign.
+```
+
+```example Worked example 3: $z\bar z$ on a circle
+What does $f(z) = z\bar z$ do to the points of the circle $|z| = 2$?
+:::given $z\bar z = |z|^2$
+:::find $f(z)$ on the circle
+:::step Every point has $|z| = 2$.
+$f(z) = |z|^2 = 4$
+:::answer $\ans{\text{the whole circle goes to the single point } 4 \text{ (that is, } (4, 0))}$
+```
+
+## Powers and roots
+
+```formula
+- **The $n$ roots of $w = Re^{i\phi}$:** $\quad z_k = R^{1/n}\,e^{i(\phi + 2k\pi)/n}$, $\quad k = 0, 1, \dots, n - 1$.
+- The $n$ roots have the same modulus $R^{1/n}$ and are spaced $2\pi/n$ apart round a circle. Two square roots are always opposite each other: $z$ and $-z$.
+- Cube roots of 1: $1$, $\omega = e^{i2\pi/3}$, $\omega^2$, with $1 + \omega + \omega^2 = 0$.
+- **Logarithm:** $\ln z = \ln r + i(\theta + 2k\pi)$. It has many values; $k = 0$ with the principal argument gives the principal value.
+- **General power:** $a^b = e^{b\ln a}$. It can have many values, one for each $k$.
+```
+
+```example Worked example 4: square roots of $i$
+Find both square roots of $i$.
+:::given $i = e^{i\pi/2}$, so $R = 1$, $\phi = \pi/2$
+:::find $z_0$ and $z_1$
+:::step Halve the angle, then add $\pi$ for the second root.
+$z_0 = e^{i\pi/4}$, $\quad z_1 = e^{i(\pi/4 + \pi)} = e^{i5\pi/4}$
+:::answer $\ans{\pm\tfrac{1}{\sqrt2}(1 + i)}$. Check: $\left(\tfrac{1 + i}{\sqrt2}\right)^2 = \tfrac{1 + 2i - 1}{2} = i$.
+```
+
+```example Worked example 5: cube roots of $-8$
+Find the cube roots of $-8$.
+:::given $-8 = 8e^{i\pi}$
+:::find $z_k = 2e^{i(\pi + 2k\pi)/3}$, $k = 0, 1, 2$
+:::step The three angles.
+$\pi/3$, $\pi$, $5\pi/3$
+:::answer $\ans{1 + i\sqrt3, \;\; -2, \;\; 1 - i\sqrt3}$
+```
+
+```example Worked example 6: the value of $i^i$
+Find all values of $i^i$.
+:::given $i^i = e^{i\ln i}$ and $\ln i = i\left(\tfrac\pi2 + 2k\pi\right)$ (because $|i| = 1$, so $\ln 1 = 0$)
+:::find $e^{i\ln i}$
+:::step Multiply: $i \times i\left(\tfrac\pi2 + 2k\pi\right) = -\left(\tfrac\pi2 + 2k\pi\right)$.
+$i^i = e^{-\pi/2 - 2k\pi}$
+:::answer $\ans{\text{principal value } e^{-\pi/2} \approx 0.208}$. Every value is a **real, positive** number. In the same way $1^i = e^{i \cdot i2k\pi} = e^{-2k\pi}$: also all real and positive.
+```
+
+```example Worked example 7: a limit that looks like 0/0
+Find $\displaystyle\lim_{z \to 2i} \frac{z^2 + 4}{z^2 - 2iz}$.
+:::given at $z = 2i$: top $= -4 + 4 = 0$, bottom $= -4 + 4 = 0$
+:::find the limit
+:::step Factor and cancel $(z - 2i)$.
+$\dfrac{(z - 2i)(z + 2i)}{z(z - 2i)} = \dfrac{z + 2i}{z}$
+:::answer $\ans{\dfrac{4i}{2i} = 2}$
+```
+
+```remember
+- To find a limit of the form $0/0$, factor out $(z - a)$ from the top and the bottom, as with real numbers.
+- $|z_1 - z_2|$ is the distance between two points. This is how you check whether a point lies inside a circle $|z - a| = r$: compare $|z - a|$ with $r$.
+```
+
+```watchout
+- $\tan^{-1}(y/x)$ alone gives the wrong quadrant when $x < 0$. Always place the point first.
+- $i^i$ is real, not imaginary. Options like "purely imaginary" are the usual trap.
+- The two square roots of a number are negatives of each other; check your pair against that.
+```
+
+## Exercise 5A
+
+1. Find the modulus and principal argument of $-1 - i$.
+2. Write $\dfrac{1 + i}{1 - i}$ in the form $x + iy$.
+3. Find $|z|$ for $z = (3 + 4i)(1 - i)$.
+4. Find $(1 + i)^8$.
+5. Find both square roots of $-i$ in polar form.
+6. Find the cube roots of $i$.
+7. Find the principal value of $\ln(-1)$.
+8. $z = 0.5 + 0.5i$. In which quadrant does $1/z$ lie, and is it inside or outside the unit circle?
+9. What does $z + \bar z$ give for $z = 2 - 5i$?
+10. Find $\displaystyle\lim_{z \to i} \frac{z^2 + 1}{z - i}$.
+
+**Answers:** 1. $\sqrt2$, $-3\pi/4$ 2. $i$ 3. $5\sqrt2$ 4. 16 5. $e^{-i\pi/4}$ and $e^{i3\pi/4}$ 6. $e^{i\pi/6}$, $e^{i5\pi/6}$, $e^{i3\pi/2} = -i$ 7. $i\pi$ 8. fourth quadrant, outside (modulus $\sqrt2$) 9. 4 10. $2i$
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'cv-analytic-functions'), 1, 'Analytic functions and the Cauchy-Riemann equations', 'A function of $z$ is **analytic** when it has a derivative at every point of a region, with the same value whichever way you approach the point. That one demand is strong: it gives the Cauchy-Riemann equations, and every theorem in the rest of this chapter rests on it. GATE asks "which of these is analytic?" almost every other year.
+
+## Derivative and analytic functions
+
+```definition
+- Write $f(z) = u(x, y) + i\,v(x, y)$, with $u$ and $v$ real.
+- $f$ is **differentiable** at $z_0$ if $f''(z_0) = \displaystyle\lim_{\Delta z \to 0} \frac{f(z_0 + \Delta z) - f(z_0)}{\Delta z}$ exists and is the same from every direction.
+- $f$ is **analytic** at $z_0$ if it is differentiable at every point of some small disc round $z_0$. It is analytic in a region if it is analytic at every point of the region.
+- An **entire** function is analytic in the whole plane: polynomials, $e^z$, $\sin z$, $\cos z$.
+- A **singular point** is a point where $f$ stops being analytic, such as $z = a$ for $\dfrac{1}{z - a}$.
+```
+
+```formula
+- **Cauchy-Riemann (CR) equations:** $\quad u_x = v_y, \qquad u_y = -v_x$.
+- If $u, v$ have continuous partial derivatives and satisfy CR in a region, $f$ is analytic there, and $f''(z) = u_x + i\,v_x$.
+- **Rules:** sums, differences, products and compositions of analytic functions are analytic. A quotient $p(z)/q(z)$ is analytic except where $q(z) = 0$.
+- **Harmonic:** the real and imaginary parts of an analytic function satisfy Laplace''s equation, $u_{xx} + u_{yy} = 0$ and $v_{xx} + v_{yy} = 0$. Then $v$ is called a **harmonic conjugate** of $u$.
+```
+
+```example Worked example 1: $z^2$ passes the test
+Check the CR equations for $f(z) = z^2$.
+:::given $z^2 = (x + iy)^2 = x^2 - y^2 + i\,2xy$, so $u = x^2 - y^2$, $v = 2xy$
+:::find $u_x, v_y, u_y, v_x$
+:::step Partial derivatives.
+$u_x = 2x = v_y$, $\quad u_y = -2y = -v_x$
+:::answer $\ans{\text{CR holds everywhere, so } z^2 \text{ is analytic (entire)}}$, and $f''(z) = u_x + iv_x = 2x + 2iy = 2z$.
+```
+
+```example Worked example 2: $\bar z$ fails
+Is $f(z) = \bar z$ analytic?
+:::given $\bar z = x - iy$, so $u = x$, $v = -y$
+:::find $u_x$ and $v_y$
+:::step First CR equation.
+$u_x = 1$ but $v_y = -1$
+:::answer $\ans{\text{not analytic anywhere}}$, even though $\bar z$ is continuous everywhere.
+```
+
+```example Worked example 3: a real-valued function
+Is $f(z) = z + \bar z$ analytic? Is it continuous?
+:::given $z + \bar z = 2x$, so $u = 2x$, $v = 0$
+:::find CR
+:::step $u_x = 2$, $v_y = 0$.
+They are never equal.
+:::answer $\ans{\text{continuous everywhere, analytic nowhere}}$
+```
+
+```remember
+- A function that is **real-valued** (like $\text{Re}(z)$, $\text{Im}(z)$, $|z|$, $|z|^2$, $e^{|z|}$) has $v = 0$, so CR forces $u_x = u_y = 0$: it is analytic only if it is a constant.
+- A function that really depends on $\bar z$ (the $\bar z$ does not cancel) is not analytic.
+- Continuous does **not** mean differentiable. Differentiable does mean continuous.
+- The real and imaginary parts of a differentiable function need **not** be differentiable as functions of $z$ (they are real-valued).
+```
+
+```example Worked example 4: analytic inside a disc
+Which of these is analytic in the region $|z| \le 1$: $\;\dfrac{1}{z}$, $\;\dfrac{1}{z - 0.5i}$, $\;\dfrac{z}{z - 3}$?
+:::given each is analytic except where its bottom is zero
+:::find which singular point lies outside the disc
+:::step The singular points are $0$, $0.5i$ and $3$, with moduli $0$, $0.5$ and $3$.
+Only $3$ lies outside $|z| \le 1$.
+:::answer $\ans{\dfrac{z}{z - 3}}$
+```
+
+```example Worked example 5: find the harmonic conjugate
+Show that $u = x^2 - y^2 + 2x$ is harmonic, and find $v$ and $f(z)$.
+:::given $u_{xx} = 2$, $u_{yy} = -2$, sum 0, so $u$ is harmonic
+:::find $v$ with $v_y = u_x$, $v_x = -u_y$
+:::step $v_y = 2x + 2$, so $v = 2xy + 2y + g(x)$. Then $v_x = 2y + g''(x)$ must equal $-u_y = 2y$, so $g$ is a constant.
+$v = 2xy + 2y$
+:::answer $\ans{f(z) = z^2 + 2z}$ (plus an imaginary constant)
+```
+
+```example Worked example 6: choose the constants
+Find $a$ and $b$ so that $f(z) = (x^2 + a y^2) + i\,b\,xy$ is analytic.
+:::given $u = x^2 + ay^2$, $v = bxy$
+:::find CR
+:::step $u_x = 2x$, $v_y = bx$, so $b = 2$. $u_y = 2ay$, $-v_x = -by = -2y$, so $a = -1$.
+:::answer $\ans{a = -1, \; b = 2}$, and then $f(z) = z^2$.
+```
+
+```watchout
+- Check **both** CR equations; one alone is not enough.
+- "Continuous" and "analytic" are different questions; answer each one.
+- A function with a singular point only outside the region is still analytic **in** that region.
+```
+
+## Exercise 5B
+
+1. Is $f(z) = e^z$ analytic? Find $f''(z)$ from $u_x + iv_x$.
+2. Is $f(z) = |z|^2$ analytic anywhere except possibly at one point? At which point does it have a derivative?
+3. Is $f(z) = \text{Re}(z)$ analytic?
+4. Find the singular points of $\dfrac{z + 1}{z^2 + 4}$.
+5. Which of $\dfrac{1}{z - 2}$, $\dfrac{1}{z + 0.5}$, $\dfrac{1}{z}$ is analytic in $|z| < 1$?
+6. Show that $u = 2xy$ is harmonic and find a harmonic conjugate $v$.
+7. Find $k$ so that $u = x^3 + kxy^2$ is harmonic.
+8. $f(z) = x + ay + i(bx + y)$. Find $a$ and $b$ so that $f$ is analytic.
+9. Is $f(z) = z\bar z + z$ analytic?
+10. True or false: if $g$ and $h$ are analytic at $z_0$, then $gh$ is analytic at $z_0$.
+
+**Answers:** 1. Yes, $f''(z) = e^z$ 2. No; only at $z = 0$ 3. No 4. $z = \pm 2i$ 5. $\dfrac{1}{z - 2}$ 6. $v = y^2 - x^2$ 7. $k = -3$ 8. $a = -b$, any $b$ (for example $a = -1$, $b = 1$) 9. No 10. True
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'cv-cauchy-theorem'), 1, 'Contour integrals and Cauchy''s theorem', 'A contour integral adds up $f(z)\,dz$ along a path in the complex plane, in the same way as the line integrals of the last chapter. For an analytic function round a closed loop, the answer is simply zero. That fact, Cauchy''s theorem, is the reason the hard-looking GATE integrals usually take two lines.
+
+## Integrating along a path
+
+```definition
+- A **contour** is a path in the plane made of smooth pieces. A **closed** contour ends where it starts; we write $\oint_C$.
+- With $f = u + iv$ and $dz = dx + i\,dy$: $\quad \displaystyle\int_C f(z)\,dz = \int_C (u\,dx - v\,dy) + i\int_C (v\,dx + u\,dy)$.
+- **Positive direction:** counter-clockwise (anticlockwise), with the inside of the loop on your left. Going clockwise changes the sign.
+```
+
+```formula
+- **Method:** write the path as $z(t)$, $a \le t \le b$. Then $\displaystyle\int_C f(z)\,dz = \int_a^b f\big(z(t)\big)\,z''(t)\,dt$.
+- **Straight segment** from $z_1$ to $z_2$: $z(t) = z_1 + t(z_2 - z_1)$, $0 \le t \le 1$, $dz = (z_2 - z_1)\,dt$.
+- **Circle** $|z - a| = r$, counter-clockwise: $z = a + re^{it}$, $0 \le t \le 2\pi$, $dz = ire^{it}\,dt$.
+- If $f$ is analytic with $F'' = f$ along the path, then $\displaystyle\int_{z_1}^{z_2} f(z)\,dz = F(z_2) - F(z_1)$, on any path.
+```
+
+```example Worked example 1: a function that is not analytic
+Find $\displaystyle\int_C \bar z\,dz$ along the straight line from $0$ to $1 + i$.
+:::given $z = t(1 + i)$, $\bar z = t(1 - i)$, $dz = (1 + i)\,dt$, $0 \le t \le 1$
+:::find $\int_0^1 t(1 - i)(1 + i)\,dt$
+:::step $(1 - i)(1 + i) = 2$.
+$\displaystyle\int_0^1 2t\,dt$
+:::answer $\ans{1}$. Because $\bar z$ is not analytic, the answer would change on another path.
+```
+
+```example Worked example 2: $x$ and $y$ in the integrand
+Find $\displaystyle\int_C (x + iy^2)\,dz$ along the straight line from $0$ to $1 + i$.
+:::given on the line $y = x$, so $z = x(1 + i)$, $dz = (1 + i)\,dx$, $0 \le x \le 1$
+:::find the integral in $x$
+:::step Put $y = x$.
+$\displaystyle\int_0^1 (x + ix^2)(1 + i)\,dx = (1 + i)\left(\tfrac12 + \tfrac{i}{3}\right)$
+:::answer $\ans{\tfrac12 + \tfrac i3 + \tfrac i2 - \tfrac13 = \tfrac16 + \tfrac{5i}{6}}$
+```
+
+```example Worked example 3: an analytic function, any path
+Find $\displaystyle\int_0^{1 + i} z^2\,dz$.
+:::given $z^2$ is entire, with $F = z^3/3$
+:::find $F(1 + i) - F(0)$
+:::step $(1 + i)^2 = 2i$, so $(1 + i)^3 = 2i(1 + i) = -2 + 2i$.
+:::answer $\ans{\dfrac{-2 + 2i}{3}}$, the same on every path from $0$ to $1 + i$.
+```
+
+## Cauchy''s theorem
+
+```formula
+- **Cauchy''s theorem:** if $f$ is analytic on and inside a closed contour $C$, then $\displaystyle\oint_C f(z)\,dz = 0$.
+- **The key integral:** for the circle (or any closed contour) $C$ taken counter-clockwise,
+  $\displaystyle\oint_C \frac{dz}{z - a} = \begin{cases} 2\pi i & a \text{ inside } C \\ 0 & a \text{ outside } C \end{cases}$
+- For any whole number $n \ne -1$: $\displaystyle\oint_C (z - a)^n\,dz = 0$.
+- Only what lies **inside** the contour matters. A singular point outside it changes nothing.
+```
+
+```example Worked example 4: an entire function
+Find $\displaystyle\oint_{|z| = 2} (e^z + z^3)\,dz$.
+:::given $e^z + z^3$ is analytic everywhere
+:::find by Cauchy''s theorem
+:::answer $\ans{0}$
+```
+
+```example Worked example 5: inside or outside?
+Find $\displaystyle\oint_C \frac{dz}{z - 2}$ counter-clockwise round (a) $|z| = 1$ and (b) $|z| = 3$.
+:::given the only singular point is $z = 2$, with $|2| = 2$
+:::find whether it is inside each circle
+:::step (a) $2 > 1$: outside. (b) $2 < 3$: inside.
+:::answer $\ans{(a)\ 0 \qquad (b)\ 2\pi i}$
+```
+
+```example Worked example 6: $\bar z$ round the unit circle
+Find $\displaystyle\oint_{|z| = 1} \bar z\,dz$ counter-clockwise.
+:::given on $|z| = 1$, $z\bar z = 1$, so $\bar z = \dfrac1z$
+:::find $\oint \dfrac{dz}{z}$
+:::answer $\ans{2\pi i}$. This is not 0, because $\bar z$ is not analytic. The trick $\bar z = 1/z$ works only on the unit circle.
+```
+
+```example Worked example 7: clockwise
+Find $\displaystyle\oint_C \frac{dz}{z}$ with $C$ the circle $|z| = 1$ taken **clockwise**, and $\displaystyle\oint_C 5z\,dz$ on the same path.
+:::given clockwise flips the sign of the counter-clockwise answer
+:::find both
+:::step Counter-clockwise these are $2\pi i$ and $0$.
+:::answer $\ans{-2\pi i \text{ and } 0}$. Minus zero is still zero.
+```
+
+```remember
+- First question for every closed contour integral: **where are the singular points, and which are inside?**
+- No singular point inside means the answer is 0.
+- Higher powers $(z - a)^{-2}, (z - a)^{-3}, \dots$ and all positive powers integrate to 0 round a loop; only $(z - a)^{-1}$ survives.
+```
+
+```watchout
+- Test "inside" with the distance from the **centre** of the circle: $a$ is inside $|z - c| = r$ when $|a - c| < r$.
+- Cauchy''s theorem needs $f$ analytic. $\bar z$, $\text{Re}(z)$ and $|z|$ do not obey it.
+- Clockwise gives minus the usual answer.
+```
+
+## Exercise 5C
+
+1. Find $\displaystyle\int_C z\,dz$ along any path from $0$ to $2 + i$.
+2. Find $\displaystyle\int_C \bar z\,dz$ along the straight line from $0$ to $2$ and then from $2$ to $2 + 2i$.
+3. Find $\displaystyle\oint_{|z| = 1} \cos z\,dz$.
+4. Find $\displaystyle\oint_{|z| = 2} \frac{dz}{z - 1}$ counter-clockwise.
+5. Find $\displaystyle\oint_{|z| = 2} \frac{dz}{z - 3}$.
+6. Find $\displaystyle\oint_{|z| = 1} \frac{dz}{(z - 0.5)^2}$.
+7. Find $\displaystyle\oint_{|z - i| = 1} \frac{dz}{z - 1.5i}$ counter-clockwise.
+8. Find $\displaystyle\oint \frac{dz}{z}$ clockwise round $|z| = 4$.
+9. Find $\displaystyle\int_C y\,dz$ along the straight line from $0$ to $i$.
+10. Find $\displaystyle\oint_{|z| = 2} \bar z\,dz$ counter-clockwise. (Hint: on $|z| = 2$, $\bar z = 4/z$.)
+
+**Answers:** 1. $\tfrac{(2 + i)^2}{2} = \tfrac32 + 2i$ 2. $4 + 4i$ 3. 0 4. $2\pi i$ 5. 0 6. 0 7. $2\pi i$ 8. $-2\pi i$ 9. $\tfrac i2$ 10. $8\pi i$
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'cv-integral-formula'), 1, 'Cauchy''s integral formula', 'Cauchy''s integral formula is the tool for the most common GATE question in this chapter: a closed contour integral with one factor $(z - a)$ in the bottom. If $a$ is inside the contour, the answer is $2\pi i$ times the rest of the function at $a$. If $a$ is outside, the answer is 0.
+
+## The formula
+
+```formula
+- **Cauchy''s integral formula:** if $f$ is analytic on and inside $C$ (counter-clockwise) and $a$ is inside $C$,
+  $\displaystyle\oint_C \frac{f(z)}{z - a}\,dz = 2\pi i\,f(a)$.
+- **For a higher power:** $\displaystyle\oint_C \frac{f(z)}{(z - a)^{n + 1}}\,dz = \frac{2\pi i}{n!}\,f^{(n)}(a)$.
+- **The recipe:** (1) find where the bottom is zero; (2) keep only the points inside $C$; (3) cover up the factor $(z - a)$ and put $z = a$ in what is left; (4) multiply by $2\pi i$.
+- If two or more points are inside, split with partial fractions (or use residues, Lesson 5) and add.
+- $\dfrac{1}{2\pi i}\displaystyle\oint_C \frac{f(z)}{z - a}\,dz = f(a)$: the factor $\dfrac{1}{2\pi i}$ in front just removes the $2\pi i$.
+```
+
+```example Worked example 1: the simplest case
+Find $\displaystyle\oint_{|z| = 2} \frac{e^z}{z - 1}\,dz$.
+:::given $f(z) = e^z$, $a = 1$, $|1| < 2$ so $a$ is inside
+:::find $2\pi i\,f(1)$
+:::answer $\ans{2\pi i e}$
+```
+
+```example Worked example 2: a polynomial on top
+Find $\displaystyle\oint_{|z| = 3} \frac{z^2 + 1}{z - 2}\,dz$.
+:::given $f(z) = z^2 + 1$, $a = 2$, inside $|z| = 3$
+:::find $2\pi i\,f(2)$
+:::step $f(2) = 4 + 1 = 5$.
+:::answer $\ans{10\pi i}$
+```
+
+```example Worked example 3: the point is outside
+Find $\displaystyle\oint_{|z| = 1} \frac{\cos z}{z - \pi}\,dz$.
+:::given the only zero of the bottom is $z = \pi \approx 3.14$, outside $|z| = 1$
+:::find by Cauchy''s theorem
+:::answer $\ans{0}$
+```
+
+```example Worked example 4: a factorised bottom, one point inside
+Find $\displaystyle\oint_C \frac{dz}{z^2 + 1}$ where $C$ is $|z - i| = 1$, counter-clockwise.
+:::given $z^2 + 1 = (z - i)(z + i)$. Distance of $i$ from the centre $i$: 0, inside. Distance of $-i$: $2$, outside.
+:::find take $f(z) = \dfrac{1}{z + i}$ and $a = i$
+:::step $f(i) = \dfrac{1}{2i}$.
+$2\pi i \times \dfrac{1}{2i}$
+:::answer $\ans{\pi}$
+```
+
+```example Worked example 5: both points inside
+Find $\displaystyle\oint_{|z| = 2} \frac{z}{z^2 - 1}\,dz$.
+:::given $z = 1$ and $z = -1$ are both inside $|z| = 2$
+:::find partial fractions
+:::step $\dfrac{z}{(z - 1)(z + 1)} = \dfrac{1/2}{z - 1} + \dfrac{1/2}{z + 1}$.
+Each piece gives $2\pi i \times \tfrac12 = \pi i$.
+:::answer $\ans{2\pi i}$
+```
+
+```example Worked example 6: a cube in the bottom
+Find $\displaystyle\oint_{|z| = 2} \frac{e^{2z}}{(z - 1)^3}\,dz$.
+:::given $f(z) = e^{2z}$, $a = 1$ inside, $n + 1 = 3$ so $n = 2$
+:::find $\dfrac{2\pi i}{2!}f''''(1)$
+:::step $f''''(z) = 4e^{2z}$, so $f''''(1) = 4e^2$.
+$\dfrac{2\pi i}{2} \times 4e^2$
+:::answer $\ans{4\pi i e^2}$
+```
+
+```remember
+- With one point inside, cover up its factor and put in the point; multiply by $2\pi i$.
+- The "rest of the function" $f(z)$ must itself be analytic inside $C$. If another zero of the bottom is also inside, use partial fractions or residues.
+- Circles in GATE are often off-centre, like $|z + 1| = 1$ (centre $-1$) or $|z - i/2| = 1$ (centre $i/2$). Measure distances from that centre.
+```
+
+```watchout
+- $|z + 1| = 1$ has its centre at $-1$, not at $+1$.
+- With $(z - a)^3$ the formula has $f''''(a)/2!$, not $f''''(a)$.
+- Some options drop the $2\pi i$ or keep only $\pi i$; check what you multiply by.
+```
+
+## Exercise 5D
+
+1. Find $\displaystyle\oint_{|z| = 1} \frac{\sin z}{z}\,dz$.
+2. Find $\displaystyle\oint_{|z| = 4} \frac{z^3}{z - 3}\,dz$.
+3. Find $\displaystyle\oint_{|z| = 1} \frac{e^z}{z - 2}\,dz$.
+4. Find $\displaystyle\frac{1}{2\pi i}\oint_{|z + 1| = 1} \frac{dz}{z + 1}$.
+5. Find $\displaystyle\oint_{|z| = 1} \frac{e^z}{z^2}\,dz$.
+6. Find $\displaystyle\oint_{|z| = 3} \frac{dz}{z(z - 2)}$.
+7. Find $\displaystyle\oint_{|z - 2| = 1} \frac{dz}{z(z - 2)}$.
+8. Find $\displaystyle\oint_{|z| = 2} \frac{z^2}{(z - 1)^2}\,dz$.
+9. Find $\displaystyle\oint_{|z + 2i| = 1} \frac{dz}{z^2 + 4}$.
+10. Find $\displaystyle\oint_{|z| = 2} \frac{\cos z}{z}\,dz$ taken clockwise.
+
+**Answers:** 1. 0 2. $54\pi i$ 3. 0 4. 1 5. $2\pi i$ 6. 0 7. $\pi i$ 8. $4\pi i$ 9. $-\tfrac{\pi}{2}$ 10. $-2\pi i$
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'cv-residues'), 1, 'Series, residues and the residue theorem', 'Near a singular point, a function can be written as a series with negative powers of $(z - a)$. Only one number from that series matters for contour integrals: the coefficient of $\dfrac{1}{z - a}$, called the **residue**. The residue theorem then turns any closed contour integral into "add the residues inside, multiply by $2\pi i$". This is the GATE favourite: about one question a year.
+
+## Taylor and Laurent series
+
+```definition
+- **Taylor series** of $f$ analytic in a disc round $a$: $\quad f(z) = \displaystyle\sum_{n = 0}^{\infty} \frac{f^{(n)}(a)}{n!}(z - a)^n$.
+- **Laurent series** of $f$ round a singular point $a$: $\quad f(z) = \displaystyle\sum_{n = 0}^{\infty} c_n (z - a)^n + \sum_{n = 1}^{\infty} \frac{b_n}{(z - a)^n}$. The second sum is the **principal part**.
+- **Residue** of $f$ at $a$: the coefficient $b_1$ of $\dfrac{1}{z - a}$. Written $\text{Res}(f, a)$.
+```
+
+```formula
+- $e^z = 1 + z + \dfrac{z^2}{2!} + \dfrac{z^3}{3!} + \cdots$ $\qquad \sin z = z - \dfrac{z^3}{3!} + \cdots$ $\qquad \cos z = 1 - \dfrac{z^2}{2!} + \cdots$
+- $\dfrac{1}{1 - z} = 1 + z + z^2 + \cdots$ for $|z| < 1$.
+```
+
+```definition
+Kinds of singular point at $z = a$:
+- **Removable:** no negative powers (example $\dfrac{\sin z}{z}$ at 0). Residue 0.
+- **Pole of order $m$:** the negative powers stop at $\dfrac{1}{(z - a)^m}$ (example $\dfrac{1}{(z - 1)^2}$ has a pole of order 2 at 1). Order 1 is a **simple pole**.
+- **Essential:** infinitely many negative powers (example $e^{1/z}$ at 0).
+```
+
+```example Worked example 1: reading a residue from a series
+Find the residue of $\dfrac{e^z}{z^2}$ at $z = 0$.
+:::given $e^z = 1 + z + \dfrac{z^2}{2} + \cdots$
+:::find the coefficient of $\dfrac1z$ in $\dfrac{e^z}{z^2}$
+:::step Divide each term by $z^2$.
+$\dfrac{e^z}{z^2} = \dfrac{1}{z^2} + \dfrac{1}{z} + \dfrac12 + \cdots$
+:::answer $\ans{1}$. The point $0$ is a pole of order 2.
+```
+
+## Working out residues
+
+```formula
+- **Simple pole:** $\quad \text{Res}(f, a) = \displaystyle\lim_{z \to a} (z - a)f(z)$. In practice: cover up $(z - a)$ and put $z = a$.
+- **Simple pole of $\dfrac{p(z)}{q(z)}$** with $q(a) = 0$, $q''(a) \ne 0$: $\quad \text{Res} = \dfrac{p(a)}{q''(a)}$.
+- **Pole of order $m$:** $\quad \text{Res}(f, a) = \dfrac{1}{(m - 1)!}\displaystyle\lim_{z \to a} \frac{d^{m - 1}}{dz^{m - 1}}\Big[(z - a)^m f(z)\Big]$.
+- **Residue theorem:** $\displaystyle\oint_C f(z)\,dz = 2\pi i \times$ (sum of the residues of $f$ at the singular points **inside** $C$), $C$ counter-clockwise.
+```
+
+```example Worked example 2: simple poles by cover-up
+Find the residues of $f(z) = \dfrac{2z + 1}{z(z - 1)}$.
+:::given simple poles at $0$ and $1$
+:::find cover up each factor
+:::step At $0$: $\dfrac{2(0) + 1}{0 - 1} = -1$. At $1$: $\dfrac{2(1) + 1}{1} = 3$.
+:::answer $\ans{\text{Res at } 0 = -1, \quad \text{Res at } 1 = 3}$
+```
+
+```example Worked example 3: the $p/q''$ rule
+Find the residue of $\dfrac{1}{z^2 + 4}$ at $z = 2i$.
+:::given $p = 1$, $q = z^2 + 4$, $q'' = 2z$
+:::find $\dfrac{p(2i)}{q''(2i)}$
+:::answer $\ans{\dfrac{1}{4i} = -\dfrac{i}{4}}$
+```
+
+```example Worked example 4: a double pole
+Find the residue of $\dfrac{1}{z^2(z - 3)}$ at $z = 0$.
+:::given pole of order $m = 2$ at $0$
+:::find $\dfrac{1}{1!}\dfrac{d}{dz}\Big[z^2 f(z)\Big]$ at $z = 0$
+:::step $z^2 f(z) = \dfrac{1}{z - 3}$, and $\dfrac{d}{dz}\dfrac{1}{z - 3} = -\dfrac{1}{(z - 3)^2}$.
+At $z = 0$: $-\dfrac19$
+:::answer $\ans{-\tfrac19}$
+```
+
+```example Worked example 5: the residue theorem
+Find $\displaystyle\oint_{|z| = 2} \frac{z + 2}{z(z - 1)}\,dz$.
+:::given simple poles at $0$ and $1$, both inside $|z| = 2$
+:::find the two residues
+:::step At $0$: $\dfrac{2}{-1} = -2$. At $1$: $\dfrac{3}{1} = 3$. Sum $= 1$.
+:::answer $\ans{2\pi i}$
+```
+
+```example Worked example 6: only one pole inside
+Find $\displaystyle\oint_{|z| = 2} \frac{dz}{(z - 1)(z - 4)}$.
+:::given poles at $1$ (inside) and $4$ (outside)
+:::find the residue at $1$ only
+:::step $\dfrac{1}{1 - 4} = -\dfrac13$.
+:::answer $\ans{-\dfrac{2\pi i}{3}}$
+```
+
+## A short cut for big circles
+
+```formula
+If $f = \dfrac{p(z)}{q(z)}$ with $\deg q \ge \deg p + 2$, then the residues at **all** the poles add up to 0. So a contour that encloses every pole gives $\displaystyle\oint_C f(z)\,dz = 0$.
+```
+
+```example Worked example 7: every pole inside
+Find $\displaystyle\oint_{|z| = 5} \frac{z}{(z - 1)^2(z + 2)}\,dz$.
+:::given poles at $1$ and $-2$, both inside; top degree 1, bottom degree 3
+:::find by the short cut
+:::step $3 \ge 1 + 2$, so the residues add to 0.
+Check: Res at $-2$ $= \dfrac{-2}{9}$; Res at $1$ $= \dfrac{d}{dz}\dfrac{z}{z + 2}\Big|_{z=1} = \dfrac{2}{(z + 2)^2}\Big|_{z=1} = \dfrac29$.
+:::answer $\ans{0}$
+```
+
+```remember
+- Find the poles, keep the ones **inside** the contour, add their residues, multiply by $2\pi i$.
+- Simple pole: cover up. Double pole: cover up $(z - a)^2$, then differentiate once.
+- If the top has a higher degree than the bottom (like $\dfrac{z^3 + 1}{z - 2}$), the residue at a simple pole is still just "cover up and put in"; the polynomial part has no residue.
+- $\dfrac{\sin z}{z}$ at $0$ is removable: residue 0.
+```
+
+```watchout
+- A pole on the far side of an off-centre circle is easy to count wrongly; work out each distance.
+- At a double pole, cover-up alone is wrong; you must differentiate.
+- Do not forget the $\dfrac{1}{(m - 1)!}$ for poles of order 3 or more.
+- When a question asks for the **magnitude**, give $|\text{answer}|$: for example $|2\pi i \cdot w| = 2\pi|w|$.
+```
+
+## Exercise 5E
+
+1. Find the residue of $\dfrac{\cos z}{z}$ at $0$.
+2. Find the residue of $\dfrac{z + 3}{(z - 1)(z + 2)}$ at $z = 1$.
+3. Find the residue of $\dfrac{1}{z^2 + 1}$ at $z = -i$.
+4. Find the residue of $\dfrac{e^z}{(z - 1)^2}$ at $z = 1$.
+5. What kind of singular point is $z = 0$ for $\dfrac{1 - \cos z}{z^2}$?
+6. Find $\displaystyle\oint_{|z| = 3} \frac{dz}{z(z + 2)}$.
+7. Find $\displaystyle\oint_{|z| = 1} \frac{z + 1}{z(z - 2)}\,dz$.
+8. Find $\displaystyle\oint_{|z| = 2} \frac{dz}{z^3(z - 3)}$.
+9. Find $\displaystyle\oint_{|z| = 10} \frac{3z + 7}{(z - 1)^2(z + 4)^3}\,dz$.
+10. Find $\left|\displaystyle\oint_{|z - 1| = 1} \frac{z^2}{(z - 1)(z + 1)}\,dz\right|$.
+
+**Answers:** 1. 1 2. $\tfrac43$ 3. $\tfrac{i}{2}$ 4. $e$ 5. removable 6. 0 7. $-\pi i$ 8. $-\tfrac{2\pi i}{27}$ 9. 0 10. $\pi$
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'cv-chapter-summary'), 1, 'Complex variables at a glance', '## The whole chapter on one page
+
+### Formulas
+
+```formula
+- $z = x + iy = re^{i\theta}$, $\;|z| = \sqrt{x^2 + y^2}$, $\;z\bar z = |z|^2$, $\;\dfrac1z = \dfrac{\bar z}{|z|^2}$ (modulus $1/r$, angle $-\theta$).
+- $n$-th roots of $Re^{i\phi}$: $R^{1/n}e^{i(\phi + 2k\pi)/n}$, $k = 0, \dots, n - 1$.
+- $\ln z = \ln r + i(\theta + 2k\pi)$; $\;a^b = e^{b\ln a}$; $\;i^i = e^{-\pi/2 - 2k\pi}$ and $1^i = e^{-2k\pi}$ are real and positive.
+- CR equations: $u_x = v_y$, $u_y = -v_x$; then $f''(z) = u_x + iv_x$.
+- Cauchy''s theorem: $f$ analytic on and inside $C$ $\Rightarrow$ $\oint_C f\,dz = 0$.
+- $\oint_C \dfrac{dz}{z - a} = 2\pi i$ if $a$ is inside, 0 if outside. $\oint (z - a)^n\,dz = 0$ for $n \ne -1$.
+- Cauchy''s integral formula: $\oint_C \dfrac{f(z)}{z - a}\,dz = 2\pi i f(a)$; $\;\oint_C \dfrac{f(z)}{(z - a)^{n + 1}}\,dz = \dfrac{2\pi i}{n!}f^{(n)}(a)$.
+- Residue at a simple pole: cover up $(z - a)$, or $p(a)/q''(a)$. Order $m$: $\dfrac{1}{(m - 1)!}\dfrac{d^{m - 1}}{dz^{m - 1}}\big[(z - a)^m f\big]_{z = a}$.
+- Residue theorem: $\oint_C f\,dz = 2\pi i\,\sum$ (residues inside $C$). Clockwise: minus that.
+```
+
+### Facts that GATE asks again and again
+
+```remember
+- A closed contour integral of a rational function round a circle, often off-centre: find which poles are inside, then use cover-up (asked in 2007, 2012, 2013, 2014, 2016, 2017, 2018, 2019, 2020, 2021 and 2026).
+- A big circle that encloses every pole of $p/q$ with $\deg q \ge \deg p + 2$ gives 0 (2018).
+- Which function is analytic: anything real-valued ($\text{Re}\,z$, $\text{Im}\,z$, $e^{|z|}$) or built on $\bar z$ is not; polynomials are; a quotient is analytic where its bottom is not zero.
+- $z + \bar z$ is continuous but not analytic (2016).
+- $i^i$ and $1^i$ are real and non-negative (2012, 2014).
+- The square roots of $-i$ (2013); $z\bar z$ on the unit circle is the point 1 (2014); $1/z$ moves a point inside the unit circle to outside and flips the quadrant (2011).
+- An entire function round a closed loop gives 0, whichever way it is taken (2025).
+```
+
+### Traps
+
+```watchout
+- $|z + a| = r$ has its centre at $-a$.
+- Inside means distance from the centre less than the radius.
+- Clockwise changes the sign.
+- Double pole: differentiate; do not just cover up.
+- "Magnitude of the integral" means the modulus of the final complex number.
+- $\bar z$ is not analytic, so Cauchy''s theorem does not apply to it; but on $|z| = 1$, $\bar z = 1/z$.
+```
+
+### How marks are spread
+
+Complex variables carried about 2 marks a paper in GATE EE from 2012 to 2021 (3 marks in 2013, 2018 and 2019), then 1 or 2 marks a paper from 2024 to 2026, with no question in 2022 or 2023. Contour integrals by residues or Cauchy''s formula make up more than half of all the questions.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 -- questions
   SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
@@ -10172,6 +10767,1108 @@ is __________ (up to 2 decimal places).
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('vec-green-stokes');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'cv-complex-numbers';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2012-2';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2012', '2')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'If $x = \sqrt{-1}$, then the value of $x^x$ is', 'If $x = \sqrt{-1}$, then the value of $x^x$ is
+', '**Idea:** $x^x = i^i = e^{i\ln i}$. See *Complex numbers and the complex plane → Worked example 6*.
+
+**Steps:**
+- $i = e^{i\pi/2}$, so the principal value of $\ln i$ is $i\dfrac\pi2$.
+- $i\ln i = i \cdot i\dfrac\pi2 = -\dfrac\pi2$.
+- $i^i = e^{-\pi/2}$. **(A)**.
+
+**Trap:** (B) loses the minus sign from $i \times i = -1$. Official key: A.
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2012-2', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'If $x = \sqrt{-1}$, then the value of $x^x$ is'), stem_md = 'If $x = \sqrt{-1}$, then the value of $x^x$ is
+', solution_md = '**Idea:** $x^x = i^i = e^{i\ln i}$. See *Complex numbers and the complex plane → Worked example 6*.
+
+**Steps:**
+- $i = e^{i\pi/2}$, so the principal value of $\ln i$ is $i\dfrac\pi2$.
+- $i\ln i = i \cdot i\dfrac\pi2 = -\dfrac\pi2$.
+- $i^i = e^{-\pi/2}$. **(A)**.
+
+**Trap:** (B) loses the minus sign from $i \times i = -1$. Official key: A.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2012-2', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '2', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('2');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$e^{-\pi/2}$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$e^{\pi/2}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$x$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '1', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('cv-complex-numbers');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'cv-complex-numbers';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2013-23';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2013', '23')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Square roots of $-i$, where $i = \sqrt{-1}$, are', 'Square roots of $-i$, where $i = \sqrt{-1}$, are
+', '**Idea:** halve the angle, then add $\pi$ for the second root. See *Complex numbers and the complex plane → Worked example 4*.
+
+**Steps:**
+- $-i = e^{-i\pi/2}$, modulus 1.
+- First root: $e^{-i\pi/4} = \cos\left(-\tfrac\pi4\right) + i\sin\left(-\tfrac\pi4\right)$.
+- Second root: $e^{i(-\pi/4 + \pi)} = e^{i3\pi/4}$. **(B)**.
+
+**Trap:** the two square roots must be negatives of each other. Work out (C): its first number is $\tfrac{1}{\sqrt2}(1 + i) = e^{i\pi/4}$, whose square is $+i$, not $-i$. (D) has the same fault, and (A) squares to $-1$.
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2013-23', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Square roots of $-i$, where $i = \sqrt{-1}$, are'), stem_md = 'Square roots of $-i$, where $i = \sqrt{-1}$, are
+', solution_md = '**Idea:** halve the angle, then add $\pi$ for the second root. See *Complex numbers and the complex plane → Worked example 4*.
+
+**Steps:**
+- $-i = e^{-i\pi/2}$, modulus 1.
+- First root: $e^{-i\pi/4} = \cos\left(-\tfrac\pi4\right) + i\sin\left(-\tfrac\pi4\right)$.
+- Second root: $e^{i(-\pi/4 + \pi)} = e^{i3\pi/4}$. **(B)**.
+
+**Trap:** the two square roots must be negatives of each other. Work out (C): its first number is $\tfrac{1}{\sqrt2}(1 + i) = e^{i\pi/4}$, whose square is $+i$, not $-i$. (D) has the same fault, and (A) squares to $-1$.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2013-23', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2013'), '23', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('23');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$i, -i$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\cos\left(-\frac{\pi}{4}\right) + i\sin\left(-\frac{\pi}{4}\right),\;\; \cos\left(\frac{3\pi}{4}\right) + i\sin\left(\frac{3\pi}{4}\right)$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\cos\left(\frac{\pi}{4}\right) + i\sin\left(\frac{3\pi}{4}\right),\;\; \cos\left(\frac{3\pi}{4}\right) + i\sin\left(\frac{\pi}{4}\right)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\cos\left(\frac{3\pi}{4}\right) + i\sin\left(-\frac{3\pi}{4}\right),\;\; \cos\left(-\frac{3\pi}{4}\right) + i\sin\left(\frac{3\pi}{4}\right)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('cv-complex-numbers');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'cv-complex-numbers';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2014-s1-q5';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2014', 'S1-Q5')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Let $S$ be the set of points in the complex plane corresponding to the unit circle. (That is, $S = \{z : |z| = 1\}$). Consider the function $f(z) = z\,z^$...', 'Let $S$ be the set of points in the complex plane corresponding to the unit circle. (That is, $S = \{z : |z| = 1\}$). Consider the function $f(z) = z\,z^*$ where $z^*$ denotes the complex conjugate of $z$. The $f(z)$ maps $S$ to which one of the following in the complex plane
+', '**Idea:** $z z^* = |z|^2$. See *Complex numbers and the complex plane → Worked example 3*.
+
+**Steps:** on $S$, $|z| = 1$, so $f(z) = 1$ for every point. The whole circle goes to the single point $1$, that is $(1, 0)$. **(C)**.
+
+Official key: C.
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2014-s1-q5', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Let $S$ be the set of points in the complex plane corresponding to the unit circle. (That is, $S = \{z : |z| = 1\}$). Consider the function $f(z) = z\,z^$...'), stem_md = 'Let $S$ be the set of points in the complex plane corresponding to the unit circle. (That is, $S = \{z : |z| = 1\}$). Consider the function $f(z) = z\,z^*$ where $z^*$ denotes the complex conjugate of $z$. The $f(z)$ maps $S$ to which one of the following in the complex plane
+', solution_md = '**Idea:** $z z^* = |z|^2$. See *Complex numbers and the complex plane → Worked example 3*.
+
+**Steps:** on $S$, $|z| = 1$, so $f(z) = 1$ for every point. The whole circle goes to the single point $1$, that is $(1, 0)$. **(C)**.
+
+Official key: C.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s1-q5', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S1-Q5', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S1-Q5');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'unit circle', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'horizontal axis line segment from origin to $(1, 0)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'the point $(1, 0)$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'the entire horizontal axis', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('cv-complex-numbers');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'cv-complex-numbers';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2014-s2-q4';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2014', 'S2-Q4')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'All the values of the multi-valued complex function $1^i$, where $i = \sqrt{-1}$, are', 'All the values of the multi-valued complex function $1^i$, where $i = \sqrt{-1}$, are
+', '**Idea:** $1^i = e^{i\ln 1}$ and $\ln 1$ has many values. See *Complex numbers and the complex plane → Worked example 6*.
+
+**Steps:**
+- $1 = e^{i2k\pi}$, so $\ln 1 = i2k\pi$ for $k = 0, \pm1, \pm2, \dots$
+- $1^i = e^{i \cdot i2k\pi} = e^{-2k\pi}$.
+- Each value is a positive real number ($1$, $e^{-2\pi}$, $e^{2\pi}$, ...). **(B)**.
+
+**Trap:** only $k = 0$ gives a value on the unit circle, so (C) is not true of **all** the values. Official key: B.
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2014-s2-q4', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'All the values of the multi-valued complex function $1^i$, where $i = \sqrt{-1}$, are'), stem_md = 'All the values of the multi-valued complex function $1^i$, where $i = \sqrt{-1}$, are
+', solution_md = '**Idea:** $1^i = e^{i\ln 1}$ and $\ln 1$ has many values. See *Complex numbers and the complex plane → Worked example 6*.
+
+**Steps:**
+- $1 = e^{i2k\pi}$, so $\ln 1 = i2k\pi$ for $k = 0, \pm1, \pm2, \dots$
+- $1^i = e^{i \cdot i2k\pi} = e^{-2k\pi}$.
+- Each value is a positive real number ($1$, $e^{-2\pi}$, $e^{2\pi}$, ...). **(B)**.
+
+**Trap:** only $k = 0$ gives a value on the unit circle, so (C) is not true of **all** the values. Official key: B.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s2-q4', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S2-Q4', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S2-Q4');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'purely imaginary.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'real and non-negative.', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'on the unit circle.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'equal in real and imaginary parts.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('cv-complex-numbers');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'cv-complex-numbers';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2011-14';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2011', '14')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'A point $z$ has been plotted in the complex plane, as shown in figure below. (Figure: the unit circle, with the point $z$ inside it, in the first quadrant.)...', 'A point $z$ has been plotted in the complex plane, as shown in figure below.
+
+*(Figure: the unit circle, with the point $z$ inside it, in the first quadrant.)*
+
+The plot of the complex number $y = \dfrac{1}{z}$ is
+
+*(Each option is a figure of the unit circle with the point $y$ marked; the position of $y$ is given in words below.)*
+', '**Idea:** $\dfrac1z$ has modulus $\dfrac1r$ and angle $-\theta$. See *Complex numbers and the complex plane → Worked example 2*.
+
+**Steps:**
+- $z$ is inside the unit circle, so $r < 1$ and $\dfrac1r > 1$: $y$ is **outside**.
+- $z$ is in the first quadrant, $0 < \theta < \tfrac\pi2$, so $-\theta$ puts $y$ in the **fourth** quadrant. **(D)**.
+
+**Trap:** (A) gets the quadrant right but forgets that the modulus becomes $1/r$.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2011-14', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A point $z$ has been plotted in the complex plane, as shown in figure below. (Figure: the unit circle, with the point $z$ inside it, in the first quadrant.)...'), stem_md = 'A point $z$ has been plotted in the complex plane, as shown in figure below.
+
+*(Figure: the unit circle, with the point $z$ inside it, in the first quadrant.)*
+
+The plot of the complex number $y = \dfrac{1}{z}$ is
+
+*(Each option is a figure of the unit circle with the point $y$ marked; the position of $y$ is given in words below.)*
+', solution_md = '**Idea:** $\dfrac1z$ has modulus $\dfrac1r$ and angle $-\theta$. See *Complex numbers and the complex plane → Worked example 2*.
+
+**Steps:**
+- $z$ is inside the unit circle, so $r < 1$ and $\dfrac1r > 1$: $y$ is **outside**.
+- $z$ is in the first quadrant, $0 < \theta < \tfrac\pi2$, so $-\theta$ puts $y$ in the **fourth** quadrant. **(D)**.
+
+**Trap:** (A) gets the quadrant right but forgets that the modulus becomes $1/r$.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2011-14', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2011'), '14', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('14');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$y$ inside the unit circle, in the fourth quadrant', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$y$ outside the unit circle, in the third quadrant', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$y$ inside the unit circle, in the second quadrant', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$y$ outside the unit circle, in the fourth quadrant', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('cv-complex-numbers');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'cv-complex-numbers';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2017_1-2';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2017_1', '2')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'For a complex number $z$, $\displaystyle\lim{z \to i} \frac{z^2 + 1}{z^3 + 2z - i(z^2 + 2)}$ is', 'For a complex number $z$, $\displaystyle\lim_{z \to i} \frac{z^2 + 1}{z^3 + 2z - i(z^2 + 2)}$ is
+', '**Idea:** both top and bottom are 0 at $z = i$, so factor out $(z - i)$. See *Complex numbers and the complex plane → Worked example 7*.
+
+**Steps:**
+- Top: $z^2 + 1 = (z - i)(z + i)$.
+- Bottom: $z^3 - iz^2 + 2z - 2i = z^2(z - i) + 2(z - i) = (z - i)(z^2 + 2)$.
+- Cancel $(z - i)$: $\dfrac{z + i}{z^2 + 2}$. At $z = i$: $\dfrac{2i}{-1 + 2} = 2i$. **(D)**.
+
+**Trap:** group the bottom as $z^2(z - i) + 2(z - i)$; expanding it any other way hides the common factor. Official key: D.
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2017_1-2', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'For a complex number $z$, $\displaystyle\lim{z \to i} \frac{z^2 + 1}{z^3 + 2z - i(z^2 + 2)}$ is'), stem_md = 'For a complex number $z$, $\displaystyle\lim_{z \to i} \frac{z^2 + 1}{z^3 + 2z - i(z^2 + 2)}$ is
+', solution_md = '**Idea:** both top and bottom are 0 at $z = i$, so factor out $(z - i)$. See *Complex numbers and the complex plane → Worked example 7*.
+
+**Steps:**
+- Top: $z^2 + 1 = (z - i)(z + i)$.
+- Bottom: $z^3 - iz^2 + 2z - 2i = z^2(z - i) + 2(z - i) = (z - i)(z^2 + 2)$.
+- Cancel $(z - i)$: $\dfrac{z + i}{z^2 + 2}$. At $z = i$: $\dfrac{2i}{-1 + 2} = 2i$. **(D)**.
+
+**Trap:** group the bottom as $z^2(z - i) + 2(z - i)$; expanding it any other way hides the common factor. Official key: D.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2017_1-2', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_1'), '2', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('2');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$-2i$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$-i$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$i$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$2i$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('cv-complex-numbers');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'cv-analytic-functions';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate2016-s2-q6';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2016', 'S2-Q6')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Consider the function $f(z) = z + z^$ where $z$ is a complex variable and $z^$ denotes its complex conjugate. Which one of the following is TRUE?', 'Consider the function $f(z) = z + z^*$ where $z$ is a complex variable and $z^*$ denotes its complex conjugate. Which one of the following is TRUE?
+', '**Idea:** write $f$ in $x$ and $y$, then test the Cauchy-Riemann equations. See *Analytic functions and the Cauchy-Riemann equations → Worked example 3*.
+
+**Steps:**
+- $f = (x + jy) + (x - jy) = 2x$, so $u = 2x$, $v = 0$.
+- $2x$ is continuous everywhere.
+- $u_x = 2$ but $v_y = 0$, so CR fails everywhere: not analytic. **(B)**.
+
+**Trap:** a real-valued function can be analytic only if it is a constant. Official key: B.
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2016-s2-q6', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider the function $f(z) = z + z^$ where $z$ is a complex variable and $z^$ denotes its complex conjugate. Which one of the following is TRUE?'), stem_md = 'Consider the function $f(z) = z + z^*$ where $z$ is a complex variable and $z^*$ denotes its complex conjugate. Which one of the following is TRUE?
+', solution_md = '**Idea:** write $f$ in $x$ and $y$, then test the Cauchy-Riemann equations. See *Analytic functions and the Cauchy-Riemann equations → Worked example 3*.
+
+**Steps:**
+- $f = (x + jy) + (x - jy) = 2x$, so $u = 2x$, $v = 0$.
+- $2x$ is continuous everywhere.
+- $u_x = 2$ but $v_y = 0$, so CR fails everywhere: not analytic. **(B)**.
+
+**Trap:** a real-valued function can be analytic only if it is a constant. Official key: B.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q6', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S2-Q6', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S2-Q6');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$f(z)$ is both continuous and analytic', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$f(z)$ is continuous but not analytic', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$f(z)$ is not continuous but is analytic', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$f(z)$ is neither continuous nor analytic', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('cv-analytic-functions');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'cv-analytic-functions';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2015-s2-q11';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2015', 'S2-Q11')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Given $f(z) = g(z) + h(z)$, where $f, g, h$ are complex valued functions of a complex variable $z$. Which one of the following statements is TRUE?', 'Given $f(z) = g(z) + h(z)$, where $f, g, h$ are complex valued functions of a complex variable $z$. Which one of the following statements is TRUE?
+', '**Idea:** the sum of two differentiable functions is differentiable; the reverse is not true. See the rules box and the *remember* box in *Analytic functions and the Cauchy-Riemann equations*.
+
+**Steps:**
+- (A) is false: take $g = \bar z$ and $h = -\bar z$. Neither is differentiable, but $f = 0$ is.
+- (B) is true: $f''(z_0) = g''(z_0) + h''(z_0)$.
+- (C) is false: $\bar z$ is continuous but not differentiable.
+- (D) is false: for $f = z$, the real part $x$ is real-valued and not differentiable as a function of $z$. **(B)**.
+
+Official key: B.
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2015-s2-q11', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Given $f(z) = g(z) + h(z)$, where $f, g, h$ are complex valued functions of a complex variable $z$. Which one of the following statements is TRUE?'), stem_md = 'Given $f(z) = g(z) + h(z)$, where $f, g, h$ are complex valued functions of a complex variable $z$. Which one of the following statements is TRUE?
+', solution_md = '**Idea:** the sum of two differentiable functions is differentiable; the reverse is not true. See the rules box and the *remember* box in *Analytic functions and the Cauchy-Riemann equations*.
+
+**Steps:**
+- (A) is false: take $g = \bar z$ and $h = -\bar z$. Neither is differentiable, but $f = 0$ is.
+- (B) is true: $f''(z_0) = g''(z_0) + h''(z_0)$.
+- (C) is false: $\bar z$ is continuous but not differentiable.
+- (D) is false: for $f = z$, the real part $x$ is real-valued and not differentiable as a function of $z$. **(B)**.
+
+Official key: B.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2015-s2-q11', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S2-Q11', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S2-Q11');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'If $f(z)$ is differentiable at $z_0$, then $g(z)$ and $h(z)$ are also differentiable at $z_0$.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'If $g(z)$ and $h(z)$ are differentiable at $z_0$, then $f(z)$ is also differentiable at $z_0$.', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'If $f(z)$ is continuous at $z_0$, then it is differentiable at $z_0$.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'If $f(z)$ is differentiable at $z_0$, then so are its real and imaginary parts.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('cv-analytic-functions');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'cv-analytic-functions';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2019-4';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2019', '4')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Which one of the following functions is analytic in the region $|z| \le 1$?', 'Which one of the following functions is analytic in the region $|z| \le 1$?
+', '**Idea:** a quotient is analytic except where its bottom is zero. See *Analytic functions and the Cauchy-Riemann equations → Worked example 4*.
+
+**Steps:** the bottoms are zero at $0$, $-2$, $0.5$ and $-j0.5$. Only $-2$ (modulus 2) lies outside $|z| \le 1$. **(B)**.
+
+Official key: B.
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2019-4', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which one of the following functions is analytic in the region $|z| \le 1$?'), stem_md = 'Which one of the following functions is analytic in the region $|z| \le 1$?
+', solution_md = '**Idea:** a quotient is analytic except where its bottom is zero. See *Analytic functions and the Cauchy-Riemann equations → Worked example 4*.
+
+**Steps:** the bottoms are zero at $0$, $-2$, $0.5$ and $-j0.5$. Only $-2$ (modulus 2) lies outside $|z| \le 1$. **(B)**.
+
+Official key: B.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2019-4', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), '4', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('4');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\dfrac{z^2 - 1}{z}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\dfrac{z^2 - 1}{z + 2}$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\dfrac{z^2 - 1}{z - 0.5}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\dfrac{z^2 - 1}{z + j0.5}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('cv-analytic-functions');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'cv-analytic-functions';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2024-30';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2024', '30')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Which of the following complex functions is/are analytic on the complex plane?', 'Which of the following complex functions is/are analytic on the complex plane?
+', '**Idea:** test each with the Cauchy-Riemann equations. See *Analytic functions and the Cauchy-Riemann equations → Worked examples 2 and 3*.
+
+**Steps:**
+- (A) $jx$: $u = 0$, $v = x$. $u_y = 0$ but $-v_x = -1$. Not analytic.
+- (B) $y$: $u = y$, $v = 0$. $u_y = 1 \ne -v_x = 0$. Not analytic.
+- (C) $e^{|z|}$ is real-valued and not constant. Not analytic.
+- (D) a polynomial in $z$: analytic everywhere.
+- Answer: **(D) only**.
+
+**Trap:** $\text{Re}(z)$, $\text{Im}(z)$ and $|z|$ are smooth in $x$ and $y$, but that is not enough; CR must hold.
+', 'READY', 'MSQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2024-30', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following complex functions is/are analytic on the complex plane?'), stem_md = 'Which of the following complex functions is/are analytic on the complex plane?
+', solution_md = '**Idea:** test each with the Cauchy-Riemann equations. See *Analytic functions and the Cauchy-Riemann equations → Worked examples 2 and 3*.
+
+**Steps:**
+- (A) $jx$: $u = 0$, $v = x$. $u_y = 0$ but $-v_x = -1$. Not analytic.
+- (B) $y$: $u = y$, $v = 0$. $u_y = 1 \ne -v_x = 0$. Not analytic.
+- (C) $e^{|z|}$ is real-valued and not constant. Not analytic.
+- (D) a polynomial in $z$: analytic everywhere.
+- Answer: **(D) only**.
+
+**Trap:** $\text{Re}(z)$, $\text{Im}(z)$ and $|z|$ are smooth in $x$ and $y$, but that is not enough; CR must hold.
+', status = 'READY', answer_type = 'MSQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2024-30', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2024'), '30', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('30');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$f(z) = j\,\text{Re}(z)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$f(z) = \text{Im}(z)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$f(z) = e^{|z|}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$f(z) = z^2 - z$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO question_mcq_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '(D) only', TRUE);
+  INSERT INTO question_mcq_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '(A) and (D) only', FALSE);
+  INSERT INTO question_mcq_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '(C) and (D) only', FALSE);
+  INSERT INTO question_mcq_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '(A), (B) and (D) only', FALSE);
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('cv-analytic-functions');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'cv-cauchy-theorem';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2017_1-28';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2017_1', '28')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Consider the line integral $I = \displaystyle\intC (x^2 + iy^2)\,dz$, where $z = x + iy$. The line $C$ is shown in the figure below. (Figure: the straight...', 'Consider the line integral $I = \displaystyle\int_C (x^2 + iy^2)\,dz$, where $z = x + iy$. The line $C$ is shown in the figure below.
+
+*(Figure: the straight line $C$ from $(0, 0)$ to the point $(1, i)$, that is from $z = 0$ to $z = 1 + i$.)*
+
+The value of $I$ is
+', '**Idea:** the integrand is not analytic, so put in the path. See *Contour integrals and Cauchy''s theorem → Worked example 2*.
+
+**Steps:**
+- On $C$, $y = x$, so $z = x(1 + i)$ and $dz = (1 + i)\,dx$, $0 \le x \le 1$.
+- $x^2 + iy^2 = x^2(1 + i)$.
+- $I = \displaystyle\int_0^1 x^2(1 + i)^2\,dx = \frac{(1 + i)^2}{3} = \frac{2i}{3}$. **(B)**.
+
+**Trap:** $(1 + i)^2 = 2i$, not 2. Official key: B.
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2017_1-28', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Consider the line integral $I = \displaystyle\intC (x^2 + iy^2)\,dz$, where $z = x + iy$. The line $C$ is shown in the figure below. (Figure: the straight...'), stem_md = 'Consider the line integral $I = \displaystyle\int_C (x^2 + iy^2)\,dz$, where $z = x + iy$. The line $C$ is shown in the figure below.
+
+*(Figure: the straight line $C$ from $(0, 0)$ to the point $(1, i)$, that is from $z = 0$ to $z = 1 + i$.)*
+
+The value of $I$ is
+', solution_md = '**Idea:** the integrand is not analytic, so put in the path. See *Contour integrals and Cauchy''s theorem → Worked example 2*.
+
+**Steps:**
+- On $C$, $y = x$, so $z = x(1 + i)$ and $dz = (1 + i)\,dx$, $0 \le x \le 1$.
+- $x^2 + iy^2 = x^2(1 + i)$.
+- $I = \displaystyle\int_0^1 x^2(1 + i)^2\,dx = \frac{(1 + i)^2}{3} = \frac{2i}{3}$. **(B)**.
+
+**Trap:** $(1 + i)^2 = 2i$, not 2. Official key: B.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2017_1-28', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_1'), '28', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('28');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\dfrac12 i$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\dfrac23 i$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\dfrac34 i$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\dfrac45 i$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('cv-cauchy-theorem');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'cv-cauchy-theorem';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2025-55';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2025', '55')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Let $C$ be a clockwise oriented closed curve in the complex plane defined by $|z| = 1$. Further, let $f(z) = jz$ be a complex function, where $j =...', 'Let $C$ be a clockwise oriented closed curve in the complex plane defined by $|z| = 1$. Further, let $f(z) = jz$ be a complex function, where $j = \sqrt{-1}$. Then, $\displaystyle\oint_C f(z)\,dz =$ __________ (round off to the nearest integer).
+', '**Idea:** $jz$ is analytic everywhere, so Cauchy''s theorem gives 0. See *Contour integrals and Cauchy''s theorem → Worked example 7*.
+
+**Steps:** $f(z) = jz$ is a polynomial, with no singular point. Round any closed curve, in either direction, $\oint f\,dz = 0$.
+
+**Trap:** "clockwise" only changes the sign, and minus zero is zero. 6 is $2\pi$ rounded, which would come from $\oint \frac{dz}{z}$, not from this function.
+', 'READY', 'NAT', 0, 0, 1, 'UNVERIFIED', 'gate-2025-55', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Let $C$ be a clockwise oriented closed curve in the complex plane defined by $|z| = 1$. Further, let $f(z) = jz$ be a complex function, where $j =...'), stem_md = 'Let $C$ be a clockwise oriented closed curve in the complex plane defined by $|z| = 1$. Further, let $f(z) = jz$ be a complex function, where $j = \sqrt{-1}$. Then, $\displaystyle\oint_C f(z)\,dz =$ __________ (round off to the nearest integer).
+', solution_md = '**Idea:** $jz$ is analytic everywhere, so Cauchy''s theorem gives 0. See *Contour integrals and Cauchy''s theorem → Worked example 7*.
+
+**Steps:** $f(z) = jz$ is a polynomial, with no singular point. Round any closed curve, in either direction, $\oint f\,dz = 0$.
+
+**Trap:** "clockwise" only changes the sign, and minus zero is zero. 6 is $2\pi$ rounded, which would come from $\oint \frac{dz}{z}$, not from this function.
+', status = 'READY', answer_type = 'NAT', nat_min = 0, nat_max = 0, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2025-55', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2025'), '55', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('55');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '6', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$-6$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '3', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('cv-cauchy-theorem');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'cv-integral-formula';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2012-3';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2012', '3')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Given $f(z) = \dfrac{1}{z + 1} - \dfrac{2}{z + 3}$. If $C$ is a counterclockwise path in the $z$-plane such that $|z + 1| = 1$, the value of $\dfrac{1}{2\pi...', 'Given $f(z) = \dfrac{1}{z + 1} - \dfrac{2}{z + 3}$. If $C$ is a counterclockwise path in the $z$-plane such that $|z + 1| = 1$, the value of $\dfrac{1}{2\pi j}\displaystyle\oint_C f(z)\,dz$ is
+', '**Idea:** only the singular points inside the circle count. See *Cauchy''s integral formula → Worked example 1* and the box on the factor $\frac{1}{2\pi i}$.
+
+**Steps:**
+- The circle has centre $-1$ and radius 1.
+- $z = -1$ is the centre: inside. $z = -3$ is at distance 2: outside.
+- $\dfrac{1}{2\pi j}\oint \dfrac{dz}{z + 1} = 1$, and the $\dfrac{2}{z + 3}$ part gives 0. **(C)**.
+
+**Trap:** (B) counts both terms, as if $-3$ were inside: $1 - 2 = -1$. Official key: C.
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2012-3', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Given $f(z) = \dfrac{1}{z + 1} - \dfrac{2}{z + 3}$. If $C$ is a counterclockwise path in the $z$-plane such that $|z + 1| = 1$, the value of $\dfrac{1}{2\pi...'), stem_md = 'Given $f(z) = \dfrac{1}{z + 1} - \dfrac{2}{z + 3}$. If $C$ is a counterclockwise path in the $z$-plane such that $|z + 1| = 1$, the value of $\dfrac{1}{2\pi j}\displaystyle\oint_C f(z)\,dz$ is
+', solution_md = '**Idea:** only the singular points inside the circle count. See *Cauchy''s integral formula → Worked example 1* and the box on the factor $\frac{1}{2\pi i}$.
+
+**Steps:**
+- The circle has centre $-1$ and radius 1.
+- $z = -1$ is the centre: inside. $z = -3$ is at distance 2: outside.
+- $\dfrac{1}{2\pi j}\oint \dfrac{dz}{z + 1} = 1$, and the $\dfrac{2}{z + 3}$ part gives 0. **(C)**.
+
+**Trap:** (B) counts both terms, as if $-3$ were inside: $1 - 2 = -1$. Official key: C.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2012-3', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '3', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('3');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$-2$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$-1$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '1', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '2', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('cv-integral-formula');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'cv-integral-formula';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2007-40';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2007', '40')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The value of $\displaystyle\ointC \frac{dz}{(1 + z^2)}$ where $C$ is the contour $|z - i/2| = 1$ is', 'The value of $\displaystyle\oint_C \frac{dz}{(1 + z^2)}$ where $C$ is the contour $|z - i/2| = 1$ is
+', '**Idea:** factor the bottom, keep the point inside, cover up. See *Cauchy''s integral formula → Worked example 4*.
+
+**Steps:**
+- $1 + z^2 = (z - i)(z + i)$. The circle has centre $\tfrac i2$, radius 1.
+- Distance of $i$ from $\tfrac i2$: $\tfrac12 < 1$, inside. Distance of $-i$: $\tfrac32 > 1$, outside.
+- $\oint \dfrac{1/(z + i)}{z - i}\,dz = 2\pi i \times \dfrac{1}{2i} = \pi$. **(B)**.
+
+**Trap:** (C) and (D) still contain $z$; a definite integral round a contour is a number. The contour is taken counter-clockwise, as usual when no direction is given.
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2007-40', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The value of $\displaystyle\ointC \frac{dz}{(1 + z^2)}$ where $C$ is the contour $|z - i/2| = 1$ is'), stem_md = 'The value of $\displaystyle\oint_C \frac{dz}{(1 + z^2)}$ where $C$ is the contour $|z - i/2| = 1$ is
+', solution_md = '**Idea:** factor the bottom, keep the point inside, cover up. See *Cauchy''s integral formula → Worked example 4*.
+
+**Steps:**
+- $1 + z^2 = (z - i)(z + i)$. The circle has centre $\tfrac i2$, radius 1.
+- Distance of $i$ from $\tfrac i2$: $\tfrac12 < 1$, inside. Distance of $-i$: $\tfrac32 > 1$, outside.
+- $\oint \dfrac{1/(z + i)}{z - i}\,dz = 2\pi i \times \dfrac{1}{2i} = \pi$. **(B)**.
+
+**Trap:** (C) and (D) still contain $z$; a definite integral round a contour is a number. The contour is taken counter-clockwise, as usual when no direction is given.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2007-40', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '40', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('40');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$2\pi i$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\pi$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\tan^{-1} z$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\pi i \tan^{-1} z$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('cv-integral-formula');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'cv-integral-formula';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2018-13';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2018', '13')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The value of the integral $\displaystyle\ointC \frac{z + 1}{z^2 - 4}\,dz$ in counter clockwise direction around a circle $C$ of radius 1 with center at the...', 'The value of the integral $\displaystyle\oint_C \frac{z + 1}{z^2 - 4}\,dz$ in counter clockwise direction around a circle $C$ of radius 1 with center at the point $z = -2$ is
+', '**Idea:** only $z = -2$ is inside; cover up $(z + 2)$. See *Cauchy''s integral formula → Worked example 4*.
+
+**Steps:**
+- $z^2 - 4 = (z - 2)(z + 2)$. The circle is centred at $-2$, so $-2$ is inside and $2$ (distance 4) is outside.
+- $f(z) = \dfrac{z + 1}{z - 2}$, so $f(-2) = \dfrac{-1}{-4} = \dfrac14$.
+- Integral $= 2\pi i \times \tfrac14 = \dfrac{\pi i}{2}$. **(A)**.
+
+**Trap:** (C) comes from a sign slip in $f(-2)$. Official key: A.
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2018-13', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The value of the integral $\displaystyle\ointC \frac{z + 1}{z^2 - 4}\,dz$ in counter clockwise direction around a circle $C$ of radius 1 with center at the...'), stem_md = 'The value of the integral $\displaystyle\oint_C \frac{z + 1}{z^2 - 4}\,dz$ in counter clockwise direction around a circle $C$ of radius 1 with center at the point $z = -2$ is
+', solution_md = '**Idea:** only $z = -2$ is inside; cover up $(z + 2)$. See *Cauchy''s integral formula → Worked example 4*.
+
+**Steps:**
+- $z^2 - 4 = (z - 2)(z + 2)$. The circle is centred at $-2$, so $-2$ is inside and $2$ (distance 4) is outside.
+- $f(z) = \dfrac{z + 1}{z - 2}$, so $f(-2) = \dfrac{-1}{-4} = \dfrac14$.
+- Integral $= 2\pi i \times \tfrac14 = \dfrac{\pi i}{2}$. **(A)**.
+
+**Trap:** (C) comes from a sign slip in $f(-2)$. Official key: A.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2018-13', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2018'), '13', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('13');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\dfrac{\pi i}{2}$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$2\pi i$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$-\dfrac{\pi i}{2}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$-2\pi i$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('cv-integral-formula');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'cv-integral-formula';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2020-5';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2020', '5')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The value of the following complex integral, with $C$ representing the unit circle centered at origin in the counterclockwise sense, is: $$\intC \frac{z^2 +...', 'The value of the following complex integral, with $C$ representing the unit circle centered at origin in the counterclockwise sense, is:
+
+$$\int_C \frac{z^2 + 1}{z^2 - 2z}\,dz$$
+', '**Idea:** $z^2 - 2z = z(z - 2)$; only $z = 0$ is inside the unit circle. See *Cauchy''s integral formula → Worked example 4*.
+
+**Steps:**
+- $f(z) = \dfrac{z^2 + 1}{z - 2}$, so $f(0) = -\dfrac12$.
+- Integral $= 2\pi i \times \left(-\tfrac12\right) = -\pi i$. **(C)**.
+
+**Trap:** (D) drops the minus sign of $0 - 2$. Official key: C.
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2020-5', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The value of the following complex integral, with $C$ representing the unit circle centered at origin in the counterclockwise sense, is: $$\intC \frac{z^2 +...'), stem_md = 'The value of the following complex integral, with $C$ representing the unit circle centered at origin in the counterclockwise sense, is:
+
+$$\int_C \frac{z^2 + 1}{z^2 - 2z}\,dz$$
+', solution_md = '**Idea:** $z^2 - 2z = z(z - 2)$; only $z = 0$ is inside the unit circle. See *Cauchy''s integral formula → Worked example 4*.
+
+**Steps:**
+- $f(z) = \dfrac{z^2 + 1}{z - 2}$, so $f(0) = -\dfrac12$.
+- Integral $= 2\pi i \times \left(-\tfrac12\right) = -\pi i$. **(C)**.
+
+**Trap:** (D) drops the minus sign of $0 - 2$. Official key: C.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2020-5', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2020'), '5', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('5');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$8\pi i$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$-8\pi i$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$-\pi i$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\pi i$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('cv-integral-formula');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'cv-integral-formula';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2017_2-27';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2017_2', '27')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The value of the contour integral in the complex-plane $$\oint \frac{z^3 - 2z + 3}{z - 2}\,dz$$ along the contour $|z| = 3$, taken counter-clockwise is', 'The value of the contour integral in the complex-plane
+
+$$\oint \frac{z^3 - 2z + 3}{z - 2}\,dz$$
+
+along the contour $|z| = 3$, taken counter-clockwise is
+', '**Idea:** $z = 2$ is inside $|z| = 3$; the top is a polynomial. See *Cauchy''s integral formula → Worked example 2*.
+
+**Steps:**
+- $f(z) = z^3 - 2z + 3$, so $f(2) = 8 - 4 + 3 = 7$.
+- Integral $= 2\pi i \times 7 = 14\pi i$. **(C)**.
+
+Official key: C.
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2017_2-27', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The value of the contour integral in the complex-plane $$\oint \frac{z^3 - 2z + 3}{z - 2}\,dz$$ along the contour $|z| = 3$, taken counter-clockwise is'), stem_md = 'The value of the contour integral in the complex-plane
+
+$$\oint \frac{z^3 - 2z + 3}{z - 2}\,dz$$
+
+along the contour $|z| = 3$, taken counter-clockwise is
+', solution_md = '**Idea:** $z = 2$ is inside $|z| = 3$; the top is a polynomial. See *Cauchy''s integral formula → Worked example 2*.
+
+**Steps:**
+- $f(z) = z^3 - 2z + 3$, so $f(2) = 8 - 4 + 3 = 7$.
+- Integral $= 2\pi i \times 7 = 14\pi i$. **(C)**.
+
+Official key: C.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2017_2-27', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_2'), '27', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('27');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$-18\pi i$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$14\pi i$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$48\pi i$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('cv-integral-formula');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'cv-integral-formula';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2019-27';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2019', '27')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The closed loop line integral $$\oint{|z| = 5} \frac{z^3 + z^2 + 8}{z + 2}\,dz$$ evaluated counter-clockwise, is', 'The closed loop line integral
+
+$$\oint_{|z| = 5} \frac{z^3 + z^2 + 8}{z + 2}\,dz$$
+
+evaluated counter-clockwise, is
+', '**Idea:** $z = -2$ is inside $|z| = 5$; put it in the top. See *Cauchy''s integral formula → Worked example 2*.
+
+**Steps:**
+- $f(-2) = -8 + 4 + 8 = 4$.
+- Integral $= 2\pi j \times 4 = 8j\pi$. **(A)**.
+
+**Trap:** $(-2)^3 = -8$ and $(-2)^2 = +4$; mixing up those signs gives the other options. Official key: A.
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2019-27', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The closed loop line integral $$\oint{|z| = 5} \frac{z^3 + z^2 + 8}{z + 2}\,dz$$ evaluated counter-clockwise, is'), stem_md = 'The closed loop line integral
+
+$$\oint_{|z| = 5} \frac{z^3 + z^2 + 8}{z + 2}\,dz$$
+
+evaluated counter-clockwise, is
+', solution_md = '**Idea:** $z = -2$ is inside $|z| = 5$; put it in the top. See *Cauchy''s integral formula → Worked example 2*.
+
+**Steps:**
+- $f(-2) = -8 + 4 + 8 = 4$.
+- Integral $= 2\pi j \times 4 = 8j\pi$. **(A)**.
+
+**Trap:** $(-2)^3 = -8$ and $(-2)^2 = +4$; mixing up those signs gives the other options. Official key: A.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2019-27', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), '27', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('27');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$+8j\pi$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$-8j\pi$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$-4j\pi$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$+4j\pi$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('cv-integral-formula');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'cv-residues';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2014-s3-q26';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2014', 'S3-Q26')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Integration of the complex function $f(z) = \dfrac{z^2}{z^2 - 1}$, in the counterclockwise direction, around $|z - 1| = 1$, is', 'Integration of the complex function $f(z) = \dfrac{z^2}{z^2 - 1}$, in the counterclockwise direction, around $|z - 1| = 1$, is
+', '**Idea:** poles at $\pm1$; only $z = 1$ is inside the circle centred at 1. See *Series, residues and the residue theorem → Worked example 6*.
+
+**Steps:**
+- Distance of $1$ from the centre 1: 0, inside. Distance of $-1$: 2, outside.
+- Residue at $1$: $\dfrac{z^2}{z + 1}\Big|_{z = 1} = \dfrac12$.
+- Integral $= 2\pi i \times \tfrac12 = \pi i$. **(C)**.
+
+Official key: C.
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2014-s3-q26', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Integration of the complex function $f(z) = \dfrac{z^2}{z^2 - 1}$, in the counterclockwise direction, around $|z - 1| = 1$, is'), stem_md = 'Integration of the complex function $f(z) = \dfrac{z^2}{z^2 - 1}$, in the counterclockwise direction, around $|z - 1| = 1$, is
+', solution_md = '**Idea:** poles at $\pm1$; only $z = 1$ is inside the circle centred at 1. See *Series, residues and the residue theorem → Worked example 6*.
+
+**Steps:**
+- Distance of $1$ from the centre 1: 0, inside. Distance of $-1$: 2, outside.
+- Residue at $1$: $\dfrac{z^2}{z + 1}\Big|_{z = 1} = \dfrac12$.
+- Integral $= 2\pi i \times \tfrac12 = \pi i$. **(C)**.
+
+Official key: C.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s3-q26', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S3-Q26', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S3-Q26');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$-\pi i$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\pi i$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$2\pi i$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('cv-residues');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'cv-residues';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2013-36';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2013', '36')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', '$\displaystyle\oint \frac{z^2 - 4}{z^2 + 4}\,dz$ evaluated anticlockwise around the circle $|z - i| = 2$, where $i = \sqrt{-1}$, is', '$\displaystyle\oint \frac{z^2 - 4}{z^2 + 4}\,dz$ evaluated anticlockwise around the circle $|z - i| = 2$, where $i = \sqrt{-1}$, is
+', '**Idea:** poles at $\pm 2i$; check which lies within 2 of the centre $i$. See *Series, residues and the residue theorem → Worked example 3*.
+
+**Steps:**
+- Distance of $2i$ from $i$: 1, inside. Distance of $-2i$: 3, outside.
+- Residue at $2i$ by $p/q''$: $\dfrac{z^2 - 4}{2z}\Big|_{z = 2i} = \dfrac{-4 - 4}{4i} = \dfrac{-2}{i} = 2i$.
+- Integral $= 2\pi i \times 2i = -4\pi$. **(A)**.
+
+**Trap:** $i \times i = -1$ turns the answer into a real number. (C) and (D) mix real and imaginary parts in a way no residue sum can give.
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2013-36', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), '$\displaystyle\oint \frac{z^2 - 4}{z^2 + 4}\,dz$ evaluated anticlockwise around the circle $|z - i| = 2$, where $i = \sqrt{-1}$, is'), stem_md = '$\displaystyle\oint \frac{z^2 - 4}{z^2 + 4}\,dz$ evaluated anticlockwise around the circle $|z - i| = 2$, where $i = \sqrt{-1}$, is
+', solution_md = '**Idea:** poles at $\pm 2i$; check which lies within 2 of the centre $i$. See *Series, residues and the residue theorem → Worked example 3*.
+
+**Steps:**
+- Distance of $2i$ from $i$: 1, inside. Distance of $-2i$: 3, outside.
+- Residue at $2i$ by $p/q''$: $\dfrac{z^2 - 4}{2z}\Big|_{z = 2i} = \dfrac{-4 - 4}{4i} = \dfrac{-2}{i} = 2i$.
+- Integral $= 2\pi i \times 2i = -4\pi$. **(A)**.
+
+**Trap:** $i \times i = -1$ turns the answer into a real number. (C) and (D) mix real and imaginary parts in a way no residue sum can give.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2013-36', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2013'), '36', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('36');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$-4\pi$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$2 + \pi$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$2 + 2i$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('cv-residues');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'cv-residues';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate2016-s1-q5';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2016', 'S1-Q5')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The value of the integral $$\ointC \frac{2z + 5}{\left(z - \tfrac{1}{2}\right)\left(z^2 - 4z + 5\right)}\,dz$$ over the contour $|z| = 1$, taken in the...', 'The value of the integral
+
+$$\oint_C \frac{2z + 5}{\left(z - \tfrac{1}{2}\right)\left(z^2 - 4z + 5\right)}\,dz$$
+
+over the contour $|z| = 1$, taken in the anti-clockwise direction, would be
+', '**Idea:** residue theorem with only the poles inside $|z| = 1$. See *Series, residues and the residue theorem → Worked example 6*.
+
+**Steps:**
+- Poles: $z = \tfrac12$, and the roots of $z^2 - 4z + 5 = 0$, which are $2 \pm i$ (modulus $\sqrt5 > 1$, outside).
+- Residue at $\tfrac12$: top $2 \cdot \tfrac12 + 5 = 6$; rest of the bottom $\tfrac14 - 2 + 5 = \tfrac{13}{4}$; residue $= 6 \div \tfrac{13}{4} = \tfrac{24}{13}$.
+- Integral $= 2\pi i \times \tfrac{24}{13} = \dfrac{48\pi i}{13}$. **(B)**.
+
+**Trap:** (A) forgets the 2 in $2\pi i$; (C) and (D) have no $i$ at all. Official key: B.
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2016-s1-q5', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The value of the integral $$\ointC \frac{2z + 5}{\left(z - \tfrac{1}{2}\right)\left(z^2 - 4z + 5\right)}\,dz$$ over the contour $|z| = 1$, taken in the...'), stem_md = 'The value of the integral
+
+$$\oint_C \frac{2z + 5}{\left(z - \tfrac{1}{2}\right)\left(z^2 - 4z + 5\right)}\,dz$$
+
+over the contour $|z| = 1$, taken in the anti-clockwise direction, would be
+', solution_md = '**Idea:** residue theorem with only the poles inside $|z| = 1$. See *Series, residues and the residue theorem → Worked example 6*.
+
+**Steps:**
+- Poles: $z = \tfrac12$, and the roots of $z^2 - 4z + 5 = 0$, which are $2 \pm i$ (modulus $\sqrt5 > 1$, outside).
+- Residue at $\tfrac12$: top $2 \cdot \tfrac12 + 5 = 6$; rest of the bottom $\tfrac14 - 2 + 5 = \tfrac{13}{4}$; residue $= 6 \div \tfrac{13}{4} = \tfrac{24}{13}$.
+- Integral $= 2\pi i \times \tfrac{24}{13} = \dfrac{48\pi i}{13}$. **(B)**.
+
+**Trap:** (A) forgets the 2 in $2\pi i$; (C) and (D) have no $i$ at all. Official key: B.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s1-q5', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S1-Q5', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S1-Q5');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\dfrac{24\pi i}{13}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\dfrac{48\pi i}{13}$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\dfrac{24}{13}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\dfrac{12}{13}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('cv-residues');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'cv-residues';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2021-28';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2021', '28')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Let $(-1 - j)$, $(3 - j)$, $(3 + j)$ and $(-1 + j)$ be the vertices of a rectangle $C$ in the complex plane. Assuming that $C$ is traversed in...', 'Let $(-1 - j)$, $(3 - j)$, $(3 + j)$ and $(-1 + j)$ be the vertices of a rectangle $C$ in the complex plane. Assuming that $C$ is traversed in counter-clockwise direction, the value of the contour integral $\displaystyle\oint_C \frac{dz}{z^2(z - 4)}$ is
+', '**Idea:** the rectangle runs from $x = -1$ to $3$ and $y = -1$ to $1$; it holds the double pole at 0 but not the pole at 4. See *Series, residues and the residue theorem → Worked example 4*.
+
+**Steps:**
+- $z = 0$ is inside; $z = 4$ is to the right of $x = 3$, outside.
+- Double pole at 0: residue $= \dfrac{d}{dz}\left[\dfrac{1}{z - 4}\right]_{z = 0} = -\dfrac{1}{(0 - 4)^2} = -\dfrac{1}{16}$.
+- Integral $= 2\pi j \times \left(-\tfrac{1}{16}\right) = -\dfrac{j\pi}{8}$. **(C)**.
+
+**Trap:** cover-up alone at the double pole gives $-\tfrac14$ and the answer $-\tfrac{j\pi}{2}$, which is not an option; (B) would be right only if both poles were inside. Official key: C.
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2021-28', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Let $(-1 - j)$, $(3 - j)$, $(3 + j)$ and $(-1 + j)$ be the vertices of a rectangle $C$ in the complex plane. Assuming that $C$ is traversed in...'), stem_md = 'Let $(-1 - j)$, $(3 - j)$, $(3 + j)$ and $(-1 + j)$ be the vertices of a rectangle $C$ in the complex plane. Assuming that $C$ is traversed in counter-clockwise direction, the value of the contour integral $\displaystyle\oint_C \frac{dz}{z^2(z - 4)}$ is
+', solution_md = '**Idea:** the rectangle runs from $x = -1$ to $3$ and $y = -1$ to $1$; it holds the double pole at 0 but not the pole at 4. See *Series, residues and the residue theorem → Worked example 4*.
+
+**Steps:**
+- $z = 0$ is inside; $z = 4$ is to the right of $x = 3$, outside.
+- Double pole at 0: residue $= \dfrac{d}{dz}\left[\dfrac{1}{z - 4}\right]_{z = 0} = -\dfrac{1}{(0 - 4)^2} = -\dfrac{1}{16}$.
+- Integral $= 2\pi j \times \left(-\tfrac{1}{16}\right) = -\dfrac{j\pi}{8}$. **(C)**.
+
+**Trap:** cover-up alone at the double pole gives $-\tfrac14$ and the answer $-\tfrac{j\pi}{2}$, which is not an option; (B) would be right only if both poles were inside. Official key: C.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2021-28', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2021'), '28', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('28');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$j\pi/2$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$-j\pi/8$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$j\pi/16$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('cv-residues');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'cv-residues';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2018-35';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2018', '35')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'If $C$ is a circle $|z| = 4$ and $f(z) = \dfrac{z^2}{(z^2 - 3z + 2)^2}$, then $\displaystyle\ointC f(z)\,dz$ is', 'If $C$ is a circle $|z| = 4$ and $f(z) = \dfrac{z^2}{(z^2 - 3z + 2)^2}$, then $\displaystyle\oint_C f(z)\,dz$ is
+', '**Idea:** both poles are inside and the bottom''s degree is at least 2 more than the top''s, so the residues add to 0. See *Series, residues and the residue theorem → Worked example 7*.
+
+**Steps:**
+- $z^2 - 3z + 2 = (z - 1)(z - 2)$, so $f = \dfrac{z^2}{(z - 1)^2(z - 2)^2}$: double poles at 1 and 2, both inside $|z| = 4$.
+- Top degree 2, bottom degree 4, and $4 \ge 2 + 2$: the residues add to 0.
+- Check: residue at 1 $= \dfrac{d}{dz}\dfrac{z^2}{(z - 2)^2}\Big|_{z = 1} = \dfrac{2z(z - 2) - 2z^2}{(z - 2)^3}\Big|_{z = 1} = \dfrac{-2 - 2}{-1} = 4$; residue at 2 $= \dfrac{d}{dz}\dfrac{z^2}{(z - 1)^2}\Big|_{z = 2} = \dfrac{2z(z - 1) - 2z^2}{(z - 1)^3}\Big|_{z = 2} = \dfrac{4 - 8}{1} = -4$. Sum 0.
+- Integral $= 0$. **(B)**.
+
+Official key: B.
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2018-35', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'If $C$ is a circle $|z| = 4$ and $f(z) = \dfrac{z^2}{(z^2 - 3z + 2)^2}$, then $\displaystyle\ointC f(z)\,dz$ is'), stem_md = 'If $C$ is a circle $|z| = 4$ and $f(z) = \dfrac{z^2}{(z^2 - 3z + 2)^2}$, then $\displaystyle\oint_C f(z)\,dz$ is
+', solution_md = '**Idea:** both poles are inside and the bottom''s degree is at least 2 more than the top''s, so the residues add to 0. See *Series, residues and the residue theorem → Worked example 7*.
+
+**Steps:**
+- $z^2 - 3z + 2 = (z - 1)(z - 2)$, so $f = \dfrac{z^2}{(z - 1)^2(z - 2)^2}$: double poles at 1 and 2, both inside $|z| = 4$.
+- Top degree 2, bottom degree 4, and $4 \ge 2 + 2$: the residues add to 0.
+- Check: residue at 1 $= \dfrac{d}{dz}\dfrac{z^2}{(z - 2)^2}\Big|_{z = 1} = \dfrac{2z(z - 2) - 2z^2}{(z - 2)^3}\Big|_{z = 1} = \dfrac{-2 - 2}{-1} = 4$; residue at 2 $= \dfrac{d}{dz}\dfrac{z^2}{(z - 1)^2}\Big|_{z = 2} = \dfrac{2z(z - 1) - 2z^2}{(z - 1)^3}\Big|_{z = 2} = \dfrac{4 - 8}{1} = -4$. Sum 0.
+- Integral $= 0$. **(B)**.
+
+Official key: B.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2018-35', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2018'), '35', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('35');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '1', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '0', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$-1$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$-2$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('cv-residues');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'cv-residues';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2026-62';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2026', '62')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The magnitude of the contour integral $$\ointC \left(\frac{(z + 1)^2}{(z - i)(z - 2)}\right) dz$$ over the contour $C: |z - 2 - i| = 3/2$ is (Round off to...', 'The magnitude of the contour integral
+
+$$\oint_C \left(\frac{(z + 1)^2}{(z - i)(z - 2)}\right) dz$$
+
+over the contour $C: |z - 2 - i| = 3/2$ is __________ (Round off to two decimal places)
+
+Note: $z$ is a complex variable and $i = \sqrt{-1}$
+', '**Idea:** the circle has centre $2 + i$ and radius $1.5$; find which pole is inside, then take the modulus. See *Series, residues and the residue theorem → Worked example 6* and the last *watch out* line.
+
+**Steps:**
+- Distance of $i$ from $2 + i$: 2, outside. Distance of $2$ from $2 + i$: 1, inside.
+- Residue at 2: $\dfrac{(2 + 1)^2}{2 - i} = \dfrac{9}{2 - i}$.
+- Integral $= 2\pi i \cdot \dfrac{9}{2 - i}$. Its modulus is $\dfrac{2\pi \times 9}{|2 - i|} = \dfrac{18\pi}{\sqrt5} \approx 25.29$.
+
+**Trap:** 56.55 is $18\pi$ without dividing by $|2 - i| = \sqrt5$. Taking both poles as inside gives a different number.
+', 'READY', 'NAT', 25.28, 25.3, 3, 'UNVERIFIED', 'gate-2026-62', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The magnitude of the contour integral $$\ointC \left(\frac{(z + 1)^2}{(z - i)(z - 2)}\right) dz$$ over the contour $C: |z - 2 - i| = 3/2$ is (Round off to...'), stem_md = 'The magnitude of the contour integral
+
+$$\oint_C \left(\frac{(z + 1)^2}{(z - i)(z - 2)}\right) dz$$
+
+over the contour $C: |z - 2 - i| = 3/2$ is __________ (Round off to two decimal places)
+
+Note: $z$ is a complex variable and $i = \sqrt{-1}$
+', solution_md = '**Idea:** the circle has centre $2 + i$ and radius $1.5$; find which pole is inside, then take the modulus. See *Series, residues and the residue theorem → Worked example 6* and the last *watch out* line.
+
+**Steps:**
+- Distance of $i$ from $2 + i$: 2, outside. Distance of $2$ from $2 + i$: 1, inside.
+- Residue at 2: $\dfrac{(2 + 1)^2}{2 - i} = \dfrac{9}{2 - i}$.
+- Integral $= 2\pi i \cdot \dfrac{9}{2 - i}$. Its modulus is $\dfrac{2\pi \times 9}{|2 - i|} = \dfrac{18\pi}{\sqrt5} \approx 25.29$.
+
+**Trap:** 56.55 is $18\pi$ without dividing by $|2 - i| = \sqrt5$. Taking both poles as inside gives a different number.
+', status = 'READY', answer_type = 'NAT', nat_min = 25.28, nat_max = 25.3, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'gate-2026-62', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2026'), '62', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('62');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '25.29', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '11.31', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '56.55', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0.00', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('cv-residues');
 -- mock tests
 -- fixes
 UPDATE question SET subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths'), topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'la-cayley-hamilton'), updated_at = now() WHERE id IN (SELECT qs.question_id FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'APDCL-2023' AND qs.q_no = '27') AND content_key IS NULL AND EXISTS (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'la-cayley-hamilton');
@@ -10184,10 +11881,12 @@ UPDATE question SET subject_id = (SELECT id FROM subject WHERE slug = 'engineeri
 UPDATE question SET subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths'), topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'prob-discrete-distributions'), updated_at = now() WHERE id IN (SELECT qs.question_id FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'APDCL-2023' AND qs.q_no = '36') AND content_key IS NULL AND EXISTS (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'prob-discrete-distributions');
 UPDATE question SET subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths'), topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'prob-statistics'), updated_at = now() WHERE id IN (SELECT qs.question_id FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-2014' AND qs.q_no = 'S3-Q27') AND content_key IS NULL AND EXISTS (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'prob-statistics');
 UPDATE question SET subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths'), topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'vec-line-integrals'), updated_at = now() WHERE id IN (SELECT qs.question_id FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'APDCL-2023' AND qs.q_no = '30') AND content_key IS NULL AND EXISTS (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'vec-line-integrals');
+UPDATE question SET subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths'), topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'cv-analytic-functions'), updated_at = now() WHERE id IN (SELECT qs.question_id FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'APDCL-2023' AND qs.q_no = '33') AND content_key IS NULL AND EXISTS (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'cv-analytic-functions');
+UPDATE question SET subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths'), topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'cv-residues'), updated_at = now() WHERE id IN (SELECT qs.question_id FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'APDCL-2023' AND qs.q_no = '34') AND content_key IS NULL AND EXISTS (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'cv-residues');
 -- clean-up
 DELETE FROM question_link l WHERE NOT EXISTS (SELECT 1 FROM question_source qs WHERE qs.question_id = l.gate_question_id) OR NOT EXISTS (SELECT 1 FROM question_source qs WHERE qs.question_id = l.state_question_id);
 DELETE FROM question q WHERE q.origin = 'PYQ' AND NOT EXISTS (SELECT 1 FROM question_source qs WHERE qs.question_id = q.id) AND NOT EXISTS (SELECT 1 FROM attempt a WHERE a.question_id = q.id) AND NOT EXISTS (SELECT 1 FROM user_question_state u WHERE u.question_id = q.id) AND NOT EXISTS (SELECT 1 FROM test_question tq WHERE tq.question_id = q.id);
-DELETE FROM syllabus_item_topic st USING topic t WHERE st.topic_id = t.id AND t.subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND t.slug IN ('matrices-cayley-hamilton-23', 'matrices-singular-matrix-24', 'matrices-rank-176', 'matrices-determinant-gram-192', 'matrices-eigenvalues-193', 'matrices-pseudo-inverse-207', 'matrices-orthogonal-209', 'matrices-system-of-linear-equations-225', 'matrices-lu-decomposition-231', 'vector-algebra-orthogonality-232', 'matrices-eigenvalues-eigenvectors-245', 'matrices-eigenvalues-determinant-265', 'matrices-rank-linear-equations-276', 'matrices-eigenvalues-trace-determinant-310', 'matrices-inverse-320', 'matrices-types-symmetric-skew-symmetric-336', 'linear-algebra-vectors-planes-345', 'linear-algebra-transformation-matrix-346', 'linear-algebra-linear-independence-370', 'matrices-orthogonal-matrices-372', 'calculus-maxima-minima-205', 'calculus-definite-integral-25', 'calculus-continuity-differentiability-299', 'calculus-differentiability-360', 'calculus-mean-value-theorem-247', 'calculus-area-350', 'calculus-chain-rule-28', 'calculus-partial-derivatives-303', 'calculus-double-integral-222', 'calculus-series-292', 'series-expansions-taylor-358', 'algebra-roots-of-polynomial-227', 'algebra-roots-of-polynomials-324', 'algebra-simultaneous-equations-304', 'coordinate-geometry-circles-330', 'probability-31', 'probability-binomial-32', 'probability-statistics-estimators-347', 'vector-calculus-line-integral-26', 'vector-calculus-divergence-175', 'vector-calculus-divergence-theorem-343', 'vector-calculus-gradient-directional-derivative-342', 'vector-calculus-directional-derivative-308', 'vector-calculus-integral-theorems-277');
-DELETE FROM topic t WHERE t.subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND t.slug IN ('matrices-cayley-hamilton-23', 'matrices-singular-matrix-24', 'matrices-rank-176', 'matrices-determinant-gram-192', 'matrices-eigenvalues-193', 'matrices-pseudo-inverse-207', 'matrices-orthogonal-209', 'matrices-system-of-linear-equations-225', 'matrices-lu-decomposition-231', 'vector-algebra-orthogonality-232', 'matrices-eigenvalues-eigenvectors-245', 'matrices-eigenvalues-determinant-265', 'matrices-rank-linear-equations-276', 'matrices-eigenvalues-trace-determinant-310', 'matrices-inverse-320', 'matrices-types-symmetric-skew-symmetric-336', 'linear-algebra-vectors-planes-345', 'linear-algebra-transformation-matrix-346', 'linear-algebra-linear-independence-370', 'matrices-orthogonal-matrices-372', 'calculus-maxima-minima-205', 'calculus-definite-integral-25', 'calculus-continuity-differentiability-299', 'calculus-differentiability-360', 'calculus-mean-value-theorem-247', 'calculus-area-350', 'calculus-chain-rule-28', 'calculus-partial-derivatives-303', 'calculus-double-integral-222', 'calculus-series-292', 'series-expansions-taylor-358', 'algebra-roots-of-polynomial-227', 'algebra-roots-of-polynomials-324', 'algebra-simultaneous-equations-304', 'coordinate-geometry-circles-330', 'probability-31', 'probability-binomial-32', 'probability-statistics-estimators-347', 'vector-calculus-line-integral-26', 'vector-calculus-divergence-175', 'vector-calculus-divergence-theorem-343', 'vector-calculus-gradient-directional-derivative-342', 'vector-calculus-directional-derivative-308', 'vector-calculus-integral-theorems-277') AND NOT EXISTS (SELECT 1 FROM question x WHERE x.topic_id = t.id) AND NOT EXISTS (SELECT 1 FROM concept_section c WHERE c.topic_id = t.id) AND NOT EXISTS (SELECT 1 FROM syllabus_item_topic st WHERE st.topic_id = t.id);
+DELETE FROM syllabus_item_topic st USING topic t WHERE st.topic_id = t.id AND t.subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND t.slug IN ('matrices-cayley-hamilton-23', 'matrices-singular-matrix-24', 'matrices-rank-176', 'matrices-determinant-gram-192', 'matrices-eigenvalues-193', 'matrices-pseudo-inverse-207', 'matrices-orthogonal-209', 'matrices-system-of-linear-equations-225', 'matrices-lu-decomposition-231', 'vector-algebra-orthogonality-232', 'matrices-eigenvalues-eigenvectors-245', 'matrices-eigenvalues-determinant-265', 'matrices-rank-linear-equations-276', 'matrices-eigenvalues-trace-determinant-310', 'matrices-inverse-320', 'matrices-types-symmetric-skew-symmetric-336', 'linear-algebra-vectors-planes-345', 'linear-algebra-transformation-matrix-346', 'linear-algebra-linear-independence-370', 'matrices-orthogonal-matrices-372', 'calculus-maxima-minima-205', 'calculus-definite-integral-25', 'calculus-continuity-differentiability-299', 'calculus-differentiability-360', 'calculus-mean-value-theorem-247', 'calculus-area-350', 'calculus-chain-rule-28', 'calculus-partial-derivatives-303', 'calculus-double-integral-222', 'calculus-series-292', 'series-expansions-taylor-358', 'algebra-roots-of-polynomial-227', 'algebra-roots-of-polynomials-324', 'algebra-simultaneous-equations-304', 'coordinate-geometry-circles-330', 'probability-31', 'probability-binomial-32', 'probability-statistics-estimators-347', 'vector-calculus-line-integral-26', 'vector-calculus-divergence-175', 'vector-calculus-divergence-theorem-343', 'vector-calculus-gradient-directional-derivative-342', 'vector-calculus-directional-derivative-308', 'vector-calculus-integral-theorems-277', 'complex-variables-residue-30', 'complex-variables-analytic-functions-29', 'complex-variables-complex-numbers-236', 'complex-variables-complex-plane-229', 'complex-variables-contour-integral-186', 'complex-variables-line-integral-300');
+DELETE FROM topic t WHERE t.subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND t.slug IN ('matrices-cayley-hamilton-23', 'matrices-singular-matrix-24', 'matrices-rank-176', 'matrices-determinant-gram-192', 'matrices-eigenvalues-193', 'matrices-pseudo-inverse-207', 'matrices-orthogonal-209', 'matrices-system-of-linear-equations-225', 'matrices-lu-decomposition-231', 'vector-algebra-orthogonality-232', 'matrices-eigenvalues-eigenvectors-245', 'matrices-eigenvalues-determinant-265', 'matrices-rank-linear-equations-276', 'matrices-eigenvalues-trace-determinant-310', 'matrices-inverse-320', 'matrices-types-symmetric-skew-symmetric-336', 'linear-algebra-vectors-planes-345', 'linear-algebra-transformation-matrix-346', 'linear-algebra-linear-independence-370', 'matrices-orthogonal-matrices-372', 'calculus-maxima-minima-205', 'calculus-definite-integral-25', 'calculus-continuity-differentiability-299', 'calculus-differentiability-360', 'calculus-mean-value-theorem-247', 'calculus-area-350', 'calculus-chain-rule-28', 'calculus-partial-derivatives-303', 'calculus-double-integral-222', 'calculus-series-292', 'series-expansions-taylor-358', 'algebra-roots-of-polynomial-227', 'algebra-roots-of-polynomials-324', 'algebra-simultaneous-equations-304', 'coordinate-geometry-circles-330', 'probability-31', 'probability-binomial-32', 'probability-statistics-estimators-347', 'vector-calculus-line-integral-26', 'vector-calculus-divergence-175', 'vector-calculus-divergence-theorem-343', 'vector-calculus-gradient-directional-derivative-342', 'vector-calculus-directional-derivative-308', 'vector-calculus-integral-theorems-277', 'complex-variables-residue-30', 'complex-variables-analytic-functions-29', 'complex-variables-complex-numbers-236', 'complex-variables-complex-plane-229', 'complex-variables-contour-integral-186', 'complex-variables-line-integral-300') AND NOT EXISTS (SELECT 1 FROM question x WHERE x.topic_id = t.id) AND NOT EXISTS (SELECT 1 FROM concept_section c WHERE c.topic_id = t.id) AND NOT EXISTS (SELECT 1 FROM syllabus_item_topic st WHERE st.topic_id = t.id);
 UPDATE topic t SET chapter_id = NULL, updated_at = now() WHERE t.subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND t.chapter_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM question x WHERE x.topic_id = t.id) AND NOT EXISTS (SELECT 1 FROM concept_section c WHERE c.topic_id = t.id);
 END $ppimport$;

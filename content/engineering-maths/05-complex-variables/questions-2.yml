@@ -1,0 +1,368 @@
+# Complex variables PYQs, part 2: contour integrals, Cauchy's integral formula, residues (Dec 2026).
+# GATE EE 2007-2026. Exam questions keep their original wording.
+# status: OFFICIAL_KEY = agrees with the official key printed in our copy of the paper;
+# UNVERIFIED = solved by us and checked by calculation (no official key in our copy of that paper).
+# GATE 2016 S1-Q5 moved here from content/gate-papers/2016-set1.yml (same key), now that its chapter is written.
+
+# ---------------- Contour integrals and Cauchy's theorem ----------------
+
+- key: gate-2017_1-28
+  topic: cv-cauchy-theorem
+  sources: [{code: GATE-2017_1, q: "28", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    Consider the line integral $I = \displaystyle\int_C (x^2 + iy^2)\,dz$, where $z = x + iy$. The line $C$ is shown in the figure below.
+
+    *(Figure: the straight line $C$ from $(0, 0)$ to the point $(1, i)$, that is from $z = 0$ to $z = 1 + i$.)*
+
+    The value of $I$ is
+  options:
+    - {label: A, md: '$\dfrac12 i$'}
+    - {label: B, md: '$\dfrac23 i$', correct: true}
+    - {label: C, md: '$\dfrac34 i$'}
+    - {label: D, md: '$\dfrac45 i$'}
+  solution: |
+    **Idea:** the integrand is not analytic, so put in the path. See *Contour integrals and Cauchy's theorem → Worked example 2*.
+
+    **Steps:**
+    - On $C$, $y = x$, so $z = x(1 + i)$ and $dz = (1 + i)\,dx$, $0 \le x \le 1$.
+    - $x^2 + iy^2 = x^2(1 + i)$.
+    - $I = \displaystyle\int_0^1 x^2(1 + i)^2\,dx = \frac{(1 + i)^2}{3} = \frac{2i}{3}$. **(B)**.
+
+    **Trap:** $(1 + i)^2 = 2i$, not 2. Official key: B.
+
+- key: gate-2025-55
+  topic: cv-cauchy-theorem
+  sources: [{code: GATE-2025, q: "55", marks: 2}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  nat: {min: 0, max: 0}
+  stem: |
+    Let $C$ be a clockwise oriented closed curve in the complex plane defined by $|z| = 1$. Further, let $f(z) = jz$ be a complex function, where $j = \sqrt{-1}$. Then, $\displaystyle\oint_C f(z)\,dz =$ __________ (round off to the nearest integer).
+  options:
+    - {label: A, md: '0', correct: true}
+    - {label: B, md: '6'}
+    - {label: C, md: '$-6$'}
+    - {label: D, md: '3'}
+  solution: |
+    **Idea:** $jz$ is analytic everywhere, so Cauchy's theorem gives 0. See *Contour integrals and Cauchy's theorem → Worked example 7*.
+
+    **Steps:** $f(z) = jz$ is a polynomial, with no singular point. Round any closed curve, in either direction, $\oint f\,dz = 0$.
+
+    **Trap:** "clockwise" only changes the sign, and minus zero is zero. 6 is $2\pi$ rounded, which would come from $\oint \frac{dz}{z}$, not from this function.
+
+# ---------------- Cauchy's integral formula ----------------
+
+- key: gate-2012-3
+  topic: cv-integral-formula
+  sources: [{code: GATE-2012, q: "3", marks: 1}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Given $f(z) = \dfrac{1}{z + 1} - \dfrac{2}{z + 3}$. If $C$ is a counterclockwise path in the $z$-plane such that $|z + 1| = 1$, the value of $\dfrac{1}{2\pi j}\displaystyle\oint_C f(z)\,dz$ is
+  options:
+    - {label: A, md: '$-2$'}
+    - {label: B, md: '$-1$'}
+    - {label: C, md: '1', correct: true}
+    - {label: D, md: '2'}
+  solution: |
+    **Idea:** only the singular points inside the circle count. See *Cauchy's integral formula → Worked example 1* and the box on the factor $\frac{1}{2\pi i}$.
+
+    **Steps:**
+    - The circle has centre $-1$ and radius 1.
+    - $z = -1$ is the centre: inside. $z = -3$ is at distance 2: outside.
+    - $\dfrac{1}{2\pi j}\oint \dfrac{dz}{z + 1} = 1$, and the $\dfrac{2}{z + 3}$ part gives 0. **(C)**.
+
+    **Trap:** (B) counts both terms, as if $-3$ were inside: $1 - 2 = -1$. Official key: C.
+
+- key: gate-2007-40
+  topic: cv-integral-formula
+  sources: [{code: GATE-2007, q: "40", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    The value of $\displaystyle\oint_C \frac{dz}{(1 + z^2)}$ where $C$ is the contour $|z - i/2| = 1$ is
+  options:
+    - {label: A, md: '$2\pi i$'}
+    - {label: B, md: '$\pi$', correct: true}
+    - {label: C, md: '$\tan^{-1} z$'}
+    - {label: D, md: '$\pi i \tan^{-1} z$'}
+  solution: |
+    **Idea:** factor the bottom, keep the point inside, cover up. See *Cauchy's integral formula → Worked example 4*.
+
+    **Steps:**
+    - $1 + z^2 = (z - i)(z + i)$. The circle has centre $\tfrac i2$, radius 1.
+    - Distance of $i$ from $\tfrac i2$: $\tfrac12 < 1$, inside. Distance of $-i$: $\tfrac32 > 1$, outside.
+    - $\oint \dfrac{1/(z + i)}{z - i}\,dz = 2\pi i \times \dfrac{1}{2i} = \pi$. **(B)**.
+
+    **Trap:** (C) and (D) still contain $z$; a definite integral round a contour is a number. The contour is taken counter-clockwise, as usual when no direction is given.
+
+- key: gate-2018-13
+  topic: cv-integral-formula
+  sources: [{code: GATE-2018, q: "13", marks: 1}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    The value of the integral $\displaystyle\oint_C \frac{z + 1}{z^2 - 4}\,dz$ in counter clockwise direction around a circle $C$ of radius 1 with center at the point $z = -2$ is
+  options:
+    - {label: A, md: '$\dfrac{\pi i}{2}$', correct: true}
+    - {label: B, md: '$2\pi i$'}
+    - {label: C, md: '$-\dfrac{\pi i}{2}$'}
+    - {label: D, md: '$-2\pi i$'}
+  solution: |
+    **Idea:** only $z = -2$ is inside; cover up $(z + 2)$. See *Cauchy's integral formula → Worked example 4*.
+
+    **Steps:**
+    - $z^2 - 4 = (z - 2)(z + 2)$. The circle is centred at $-2$, so $-2$ is inside and $2$ (distance 4) is outside.
+    - $f(z) = \dfrac{z + 1}{z - 2}$, so $f(-2) = \dfrac{-1}{-4} = \dfrac14$.
+    - Integral $= 2\pi i \times \tfrac14 = \dfrac{\pi i}{2}$. **(A)**.
+
+    **Trap:** (C) comes from a sign slip in $f(-2)$. Official key: A.
+
+- key: gate-2020-5
+  topic: cv-integral-formula
+  sources: [{code: GATE-2020, q: "5", marks: 1}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    The value of the following complex integral, with $C$ representing the unit circle centered at origin in the counterclockwise sense, is:
+
+    $$\int_C \frac{z^2 + 1}{z^2 - 2z}\,dz$$
+  options:
+    - {label: A, md: '$8\pi i$'}
+    - {label: B, md: '$-8\pi i$'}
+    - {label: C, md: '$-\pi i$', correct: true}
+    - {label: D, md: '$\pi i$'}
+  solution: |
+    **Idea:** $z^2 - 2z = z(z - 2)$; only $z = 0$ is inside the unit circle. See *Cauchy's integral formula → Worked example 4*.
+
+    **Steps:**
+    - $f(z) = \dfrac{z^2 + 1}{z - 2}$, so $f(0) = -\dfrac12$.
+    - Integral $= 2\pi i \times \left(-\tfrac12\right) = -\pi i$. **(C)**.
+
+    **Trap:** (D) drops the minus sign of $0 - 2$. Official key: C.
+
+- key: gate-2017_2-27
+  topic: cv-integral-formula
+  sources: [{code: GATE-2017_2, q: "27", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    The value of the contour integral in the complex-plane
+
+    $$\oint \frac{z^3 - 2z + 3}{z - 2}\,dz$$
+
+    along the contour $|z| = 3$, taken counter-clockwise is
+  options:
+    - {label: A, md: '$-18\pi i$'}
+    - {label: B, md: '0'}
+    - {label: C, md: '$14\pi i$', correct: true}
+    - {label: D, md: '$48\pi i$'}
+  solution: |
+    **Idea:** $z = 2$ is inside $|z| = 3$; the top is a polynomial. See *Cauchy's integral formula → Worked example 2*.
+
+    **Steps:**
+    - $f(z) = z^3 - 2z + 3$, so $f(2) = 8 - 4 + 3 = 7$.
+    - Integral $= 2\pi i \times 7 = 14\pi i$. **(C)**.
+
+    Official key: C.
+
+- key: gate-2019-27
+  topic: cv-integral-formula
+  sources: [{code: GATE-2019, q: "27", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    The closed loop line integral
+
+    $$\oint_{|z| = 5} \frac{z^3 + z^2 + 8}{z + 2}\,dz$$
+
+    evaluated counter-clockwise, is
+  options:
+    - {label: A, md: '$+8j\pi$', correct: true}
+    - {label: B, md: '$-8j\pi$'}
+    - {label: C, md: '$-4j\pi$'}
+    - {label: D, md: '$+4j\pi$'}
+  solution: |
+    **Idea:** $z = -2$ is inside $|z| = 5$; put it in the top. See *Cauchy's integral formula → Worked example 2*.
+
+    **Steps:**
+    - $f(-2) = -8 + 4 + 8 = 4$.
+    - Integral $= 2\pi j \times 4 = 8j\pi$. **(A)**.
+
+    **Trap:** $(-2)^3 = -8$ and $(-2)^2 = +4$; mixing up those signs gives the other options. Official key: A.
+
+# ---------------- Series, residues and the residue theorem ----------------
+
+- key: gate-2014-s3-q26
+  topic: cv-residues
+  sources: [{code: GATE-2014, q: "S3-Q26", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Integration of the complex function $f(z) = \dfrac{z^2}{z^2 - 1}$, in the counterclockwise direction, around $|z - 1| = 1$, is
+  options:
+    - {label: A, md: '$-\pi i$'}
+    - {label: B, md: '0'}
+    - {label: C, md: '$\pi i$', correct: true}
+    - {label: D, md: '$2\pi i$'}
+  solution: |
+    **Idea:** poles at $\pm1$; only $z = 1$ is inside the circle centred at 1. See *Series, residues and the residue theorem → Worked example 6*.
+
+    **Steps:**
+    - Distance of $1$ from the centre 1: 0, inside. Distance of $-1$: 2, outside.
+    - Residue at $1$: $\dfrac{z^2}{z + 1}\Big|_{z = 1} = \dfrac12$.
+    - Integral $= 2\pi i \times \tfrac12 = \pi i$. **(C)**.
+
+    Official key: C.
+
+- key: gate-2013-36
+  topic: cv-residues
+  sources: [{code: GATE-2013, q: "36", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    $\displaystyle\oint \frac{z^2 - 4}{z^2 + 4}\,dz$ evaluated anticlockwise around the circle $|z - i| = 2$, where $i = \sqrt{-1}$, is
+  options:
+    - {label: A, md: '$-4\pi$', correct: true}
+    - {label: B, md: '0'}
+    - {label: C, md: '$2 + \pi$'}
+    - {label: D, md: '$2 + 2i$'}
+  solution: |
+    **Idea:** poles at $\pm 2i$; check which lies within 2 of the centre $i$. See *Series, residues and the residue theorem → Worked example 3*.
+
+    **Steps:**
+    - Distance of $2i$ from $i$: 1, inside. Distance of $-2i$: 3, outside.
+    - Residue at $2i$ by $p/q'$: $\dfrac{z^2 - 4}{2z}\Big|_{z = 2i} = \dfrac{-4 - 4}{4i} = \dfrac{-2}{i} = 2i$.
+    - Integral $= 2\pi i \times 2i = -4\pi$. **(A)**.
+
+    **Trap:** $i \times i = -1$ turns the answer into a real number. (C) and (D) mix real and imaginary parts in a way no residue sum can give.
+
+- key: gate2016-s1-q5
+  topic: cv-residues
+  sources: [{code: GATE-2016, q: "S1-Q5", marks: 1}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    The value of the integral
+
+    $$\oint_C \frac{2z + 5}{\left(z - \tfrac{1}{2}\right)\left(z^2 - 4z + 5\right)}\,dz$$
+
+    over the contour $|z| = 1$, taken in the anti-clockwise direction, would be
+  options:
+    - {label: A, md: '$\dfrac{24\pi i}{13}$'}
+    - {label: B, md: '$\dfrac{48\pi i}{13}$', correct: true}
+    - {label: C, md: '$\dfrac{24}{13}$'}
+    - {label: D, md: '$\dfrac{12}{13}$'}
+  solution: |
+    **Idea:** residue theorem with only the poles inside $|z| = 1$. See *Series, residues and the residue theorem → Worked example 6*.
+
+    **Steps:**
+    - Poles: $z = \tfrac12$, and the roots of $z^2 - 4z + 5 = 0$, which are $2 \pm i$ (modulus $\sqrt5 > 1$, outside).
+    - Residue at $\tfrac12$: top $2 \cdot \tfrac12 + 5 = 6$; rest of the bottom $\tfrac14 - 2 + 5 = \tfrac{13}{4}$; residue $= 6 \div \tfrac{13}{4} = \tfrac{24}{13}$.
+    - Integral $= 2\pi i \times \tfrac{24}{13} = \dfrac{48\pi i}{13}$. **(B)**.
+
+    **Trap:** (A) forgets the 2 in $2\pi i$; (C) and (D) have no $i$ at all. Official key: B.
+
+- key: gate-2021-28
+  topic: cv-residues
+  sources: [{code: GATE-2021, q: "28", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    Let $(-1 - j)$, $(3 - j)$, $(3 + j)$ and $(-1 + j)$ be the vertices of a rectangle $C$ in the complex plane. Assuming that $C$ is traversed in counter-clockwise direction, the value of the contour integral $\displaystyle\oint_C \frac{dz}{z^2(z - 4)}$ is
+  options:
+    - {label: A, md: '$j\pi/2$'}
+    - {label: B, md: '0'}
+    - {label: C, md: '$-j\pi/8$', correct: true}
+    - {label: D, md: '$j\pi/16$'}
+  solution: |
+    **Idea:** the rectangle runs from $x = -1$ to $3$ and $y = -1$ to $1$; it holds the double pole at 0 but not the pole at 4. See *Series, residues and the residue theorem → Worked example 4*.
+
+    **Steps:**
+    - $z = 0$ is inside; $z = 4$ is to the right of $x = 3$, outside.
+    - Double pole at 0: residue $= \dfrac{d}{dz}\left[\dfrac{1}{z - 4}\right]_{z = 0} = -\dfrac{1}{(0 - 4)^2} = -\dfrac{1}{16}$.
+    - Integral $= 2\pi j \times \left(-\tfrac{1}{16}\right) = -\dfrac{j\pi}{8}$. **(C)**.
+
+    **Trap:** cover-up alone at the double pole gives $-\tfrac14$ and the answer $-\tfrac{j\pi}{2}$, which is not an option; (B) would be right only if both poles were inside. Official key: C.
+
+- key: gate-2018-35
+  topic: cv-residues
+  sources: [{code: GATE-2018, q: "35", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    If $C$ is a circle $|z| = 4$ and $f(z) = \dfrac{z^2}{(z^2 - 3z + 2)^2}$, then $\displaystyle\oint_C f(z)\,dz$ is
+  options:
+    - {label: A, md: '1'}
+    - {label: B, md: '0', correct: true}
+    - {label: C, md: '$-1$'}
+    - {label: D, md: '$-2$'}
+  solution: |
+    **Idea:** both poles are inside and the bottom's degree is at least 2 more than the top's, so the residues add to 0. See *Series, residues and the residue theorem → Worked example 7*.
+
+    **Steps:**
+    - $z^2 - 3z + 2 = (z - 1)(z - 2)$, so $f = \dfrac{z^2}{(z - 1)^2(z - 2)^2}$: double poles at 1 and 2, both inside $|z| = 4$.
+    - Top degree 2, bottom degree 4, and $4 \ge 2 + 2$: the residues add to 0.
+    - Check: residue at 1 $= \dfrac{d}{dz}\dfrac{z^2}{(z - 2)^2}\Big|_{z = 1} = \dfrac{2z(z - 2) - 2z^2}{(z - 2)^3}\Big|_{z = 1} = \dfrac{-2 - 2}{-1} = 4$; residue at 2 $= \dfrac{d}{dz}\dfrac{z^2}{(z - 1)^2}\Big|_{z = 2} = \dfrac{2z(z - 1) - 2z^2}{(z - 1)^3}\Big|_{z = 2} = \dfrac{4 - 8}{1} = -4$. Sum 0.
+    - Integral $= 0$. **(B)**.
+
+    Official key: B.
+
+- key: gate-2026-62
+  topic: cv-residues
+  sources: [{code: GATE-2026, q: "62", marks: 2}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 3
+  status: UNVERIFIED
+  nat: {min: 25.28, max: 25.30}
+  stem: |
+    The magnitude of the contour integral
+
+    $$\oint_C \left(\frac{(z + 1)^2}{(z - i)(z - 2)}\right) dz$$
+
+    over the contour $C: |z - 2 - i| = 3/2$ is __________ (Round off to two decimal places)
+
+    Note: $z$ is a complex variable and $i = \sqrt{-1}$
+  options:
+    - {label: A, md: '25.29', correct: true}
+    - {label: B, md: '11.31'}
+    - {label: C, md: '56.55'}
+    - {label: D, md: '0.00'}
+  solution: |
+    **Idea:** the circle has centre $2 + i$ and radius $1.5$; find which pole is inside, then take the modulus. See *Series, residues and the residue theorem → Worked example 6* and the last *watch out* line.
+
+    **Steps:**
+    - Distance of $i$ from $2 + i$: 2, outside. Distance of $2$ from $2 + i$: 1, inside.
+    - Residue at 2: $\dfrac{(2 + 1)^2}{2 - i} = \dfrac{9}{2 - i}$.
+    - Integral $= 2\pi i \cdot \dfrac{9}{2 - i}$. Its modulus is $\dfrac{2\pi \times 9}{|2 - i|} = \dfrac{18\pi}{\sqrt5} \approx 25.29$.
+
+    **Trap:** 56.55 is $18\pi$ without dividing by $|2 - i| = \sqrt5$. Taking both poles as inside gives a different number.

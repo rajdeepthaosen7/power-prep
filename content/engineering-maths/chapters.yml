@@ -92,8 +92,17 @@ chapters:
     name: Complex variables
     sort: 5
     description: Complex numbers and the complex plane, analytic functions and the Cauchy-Riemann equations, Cauchy's theorem and integral formula, Taylor and Laurent series, residues.
-    legacy_topics: [complex-variables-residue-30, complex-variables-analytic-functions-29, complex-variables-complex-numbers-236,
-                    complex-variables-complex-plane-229, complex-variables-contour-integral-186, complex-variables-line-integral-300]
+    dir: 05-complex-variables
+    topics:
+      - {slug: cv-complex-numbers, name: "Complex numbers and the complex plane", note: 01-complex-numbers.md}
+      - {slug: cv-analytic-functions, name: "Analytic functions and the Cauchy-Riemann equations", note: 02-analytic-functions.md}
+      - {slug: cv-cauchy-theorem, name: "Contour integrals and Cauchy's theorem", note: 03-cauchy-theorem.md}
+      - {slug: cv-integral-formula, name: "Cauchy's integral formula", note: 04-cauchy-integral-formula.md}
+      - {slug: cv-residues, name: "Series, residues and the residue theorem", note: 05-series-residues.md}
+      - {slug: cv-chapter-summary, name: "Complex variables at a glance", note: 06-chapter-summary.md}
+    # the earlier tagging topics are fully replaced by the topics above; their questions are re-tagged by the content files
+    retire_legacy_topics: [complex-variables-residue-30, complex-variables-analytic-functions-29, complex-variables-complex-numbers-236,
+                           complex-variables-complex-plane-229, complex-variables-contour-integral-186, complex-variables-line-integral-300]
 
   - slug: differential-equations
     name: Differential equations
@@ -129,3 +138,6 @@ fixes:
   - {source: GATE-2014, q: "S3-Q27", topic: prob-statistics}
   # APDCL 2023 Q30 (a line integral): paper text not in this repo yet, so a tagged skeleton
   - {source: APDCL-2023, q: "30", topic: vec-line-integrals}
+  # APDCL 2023 Q33 (an analytic function) and Q34 (a residue): paper text not in this repo yet, so tagged skeletons
+  - {source: APDCL-2023, q: "33", topic: cv-analytic-functions}
+  - {source: APDCL-2023, q: "34", topic: cv-residues}

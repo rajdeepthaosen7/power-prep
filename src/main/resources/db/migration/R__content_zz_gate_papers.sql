@@ -22114,64 +22114,6 @@ The bracket grows by 2 for each unit of $t$: $1, 3, 5$. So $5e^{-2}$.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$7e^{-2}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   tid := NULL; subj := NULL; qid := NULL;
-  SELECT id INTO qid FROM question WHERE content_key = 'gate2016-s1-q5';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2016', 'S1-Q5')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'complex-variables-residue-30' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2016-s1-q5: unknown topic complex-variables-residue-30'; END IF;
-  IF qid IS NULL THEN
-    IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2016-s1-q5: no skeleton row, give a topic'; END IF;
-    INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'The value of the integral $$\ointC \frac{2z + 5}{\left(z - \tfrac{1}{2}\right)\left(z^2 - 4z + 5\right)}\,dz$$ over the contour $|z| = 1$, taken in the...', 'The value of the integral
-$$\oint_C \frac{2z + 5}{\left(z - \tfrac{1}{2}\right)\left(z^2 - 4z + 5\right)}\,dz$$
-over the contour $|z| = 1$, taken in the anti-clockwise direction, would be
-', '**Idea used (residue theorem):** $\oint_C f(z)\,dz = 2\pi i \times$ (sum of the residues of the poles **inside** $C$).
-
-1. Poles: $z = \tfrac12$, and the roots of $z^2 - 4z + 5 = 0$, which are $z = 2 \pm i$.
-2. Inside the unit circle: $|\tfrac12| = 0.5 < 1$, yes. $|2 \pm i| = \sqrt{5} \approx 2.24 > 1$, no. Only $z = \tfrac12$ counts.
-3. Residue at $z = \tfrac12$: put $z = \tfrac12$ in everything except the factor $(z - \tfrac12)$:
-   - top: $2 \times \tfrac12 + 5 = 6$
-   - bottom: $\tfrac14 - 2 + 5 = \tfrac{13}{4}$
-   - residue $= 6 \div \tfrac{13}{4} = \tfrac{24}{13}$.
-4. Integral $= 2\pi i \times \tfrac{24}{13} = \tfrac{48\pi i}{13}$.
-
-**Without a calculator:** a closed contour integral that encloses a pole always carries $2\pi i$, so (C) and (D) are out.
-(A) is the common slip of forgetting the 2 in $2\pi i$.
-
-**Answer: (B).**
-', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2016-s1-q5', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The value of the integral $$\ointC \frac{2z + 5}{\left(z - \tfrac{1}{2}\right)\left(z^2 - 4z + 5\right)}\,dz$$ over the contour $|z| = 1$, taken in the...'), stem_md = 'The value of the integral
-$$\oint_C \frac{2z + 5}{\left(z - \tfrac{1}{2}\right)\left(z^2 - 4z + 5\right)}\,dz$$
-over the contour $|z| = 1$, taken in the anti-clockwise direction, would be
-', solution_md = '**Idea used (residue theorem):** $\oint_C f(z)\,dz = 2\pi i \times$ (sum of the residues of the poles **inside** $C$).
-
-1. Poles: $z = \tfrac12$, and the roots of $z^2 - 4z + 5 = 0$, which are $z = 2 \pm i$.
-2. Inside the unit circle: $|\tfrac12| = 0.5 < 1$, yes. $|2 \pm i| = \sqrt{5} \approx 2.24 > 1$, no. Only $z = \tfrac12$ counts.
-3. Residue at $z = \tfrac12$: put $z = \tfrac12$ in everything except the factor $(z - \tfrac12)$:
-   - top: $2 \times \tfrac12 + 5 = 6$
-   - bottom: $\tfrac14 - 2 + 5 = \tfrac{13}{4}$
-   - residue $= 6 \div \tfrac{13}{4} = \tfrac{24}{13}$.
-4. Integral $= 2\pi i \times \tfrac{24}{13} = \tfrac{48\pi i}{13}$.
-
-**Without a calculator:** a closed contour integral that encloses a pole always carries $2\pi i$, so (C) and (D) are out.
-(A) is the common slip of forgetting the 2 in $2\pi i$.
-
-**Answer: (B).**
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s1-q5', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S1-Q5', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\dfrac{24\pi i}{13}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\dfrac{48\pi i}{13}$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\dfrac{24}{13}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\dfrac{12}{13}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate2016-s1-q6';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -24551,54 +24493,6 @@ is ________.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '6', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '4', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '7', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  tid := NULL; subj := NULL; qid := NULL;
-  SELECT id INTO qid FROM question WHERE content_key = 'gate2016-s2-q6';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2016', 'S2-Q6')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'complex-variables-analytic-functions-29' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2016-s2-q6: unknown topic complex-variables-analytic-functions-29'; END IF;
-  IF qid IS NULL THEN
-    IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2016-s2-q6: no skeleton row, give a topic'; END IF;
-    INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'Consider the function $f(z) = z + z^$ where $z$ is a complex variable and $z^$ denotes its complex conjugate. Which one of the following is TRUE?', 'Consider the function $f(z) = z + z^*$ where $z$ is a complex variable and $z^*$ denotes its complex conjugate. Which one of the
-following is TRUE?
-', '**Idea used:** write $z = x + jy$ and test the Cauchy-Riemann equations $u_x = v_y$, $u_y = -v_x$.
-
-1. $f = (x + jy) + (x - jy) = 2x$. So $u = 2x$ and $v = 0$.
-2. $2x$ is a polynomial, so $f$ is **continuous** everywhere.
-3. $u_x = 2$ but $v_y = 0$. Cauchy-Riemann fails everywhere, so $f$ is **not analytic** anywhere.
-
-**Without a calculator:** any function that contains $z^*$ in an essential way (here it does not cancel) is not analytic.
-And sums of continuous functions are continuous.
-
-**Answer: (B).**
-', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2016-s2-q6', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Consider the function $f(z) = z + z^$ where $z$ is a complex variable and $z^$ denotes its complex conjugate. Which one of the following is TRUE?'), stem_md = 'Consider the function $f(z) = z + z^*$ where $z$ is a complex variable and $z^*$ denotes its complex conjugate. Which one of the
-following is TRUE?
-', solution_md = '**Idea used:** write $z = x + jy$ and test the Cauchy-Riemann equations $u_x = v_y$, $u_y = -v_x$.
-
-1. $f = (x + jy) + (x - jy) = 2x$. So $u = 2x$ and $v = 0$.
-2. $2x$ is a polynomial, so $f$ is **continuous** everywhere.
-3. $u_x = 2$ but $v_y = 0$. Cauchy-Riemann fails everywhere, so $f$ is **not analytic** anywhere.
-
-**Without a calculator:** any function that contains $z^*$ in an essential way (here it does not cancel) is not analytic.
-And sums of continuous functions are continuous.
-
-**Answer: (B).**
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q6', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S2-Q6', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$f(z)$ is both continuous and analytic', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$f(z)$ is continuous but not analytic', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$f(z)$ is not continuous but is analytic', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$f(z)$ is neither continuous nor analytic', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate2016-s2-q8';
