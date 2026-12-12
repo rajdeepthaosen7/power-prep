@@ -8,6 +8,7 @@
 #   2.4 (the options are garbled in our copy); 2.11 (with the given data no option fits); 2.12 (P1 and P3 come out
 #   equal, so the figure in our copy does not settle one answer).
 # 8085 questions are in the 8085 chapter (content/8085-microprocessor), so not here: 2.20.
+# Figures are drawn from the original paper (figures/build_2001.py); each keeps its old word description as alt text.
 paper: {source: GATE-2001, q_prefix: "", key_prefix: gate2001, title: "GATE EE 2001"}
 questions:
   - n: "1.5"
@@ -104,9 +105,9 @@ questions:
     topic: ct5-nyquist
     status: REVIEWED
     stem: |
-      The polar plot of a type-1, 3-pole, open-loop system (all open-loop poles in the left half plane or at the origin)
-      comes in from infinity at the bottom as $\omega \to 0$, crosses the negative real axis at −1.42, and ends at the origin
-      as $\omega \to \infty$. The closed loop system is
+      The polar plot of a type-1, 3-pole, open-loop system is shown in the figure. The closed loop system is
+
+      ![The polar plot of a type-1, 3-pole open-loop system with all open-loop poles in the left half plane or at the origin: it comes in from infinity at the bottom as omega goes to 0, crosses the negative real axis at -1.42, and ends at the origin as omega goes to infinity](fig:q-gate2001-1-14)
     options:
       - {label: A, md: 'always stable'}
       - {label: B, md: 'marginally stable'}
@@ -256,9 +257,10 @@ questions:
     topic: ec2-star-delta
     status: REVIEWED
     stem: |
-      In a star network, resistors $R_A$, $R_B$, $R_C$ go from a common point to terminals A, B, C. The resistance between
-      terminals A and B with C open is 6 Ω, between B and C with A open is 11 Ω, and between C and A with B open is 9 Ω.
-      Then
+      Consider the star network shown in the figure. The resistance between terminals A and B with C open is 6 Ω, between
+      terminals B and C with A open is 11 Ω, and between terminals C and A with B open is 9 Ω. Then
+
+      ![A star network: resistors RA, RB, RC go from a common point to terminals A, B, C](fig:q-gate2001-2-3)
     options:
       - {label: A, md: '$R_A = 4$ Ω, $R_B = 2$ Ω, $R_C = 5$ Ω'}
       - {label: B, md: '$R_A = 2$ Ω, $R_B = 4$ Ω, $R_C = 7$ Ω', correct: true}
@@ -439,9 +441,10 @@ questions:
     topic: ct5-bode
     status: REVIEWED
     stem: |
-      The asymptotic log-magnitude plot of a minimum phase system with real poles and one zero has these features: slope
-      −40 dB/dec at low frequency, with the line at 54 dB when $\omega = 0.1$ rad/s; the slope changes to −60 dB/dec at
-      2 rad/s, back to −40 dB/dec at 5 rad/s, and to −60 dB/dec at 25 rad/s. Its transfer function is
+      The asymptotic approximation of the log-magnitude versus frequency plot of a minimum phase system with real poles
+      and one zero is shown in the figure. Its transfer function is
+
+      ![Asymptotic log-magnitude plot: slope -40 dB/dec at low frequency, with the line at 54 dB when omega = 0.1 rad/s; the slope changes to -60 dB/dec at 2 rad/s, back to -40 dB/dec at 5 rad/s, and to -60 dB/dec at 25 rad/s](fig:q-gate2001-2-16)
     options:
       - {label: A, md: '$\dfrac{20(s + 5)}{s(s + 2)(s + 25)}$'}
       - {label: B, md: '$\dfrac{10(s + 5)}{(s + 2)^2(s + 25)}$'}
