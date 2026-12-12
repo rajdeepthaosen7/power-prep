@@ -63,7 +63,7 @@ Static GK is the one part of Paper II where thinking does not help and memory do
 
 ## Abbreviations often asked
 
-**GPT** (ChatGPT) = **Generative Pre-trained Transformer**; ISRO = Indian Space Research Organisation; NITI = National Institution for Transforming India; SEBI = Securities and Exchange Board of India; UPI = Unified Payments Interface; GST = Goods and Services Tax; WHO = World Health Organization; NATO = North Atlantic Treaty Organization; BRICS = Brazil, Russia, India, China, South Africa (expanded); OPEC = Organization of the Petroleum Exporting Countries; LIGO = Laser Interferometer Gravitational-wave Observatory.
+**GPT** (ChatGPT) = **Generative Pre-trained Transformer**; ISRO = Indian Space Research Organisation; NITI = National Institution for Transforming India; SEBI = Securities and Exchange Board of India; UPI = Unified Payments Interface; GST = Goods and Services Tax; WHO = World Health Organization; NATO = North Atlantic Treaty Organization; BRICS = Brazil, Russia, India, China, South Africa, joined by Egypt, Ethiopia, Iran and the UAE (2024) and Indonesia (January 2025); OPEC = Organization of the Petroleum Exporting Countries; LIGO = Laser Interferometer Gravitational-wave Observatory.
 
 ## How the exam asks it
 
