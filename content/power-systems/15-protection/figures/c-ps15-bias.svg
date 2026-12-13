@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" viewBox="0 0 720 300">
+<line x1="90.0" y1="270.0" x2="541.0" y2="270.0" stroke="currentColor" stroke-width="1.4"/><polygon points="550.0,270.0 541.0,274.1 541.0,265.9" fill="currentColor"/>
+<line x1="90.0" y1="270.0" x2="90.0" y2="39.0" stroke="currentColor" stroke-width="1.4"/><polygon points="90.0,30.0 94.0,39.0 86.0,39.0" fill="currentColor"/>
+<text x="554.0" y="274.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">through current (restraint)</text>
+<text x="96.0" y="22.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">difference current (operate)</text>
+<polygon points="90.0,50.0 90.0,252.0 150.0,252.0 530.0,138.0 530.0,50.0" stroke="#e5484d" stroke-width="0" fill="#e5484d" fill-opacity="0.1"/>
+<polyline points="90.0,252.0 150.0,252.0 530.0,138.0" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="230.0" y="100.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">TRIP</text>
+<text x="330.0" y="256.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">NO TRIP</text>
+<text x="524.0" y="128.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">slope = bias, say 30 %</text>
+<circle cx="480.0" cy="210.0" r="6" fill="#1f9d55"/>
+<text x="480.0" y="234.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">through-fault with CT error</text>
+<circle cx="210.0" cy="130.0" r="6" fill="#e5484d"/>
+<text x="222.0" y="134.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">internal fault</text>
+<text x="84.0" y="256.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">pick-up</text>
+</svg>
