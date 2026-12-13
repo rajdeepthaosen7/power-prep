@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" viewBox="0 0 460 240">
+<line x1="80.0" y1="150.0" x2="300.0" y2="60.0" stroke="currentColor" stroke-width="2.2"/>
+<line x1="300.0" y1="60.0" x2="300.0" y2="210.0" stroke="#e5484d" stroke-width="2.2" stroke-dasharray="6 4"/>
+<line x1="300.0" y1="210.0" x2="80.0" y2="150.0" stroke="currentColor" stroke-width="2.2"/>
+<circle cx="80.0" cy="150.0" r="5" fill="currentColor"/>
+<text x="70.0" y="154.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-weight="bold">A (supply)</text>
+<circle cx="300.0" cy="60.0" r="5" fill="currentColor"/>
+<text x="310.0" y="64.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="bold">B: 60 A load</text>
+<circle cx="300.0" cy="210.0" r="5" fill="currentColor"/>
+<text x="310.0" y="214.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="bold">C: 40 A load</text>
+<text x="170.0" y="80.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">AB: 65 A (0.1 Ω)</text>
+<text x="185.0" y="205.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">AC: 35 A (0.2 Ω)</text>
+<text x="312.0" y="140.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">BC: 5 A (0.1 Ω)</text>
+<text x="312.0" y="156.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">least: open here</text>
+</svg>
