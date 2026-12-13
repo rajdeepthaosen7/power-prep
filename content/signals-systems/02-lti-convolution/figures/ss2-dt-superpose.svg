@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" viewBox="0 0 780 430">
+<line x1="40.0" y1="108.0" x2="260.0" y2="108.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="262.0,108.0 256.0,105.0 256.0,111.0" fill="currentColor"/>
+<line x1="66.7" y1="108.0" x2="66.7" y2="20.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="66.7,18.0 63.7,24.0 69.7,24.0" fill="currentColor"/>
+<text x="266.0" y="108.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">n</text>
+<text x="73.7" y="20.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">x[n]</text>
+<text x="59.7" y="119.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="66.7" y1="108.0" x2="66.7" y2="60.9" stroke="#2f6bff" stroke-width="2.0"/><circle cx="66.7" cy="60.9" r="3.6" fill="#2f6bff"/>
+<text x="75.7" y="56.9" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">2</text>
+<line x1="100.0" y1="108.0" x2="100.0" y2="84.5" stroke="#1f9d55" stroke-width="2.0"/><circle cx="100.0" cy="84.5" r="3.6" fill="#1f9d55"/>
+<text x="109.0" y="80.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">1</text>
+<line x1="133.3" y1="108.0" x2="133.3" y2="37.4" stroke="#d9822b" stroke-width="2.0"/><circle cx="133.3" cy="37.4" r="3.6" fill="#d9822b"/>
+<text x="142.3" y="33.4" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#d9822b">3</text>
+<line x1="100.0" y1="105.0" x2="100.0" y2="111.0" stroke="currentColor" stroke-width="1.2"/><text x="100.0" y="121.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="133.3" y1="105.0" x2="133.3" y2="111.0" stroke="currentColor" stroke-width="1.2"/><text x="133.3" y="121.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="166.7" y1="105.0" x2="166.7" y2="111.0" stroke="currentColor" stroke-width="1.2"/><text x="166.7" y="121.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3</text>
+<line x1="200.0" y1="105.0" x2="200.0" y2="111.0" stroke="currentColor" stroke-width="1.2"/><text x="200.0" y="121.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4</text>
+<line x1="233.3" y1="105.0" x2="233.3" y2="111.0" stroke="currentColor" stroke-width="1.2"/><text x="233.3" y="121.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">5</text>
+<text x="380.0" y="50.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">each sample is one kick:</text>
+<text x="380.0" y="72.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">2δ[n]  +  1δ[n − 1]  +  3δ[n − 2]</text>
+<line x1="620.0" y1="108.0" x2="750.0" y2="108.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="752.0,108.0 746.0,105.0 746.0,111.0" fill="currentColor"/>
+<line x1="642.3" y1="108.0" x2="642.3" y2="20.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="642.3,18.0 639.3,24.0 645.3,24.0" fill="currentColor"/>
+<text x="756.0" y="108.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">n</text>
+<text x="649.3" y="20.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">h[n]</text>
+<text x="635.3" y="119.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="642.3" y1="108.0" x2="642.3" y2="46.5" stroke="currentColor" stroke-width="2.0"/><circle cx="642.3" cy="46.5" r="3.6" fill="currentColor"/>
+<line x1="670.2" y1="108.0" x2="670.2" y2="77.2" stroke="currentColor" stroke-width="2.0"/><circle cx="670.2" cy="77.2" r="3.6" fill="currentColor"/>
+<line x1="698.1" y1="108.0" x2="698.1" y2="92.6" stroke="currentColor" stroke-width="2.0"/><circle cx="698.1" cy="92.6" r="3.6" fill="currentColor"/>
+<line x1="670.2" y1="105.0" x2="670.2" y2="111.0" stroke="currentColor" stroke-width="1.2"/><text x="670.2" y="121.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="698.1" y1="105.0" x2="698.1" y2="111.0" stroke="currentColor" stroke-width="1.2"/><text x="698.1" y="121.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="726.0" y1="105.0" x2="726.0" y2="111.0" stroke="currentColor" stroke-width="1.2"/><text x="726.0" y="121.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3</text>
+<text x="608.0" y="100.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">h = 1, 0.5, 0.25</text>
+<line x1="40.0" y1="240.0" x2="250.0" y2="240.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="252.0,240.0 246.0,237.0 246.0,243.0" fill="currentColor"/>
+<line x1="65.4" y1="240.0" x2="65.4" y2="152.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="65.4,150.0 62.4,156.0 68.4,156.0" fill="currentColor"/>
+<text x="256.0" y="240.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">n</text>
+<text x="72.4" y="152.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">2·h[n]</text>
+<text x="58.4" y="251.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="65.4" y1="240.0" x2="65.4" y2="192.9" stroke="#2f6bff" stroke-width="2.0"/><circle cx="65.4" cy="192.9" r="3.6" fill="#2f6bff"/>
+<line x1="97.1" y1="240.0" x2="97.1" y2="216.5" stroke="#2f6bff" stroke-width="2.0"/><circle cx="97.1" cy="216.5" r="3.6" fill="#2f6bff"/>
+<line x1="128.9" y1="240.0" x2="128.9" y2="228.2" stroke="#2f6bff" stroke-width="2.0"/><circle cx="128.9" cy="228.2" r="3.6" fill="#2f6bff"/>
+<line x1="97.1" y1="237.0" x2="97.1" y2="243.0" stroke="currentColor" stroke-width="1.2"/><text x="97.1" y="253.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="128.9" y1="237.0" x2="128.9" y2="243.0" stroke="currentColor" stroke-width="1.2"/><text x="128.9" y="253.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="160.6" y1="237.0" x2="160.6" y2="243.0" stroke="currentColor" stroke-width="1.2"/><text x="160.6" y="253.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3</text>
+<line x1="192.4" y1="237.0" x2="192.4" y2="243.0" stroke="currentColor" stroke-width="1.2"/><text x="192.4" y="253.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4</text>
+<line x1="224.1" y1="237.0" x2="224.1" y2="243.0" stroke="currentColor" stroke-width="1.2"/><text x="224.1" y="253.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">5</text>
+<line x1="295.0" y1="240.0" x2="505.0" y2="240.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="507.0,240.0 501.0,237.0 501.0,243.0" fill="currentColor"/>
+<line x1="320.4" y1="240.0" x2="320.4" y2="152.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="320.4,150.0 317.4,156.0 323.4,156.0" fill="currentColor"/>
+<text x="511.0" y="240.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">n</text>
+<text x="327.4" y="152.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">1·h[n − 1]</text>
+<text x="313.4" y="251.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="352.1" y1="240.0" x2="352.1" y2="216.5" stroke="#1f9d55" stroke-width="2.0"/><circle cx="352.1" cy="216.5" r="3.6" fill="#1f9d55"/>
+<line x1="383.9" y1="240.0" x2="383.9" y2="228.2" stroke="#1f9d55" stroke-width="2.0"/><circle cx="383.9" cy="228.2" r="3.6" fill="#1f9d55"/>
+<line x1="415.6" y1="240.0" x2="415.6" y2="234.1" stroke="#1f9d55" stroke-width="2.0"/><circle cx="415.6" cy="234.1" r="3.6" fill="#1f9d55"/>
+<line x1="352.1" y1="237.0" x2="352.1" y2="243.0" stroke="currentColor" stroke-width="1.2"/><text x="352.1" y="253.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="383.9" y1="237.0" x2="383.9" y2="243.0" stroke="currentColor" stroke-width="1.2"/><text x="383.9" y="253.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="415.6" y1="237.0" x2="415.6" y2="243.0" stroke="currentColor" stroke-width="1.2"/><text x="415.6" y="253.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3</text>
+<line x1="447.4" y1="237.0" x2="447.4" y2="243.0" stroke="currentColor" stroke-width="1.2"/><text x="447.4" y="253.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4</text>
+<line x1="479.1" y1="237.0" x2="479.1" y2="243.0" stroke="currentColor" stroke-width="1.2"/><text x="479.1" y="253.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">5</text>
+<line x1="550.0" y1="240.0" x2="760.0" y2="240.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="762.0,240.0 756.0,237.0 756.0,243.0" fill="currentColor"/>
+<line x1="575.4" y1="240.0" x2="575.4" y2="152.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="575.4,150.0 572.4,156.0 578.4,156.0" fill="currentColor"/>
+<text x="766.0" y="240.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">n</text>
+<text x="582.4" y="152.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">3·h[n − 2]</text>
+<text x="568.4" y="251.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="638.9" y1="240.0" x2="638.9" y2="169.4" stroke="#d9822b" stroke-width="2.0"/><circle cx="638.9" cy="169.4" r="3.6" fill="#d9822b"/>
+<line x1="670.6" y1="240.0" x2="670.6" y2="204.7" stroke="#d9822b" stroke-width="2.0"/><circle cx="670.6" cy="204.7" r="3.6" fill="#d9822b"/>
+<line x1="702.4" y1="240.0" x2="702.4" y2="222.4" stroke="#d9822b" stroke-width="2.0"/><circle cx="702.4" cy="222.4" r="3.6" fill="#d9822b"/>
+<line x1="607.1" y1="237.0" x2="607.1" y2="243.0" stroke="currentColor" stroke-width="1.2"/><text x="607.1" y="253.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="638.9" y1="237.0" x2="638.9" y2="243.0" stroke="currentColor" stroke-width="1.2"/><text x="638.9" y="253.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="670.6" y1="237.0" x2="670.6" y2="243.0" stroke="currentColor" stroke-width="1.2"/><text x="670.6" y="253.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3</text>
+<line x1="702.4" y1="237.0" x2="702.4" y2="243.0" stroke="currentColor" stroke-width="1.2"/><text x="702.4" y="253.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4</text>
+<line x1="734.1" y1="237.0" x2="734.1" y2="243.0" stroke="currentColor" stroke-width="1.2"/><text x="734.1" y="253.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">5</text>
+<line x1="220.0" y1="400.0" x2="530.0" y2="400.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="532.0,400.0 526.0,397.0 526.0,403.0" fill="currentColor"/>
+<line x1="258.1" y1="400.0" x2="258.1" y2="292.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="258.1,290.0 255.1,296.0 261.1,296.0" fill="currentColor"/>
+<text x="536.0" y="400.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">n</text>
+<text x="265.1" y="292.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">y[n] = sum of the three copies</text>
+<text x="251.1" y="411.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="258.1" y1="400.0" x2="258.1" y2="355.6" stroke="#2f6bff" stroke-width="5.0"/>
+<line x1="305.7" y1="400.0" x2="305.7" y2="377.8" stroke="#2f6bff" stroke-width="5.0"/>
+<line x1="353.3" y1="400.0" x2="353.3" y2="388.9" stroke="#2f6bff" stroke-width="5.0"/>
+<line x1="305.7" y1="377.8" x2="305.7" y2="355.6" stroke="#1f9d55" stroke-width="5.0"/>
+<line x1="353.3" y1="388.9" x2="353.3" y2="377.8" stroke="#1f9d55" stroke-width="5.0"/>
+<line x1="401.0" y1="400.0" x2="401.0" y2="394.4" stroke="#1f9d55" stroke-width="5.0"/>
+<line x1="353.3" y1="377.8" x2="353.3" y2="311.1" stroke="#d9822b" stroke-width="5.0"/>
+<line x1="401.0" y1="394.4" x2="401.0" y2="361.1" stroke="#d9822b" stroke-width="5.0"/>
+<line x1="448.6" y1="400.0" x2="448.6" y2="383.3" stroke="#d9822b" stroke-width="5.0"/>
+<circle cx="258.1" cy="355.6" r="3.6" fill="currentColor"/>
+<text x="267.1" y="350.6" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">2</text>
+<circle cx="305.7" cy="355.6" r="3.6" fill="currentColor"/>
+<text x="314.7" y="350.6" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">2</text>
+<circle cx="353.3" cy="311.1" r="3.6" fill="currentColor"/>
+<text x="362.3" y="306.1" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">4</text>
+<circle cx="401.0" cy="361.1" r="3.6" fill="currentColor"/>
+<text x="410.0" y="356.1" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">1.75</text>
+<circle cx="448.6" cy="383.3" r="3.6" fill="currentColor"/>
+<text x="457.6" y="378.3" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">0.75</text>
+<line x1="305.7" y1="397.0" x2="305.7" y2="403.0" stroke="currentColor" stroke-width="1.2"/><text x="305.7" y="413.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="353.3" y1="397.0" x2="353.3" y2="403.0" stroke="currentColor" stroke-width="1.2"/><text x="353.3" y="413.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="401.0" y1="397.0" x2="401.0" y2="403.0" stroke="currentColor" stroke-width="1.2"/><text x="401.0" y="413.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3</text>
+<line x1="448.6" y1="397.0" x2="448.6" y2="403.0" stroke="currentColor" stroke-width="1.2"/><text x="448.6" y="413.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4</text>
+<line x1="496.2" y1="397.0" x2="496.2" y2="403.0" stroke="currentColor" stroke-width="1.2"/><text x="496.2" y="413.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">5</text>
+<text x="580.0" y="345.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">colours show which kick</text>
+<text x="580.0" y="361.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">each part of y came from</text>
+</svg>

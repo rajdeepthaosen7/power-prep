@@ -63,6 +63,7 @@ INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELEC
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'signals-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'lti-convolution'), 'Impulse and step response', 'sg2-impulse-step', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'signals-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'lti-convolution'), 'Convolution', 'sg2-convolution', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'signals-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'lti-convolution'), 'Causality and stability', 'sg2-causality-stability', 3) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'signals-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'lti-convolution'), 'Eigen-signals and the response to sinusoids', 'sg2-eigen', 4) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'lti-convolution'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug IN ('impulse-step-functions-and-response-137', 'convolution-191', 'convolution-properties-266', 'causality-and-stability-92', 'lti-system-eigen-signals-293', 'lti-systems-eigenfunction-309', 'lti-response-to-sinusoid-174', 'lti-filtering-of-sinusoids-341');
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'signals-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'fourier-series'), 'Periodic signals and harmonics', 'sg3-periodicity', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'signals-systems'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'fourier-series'), 'The Fourier series', 'sg3-series', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
@@ -4628,158 +4629,786 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="380.0" y="272.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">to prove “no”, one counter-example is enough</text>
 </svg>
 ', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg2-impulse-step'), 1, 'Impulse and step response', 'Hit a bell once with a hammer and listen: that ring is the bell''s impulse response, and it tells you everything about the bell. An LTI system works the same way. Know how it responds to one sharp kick δ(t), and you can work out its response to any input, because any input is just a string of little kicks. This note finds that response; the next one adds the kicks up.
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg2-impulse-step'), 1, 'Impulse and step response', '## One tap tells you everything
 
-## What is an LTI system?
+Hit a bell once with a small hammer and listen. You hear a ring that starts loud and slowly fades. That ring is the bell''s **impulse response**. A musician who knows this one ring can tell you how the bell will sound when it is hit softly, hit hard, hit twice quickly, or hit again and again in a rhythm. Every one of those sounds is just many copies of the same ring, made louder or softer, started at different times, and added together.
+
+An LTI system works exactly like the bell. Know how it answers **one sharp kick**, and you can work out its answer to **any** input. This whole chapter grows from that one idea:
+
+1. **This lesson:** what the impulse response is, why it is enough, and how the step response comes from it.
+2. **Lesson 2:** the adding-up of all the little rings. That adding-up is called **convolution**.
+3. **Lesson 3:** reading causality and stability straight off the impulse response.
+4. **Lesson 4:** what an LTI system does to sine waves.
+
+## The two rules an LTI system obeys
+
+Chapter 1 met these two properties. We need them again, so here they are with the reason each one matters.
 
 ```definition
-- **Linear:** obeys superposition — if $x_1 \to y_1$ and $x_2 \to y_2$, then $ax_1 + bx_2 \to ay_1 + by_2$.
-- **Time-invariant:** a delayed input gives an equally delayed output — if $x(t) \to y(t)$, then $x(t - t_0) \to y(t - t_0)$.
-A system that is both is an **LTI system**. It is completely described by one signal: its **impulse response** $h(t)$ (or $h[n]$).
+- **Linear:** the system obeys **superposition**. If input $x_1$ gives output $y_1$ and input $x_2$ gives output $y_2$, then input $a x_1 + b x_2$ gives output $a y_1 + b y_2$, for any numbers $a$ and $b$.
+- **Time-invariant:** the system behaves the same today as tomorrow. If $x(t)$ gives $y(t)$, then the delayed input $x(t - t_0)$ gives the equally delayed output $y(t - t_0)$.
+A system that is both is a **linear time-invariant (LTI) system**.
 ```
 
-## Impulse response
+What each rule buys us:
+
+- **Linearity** says "scale and add". Hit the bell twice as hard and the ring is twice as loud. Hit it with two hammers and you hear the two rings added.
+- **Time invariance** says "a later kick gives a later ring". Hit the bell at 3 o''clock instead of 2 o''clock and you hear the same ring, one hour later.
+
+Here $t$ is time in seconds, $x(t)$ is the input signal and $y(t)$ is the output signal (both in whatever unit the signal has: volts, metres, and so on). For a discrete-time system, $n$ is the sample number (0, 1, 2, ...; no unit) and we write $x[n]$ and $y[n]$.
+
+## The impulse response
+
+Recall from Chapter 1: the **unit impulse** $\delta(t)$ is a pulse so narrow and so tall that its width is zero, while its **area is 1**. It is a perfect sharp kick at $t = 0$. In discrete time the unit impulse $\delta[n]$ is simpler still: it is 1 at $n = 0$ and 0 at every other $n$.
 
 ```definition
-**Impulse response** $h(t)$: the output when the input is the unit impulse $\delta(t)$ and the system starts at rest (zero initial conditions).
+**Impulse response** $h(t)$: the output of the system when the input is the unit impulse $\delta(t)$, with the system **at rest** before the kick (all initial conditions zero: no stored charge, no motion, no old memory).
+Discrete time: $h[n]$ is the output when the input is $\delta[n]$, again starting at rest.
 ```
 
-Why is it enough? Any input can be written as a sum of shifted, scaled impulses. By linearity and time invariance, the output is the same sum of shifted, scaled impulse responses. That sum is the **convolution** (topic 2).
+"At rest" matters. If the bell were already ringing from an earlier hit, the sound after the new hit would be a mix of old and new, and it would not be the bell''s own answer to one kick.
 
-```formula
-Discrete time: $$y[n] = \sum_{k} h[k]\,x[n - k]$$
-So if $h[0] = h[1] = h[2] = 1$ (zero elsewhere): $y[n] = x[n] + x[n - 1] + x[n - 2]$ (a moving sum).
-```
+![An impulse goes in, the impulse response h(t) comes out: one kick, one ring](fig:ss2-impulse-response)
 
-## Step response
-
-```formula
-Step response $s(t)$ = output for input $u(t)$:
-$$s(t) = \int_{-\infty}^{t}h(\tau)\,d\tau, \qquad h(t) = \frac{ds(t)}{dt}$$
-Discrete time: $s[n] = \sum_{k=-\infty}^{n}h[k]$, $h[n] = s[n] - s[n - 1]$.
-```
-
-```example Step response from impulses
+```example A three-sample system
 :::given
-$h(t) = \delta(t - 1) + \delta(t - 3)$.
+A discrete system gives this output when the input is $\delta[n]$: $\given{h[0] = 1,\ h[1] = 1,\ h[2] = 1}$, and $h[n] = 0$ for every other $n$.
 :::find
-Step response at $t = 2$.
-:::step Integrate $h$: each impulse becomes a step
-$s(t) = u(t - 1) + u(t - 3)$
-:::step At $t = 2$
-$1 + 0 = 1$
+In words, what does the system do to one kick?
+:::step One kick of size 1 arrives at $n = 0$
+output at $n = 0$: $h[0] = 1$
+:::step The system still "remembers" the kick one sample later
+output at $n = 1$: $h[1] = 1$
+:::step and two samples later
+output at $n = 2$: $h[2] = 1$
+:::step After that it has forgotten it
+output at $n = 3, 4, \dots$: $0$
 :::answer
-**$s(2) = 1$.**
+The system repeats each kick for three samples and then forgets it: a short echo of length 3. We will see shortly that this means it **adds up the last three inputs**.
+```
+
+## Why the impulse response is enough
+
+This is the most important idea of the chapter, so we go slowly. We do it in discrete time first, because there each kick is just one number and nothing is hidden.
+
+**Step 1: any input is a row of kicks.** Take the input $x[n]$ with $x[0] = 2$, $x[1] = 1$, $x[2] = 3$ (zero elsewhere). Look at it as three separate kicks:
+- a kick of size 2 at $n = 0$, which is $2\,\delta[n]$;
+- a kick of size 1 at $n = 1$, which is $1\,\delta[n - 1]$ (the impulse moved one sample later);
+- a kick of size 3 at $n = 2$, which is $3\,\delta[n - 2]$.
+
+Add them and you get back exactly $x[n]$. This works for any sequence: each sample $x[k]$ is a kick of size $x[k]$ placed at time $k$.
+
+$$x[n] = \sum_{k=-\infty}^{\infty} x[k]\,\delta[n - k]$$
+
+Here $k$ is just a counter that runs over all the sample times; $x[k]$ is the **size** of the kick at time $k$, and $\delta[n - k]$ is an impulse **placed at** time $k$.
+
+![Top: an input broken into three kicks. Middle: each kick gives its own scaled, delayed copy of h. Bottom: the copies add up to the output](fig:ss2-dt-superpose)
+
+**Step 2: what does one kick give?** We know $\delta[n] \to h[n]$.
+- By **time invariance**, an impulse placed at time $k$ gives the response placed at time $k$: $\delta[n - k] \to h[n - k]$.
+- By **linearity** (scaling), a kick of size $x[k]$ gives a response $x[k]$ times as big: $x[k]\,\delta[n - k] \to x[k]\,h[n - k]$.
+
+**Step 3: add the answers.** By **linearity** again (adding), the input that is the sum of all the kicks gives the sum of all the responses:
+
+```formula
+$$y[n] = \sum_{k=-\infty}^{\infty} x[k]\,h[n - k]$$
+Each input sample $x[k]$ starts its own copy of $h$, made $x[k]$ times bigger and started at time $k$. The output is the sum of all these copies.
+```
+
+So once we know $h[n]$, the output for any input is fixed. Nothing else about the system is needed. This sum is the **convolution sum**; lesson 2 builds the same thing for continuous time and studies how to compute it.
+
+There is a second, equally useful way to read the same sum. Put $m = n - k$ (so $m$ counts "how many samples ago" the kick came). Then $k = n - m$ and
+
+$$y[n] = \sum_{m} h[m]\,x[n - m] = h[0]\,x[n] + h[1]\,x[n - 1] + h[2]\,x[n - 2] + \dots$$
+
+Read it aloud: **the output now is the present input times $h[0]$, plus the input one sample ago times $h[1]$, plus the input two samples ago times $h[2]$, and so on.** The impulse response is a list of **weights** on the present and past inputs.
+
+```example The three-sample system, finished
+:::given
+$h[0] = h[1] = h[2] = 1$, zero elsewhere.
+:::find
+$y[n]$ for any input $x[n]$.
+:::step Write the weighted sum $y[n] = \sum_m h[m]\,x[n - m]$
+$y[n] = h[0]x[n] + h[1]x[n - 1] + h[2]x[n - 2]$
+:::step Put in the weights
+$y[n] = 1\cdot x[n] + 1\cdot x[n - 1] + 1\cdot x[n - 2]$
+:::answer
+$\ans{y[n] = x[n] + x[n - 1] + x[n - 2]}$: a 3-point **moving sum**. (Divide by 3 and it is a 3-point moving average.)
+Sense check: put in $x[n] = \delta[n]$. Only one term is non-zero at each $n$, and we get 1, 1, 1 at $n = 0, 1, 2$ ✓.
+```
+
+```example Output sample by sample
+:::given
+$h[0] = 1$, $h[1] = 0.5$ (zero elsewhere). Input $x[0] = 2$, $x[1] = 4$ (zero elsewhere).
+:::find
+The output sequence $y[n]$.
+:::step Copy started by the kick $x[0] = 2$: $2\times h[n]$
+$2\times1 = 2$ at $n = 0$; $2\times0.5 = 1$ at $n = 1$
+:::step Copy started by the kick $x[1] = 4$: $4\times h[n - 1]$
+$4\times1 = 4$ at $n = 1$; $4\times0.5 = 2$ at $n = 2$
+:::step Add at each $n$
+$y[0] = 2$
+$y[1] = 1 + 4 = 5$
+$y[2] = 2$
+:::answer
+$\ans{y = 2,\ 5,\ 2}$ for $n = 0, 1, 2$. Sense check with the weights: $y[1] = h[0]x[1] + h[1]x[0] = 4 + 0.5\times2 = 5$ ✓.
+```
+
+The same argument works in continuous time. There the input is not a row of separate kicks but a smooth curve, so we chop it into very thin strips, treat each strip as a small impulse, and let the strips become infinitely thin. The sum becomes an integral. Lesson 2 does this step by step.
+
+```remember
+- An LTI system is **completely described** by its impulse response $h(t)$ or $h[n]$.
+- Reason: any input is a sum of scaled, shifted impulses; time invariance shifts the response, linearity scales and adds the responses.
+- $h[n]$ is the list of weights on the present and past inputs: $y[n] = h[0]x[n] + h[1]x[n - 1] + \dots$
+```
+
+## The step response
+
+The unit step $u(t)$ is 0 before $t = 0$ and 1 after it: a switch turned on and left on. It is the most common test input in practice, because it is easy to make (just close a switch), while an impulse is hard to make (an infinitely tall, zero-width spike).
+
+```definition
+**Step response** $s(t)$: the output when the input is the unit step $u(t)$, starting at rest. Discrete: $s[n]$ is the output for the input $u[n]$.
+```
+
+The step response is not new information. It can be built from $h$, and $h$ can be got back from it.
+
+### Discrete time first: the step is a pile of kicks
+
+The discrete step $u[n]$ is 1 at $n = 0, 1, 2, \dots$ So it is a kick at 0, plus a kick at 1, plus a kick at 2, and so on:
+
+$$u[n] = \delta[n] + \delta[n - 1] + \delta[n - 2] + \dots$$
+
+Each kick $\delta[n - k]$ gives $h[n - k]$. Add them:
+
+$$s[n] = h[n] + h[n - 1] + h[n - 2] + \dots$$
+
+At a given $n$, this adds $h$ at $n$, at $n - 1$, at $n - 2$, ... all the way back. That is simply **every value of $h$ up to and including $n$**:
+
+$$s[n] = \sum_{k=-\infty}^{n} h[k]$$
+
+So the step response is the **running total** of the impulse response.
+
+Going back is easy too. A single kick is "the step minus the step one sample later": $\delta[n] = u[n] - u[n - 1]$. Feed both parts through the system. By linearity and time invariance the output is $s[n] - s[n - 1]$. But the input is $\delta[n]$, so the output must be $h[n]$:
+
+$$h[n] = s[n] - s[n - 1]$$
+
+### Continuous time: the same with areas
+
+In continuous time the running total becomes a **running area** (an integral), and the difference becomes a slope (a derivative).
+
+**From $h$ to $s$.** The step $u(t)$ can be pictured as kicks packed side by side at every moment $\tau \ge 0$, each kick having a tiny area $d\tau$ ($\tau$, "tau", is just a name for the moment of a kick, in seconds). A kick at $\tau$ gives the response $h(t - \tau)\,d\tau$. Add all of them:
+
+$$s(t) = \int_{0}^{\infty} h(t - \tau)\,d\tau$$
+
+Now change the counting variable to $\lambda = t - \tau$ (how long ago the kick came). When $\tau = 0$, $\lambda = t$; when $\tau \to \infty$, $\lambda \to -\infty$; and $d\tau = -d\lambda$. Flipping the limits removes the minus sign:
+
+$$s(t) = \int_{-\infty}^{t} h(\lambda)\,d\lambda$$
+
+**From $s$ to $h$.** Take a short pulse: a step at 0 minus a step at $\Delta$ (a small time), divided by $\Delta$. That is a pulse of width $\Delta$ and height $1/\Delta$, area 1. As $\Delta \to 0$ it becomes $\delta(t)$. By linearity and time invariance its output is $\dfrac{s(t) - s(t - \Delta)}{\Delta}$, which as $\Delta \to 0$ is exactly the slope $\dfrac{ds}{dt}$. So the impulse response is the slope of the step response.
+
+```formula
+$$s(t) = \int_{-\infty}^{t} h(\tau)\,d\tau, \qquad h(t) = \frac{ds(t)}{dt}$$
+Discrete time: $$s[n] = \sum_{k=-\infty}^{n} h[k], \qquad h[n] = s[n] - s[n - 1]$$
+The step response is the running area (running total) of the impulse response.
+```
+
+**A water-tank picture.** Let $h(t)$ be the rate at which water flows into a tank (litres per second), and $s(t)$ the water level. The level at time $t$ is all the water that has flowed in up to $t$: the running area under the flow. And the rate of flow is the slope of the level. That is the pair of formulas above.
+
+![h(t) = e^(-t)u(t) (blue) and its running area s(t) = 1 - e^(-t) (green). At t = 1 the shaded area is 0.63](fig:ss2-step-running-area)
+
+The same reasoning goes one more step: the ramp $t\,u(t)$ is the running area of the step, so the **ramp response** is the running area of the step response.
+
+```example Step response of two delayed kicks
+:::given
+$\given{h(t) = \delta(t - 1) + \delta(t - 3)}$.
+:::find
+The step response at $t = 2$.
+:::step Running area of $\delta(t - 1)$: zero before 1, then the area 1 stays
+$u(t - 1)$
+:::step Running area of $\delta(t - 3)$
+$u(t - 3)$
+:::step Add
+$s(t) = u(t - 1) + u(t - 3)$
+:::step At $t = 2$: the first step is on, the second not yet
+$s(2) = 1 + 0$
+:::answer
+$\ans{s(2) = 1}$. Only the impulse at $t = 1$ has been "collected" by time 2; the one at $t = 3$ has not arrived yet.
+```
+
+![The two kicks of h(t) and the staircase s(t) they build: at t = 2 only the first step has been climbed](fig:ss2-two-kicks-staircase)
+
+```example Impulse response from a step response
+:::given
+Step response $\given{s(t) = (1 - e^{-2t})\,u(t)}$.
+:::find
+$h(t)$.
+:::step For $t > 0$, $s = 1 - e^{-2t}$. Differentiate $e^{-2t}$
+$\dfrac{d}{dt}e^{-2t} = -2e^{-2t}$
+:::step So the slope of $1 - e^{-2t}$ is
+$0 - (-2e^{-2t}) = 2e^{-2t}$
+:::step For $t < 0$, $s = 0$, so the slope is 0
+$h = 0$ for $t < 0$
+:::step Any jump in $s$ at $t = 0$ would add an impulse. Jump $= s(0^+) - s(0^-)$
+$(1 - e^{0}) - 0 = 0$, so no jump and no impulse
+:::answer
+$\ans{h(t) = 2e^{-2t}\,u(t)}$.
+Sense check: total area of $h$ $= 2\times\dfrac12 = 1$, which is the final value of $s$ ✓.
+```
+
+```example An integrator
+:::given
+A block $\dfrac{1}{s}$ (an **integrator**: its output is the running area of its input), starting at rest. Input $u(t)$.
+:::find
+The output.
+:::step Impulse response of an integrator: the running area of $\delta(t)$
+$h(t) = u(t)$
+:::step Step response = running area of $h$: area of a height-1 strip from 0 to $t$
+$\displaystyle\int_0^t 1\,d\tau = t$ for $t > 0$
+:::answer
+$\ans{y(t) = t\,u(t)}$, the unit ramp. Integrate a switch-on and you get a steadily growing ramp.
+```
+
+```example Discrete step response
+:::given
+$h[n] = (0.5)^n\,u[n]$, that is $h = 1, 0.5, 0.25, 0.125, \dots$ for $n = 0, 1, 2, 3, \dots$
+:::find
+$s[n]$ for $n = 0, 1, 2$, and its final value.
+:::step $s[0] = h[0]$
+$1$
+:::step $s[1] = s[0] + h[1]$
+$1 + 0.5 = 1.5$
+:::step $s[2] = s[1] + h[2]$
+$1.5 + 0.25 = 1.75$
+:::step Final value: the whole geometric series $1 + 0.5 + 0.25 + \dots = \dfrac{1}{1 - 0.5}$
+$2$
+:::answer
+$\ans{s = 1,\ 1.5,\ 1.75,\ \dots \to 2}$. Check the way back: $h[2] = s[2] - s[1] = 1.75 - 1.5 = 0.25$ ✓.
 ```
 
 ## Impulse response from a differential equation
 
-Take the Laplace transform with zero initial conditions and put $X(s) = 1$.
+Many systems are described by a differential equation, such as an RC circuit: $RC\,\dfrac{dy}{dt} + y = x$. How do we get $h(t)$ from such an equation? Take the simplest one and reason it out.
+
+$$\frac{dy}{dt} + a\,y = x(t), \qquad a > 0$$
+
+Put $x = \delta(t)$ and the system at rest.
+
+1. **Before the kick** ($t < 0$): nothing has happened, so $y = 0$.
+2. **At the kick:** integrate both sides from just before 0 (written $0^-$) to just after 0 ($0^+$). The left side gives $y(0^+) - y(0^-) + a\!\int_{0^-}^{0^+} y\,dt$. The last integral is over zero width of a finite $y$, so it is 0. The right side is the area of $\delta$, which is 1. So $y(0^+) - 0 = 1$: **the kick makes the output jump to 1.**
+3. **After the kick** ($t > 0$): the input is zero again, so $\dfrac{dy}{dt} = -a\,y$. The only function whose slope is $-a$ times itself is $C\,e^{-at}$. From step 2, $y(0^+) = 1$, so $C = 1$.
+
+Joining the three parts: $y(t) = e^{-at}$ for $t > 0$ and 0 before.
+
+```formula
+$$\frac{dy}{dt} + a\,y = x(t) \quad\Rightarrow\quad h(t) = e^{-at}\,u(t)$$
+The kick puts a jump into the output; after that the system "rings" on its own, by its own equation.
+```
+
+The bell picture again: the hammer gives the bell a sudden start, and after that the bell rings with its own natural behaviour.
+
+**The short way (Laplace, Chapter 5).** With zero initial conditions, the Laplace transform turns $\dfrac{dy}{dt}$ into $sY(s)$ and $\delta(t)$ into 1. So $sY + aY = 1$, $Y = \dfrac{1}{s + a}$, and the table gives $e^{-at}u(t)$. This $Y(s)$ for an impulse input is the **transfer function** $H(s)$. You will meet it properly in Chapter 5; here it is only a quick check.
 
 ```example First-order system
 :::given
 $\dfrac{dy}{dt} + y = \delta(t)$, zero initial condition.
 :::find
 $y(t)$.
-:::step Laplace transform
-$sY + Y = 1$
-:::step Solve
-$Y = \dfrac{1}{s + 1}$
-:::step Inverse transform
-$y(t) = e^{-t}u(t)$
+:::step Compare with $\dfrac{dy}{dt} + a\,y = x$
+$a = 1$
+:::step The kick makes $y$ jump from 0 to 1; afterwards $y'' = -y$
+$y = e^{-t}$ for $t > 0$
+:::step Before the kick
+$y = 0$ for $t < 0$
 :::answer
-**$e^{-t}u(t)$** — this is the impulse response of $H(s) = \dfrac{1}{s+1}$.
+$\ans{y(t) = e^{-t}\,u(t)}$. The $u(t)$ is essential: $e^{-t}$ alone would be non-zero (and huge) for negative $t$, before anything happened.
 ```
 
-## Eigenfunctions: exponentials pass through unchanged
+```example A gain in front
+:::given
+$\dfrac{dy}{dt} + 3y = 2x(t)$.
+:::find
+$h(t)$ and the final value of the step response.
+:::step The input enters as $2x$, so the kick has area 2 and the jump is 2
+$y(0^+) = 2$
+:::step After the kick $y'' = -3y$
+$h(t) = 2e^{-3t}\,u(t)$
+:::step Step response: running area of $h$. $\int_0^\infty 2e^{-3t}\,dt = 2\times\dfrac13$
+$\dfrac23$
+:::answer
+$\ans{h(t) = 2e^{-3t}u(t)}$, and the step response settles at $\ans{2/3}$.
+Sense check from the equation: when the output has settled, $y'' = 0$, so $3y = 2\times1$ and $y = 2/3$ ✓.
+```
+
+```watchout
+- The impulse response is defined **at rest**. A response that includes old initial conditions is not $h(t)$.
+- $h(t)$ of a physical (causal) system must carry $u(t)$: $e^{-t}$ and $e^{-t}u(t)$ are different answers.
+- When you differentiate a step response, check for a **jump at $t = 0$**: a jump of size $J$ adds $J\,\delta(t)$ to $h(t)$. For example $s(t) = e^{-t}u(t)$ jumps by 1, so $h(t) = \delta(t) - e^{-t}u(t)$.
+```
+
+## A first look at exponentials and sine waves
+
+Lesson 4 studies this fully; here is the short version, because some exam questions on impulse response ask it.
+
+Feed the system an exponential $e^{st}$ that has been running for all time ($s$ is a constant, possibly complex, unit 1/s). Every delayed copy of an exponential is the **same exponential times a number**: $e^{s(t - \tau)} = e^{-s\tau}\,e^{st}$. The output is a weighted sum of delayed copies of the input, so it is a weighted sum of "number × $e^{st}$", which is just one bigger number × $e^{st}$. The shape survives.
 
 ```definition
-A signal is an **eigenfunction** of a system if the output is the **same signal times a constant**: $x(t) \to kx(t)$. The constant $k$ is the eigenvalue.
+A signal is an **eigenfunction** (eigen-signal) of a system if the output is the **same signal times a constant**: $x(t) \to k\,x(t)$. The constant $k$ is the **eigenvalue**.
 For every LTI system, $e^{st}$ (with complex $s$) is an eigenfunction:
 $$e^{st} \to H(s)\,e^{st}$$
+where the number $H(s)$ depends on the system and on $s$, not on $t$.
 ```
 
 ```remember
-- An LTI system **never creates new frequencies**. A sinusoid in gives a sinusoid of the **same frequency** out; only amplitude and phase change.
-- $e^{-\alpha t}\sin\omega t$ (a complex exponential pair) comes out as $Ke^{-\alpha t}\sin(\omega t + \phi)$ — same $\alpha$, same $\omega$.
+- An LTI system **never creates new frequencies**. A sinusoid in gives a sinusoid of the **same frequency** out (in steady state); only amplitude and phase change.
+- $e^{-\alpha t}\sin\omega t$ (made of the exponentials with $s = -\alpha \pm j\omega$) comes out as $Ke^{-\alpha t}\sin(\omega t + \phi)$: same $\alpha$, same $\omega$.
 - $\sin\omega t \to |H(j\omega)|\sin(\omega t + \angle H(j\omega))$ in steady state.
 ```
 
 ## How the exam asks it
 
 ```remember
-- Impulse response $h(t)$ fully describes an LTI system; $H(s) = \mathcal{L}\{h(t)\}$.
-- Step response $s(t) = \int h\,dt$, so $h(t) = ds/dt$.
-- $e^{st}$ is an eigenfunction: output = $H(s)\,e^{st}$.
-- From $y'' + ay = x$: $h(t) = e^{-at}u(t)$.
+- Impulse response $h(t)$: output for $\delta(t)$, starting at rest. It fully describes an LTI system.
+- Discrete: $y[n] = \sum_k h[k]\,x[n - k] = h[0]x[n] + h[1]x[n-1] + \dots$; $h = 1, 1, 1$ (at $n = 0, 1, 2$) gives a 3-point moving sum.
+- Step response $s(t) = \int_{-\infty}^{t} h\,d\tau$ (running area), so $h(t) = ds/dt$. Discrete: $s[n] = \sum_{k \le n} h[k]$, $h[n] = s[n] - s[n-1]$.
+- Ramp response = running area of the step response.
+- From $y'' + ay = x$: $h(t) = e^{-at}u(t)$; $H(s) = \dfrac{1}{s + a}$.
+- Integrator ($1/s$): $h = u(t)$, step response $= t\,u(t)$.
+- $e^{st}$ is an eigenfunction: output $= H(s)\,e^{st}$.
 ```
 
 **Typical GATE-style question:** The step response of an LTI system is (1 − e^{−2t})u(t). Its impulse response is (A) e^{−2t}u(t) (B) 2e^{−2t}u(t) (C) (1 − e^{−2t})u(t) (D) δ(t). Answer: (B)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg2-convolution'), 1, 'Convolution', 'Convolution is how an LTI system adds up its responses to all the little kicks that make up the input. Picture it as sliding: flip one signal, slide it across the other, and at each position add up how much they overlap. In the exam you rarely integrate; you use the shape rules or jump to Laplace, where convolution becomes plain multiplication.
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg2-impulse-step') AND cs.slug = 'main'), 'ss2-impulse-response', '<svg xmlns="http://www.w3.org/2000/svg" width="740" viewBox="0 0 740 182">
+<line x1="30.0" y1="121.2" x2="190.0" y2="121.2" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="192.0,121.2 186.0,118.2 186.0,124.2" fill="currentColor"/>
+<line x1="64.6" y1="140.0" x2="64.6" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="64.6,30.0 61.6,36.0 67.6,36.0" fill="currentColor"/>
+<text x="196.0" y="121.2" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="71.6" y="32.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">x(t) = δ(t)</text>
+<text x="57.6" y="132.2" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="64.6" y1="121.2" x2="64.6" y2="60.5" stroke="#2f6bff" stroke-width="2.2"/><polygon points="64.6,52.5 59.6,62.5 69.6,62.5" fill="#2f6bff"/><text x="72.6" y="56.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">(1)</text>
+<text x="105.0" y="168.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">input: one kick, area 1</text>
+<line x1="205.0" y1="95.0" x2="253.0" y2="95.0" stroke="currentColor" stroke-width="1.6"/><polygon points="262.0,95.0 253.0,99.0 253.0,91.0" fill="currentColor"/>
+<rect x="268.0" y="68.0" width="124.0" height="54.0" rx="6" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="330.0" y="87.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">LTI system</text>
+<text x="330.0" y="103.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">at rest</text>
+<line x1="398.0" y1="95.0" x2="446.0" y2="95.0" stroke="currentColor" stroke-width="1.6"/><polygon points="455.0,95.0 446.0,99.0 446.0,91.0" fill="currentColor"/>
+<line x1="475.0" y1="94.5" x2="705.0" y2="94.5" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="707.0,94.5 701.0,91.5 701.0,97.5" fill="currentColor"/>
+<line x1="485.5" y1="140.0" x2="485.5" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="485.5,30.0 482.5,36.0 488.5,36.0" fill="currentColor"/>
+<text x="711.0" y="94.5" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="492.5" y="32.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">y(t) = h(t)</text>
+<text x="478.5" y="105.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<polyline points="485.5,49.1 486.8,50.6 488.1,53.1 489.4,56.5 490.7,60.7 492.0,65.6 493.3,71.0 494.6,76.8 496.0,82.8 497.3,88.8 498.6,94.7 499.9,100.4 501.2,105.7 502.5,110.5 503.8,114.7 505.1,118.3 506.4,121.1 507.7,123.2 509.0,124.4 510.4,124.9 511.7,124.6 513.0,123.6 514.3,121.9 515.6,119.6 516.9,116.8 518.2,113.5 519.5,109.9 520.8,106.1 522.1,102.1 523.5,98.2 524.8,94.2 526.1,90.5 527.4,87.0 528.7,83.8 530.0,81.0 531.3,78.7 532.6,76.9 533.9,75.5 535.2,74.7 536.5,74.4 537.9,74.6 539.2,75.3 540.5,76.5 541.8,78.0 543.1,79.9 544.4,82.1 545.7,84.5 547.0,87.0 548.3,89.7 549.6,92.3 551.0,94.9 552.3,97.4 553.6,99.7 554.9,101.8 556.2,103.6 557.5,105.1 558.8,106.3 560.1,107.2 561.4,107.7 562.7,107.9 564.0,107.7 565.4,107.2 566.7,106.5 568.0,105.4 569.3,104.2 570.6,102.7 571.9,101.1 573.2,99.4 574.5,97.7 575.8,95.9 577.1,94.2 578.5,92.6 579.8,91.1 581.1,89.7 582.4,88.5 583.7,87.5 585.0,86.7 586.3,86.1 587.6,85.8 588.9,85.7 590.2,85.8 591.5,86.1 592.9,86.7 594.2,87.4 595.5,88.2 596.8,89.2 598.1,90.2 599.4,91.4 600.7,92.5 602.0,93.7 603.3,94.8 604.6,95.9 606.0,96.9 607.3,97.8 608.6,98.6 609.9,99.3 611.2,99.8 612.5,100.1 613.8,100.3 615.1,100.4 616.4,100.3 617.7,100.1 619.0,99.7 620.4,99.3 621.7,98.7 623.0,98.1 624.3,97.4 625.6,96.6 626.9,95.8 628.2,95.1 629.5,94.3 630.8,93.6 632.1,93.0 633.5,92.4 634.8,91.8 636.1,91.4 637.4,91.1 638.7,90.8 640.0,90.7 641.3,90.7 642.6,90.7 643.9,90.9 645.2,91.1 646.5,91.4 647.9,91.8 649.2,92.2 650.5,92.7 651.8,93.2 653.1,93.7 654.4,94.2 655.7,94.7 657.0,95.2 658.3,95.6 659.6,96.0 661.0,96.4 662.3,96.6 663.6,96.9 664.9,97.0 666.2,97.1 667.5,97.1 668.8,97.1 670.1,97.0 671.4,96.8 672.7,96.6 674.0,96.3 675.4,96.1 676.7,95.7 678.0,95.4 679.3,95.1 680.6,94.7 681.9,94.4 683.2,94.1 684.5,93.8 685.8,93.6 687.1,93.3 688.5,93.1 689.8,93.0 691.1,92.9 692.4,92.9 693.7,92.8 695.0,92.9" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="475.0" y1="94.5" x2="485.5" y2="94.5" stroke="#e5484d" stroke-width="2.2"/>
+<text x="585.0" y="168.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">output: the impulse response (the ring)</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg2-impulse-step') AND cs.slug = 'main'), 'ss2-dt-superpose', '<svg xmlns="http://www.w3.org/2000/svg" width="780" viewBox="0 0 780 430">
+<line x1="40.0" y1="108.0" x2="260.0" y2="108.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="262.0,108.0 256.0,105.0 256.0,111.0" fill="currentColor"/>
+<line x1="66.7" y1="108.0" x2="66.7" y2="20.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="66.7,18.0 63.7,24.0 69.7,24.0" fill="currentColor"/>
+<text x="266.0" y="108.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">n</text>
+<text x="73.7" y="20.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">x[n]</text>
+<text x="59.7" y="119.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="66.7" y1="108.0" x2="66.7" y2="60.9" stroke="#2f6bff" stroke-width="2.0"/><circle cx="66.7" cy="60.9" r="3.6" fill="#2f6bff"/>
+<text x="75.7" y="56.9" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">2</text>
+<line x1="100.0" y1="108.0" x2="100.0" y2="84.5" stroke="#1f9d55" stroke-width="2.0"/><circle cx="100.0" cy="84.5" r="3.6" fill="#1f9d55"/>
+<text x="109.0" y="80.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">1</text>
+<line x1="133.3" y1="108.0" x2="133.3" y2="37.4" stroke="#d9822b" stroke-width="2.0"/><circle cx="133.3" cy="37.4" r="3.6" fill="#d9822b"/>
+<text x="142.3" y="33.4" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#d9822b">3</text>
+<line x1="100.0" y1="105.0" x2="100.0" y2="111.0" stroke="currentColor" stroke-width="1.2"/><text x="100.0" y="121.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="133.3" y1="105.0" x2="133.3" y2="111.0" stroke="currentColor" stroke-width="1.2"/><text x="133.3" y="121.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="166.7" y1="105.0" x2="166.7" y2="111.0" stroke="currentColor" stroke-width="1.2"/><text x="166.7" y="121.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3</text>
+<line x1="200.0" y1="105.0" x2="200.0" y2="111.0" stroke="currentColor" stroke-width="1.2"/><text x="200.0" y="121.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4</text>
+<line x1="233.3" y1="105.0" x2="233.3" y2="111.0" stroke="currentColor" stroke-width="1.2"/><text x="233.3" y="121.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">5</text>
+<text x="380.0" y="50.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">each sample is one kick:</text>
+<text x="380.0" y="72.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">2δ[n]  +  1δ[n − 1]  +  3δ[n − 2]</text>
+<line x1="620.0" y1="108.0" x2="750.0" y2="108.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="752.0,108.0 746.0,105.0 746.0,111.0" fill="currentColor"/>
+<line x1="642.3" y1="108.0" x2="642.3" y2="20.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="642.3,18.0 639.3,24.0 645.3,24.0" fill="currentColor"/>
+<text x="756.0" y="108.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">n</text>
+<text x="649.3" y="20.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">h[n]</text>
+<text x="635.3" y="119.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="642.3" y1="108.0" x2="642.3" y2="46.5" stroke="currentColor" stroke-width="2.0"/><circle cx="642.3" cy="46.5" r="3.6" fill="currentColor"/>
+<line x1="670.2" y1="108.0" x2="670.2" y2="77.2" stroke="currentColor" stroke-width="2.0"/><circle cx="670.2" cy="77.2" r="3.6" fill="currentColor"/>
+<line x1="698.1" y1="108.0" x2="698.1" y2="92.6" stroke="currentColor" stroke-width="2.0"/><circle cx="698.1" cy="92.6" r="3.6" fill="currentColor"/>
+<line x1="670.2" y1="105.0" x2="670.2" y2="111.0" stroke="currentColor" stroke-width="1.2"/><text x="670.2" y="121.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="698.1" y1="105.0" x2="698.1" y2="111.0" stroke="currentColor" stroke-width="1.2"/><text x="698.1" y="121.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="726.0" y1="105.0" x2="726.0" y2="111.0" stroke="currentColor" stroke-width="1.2"/><text x="726.0" y="121.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3</text>
+<text x="608.0" y="100.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">h = 1, 0.5, 0.25</text>
+<line x1="40.0" y1="240.0" x2="250.0" y2="240.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="252.0,240.0 246.0,237.0 246.0,243.0" fill="currentColor"/>
+<line x1="65.4" y1="240.0" x2="65.4" y2="152.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="65.4,150.0 62.4,156.0 68.4,156.0" fill="currentColor"/>
+<text x="256.0" y="240.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">n</text>
+<text x="72.4" y="152.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">2·h[n]</text>
+<text x="58.4" y="251.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="65.4" y1="240.0" x2="65.4" y2="192.9" stroke="#2f6bff" stroke-width="2.0"/><circle cx="65.4" cy="192.9" r="3.6" fill="#2f6bff"/>
+<line x1="97.1" y1="240.0" x2="97.1" y2="216.5" stroke="#2f6bff" stroke-width="2.0"/><circle cx="97.1" cy="216.5" r="3.6" fill="#2f6bff"/>
+<line x1="128.9" y1="240.0" x2="128.9" y2="228.2" stroke="#2f6bff" stroke-width="2.0"/><circle cx="128.9" cy="228.2" r="3.6" fill="#2f6bff"/>
+<line x1="97.1" y1="237.0" x2="97.1" y2="243.0" stroke="currentColor" stroke-width="1.2"/><text x="97.1" y="253.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="128.9" y1="237.0" x2="128.9" y2="243.0" stroke="currentColor" stroke-width="1.2"/><text x="128.9" y="253.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="160.6" y1="237.0" x2="160.6" y2="243.0" stroke="currentColor" stroke-width="1.2"/><text x="160.6" y="253.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3</text>
+<line x1="192.4" y1="237.0" x2="192.4" y2="243.0" stroke="currentColor" stroke-width="1.2"/><text x="192.4" y="253.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4</text>
+<line x1="224.1" y1="237.0" x2="224.1" y2="243.0" stroke="currentColor" stroke-width="1.2"/><text x="224.1" y="253.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">5</text>
+<line x1="295.0" y1="240.0" x2="505.0" y2="240.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="507.0,240.0 501.0,237.0 501.0,243.0" fill="currentColor"/>
+<line x1="320.4" y1="240.0" x2="320.4" y2="152.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="320.4,150.0 317.4,156.0 323.4,156.0" fill="currentColor"/>
+<text x="511.0" y="240.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">n</text>
+<text x="327.4" y="152.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">1·h[n − 1]</text>
+<text x="313.4" y="251.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="352.1" y1="240.0" x2="352.1" y2="216.5" stroke="#1f9d55" stroke-width="2.0"/><circle cx="352.1" cy="216.5" r="3.6" fill="#1f9d55"/>
+<line x1="383.9" y1="240.0" x2="383.9" y2="228.2" stroke="#1f9d55" stroke-width="2.0"/><circle cx="383.9" cy="228.2" r="3.6" fill="#1f9d55"/>
+<line x1="415.6" y1="240.0" x2="415.6" y2="234.1" stroke="#1f9d55" stroke-width="2.0"/><circle cx="415.6" cy="234.1" r="3.6" fill="#1f9d55"/>
+<line x1="352.1" y1="237.0" x2="352.1" y2="243.0" stroke="currentColor" stroke-width="1.2"/><text x="352.1" y="253.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="383.9" y1="237.0" x2="383.9" y2="243.0" stroke="currentColor" stroke-width="1.2"/><text x="383.9" y="253.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="415.6" y1="237.0" x2="415.6" y2="243.0" stroke="currentColor" stroke-width="1.2"/><text x="415.6" y="253.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3</text>
+<line x1="447.4" y1="237.0" x2="447.4" y2="243.0" stroke="currentColor" stroke-width="1.2"/><text x="447.4" y="253.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4</text>
+<line x1="479.1" y1="237.0" x2="479.1" y2="243.0" stroke="currentColor" stroke-width="1.2"/><text x="479.1" y="253.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">5</text>
+<line x1="550.0" y1="240.0" x2="760.0" y2="240.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="762.0,240.0 756.0,237.0 756.0,243.0" fill="currentColor"/>
+<line x1="575.4" y1="240.0" x2="575.4" y2="152.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="575.4,150.0 572.4,156.0 578.4,156.0" fill="currentColor"/>
+<text x="766.0" y="240.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">n</text>
+<text x="582.4" y="152.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">3·h[n − 2]</text>
+<text x="568.4" y="251.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="638.9" y1="240.0" x2="638.9" y2="169.4" stroke="#d9822b" stroke-width="2.0"/><circle cx="638.9" cy="169.4" r="3.6" fill="#d9822b"/>
+<line x1="670.6" y1="240.0" x2="670.6" y2="204.7" stroke="#d9822b" stroke-width="2.0"/><circle cx="670.6" cy="204.7" r="3.6" fill="#d9822b"/>
+<line x1="702.4" y1="240.0" x2="702.4" y2="222.4" stroke="#d9822b" stroke-width="2.0"/><circle cx="702.4" cy="222.4" r="3.6" fill="#d9822b"/>
+<line x1="607.1" y1="237.0" x2="607.1" y2="243.0" stroke="currentColor" stroke-width="1.2"/><text x="607.1" y="253.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="638.9" y1="237.0" x2="638.9" y2="243.0" stroke="currentColor" stroke-width="1.2"/><text x="638.9" y="253.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="670.6" y1="237.0" x2="670.6" y2="243.0" stroke="currentColor" stroke-width="1.2"/><text x="670.6" y="253.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3</text>
+<line x1="702.4" y1="237.0" x2="702.4" y2="243.0" stroke="currentColor" stroke-width="1.2"/><text x="702.4" y="253.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4</text>
+<line x1="734.1" y1="237.0" x2="734.1" y2="243.0" stroke="currentColor" stroke-width="1.2"/><text x="734.1" y="253.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">5</text>
+<line x1="220.0" y1="400.0" x2="530.0" y2="400.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="532.0,400.0 526.0,397.0 526.0,403.0" fill="currentColor"/>
+<line x1="258.1" y1="400.0" x2="258.1" y2="292.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="258.1,290.0 255.1,296.0 261.1,296.0" fill="currentColor"/>
+<text x="536.0" y="400.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">n</text>
+<text x="265.1" y="292.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">y[n] = sum of the three copies</text>
+<text x="251.1" y="411.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="258.1" y1="400.0" x2="258.1" y2="355.6" stroke="#2f6bff" stroke-width="5.0"/>
+<line x1="305.7" y1="400.0" x2="305.7" y2="377.8" stroke="#2f6bff" stroke-width="5.0"/>
+<line x1="353.3" y1="400.0" x2="353.3" y2="388.9" stroke="#2f6bff" stroke-width="5.0"/>
+<line x1="305.7" y1="377.8" x2="305.7" y2="355.6" stroke="#1f9d55" stroke-width="5.0"/>
+<line x1="353.3" y1="388.9" x2="353.3" y2="377.8" stroke="#1f9d55" stroke-width="5.0"/>
+<line x1="401.0" y1="400.0" x2="401.0" y2="394.4" stroke="#1f9d55" stroke-width="5.0"/>
+<line x1="353.3" y1="377.8" x2="353.3" y2="311.1" stroke="#d9822b" stroke-width="5.0"/>
+<line x1="401.0" y1="394.4" x2="401.0" y2="361.1" stroke="#d9822b" stroke-width="5.0"/>
+<line x1="448.6" y1="400.0" x2="448.6" y2="383.3" stroke="#d9822b" stroke-width="5.0"/>
+<circle cx="258.1" cy="355.6" r="3.6" fill="currentColor"/>
+<text x="267.1" y="350.6" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">2</text>
+<circle cx="305.7" cy="355.6" r="3.6" fill="currentColor"/>
+<text x="314.7" y="350.6" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">2</text>
+<circle cx="353.3" cy="311.1" r="3.6" fill="currentColor"/>
+<text x="362.3" y="306.1" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">4</text>
+<circle cx="401.0" cy="361.1" r="3.6" fill="currentColor"/>
+<text x="410.0" y="356.1" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">1.75</text>
+<circle cx="448.6" cy="383.3" r="3.6" fill="currentColor"/>
+<text x="457.6" y="378.3" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">0.75</text>
+<line x1="305.7" y1="397.0" x2="305.7" y2="403.0" stroke="currentColor" stroke-width="1.2"/><text x="305.7" y="413.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="353.3" y1="397.0" x2="353.3" y2="403.0" stroke="currentColor" stroke-width="1.2"/><text x="353.3" y="413.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="401.0" y1="397.0" x2="401.0" y2="403.0" stroke="currentColor" stroke-width="1.2"/><text x="401.0" y="413.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3</text>
+<line x1="448.6" y1="397.0" x2="448.6" y2="403.0" stroke="currentColor" stroke-width="1.2"/><text x="448.6" y="413.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4</text>
+<line x1="496.2" y1="397.0" x2="496.2" y2="403.0" stroke="currentColor" stroke-width="1.2"/><text x="496.2" y="413.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">5</text>
+<text x="580.0" y="345.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">colours show which kick</text>
+<text x="580.0" y="361.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">each part of y came from</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg2-impulse-step') AND cs.slug = 'main'), 'ss2-step-running-area', '<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 205">
+<line x1="40.0" y1="150.0" x2="290.0" y2="150.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="292.0,150.0 286.0,147.0 286.0,153.0" fill="currentColor"/>
+<line x1="66.7" y1="150.0" x2="66.7" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="66.7,20.0 63.7,26.0 69.7,26.0" fill="currentColor"/>
+<text x="296.0" y="150.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="73.7" y="22.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">h(t) = e^(−t) u(t)</text>
+<text x="59.7" y="161.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<polygon points="66.7,150.0 66.7,54.0 67.1,54.8 67.6,55.6 68.0,56.4 68.4,57.1 68.9,57.9 69.3,58.7 69.8,59.4 70.2,60.2 70.7,60.9 71.1,61.7 71.6,62.4 72.0,63.1 72.4,63.9 72.9,64.6 73.3,65.3 73.8,66.0 74.2,66.7 74.7,67.4 75.1,68.1 75.6,68.7 76.0,69.4 76.4,70.1 76.9,70.7 77.3,71.4 77.8,72.1 78.2,72.7 78.7,73.3 79.1,74.0 79.6,74.6 80.0,75.2 80.4,75.9 80.9,76.5 81.3,77.1 81.8,77.7 82.2,78.3 82.7,78.9 83.1,79.5 83.6,80.1 84.0,80.6 84.4,81.2 84.9,81.8 85.3,82.3 85.8,82.9 86.2,83.5 86.7,84.0 87.1,84.6 87.6,85.1 88.0,85.6 88.4,86.2 88.9,86.7 89.3,87.2 89.8,87.8 90.2,88.3 90.7,88.8 91.1,89.3 91.6,89.8 92.0,90.3 92.4,90.8 92.9,91.3 93.3,91.8 93.8,92.3 94.2,92.7 94.7,93.2 95.1,93.7 95.6,94.1 96.0,94.6 96.4,95.1 96.9,95.5 97.3,96.0 97.8,96.4 98.2,96.9 98.7,97.3 99.1,97.8 99.6,98.2 100.0,98.6 100.4,99.0 100.9,99.5 101.3,99.9 101.8,100.3 102.2,100.7 102.7,101.1 103.1,101.5 103.6,101.9 104.0,102.3 104.4,102.7 104.9,103.1 105.3,103.5 105.8,103.9 106.2,104.3 106.7,104.7 107.1,105.0 107.6,105.4 108.0,105.8 108.4,106.1 108.9,106.5 109.3,106.9 109.8,107.2 110.2,107.6 110.7,107.9 111.1,108.3 111.6,108.6 112.0,109.0 112.4,109.3 112.9,109.6 113.3,110.0 113.8,110.3 114.2,110.6 114.7,111.0 115.1,111.3 115.6,111.6 116.0,111.9 116.4,112.2 116.9,112.6 117.3,112.9 117.8,113.2 118.2,113.5 118.7,113.8 119.1,114.1 119.6,114.4 120.0,114.7 120.0,150.0" stroke="#2f6bff" stroke-width="0.6" fill="#2f6bff" fill-opacity="0.25"/>
+<polyline points="66.7,54.0 68.0,56.4 69.3,58.7 70.7,60.9 72.0,63.1 73.3,65.3 74.7,67.4 76.0,69.4 77.3,71.4 78.7,73.3 80.0,75.2 81.3,77.1 82.7,78.9 84.0,80.6 85.3,82.3 86.7,84.0 88.0,85.6 89.3,87.2 90.7,88.8 92.0,90.3 93.3,91.8 94.7,93.2 96.0,94.6 97.3,96.0 98.7,97.3 100.0,98.6 101.3,99.9 102.7,101.1 104.0,102.3 105.3,103.5 106.7,104.7 108.0,105.8 109.3,106.9 110.7,107.9 112.0,109.0 113.3,110.0 114.7,111.0 116.0,111.9 117.3,112.9 118.7,113.8 120.0,114.7 121.3,115.6 122.7,116.4 124.0,117.2 125.3,118.0 126.7,118.8 128.0,119.6 129.3,120.4 130.7,121.1 132.0,121.8 133.3,122.5 134.7,123.2 136.0,123.8 137.3,124.5 138.7,125.1 140.0,125.7 141.3,126.3 142.7,126.9 144.0,127.5 145.3,128.0 146.7,128.6 148.0,129.1 149.3,129.6 150.7,130.1 152.0,130.6 153.3,131.1 154.7,131.6 156.0,132.0 157.3,132.5 158.7,132.9 160.0,133.3 161.3,133.7 162.7,134.1 164.0,134.5 165.3,134.9 166.7,135.3 168.0,135.6 169.3,136.0 170.7,136.3 172.0,136.7 173.3,137.0 174.7,137.3 176.0,137.6 177.3,137.9 178.7,138.2 180.0,138.5 181.3,138.8 182.7,139.1 184.0,139.4 185.3,139.6 186.7,139.9 188.0,140.1 189.3,140.4 190.7,140.6 192.0,140.8 193.3,141.1 194.7,141.3 196.0,141.5 197.3,141.7 198.7,141.9 200.0,142.1 201.3,142.3 202.7,142.5 204.0,142.7 205.3,142.9 206.7,143.0 208.0,143.2 209.3,143.4 210.7,143.5 212.0,143.7 213.3,143.9 214.7,144.0 216.0,144.2 217.3,144.3 218.7,144.4 220.0,144.6 221.3,144.7 222.7,144.8 224.0,145.0 225.3,145.1 226.7,145.2 228.0,145.3 229.3,145.5 230.7,145.6 232.0,145.7 233.3,145.8 234.7,145.9 236.0,146.0 237.3,146.1 238.7,146.2 240.0,146.3 241.3,146.4 242.7,146.5 244.0,146.5 245.3,146.6 246.7,146.7 248.0,146.8 249.3,146.9 250.7,147.0 252.0,147.0 253.3,147.1 254.7,147.2 256.0,147.2 257.3,147.3 258.7,147.4 260.0,147.4 261.3,147.5 262.7,147.6 264.0,147.6 265.3,147.7 266.7,147.7 268.0,147.8 269.3,147.9 270.7,147.9 272.0,148.0 273.3,148.0 274.7,148.1 276.0,148.1 277.3,148.2 278.7,148.2 280.0,148.2" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="40.0" y1="150.0" x2="66.7" y2="150.0" stroke="#2f6bff" stroke-width="2.2"/>
+<line x1="120.0" y1="147.0" x2="120.0" y2="153.0" stroke="currentColor" stroke-width="1.2"/><text x="120.0" y="163.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="63.7" y1="54.0" x2="69.7" y2="54.0" stroke="currentColor" stroke-width="1.2"/><text x="60.7" y="54.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<text x="125.3" y="97.2" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">shaded area = 0.63</text>
+<text x="125.3" y="109.7" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">(water let in up to t = 1)</text>
+<line x1="400.0" y1="150.0" x2="650.0" y2="150.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="652.0,150.0 646.0,147.0 646.0,153.0" fill="currentColor"/>
+<line x1="426.7" y1="150.0" x2="426.7" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="426.7,20.0 423.7,26.0 429.7,26.0" fill="currentColor"/>
+<text x="656.0" y="150.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="433.7" y="22.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">s(t) = 1 − e^(−t)</text>
+<text x="419.7" y="161.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="426.7" y1="54.0" x2="640.0" y2="54.0" stroke="#8a8f98" stroke-width="1.0" stroke-dasharray="4 3"/>
+<polyline points="426.7,150.0 428.0,147.6 429.3,145.3 430.7,143.1 432.0,140.9 433.3,138.7 434.7,136.6 436.0,134.6 437.3,132.6 438.7,130.7 440.0,128.8 441.3,126.9 442.7,125.1 444.0,123.4 445.3,121.7 446.7,120.0 448.0,118.4 449.3,116.8 450.7,115.2 452.0,113.7 453.3,112.2 454.7,110.8 456.0,109.4 457.3,108.0 458.7,106.7 460.0,105.4 461.3,104.1 462.7,102.9 464.0,101.7 465.3,100.5 466.7,99.3 468.0,98.2 469.3,97.1 470.7,96.1 472.0,95.0 473.3,94.0 474.7,93.0 476.0,92.1 477.3,91.1 478.7,90.2 480.0,89.3 481.3,88.4 482.7,87.6 484.0,86.8 485.3,86.0 486.7,85.2 488.0,84.4 489.3,83.6 490.7,82.9 492.0,82.2 493.3,81.5 494.7,80.8 496.0,80.2 497.3,79.5 498.7,78.9 500.0,78.3 501.3,77.7 502.7,77.1 504.0,76.5 505.3,76.0 506.7,75.4 508.0,74.9 509.3,74.4 510.7,73.9 512.0,73.4 513.3,72.9 514.7,72.4 516.0,72.0 517.3,71.5 518.7,71.1 520.0,70.7 521.3,70.3 522.7,69.9 524.0,69.5 525.3,69.1 526.7,68.7 528.0,68.4 529.3,68.0 530.7,67.7 532.0,67.3 533.3,67.0 534.7,66.7 536.0,66.4 537.3,66.1 538.7,65.8 540.0,65.5 541.3,65.2 542.7,64.9 544.0,64.6 545.3,64.4 546.7,64.1 548.0,63.9 549.3,63.6 550.7,63.4 552.0,63.2 553.3,62.9 554.7,62.7 556.0,62.5 557.3,62.3 558.7,62.1 560.0,61.9 561.3,61.7 562.7,61.5 564.0,61.3 565.3,61.1 566.7,61.0 568.0,60.8 569.3,60.6 570.7,60.5 572.0,60.3 573.3,60.1 574.7,60.0 576.0,59.8 577.3,59.7 578.7,59.6 580.0,59.4 581.3,59.3 582.7,59.2 584.0,59.0 585.3,58.9 586.7,58.8 588.0,58.7 589.3,58.5 590.7,58.4 592.0,58.3 593.3,58.2 594.7,58.1 596.0,58.0 597.3,57.9 598.7,57.8 600.0,57.7 601.3,57.6 602.7,57.5 604.0,57.5 605.3,57.4 606.7,57.3 608.0,57.2 609.3,57.1 610.7,57.0 612.0,57.0 613.3,56.9 614.7,56.8 616.0,56.8 617.3,56.7 618.7,56.6 620.0,56.6 621.3,56.5 622.7,56.4 624.0,56.4 625.3,56.3 626.7,56.3 628.0,56.2 629.3,56.1 630.7,56.1 632.0,56.0 633.3,56.0 634.7,55.9 636.0,55.9 637.3,55.8 638.7,55.8 640.0,55.8" fill="none" stroke="#1f9d55" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="400.0" y1="150.0" x2="426.7" y2="150.0" stroke="#1f9d55" stroke-width="2.2"/>
+<line x1="480.0" y1="150.0" x2="480.0" y2="89.3" stroke="#8a8f98" stroke-width="1.0" stroke-dasharray="4 3"/>
+<circle cx="480.0" cy="89.3" r="4" fill="#1f9d55"/>
+<text x="486.4" y="96.2" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">s(1) = 0.63</text>
+<line x1="480.0" y1="147.0" x2="480.0" y2="153.0" stroke="currentColor" stroke-width="1.2"/><text x="480.0" y="163.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="423.7" y1="54.0" x2="429.7" y2="54.0" stroke="currentColor" stroke-width="1.2"/><text x="420.7" y="54.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<text x="340.0" y="190.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">the step response is the running area of the impulse response (level of a tank fed at the rate h)</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg2-impulse-step') AND cs.slug = 'main'), 'ss2-two-kicks-staircase', '<svg xmlns="http://www.w3.org/2000/svg" width="670" viewBox="0 0 670 196">
+<line x1="40.0" y1="140.0" x2="280.0" y2="140.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="282.0,140.0 276.0,137.0 276.0,143.0" fill="currentColor"/>
+<line x1="63.0" y1="140.0" x2="63.0" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="63.0,20.0 60.0,26.0 66.0,26.0" fill="currentColor"/>
+<text x="286.0" y="140.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="70.0" y="22.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">h(t)</text>
+<text x="56.0" y="151.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="109.0" y1="140.0" x2="109.0" y2="83.8" stroke="#2f6bff" stroke-width="2.2"/><polygon points="109.0,75.8 104.0,85.8 114.0,85.8" fill="#2f6bff"/><text x="117.0" y="79.8" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">(1)</text>
+<line x1="201.0" y1="140.0" x2="201.0" y2="83.8" stroke="#2f6bff" stroke-width="2.2"/><polygon points="201.0,75.8 196.0,85.8 206.0,85.8" fill="#2f6bff"/><text x="209.0" y="79.8" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">(1)</text>
+<line x1="109.0" y1="137.0" x2="109.0" y2="143.0" stroke="currentColor" stroke-width="1.2"/><text x="109.0" y="153.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="155.0" y1="137.0" x2="155.0" y2="143.0" stroke="currentColor" stroke-width="1.2"/><text x="155.0" y="153.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="201.0" y1="137.0" x2="201.0" y2="143.0" stroke="currentColor" stroke-width="1.2"/><text x="201.0" y="153.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3</text>
+<line x1="247.0" y1="137.0" x2="247.0" y2="143.0" stroke="currentColor" stroke-width="1.2"/><text x="247.0" y="153.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4</text>
+<line x1="380.0" y1="140.0" x2="620.0" y2="140.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="622.0,140.0 616.0,137.0 616.0,143.0" fill="currentColor"/>
+<line x1="403.0" y1="140.0" x2="403.0" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="403.0,20.0 400.0,26.0 406.0,26.0" fill="currentColor"/>
+<text x="626.0" y="140.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="410.0" y="22.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">s(t) = u(t − 1) + u(t − 3)</text>
+<text x="396.0" y="151.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<polyline points="380.0,140.0 449.0,140.0 449.0,94.2 541.0,94.2 541.0,48.3 610.0,48.3" fill="none" stroke="#1f9d55" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="495.0" y1="140.0" x2="495.0" y2="94.2" stroke="#e5484d" stroke-width="1.2" stroke-dasharray="4 3"/>
+<circle cx="495.0" cy="94.2" r="4.2" fill="#e5484d"/>
+<text x="495.0" y="80.2" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">s(2) = 1</text>
+<line x1="449.0" y1="137.0" x2="449.0" y2="143.0" stroke="currentColor" stroke-width="1.2"/><text x="449.0" y="153.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="495.0" y1="137.0" x2="495.0" y2="143.0" stroke="currentColor" stroke-width="1.2"/><text x="495.0" y="153.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="541.0" y1="137.0" x2="541.0" y2="143.0" stroke="currentColor" stroke-width="1.2"/><text x="541.0" y="153.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3</text>
+<line x1="587.0" y1="137.0" x2="587.0" y2="143.0" stroke="currentColor" stroke-width="1.2"/><text x="587.0" y="153.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4</text>
+<line x1="400.0" y1="94.2" x2="406.0" y2="94.2" stroke="currentColor" stroke-width="1.2"/><text x="397.0" y="94.2" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="400.0" y1="48.3" x2="406.0" y2="48.3" stroke="currentColor" stroke-width="1.2"/><text x="397.0" y="48.3" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">2</text>
+<text x="325.0" y="182.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">each kick of h adds a step of height 1 to s; by t = 2 only the first kick has arrived</text>
+</svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg2-convolution'), 1, 'Convolution', '## Adding up the echoes
 
-## The convolution integral
+Stand in a big hall and clap once. You hear the clap, then a train of echoes that get weaker. Now talk in the same hall. Every syllable starts its own train of echoes, and what reaches your ear at any moment is the **sum** of the echoes of everything you said in the last second or two: the newest syllable loud, older ones weaker, very old ones gone.
+
+That sum is **convolution**. In lesson 1 we saw it in discrete time: each input sample starts its own copy of the impulse response $h[n]$, and the output is the sum of all the copies,
+
+$$y[n] = \sum_{k=-\infty}^{\infty} x[k]\,h[n - k]$$
+
+This lesson does three things:
+1. builds the same formula for **continuous time**, from the same idea;
+2. shows how to **compute** it by "flip and slide", with pictures, for continuous and discrete signals;
+3. derives the **properties** that let you skip most of the computing in the exam.
+
+## From kicks to an integral
+
+A continuous input $x(t)$ is a smooth curve, not a row of separate kicks. So we cut it into kicks ourselves.
+
+**Step 1: chop the input into thin strips.** Choose a small width $\Delta$ (seconds). Replace $x(t)$ by a staircase of thin rectangles, each $\Delta$ wide. The strip that starts at time $k\Delta$ ($k = 0, \pm1, \pm2, \dots$) has height $x(k\Delta)$.
+
+**Step 2: a thin strip acts like an impulse.** The strip is so narrow that the system cannot "see" its shape; only its **area** matters, just as a quick tap and a slightly slower tap of the same strength sound alike to a bell. The area of the strip is height × width $= x(k\Delta)\,\Delta$. So the strip is, very nearly, an impulse of strength $x(k\Delta)\,\Delta$ placed at $t = k\Delta$:
+
+$$\text{strip}_k \approx x(k\Delta)\,\Delta\;\delta(t - k\Delta)$$
+
+**Step 3: the response to one strip.** By time invariance, an impulse at $k\Delta$ gives $h(t - k\Delta)$. By linearity, a strength $x(k\Delta)\Delta$ scales it:
+
+$$\text{response to strip}_k \approx x(k\Delta)\;h(t - k\Delta)\;\Delta$$
+
+**Step 4: add the responses to all strips** (linearity again):
+
+$$y(t) \approx \sum_{k} x(k\Delta)\;h(t - k\Delta)\;\Delta$$
+
+**Step 5: make the strips infinitely thin.** As $\Delta \to 0$, the staircase becomes the true $x(t)$, the "≈" becomes "=", and a sum of (height × width) becomes an area, that is, an integral. Write $\tau$ for the strip''s time $k\Delta$ and $d\tau$ for its width $\Delta$:
+
+![The input cut into thin strips; one strip (red) acts as a kick of area x(kΔ)Δ and starts its own copy of h](fig:ss2-staircase)
 
 ```formula
-$$y(t) = x(t) * h(t) = \int_{-\infty}^{\infty}x(\tau)\,h(t - \tau)\,d\tau$$
-Discrete: $$y[n] = \sum_{k=-\infty}^{\infty}x[k]\,h[n - k]$$
+**Convolution integral:**
+$$y(t) = x(t) * h(t) = \int_{-\infty}^{\infty} x(\tau)\,h(t - \tau)\,d\tau$$
+**Convolution sum (discrete):**
+$$y[n] = x[n] * h[n] = \sum_{k=-\infty}^{\infty} x[k]\,h[n - k]$$
+The star $*$ means "convolve", not "multiply".
 ```
 
-**Graphical method ("flip and slide"):**
-1. Draw $x(\tau)$.
-2. Flip $h$ to get $h(-\tau)$, then shift it by $t$: $h(t - \tau)$.
-3. Multiply the two and find the area under the product. That area is $y(t)$.
-4. Repeat for every $t$ (slide).
+Read every symbol in plain words:
+- $t$: **now**, the moment at which we want the output.
+- $\tau$: the moment at which one small piece of input arrived (it runs over all moments, past and future, and the integral adds them all).
+- $t - \tau$: **how long ago** that piece arrived.
+- $h(t - \tau)$: how much of a kick given $t - \tau$ seconds ago is **still felt now**. For the hall, it is how loud an echo of that age still is.
+- $x(\tau)\,d\tau$: the strength of that piece of input.
+
+So: **output now = sum over all past pieces of (strength of the piece) × (how much of it is still felt).**
+
+## Flip and slide: computing the integral by pictures
+
+Look at $h(t - \tau)$ as a function of $\tau$, with $t$ held fixed. Two things have happened to $h$:
+- the minus sign in front of $\tau$ **flips** it left-right ($h(-\tau)$ is the mirror image of $h(\tau)$);
+- the $t$ **slides** the flipped copy so that its "zero point" sits at $\tau = t$.
+
+Why flip? Because the newest input (at $\tau$ close to $t$) must meet $h(0)$, the fresh part of the echo, and older input (smaller $\tau$) must meet the later, weaker part of $h$. Flipping lines them up that way round.
+
+```remember
+**Flip and slide, step by step**
+1. Draw $x(\tau)$ on a $\tau$ axis.
+2. Draw $h(-\tau)$: the mirror image of $h$.
+3. Slide it to $h(t - \tau)$: move it right by $t$ (left if $t$ is negative).
+4. Multiply the two curves point by point and find the **area under the product**. That area is $y(t)$.
+5. Repeat for every $t$. Mark the values of $t$ where the overlap starts, changes shape, and ends; between these the formula stays the same.
+```
+
+### Example 1: two unit pulses
+
+Let $x(t) = 1$ for $0 < t < 1$ (zero elsewhere), and $h(t)$ the same pulse. Flipping a pulse that sits on $0$ to $1$ gives a pulse on $-1$ to $0$; sliding by $t$ puts it on $t - 1$ to $t$.
+
+![Flip and slide for two unit pulses: the flipped pulse (green) slides across x (blue); the shaded overlap is y(t)](fig:ss2-flip-slide-ct)
+
+Now let the green pulse slide and watch the overlap:
+
+- **$t < 0$:** the green pulse (from $t - 1$ to $t$) is completely to the left of the blue one. No overlap: $y = 0$.
+- **$0 < t < 1$:** the green pulse has entered. The overlap runs from $0$ to $t$. Both heights are 1, so the area is $1\times1\times t$: $y = t$.
+- **$1 < t < 2$:** the green pulse is leaving. The overlap runs from $t - 1$ to $1$, a width of $1 - (t - 1) = 2 - t$: $y = 2 - t$.
+- **$t > 2$:** the green pulse has passed. $y = 0$.
+
+So $y(t)$ rises in a straight line from 0 at $t = 0$ to 1 at $t = 1$, and falls back to 0 at $t = 2$: a **triangle** of base 2 and height 1. The peak is at full overlap.
 
 ![Convolving two equal rectangular pulses gives a triangle](fig:ss2-conv)
 
-## Properties
+### Example 2: two decaying exponentials
 
-```remember
-- **Commutative:** $x * h = h * x$.
-- **Associative:** $(x * h_1) * h_2 = x * (h_1 * h_2)$ → **cascade** of systems: overall $h = h_1 * h_2$ (in $s$: $H_1H_2$).
-- **Distributive:** $x * (h_1 + h_2) = x * h_1 + x * h_2$ → **parallel** systems: $h = h_1 + h_2$.
-- **Impulse:** $x(t) * \delta(t - t_0) = x(t - t_0)$ (convolving with a delayed impulse just shifts).
-- **Width:** if $x$ lasts from $a_1$ to $b_1$ and $h$ from $a_2$ to $b_2$, then $y$ lasts from $a_1 + a_2$ to $b_1 + b_2$. Length (discrete): $N_1 + N_2 - 1$.
-- **Area:** area of $y$ = (area of $x$) × (area of $h$).
-- **Scaling:** if $z = x * y$, then $z(ct) = c\,[x(ct) * y(ct)]$ for $c > 0$.
-- $x(t) * x(-t)$ is the **autocorrelation** of $x$: always **even**.
+```example Convolution of two exponentials, by the integral
+:::given
+$x(t) = e^{-t}u(t)$, $h(t) = e^{-2t}u(t)$.
+:::find
+$z = x * h$.
+:::step Flip and slide: $x(\tau)$ lives on $\tau > 0$; $h(t - \tau)$ lives where $t - \tau > 0$, i.e. $\tau < t$
+overlap is $0 < \tau < t$ (only when $t > 0$)
+:::step Write the integral over the overlap
+$z(t) = \displaystyle\int_0^t e^{-\tau}\,e^{-2(t - \tau)}\,d\tau$
+:::step Open the second exponent: $e^{-2t + 2\tau} = e^{-2t}e^{2\tau}$. Take $e^{-2t}$ out (it does not depend on $\tau$)
+$z(t) = e^{-2t}\displaystyle\int_0^t e^{-\tau}e^{2\tau}\,d\tau = e^{-2t}\int_0^t e^{\tau}\,d\tau$
+:::step Integrate
+$\displaystyle\int_0^t e^{\tau}\,d\tau = e^{t} - 1$
+:::step Multiply by $e^{-2t}$
+$e^{-2t}(e^{t} - 1) = e^{-t} - e^{-2t}$
+:::answer
+$\ans{z(t) = (e^{-t} - e^{-2t})\,u(t)}$.
+Sense check 1: $z(0) = 1 - 1 = 0$. The overlap at $t = 0$ has zero width, so the output must start at 0 ✓.
+Sense check 2: area of $z$ $= 1 - \tfrac12 = \tfrac12$, and area of $x$ × area of $h$ $= 1\times\tfrac12 = \tfrac12$ ✓ (the area rule, derived below).
 ```
 
-## Using Laplace (the easy way)
+![For t > 0 the flipped h (green) overlaps x (blue) only between 0 and t: those are the limits of the integral](fig:ss2-flip-exp)
 
-Convolution in time = multiplication in $s$:
+**The quick way (Laplace, Chapter 5).** Convolution in time becomes multiplication of transforms: $\dfrac{1}{s+1}\cdot\dfrac{1}{s+2} = \dfrac{1}{s+1} - \dfrac{1}{s+2}$, which inverts to $e^{-t} - e^{-2t}$. Same answer. The common wrong answer, $e^{-3t}$, comes from **multiplying** the two signals instead of convolving them.
+
+### Example 3: convolving with a pulse is a moving area
+
+When one signal is a plain pulse of height 1, the flip and slide becomes very simple: the flipped pulse is a **window**, and the output is just the **area of the other signal inside the window**. This is the moving average you see on share-price charts.
+
+```example Where is the convolution largest?
+:::given
+$x(t) = 1$ for $-0.5 < t < 0.5$ (a unit pulse of width 1 centred at 0). $y(t) = t - 2$ for $0 < t < 4$, zero elsewhere.
+:::find
+The time $t$ at which $z = x * y$ is largest, and the largest value.
+:::step Use $z(t) = \int y(\tau)\,x(t - \tau)\,d\tau$. $x(t - \tau) = 1$ when $-0.5 < t - \tau < 0.5$
+window: $t - 0.5 < \tau < t + 0.5$
+:::step So $z(t)$ is the area of $y$ inside a window of width 1 centred at $t$
+$z(t) = \displaystyle\int_{t - 0.5}^{t + 0.5} y(\tau)\,d\tau$
+:::step $y$ is negative on $0$ to $2$ and positive on $2$ to $4$, largest near 4, and zero after 4. Best window: all positive, as far right as possible without leaving the signal
+window $3$ to $4$, centre $t = 3.5$
+:::step Area there: $\int_3^4 (\tau - 2)\,d\tau = \left[\dfrac{(\tau - 2)^2}{2}\right]_3^4$
+$\dfrac{2^2}{2} - \dfrac{1^2}{2} = 2 - 0.5 = 1.5$
+:::step Check a window a little to the left, centre 3.4 (from 2.9 to 3.9)
+$\dfrac{1.9^2 - 0.9^2}{2} = \dfrac{3.61 - 0.81}{2} = 1.4$
+:::step Check a little to the right, centre 3.6 (from 3.1 to 4.1; $y = 0$ after 4)
+$\dfrac{2^2 - 1.1^2}{2} = \dfrac{4 - 1.21}{2} = 1.395$
+:::answer
+Largest at $\ans{t = 3.5}$, value $\ans{1.5}$. Moving the window left brings in smaller values; moving it right loses part of the window past the end of $y$.
+```
+
+![A window of width 1 slides along y(t) = t - 2; the output is the shaded area in the window, largest when the window sits on 3 to 4](fig:ss2-moving-window)
+
+## Discrete convolution by hand
+
+The discrete sum works the same way, with stems instead of curves and a sum instead of an area. Take
+
+$$x[n]:\ x[0] = 1,\ x[1] = 2,\ x[2] = 3; \qquad h[n]:\ h[0] = 1,\ h[1] = 1$$
+
+(zero elsewhere). Flip $h$: $h[-k]$ has stems at $k = 0$ and $k = -1$. Slide by $n$: $h[n - k]$ has stems at $k = n - 1$ and $k = n$. At each $n$, multiply the stems that line up and add.
+
+![Discrete flip and slide: the flipped h (green stems) moves one step at a time under x (blue stems)](fig:ss2-flip-slide-dt)
+
+```example Discrete flip and slide
+:::given
+$x = 1, 2, 3$ at $n = 0, 1, 2$; $h = 1, 1$ at $n = 0, 1$.
+:::find
+$y[n] = x[n] * h[n]$.
+:::step $n = 0$: flipped $h$ covers $k = -1, 0$; only $k = 0$ meets $x$
+$y[0] = x[0]\times1 = 1$
+:::step $n = 1$: covers $k = 0, 1$
+$y[1] = 1\times1 + 2\times1 = 3$
+:::step $n = 2$: covers $k = 1, 2$
+$y[2] = 2\times1 + 3\times1 = 5$
+:::step $n = 3$: covers $k = 2, 3$; only $k = 2$ meets $x$
+$y[3] = 3\times1 = 3$
+:::step $n = 4$ and beyond: no stems meet
+$y = 0$
+:::answer
+$\ans{y = 1, 3, 5, 3}$ at $n = 0, 1, 2, 3$. Length $= 3 + 2 - 1 = 4$ ✓. Sum of $y$ $= 12$, and (sum of $x$) × (sum of $h$) $= 6\times2 = 12$ ✓.
+```
+
+**A shortcut: long multiplication without carries.** Write the samples as digits and multiply: $123\times11 = 1353$. The digits 1, 3, 5, 3 are exactly our $y$. This is no accident. In long multiplication each digit of one number is multiplied by the whole other number, shifted one place for each position, and the rows are added: that is precisely "each sample starts a shifted, scaled copy, and the copies are added". The only difference is that convolution never carries (if a column adds to 12, the sample is simply 12).
+
+```example Signals that start before zero
+:::given
+$x[-1] = 2$, $x[0] = -1$; $h[0] = 1$, $h[1] = 2$, $h[2] = 1$ (zero elsewhere).
+:::find
+$y = x * h$.
+:::step Start index: (start of $x$) + (start of $h$)
+$-1 + 0 = -1$
+:::step Length: $2 + 3 - 1$
+$4$ samples, $n = -1$ to $2$
+:::step Copy from $x[-1] = 2$: $2\times(1, 2, 1)$ placed from $n = -1$
+$2, 4, 2$ at $n = -1, 0, 1$
+:::step Copy from $x[0] = -1$: $-1\times(1, 2, 1)$ placed from $n = 0$
+$-1, -2, -1$ at $n = 0, 1, 2$
+:::step Add column by column
+$y[-1] = 2$
+$y[0] = 4 - 1 = 3$
+$y[1] = 2 - 2 = 0$
+$y[2] = -1$
+:::answer
+$\ans{y = 2, 3, 0, -1}$ at $n = -1, 0, 1, 2$. Sum check: $(2 - 1)\times(1 + 2 + 1) = 4$, and $2 + 3 + 0 - 1 = 4$ ✓.
+```
+
+## Properties of convolution, each with its reason
+
+### 1. Commutative: $x * h = h * x$
+
+Start from $y(t) = \int x(\tau)\,h(t - \tau)\,d\tau$ and change the counting variable to $\lambda = t - \tau$. Then $\tau = t - \lambda$ and $d\tau = -d\lambda$; as $\tau$ runs from $-\infty$ to $\infty$, $\lambda$ runs from $\infty$ to $-\infty$, and turning the limits round cancels the minus sign:
+
+$$y(t) = \int_{-\infty}^{\infty} h(\lambda)\,x(t - \lambda)\,d\lambda = h(t) * x(t)$$
+
+**Meaning:** the input and the impulse response play the same part. In flip and slide you may flip **whichever signal is easier** (usually the shorter or the more symmetric one).
+
+### 2. Cascade: impulse responses convolve
+
+Two LTI systems in a row (**cascade**): the output of the first is the input of the second. What is the impulse response of the pair? Just feed in $\delta(t)$ and follow it:
+- the first block turns $\delta(t)$ into $h_1(t)$;
+- the second block receives $h_1(t)$ as its input, so it gives $h_1(t) * h_2(t)$.
+
+So the whole chain behaves like one system with $h = h_1 * h_2$. Written for any input, $(x * h_1) * h_2 = x * (h_1 * h_2)$: this is the **associative** property. And since $h_1 * h_2 = h_2 * h_1$, **the order of the blocks does not matter**.
+
+### 3. Parallel: impulse responses add
+
+Two LTI systems fed by the same input, with outputs added (**parallel**). Feed in $\delta(t)$: one branch gives $h_1$, the other $h_2$, and the adder gives $h_1 + h_2$. So $h = h_1 + h_2$. For any input, $x * (h_1 + h_2) = x * h_1 + x * h_2$: the **distributive** property. Its reason is simply that the integral of a sum is the sum of the integrals.
+
+![Cascade: the impulse responses convolve (transfer functions multiply). Parallel: the impulse responses add](fig:ss2-cascade-parallel)
+
+**Why transfer functions multiply in a cascade.** Lesson 4 shows that $e^{st}$ passes through an LTI system as $H(s)\,e^{st}$. Through two blocks it becomes $H_1(s)\,e^{st}$ and then $H_2(s)H_1(s)\,e^{st}$. So the gains **multiply**: $H = H_1H_2$. Convolution of impulse responses in time and multiplication of transfer functions in $s$ are the same fact seen two ways (Chapter 5 proves the transform rule in full).
 
 ```formula
-$$x(t) * h(t) \ \leftrightarrow\ X(s)H(s)$$
-```
-
-```example Convolution of two exponentials
-:::given
-$x(t) = e^{-t}u(t)$, $y(t) = e^{-2t}u(t)$.
-:::find
-$z = x * y$.
-:::step Transform and multiply
-$\dfrac{1}{(s+1)(s+2)}$
-:::step Partial fractions
-$\dfrac{1}{s+1} - \dfrac{1}{s+2}$
-:::step Inverse transform
-$e^{-t} - e^{-2t}$, for $t > 0$
-:::answer
-**$z(t) = (e^{-t} - e^{-2t})u(t)$.**
-```
-
-```example Ramp impulse response with a delayed step
-:::given
-$h(t) = t\,u(t)$, input $u(t - 1)$.
-:::find
-Output.
-:::step Step response (input $u(t)$): $\int_0^t\tau\,d\tau$
-$\dfrac{t^2}{2}u(t)$
-:::step Input is delayed by 1, so delay the whole output
-$\dfrac{(t - 1)^2}{2}u(t - 1)$
-:::answer
-**$y(t) = \dfrac{(t-1)^2}{2}u(t - 1)$.**
+$$\text{Cascade: } h = h_1 * h_2,\quad H = H_1H_2 \qquad\qquad \text{Parallel: } h = h_1 + h_2,\quad H = H_1 + H_2$$
+$$x(t) * h(t)\ \leftrightarrow\ X(s)\,H(s)$$
 ```
 
 ```example Two rectangles in cascade
@@ -4787,45 +5416,309 @@ $\dfrac{(t - 1)^2}{2}u(t - 1)$
 $g(t) = 1$ for $0 < t < 1$ (zero elsewhere). Two such blocks in cascade.
 :::find
 Peak of the overall impulse response.
-:::step Overall $h = g * g$: two equal rectangles give a triangle from 0 to 2
+:::step Overall $h = g * g$: two equal unit pulses give the triangle of Example 1, from 0 to 2
 peak at $t = 1$
-:::step Peak = full overlap area $= 1\times1$
+:::step Peak = area of full overlap $= 1\times1$
 $1$
 :::answer
-**Peak = 1** (a triangle of base 2, height 1).
+$\ans{\text{Peak} = 1}$ (a triangle of base 2, height 1).
 ```
 
-## Discrete convolution by hand
+### 4. The impulse does nothing; a delayed impulse only delays
+
+By the sifting property of Chapter 1 ($\int f(\tau)\,\delta(\tau - a)\,d\tau = f(a)$):
+
+$$x(t) * \delta(t) = \int x(\tau)\,\delta(t - \tau)\,d\tau = x(t)$$
+
+because $\delta(t - \tau)$ is an impulse at $\tau = t$, and it picks out $x(t)$. So $\delta$ is the "1" of convolution: a plain wire. In the same way, $\delta(t - t_0)$ is an impulse at $\tau = t - t_0$ and picks out $x(t - t_0)$:
+
+$$x(t) * \delta(t - t_0) = x(t - t_0)$$
+
+A system whose impulse response is $\delta(t - t_0)$ is a pure delay. Two such delays in cascade add their delays: $\delta(t - a) * \delta(t - b) = \delta(t - a - b)$. More generally, if $x * h = y$, then $x(t - a) * h(t - b) = y(t - a - b)$ (delay the input by $a$, then the system adds a further $b$). The same holds for sequences: $\delta[n - a] * \delta[n - b] = \delta[n - a - b]$.
 
 ```example Cascade of two discrete systems
 :::given
 $h_1[n] = \delta[n - 1] + \delta[n + 1]$, $h_2[n] = \delta[n] + \delta[n - 1]$.
 :::find
 Overall impulse response.
-:::step $\delta[n - 1] * (\delta[n] + \delta[n - 1])$ (shifts add)
-$\delta[n - 1] + \delta[n - 2]$
-:::step $\delta[n + 1] * (\delta[n] + \delta[n - 1])$
-$\delta[n + 1] + \delta[n]$
+:::step Cascade: $h = h_1 * h_2$. Spread it out like a product of brackets (distributive rule)
+$\delta[n-1]*\delta[n] + \delta[n-1]*\delta[n-1] + \delta[n+1]*\delta[n] + \delta[n+1]*\delta[n-1]$
+:::step Shifts add in each term: $(1 + 0),\ (1 + 1),\ (-1 + 0),\ (-1 + 1)$
+$\delta[n - 1] + \delta[n - 2] + \delta[n + 1] + \delta[n]$
 :::answer
-**$h[n] = \delta[n-2] + \delta[n-1] + \delta[n] + \delta[n+1]$.**
+$\ans{h[n] = \delta[n-2] + \delta[n-1] + \delta[n] + \delta[n+1]}$.
 ```
 
 ```watchout
-- Never **multiply** impulse responses for a cascade; multiply **transfer functions**.
-- $\delta[n]\cdot\delta[n - 1] = 0$ (product), but $\delta[n] * \delta[n - 1] = \delta[n - 1]$ (convolution).
+- Never **multiply** impulse responses for a cascade; multiply **transfer functions**, or convolve impulse responses.
+- $\delta[n]\cdot\delta[n - 1] = 0$ (a product: the two spikes never sit at the same $n$), but $\delta[n] * \delta[n - 1] = \delta[n - 1]$ (a convolution: a delay of 1).
+```
+
+### 5. Where the result starts and ends (width rule)
+
+Let $x$ be non-zero only from $a_1$ to $b_1$, and $h$ only from $a_2$ to $b_2$. In flip and slide, the product $x(\tau)\,h(t - \tau)$ is non-zero only where **both** are non-zero:
+- $x(\tau) \ne 0$ needs $a_1 \le \tau \le b_1$;
+- $h(t - \tau) \ne 0$ needs $a_2 \le t - \tau \le b_2$, that is $t - b_2 \le \tau \le t - a_2$.
+
+The two ranges overlap only if the second does not lie wholly to the left or wholly to the right of the first:
+- not wholly left: $t - a_2 \ge a_1$, so $t \ge a_1 + a_2$ (**first touch**);
+- not wholly right: $t - b_2 \le b_1$, so $t \le b_1 + b_2$ (**last touch**).
+
+```formula
+If $x$ lives on $[a_1, b_1]$ and $h$ on $[a_2, b_2]$, then $y = x * h$ lives on
+$$[a_1 + a_2,\ b_1 + b_2]$$
+**Start = sum of starts, end = sum of ends, width = sum of widths.**
+Discrete: lengths $N_1$ and $N_2$ give length $N_1 + N_2 - 1$.
+```
+
+**Why the "$-1$" in discrete time.** A sequence of length $N_1$ starting at $n_1$ ends at $n_1 + N_1 - 1$. So $y$ runs from $n_1 + n_2$ to $(n_1 + N_1 - 1) + (n_2 + N_2 - 1)$. Counting the points from start to end inclusive: $(N_1 - 1) + (N_2 - 1) + 1 = N_1 + N_2 - 1$. In continuous time we add widths (gaps); in discrete time we count points (posts of a fence), and a fence with $N$ gaps has $N + 1$ posts. Check: lengths 3 and 2 gave length 4 above ✓.
+
+### 6. Area rule
+
+Find the total area of $y$ by integrating over $t$, and swap the order of the two integrals:
+
+$$\int y(t)\,dt = \int\!\!\int x(\tau)\,h(t - \tau)\,d\tau\,dt = \int x(\tau)\left[\int h(t - \tau)\,dt\right]d\tau$$
+
+The inner integral is the area of $h$ slid by $\tau$, and sliding does not change area. So it is just $A_h$, the area of $h$, a constant that comes out:
+
+$$\int y(t)\,dt = A_h\int x(\tau)\,d\tau = A_x\,A_h$$
+
+```formula
+$$\text{Area of } (x * h) = (\text{area of } x)\times(\text{area of } h) \qquad\text{Discrete: } \sum y = \Big(\sum x\Big)\Big(\sum h\Big)$$
+```
+
+It is a fast check on any answer: the triangle of two unit pulses has area $\tfrac12\times2\times1 = 1 = 1\times1$ ✓.
+
+### 7. Time scaling
+
+Let $z(t) = x(t) * y(t)$ and let $c$ be a positive constant. What is $z(ct)$? From the definition,
+
+$$z(ct) = \int x(\tau)\,y(ct - \tau)\,d\tau$$
+
+Put $\tau = c\sigma$ (so $d\tau = c\,d\sigma$):
+
+$$z(ct) = \int x(c\sigma)\,y(ct - c\sigma)\,c\,d\sigma = c\int x(c\sigma)\,y\big(c(t - \sigma)\big)\,d\sigma$$
+
+The last integral is the convolution of $x(ct)$ with $y(ct)$. So
+
+```formula
+$$z(ct) = c\,\big[x(ct) * y(ct)\big], \qquad c > 0$$
+```
+
+Sense check with the two unit pulses: squeeze both by $c = 2$ (pulses of width $\tfrac12$). Their convolution is a triangle of base 1 and height $\tfrac12$ (full overlap area $= 1\times\tfrac12$). The rule says it equals $\tfrac12 z(2t)$: $z(2t)$ is the original triangle squeezed to base 1 with height 1, and half of it has height $\tfrac12$ ✓.
+
+### 8. A signal convolved with its own mirror is even
+
+Let $g(t) = x(t) * x(-t)$. Writing the mirror image $x(-t)$ into the definition, $g(t) = \int x(\tau)\,x(\tau - t)\,d\tau$. Now look at $g(-t)$:
+
+$$g(-t) = \int x(\tau)\,x(\tau + t)\,d\tau$$
+
+Put $\sigma = \tau + t$: this becomes $\int x(\sigma - t)\,x(\sigma)\,d\sigma$, which is exactly $g(t)$. So $g(-t) = g(t)$.
+
+```remember
+$x(t) * x(-t)$ is always **even**. It is the **autocorrelation** of $x$: it measures how well $x$ matches a copy of itself shifted by $t$, and a shift of $+t$ matches exactly as well as a shift of $-t$.
+```
+
+### 9. Using the step response for any input made of steps
+
+Because the system is linear and time-invariant, an input built from steps gives an output built from the **same** steps of the step response. A pulse of width $T$ is $u(t) - u(t - T)$, so its output is $s(t) - s(t - T)$. A delayed step $u(t - 1)$ gives $s(t - 1)$.
+
+```example Ramp impulse response with a delayed step
+:::given
+$h(t) = t\,u(t)$, input $u(t - 1)$.
+:::find
+Output.
+:::step Step response (input $u(t)$): running area of $h$, $\int_0^t \tau\,d\tau$
+$\dfrac{t^2}{2}u(t)$
+:::step The input is delayed by 1, so delay the **whole** output (replace every $t$ by $t - 1$)
+$\dfrac{(t - 1)^2}{2}\,u(t - 1)$
+:::answer
+$\ans{y(t) = \dfrac{(t-1)^2}{2}\,u(t - 1)}$. A common wrong answer delays only the $u$ and not the $t^2$.
+```
+
+```example A pulse into an RC-like system
+:::given
+$h(t) = e^{-t}u(t)$, input a unit pulse from 0 to 1, $x = u(t) - u(t - 1)$.
+:::find
+$y(1)$ and $y(2)$.
+:::step Step response: running area of $e^{-t}$
+$s(t) = (1 - e^{-t})\,u(t)$
+:::step Output $= s(t) - s(t - 1)$. At $t = 1$ the second part is still zero
+$y(1) = 1 - e^{-1} = 1 - 0.368 = 0.632$
+:::step At $t = 2$
+$y(2) = (1 - e^{-2}) - (1 - e^{-1})$
+:::step Open the brackets
+$y(2) = e^{-1} - e^{-2} = 0.368 - 0.135 = 0.233$
+:::answer
+$\ans{y(1) = 0.632}$, $\ans{y(2) = 0.233}$: the output charges up while the pulse is on, then decays.
 ```
 
 ## How the exam asks it
 
 ```remember
-- $y(t) = x(t) * h(t)$; in Laplace: $Y(s) = X(s)H(s)$.
-- Width of the result = sum of widths; start time = sum of start times; area = product of areas.
-- $x(t) * \delta(t - t_0) = x(t - t_0)$.
-- Discrete: length of $x[n] * h[n]$ = $N_1 + N_2 - 1$.
+- $y(t) = x(t) * h(t) = \int x(\tau)h(t - \tau)\,d\tau$; in Laplace: $Y(s) = X(s)H(s)$.
+- Flip one signal, slide it, area of the product; flip the easier one (commutative).
+- Two equal unit pulses → triangle of base 2, height 1. Convolving with a unit pulse = moving area.
+- Start = sum of starts, end = sum of ends, width = sum of widths; area = product of areas.
+- $x(t) * \delta(t - t_0) = x(t - t_0)$; delays add.
+- Cascade: $h = h_1 * h_2$ ($H_1H_2$); parallel: $h = h_1 + h_2$.
+- Discrete: length of $x[n] * h[n]$ = $N_1 + N_2 - 1$; "long multiplication without carries".
+- $z(ct) = c\,[x(ct) * y(ct)]$; $x(t) * x(-t)$ is even.
+```
+
+```watchout
+- Convolution is **not** multiplication: $e^{-t}u(t) * e^{-2t}u(t) \ne e^{-3t}u(t)$.
+- When an input is delayed, delay the whole output: replace every $t$ by $t - t_0$, including inside powers and exponentials.
+- The discrete length rule has a $-1$; the continuous width rule does not.
 ```
 
 **Typical GATE-style question:** Two sequences of lengths 4 and 3 are convolved. The length of the result is (A) 7 (B) 12 (C) 6 (D) 4. Answer: (C)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg2-convolution') AND cs.slug = 'main'), 'ss2-staircase', '<svg xmlns="http://www.w3.org/2000/svg" width="760" viewBox="0 0 760 214">
+<line x1="40.0" y1="160.0" x2="350.0" y2="160.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="352.0,160.0 346.0,157.0 346.0,163.0" fill="currentColor"/>
+<line x1="63.1" y1="160.0" x2="63.1" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="63.1,20.0 60.1,26.0 66.1,26.0" fill="currentColor"/>
+<text x="356.0" y="160.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">τ</text>
+<text x="70.1" y="22.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">x(τ)</text>
+<text x="56.1" y="171.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<rect x="63.1" y="136.7" width="15.4" height="23.3" rx="0" stroke="#2f6bff" stroke-width="1.0" fill="#2f6bff" fill-opacity="0.12"/>
+<rect x="78.5" y="123.2" width="15.4" height="36.8" rx="0" stroke="#2f6bff" stroke-width="1.0" fill="#2f6bff" fill-opacity="0.12"/>
+<rect x="93.8" y="110.2" width="15.4" height="49.8" rx="0" stroke="#2f6bff" stroke-width="1.0" fill="#2f6bff" fill-opacity="0.12"/>
+<rect x="109.2" y="98.1" width="15.4" height="61.9" rx="0" stroke="#2f6bff" stroke-width="1.0" fill="#2f6bff" fill-opacity="0.12"/>
+<rect x="124.6" y="87.3" width="15.4" height="72.7" rx="0" stroke="#2f6bff" stroke-width="1.0" fill="#2f6bff" fill-opacity="0.12"/>
+<rect x="140.0" y="78.1" width="15.4" height="81.9" rx="0" stroke="#e5484d" stroke-width="1.8" fill="#e5484d" fill-opacity="0.45"/>
+<rect x="155.4" y="71.0" width="15.4" height="89.0" rx="0" stroke="#2f6bff" stroke-width="1.0" fill="#2f6bff" fill-opacity="0.12"/>
+<rect x="170.8" y="66.1" width="15.4" height="93.9" rx="0" stroke="#2f6bff" stroke-width="1.0" fill="#2f6bff" fill-opacity="0.12"/>
+<rect x="186.2" y="63.6" width="15.4" height="96.4" rx="0" stroke="#2f6bff" stroke-width="1.0" fill="#2f6bff" fill-opacity="0.12"/>
+<rect x="201.5" y="63.6" width="15.4" height="96.4" rx="0" stroke="#2f6bff" stroke-width="1.0" fill="#2f6bff" fill-opacity="0.12"/>
+<rect x="216.9" y="66.1" width="15.4" height="93.9" rx="0" stroke="#2f6bff" stroke-width="1.0" fill="#2f6bff" fill-opacity="0.12"/>
+<rect x="232.3" y="71.0" width="15.4" height="89.0" rx="0" stroke="#2f6bff" stroke-width="1.0" fill="#2f6bff" fill-opacity="0.12"/>
+<rect x="247.7" y="78.1" width="15.4" height="81.9" rx="0" stroke="#2f6bff" stroke-width="1.0" fill="#2f6bff" fill-opacity="0.12"/>
+<rect x="263.1" y="87.3" width="15.4" height="72.7" rx="0" stroke="#2f6bff" stroke-width="1.0" fill="#2f6bff" fill-opacity="0.12"/>
+<rect x="278.5" y="98.1" width="15.4" height="61.9" rx="0" stroke="#2f6bff" stroke-width="1.0" fill="#2f6bff" fill-opacity="0.12"/>
+<rect x="293.8" y="110.2" width="15.4" height="49.8" rx="0" stroke="#2f6bff" stroke-width="1.0" fill="#2f6bff" fill-opacity="0.12"/>
+<rect x="309.2" y="123.2" width="15.4" height="36.8" rx="0" stroke="#2f6bff" stroke-width="1.0" fill="#2f6bff" fill-opacity="0.12"/>
+<polyline points="63.1,136.7 64.7,135.2 66.3,133.8 68.0,132.3 69.6,130.9 71.2,129.5 72.9,128.0 74.5,126.6 76.2,125.2 77.8,123.8 79.4,122.4 81.1,121.0 82.7,119.5 84.3,118.2 86.0,116.8 87.6,115.4 89.2,114.0 90.9,112.6 92.5,111.3 94.1,109.9 95.8,108.6 97.4,107.3 99.0,106.0 100.7,104.7 102.3,103.4 103.9,102.1 105.6,100.8 107.2,99.6 108.8,98.4 110.5,97.1 112.1,95.9 113.8,94.7 115.4,93.6 117.0,92.4 118.7,91.3 120.3,90.1 121.9,89.0 123.6,88.0 125.2,86.9 126.8,85.8 128.5,84.8 130.1,83.8 131.7,82.8 133.4,81.8 135.0,80.9 136.6,80.0 138.3,79.1 139.9,78.2 141.5,77.3 143.2,76.5 144.8,75.7 146.4,74.9 148.1,74.1 149.7,73.4 151.3,72.7 153.0,72.0 154.6,71.3 156.2,70.7 157.9,70.1 159.5,69.5 161.2,68.9 162.8,68.4 164.4,67.9 166.1,67.4 167.7,66.9 169.3,66.5 171.0,66.1 172.6,65.7 174.2,65.4 175.9,65.0 177.5,64.7 179.1,64.5 180.8,64.2 182.4,64.0 184.0,63.8 185.7,63.7 187.3,63.6 188.9,63.5 190.6,63.4 192.2,63.3 193.8,63.3 195.5,63.3 197.1,63.4 198.7,63.5 200.4,63.6 202.0,63.7 203.7,63.8 205.3,64.0 206.9,64.2 208.6,64.5 210.2,64.7 211.8,65.0 213.5,65.4 215.1,65.7 216.7,66.1 218.4,66.5 220.0,66.9 221.6,67.4 223.3,67.9 224.9,68.4 226.5,68.9 228.2,69.5 229.8,70.1 231.4,70.7 233.1,71.3 234.7,72.0 236.3,72.7 238.0,73.4 239.6,74.1 241.2,74.9 242.9,75.7 244.5,76.5 246.2,77.3 247.8,78.2 249.4,79.1 251.1,80.0 252.7,80.9 254.3,81.8 256.0,82.8 257.6,83.8 259.2,84.8 260.9,85.8 262.5,86.9 264.1,88.0 265.8,89.0 267.4,90.1 269.0,91.3 270.7,92.4 272.3,93.6 273.9,94.7 275.6,95.9 277.2,97.1 278.8,98.4 280.5,99.6 282.1,100.8 283.8,102.1 285.4,103.4 287.0,104.7 288.7,106.0 290.3,107.3 291.9,108.6 293.6,109.9 295.2,111.3 296.8,112.6 298.5,114.0 300.1,115.4 301.7,116.8 303.4,118.2 305.0,119.5 306.6,121.0 308.3,122.4 309.9,123.8 311.5,125.2 313.2,126.6 314.8,128.0 316.4,129.5 318.1,130.9 319.7,132.3 321.3,133.8 323.0,135.2 324.6,136.7" fill="none" stroke="#2f6bff" stroke-width="2.0" stroke-linejoin="round"/>
+<line x1="147.7" y1="43.3" x2="147.7" y2="67.1" stroke="#e5484d" stroke-width="1.4"/><polygon points="147.7,74.1 144.5,67.1 150.8,67.1" fill="#e5484d"/>
+<text x="136.2" y="38.7" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">one strip: width Δ, height x(kΔ)</text>
+<line x1="140.0" y1="157.0" x2="140.0" y2="163.0" stroke="currentColor" stroke-width="1.2"/><text x="140.0" y="173.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">kΔ</text>
+<line x1="352.0" y1="95.0" x2="393.0" y2="95.0" stroke="currentColor" stroke-width="1.6"/><polygon points="402.0,95.0 393.0,99.0 393.0,91.0" fill="currentColor"/>
+<text x="377.0" y="80.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">acts like</text>
+<text x="377.0" y="112.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">x(kΔ)Δ·δ(τ − kΔ)</text>
+<line x1="440.0" y1="160.0" x2="710.0" y2="160.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="712.0,160.0 706.0,157.0 706.0,163.0" fill="currentColor"/>
+<line x1="455.9" y1="160.0" x2="455.9" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="455.9,20.0 452.9,26.0 458.9,26.0" fill="currentColor"/>
+<text x="716.0" y="160.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="462.9" y="22.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">its response</text>
+<text x="448.9" y="171.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<polyline points="477.1,126.6 478.5,127.7 479.9,128.8 481.3,129.9 482.7,130.9 484.1,131.8 485.5,132.8 486.9,133.7 488.3,134.6 489.7,135.4 491.1,136.3 492.5,137.1 493.9,137.8 495.2,138.6 496.6,139.3 498.0,140.0 499.4,140.7 500.8,141.3 502.2,141.9 503.6,142.5 505.0,143.1 506.4,143.7 507.8,144.2 509.2,144.8 510.6,145.3 512.0,145.8 513.4,146.2 514.8,146.7 516.1,147.2 517.5,147.6 518.9,148.0 520.3,148.4 521.7,148.8 523.1,149.2 524.5,149.5 525.9,149.9 527.3,150.2 528.7,150.6 530.1,150.9 531.5,151.2 532.9,151.5 534.2,151.8 535.6,152.0 537.0,152.3 538.4,152.6 539.8,152.8 541.2,153.0 542.6,153.3 544.0,153.5 545.4,153.7 546.8,153.9 548.2,154.1 549.6,154.3 551.0,154.5 552.4,154.7 553.8,154.9 555.1,155.1 556.5,155.2 557.9,155.4 559.3,155.5 560.7,155.7 562.1,155.8 563.5,156.0 564.9,156.1 566.3,156.2 567.7,156.4 569.1,156.5 570.5,156.6 571.9,156.7 573.2,156.8 574.6,156.9 576.0,157.0 577.4,157.1 578.8,157.2 580.2,157.3 581.6,157.4 583.0,157.5 584.4,157.6 585.8,157.7 587.2,157.7 588.6,157.8 590.0,157.9 591.4,158.0 592.8,158.0 594.1,158.1 595.5,158.2 596.9,158.2 598.3,158.3 599.7,158.3 601.1,158.4 602.5,158.5 603.9,158.5 605.3,158.6 606.7,158.6 608.1,158.6 609.5,158.7 610.9,158.7 612.2,158.8 613.6,158.8 615.0,158.9 616.4,158.9 617.8,158.9 619.2,159.0 620.6,159.0 622.0,159.0 623.4,159.1 624.8,159.1 626.2,159.1 627.6,159.2 629.0,159.2 630.4,159.2 631.8,159.2 633.1,159.3 634.5,159.3 635.9,159.3 637.3,159.3 638.7,159.4 640.1,159.4 641.5,159.4 642.9,159.4 644.3,159.4 645.7,159.5 647.1,159.5 648.5,159.5 649.9,159.5 651.2,159.5 652.6,159.5 654.0,159.6 655.4,159.6 656.8,159.6 658.2,159.6 659.6,159.6 661.0,159.6 662.4,159.6 663.8,159.7 665.2,159.7 666.6,159.7 668.0,159.7 669.4,159.7 670.8,159.7 672.1,159.7 673.5,159.7 674.9,159.7 676.3,159.7 677.7,159.8 679.1,159.8 680.5,159.8 681.9,159.8 683.3,159.8 684.7,159.8 686.1,159.8 687.5,159.8 688.9,159.8 690.2,159.8 691.6,159.8 693.0,159.8 694.4,159.8 695.8,159.8 697.2,159.8 698.6,159.9 700.0,159.9" fill="none" stroke="#8a8f98" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="4 3"/>
+<line x1="477.1" y1="160.0" x2="477.1" y2="126.6" stroke="#8a8f98" stroke-width="1.2" stroke-dasharray="4 3"/>
+<polyline points="540.8,95.4 541.8,97.0 542.8,98.5 543.8,100.0 544.8,101.4 545.8,102.8 546.8,104.2 547.8,105.5 548.8,106.9 549.8,108.1 550.8,109.4 551.8,110.6 552.8,111.8 553.8,113.0 554.7,114.1 555.7,115.2 556.7,116.3 557.7,117.3 558.7,118.4 559.7,119.4 560.7,120.3 561.7,121.3 562.7,122.2 563.7,123.1 564.7,124.0 565.7,124.9 566.7,125.7 567.7,126.6 568.7,127.4 569.7,128.1 570.7,128.9 571.7,129.7 572.7,130.4 573.6,131.1 574.6,131.8 575.6,132.5 576.6,133.1 577.6,133.8 578.6,134.4 579.6,135.0 580.6,135.6 581.6,136.2 582.6,136.8 583.6,137.4 584.6,137.9 585.6,138.4 586.6,139.0 587.6,139.5 588.6,140.0 589.6,140.4 590.6,140.9 591.6,141.4 592.6,141.8 593.5,142.3 594.5,142.7 595.5,143.1 596.5,143.5 597.5,143.9 598.5,144.3 599.5,144.7 600.5,145.0 601.5,145.4 602.5,145.7 603.5,146.1 604.5,146.4 605.5,146.8 606.5,147.1 607.5,147.4 608.5,147.7 609.5,148.0 610.5,148.3 611.5,148.6 612.4,148.8 613.4,149.1 614.4,149.4 615.4,149.6 616.4,149.9 617.4,150.1 618.4,150.4 619.4,150.6 620.4,150.8 621.4,151.0 622.4,151.2 623.4,151.5 624.4,151.7 625.4,151.9 626.4,152.1 627.4,152.3 628.4,152.4 629.4,152.6 630.4,152.8 631.4,153.0 632.3,153.1 633.3,153.3 634.3,153.5 635.3,153.6 636.3,153.8 637.3,153.9 638.3,154.1 639.3,154.2 640.3,154.4 641.3,154.5 642.3,154.6 643.3,154.8 644.3,154.9 645.3,155.0 646.3,155.1 647.3,155.2 648.3,155.4 649.3,155.5 650.3,155.6 651.2,155.7 652.2,155.8 653.2,155.9 654.2,156.0 655.2,156.1 656.2,156.2 657.2,156.3 658.2,156.4 659.2,156.4 660.2,156.5 661.2,156.6 662.2,156.7 663.2,156.8 664.2,156.9 665.2,156.9 666.2,157.0 667.2,157.1 668.2,157.1 669.2,157.2 670.2,157.3 671.1,157.3 672.1,157.4 673.1,157.5 674.1,157.5 675.1,157.6 676.1,157.7 677.1,157.7 678.1,157.8 679.1,157.8 680.1,157.9 681.1,157.9 682.1,158.0 683.1,158.0 684.1,158.1 685.1,158.1 686.1,158.2 687.1,158.2 688.1,158.2 689.1,158.3 690.1,158.3 691.0,158.4 692.0,158.4 693.0,158.4 694.0,158.5 695.0,158.5 696.0,158.6 697.0,158.6 698.0,158.6 699.0,158.7 700.0,158.7" fill="none" stroke="#8a8f98" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="4 3"/>
+<line x1="540.8" y1="160.0" x2="540.8" y2="95.4" stroke="#8a8f98" stroke-width="1.2" stroke-dasharray="4 3"/>
+<polyline points="572.7,100.4 573.4,101.5 574.2,102.6 575.0,103.7 575.8,104.8 576.6,105.9 577.4,106.9 578.2,108.0 579.0,109.0 579.8,110.0 580.6,110.9 581.4,111.9 582.2,112.8 583.0,113.7 583.8,114.6 584.6,115.5 585.4,116.3 586.2,117.2 587.0,118.0 587.8,118.8 588.6,119.6 589.4,120.4 590.2,121.2 591.0,121.9 591.8,122.6 592.6,123.4 593.3,124.1 594.1,124.8 594.9,125.5 595.7,126.1 596.5,126.8 597.3,127.4 598.1,128.0 598.9,128.7 599.7,129.3 600.5,129.9 601.3,130.4 602.1,131.0 602.9,131.6 603.7,132.1 604.5,132.7 605.3,133.2 606.1,133.7 606.9,134.2 607.7,134.7 608.5,135.2 609.3,135.7 610.1,136.1 610.9,136.6 611.7,137.1 612.4,137.5 613.2,137.9 614.0,138.4 614.8,138.8 615.6,139.2 616.4,139.6 617.2,140.0 618.0,140.4 618.8,140.8 619.6,141.1 620.4,141.5 621.2,141.8 622.0,142.2 622.8,142.5 623.6,142.9 624.4,143.2 625.2,143.5 626.0,143.9 626.8,144.2 627.6,144.5 628.4,144.8 629.2,145.1 630.0,145.4 630.8,145.6 631.6,145.9 632.3,146.2 633.1,146.5 633.9,146.7 634.7,147.0 635.5,147.2 636.3,147.5 637.1,147.7 637.9,147.9 638.7,148.2 639.5,148.4 640.3,148.6 641.1,148.9 641.9,149.1 642.7,149.3 643.5,149.5 644.3,149.7 645.1,149.9 645.9,150.1 646.7,150.3 647.5,150.5 648.3,150.6 649.1,150.8 649.9,151.0 650.7,151.2 651.4,151.3 652.2,151.5 653.0,151.7 653.8,151.8 654.6,152.0 655.4,152.2 656.2,152.3 657.0,152.5 657.8,152.6 658.6,152.7 659.4,152.9 660.2,153.0 661.0,153.2 661.8,153.3 662.6,153.4 663.4,153.5 664.2,153.7 665.0,153.8 665.8,153.9 666.6,154.0 667.4,154.1 668.2,154.3 669.0,154.4 669.8,154.5 670.6,154.6 671.3,154.7 672.1,154.8 672.9,154.9 673.7,155.0 674.5,155.1 675.3,155.2 676.1,155.3 676.9,155.4 677.7,155.5 678.5,155.5 679.3,155.6 680.1,155.7 680.9,155.8 681.7,155.9 682.5,156.0 683.3,156.0 684.1,156.1 684.9,156.2 685.7,156.3 686.5,156.3 687.3,156.4 688.1,156.5 688.9,156.5 689.7,156.6 690.4,156.7 691.2,156.7 692.0,156.8 692.8,156.9 693.6,156.9 694.4,157.0 695.2,157.0 696.0,157.1 696.8,157.2 697.6,157.2 698.4,157.3 699.2,157.3 700.0,157.4" fill="none" stroke="#8a8f98" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="4 3"/>
+<line x1="572.7" y1="160.0" x2="572.7" y2="100.4" stroke="#8a8f98" stroke-width="1.2" stroke-dasharray="4 3"/>
+<polyline points="509.0,105.1 510.2,106.7 511.4,108.2 512.6,109.7 513.8,111.2 514.9,112.6 516.1,114.0 517.3,115.3 518.5,116.6 519.7,117.8 520.9,119.0 522.1,120.2 523.3,121.4 524.5,122.5 525.7,123.6 526.9,124.6 528.1,125.6 529.3,126.6 530.5,127.6 531.7,128.5 532.9,129.4 534.1,130.3 535.2,131.2 536.4,132.0 537.6,132.8 538.8,133.6 540.0,134.4 541.2,135.1 542.4,135.8 543.6,136.5 544.8,137.2 546.0,137.8 547.2,138.5 548.4,139.1 549.6,139.7 550.8,140.3 552.0,140.9 553.2,141.4 554.3,141.9 555.5,142.5 556.7,143.0 557.9,143.5 559.1,143.9 560.3,144.4 561.5,144.9 562.7,145.3 563.9,145.7 565.1,146.1 566.3,146.5 567.5,146.9 568.7,147.3 569.9,147.7 571.1,148.0 572.3,148.4 573.4,148.7 574.6,149.0 575.8,149.3 577.0,149.6 578.2,149.9 579.4,150.2 580.6,150.5 581.8,150.8 583.0,151.1 584.2,151.3 585.4,151.6 586.6,151.8 587.8,152.0 589.0,152.3 590.2,152.5 591.4,152.7 592.6,152.9 593.7,153.1 594.9,153.3 596.1,153.5 597.3,153.7 598.5,153.9 599.7,154.1 600.9,154.2 602.1,154.4 603.3,154.6 604.5,154.7 605.7,154.9 606.9,155.0 608.1,155.2 609.3,155.3 610.5,155.4 611.7,155.6 612.8,155.7 614.0,155.8 615.2,155.9 616.4,156.1 617.6,156.2 618.8,156.3 620.0,156.4 621.2,156.5 622.4,156.6 623.6,156.7 624.8,156.8 626.0,156.9 627.2,157.0 628.4,157.1 629.6,157.1 630.8,157.2 631.9,157.3 633.1,157.4 634.3,157.5 635.5,157.5 636.7,157.6 637.9,157.7 639.1,157.7 640.3,157.8 641.5,157.9 642.7,157.9 643.9,158.0 645.1,158.0 646.3,158.1 647.5,158.2 648.7,158.2 649.9,158.3 651.1,158.3 652.2,158.4 653.4,158.4 654.6,158.5 655.8,158.5 657.0,158.5 658.2,158.6 659.4,158.6 660.6,158.7 661.8,158.7 663.0,158.7 664.2,158.8 665.4,158.8 666.6,158.8 667.8,158.9 669.0,158.9 670.2,158.9 671.3,159.0 672.5,159.0 673.7,159.0 674.9,159.1 676.1,159.1 677.3,159.1 678.5,159.1 679.7,159.2 680.9,159.2 682.1,159.2 683.3,159.2 684.5,159.3 685.7,159.3 686.9,159.3 688.1,159.3 689.3,159.3 690.4,159.4 691.6,159.4 692.8,159.4 694.0,159.4 695.2,159.4 696.4,159.4 697.6,159.5 698.8,159.5 700.0,159.5" fill="none" stroke="#e5484d" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="509.0" y1="160.0" x2="509.0" y2="105.1" stroke="#e5484d" stroke-width="2.4"/>
+<line x1="509.0" y1="157.0" x2="509.0" y2="163.0" stroke="currentColor" stroke-width="1.2"/><text x="509.0" y="173.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">kΔ</text>
+<text x="522.2" y="78.8" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">x(kΔ)Δ · h(t − kΔ)</text>
+<text x="522.2" y="58.4" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">copy of h, started at kΔ</text>
+<text x="370.0" y="200.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">every strip starts its own copy (grey); the output is the sum of all copies. Let Δ → 0: the sum becomes an integral</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg2-convolution') AND cs.slug = 'main'), 'ss2-flip-slide-ct', '<svg xmlns="http://www.w3.org/2000/svg" width="780" viewBox="0 0 780 340">
+<line x1="20.0" y1="120.0" x2="148.0" y2="120.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="150.0,120.0 144.0,117.0 144.0,123.0" fill="currentColor"/>
+<line x1="67.2" y1="120.0" x2="67.2" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="67.2,30.0 64.2,36.0 70.2,36.0" fill="currentColor"/>
+<text x="154.0" y="120.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">τ</text>
+<polyline points="20.0,120.0 67.2,120.0 67.2,66.7 90.8,66.7 90.8,120.0 138.0,120.0" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="31.8,66.7 55.4,66.7" fill="none" stroke="#1f9d55" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="5 3"/>
+<line x1="31.8" y1="120.0" x2="31.8" y2="66.7" stroke="#1f9d55" stroke-width="2.0" stroke-dasharray="5 3"/>
+<line x1="55.4" y1="120.0" x2="55.4" y2="66.7" stroke="#1f9d55" stroke-width="2.0" stroke-dasharray="5 3"/>
+<line x1="67.2" y1="117.0" x2="67.2" y2="123.0" stroke="currentColor" stroke-width="1.2"/><text x="67.2" y="133.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="90.8" y1="117.0" x2="90.8" y2="123.0" stroke="currentColor" stroke-width="1.2"/><text x="90.8" y="133.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<text x="80.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">t = −0.5</text>
+<text x="80.0" y="150.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">overlap area = 0</text>
+<line x1="172.0" y1="120.0" x2="300.0" y2="120.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="302.0,120.0 296.0,117.0 296.0,123.0" fill="currentColor"/>
+<line x1="219.2" y1="120.0" x2="219.2" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="219.2,30.0 216.2,36.0 222.2,36.0" fill="currentColor"/>
+<text x="306.0" y="120.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">τ</text>
+<polyline points="172.0,120.0 219.2,120.0 219.2,66.7 242.8,66.7 242.8,120.0 290.0,120.0" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="207.4,66.7 231.0,66.7" fill="none" stroke="#1f9d55" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="5 3"/>
+<line x1="207.4" y1="120.0" x2="207.4" y2="66.7" stroke="#1f9d55" stroke-width="2.0" stroke-dasharray="5 3"/>
+<line x1="231.0" y1="120.0" x2="231.0" y2="66.7" stroke="#1f9d55" stroke-width="2.0" stroke-dasharray="5 3"/>
+<rect x="219.2" y="66.7" width="11.8" height="53.3" rx="0" stroke="#8e4ec6" stroke-width="0.6" fill="#8e4ec6" fill-opacity="0.35"/>
+<line x1="219.2" y1="117.0" x2="219.2" y2="123.0" stroke="currentColor" stroke-width="1.2"/><text x="219.2" y="133.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="242.8" y1="117.0" x2="242.8" y2="123.0" stroke="currentColor" stroke-width="1.2"/><text x="242.8" y="133.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<text x="232.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">t = 0.5</text>
+<text x="232.0" y="150.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">overlap area = 0.5</text>
+<line x1="324.0" y1="120.0" x2="452.0" y2="120.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="454.0,120.0 448.0,117.0 448.0,123.0" fill="currentColor"/>
+<line x1="371.2" y1="120.0" x2="371.2" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="371.2,30.0 368.2,36.0 374.2,36.0" fill="currentColor"/>
+<text x="458.0" y="120.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">τ</text>
+<polyline points="324.0,120.0 371.2,120.0 371.2,66.7 394.8,66.7 394.8,120.0 442.0,120.0" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="371.2,66.7 394.8,66.7" fill="none" stroke="#1f9d55" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="5 3"/>
+<line x1="371.2" y1="120.0" x2="371.2" y2="66.7" stroke="#1f9d55" stroke-width="2.0" stroke-dasharray="5 3"/>
+<line x1="394.8" y1="120.0" x2="394.8" y2="66.7" stroke="#1f9d55" stroke-width="2.0" stroke-dasharray="5 3"/>
+<rect x="371.2" y="66.7" width="23.6" height="53.3" rx="0" stroke="#8e4ec6" stroke-width="0.6" fill="#8e4ec6" fill-opacity="0.35"/>
+<line x1="371.2" y1="117.0" x2="371.2" y2="123.0" stroke="currentColor" stroke-width="1.2"/><text x="371.2" y="133.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="394.8" y1="117.0" x2="394.8" y2="123.0" stroke="currentColor" stroke-width="1.2"/><text x="394.8" y="133.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<text x="384.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">t = 1</text>
+<text x="384.0" y="150.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">overlap area = 1</text>
+<line x1="476.0" y1="120.0" x2="604.0" y2="120.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="606.0,120.0 600.0,117.0 600.0,123.0" fill="currentColor"/>
+<line x1="523.2" y1="120.0" x2="523.2" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="523.2,30.0 520.2,36.0 526.2,36.0" fill="currentColor"/>
+<text x="610.0" y="120.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">τ</text>
+<polyline points="476.0,120.0 523.2,120.0 523.2,66.7 546.8,66.7 546.8,120.0 594.0,120.0" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="535.0,66.7 558.6,66.7" fill="none" stroke="#1f9d55" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="5 3"/>
+<line x1="535.0" y1="120.0" x2="535.0" y2="66.7" stroke="#1f9d55" stroke-width="2.0" stroke-dasharray="5 3"/>
+<line x1="558.6" y1="120.0" x2="558.6" y2="66.7" stroke="#1f9d55" stroke-width="2.0" stroke-dasharray="5 3"/>
+<rect x="535.0" y="66.7" width="11.8" height="53.3" rx="0" stroke="#8e4ec6" stroke-width="0.6" fill="#8e4ec6" fill-opacity="0.35"/>
+<line x1="523.2" y1="117.0" x2="523.2" y2="123.0" stroke="currentColor" stroke-width="1.2"/><text x="523.2" y="133.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="546.8" y1="117.0" x2="546.8" y2="123.0" stroke="currentColor" stroke-width="1.2"/><text x="546.8" y="133.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<text x="536.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">t = 1.5</text>
+<text x="536.0" y="150.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">overlap area = 0.5</text>
+<line x1="628.0" y1="120.0" x2="756.0" y2="120.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="758.0,120.0 752.0,117.0 752.0,123.0" fill="currentColor"/>
+<line x1="675.2" y1="120.0" x2="675.2" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="675.2,30.0 672.2,36.0 678.2,36.0" fill="currentColor"/>
+<text x="762.0" y="120.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">τ</text>
+<polyline points="628.0,120.0 675.2,120.0 675.2,66.7 698.8,66.7 698.8,120.0 746.0,120.0" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="710.6,66.7 734.2,66.7" fill="none" stroke="#1f9d55" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="5 3"/>
+<line x1="710.6" y1="120.0" x2="710.6" y2="66.7" stroke="#1f9d55" stroke-width="2.0" stroke-dasharray="5 3"/>
+<line x1="734.2" y1="120.0" x2="734.2" y2="66.7" stroke="#1f9d55" stroke-width="2.0" stroke-dasharray="5 3"/>
+<line x1="675.2" y1="117.0" x2="675.2" y2="123.0" stroke="currentColor" stroke-width="1.2"/><text x="675.2" y="133.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="698.8" y1="117.0" x2="698.8" y2="123.0" stroke="currentColor" stroke-width="1.2"/><text x="698.8" y="133.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<text x="688.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">t = 2.5</text>
+<text x="688.0" y="150.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">overlap area = 0</text>
+<text x="20.0" y="178.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">blue: x(τ), a pulse on 0 to 1.   green dashed: h(t − τ), the flipped pulse, now on t − 1 to t.   purple: the overlap</text>
+<line x1="200.0" y1="305.0" x2="540.0" y2="305.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="542.0,305.0 536.0,302.0 536.0,308.0" fill="currentColor"/>
+<line x1="278.6" y1="305.0" x2="278.6" y2="202.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="278.6,200.0 275.6,206.0 281.6,206.0" fill="currentColor"/>
+<text x="546.0" y="305.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="285.6" y="202.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">y(t) = x(t) * h(t)</text>
+<text x="271.6" y="316.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<polyline points="200.0,305.0 278.6,305.0 357.1,229.0 435.7,305.0 530.0,305.0" fill="none" stroke="#e5484d" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="239.3" cy="305.0" r="4.2" fill="#8e4ec6"/>
+<circle cx="317.9" cy="267.0" r="4.2" fill="#8e4ec6"/>
+<circle cx="357.1" cy="229.0" r="4.2" fill="#8e4ec6"/>
+<circle cx="396.4" cy="267.0" r="4.2" fill="#8e4ec6"/>
+<circle cx="475.0" cy="305.0" r="4.2" fill="#8e4ec6"/>
+<line x1="357.1" y1="302.0" x2="357.1" y2="308.0" stroke="currentColor" stroke-width="1.2"/><text x="357.1" y="318.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="435.7" y1="302.0" x2="435.7" y2="308.0" stroke="currentColor" stroke-width="1.2"/><text x="435.7" y="318.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="275.6" y1="229.0" x2="281.6" y2="229.0" stroke="currentColor" stroke-width="1.2"/><text x="272.6" y="229.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<text x="565.0" y="245.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">each frame gives one point</text>
+<text x="565.0" y="262.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">of y(t): the triangle</text>
+<text x="565.0" y="279.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">first touch at t = 0 + 0,</text>
+<text x="565.0" y="296.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">last touch at t = 1 + 1</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg2-convolution') AND cs.slug = 'main'), 'ss2-conv', '<svg xmlns="http://www.w3.org/2000/svg" width="680" viewBox="0 0 680 235">
 <line x1="70.1" y1="140.8" x2="180.5" y2="140.8" stroke="currentColor" stroke-width="1.2"/>
 <polygon points="182.5,140.8 176.5,137.8 176.5,143.8" fill="currentColor"/>
@@ -4866,54 +5759,412 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="330.0" y="205.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">flip one pulse, slide it across the other, and add up the overlap: the area grows, peaks, then shrinks</text>
 <text x="330.0" y="223.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">width of the result = sum of the widths; area of the result = product of the areas</text>
 </svg>
-', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg2-causality-stability'), 1, 'Causality and stability', 'Two questions decide whether a system can be built and trusted. Causal: does it only use the past and present, never the future? Stable: does a bounded input always give a bounded output? Both can be read straight off the impulse response, or off where the poles sit.
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg2-convolution') AND cs.slug = 'main'), 'ss2-flip-exp', '<svg xmlns="http://www.w3.org/2000/svg" width="540" viewBox="0 0 540 218">
+<line x1="50.0" y1="170.0" x2="480.0" y2="170.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="482.0,170.0 476.0,167.0 476.0,173.0" fill="currentColor"/>
+<line x1="176.0" y1="170.0" x2="176.0" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="176.0,20.0 173.0,26.0 179.0,26.0" fill="currentColor"/>
+<text x="486.0" y="170.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">τ</text>
+<text x="169.0" y="181.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<polygon points="176.0,170.0 176.0,159.8 176.8,159.7 177.7,159.6 178.5,159.5 179.4,159.4 180.2,159.3 181.0,159.2 181.9,159.1 182.7,159.0 183.6,158.9 184.4,158.8 185.2,158.7 186.1,158.5 186.9,158.4 187.8,158.3 188.6,158.2 189.4,158.1 190.3,158.0 191.1,157.8 192.0,157.7 192.8,157.6 193.6,157.5 194.5,157.3 195.3,157.2 196.2,157.1 197.0,157.0 197.8,156.8 198.7,156.7 199.5,156.6 200.4,156.4 201.2,156.3 202.0,156.1 202.9,156.0 203.7,155.9 204.6,155.7 205.4,155.6 206.2,155.4 207.1,155.3 207.9,155.1 208.8,155.0 209.6,154.8 210.4,154.7 211.3,154.5 212.1,154.4 213.0,154.2 213.8,154.1 214.6,153.9 215.5,153.7 216.3,153.6 217.2,153.4 218.0,153.2 218.8,153.1 219.7,152.9 220.5,152.7 221.4,152.6 222.2,152.4 223.0,152.2 223.9,152.0 224.7,151.9 225.6,151.7 226.4,151.5 227.2,151.3 228.1,151.1 228.9,150.9 229.8,150.7 230.6,150.5 231.4,150.3 232.3,150.1 233.1,149.9 234.0,149.7 234.8,149.5 235.6,149.3 236.5,149.1 237.3,148.9 238.2,148.7 239.0,148.5 239.8,148.3 240.7,148.1 241.5,147.8 242.4,147.6 243.2,147.4 244.0,147.2 244.9,146.9 245.7,146.7 246.6,146.5 247.4,146.2 248.2,146.0 249.1,145.7 249.9,145.5 250.8,145.3 251.6,145.0 252.4,144.8 253.3,144.5 254.1,144.2 255.0,144.0 255.8,143.7 256.6,143.5 257.5,143.2 258.3,142.9 259.2,142.7 260.0,142.4 260.8,142.1 261.7,141.8 262.5,141.5 263.4,141.3 264.2,141.0 265.0,140.7 265.9,140.4 266.7,140.1 267.6,139.8 268.4,139.5 269.2,139.2 270.1,138.9 270.9,138.5 271.8,138.2 272.6,137.9 273.4,137.6 274.3,137.3 275.1,136.9 276.0,136.6 276.8,136.3 276.8,170.0" stroke="#8e4ec6" stroke-width="0.6" fill="#8e4ec6" fill-opacity="0.35"/>
+<polyline points="176.0,58.0 177.8,60.4 179.7,62.8 181.5,65.1 183.3,67.4 185.2,69.6 187.0,71.8 188.9,73.9 190.7,76.0 192.5,78.0 194.4,80.0 196.2,82.0 198.0,83.9 199.9,85.7 201.7,87.5 203.6,89.3 205.4,91.1 207.2,92.8 209.1,94.5 210.9,96.1 212.8,97.7 214.6,99.3 216.4,100.8 218.3,102.3 220.1,103.7 221.9,105.2 223.8,106.6 225.6,108.0 227.4,109.3 229.3,110.6 231.1,111.9 233.0,113.2 234.8,114.4 236.6,115.6 238.5,116.8 240.3,117.9 242.2,119.0 244.0,120.1 245.8,121.2 247.7,122.3 249.5,123.3 251.3,124.3 253.2,125.3 255.0,126.3 256.9,127.2 258.7,128.1 260.5,129.1 262.4,129.9 264.2,130.8 266.0,131.7 267.9,132.5 269.7,133.3 271.6,134.1 273.4,134.9 275.2,135.6 277.1,136.4 278.9,137.1 280.7,137.8 282.6,138.5 284.4,139.2 286.2,139.9 288.1,140.5 289.9,141.1 291.8,141.8 293.6,142.4 295.4,143.0 297.3,143.6 299.1,144.1 300.9,144.7 302.8,145.2 304.6,145.8 306.5,146.3 308.3,146.8 310.1,147.3 312.0,147.8 313.8,148.3 315.7,148.8 317.5,149.2 319.3,149.7 321.2,150.1 323.0,150.5 324.8,151.0 326.7,151.4 328.5,151.8 330.3,152.2 332.2,152.6 334.0,152.9 335.9,153.3 337.7,153.7 339.5,154.0 341.4,154.4 343.2,154.7 345.1,155.0 346.9,155.4 348.7,155.7 350.6,156.0 352.4,156.3 354.2,156.6 356.1,156.9 357.9,157.2 359.8,157.4 361.6,157.7 363.4,158.0 365.3,158.2 367.1,158.5 368.9,158.7 370.8,159.0 372.6,159.2 374.4,159.5 376.3,159.7 378.1,159.9 380.0,160.1 381.8,160.3 383.6,160.5 385.5,160.7 387.3,160.9 389.1,161.1 391.0,161.3 392.8,161.5 394.7,161.7 396.5,161.9 398.3,162.1 400.2,162.2 402.0,162.4 403.9,162.6 405.7,162.7 407.5,162.9 409.4,163.0 411.2,163.2 413.0,163.3 414.9,163.5 416.7,163.6 418.6,163.8 420.4,163.9 422.2,164.0 424.1,164.2 425.9,164.3 427.7,164.4 429.6,164.5 431.4,164.6 433.2,164.8 435.1,164.9 436.9,165.0 438.8,165.1 440.6,165.2 442.4,165.3 444.3,165.4 446.1,165.5 447.9,165.6 449.8,165.7 451.6,165.8 453.5,165.9 455.3,166.0 457.1,166.1 459.0,166.1 460.8,166.2 462.6,166.3 464.5,166.4 466.3,166.5 468.2,166.5 470.0,166.6" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="50.0" y1="170.0" x2="176.0" y2="170.0" stroke="#2f6bff" stroke-width="2.2"/>
+<polyline points="50.0,169.5 51.4,169.5 52.8,169.5 54.3,169.4 55.7,169.4 57.1,169.4 58.5,169.4 59.9,169.4 61.3,169.3 62.8,169.3 64.2,169.3 65.6,169.3 67.0,169.2 68.4,169.2 69.8,169.2 71.3,169.2 72.7,169.1 74.1,169.1 75.5,169.1 76.9,169.0 78.3,169.0 79.8,169.0 81.2,168.9 82.6,168.9 84.0,168.9 85.4,168.8 86.9,168.8 88.3,168.7 89.7,168.7 91.1,168.7 92.5,168.6 93.9,168.6 95.4,168.5 96.8,168.5 98.2,168.4 99.6,168.4 101.0,168.3 102.4,168.2 103.9,168.2 105.3,168.1 106.7,168.0 108.1,168.0 109.5,167.9 111.0,167.8 112.4,167.8 113.8,167.7 115.2,167.6 116.6,167.5 118.0,167.4 119.5,167.4 120.9,167.3 122.3,167.2 123.7,167.1 125.1,167.0 126.5,166.9 128.0,166.8 129.4,166.7 130.8,166.5 132.2,166.4 133.6,166.3 135.1,166.2 136.5,166.0 137.9,165.9 139.3,165.8 140.7,165.6 142.1,165.5 143.6,165.3 145.0,165.1 146.4,165.0 147.8,164.8 149.2,164.6 150.6,164.4 152.1,164.3 153.5,164.1 154.9,163.9 156.3,163.6 157.7,163.4 159.1,163.2 160.6,163.0 162.0,162.7 163.4,162.5 164.8,162.2 166.2,161.9 167.7,161.7 169.1,161.4 170.5,161.1 171.9,160.8 173.3,160.5 174.7,160.1 176.2,159.8 177.6,159.5 179.0,159.1 180.4,158.7 181.8,158.3 183.2,157.9 184.7,157.5 186.1,157.1 187.5,156.6 188.9,156.2 190.3,155.7 191.8,155.2 193.2,154.7 194.6,154.2 196.0,153.6 197.4,153.1 198.8,152.5 200.3,151.9 201.7,151.3 203.1,150.6 204.5,150.0 205.9,149.3 207.3,148.6 208.8,147.8 210.2,147.1 211.6,146.3 213.0,145.5 214.4,144.6 215.8,143.8 217.3,142.9 218.7,141.9 220.1,141.0 221.5,140.0 222.9,138.9 224.4,137.9 225.8,136.8 227.2,135.6 228.6,134.4 230.0,133.2 231.4,132.0 232.9,130.7 234.3,129.3 235.7,127.9 237.1,126.5 238.5,125.0 239.9,123.4 241.4,121.8 242.8,120.2 244.2,118.5 245.6,116.7 247.0,114.9 248.4,113.0 249.9,111.0 251.3,109.0 252.7,106.9 254.1,104.7 255.5,102.5 257.0,100.2 258.4,97.8 259.8,95.3 261.2,92.7 262.6,90.1 264.0,87.3 265.5,84.5 266.9,81.6 268.3,78.5 269.7,75.4 271.1,72.1 272.5,68.8 274.0,65.3 275.4,61.7 276.8,58.0" fill="none" stroke="#1f9d55" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<line x1="276.8" y1="58.0" x2="276.8" y2="170.0" stroke="#1f9d55" stroke-width="1.6" stroke-dasharray="6 4"/>
+<line x1="276.8" y1="167.0" x2="276.8" y2="173.0" stroke="currentColor" stroke-width="1.2"/><text x="276.8" y="183.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">t</text>
+<line x1="173.0" y1="58.0" x2="179.0" y2="58.0" stroke="currentColor" stroke-width="1.2"/><text x="170.0" y="58.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<text x="318.8" y="136.4" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">x(τ) = e^(−τ) u(τ)</text>
+<text x="167.6" y="80.4" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#1f9d55">h(t − τ) =</text>
+<text x="167.6" y="93.8" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#1f9d55">e^(−2(t − τ))</text>
+<text x="167.6" y="107.3" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#1f9d55">zero for τ &gt; t</text>
+<text x="186.1" y="39.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">product non-zero only on 0 &lt; τ &lt; t</text>
+<text x="270.0" y="205.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">the shaded area is z(t); its limits 0 and t come straight from the picture</text>
+</svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg2-convolution') AND cs.slug = 'main'), 'ss2-moving-window', '<svg xmlns="http://www.w3.org/2000/svg" width="560" viewBox="0 0 560 266">
+<line x1="40.0" y1="143.3" x2="510.0" y2="143.3" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="512.0,143.3 506.0,140.3 506.0,146.3" fill="currentColor"/>
+<line x1="89.3" y1="220.0" x2="89.3" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="89.3,20.0 86.3,26.0 92.3,26.0" fill="currentColor"/>
+<text x="516.0" y="143.3" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">τ</text>
+<text x="96.3" y="22.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">y(τ)</text>
+<text x="82.3" y="154.3" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<rect x="335.7" y="65.0" width="82.1" height="148.3" rx="0" stroke="#1f9d55" stroke-width="1.4" fill="none" stroke-dasharray="5 3"/>
+<polygon points="335.7,143.3 335.7,110.0 336.4,109.7 337.1,109.4 337.8,109.2 338.5,108.9 339.1,108.6 339.8,108.3 340.5,108.1 341.2,107.8 341.9,107.5 342.6,107.2 343.2,106.9 343.9,106.7 344.6,106.4 345.3,106.1 346.0,105.8 346.7,105.6 347.4,105.3 348.0,105.0 348.7,104.7 349.4,104.4 350.1,104.2 350.8,103.9 351.5,103.6 352.1,103.3 352.8,103.1 353.5,102.8 354.2,102.5 354.9,102.2 355.6,101.9 356.3,101.7 356.9,101.4 357.6,101.1 358.3,100.8 359.0,100.6 359.7,100.3 360.4,100.0 361.0,99.7 361.7,99.4 362.4,99.2 363.1,98.9 363.8,98.6 364.5,98.3 365.1,98.1 365.8,97.8 366.5,97.5 367.2,97.2 367.9,96.9 368.6,96.7 369.3,96.4 369.9,96.1 370.6,95.8 371.3,95.6 372.0,95.3 372.7,95.0 373.4,94.7 374.0,94.4 374.7,94.2 375.4,93.9 376.1,93.6 376.8,93.3 377.5,93.1 378.2,92.8 378.8,92.5 379.5,92.2 380.2,91.9 380.9,91.7 381.6,91.4 382.3,91.1 382.9,90.8 383.6,90.6 384.3,90.3 385.0,90.0 385.7,89.7 386.4,89.4 387.1,89.2 387.7,88.9 388.4,88.6 389.1,88.3 389.8,88.1 390.5,87.8 391.2,87.5 391.8,87.2 392.5,86.9 393.2,86.7 393.9,86.4 394.6,86.1 395.3,85.8 396.0,85.6 396.6,85.3 397.3,85.0 398.0,84.7 398.7,84.4 399.4,84.2 400.1,83.9 400.7,83.6 401.4,83.3 402.1,83.1 402.8,82.8 403.5,82.5 404.2,82.2 404.9,81.9 405.5,81.7 406.2,81.4 406.9,81.1 407.6,80.8 408.3,80.6 409.0,80.3 409.6,80.0 410.3,79.7 411.0,79.4 411.7,79.2 412.4,78.9 413.1,78.6 413.8,78.3 414.4,78.1 415.1,77.8 415.8,77.5 416.5,77.2 417.2,76.9 417.9,76.7 417.9,143.3" stroke="#1f9d55" stroke-width="0.6" fill="#1f9d55" fill-opacity="0.35"/>
+<rect x="171.4" y="65.0" width="82.1" height="148.3" rx="0" stroke="#e5484d" stroke-width="1.4" fill="none" stroke-dasharray="5 3"/>
+<polygon points="171.4,143.3 171.4,176.7 172.1,176.4 172.8,176.1 173.5,175.8 174.2,175.6 174.9,175.3 175.5,175.0 176.2,174.7 176.9,174.4 177.6,174.2 178.3,173.9 179.0,173.6 179.6,173.3 180.3,173.1 181.0,172.8 181.7,172.5 182.4,172.2 183.1,171.9 183.8,171.7 184.4,171.4 185.1,171.1 185.8,170.8 186.5,170.6 187.2,170.3 187.9,170.0 188.5,169.7 189.2,169.4 189.9,169.2 190.6,168.9 191.3,168.6 192.0,168.3 192.6,168.1 193.3,167.8 194.0,167.5 194.7,167.2 195.4,166.9 196.1,166.7 196.8,166.4 197.4,166.1 198.1,165.8 198.8,165.6 199.5,165.3 200.2,165.0 200.9,164.7 201.5,164.4 202.2,164.2 202.9,163.9 203.6,163.6 204.3,163.3 205.0,163.1 205.7,162.8 206.3,162.5 207.0,162.2 207.7,161.9 208.4,161.7 209.1,161.4 209.8,161.1 210.4,160.8 211.1,160.6 211.8,160.3 212.5,160.0 213.2,159.7 213.9,159.4 214.6,159.2 215.2,158.9 215.9,158.6 216.6,158.3 217.3,158.1 218.0,157.8 218.7,157.5 219.3,157.2 220.0,156.9 220.7,156.7 221.4,156.4 222.1,156.1 222.8,155.8 223.5,155.6 224.1,155.3 224.8,155.0 225.5,154.7 226.2,154.4 226.9,154.2 227.6,153.9 228.2,153.6 228.9,153.3 229.6,153.1 230.3,152.8 231.0,152.5 231.7,152.2 232.4,151.9 233.0,151.7 233.7,151.4 234.4,151.1 235.1,150.8 235.8,150.6 236.5,150.3 237.1,150.0 237.8,149.7 238.5,149.4 239.2,149.2 239.9,148.9 240.6,148.6 241.3,148.3 241.9,148.1 242.6,147.8 243.3,147.5 244.0,147.2 244.7,146.9 245.4,146.7 246.0,146.4 246.7,146.1 247.4,145.8 248.1,145.6 248.8,145.3 249.5,145.0 250.1,144.7 250.8,144.4 251.5,144.2 252.2,143.9 252.9,143.6 253.6,143.3 253.6,143.3" stroke="#e5484d" stroke-width="0.6" fill="#e5484d" fill-opacity="0.3"/>
+<polyline points="40.0,143.3 89.3,143.3 89.3,210.0 417.9,76.7 417.9,143.3 500.0,143.3" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="171.4" y1="140.3" x2="171.4" y2="146.3" stroke="currentColor" stroke-width="1.2"/><text x="171.4" y="156.3" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="253.6" y1="140.3" x2="253.6" y2="146.3" stroke="currentColor" stroke-width="1.2"/><text x="253.6" y="156.3" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="335.7" y1="140.3" x2="335.7" y2="146.3" stroke="currentColor" stroke-width="1.2"/><text x="335.7" y="156.3" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3</text>
+<line x1="417.9" y1="140.3" x2="417.9" y2="146.3" stroke="currentColor" stroke-width="1.2"/><text x="417.9" y="156.3" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4</text>
+<line x1="86.3" y1="76.7" x2="92.3" y2="76.7" stroke="currentColor" stroke-width="1.2"/><text x="83.3" y="76.7" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="86.3" y1="210.0" x2="92.3" y2="210.0" stroke="currentColor" stroke-width="1.2"/><text x="83.3" y="210.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">−2</text>
+<text x="376.8" y="40.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">window at t = 3.5</text>
+<text x="376.8" y="53.3" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">area +1.5 (largest)</text>
+<text x="212.5" y="40.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">window at t = 1.5</text>
+<text x="212.5" y="53.3" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">area −0.5</text>
+<text x="270.0" y="252.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">z(t) = area of y inside a window of width 1 centred at t</text>
+</svg>
+', 5) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg2-convolution') AND cs.slug = 'main'), 'ss2-flip-slide-dt', '<svg xmlns="http://www.w3.org/2000/svg" width="790" viewBox="0 0 790 345">
+<line x1="25.0" y1="130.0" x2="185.0" y2="130.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="187.0,130.0 181.0,127.0 181.0,133.0" fill="currentColor"/>
+<line x1="78.6" y1="130.0" x2="78.6" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="78.6,30.0 75.6,36.0 81.6,36.0" fill="currentColor"/>
+<text x="191.0" y="130.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">k</text>
+<line x1="78.6" y1="130.0" x2="78.6" y2="103.5" stroke="#2f6bff" stroke-width="2.0"/><circle cx="78.6" cy="103.5" r="3.6" fill="#2f6bff"/>
+<line x1="100.0" y1="130.0" x2="100.0" y2="77.1" stroke="#2f6bff" stroke-width="2.0"/><circle cx="100.0" cy="77.1" r="3.6" fill="#2f6bff"/>
+<line x1="121.4" y1="130.0" x2="121.4" y2="50.6" stroke="#2f6bff" stroke-width="2.0"/><circle cx="121.4" cy="50.6" r="3.6" fill="#2f6bff"/>
+<line x1="61.9" y1="130.0" x2="61.9" y2="103.5" stroke="#1f9d55" stroke-width="2.0"/><circle cx="61.9" cy="103.5" r="3.4" stroke="#1f9d55" stroke-width="1.8" fill="none"/>
+<line x1="83.3" y1="130.0" x2="83.3" y2="103.5" stroke="#1f9d55" stroke-width="2.0"/><circle cx="83.3" cy="103.5" r="3.4" stroke="#1f9d55" stroke-width="1.8" fill="none"/>
+<line x1="35.7" y1="127.0" x2="35.7" y2="133.0" stroke="currentColor" stroke-width="1.2"/><text x="35.7" y="143.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−2</text>
+<line x1="57.1" y1="127.0" x2="57.1" y2="133.0" stroke="currentColor" stroke-width="1.2"/><text x="57.1" y="143.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−1</text>
+<line x1="78.6" y1="127.0" x2="78.6" y2="133.0" stroke="currentColor" stroke-width="1.2"/><text x="78.6" y="143.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="100.0" y1="127.0" x2="100.0" y2="133.0" stroke="currentColor" stroke-width="1.2"/><text x="100.0" y="143.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="121.4" y1="127.0" x2="121.4" y2="133.0" stroke="currentColor" stroke-width="1.2"/><text x="121.4" y="143.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="142.9" y1="127.0" x2="142.9" y2="133.0" stroke="currentColor" stroke-width="1.2"/><text x="142.9" y="143.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3</text>
+<line x1="164.3" y1="127.0" x2="164.3" y2="133.0" stroke="currentColor" stroke-width="1.2"/><text x="164.3" y="143.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4</text>
+<text x="105.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">n = 0</text>
+<text x="105.0" y="160.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">y[0] = 1·1 = 1</text>
+<line x1="215.0" y1="130.0" x2="375.0" y2="130.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="377.0,130.0 371.0,127.0 371.0,133.0" fill="currentColor"/>
+<line x1="268.6" y1="130.0" x2="268.6" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="268.6,30.0 265.6,36.0 271.6,36.0" fill="currentColor"/>
+<text x="381.0" y="130.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">k</text>
+<line x1="268.6" y1="130.0" x2="268.6" y2="103.5" stroke="#2f6bff" stroke-width="2.0"/><circle cx="268.6" cy="103.5" r="3.6" fill="#2f6bff"/>
+<line x1="290.0" y1="130.0" x2="290.0" y2="77.1" stroke="#2f6bff" stroke-width="2.0"/><circle cx="290.0" cy="77.1" r="3.6" fill="#2f6bff"/>
+<line x1="311.4" y1="130.0" x2="311.4" y2="50.6" stroke="#2f6bff" stroke-width="2.0"/><circle cx="311.4" cy="50.6" r="3.6" fill="#2f6bff"/>
+<line x1="273.3" y1="130.0" x2="273.3" y2="103.5" stroke="#1f9d55" stroke-width="2.0"/><circle cx="273.3" cy="103.5" r="3.4" stroke="#1f9d55" stroke-width="1.8" fill="none"/>
+<line x1="294.7" y1="130.0" x2="294.7" y2="103.5" stroke="#1f9d55" stroke-width="2.0"/><circle cx="294.7" cy="103.5" r="3.4" stroke="#1f9d55" stroke-width="1.8" fill="none"/>
+<line x1="225.7" y1="127.0" x2="225.7" y2="133.0" stroke="currentColor" stroke-width="1.2"/><text x="225.7" y="143.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−2</text>
+<line x1="247.1" y1="127.0" x2="247.1" y2="133.0" stroke="currentColor" stroke-width="1.2"/><text x="247.1" y="143.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−1</text>
+<line x1="268.6" y1="127.0" x2="268.6" y2="133.0" stroke="currentColor" stroke-width="1.2"/><text x="268.6" y="143.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="290.0" y1="127.0" x2="290.0" y2="133.0" stroke="currentColor" stroke-width="1.2"/><text x="290.0" y="143.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="311.4" y1="127.0" x2="311.4" y2="133.0" stroke="currentColor" stroke-width="1.2"/><text x="311.4" y="143.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="332.9" y1="127.0" x2="332.9" y2="133.0" stroke="currentColor" stroke-width="1.2"/><text x="332.9" y="143.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3</text>
+<line x1="354.3" y1="127.0" x2="354.3" y2="133.0" stroke="currentColor" stroke-width="1.2"/><text x="354.3" y="143.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4</text>
+<text x="295.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">n = 1</text>
+<text x="295.0" y="160.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">y[1] = 1·1 + 2·1 = 3</text>
+<line x1="405.0" y1="130.0" x2="565.0" y2="130.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="567.0,130.0 561.0,127.0 561.0,133.0" fill="currentColor"/>
+<line x1="458.6" y1="130.0" x2="458.6" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="458.6,30.0 455.6,36.0 461.6,36.0" fill="currentColor"/>
+<text x="571.0" y="130.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">k</text>
+<line x1="458.6" y1="130.0" x2="458.6" y2="103.5" stroke="#2f6bff" stroke-width="2.0"/><circle cx="458.6" cy="103.5" r="3.6" fill="#2f6bff"/>
+<line x1="480.0" y1="130.0" x2="480.0" y2="77.1" stroke="#2f6bff" stroke-width="2.0"/><circle cx="480.0" cy="77.1" r="3.6" fill="#2f6bff"/>
+<line x1="501.4" y1="130.0" x2="501.4" y2="50.6" stroke="#2f6bff" stroke-width="2.0"/><circle cx="501.4" cy="50.6" r="3.6" fill="#2f6bff"/>
+<line x1="484.7" y1="130.0" x2="484.7" y2="103.5" stroke="#1f9d55" stroke-width="2.0"/><circle cx="484.7" cy="103.5" r="3.4" stroke="#1f9d55" stroke-width="1.8" fill="none"/>
+<line x1="506.1" y1="130.0" x2="506.1" y2="103.5" stroke="#1f9d55" stroke-width="2.0"/><circle cx="506.1" cy="103.5" r="3.4" stroke="#1f9d55" stroke-width="1.8" fill="none"/>
+<line x1="415.7" y1="127.0" x2="415.7" y2="133.0" stroke="currentColor" stroke-width="1.2"/><text x="415.7" y="143.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−2</text>
+<line x1="437.1" y1="127.0" x2="437.1" y2="133.0" stroke="currentColor" stroke-width="1.2"/><text x="437.1" y="143.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−1</text>
+<line x1="458.6" y1="127.0" x2="458.6" y2="133.0" stroke="currentColor" stroke-width="1.2"/><text x="458.6" y="143.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="480.0" y1="127.0" x2="480.0" y2="133.0" stroke="currentColor" stroke-width="1.2"/><text x="480.0" y="143.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="501.4" y1="127.0" x2="501.4" y2="133.0" stroke="currentColor" stroke-width="1.2"/><text x="501.4" y="143.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="522.9" y1="127.0" x2="522.9" y2="133.0" stroke="currentColor" stroke-width="1.2"/><text x="522.9" y="143.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3</text>
+<line x1="544.3" y1="127.0" x2="544.3" y2="133.0" stroke="currentColor" stroke-width="1.2"/><text x="544.3" y="143.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4</text>
+<text x="485.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">n = 2</text>
+<text x="485.0" y="160.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">y[2] = 2·1 + 3·1 = 5</text>
+<line x1="595.0" y1="130.0" x2="755.0" y2="130.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="757.0,130.0 751.0,127.0 751.0,133.0" fill="currentColor"/>
+<line x1="648.6" y1="130.0" x2="648.6" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="648.6,30.0 645.6,36.0 651.6,36.0" fill="currentColor"/>
+<text x="761.0" y="130.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">k</text>
+<line x1="648.6" y1="130.0" x2="648.6" y2="103.5" stroke="#2f6bff" stroke-width="2.0"/><circle cx="648.6" cy="103.5" r="3.6" fill="#2f6bff"/>
+<line x1="670.0" y1="130.0" x2="670.0" y2="77.1" stroke="#2f6bff" stroke-width="2.0"/><circle cx="670.0" cy="77.1" r="3.6" fill="#2f6bff"/>
+<line x1="691.4" y1="130.0" x2="691.4" y2="50.6" stroke="#2f6bff" stroke-width="2.0"/><circle cx="691.4" cy="50.6" r="3.6" fill="#2f6bff"/>
+<line x1="696.1" y1="130.0" x2="696.1" y2="103.5" stroke="#1f9d55" stroke-width="2.0"/><circle cx="696.1" cy="103.5" r="3.4" stroke="#1f9d55" stroke-width="1.8" fill="none"/>
+<line x1="717.6" y1="130.0" x2="717.6" y2="103.5" stroke="#1f9d55" stroke-width="2.0"/><circle cx="717.6" cy="103.5" r="3.4" stroke="#1f9d55" stroke-width="1.8" fill="none"/>
+<line x1="605.7" y1="127.0" x2="605.7" y2="133.0" stroke="currentColor" stroke-width="1.2"/><text x="605.7" y="143.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−2</text>
+<line x1="627.1" y1="127.0" x2="627.1" y2="133.0" stroke="currentColor" stroke-width="1.2"/><text x="627.1" y="143.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−1</text>
+<line x1="648.6" y1="127.0" x2="648.6" y2="133.0" stroke="currentColor" stroke-width="1.2"/><text x="648.6" y="143.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="670.0" y1="127.0" x2="670.0" y2="133.0" stroke="currentColor" stroke-width="1.2"/><text x="670.0" y="143.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="691.4" y1="127.0" x2="691.4" y2="133.0" stroke="currentColor" stroke-width="1.2"/><text x="691.4" y="143.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="712.9" y1="127.0" x2="712.9" y2="133.0" stroke="currentColor" stroke-width="1.2"/><text x="712.9" y="143.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3</text>
+<line x1="734.3" y1="127.0" x2="734.3" y2="133.0" stroke="currentColor" stroke-width="1.2"/><text x="734.3" y="143.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4</text>
+<text x="675.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">n = 3</text>
+<text x="675.0" y="160.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">y[3] = 3·1 = 3</text>
+<text x="25.0" y="188.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">blue: x[k] = 1, 2, 3.   green rings: flipped h, h[n − k], two stems of height 1 at k = n − 1 and k = n (drawn a little to the right)</text>
+<line x1="250.0" y1="315.0" x2="510.0" y2="315.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="512.0,315.0 506.0,312.0 506.0,318.0" fill="currentColor"/>
+<line x1="307.7" y1="315.0" x2="307.7" y2="212.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="307.7,210.0 304.7,216.0 310.7,216.0" fill="currentColor"/>
+<text x="516.0" y="315.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">n</text>
+<text x="314.7" y="212.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">y[n]</text>
+<text x="300.7" y="326.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="307.7" y1="315.0" x2="307.7" y2="298.6" stroke="#e5484d" stroke-width="2.0"/><circle cx="307.7" cy="298.6" r="3.6" fill="#e5484d"/>
+<text x="316.7" y="294.6" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">1</text>
+<line x1="346.2" y1="315.0" x2="346.2" y2="265.9" stroke="#e5484d" stroke-width="2.0"/><circle cx="346.2" cy="265.9" r="3.6" fill="#e5484d"/>
+<text x="355.2" y="261.9" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">3</text>
+<line x1="384.6" y1="315.0" x2="384.6" y2="233.1" stroke="#e5484d" stroke-width="2.0"/><circle cx="384.6" cy="233.1" r="3.6" fill="#e5484d"/>
+<text x="393.6" y="229.1" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">5</text>
+<line x1="423.1" y1="315.0" x2="423.1" y2="265.9" stroke="#e5484d" stroke-width="2.0"/><circle cx="423.1" cy="265.9" r="3.6" fill="#e5484d"/>
+<text x="432.1" y="261.9" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">3</text>
+<line x1="346.2" y1="312.0" x2="346.2" y2="318.0" stroke="currentColor" stroke-width="1.2"/><text x="346.2" y="328.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="384.6" y1="312.0" x2="384.6" y2="318.0" stroke="currentColor" stroke-width="1.2"/><text x="384.6" y="328.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="423.1" y1="312.0" x2="423.1" y2="318.0" stroke="currentColor" stroke-width="1.2"/><text x="423.1" y="328.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3</text>
+<line x1="461.5" y1="312.0" x2="461.5" y2="318.0" stroke="currentColor" stroke-width="1.2"/><text x="461.5" y="328.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4</text>
+<text x="540.0" y="255.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">y = 1, 3, 5, 3</text>
+<text x="540.0" y="274.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">same digits as 123 × 11 = 1353</text>
+<text x="540.0" y="292.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">length 3 + 2 − 1 = 4</text>
+</svg>
+', 6) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg2-convolution') AND cs.slug = 'main'), 'ss2-cascade-parallel', '<svg xmlns="http://www.w3.org/2000/svg" width="720" viewBox="0 0 720 250">
+<text x="20.0" y="22.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">Cascade (one after the other)</text>
+<polyline points="30.0,65.0 80.0,65.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="80.0,65.0 73.6,67.9 73.6,62.1" fill="currentColor"/>
+<text x="30.0" y="50.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">x(t)</text>
+<rect x="85.0" y="48.0" width="80.0" height="34" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="125.0" y="66.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">h₁(t)</text>
+<polyline points="165.0,65.0 205.0,65.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="205.0,65.0 198.6,67.9 198.6,62.1" fill="currentColor"/>
+<rect x="210.0" y="48.0" width="80.0" height="34" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="250.0" y="66.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">h₂(t)</text>
+<polyline points="290.0,65.0 330.0,65.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="330.0,65.0 323.6,67.9 323.6,62.1" fill="currentColor"/>
+<text x="320.0" y="50.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">y(t)</text>
+<text x="370.0" y="65.0" font-size="20" text-anchor="middle" dominant-baseline="middle" fill="currentColor">=</text>
+<polyline points="400.0,65.0 450.0,65.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="450.0,65.0 443.6,67.9 443.6,62.1" fill="currentColor"/>
+<rect x="455.0" y="48.0" width="130.0" height="34" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="520.0" y="66.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">h₁(t) * h₂(t)</text>
+<polyline points="585.0,65.0 640.0,65.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="640.0,65.0 633.6,67.9 633.6,62.1" fill="currentColor"/>
+<text x="520.0" y="98.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">transfer functions multiply: H₁(s)·H₂(s)</text>
+<text x="20.0" y="135.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">Parallel (side by side, outputs added)</text>
+<polyline points="30.0,195.0 90.0,195.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="30.0" y="180.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">x(t)</text>
+<circle cx="90.0" cy="195.0" r="2.8" fill="currentColor"/>
+<polyline points="90.0,195.0 90.0,165.0 135.0,165.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="135.0,165.0 128.6,167.9 128.6,162.1" fill="currentColor"/>
+<polyline points="90.0,195.0 90.0,225.0 135.0,225.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="135.0,225.0 128.6,227.9 128.6,222.1" fill="currentColor"/>
+<rect x="135.0" y="148.0" width="80.0" height="34" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="175.0" y="166.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">h₁(t)</text>
+<rect x="135.0" y="208.0" width="80.0" height="34" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="175.0" y="226.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">h₂(t)</text>
+<circle cx="270.0" cy="195.0" r="11" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="279.0" y="177.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="279.0" y="214.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<polyline points="215.0,165.0 270.0,165.0 270.0,184.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="270.0,184.0 267.1,177.6 272.9,177.6" fill="currentColor"/>
+<polyline points="215.0,225.0 270.0,225.0 270.0,206.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="270.0,206.0 272.9,212.4 267.1,212.4" fill="currentColor"/>
+<polyline points="281.0,195.0 330.0,195.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="330.0,195.0 323.6,197.9 323.6,192.1" fill="currentColor"/>
+<text x="320.0" y="180.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">y(t)</text>
+<text x="370.0" y="195.0" font-size="20" text-anchor="middle" dominant-baseline="middle" fill="currentColor">=</text>
+<polyline points="400.0,195.0 450.0,195.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="450.0,195.0 443.6,197.9 443.6,192.1" fill="currentColor"/>
+<rect x="455.0" y="178.0" width="130.0" height="34" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="520.0" y="196.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">h₁(t) + h₂(t)</text>
+<polyline points="585.0,195.0 640.0,195.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="640.0,195.0 633.6,197.9 633.6,192.1" fill="currentColor"/>
+<text x="520.0" y="228.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">transfer functions add: H₁(s) + H₂(s)</text>
+</svg>
+', 7) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg2-causality-stability'), 1, 'Causality and stability', '## Two questions before you build anything
 
-## Causality
+Before an engineer builds a filter, an amplifier or a controller, two questions must be answered.
+
+1. **Can it be built to run in real time?** A real circuit cannot react to a voltage that has not arrived yet. A system that would need the future is **non-causal**.
+2. **Can it be trusted?** If a sensible, limited input can make the output grow without limit, something will burn, saturate or shake itself apart. Such a system is **unstable**.
+
+Chapter 1 defined both properties for any system, and tested them by looking at the system''s equation. For an **LTI** system there is a much faster way: both answers can be read straight off the impulse response $h(t)$. This lesson shows why, using the convolution of lesson 2.
+
+## Causality: the bell cannot ring before it is hit
 
 ```definition
 **Causal system:** the output at any time depends only on the **present and past** inputs, never on future inputs.
 For an LTI system: **causal ⇔ $h(t) = 0$ for $t < 0$** (or $h[n] = 0$ for $n < 0$).
 ```
 
+**Why the rule follows from convolution.** Use the "flip the impulse response" form of the convolution integral (lesson 2, commutative property):
+
+$$y(t) = \int_{-\infty}^{\infty} h(\tau)\,x(t - \tau)\,d\tau$$
+
+Here $\tau$ is "how long ago". Split the integral into two parts:
+- **$\tau > 0$:** the term uses $x(t - \tau)$, an input from $\tau$ seconds **ago**. That is the past: allowed.
+- **$\tau < 0$:** the term uses $x(t - \tau) = x(t + |\tau|)$, an input from $|\tau|$ seconds **in the future**. Not allowed.
+
+The future inputs enter the output only through the values $h(\tau)$ with $\tau < 0$. So:
+- if $h(\tau) = 0$ for all $\tau < 0$, the future inputs are multiplied by zero and never affect the output: **causal**;
+- if $h(\tau_0) \ne 0$ for even one $\tau_0 < 0$ (more exactly, on some stretch of negative time), then the input $|\tau_0|$ seconds ahead does affect the present output: **non-causal**.
+
+The physical meaning is plain: $h(t)$ is the output when the kick comes at $t = 0$. If $h(t)$ is non-zero for $t < 0$, the system answered **before** it was kicked, like a bell ringing before the hammer lands.
+
+The discrete version is the same argument with the sum $y[n] = \sum_k h[k]\,x[n - k]$: a term with $k < 0$ uses $x[n + |k|]$, a future sample.
+
+![Causal impulse responses start at or after t = 0; a non-causal one has something before t = 0](fig:ss2-causal-h)
+
+```example Which impulse responses are causal?
+:::given
+$a$ and $T$ are positive numbers. (a) $e^{at}u(t)$ (b) $e^{-a(t - T)}u(t)$ (c) $1 + e^{-at}u(t)$ (d) $e^{-a(t + T)}u(t)$ (e) $e^{-a(t + T)}u(t + T)$
+:::find
+Which are causal?
+:::step (a) $u(t)$ makes it zero for $t < 0$. (It grows for $t > 0$, so it is unstable, but that is a different question.)
+causal
+:::step (b) $e^{-a(t - T)} = e^{aT}e^{-at}$, a constant times $e^{-at}$; still switched on by $u(t)$
+causal
+:::step (c) The "1" has no $u(t)$: it is 1 for all negative $t$ too
+non-causal
+:::step (d) $e^{-a(t + T)} = e^{-aT}e^{-at}$, a constant times $e^{-at}$; switched on by $u(t)$
+causal
+:::step (e) $u(t + T)$ switches on at $t = -T$, before zero
+non-causal
+:::answer
+Causal: (a), (b), (d). $\ans{\text{Non-causal: (c) and (e)}}$.
+Lesson: look only at **where the switch $u(\cdot)$ turns on**; a shift inside the exponential only changes the size.
+```
+
 ```remember
 - $e^{-at}u(t)$, $e^{at}u(t)$, $e^{-a(t-T)}u(t)$: all zero for $t < 0$ → causal (the second is unstable, but still causal).
 - $1 + e^{-at}u(t)$: the "1" exists for $t < 0$ → **non-causal**.
-- $y[n] = x[n + 1]$ uses a future input → non-causal.
-- For a discrete LTI system, causal ⇔ its **step response** is 0 for $n < 0$ (because $h[n] = s[n] - s[n-1]$).
+- $y[n] = x[n + 1]$ uses a future input ($h[n] = \delta[n + 1]$, non-zero at $n = -1$) → non-causal.
+- $e^{-|t|}$ is non-zero on both sides of 0 → non-causal (but stable).
 ```
 
-## BIBO stability
+### Causality from the step response
+
+Sometimes the question gives the step response instead. In discrete time, lesson 1 showed
+
+$$s[n] = \sum_{k=-\infty}^{n} h[k], \qquad h[n] = s[n] - s[n - 1]$$
+
+- If $h[k] = 0$ for all $k < 0$, then for any $n < 0$ the running total adds only zeros, so $s[n] = 0$ for $n < 0$.
+- If $s[n] = 0$ for all $n < 0$, then for $n < 0$ both $s[n]$ and $s[n - 1]$ are zero, so $h[n] = 0 - 0 = 0$.
+
+The two statements imply each other. (The same holds in continuous time, with the running area and the slope.)
+
+```remember
+A discrete LTI system is causal **if and only if** its **step response** is 0 for $n < 0$ (because $h[n] = s[n] - s[n-1]$ and $s[n] = \sum_{k \le n} h[k]$).
+```
+
+### A memoryless LTI system
+
+A system **without memory** uses only the present input. In the integral $\int h(\tau)\,x(t - \tau)\,d\tau$, only the term with $\tau = 0$ may survive. A function that is zero everywhere except at one point, yet still has an effect after integration, is an impulse. So $h(t) = k\,\delta(t)$, and then $y(t) = k\,x(t)$: a plain gain. A memoryless system is always causal.
+
+## BIBO stability: is the area under |h| finite?
 
 ```definition
-**BIBO stable:** every **b**ounded **i**nput gives a **b**ounded **o**utput.
+**BIBO stable:** every **b**ounded **i**nput gives a **b**ounded **o**utput. "Bounded" means the size never goes above some fixed number: $|x(t)| \le M$ for all $t$, with $M$ finite.
 For an LTI system: **stable ⇔ the impulse response is absolutely integrable (summable)**:
 $$\int_{-\infty}^{\infty}|h(t)|\,dt < \infty, \qquad \sum_{n=-\infty}^{\infty}|h[n]| < \infty$$
 ```
+
+"Absolutely integrable" means: draw $|h(t)|$ (flip the negative parts up) and the **total area** under it is a finite number. The rule has two halves, and each has a short reason.
+
+**Half 1: finite area ⇒ stable.** Take any input with $|x| \le M$. The output is a weighted sum of input values, and the size of a sum is never more than the sum of the sizes:
+
+$$|y(t)| = \left|\int h(\tau)\,x(t - \tau)\,d\tau\right| \le \int |h(\tau)|\,|x(t - \tau)|\,d\tau \le M\int|h(\tau)|\,d\tau$$
+
+If the area under $|h|$ is a finite number $A$, then $|y(t)| \le MA$ at every $t$. Bounded.
+
+**Half 2: infinite area ⇒ unstable.** We must find **one** bounded input that gives an unbounded output. Choose the input that is as unkind as possible: at each moment, let $x$ be $+1$ where $h$ is positive and $-1$ where $h$ is negative, lined up so that every term $h(\tau)\,x(t - \tau)$ comes out **positive**. Then
+
+$$y(t) = \int h(\tau)\,x(t - \tau)\,d\tau = \int |h(\tau)|\,d\tau$$
+
+This input never goes above 1 in size, yet the output equals the whole area under $|h|$, which is infinite. So the system is not BIBO stable.
+
+![The worst bounded input: it is +1 where h is positive and -1 where h is negative, so every piece of the output adds up](fig:ss2-worst-input)
+
+Think of $h$ as the "echo strength" of the hall. If the echoes die out fast enough that their total is finite, no amount of steady talking can make the noise grow without limit. If the echoes add up to infinity, then talking steadily (a bounded input) piles up echo upon echo for ever.
+
+![Left: e^(-2t)u(t) has a finite area (0.5), so the system is stable. Right: u(t) has an area that keeps growing, so the integrator is unstable](fig:ss2-abs-area)
 
 ```example Is it stable?
 :::given
 (a) $h(t) = e^{-2t}u(t)$; (b) $h(t) = u(t)$; (c) $h[n] = (0.5)^nu[n]$.
 :::find
 Stability of each.
-:::step (a) $\int_0^\infty e^{-2t}dt$
+:::step (a) $\int_0^\infty e^{-2t}\,dt = \left[\dfrac{e^{-2t}}{-2}\right]_0^\infty = 0 - \dfrac{1}{-2}$
 $= 0.5$ (finite) → stable
-:::step (b) $\int_0^\infty1\,dt$
-$= \infty$ → unstable (an integrator)
-:::step (c) $\sum(0.5)^n$
+:::step (b) $\int_0^\infty 1\,dt$
+$= \infty$ → unstable (this is the integrator: a step input gives a ramp)
+:::step (c) $\sum_{n=0}^{\infty}(0.5)^n = \dfrac{1}{1 - 0.5}$
 $= 2$ (finite) → stable
 :::answer
-**(a) stable, (b) unstable, (c) stable.**
+$\ans{\text{(a) stable, (b) unstable, (c) stable.}}$
 ```
 
-## Poles and stability
+```example Two tempting traps
+:::given
+(a) $h[n] = 0.9$ for every $n \ge 0$. (b) $h[n] = \dfrac{1}{n}$ for $n \ge 1$ (zero otherwise).
+:::find
+Stable or not?
+:::step (a) Every value is between 0 and 1, but there are infinitely many of them: $0.9 + 0.9 + 0.9 + \dots$
+grows without limit → unstable
+:::step (b) $\sum |h| = 1 + \dfrac12 + \dfrac13 + \dfrac14 + \dots$ Group the terms: $\dfrac13 + \dfrac14 > \dfrac12$; $\dfrac15 + \dots + \dfrac18 > \dfrac12$; and so on
+an endless supply of halves → $\infty$ → unstable
+:::step (b) But its energy $\sum |h|^2 = 1 + \dfrac14 + \dfrac19 + \dots$ is finite (it is $\pi^2/6 \approx 1.64$)
+finite energy, yet unstable
+:::answer
+$\ans{\text{Both are unstable.}}$ Small values are not enough: their **sum of sizes** must be finite. And finite energy ($\sum|h|^2$) is not the test either.
+```
+
+```remember
+- An **FIR** system (finite impulse response: $h[n]$ has only a finite number of non-zero values, each finite) is **always stable**, because a finite sum of finite numbers is finite.
+- An **IIR** system (infinite impulse response) is stable only if its values die away fast enough for $\sum|h|$ to be finite.
+- Causal and stable are **separate** questions: $e^{2t}u(t)$ is causal but unstable; $e^{-|t|}$ is stable but non-causal.
+```
+
+## Reading stability from the poles
+
+Most systems in GATE come as a transfer function $H(s)$ (continuous) or a difference equation (discrete). We do not want to find $h$ and integrate every time. The **poles** tell us at once.
+
+### Continuous time
+
+The **poles** of $H(s)$ are the values of $s$ that make its denominator zero (Chapter 5 studies them in full). For a causal system, partial fractions split $H(s)$ into one simple term per pole, $\dfrac{k}{s - p}$, and each such term comes from $k\,e^{pt}u(t)$ in the impulse response (the pair $e^{-at}u(t) \leftrightarrow \dfrac{1}{s + a}$ of lesson 1, with $p = -a$). So $h(t)$ is a sum of terms like $k\,e^{pt}u(t)$, one per pole.
+
+Write the pole as $p = \sigma + j\omega$ (real part $\sigma$, imaginary part $\omega$). Then $|e^{pt}| = e^{\sigma t}$, because $|e^{j\omega t}| = 1$. The area under one term is
+
+$$\int_0^\infty |k|\,e^{\sigma t}\,dt = \begin{cases}\dfrac{|k|}{-\sigma} & \text{finite, if } \sigma < 0\\[2mm] \infty & \text{if } \sigma \ge 0\end{cases}$$
+
+So the impulse response is absolutely integrable exactly when **every pole has a negative real part**: every pole in the **left half** of the $s$-plane. The zeros (values of $s$ that make the numerator zero) only change the sizes $k$ of the terms, never whether a term decays. So **zeros can sit anywhere**.
+
+A simple pole **on** the $j\omega$ axis ($\sigma = 0$) gives a term that neither grows nor dies, such as a steady $\sin\omega_0 t$. The impulse response stays bounded, but its area is infinite, so it is **not BIBO stable**. You can see the danger: feed it the bounded input $\sin\omega_0 t$ at that very frequency and the output grows like $t\sin\omega_0 t$, the way a swing pushed at its own rhythm goes higher and higher. Such a system is called **marginally stable**.
+
+![Where the poles sit decides stability](fig:ss2-poles)
+
+### Discrete time
+
+Take the simple recursion $y[n] = a\,y[n - 1] + x[n]$ and feed it $\delta[n]$, starting at rest. Run it by hand:
+- $n = 0$: $y[0] = a\times0 + 1 = 1$;
+- $n = 1$: $y[1] = a\times1 + 0 = a$;
+- $n = 2$: $y[2] = a\times a = a^2$; and so on.
+
+So $h[n] = a^n u[n]$. The number $a$ here is the **pole** of this system (Chapter 7 finds poles of any difference equation with the $z$-transform). The sum of sizes is the geometric series
+
+$$\sum_{n=0}^{\infty}|a|^n = 1 + |a| + |a|^2 + \dots = \frac{1}{1 - |a|} \quad\text{(finite only when } |a| < 1)$$
+
+In discrete time a pole contributes a term $p^n$ (not $e^{pt}$), and $p^n$ dies only when $|p| < 1$. So the stable region is **inside the unit circle** $|z| < 1$, not the left half-plane.
+
+![A discrete pole p gives the term p^n: inside the unit circle it dies, on the circle it stays, outside it grows](fig:ss2-dt-poles)
 
 ```remember
 | | Continuous time ($s$-plane) | Discrete time ($z$-plane) |
 |---|---|---|
-| Causal + stable | all poles in the **left half** ($\text{Re}\,s < 0$) | all poles **inside the unit circle** ($\vert z\vert  < 1$) |
+| Causal + stable | all poles in the **left half** ($\text{Re}\,s < 0$) | all poles **inside the unit circle** ($\vert z\vert < 1$) |
 | Marginal | simple poles **on the $j\omega$ axis** | simple poles **on** the unit circle |
+| Unstable | any pole in the right half, or a repeated pole on the axis | any pole outside, or a repeated pole on the circle |
 | Zeros | can be **anywhere**; do not affect stability | anywhere |
+```
+
+```example A pole cancelled by a zero
+:::given
+A causal LTI system: $y[n] - 2a\,y[n-1] + a^2\,y[n-2] = x[n] - a\,x[n-1]$.
+:::find
+For which $a$ is it unstable?
+:::step Let $D$ stand for "delay by one sample" ($D\,y[n] = y[n-1]$, $D^2y[n] = y[n-2]$). The $y$ side is $(1 - 2aD + a^2D^2)\,y$, and the bracket factorises
+$1 - 2aD + a^2D^2 = (1 - aD)^2$
+:::step The $x$ side is
+$(1 - aD)\,x$
+:::step One factor $(1 - aD)$ cancels: the system is the same as
+$y[n] - a\,y[n-1] = x[n]$
+:::step So $h[n] = a^n u[n]$, pole at $a$. Stable only if
+$|a| < 1$
+:::answer
+Unstable for $\ans{|a| \ge 1}$. Always cancel common factors first; here the cancellation leaves a single pole at $a$.
 ```
 
 ```watchout
@@ -4921,26 +6172,156 @@ $= 2$ (finite) → stable
 - Causal does **not** mean stable, and stable does not mean causal.
 - An **FIR** system (finite-length $h[n]$ with finite values) is **always stable**.
 - $0 < |h[n]| < 1$ for all $n$ does **not** guarantee stability ($h[n] = 0.9$ for all $n \ge 0$ sums to infinity).
+- The test is $\sum|h| < \infty$, not $\sum h < \infty$ and not $\sum |h|^2 < \infty$. Positive and negative values must not be allowed to cancel.
 ```
-
-![Where the poles sit decides stability](fig:ss2-poles)
 
 ## Memory and invertibility (quick)
 
-- **Memoryless:** output depends only on the present input ($h(t) = k\delta(t)$).
-- **Invertible:** a second system can recover the input ($h * h_{inv} = \delta$).
+```definition
+- **Memoryless:** output depends only on the present input. For an LTI system this forces $h(t) = k\,\delta(t)$ (a plain gain).
+- **Invertible:** a second system can recover the input from the output. For LTI systems: there is an $h_{inv}$ with $h * h_{inv} = \delta$ (the cascade is a plain wire).
+```
+
+Why $h * h_{inv} = \delta$: putting the inverse after the system must give back $x$, so the cascade must have impulse response $\delta$ (the "do nothing" system of lesson 2).
+
+```example Undoing an echo
+:::given
+An echo system $h[n] = \delta[n] + 0.5\,\delta[n - 1]$, that is $y[n] = x[n] + 0.5\,x[n-1]$.
+:::find
+Check that $h_{inv}[n] = (-0.5)^n u[n]$ undoes it.
+:::step $h * h_{inv}$: the first part of $h$ gives $h_{inv}$ itself; the second gives $0.5\,h_{inv}[n - 1]$
+$(-0.5)^n u[n] + 0.5\,(-0.5)^{n-1}u[n-1]$
+:::step At $n = 0$ only the first term exists
+$(-0.5)^0 = 1$
+:::step For $n \ge 1$: $0.5\times(-0.5)^{n-1} = -(-0.5)\times(-0.5)^{n-1}$
+$= -(-0.5)^n$
+:::step So the two terms cancel for $n \ge 1$
+$(-0.5)^n - (-0.5)^n = 0$
+:::answer
+$h * h_{inv} = \delta[n]$ ✓. The inverse is IIR but stable ($|-0.5| < 1$). Other inverse pairs: a delay $\delta(t - 2)$ is undone by an advance $\delta(t + 2)$ (non-causal); an integrator $u(t)$ is undone by a differentiator.
+```
 
 ## How the exam asks it
 
 ```remember
-- Causal: $h(t) = 0$ for $t < 0$.
-- BIBO stable: $\int |h(t)|\,dt < \infty$.
-- Causal LTI is stable when all poles of $H(s)$ are in the left half-plane (discrete: inside $|z| = 1$).
-- Memoryless: $h(t) = k\,\delta(t)$.
+- Causal: $h(t) = 0$ for $t < 0$; look at where the switch $u(\cdot)$ turns on.
+- Discrete causal ⇔ step response $s[n] = 0$ for $n < 0$.
+- BIBO stable: $\int |h(t)|\,dt < \infty$ (discrete: $\sum |h[n]| < \infty$). Reason: $|y| \le M\int|h|$, and the worst bounded input reaches $\int|h|$.
+- FIR → always stable. $u(t)$ (integrator) → unstable.
+- Causal LTI is stable when all poles of $H(s)$ are in the left half-plane (discrete: inside $|z| = 1$). Zeros do not matter.
+- Memoryless: $h(t) = k\,\delta(t)$. Invertible: $h * h_{inv} = \delta$.
 ```
 
 **Typical GATE-style question:** A system with impulse response h(t) = e^{2t}u(t) is (A) causal and stable (B) causal and unstable (C) non-causal and stable (D) non-causal and unstable. Answer: (B)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg2-causality-stability') AND cs.slug = 'main'), 'ss2-causal-h', '<svg xmlns="http://www.w3.org/2000/svg" width="740" viewBox="0 0 740 208">
+<rect x="30.0" y="35.0" width="95.0" height="105.0" rx="0" stroke="#8a8f98" stroke-width="0.1" fill="#8a8f98" fill-opacity="0.1"/>
+<line x1="30.0" y1="140.0" x2="230.0" y2="140.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="232.0,140.0 226.0,137.0 226.0,143.0" fill="currentColor"/>
+<line x1="125.0" y1="140.0" x2="125.0" y2="27.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="125.0,25.0 122.0,31.0 128.0,31.0" fill="currentColor"/>
+<text x="236.0" y="140.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="132.0" y="27.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">h(t)</text>
+<text x="118.0" y="151.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<polyline points="30.0,140.0 30.6,140.0 31.2,140.0 31.8,140.0 32.4,140.0 33.0,140.0 33.6,140.0 34.2,140.0 34.7,140.0 35.3,140.0 35.9,140.0 36.5,140.0 37.1,140.0 37.7,140.0 38.3,140.0 38.9,140.0 39.5,140.0 40.1,140.0 40.7,140.0 41.3,140.0 41.9,140.0 42.5,140.0 43.1,140.0 43.7,140.0 44.2,140.0 44.8,140.0 45.4,140.0 46.0,140.0 46.6,140.0 47.2,140.0 47.8,140.0 48.4,140.0 49.0,140.0 49.6,140.0 50.2,140.0 50.8,140.0 51.4,140.0 52.0,140.0 52.6,140.0 53.1,140.0 53.7,140.0 54.3,140.0 54.9,140.0 55.5,140.0 56.1,140.0 56.7,140.0 57.3,140.0 57.9,140.0 58.5,140.0 59.1,140.0 59.7,140.0 60.3,140.0 60.9,140.0 61.5,140.0 62.0,140.0 62.6,140.0 63.2,140.0 63.8,140.0 64.4,140.0 65.0,140.0 65.6,140.0 66.2,140.0 66.8,140.0 67.4,140.0 68.0,140.0 68.6,140.0 69.2,140.0 69.8,140.0 70.4,140.0 71.0,140.0 71.5,140.0 72.1,140.0 72.7,140.0 73.3,140.0 73.9,140.0 74.5,140.0 75.1,140.0 75.7,140.0 76.3,140.0 76.9,140.0 77.5,140.0 78.1,140.0 78.7,140.0 79.3,140.0 79.9,140.0 80.4,140.0 81.0,140.0 81.6,140.0 82.2,140.0 82.8,140.0 83.4,140.0 84.0,140.0 84.6,140.0 85.2,140.0 85.8,140.0 86.4,140.0 87.0,140.0 87.6,140.0 88.2,140.0 88.8,140.0 89.4,140.0 89.9,140.0 90.5,140.0 91.1,140.0 91.7,140.0 92.3,140.0 92.9,140.0 93.5,140.0 94.1,140.0 94.7,140.0 95.3,140.0 95.9,140.0 96.5,140.0 97.1,140.0 97.7,140.0 98.3,140.0 98.8,140.0 99.4,140.0 100.0,140.0 100.6,140.0 101.2,140.0 101.8,140.0 102.4,140.0 103.0,140.0 103.6,140.0 104.2,140.0 104.8,140.0 105.4,140.0 106.0,140.0 106.6,140.0 107.2,140.0 107.8,140.0 108.3,140.0 108.9,140.0 109.5,140.0 110.1,140.0 110.7,140.0 111.3,140.0 111.9,140.0 112.5,140.0 113.1,140.0 113.7,140.0 114.3,140.0 114.9,140.0 115.5,140.0 116.1,140.0 116.7,140.0 117.2,140.0 117.8,140.0 118.4,140.0 119.0,140.0 119.6,140.0 120.2,140.0 120.8,140.0 121.4,140.0 122.0,140.0 122.6,140.0 123.2,140.0 123.8,140.0 124.4,140.0 125.0,140.0" fill="none" stroke="#1f9d55" stroke-width="2.3" stroke-linejoin="round"/>
+<polyline points="125.0,92.3 125.6,93.0 126.2,93.7 126.8,94.5 127.4,95.2 128.0,95.9 128.6,96.5 129.2,97.2 129.8,97.9 130.3,98.5 130.9,99.2 131.5,99.8 132.1,100.4 132.7,101.0 133.3,101.7 133.9,102.2 134.5,102.8 135.1,103.4 135.7,104.0 136.3,104.5 136.9,105.1 137.5,105.6 138.1,106.2 138.7,106.7 139.2,107.2 139.8,107.7 140.4,108.2 141.0,108.7 141.6,109.2 142.2,109.7 142.8,110.1 143.4,110.6 144.0,111.1 144.6,111.5 145.2,111.9 145.8,112.4 146.4,112.8 147.0,113.2 147.6,113.6 148.2,114.1 148.8,114.5 149.3,114.8 149.9,115.2 150.5,115.6 151.1,116.0 151.7,116.4 152.3,116.7 152.9,117.1 153.5,117.5 154.1,117.8 154.7,118.1 155.3,118.5 155.9,118.8 156.5,119.1 157.1,119.5 157.7,119.8 158.2,120.1 158.8,120.4 159.4,120.7 160.0,121.0 160.6,121.3 161.2,121.6 161.8,121.9 162.4,122.2 163.0,122.4 163.6,122.7 164.2,123.0 164.8,123.2 165.4,123.5 166.0,123.8 166.6,124.0 167.2,124.3 167.8,124.5 168.3,124.7 168.9,125.0 169.5,125.2 170.1,125.4 170.7,125.7 171.3,125.9 171.9,126.1 172.5,126.3 173.1,126.5 173.7,126.7 174.3,127.0 174.9,127.2 175.5,127.4 176.1,127.5 176.7,127.7 177.2,127.9 177.8,128.1 178.4,128.3 179.0,128.5 179.6,128.7 180.2,128.8 180.8,129.0 181.4,129.2 182.0,129.4 182.6,129.5 183.2,129.7 183.8,129.8 184.4,130.0 185.0,130.2 185.6,130.3 186.2,130.5 186.8,130.6 187.3,130.7 187.9,130.9 188.5,131.0 189.1,131.2 189.7,131.3 190.3,131.4 190.9,131.6 191.5,131.7 192.1,131.8 192.7,132.0 193.3,132.1 193.9,132.2 194.5,132.3 195.1,132.4 195.7,132.6 196.2,132.7 196.8,132.8 197.4,132.9 198.0,133.0 198.6,133.1 199.2,133.2 199.8,133.3 200.4,133.4 201.0,133.5 201.6,133.6 202.2,133.7 202.8,133.8 203.4,133.9 204.0,134.0 204.6,134.1 205.2,134.2 205.8,134.3 206.3,134.4 206.9,134.5 207.5,134.6 208.1,134.6 208.7,134.7 209.3,134.8 209.9,134.9 210.5,135.0 211.1,135.0 211.7,135.1 212.3,135.2 212.9,135.3 213.5,135.3 214.1,135.4 214.7,135.5 215.2,135.6 215.8,135.6 216.4,135.7 217.0,135.8 217.6,135.8 218.2,135.9 218.8,136.0 219.4,136.0 220.0,136.1" fill="none" stroke="#1f9d55" stroke-width="2.3" stroke-linejoin="round"/>
+<line x1="122.0" y1="92.3" x2="128.0" y2="92.3" stroke="currentColor" stroke-width="1.2"/><text x="119.0" y="92.3" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<text x="125.0" y="168.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">e^(−t) u(t): causal</text>
+<text x="77.5" y="42.2" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">t &lt; 0</text>
+<rect x="270.0" y="35.0" width="95.0" height="105.0" rx="0" stroke="#8a8f98" stroke-width="0.1" fill="#8a8f98" fill-opacity="0.1"/>
+<line x1="270.0" y1="140.0" x2="470.0" y2="140.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="472.0,140.0 466.0,137.0 466.0,143.0" fill="currentColor"/>
+<line x1="365.0" y1="140.0" x2="365.0" y2="27.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="365.0,25.0 362.0,31.0 368.0,31.0" fill="currentColor"/>
+<text x="476.0" y="140.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="372.0" y="27.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">h(t)</text>
+<text x="358.0" y="151.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<polyline points="270.0,136.1 270.6,136.0 271.2,136.0 271.8,135.9 272.4,135.8 273.0,135.8 273.6,135.7 274.2,135.6 274.7,135.6 275.3,135.5 275.9,135.4 276.5,135.3 277.1,135.3 277.7,135.2 278.3,135.1 278.9,135.0 279.5,135.0 280.1,134.9 280.7,134.8 281.3,134.7 281.9,134.6 282.5,134.6 283.1,134.5 283.7,134.4 284.2,134.3 284.8,134.2 285.4,134.1 286.0,134.0 286.6,133.9 287.2,133.8 287.8,133.7 288.4,133.6 289.0,133.5 289.6,133.4 290.2,133.3 290.8,133.2 291.4,133.1 292.0,133.0 292.6,132.9 293.1,132.8 293.7,132.7 294.3,132.6 294.9,132.5 295.5,132.3 296.1,132.2 296.7,132.1 297.3,132.0 297.9,131.8 298.5,131.7 299.1,131.6 299.7,131.4 300.3,131.3 300.9,131.2 301.5,131.0 302.0,130.9 302.6,130.8 303.2,130.6 303.8,130.5 304.4,130.3 305.0,130.2 305.6,130.0 306.2,129.8 306.8,129.7 307.4,129.5 308.0,129.4 308.6,129.2 309.2,129.0 309.8,128.8 310.4,128.7 311.0,128.5 311.5,128.3 312.1,128.1 312.7,127.9 313.3,127.7 313.9,127.6 314.5,127.4 315.1,127.2 315.7,127.0 316.3,126.8 316.9,126.5 317.5,126.3 318.1,126.1 318.7,125.9 319.3,125.7 319.9,125.5 320.4,125.2 321.0,125.0 321.6,124.8 322.2,124.5 322.8,124.3 323.4,124.0 324.0,123.8 324.6,123.5 325.2,123.3 325.8,123.0 326.4,122.7 327.0,122.5 327.6,122.2 328.2,121.9 328.8,121.6 329.4,121.3 329.9,121.0 330.5,120.7 331.1,120.4 331.7,120.1 332.3,119.8 332.9,119.5 333.5,119.2 334.1,118.8 334.7,118.5 335.3,118.2 335.9,117.8 336.5,117.5 337.1,117.1 337.7,116.8 338.3,116.4 338.8,116.0 339.4,115.6 340.0,115.3 340.6,114.9 341.2,114.5 341.8,114.1 342.4,113.7 343.0,113.2 343.6,112.8 344.2,112.4 344.8,112.0 345.4,111.5 346.0,111.1 346.6,110.6 347.2,110.2 347.8,109.7 348.3,109.2 348.9,108.7 349.5,108.2 350.1,107.7 350.7,107.2 351.3,106.7 351.9,106.2 352.5,105.7 353.1,105.1 353.7,104.6 354.3,104.0 354.9,103.4 355.5,102.9 356.1,102.3 356.7,101.7 357.2,101.1 357.8,100.5 358.4,99.8 359.0,99.2 359.6,98.6 360.2,97.9 360.8,97.3 361.4,96.6 362.0,95.9 362.6,95.2 363.2,94.5 363.8,93.8 364.4,93.1 365.0,92.3" fill="none" stroke="#e5484d" stroke-width="2.3" stroke-linejoin="round"/>
+<polyline points="365.0,92.3 365.6,93.0 366.2,93.7 366.8,94.5 367.4,95.2 368.0,95.9 368.6,96.5 369.2,97.2 369.8,97.9 370.3,98.5 370.9,99.2 371.5,99.8 372.1,100.4 372.7,101.0 373.3,101.7 373.9,102.2 374.5,102.8 375.1,103.4 375.7,104.0 376.3,104.5 376.9,105.1 377.5,105.6 378.1,106.2 378.7,106.7 379.2,107.2 379.8,107.7 380.4,108.2 381.0,108.7 381.6,109.2 382.2,109.7 382.8,110.1 383.4,110.6 384.0,111.1 384.6,111.5 385.2,111.9 385.8,112.4 386.4,112.8 387.0,113.2 387.6,113.6 388.2,114.1 388.8,114.5 389.3,114.8 389.9,115.2 390.5,115.6 391.1,116.0 391.7,116.4 392.3,116.7 392.9,117.1 393.5,117.5 394.1,117.8 394.7,118.1 395.3,118.5 395.9,118.8 396.5,119.1 397.1,119.5 397.7,119.8 398.2,120.1 398.8,120.4 399.4,120.7 400.0,121.0 400.6,121.3 401.2,121.6 401.8,121.9 402.4,122.2 403.0,122.4 403.6,122.7 404.2,123.0 404.8,123.2 405.4,123.5 406.0,123.8 406.6,124.0 407.2,124.3 407.8,124.5 408.3,124.7 408.9,125.0 409.5,125.2 410.1,125.4 410.7,125.7 411.3,125.9 411.9,126.1 412.5,126.3 413.1,126.5 413.7,126.7 414.3,127.0 414.9,127.2 415.5,127.4 416.1,127.5 416.7,127.7 417.2,127.9 417.8,128.1 418.4,128.3 419.0,128.5 419.6,128.7 420.2,128.8 420.8,129.0 421.4,129.2 422.0,129.4 422.6,129.5 423.2,129.7 423.8,129.8 424.4,130.0 425.0,130.2 425.6,130.3 426.2,130.5 426.8,130.6 427.3,130.7 427.9,130.9 428.5,131.0 429.1,131.2 429.7,131.3 430.3,131.4 430.9,131.6 431.5,131.7 432.1,131.8 432.7,132.0 433.3,132.1 433.9,132.2 434.5,132.3 435.1,132.4 435.7,132.6 436.2,132.7 436.8,132.8 437.4,132.9 438.0,133.0 438.6,133.1 439.2,133.2 439.8,133.3 440.4,133.4 441.0,133.5 441.6,133.6 442.2,133.7 442.8,133.8 443.4,133.9 444.0,134.0 444.6,134.1 445.2,134.2 445.8,134.3 446.3,134.4 446.9,134.5 447.5,134.6 448.1,134.6 448.7,134.7 449.3,134.8 449.9,134.9 450.5,135.0 451.1,135.0 451.7,135.1 452.3,135.2 452.9,135.3 453.5,135.3 454.1,135.4 454.7,135.5 455.2,135.6 455.8,135.6 456.4,135.7 457.0,135.8 457.6,135.8 458.2,135.9 458.8,136.0 459.4,136.0 460.0,136.1" fill="none" stroke="#e5484d" stroke-width="2.3" stroke-linejoin="round"/>
+<line x1="362.0" y1="92.3" x2="368.0" y2="92.3" stroke="currentColor" stroke-width="1.2"/><text x="359.0" y="92.3" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<text x="365.0" y="168.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">e^(−|t|): non-causal</text>
+<text x="317.5" y="42.2" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">t &lt; 0</text>
+<rect x="510.0" y="35.0" width="95.0" height="105.0" rx="0" stroke="#8a8f98" stroke-width="0.1" fill="#8a8f98" fill-opacity="0.1"/>
+<line x1="510.0" y1="140.0" x2="710.0" y2="140.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="712.0,140.0 706.0,137.0 706.0,143.0" fill="currentColor"/>
+<line x1="605.0" y1="140.0" x2="605.0" y2="27.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="605.0,25.0 602.0,31.0 608.0,31.0" fill="currentColor"/>
+<text x="716.0" y="140.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="612.0" y="27.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">h(t)</text>
+<text x="598.0" y="151.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<polyline points="510.0,92.3 510.6,92.3 511.2,92.3 511.8,92.3 512.4,92.3 513.0,92.3 513.6,92.3 514.2,92.3 514.7,92.3 515.3,92.3 515.9,92.3 516.5,92.3 517.1,92.3 517.7,92.3 518.3,92.3 518.9,92.3 519.5,92.3 520.1,92.3 520.7,92.3 521.3,92.3 521.9,92.3 522.5,92.3 523.1,92.3 523.7,92.3 524.2,92.3 524.8,92.3 525.4,92.3 526.0,92.3 526.6,92.3 527.2,92.3 527.8,92.3 528.4,92.3 529.0,92.3 529.6,92.3 530.2,92.3 530.8,92.3 531.4,92.3 532.0,92.3 532.6,92.3 533.1,92.3 533.7,92.3 534.3,92.3 534.9,92.3 535.5,92.3 536.1,92.3 536.7,92.3 537.3,92.3 537.9,92.3 538.5,92.3 539.1,92.3 539.7,92.3 540.3,92.3 540.9,92.3 541.5,92.3 542.0,92.3 542.6,92.3 543.2,92.3 543.8,92.3 544.4,92.3 545.0,92.3 545.6,92.3 546.2,92.3 546.8,92.3 547.4,92.3 548.0,92.3 548.6,92.3 549.2,92.3 549.8,92.3 550.4,92.3 551.0,92.3 551.5,92.3 552.1,92.3 552.7,92.3 553.3,92.3 553.9,92.3 554.5,92.3 555.1,92.3 555.7,92.3 556.3,92.3 556.9,92.3 557.5,92.3 558.1,92.3 558.7,92.3 559.3,92.3 559.9,92.3 560.4,92.3 561.0,92.3 561.6,92.3 562.2,92.3 562.8,92.3 563.4,92.3 564.0,92.3 564.6,92.3 565.2,92.3 565.8,92.3 566.4,92.3 567.0,92.3 567.6,92.3 568.2,92.3 568.8,92.3 569.4,92.3 569.9,92.3 570.5,92.3 571.1,92.3 571.7,92.3 572.3,92.3 572.9,92.3 573.5,92.3 574.1,92.3 574.7,92.3 575.3,92.3 575.9,92.3 576.5,92.3 577.1,92.3 577.7,92.3 578.3,92.3 578.8,92.3 579.4,92.3 580.0,92.3 580.6,92.3 581.2,92.3 581.8,92.3 582.4,92.3 583.0,92.3 583.6,92.3 584.2,92.3 584.8,92.3 585.4,92.3 586.0,92.3 586.6,92.3 587.2,92.3 587.8,92.3 588.3,92.3 588.9,92.3 589.5,92.3 590.1,92.3 590.7,92.3 591.3,92.3 591.9,92.3 592.5,92.3 593.1,92.3 593.7,92.3 594.3,92.3 594.9,92.3 595.5,92.3 596.1,92.3 596.7,92.3 597.2,92.3 597.8,92.3 598.4,92.3 599.0,92.3 599.6,92.3 600.2,92.3 600.8,92.3 601.4,92.3 602.0,92.3 602.6,92.3 603.2,92.3 603.8,92.3 604.4,92.3 605.0,92.3" fill="none" stroke="#e5484d" stroke-width="2.3" stroke-linejoin="round"/>
+<polyline points="605.0,44.5 605.6,45.3 606.2,46.0 606.8,46.7 607.4,47.4 608.0,48.1 608.6,48.8 609.2,49.5 609.8,50.2 610.3,50.8 610.9,51.4 611.5,52.1 612.1,52.7 612.7,53.3 613.3,53.9 613.9,54.5 614.5,55.1 615.1,55.7 615.7,56.2 616.3,56.8 616.9,57.4 617.5,57.9 618.1,58.4 618.7,59.0 619.2,59.5 619.8,60.0 620.4,60.5 621.0,61.0 621.6,61.5 622.2,61.9 622.8,62.4 623.4,62.9 624.0,63.3 624.6,63.8 625.2,64.2 625.8,64.7 626.4,65.1 627.0,65.5 627.6,65.9 628.2,66.3 628.8,66.7 629.3,67.1 629.9,67.5 630.5,67.9 631.1,68.3 631.7,68.6 632.3,69.0 632.9,69.4 633.5,69.7 634.1,70.1 634.7,70.4 635.3,70.8 635.9,71.1 636.5,71.4 637.1,71.7 637.7,72.1 638.2,72.4 638.8,72.7 639.4,73.0 640.0,73.3 640.6,73.6 641.2,73.9 641.8,74.2 642.4,74.4 643.0,74.7 643.6,75.0 644.2,75.3 644.8,75.5 645.4,75.8 646.0,76.0 646.6,76.3 647.2,76.5 647.8,76.8 648.3,77.0 648.9,77.3 649.5,77.5 650.1,77.7 650.7,77.9 651.3,78.2 651.9,78.4 652.5,78.6 653.1,78.8 653.7,79.0 654.3,79.2 654.9,79.4 655.5,79.6 656.1,79.8 656.7,80.0 657.2,80.2 657.8,80.4 658.4,80.6 659.0,80.8 659.6,80.9 660.2,81.1 660.8,81.3 661.4,81.5 662.0,81.6 662.6,81.8 663.2,82.0 663.8,82.1 664.4,82.3 665.0,82.4 665.6,82.6 666.2,82.7 666.8,82.9 667.3,83.0 667.9,83.2 668.5,83.3 669.1,83.4 669.7,83.6 670.3,83.7 670.9,83.8 671.5,84.0 672.1,84.1 672.7,84.2 673.3,84.4 673.9,84.5 674.5,84.6 675.1,84.7 675.7,84.8 676.2,85.0 676.8,85.1 677.4,85.2 678.0,85.3 678.6,85.4 679.2,85.5 679.8,85.6 680.4,85.7 681.0,85.8 681.6,85.9 682.2,86.0 682.8,86.1 683.4,86.2 684.0,86.3 684.6,86.4 685.2,86.5 685.8,86.6 686.3,86.7 686.9,86.7 687.5,86.8 688.1,86.9 688.7,87.0 689.3,87.1 689.9,87.2 690.5,87.2 691.1,87.3 691.7,87.4 692.3,87.5 692.9,87.5 693.5,87.6 694.1,87.7 694.7,87.8 695.2,87.8 695.8,87.9 696.4,88.0 697.0,88.0 697.6,88.1 698.2,88.2 698.8,88.2 699.4,88.3 700.0,88.4" fill="none" stroke="#e5484d" stroke-width="2.3" stroke-linejoin="round"/>
+<line x1="605.0" y1="92.3" x2="605.0" y2="44.5" stroke="#e5484d" stroke-width="1.4" stroke-dasharray="3 3"/>
+<line x1="602.0" y1="92.3" x2="608.0" y2="92.3" stroke="currentColor" stroke-width="1.2"/><text x="599.0" y="92.3" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<text x="605.0" y="168.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">1 + e^(−t) u(t): non-causal</text>
+<text x="557.5" y="42.2" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">t &lt; 0</text>
+<text x="370.0" y="195.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">grey band = before the kick. A causal h is exactly zero there: the bell cannot ring before it is hit</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg2-causality-stability') AND cs.slug = 'main'), 'ss2-worst-input', '<svg xmlns="http://www.w3.org/2000/svg" width="770" viewBox="0 0 770 318">
+<line x1="60.0" y1="60.0" x2="530.0" y2="60.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="532.0,60.0 526.0,57.0 526.0,63.0" fill="currentColor"/>
+<line x1="81.9" y1="95.0" x2="81.9" y2="17.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="81.9,15.0 78.9,21.0 84.9,21.0" fill="currentColor"/>
+<text x="536.0" y="60.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">τ</text>
+<text x="88.9" y="17.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">h(τ)</text>
+<text x="74.9" y="71.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<polyline points="81.9,28.2 84.6,28.7 87.4,29.4 90.1,30.3 92.9,31.4 95.6,32.7 98.3,34.1 101.1,35.7 103.8,37.4 106.5,39.2 109.3,41.1 112.0,43.0 114.8,45.1 117.5,47.2 120.2,49.3 123.0,51.5 125.7,53.6 128.5,55.7 131.2,57.8 133.9,59.9 136.7,61.9 139.4,63.9 142.1,65.8 144.9,67.6 147.6,69.2 150.4,70.8 153.1,72.3 155.8,73.6 158.6,74.8 161.3,75.9 164.0,76.9 166.8,77.7 169.5,78.3 172.3,78.8 175.0,79.2 177.7,79.5 180.5,79.5 183.2,79.5 186.0,79.3 188.7,79.0 191.4,78.6 194.2,78.0 196.9,77.4 199.6,76.6 202.4,75.8 205.1,74.8 207.9,73.8 210.6,72.7 213.3,71.6 216.1,70.4 218.8,69.1 221.5,67.9 224.3,66.6 227.0,65.3 229.8,64.0 232.5,62.7 235.2,61.4 238.0,60.1 240.7,58.9 243.5,57.7 246.2,56.6 248.9,55.5 251.7,54.5 254.4,53.5 257.1,52.6 259.9,51.8 262.6,51.1 265.4,50.4 268.1,49.8 270.8,49.3 273.6,48.9 276.3,48.6 279.0,48.4 281.8,48.2 284.5,48.1 287.3,48.2 290.0,48.3 292.7,48.4 295.5,48.7 298.2,49.0 301.0,49.4 303.7,49.9 306.4,50.4 309.2,51.0 311.9,51.6 314.6,52.2 317.4,52.9 320.1,53.6 322.9,54.4 325.6,55.2 328.3,55.9 331.1,56.7 333.8,57.5 336.5,58.3 339.3,59.1 342.0,59.8 344.8,60.6 347.5,61.3 350.2,62.0 353.0,62.7 355.7,63.3 358.5,63.9 361.2,64.4 363.9,64.9 366.7,65.4 369.4,65.8 372.1,66.2 374.9,66.5 377.6,66.7 380.4,66.9 383.1,67.1 385.8,67.1 388.6,67.2 391.3,67.2 394.0,67.1 396.8,67.0 399.5,66.9 402.3,66.7 405.0,66.4 407.7,66.2 410.5,65.9 413.2,65.5 416.0,65.1 418.7,64.7 421.4,64.3 424.2,63.9 426.9,63.4 429.6,63.0 432.4,62.5 435.1,62.0 437.9,61.5 440.6,61.1 443.3,60.6 446.1,60.1 448.8,59.7 451.5,59.2 454.3,58.8 457.0,58.4 459.8,58.0 462.5,57.7 465.2,57.3 468.0,57.0 470.7,56.7 473.5,56.5 476.2,56.3 478.9,56.1 481.7,55.9 484.4,55.8 487.1,55.7 489.9,55.7 492.6,55.6 495.4,55.6 498.1,55.7 500.8,55.7 503.6,55.8 506.3,55.9 509.0,56.1 511.8,56.2 514.5,56.4 517.3,56.6 520.0,56.9" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="560.0" y="60.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">an impulse response</text>
+<text x="560.0" y="76.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">with + and − parts</text>
+<line x1="60.0" y1="165.0" x2="530.0" y2="165.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="532.0,165.0 526.0,162.0 526.0,168.0" fill="currentColor"/>
+<line x1="81.9" y1="195.0" x2="81.9" y2="127.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="81.9,125.0 78.9,131.0 84.9,131.0" fill="currentColor"/>
+<text x="536.0" y="165.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">τ</text>
+<text x="88.9" y="127.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">x(t − τ)</text>
+<text x="74.9" y="176.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<polyline points="81.9,141.9 134.5,141.9 134.5,188.1 238.9,188.1 238.9,141.9 342.6,141.9 342.6,188.1 447.0,188.1 447.0,141.9 520.0,141.9" fill="none" stroke="#d9822b" stroke-width="2.0" stroke-linejoin="round"/>
+<text x="560.0" y="160.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#d9822b">chosen input: +1 where h &gt; 0,</text>
+<text x="560.0" y="176.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#d9822b">−1 where h &lt; 0 (bounded by 1)</text>
+<line x1="60.0" y1="295.0" x2="530.0" y2="295.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="532.0,295.0 526.0,292.0 526.0,298.0" fill="currentColor"/>
+<line x1="81.9" y1="295.0" x2="81.9" y2="232.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="81.9,230.0 78.9,236.0 84.9,236.0" fill="currentColor"/>
+<text x="536.0" y="295.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">τ</text>
+<text x="88.9" y="232.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">product</text>
+<text x="74.9" y="306.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<polygon points="81.9,295.0 81.9,245.0 83.4,245.4 84.8,245.9 86.3,246.5 87.7,247.1 89.2,247.9 90.7,248.7 92.1,249.6 93.6,250.6 95.0,251.7 96.5,252.8 98.0,254.0 99.4,255.3 100.9,256.6 102.3,258.0 103.8,259.4 105.3,260.9 106.7,262.5 108.2,264.0 109.7,265.7 111.1,267.3 112.6,269.0 114.0,270.7 115.5,272.4 117.0,274.2 118.4,276.0 119.9,277.7 121.3,279.5 122.8,281.3 124.3,283.1 125.7,284.9 127.2,286.7 128.6,288.5 130.1,290.3 131.6,292.1 133.0,293.8 134.5,294.5 135.9,292.8 137.4,291.1 138.9,289.5 140.3,287.9 141.8,286.3 143.2,284.8 144.7,283.3 146.2,281.9 147.6,280.5 149.1,279.1 150.5,277.8 152.0,276.6 153.5,275.4 154.9,274.3 156.4,273.2 157.8,272.2 159.3,271.2 160.8,270.3 162.2,269.5 163.7,268.7 165.1,268.0 166.6,267.3 168.1,266.7 169.5,266.2 171.0,265.7 172.4,265.3 173.9,265.0 175.4,264.7 176.8,264.5 178.3,264.4 179.7,264.3 181.2,264.3 182.7,264.3 184.1,264.4 185.6,264.6 187.0,264.8 188.5,265.1 190.0,265.4 191.4,265.8 192.9,266.2 194.3,266.7 195.8,267.2 197.3,267.8 198.7,268.5 200.2,269.1 201.7,269.8 203.1,270.6 204.6,271.4 206.0,272.2 207.5,273.1 209.0,274.0 210.4,274.9 211.9,275.8 213.3,276.8 214.8,277.8 216.3,278.8 217.7,279.8 219.2,280.9 220.6,281.9 222.1,283.0 223.6,284.1 225.0,285.2 226.5,286.3 227.9,287.4 229.4,288.5 230.9,289.6 232.3,290.6 233.8,291.7 235.2,292.8 236.7,293.8 238.2,294.9 239.6,294.1 241.1,293.1 242.5,292.1 244.0,291.1 245.5,290.1 246.9,289.2 248.4,288.3 249.8,287.4 251.3,286.5 252.8,285.7 254.2,284.9 255.7,284.1 257.1,283.4 258.6,282.7 260.1,282.0 261.5,281.4 263.0,280.8 264.4,280.2 265.9,279.7 267.4,279.2 268.8,278.8 270.3,278.4 271.7,278.0 273.2,277.6 274.7,277.4 276.1,277.1 277.6,276.9 279.0,276.7 280.5,276.6 282.0,276.5 283.4,276.4 284.9,276.4 286.3,276.4 287.8,276.4 289.3,276.5 290.7,276.6 292.2,276.8 293.7,277.0 295.1,277.2 296.6,277.4 298.0,277.7 299.5,278.0 301.0,278.4 302.4,278.7 303.9,279.1 305.3,279.6 306.8,280.0 308.3,280.5 309.7,281.0 311.2,281.5 312.6,282.0 314.1,282.6 315.6,283.1 317.0,283.7 318.5,284.3 319.9,284.9 321.4,285.6 322.9,286.2 324.3,286.8 325.8,287.5 327.2,288.1 328.7,288.8 330.2,289.4 331.6,290.1 333.1,290.8 334.5,291.4 336.0,292.1 337.5,292.7 338.9,293.4 340.4,294.0 341.8,294.7 343.3,294.7 344.8,294.1 346.2,293.5 347.7,292.9 349.1,292.3 350.6,291.7 352.1,291.1 353.5,290.6 355.0,290.1 356.4,289.6 357.9,289.1 359.4,288.6 360.8,288.1 362.3,287.7 363.7,287.3 365.2,286.9 366.7,286.5 368.1,286.2 369.6,285.8 371.0,285.5 372.5,285.3 374.0,285.0 375.4,284.8 376.9,284.6 378.3,284.4 379.8,284.2 381.3,284.1 382.7,283.9 384.2,283.8 385.7,283.8 387.1,283.7 388.6,283.7 390.0,283.7 391.5,283.7 393.0,283.8 394.4,283.8 395.9,283.9 397.3,284.0 398.8,284.1 400.3,284.3 401.7,284.4 403.2,284.6 404.6,284.8 406.1,285.0 407.6,285.3 409.0,285.5 410.5,285.8 411.9,286.1 413.4,286.4 414.9,286.7 416.3,287.0 417.8,287.3 419.2,287.7 420.7,288.0 422.2,288.4 423.6,288.7 425.1,289.1 426.5,289.5 428.0,289.9 429.5,290.3 430.9,290.7 432.4,291.1 433.8,291.5 435.3,291.9 436.8,292.3 438.2,292.7 439.7,293.1 441.1,293.5 442.6,293.9 444.1,294.3 445.5,294.7 447.0,295.0 448.4,294.6 449.9,294.2 451.4,293.8 452.8,293.5 454.3,293.1 455.7,292.8 457.2,292.5 458.7,292.1 460.1,291.8 461.6,291.5 463.0,291.2 464.5,290.9 466.0,290.7 467.4,290.4 468.9,290.2 470.3,289.9 471.8,289.7 473.3,289.5 474.7,289.3 476.2,289.2 477.7,289.0 479.1,288.8 480.6,288.7 482.0,288.6 483.5,288.5 485.0,288.4 486.4,288.3 487.9,288.3 489.3,288.2 490.8,288.2 492.3,288.1 493.7,288.1 495.2,288.1 496.6,288.2 498.1,288.2 499.6,288.2 501.0,288.3 502.5,288.4 503.9,288.5 505.4,288.6 506.9,288.7 508.3,288.8 509.8,288.9 511.2,289.0 512.7,289.2 514.2,289.4 515.6,289.5 517.1,289.7 518.5,289.9 520.0,290.1 520.0,295.0" stroke="#8e4ec6" stroke-width="0.6" fill="#8e4ec6" fill-opacity="0.35"/>
+<polyline points="81.9,245.0 83.4,245.4 84.8,245.9 86.3,246.5 87.7,247.1 89.2,247.9 90.7,248.7 92.1,249.6 93.6,250.6 95.0,251.7 96.5,252.8 98.0,254.0 99.4,255.3 100.9,256.6 102.3,258.0 103.8,259.4 105.3,260.9 106.7,262.5 108.2,264.0 109.7,265.7 111.1,267.3 112.6,269.0 114.0,270.7 115.5,272.4 117.0,274.2 118.4,276.0 119.9,277.7 121.3,279.5 122.8,281.3 124.3,283.1 125.7,284.9 127.2,286.7 128.6,288.5 130.1,290.3 131.6,292.1 133.0,293.8 134.5,294.5 135.9,292.8 137.4,291.1 138.9,289.5 140.3,287.9 141.8,286.3 143.2,284.8 144.7,283.3 146.2,281.9 147.6,280.5 149.1,279.1 150.5,277.8 152.0,276.6 153.5,275.4 154.9,274.3 156.4,273.2 157.8,272.2 159.3,271.2 160.8,270.3 162.2,269.5 163.7,268.7 165.1,268.0 166.6,267.3 168.1,266.7 169.5,266.2 171.0,265.7 172.4,265.3 173.9,265.0 175.4,264.7 176.8,264.5 178.3,264.4 179.7,264.3 181.2,264.3 182.7,264.3 184.1,264.4 185.6,264.6 187.0,264.8 188.5,265.1 190.0,265.4 191.4,265.8 192.9,266.2 194.3,266.7 195.8,267.2 197.3,267.8 198.7,268.5 200.2,269.1 201.7,269.8 203.1,270.6 204.6,271.4 206.0,272.2 207.5,273.1 209.0,274.0 210.4,274.9 211.9,275.8 213.3,276.8 214.8,277.8 216.3,278.8 217.7,279.8 219.2,280.9 220.6,281.9 222.1,283.0 223.6,284.1 225.0,285.2 226.5,286.3 227.9,287.4 229.4,288.5 230.9,289.6 232.3,290.6 233.8,291.7 235.2,292.8 236.7,293.8 238.2,294.9 239.6,294.1 241.1,293.1 242.5,292.1 244.0,291.1 245.5,290.1 246.9,289.2 248.4,288.3 249.8,287.4 251.3,286.5 252.8,285.7 254.2,284.9 255.7,284.1 257.1,283.4 258.6,282.7 260.1,282.0 261.5,281.4 263.0,280.8 264.4,280.2 265.9,279.7 267.4,279.2 268.8,278.8 270.3,278.4 271.7,278.0 273.2,277.6 274.7,277.4 276.1,277.1 277.6,276.9 279.0,276.7 280.5,276.6 282.0,276.5 283.4,276.4 284.9,276.4 286.3,276.4 287.8,276.4 289.3,276.5 290.7,276.6 292.2,276.8 293.7,277.0 295.1,277.2 296.6,277.4 298.0,277.7 299.5,278.0 301.0,278.4 302.4,278.7 303.9,279.1 305.3,279.6 306.8,280.0 308.3,280.5 309.7,281.0 311.2,281.5 312.6,282.0 314.1,282.6 315.6,283.1 317.0,283.7 318.5,284.3 319.9,284.9 321.4,285.6 322.9,286.2 324.3,286.8 325.8,287.5 327.2,288.1 328.7,288.8 330.2,289.4 331.6,290.1 333.1,290.8 334.5,291.4 336.0,292.1 337.5,292.7 338.9,293.4 340.4,294.0 341.8,294.7 343.3,294.7 344.8,294.1 346.2,293.5 347.7,292.9 349.1,292.3 350.6,291.7 352.1,291.1 353.5,290.6 355.0,290.1 356.4,289.6 357.9,289.1 359.4,288.6 360.8,288.1 362.3,287.7 363.7,287.3 365.2,286.9 366.7,286.5 368.1,286.2 369.6,285.8 371.0,285.5 372.5,285.3 374.0,285.0 375.4,284.8 376.9,284.6 378.3,284.4 379.8,284.2 381.3,284.1 382.7,283.9 384.2,283.8 385.7,283.8 387.1,283.7 388.6,283.7 390.0,283.7 391.5,283.7 393.0,283.8 394.4,283.8 395.9,283.9 397.3,284.0 398.8,284.1 400.3,284.3 401.7,284.4 403.2,284.6 404.6,284.8 406.1,285.0 407.6,285.3 409.0,285.5 410.5,285.8 411.9,286.1 413.4,286.4 414.9,286.7 416.3,287.0 417.8,287.3 419.2,287.7 420.7,288.0 422.2,288.4 423.6,288.7 425.1,289.1 426.5,289.5 428.0,289.9 429.5,290.3 430.9,290.7 432.4,291.1 433.8,291.5 435.3,291.9 436.8,292.3 438.2,292.7 439.7,293.1 441.1,293.5 442.6,293.9 444.1,294.3 445.5,294.7 447.0,295.0 448.4,294.6 449.9,294.2 451.4,293.8 452.8,293.5 454.3,293.1 455.7,292.8 457.2,292.5 458.7,292.1 460.1,291.8 461.6,291.5 463.0,291.2 464.5,290.9 466.0,290.7 467.4,290.4 468.9,290.2 470.3,289.9 471.8,289.7 473.3,289.5 474.7,289.3 476.2,289.2 477.7,289.0 479.1,288.8 480.6,288.7 482.0,288.6 483.5,288.5 485.0,288.4 486.4,288.3 487.9,288.3 489.3,288.2 490.8,288.2 492.3,288.1 493.7,288.1 495.2,288.1 496.6,288.2 498.1,288.2 499.6,288.2 501.0,288.3 502.5,288.4 503.9,288.5 505.4,288.6 506.9,288.7 508.3,288.8 509.8,288.9 511.2,289.0 512.7,289.2 514.2,289.4 515.6,289.5 517.1,289.7 518.5,289.9 520.0,290.1" fill="none" stroke="#8e4ec6" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="560.0" y="262.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">product = |h(τ)|, never negative:</text>
+<text x="560.0" y="278.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">y(t) = area under |h|</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg2-causality-stability') AND cs.slug = 'main'), 'ss2-abs-area', '<svg xmlns="http://www.w3.org/2000/svg" width="680" viewBox="0 0 680 204">
+<line x1="40.0" y1="145.0" x2="280.0" y2="145.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="282.0,145.0 276.0,142.0 276.0,148.0" fill="currentColor"/>
+<line x1="65.6" y1="145.0" x2="65.6" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="65.6,20.0 62.6,26.0 68.6,26.0" fill="currentColor"/>
+<text x="286.0" y="145.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="72.6" y="22.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">h(t) = e^(−2t) u(t)</text>
+<text x="58.6" y="156.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<polygon points="65.6,145.0 65.6,56.5 67.3,62.2 69.0,67.6 70.7,72.6 72.4,77.2 74.1,81.6 75.8,85.7 77.5,89.5 79.2,93.1 80.9,96.5 82.6,99.6 84.3,102.5 86.0,105.3 87.7,107.8 89.4,110.2 91.1,112.5 92.8,114.6 94.5,116.5 96.2,118.4 97.9,120.1 99.6,121.7 101.3,123.2 103.0,124.6 104.7,125.9 106.4,127.1 108.1,128.3 109.9,129.4 111.6,130.4 113.3,131.3 115.0,132.2 116.7,133.0 118.4,133.8 120.1,134.5 121.8,135.2 123.5,135.8 125.2,136.4 126.9,137.0 128.6,137.5 130.3,138.0 132.0,138.4 133.7,138.9 135.4,139.2 137.1,139.6 138.8,140.0 140.5,140.3 142.2,140.6 143.9,140.9 145.6,141.1 147.3,141.4 149.0,141.6 150.7,141.8 152.4,142.0 154.1,142.2 155.9,142.4 157.6,142.6 159.3,142.7 161.0,142.9 162.7,143.0 164.4,143.1 166.1,143.3 167.8,143.4 169.5,143.5 171.2,143.6 172.9,143.7 174.6,143.8 176.3,143.8 178.0,143.9 179.7,144.0 181.4,144.0 183.1,144.1 184.8,144.2 186.5,144.2 188.2,144.3 189.9,144.3 191.6,144.4 193.3,144.4 195.0,144.4 196.7,144.5 198.4,144.5 200.1,144.5 201.9,144.6 203.6,144.6 205.3,144.6 207.0,144.7 208.7,144.7 210.4,144.7 212.1,144.7 213.8,144.7 215.5,144.7 217.2,144.8 218.9,144.8 220.6,144.8 222.3,144.8 224.0,144.8 225.7,144.8 227.4,144.8 229.1,144.9 230.8,144.9 232.5,144.9 234.2,144.9 235.9,144.9 237.6,144.9 239.3,144.9 241.0,144.9 242.7,144.9 244.4,144.9 246.1,144.9 247.9,144.9 249.6,144.9 251.3,144.9 253.0,144.9 254.7,144.9 256.4,144.9 258.1,145.0 259.8,145.0 261.5,145.0 263.2,145.0 264.9,145.0 266.6,145.0 268.3,145.0 270.0,145.0 270.0,145.0" stroke="#1f9d55" stroke-width="0.6" fill="#1f9d55" fill-opacity="0.3"/>
+<polyline points="65.6,56.5 66.8,60.9 68.1,65.0 69.4,68.9 70.7,72.6 71.9,76.1 73.2,79.5 74.5,82.7 75.8,85.7 77.1,88.6 78.3,91.3 79.6,94.0 80.9,96.5 82.2,98.8 83.4,101.1 84.7,103.2 86.0,105.3 87.3,107.2 88.6,109.0 89.8,110.8 91.1,112.5 92.4,114.0 93.7,115.6 94.9,117.0 96.2,118.4 97.5,119.7 98.8,120.9 100.1,122.1 101.3,123.2 102.6,124.2 103.9,125.3 105.2,126.2 106.4,127.1 107.7,128.0 109.0,128.8 110.3,129.6 111.6,130.4 112.8,131.1 114.1,131.8 115.4,132.4 116.7,133.0 117.9,133.6 119.2,134.2 120.5,134.7 121.8,135.2 123.1,135.7 124.3,136.1 125.6,136.6 126.9,137.0 128.2,137.4 129.4,137.7 130.7,138.1 132.0,138.4 133.3,138.8 134.6,139.1 135.8,139.3 137.1,139.6 138.4,139.9 139.7,140.1 140.9,140.4 142.2,140.6 143.5,140.8 144.8,141.0 146.1,141.2 147.3,141.4 148.6,141.6 149.9,141.7 151.2,141.9 152.4,142.0 153.7,142.2 155.0,142.3 156.3,142.5 157.6,142.6 158.8,142.7 160.1,142.8 161.4,142.9 162.7,143.0 163.9,143.1 165.2,143.2 166.5,143.3 167.8,143.4 169.1,143.5 170.3,143.5 171.6,143.6 172.9,143.7 174.2,143.7 175.4,143.8 176.7,143.9 178.0,143.9 179.3,144.0 180.6,144.0 181.8,144.1 183.1,144.1 184.4,144.2 185.7,144.2 186.9,144.2 188.2,144.3 189.5,144.3 190.8,144.3 192.1,144.4 193.3,144.4 194.6,144.4 195.9,144.5 197.2,144.5 198.4,144.5 199.7,144.5 201.0,144.6 202.3,144.6 203.6,144.6 204.8,144.6 206.1,144.6 207.4,144.7 208.7,144.7 209.9,144.7 211.2,144.7 212.5,144.7 213.8,144.7 215.1,144.7 216.3,144.8 217.6,144.8 218.9,144.8 220.2,144.8 221.4,144.8 222.7,144.8 224.0,144.8 225.3,144.8 226.6,144.8 227.8,144.8 229.1,144.9 230.4,144.9 231.7,144.9 232.9,144.9 234.2,144.9 235.5,144.9 236.8,144.9 238.1,144.9 239.3,144.9 240.6,144.9 241.9,144.9 243.2,144.9 244.4,144.9 245.7,144.9 247.0,144.9 248.3,144.9 249.6,144.9 250.8,144.9 252.1,144.9 253.4,144.9 254.7,144.9 255.9,144.9 257.2,145.0 258.5,145.0 259.8,145.0 261.1,145.0 262.3,145.0 263.6,145.0 264.9,145.0 266.2,145.0 267.4,145.0 268.7,145.0 270.0,145.0" fill="none" stroke="#1f9d55" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="62.6" y1="56.5" x2="68.6" y2="56.5" stroke="currentColor" stroke-width="1.2"/><text x="59.6" y="56.5" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<text x="147.3" y="96.3" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">total area = 0.5</text>
+<text x="147.3" y="109.6" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">finite: STABLE</text>
+<line x1="390.0" y1="145.0" x2="630.0" y2="145.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="632.0,145.0 626.0,142.0 626.0,148.0" fill="currentColor"/>
+<line x1="415.6" y1="145.0" x2="415.6" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="415.6,20.0 412.6,26.0 418.6,26.0" fill="currentColor"/>
+<text x="636.0" y="145.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="422.6" y="22.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">h(t) = u(t)</text>
+<text x="408.6" y="156.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<polygon points="415.6,145.0 415.6,56.5 416.9,56.5 418.3,56.5 419.6,56.5 421.0,56.5 422.4,56.5 423.7,56.5 425.1,56.5 426.5,56.5 427.8,56.5 429.2,56.5 430.5,56.5 431.9,56.5 433.3,56.5 434.6,56.5 436.0,56.5 437.4,56.5 438.7,56.5 440.1,56.5 441.5,56.5 442.8,56.5 444.2,56.5 445.5,56.5 446.9,56.5 448.3,56.5 449.6,56.5 451.0,56.5 452.4,56.5 453.7,56.5 455.1,56.5 456.4,56.5 457.8,56.5 459.2,56.5 460.5,56.5 461.9,56.5 463.3,56.5 464.6,56.5 466.0,56.5 467.3,56.5 468.7,56.5 470.1,56.5 471.4,56.5 472.8,56.5 474.2,56.5 475.5,56.5 476.9,56.5 478.3,56.5 479.6,56.5 481.0,56.5 482.3,56.5 483.7,56.5 485.1,56.5 486.4,56.5 487.8,56.5 489.2,56.5 490.5,56.5 491.9,56.5 493.2,56.5 494.6,56.5 496.0,56.5 497.3,56.5 498.7,56.5 500.1,56.5 501.4,56.5 502.8,56.5 504.1,56.5 505.5,56.5 506.9,56.5 508.2,56.5 509.6,56.5 511.0,56.5 512.3,56.5 513.7,56.5 515.1,56.5 516.4,56.5 517.8,56.5 519.1,56.5 520.5,56.5 521.9,56.5 523.2,56.5 524.6,56.5 526.0,56.5 527.3,56.5 528.7,56.5 530.0,56.5 531.4,56.5 532.8,56.5 534.1,56.5 535.5,56.5 536.9,56.5 538.2,56.5 539.6,56.5 540.9,56.5 542.3,56.5 543.7,56.5 545.0,56.5 546.4,56.5 547.8,56.5 549.1,56.5 550.5,56.5 551.9,56.5 553.2,56.5 554.6,56.5 555.9,56.5 557.3,56.5 558.7,56.5 560.0,56.5 561.4,56.5 562.8,56.5 564.1,56.5 565.5,56.5 566.8,56.5 568.2,56.5 569.6,56.5 570.9,56.5 572.3,56.5 573.7,56.5 575.0,56.5 576.4,56.5 577.7,56.5 579.1,56.5 579.1,145.0" stroke="#e5484d" stroke-width="0.6" fill="#e5484d" fill-opacity="0.25"/>
+<polyline points="415.6,56.5 416.8,56.5 418.1,56.5 419.4,56.5 420.7,56.5 421.9,56.5 423.2,56.5 424.5,56.5 425.8,56.5 427.1,56.5 428.3,56.5 429.6,56.5 430.9,56.5 432.2,56.5 433.4,56.5 434.7,56.5 436.0,56.5 437.3,56.5 438.6,56.5 439.8,56.5 441.1,56.5 442.4,56.5 443.7,56.5 444.9,56.5 446.2,56.5 447.5,56.5 448.8,56.5 450.1,56.5 451.3,56.5 452.6,56.5 453.9,56.5 455.2,56.5 456.4,56.5 457.7,56.5 459.0,56.5 460.3,56.5 461.6,56.5 462.8,56.5 464.1,56.5 465.4,56.5 466.7,56.5 467.9,56.5 469.2,56.5 470.5,56.5 471.8,56.5 473.1,56.5 474.3,56.5 475.6,56.5 476.9,56.5 478.2,56.5 479.4,56.5 480.7,56.5 482.0,56.5 483.3,56.5 484.6,56.5 485.8,56.5 487.1,56.5 488.4,56.5 489.7,56.5 490.9,56.5 492.2,56.5 493.5,56.5 494.8,56.5 496.1,56.5 497.3,56.5 498.6,56.5 499.9,56.5 501.2,56.5 502.4,56.5 503.7,56.5 505.0,56.5 506.3,56.5 507.6,56.5 508.8,56.5 510.1,56.5 511.4,56.5 512.7,56.5 513.9,56.5 515.2,56.5 516.5,56.5 517.8,56.5 519.1,56.5 520.3,56.5 521.6,56.5 522.9,56.5 524.2,56.5 525.4,56.5 526.7,56.5 528.0,56.5 529.3,56.5 530.6,56.5 531.8,56.5 533.1,56.5 534.4,56.5 535.7,56.5 536.9,56.5 538.2,56.5 539.5,56.5 540.8,56.5 542.1,56.5 543.3,56.5 544.6,56.5 545.9,56.5 547.2,56.5 548.4,56.5 549.7,56.5 551.0,56.5 552.3,56.5 553.6,56.5 554.8,56.5 556.1,56.5 557.4,56.5 558.7,56.5 559.9,56.5 561.2,56.5 562.5,56.5 563.8,56.5 565.1,56.5 566.3,56.5 567.6,56.5 568.9,56.5 570.2,56.5 571.4,56.5 572.7,56.5 574.0,56.5 575.3,56.5 576.6,56.5 577.8,56.5 579.1,56.5 580.4,56.5 581.7,56.5 582.9,56.5 584.2,56.5 585.5,56.5 586.8,56.5 588.1,56.5 589.3,56.5 590.6,56.5 591.9,56.5 593.2,56.5 594.4,56.5 595.7,56.5 597.0,56.5 598.3,56.5 599.6,56.5 600.8,56.5 602.1,56.5 603.4,56.5 604.7,56.5 605.9,56.5 607.2,56.5 608.5,56.5 609.8,56.5 611.1,56.5 612.3,56.5 613.6,56.5 614.9,56.5 616.2,56.5 617.4,56.5 618.7,56.5 620.0,56.5" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="581.7" y1="100.8" x2="610.4" y2="100.8" stroke="#e5484d" stroke-width="1.6"/><polygon points="617.4,100.8 610.4,103.9 610.4,97.6" fill="#e5484d"/>
+<line x1="579.1" y1="142.0" x2="579.1" y2="148.0" stroke="currentColor" stroke-width="1.2"/><text x="579.1" y="158.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">t</text>
+<line x1="412.6" y1="56.5" x2="418.6" y2="56.5" stroke="currentColor" stroke-width="1.2"/><text x="409.6" y="56.5" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<text x="497.3" y="93.7" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">area from 0 to t is t</text>
+<text x="497.3" y="107.8" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">grows for ever: UNSTABLE</text>
+<text x="330.0" y="190.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">BIBO stable exactly when the total area under |h| is a finite number</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg2-causality-stability') AND cs.slug = 'main'), 'ss2-poles', '<svg xmlns="http://www.w3.org/2000/svg" width="640" viewBox="0 0 640 292">
 <line x1="30.0" y1="150.0" x2="302.0" y2="150.0" stroke="currentColor" stroke-width="1.3"/><polygon points="310.0,150.0 302.0,153.6 302.0,146.4" fill="currentColor"/>
 <line x1="170.0" y1="260.0" x2="170.0" y2="43.0" stroke="currentColor" stroke-width="1.3"/><polygon points="170.0,35.0 173.6,43.0 166.4,43.0" fill="currentColor"/>
@@ -4975,7 +6356,520 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="330.0" y="170.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">any pole in the right half → unstable</text>
 <text x="330.0" y="200.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">complex poles always come in mirror pairs</text>
 </svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg2-causality-stability') AND cs.slug = 'main'), 'ss2-dt-poles', '<svg xmlns="http://www.w3.org/2000/svg" width="800" viewBox="0 0 800 262">
+<line x1="20.0" y1="130.0" x2="250.0" y2="130.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="252.0,130.0 246.0,127.0 246.0,133.0" fill="currentColor"/>
+<line x1="130.0" y1="235.0" x2="130.0" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="130.0,20.0 127.0,26.0 133.0,26.0" fill="currentColor"/>
+<text x="256.0" y="144.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">Re z</text>
+<text x="138.0" y="22.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">Im z</text>
+<circle cx="130.0" cy="130.0" r="75.0" stroke="currentColor" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.1"/>
+<text x="78.0" y="222.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">|z| = 1</text>
+<line x1="169.0" y1="124.0" x2="181.0" y2="136.0" stroke="#1f9d55" stroke-width="2.4"/>
+<line x1="169.0" y1="136.0" x2="181.0" y2="124.0" stroke="#1f9d55" stroke-width="2.4"/>
+<text x="175.0" y="114.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">0.6</text>
+<line x1="199.0" y1="124.0" x2="211.0" y2="136.0" stroke="#d9822b" stroke-width="2.4"/>
+<line x1="199.0" y1="136.0" x2="211.0" y2="124.0" stroke="#d9822b" stroke-width="2.4"/>
+<text x="211.0" y="148.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">1</text>
+<line x1="221.5" y1="124.0" x2="233.5" y2="136.0" stroke="#e5484d" stroke-width="2.4"/>
+<line x1="221.5" y1="136.0" x2="233.5" y2="124.0" stroke="#e5484d" stroke-width="2.4"/>
+<text x="227.5" y="114.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">1.3</text>
+<text x="100.0" y="90.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">inside:</text>
+<text x="100.0" y="105.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">stable</text>
+<line x1="320.0" y1="70.0" x2="580.0" y2="70.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="582.0,70.0 576.0,67.0 576.0,73.0" fill="currentColor"/>
+<line x1="335.6" y1="70.0" x2="335.6" y2="12.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="335.6,10.0 332.6,16.0 338.6,16.0" fill="currentColor"/>
+<text x="586.0" y="70.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">n</text>
+<line x1="335.6" y1="70.0" x2="335.6" y2="31.5" stroke="#1f9d55" stroke-width="2.0"/><circle cx="335.6" cy="31.5" r="3.0" fill="#1f9d55"/>
+<line x1="366.9" y1="70.0" x2="366.9" y2="46.9" stroke="#1f9d55" stroke-width="2.0"/><circle cx="366.9" cy="46.9" r="3.0" fill="#1f9d55"/>
+<line x1="398.1" y1="70.0" x2="398.1" y2="56.2" stroke="#1f9d55" stroke-width="2.0"/><circle cx="398.1" cy="56.2" r="3.0" fill="#1f9d55"/>
+<line x1="429.4" y1="70.0" x2="429.4" y2="61.7" stroke="#1f9d55" stroke-width="2.0"/><circle cx="429.4" cy="61.7" r="3.0" fill="#1f9d55"/>
+<line x1="460.6" y1="70.0" x2="460.6" y2="65.0" stroke="#1f9d55" stroke-width="2.0"/><circle cx="460.6" cy="65.0" r="3.0" fill="#1f9d55"/>
+<line x1="491.9" y1="70.0" x2="491.9" y2="67.0" stroke="#1f9d55" stroke-width="2.0"/><circle cx="491.9" cy="67.0" r="3.0" fill="#1f9d55"/>
+<line x1="523.1" y1="70.0" x2="523.1" y2="68.2" stroke="#1f9d55" stroke-width="2.0"/><circle cx="523.1" cy="68.2" r="3.0" fill="#1f9d55"/>
+<line x1="554.4" y1="70.0" x2="554.4" y2="68.9" stroke="#1f9d55" stroke-width="2.0"/><circle cx="554.4" cy="68.9" r="3.0" fill="#1f9d55"/>
+<text x="600.0" y="50.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">p = 0.6: 0.6^n dies (stable)</text>
+<line x1="320.0" y1="150.0" x2="580.0" y2="150.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="582.0,150.0 576.0,147.0 576.0,153.0" fill="currentColor"/>
+<line x1="335.6" y1="150.0" x2="335.6" y2="92.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="335.6,90.0 332.6,96.0 338.6,96.0" fill="currentColor"/>
+<text x="586.0" y="150.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">n</text>
+<line x1="335.6" y1="150.0" x2="335.6" y2="111.5" stroke="#d9822b" stroke-width="2.0"/><circle cx="335.6" cy="111.5" r="3.0" fill="#d9822b"/>
+<line x1="366.9" y1="150.0" x2="366.9" y2="111.5" stroke="#d9822b" stroke-width="2.0"/><circle cx="366.9" cy="111.5" r="3.0" fill="#d9822b"/>
+<line x1="398.1" y1="150.0" x2="398.1" y2="111.5" stroke="#d9822b" stroke-width="2.0"/><circle cx="398.1" cy="111.5" r="3.0" fill="#d9822b"/>
+<line x1="429.4" y1="150.0" x2="429.4" y2="111.5" stroke="#d9822b" stroke-width="2.0"/><circle cx="429.4" cy="111.5" r="3.0" fill="#d9822b"/>
+<line x1="460.6" y1="150.0" x2="460.6" y2="111.5" stroke="#d9822b" stroke-width="2.0"/><circle cx="460.6" cy="111.5" r="3.0" fill="#d9822b"/>
+<line x1="491.9" y1="150.0" x2="491.9" y2="111.5" stroke="#d9822b" stroke-width="2.0"/><circle cx="491.9" cy="111.5" r="3.0" fill="#d9822b"/>
+<line x1="523.1" y1="150.0" x2="523.1" y2="111.5" stroke="#d9822b" stroke-width="2.0"/><circle cx="523.1" cy="111.5" r="3.0" fill="#d9822b"/>
+<line x1="554.4" y1="150.0" x2="554.4" y2="111.5" stroke="#d9822b" stroke-width="2.0"/><circle cx="554.4" cy="111.5" r="3.0" fill="#d9822b"/>
+<text x="600.0" y="130.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#d9822b">p = 1: 1^n stays (marginal)</text>
+<line x1="320.0" y1="230.0" x2="580.0" y2="230.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="582.0,230.0 576.0,227.0 576.0,233.0" fill="currentColor"/>
+<line x1="335.6" y1="230.0" x2="335.6" y2="172.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="335.6,170.0 332.6,176.0 338.6,176.0" fill="currentColor"/>
+<text x="586.0" y="230.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">n</text>
+<line x1="335.6" y1="230.0" x2="335.6" y2="222.3" stroke="#e5484d" stroke-width="2.0"/><circle cx="335.6" cy="222.3" r="3.0" fill="#e5484d"/>
+<line x1="366.9" y1="230.0" x2="366.9" y2="220.0" stroke="#e5484d" stroke-width="2.0"/><circle cx="366.9" cy="220.0" r="3.0" fill="#e5484d"/>
+<line x1="398.1" y1="230.0" x2="398.1" y2="217.0" stroke="#e5484d" stroke-width="2.0"/><circle cx="398.1" cy="217.0" r="3.0" fill="#e5484d"/>
+<line x1="429.4" y1="230.0" x2="429.4" y2="213.1" stroke="#e5484d" stroke-width="2.0"/><circle cx="429.4" cy="213.1" r="3.0" fill="#e5484d"/>
+<line x1="460.6" y1="230.0" x2="460.6" y2="208.0" stroke="#e5484d" stroke-width="2.0"/><circle cx="460.6" cy="208.0" r="3.0" fill="#e5484d"/>
+<line x1="491.9" y1="230.0" x2="491.9" y2="201.4" stroke="#e5484d" stroke-width="2.0"/><circle cx="491.9" cy="201.4" r="3.0" fill="#e5484d"/>
+<line x1="523.1" y1="230.0" x2="523.1" y2="192.9" stroke="#e5484d" stroke-width="2.0"/><circle cx="523.1" cy="192.9" r="3.0" fill="#e5484d"/>
+<line x1="554.4" y1="230.0" x2="554.4" y2="181.7" stroke="#e5484d" stroke-width="2.0"/><circle cx="554.4" cy="181.7" r="3.0" fill="#e5484d"/>
+<text x="600.0" y="210.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">p = 1.3: 1.3^n grows (unstable)</text>
+</svg>
+', 5) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg2-eigen'), 1, 'Eigen-signals and the response to sinusoids', '## A tone keeps its pitch
+
+Play a single pure note, say the "sa" of a harmonium, in a big hall, through a phone line, or through a wall. What reaches the listener may be **softer** (the wall soaked up some of it) and a little **late** (it took time to travel), but it is **the same note**. No wall turns "sa" into "pa". A prism does the same with light: white light goes in, but a beam of pure red stays pure red; it only bends.
+
+LTI systems treat certain signals in exactly this way: the signal goes through and comes out **with its shape unchanged**, only multiplied by a number. Such signals are called **eigen-signals** ("eigen" is German for "own": the system''s own signals). This lesson finds them, explains why they are special, and uses them to find the response of any LTI system to sine waves, which is the most asked part of this topic.
+
+## Eigen-signals and eigenvalues
+
+```definition
+A signal $x(t)$ is an **eigen-signal** (eigenfunction) of a system if the output is **the same signal times a constant**:
+$$x(t)\ \to\ \lambda\,x(t)$$
+The constant $\lambda$ ("lambda") is the **eigenvalue** for that signal. It may be a complex number, but it must **not depend on $t$**.
+```
+
+"Times a constant" is strict. Shifting the signal, squeezing it, adding another signal to it, or multiplying it by something that changes with time, all change its shape, and then it is not an eigen-signal.
+
+Two tiny systems make the idea concrete.
+
+**A pure delay**, $y(t) = x(t - 2)$:
+- Input $e^{3t}$: output $e^{3(t - 2)} = e^{-6}\,e^{3t}$. That is $e^{3t}$ times the constant $e^{-6}$. **Eigen-signal**, eigenvalue $e^{-6}$.
+- Input $t^2$: output $(t - 2)^2 = t^2 - 4t + 4$. No constant times $t^2$ gives this. **Not** an eigen-signal.
+
+**A differentiator**, $y(t) = \dfrac{dx}{dt}$:
+- Input $e^{st}$: output $s\,e^{st}$. **Eigen-signal**, eigenvalue $s$.
+- Input $\sin t$: output $\cos t$. A sine has turned into a cosine: a quarter-cycle shift, not a constant multiple. **Not** an eigen-signal.
+
+Notice the pattern: the exponential survives both systems. That is no accident, as we now show.
+
+![Left: delay an exponential and you get the same curve times a number. Right: delay t² and the shape changes](fig:ss2-eigen-shape)
+
+## Why $e^{st}$ passes through every LTI system unchanged in shape
+
+Let the input be the exponential $x(t) = e^{st}$, where $s$ is a constant (it may be complex; unit 1/second). Let it run for **all** time, from $t = -\infty$, so that the system has long settled. Use the convolution integral in the form "weights times past inputs" (lesson 2):
+
+$$y(t) = \int_{-\infty}^{\infty} h(\tau)\,x(t - \tau)\,d\tau = \int_{-\infty}^{\infty} h(\tau)\,e^{s(t - \tau)}\,d\tau$$
+
+Split the exponential: $e^{s(t - \tau)} = e^{st}\,e^{-s\tau}$. The factor $e^{st}$ does not depend on $\tau$, the variable of integration, so it comes out of the integral:
+
+$$y(t) = e^{st}\int_{-\infty}^{\infty} h(\tau)\,e^{-s\tau}\,d\tau$$
+
+The integral that is left contains no $t$ at all. Once $s$ is chosen, it is **just a number**. Call it $H(s)$:
+
+```formula
+$$e^{st}\ \longrightarrow\ H(s)\,e^{st}, \qquad H(s) = \int_{-\infty}^{\infty} h(\tau)\,e^{-s\tau}\,d\tau$$
+$e^{st}$ is an eigen-signal of **every** LTI system; its eigenvalue is $H(s)$, the **transfer function** (system function) evaluated at that $s$.
+For a causal system ($h = 0$ for $\tau < 0$) the integral runs from 0: it is the Laplace transform of $h$ (Chapter 5).
+```
+
+**The reason in words.** The output is a weighted sum of delayed copies of the input. A delayed copy of an exponential is the same exponential times a number ($e^{s(t-\tau)} = e^{-s\tau}e^{st}$). A sum of "number × $e^{st}$" is one number × $e^{st}$. No other common signal has this property: a delayed sine is a different-looking sine, a delayed $t^2$ is a different polynomial.
+
+**One condition.** The integral must have a finite value. For a stable system and $s = j\omega$ it always does, since $|e^{-j\omega\tau}| = 1$ and $\int|h| < \infty$.
+
+```example An exponential through a first-order system
+:::given
+$h(t) = e^{-2t}u(t)$ (the system $y'' + 2y = x$). Input $x(t) = e^{t}$, running for all time.
+:::find
+The output.
+:::step $H(s) = \int_0^\infty e^{-2\tau}e^{-s\tau}\,d\tau$ with $s = 1$
+$H(1) = \displaystyle\int_0^\infty e^{-3\tau}\,d\tau$
+:::step Integrate
+$\left[\dfrac{e^{-3\tau}}{-3}\right]_0^\infty = 0 - \dfrac{1}{-3} = \dfrac13$
+:::step Output $= H(1)\,e^{t}$
+$y(t) = \dfrac13 e^{t}$
+:::answer
+$\ans{y(t) = \tfrac13 e^{t}}$: the same exponential, one third as big.
+Check in the equation: $y'' + 2y = \tfrac13e^{t} + \tfrac23e^{t} = e^{t} = x$ ✓.
+```
+
+The same holds in discrete time. For $x[n] = z^n$ ($z$ a constant, possibly complex), $y[n] = \sum_k h[k]\,z^{n - k} = z^n\sum_k h[k]\,z^{-k} = H(z)\,z^n$. So **$z^n$ is an eigen-signal of every discrete LTI system.**
+
+## The frequency response $H(j\omega)$: gain and phase
+
+The most useful choice is $s = j\omega$, where $\omega$ is the **angular frequency** in rad/s ($\omega = 2\pi f$, with $f$ in hertz; 50 Hz is $\omega = 314$ rad/s). By Euler''s formula,
+
+$$e^{j\omega t} = \cos\omega t + j\sin\omega t$$
+
+On the complex plane this is an **arrow of length 1 that turns round and round** at $\omega$ radians per second. Its shadow on the real axis is $\cos\omega t$.
+
+Put $s = j\omega$ in the eigen-signal rule:
+
+$$e^{j\omega t}\ \longrightarrow\ H(j\omega)\,e^{j\omega t}$$
+
+$H(j\omega)$ is one complex number for each frequency. Write it in polar form, size and angle: $H(j\omega) = |H(j\omega)|\,e^{j\angle H(j\omega)}$. Multiplying the turning arrow by it does two things:
+- the **size** $|H(j\omega)|$ stretches or shrinks the arrow: this is the **gain**;
+- the **angle** $\angle H(j\omega)$ turns the arrow forward or back by a fixed angle: this is the **phase shift**.
+
+The arrow keeps turning at the **same speed** $\omega$. So the frequency never changes.
+
+```definition
+**Frequency response** $H(j\omega)$: the transfer function with $s = j\omega$,
+$$H(j\omega) = \int_{-\infty}^{\infty} h(\tau)\,e^{-j\omega\tau}\,d\tau$$
+- $|H(j\omega)|$ = **gain** at frequency $\omega$ (output size ÷ input size);
+- $\angle H(j\omega)$ = **phase shift** at $\omega$ (negative means the output is late: a lag).
+```
+
+![The input arrow e^(jωt) (blue) and the output arrow (red): shorter by |H| and turned back by the angle of H, but spinning at the same speed](fig:ss2-phasor-rotate)
+
+```example Frequency response of a first-order system
+:::given
+$h(t) = e^{-at}u(t)$ with $a > 0$.
+:::find
+$H(j\omega)$, and its gain and phase at $\omega = a$.
+:::step Definition with the causal limits
+$H(j\omega) = \displaystyle\int_0^\infty e^{-a\tau}e^{-j\omega\tau}\,d\tau = \int_0^\infty e^{-(a + j\omega)\tau}\,d\tau$
+:::step Integrate (the term at $\infty$ is 0 because $a > 0$)
+$\left[\dfrac{e^{-(a + j\omega)\tau}}{-(a + j\omega)}\right]_0^\infty = \dfrac{1}{a + j\omega}$
+:::step Gain: $1 \div |a + j\omega|$
+$|H| = \dfrac{1}{\sqrt{a^2 + \omega^2}}$
+:::step Phase: $0 - \angle(a + j\omega)$
+$\angle H = -\tan^{-1}\dfrac{\omega}{a}$
+:::step At $\omega = a$
+$|H| = \dfrac{1}{\sqrt{2}\,a} = \dfrac{0.707}{a}$, $\angle H = -\tan^{-1}1 = -45^\circ$
+:::answer
+$\ans{H(j\omega) = \dfrac{1}{a + j\omega}}$. At $\omega = a$ the gain has fallen to 0.707 of its zero-frequency value $1/a$, and the output lags by $45^\circ$.
+```
+
+![Gain (top) and phase (bottom) of H(jω) = 1/(1 + jω): slow signals pass at full size; fast ones are cut down and lag by up to 90°](fig:ss2-H-mag-phase)
+
+## The response to a real sine wave
+
+A real system (one with a **real** impulse response, like every circuit) is fed $\cos\omega_0 t$, a real signal. The rotating-arrow rule is for $e^{j\omega t}$, which is complex. The bridge is Euler''s formula used backwards: a cosine is the **average of two arrows turning in opposite directions**,
+
+$$\cos\omega_0 t = \tfrac12 e^{j\omega_0 t} + \tfrac12 e^{-j\omega_0 t}$$
+
+**Step 1: send each arrow through on its own** (linearity):
+
+$$\cos\omega_0 t\ \to\ \tfrac12 H(j\omega_0)\,e^{j\omega_0 t} + \tfrac12 H(-j\omega_0)\,e^{-j\omega_0 t}$$
+
+**Step 2: for a real $h$, $H(-j\omega)$ is the mirror (conjugate) of $H(j\omega)$.** From the definition, $H(-j\omega_0) = \int h(\tau)\,e^{+j\omega_0\tau}\,d\tau$. Since $h(\tau)$ is real, this is the conjugate of $\int h(\tau)\,e^{-j\omega_0\tau}\,d\tau$. So if $H(j\omega_0) = Me^{j\phi}$, then $H(-j\omega_0) = Me^{-j\phi}$, where $M = |H(j\omega_0)|$ and $\phi = \angle H(j\omega_0)$.
+
+**Step 3: put them back together.**
+
+$$\tfrac12 Me^{j\phi}e^{j\omega_0 t} + \tfrac12 Me^{-j\phi}e^{-j\omega_0 t} = M\cdot\tfrac12\left(e^{j(\omega_0 t + \phi)} + e^{-j(\omega_0 t + \phi)}\right) = M\cos(\omega_0 t + \phi)$$
+
+The same steps work for $\sin\omega_0 t$ and for any starting phase.
+
+```formula
+For a real, stable LTI system, in steady state:
+$$A\cos(\omega_0 t + \theta)\ \longrightarrow\ A\,|H(j\omega_0)|\,\cos\big(\omega_0 t + \theta + \angle H(j\omega_0)\big)$$
+$$A\sin(\omega_0 t + \theta)\ \longrightarrow\ A\,|H(j\omega_0)|\,\sin\big(\omega_0 t + \theta + \angle H(j\omega_0)\big)$$
+Same frequency. Amplitude multiplied by $|H(j\omega_0)|$. Phase increased by $\angle H(j\omega_0)$.
+```
+
+![Input 2cos t (blue) and output 1.414cos(t − 45°) (red) for H = 1/(1 + jω): smaller, and 0.785 s late](fig:ss2-sine-in-out)
+
+**A phase shift is a time delay.** A phase of $-\phi$ radians at frequency $\omega_0$ is a delay of $\phi/\omega_0$ seconds, because $\cos(\omega_0 t - \phi) = \cos\big(\omega_0(t - \phi/\omega_0)\big)$. At 1 rad/s, a lag of $45^\circ = 0.785$ rad is a delay of 0.785 s.
+
+```example A sine through y'' + y = x
+:::given
+$\dfrac{dy}{dt} + y = x(t)$ (so $H(j\omega) = \dfrac{1}{1 + j\omega}$). Input $x(t) = 2\cos t$.
+:::find
+The steady-state output.
+:::step $\omega_0 = 1$; $H(j1) = \dfrac{1}{1 + j}$. Size of $1 + j$: $\sqrt{1^2 + 1^2}$
+$\sqrt2 = 1.414$
+:::step Gain
+$|H| = \dfrac{1}{1.414} = 0.707$
+:::step Phase: $-\tan^{-1}\dfrac11$
+$-45^\circ$
+:::step Output amplitude $= 2\times0.707$
+$1.414$
+:::answer
+$\ans{y(t) = 1.414\cos(t - 45^\circ)}$.
+Check in the equation: $1.414\cos(t - 45^\circ) = 1.414(0.707\cos t + 0.707\sin t) = \cos t + \sin t$. Then $y'' = -\sin t + \cos t$, and $y'' + y = 2\cos t$ ✓.
+```
+
+### What "steady state" means here
+
+The rule $e^{st} \to H(s)e^{st}$ assumes the input has been on **for ever**. A real input is switched on at some moment. Then the output has two parts: a **transient** made of the system''s own terms (one per pole, like $e^{-t}$; lesson 3), and the **steady state** $H(s)e^{st}$. For a **stable** system the transient dies out, and only the eigen-signal answer is left. (The Control Systems chapter on frequency response works out both parts for $\sin t$ into $1/(1 + s)$ by partial fractions.) That is why exam questions say "**stable** LTI system" and "**steady-state** output".
+
+### A damped sine keeps its decay and its frequency
+
+The same logic covers $e^{-\alpha t}\sin\omega t$. It is made of the two exponentials $e^{st}$ with $s = -\alpha + j\omega$ and $s = -\alpha - j\omega$. Each comes out multiplied by a number ($H$ at that $s$), and for a real system those two numbers are conjugates, just as in Step 2. Putting them back together gives $K e^{-\alpha t}\sin(\omega t + \phi)$, with $K$ and $\phi$ set by $H(-\alpha + j\omega)$. The **decay rate $\alpha$ and the frequency $\omega$ do not change**.
+
+```remember
+- An LTI system **never creates a new frequency.** Sine in → sine of the **same** frequency out; only amplitude and phase change.
+- $e^{-\alpha t}\sin\omega t \to K e^{-\alpha t}\sin(\omega t + \phi)$: same $\alpha$, same $\omega$.
+- So the steady-state output of a stable LTI system to $a_1\sin(\omega_1 t + \phi_1)$ must be a sine or cosine with $\omega_2 = \omega_1$; the amplitude and phase usually change.
+- A **non-linear** system can create new frequencies: $y = x^2$ turns $\cos\omega t$ into $\tfrac12 + \tfrac12\cos2\omega t$ (a constant and twice the frequency).
+```
+
+## Which signals are eigen-signals, and which are not
+
+Now we can settle the exam''s favourite question.
+
+**$e^{j\omega t}$ is always an eigen-signal.** Shown above, for every LTI system.
+
+**$\cos\omega_0 t$ is usually NOT an eigen-signal.** The output is $M\cos(\omega_0 t + \phi)$. Open the bracket:
+
+$$M\cos(\omega_0 t + \phi) = M\cos\phi\,\cos\omega_0 t - M\sin\phi\,\sin\omega_0 t$$
+
+This is a constant times $\cos\omega_0 t$ **only if the $\sin\omega_0 t$ part vanishes**, that is, $\sin\phi = 0$: the phase must be $0^\circ$ or $180^\circ$. In other words, **$H(j\omega_0)$ must be a real number**. For a general system it is not (the example above had $-45^\circ$, and $\cos(t - 45^\circ)$ has a sine part in it). In the arrow picture: the arrow $e^{j\omega t}$ is turned by $\angle H$ and still is "the same arrow, scaled"; but its **shadow** $\cos\omega t$ becomes the shadow of a turned arrow, which is a **shifted** cosine, not a scaled one.
+
+**When is $H(j\omega)$ real? A real and even impulse response.** Write $e^{-j\omega\tau} = \cos\omega\tau - j\sin\omega\tau$:
+
+$$H(j\omega) = \int h(\tau)\cos\omega\tau\,d\tau\ -\ j\int h(\tau)\sin\omega\tau\,d\tau$$
+
+If $h$ is even ($h(-\tau) = h(\tau)$), then $h(\tau)\sin\omega\tau$ is odd (even × odd), and the area of an odd function over the whole line is zero. The imaginary part vanishes, so $H(j\omega)$ is **real** (zero phase, or $180^\circ$ where it is negative). Then
+
+$$\cos\omega_0 t \to H(j\omega_0)\cos\omega_0 t, \qquad \sin\omega_0 t \to H(j\omega_0)\sin\omega_0 t$$
+
+Both are eigen-signals, with the **same** eigenvalue $H(j\omega_0)$.
+
+```example A real, even impulse response
+:::given
+$h(t) = e^{-|t|}$ (real and even). Inputs $\cos 2t$ and $\sin 2t$.
+:::find
+Are they eigen-signals? With what eigenvalue?
+:::step Right half: $\int_0^\infty e^{-\tau}e^{-j\omega\tau}\,d\tau$ (the first-order result above, with $a = 1$)
+$\dfrac{1}{1 + j\omega}$
+:::step Left half: $\int_{-\infty}^0 e^{\tau}e^{-j\omega\tau}\,d\tau$, the mirror image
+$\dfrac{1}{1 - j\omega}$
+:::step Add over a common denominator: $\dfrac{(1 - j\omega) + (1 + j\omega)}{(1 + j\omega)(1 - j\omega)}$
+$\dfrac{2}{1 + \omega^2}$, a real number
+:::step At $\omega = 2$
+$H(j2) = \dfrac{2}{1 + 4} = 0.4$
+:::answer
+$\cos 2t \to 0.4\cos2t$ and $\sin 2t \to 0.4\sin 2t$. $\ans{\text{Both are eigen-signals, with the same eigenvalue 0.4.}}$ (The system is non-causal, as an even $h$ must be, but it is LTI and stable, which is all the eigen-signal rule needs.)
+```
+
+If instead $h$ is real and **odd**, the cosine integral vanishes and $H(j\omega)$ is purely imaginary: a phase of $\pm90^\circ$. Then $\cos\omega_0 t$ comes out as a multiple of $\sin\omega_0 t$, so neither is an eigen-signal.
+
+```remember
+| Signal | Eigen-signal of an LTI system? |
+|---|---|
+| $e^{st}$, $e^{j\omega t}$ (complex exponential) | **Always** (eigenvalue $H(s)$, $H(j\omega)$) |
+| $z^n$, $e^{j\Omega n}$ (discrete) | **Always** (eigenvalue $H(z)$) |
+| $\cos\omega_0 t$, $\sin\omega_0 t$ | **Only if $H(j\omega_0)$ is real** (zero or $180^\circ$ phase), e.g. $h$ real and even. Not in general |
+| $e^{-\alpha t}\sin\omega t$ | Keeps $\alpha$ and $\omega$, but phase shifts: eigen only if $H(-\alpha + j\omega)$ is real |
+| $u(t)$, $t\,u(t)$, a square wave, $t^2$ | Not in general (a switched or many-frequency signal changes shape) |
+| Any signal, through a pure gain $y = kx$ | Yes, eigenvalue $k$ |
+```
+
+Why is a square wave not an eigen-signal? It is a sum of sines at $\omega_0, 3\omega_0, 5\omega_0, \dots$ (Chapter 3). The system scales and shifts each one **by a different amount**, so the sum no longer has the square shape. Only a single frequency is safe.
+
+## Filtering a sum of sine waves
+
+Most real signals are sums of sines: a voice, a power-line voltage with harmonics, a sensor signal with high-frequency noise. Linearity lets us treat each sine on its own and add the results.
+
+```formula
+$$x(t) = \sum_k A_k\cos(\omega_k t + \theta_k)\ \longrightarrow\ y(t) = \sum_k A_k\,|H(j\omega_k)|\,\cos\big(\omega_k t + \theta_k + \angle H(j\omega_k)\big)$$
+Each frequency is multiplied by its **own** gain and shifted by its **own** phase. A constant (DC) term is the frequency $\omega = 0$: it is multiplied by $H(0)$.
+```
+
+This is what a **filter** is: a system whose gain is large at the frequencies we want and small (ideally zero) at those we do not.
+
+```example A low-pass system cleans a signal
+:::given
+$H(j\omega) = \dfrac{1}{1 + j\omega}$. Input $x(t) = 1 + \cos t + \cos 10t$.
+:::find
+The steady-state output.
+:::step DC term ($\omega = 0$): $H(0) = 1$
+$1\times1 = 1$
+:::step $\omega = 1$: gain $\dfrac{1}{\sqrt2} = 0.707$, phase $-\tan^{-1}1$
+$0.707\cos(t - 45^\circ)$
+:::step $\omega = 10$: gain $\dfrac{1}{\sqrt{1 + 100}} = \dfrac{1}{10.05}$
+$0.0995$
+:::step $\omega = 10$: phase $-\tan^{-1}10$
+$-84.3^\circ$
+:::step Add the three parts
+$y = 1 + 0.707\cos(t - 45^\circ) + 0.0995\cos(10t - 84.3^\circ)$
+:::answer
+$\ans{y(t) = 1 + 0.707\cos(t - 45^\circ) + 0.0995\cos(10t - 84.3^\circ)}$. The fast wiggle at 10 rad/s is cut to a tenth; the DC passes untouched. A low-pass system **smooths**.
+```
+
+![Spectrum before (blue lines) and after (red lines) the low-pass gain curve: the line at ω = 10 is almost removed](fig:ss2-filter-sum)
+
+```example An ideal band-pass filter picks one tone
+:::given
+An ideal band-pass filter passes $18$ Hz $< |f| < 22$ Hz with gain 0.5 and zero phase, and blocks every other frequency completely. Input: $x(t) = \cos(2\pi6t) + \cos(2\pi12t) + \cos(2\pi19t) + \cos(2\pi24t)$.
+:::find
+The output.
+:::step Frequencies present ($\omega = 2\pi f$, so read $f$ straight off)
+6, 12, 19, 24 Hz
+:::step Which lie inside 18 to 22 Hz?
+only 19 Hz
+:::step That one is multiplied by the gain 0.5; the rest by 0
+$0.5\cos(2\pi19t)$
+:::answer
+$\ans{y(t) = 0.5\cos(2\pi\,19\,t)}$. (In Chapter 4 you will see that an impulse response of the form "sinc pulse × $\cos(2\pi f_c t)$" has exactly such a rectangular band-pass $H$, centred on $f_c$. Exam questions give $h(t)$ in that form; the work is to find the band and then keep only the tones inside it.)
+```
+
+```example A frequency that is blocked
+:::given
+$H(s) = \dfrac{s^2 + 4}{(s + 1)(s + 2)}$. Input $x(t) = 3\sin2t$.
+:::find
+The steady-state output.
+:::step Poles at $-1$ and $-2$, both in the left half: stable, so a steady state exists
+stable
+:::step Put $s = j2$ in the numerator: $(j2)^2 + 4$
+$-4 + 4 = 0$
+:::step So $H(j2) = 0$
+output $= 3\times0 = 0$
+:::answer
+$\ans{y_{ss}(t) = 0}$. A zero sitting on the $j\omega$ axis at $\pm j2$ **blocks** the frequency 2 rad/s completely: this is a **notch** filter.
+```
+
+### The same in discrete time
+
+For a discrete LTI system, $e^{j\Omega n}$ (with $\Omega$ in radians per sample) is an eigen-signal with eigenvalue $H(e^{j\Omega}) = \sum_k h[k]\,e^{-j\Omega k}$, and a real sinusoid $\cos\Omega_0 n$ comes out as $|H|\cos(\Omega_0 n + \angle H)$, exactly as above.
+
+```example A two-point average kills the fastest signal
+:::given
+$y[n] = \tfrac12(x[n] + x[n - 1])$, that is $h[0] = h[1] = \tfrac12$.
+:::find
+The output for (a) $x[n] = 1$, (b) $x[n] = (-1)^n$, (c) $x[n] = \cos(\pi n/2)$.
+:::step Eigenvalue: put $x[n] = e^{j\Omega n}$; then $x[n-1] = e^{-j\Omega}e^{j\Omega n}$
+$H(e^{j\Omega}) = \tfrac12 + \tfrac12e^{-j\Omega}$
+:::step (a) $x = 1$ is $\Omega = 0$: $H = \tfrac12 + \tfrac12$
+$1$, so $y = 1$
+:::step (b) $(-1)^n = e^{j\pi n}$ is $\Omega = \pi$: $H = \tfrac12 + \tfrac12e^{-j\pi} = \tfrac12 - \tfrac12$
+$0$, so $y = 0$
+:::step (c) $\Omega = \pi/2$: $H = \tfrac12 + \tfrac12e^{-j\pi/2} = \tfrac12 - \tfrac12 j$; size $\sqrt{0.25 + 0.25}$
+$0.707$
+:::step its angle: $\tan^{-1}\dfrac{-0.5}{0.5}$
+$-45^\circ$
+:::answer
+(a) $\ans{1}$; (b) $\ans{0}$; (c) $\ans{0.707\cos(\pi n/2 - 45^\circ)}$.
+Check (b) directly: $\tfrac12\big((-1)^n + (-1)^{n-1}\big) = 0$, since neighbouring samples are equal and opposite ✓. Check (c) at $n = 0$: $\tfrac12(\cos0 + \cos(-\pi/2)) = \tfrac12(1 + 0) = 0.5$, and $0.707\cos(-45^\circ) = 0.5$ ✓.
+```
+
+```watchout
+- $\cos\omega t$ is **not** an eigen-signal of a general real LTI system: it comes out **shifted**. Only $e^{j\omega t}$ (and $e^{st}$) always is.
+- If $h$ is **real and even**, $H(j\omega)$ is real, and then $\cos$ and $\sin$ are both eigen-signals with the **same** eigenvalue.
+- The sine rule gives the **steady state** of a **stable** system. With a pole in the right half there is no steady sine.
+- Use **each** frequency''s own $|H|$ and $\angle H$ when filtering a sum; do not use one gain for all.
+- $\omega$ (rad/s) $= 2\pi f$ (Hz). Check which one a filter''s band is given in.
+```
+
+## How the exam asks it
+
+```remember
+- Eigen-signal: output $=$ constant × input. Eigenvalue $=$ that constant (may be complex, no $t$ in it).
+- $e^{st} \to H(s)e^{st}$ with $H(s) = \int h(\tau)e^{-s\tau}d\tau$; reason: $e^{s(t-\tau)} = e^{-s\tau}e^{st}$. Discrete: $z^n \to H(z)z^n$.
+- $s = j\omega$: $H(j\omega)$ = gain $|H|$ and phase $\angle H$. For $h = e^{-at}u(t)$: $H = 1/(a + j\omega)$.
+- Real system: $A\cos(\omega_0t + \theta) \to A|H(j\omega_0)|\cos(\omega_0 t + \theta + \angle H(j\omega_0))$. Same frequency always.
+- $\cos$ is an eigen-signal only when $H(j\omega_0)$ is real (e.g. $h$ real and even: then $\cos$ and $\sin$ share one eigenvalue).
+- Sum of sines: each one gets its own gain and phase. A zero of $H$ on the $j\omega$ axis blocks that frequency.
+```
+
+**Typical GATE-style question:** The impulse response of a continuous-time LTI system is real and even. Then (A) cos t is an eigen-signal but sin t is not (B) both are eigen-signals with different eigenvalues (C) sin t is an eigen-signal but cos t is not (D) both are eigen-signals with the same eigenvalue. Answer: (D)
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg2-eigen') AND cs.slug = 'main'), 'ss2-eigen-shape', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 218">
+<line x1="40.0" y1="160.0" x2="300.0" y2="160.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="302.0,160.0 296.0,157.0 296.0,163.0" fill="currentColor"/>
+<line x1="102.5" y1="160.0" x2="102.5" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="102.5,20.0 99.5,26.0 105.5,26.0" fill="currentColor"/>
+<text x="306.0" y="160.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="95.5" y="171.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<polyline points="40.0,142.9 41.6,142.6 43.1,142.4 44.7,142.2 46.2,142.0 47.8,141.8 49.4,141.5 50.9,141.3 52.5,141.1 54.1,140.8 55.6,140.6 57.2,140.3 58.8,140.1 60.3,139.8 61.9,139.6 63.4,139.3 65.0,139.1 66.6,138.8 68.1,138.5 69.7,138.3 71.2,138.0 72.8,137.7 74.4,137.4 75.9,137.1 77.5,136.9 79.1,136.6 80.6,136.3 82.2,136.0 83.8,135.7 85.3,135.4 86.9,135.1 88.4,134.7 90.0,134.4 91.6,134.1 93.1,133.8 94.7,133.5 96.2,133.1 97.8,132.8 99.4,132.4 100.9,132.1 102.5,131.7 104.1,131.4 105.6,131.0 107.2,130.7 108.8,130.3 110.3,129.9 111.9,129.5 113.4,129.2 115.0,128.8 116.6,128.4 118.1,128.0 119.7,127.6 121.2,127.2 122.8,126.8 124.4,126.3 125.9,125.9 127.5,125.5 129.1,125.0 130.6,124.6 132.2,124.2 133.8,123.7 135.3,123.3 136.9,122.8 138.4,122.3 140.0,121.9 141.6,121.4 143.1,120.9 144.7,120.4 146.2,119.9 147.8,119.4 149.4,118.9 150.9,118.4 152.5,117.8 154.1,117.3 155.6,116.8 157.2,116.2 158.8,115.7 160.3,115.1 161.9,114.6 163.4,114.0 165.0,113.4 166.6,112.8 168.1,112.2 169.7,111.6 171.2,111.0 172.8,110.4 174.4,109.8 175.9,109.1 177.5,108.5 179.1,107.9 180.6,107.2 182.2,106.5 183.8,105.9 185.3,105.2 186.9,104.5 188.4,103.8 190.0,103.1 191.6,102.4 193.1,101.6 194.7,100.9 196.2,100.2 197.8,99.4 199.4,98.7 200.9,97.9 202.5,97.1 204.1,96.3 205.6,95.5 207.2,94.7 208.8,93.9 210.3,93.0 211.9,92.2 213.4,91.4 215.0,90.5 216.6,89.6 218.1,88.7 219.7,87.8 221.2,86.9 222.8,86.0 224.4,85.1 225.9,84.1 227.5,83.2 229.1,82.2 230.6,81.2 232.2,80.2 233.8,79.2 235.3,78.2 236.9,77.2 238.4,76.2 240.0,75.1 241.6,74.0 243.1,73.0 244.7,71.9 246.2,70.7 247.8,69.6 249.4,68.5 250.9,67.3 252.5,66.2 254.1,65.0 255.6,63.8 257.2,62.6 258.8,61.4 260.3,60.1 261.9,58.9 263.4,57.6 265.0,56.3 266.6,55.0 268.1,53.7 269.7,52.3 271.2,51.0 272.8,49.6 274.4,48.2 275.9,46.8 277.5,45.4 279.1,44.0 280.6,42.5 282.2,41.0 283.8,39.5 285.3,38.0 286.9,36.5 288.4,34.9 290.0,33.3" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="40.0,149.6 41.6,149.5 43.1,149.3 44.7,149.2 46.2,149.1 47.8,148.9 49.4,148.8 50.9,148.7 52.5,148.5 54.1,148.4 55.6,148.2 57.2,148.1 58.8,147.9 60.3,147.8 61.9,147.6 63.4,147.5 65.0,147.3 66.6,147.1 68.1,147.0 69.7,146.8 71.2,146.7 72.8,146.5 74.4,146.3 75.9,146.1 77.5,146.0 79.1,145.8 80.6,145.6 82.2,145.4 83.8,145.2 85.3,145.1 86.9,144.9 88.4,144.7 90.0,144.5 91.6,144.3 93.1,144.1 94.7,143.9 96.2,143.7 97.8,143.5 99.4,143.3 100.9,143.1 102.5,142.9 104.1,142.6 105.6,142.4 107.2,142.2 108.8,142.0 110.3,141.8 111.9,141.5 113.4,141.3 115.0,141.1 116.6,140.8 118.1,140.6 119.7,140.3 121.2,140.1 122.8,139.8 124.4,139.6 125.9,139.3 127.5,139.1 129.1,138.8 130.6,138.5 132.2,138.3 133.8,138.0 135.3,137.7 136.9,137.4 138.4,137.1 140.0,136.9 141.6,136.6 143.1,136.3 144.7,136.0 146.2,135.7 147.8,135.4 149.4,135.1 150.9,134.7 152.5,134.4 154.1,134.1 155.6,133.8 157.2,133.5 158.8,133.1 160.3,132.8 161.9,132.4 163.4,132.1 165.0,131.7 166.6,131.4 168.1,131.0 169.7,130.7 171.2,130.3 172.8,129.9 174.4,129.5 175.9,129.2 177.5,128.8 179.1,128.4 180.6,128.0 182.2,127.6 183.8,127.2 185.3,126.8 186.9,126.3 188.4,125.9 190.0,125.5 191.6,125.0 193.1,124.6 194.7,124.2 196.2,123.7 197.8,123.3 199.4,122.8 200.9,122.3 202.5,121.9 204.1,121.4 205.6,120.9 207.2,120.4 208.8,119.9 210.3,119.4 211.9,118.9 213.4,118.4 215.0,117.8 216.6,117.3 218.1,116.8 219.7,116.2 221.2,115.7 222.8,115.1 224.4,114.6 225.9,114.0 227.5,113.4 229.1,112.8 230.6,112.2 232.2,111.6 233.8,111.0 235.3,110.4 236.9,109.8 238.4,109.1 240.0,108.5 241.6,107.9 243.1,107.2 244.7,106.5 246.2,105.9 247.8,105.2 249.4,104.5 250.9,103.8 252.5,103.1 254.1,102.4 255.6,101.6 257.2,100.9 258.8,100.2 260.3,99.4 261.9,98.7 263.4,97.9 265.0,97.1 266.6,96.3 268.1,95.5 269.7,94.7 271.2,93.9 272.8,93.0 274.4,92.2 275.9,91.4 277.5,90.5 279.1,89.6 280.6,88.7 282.2,87.8 283.8,86.9 285.3,86.0 286.9,85.1 288.4,84.1 290.0,83.2" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<text x="177.5" y="38.5" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">e^(0.5t)</text>
+<text x="283.8" y="131.7" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#e5484d">delayed by 1</text>
+<text x="165.0" y="190.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">red = 0.61 × blue at every t: same shape</text>
+<text x="165.0" y="206.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">an exponential IS an eigen-signal of a delay</text>
+<line x1="390.0" y1="160.0" x2="650.0" y2="160.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="652.0,160.0 646.0,157.0 646.0,163.0" fill="currentColor"/>
+<line x1="452.5" y1="160.0" x2="452.5" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="452.5,20.0 449.5,26.0 455.5,26.0" fill="currentColor"/>
+<text x="656.0" y="160.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="445.5" y="171.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<polyline points="390.0,131.7 391.2,132.8 392.4,133.9 393.6,134.9 394.8,135.9 396.1,136.9 397.3,137.9 398.5,138.9 399.7,139.8 400.9,140.7 402.1,141.6 403.3,142.5 404.5,143.4 405.7,144.2 407.0,145.0 408.2,145.8 409.4,146.5 410.6,147.3 411.8,148.0 413.0,148.7 414.2,149.4 415.4,150.1 416.6,150.7 417.9,151.3 419.1,151.9 420.3,152.5 421.5,153.0 422.7,153.6 423.9,154.1 425.1,154.6 426.3,155.0 427.5,155.5 428.8,155.9 430.0,156.3 431.2,156.7 432.4,157.1 433.6,157.4 434.8,157.7 436.0,158.0 437.2,158.3 438.4,158.6 439.6,158.8 440.9,159.0 442.1,159.2 443.3,159.4 444.5,159.5 445.7,159.7 446.9,159.8 448.1,159.9 449.3,159.9 450.5,160.0 451.8,160.0 453.0,160.0 454.2,160.0 455.4,159.9 456.6,159.9 457.8,159.8 459.0,159.7 460.2,159.6 461.4,159.4 462.7,159.3 463.9,159.1 465.1,158.9 466.3,158.6 467.5,158.4 468.7,158.1 469.9,157.8 471.1,157.5 472.3,157.2 473.6,156.8 474.8,156.4 476.0,156.0 477.2,155.6 478.4,155.1 479.6,154.7 480.8,154.2 482.0,153.7 483.2,153.2 484.5,152.6 485.7,152.0 486.9,151.5 488.1,150.8 489.3,150.2 490.5,149.5 491.7,148.9 492.9,148.2 494.1,147.5 495.4,146.7 496.6,146.0 497.8,145.2 499.0,144.4 500.2,143.5 501.4,142.7 502.6,141.8 503.8,140.9 505.0,140.0 506.2,139.1 507.5,138.1 508.7,137.2 509.9,136.2 511.1,135.2 512.3,134.1 513.5,133.1 514.7,132.0 515.9,130.9 517.1,129.8 518.4,128.6 519.6,127.5 520.8,126.3 522.0,125.1 523.2,123.8 524.4,122.6 525.6,121.3 526.8,120.0 528.0,118.7 529.3,117.4 530.5,116.0 531.7,114.6 532.9,113.2 534.1,111.8 535.3,110.4 536.5,108.9 537.7,107.4 538.9,105.9 540.2,104.4 541.4,102.9 542.6,101.3 543.8,99.7 545.0,98.1 546.2,96.5 547.4,94.8 548.6,93.1 549.8,91.4 551.1,89.7 552.3,88.0 553.5,86.2 554.7,84.5 555.9,82.7 557.1,80.8 558.3,79.0 559.5,77.1 560.7,75.2 562.0,73.3 563.2,71.4 564.4,69.4 565.6,67.5 566.8,65.5 568.0,63.5 569.2,61.4 570.4,59.4 571.6,57.3 572.9,55.2 574.1,53.1 575.3,50.9 576.5,48.8 577.7,46.6 578.9,44.4 580.1,42.2 581.3,39.9 582.5,37.7 583.8,35.4" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="390.0,47.0 391.6,49.8 393.1,52.5 394.7,55.3 396.2,58.0 397.8,60.6 399.4,63.3 400.9,65.9 402.5,68.4 404.1,71.0 405.6,73.5 407.2,75.9 408.8,78.3 410.3,80.7 411.9,83.1 413.4,85.4 415.0,87.7 416.6,89.9 418.1,92.1 419.7,94.3 421.2,96.4 422.8,98.5 424.4,100.6 425.9,102.6 427.5,104.6 429.1,106.6 430.6,108.5 432.2,110.4 433.8,112.2 435.3,114.1 436.9,115.8 438.4,117.6 440.0,119.3 441.6,121.0 443.1,122.6 444.7,124.2 446.2,125.8 447.8,127.3 449.4,128.8 450.9,130.3 452.5,131.7 454.1,133.1 455.6,134.5 457.2,135.8 458.8,137.1 460.3,138.4 461.9,139.6 463.4,140.8 465.0,141.9 466.6,143.0 468.1,144.1 469.7,145.1 471.2,146.2 472.8,147.1 474.4,148.1 475.9,149.0 477.5,149.8 479.1,150.7 480.6,151.5 482.2,152.2 483.8,152.9 485.3,153.6 486.9,154.3 488.4,154.9 490.0,155.5 491.6,156.0 493.1,156.5 494.7,157.0 496.2,157.5 497.8,157.9 499.4,158.2 500.9,158.6 502.5,158.9 504.1,159.1 505.6,159.4 507.2,159.6 508.8,159.7 510.3,159.8 511.9,159.9 513.4,160.0 515.0,160.0 516.6,160.0 518.1,159.9 519.7,159.8 521.2,159.7 522.8,159.6 524.4,159.4 525.9,159.1 527.5,158.9 529.1,158.6 530.6,158.2 532.2,157.9 533.8,157.5 535.3,157.0 536.9,156.5 538.4,156.0 540.0,155.5 541.6,154.9 543.1,154.3 544.7,153.6 546.2,152.9 547.8,152.2 549.4,151.5 550.9,150.7 552.5,149.8 554.1,149.0 555.6,148.1 557.2,147.1 558.8,146.2 560.3,145.1 561.9,144.1 563.4,143.0 565.0,141.9 566.6,140.8 568.1,139.6 569.7,138.4 571.2,137.1 572.8,135.8 574.4,134.5 575.9,133.1 577.5,131.7 579.1,130.3 580.6,128.8 582.2,127.3 583.8,125.8 585.3,124.2 586.9,122.6 588.4,121.0 590.0,119.3 591.6,117.6 593.1,115.8 594.7,114.1 596.2,112.2 597.8,110.4 599.4,108.5 600.9,106.6 602.5,104.6 604.1,102.6 605.6,100.6 607.2,98.5 608.8,96.4 610.3,94.3 611.9,92.1 613.4,89.9 615.0,87.7 616.6,85.4 618.1,83.1 619.7,80.7 621.2,78.3 622.8,75.9 624.4,73.5 625.9,71.0 627.5,68.4 629.1,65.9 630.6,63.3 632.2,60.6 633.8,58.0 635.3,55.3 636.9,52.5 638.4,49.8 640.0,47.0" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<text x="555.6" y="38.5" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">t²</text>
+<text x="599.4" y="134.6" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">(t − 1)²</text>
+<circle cx="452.5" cy="131.7" r="4" fill="#e5484d"/>
+<circle cx="452.5" cy="160.0" r="4" fill="#2f6bff"/>
+<text x="515.0" y="190.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">at t = 0 blue is 0 but red is 1: no constant fits</text>
+<text x="515.0" y="206.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">t² is NOT an eigen-signal of a delay</text>
+</svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg2-eigen') AND cs.slug = 'main'), 'ss2-phasor-rotate', '<svg xmlns="http://www.w3.org/2000/svg" width="650" viewBox="0 0 650 290">
+<line x1="40.0" y1="150.0" x2="305.0" y2="150.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="307.0,150.0 301.0,147.0 301.0,153.0" fill="currentColor"/>
+<line x1="170.0" y1="275.0" x2="170.0" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="170.0,20.0 167.0,26.0 173.0,26.0" fill="currentColor"/>
+<text x="310.0" y="164.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">real</text>
+<text x="178.0" y="22.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">imaginary</text>
+<circle cx="170.0" cy="150.0" r="105.0" stroke="#8a8f98" stroke-width="1.0" fill="none" stroke-dasharray="4 3"/>
+<line x1="170.0" y1="150.0" x2="218.0" y2="66.9" stroke="#2f6bff" stroke-width="2.6"/><polygon points="222.5,59.1 221.5,68.9 214.5,64.8" fill="#2f6bff"/>
+<line x1="170.0" y1="150.0" x2="233.0" y2="133.1" stroke="#e5484d" stroke-width="2.6"/><polygon points="241.7,130.8 234.1,137.0 232.0,129.2" fill="#e5484d"/>
+<text x="228.5" y="49.1" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">input e^(jωt)</text>
+<text x="249.7" y="120.8" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">output H·e^(jωt)</text>
+<polyline points="213.5,138.4 212.8,136.1 212.0,133.9 211.1,131.7 210.1,129.6 209.0,127.5 207.7,125.5 206.4,123.5 205.0,121.7 203.4,119.9 201.8,118.2 200.1,116.6 198.3,115.0 196.5,113.6 194.5,112.3 192.5,111.0" fill="none" stroke="#8e4ec6" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="228.0" y="112.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">45°</text>
+<polyline points="159.6,31.5 153.4,32.2 147.3,33.2 141.2,34.5 135.2,36.2 129.3,38.2 123.5,40.5 117.8,43.0 112.3,45.9 106.9,49.1 101.7,52.5 96.7,56.2 91.9,60.2 87.3,64.4 83.0,68.8 78.8,73.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+<line x1="87.3" y1="64.4" x2="83.6" y2="68.4" stroke="currentColor" stroke-width="1.4"/><polygon points="78.8,73.5 81.3,66.2 85.9,70.5" fill="currentColor"/>
+<text x="78.0" y="38.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">both spin at ω</text>
+<line x1="222.5" y1="59.1" x2="222.5" y2="150.0" stroke="#2f6bff" stroke-width="1.1" stroke-dasharray="4 3"/>
+<line x1="241.7" y1="130.8" x2="241.7" y2="150.0" stroke="#e5484d" stroke-width="1.1" stroke-dasharray="4 3"/>
+<circle cx="222.5" cy="150.0" r="3.5" fill="#2f6bff"/>
+<circle cx="241.7" cy="150.0" r="3.5" fill="#e5484d"/>
+<text x="345.0" y="50.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="bold">Multiplying by H(jω): size 0.707, angle −45°</text>
+<text x="345.0" y="74.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">• the arrow gets shorter (× 0.707)</text>
+<text x="345.0" y="92.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">• it is turned back by 45°</text>
+<text x="345.0" y="110.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">• it keeps spinning at the same ω</text>
+<text x="345.0" y="140.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">So e^(jωt) comes out as a scaled copy</text>
+<text x="345.0" y="156.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">of itself: an eigen-signal.</text>
+<text x="345.0" y="186.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">cos ωt is the arrow''s shadow on the real</text>
+<text x="345.0" y="202.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">axis (dots). The turned arrow''s shadow is</text>
+<text x="345.0" y="218.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">0.707 cos(ωt − 45°): shifted, not just scaled.</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg2-eigen') AND cs.slug = 'main'), 'ss2-sine-in-out', '<svg xmlns="http://www.w3.org/2000/svg" width="620" viewBox="0 0 620 238">
+<line x1="40.0" y1="124.3" x2="570.0" y2="124.3" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="572.0,124.3 566.0,121.3 566.0,127.3" fill="currentColor"/>
+<line x1="40.0" y1="190.0" x2="40.0" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="40.0,20.0 37.0,26.0 43.0,26.0" fill="currentColor"/>
+<text x="576.0" y="124.3" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="33.0" y="135.3" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<polyline points="40.0,67.1 41.7,67.2 43.5,67.3 45.2,67.6 46.9,67.9 48.7,68.4 50.4,68.9 52.1,69.6 53.9,70.3 55.6,71.2 57.3,72.1 59.1,73.1 60.8,74.2 62.5,75.4 64.3,76.7 66.0,78.1 67.7,79.5 69.5,81.0 71.2,82.6 72.9,84.3 74.7,86.0 76.4,87.9 78.1,89.7 79.9,91.7 81.6,93.7 83.3,95.7 85.1,97.8 86.8,100.0 88.5,102.1 90.3,104.4 92.0,106.6 93.7,108.9 95.5,111.2 97.2,113.6 98.9,115.9 100.7,118.3 102.4,120.7 104.1,123.1 105.9,125.5 107.6,127.9 109.3,130.3 111.1,132.6 112.8,135.0 114.5,137.3 116.3,139.7 118.0,141.9 119.7,144.2 121.5,146.4 123.2,148.6 124.9,150.8 126.7,152.9 128.4,154.9 130.1,156.9 131.9,158.8 133.6,160.7 135.3,162.5 137.1,164.3 138.8,165.9 140.5,167.5 142.3,169.1 144.0,170.5 145.7,171.9 147.5,173.2 149.2,174.4 150.9,175.5 152.7,176.5 154.4,177.4 156.1,178.3 157.9,179.0 159.6,179.6 161.3,180.2 163.1,180.6 164.8,181.0 166.5,181.2 168.3,181.4 170.0,181.4 171.7,181.4 173.5,181.2 175.2,181.0 176.9,180.6 178.7,180.2 180.4,179.6 182.1,179.0 183.9,178.3 185.6,177.4 187.3,176.5 189.1,175.5 190.8,174.4 192.5,173.2 194.3,171.9 196.0,170.5 197.7,169.1 199.5,167.5 201.2,165.9 202.9,164.3 204.7,162.5 206.4,160.7 208.1,158.8 209.9,156.9 211.6,154.9 213.3,152.9 215.1,150.8 216.8,148.6 218.5,146.4 220.3,144.2 222.0,141.9 223.7,139.7 225.5,137.3 227.2,135.0 228.9,132.6 230.7,130.3 232.4,127.9 234.1,125.5 235.9,123.1 237.6,120.7 239.3,118.3 241.1,115.9 242.8,113.6 244.5,111.2 246.3,108.9 248.0,106.6 249.7,104.4 251.5,102.1 253.2,100.0 254.9,97.8 256.7,95.7 258.4,93.7 260.1,91.7 261.9,89.7 263.6,87.9 265.3,86.0 267.1,84.3 268.8,82.6 270.5,81.0 272.3,79.5 274.0,78.1 275.7,76.7 277.5,75.4 279.2,74.2 280.9,73.1 282.7,72.1 284.4,71.2 286.1,70.3 287.9,69.6 289.6,68.9 291.3,68.4 293.1,67.9 294.8,67.6 296.5,67.3 298.3,67.2 300.0,67.1 301.7,67.2 303.5,67.3 305.2,67.6 306.9,67.9 308.7,68.4 310.4,68.9 312.1,69.6 313.9,70.3 315.6,71.2 317.3,72.1 319.1,73.1 320.8,74.2 322.5,75.4 324.3,76.7 326.0,78.1 327.7,79.5 329.5,81.0 331.2,82.6 332.9,84.3 334.7,86.0 336.4,87.9 338.1,89.7 339.9,91.7 341.6,93.7 343.3,95.7 345.1,97.8 346.8,100.0 348.5,102.1 350.3,104.4 352.0,106.6 353.7,108.9 355.5,111.2 357.2,113.6 358.9,115.9 360.7,118.3 362.4,120.7 364.1,123.1 365.9,125.5 367.6,127.9 369.3,130.3 371.1,132.6 372.8,135.0 374.5,137.3 376.3,139.7 378.0,141.9 379.7,144.2 381.5,146.4 383.2,148.6 384.9,150.8 386.7,152.9 388.4,154.9 390.1,156.9 391.9,158.8 393.6,160.7 395.3,162.5 397.1,164.3 398.8,165.9 400.5,167.5 402.3,169.1 404.0,170.5 405.7,171.9 407.5,173.2 409.2,174.4 410.9,175.5 412.7,176.5 414.4,177.4 416.1,178.3 417.9,179.0 419.6,179.6 421.3,180.2 423.1,180.6 424.8,181.0 426.5,181.2 428.3,181.4 430.0,181.4 431.7,181.4 433.5,181.2 435.2,181.0 436.9,180.6 438.7,180.2 440.4,179.6 442.1,179.0 443.9,178.3 445.6,177.4 447.3,176.5 449.1,175.5 450.8,174.4 452.5,173.2 454.3,171.9 456.0,170.5 457.7,169.1 459.5,167.5 461.2,165.9 462.9,164.3 464.7,162.5 466.4,160.7 468.1,158.8 469.9,156.9 471.6,154.9 473.3,152.9 475.1,150.8 476.8,148.6 478.5,146.4 480.3,144.2 482.0,141.9 483.7,139.7 485.5,137.3 487.2,135.0 488.9,132.6 490.7,130.3 492.4,127.9 494.1,125.5 495.9,123.1 497.6,120.7 499.3,118.3 501.1,115.9 502.8,113.6 504.5,111.2 506.3,108.9 508.0,106.6 509.7,104.4 511.5,102.1 513.2,100.0 514.9,97.8 516.7,95.7 518.4,93.7 520.1,91.7 521.9,89.7 523.6,87.9 525.3,86.0 527.1,84.3 528.8,82.6 530.5,81.0 532.3,79.5 534.0,78.1 535.7,76.7 537.5,75.4 539.2,74.2 540.9,73.1 542.7,72.1 544.4,71.2 546.1,70.3 547.9,69.6 549.6,68.9 551.3,68.4 553.1,67.9 554.8,67.6 556.5,67.3 558.3,67.2 560.0,67.1" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="40.0,95.7 41.7,94.5 43.5,93.4 45.2,92.4 46.9,91.4 48.7,90.4 50.4,89.5 52.1,88.7 53.9,87.9 55.6,87.2 57.3,86.6 59.1,86.0 60.8,85.5 62.5,85.1 64.3,84.7 66.0,84.4 67.7,84.2 69.5,84.0 71.2,83.9 72.9,83.9 74.7,83.9 76.4,84.1 78.1,84.3 79.9,84.5 81.6,84.9 83.3,85.3 85.1,85.7 86.8,86.3 88.5,86.9 90.3,87.6 92.0,88.3 93.7,89.1 95.5,90.0 97.2,90.9 98.9,91.9 100.7,92.9 102.4,94.0 104.1,95.1 105.9,96.3 107.6,97.6 109.3,98.9 111.1,100.2 112.8,101.6 114.5,103.0 116.3,104.5 118.0,105.9 119.7,107.5 121.5,109.0 123.2,110.6 124.9,112.2 126.7,113.8 128.4,115.5 130.1,117.1 131.9,118.8 133.6,120.5 135.3,122.2 137.1,123.9 138.8,125.6 140.5,127.2 142.3,128.9 144.0,130.6 145.7,132.3 147.5,133.9 149.2,135.6 150.9,137.2 152.7,138.8 154.4,140.3 156.1,141.9 157.9,143.4 159.6,144.9 161.3,146.3 163.1,147.7 164.8,149.0 166.5,150.4 168.3,151.6 170.0,152.9 171.7,154.0 173.5,155.1 175.2,156.2 176.9,157.2 178.7,158.2 180.4,159.1 182.1,159.9 183.9,160.7 185.6,161.4 187.3,162.0 189.1,162.6 190.8,163.1 192.5,163.5 194.3,163.9 196.0,164.2 197.7,164.4 199.5,164.6 201.2,164.7 202.9,164.7 204.7,164.6 206.4,164.5 208.1,164.3 209.9,164.0 211.6,163.7 213.3,163.3 215.1,162.8 216.8,162.3 218.5,161.7 220.3,161.0 222.0,160.3 223.7,159.5 225.5,158.6 227.2,157.7 228.9,156.7 230.7,155.7 232.4,154.6 234.1,153.4 235.9,152.2 237.6,151.0 239.3,149.7 241.1,148.4 242.8,147.0 244.5,145.6 246.3,144.1 248.0,142.6 249.7,141.1 251.5,139.6 253.2,138.0 254.9,136.4 256.7,134.7 258.4,133.1 260.1,131.4 261.9,129.8 263.6,128.1 265.3,126.4 267.1,124.7 268.8,123.0 270.5,121.3 272.3,119.6 274.0,118.0 275.7,116.3 277.5,114.6 279.2,113.0 280.9,111.4 282.7,109.8 284.4,108.2 286.1,106.7 287.9,105.2 289.6,103.7 291.3,102.3 293.1,100.9 294.8,99.5 296.5,98.2 298.3,96.9 300.0,95.7 301.7,94.5 303.5,93.4 305.2,92.4 306.9,91.4 308.7,90.4 310.4,89.5 312.1,88.7 313.9,87.9 315.6,87.2 317.3,86.6 319.1,86.0 320.8,85.5 322.5,85.1 324.3,84.7 326.0,84.4 327.7,84.2 329.5,84.0 331.2,83.9 332.9,83.9 334.7,83.9 336.4,84.1 338.1,84.3 339.9,84.5 341.6,84.9 343.3,85.3 345.1,85.7 346.8,86.3 348.5,86.9 350.3,87.6 352.0,88.3 353.7,89.1 355.5,90.0 357.2,90.9 358.9,91.9 360.7,92.9 362.4,94.0 364.1,95.1 365.9,96.3 367.6,97.6 369.3,98.9 371.1,100.2 372.8,101.6 374.5,103.0 376.3,104.5 378.0,105.9 379.7,107.5 381.5,109.0 383.2,110.6 384.9,112.2 386.7,113.8 388.4,115.5 390.1,117.1 391.9,118.8 393.6,120.5 395.3,122.2 397.1,123.9 398.8,125.6 400.5,127.2 402.3,128.9 404.0,130.6 405.7,132.3 407.5,133.9 409.2,135.6 410.9,137.2 412.7,138.8 414.4,140.3 416.1,141.9 417.9,143.4 419.6,144.9 421.3,146.3 423.1,147.7 424.8,149.0 426.5,150.4 428.3,151.6 430.0,152.9 431.7,154.0 433.5,155.1 435.2,156.2 436.9,157.2 438.7,158.2 440.4,159.1 442.1,159.9 443.9,160.7 445.6,161.4 447.3,162.0 449.1,162.6 450.8,163.1 452.5,163.5 454.3,163.9 456.0,164.2 457.7,164.4 459.5,164.6 461.2,164.7 462.9,164.7 464.7,164.6 466.4,164.5 468.1,164.3 469.9,164.0 471.6,163.7 473.3,163.3 475.1,162.8 476.8,162.3 478.5,161.7 480.3,161.0 482.0,160.3 483.7,159.5 485.5,158.6 487.2,157.7 488.9,156.7 490.7,155.7 492.4,154.6 494.1,153.4 495.9,152.2 497.6,151.0 499.3,149.7 501.1,148.4 502.8,147.0 504.5,145.6 506.3,144.1 508.0,142.6 509.7,141.1 511.5,139.6 513.2,138.0 514.9,136.4 516.7,134.7 518.4,133.1 520.1,131.4 521.9,129.8 523.6,128.1 525.3,126.4 527.1,124.7 528.8,123.0 530.5,121.3 532.3,119.6 534.0,118.0 535.7,116.3 537.5,114.6 539.2,113.0 540.9,111.4 542.7,109.8 544.4,108.2 546.1,106.7 547.9,105.2 549.6,103.7 551.3,102.3 553.1,100.9 554.8,99.5 556.5,98.2 558.3,96.9 560.0,95.7" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="300.0" y1="67.1" x2="300.0" y2="187.1" stroke="#2f6bff" stroke-width="1.0" stroke-dasharray="4 3"/>
+<line x1="332.5" y1="83.9" x2="332.5" y2="187.1" stroke="#e5484d" stroke-width="1.0" stroke-dasharray="4 3"/>
+<line x1="300.0" y1="182.9" x2="326.5" y2="182.9" stroke="#8e4ec6" stroke-width="1.6"/><polygon points="332.5,182.9 326.5,185.6 326.5,180.2" fill="#8e4ec6"/>
+<text x="338.5" y="182.9" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">0.785 s late</text>
+<line x1="37.0" y1="67.1" x2="43.0" y2="67.1" stroke="currentColor" stroke-width="1.2"/><text x="34.0" y="67.1" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="37.0" y1="83.9" x2="43.0" y2="83.9" stroke="currentColor" stroke-width="1.2"/><text x="34.0" y="83.9" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">1.414</text>
+<text x="52.4" y="40.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">input 2 cos t</text>
+<text x="213.8" y="40.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">output 1.414 cos(t − 45°)</text>
+<text x="310.0" y="225.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">same frequency; amplitude × 0.707; every peak 45° (0.785 s at ω = 1) later</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg2-eigen') AND cs.slug = 'main'), 'ss2-filter-sum', '<svg xmlns="http://www.w3.org/2000/svg" width="590" viewBox="0 0 590 228">
+<line x1="60.0" y1="180.0" x2="530.0" y2="180.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="532.0,180.0 526.0,177.0 526.0,183.0" fill="currentColor"/>
+<line x1="60.0" y1="180.0" x2="60.0" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="60.0,20.0 57.0,26.0 63.0,26.0" fill="currentColor"/>
+<text x="536.0" y="180.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">ω</text>
+<text x="67.0" y="22.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">size</text>
+<text x="53.0" y="191.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<polyline points="60.0,55.0 62.9,55.4 65.8,56.4 68.6,58.0 71.5,60.3 74.4,63.0 77.2,66.0 80.1,69.3 83.0,72.8 85.9,76.4 88.8,80.0 91.6,83.6 94.5,87.1 97.4,90.5 100.2,93.8 103.1,97.0 106.0,100.0 108.9,102.9 111.8,105.6 114.6,108.2 117.5,110.7 120.4,113.0 123.2,115.2 126.1,117.3 129.0,119.3 131.9,121.2 134.8,123.0 137.6,124.7 140.5,126.3 143.4,127.8 146.2,129.2 149.1,130.6 152.0,131.9 154.9,133.2 157.8,134.4 160.6,135.5 163.5,136.6 166.4,137.6 169.2,138.6 172.1,139.6 175.0,140.5 177.9,141.3 180.8,142.2 183.6,143.0 186.5,143.7 189.4,144.5 192.3,145.2 195.1,145.9 198.0,146.5 200.9,147.2 203.8,147.8 206.6,148.4 209.5,149.0 212.4,149.5 215.2,150.0 218.1,150.5 221.0,151.0 223.9,151.5 226.8,152.0 229.6,152.4 232.5,152.9 235.4,153.3 238.2,153.7 241.1,154.1 244.0,154.5 246.9,154.9 249.8,155.2 252.6,155.6 255.5,155.9 258.4,156.3 261.2,156.6 264.1,156.9 267.0,157.2 269.9,157.5 272.8,157.8 275.6,158.1 278.5,158.4 281.4,158.7 284.2,158.9 287.1,159.2 290.0,159.5 292.9,159.7 295.8,159.9 298.6,160.2 301.5,160.4 304.4,160.6 307.2,160.8 310.1,161.1 313.0,161.3 315.9,161.5 318.8,161.7 321.6,161.9 324.5,162.1 327.4,162.3 330.2,162.4 333.1,162.6 336.0,162.8 338.9,163.0 341.7,163.1 344.6,163.3 347.5,163.5 350.4,163.6 353.3,163.8 356.1,164.0 359.0,164.1 361.9,164.3 364.8,164.4 367.6,164.5 370.5,164.7 373.4,164.8 376.2,165.0 379.1,165.1 382.0,165.2 384.9,165.4 387.8,165.5 390.6,165.6 393.5,165.7 396.4,165.8 399.2,166.0 402.1,166.1 405.0,166.2 407.9,166.3 410.8,166.4 413.6,166.5 416.5,166.6 419.4,166.7 422.2,166.8 425.1,166.9 428.0,167.0 430.9,167.1 433.8,167.2 436.6,167.3 439.5,167.4 442.4,167.5 445.2,167.6 448.1,167.7 451.0,167.8 453.9,167.9 456.7,168.0 459.6,168.1 462.5,168.1 465.4,168.2 468.3,168.3 471.1,168.4 474.0,168.5 476.9,168.6 479.8,168.6 482.6,168.7 485.5,168.8 488.4,168.9 491.2,168.9 494.1,169.0 497.0,169.1 499.9,169.1 502.8,169.2 505.6,169.3 508.5,169.4 511.4,169.4 514.2,169.5 517.1,169.6 520.0,169.6" fill="none" stroke="#8a8f98" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<text x="175.0" y="110.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">gain |H(jω)| = 1/√(1 + ω²)</text>
+<line x1="56.0" y1="180.0" x2="56.0" y2="55.0" stroke="#2f6bff" stroke-width="3.0"/>
+<line x1="64.0" y1="180.0" x2="64.0" y2="55.0" stroke="#e5484d" stroke-width="3.0"/>
+<line x1="94.3" y1="180.0" x2="94.3" y2="55.0" stroke="#2f6bff" stroke-width="3.0"/>
+<line x1="102.3" y1="180.0" x2="102.3" y2="91.6" stroke="#e5484d" stroke-width="3.0"/>
+<line x1="439.3" y1="180.0" x2="439.3" y2="55.0" stroke="#2f6bff" stroke-width="3.0"/>
+<line x1="447.3" y1="180.0" x2="447.3" y2="167.6" stroke="#e5484d" stroke-width="3.0"/>
+<text x="108.3" y="91.6" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">0.707</text>
+<text x="453.3" y="150.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">0.0995</text>
+<line x1="98.3" y1="177.0" x2="98.3" y2="183.0" stroke="currentColor" stroke-width="1.2"/><text x="98.3" y="193.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="251.7" y1="177.0" x2="251.7" y2="183.0" stroke="currentColor" stroke-width="1.2"/><text x="251.7" y="193.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">5</text>
+<line x1="443.3" y1="177.0" x2="443.3" y2="183.0" stroke="currentColor" stroke-width="1.2"/><text x="443.3" y="193.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">10</text>
+<line x1="57.0" y1="55.0" x2="63.0" y2="55.0" stroke="currentColor" stroke-width="1.2"/><text x="54.0" y="55.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<text x="244.0" y="40.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">blue: input lines (each of size 1)</text>
+<text x="274.7" y="40.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">red: output lines</text>
+<text x="290.0" y="215.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">each frequency is multiplied by the gain at its own ω: the line at 10 rad/s almost vanishes</text>
+</svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg3-periodicity'), 1, 'Periodic signals and harmonics', '## Periodic signals
 
 ```definition
