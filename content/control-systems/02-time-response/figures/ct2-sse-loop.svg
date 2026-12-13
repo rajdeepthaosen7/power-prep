@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" viewBox="0 0 560 150">
+<circle cx="120.0" cy="60.0" r="11" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="103.0" y="51.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="129.0" y="79.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<rect x="230.0" y="43.0" width="80.0" height="34" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="270.0" y="61.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">G(s)</text>
+<polyline points="40.0,60.0 109.0,60.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="109.0,60.0 102.6,62.9 102.6,57.1" fill="currentColor"/>
+<text x="55.0" y="45.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">R(s)</text>
+<polyline points="131.0,60.0 230.0,60.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="230.0,60.0 223.6,62.9 223.6,57.1" fill="currentColor"/>
+<text x="180.0" y="45.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">E(s)</text>
+<polyline points="310.0,60.0 450.0,60.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="450.0,60.0 443.6,62.9 443.6,57.1" fill="currentColor"/>
+<text x="450.0" y="45.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">C(s)</text>
+<circle cx="390.0" cy="60.0" r="2.8" fill="currentColor"/>
+<polyline points="390.0,60.0 390.0,110.0 120.0,110.0 120.0,71.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="120.0,71.0 122.9,77.4 117.1,77.4" fill="currentColor"/>
+<text x="270.0" y="132.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">error = what we asked for − what we got:  E = R − C</text>
+</svg>

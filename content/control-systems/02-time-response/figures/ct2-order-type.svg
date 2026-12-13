@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="710" viewBox="0 0 710 225">
+<line x1="31.2" y1="112.0" x2="339.6" y2="112.0" stroke="currentColor" stroke-width="1.1"/>
+<polygon points="341.6,112.0 335.6,109.0 335.6,115.0" fill="currentColor"/>
+<line x1="300.0" y1="169.6" x2="300.0" y2="48.4" stroke="currentColor" stroke-width="1.1"/>
+<polygon points="300.0,46.4 297.0,52.4 303.0,52.4" fill="currentColor"/>
+<text x="343.6" y="103.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">σ</text>
+<text x="306.0" y="48.4" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">jω</text>
+<line x1="174.5" y1="106.5" x2="185.5" y2="117.5" stroke="#2f6bff" stroke-width="2.4"/><line x1="174.5" y1="117.5" x2="185.5" y2="106.5" stroke="#2f6bff" stroke-width="2.4"/>
+<line x1="54.5" y1="106.5" x2="65.5" y2="117.5" stroke="#2f6bff" stroke-width="2.4"/><line x1="54.5" y1="117.5" x2="65.5" y2="106.5" stroke="#2f6bff" stroke-width="2.4"/>
+<circle cx="252.0" cy="112.0" r="5.5" stroke="#2f6bff" stroke-width="2.2" fill="none"/>
+<line x1="291.5" y1="106.5" x2="302.5" y2="117.5" stroke="#2f6bff" stroke-width="2.4"/><line x1="291.5" y1="117.5" x2="302.5" y2="106.5" stroke="#2f6bff" stroke-width="2.4"/><line x1="297.5" y1="106.5" x2="308.5" y2="117.5" stroke="#2f6bff" stroke-width="2.4"/><line x1="297.5" y1="117.5" x2="308.5" y2="106.5" stroke="#2f6bff" stroke-width="2.4"/>
+<text x="60.0" y="130.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−10</text>
+<text x="180.0" y="130.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−5</text>
+<text x="252.0" y="130.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−2 (zero)</text>
+<text x="296.0" y="82.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">two poles at 0</text>
+<text x="170.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">G(s) = 10(s + 2) / [s²(s + 5)(s + 10)]</text>
+<text x="170.0" y="186.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">order = count every pole (×) = 4</text>
+<text x="170.0" y="208.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">type = count only the poles at the origin = 2</text>
+<circle cx="385.0" cy="90.0" r="11" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="368.0" y="81.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="394.0" y="109.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<rect x="440.0" y="73.0" width="60.0" height="34" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="470.0" y="91.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">rest</text>
+<rect x="537.0" y="73.0" width="46.0" height="34" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="560.0" y="91.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">1/s</text>
+<rect x="609.0" y="73.0" width="46.0" height="34" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="632.0" y="91.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">1/s</text>
+<polyline points="352.0,90.0 374.0,90.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="374.0,90.0 367.6,92.9 367.6,87.1" fill="currentColor"/>
+<text x="352.0" y="76.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">R</text>
+<polyline points="396.0,90.0 440.0,90.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="440.0,90.0 433.6,92.9 433.6,87.1" fill="currentColor"/>
+<polyline points="500.0,90.0 537.0,90.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="537.0,90.0 530.6,92.9 530.6,87.1" fill="currentColor"/>
+<polyline points="583.0,90.0 609.0,90.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="609.0,90.0 602.6,92.9 602.6,87.1" fill="currentColor"/>
+<polyline points="655.0,90.0 690.0,90.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="690.0,90.0 683.6,92.9 683.6,87.1" fill="currentColor"/>
+<text x="684.0" y="76.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">C</text>
+<circle cx="672.0" cy="90.0" r="2.8" fill="currentColor"/>
+<polyline points="672.0,90.0 672.0,135.0 385.0,135.0 385.0,101.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="385.0,101.0 387.9,107.4 382.1,107.4" fill="currentColor"/>
+<text x="470.0" y="60.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">10(s+2)/((s+5)(s+10))</text>
+<rect x="533.0" y="66.0" width="127.0" height="48.0" rx="6" stroke="#1f9d55" stroke-width="1.2" fill="#1f9d55" fill-opacity="0.08" stroke-dasharray="4 3"/>
+<text x="520.0" y="165.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">two pure integrators (1/s) inside the loop</text>
+<text x="520.0" y="183.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">= type 2</text>
+</svg>
