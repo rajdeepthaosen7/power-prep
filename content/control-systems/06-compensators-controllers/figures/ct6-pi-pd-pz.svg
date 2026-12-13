@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" viewBox="0 0 740 240">
+<line x1="25.0" y1="100.0" x2="169.0" y2="100.0" stroke="currentColor" stroke-width="1.1"/>
+<polygon points="173.0,100.0 167.0,97.0 167.0,103.0" fill="currentColor"/>
+<line x1="150.0" y1="145.0" x2="150.0" y2="51.0" stroke="currentColor" stroke-width="1.1"/>
+<polygon points="150.0,47.0 147.0,53.0 153.0,53.0" fill="currentColor"/>
+<text x="95.0" y="30.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">Lag</text>
+<line x1="129.0" y1="94.0" x2="141.0" y2="106.0" stroke="#e5484d" stroke-width="2.4"/><line x1="129.0" y1="106.0" x2="141.0" y2="94.0" stroke="#e5484d" stroke-width="2.4"/>
+<circle cx="90.0" cy="100.0" r="6.0" stroke="#e5484d" stroke-width="2.0" fill="none"/>
+<line x1="200.0" y1="100.0" x2="344.0" y2="100.0" stroke="currentColor" stroke-width="1.1"/>
+<polygon points="348.0,100.0 342.0,97.0 342.0,103.0" fill="currentColor"/>
+<line x1="325.0" y1="145.0" x2="325.0" y2="51.0" stroke="currentColor" stroke-width="1.1"/>
+<polygon points="325.0,47.0 322.0,53.0 328.0,53.0" fill="currentColor"/>
+<text x="270.0" y="30.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">PI</text>
+<line x1="319.0" y1="94.0" x2="331.0" y2="106.0" stroke="#e5484d" stroke-width="2.4"/><line x1="319.0" y1="106.0" x2="331.0" y2="94.0" stroke="#e5484d" stroke-width="2.4"/>
+<circle cx="265.0" cy="100.0" r="6.0" stroke="#e5484d" stroke-width="2.0" fill="none"/>
+<line x1="395.0" y1="100.0" x2="539.0" y2="100.0" stroke="currentColor" stroke-width="1.1"/>
+<polygon points="543.0,100.0 537.0,97.0 537.0,103.0" fill="currentColor"/>
+<line x1="520.0" y1="145.0" x2="520.0" y2="51.0" stroke="currentColor" stroke-width="1.1"/>
+<polygon points="520.0,47.0 517.0,53.0 523.0,53.0" fill="currentColor"/>
+<text x="465.0" y="30.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">Lead</text>
+<circle cx="495.0" cy="100.0" r="6.0" stroke="#2f6bff" stroke-width="2.0" fill="none"/>
+<line x1="414.0" y1="94.0" x2="426.0" y2="106.0" stroke="#2f6bff" stroke-width="2.4"/><line x1="414.0" y1="106.0" x2="426.0" y2="94.0" stroke="#2f6bff" stroke-width="2.4"/>
+<line x1="570.0" y1="100.0" x2="714.0" y2="100.0" stroke="currentColor" stroke-width="1.1"/>
+<polygon points="718.0,100.0 712.0,97.0 712.0,103.0" fill="currentColor"/>
+<line x1="695.0" y1="145.0" x2="695.0" y2="51.0" stroke="currentColor" stroke-width="1.1"/>
+<polygon points="695.0,47.0 692.0,53.0 698.0,53.0" fill="currentColor"/>
+<text x="640.0" y="30.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">PD</text>
+<circle cx="670.0" cy="100.0" r="6.0" stroke="#2f6bff" stroke-width="2.0" fill="none"/>
+<text x="572.0" y="84.0" font-size="10" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">← pole gone to −∞</text>
+<line x1="150.0" y1="165.0" x2="198.0" y2="165.0" stroke="#e5484d" stroke-width="1.6"/><polygon points="205.0,165.0 198.0,168.2 198.0,161.8" fill="#e5484d"/>
+<text x="178.0" y="182.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">pole slides</text>
+<text x="178.0" y="196.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">to the origin</text>
+<line x1="520.0" y1="165.0" x2="568.0" y2="165.0" stroke="#2f6bff" stroke-width="1.6"/><polygon points="575.0,165.0 568.0,168.2 568.0,161.8" fill="#2f6bff"/>
+<text x="548.0" y="182.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">pole slides</text>
+<text x="548.0" y="196.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">far to the left</text>
+<text x="180.0" y="226.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">PI = Kp(s + Ki/Kp)/s: a lag with endless low-ω gain</text>
+<text x="545.0" y="226.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">PD = Kp(1 + Td s): a lead with no top limit</text>
+</svg>
