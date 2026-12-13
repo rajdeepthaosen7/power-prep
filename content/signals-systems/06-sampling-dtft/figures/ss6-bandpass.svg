@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" viewBox="0 0 680 210">
+<line x1="40.0" y1="150.0" x2="630.0" y2="150.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="632.0,150.0 626.0,147.0 626.0,153.0" fill="currentColor"/>
+<line x1="40.0" y1="150.0" x2="40.0" y2="42.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="40.0,40.0 37.0,46.0 43.0,46.0" fill="currentColor"/>
+<text x="638.0" y="150.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">f (kHz)</text>
+<polyline points="40.0,150.0 40.0,123.1 112.5,73.1 112.5,150.0" fill="#1f9d55" fill-opacity="0.15" stroke="#1f9d55" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="185.0,150.0 185.0,123.1 257.5,73.1 257.5,150.0" fill="#1f9d55" fill-opacity="0.15" stroke="#1f9d55" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="475.0,150.0 475.0,123.1 547.5,73.1 547.5,150.0" fill="#1f9d55" fill-opacity="0.15" stroke="#1f9d55" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="112.5,150.0 112.5,73.1 185.0,123.1 185.0,150.0" fill="#d9822b" fill-opacity="0.15" stroke="#d9822b" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="257.5,150.0 257.5,73.1 330.0,123.1 330.0,150.0" fill="#d9822b" fill-opacity="0.15" stroke="#d9822b" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="402.5,150.0 402.5,73.1 475.0,123.1 475.0,150.0" fill="#d9822b" fill-opacity="0.15" stroke="#d9822b" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="547.5,150.0 547.5,73.1 620.0,123.1 620.0,150.0" fill="#d9822b" fill-opacity="0.15" stroke="#d9822b" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="330.0,150.0 330.0,123.1 402.5,73.1 402.5,150.0" fill="#2f6bff" fill-opacity="0.25" stroke="#2f6bff" stroke-width="2.6" stroke-linejoin="round"/>
+<line x1="40.0" y1="147.0" x2="40.0" y2="153.0" stroke="currentColor" stroke-width="1.2"/><text x="40.0" y="164.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="112.5" y1="147.0" x2="112.5" y2="153.0" stroke="currentColor" stroke-width="1.2"/><text x="112.5" y="164.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">5</text>
+<line x1="185.0" y1="147.0" x2="185.0" y2="153.0" stroke="currentColor" stroke-width="1.2"/><text x="185.0" y="164.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">10</text>
+<line x1="257.5" y1="147.0" x2="257.5" y2="153.0" stroke="currentColor" stroke-width="1.2"/><text x="257.5" y="164.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">15</text>
+<line x1="330.0" y1="147.0" x2="330.0" y2="153.0" stroke="currentColor" stroke-width="1.2"/><text x="330.0" y="164.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">20</text>
+<line x1="402.5" y1="147.0" x2="402.5" y2="153.0" stroke="currentColor" stroke-width="1.2"/><text x="402.5" y="164.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">25</text>
+<line x1="475.0" y1="147.0" x2="475.0" y2="153.0" stroke="currentColor" stroke-width="1.2"/><text x="475.0" y="164.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">30</text>
+<line x1="547.5" y1="147.0" x2="547.5" y2="153.0" stroke="currentColor" stroke-width="1.2"/><text x="547.5" y="164.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">35</text>
+<line x1="620.0" y1="147.0" x2="620.0" y2="153.0" stroke="currentColor" stroke-width="1.2"/><text x="620.0" y="164.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">40</text>
+<text x="366.2" y="59.1" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">original 20–25</text>
+<text x="50.0" y="22.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">copies of the band (green) and of its mirror image (orange), every fs = 10 kHz</text>
+<text x="330.0" y="196.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">they fill the axis edge to edge with no overlap, so a 20–25 kHz band-pass filter recovers the original</text>
+</svg>

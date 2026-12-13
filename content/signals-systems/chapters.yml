@@ -79,6 +79,7 @@ chapters:
     topics:
       - {slug: sg6-sampling, name: "Sampling theorem and aliasing", note: 01-sampling.md}
       - {slug: sg6-dtft, name: "Discrete-time Fourier transform", note: 02-dtft.md}
+      - {slug: sg6-dft, name: "The DFT: frequency analysis on a computer", note: 03-dft.md}
     name: Sampling and discrete-time Fourier analysis
     sort: 6
     description: Sampling theorem, Nyquist rate, aliasing, reconstruction; DTFT and DFT basics; frequency response of discrete systems.

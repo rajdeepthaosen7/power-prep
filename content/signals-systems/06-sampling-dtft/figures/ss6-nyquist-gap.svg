@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" viewBox="0 0 660 208">
+<line x1="40.0" y1="150.0" x2="610.0" y2="150.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="612.0,150.0 606.0,147.0 606.0,153.0" fill="currentColor"/>
+<line x1="220.3" y1="150.0" x2="220.3" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="220.3,30.0 217.3,36.0 223.3,36.0" fill="currentColor"/>
+<text x="618.0" y="150.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">f</text>
+<polyline points="125.4,150.0 220.3,62.0 315.3,150.0" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="381.7,150.0 476.6,62.0 571.5,150.0" fill="none" stroke="#1f9d55" stroke-width="2.4" stroke-linejoin="round"/>
+<rect x="315.3" y="46.2" width="66.4" height="103.8" rx="0" stroke="#d9822b" stroke-width="1.0" fill="#d9822b" fill-opacity="0.14" stroke-dasharray="4 3"/>
+<text x="348.5" y="92.8" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">gap</text>
+<text x="348.5" y="106.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">(guard band)</text>
+<line x1="125.4" y1="147.0" x2="125.4" y2="153.0" stroke="currentColor" stroke-width="1.2"/><text x="125.4" y="164.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">−fm</text>
+<line x1="315.3" y1="147.0" x2="315.3" y2="153.0" stroke="currentColor" stroke-width="1.2"/><text x="315.3" y="164.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">fm</text>
+<line x1="381.7" y1="147.0" x2="381.7" y2="153.0" stroke="currentColor" stroke-width="1.2"/><text x="381.7" y="164.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">fs − fm</text>
+<line x1="476.6" y1="147.0" x2="476.6" y2="153.0" stroke="currentColor" stroke-width="1.2"/><text x="476.6" y="164.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">fs</text>
+<line x1="571.5" y1="147.0" x2="571.5" y2="153.0" stroke="currentColor" stroke-width="1.2"/><text x="571.5" y="164.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">fs + fm</text>
+<text x="210.3" y="62.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">original (copy at 0)</text>
+<text x="476.6" y="47.2" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">copy at fs</text>
+<text x="320.0" y="192.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">no overlap needs   fs − fm ≥ fm,   that is   fs ≥ 2fm</text>
+</svg>

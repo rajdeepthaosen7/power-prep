@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" viewBox="0 0 680 204">
+<line x1="30.0" y1="130.0" x2="200.0" y2="130.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="202.0,130.0 196.0,127.0 196.0,133.0" fill="currentColor"/>
+<line x1="49.2" y1="130.0" x2="49.2" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="49.2,30.0 46.2,36.0 52.2,36.0" fill="currentColor"/>
+<text x="208.0" y="130.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">n</text>
+<line x1="49.2" y1="130.0" x2="49.2" y2="110.4" stroke="#2f6bff" stroke-width="1.6"/><circle cx="49.2" cy="110.4" r="3.4" fill="#2f6bff"/>
+<line x1="49.2" y1="127.0" x2="49.2" y2="133.0" stroke="currentColor" stroke-width="1.2"/><text x="49.2" y="144.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="81.2" y1="130.0" x2="81.2" y2="90.9" stroke="#2f6bff" stroke-width="1.6"/><circle cx="81.2" cy="90.9" r="3.4" fill="#2f6bff"/>
+<line x1="81.2" y1="127.0" x2="81.2" y2="133.0" stroke="currentColor" stroke-width="1.2"/><text x="81.2" y="144.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="113.2" y1="130.0" x2="113.2" y2="71.3" stroke="#2f6bff" stroke-width="1.6"/><circle cx="113.2" cy="71.3" r="3.4" fill="#2f6bff"/>
+<line x1="113.2" y1="127.0" x2="113.2" y2="133.0" stroke="currentColor" stroke-width="1.2"/><text x="113.2" y="144.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="145.2" y1="130.0" x2="145.2" y2="51.7" stroke="#e5484d" stroke-width="1.6"/><circle cx="145.2" cy="51.7" r="3.4" fill="#e5484d"/>
+<line x1="145.2" y1="127.0" x2="145.2" y2="133.0" stroke="currentColor" stroke-width="1.2"/><text x="145.2" y="144.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3</text>
+<text x="110.0" y="22.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">x[n] = {1, 2, 3, 4}</text>
+<line x1="250.0" y1="130.0" x2="420.0" y2="130.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="422.0,130.0 416.0,127.0 416.0,133.0" fill="currentColor"/>
+<line x1="269.2" y1="130.0" x2="269.2" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="269.2,30.0 266.2,36.0 272.2,36.0" fill="currentColor"/>
+<text x="428.0" y="130.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">n</text>
+<line x1="269.2" y1="130.0" x2="269.2" y2="51.7" stroke="#e5484d" stroke-width="1.6"/><circle cx="269.2" cy="51.7" r="3.4" fill="#e5484d"/>
+<line x1="269.2" y1="127.0" x2="269.2" y2="133.0" stroke="currentColor" stroke-width="1.2"/><text x="269.2" y="144.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="301.2" y1="130.0" x2="301.2" y2="110.4" stroke="#2f6bff" stroke-width="1.6"/><circle cx="301.2" cy="110.4" r="3.4" fill="#2f6bff"/>
+<line x1="301.2" y1="127.0" x2="301.2" y2="133.0" stroke="currentColor" stroke-width="1.2"/><text x="301.2" y="144.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="333.2" y1="130.0" x2="333.2" y2="90.9" stroke="#2f6bff" stroke-width="1.6"/><circle cx="333.2" cy="90.9" r="3.4" fill="#2f6bff"/>
+<line x1="333.2" y1="127.0" x2="333.2" y2="133.0" stroke="currentColor" stroke-width="1.2"/><text x="333.2" y="144.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="365.2" y1="130.0" x2="365.2" y2="71.3" stroke="#2f6bff" stroke-width="1.6"/><circle cx="365.2" cy="71.3" r="3.4" fill="#2f6bff"/>
+<line x1="365.2" y1="127.0" x2="365.2" y2="133.0" stroke="currentColor" stroke-width="1.2"/><text x="365.2" y="144.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3</text>
+<text x="330.0" y="22.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">shifted by 1: {4, 1, 2, 3}</text>
+<line x1="200.0" y1="85.0" x2="231.0" y2="85.0" stroke="currentColor" stroke-width="1.6"/><polygon points="240.0,85.0 231.0,89.0 231.0,81.0" fill="currentColor"/>
+<text x="330.0" y="160.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">the last sample (red) wraps round to the front</text>
+<polyline points="518.0,59.3 519.2,59.8 520.5,60.3 521.7,60.8 522.8,61.4 524.0,62.1 525.1,62.8 526.2,63.5 527.3,64.3 528.4,65.1 529.4,65.9 530.4,66.8 531.4,67.7 532.3,68.6 533.2,69.6 534.1,70.6 534.9,71.6 535.7,72.7 536.5,73.8 537.2,74.9 537.9,76.0 538.6,77.2 539.2,78.3 539.7,79.5 540.2,80.8 540.7,82.0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+<polyline points="540.7,108.0 540.2,109.2 539.7,110.5 539.2,111.7 538.6,112.8 537.9,114.0 537.2,115.1 536.5,116.2 535.7,117.3 534.9,118.4 534.1,119.4 533.2,120.4 532.3,121.4 531.4,122.3 530.4,123.2 529.4,124.1 528.4,124.9 527.3,125.7 526.2,126.5 525.1,127.2 524.0,127.9 522.8,128.6 521.7,129.2 520.5,129.7 519.2,130.2 518.0,130.7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+<polyline points="492.0,130.7 490.8,130.2 489.5,129.7 488.3,129.2 487.2,128.6 486.0,127.9 484.9,127.2 483.8,126.5 482.7,125.7 481.6,124.9 480.6,124.1 479.6,123.2 478.6,122.3 477.7,121.4 476.8,120.4 475.9,119.4 475.1,118.4 474.3,117.3 473.5,116.2 472.8,115.1 472.1,114.0 471.4,112.8 470.8,111.7 470.3,110.5 469.8,109.2 469.3,108.0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+<polyline points="469.3,82.0 469.8,80.8 470.3,79.5 470.8,78.3 471.4,77.2 472.1,76.0 472.8,74.9 473.5,73.8 474.3,72.7 475.1,71.6 475.9,70.6 476.8,69.6 477.7,68.6 478.6,67.7 479.6,66.8 480.6,65.9 481.6,65.1 482.7,64.3 483.8,63.5 484.9,62.8 486.0,62.1 487.2,61.4 488.3,60.8 489.5,60.3 490.8,59.8 492.0,59.3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+<circle cx="505.0" cy="57.0" r="11.0" stroke="#2f6bff" stroke-width="1.4" fill="none"/>
+<text x="505.0" y="58.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">1</text>
+<circle cx="543.0" cy="95.0" r="11.0" stroke="#2f6bff" stroke-width="1.4" fill="none"/>
+<text x="543.0" y="96.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">2</text>
+<circle cx="505.0" cy="133.0" r="11.0" stroke="#2f6bff" stroke-width="1.4" fill="none"/>
+<text x="505.0" y="134.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">3</text>
+<circle cx="467.0" cy="95.0" r="11.0" stroke="#e5484d" stroke-width="1.4" fill="none"/>
+<text x="467.0" y="96.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">4</text>
+<text x="505.0" y="159.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">before</text>
+<polyline points="623.0,59.3 624.2,59.8 625.5,60.3 626.7,60.8 627.8,61.4 629.0,62.1 630.1,62.8 631.2,63.5 632.3,64.3 633.4,65.1 634.4,65.9 635.4,66.8 636.4,67.7 637.3,68.6 638.2,69.6 639.1,70.6 639.9,71.6 640.7,72.7 641.5,73.8 642.2,74.9 642.9,76.0 643.6,77.2 644.2,78.3 644.7,79.5 645.2,80.8 645.7,82.0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+<polyline points="645.7,108.0 645.2,109.2 644.7,110.5 644.2,111.7 643.6,112.8 642.9,114.0 642.2,115.1 641.5,116.2 640.7,117.3 639.9,118.4 639.1,119.4 638.2,120.4 637.3,121.4 636.4,122.3 635.4,123.2 634.4,124.1 633.4,124.9 632.3,125.7 631.2,126.5 630.1,127.2 629.0,127.9 627.8,128.6 626.7,129.2 625.5,129.7 624.2,130.2 623.0,130.7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+<polyline points="597.0,130.7 595.8,130.2 594.5,129.7 593.3,129.2 592.2,128.6 591.0,127.9 589.9,127.2 588.8,126.5 587.7,125.7 586.6,124.9 585.6,124.1 584.6,123.2 583.6,122.3 582.7,121.4 581.8,120.4 580.9,119.4 580.1,118.4 579.3,117.3 578.5,116.2 577.8,115.1 577.1,114.0 576.4,112.8 575.8,111.7 575.3,110.5 574.8,109.2 574.3,108.0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+<polyline points="574.3,82.0 574.8,80.8 575.3,79.5 575.8,78.3 576.4,77.2 577.1,76.0 577.8,74.9 578.5,73.8 579.3,72.7 580.1,71.6 580.9,70.6 581.8,69.6 582.7,68.6 583.6,67.7 584.6,66.8 585.6,65.9 586.6,65.1 587.7,64.3 588.8,63.5 589.9,62.8 591.0,62.1 592.2,61.4 593.3,60.8 594.5,60.3 595.8,59.8 597.0,59.3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+<circle cx="610.0" cy="57.0" r="11.0" stroke="#e5484d" stroke-width="1.4" fill="none"/>
+<text x="610.0" y="58.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">4</text>
+<circle cx="648.0" cy="95.0" r="11.0" stroke="#2f6bff" stroke-width="1.4" fill="none"/>
+<text x="648.0" y="96.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">1</text>
+<circle cx="610.0" cy="133.0" r="11.0" stroke="#2f6bff" stroke-width="1.4" fill="none"/>
+<text x="610.0" y="134.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">2</text>
+<circle cx="572.0" cy="95.0" r="11.0" stroke="#2f6bff" stroke-width="1.4" fill="none"/>
+<text x="572.0" y="96.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">3</text>
+<text x="610.0" y="159.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">after one step</text>
+<text x="557.0" y="22.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">on a circle: just a turn</text>
+<text x="340.0" y="190.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">position n = 0 is at the top; positions count clockwise</text>
+</svg>
