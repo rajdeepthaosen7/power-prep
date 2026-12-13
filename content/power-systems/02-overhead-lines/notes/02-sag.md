@@ -1,6 +1,8 @@
 ## Why a line sags
 
-A conductor hung between two supports cannot be pulled perfectly straight: that would need an infinite tension. So it hangs in a curve. The vertical drop of the lowest point below the line joining the supports is the **sag**.
+Hang a washing line and pull it as hard as you can. It still droops in the middle. Why can't you pull it straight?
+
+The wire has weight, which pulls **down**. The only thing holding it up is the tension at the ends, and tension acts **along** the wire. If the wire were perfectly straight and level, the tension would be purely sideways, with no upward part at all to hold the weight. To get even a tiny upward part from a nearly flat wire, the tension must be enormous. A perfectly straight wire would need **infinite** tension. So every real line hangs in a curve, and the drop of its lowest point below the line joining the supports is the **sag**.
 
 ![A conductor between two supports at the same level: span l, sag S and ground clearance](fig:c-ps2-sag)
 
@@ -12,10 +14,33 @@ A conductor hung between two supports cannot be pulled perfectly straight: that 
 - Sag **increases with temperature** (the conductor expands) and **decreases in cold weather** (it shrinks and the tension rises). Lines are strung by **stringing charts** that give sag and tension for each temperature.
 ```
 
-## Supports at the same level
+## Finding the shape of the wire
+
+Put the origin at the lowest point O. Cut out the piece of wire from O to some point P that is a horizontal distance $x$ away and a height $y$ above O. That piece is in balance under three forces:
+
+![Free body of the piece from the lowest point O to a point P: tension T at O, weight w x at the middle, and the tension at P](fig:c-ps2-sag-fbd)
+
+1. At O the wire is level, so the pull there is **horizontal**: tension $T$.
+2. The **weight** of the piece. Real sags are small (2 to 10 m on a 300 m span), so the wire's length is almost exactly $x$. Its weight is $w x$, acting at its middle, a distance $x/2$ from O.
+3. The **tension at P**, along the wire there. We do not know it, so we take moments about P to get rid of it.
+
+Moments about P must balance. $T$ acts at a vertical distance $y$ below P; the weight acts at a horizontal distance $x/2$ from P:
+
+$$T \cdot y = (w x)\cdot\frac{x}{2} \qquad\Rightarrow\qquad y = \frac{w x^2}{2T}$$
+
+The wire hangs as a **parabola**. (The exact curve is a catenary, but for small sags the two match to well within a centimetre.)
+
+### Supports at the same level
+
+With both supports at the same height, the lowest point is at mid-span. The support is at $x = l/2$, and there the height above O is the sag:
+
+$$S = \frac{w (l/2)^2}{2T} = \frac{w l^2}{8T}$$
+
+Read the formula like a story: a heavier wire ($w$ up) sags more; a tighter wire ($T$ up) sags less; and the span enters **squared**, because a longer span both adds more weight **and** gives that weight a longer lever arm.
 
 ```formula
-- Sag: $S = \dfrac{wl^2}{8T}$
+- Shape: $y = \dfrac{w x^2}{2T}$ (from the lowest point)
+- Sag, equal supports: $S = \dfrac{wl^2}{8T}$
   - $w$ = weight of the conductor per unit length (N/m or kg/m), $l$ = span, $T$ = tension at the lowest point.
 - Length of conductor in one span: $L = l + \dfrac{8S^2}{3l}$
 - Sag is proportional to $l^2$: **doubling the span makes the sag four times**.
@@ -33,15 +58,54 @@ $S = \dfrac{0.6 \times 40\,000}{8 \times 1500} = \dfrac{24\,000}{12\,000}$
 :::answer $\ans{S = 2\ \text{m}}$
 ```
 
+### Where the length formula comes from
+
+A tiny piece of the curve with horizontal width $dx$ has length $\sqrt{dx^2 + dy^2} = dx\sqrt{1 + (dy/dx)^2}$. The slope is small, and for small $u$, $\sqrt{1+u^2} \approx 1 + u^2/2$. With $dy/dx = wx/T$:
+
+$$\text{half length} \approx \int_0^{l/2}\left(1 + \frac{w^2x^2}{2T^2}\right)dx = \frac{l}{2} + \frac{w^2 l^3}{48 T^2}$$
+
+Double it for the whole span, and swap $w/T = 8S/l^2$ (from the sag formula):
+
+$$L = l + \frac{w^2 l^3}{24T^2} = l + \frac{8S^2}{3l}$$
+
+This has a surprising lesson. On a 200 m span with 2 m sag, $L = 200 + 8(4)/600 = 200.053$ m: only **5 cm** of extra wire makes the whole 2 m sag. Turn it round: if a hot day stretches the wire by just a few centimetres, the sag grows by tens of centimetres. That is why sag is so sensitive to temperature, and why lines are strung from a chart for the day's temperature.
+
+```example A few centimetres of wire, a lot of sag
+:::given
+Span 200 m. On a cold morning the sag is 2 m. By afternoon the wire has expanded so that its length is 200.090 m (ignore any change in stretch).
+:::find
+The new sag.
+:::step Extra length over the span
+$L - l = 0.090$ m
+:::step Use $L - l = 8S^2/3l$
+$S^2 = \dfrac{3 \times 200 \times 0.090}{8} = 6.75$
+:::step Square root
+$S = 2.6$ m
+:::answer
+Only 3.7 cm more wire than the morning's 200.053 m, yet the sag grows from 2 m to about **2.6 m**.
+```
+
 ## Supports at different levels
 
-On hills the two supports are at different heights. The lowest point O is no longer at the middle; it moves towards the **lower** support.
+On hills the two supports are at different heights. The wire still hangs as the same parabola $y = wx^2/2T$; we just see a different stretch of it. The higher support is further up the curve, so it must be further along it: the lowest point O moves towards the **lower** support.
+
+![Supports at different levels: the lowest point O is nearer the lower support; S1 and S2 are measured from O](fig:c-ps2-unequal)
+
+Let O be $x_1$ from the lower support and $x_2$ from the higher one. Two facts fix them:
+
+1. The two pieces fill the span: $x_1 + x_2 = l$.
+2. Each support sits on the parabola, and their heights differ by $h$:
+$$S_2 - S_1 = \frac{w x_2^2}{2T} - \frac{w x_1^2}{2T} = \frac{w}{2T}(x_2 - x_1)(x_2 + x_1) = h$$
+
+Put $x_1 + x_2 = l$ into the second fact: $x_2 - x_1 = \dfrac{2Th}{wl}$. Now we know the sum and the difference, so each one is half of (sum ± difference):
 
 ```formula
 - Let the span be $l$, the difference in height of the supports $h$.
 - Horizontal distance of O from the lower support: $x_1 = \dfrac{l}{2} - \dfrac{Th}{wl}$; from the higher support: $x_2 = \dfrac{l}{2} + \dfrac{Th}{wl}$.
 - Sags measured from each support: $S_1 = \dfrac{wx_1^2}{2T}$, $S_2 = \dfrac{wx_2^2}{2T}$, with $S_2 - S_1 = h$.
 ```
+
+The shift $Th/(wl)$ makes sense: a bigger height difference $h$ pushes O further over, and so does a tighter, flatter wire (large $T$), since a flat parabola has to travel a long way sideways to climb a given height.
 
 ```example Worked example 2: unequal supports
 Span 300 m, $w = 1$ kg/m, $T = 2250$ kg, one support 6 m higher than the other. Find the sag from the lower support.
@@ -56,27 +120,59 @@ $S_1 = \dfrac{1 \times 105^2}{2 \times 2250} = \dfrac{11\,025}{4500} = 2.45\ \te
 :::answer $\ans{S_1 = 2.45\ \text{m}}$ (check: $x_2 = 195$ m, $S_2 = 8.45$ m, and $S_2 - S_1 = 6$ m ✓)
 ```
 
+```watchout
+If $\dfrac{Th}{wl}$ comes out **larger than** $\dfrac{l}{2}$, then $x_1$ is negative. That is not an error: it means the lowest point of the parabola lies outside the span, beyond the lower support. The wire climbs all the way from the lower support to the higher one, with no dip in between (common on steep hill crossings).
+```
+
 ## Effect of wind and ice
+
+![Ice of thickness t makes the conductor heavier; wind pushes it sideways; the two add as a right-angled triangle](fig:c-ps2-wind-ice)
+
+**Ice adds weight.** A ring of ice of thickness $t$ round a wire of diameter $d$ has outer diameter $d + 2t$. Its cross-section is the big circle minus the small one:
+
+$$\frac{\pi}{4}\left[(d+2t)^2 - d^2\right] = \frac{\pi}{4}\left[4dt + 4t^2\right] = \pi t(d + t)$$
+
+Multiply by the density of ice to get its weight per metre.
+
+**Wind pushes sideways.** Wind pressure $p$ acts on the shadow the iced wire throws, which is $(d + 2t)$ wide for each metre of length. So the sideways force per metre is $p(d + 2t)$.
+
+**Adding them.** The weight is straight down; the wind is straight across. Two forces at right angles add by Pythagoras. The wire then hangs in the plane of this resultant, tilted by angle $\theta$ from the vertical, like a pendulum blown sideways. The sag formula gives the sag along that tilted plane; its vertical part is $S\cos\theta$.
 
 ```formula
 - Ice of radial thickness $t$ on a conductor of diameter $d$ adds weight $w_i = \rho_{\text{ice}} \cdot \pi t(d + t)$ per metre.
 - Wind of pressure $p$ (per unit projected area) pushes sideways with $w_w = p(d + 2t)$ per metre.
 - Total (resultant) weight per metre: $w_t = \sqrt{(w + w_i)^2 + w_w^2}$.
-- Sag in the slant direction: $S = \dfrac{w_tl^2}{8T}$; **vertical sag** $= S\cos\theta$, where $\tan\theta = \dfrac{w_w}{w + w_i}$.
+- Sag in the slant direction: $S = \dfrac{w_tl^2}{8T}$; **vertical sag** $= S\cos\theta$, where $\tan\theta = \dfrac{w_w}{w + w_i}$ and $\cos\theta = \dfrac{w + w_i}{w_t}$.
+```
+
+```example Worked example 3: wind and ice together
+The line of example 1 ($w = 0.6$ kg/m, $l = 200$ m, $T = 1500$ kg) carries ice weighing 0.4 kg/m and feels a wind force of 0.75 kg/m.
+:::given $\given{w + w_i = 1.0\ \text{kg/m}},\ \given{w_w = 0.75\ \text{kg/m}}$
+:::find Slant sag and vertical sag
+:::step Resultant weight by Pythagoras.
+$w_t = \sqrt{1.0^2 + 0.75^2} = \sqrt{1.5625} = 1.25\ \text{kg/m}$
+:::step Slant sag.
+$S = \dfrac{1.25 \times 40\,000}{8 \times 1500} = 4.17\ \text{m}$
+:::step Vertical part.
+$\cos\theta = \dfrac{1.0}{1.25} = 0.8$, so $S\cos\theta = 3.33\ \text{m}$
+:::answer $\ans{S = 4.17\ \text{m}}$ along the tilt, $\ans{3.33\ \text{m}}$ vertically, against 2 m on a calm, ice-free day. This worst case is what sets the tower height.
 ```
 
 ```watchout
 - Sag goes with the **square** of the span: double span → 4 times sag, not 2 times.
 - With wind, the conductor swings sideways: the vertical sag is $S\cos\theta$, smaller than the slant sag $S$.
 - On unequal supports the lowest point is nearer the **lower** support.
+- Ice adds to the **weight** (vertical); wind adds a **sideways** force. Never add wind to weight directly; combine them by Pythagoras.
 ```
 
 ## Summary of this topic
 
-- $S = \dfrac{wl^2}{8T}$; $L = l + \dfrac{8S^2}{3l}$.
+- A straight wire would need infinite tension, so every line sags.
+- Moments on the piece from O: $Ty = wx \cdot x/2$, so the wire is a parabola $y = wx^2/2T$.
+- $S = \dfrac{wl^2}{8T}$; $L = l + \dfrac{8S^2}{3l}$ (a few cm of extra wire makes metres of sag).
 - Maximum sag decides ground clearance and tower height.
-- Sag rises with temperature, ice and span (as $l^2$).
-- Unequal supports: $x_{1,2} = \dfrac{l}{2} \mp \dfrac{Th}{wl}$, $S = \dfrac{wx^2}{2T}$.
+- Unequal supports: sum $x_1 + x_2 = l$, difference $2Th/wl$, so $x_{1,2} = \dfrac{l}{2} \mp \dfrac{Th}{wl}$, and $S = \dfrac{wx^2}{2T}$.
+- Wind and ice: $w_t = \sqrt{(w + w_i)^2 + w_w^2}$, vertical sag $S\cos\theta$.
 
 ## How the exam asks it
 

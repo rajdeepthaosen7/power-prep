@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" viewBox="0 0 400 245">
+<line x1="20.0" y1="50.0" x2="170.0" y2="50.0" stroke="currentColor" stroke-width="5"/>
+<text x="95.0" y="34.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">cross-arm</text>
+<line x1="95.0" y1="50.0" x2="95.0" y2="90.0" stroke="#8a8f98" stroke-width="4"/>
+<polygon points="60.0,140.0 130.0,140.0 115.0,110.0 108.0,90.0 82.0,90.0 75.0,110.0" stroke="currentColor" stroke-width="1.4" fill="#d9822b" fill-opacity="0.3"/>
+<circle cx="95.0" cy="82.0" r="5.0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.8"/>
+<text x="95.0" y="160.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">pin type: conductor</text>
+<text x="95.0" y="174.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">on top; up to 33 kV</text>
+<line x1="210.0" y1="30.0" x2="380.0" y2="30.0" stroke="currentColor" stroke-width="5"/>
+<text x="295.0" y="16.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">cross-arm</text>
+<line x1="295.0" y1="36.0" x2="295.0" y2="42.0" stroke="currentColor" stroke-width="2"/>
+<path d="M 270 52 Q 295 38 320 52 Z" stroke="currentColor" stroke-width="1.4" fill="#d9822b" fill-opacity="0.3"/>
+<line x1="295.0" y1="62.0" x2="295.0" y2="68.0" stroke="currentColor" stroke-width="2"/>
+<path d="M 270 78 Q 295 64 320 78 Z" stroke="currentColor" stroke-width="1.4" fill="#d9822b" fill-opacity="0.3"/>
+<line x1="295.0" y1="88.0" x2="295.0" y2="94.0" stroke="currentColor" stroke-width="2"/>
+<path d="M 270 104 Q 295 90 320 104 Z" stroke="currentColor" stroke-width="1.4" fill="#d9822b" fill-opacity="0.3"/>
+<line x1="295.0" y1="114.0" x2="295.0" y2="120.0" stroke="currentColor" stroke-width="2"/>
+<path d="M 270 130 Q 295 116 320 130 Z" stroke="currentColor" stroke-width="1.4" fill="#d9822b" fill-opacity="0.3"/>
+<line x1="295.0" y1="140.0" x2="295.0" y2="146.0" stroke="currentColor" stroke-width="2"/>
+<path d="M 270 156 Q 295 142 320 156 Z" stroke="currentColor" stroke-width="1.4" fill="#d9822b" fill-opacity="0.3"/>
+<line x1="295.0" y1="166.0" x2="295.0" y2="172.0" stroke="currentColor" stroke-width="2"/>
+<path d="M 270 182 Q 295 168 320 182 Z" stroke="currentColor" stroke-width="1.4" fill="#d9822b" fill-opacity="0.3"/>
+<line x1="295.0" y1="30.0" x2="295.0" y2="36.0" stroke="currentColor" stroke-width="2"/>
+<circle cx="295.0" cy="198.0" r="6.0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.8"/>
+<text x="345.0" y="100.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">one disc</text>
+<text x="345.0" y="114.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">≈ 11 kV</text>
+<text x="295.0" y="220.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">suspension string: conductor</text>
+<text x="295.0" y="234.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">hangs below; above 33 kV</text>
+</svg>
