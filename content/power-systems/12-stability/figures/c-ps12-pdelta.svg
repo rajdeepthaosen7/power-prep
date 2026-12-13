@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" viewBox="0 0 540 325">
+<line x1="70.0" y1="255.0" x2="500.0" y2="255.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="502.0,255.0 496.0,252.0 496.0,258.0" fill="currentColor"/>
+<line x1="70.0" y1="255.0" x2="70.0" y2="47.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="70.0,45.0 67.0,51.0 73.0,51.0" fill="currentColor"/>
+<text x="500.0" y="285.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">δ (degrees)</text>
+<text x="76.0" y="47.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">P (pu)</text>
+<polyline points="70.0,255.0 73.5,250.4 77.0,245.9 80.5,241.4 84.0,236.8 87.5,232.3 91.0,227.8 94.5,223.3 98.0,218.8 101.5,214.4 105.0,210.0 108.5,205.6 112.0,201.3 115.5,196.9 119.0,192.7 122.5,188.4 126.0,184.3 129.5,180.1 133.0,176.0 136.5,172.0 140.0,168.0 143.5,164.1 147.0,160.3 150.5,156.5 154.0,152.8 157.5,149.1 161.0,145.6 164.5,142.1 168.0,138.6 171.5,135.3 175.0,132.0 178.5,128.8 182.0,125.8 185.5,122.8 189.0,119.8 192.5,117.0 196.0,114.3 199.5,111.7 203.0,109.1 206.5,106.7 210.0,104.4 213.5,102.2 217.0,100.0 220.5,98.0 224.0,96.1 227.5,94.3 231.0,92.6 234.5,91.1 238.0,89.6 241.5,88.2 245.0,87.0 248.5,85.9 252.0,84.9 255.5,84.0 259.0,83.2 262.5,82.6 266.0,82.0 269.5,81.6 273.0,81.3 276.5,81.1 280.0,81.1 283.5,81.1 287.0,81.3 290.5,81.6 294.0,82.0 297.5,82.6 301.0,83.2 304.5,84.0 308.0,84.9 311.5,85.9 315.0,87.0 318.5,88.2 322.0,89.6 325.5,91.1 329.0,92.6 332.5,94.3 336.0,96.1 339.5,98.0 343.0,100.0 346.5,102.2 350.0,104.4 353.5,106.7 357.0,109.1 360.5,111.7 364.0,114.3 367.5,117.0 371.0,119.8 374.5,122.8 378.0,125.8 381.5,128.8 385.0,132.0 388.5,135.3 392.0,138.6 395.5,142.1 399.0,145.6 402.5,149.1 406.0,152.8 409.5,156.5 413.0,160.3 416.5,164.1 420.0,168.0 423.5,172.0 427.0,176.0 430.5,180.1 434.0,184.3 437.5,188.4 441.0,192.7 444.5,196.9 448.0,201.3 451.5,205.6 455.0,210.0 458.5,214.4 462.0,218.8 465.5,223.3 469.0,227.8 472.5,232.3 476.0,236.8 479.5,241.4 483.0,245.9 486.5,250.4 490.0,255.0" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="70.0" y1="168.0" x2="490.0" y2="168.0" stroke="#1f9d55" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="494.0" y="172.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">Pm = 1</text>
+<text x="280.0" y="71.1" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">Pmax = EV/X = 2 at 90°</text>
+<line x1="280.0" y1="255.0" x2="280.0" y2="81.1" stroke="#8a8f98" stroke-width="1" stroke-dasharray="3 3"/>
+<circle cx="140.0" cy="168.0" r="6" fill="#1f9d55"/>
+<circle cx="420.0" cy="168.0" r="6" fill="#e5484d"/>
+<text x="130.0" y="158.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">a: 30°</text>
+<text x="430.0" y="158.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">b: 150°</text>
+<text x="70.0" y="271.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">0</text>
+<text x="140.0" y="271.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">30</text>
+<text x="280.0" y="271.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">90</text>
+<text x="420.0" y="271.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">150</text>
+<text x="490.0" y="271.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">180</text>
+<text x="270.0" y="300.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">at a, a nudge forward makes Pe bigger than Pm: the rotor is pushed back (stable)</text>
+<text x="270.0" y="315.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">at b, a nudge forward makes Pe smaller than Pm: the rotor runs away (unstable)</text>
+</svg>

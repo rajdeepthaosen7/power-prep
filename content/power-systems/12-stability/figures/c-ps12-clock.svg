@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" viewBox="0 0 520 320">
+<line x1="70.0" y1="245.0" x2="480.0" y2="245.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="482.0,245.0 476.0,242.0 476.0,248.0" fill="currentColor"/>
+<line x1="70.0" y1="245.0" x2="70.0" y2="47.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="70.0,45.0 67.0,51.0 73.0,51.0" fill="currentColor"/>
+<text x="480.0" y="275.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">time after the fault (s)</text>
+<text x="76.0" y="47.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">δ (degrees)</text>
+<polyline points="70.0,193.2 73.0,193.2 76.0,193.2 79.0,193.1 82.0,193.1 85.0,193.0 88.0,192.9 91.0,192.8 94.0,192.7 97.0,192.5 100.0,192.4 103.0,192.2 106.0,192.0 109.0,191.9 112.0,191.6 115.0,191.4 118.0,191.2 121.0,190.9 124.0,190.6 127.0,190.3 130.0,190.0 133.0,189.7 136.0,189.4 139.0,189.0 142.0,188.6 145.0,188.3 148.0,187.9 151.0,187.4 154.0,187.0 157.0,186.6 160.0,186.1 163.0,185.6 166.0,185.1 169.0,184.6 172.0,184.1 175.0,183.5 178.0,183.0 181.0,182.4 184.0,181.8 187.0,181.2 190.0,180.6 193.0,180.0 196.0,179.3 199.0,178.6 202.0,177.9 205.0,177.2 208.0,176.5 211.0,175.8 214.0,175.0 217.0,174.3 220.0,173.5 223.0,172.7 226.0,171.9 229.0,171.1 232.0,170.2 235.0,169.4 238.0,168.5 241.0,167.6 244.0,166.7 247.0,165.8 250.0,164.9 253.0,163.9 256.0,162.9 259.0,161.9 262.0,160.9 265.0,159.9 268.0,158.9 271.0,157.9 274.0,156.8 277.0,155.7 280.0,154.6 283.0,153.5 286.0,152.4 289.0,151.2 292.0,150.1 295.0,148.9 298.0,147.7 301.0,146.5 304.0,145.3 307.0,144.1 310.0,142.8 313.0,141.5 316.0,140.3 319.0,139.0 322.0,137.7 325.0,136.3 328.0,135.0 331.0,133.6 334.0,132.2 337.0,130.8 340.0,129.4 343.0,128.0 346.0,126.6 349.0,125.1 352.0,123.6 355.0,122.2 358.0,120.7 361.0,119.1 364.0,117.6 367.0,116.0 370.0,114.5 373.0,112.9 376.0,111.3 379.0,109.7 382.0,108.1 385.0,106.4 388.0,104.8 391.0,103.1 394.0,101.4 397.0,99.7 400.0,98.0 403.0,96.2 406.0,94.5 409.0,92.7 412.0,90.9 415.0,89.1 418.0,87.3 421.0,85.5 424.0,83.6 427.0,81.7 430.0,79.9" fill="none" stroke="#e5484d" stroke-width="2.6" stroke-linejoin="round"/>
+<line x1="70.0" y1="107.6" x2="470.0" y2="107.6" stroke="#1f9d55" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="470.0" y="99.6" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">δcr = 79.6°</text>
+<circle cx="203.3" cy="177.6" r="5" fill="#8e4ec6"/>
+<line x1="203.3" y1="245.0" x2="203.3" y2="177.6" stroke="#8a8f98" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="195.3" y="169.6" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#8e4ec6" font-weight="bold">0.1 s: 39°</text>
+<circle cx="382.9" cy="107.6" r="5" fill="#8e4ec6"/>
+<line x1="382.9" y1="245.0" x2="382.9" y2="107.6" stroke="#8a8f98" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="374.9" y="99.6" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#8e4ec6" font-weight="bold">0.235 s</text>
+<text x="203.3" y="261.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">0.1</text>
+<text x="336.7" y="261.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">0.2</text>
+<text x="470.0" y="261.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">0.3</text>
+<text x="62.0" y="197.2" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">30</text>
+<text x="62.0" y="145.4" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">60</text>
+<text x="62.0" y="93.5" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">90</text>
+<text x="260.0" y="300.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">δ = δ0 + (ωs·Pm / 4H)·t²: slow at first, then faster and faster</text>
+<text x="260.0" y="315.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">H = 5 s, Pm = 1 pu, 50 Hz: the breaker has about 0.23 s (12 cycles)</text>
+</svg>

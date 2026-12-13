@@ -10149,99 +10149,202 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 ', 7) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps12-swing'), 1, 'Inertia constant and swing equation', '## A tug of war on every rotor
 
-Every generator''s rotor is pulled two ways at once: the turbine pushes it forward with mechanical power $P_m$, and the grid holds it back with electrical power $P_e$. In steady running the two balance and the rotor turns at exactly synchronous speed. A fault, a sudden load change or a line tripping upsets the balance for a moment. The rotor then speeds up or slows down, its angle $\delta$ swings, and the question is simple: does it swing back and settle, or swing so far that it slips out of step? That is what stability is about.
+Picture a generator''s rotor as a heavy wheel being pulled two ways at once. The turbine pushes it forward with mechanical power $P_m$. The grid holds it back with electrical power $P_e$, because every watt sent out has to be pulled out of the spinning rotor. When the two are equal the rotor turns at exactly synchronous speed (3000 rpm for a 2-pole, 50 Hz machine) and nothing moves.
+
+Now a fault happens, or a line trips, or a big load comes on. For a moment the pulls are not equal. The wheel speeds up or slows down, and its position slides ahead of or behind where it should be. The whole chapter is about one question: **does the wheel come back into step, or does it slip away?**
+
+![The rotor angle: the rotor axis runs ahead of a reference that turns at exactly synchronous speed](fig:c-ps12-rotor)
+
+The angle $\delta$ in the picture is the **rotor angle** (load angle). It is measured from a reference arrow that spins at exactly synchronous speed. If the rotor runs a little fast, it creeps ahead of the reference and $\delta$ grows. If it runs a little slow, it falls behind and $\delta$ shrinks. So:
+
+```remember
+- $\delta$ is the rotor''s position compared with a perfect synchronous clock.
+- $d\delta/dt$ is how much faster (or slower) than synchronous speed the rotor turns.
+- $d^2\delta/dt^2$ is how fast that speed difference is changing: the rotor''s acceleration.
+```
 
 ## What is stability?
 
 ```definition
 **Power system stability:** the ability of the synchronous machines in a system to stay **in step (synchronism)** with each other after a disturbance.
 - **Steady-state stability:** for small, slow changes of load. Limit: $P_{max} = EV/X$ at $\delta = 90^\circ$.
-- **Transient stability:** for large sudden disturbances — faults, loss of a line, sudden load change.
+- **Transient stability:** for large sudden disturbances: faults, loss of a line, sudden load change.
 - **Dynamic (small-signal) stability:** small oscillations over a longer time, with controls acting.
 ```
 
 ![Rotor angle after a disturbance: stable and unstable swings](fig:c-ps12-swing)
 
-## Inertia constant H
+## Why there is a "back" and a "too far": the power-angle curve
+
+For a generator (internal voltage $E$) joined through a reactance $X$ to a big grid (an **infinite bus**, voltage $V$, frequency fixed), the electrical power out is (from the chapter on transmission lines)
+
+$$P_e = \frac{EV}{X}\sin\delta = P_{max}\sin\delta$$
+
+Draw that curve and draw the turbine''s $P_m$ as a flat line. Where they cross, the rotor is balanced. There are **two** crossings, and they behave very differently.
+
+![Power-angle curve with Pm = 1 and Pmax = 2: the left crossing is stable, the right one is not](fig:c-ps12-pdelta)
+
+- **At a (30°):** suppose a small push moves the rotor ahead to 31°. The curve is rising here, so $P_e$ becomes a little **more** than $P_m$. The grid now pulls harder than the turbine pushes, so the rotor slows and goes back. A nudge backward does the opposite. Like a ball at the bottom of a bowl, it is pushed back to the middle. **Stable.**
+- **At b (150°):** a push ahead to 151° makes $P_e$ **less** than $P_m$, because the curve is falling here. Now the turbine wins, the rotor speeds up even more, $\delta$ grows further, and it never comes back. Like a ball balanced on a hilltop. **Unstable.**
+
+The dividing point is the top of the curve, 90°. As long as the curve is still rising ($dP_e/d\delta = P_{max}\cos\delta > 0$), a nudge produces a restoring pull. That is why the **steady-state stability limit** is $\delta = 90^\circ$ and the most power you can ever send steadily is $P_{max} = EV/X$.
+
+## Inertia constant H: how much spin is stored
+
+A spinning rotor stores kinetic energy, $KE = \tfrac12 J\omega_s^2$. A big turbo-generator stores hundreds of megajoules. To compare machines of different sizes we divide the stored energy by the machine''s rating:
 
 ```definition
 $$H = \frac{\text{kinetic energy stored at synchronous speed (MJ)}}{\text{machine rating (MVA)}}$$
-Units: MJ/MVA (= kW-s/kVA = seconds). Typical: 2–9 s (turbo-generators higher, hydro lower).
+Units: MJ/MVA (= kW-s/kVA = seconds). Typical: 2–9 s (steam turbo-generators higher, hydro lower).
 ```
 
+**Why is H counted in seconds?** MJ ÷ MVA = (MW × s) ÷ MVA, which is seconds. It has a plain meaning: if the turbine stopped and the machine had to keep sending its full rated output from its spin alone, the stored energy would last **H seconds**. A heavy rotor ($H$ large) is hard to speed up or slow down, so it swings more slowly. That gives the protection more time.
+
 ```example Stored kinetic energy
-:::given
-20 MVA generator, $H = 9$ kW-s/kVA.
-:::find
-Kinetic energy at synchronous speed.
-:::step $KE = HS$
-$9\times20$
-:::answer
-**180 MJ.**
+A $\given{20\ \text{MVA}}$ generator has $\given{H = 9\ \text{kW-s/kVA}}$. Find the energy stored in its rotor at synchronous speed.
+:::given $S = 20$ MVA, $H = 9$ s
+:::find kinetic energy
+:::step $KE = H\times S$
+$9\times20 = 180$ MJ
+:::step Meaning: at full 20 MVA, this lasts
+$180\div20 = 9$ s
+:::answer $\ans{180\ \text{MJ}}$
 ```
+
+**Changing the base.** The stored energy $H S$ is a real amount of energy, so it cannot change when we change the MVA base. Only the number we divide by changes: $H_{old}S_{machine} = H_{new}S_{base}$.
 
 ```formula
 Changing the base: $H_{new} = H_{old}\dfrac{S_{machine}}{S_{base}}$.
-Machines swinging together (same plant): $$H_{eq} = \frac{H_1S_1 + H_2S_2}{S_{base}}$$
+Machines swinging together (same plant): add their stored energies, then divide by the common base:
+$$H_{eq} = \frac{H_1S_1 + H_2S_2}{S_{base}}$$
 ```
 
 ```example Equivalent H of two units
-:::given
-Unit 1: 500 MVA, $H = 5$; unit 2: 200 MVA, $H = 5$. Base 100 MVA.
-:::find
-$H_{eq}$.
+Two units in one station swing together. Unit 1 is $\given{500\ \text{MVA}, H = 5}$ and unit 2 is $\given{200\ \text{MVA}, H = 5}$. Find $H_{eq}$ on a $\given{100\ \text{MVA}}$ base.
+:::given $S_1 = 500$, $S_2 = 200$ MVA, both $H = 5$
+:::find $H_{eq}$ on 100 MVA
 :::step Total stored energy $5\times500 + 5\times200$
 $3500$ MJ
 :::step Divide by the base
-$3500/100 = 35$
-:::answer
-**$H_{eq} = 35$ MJ/MVA** on 100 MVA.
+$3500\div100 = 35$
+:::answer $\ans{H_{eq} = 35\ \text{MJ/MVA}}$ on 100 MVA
 ```
 
-## The swing equation
+## Deriving the swing equation
 
-The rotor angle $\delta$ is measured from an axis rotating at **synchronous speed**. If mechanical input and electrical output are unequal, the difference accelerates the rotor:
+This is just Newton''s second law for something that turns.
+
+**Step 1: Newton for rotation.** Net torque = moment of inertia × angular acceleration:
+$$J\frac{d\omega}{dt} = T_m - T_e$$
+
+**Step 2: turn torques into powers.** Power = torque × speed, so multiply both sides by $\omega$:
+$$J\omega\frac{d\omega}{dt} = P_m - P_e$$
+During a swing the speed changes by only a fraction of a percent, so we put $\omega \approx \omega_s$ on the left. The product $M = J\omega_s$ is the rotor''s **angular momentum** at synchronous speed.
+
+**Step 3: bring in $\delta$.** The rotor''s position is "where the reference is" plus "how far ahead it is": $\theta = \omega_s t + \delta$. The $\omega_s t$ part grows at a steady rate, so it has no acceleration. Therefore the rotor''s acceleration is just $d^2\delta/dt^2$:
+$$M\frac{d^2\delta}{dt^2} = P_m - P_e = P_a$$
+$P_a$ is the **accelerating power**: whatever is left over after the grid takes its share.
+
+**Step 4: write M using H.** From $KE = \tfrac12 J\omega_s^2 = HS$ we get $J\omega_s = 2HS/\omega_s$, so
+$$M = \frac{2HS}{\omega_s}$$
+Divide everything by $S$ to work in per unit, and the swing equation is ready.
 
 ```formula
 $$M\frac{d^2\delta}{dt^2} = P_m - P_e = P_a$$
-In per unit: $$\frac{2H}{\omega_s}\frac{d^2\delta}{dt^2} = P_m - P_e$$ ($\delta$ in electrical radians)
-or $\dfrac{H}{180f}\dfrac{d^2\delta}{dt^2} = P_m - P_e$ ($\delta$ in electrical degrees).
-$M = \dfrac{HS}{180f}$ MJ-s/elec. degree (inertia "angular momentum" at synchronous speed).
+In per unit: $$\frac{2H}{\omega_s}\frac{d^2\delta}{dt^2} = P_m - P_e$$ ($\delta$ in electrical radians, $\omega_s = 2\pi f$)
+or $\dfrac{H}{180f}\dfrac{d^2\delta}{dt^2} = P_m - P_e$ ($\delta$ in electrical degrees, because $\omega_s = 360f$ degrees per second).
+$M = \dfrac{HS}{180f}$ MJ-s/elec. degree (angular momentum at synchronous speed).
 For a machine on an infinite bus: $P_e = P_{max}\sin\delta$.
 ```
 
 ```remember
-- $P_m > P_e$ → rotor **accelerates**, $\delta$ grows.
-- $P_m < P_e$ → rotor **decelerates**.
-- $d\delta/dt$ = speed deviation from synchronous speed.
+- $P_m > P_e$: rotor **accelerates**, $\delta$ grows.
+- $P_m < P_e$: rotor **decelerates**, $\delta$ falls.
+- $d\delta/dt$ = speed above (or below) synchronous speed.
 - Without damping, the rotor angle **oscillates** about the new operating point after a disturbance; in a stable case the swing stays bounded.
+- Bigger $H$ means the same $P_a$ gives a smaller acceleration: slower, gentler swings.
 ```
 
 ```example Initial acceleration
-:::given
-$H = 5$ s, 50 Hz machine. A fault reduces $P_e$ from 1.0 pu to 0.4 pu while $P_m = 1.0$ pu.
-:::find
-Initial rotor acceleration in elec. degrees/s².
-:::step $P_a = 1.0 - 0.4$
+A $\given{50\ \text{Hz}}$ machine has $\given{H = 5\ \text{s}}$. It runs at $P_m = P_e = 1.0$ pu. A fault suddenly cuts $P_e$ to $\given{0.4\ \text{pu}}$ while $P_m$ stays 1.0 pu. Find the rotor''s starting acceleration and how far $\delta$ moves in the first 0.1 s.
+:::given $H = 5$ s, $f = 50$ Hz, $P_m = 1.0$, $P_e = 0.4$ pu
+:::find $d^2\delta/dt^2$ and the angle gained in 0.1 s
+:::step Accelerating power $P_a = 1.0 - 0.4$
 $0.6$ pu
-:::step $\dfrac{d^2\delta}{dt^2} = \dfrac{180f}{H}P_a = \dfrac{180\times50}{5}\times0.6$
-$1080$ deg/s²
-:::answer
-**1080 electrical degrees per second².**
+:::step From $\dfrac{H}{180f}\dfrac{d^2\delta}{dt^2} = P_a$: $\dfrac{d^2\delta}{dt^2} = \dfrac{180\times50}{5}\times0.6$
+$1080$ elec. deg/s²
+:::step Starting from rest (relative to the reference), angle $= \tfrac12 a t^2 = \tfrac12\times1080\times0.1^2$
+$5.4°$
+:::answer $\ans{1080\ \text{elec. deg/s}^2}$; about 5.4° gained in the first 0.1 s
 ```
+
+## Why the rotor swings back and forth: a spring
+
+Go back to point a on the power-angle curve. Move the rotor a small angle $\Delta\delta$ ahead. Because the curve is nearly straight over a small stretch, the extra electrical power is the slope times the step:
+
+$$\Delta P_e \approx \left(P_{max}\cos\delta_0\right)\Delta\delta = P_s\,\Delta\delta$$
+
+$P_s = P_{max}\cos\delta_0$ is the **synchronizing power coefficient**: how hard the grid pulls the rotor back per radian of slip. Put this into the swing equation ($P_m$ does not change, so $P_a = -\Delta P_e$):
+
+$$\frac{2H}{\omega_s}\frac{d^2\Delta\delta}{dt^2} = -P_s\,\Delta\delta$$
+
+This is exactly the equation of a mass on a spring ($m\ddot x = -kx$). The rotor is the mass, $2H/\omega_s$ plays the part of $m$, and $P_s$ is the spring stiffness. So the rotor **oscillates**, with natural frequency
+
+```formula
+Synchronizing power coefficient: $P_s = \dfrac{dP_e}{d\delta} = P_{max}\cos\delta_0$ (pu per radian)
+Natural frequency of the rotor swing: $$\omega_n = \sqrt{\frac{\omega_s P_s}{2H}}\ \text{rad/s},\qquad f_n = \frac{\omega_n}{2\pi}$$
+```
+
+```example Natural frequency of the swing
+A $\given{50\ \text{Hz}}$ machine with $\given{H = 5\ \text{s}}$ sends $\given{1\ \text{pu}}$ over a link with $\given{P_{max} = 2\ \text{pu}}$. Find how often the rotor swings after a small disturbance.
+:::given $H = 5$ s, $P_m = 1$, $P_{max} = 2$ pu, $f = 50$ Hz
+:::find $f_n$
+:::step Operating angle $\sin\delta_0 = 1/2$
+$\delta_0 = 30^\circ$
+:::step Spring stiffness $P_s = 2\cos30^\circ$
+$1.732$ pu/rad
+:::step $\fx{\omega_n = \sqrt{\omega_sP_s/2H}} = \sqrt{314.16\times1.732/10}$
+$7.38$ rad/s
+:::step $f_n = 7.38/2\pi$
+$1.17$ Hz (one swing about every 0.85 s)
+:::answer $\ans{f_n \approx 1.17\ \text{Hz}}$
+```
+
+Two things follow from the spring picture:
+
+- At $\delta_0 = 90^\circ$, $P_s = \cos90^\circ = 0$. There is no spring left, so nothing pulls the rotor back. This is the steady-state limit seen from a different side.
+- Real swings die away because the **damper (amortisseur) windings** in the rotor face act like a shock absorber. The swing equation above leaves them out, which is the safe side: if the undamped swing comes back, the real one certainly does.
 
 ## How the exam asks it
 
 ```remember
-- Swing equation: $\dfrac{2H}{\omega_s}\dfrac{d^2\delta}{dt^2} = P_m - P_e$ (pu).
+- Swing equation: $\dfrac{2H}{\omega_s}\dfrac{d^2\delta}{dt^2} = P_m - P_e$ (pu), or $\dfrac{H}{180f}\dfrac{d^2\delta}{dt^2} = P_m - P_e$ with $\delta$ in degrees.
 - $H$ = stored kinetic energy ÷ machine rating (MJ/MVA), typically 2 to 9 s.
 - Changing the MVA base: $H_{new} = H_{old} \times S_{machine}/S_{base}$.
-- Machines swinging together: equivalent $H = H_1 + H_2$ (on a common base).
+- Machines swinging together: add stored energies, $H_{eq} = (H_1S_1 + H_2S_2)/S_{base}$.
+- Synchronizing power $P_s = P_{max}\cos\delta_0$; swing frequency $f_n = \frac{1}{2\pi}\sqrt{\omega_sP_s/2H}$.
 - Steady-state stability: small, slow changes, limit $\delta = 90°$. Transient stability: large sudden disturbances.
 ```
 
 **Typical GATE-style question:** *"A 100 MVA machine has $H = 5$ MJ/MVA. On a 200 MVA base its H is…"* $5 \times 100/200 =$ **2.5 MJ/MVA**.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps12-swing') AND cs.slug = 'main'), 'c-ps12-rotor', '<svg xmlns="http://www.w3.org/2000/svg" width="560" viewBox="0 0 560 365">
+<circle cx="200.0" cy="160.0" r="95.0" stroke="currentColor" stroke-width="2" fill="#8a8f98" fill-opacity="0.08"/>
+<line x1="200.0" y1="160.0" x2="308.1" y2="140.9" stroke="#8a8f98" stroke-width="2" stroke-dasharray="6 4"/><polygon points="316.9,139.4 308.8,144.9 307.4,137.0" fill="#8a8f98"/>
+<line x1="200.0" y1="160.0" x2="277.6" y2="82.4" stroke="#2f6bff" stroke-width="3"/><polygon points="284.0,76.0 280.5,85.3 274.7,79.5" fill="#2f6bff"/>
+<path d="M 254.2 150.4 A 55 55 0 0 0 238.9 121.1" stroke="#8e4ec6" stroke-width="2" fill="none"/>
+<text x="272.0" y="130.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="bold">δ</text>
+<text x="322.9" y="143.4" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">reference: turns at exactly 3000 rpm</text>
+<text x="290.0" y="72.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">rotor axis</text>
+<line x1="180.0" y1="269.0" x2="261.0" y2="269.0" stroke="#1f9d55" stroke-width="3"/><polygon points="270.0,269.0 261.0,273.1 261.0,264.9" fill="#1f9d55"/>
+<text x="276.0" y="273.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">turbine pushes it forward: Pm</text>
+<line x1="220.0" y1="295.0" x2="139.0" y2="295.0" stroke="#e5484d" stroke-width="3"/><polygon points="130.0,295.0 139.0,290.9 139.0,299.1" fill="#e5484d"/>
+<text x="230.0" y="299.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">grid holds it back: Pe</text>
+<text x="200.0" y="53.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">rotor turns anticlockwise in this picture</text>
+<text x="270.0" y="335.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">Pm = Pe: δ stays fixed, rotor and reference turn together.</text>
+<text x="270.0" y="350.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">Pm &gt; Pe: rotor creeps ahead, δ grows.   Pm &lt; Pe: it falls back, δ shrinks.</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps12-swing') AND cs.slug = 'main'), 'c-ps12-swing', '<svg xmlns="http://www.w3.org/2000/svg" width="670" viewBox="0 0 670 290">
 <line x1="55.0" y1="254.0" x2="570.5" y2="254.0" stroke="currentColor" stroke-width="1.2"/>
 <polygon points="572.5,254.0 566.5,251.0 566.5,257.0" fill="currentColor"/>
@@ -10259,44 +10362,128 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="249.1" y="177.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">stable: δ swings and settles</text>
 <text x="216.8" y="84.7" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">unstable: δ keeps growing (loses step)</text>
 </svg>
-', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps12-swing') AND cs.slug = 'main'), 'c-ps12-pdelta', '<svg xmlns="http://www.w3.org/2000/svg" width="540" viewBox="0 0 540 325">
+<line x1="70.0" y1="255.0" x2="500.0" y2="255.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="502.0,255.0 496.0,252.0 496.0,258.0" fill="currentColor"/>
+<line x1="70.0" y1="255.0" x2="70.0" y2="47.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="70.0,45.0 67.0,51.0 73.0,51.0" fill="currentColor"/>
+<text x="500.0" y="285.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">δ (degrees)</text>
+<text x="76.0" y="47.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">P (pu)</text>
+<polyline points="70.0,255.0 73.5,250.4 77.0,245.9 80.5,241.4 84.0,236.8 87.5,232.3 91.0,227.8 94.5,223.3 98.0,218.8 101.5,214.4 105.0,210.0 108.5,205.6 112.0,201.3 115.5,196.9 119.0,192.7 122.5,188.4 126.0,184.3 129.5,180.1 133.0,176.0 136.5,172.0 140.0,168.0 143.5,164.1 147.0,160.3 150.5,156.5 154.0,152.8 157.5,149.1 161.0,145.6 164.5,142.1 168.0,138.6 171.5,135.3 175.0,132.0 178.5,128.8 182.0,125.8 185.5,122.8 189.0,119.8 192.5,117.0 196.0,114.3 199.5,111.7 203.0,109.1 206.5,106.7 210.0,104.4 213.5,102.2 217.0,100.0 220.5,98.0 224.0,96.1 227.5,94.3 231.0,92.6 234.5,91.1 238.0,89.6 241.5,88.2 245.0,87.0 248.5,85.9 252.0,84.9 255.5,84.0 259.0,83.2 262.5,82.6 266.0,82.0 269.5,81.6 273.0,81.3 276.5,81.1 280.0,81.1 283.5,81.1 287.0,81.3 290.5,81.6 294.0,82.0 297.5,82.6 301.0,83.2 304.5,84.0 308.0,84.9 311.5,85.9 315.0,87.0 318.5,88.2 322.0,89.6 325.5,91.1 329.0,92.6 332.5,94.3 336.0,96.1 339.5,98.0 343.0,100.0 346.5,102.2 350.0,104.4 353.5,106.7 357.0,109.1 360.5,111.7 364.0,114.3 367.5,117.0 371.0,119.8 374.5,122.8 378.0,125.8 381.5,128.8 385.0,132.0 388.5,135.3 392.0,138.6 395.5,142.1 399.0,145.6 402.5,149.1 406.0,152.8 409.5,156.5 413.0,160.3 416.5,164.1 420.0,168.0 423.5,172.0 427.0,176.0 430.5,180.1 434.0,184.3 437.5,188.4 441.0,192.7 444.5,196.9 448.0,201.3 451.5,205.6 455.0,210.0 458.5,214.4 462.0,218.8 465.5,223.3 469.0,227.8 472.5,232.3 476.0,236.8 479.5,241.4 483.0,245.9 486.5,250.4 490.0,255.0" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="70.0" y1="168.0" x2="490.0" y2="168.0" stroke="#1f9d55" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="494.0" y="172.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">Pm = 1</text>
+<text x="280.0" y="71.1" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">Pmax = EV/X = 2 at 90°</text>
+<line x1="280.0" y1="255.0" x2="280.0" y2="81.1" stroke="#8a8f98" stroke-width="1" stroke-dasharray="3 3"/>
+<circle cx="140.0" cy="168.0" r="6" fill="#1f9d55"/>
+<circle cx="420.0" cy="168.0" r="6" fill="#e5484d"/>
+<text x="130.0" y="158.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">a: 30°</text>
+<text x="430.0" y="158.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">b: 150°</text>
+<text x="70.0" y="271.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">0</text>
+<text x="140.0" y="271.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">30</text>
+<text x="280.0" y="271.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">90</text>
+<text x="420.0" y="271.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">150</text>
+<text x="490.0" y="271.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">180</text>
+<text x="270.0" y="300.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">at a, a nudge forward makes Pe bigger than Pm: the rotor is pushed back (stable)</text>
+<text x="270.0" y="315.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">at b, a nudge forward makes Pe smaller than Pm: the rotor runs away (unstable)</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps12-equal-area'), 1, 'Equal area criterion', '## Reading stability from a graph
 
-Solving the swing equation step by step is slow. For one machine on an infinite bus there is a shortcut that needs only the power-angle curve. While $P_m > P_e$ the rotor gains energy (area $A_1$); once $\delta$ passes the point where $P_e > P_m$ it gives energy back (area $A_2$). If the curve has enough room to give back everything it gained, the rotor stops and returns: stable. That is the **equal area criterion**.
+Solving the swing equation step by step is slow. For one machine on an infinite bus there is a shortcut that needs only the power-angle curve and a pencil. While $P_m > P_e$ the rotor gains energy; once $\delta$ passes the point where $P_e > P_m$ it gives energy back. If there is enough room on the curve to give back everything it gained, the rotor stops and returns: stable. That is the **equal area criterion**, and this lesson shows where it comes from.
 
-## The idea
+## Where the equal areas come from
 
-For **one machine connected to an infinite bus** (or two machines), we can tell if the system is transiently stable without solving the swing equation in time. Multiply the swing equation by $d\delta/dt$ and integrate:
+Start from the swing equation in per unit:
+$$\frac{2H}{\omega_s}\frac{d^2\delta}{dt^2} = P_m - P_e = P_a$$
+
+**Step 1.** Multiply both sides by $2\,\dfrac{d\delta}{dt}$. The left side becomes the rate of change of a square, because $\dfrac{d}{dt}\left(\dfrac{d\delta}{dt}\right)^2 = 2\dfrac{d\delta}{dt}\dfrac{d^2\delta}{dt^2}$:
+$$\frac{2H}{\omega_s}\,\frac{d}{dt}\left(\frac{d\delta}{dt}\right)^2 = 2P_a\frac{d\delta}{dt}$$
+
+**Step 2.** Integrate over time. On the right, $\dfrac{d\delta}{dt}dt$ is just $d\delta$, so time disappears and only the angle is left:
+$$\left(\frac{d\delta}{dt}\right)^2 = \frac{\omega_s}{H}\int_{\delta_0}^{\delta}P_a\,d\delta$$
+
+**Step 3.** Read it. The left side is the square of the rotor''s extra speed. The rotor is at the far end of its swing when that extra speed is zero, that is, when it has come back to synchronous speed and is about to turn round. That happens when
+$$\int_{\delta_0}^{\delta}(P_m - P_e)\,d\delta = 0$$
+
+The integral is an **area** on the power-angle graph. Where $P_m > P_e$ the area counts as positive (the rotor is gaining energy, $A_1$). Where $P_e > P_m$ it counts as negative (the rotor is giving energy back, $A_2$). The swing stops when the two cancel: $A_1 = A_2$.
 
 ```definition
-**Equal area criterion:** the system is stable if the **accelerating area** $A_1$ (where $P_m > P_e$) can be matched by an equal **decelerating area** $A_2$ (where $P_e > P_m$) before $\delta$ passes the maximum angle $\delta_{max} = 180^\circ - \delta_0$ on the post-fault curve.
-$$A_1 = A_2 \quad\Longleftrightarrow\quad \int_{\delta_0}^{\delta_{max}}(P_m - P_e)\,d\delta = 0$$
+**Equal area criterion:** the system is stable if the **accelerating area** $A_1$ (where $P_m > P_e$) can be matched by an equal **decelerating area** $A_2$ (where $P_e > P_m$) before $\delta$ passes the maximum angle $\delta_{max} = 180^\circ - \delta_1$ (the right-hand crossing of $P_m$ with the curve the rotor ends on).
+$$A_1 = A_2 \quad\Longleftrightarrow\quad \int_{\delta_0}^{\delta_{stop}}(P_m - P_e)\,d\delta = 0$$
 ```
 
-It tells us **whether** the system is stable (and the maximum swing), not the time behaviour. It applies to **synchronous** machines (generators and synchronous motors).
+Why must $A_2$ be found before $\delta_{max}$? Past the right-hand crossing the curve drops below $P_m$ again, so the rotor starts **gaining** energy again. If it reaches that point still running fast, nothing can stop it.
+
+**A picture to keep in mind: a ball in a valley.** The areas are energies (power × angle). Plot the energy the rotor would need to climb to each angle and you get a valley. The rotor sits at the bottom. A disturbance gives it a kick of energy equal to $A_1$. It rolls up the far side, using up the kick as $A_2$. If the kick is smaller than the height of the lip, it rolls back. If it is bigger, it goes over the lip and is lost.
+
+![The rotor as a ball in a valley: Pm = 1, Pmax = 2, lip at 150° is 1.37 pu·rad high](fig:c-ps12-valley)
+
+For $P_m = 1$, $P_{max} = 2$ the lip height (the most energy the rotor can absorb from its resting point) is
+$$\int_{30^\circ}^{150^\circ}(2\sin\delta - 1)\,d\delta = 2(\cos30^\circ - \cos150^\circ) - \tfrac{2\pi}{3} = 3.464 - 2.094 = 1.37$$
+
+It tells us **whether** the system is stable (and how far the rotor swings), not how the angle changes with time. It applies to **synchronous** machines (generators and synchronous motors).
 
 ## Sudden increase in load (no fault)
 
-```example Maximum sudden load
-:::given
-Machine on infinite bus at no load ($\delta_0 = 0$), $P_e = P_{max}\sin\delta$.
-:::find
-Largest sudden step of $P_m$ that keeps stability.
-:::step Condition: the swing reaches $\delta_{max} = \pi - \delta_1$ exactly with equal areas, where $P_m = P_{max}\sin\delta_1$; equal areas give
-$P_m(\delta_{max} - 0) = \int_0^{\delta_{max}}P_{max}\sin\delta\,d\delta$
-:::step Solve numerically
-$\delta_1 \approx 46.4^\circ$
-:::step $P_m = P_{max}\sin46.4^\circ$
-$0.724P_{max}$
-:::answer
-**About 72 % of $P_{max}$** — less than the steady-state limit.
-```
+The turbine input jumps from $P_{m0}$ to $P_{m1}$. The rotor was resting at $\delta_0$; the new balance point is $\delta_1$. Because of its inertia the rotor cannot jump there. It starts at $\delta_0$, where it is now short of electrical output ($P_m > P_e$), so it speeds up ($A_1$). It reaches $\delta_1$ running fast, so it **overshoots**, slowing down ($A_2$) until the areas match at $\delta_2$. Then it swings back and keeps rocking between $\delta_0$ and $\delta_2$ until damping settles it at $\delta_1$.
 
 ![Equal area criterion for a sudden increase in mechanical input](fig:c-ps12-eac)
 
-## Fault cleared on the same line
+```example A sudden step of input
+A machine with $\given{P_{max} = 2\ \text{pu}}$ sends $\given{0.5\ \text{pu}}$. The input is suddenly raised to $\given{1.0\ \text{pu}}$. Find how far the rotor swings and whether it stays in step.
+:::given $P_{max} = 2$, $P_m$: 0.5 → 1.0 pu
+:::find the farthest angle $\delta_2$
+:::step Old angle $\sin\delta_0 = 0.5/2$
+$\delta_0 = 14.48^\circ$ (0.2527 rad)
+:::step New balance $\sin\delta_1 = 1/2$
+$\delta_1 = 30^\circ$ (0.5236 rad)
+:::step $A_1 = \int_{\delta_0}^{\delta_1}(1 - 2\sin\delta)\,d\delta = (\delta_1 - \delta_0) - 2(\cos\delta_0 - \cos\delta_1)$
+$0.2709 - 2(0.9682 - 0.8660) = 0.0665$
+:::step Find $\delta_2$ with $A_2 = 2(\cos30^\circ - \cos\delta_2) - (\delta_2 - \delta_1) = 0.0665$ (trial)
+$\delta_2 \approx 46.4^\circ$
+:::step Compare with the limit $\delta_{max} = 180^\circ - 30^\circ$
+$46.4^\circ$ is far below $150^\circ$
+:::answer $\ans{\text{stable}}$: the rotor rocks between 14.5° and 46.4° and settles at 30°
+```
 
-Three curves: pre-fault $P_{max1}$, during fault $P_{max2}$ (smaller, zero for a 3-phase fault at the generator bus), post-fault $P_{max3}$.
+Notice the overshoot: the rotor swings about as far past 30° as it started below it. A step that looks safe for the new steady point can still throw the rotor beyond 90° on the way.
+
+```example Maximum sudden load from no load
+A machine on an infinite bus runs at no load ($\given{\delta_0 = 0}$), $P_e = P_{max}\sin\delta$. Find the largest sudden step of $P_m$ that keeps it stable.
+:::given $\delta_0 = 0$, $P_m = P_{max}\sin\delta_1$
+:::find the largest $P_m$
+:::step At the limit the swing just reaches $\delta_{max} = \pi - \delta_1$ with $A_1 = A_2$, so the whole area from 0 to $\delta_{max}$ cancels:
+$P_m\,\delta_{max} = \int_0^{\delta_{max}}P_{max}\sin\delta\,d\delta = P_{max}(1 - \cos\delta_{max})$
+:::step Put $P_m = P_{max}\sin\delta_1$ and $\delta_{max} = \pi - \delta_1$
+$\sin\delta_1(\pi - \delta_1) = 1 + \cos\delta_1$
+:::step Solve by trial
+$\delta_1 \approx 46.4^\circ$
+:::step $P_m = P_{max}\sin46.4^\circ$
+$0.724P_{max}$
+:::answer $\ans{\text{about } 72\%\text{ of } P_{max}}$, less than the steady-state limit
+```
+
+## A fault, and the race against the breaker
+
+Now the big one: a three-phase fault right at the generator''s terminals. During the fault the voltage there is zero, so **no power gets out at all**: $P_e = 0$. The whole of $P_m$ goes into speeding the rotor up. The breakers then clear the fault and the line returns (here we take the same curve before and after).
+
+![Three-phase fault with Pe = 0, cleared at the critical angle: A1 = A2 = 0.865](fig:c-ps12-fault)
+
+The longer the fault lasts, the further $\delta$ runs along the axis and the wider $A_1$ becomes, while the room left for $A_2$ shrinks. There is one clearing angle where they just match: the **critical clearing angle** $\delta_{cr}$.
+
+**Deriving $\delta_{cr}$.** With $P_m = P_{max}\sin\delta_0$ and $\delta_{max} = \pi - \delta_0$:
+
+- Gained during the fault (a rectangle, since $P_e = 0$): $A_1 = P_m(\delta_{cr} - \delta_0)$
+- Room after clearing: $A_2 = \int_{\delta_{cr}}^{\delta_{max}}(P_{max}\sin\delta - P_m)\,d\delta = P_{max}(\cos\delta_{cr} - \cos\delta_{max}) - P_m(\delta_{max} - \delta_{cr})$
+
+Set $A_1 = A_2$. The $P_m\delta_{cr}$ terms cancel, and $\cos\delta_{max} = -\cos\delta_0$:
+$$P_m(\pi - 2\delta_0) = P_{max}(\cos\delta_{cr} + \cos\delta_0)$$
+Divide by $P_{max}$ and use $P_m/P_{max} = \sin\delta_0$.
+
+**Deriving $t_{cr}$.** During the fault $P_a = P_m$ is constant, so the rotor has a steady acceleration, just like a stone falling under gravity:
+$$\frac{d^2\delta}{dt^2} = \frac{\omega_sP_m}{2H}\quad\Rightarrow\quad \delta = \delta_0 + \frac{\omega_sP_m}{4H}t^2$$
+Put $\delta = \delta_{cr}$ and solve for $t$.
 
 ```formula
 Critical clearing angle for a 3-phase fault at the sending end ($P_e = 0$ during fault), same pre- and post-fault curve:
@@ -10306,10 +10493,58 @@ $$t_{cr} = \sqrt{\frac{4H(\delta_{cr} - \delta_0)}{\omega_sP_m}}$$
 ($\delta$ in radians, $\omega_s = 2\pi f$.)
 ```
 
+```example Critical clearing angle and time
+A $\given{50\ \text{Hz}}$ generator with $\given{H = 5\ \text{s}}$ sends $\given{1\ \text{pu}}$ over a link with $\given{P_{max} = 2\ \text{pu}}$. A three-phase fault at its terminals stops all power transfer until cleared; the link is the same afterwards. Find the critical clearing angle and time.
+:::given $P_m = 1$, $P_{max} = 2$ pu, $H = 5$ s, $f = 50$ Hz
+:::find $\delta_{cr}$ and $t_{cr}$
+:::step $\sin\delta_0 = 1/2$
+$\delta_0 = 30^\circ = 0.5236$ rad
+:::step $\fx{\cos\delta_{cr} = (\pi - 2\delta_0)\sin\delta_0 - \cos\delta_0} = (2.0944)(0.5) - 0.8660$
+$0.1812$, so $\delta_{cr} = 79.56^\circ$
+:::step Check: $A_1 = 1\times(79.56^\circ - 30^\circ)$ in radians
+$0.865$
+:::step $A_2 = 2(\cos79.56^\circ + \cos30^\circ) - (150^\circ - 79.56^\circ)$ in radians
+$2.0945 - 1.2294 = 0.865$ (equal, as it should be)
+:::step $\fx{t_{cr} = \sqrt{4H(\delta_{cr} - \delta_0)/\omega_sP_m}} = \sqrt{4\times5\times0.865/314.16}$
+$\sqrt{0.0551} = 0.235$ s
+:::answer $\ans{\delta_{cr} = 79.6^\circ,\ t_{cr} \approx 0.235\ \text{s}}$ (about 12 cycles)
+```
+
+![During the fault the angle runs away faster and faster; it reaches 79.6° at 0.235 s](fig:c-ps12-clock)
+
+The curve explains why fast breakers matter so much. Because $\delta$ grows with $t^2$, the first tenth of a second costs only 9° (30° to 39°). The next tenth costs 27° more. A breaker that clears in 0.1 s (5 cycles) leaves $A_1 = 0.157$ against 1.35 of room: a big margin. One that takes 0.25 s loses the machine.
+
+## When some power still gets out during the fault
+
+Most faults are not a dead short at the generator terminals. A fault out on a line, or an unsymmetrical fault, still lets some power through: during the fault $P_e = P_{2}\sin\delta$ with $P_2$ smaller than before. And clearing it often means tripping the faulted line, so after the fault the curve is lower than before: $P_e = P_3\sin\delta$. Three curves, one for each stage.
+
+The same area balance, done with these curves ($\delta_{max} = \pi - \sin^{-1}(P_m/P_3)$ now comes from the post-fault curve), gives the general result:
+
+```formula
+General critical clearing angle (during-fault curve $P_2$, post-fault curve $P_3$):
+$$\cos\delta_{cr} = \frac{P_m(\delta_{max} - \delta_0) + P_3\cos\delta_{max} - P_2\cos\delta_0}{P_3 - P_2}$$
+with $\delta_{max} = 180^\circ - \sin^{-1}(P_m/P_3)$. Put $P_2 = 0$ and $P_3 = P_{max}$ to get back the simple formula. There is no simple time formula here: $P_a$ changes with $\delta$ during the fault, so the time needs a step-by-step solution.
+```
+
+```example A fault on one of two parallel lines
+Before the fault $\given{P_{max} = 2}$ and $\given{P_m = 1}$ pu. During the fault the link can carry $\given{P_2 = 0.5\sin\delta}$. The faulted line is then tripped, leaving $\given{P_3 = 1.5\sin\delta}$. Find the critical clearing angle.
+:::given $P_m = 1$, $\delta_0 = 30^\circ$, $P_2 = 0.5$, $P_3 = 1.5$
+:::find $\delta_{cr}$
+:::step Post-fault limit $\delta_{max} = 180^\circ - \sin^{-1}(1/1.5)$
+$180^\circ - 41.81^\circ = 138.19^\circ$ (2.4119 rad)
+:::step Numerator $1\times(2.4119 - 0.5236) + 1.5\cos138.19^\circ - 0.5\cos30^\circ$
+$1.8883 - 1.1180 - 0.4330 = 0.3372$
+:::step Divide by $P_3 - P_2 = 1.0$
+$\cos\delta_{cr} = 0.3372$
+:::answer $\ans{\delta_{cr} \approx 70.3^\circ}$
+```
+
+Compare with 79.6° for the same machine with the line intact after the fault. Losing a line lowers the post-fault curve, shrinks the room for $A_2$, and so the breaker must act earlier even though some power gets out during the fault.
+
 ```remember
 - **Critical clearing angle/time:** the fault must be cleared before this, or the machine loses synchronism.
-- Faster clearing → smaller $A_1$ → more stable.
-- If one of two parallel lines trips (no fault), the post-fault $P_{max}$ falls; the rotor swings past the new equilibrium and oscillates about it if stable.
+- Faster clearing → smaller $A_1$ → more stable. $\delta$ grows with $t^2$ during the fault, so each extra cycle costs more than the last.
+- If one of two parallel lines trips (no fault), the post-fault $P_{max}$ falls; the rotor swings past the new balance point and oscillates about it if stable.
 ```
 
 ```watchout
@@ -10319,14 +10554,36 @@ The equal area criterion directly applies to **one machine – infinite bus** or
 ## How the exam asks it
 
 ```remember
+- $A_1 = A_2$ comes from multiplying the swing equation by $2\,d\delta/dt$ and integrating: the swing stops when the net area is zero.
 - Stable if the decelerating area $A_2$ can equal the accelerating area $A_1$ before $\delta$ reaches $\delta_{max} = 180° - \delta_1$.
 - Critical clearing angle: the largest angle at which the fault can be cleared and still keep $A_1 = A_2$.
-- Fault with zero transfer during the fault: $\cos\delta_{cr} = (\pi - 2\delta_0)\sin\delta_0 - \cos\delta_0$.
-- Critical clearing **time** comes from the angle using the swing equation; faster breakers give more margin.
+- Fault with zero transfer during the fault: $\cos\delta_{cr} = (\pi - 2\delta_0)\sin\delta_0 - \cos\delta_0$; $t_{cr} = \sqrt{4H(\delta_{cr}-\delta_0)/\omega_sP_m}$.
+- Largest sudden load from no load: about 72 % of $P_{max}$.
 ```
 
 **Typical GATE-style question:** *"The equal area criterion is used to judge the… of a single machine connected to an infinite bus."* **Transient stability.**
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps12-equal-area') AND cs.slug = 'main'), 'c-ps12-valley', '<svg xmlns="http://www.w3.org/2000/svg" width="560" viewBox="0 0 560 335">
+<line x1="70.0" y1="245.0" x2="500.0" y2="245.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="502.0,245.0 496.0,242.0 496.0,248.0" fill="currentColor"/>
+<line x1="70.0" y1="245.0" x2="70.0" y2="47.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="70.0,45.0 67.0,51.0 73.0,51.0" fill="currentColor"/>
+<text x="500.0" y="275.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">δ (degrees)</text>
+<text x="76.0" y="47.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">stored-energy height (pu·rad)</text>
+<polyline points="70.0,212.6 73.5,215.8 77.0,218.9 80.5,221.8 84.0,224.5 87.5,227.0 91.0,229.4 94.5,231.6 98.0,233.6 101.5,235.5 105.0,237.1 108.5,238.7 112.0,240.0 115.5,241.2 119.0,242.2 122.5,243.1 126.0,243.8 129.5,244.3 133.0,244.7 136.5,244.9 140.0,245.0 143.5,244.9 147.0,244.7 150.5,244.3 154.0,243.8 157.5,243.2 161.0,242.4 164.5,241.5 168.0,240.4 171.5,239.2 175.0,237.9 178.5,236.5 182.0,234.9 185.5,233.2 189.0,231.5 192.5,229.6 196.0,227.6 199.5,225.5 203.0,223.3 206.5,221.0 210.0,218.6 213.5,216.1 217.0,213.6 220.5,210.9 224.0,208.2 227.5,205.5 231.0,202.6 234.5,199.7 238.0,196.7 241.5,193.7 245.0,190.7 248.5,187.5 252.0,184.4 255.5,181.2 259.0,178.0 262.5,174.7 266.0,171.5 269.5,168.2 273.0,164.9 276.5,161.6 280.0,158.3 283.5,154.9 287.0,151.6 290.5,148.3 294.0,145.0 297.5,141.8 301.0,138.5 304.5,135.3 308.0,132.1 311.5,129.0 315.0,125.8 318.5,122.8 322.0,119.8 325.5,116.8 329.0,113.9 332.5,111.0 336.0,108.3 339.5,105.6 343.0,102.9 346.5,100.4 350.0,97.9 353.5,95.5 357.0,93.2 360.5,91.0 364.0,88.9 367.5,86.9 371.0,85.0 374.5,83.3 378.0,81.6 381.5,80.0 385.0,78.6 388.5,77.3 392.0,76.1 395.5,75.0 399.0,74.1 402.5,73.3 406.0,72.7 409.5,72.2 413.0,71.8 416.5,71.6 420.0,71.5 423.5,71.6 427.0,71.8 430.5,72.2 434.0,72.7 437.5,73.4 441.0,74.3 444.5,75.3 448.0,76.5 451.5,77.8 455.0,79.4 458.5,81.0 462.0,82.9 465.5,84.9 469.0,87.1 472.5,89.5 476.0,92.0 479.5,94.7 483.0,97.6 486.5,100.7 490.0,103.9" fill="none" stroke="#2f6bff" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="140.0" cy="236.0" r="9.0" stroke="#d9822b" stroke-width="1.5" fill="#d9822b" fill-opacity="0.8"/>
+<circle cx="420.0" cy="71.5" r="5" fill="#e5484d"/>
+<line x1="140.0" y1="71.5" x2="420.0" y2="71.5" stroke="#e5484d" stroke-width="1.4" stroke-dasharray="5 4"/>
+<line x1="163.3" y1="245.0" x2="163.3" y2="82.5" stroke="#e5484d" stroke-width="1.6"/><polygon points="163.3,73.5 167.4,82.5 159.3,82.5" fill="#e5484d"/>
+<text x="168.0" y="156.3" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">1.37</text>
+<text x="140.0" y="263.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">30°: valley floor</text>
+<text x="420.0" y="59.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">lip at 150°</text>
+<text x="485.3" y="121.6" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#e5484d">past the lip it rolls away</text>
+<text x="270.0" y="290.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">Pm = 1, Pmax = 2: the rotor rests at the bottom.</text>
+<text x="270.0" y="305.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">a disturbance gives it a kick of energy (area A1).</text>
+<text x="270.0" y="320.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">less than the lip height: it rolls back and forth. More: it goes over.</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps12-equal-area') AND cs.slug = 'main'), 'c-ps12-eac', '<svg xmlns="http://www.w3.org/2000/svg" width="640" viewBox="0 0 640 340">
 <line x1="60.0" y1="300.0" x2="509.0" y2="300.0" stroke="currentColor" stroke-width="1.2"/><polygon points="516.0,300.0 509.0,303.1 509.0,296.9" fill="currentColor"/>
 <line x1="60.0" y1="300.0" x2="60.0" y2="77.0" stroke="currentColor" stroke-width="1.2"/><polygon points="60.0,70.0 63.1,77.0 56.9,77.0" fill="currentColor"/>
@@ -10353,62 +10610,156 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="430.0" y="50.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">A2: rotor slows down (Pe &gt; Pm)</text>
 <text x="430.0" y="70.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">stable if A2 can grow as large as A1 before δ critical</text>
 </svg>
-', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps12-equal-area') AND cs.slug = 'main'), 'c-ps12-fault', '<svg xmlns="http://www.w3.org/2000/svg" width="540" viewBox="0 0 540 350">
+<line x1="70.0" y1="255.0" x2="500.0" y2="255.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="502.0,255.0 496.0,252.0 496.0,258.0" fill="currentColor"/>
+<line x1="70.0" y1="255.0" x2="70.0" y2="47.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="70.0,45.0 67.0,51.0 73.0,51.0" fill="currentColor"/>
+<text x="500.0" y="285.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">δ (degrees)</text>
+<text x="76.0" y="47.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">P (pu)</text>
+<polygon points="140.0,255.0 140.0,168.0 255.6,168.0 255.6,255.0" stroke="#e5484d" stroke-width="0" fill="#e5484d" fill-opacity="0.3"/>
+<polygon points="255.6,84.0 258.4,83.4 261.1,82.8 263.9,82.4 266.6,82.0 269.3,81.6 272.1,81.4 274.8,81.2 277.6,81.1 280.3,81.1 283.0,81.1 285.8,81.2 288.5,81.4 291.3,81.7 294.0,82.0 296.7,82.4 299.5,82.9 302.2,83.5 304.9,84.1 307.7,84.8 310.4,85.6 313.2,86.4 315.9,87.3 318.6,88.3 321.4,89.4 324.1,90.5 326.9,91.7 329.6,92.9 332.3,94.2 335.1,95.6 337.8,97.1 340.6,98.6 343.3,100.2 346.0,101.9 348.8,103.6 351.5,105.4 354.3,107.2 357.0,109.1 359.7,111.1 362.5,113.1 365.2,115.2 368.0,117.4 370.7,119.6 373.4,121.9 376.2,124.2 378.9,126.6 381.6,129.0 384.4,131.5 387.1,134.0 389.9,136.6 392.6,139.2 395.3,141.9 398.1,144.6 400.8,147.4 403.6,150.2 406.3,153.1 409.0,156.0 411.8,159.0 414.5,161.9 417.3,165.0 420.0,168.0 420.0,168.0 255.6,168.0" stroke="#1f9d55" stroke-width="0" fill="#1f9d55" fill-opacity="0.3"/>
+<polyline points="70.0,255.0 73.5,250.4 77.0,245.9 80.5,241.4 84.0,236.8 87.5,232.3 91.0,227.8 94.5,223.3 98.0,218.8 101.5,214.4 105.0,210.0 108.5,205.6 112.0,201.3 115.5,196.9 119.0,192.7 122.5,188.4 126.0,184.3 129.5,180.1 133.0,176.0 136.5,172.0 140.0,168.0 143.5,164.1 147.0,160.3 150.5,156.5 154.0,152.8 157.5,149.1 161.0,145.6 164.5,142.1 168.0,138.6 171.5,135.3 175.0,132.0 178.5,128.8 182.0,125.8 185.5,122.8 189.0,119.8 192.5,117.0 196.0,114.3 199.5,111.7 203.0,109.1 206.5,106.7 210.0,104.4 213.5,102.2 217.0,100.0 220.5,98.0 224.0,96.1 227.5,94.3 231.0,92.6 234.5,91.1 238.0,89.6 241.5,88.2 245.0,87.0 248.5,85.9 252.0,84.9 255.5,84.0 259.0,83.2 262.5,82.6 266.0,82.0 269.5,81.6 273.0,81.3 276.5,81.1 280.0,81.1 283.5,81.1 287.0,81.3 290.5,81.6 294.0,82.0 297.5,82.6 301.0,83.2 304.5,84.0 308.0,84.9 311.5,85.9 315.0,87.0 318.5,88.2 322.0,89.6 325.5,91.1 329.0,92.6 332.5,94.3 336.0,96.1 339.5,98.0 343.0,100.0 346.5,102.2 350.0,104.4 353.5,106.7 357.0,109.1 360.5,111.7 364.0,114.3 367.5,117.0 371.0,119.8 374.5,122.8 378.0,125.8 381.5,128.8 385.0,132.0 388.5,135.3 392.0,138.6 395.5,142.1 399.0,145.6 402.5,149.1 406.0,152.8 409.5,156.5 413.0,160.3 416.5,164.1 420.0,168.0 423.5,172.0 427.0,176.0 430.5,180.1 434.0,184.3 437.5,188.4 441.0,192.7 444.5,196.9 448.0,201.3 451.5,205.6 455.0,210.0 458.5,214.4 462.0,218.8 465.5,223.3 469.0,227.8 472.5,232.3 476.0,236.8 479.5,241.4 483.0,245.9 486.5,250.4 490.0,255.0" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="70.0" y1="168.0" x2="490.0" y2="168.0" stroke="#8a8f98" stroke-width="1.6" stroke-dasharray="7 5"/>
+<text x="494.0" y="172.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">Pm = 1</text>
+<polyline points="140.0,168.0 140.0,252.0 255.6,252.0 255.6,84.0" fill="none" stroke="#d9822b" stroke-width="2.6" stroke-linejoin="round"/>
+<line x1="175.0" y1="252.0" x2="205.7" y2="252.0" stroke="#d9822b" stroke-width="2.2"/><polygon points="214.7,252.0 205.7,256.1 205.7,247.9" fill="#d9822b"/>
+<text x="198.3" y="211.5" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">A1 = 0.865</text>
+<text x="331.3" y="137.6" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">A2 = 0.865</text>
+<text x="140.0" y="271.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">δ0 = 30</text>
+<text x="255.6" y="271.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">δcr = 79.6</text>
+<text x="420.0" y="271.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">δmax = 150</text>
+<text x="280.0" y="63.7" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">before and after the fault: P = 2 sin δ</text>
+<text x="270.0" y="305.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">during the fault no power gets out (orange path along the axis),</text>
+<text x="270.0" y="320.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">so all of Pm speeds the rotor up. Cleared at 79.6°, the green room</text>
+<text x="270.0" y="335.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">left above Pm is just big enough to take it all back.</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps12-equal-area') AND cs.slug = 'main'), 'c-ps12-clock', '<svg xmlns="http://www.w3.org/2000/svg" width="520" viewBox="0 0 520 320">
+<line x1="70.0" y1="245.0" x2="480.0" y2="245.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="482.0,245.0 476.0,242.0 476.0,248.0" fill="currentColor"/>
+<line x1="70.0" y1="245.0" x2="70.0" y2="47.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="70.0,45.0 67.0,51.0 73.0,51.0" fill="currentColor"/>
+<text x="480.0" y="275.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">time after the fault (s)</text>
+<text x="76.0" y="47.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">δ (degrees)</text>
+<polyline points="70.0,193.2 73.0,193.2 76.0,193.2 79.0,193.1 82.0,193.1 85.0,193.0 88.0,192.9 91.0,192.8 94.0,192.7 97.0,192.5 100.0,192.4 103.0,192.2 106.0,192.0 109.0,191.9 112.0,191.6 115.0,191.4 118.0,191.2 121.0,190.9 124.0,190.6 127.0,190.3 130.0,190.0 133.0,189.7 136.0,189.4 139.0,189.0 142.0,188.6 145.0,188.3 148.0,187.9 151.0,187.4 154.0,187.0 157.0,186.6 160.0,186.1 163.0,185.6 166.0,185.1 169.0,184.6 172.0,184.1 175.0,183.5 178.0,183.0 181.0,182.4 184.0,181.8 187.0,181.2 190.0,180.6 193.0,180.0 196.0,179.3 199.0,178.6 202.0,177.9 205.0,177.2 208.0,176.5 211.0,175.8 214.0,175.0 217.0,174.3 220.0,173.5 223.0,172.7 226.0,171.9 229.0,171.1 232.0,170.2 235.0,169.4 238.0,168.5 241.0,167.6 244.0,166.7 247.0,165.8 250.0,164.9 253.0,163.9 256.0,162.9 259.0,161.9 262.0,160.9 265.0,159.9 268.0,158.9 271.0,157.9 274.0,156.8 277.0,155.7 280.0,154.6 283.0,153.5 286.0,152.4 289.0,151.2 292.0,150.1 295.0,148.9 298.0,147.7 301.0,146.5 304.0,145.3 307.0,144.1 310.0,142.8 313.0,141.5 316.0,140.3 319.0,139.0 322.0,137.7 325.0,136.3 328.0,135.0 331.0,133.6 334.0,132.2 337.0,130.8 340.0,129.4 343.0,128.0 346.0,126.6 349.0,125.1 352.0,123.6 355.0,122.2 358.0,120.7 361.0,119.1 364.0,117.6 367.0,116.0 370.0,114.5 373.0,112.9 376.0,111.3 379.0,109.7 382.0,108.1 385.0,106.4 388.0,104.8 391.0,103.1 394.0,101.4 397.0,99.7 400.0,98.0 403.0,96.2 406.0,94.5 409.0,92.7 412.0,90.9 415.0,89.1 418.0,87.3 421.0,85.5 424.0,83.6 427.0,81.7 430.0,79.9" fill="none" stroke="#e5484d" stroke-width="2.6" stroke-linejoin="round"/>
+<line x1="70.0" y1="107.6" x2="470.0" y2="107.6" stroke="#1f9d55" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="470.0" y="99.6" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">δcr = 79.6°</text>
+<circle cx="203.3" cy="177.6" r="5" fill="#8e4ec6"/>
+<line x1="203.3" y1="245.0" x2="203.3" y2="177.6" stroke="#8a8f98" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="195.3" y="169.6" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#8e4ec6" font-weight="bold">0.1 s: 39°</text>
+<circle cx="382.9" cy="107.6" r="5" fill="#8e4ec6"/>
+<line x1="382.9" y1="245.0" x2="382.9" y2="107.6" stroke="#8a8f98" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="374.9" y="99.6" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#8e4ec6" font-weight="bold">0.235 s</text>
+<text x="203.3" y="261.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">0.1</text>
+<text x="336.7" y="261.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">0.2</text>
+<text x="470.0" y="261.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">0.3</text>
+<text x="62.0" y="197.2" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">30</text>
+<text x="62.0" y="145.4" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">60</text>
+<text x="62.0" y="93.5" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">90</text>
+<text x="260.0" y="300.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">δ = δ0 + (ωs·Pm / 4H)·t²: slow at first, then faster and faster</text>
+<text x="260.0" y="315.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">H = 5 s, Pm = 1 pu, 50 Hz: the breaker has about 0.23 s (12 cycles)</text>
+</svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps12-improvement'), 1, 'Improving stability', '## Three ways to win the tug of war
 
-Looking at the equal area picture, there are only three ways to make a system more stable: make the power-angle curve **taller** (so there is more room for $A_2$), make the accelerating area $A_1$ **smaller**, or **clear the fault sooner** so $A_1$ has less time to grow. Every practical method falls into one of these three.
+Look at the equal area picture again. The rotor is safe when the energy it gains ($A_1$) is less than the room it has to give that energy back ($A_2$). So there are only three things an engineer can do:
 
-## How to improve transient stability
+1. **Make the curve taller** (raise $P_{max} = EV/X$), so there is more room for $A_2$.
+2. **Make $A_1$ smaller**, by cutting the power that speeds the rotor up during the fault.
+3. **Clear the fault sooner**, so $A_1$ has less time to grow.
 
-All methods either **increase $P_{max}$**, **reduce the accelerating power during the fault**, or **clear the fault faster**.
+Every practical method is one of these three. Once you know which one a method belongs to, you know why it works.
 
-```remember
-**Faster clearing**
-- High-speed circuit breakers and relays (2–3 cycles).
-- **Auto-reclosing** (most line faults are temporary).
-- **Single-pole switching:** most faults are single line-to-ground; opening only the faulted phase lets the healthy phases keep carrying power during the dead time → much smaller accelerating area.
+## Route 1: a taller power-angle curve
 
-**Raise the power transfer limit ($P_{max} = EV/X$)**
-- **Series capacitors**, parallel lines, bundled conductors (lower X).
-- Higher transmission voltage.
-- **Fast-acting excitation** (raises E quickly during the fault).
-- Shunt compensation (SVC, STATCOM) holding bus voltages.
+$P_{max} = EV/X$, so raise $E$ or $V$, or lower $X$. A taller curve helps twice. The same load now sits lower on the curve (smaller $\delta_0$), and there is far more space above $P_m$.
 
-**Reduce the accelerating power**
-- **Fast valving** of the turbine (reduce $P_m$ quickly).
-- **Braking resistors** switched at the generator terminals to absorb power.
-- Generator tripping / load shedding in special schemes.
+![A taller curve leaves more room: X = 0.6 against X = 0.4](fig:c-ps12-taller)
 
-**Machines**
-- Higher inertia (larger H) — slower swings (costly).
-- Lower generator reactance.
+```example What a series capacitor buys
+A $\given{50\ \text{Hz}}$ machine with $\given{H = 5\ \text{s}}$, $\given{E = 1.2,\ V = 1.0\ \text{pu}}$ sends $\given{1\ \text{pu}}$ through $\given{X = 0.6\ \text{pu}}$. A series capacitor cuts the reactance to $\given{0.4\ \text{pu}}$. For a three-phase terminal fault ($P_e = 0$), compare the critical clearing time before and after.
+:::given $E = 1.2$, $V = 1$, $P_m = 1$ pu; $X$: 0.6 → 0.4; $H = 5$ s
+:::find $t_{cr}$ in both cases
+:::step Before: $P_{max} = 1.2/0.6 = 2$, $\delta_0 = 30^\circ$; from the previous lesson
+$\delta_{cr} = 79.56^\circ$, $t_{cr} = 0.235$ s
+:::step After: $P_{max} = 1.2/0.4$
+$3$ pu, $\sin\delta_0 = 1/3$, $\delta_0 = 19.47^\circ$ (0.3398 rad)
+:::step $\fx{\cos\delta_{cr} = (\pi - 2\delta_0)\sin\delta_0 - \cos\delta_0} = (2.4619)(0.3333) - 0.9428$
+$-0.1222$, so $\delta_{cr} = 97.02^\circ$
+:::step $t_{cr} = \sqrt{4\times5\times(97.02^\circ - 19.47^\circ)/314.16}$ with the angle 1.3534 rad
+$\sqrt{0.0862} = 0.294$ s
+:::answer $\ans{0.235\ \text{s} \to 0.294\ \text{s}}$: the breaker gets about 3 more cycles
 ```
 
+Ways to raise the curve, and why each works:
+
+- **Series capacitors:** their negative reactance cancels part of the line''s $X$.
+- **Parallel lines, bundled conductors:** both lower the total $X$.
+- **Higher transmission voltage:** $P_{max}$ grows with $V^2$ for the same line.
+- **Fast-acting excitation:** raises $E$ quickly during and just after the fault, lifting the curve exactly when it is needed. It must be fast (static exciters); a slow exciter acts after the swing is already decided.
+- **Shunt compensation (SVC, STATCOM):** holds the bus voltages up, so $V$ does not sag during the swing.
+- **Lower generator reactance:** part of $X$ is inside the machine itself.
+
+## Route 2: a smaller accelerating area
+
+During a terminal fault $A_1 = P_m(\delta_{cr} - \delta_0)$, so the energy gained is set by $P_m$, the push that the grid can no longer resist. Cut that push, or give the rotor something else to push against.
+
+- **Fast valving:** the turbine''s steam valves close quickly for a moment, so $P_m$ drops and the rotor gains less energy per degree.
+- **Braking resistors:** resistors switched in at the generator terminals during the fault. They give the rotor an electrical load to work against when the grid cannot take power, like pressing a bicycle''s brake while going downhill.
+- **Generator tripping / load shedding** in special protection schemes, as a last resort.
+
 ```watchout
-- **Increasing** turbine input (opening the valve) during a fault makes stability **worse**.
+- **Increasing** turbine input (opening the valve) during a fault makes stability **worse**: it makes $A_1$ bigger.
 - Excitation helps transient stability only if it is fast (static exciters).
 ```
 
+## Route 3: clear the fault sooner
+
+During a fault $\delta$ grows with $t^2$, so every cycle saved early is worth a lot.
+
+- **High-speed relays and circuit breakers** (2–3 cycles): $A_1$ is cut off before it grows.
+- **Single-pole switching:** most faults are single line-to-ground. Opening only the faulted phase means the two healthy phases keep carrying power during the dead time. In equal-area terms the "during" curve is not zero but a good fraction of the full curve, so $A_1$ is much smaller than when all three phases are opened.
+- **Auto-reclosing:** most line faults are temporary (a flashover, a bird, a branch). Reclosing after a short dead time brings the full curve back quickly instead of leaving the system on the lower one-line-out curve.
+
+## Heavier rotors: why H helps
+
+From $t_{cr} = \sqrt{4H(\delta_{cr} - \delta_0)/\omega_sP_m}$, the critical clearing **angle** does not depend on $H$ at all (it comes only from the curve), but the **time** to reach it grows with $\sqrt{H}$. A heavier rotor accelerates more slowly, so the breaker has longer.
+
+```example Doubling the inertia
+The machine above ($P_{max} = 2$, $P_m = 1$) has $t_{cr} = \given{0.235\ \text{s}}$ with $\given{H = 5\ \text{s}}$. What is $t_{cr}$ if $H$ were $\given{10\ \text{s}}$?
+:::given $t_{cr} = 0.235$ s at $H = 5$ s
+:::find $t_{cr}$ at $H = 10$ s
+:::step $t_{cr}$ is proportional to $\sqrt{H}$, so multiply by $\sqrt{10/5}$
+$0.235\times1.414$
+:::answer $\ans{t_{cr} \approx 0.332\ \text{s}}$ (same $\delta_{cr} = 79.6^\circ$)
+```
+
+Heavier rotors cost a lot, so this is a design choice, not something added later.
+
 ## Steady-state stability margin
+
+For slow changes the limit is the top of the curve. The margin says how far below it we run.
 
 ```formula
 $$\text{Margin} = \frac{P_{max} - P_0}{P_{max}}\times100\%$$
 Operating at a smaller $\delta_0$ (well below 90°) leaves more room for disturbances; lines are usually run at $\delta$ of 30–45°.
 ```
 
+Why 30–45° and not closer to 90°? Two reasons from this chapter. Near 90° the spring stiffness $P_s = P_{max}\cos\delta_0$ is almost zero, so small disturbances are barely pulled back. And a sudden step can overshoot by as much again as the step itself, so a machine running at 70° may swing past 90° on the very first swing.
+
 ```example Margin
-:::given
-$E = 1.2$ pu, $V = 1.0$ pu, $X = 0.6$ pu; load 1.0 pu.
-:::find
-Operating angle and steady-state margin.
+A machine has $\given{E = 1.2\ \text{pu}}$, $\given{V = 1.0\ \text{pu}}$, $\given{X = 0.6\ \text{pu}}$ and carries $\given{1.0\ \text{pu}}$. Find the operating angle and the steady-state margin.
+:::given $E = 1.2$, $V = 1.0$, $X = 0.6$, $P_0 = 1.0$ pu
+:::find $\delta_0$ and the margin
 :::step $P_{max} = EV/X = 1.2/0.6$
 $2.0$ pu
 :::step $\sin\delta_0 = 1.0/2.0$
 $\delta_0 = 30^\circ$
 :::step Margin $= (2.0 - 1.0)/2.0$
 $50\%$
-:::answer
-**$\delta_0 = 30^\circ$; margin 50 %.**
+:::answer $\ans{\delta_0 = 30^\circ;\ \text{margin } 50\%}$
 ```
 
 ## How the exam asks it
@@ -10417,11 +10768,34 @@ $50\%$
 - Taller curve: higher voltage, lower reactance (parallel lines, series capacitors, bundled conductors), fast excitation.
 - Smaller $A_1$: fast valving, braking resistors.
 - Faster clearing: fast breakers and relays, single-pole switching, auto-reclosing.
-- Higher inertia $H$ slows the swing and raises the critical clearing time.
+- Higher inertia $H$ slows the swing: $t_{cr}$ grows with $\sqrt{H}$, while $\delta_{cr}$ does not change.
 ```
 
 **Typical GATE-style question:** *"Which of these improves transient stability: series capacitor, shunt reactor, higher line reactance?"* **Series capacitor.**
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps12-improvement') AND cs.slug = 'main'), 'c-ps12-taller', '<svg xmlns="http://www.w3.org/2000/svg" width="540" viewBox="0 0 540 325">
+<line x1="70.0" y1="255.0" x2="500.0" y2="255.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="502.0,255.0 496.0,252.0 496.0,258.0" fill="currentColor"/>
+<line x1="70.0" y1="255.0" x2="70.0" y2="47.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="70.0,45.0 67.0,51.0 73.0,51.0" fill="currentColor"/>
+<text x="500.0" y="285.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">δ (degrees)</text>
+<text x="76.0" y="47.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">P (pu)</text>
+<polyline points="70.0,255.0 73.5,251.8 77.0,248.7 80.5,245.5 84.0,242.3 87.5,239.2 91.0,236.0 94.5,232.9 98.0,229.8 101.5,226.7 105.0,223.6 108.5,220.6 112.0,217.5 115.5,214.5 119.0,211.6 122.5,208.6 126.0,205.7 129.5,202.8 133.0,200.0 136.5,197.2 140.0,194.4 143.5,191.7 147.0,189.0 150.5,186.3 154.0,183.8 157.5,181.2 161.0,178.7 164.5,176.3 168.0,173.9 171.5,171.6 175.0,169.3 178.5,167.1 182.0,164.9 185.5,162.8 189.0,160.8 192.5,158.8 196.0,156.9 199.5,155.1 203.0,153.3 206.5,151.6 210.0,150.0 213.5,148.5 217.0,147.0 220.5,145.6 224.0,144.3 227.5,143.0 231.0,141.8 234.5,140.7 238.0,139.7 241.5,138.8 245.0,137.9 248.5,137.1 252.0,136.4 255.5,135.8 259.0,135.3 262.5,134.8 266.0,134.5 269.5,134.2 273.0,134.0 276.5,133.8 280.0,133.8 283.5,133.8 287.0,134.0 290.5,134.2 294.0,134.5 297.5,134.8 301.0,135.3 304.5,135.8 308.0,136.4 311.5,137.1 315.0,137.9 318.5,138.8 322.0,139.7 325.5,140.7 329.0,141.8 332.5,143.0 336.0,144.3 339.5,145.6 343.0,147.0 346.5,148.5 350.0,150.0 353.5,151.6 357.0,153.3 360.5,155.1 364.0,156.9 367.5,158.8 371.0,160.8 374.5,162.8 378.0,164.9 381.5,167.1 385.0,169.3 388.5,171.6 392.0,173.9 395.5,176.3 399.0,178.7 402.5,181.2 406.0,183.8 409.5,186.3 413.0,189.0 416.5,191.7 420.0,194.4 423.5,197.2 427.0,200.0 430.5,202.8 434.0,205.7 437.5,208.6 441.0,211.6 444.5,214.5 448.0,217.5 451.5,220.6 455.0,223.6 458.5,226.7 462.0,229.8 465.5,232.9 469.0,236.0 472.5,239.2 476.0,242.3 479.5,245.5 483.0,248.7 486.5,251.8 490.0,255.0" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="70.0,255.0 73.5,250.2 77.0,245.5 80.5,240.7 84.0,236.0 87.5,231.3 91.0,226.6 94.5,221.9 98.0,217.2 101.5,212.6 105.0,207.9 108.5,203.4 112.0,198.8 115.5,194.3 119.0,189.8 122.5,185.4 126.0,181.0 129.5,176.7 133.0,172.5 136.5,168.2 140.0,164.1 143.5,160.0 147.0,156.0 150.5,152.0 154.0,148.1 157.5,144.3 161.0,140.6 164.5,136.9 168.0,133.3 171.5,129.8 175.0,126.4 178.5,123.1 182.0,119.9 185.5,116.7 189.0,113.7 192.5,110.8 196.0,107.9 199.5,105.2 203.0,102.5 206.5,100.0 210.0,97.5 213.5,95.2 217.0,93.0 220.5,90.9 224.0,88.9 227.5,87.0 231.0,85.3 234.5,83.6 238.0,82.1 241.5,80.7 245.0,79.4 248.5,78.2 252.0,77.2 255.5,76.2 259.0,75.4 262.5,74.7 266.0,74.2 269.5,73.7 273.0,73.4 276.5,73.2 280.0,73.2 283.5,73.2 287.0,73.4 290.5,73.7 294.0,74.2 297.5,74.7 301.0,75.4 304.5,76.2 308.0,77.2 311.5,78.2 315.0,79.4 318.5,80.7 322.0,82.1 325.5,83.6 329.0,85.3 332.5,87.0 336.0,88.9 339.5,90.9 343.0,93.0 346.5,95.2 350.0,97.5 353.5,100.0 357.0,102.5 360.5,105.2 364.0,107.9 367.5,110.8 371.0,113.7 374.5,116.7 378.0,119.9 381.5,123.1 385.0,126.4 388.5,129.8 392.0,133.3 395.5,136.9 399.0,140.6 402.5,144.3 406.0,148.1 409.5,152.0 413.0,156.0 416.5,160.0 420.0,164.1 423.5,168.2 427.0,172.5 430.5,176.7 434.0,181.0 437.5,185.4 441.0,189.8 444.5,194.3 448.0,198.8 451.5,203.4 455.0,207.9 458.5,212.6 462.0,217.2 465.5,221.9 469.0,226.6 472.5,231.3 476.0,236.0 479.5,240.7 483.0,245.5 486.5,250.2 490.0,255.0" fill="none" stroke="#1f9d55" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="70.0" y1="194.4" x2="490.0" y2="194.4" stroke="#8a8f98" stroke-width="1.6" stroke-dasharray="7 5"/>
+<text x="494.0" y="198.4" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">Pm = 1</text>
+<circle cx="140.0" cy="194.4" r="5" fill="#2f6bff"/>
+<circle cx="115.4" cy="194.4" r="5" fill="#1f9d55"/>
+<text x="280.0" y="156.8" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">X = 0.6: Pmax 2</text>
+<text x="280.0" y="171.8" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">δ0 30°, t_cr 0.235 s</text>
+<text x="280.0" y="63.2" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">X = 0.4 (series capacitor): Pmax 3, δ0 19.5°, t_cr 0.294 s</text>
+<text x="70.0" y="271.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">0</text>
+<text x="280.0" y="271.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">90</text>
+<text x="490.0" y="271.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">180</text>
+<text x="270.0" y="300.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">the same load sits lower on a taller curve: smaller starting angle, more room above Pm.</text>
+<text x="270.0" y="315.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">other routes: smaller A1 (fast valving, braking resistor), or clear sooner.</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps13-generator'), 1, 'Short circuit of a generator and the DC offset', '## Why we must know the fault current
 
 When a short circuit happens, current rises to 10 to 20 times its normal value within a fraction of a cycle. Breakers must be strong enough to interrupt it, bus bars strong enough to survive its forces, and relays set to see it. All of that needs one number for each point of the grid: **how big is the fault current?** This topic shows what that current looks like on a generator, and why it is largest in the first few cycles.
