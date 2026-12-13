@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" viewBox="0 0 540 260">
+<circle cx="246.0" cy="120.0" r="32.0" stroke="currentColor" stroke-width="2" fill="none"/>
+<circle cx="274.0" cy="120.0" r="32.0" stroke="currentColor" stroke-width="2" fill="none"/>
+<text x="260.0" y="70.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">10 MVA, 11 kV / 132 kV</text>
+<line x1="60.0" y1="120.0" x2="214.0" y2="120.0" stroke="currentColor" stroke-width="2"/>
+<line x1="306.0" y1="120.0" x2="460.0" y2="120.0" stroke="currentColor" stroke-width="2"/>
+<text x="130.0" y="160.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">LV side: Z = 1.21 Ω</text>
+<text x="130.0" y="175.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">base 11² / 10 = 12.1 Ω</text>
+<text x="130.0" y="190.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">1.21 / 12.1 = 0.1 pu</text>
+<text x="390.0" y="160.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">HV side: Z = 1.21 × 12² = 174.24 Ω</text>
+<text x="390.0" y="175.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">base 132² / 10 = 1742.4 Ω</text>
+<text x="390.0" y="190.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">174.24 / 1742.4 = 0.1 pu</text>
+<text x="260.0" y="230.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">ohms and base both grow by the turns ratio squared (12² = 144),</text>
+<text x="260.0" y="245.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">so their ratio does not change</text>
+</svg>
