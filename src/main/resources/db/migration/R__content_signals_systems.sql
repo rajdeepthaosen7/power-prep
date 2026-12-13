@@ -10980,29 +10980,195 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 ', 6) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg5-definition'), 1, 'Laplace transform: definition and standard pairs', '## Why another transform?
 
-Many signals in electrical engineering (a step switched on, a growing exponential, the current in an RLC circuit after closing a switch) start at some instant and then change in complicated ways. The equations that describe them are **differential equations**. The **Laplace transform** turns such a signal into a function of a new variable $s$, in which
+In the last chapter the **Fourier transform** worked like a prism. A prism splits white light into its colours; the Fourier transform splits a signal into pure sine waves of every frequency $\omega$ (in rad/s), and tells us how much of each is present:
 
-- **differentiation becomes multiplication by $s$**, and
-- **convolution becomes ordinary multiplication**.
+$$X(j\omega) = \int_{-\infty}^{\infty} x(t)\,e^{-j\omega t}\,dt$$
 
-So calculus becomes algebra. Solve the algebra in $s$, then come back to time.
+This works beautifully for signals that **die out**, like a pulse or a decaying exponential. But in electrical engineering many important signals do not die out:
+
+- a **step**: a switch is closed at $t = 0$ and the voltage stays on for ever;
+- a **ramp**: a voltage that keeps rising steadily;
+- a **growing exponential** $e^{t}$: the current in an unstable circuit.
+
+Try the Fourier integral on $x(t) = e^{t}u(t)$. Here $u(t)$ is the **unit step**: it is 0 for $t < 0$ and 1 for $t \ge 0$, so $e^{t}u(t)$ means "zero before $t = 0$, then $e^{t}$". At $t = 1$ s it is 2.7, at $t = 3$ s it is 20, at $t = 10$ s it is 22 000. The area under it is infinite, so the integral never settles to a number. **The Fourier transform of a growing signal does not exist.** Even the step only gets a Fourier transform with the help of impulses, and Fourier has no natural place for what was stored in a circuit **before** the switch was closed (the initial conditions).
+
+## The fix: put a brake on the signal first
+
+Here is the idea, in one picture. Before we take the Fourier transform, we multiply the signal by a **damping factor** $e^{-\sigma t}$. Here $\sigma$ (the Greek letter sigma) is a real number that **we** choose, in units of 1/second. If $\sigma$ is big enough, the damping factor falls faster than the signal grows, and the product dies out.
+
+![Left: e^t u(t) grows without limit. Middle: the damping factor e^(-2t) falls fast. Right: their product e^(-t) dies out and has a finite area](fig:ss5-damping)
+
+With $\sigma = 2$: $\;e^{t}\cdot e^{-2t} = e^{-t}$, which dies out. Its area is finite (it is 1), so the integral now works.
+
+It is like comparing money in a bank. Your savings grow at 5 % a year (the signal grows). If prices grow at 7 % a year (the damping factor), then measured in "what your money can buy", your savings **shrink**. We are measuring the signal in a "currency" that falls faster than the signal rises.
+
+Now take the Fourier transform of the tamed signal $x(t)e^{-\sigma t}$:
+
+$$\int_{-\infty}^{\infty} \big[x(t)\,e^{-\sigma t}\big]\,e^{-j\omega t}\,dt = \int_{-\infty}^{\infty} x(t)\,e^{-(\sigma + j\omega)t}\,dt$$
+
+The two exponentials joined into one, because $e^{-\sigma t}\cdot e^{-j\omega t} = e^{-(\sigma + j\omega)t}$. The number $\sigma + j\omega$ keeps appearing together, so we give it one name: $s$.
+
+The damping factor is not the only gift. In lesson 2 we will prove two facts that make this transform the main tool for circuits and systems:
+
+- **differentiation in time becomes multiplication by $s$**, so a differential equation becomes an ordinary algebra equation;
+- **convolution in time becomes ordinary multiplication**, so the output of a system is just (input) × (system).
+
+Calculus becomes algebra. We solve the algebra in $s$, then come back to time (lesson 3).
+
+## The complex frequency $s$ and the s-plane
+
+```definition
+**Complex frequency:** $s = \sigma + j\omega$
+- $\sigma$ (real part, unit 1/s, sometimes called neper/s) = how fast the signal grows ($\sigma > 0$) or decays ($\sigma < 0$).
+- $\omega$ (imaginary part, unit rad/s) = how fast it oscillates.
+- $j = \sqrt{-1}$.
+Example: $s = -2 + j3$ stands for the signal $e^{st} = e^{-2t}e^{j3t}$, a wave at 3 rad/s that dies away like $e^{-2t}$.
+```
+
+Why does each $s$ "stand for" a signal? Because $e^{st} = e^{\sigma t}\cdot e^{j\omega t}$, and by Euler''s formula $e^{j\omega t} = \cos\omega t + j\sin\omega t$. So $e^{st}$ is a wave at $\omega$ rad/s whose size changes like $e^{\sigma t}$. Fourier builds signals from steady waves $e^{j\omega t}$; Laplace builds them from **growing or dying waves** $e^{st}$.
+
+We draw $s$ as a point on a flat sheet: $\sigma$ along the horizontal axis, $\omega$ along the vertical axis. This sheet is the **s-plane**.
+
+![The s-plane: left half (sigma < 0) holds decaying signals, right half growing ones, and the j-omega axis steady sine waves](fig:ss5-splane)
+
+Read the picture from left to right:
+- **Left half** ($\sigma < 0$): signals that die out.
+- **The vertical $j\omega$ axis** ($\sigma = 0$): pure sine waves that neither grow nor die. This is exactly where Fourier lives.
+- **Right half** ($\sigma > 0$): signals that grow.
+- Points on the horizontal axis ($\omega = 0$) do not oscillate at all; points higher up oscillate faster.
+
+So the Laplace transform is a Fourier transform that has been **widened** from one line (the $j\omega$ axis) to the whole plane. Put $\sigma = 0$, that is $s = j\omega$, and you get the Fourier transform back.
+
+```formula
+$$X(j\omega) = X(s)\Big|_{s = j\omega} \qquad \text{(valid when the } j\omega \text{ axis lies inside the ROC, defined below)}$$
+```
 
 ## The definition
 
-```definition
-The (unilateral, or one-sided) **Laplace transform** of $f(t)$ is
-$$F(s) = \mathcal L\{f(t)\} = \int_{0^-}^{\infty} f(t)\,e^{-st}\,dt, \qquad s = \sigma + j\omega$$
-- $s$ is a **complex frequency**: $\sigma$ (neper/s) controls growth or decay, $\omega$ (rad/s) controls oscillation.
-- "Unilateral" means we only look at $t \ge 0$; that is what we need for systems switched on at $t = 0$.
-```
-
-The factor $e^{-st} = e^{-\sigma t}e^{-j\omega t}$ is a decaying exponential (for $\sigma > 0$) that makes the integral finite even for signals that the Fourier transform cannot handle, like a step or a ramp.
+Putting $s$ into the integral gives the **bilateral** (two-sided) Laplace transform. For systems switched on at $t = 0$ we use the **unilateral** (one-sided) form, which starts the integral just before $t = 0$.
 
 ```definition
-**Region of convergence (ROC):** the values of $s$ for which the integral is finite. For a right-sided signal (zero before $t = 0$) the ROC is everything to the **right** of the right-most pole: $\text{Re}(s) > \sigma_0$.
+**Bilateral Laplace transform:** $\;X(s) = \displaystyle\int_{-\infty}^{\infty} x(t)\,e^{-st}\,dt$
+
+**Unilateral Laplace transform:** $\;X(s) = \mathcal L\{x(t)\} = \displaystyle\int_{0^-}^{\infty} x(t)\,e^{-st}\,dt$
+
+- $0^-$ means "an instant just before $t = 0$". Starting there keeps anything that happens exactly at $t = 0$ (an impulse, a sudden jump).
+- For a signal that is zero before $t = 0$, both forms give the same answer.
+- $\mathcal L$ is read "Laplace transform of"; we write $x(t) \leftrightarrow X(s)$ for a transform pair.
 ```
 
-## Working out the basic pairs
+In this chapter "Laplace transform" means the unilateral one, unless we are talking about left-sided signals and the ROC, where we need the bilateral one.
+
+### What $X(s)$ means for a real $s$
+
+Take a real value, say $s = 2$. Then $X(2) = \int x(t)e^{-2t}dt$ is simply the **area under $x(t)e^{-2t}$**. For the step, the area under $e^{-st}$ is $1/s$ (worked out below): 1 for $s = 1$, 0.5 for $s = 2$. A bigger $s$ brakes harder, so less area is left.
+
+![For a real s, F(s) is the area under f(t) times e^(-st); for the unit step the area is 1/s](fig:ss5-step-area)
+
+## The region of convergence (ROC)
+
+The damping only works if $\sigma$ is big enough. For $e^{t}u(t)$ we needed $\sigma > 1$; with $\sigma = 0.5$ the product $e^{0.5t}$ still grows. So every Laplace transform comes with a list of the $s$ values for which the integral is finite.
+
+```definition
+**Region of convergence (ROC):** the set of values of $s$ for which the Laplace integral gives a finite answer. It depends only on $\sigma = \text{Re}(s)$, so its edges are always **vertical lines** in the s-plane.
+```
+
+Let us find a transform and its ROC together.
+
+```example Right-sided exponential
+:::given
+$x_1(t) = e^{-at}u(t)$, with $a$ a real constant (for example $a = 1$).
+:::find
+$X_1(s)$ and its ROC.
+:::step Write the definition (the signal is zero for $t < 0$)
+$\int_0^\infty e^{-at}e^{-st}\,dt$
+:::step Join the exponents
+$\int_0^\infty e^{-(s+a)t}\,dt$
+:::step Integrate
+$\left[\dfrac{e^{-(s+a)t}}{-(s+a)}\right]_0^\infty$
+:::step The top limit: $e^{-(s+a)t} \to 0$ only if $\text{Re}(s + a) > 0$, that is $\sigma > -a$
+$0$
+:::step The bottom limit ($t = 0$, $e^0 = 1$)
+$\dfrac{1}{-(s+a)}$
+:::step Top minus bottom
+$0 - \dfrac{1}{-(s+a)} = \dfrac{1}{s+a}$
+:::answer
+$X_1(s) = \dfrac{1}{s+a}$, ROC: $\sigma > -a$. For $a = 1$: $\dfrac{1}{s+1}$ with ROC $\sigma > -1$.
+Sense check: at $s = -a$ the formula blows up (a **pole**), and the ROC stops exactly there.
+```
+
+A **pole** is a value of $s$ that makes $X(s)$ infinite (the denominator becomes zero). Here the pole is at $s = -a$. A **zero** is a value of $s$ that makes $X(s)$ zero (the numerator becomes zero).
+
+### Same formula, different signal
+
+Now look at a signal that lives only **before** $t = 0$: $x_2(t) = -e^{-at}u(-t)$. Here $u(-t)$ is 1 for $t < 0$ and 0 after, so the signal is "switched off" at $t = 0$.
+
+```example Left-sided exponential
+:::given
+$x_2(t) = -e^{-at}u(-t)$ (bilateral transform needed).
+:::find
+$X_2(s)$ and its ROC.
+:::step Definition: the signal is non-zero only for $t < 0$
+$\int_{-\infty}^{0} -e^{-at}e^{-st}\,dt$
+:::step Join the exponents
+$-\int_{-\infty}^{0} e^{-(s+a)t}\,dt$
+:::step Integrate
+$-\left[\dfrac{e^{-(s+a)t}}{-(s+a)}\right]_{-\infty}^{0}$
+:::step At $t = 0$
+$\dfrac{1}{-(s+a)}$
+:::step As $t \to -\infty$, $e^{-(s+a)t} = e^{(s+a)\lvert t\rvert} \to 0$ only if $\text{Re}(s+a) < 0$, that is $\sigma < -a$
+$0$
+:::step Top minus bottom, with the minus sign in front
+$-\left[\dfrac{1}{-(s+a)} - 0\right] = \dfrac{1}{s+a}$
+:::answer
+$X_2(s) = \dfrac{1}{s+a}$, ROC: $\sigma < -a$. The **same formula** as before, but a different ROC.
+```
+
+![A right-sided and a left-sided signal with the same formula 1/(s+1): the ROC lies to the right of the pole for the first, to the left for the second](fig:ss5-roc-same)
+
+This is the most important fact about the ROC: **a formula alone does not fix the signal; the formula plus the ROC does.** In the unilateral transform we always assume the signal is right-sided (it starts at $t = 0$), so we can drop the ROC from our answers. But exam questions on the two-sided transform test exactly this.
+
+### The rules of the ROC
+
+These rules follow from the two examples:
+
+1. **No pole inside the ROC.** At a pole the transform is infinite, so the integral cannot converge there.
+2. **Right-sided signal** (zero before some time): if the damping works for one $\sigma$, it works even better for any bigger $\sigma$. So the ROC is everything **to the right of the rightmost pole**.
+3. **Left-sided signal** (zero after some time): by the mirror argument, the ROC is **to the left of the leftmost pole**.
+4. **Two-sided signal**: it has a right part and a left part, and both must converge at once. The ROC is a **vertical strip** between two poles. If the two parts have no common $\sigma$, the signal has **no Laplace transform**.
+5. **Finite-duration signal** (bounded, and zero outside a finite interval): the integral covers a finite time of a bounded function, so it is finite for every $s$. The ROC is the **whole s-plane**, so it can have **no poles at all**.
+
+![The four kinds of ROC: right-sided, left-sided, two-sided strip and finite duration (whole plane)](fig:ss5-roc-types)
+
+```example A two-sided signal and its strip
+:::given
+$x(t) = e^{-t}u(t) + e^{2t}u(-t)$.
+:::find
+$X(s)$ and its ROC.
+:::step Right part $e^{-t}u(t)$: from the right-sided example with $a = 1$
+$\dfrac{1}{s+1}$, ROC $\sigma > -1$
+:::step Left part $e^{2t}u(-t)$ is minus the left-sided signal $-e^{-at}u(-t)$ with $a = -2$, so it is minus that result
+$-\dfrac{1}{s-2}$, ROC $\sigma < 2$
+:::step Both must converge together: the overlap of $\sigma > -1$ and $\sigma < 2$
+$-1 < \sigma < 2$
+:::answer
+$X(s) = \dfrac{1}{s+1} - \dfrac{1}{s-2}$, ROC: the strip $-1 < \sigma < 2$.
+If instead the left part were $e^{-2t}u(-t)$ (ROC $\sigma < -2$), there would be no overlap with $\sigma > -1$, and the signal would have **no** Laplace transform.
+```
+
+## Working out the standard pairs
+
+Now we build the table of pairs that every later lesson uses. Each pair comes straight from the definition. All the signals below start at $t = 0$, so their ROC is to the right of their rightmost pole.
+
+### The impulse
+
+The **unit impulse** $\delta(t)$ is a very tall, very thin pulse at $t = 0$ whose **area is 1** (a sudden kick, like a hammer tap). Its key property ("sifting"): when it multiplies a smooth function $g(t)$ and we integrate, it picks out the value $g(0)$, because it is zero everywhere except at $t = 0$.
+
+$$\mathcal L\{\delta(t)\} = \int_{0^-}^{\infty}\delta(t)\,e^{-st}\,dt = e^{-s\cdot 0} = 1$$
+
+The integral starts at $0^-$, so the impulse at $t = 0$ is fully inside. ROC: all $s$. The same reasoning for an impulse at $t = T$ picks out $e^{-sT}$: $\;\delta(t - T) \leftrightarrow e^{-sT}$.
+
+### The step and the delayed step
 
 ```example Transform of the unit step
 :::given
@@ -11010,189 +11176,1172 @@ $f(t) = u(t)$ (1 for $t \ge 0$).
 :::find
 $F(s)$.
 :::step Definition
-$\int_0^\infty e^{-st}\,dt$
+$\int_0^\infty 1\cdot e^{-st}\,dt$
 :::step Integrate
 $\left[\dfrac{e^{-st}}{-s}\right]_0^\infty$
-:::step At $\infty$ the term is 0 (for Re $s > 0$); at 0 it is $-1/s$
+:::step At $\infty$ the term is 0 (for $\sigma > 0$); at 0 it is $\dfrac{1}{-s}$
 $0 - \left(-\dfrac1s\right)$
 :::answer
-$\dfrac1s$, ROC: Re $s > 0$.
+$\dfrac1s$, ROC: $\sigma > 0$. (The same as $e^{-at}u(t)$ with $a = 0$: a pole at the origin.)
 ```
 
-```example Transform of an exponential
+```example Transform of a delayed step
 :::given
-$f(t) = e^{-at}u(t)$.
+$f(t) = u(t - \tau)$: 0 until $t = \tau$, then 1.
 :::find
 $F(s)$.
-:::step Definition: combine the exponents
-$\int_0^\infty e^{-(s+a)t}\,dt$
-:::step Same as the step with $s$ replaced by $s + a$
-$\dfrac{1}{s+a}$
+:::step The signal is zero before $\tau$, so the integral starts at $\tau$
+$\int_\tau^\infty e^{-st}\,dt$
+:::step Integrate
+$\left[\dfrac{e^{-st}}{-s}\right]_\tau^\infty$
+:::step Top limit 0, bottom limit $\dfrac{e^{-s\tau}}{-s}$
+$0 - \dfrac{e^{-s\tau}}{-s}$
 :::answer
-$\dfrac{1}{s+a}$, ROC: Re $s > -a$. (So $e^{+2t}$ gives $1/(s-2)$.)
+$\dfrac{e^{-s\tau}}{s}$. The delay shows up as a factor $e^{-s\tau}$ (lesson 2 proves this for any signal).
+Do not confuse it with $e^{-s\tau}$ alone, which is the delayed **impulse** $\delta(t - \tau)$.
 ```
 
-From these two, and Euler''s formula $\cos\omega t = \tfrac12(e^{j\omega t} + e^{-j\omega t})$, all the standard pairs follow:
+### The ramp and the powers of $t$
+
+For $t\,u(t)$ we need **integration by parts**: $\int u\,dv = uv - \int v\,du$, which is the product rule of differentiation run backwards.
+
+```example Transform of the ramp
+:::given
+$f(t) = t\,u(t)$.
+:::find
+$F(s)$.
+:::step Definition
+$\int_0^\infty t\,e^{-st}\,dt$
+:::step By parts: take "$u$" $= t$ and "$dv$" $= e^{-st}dt$, so $du = dt$ and $v = \dfrac{e^{-st}}{-s}$
+$\left[t\cdot\dfrac{e^{-st}}{-s}\right]_0^\infty - \int_0^\infty \dfrac{e^{-st}}{-s}\,dt$
+:::step First part: at $\infty$ the exponential beats $t$ (for $\sigma > 0$), giving 0; at 0, $t = 0$ gives 0
+$0$
+:::step Second part: take $-\dfrac{1}{-s} = \dfrac1s$ outside; what is left is the step integral $\dfrac1s$
+$\dfrac1s\cdot\dfrac1s$
+:::answer
+$\dfrac{1}{s^2}$, ROC: $\sigma > 0$.
+```
+
+The same two steps work for any power $t^n$ ($n = 1, 2, 3, \dots$): the boundary part is always 0, and the integral that is left is the one for $t^{n-1}$, multiplied by $n/s$:
+
+$$\mathcal L\{t^n\} = \frac{n}{s}\,\mathcal L\{t^{n-1}\}$$
+
+Start from $\mathcal L\{t^0\} = \mathcal L\{1\} = 1/s$ and climb: $\;t \to \dfrac{1}{s}\cdot\dfrac{1}{s} = \dfrac{1}{s^2}$, $\;t^2 \to \dfrac{2}{s}\cdot\dfrac{1}{s^2} = \dfrac{2}{s^3}$, $\;t^3 \to \dfrac{3}{s}\cdot\dfrac{2}{s^3} = \dfrac{6}{s^4}$. The pattern is
+
+$$\mathcal L\{t^n\} = \frac{n!}{s^{n+1}}, \qquad n! = 1\cdot2\cdot3\cdots n$$
+
+### The exponential times $t$
+
+In every integral above, $e^{-at}$ only joins $e^{-st}$ to make $e^{-(s+a)t}$. So **anything we found for $f(t)$, we get for $e^{-at}f(t)$ by writing $s + a$ in place of $s$** (lesson 2 proves this in general). With $f = t$:
+
+$$t\,e^{-at} \leftrightarrow \frac{1}{(s+a)^2}, \qquad t^n e^{-at} \leftrightarrow \frac{n!}{(s+a)^{n+1}}$$
+
+### Cosine and sine, by Euler''s formula
+
+Euler''s formula $e^{j\omega t} = \cos\omega t + j\sin\omega t$, used with $+\omega$ and $-\omega$ and then added or subtracted, gives
+
+$$\cos\omega t = \frac{e^{j\omega t} + e^{-j\omega t}}{2}, \qquad \sin\omega t = \frac{e^{j\omega t} - e^{-j\omega t}}{2j}$$
+
+Each piece is an exponential, and we already know $e^{-at} \leftrightarrow \dfrac{1}{s+a}$. For $e^{j\omega t}$ put $a = -j\omega$; for $e^{-j\omega t}$ put $a = j\omega$.
+
+```example Transform of the cosine
+:::given
+$f(t) = \cos\omega t\;u(t)$.
+:::find
+$F(s)$.
+:::step Transform each exponential
+$\dfrac12\left[\dfrac{1}{s - j\omega} + \dfrac{1}{s + j\omega}\right]$
+:::step Common denominator: $(s - j\omega)(s + j\omega) = s^2 - j^2\omega^2$
+$s^2 + \omega^2$ (because $j^2 = -1$)
+:::step Numerator: $(s + j\omega) + (s - j\omega)$
+$2s$
+:::step Put together
+$\dfrac12\cdot\dfrac{2s}{s^2 + \omega^2}$
+:::answer
+$\cos\omega t \leftrightarrow \dfrac{s}{s^2 + \omega^2}$, ROC $\sigma > 0$. Poles at $s = \pm j\omega$, on the $j\omega$ axis: a wave that neither grows nor dies, exactly as the s-plane picture said.
+```
+
+```example Transform of the sine
+:::given
+$f(t) = \sin\omega t\;u(t)$.
+:::find
+$F(s)$.
+:::step Transform each exponential
+$\dfrac{1}{2j}\left[\dfrac{1}{s - j\omega} - \dfrac{1}{s + j\omega}\right]$
+:::step Numerator over the common denominator: $(s + j\omega) - (s - j\omega)$
+$2j\omega$
+:::step Put together
+$\dfrac{1}{2j}\cdot\dfrac{2j\omega}{s^2 + \omega^2}$
+:::answer
+$\sin\omega t \leftrightarrow \dfrac{\omega}{s^2 + \omega^2}$. Memory check: the sine starts at 0 and the cosine at 1; the cosine''s transform has $s$ on top.
+```
+
+### Damped cosine and sine
+
+$e^{-at}\cos\omega t$ is the cosine with the extra factor $e^{-at}$, so (by the "$s + a$ in place of $s$" rule)
+
+$$e^{-at}\cos\omega t \leftrightarrow \frac{s+a}{(s+a)^2 + \omega^2}, \qquad e^{-at}\sin\omega t \leftrightarrow \frac{\omega}{(s+a)^2 + \omega^2}$$
+
+The poles are at $s = -a \pm j\omega$: real part $-a$ (the decay), imaginary part $\pm\omega$ (the wave). ROC: $\sigma > -a$.
+
+### A finite pulse has no pole
+
+```example A rectangular pulse
+:::given
+$p(t) = u(t) - u(t - T)$: height 1 from $t = 0$ to $t = T$, zero elsewhere.
+:::find
+$P(s)$, and whether it has a pole.
+:::step Transform each part (the transform of a difference is the difference of the transforms)
+$\dfrac1s - \dfrac{e^{-sT}}{s}$
+:::step Combine
+$\dfrac{1 - e^{-sT}}{s}$
+:::step Near $s = 0$: $e^{-sT} \approx 1 - sT$, so the numerator $\approx sT$
+$\dfrac{sT}{s} = T$
+:::answer
+$P(s) = \dfrac{1 - e^{-sT}}{s}$, which is finite ($= T$, the area of the pulse) at $s = 0$. The $s$ underneath is cancelled by the zero of the top: **no pole**. ROC = the whole s-plane, as rule 5 said.
+```
+
+### The table
 
 ```formula
-| $f(t)$, $t \ge 0$ | $F(s)$ |
-|---|---|
-| $\delta(t)$ (impulse) | $1$ |
-| $u(t)$ (step) | $\dfrac1s$ |
-| $t\,u(t)$ (ramp) | $\dfrac{1}{s^2}$ |
-| $t^n$ | $\dfrac{n!}{s^{n+1}}$ |
-| $e^{-at}$ | $\dfrac{1}{s+a}$ |
-| $t\,e^{-at}$ | $\dfrac{1}{(s+a)^2}$ |
-| $\sin\omega t$ | $\dfrac{\omega}{s^2+\omega^2}$ |
-| $\cos\omega t$ | $\dfrac{s}{s^2+\omega^2}$ |
-| $e^{-at}\sin\omega t$ | $\dfrac{\omega}{(s+a)^2+\omega^2}$ |
-| $e^{-at}\cos\omega t$ | $\dfrac{s+a}{(s+a)^2+\omega^2}$ |
+| $f(t)$, for $t \ge 0$ | $F(s)$ | ROC | poles |
+|---|---|---|---|
+| $\delta(t)$ | $1$ | all $s$ | none |
+| $\delta(t - T)$ | $e^{-sT}$ | all $s$ | none |
+| $u(t)$ | $\dfrac1s$ | $\sigma > 0$ | 0 |
+| $u(t - T)$ | $\dfrac{e^{-sT}}{s}$ | $\sigma > 0$ | 0 |
+| $t\,u(t)$ (ramp) | $\dfrac{1}{s^2}$ | $\sigma > 0$ | 0 (double) |
+| $t^n$ | $\dfrac{n!}{s^{n+1}}$ | $\sigma > 0$ | 0 |
+| $e^{-at}$ | $\dfrac{1}{s+a}$ | $\sigma > -a$ | $-a$ |
+| $t\,e^{-at}$ | $\dfrac{1}{(s+a)^2}$ | $\sigma > -a$ | $-a$ (double) |
+| $\sin\omega t$ | $\dfrac{\omega}{s^2+\omega^2}$ | $\sigma > 0$ | $\pm j\omega$ |
+| $\cos\omega t$ | $\dfrac{s}{s^2+\omega^2}$ | $\sigma > 0$ | $\pm j\omega$ |
+| $e^{-at}\sin\omega t$ | $\dfrac{\omega}{(s+a)^2+\omega^2}$ | $\sigma > -a$ | $-a \pm j\omega$ |
+| $e^{-at}\cos\omega t$ | $\dfrac{s+a}{(s+a)^2+\omega^2}$ | $\sigma > -a$ | $-a \pm j\omega$ |
+| pulse $u(t) - u(t-T)$ | $\dfrac{1 - e^{-sT}}{s}$ | all $s$ | none |
 ```
 
+## Reading the signal from its poles
+
+Look down the last column of the table. The **position of the pole tells you the kind of signal**, exactly as the s-plane picture promised:
+
 ```remember
-- Each **pole** of $F(s)$ tells you a term in $f(t)$: pole at $-a$ → $e^{-at}$; double pole → $te^{-at}$; poles at $\pm j\omega$ → sine/cosine; complex poles $-a \pm j\omega$ → decaying sinusoid.
+- Pole at $s = 0$ → a constant (step). Double pole at 0 → a ramp.
+- Pole at $s = -a$ (left half) → $e^{-at}$, dies out. Pole at $s = +a$ (right half) → $e^{at}$, **grows**.
+- Double pole at $-a$ → $t\,e^{-at}$.
+- Poles at $\pm j\omega$ (on the axis) → steady sine or cosine.
+- Poles at $-a \pm j\omega$ → decaying sinusoid; at $+a \pm j\omega$ → growing sinusoid.
+- No poles at all → a finite-duration signal.
 - A **delayed step** $u(t-1)$ is $\dfrac{e^{-s}}{s}$; $e^{-s}$ alone would be a delayed impulse $\delta(t-1)$.
+```
+
+```example Spot the signal from the pole
+:::given
+$F(s) = \dfrac{1}{s - 3}$, unilateral.
+:::find
+$f(t)$, and whether it grows.
+:::step Match with $\dfrac{1}{s+a}$
+$a = -3$
+:::step Table: $e^{-at}$
+$e^{-(-3)t} = e^{3t}$
+:::answer
+$f(t) = e^{3t}u(t)$: the pole is at $s = +3$, in the right half, so the signal **grows** (at $t = 1$ s it is already 20). ROC $\sigma > 3$.
+```
+
+```example Which statement about the two-sided transform is true?
+:::given
+Four claims: (A) every signal has a two-sided Laplace transform; (B) a bounded signal that is non-zero only for a finite time has no poles; (C) the numbers of finite poles and zeros must be equal; (D) a sum of shifted one-sided exponentials has no poles.
+:::find
+The true one.
+:::step (A): $e^{t}$ for all $t$ needs $\sigma > 1$ for its right part and $\sigma < 1$ for its left part: no overlap
+false
+:::step (B): ROC rule 5, the whole plane, and a pole can never be inside the ROC
+true
+:::step (C): $\dfrac{1}{s+1}$ has one pole and no finite zero
+false
+:::step (D): $e^{-at}u(t)$ alone gives $\dfrac{1}{s+a}$, a pole
+false
+:::answer
+(B). This is GATE 2020 Q3 in other words.
 ```
 
 ## How the exam asks it
 
 ```remember
-- $F(s) = \int_0^\infty f(t)e^{-st}dt$; $s = \sigma + j\omega$.
-- Step $1/s$, ramp $1/s^2$, $e^{-at} \to 1/(s+a)$, $\sin \to \omega/(s^2+\omega^2)$, $\cos \to s/(s^2+\omega^2)$.
-- $u(t - T) \to e^{-sT}/s$.
-- ROC of a right-sided signal: to the right of the right-most pole.
+- Laplace = Fourier of $x(t)e^{-\sigma t}$; $s = \sigma + j\omega$; on the $j\omega$ axis it **is** the Fourier transform.
+- Unilateral: $F(s) = \int_{0^-}^{\infty} f(t)e^{-st}dt$.
+- Step $1/s$, ramp $1/s^2$, $t^n \to n!/s^{n+1}$, $e^{-at} \to 1/(s+a)$, $te^{-at} \to 1/(s+a)^2$, $\sin \to \omega/(s^2+\omega^2)$, $\cos \to s/(s^2+\omega^2)$.
+- $u(t - T) \to e^{-sT}/s$; $\delta(t - T) \to e^{-sT}$; $\delta(t) \to 1$.
+- ROC: right-sided → right of the rightmost pole; left-sided → left of the leftmost pole; two-sided → strip; finite duration → whole plane (no poles).
+- $e^{-at}u(t)$ and $-e^{-at}u(-t)$ have the **same** formula $1/(s+a)$; only the ROC differs.
+- The two-sided transform does **not** exist for every signal (e.g. $e^{t}$ for all $t$, or $e^{t^2}$).
 ```
 
 ```watchout
 - $e^{+at}$ has its pole at $s = +a$ (right half plane): a **growing** signal.
 - $\sin$ has $\omega$ in the numerator; $\cos$ has $s$.
+- $(1 - e^{-sT})/s$ only **looks** like it has a pole at 0; the top is also zero there, so it cancels.
+- $e^{-sT}$ alone is a delayed impulse, not a delayed step.
 ```
 
 **Typical GATE-style question:** The Laplace transform of e^{−at}u(t) is (A) 1/(s − a) (B) 1/(s + a) (C) a/(s + a) (D) s/(s + a). Answer: (B)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg5-definition') AND cs.slug = 'main'), 'ss5-damping', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 280">
+<line x1="30.0" y1="170.0" x2="200.0" y2="170.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="202.0,170.0 196.0,167.0 196.0,173.0" fill="currentColor"/>
+<line x1="30.0" y1="170.0" x2="30.0" y2="42.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="30.0,40.0 27.0,46.0 33.0,46.0" fill="currentColor"/>
+<text x="206.0" y="170.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="23.0" y="181.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="83.3" y1="167.0" x2="83.3" y2="173.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="83.3" y="183.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="136.7" y1="167.0" x2="136.7" y2="173.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="136.7" y="183.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="190.0" y1="167.0" x2="190.0" y2="173.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="190.0" y="183.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3</text>
+<line x1="27.0" y1="50.0" x2="33.0" y2="50.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="24.0" y="50.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">20</text>
+<polyline points="30.0,164.0 31.0,163.9 32.0,163.8 33.0,163.7 34.0,163.5 35.0,163.4 36.0,163.3 37.0,163.2 38.0,163.0 39.0,162.9 40.0,162.8 41.0,162.6 42.0,162.5 43.0,162.3 44.0,162.2 45.0,162.1 46.0,161.9 47.0,161.7 48.0,161.6 49.0,161.4 50.0,161.3 51.0,161.1 52.0,160.9 53.0,160.8 54.0,160.6 55.0,160.4 56.0,160.2 57.0,160.0 58.0,159.9 59.0,159.7 60.0,159.5 61.0,159.3 62.0,159.1 63.0,158.9 64.0,158.6 65.0,158.4 66.0,158.2 67.0,158.0 68.0,157.8 69.0,157.5 70.0,157.3 71.0,157.1 72.0,156.8 73.0,156.6 74.0,156.3 75.0,156.0 76.0,155.8 77.0,155.5 78.0,155.2 79.0,155.0 80.0,154.7 81.0,154.4 82.0,154.1 83.0,153.8 84.0,153.5 85.0,153.2 86.0,152.9 87.0,152.5 88.0,152.2 89.0,151.9 90.0,151.5 91.0,151.2 92.0,150.8 93.0,150.4 94.0,150.1 95.0,149.7 96.0,149.3 97.0,148.9 98.0,148.5 99.0,148.1 100.0,147.7 101.0,147.3 102.0,146.9 103.0,146.4 104.0,146.0 105.0,145.5 106.0,145.1 107.0,144.6 108.0,144.1 109.0,143.6 110.0,143.1 111.0,142.6 112.0,142.1 113.0,141.6 114.0,141.0 115.0,140.5 116.0,139.9 117.0,139.3 118.0,138.8 119.0,138.2 120.0,137.6 121.0,137.0 122.0,136.3 123.0,135.7 124.0,135.0 125.0,134.4 126.0,133.7 127.0,133.0 128.0,132.3 129.0,131.6 130.0,130.9 131.0,130.1 132.0,129.4 133.0,128.6 134.0,127.8 135.0,127.0 136.0,126.2 137.0,125.4 138.0,124.5 139.0,123.7 140.0,122.8 141.0,121.9 142.0,121.0 143.0,120.1 144.0,119.1 145.0,118.2 146.0,117.2 147.0,116.2 148.0,115.2 149.0,114.1 150.0,113.1 151.0,112.0 152.0,110.9 153.0,109.8 154.0,108.6 155.0,107.5 156.0,106.3 157.0,105.1 158.0,103.9 159.0,102.6 160.0,101.3 161.0,100.0 162.0,98.7 163.0,97.4 164.0,96.0 165.0,94.6 166.0,93.2 167.0,91.7 168.0,90.2 169.0,88.7 170.0,87.2 171.0,85.6 172.0,84.0 173.0,82.4 174.0,80.7 175.0,79.0 176.0,77.3 177.0,75.6 178.0,73.8 179.0,71.9 180.0,70.1 181.0,68.2 182.0,66.3 183.0,64.3 184.0,62.3 185.0,60.3 186.0,58.2 187.0,56.1 188.0,53.9 189.0,51.7 190.0,49.5" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="110.0" y="28.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">x(t) = eᵗ u(t)</text>
+<text x="110.0" y="200.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">grows for ever:</text>
+<text x="110.0" y="215.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">its area is infinite,</text>
+<text x="110.0" y="230.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">so no Fourier transform</text>
+<text x="222.0" y="110.0" font-size="22" text-anchor="middle" dominant-baseline="middle" fill="currentColor">×</text>
+<line x1="260.0" y1="170.0" x2="430.0" y2="170.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="432.0,170.0 426.0,167.0 426.0,173.0" fill="currentColor"/>
+<line x1="260.0" y1="170.0" x2="260.0" y2="42.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="260.0,40.0 257.0,46.0 263.0,46.0" fill="currentColor"/>
+<text x="436.0" y="170.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="253.0" y="181.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="313.3" y1="167.0" x2="313.3" y2="173.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="313.3" y="183.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="366.7" y1="167.0" x2="366.7" y2="173.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="366.7" y="183.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="420.0" y1="167.0" x2="420.0" y2="173.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="420.0" y="183.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3</text>
+<line x1="257.0" y1="60.9" x2="263.0" y2="60.9" stroke="currentColor" stroke-width="1.2"/>
+<text x="254.0" y="60.9" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<polyline points="260.0,60.9 261.0,64.9 262.0,68.8 263.0,72.5 264.0,76.1 265.0,79.6 266.0,82.9 267.0,86.1 268.0,89.2 269.0,92.2 270.0,95.0 271.0,97.8 272.0,100.4 273.0,103.0 274.0,105.5 275.0,107.8 276.0,110.1 277.0,112.3 278.0,114.5 279.0,116.5 280.0,118.5 281.0,120.4 282.0,122.2 283.0,124.0 284.0,125.6 285.0,127.3 286.0,128.9 287.0,130.4 288.0,131.8 289.0,133.2 290.0,134.6 291.0,135.9 292.0,137.1 293.0,138.4 294.0,139.5 295.0,140.6 296.0,141.7 297.0,142.8 298.0,143.8 299.0,144.7 300.0,145.7 301.0,146.6 302.0,147.4 303.0,148.2 304.0,149.0 305.0,149.8 306.0,150.6 307.0,151.3 308.0,152.0 309.0,152.6 310.0,153.3 311.0,153.9 312.0,154.5 313.0,155.1 314.0,155.6 315.0,156.1 316.0,156.6 317.0,157.1 318.0,157.6 319.0,158.1 320.0,158.5 321.0,158.9 322.0,159.3 323.0,159.7 324.0,160.1 325.0,160.5 326.0,160.8 327.0,161.2 328.0,161.5 329.0,161.8 330.0,162.1 331.0,162.4 332.0,162.7 333.0,162.9 334.0,163.2 335.0,163.4 336.0,163.7 337.0,163.9 338.0,164.1 339.0,164.4 340.0,164.6 341.0,164.8 342.0,165.0 343.0,165.1 344.0,165.3 345.0,165.5 346.0,165.7 347.0,165.8 348.0,166.0 349.0,166.1 350.0,166.3 351.0,166.4 352.0,166.5 353.0,166.7 354.0,166.8 355.0,166.9 356.0,167.0 357.0,167.1 358.0,167.2 359.0,167.3 360.0,167.4 361.0,167.5 362.0,167.6 363.0,167.7 364.0,167.8 365.0,167.9 366.0,168.0 367.0,168.0 368.0,168.1 369.0,168.2 370.0,168.2 371.0,168.3 372.0,168.4 373.0,168.4 374.0,168.5 375.0,168.5 376.0,168.6 377.0,168.6 378.0,168.7 379.0,168.7 380.0,168.8 381.0,168.8 382.0,168.9 383.0,168.9 384.0,169.0 385.0,169.0 386.0,169.0 387.0,169.1 388.0,169.1 389.0,169.1 390.0,169.2 391.0,169.2 392.0,169.2 393.0,169.3 394.0,169.3 395.0,169.3 396.0,169.3 397.0,169.4 398.0,169.4 399.0,169.4 400.0,169.4 401.0,169.4 402.0,169.5 403.0,169.5 404.0,169.5 405.0,169.5 406.0,169.5 407.0,169.6 408.0,169.6 409.0,169.6 410.0,169.6 411.0,169.6 412.0,169.6 413.0,169.6 414.0,169.7 415.0,169.7 416.0,169.7 417.0,169.7 418.0,169.7 419.0,169.7 420.0,169.7" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="340.0" y="28.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">damping factor e⁻²ᵗ</text>
+<text x="340.0" y="200.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">(σ = 2): a ''brake''</text>
+<text x="340.0" y="215.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">that we choose</text>
+<text x="340.0" y="230.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">ourselves</text>
+<text x="452.0" y="110.0" font-size="22" text-anchor="middle" dominant-baseline="middle" fill="currentColor">=</text>
+<line x1="490.0" y1="170.0" x2="660.0" y2="170.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="662.0,170.0 656.0,167.0 656.0,173.0" fill="currentColor"/>
+<line x1="490.0" y1="170.0" x2="490.0" y2="42.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="490.0,40.0 487.0,46.0 493.0,46.0" fill="currentColor"/>
+<text x="666.0" y="170.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="483.0" y="181.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="543.3" y1="167.0" x2="543.3" y2="173.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="543.3" y="183.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="596.7" y1="167.0" x2="596.7" y2="173.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="596.7" y="183.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="650.0" y1="167.0" x2="650.0" y2="173.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="650.0" y="183.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3</text>
+<line x1="487.0" y1="60.9" x2="493.0" y2="60.9" stroke="currentColor" stroke-width="1.2"/>
+<text x="484.0" y="60.9" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<polygon points="490.0,170.0 490.0,60.9 491.3,63.6 492.7,66.2 494.0,68.8 495.3,71.3 496.7,73.7 498.0,76.1 499.3,78.4 500.7,80.7 502.0,82.9 503.3,85.0 504.7,87.1 506.0,89.2 507.3,91.2 508.7,93.1 510.0,95.0 511.3,96.9 512.7,98.7 514.0,100.4 515.3,102.2 516.7,103.8 518.0,105.5 519.3,107.1 520.7,108.6 522.0,110.1 523.3,111.6 524.7,113.0 526.0,114.5 527.3,115.8 528.7,117.2 530.0,118.5 531.3,119.7 532.7,121.0 534.0,122.2 535.3,123.4 536.7,124.5 538.0,125.6 539.3,126.7 540.7,127.8 542.0,128.9 543.3,129.9 544.7,130.9 546.0,131.8 547.3,132.8 548.7,133.7 550.0,134.6 551.3,135.5 552.7,136.3 554.0,137.1 555.3,138.0 556.7,138.7 558.0,139.5 559.3,140.3 560.7,141.0 562.0,141.7 563.3,142.4 564.7,143.1 566.0,143.8 567.3,144.4 568.7,145.0 570.0,145.7 571.3,146.3 572.7,146.8 574.0,147.4 575.3,148.0 576.7,148.5 578.0,149.0 579.3,149.6 580.7,150.1 582.0,150.6 583.3,151.0 584.7,151.5 586.0,152.0 587.3,152.4 588.7,152.8 590.0,153.3 591.3,153.7 592.7,154.1 594.0,154.5 595.3,154.9 596.7,155.2 598.0,155.6 599.3,156.0 600.7,156.3 602.0,156.6 603.3,157.0 604.7,157.3 606.0,157.6 607.3,157.9 608.7,158.2 610.0,158.5 611.3,158.8 612.7,159.1 614.0,159.3 615.3,159.6 616.7,159.9 618.0,160.1 619.3,160.3 620.7,160.6 622.0,160.8 623.3,161.0 624.7,161.3 626.0,161.5 627.3,161.7 628.7,161.9 630.0,162.1 631.3,162.3 632.7,162.5 634.0,162.7 635.3,162.8 636.7,163.0 638.0,163.2 639.3,163.4 640.7,163.5 642.0,163.7 643.3,163.8 644.7,164.0 646.0,164.1 647.3,164.3 648.7,164.4 650.0,164.6 650.0,170.0" fill="#1f9d55" fill-opacity="0.2" stroke="none"/>
+<polyline points="490.0,60.9 491.0,62.9 492.0,64.9 493.0,66.9 494.0,68.8 495.0,70.7 496.0,72.5 497.0,74.3 498.0,76.1 499.0,77.8 500.0,79.6 501.0,81.2 502.0,82.9 503.0,84.5 504.0,86.1 505.0,87.7 506.0,89.2 507.0,90.7 508.0,92.2 509.0,93.6 510.0,95.0 511.0,96.4 512.0,97.8 513.0,99.1 514.0,100.4 515.0,101.7 516.0,103.0 517.0,104.2 518.0,105.5 519.0,106.7 520.0,107.8 521.0,109.0 522.0,110.1 523.0,111.2 524.0,112.3 525.0,113.4 526.0,114.5 527.0,115.5 528.0,116.5 529.0,117.5 530.0,118.5 531.0,119.4 532.0,120.4 533.0,121.3 534.0,122.2 535.0,123.1 536.0,124.0 537.0,124.8 538.0,125.6 539.0,126.5 540.0,127.3 541.0,128.1 542.0,128.9 543.0,129.6 544.0,130.4 545.0,131.1 546.0,131.8 547.0,132.5 548.0,133.2 549.0,133.9 550.0,134.6 551.0,135.2 552.0,135.9 553.0,136.5 554.0,137.1 555.0,137.8 556.0,138.4 557.0,138.9 558.0,139.5 559.0,140.1 560.0,140.6 561.0,141.2 562.0,141.7 563.0,142.2 564.0,142.8 565.0,143.3 566.0,143.8 567.0,144.3 568.0,144.7 569.0,145.2 570.0,145.7 571.0,146.1 572.0,146.6 573.0,147.0 574.0,147.4 575.0,147.8 576.0,148.2 577.0,148.7 578.0,149.0 579.0,149.4 580.0,149.8 581.0,150.2 582.0,150.6 583.0,150.9 584.0,151.3 585.0,151.6 586.0,152.0 587.0,152.3 588.0,152.6 589.0,153.0 590.0,153.3 591.0,153.6 592.0,153.9 593.0,154.2 594.0,154.5 595.0,154.8 596.0,155.1 597.0,155.3 598.0,155.6 599.0,155.9 600.0,156.1 601.0,156.4 602.0,156.6 603.0,156.9 604.0,157.1 605.0,157.4 606.0,157.6 607.0,157.8 608.0,158.1 609.0,158.3 610.0,158.5 611.0,158.7 612.0,158.9 613.0,159.1 614.0,159.3 615.0,159.5 616.0,159.7 617.0,159.9 618.0,160.1 619.0,160.3 620.0,160.5 621.0,160.6 622.0,160.8 623.0,161.0 624.0,161.2 625.0,161.3 626.0,161.5 627.0,161.6 628.0,161.8 629.0,161.9 630.0,162.1 631.0,162.2 632.0,162.4 633.0,162.5 634.0,162.7 635.0,162.8 636.0,162.9 637.0,163.1 638.0,163.2 639.0,163.3 640.0,163.4 641.0,163.6 642.0,163.7 643.0,163.8 644.0,163.9 645.0,164.0 646.0,164.1 647.0,164.3 648.0,164.4 649.0,164.5 650.0,164.6" fill="none" stroke="#1f9d55" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="570.0" y="28.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">product = e⁻ᵗ</text>
+<text x="570.0" y="200.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">dies out: area = 1,</text>
+<text x="570.0" y="215.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">finite. Now the</text>
+<text x="570.0" y="230.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">integral works</text>
+<text x="345.0" y="262.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Laplace transform of x(t) = Fourier transform of [x(t) × damping factor]. We pick σ big enough to tame the growth.</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg5-definition') AND cs.slug = 'main'), 'ss5-splane', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 360">
+<rect x="85.8" y="55.0" width="259.2" height="270.0" fill="#1f9d55" fill-opacity="0.1" stroke="none"/>
+<rect x="345.0" y="55.0" width="259.2" height="270.0" fill="#e5484d" fill-opacity="0.08" stroke="none"/>
+<line x1="85.8" y1="235.0" x2="612.2" y2="235.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="614.2,235.0 608.2,232.0 608.2,238.0" fill="currentColor"/>
+<line x1="345.0" y1="325.0" x2="345.0" y2="47.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="345.0,45.0 342.0,51.0 348.0,51.0" fill="currentColor"/>
+<text x="618.2" y="235.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">σ</text>
+<text x="351.0" y="45.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">jω</text>
+<line x1="345.0" y1="325.0" x2="345.0" y2="55.0" stroke="#2f6bff" stroke-width="3.0"/>
+<text x="215.4" y="310.6" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">left half: σ &lt; 0</text>
+<text x="474.6" y="310.6" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">right half: σ &gt; 0</text>
+<text x="353.0" y="289.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="600">jω axis: σ = 0</text>
+<circle cx="201.0" cy="163.0" r="4.5" fill="#1f9d55"/>
+<rect x="153.0" y="101.0" width="96.0" height="44.0" rx="4" stroke="#1f9d55" stroke-width="1.0" fill="none"/>
+<line x1="157.0" y1="123.0" x2="245.0" y2="123.0" stroke="currentColor" stroke-width="0.6"/>
+<polyline points="158.8,118.5 159.6,116.5 160.4,114.7 161.3,113.2 162.1,111.8 163.0,110.7 163.8,109.9 164.7,109.4 165.5,109.0 166.4,109.0 167.2,109.2 168.1,109.7 168.9,110.4 169.7,111.2 170.6,112.3 171.4,113.5 172.3,114.9 173.1,116.3 174.0,117.9 174.8,119.4 175.7,121.0 176.5,122.6 177.3,124.1 178.2,125.5 179.0,126.9 179.9,128.1 180.7,129.2 181.6,130.1 182.4,130.9 183.3,131.5 184.1,132.0 184.9,132.3 185.8,132.4 186.6,132.3 187.5,132.0 188.3,131.6 189.2,131.1 190.0,130.4 190.9,129.6 191.7,128.8 192.6,127.8 193.4,126.8 194.2,125.8 195.1,124.7 195.9,123.7 196.8,122.7 197.6,121.7 198.5,120.8 199.3,119.9 200.2,119.1 201.0,118.5 201.8,117.9 202.7,117.4 203.5,117.1 204.4,116.9 205.2,116.8 206.1,116.8 206.9,116.9 207.8,117.1 208.6,117.5 209.4,117.9 210.3,118.4 211.1,118.9 212.0,119.5 212.8,120.2 213.7,120.9 214.5,121.6 215.4,122.3 216.2,123.0 217.1,123.6 217.9,124.3 218.7,124.9 219.6,125.4 220.4,125.9 221.3,126.3 222.1,126.6 223.0,126.9 223.8,127.0 224.7,127.1 225.5,127.2 226.3,127.1 227.2,127.0 228.0,126.8 228.9,126.5 229.7,126.2 230.6,125.9 231.4,125.5 232.3,125.0 233.1,124.6 233.9,124.1 234.8,123.7 235.6,123.2 236.5,122.7 237.3,122.3 238.2,121.9 239.0,121.5 239.9,121.2 240.7,120.9 241.6,120.7 242.4,120.5 243.2,120.3" fill="none" stroke="#1f9d55" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="209.0" y="179.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="600">decaying wave</text>
+<circle cx="345.0" cy="163.0" r="4.5" fill="#2f6bff"/>
+<rect x="297.0" y="101.0" width="96.0" height="44.0" rx="4" stroke="#2f6bff" stroke-width="1.0" fill="none"/>
+<line x1="301.0" y1="123.0" x2="389.0" y2="123.0" stroke="currentColor" stroke-width="0.6"/>
+<polyline points="302.8,118.3 303.6,116.2 304.4,114.1 305.3,112.3 306.1,110.6 307.0,109.2 307.8,108.0 308.7,107.0 309.5,106.4 310.4,106.1 311.2,106.0 312.1,106.3 312.9,106.9 313.7,107.7 314.6,108.9 315.4,110.3 316.3,111.9 317.1,113.7 318.0,115.7 318.8,117.8 319.7,120.1 320.5,122.3 321.3,124.6 322.2,126.9 323.0,129.1 323.9,131.1 324.7,133.1 325.6,134.8 326.4,136.3 327.3,137.6 328.1,138.7 328.9,139.4 329.8,139.9 330.6,140.0 331.5,139.8 332.3,139.4 333.2,138.6 334.0,137.6 334.9,136.3 335.7,134.7 336.6,133.0 337.4,131.0 338.2,129.0 339.1,126.8 339.9,124.5 340.8,122.2 341.6,120.0 342.5,117.8 343.3,115.6 344.2,113.6 345.0,111.8 345.8,110.2 346.7,108.8 347.5,107.7 348.4,106.8 349.2,106.3 350.1,106.0 350.9,106.1 351.8,106.4 352.6,107.1 353.4,108.0 354.3,109.2 355.1,110.7 356.0,112.3 356.8,114.2 357.7,116.2 358.5,118.4 359.4,120.6 360.2,122.9 361.1,125.2 361.9,127.4 362.7,129.6 363.6,131.6 364.4,133.5 365.3,135.2 366.1,136.7 367.0,137.9 367.8,138.9 368.7,139.5 369.5,139.9 370.3,140.0 371.2,139.8 372.0,139.2 372.9,138.4 373.7,137.3 374.6,135.9 375.4,134.3 376.3,132.5 377.1,130.5 377.9,128.4 378.8,126.2 379.6,124.0 380.5,121.7 381.3,119.4 382.2,117.2 383.0,115.1 383.9,113.2 384.7,111.4 385.6,109.8 386.4,108.5 387.2,107.5" fill="none" stroke="#2f6bff" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="353.0" y="179.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="600">steady wave</text>
+<circle cx="489.0" cy="163.0" r="4.5" fill="#e5484d"/>
+<rect x="441.0" y="101.0" width="96.0" height="44.0" rx="4" stroke="#e5484d" stroke-width="1.0" fill="none"/>
+<line x1="445.0" y1="123.0" x2="533.0" y2="123.0" stroke="currentColor" stroke-width="0.6"/>
+<polyline points="446.8,122.2 447.6,121.8 448.4,121.4 449.3,121.1 450.1,120.7 451.0,120.4 451.8,120.1 452.7,119.9 453.5,119.7 454.4,119.6 455.2,119.5 456.1,119.5 456.9,119.6 457.7,119.7 458.6,119.9 459.4,120.2 460.3,120.5 461.1,120.9 462.0,121.3 462.8,121.8 463.7,122.3 464.5,122.8 465.3,123.4 466.2,124.0 467.0,124.6 467.9,125.1 468.7,125.7 469.6,126.2 470.4,126.7 471.3,127.1 472.1,127.5 472.9,127.8 473.8,128.0 474.6,128.2 475.5,128.2 476.3,128.1 477.2,128.0 478.0,127.7 478.9,127.4 479.7,126.9 480.6,126.4 481.4,125.8 482.2,125.1 483.1,124.4 483.9,123.6 484.8,122.7 485.6,121.9 486.5,121.0 487.3,120.1 488.2,119.3 489.0,118.5 489.8,117.7 490.7,117.0 491.5,116.4 492.4,116.0 493.2,115.6 494.1,115.3 494.9,115.2 495.8,115.3 496.6,115.4 497.4,115.8 498.3,116.2 499.1,116.8 500.0,117.6 500.8,118.4 501.7,119.4 502.5,120.5 503.4,121.7 504.2,122.9 505.1,124.2 505.9,125.5 506.7,126.8 507.6,128.1 508.4,129.4 509.3,130.5 510.1,131.6 511.0,132.5 511.8,133.3 512.7,133.9 513.5,134.4 514.3,134.6 515.2,134.6 516.0,134.5 516.9,134.1 517.7,133.4 518.6,132.6 519.4,131.6 520.3,130.3 521.1,128.9 521.9,127.3 522.8,125.6 523.6,123.8 524.5,121.9 525.3,119.9 526.2,118.0 527.0,116.0 527.9,114.2 528.7,112.4 529.6,110.7 530.4,109.3 531.2,108.0" fill="none" stroke="#e5484d" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="497.0" y="179.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="600">growing wave</text>
+<circle cx="201.0" cy="235.0" r="4.5" fill="#1f9d55"/>
+<rect x="153.0" y="249.0" width="96.0" height="44.0" rx="4" stroke="#1f9d55" stroke-width="1.0" fill="none"/>
+<line x1="157.0" y1="271.0" x2="245.0" y2="271.0" stroke="currentColor" stroke-width="0.6"/>
+<polyline points="158.8,254.5 159.6,254.7 160.4,254.9 161.3,255.1 162.1,255.3 163.0,255.5 163.8,255.8 164.7,256.0 165.5,256.2 166.4,256.4 167.2,256.5 168.1,256.7 168.9,256.9 169.7,257.1 170.6,257.3 171.4,257.5 172.3,257.7 173.1,257.8 174.0,258.0 174.8,258.2 175.7,258.4 176.5,258.5 177.3,258.7 178.2,258.9 179.0,259.0 179.9,259.2 180.7,259.3 181.6,259.5 182.4,259.7 183.3,259.8 184.1,260.0 184.9,260.1 185.8,260.2 186.6,260.4 187.5,260.5 188.3,260.7 189.2,260.8 190.0,260.9 190.9,261.1 191.7,261.2 192.6,261.3 193.4,261.5 194.2,261.6 195.1,261.7 195.9,261.8 196.8,262.0 197.6,262.1 198.5,262.2 199.3,262.3 200.2,262.4 201.0,262.6 201.8,262.7 202.7,262.8 203.5,262.9 204.4,263.0 205.2,263.1 206.1,263.2 206.9,263.3 207.8,263.4 208.6,263.5 209.4,263.6 210.3,263.7 211.1,263.8 212.0,263.9 212.8,264.0 213.7,264.1 214.5,264.2 215.4,264.3 216.2,264.4 217.1,264.5 217.9,264.5 218.7,264.6 219.6,264.7 220.4,264.8 221.3,264.9 222.1,265.0 223.0,265.0 223.8,265.1 224.7,265.2 225.5,265.3 226.3,265.4 227.2,265.4 228.0,265.5 228.9,265.6 229.7,265.7 230.6,265.7 231.4,265.8 232.3,265.9 233.1,265.9 233.9,266.0 234.8,266.1 235.6,266.1 236.5,266.2 237.3,266.3 238.2,266.3 239.0,266.4 239.9,266.5 240.7,266.5 241.6,266.6 242.4,266.6 243.2,266.7" fill="none" stroke="#1f9d55" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="147.0" y="271.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#1f9d55" font-weight="600">decaying, no wave</text>
+<circle cx="489.0" cy="235.0" r="4.5" fill="#e5484d"/>
+<rect x="441.0" y="249.0" width="96.0" height="44.0" rx="4" stroke="#e5484d" stroke-width="1.0" fill="none"/>
+<line x1="445.0" y1="271.0" x2="533.0" y2="271.0" stroke="currentColor" stroke-width="0.6"/>
+<polyline points="446.8,266.7 447.6,266.6 448.4,266.6 449.3,266.5 450.1,266.5 451.0,266.4 451.8,266.3 452.7,266.3 453.5,266.2 454.4,266.1 455.2,266.1 456.1,266.0 456.9,265.9 457.7,265.9 458.6,265.8 459.4,265.7 460.3,265.7 461.1,265.6 462.0,265.5 462.8,265.4 463.7,265.4 464.5,265.3 465.3,265.2 466.2,265.1 467.0,265.0 467.9,265.0 468.7,264.9 469.6,264.8 470.4,264.7 471.3,264.6 472.1,264.5 472.9,264.5 473.8,264.4 474.6,264.3 475.5,264.2 476.3,264.1 477.2,264.0 478.0,263.9 478.9,263.8 479.7,263.7 480.6,263.6 481.4,263.5 482.2,263.4 483.1,263.3 483.9,263.2 484.8,263.1 485.6,263.0 486.5,262.9 487.3,262.8 488.2,262.7 489.0,262.6 489.8,262.4 490.7,262.3 491.5,262.2 492.4,262.1 493.2,262.0 494.1,261.8 494.9,261.7 495.8,261.6 496.6,261.5 497.4,261.3 498.3,261.2 499.1,261.1 500.0,260.9 500.8,260.8 501.7,260.7 502.5,260.5 503.4,260.4 504.2,260.2 505.1,260.1 505.9,260.0 506.7,259.8 507.6,259.7 508.4,259.5 509.3,259.3 510.1,259.2 511.0,259.0 511.8,258.9 512.7,258.7 513.5,258.5 514.3,258.4 515.2,258.2 516.0,258.0 516.9,257.8 517.7,257.7 518.6,257.5 519.4,257.3 520.3,257.1 521.1,256.9 521.9,256.7 522.8,256.5 523.6,256.4 524.5,256.2 525.3,256.0 526.2,255.8 527.0,255.5 527.9,255.3 528.7,255.1 529.6,254.9 530.4,254.7 531.2,254.5" fill="none" stroke="#e5484d" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="543.0" y="271.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="600">growing, no wave</text>
+<text x="345.0" y="22.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Each point s = σ + jω of the s-plane stands for one signal eˢᵗ: σ sets growth or decay, ω sets how fast it waves.</text>
+<text x="345.0" y="345.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">On the jω axis (σ = 0) the signals are pure sine waves: that line is where Fourier lives.</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg5-definition') AND cs.slug = 'main'), 'ss5-step-area', '<svg xmlns="http://www.w3.org/2000/svg" width="650" viewBox="0 0 650 245">
+<line x1="70.0" y1="190.0" x2="560.0" y2="190.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="562.0,190.0 556.0,187.0 556.0,193.0" fill="currentColor"/>
+<line x1="70.0" y1="190.0" x2="70.0" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="70.0,30.0 67.0,36.0 73.0,36.0" fill="currentColor"/>
+<text x="566.0" y="190.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="63.0" y="201.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="190.0" y1="187.0" x2="190.0" y2="193.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="190.0" y="203.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="310.0" y1="187.0" x2="310.0" y2="193.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="310.0" y="203.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="430.0" y1="187.0" x2="430.0" y2="193.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="430.0" y="203.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3</text>
+<line x1="550.0" y1="187.0" x2="550.0" y2="193.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="550.0" y="203.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4</text>
+<line x1="67.0" y1="59.6" x2="73.0" y2="59.6" stroke="currentColor" stroke-width="1.2"/>
+<text x="64.0" y="59.6" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<polygon points="70.0,190.0 70.0,59.6 74.0,63.8 78.0,68.0 82.0,72.0 86.0,75.8 90.0,79.6 94.0,83.2 98.0,86.7 102.0,90.1 106.0,93.4 110.0,96.5 114.0,99.6 118.0,102.6 122.0,105.4 126.0,108.2 130.0,110.9 134.0,113.5 138.0,116.0 142.0,118.4 146.0,120.8 150.0,123.0 154.0,125.2 158.0,127.4 162.0,129.4 166.0,131.4 170.0,133.3 174.0,135.2 178.0,137.0 182.0,138.7 186.0,140.4 190.0,142.0 194.0,143.6 198.0,145.1 202.0,146.6 206.0,148.0 210.0,149.4 214.0,150.7 218.0,152.0 222.0,153.2 226.0,154.5 230.0,155.6 234.0,156.7 238.0,157.8 242.0,158.9 246.0,159.9 250.0,160.9 254.0,161.9 258.0,162.8 262.0,163.7 266.0,164.5 270.0,165.4 274.0,166.2 278.0,167.0 282.0,167.7 286.0,168.4 290.0,169.1 294.0,169.8 298.0,170.5 302.0,171.1 306.0,171.7 310.0,172.3 314.0,172.9 318.0,173.5 322.0,174.0 326.0,174.6 330.0,175.1 334.0,175.5 338.0,176.0 342.0,176.5 346.0,176.9 350.0,177.4 354.0,177.8 358.0,178.2 362.0,178.6 366.0,178.9 370.0,179.3 374.0,179.6 378.0,180.0 382.0,180.3 386.0,180.6 390.0,180.9 394.0,181.2 398.0,181.5 402.0,181.8 406.0,182.1 410.0,182.3 414.0,182.6 418.0,182.8 422.0,183.1 426.0,183.3 430.0,183.5 434.0,183.7 438.0,183.9 442.0,184.1 446.0,184.3 450.0,184.5 454.0,184.7 458.0,184.9 462.0,185.0 466.0,185.2 470.0,185.3 474.0,185.5 478.0,185.6 482.0,185.8 486.0,185.9 490.0,186.1 494.0,186.2 498.0,186.3 502.0,186.4 506.0,186.6 510.0,186.7 514.0,186.8 518.0,186.9 522.0,187.0 526.0,187.1 530.0,187.2 534.0,187.3 538.0,187.4 542.0,187.4 546.0,187.5 550.0,187.6 550.0,190.0" fill="#2f6bff" fill-opacity="0.13" stroke="none"/>
+<polygon points="70.0,190.0 70.0,59.6 74.0,68.0 78.0,75.8 82.0,83.2 86.0,90.1 90.0,96.5 94.0,102.6 98.0,108.2 102.0,113.5 106.0,118.4 110.0,123.0 114.0,127.4 118.0,131.4 122.0,135.2 126.0,138.7 130.0,142.0 134.0,145.1 138.0,148.0 142.0,150.7 146.0,153.2 150.0,155.6 154.0,157.8 158.0,159.9 162.0,161.9 166.0,163.7 170.0,165.4 174.0,167.0 178.0,168.4 182.0,169.8 186.0,171.1 190.0,172.3 194.0,173.5 198.0,174.6 202.0,175.5 206.0,176.5 210.0,177.4 214.0,178.2 218.0,178.9 222.0,179.6 226.0,180.3 230.0,180.9 234.0,181.5 238.0,182.1 242.0,182.6 246.0,183.1 250.0,183.5 254.0,183.9 258.0,184.3 262.0,184.7 266.0,185.0 270.0,185.3 274.0,185.6 278.0,185.9 282.0,186.2 286.0,186.4 290.0,186.7 294.0,186.9 298.0,187.1 302.0,187.3 306.0,187.4 310.0,187.6 314.0,187.8 318.0,187.9 322.0,188.0 326.0,188.2 330.0,188.3 334.0,188.4 338.0,188.5 342.0,188.6 346.0,188.7 350.0,188.8 354.0,188.9 358.0,188.9 362.0,189.0 366.0,189.1 370.0,189.1 374.0,189.2 378.0,189.2 382.0,189.3 386.0,189.3 390.0,189.4 394.0,189.4 398.0,189.4 402.0,189.5 406.0,189.5 410.0,189.5 414.0,189.6 418.0,189.6 422.0,189.6 426.0,189.7 430.0,189.7 434.0,189.7 438.0,189.7 442.0,189.7 446.0,189.8 450.0,189.8 454.0,189.8 458.0,189.8 462.0,189.8 466.0,189.8 470.0,189.8 474.0,189.8 478.0,189.9 482.0,189.9 486.0,189.9 490.0,189.9 494.0,189.9 498.0,189.9 502.0,189.9 506.0,189.9 510.0,189.9 514.0,189.9 518.0,189.9 522.0,189.9 526.0,189.9 530.0,189.9 534.0,189.9 538.0,189.9 542.0,190.0 546.0,190.0 550.0,190.0 550.0,190.0" fill="#1f9d55" fill-opacity="0.22" stroke="none"/>
+<polyline points="70.0,59.6 73.0,62.8 76.0,65.9 79.0,69.0 82.0,72.0 85.0,74.9 88.0,77.7 91.0,80.5 94.0,83.2 97.0,85.8 100.0,88.4 103.0,90.9 106.0,93.4 109.0,95.8 112.0,98.1 115.0,100.4 118.0,102.6 121.0,104.7 124.0,106.8 127.0,108.9 130.0,110.9 133.0,112.8 136.0,114.7 139.0,116.6 142.0,118.4 145.0,120.2 148.0,121.9 151.0,123.6 154.0,125.2 157.0,126.8 160.0,128.4 163.0,129.9 166.0,131.4 169.0,132.8 172.0,134.3 175.0,135.6 178.0,137.0 181.0,138.3 184.0,139.6 187.0,140.8 190.0,142.0 193.0,143.2 196.0,144.4 199.0,145.5 202.0,146.6 205.0,147.7 208.0,148.7 211.0,149.7 214.0,150.7 217.0,151.7 220.0,152.6 223.0,153.6 226.0,154.5 229.0,155.3 232.0,156.2 235.0,157.0 238.0,157.8 241.0,158.6 244.0,159.4 247.0,160.2 250.0,160.9 253.0,161.6 256.0,162.3 259.0,163.0 262.0,163.7 265.0,164.3 268.0,165.0 271.0,165.6 274.0,166.2 277.0,166.8 280.0,167.3 283.0,167.9 286.0,168.4 289.0,169.0 292.0,169.5 295.0,170.0 298.0,170.5 301.0,171.0 304.0,171.4 307.0,171.9 310.0,172.3 313.0,172.8 316.0,173.2 319.0,173.6 322.0,174.0 325.0,174.4 328.0,174.8 331.0,175.2 334.0,175.5 337.0,175.9 340.0,176.3 343.0,176.6 346.0,176.9 349.0,177.2 352.0,177.6 355.0,177.9 358.0,178.2 361.0,178.5 364.0,178.7 367.0,179.0 370.0,179.3 373.0,179.6 376.0,179.8 379.0,180.1 382.0,180.3 385.0,180.6 388.0,180.8 391.0,181.0 394.0,181.2 397.0,181.5 400.0,181.7 403.0,181.9 406.0,182.1 409.0,182.3 412.0,182.5 415.0,182.6 418.0,182.8 421.0,183.0 424.0,183.2 427.0,183.3 430.0,183.5 433.0,183.7 436.0,183.8 439.0,184.0 442.0,184.1 445.0,184.3 448.0,184.4 451.0,184.5 454.0,184.7 457.0,184.8 460.0,184.9 463.0,185.1 466.0,185.2 469.0,185.3 472.0,185.4 475.0,185.5 478.0,185.6 481.0,185.8 484.0,185.9 487.0,186.0 490.0,186.1 493.0,186.2 496.0,186.3 499.0,186.3 502.0,186.4 505.0,186.5 508.0,186.6 511.0,186.7 514.0,186.8 517.0,186.9 520.0,186.9 523.0,187.0 526.0,187.1 529.0,187.2 532.0,187.2 535.0,187.3 538.0,187.4 541.0,187.4 544.0,187.5 547.0,187.6 550.0,187.6" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="70.0,59.6 73.0,65.9 76.0,72.0 79.0,77.7 82.0,83.2 85.0,88.4 88.0,93.4 91.0,98.1 94.0,102.6 97.0,106.8 100.0,110.9 103.0,114.7 106.0,118.4 109.0,121.9 112.0,125.2 115.0,128.4 118.0,131.4 121.0,134.3 124.0,137.0 127.0,139.6 130.0,142.0 133.0,144.4 136.0,146.6 139.0,148.7 142.0,150.7 145.0,152.6 148.0,154.5 151.0,156.2 154.0,157.8 157.0,159.4 160.0,160.9 163.0,162.3 166.0,163.7 169.0,165.0 172.0,166.2 175.0,167.3 178.0,168.4 181.0,169.5 184.0,170.5 187.0,171.4 190.0,172.3 193.0,173.2 196.0,174.0 199.0,174.8 202.0,175.5 205.0,176.3 208.0,176.9 211.0,177.6 214.0,178.2 217.0,178.7 220.0,179.3 223.0,179.8 226.0,180.3 229.0,180.8 232.0,181.2 235.0,181.7 238.0,182.1 241.0,182.5 244.0,182.8 247.0,183.2 250.0,183.5 253.0,183.8 256.0,184.1 259.0,184.4 262.0,184.7 265.0,184.9 268.0,185.2 271.0,185.4 274.0,185.6 277.0,185.9 280.0,186.1 283.0,186.3 286.0,186.4 289.0,186.6 292.0,186.8 295.0,186.9 298.0,187.1 301.0,187.2 304.0,187.4 307.0,187.5 310.0,187.6 313.0,187.7 316.0,187.8 319.0,187.9 322.0,188.0 325.0,188.1 328.0,188.2 331.0,188.3 334.0,188.4 337.0,188.5 340.0,188.6 343.0,188.6 346.0,188.7 349.0,188.8 352.0,188.8 355.0,188.9 358.0,188.9 361.0,189.0 364.0,189.0 367.0,189.1 370.0,189.1 373.0,189.2 376.0,189.2 379.0,189.2 382.0,189.3 385.0,189.3 388.0,189.3 391.0,189.4 394.0,189.4 397.0,189.4 400.0,189.5 403.0,189.5 406.0,189.5 409.0,189.5 412.0,189.6 415.0,189.6 418.0,189.6 421.0,189.6 424.0,189.6 427.0,189.7 430.0,189.7 433.0,189.7 436.0,189.7 439.0,189.7 442.0,189.7 445.0,189.7 448.0,189.8 451.0,189.8 454.0,189.8 457.0,189.8 460.0,189.8 463.0,189.8 466.0,189.8 469.0,189.8 472.0,189.8 475.0,189.8 478.0,189.9 481.0,189.9 484.0,189.9 487.0,189.9 490.0,189.9 493.0,189.9 496.0,189.9 499.0,189.9 502.0,189.9 505.0,189.9 508.0,189.9 511.0,189.9 514.0,189.9 517.0,189.9 520.0,189.9 523.0,189.9 526.0,189.9 529.0,189.9 532.0,189.9 535.0,189.9 538.0,189.9 541.0,189.9 544.0,190.0 547.0,190.0 550.0,190.0" fill="none" stroke="#1f9d55" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="250.0" y="66.1" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="600">s = 1: u(t)·e⁻ᵗ, shaded area = 1/1 = 1</text>
+<text x="250.0" y="88.3" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="600">s = 2: u(t)·e⁻²ᵗ, shaded area = 1/2</text>
+<text x="320.0" y="228.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">For a real s, F(s) is just the area under f(t)·e⁻ˢᵗ. For the step that area is 1/s: a bigger s brakes harder, less area.</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg5-definition') AND cs.slug = 'main'), 'ss5-roc-same', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 388">
+<line x1="60.0" y1="104.2" x2="300.0" y2="104.2" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="302.0,104.2 296.0,101.2 296.0,107.2" fill="currentColor"/>
+<line x1="175.0" y1="155.0" x2="175.0" y2="37.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="175.0,35.0 172.0,41.0 178.0,41.0" fill="currentColor"/>
+<text x="306.0" y="104.2" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="168.0" y="115.2" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="221.0" y1="101.2" x2="221.0" y2="107.2" stroke="currentColor" stroke-width="1.2"/>
+<text x="221.0" y="117.2" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="129.0" y1="101.2" x2="129.0" y2="107.2" stroke="currentColor" stroke-width="1.2"/>
+<text x="129.0" y="117.2" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−1</text>
+<line x1="172.0" y1="61.9" x2="178.0" y2="61.9" stroke="currentColor" stroke-width="1.2"/>
+<text x="169.0" y="61.9" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="60.0" y1="104.2" x2="175.0" y2="104.2" stroke="#2f6bff" stroke-width="2.4"/>
+<polyline points="175.0,61.9 175.7,62.6 176.4,63.2 177.2,63.9 177.9,64.5 178.6,65.1 179.3,65.7 180.0,66.3 180.8,66.9 181.5,67.5 182.2,68.0 182.9,68.6 183.6,69.2 184.3,69.7 185.1,70.2 185.8,70.8 186.5,71.3 187.2,71.8 187.9,72.3 188.7,72.8 189.4,73.3 190.1,73.8 190.8,74.2 191.5,74.7 192.2,75.2 193.0,75.6 193.7,76.0 194.4,76.5 195.1,76.9 195.8,77.3 196.6,77.8 197.3,78.2 198.0,78.6 198.7,79.0 199.4,79.4 200.2,79.7 200.9,80.1 201.6,80.5 202.3,80.9 203.0,81.2 203.8,81.6 204.5,81.9 205.2,82.3 205.9,82.6 206.6,83.0 207.3,83.3 208.1,83.6 208.8,83.9 209.5,84.2 210.2,84.6 210.9,84.9 211.7,85.2 212.4,85.5 213.1,85.7 213.8,86.0 214.5,86.3 215.2,86.6 216.0,86.9 216.7,87.1 217.4,87.4 218.1,87.7 218.8,87.9 219.6,88.2 220.3,88.4 221.0,88.7 221.7,88.9 222.4,89.1 223.2,89.4 223.9,89.6 224.6,89.8 225.3,90.1 226.0,90.3 226.8,90.5 227.5,90.7 228.2,90.9 228.9,91.1 229.6,91.3 230.3,91.5 231.1,91.7 231.8,91.9 232.5,92.1 233.2,92.3 233.9,92.5 234.7,92.7 235.4,92.8 236.1,93.0 236.8,93.2 237.5,93.4 238.2,93.5 239.0,93.7 239.7,93.9 240.4,94.0 241.1,94.2 241.8,94.3 242.6,94.5 243.3,94.6 244.0,94.8 244.7,94.9 245.4,95.1 246.2,95.2 246.9,95.4 247.6,95.5 248.3,95.6 249.0,95.8 249.8,95.9 250.5,96.0 251.2,96.2 251.9,96.3 252.6,96.4 253.3,96.5 254.1,96.6 254.8,96.8 255.5,96.9 256.2,97.0 256.9,97.1 257.7,97.2 258.4,97.3 259.1,97.4 259.8,97.5 260.5,97.6 261.2,97.7 262.0,97.8 262.7,97.9 263.4,98.0 264.1,98.1 264.8,98.2 265.6,98.3 266.3,98.4 267.0,98.5 267.7,98.6 268.4,98.7 269.2,98.8 269.9,98.9 270.6,98.9 271.3,99.0 272.0,99.1 272.8,99.2 273.5,99.3 274.2,99.3 274.9,99.4 275.6,99.5 276.3,99.6 277.1,99.6 277.8,99.7 278.5,99.8 279.2,99.8 279.9,99.9 280.7,100.0 281.4,100.0 282.1,100.1 282.8,100.2 283.5,100.2 284.2,100.3 285.0,100.4 285.7,100.4 286.4,100.5 287.1,100.5 287.8,100.6 288.6,100.6 289.3,100.7 290.0,100.8" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="175.0" y="25.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">right-sided: x₁(t) = e⁻ᵗ u(t)</text>
+<line x1="400.0" y1="65.6" x2="640.0" y2="65.6" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="642.0,65.6 636.0,62.6 636.0,68.6" fill="currentColor"/>
+<line x1="496.3" y1="155.0" x2="496.3" y2="37.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="496.3,35.0 493.3,41.0 499.3,41.0" fill="currentColor"/>
+<text x="646.0" y="65.6" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="489.3" y="76.6" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="549.8" y1="62.6" x2="549.8" y2="68.6" stroke="currentColor" stroke-width="1.2"/>
+<text x="549.8" y="78.6" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="442.8" y1="62.6" x2="442.8" y2="68.6" stroke="currentColor" stroke-width="1.2"/>
+<text x="442.8" y="78.6" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−1</text>
+<polyline points="400.0,148.8 400.6,147.9 401.2,147.0 401.8,146.0 402.4,145.1 403.0,144.3 403.6,143.4 404.2,142.5 404.8,141.6 405.4,140.8 406.0,140.0 406.6,139.1 407.2,138.3 407.8,137.5 408.4,136.7 409.0,135.9 409.6,135.1 410.2,134.3 410.8,133.6 411.4,132.8 412.0,132.0 412.6,131.3 413.2,130.6 413.8,129.8 414.4,129.1 415.0,128.4 415.6,127.7 416.2,127.0 416.8,126.3 417.5,125.7 418.1,125.0 418.7,124.3 419.3,123.7 419.9,123.0 420.5,122.4 421.1,121.7 421.7,121.1 422.3,120.5 422.9,119.9 423.5,119.3 424.1,118.7 424.7,118.1 425.3,117.5 425.9,116.9 426.5,116.3 427.1,115.8 427.7,115.2 428.3,114.6 428.9,114.1 429.5,113.6 430.1,113.0 430.7,112.5 431.3,112.0 431.9,111.4 432.5,110.9 433.1,110.4 433.7,109.9 434.3,109.4 434.9,108.9 435.5,108.5 436.1,108.0 436.7,107.5 437.3,107.0 437.9,106.6 438.5,106.1 439.1,105.7 439.7,105.2 440.3,104.8 440.9,104.3 441.5,103.9 442.1,103.5 442.7,103.0 443.3,102.6 443.9,102.2 444.5,101.8 445.1,101.4 445.7,101.0 446.3,100.6 446.9,100.2 447.5,99.8 448.1,99.4 448.7,99.1 449.3,98.7 449.9,98.3 450.5,98.0 451.1,97.6 451.8,97.2 452.4,96.9 453.0,96.5 453.6,96.2 454.2,95.8 454.8,95.5 455.4,95.2 456.0,94.8 456.6,94.5 457.2,94.2 457.8,93.9 458.4,93.6 459.0,93.2 459.6,92.9 460.2,92.6 460.8,92.3 461.4,92.0 462.0,91.7 462.6,91.4 463.2,91.2 463.8,90.9 464.4,90.6 465.0,90.3 465.6,90.0 466.2,89.8 466.8,89.5 467.4,89.2 468.0,89.0 468.6,88.7 469.2,88.4 469.8,88.2 470.4,87.9 471.0,87.7 471.6,87.4 472.2,87.2 472.8,86.9 473.4,86.7 474.0,86.5 474.6,86.2 475.2,86.0 475.8,85.8 476.4,85.6 477.0,85.3 477.6,85.1 478.2,84.9 478.8,84.7 479.4,84.5 480.0,84.3 480.6,84.0 481.2,83.8 481.8,83.6 482.4,83.4 483.0,83.2 483.6,83.0 484.2,82.8 484.8,82.7 485.4,82.5 486.0,82.3 486.7,82.1 487.3,81.9 487.9,81.7 488.5,81.5 489.1,81.4 489.7,81.2 490.3,81.0 490.9,80.8 491.5,80.7 492.1,80.5 492.7,80.3 493.3,80.2 493.9,80.0 494.5,79.8 495.1,79.7 495.7,79.5 496.3,79.4" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="504.3" y="95.9" font-size="10" text-anchor="start" dominant-baseline="middle" fill="#e5484d">−1 at t = 0</text>
+<line x1="496.3" y1="65.6" x2="630.0" y2="65.6" stroke="#e5484d" stroke-width="2.4"/>
+<text x="515.0" y="25.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">left-sided: x₂(t) = −e⁻ᵗ u(−t)</text>
+<text x="402.7" y="148.1" font-size="10" text-anchor="end" dominant-baseline="middle" fill="#e5484d">keeps falling as t → −∞</text>
+<rect x="141.0" y="200.0" width="142.8" height="124.0" fill="#2f6bff" fill-opacity="0.16" stroke="none"/>
+<line x1="141.0" y1="200.0" x2="141.0" y2="324.0" stroke="#2f6bff" stroke-width="1.4" stroke-dasharray="5 4"/>
+<line x1="59.4" y1="262.0" x2="291.8" y2="262.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="293.8,262.0 287.8,259.0 287.8,265.0" fill="currentColor"/>
+<line x1="175.0" y1="323.2" x2="175.0" y2="192.8" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="175.0,190.8 172.0,196.8 178.0,196.8" fill="currentColor"/>
+<text x="297.8" y="262.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">σ</text>
+<text x="181.0" y="190.8" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">jω</text>
+<line x1="135.5" y1="256.5" x2="146.5" y2="267.5" stroke="currentColor" stroke-width="2.4"/><line x1="135.5" y1="267.5" x2="146.5" y2="256.5" stroke="currentColor" stroke-width="2.4"/>
+<text x="135.0" y="282.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−1</text>
+<text x="235.0" y="224.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">ROC</text>
+<text x="175.0" y="340.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">ROC: σ &gt; −1 (right of the pole)</text>
+<rect x="399.4" y="200.0" width="81.6" height="124.0" fill="#e5484d" fill-opacity="0.16" stroke="none"/>
+<line x1="481.0" y1="200.0" x2="481.0" y2="324.0" stroke="#e5484d" stroke-width="1.4" stroke-dasharray="5 4"/>
+<line x1="399.4" y1="262.0" x2="631.8" y2="262.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="633.8,262.0 627.8,259.0 627.8,265.0" fill="currentColor"/>
+<line x1="515.0" y1="323.2" x2="515.0" y2="192.8" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="515.0,190.8 512.0,196.8 518.0,196.8" fill="currentColor"/>
+<text x="637.8" y="262.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">σ</text>
+<text x="521.0" y="190.8" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">jω</text>
+<line x1="475.5" y1="256.5" x2="486.5" y2="267.5" stroke="currentColor" stroke-width="2.4"/><line x1="475.5" y1="267.5" x2="486.5" y2="256.5" stroke="currentColor" stroke-width="2.4"/>
+<text x="475.0" y="282.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−1</text>
+<text x="437.0" y="224.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">ROC</text>
+<text x="515.0" y="340.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">ROC: σ &lt; −1 (left of the pole)</text>
+<text x="345.0" y="372.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Both give the SAME formula X(s) = 1/(s + 1). Only the ROC tells which signal it is.</text>
+</svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg5-definition') AND cs.slug = 'main'), 'ss5-roc-types', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 232">
+<rect x="68.0" y="50.0" width="94.0" height="120.0" fill="#2f6bff" fill-opacity="0.18" stroke="none"/>
+<line x1="19.6" y1="110.0" x2="161.8" y2="110.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="163.8,110.0 157.8,107.0 157.8,113.0" fill="currentColor"/>
+<line x1="90.0" y1="167.2" x2="90.0" y2="44.8" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="90.0,42.8 87.0,48.8 93.0,48.8" fill="currentColor"/>
+<text x="167.8" y="110.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">σ</text>
+<text x="96.0" y="42.8" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">jω</text>
+<line x1="63.5" y1="105.5" x2="72.5" y2="114.5" stroke="currentColor" stroke-width="2.0"/><line x1="63.5" y1="114.5" x2="72.5" y2="105.5" stroke="currentColor" stroke-width="2.0"/>
+<text x="68.0" y="124.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−1</text>
+<line x1="41.5" y1="105.5" x2="50.5" y2="114.5" stroke="currentColor" stroke-width="2.0"/><line x1="41.5" y1="114.5" x2="50.5" y2="105.5" stroke="currentColor" stroke-width="2.0"/>
+<text x="46.0" y="124.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−2</text>
+<text x="90.0" y="30.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">right-sided</text>
+<text x="90.0" y="190.0" font-size="10.5" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">σ &gt; −1 (right of all poles)</text>
+<rect x="188.0" y="50.0" width="28.0" height="120.0" fill="#e5484d" fill-opacity="0.18" stroke="none"/>
+<line x1="189.6" y1="110.0" x2="331.8" y2="110.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="333.8,110.0 327.8,107.0 327.8,113.0" fill="currentColor"/>
+<line x1="260.0" y1="167.2" x2="260.0" y2="44.8" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="260.0,42.8 257.0,48.8 263.0,48.8" fill="currentColor"/>
+<text x="337.8" y="110.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">σ</text>
+<text x="266.0" y="42.8" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">jω</text>
+<line x1="233.5" y1="105.5" x2="242.5" y2="114.5" stroke="currentColor" stroke-width="2.0"/><line x1="233.5" y1="114.5" x2="242.5" y2="105.5" stroke="currentColor" stroke-width="2.0"/>
+<text x="238.0" y="124.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−1</text>
+<line x1="211.5" y1="105.5" x2="220.5" y2="114.5" stroke="currentColor" stroke-width="2.0"/><line x1="211.5" y1="114.5" x2="220.5" y2="105.5" stroke="currentColor" stroke-width="2.0"/>
+<text x="216.0" y="124.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−2</text>
+<text x="260.0" y="30.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">left-sided</text>
+<text x="260.0" y="190.0" font-size="10.5" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">σ &lt; −2 (left of all poles)</text>
+<rect x="408.0" y="50.0" width="66.0" height="120.0" fill="#8e4ec6" fill-opacity="0.18" stroke="none"/>
+<line x1="359.6" y1="110.0" x2="501.8" y2="110.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="503.8,110.0 497.8,107.0 497.8,113.0" fill="currentColor"/>
+<line x1="430.0" y1="167.2" x2="430.0" y2="44.8" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="430.0,42.8 427.0,48.8 433.0,48.8" fill="currentColor"/>
+<text x="507.8" y="110.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">σ</text>
+<text x="436.0" y="42.8" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">jω</text>
+<line x1="403.5" y1="105.5" x2="412.5" y2="114.5" stroke="currentColor" stroke-width="2.0"/><line x1="403.5" y1="114.5" x2="412.5" y2="105.5" stroke="currentColor" stroke-width="2.0"/>
+<text x="408.0" y="124.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−1</text>
+<line x1="469.5" y1="105.5" x2="478.5" y2="114.5" stroke="currentColor" stroke-width="2.0"/><line x1="469.5" y1="114.5" x2="478.5" y2="105.5" stroke="currentColor" stroke-width="2.0"/>
+<text x="474.0" y="124.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<text x="430.0" y="30.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="700">two-sided</text>
+<text x="430.0" y="190.0" font-size="10.5" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">−1 &lt; σ &lt; 2 (a strip)</text>
+<rect x="528.0" y="50.0" width="144.0" height="120.0" fill="#1f9d55" fill-opacity="0.18" stroke="none"/>
+<line x1="529.6" y1="110.0" x2="671.8" y2="110.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="673.8,110.0 667.8,107.0 667.8,113.0" fill="currentColor"/>
+<line x1="600.0" y1="167.2" x2="600.0" y2="44.8" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="600.0,42.8 597.0,48.8 603.0,48.8" fill="currentColor"/>
+<text x="677.8" y="110.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">σ</text>
+<text x="606.0" y="42.8" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">jω</text>
+<text x="600.0" y="30.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">finite duration</text>
+<text x="600.0" y="190.0" font-size="10.5" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">the whole plane</text>
+<text x="345.0" y="218.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">The ROC never contains a pole. Its edges are vertical lines through poles.</text>
+</svg>
+', 5) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg5-properties'), 1, 'Properties of the Laplace transform', '## Why properties matter
 
-Nobody integrates $\int f(t)e^{-st}dt$ for every new signal. Instead we build new transforms from the table of topic 1 using a handful of **properties**. Learn each by what it means in words.
+Nobody integrates $\int f(t)e^{-st}dt$ again for every new signal. A builder does not make every house from sand; he makes bricks once and then puts them together. Our bricks are the pairs of lesson 1. The **properties** are the ways of putting bricks together: shift a signal, damp it, squeeze it, differentiate it, integrate it, multiply it by $t$, convolve it.
 
-```formula
-| Property | Time domain | $s$ domain | In words |
-|---|---|---|---|
-| Linearity | $af(t) + bg(t)$ | $aF(s) + bG(s)$ | transform each part |
-| **Time shift** | $f(t - T)\,u(t - T)$ | $e^{-sT}F(s)$ | delay by $T$ → multiply by $e^{-sT}$ |
-| **Frequency shift** | $e^{-at}f(t)$ | $F(s + a)$ | multiply by $e^{-at}$ → replace $s$ by $s + a$ |
-| Time scaling | $f(at)$ | $\dfrac1aF\left(\dfrac sa\right)$ | |
-| **Differentiation** | $f''(t)$ | $sF(s) - f(0^-)$ | differentiate → multiply by $s$ |
-| Second derivative | $f''''(t)$ | $s^2F(s) - sf(0^-) - f''(0^-)$ | |
-| **Integration** | $\int_0^t f(\tau)d\tau$ | $\dfrac{F(s)}{s}$ | integrate → divide by $s$ |
-| **Multiply by $t$** | $t\,f(t)$ | $-\dfrac{dF(s)}{ds}$ | |
-| **Convolution** | $f(t) * g(t)$ | $F(s)\,G(s)$ | the key to system analysis |
-```
+Each property below is **derived from the definition in a few lines**, so you never need to trust a table. Then it is used on examples, easy to hard. At the end, all of them sit together in one box for revision.
 
-## Frequency shift
+Throughout, $f(t)$ is a signal that starts at $t = 0$ and $F(s) = \int_{0^-}^{\infty} f(t)e^{-st}dt$ is its transform.
 
-```example A growing sinusoid
+## 1. Linearity: transform each part
+
+The integral of a sum is the sum of the integrals, and a constant can come out of an integral:
+
+$$\int_{0^-}^{\infty}\big[a f(t) + b g(t)\big]e^{-st}dt = a\int_{0^-}^{\infty} f e^{-st}dt + b\int_{0^-}^{\infty} g e^{-st}dt = aF(s) + bG(s)$$
+
+```example A signal made of three bricks
 :::given
-$f(t) = e^{2t}\sin5t\,u(t)$.
+$f(t) = 3 - 2e^{-4t} + 5\sin 2t$, for $t \ge 0$.
 :::find
 $F(s)$.
-:::step Start from $\sin5t$
-$\dfrac{5}{s^2 + 25}$
-:::step Multiplying by $e^{+2t}$ means $a = -2$: replace $s$ by $s - 2$
-$\dfrac{5}{(s-2)^2 + 25}$
+:::step The constant 3 is $3u(t)$
+$\dfrac3s$
+:::step $-2e^{-4t}$: table with $a = 4$
+$-\dfrac{2}{s+4}$
+:::step $5\sin2t$: $\omega = 2$, so $\dfrac{\omega}{s^2+\omega^2} = \dfrac{2}{s^2+4}$; times 5
+$\dfrac{10}{s^2+4}$
 :::answer
-$\dfrac{5}{(s-2)^2 + 25}$. (Watch the sign: $e^{+2t}$ → $s - 2$.)
+$F(s) = \dfrac3s - \dfrac{2}{s+4} + \dfrac{10}{s^2+4}$.
 ```
 
-## Time shift
+## 2. Time shift: a delay multiplies by $e^{-sT}$
+
+Think of an echo: the same sound, arriving $T$ seconds later. A **delayed** signal is the whole picture slid $T$ seconds to the right: $f(t - T)\,u(t - T)$. The factor $u(t - T)$ makes sure it is zero before it "arrives".
+
+![A ramp, the same ramp delayed by 2, and the wrong signal t·u(t-2) that is chopped instead of slid](fig:ss5-time-shift)
+
+**Derivation.** The delayed signal is zero before $t = T$, so the integral starts at $T$:
+
+$$\mathcal L\{f(t-T)u(t-T)\} = \int_{T}^{\infty} f(t - T)\,e^{-st}\,dt$$
+
+Put $\tau = t - T$ (the time since the signal arrived). Then $t = \tau + T$, $dt = d\tau$, and $t = T$ becomes $\tau = 0$:
+
+$$= \int_0^\infty f(\tau)\,e^{-s(\tau + T)}\,d\tau = e^{-sT}\int_0^\infty f(\tau)\,e^{-s\tau}\,d\tau = e^{-sT}F(s)$$
+
+The factor $e^{-sT}$ does not depend on $\tau$, so it came out of the integral. **A delay of $T$ attaches a "delay tag" $e^{-sT}$**; the rest of the transform is unchanged.
 
 ```example A delayed ramp
 :::given
 $f(t) = (t - 2)\,u(t - 2)$.
 :::find
 $F(s)$.
-:::step The ramp $t\,u(t)$
+:::step It is the ramp $t\,u(t)$ slid by $T = 2$. The ramp''s transform
 $\dfrac{1}{s^2}$
-:::step Delay by 2
+:::step Attach the delay tag $e^{-2s}$
 $\dfrac{e^{-2s}}{s^2}$
 :::answer
 $\dfrac{e^{-2s}}{s^2}$.
 ```
 
-## Differentiation
+```example The trap: chopped, not slid
+:::given
+$g(t) = t\,u(t - 2)$: zero until $t = 2$, then it equals $t$ (so it jumps straight to 2).
+:::find
+$G(s)$.
+:::step This is **not** a slid ramp. Rewrite $t$ as $(t - 2) + 2$
+$g(t) = (t - 2)u(t - 2) + 2\,u(t - 2)$
+:::step First part: the delayed ramp
+$\dfrac{e^{-2s}}{s^2}$
+:::step Second part: a delayed step of height 2
+$\dfrac{2e^{-2s}}{s}$
+:::step Add, over the common denominator $s^2$
+$\dfrac{e^{-2s}(1 + 2s)}{s^2}$
+:::answer
+$G(s) = \dfrac{e^{-2s}(1 + 2s)}{s^2}$. Sense check: the extra $\dfrac{2e^{-2s}}{s}$ is exactly the jump of 2 at $t = 2$ that the picture shows.
+```
+
+## 3. Shift in $s$: multiplying by $e^{-at}$
+
+**Derivation.** Multiply $f(t)$ by $e^{-at}$ and transform:
+
+$$\mathcal L\{e^{-at}f(t)\} = \int_{0^-}^{\infty} f(t)\,e^{-at}e^{-st}\,dt = \int_{0^-}^{\infty} f(t)\,e^{-(s+a)t}\,dt = F(s + a)$$
+
+The last integral is the definition of $F$ with $s + a$ written wherever $s$ was. So **damping a signal by $e^{-at}$ slides its whole transform by $a$**: every pole moves $a$ units to the **left** in the s-plane.
+
+![Multiplying sin 3t by e^(-t) moves its poles from ±j3 to -1±j3, and the steady wave becomes a decaying one](fig:ss5-s-shift)
+
+This is the property behind the damped sine and cosine pairs of lesson 1.
+
+```example A growing sinusoid
+:::given
+$f(t) = e^{2t}\sin5t\;u(t)$.
+:::find
+$F(s)$.
+:::step Start from $\sin5t$
+$\dfrac{5}{s^2 + 25}$
+:::step Multiplying by $e^{+2t}$ means $a = -2$: write $s - 2$ in place of $s$
+$\dfrac{5}{(s-2)^2 + 25}$
+:::answer
+$\dfrac{5}{(s-2)^2 + 25}$. Poles at $2 \pm j5$, in the right half: a growing wave. (Watch the sign: $e^{+2t}$ → $s - 2$.)
+```
+
+```example A power of t, damped
+:::given
+$f(t) = t^2e^{-3t}$.
+:::find
+$F(s)$.
+:::step Start from $t^2$
+$\dfrac{2!}{s^3} = \dfrac{2}{s^3}$
+:::step Write $s + 3$ in place of $s$
+$\dfrac{2}{(s+3)^3}$
+:::answer
+$\dfrac{2}{(s+3)^3}$: a triple pole at $-3$.
+```
+
+## 4. Time scaling: squeezing time
+
+$f(at)$ with $a > 1$ is the same signal run **faster**: everything that took 1 second now takes $1/a$ seconds, like a film played at double speed.
+
+**Derivation.** Put $\tau = at$, so $t = \tau/a$ and $dt = d\tau/a$:
+
+$$\mathcal L\{f(at)\} = \int_0^\infty f(at)\,e^{-st}\,dt = \int_0^\infty f(\tau)\,e^{-s\tau/a}\,\frac{d\tau}{a} = \frac1a\,F\!\left(\frac sa\right)$$
+
+![Squeezing time by 2 makes e^(-t) into e^(-2t); its pole moves from -1 to -2, twice as far out](fig:ss5-scaling)
+
+So squeezing time by $a$ **stretches** the s-plane by $a$: a pole at $p$ moves to $ap$. Faster signals have poles further from the origin.
+
+```example Check the scaling rule
+:::given
+$\mathcal L\{e^{-t}\} = \dfrac{1}{s+1}$.
+:::find
+$\mathcal L\{e^{-2t}\}$ by scaling with $a = 2$.
+:::step $\dfrac1a F\!\left(\dfrac sa\right)$
+$\dfrac12\cdot\dfrac{1}{s/2 + 1}$
+:::step Multiply top and bottom of the fraction by 2
+$\dfrac12\cdot\dfrac{2}{s + 2}$
+:::answer
+$\dfrac{1}{s+2}$, which agrees with the table ✓.
+```
+
+## 5. Differentiation: $d/dt$ becomes "multiply by $s$"
+
+This is the property that turns differential equations into algebra.
+
+**Derivation.** Use integration by parts on $\int_{0^-}^{\infty} f''(t)e^{-st}dt$, taking "$u$" $= e^{-st}$ (so $du = -se^{-st}dt$) and "$dv$" $= f''(t)dt$ (so $v = f(t)$):
+
+$$\mathcal L\{f''\} = \Big[f(t)\,e^{-st}\Big]_{0^-}^{\infty} - \int_{0^-}^{\infty} f(t)\,(-s)e^{-st}\,dt$$
+
+- The bracket: at $\infty$, $f(t)e^{-st} \to 0$ inside the ROC (the damping wins); at $0^-$ it is $f(0^-)\cdot1$. So the bracket is $0 - f(0^-)$.
+- The integral: the $-s$ comes out as $+s$, leaving $sF(s)$.
+
+```formula
+$$\mathcal L\{f''(t)\} = sF(s) - f(0^-)$$
+$$\mathcal L\{f''''(t)\} = s^2F(s) - s\,f(0^-) - f''(0^-)$$
+$f(0^-)$ = the value just before $t = 0$ (the initial condition).
+```
+
+The second line comes from using the first line twice. Call $g = f''$. Then $\mathcal L\{g''\} = sG(s) - g(0^-)$, and $G(s) = sF(s) - f(0^-)$. So $\mathcal L\{f''''\} = s\big[sF - f(0^-)\big] - f''(0^-)$, which opens out to the line above.
+
+**Why $0^-$ and not $0^+$?** Take $f(t) = e^{-t}u(t)$. Just before $t = 0$ it is 0; just after, it is 1. It **jumps**. The slope of a jump is an impulse, so $f''(t)$ contains $\delta(t)$ as well as the smooth slope $-e^{-t}$.
+
+![e^(-t)u(t) jumps from 0 to 1 at t = 0, so its derivative is an impulse δ(t) plus -e^(-t)](fig:ss5-diff-jump)
+
+The rule with $0^-$ catches the impulse: $sF(s) - f(0^-) = \dfrac{s}{s+1} - 0 = \dfrac{(s+1) - 1}{s+1} = 1 - \dfrac{1}{s+1}$. The "1" is $\delta(t)$ and $-\dfrac{1}{s+1}$ is $-e^{-t}$, exactly the picture. Using $f(0^+) = 1$ instead would give $\dfrac{s}{s+1} - 1 = -\dfrac{1}{s+1}$: the impulse is lost. So we start everything at $0^-$, just before the switch.
+
+```example Find cos from sin, without integrating
+:::given
+$\sin\omega t \leftrightarrow \dfrac{\omega}{s^2+\omega^2}$, and $\sin 0 = 0$.
+:::find
+$\mathcal L\{\cos\omega t\}$.
+:::step Differentiate: $\dfrac{d}{dt}\sin\omega t$
+$\omega\cos\omega t$
+:::step Rule: $sF(s) - f(0^-)$ with $f(0^-) = 0$
+$s\cdot\dfrac{\omega}{s^2+\omega^2} - 0$
+:::step So $\omega\cdot\mathcal L\{\cos\omega t\} = \dfrac{\omega s}{s^2+\omega^2}$; divide by $\omega$
+$\dfrac{s}{s^2+\omega^2}$
+:::answer
+$\cos\omega t \leftrightarrow \dfrac{s}{s^2+\omega^2}$, the same as lesson 1 ✓.
+```
 
 ```example Use the derivative instead of integrating
 :::given
 $\mathcal L\{2\sqrt{t/\pi}\} = s^{-3/2}$.
 :::find
 $\mathcal L\{1/\sqrt{\pi t}\}$.
-:::step Notice: $\dfrac{d}{dt}\left(2\sqrt{t/\pi}\right) = 2\cdot\dfrac{1}{2\sqrt{\pi t}}$
+:::step Notice: $2\sqrt{t/\pi} = \dfrac{2}{\sqrt\pi}\,t^{1/2}$; its derivative is $\dfrac{2}{\sqrt\pi}\cdot\dfrac12 t^{-1/2}$
 $\dfrac{1}{\sqrt{\pi t}}$
-:::step Differentiation rule with $f(0) = 0$
+:::step So the wanted signal is $f''(t)$, and $f(0^-) = 0$
+$sF(s) - 0$
+:::step Multiply
 $s\cdot s^{-3/2}$
 :::answer
-$s^{-1/2}$.
+$s^{-1/2}$. (GATE 2015.) Trap: differentiating $F$ with respect to $s$ is a different property (number 7).
 ```
 
-## Multiplication by $t$
+## 6. Integration: "divide by $s$"
+
+Let $g(t) = \int_{0^-}^{t} f(\tau)\,d\tau$, the **area under $f$ collected so far**, from the start up to time $t$.
+
+![Left: f = e^(-t) with the area up to time t shaded. Right: that area g(t) = 1 - e^(-t), growing towards 1](fig:ss5-integral-area)
+
+**Derivation.** Run the differentiation rule backwards. The derivative of $g$ is $f$ (the area grows at the rate of the current height). And $g(0^-) = 0$ (no area collected yet). So
+
+$$F(s) = \mathcal L\{g''\} = sG(s) - 0 \quad\Rightarrow\quad G(s) = \frac{F(s)}{s}$$
+
+```example Area under a decaying exponential
+:::given
+$f(t) = e^{-t}$.
+:::find
+The transform of its running area $g(t)$, and $g(t)$ itself.
+:::step $F(s)$
+$\dfrac{1}{s+1}$
+:::step Divide by $s$
+$G(s) = \dfrac{1}{s(s+1)}$
+:::step Direct integration: $\int_0^t e^{-\tau}d\tau = \left[-e^{-\tau}\right]_0^t$
+$1 - e^{-t}$
+:::answer
+$\dfrac{1}{s(s+1)} \leftrightarrow 1 - e^{-t}$. The same chain explains the table: step $\dfrac1s$ → ramp $\dfrac{1}{s^2}$ → $\dfrac{t^2}{2}$ is $\dfrac{1}{s^3}$, each one the area under the one before.
+```
+
+## 7. Multiplying by $t$: "minus $d/ds$"
+
+**Derivation.** Differentiate the definition with respect to $s$. Only $e^{-st}$ contains $s$, and $\dfrac{d}{ds}e^{-st} = -t\,e^{-st}$:
+
+$$\frac{dF}{ds} = \int_{0^-}^{\infty} f(t)\,(-t)\,e^{-st}\,dt = -\mathcal L\{t\,f(t)\}$$
+
+```formula
+$$\mathcal L\{t\,f(t)\} = -\frac{dF(s)}{ds}, \qquad \mathcal L\{t^n f(t)\} = (-1)^n\frac{d^nF}{ds^n}$$
+```
+
+Check it on the table: $\mathcal L\{t e^{-at}\} = -\dfrac{d}{ds}\dfrac{1}{s+a} = -\left(-\dfrac{1}{(s+a)^2}\right) = \dfrac{1}{(s+a)^2}$ ✓.
 
 ```example t times a function
 :::given
 $\mathcal L\{f\} = \dfrac{1}{s^2 + s + 1}$.
 :::find
 $\mathcal L\{t\,f(t)\}$.
-:::step Rule: $-\dfrac{dF}{ds}$
-derivative of $(s^2+s+1)^{-1}$
-:::step Chain rule
-$-(s^2+s+1)^{-2}(2s+1)$
-:::step Minus sign in front
+:::step Rule: $-\dfrac{dF}{ds}$, with $F = (s^2+s+1)^{-1}$
+$-\dfrac{d}{ds}(s^2+s+1)^{-1}$
+:::step Chain rule: bring the power down, lower it by one, times the inside''s derivative $2s + 1$
+$-\left[-(s^2+s+1)^{-2}(2s+1)\right]$
+:::step The two minus signs cancel
 $\dfrac{2s+1}{(s^2+s+1)^2}$
 :::answer
-$\dfrac{2s+1}{(s^2+s+1)^2}$.
+$\dfrac{2s+1}{(s^2+s+1)^2}$. (GATE 2012; forgetting the minus sign gives the wrong option with $-(2s+1)$.)
 ```
 
-Check the table with this rule: $\mathcal L\{te^{-at}\} = -\dfrac{d}{ds}\dfrac{1}{s+a} = \dfrac{1}{(s+a)^2}$ ✓.
+```example t times a sine
+:::given
+$f(t) = t\sin\omega t$.
+:::find
+$F(s)$.
+:::step Start from $\dfrac{\omega}{s^2+\omega^2} = \omega(s^2+\omega^2)^{-1}$
+$\dfrac{d}{ds}: \;\omega\cdot\left[-(s^2+\omega^2)^{-2}\cdot 2s\right]$
+:::step Simplify
+$-\dfrac{2\omega s}{(s^2+\omega^2)^2}$
+:::step Put the minus sign in front
+$\dfrac{2\omega s}{(s^2+\omega^2)^2}$
+:::answer
+$t\sin\omega t \leftrightarrow \dfrac{2\omega s}{(s^2+\omega^2)^2}$: a **double** pair of poles on the $j\omega$ axis gives a wave whose size grows like $t$ (resonance).
+```
 
-## Convolution
+## 8. Convolution: the key to systems
 
-The output of an LTI system is the **convolution** of the input with the impulse response: $y = x * h$. In the $s$ domain this becomes a product:
+Chapter 2 showed that an LTI system''s output is the **convolution** of the input $x(t)$ with the impulse response $h(t)$:
+
+$$y(t) = x(t) * h(t) = \int_0^t x(\tau)\,h(t - \tau)\,d\tau$$
+
+(for signals that start at $t = 0$). Doing this by hand means "flip, slide, multiply, add up" for every single $t$. In $s$ it becomes one multiplication.
+
+**Derivation.** Write the transform of $y$, and write $h(t - \tau)u(t - \tau)$ so the inner integral may run to $\infty$:
+
+$$Y(s) = \int_0^\infty \left[\int_0^\infty x(\tau)\,h(t-\tau)u(t-\tau)\,d\tau\right] e^{-st}\,dt$$
+
+Swap the order of the two integrals (we may, since both converge in the ROC), and take $x(\tau)$ out of the inner one, because it does not depend on $t$:
+
+$$Y(s) = \int_0^\infty x(\tau)\left[\int_0^\infty h(t-\tau)u(t-\tau)\,e^{-st}\,dt\right]d\tau$$
+
+The inner bracket is the transform of $h$ **delayed by $\tau$**. By property 2 it equals $e^{-s\tau}H(s)$. So
+
+$$Y(s) = \int_0^\infty x(\tau)\,e^{-s\tau}H(s)\,d\tau = H(s)\int_0^\infty x(\tau)\,e^{-s\tau}\,d\tau = H(s)\,X(s)$$
+
+![The same system in time (y = x * h, an integral for every t) and in s (Y = H·X, one multiplication)](fig:ss5-conv-product)
 
 ```formula
-$$Y(s) = X(s)\,H(s)$$
+$$x(t) * h(t) \;\leftrightarrow\; X(s)\,H(s)$$
 ```
 
-This one line is why the Laplace transform is the main tool of system analysis (topic 5).
+This one line is why the Laplace transform is the main tool of system analysis (lesson 5).
+
+```example Convolve two exponentials both ways
+:::given
+$x(t) = e^{-t}u(t)$, $h(t) = e^{-2t}u(t)$.
+:::find
+$y = x * h$, first in $s$, then by the convolution integral as a check.
+:::step In $s$: multiply the transforms
+$Y = \dfrac{1}{s+1}\cdot\dfrac{1}{s+2}$
+:::step Split into simple fractions (lesson 3): $\dfrac{1}{s+1} - \dfrac{1}{s+2}$; back to time
+$y = e^{-t} - e^{-2t}$
+:::step Check in time: $\int_0^t e^{-\tau}e^{-2(t-\tau)}d\tau$; take $e^{-2t}$ out
+$e^{-2t}\int_0^t e^{\tau}\,d\tau$
+:::step Integrate
+$e^{-2t}\left(e^{t} - 1\right)$
+:::step Multiply out
+$e^{-t} - e^{-2t}$
+:::answer
+$y(t) = (e^{-t} - e^{-2t})u(t)$ both ways ✓. The $s$ route needed no integral at all.
+```
+
+## 9. Periodic signals
+
+A periodic signal repeats every $T$ seconds. Call its first period (from 0 to $T$, zero elsewhere) $f_1(t)$, with transform $F_1(s)$. Then the whole signal is the first period, plus a copy delayed by $T$, plus a copy delayed by $2T$, and so on.
+
+![A periodic signal is its first period plus copies of it delayed by T, 2T, 3T and so on](fig:ss5-periodic)
+
+**Derivation.** Each copy gets a delay tag (property 2):
+
+$$F(s) = F_1(s)\left[1 + e^{-sT} + e^{-2sT} + e^{-3sT} + \cdots\right]$$
+
+The bracket is a geometric series $1 + r + r^2 + \cdots$ with $r = e^{-sT}$. For $\sigma > 0$, $|r| < 1$, and the series adds up to $\dfrac{1}{1 - r}$. So
+
+```formula
+$$F(s) = \frac{F_1(s)}{1 - e^{-sT}} \qquad (F_1 = \text{transform of the first period alone})$$
+```
+
+```example A square wave
+:::given
+$f(t)$ = 1 for $0 < t < 1$, 0 for $1 < t < 2$, repeating with period $T = 2$.
+:::find
+$F(s)$.
+:::step First period: a pulse of width 1 (lesson 1)
+$F_1 = \dfrac{1 - e^{-s}}{s}$
+:::step Divide by $1 - e^{-2s}$
+$F = \dfrac{1 - e^{-s}}{s\left(1 - e^{-2s}\right)}$
+:::step Factor $1 - e^{-2s} = (1 - e^{-s})(1 + e^{-s})$, like $1 - x^2 = (1 - x)(1 + x)$
+$F = \dfrac{1 - e^{-s}}{s(1 - e^{-s})(1 + e^{-s})}$
+:::step Cancel $(1 - e^{-s})$
+$\dfrac{1}{s(1 + e^{-s})}$
+:::answer
+$F(s) = \dfrac{1}{s\,(1 + e^{-s})}$.
+```
+
+## All the properties together
+
+Every row below was derived above.
+
+```formula
+| Property | Time domain | $s$ domain | In words |
+|---|---|---|---|
+| Linearity | $af(t) + bg(t)$ | $aF(s) + bG(s)$ | transform each part |
+| **Time shift** | $f(t - T)\,u(t - T)$ | $e^{-sT}F(s)$ | delay by $T$ → multiply by $e^{-sT}$ |
+| **Shift in $s$** | $e^{-at}f(t)$ | $F(s + a)$ | multiply by $e^{-at}$ → write $s + a$ for $s$ |
+| Time scaling | $f(at)$, $a > 0$ | $\dfrac1aF\left(\dfrac sa\right)$ | squeeze time → stretch $s$ |
+| **Differentiation** | $f''(t)$ | $sF(s) - f(0^-)$ | differentiate → multiply by $s$ |
+| Second derivative | $f''''(t)$ | $s^2F(s) - sf(0^-) - f''(0^-)$ | |
+| **Integration** | $\int_{0^-}^t f(\tau)d\tau$ | $\dfrac{F(s)}{s}$ | integrate → divide by $s$ |
+| **Multiply by $t$** | $t\,f(t)$ | $-\dfrac{dF(s)}{ds}$ | |
+| **Convolution** | $f(t) * g(t)$ | $F(s)\,G(s)$ | the key to system analysis |
+| Periodic (period $T$) | $f(t + T) = f(t)$ | $\dfrac{F_1(s)}{1 - e^{-sT}}$ | first period ÷ $(1 - e^{-sT})$ |
+```
 
 ## How the exam asks it
 
 ```remember
-- Delay $T$ → $e^{-sT}$. Multiply by $e^{-at}$ → $F(s+a)$.
-- $d/dt$ → $s$ (minus initial value). $\int$ → $1/s$.
+- Delay $T$ → $e^{-sT}$. Multiply by $e^{-at}$ → $F(s+a)$ (poles slide left by $a$).
+- $d/dt$ → $s$ (minus the value at $0^-$). $\int$ → $1/s$.
 - $t\,f(t)$ → $-dF/ds$.
 - Convolution → product.
+- $f(at)$ → $\frac1aF(s/a)$.
+- Periodic → first period over $(1 - e^{-sT})$.
 ```
 
 ```watchout
-- Time shift needs the **whole** function shifted: $f(t-T)u(t-T)$, not $f(t)u(t-T)$.
-- Frequency shift sign: $e^{-at}$ → $s + a$; $e^{+at}$ → $s - a$.
+- Time shift needs the **whole** function shifted: $f(t-T)u(t-T)$, not $f(t)u(t-T)$. Rewrite $t\,u(t-2)$ as $(t-2)u(t-2) + 2u(t-2)$ first.
+- Shift in $s$ sign: $e^{-at}$ → $s + a$; $e^{+at}$ → $s - a$.
+- Multiply by $t$ has a **minus** sign: $-dF/ds$.
+- The differentiation rule uses $f(0^-)$, the value **before** the switch.
 ```
 
 **Typical GATE-style question:** The Laplace transform of t·e^{−2t}u(t) is (A) 1/(s + 2) (B) 1/(s + 2)² (C) 2/(s + 2)² (D) s/(s + 2)². Answer: (B)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg5-properties') AND cs.slug = 'main'), 'ss5-time-shift', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 232">
+<line x1="25.0" y1="155.0" x2="205.0" y2="155.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="207.0,155.0 201.0,152.0 201.0,158.0" fill="currentColor"/>
+<line x1="25.0" y1="155.0" x2="25.0" y2="37.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="25.0,35.0 22.0,41.0 28.0,41.0" fill="currentColor"/>
+<text x="211.0" y="155.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="18.0" y="166.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="110.0" y1="152.0" x2="110.0" y2="158.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="110.0" y="168.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="195.0" y1="152.0" x2="195.0" y2="158.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="195.0" y="168.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4</text>
+<line x1="22.0" y1="102.6" x2="28.0" y2="102.6" stroke="currentColor" stroke-width="1.2"/>
+<text x="19.0" y="102.6" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">2</text>
+<polyline points="25.0,155.0 25.9,154.5 26.7,154.0 27.6,153.4 28.4,152.9 29.2,152.4 30.1,151.9 30.9,151.3 31.8,150.8 32.6,150.3 33.5,149.8 34.4,149.2 35.2,148.7 36.0,148.2 36.9,147.7 37.8,147.1 38.6,146.6 39.5,146.1 40.3,145.6 41.1,145.0 42.0,144.5 42.8,144.0 43.7,143.5 44.5,143.0 45.4,142.4 46.2,141.9 47.1,141.4 48.0,140.9 48.8,140.3 49.6,139.8 50.5,139.3 51.4,138.8 52.2,138.2 53.0,137.7 53.9,137.2 54.8,136.7 55.6,136.1 56.5,135.6 57.3,135.1 58.1,134.6 59.0,134.0 59.9,133.5 60.7,133.0 61.5,132.5 62.4,132.0 63.2,131.4 64.1,130.9 65.0,130.4 65.8,129.9 66.7,129.3 67.5,128.8 68.3,128.3 69.2,127.8 70.1,127.2 70.9,126.7 71.8,126.2 72.6,125.7 73.5,125.1 74.3,124.6 75.2,124.1 76.0,123.6 76.8,123.0 77.7,122.5 78.5,122.0 79.4,121.5 80.2,121.0 81.1,120.4 82.0,119.9 82.8,119.4 83.7,118.9 84.5,118.3 85.3,117.8 86.2,117.3 87.0,116.8 87.9,116.2 88.8,115.7 89.6,115.2 90.5,114.7 91.3,114.1 92.2,113.6 93.0,113.1 93.9,112.6 94.7,112.0 95.6,111.5 96.4,111.0 97.2,110.5 98.1,110.0 99.0,109.4 99.8,108.9 100.7,108.4 101.5,107.9 102.4,107.3 103.2,106.8 104.0,106.3 104.9,105.8 105.8,105.2 106.6,104.7 107.5,104.2 108.3,103.7 109.2,103.1 110.0,102.6 110.8,102.1 111.7,101.6 112.5,101.0 113.4,100.5 114.2,100.0 115.1,99.5 116.0,99.0 116.8,98.4 117.7,97.9 118.5,97.4 119.4,96.9 120.2,96.3 121.1,95.8 121.9,95.3 122.8,94.8 123.6,94.2 124.4,93.7 125.3,93.2 126.1,92.7 127.0,92.1 127.8,91.6 128.7,91.1 129.6,90.6 130.4,90.0 131.2,89.5 132.1,89.0 132.9,88.5 133.8,88.0 134.7,87.4 135.5,86.9 136.4,86.4 137.2,85.9 138.1,85.3 138.9,84.8 139.8,84.3 140.6,83.8 141.4,83.2 142.3,82.7 143.2,82.2 144.0,81.7 144.8,81.1 145.7,80.6 146.6,80.1 147.4,79.6 148.2,79.0 149.1,78.5 149.9,78.0 150.8,77.5 151.7,77.0 152.5,76.4 153.3,75.9 154.2,75.4 155.1,74.9 155.9,74.3 156.8,73.8 157.6,73.3 158.5,72.8 159.3,72.2 160.2,71.7 161.0,71.2 161.8,70.7 162.7,70.1 163.6,69.6 164.4,69.1 165.2,68.6 166.1,68.0 166.9,67.5 167.8,67.0 168.7,66.5 169.5,66.0 170.3,65.4 171.2,64.9 172.1,64.4 172.9,63.9 173.8,63.3 174.6,62.8 175.4,62.3 176.3,61.8 177.2,61.2 178.0,60.7 178.8,60.2 179.7,59.7 180.6,59.1 181.4,58.6 182.2,58.1 183.1,57.6 184.0,57.0 184.8,56.5 185.7,56.0 186.5,55.5 187.4,55.0 188.2,54.4 189.0,53.9 189.9,53.4 190.8,52.9 191.6,52.3 192.4,51.8 193.3,51.3 194.2,50.8 195.0,50.2" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="120.0" y="25.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">t·u(t): the ramp</text>
+<text x="120.0" y="190.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">transform: 1/s²</text>
+<line x1="250.0" y1="155.0" x2="430.0" y2="155.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="432.0,155.0 426.0,152.0 426.0,158.0" fill="currentColor"/>
+<line x1="250.0" y1="155.0" x2="250.0" y2="37.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="250.0,35.0 247.0,41.0 253.0,41.0" fill="currentColor"/>
+<text x="436.0" y="155.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="243.0" y="166.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="335.0" y1="152.0" x2="335.0" y2="158.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="335.0" y="168.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="420.0" y1="152.0" x2="420.0" y2="158.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="420.0" y="168.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4</text>
+<line x1="247.0" y1="102.6" x2="253.0" y2="102.6" stroke="currentColor" stroke-width="1.2"/>
+<text x="244.0" y="102.6" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">2</text>
+<polyline points="250.0,155.0 250.8,155.0 251.7,155.0 252.6,155.0 253.4,155.0 254.2,155.0 255.1,155.0 255.9,155.0 256.8,155.0 257.6,155.0 258.5,155.0 259.4,155.0 260.2,155.0 261.1,155.0 261.9,155.0 262.8,155.0 263.6,155.0 264.4,155.0 265.3,155.0 266.1,155.0 267.0,155.0 267.9,155.0 268.7,155.0 269.6,155.0 270.4,155.0 271.2,155.0 272.1,155.0 272.9,155.0 273.8,155.0 274.6,155.0 275.5,155.0 276.4,155.0 277.2,155.0 278.1,155.0 278.9,155.0 279.8,155.0 280.6,155.0 281.4,155.0 282.3,155.0 283.1,155.0 284.0,155.0 284.9,155.0 285.7,155.0 286.6,155.0 287.4,155.0 288.2,155.0 289.1,155.0 289.9,155.0 290.8,155.0 291.6,155.0 292.5,155.0 293.4,155.0 294.2,155.0 295.1,155.0 295.9,155.0 296.8,155.0 297.6,155.0 298.4,155.0 299.3,155.0 300.1,155.0 301.0,155.0 301.9,155.0 302.7,155.0 303.6,155.0 304.4,155.0 305.2,155.0 306.1,155.0 306.9,155.0 307.8,155.0 308.6,155.0 309.5,155.0 310.4,155.0 311.2,155.0 312.1,155.0 312.9,155.0 313.8,155.0 314.6,155.0 315.4,155.0 316.3,155.0 317.1,155.0 318.0,155.0 318.9,155.0 319.7,155.0 320.6,155.0 321.4,155.0 322.2,155.0 323.1,155.0 323.9,155.0 324.8,155.0 325.6,155.0 326.5,155.0 327.4,155.0 328.2,155.0 329.1,155.0 329.9,155.0 330.8,155.0 331.6,155.0 332.4,155.0 333.3,155.0 334.1,155.0 335.0,155.0 335.9,154.5 336.7,154.0 337.6,153.4 338.4,152.9 339.2,152.4 340.1,151.9 340.9,151.3 341.8,150.8 342.6,150.3 343.5,149.8 344.4,149.2 345.2,148.7 346.1,148.2 346.9,147.7 347.8,147.1 348.6,146.6 349.4,146.1 350.3,145.6 351.1,145.0 352.0,144.5 352.9,144.0 353.7,143.5 354.6,143.0 355.4,142.4 356.2,141.9 357.1,141.4 357.9,140.9 358.8,140.3 359.6,139.8 360.5,139.3 361.4,138.8 362.2,138.2 363.1,137.7 363.9,137.2 364.8,136.7 365.6,136.1 366.4,135.6 367.3,135.1 368.1,134.6 369.0,134.0 369.9,133.5 370.7,133.0 371.6,132.5 372.4,132.0 373.2,131.4 374.1,130.9 374.9,130.4 375.8,129.9 376.6,129.3 377.5,128.8 378.4,128.3 379.2,127.8 380.1,127.2 380.9,126.7 381.8,126.2 382.6,125.7 383.5,125.1 384.3,124.6 385.1,124.1 386.0,123.6 386.9,123.0 387.7,122.5 388.6,122.0 389.4,121.5 390.2,121.0 391.1,120.4 391.9,119.9 392.8,119.4 393.6,118.9 394.5,118.3 395.4,117.8 396.2,117.3 397.1,116.8 397.9,116.2 398.8,115.7 399.6,115.2 400.4,114.7 401.3,114.1 402.1,113.6 403.0,113.1 403.9,112.6 404.7,112.0 405.6,111.5 406.4,111.0 407.2,110.5 408.1,110.0 409.0,109.4 409.8,108.9 410.6,108.4 411.5,107.9 412.4,107.3 413.2,106.8 414.0,106.3 414.9,105.8 415.8,105.2 416.6,104.7 417.4,104.2 418.3,103.7 419.1,103.1 420.0,102.6" fill="none" stroke="#1f9d55" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="345.0" y="25.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">(t − 2)·u(t − 2): ramp delayed by 2</text>
+<text x="345.0" y="190.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">transform: e⁻²ˢ/s²</text>
+<line x1="475.0" y1="155.0" x2="655.0" y2="155.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="657.0,155.0 651.0,152.0 651.0,158.0" fill="currentColor"/>
+<line x1="475.0" y1="155.0" x2="475.0" y2="37.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="475.0,35.0 472.0,41.0 478.0,41.0" fill="currentColor"/>
+<text x="661.0" y="155.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="468.0" y="166.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="560.0" y1="152.0" x2="560.0" y2="158.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="560.0" y="168.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="645.0" y1="152.0" x2="645.0" y2="158.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="645.0" y="168.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4</text>
+<line x1="472.0" y1="102.6" x2="478.0" y2="102.6" stroke="currentColor" stroke-width="1.2"/>
+<text x="469.0" y="102.6" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">2</text>
+<polyline points="475.0,155.0 560.0,155.0" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="560.0" y1="155.0" x2="560.0" y2="102.6" stroke="#e5484d" stroke-width="1.2" stroke-dasharray="3 3"/>
+<polyline points="560.0,102.6 645.0,50.2" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="475.0,155.0 476.1,155.0 477.1,155.0 478.2,155.0 479.2,155.0 480.3,155.0 481.4,155.0 482.4,155.0 483.5,155.0 484.6,155.0 485.6,155.0 486.7,155.0 487.8,155.0 488.8,155.0 489.9,155.0 490.9,155.0 492.0,155.0 493.1,155.0 494.1,155.0 495.2,155.0 496.2,155.0 497.3,155.0 498.4,155.0 499.4,155.0 500.5,155.0 501.6,155.0 502.6,155.0 503.7,155.0 504.8,155.0 505.8,155.0 506.9,155.0 507.9,155.0 509.0,155.0 510.1,155.0 511.1,155.0 512.2,155.0 513.2,155.0 514.3,155.0 515.4,155.0 516.4,155.0 517.5,155.0 518.6,155.0 519.6,155.0 520.7,155.0 521.8,155.0 522.8,155.0 523.9,155.0 524.9,155.0 526.0,155.0 527.1,155.0 528.1,155.0 529.2,155.0 530.2,155.0 531.3,155.0 532.4,155.0 533.4,155.0 534.5,155.0 535.6,155.0 536.6,155.0 537.7,155.0 538.8,155.0 539.8,155.0 540.9,155.0 541.9,155.0 543.0,155.0 544.1,155.0 545.1,155.0 546.2,155.0 547.2,155.0 548.3,155.0 549.4,155.0 550.4,155.0 551.5,155.0 552.6,155.0 553.6,155.0 554.7,155.0 555.8,155.0 556.8,155.0 557.9,155.0 558.9,155.0 560.0,155.0 561.1,154.3 562.1,153.7 563.2,153.0 564.2,152.4 565.3,151.7 566.4,151.1 567.4,150.4 568.5,149.8 569.6,149.1 570.6,148.5 571.7,147.8 572.8,147.1 573.8,146.5 574.9,145.8 575.9,145.2 577.0,144.5 578.1,143.9 579.1,143.2 580.2,142.6 581.2,141.9 582.3,141.2 583.4,140.6 584.4,139.9 585.5,139.3 586.6,138.6 587.6,138.0 588.7,137.3 589.8,136.7 590.8,136.0 591.9,135.4 592.9,134.7 594.0,134.0 595.1,133.4 596.1,132.7 597.2,132.1 598.2,131.4 599.3,130.8 600.4,130.1 601.4,129.5 602.5,128.8 603.6,128.2 604.6,127.5 605.7,126.8 606.8,126.2 607.8,125.5 608.9,124.9 609.9,124.2 611.0,123.6 612.1,122.9 613.1,122.3 614.2,121.6 615.2,121.0 616.3,120.3 617.4,119.6 618.4,119.0 619.5,118.3 620.6,117.7 621.6,117.0 622.7,116.4 623.8,115.7 624.8,115.1 625.9,114.4 626.9,113.8 628.0,113.1 629.1,112.4 630.1,111.8 631.2,111.1 632.2,110.5 633.3,109.8 634.4,109.2 635.4,108.5 636.5,107.9 637.6,107.2 638.6,106.5 639.7,105.9 640.8,105.2 641.8,104.6 642.9,103.9 643.9,103.3 645.0,102.6" fill="none" stroke="#8a8f98" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="4 3"/>
+<text x="566.0" y="123.6" font-size="10" text-anchor="start" dominant-baseline="middle" fill="#e5484d">jump of 2</text>
+<text x="570.0" y="25.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">t·u(t − 2): NOT a delay</text>
+<text x="570.0" y="190.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">transform: not e⁻²ˢ/s²</text>
+<text x="345.0" y="218.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Delay means the WHOLE picture slides right. Chopping the old ramp with u(t − 2) is a different signal.</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg5-properties') AND cs.slug = 'main'), 'ss5-s-shift', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 278">
+<text x="130.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">poles move left by a = 1</text>
+<line x1="62.8" y1="140.0" x2="198.0" y2="140.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="200.0,140.0 194.0,137.0 194.0,143.0" fill="currentColor"/>
+<line x1="130.0" y1="226.4" x2="130.0" y2="45.6" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="130.0,43.6 127.0,49.6 133.0,49.6" fill="currentColor"/>
+<text x="204.0" y="140.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">σ</text>
+<text x="136.0" y="43.6" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">jω</text>
+<line x1="124.5" y1="62.5" x2="135.5" y2="73.5" stroke="#2f6bff" stroke-width="2.4"/><line x1="124.5" y1="73.5" x2="135.5" y2="62.5" stroke="#2f6bff" stroke-width="2.4"/>
+<line x1="100.5" y1="62.5" x2="111.5" y2="73.5" stroke="#e5484d" stroke-width="2.4"/><line x1="100.5" y1="73.5" x2="111.5" y2="62.5" stroke="#e5484d" stroke-width="2.4"/>
+<line x1="125.2" y1="68.0" x2="117.8" y2="68.0" stroke="currentColor" stroke-width="1.4"/><polygon points="110.8,68.0 117.8,64.8 117.8,71.2" fill="currentColor"/>
+<line x1="124.5" y1="206.5" x2="135.5" y2="217.5" stroke="#2f6bff" stroke-width="2.4"/><line x1="124.5" y1="217.5" x2="135.5" y2="206.5" stroke="#2f6bff" stroke-width="2.4"/>
+<line x1="100.5" y1="206.5" x2="111.5" y2="217.5" stroke="#e5484d" stroke-width="2.4"/><line x1="100.5" y1="217.5" x2="111.5" y2="206.5" stroke="#e5484d" stroke-width="2.4"/>
+<line x1="125.2" y1="212.0" x2="117.8" y2="212.0" stroke="currentColor" stroke-width="1.4"/><polygon points="110.8,212.0 117.8,208.8 117.8,215.2" fill="currentColor"/>
+<text x="140.0" y="68.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">±j3: sin 3t</text>
+<text x="102.0" y="230.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">−1 ± j3</text>
+<line x1="300.0" y1="125.0" x2="640.0" y2="125.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="642.0,125.0 636.0,122.0 636.0,128.0" fill="currentColor"/>
+<line x1="300.0" y1="200.0" x2="300.0" y2="42.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="300.0,40.0 297.0,46.0 303.0,46.0" fill="currentColor"/>
+<text x="646.0" y="125.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="293.0" y="136.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="382.5" y1="122.0" x2="382.5" y2="128.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="382.5" y="138.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="465.0" y1="122.0" x2="465.0" y2="128.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="465.0" y="138.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="547.5" y1="122.0" x2="547.5" y2="128.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="547.5" y="138.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3</text>
+<line x1="630.0" y1="122.0" x2="630.0" y2="128.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="630.0" y="138.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4</text>
+<line x1="297.0" y1="59.8" x2="303.0" y2="59.8" stroke="currentColor" stroke-width="1.2"/>
+<text x="294.0" y="59.8" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="297.0" y1="190.2" x2="303.0" y2="190.2" stroke="currentColor" stroke-width="1.2"/>
+<text x="294.0" y="190.2" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">−1</text>
+<polyline points="300.0,125.0 301.1,122.4 302.2,119.8 303.3,117.2 304.4,114.6 305.5,112.0 306.6,109.5 307.7,107.0 308.8,104.5 309.9,102.0 311.0,99.6 312.1,97.2 313.2,94.9 314.3,92.6 315.4,90.4 316.5,88.2 317.6,86.1 318.7,84.0 319.8,82.0 320.9,80.1 322.0,78.2 323.1,76.4 324.2,74.7 325.3,73.1 326.4,71.6 327.5,70.1 328.6,68.8 329.7,67.5 330.8,66.3 331.9,65.2 333.0,64.2 334.1,63.3 335.2,62.5 336.3,61.8 337.4,61.2 338.5,60.7 339.6,60.3 340.7,60.1 341.8,59.9 342.9,59.8 344.0,59.8 345.1,59.9 346.2,60.2 347.3,60.5 348.4,60.9 349.5,61.5 350.6,62.1 351.7,62.9 352.8,63.7 353.9,64.7 355.0,65.7 356.1,66.8 357.2,68.1 358.3,69.4 359.4,70.8 360.5,72.3 361.6,73.8 362.7,75.5 363.8,77.2 364.9,79.1 366.0,80.9 367.1,82.9 368.2,84.9 369.3,87.0 370.4,89.2 371.5,91.4 372.6,93.6 373.7,96.0 374.8,98.3 375.9,100.7 377.0,103.2 378.1,105.6 379.2,108.1 380.3,110.7 381.4,113.2 382.5,115.8 383.6,118.4 384.7,121.0 385.8,123.6 386.9,126.2 388.0,128.8 389.1,131.4 390.2,134.0 391.3,136.6 392.4,139.1 393.5,141.7 394.6,144.2 395.7,146.7 396.8,149.1 397.9,151.5 399.0,153.9 400.1,156.2 401.2,158.4 402.3,160.7 403.4,162.8 404.5,164.9 405.6,166.9 406.7,168.9 407.8,170.8 408.9,172.6 410.0,174.4 411.1,176.0 412.2,177.6 413.3,179.1 414.4,180.5 415.5,181.8 416.6,183.1 417.7,184.2 418.8,185.3 419.9,186.2 421.0,187.1 422.1,187.8 423.2,188.5 424.3,189.0 425.4,189.5 426.5,189.8 427.6,190.0 428.7,190.2 429.8,190.2 430.9,190.1 432.0,190.0 433.1,189.7 434.2,189.3 435.3,188.8 436.4,188.2 437.5,187.5 438.6,186.7 439.7,185.9 440.8,184.9 441.9,183.8 443.0,182.6 444.1,181.3 445.2,180.0 446.3,178.5 447.4,177.0 448.5,175.4 449.6,173.7 450.7,171.9 451.8,170.1 452.9,168.2 454.0,166.2 455.1,164.1 456.2,162.0 457.3,159.8 458.4,157.6 459.5,155.3 460.6,153.0 461.7,150.6 462.8,148.2 463.9,145.7 465.0,143.2 466.1,140.7 467.2,138.2 468.3,135.6 469.4,133.0 470.5,130.4 471.6,127.8 472.7,125.2 473.8,122.6 474.9,120.0 476.0,117.4 477.1,114.8 478.2,112.2 479.3,109.7 480.4,107.2 481.5,104.7 482.6,102.2 483.7,99.8 484.8,97.4 485.9,95.1 487.0,92.8 488.1,90.5 489.2,88.3 490.3,86.2 491.4,84.2 492.5,82.2 493.6,80.2 494.7,78.4 495.8,76.6 496.9,74.9 498.0,73.2 499.1,71.7 500.2,70.2 501.3,68.9 502.4,67.6 503.5,66.4 504.6,65.3 505.7,64.3 506.8,63.4 507.9,62.6 509.0,61.9 510.1,61.3 511.2,60.8 512.3,60.4 513.4,60.1 514.5,59.9 515.6,59.8 516.7,59.8 517.8,59.9 518.9,60.1 520.0,60.5 521.1,60.9 522.2,61.4 523.3,62.1 524.4,62.8 525.5,63.6 526.6,64.6 527.7,65.6 528.8,66.7 529.9,68.0 531.0,69.3 532.1,70.7 533.2,72.1 534.3,73.7 535.4,75.4 536.5,77.1 537.6,78.9 538.7,80.8 539.8,82.7 540.9,84.8 542.0,86.9 543.1,89.0 544.2,91.2 545.3,93.5 546.4,95.8 547.5,98.1 548.6,100.5 549.7,103.0 550.8,105.4 551.9,107.9 553.0,110.5 554.1,113.0 555.2,115.6 556.3,118.2 557.4,120.8 558.5,123.4 559.6,126.0 560.7,128.6 561.8,131.2 562.9,133.8 564.0,136.4 565.1,138.9 566.2,141.5 567.3,144.0 568.4,146.5 569.5,148.9 570.6,151.3 571.7,153.7 572.8,156.0 573.9,158.3 575.0,160.5 576.1,162.6 577.2,164.7 578.3,166.8 579.4,168.7 580.5,170.6 581.6,172.5 582.7,174.2 583.8,175.9 584.9,177.5 586.0,179.0 587.1,180.4 588.2,181.7 589.3,183.0 590.4,184.1 591.5,185.2 592.6,186.1 593.7,187.0 594.8,187.8 595.9,188.4 597.0,189.0 598.1,189.4 599.2,189.8 600.3,190.0 601.4,190.2 602.5,190.2 603.6,190.2 604.7,190.0 605.8,189.7 606.9,189.3 608.0,188.9 609.1,188.3 610.2,187.6 611.3,186.8 612.4,185.9 613.5,185.0 614.6,183.9 615.7,182.7 616.8,181.5 617.9,180.1 619.0,178.7 620.1,177.1 621.2,175.5 622.3,173.8 623.4,172.1 624.5,170.2 625.6,168.3 626.7,166.3 627.8,164.3 628.9,162.2 630.0,160.0" fill="none" stroke="#2f6bff" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<polyline points="300.0,59.8 302.1,61.4 304.1,63.0 306.2,64.5 308.2,66.0 310.3,67.4 312.4,68.9 314.4,70.3 316.5,71.6 318.6,72.9 320.6,74.2 322.7,75.5 324.8,76.7 326.8,77.9 328.9,79.0 330.9,80.2 333.0,81.3 335.1,82.4 337.1,83.4 339.2,84.4 341.2,85.4 343.3,86.4 345.4,87.4 347.4,88.3 349.5,89.2 351.6,90.1 353.6,91.0 355.7,91.8 357.8,92.6 359.8,93.4 361.9,94.2 363.9,95.0 366.0,95.7 368.1,96.4 370.1,97.1 372.2,97.8 374.2,98.5 376.3,99.1 378.4,99.8 380.4,100.4 382.5,101.0 384.6,101.6 386.6,102.2 388.7,102.7 390.8,103.3 392.8,103.8 394.9,104.3 396.9,104.9 399.0,105.4 401.1,105.8 403.1,106.3 405.2,106.8 407.2,107.2 409.3,107.7 411.4,108.1 413.4,108.5 415.5,108.9 417.6,109.3 419.6,109.7 421.7,110.1 423.8,110.4 425.8,110.8 427.9,111.2 429.9,111.5 432.0,111.8 434.1,112.2 436.1,112.5 438.2,112.8 440.2,113.1 442.3,113.4 444.4,113.7 446.4,113.9 448.5,114.2 450.6,114.5 452.6,114.7 454.7,115.0 456.8,115.2 458.8,115.5 460.9,115.7 462.9,116.0 465.0,116.2 467.1,116.4 469.1,116.6 471.2,116.8 473.2,117.0 475.3,117.2 477.4,117.4 479.4,117.6 481.5,117.8 483.6,118.0 485.6,118.1 487.7,118.3 489.8,118.5 491.8,118.6 493.9,118.8 495.9,118.9 498.0,119.1 500.1,119.2 502.1,119.4 504.2,119.5 506.2,119.6 508.3,119.8 510.4,119.9 512.4,120.0 514.5,120.2 516.6,120.3 518.6,120.4 520.7,120.5 522.8,120.6 524.8,120.7 526.9,120.8 528.9,120.9 531.0,121.0 533.1,121.1 535.1,121.2 537.2,121.3 539.2,121.4 541.3,121.5 543.4,121.6 545.4,121.7 547.5,121.8 549.6,121.8 551.6,121.9 553.7,122.0 555.8,122.1 557.8,122.1 559.9,122.2 561.9,122.3 564.0,122.3 566.1,122.4 568.1,122.5 570.2,122.5 572.2,122.6 574.3,122.7 576.4,122.7 578.4,122.8 580.5,122.8 582.6,122.9 584.6,122.9 586.7,123.0 588.8,123.0 590.8,123.1 592.9,123.1 594.9,123.2 597.0,123.2 599.1,123.3 601.1,123.3 603.2,123.3 605.2,123.4 607.3,123.4 609.4,123.5 611.4,123.5 613.5,123.5 615.6,123.6 617.6,123.6 619.7,123.6 621.8,123.7 623.8,123.7 625.9,123.7 627.9,123.8 630.0,123.8" fill="none" stroke="#8a8f98" stroke-width="1.0" stroke-linejoin="round" stroke-dasharray="3 3"/>
+<polyline points="300.0,190.2 302.1,188.6 304.1,187.0 306.2,185.5 308.2,184.0 310.3,182.6 312.4,181.1 314.4,179.7 316.5,178.4 318.6,177.1 320.6,175.8 322.7,174.5 324.8,173.3 326.8,172.1 328.9,171.0 330.9,169.8 333.0,168.7 335.1,167.6 337.1,166.6 339.2,165.6 341.2,164.6 343.3,163.6 345.4,162.6 347.4,161.7 349.5,160.8 351.6,159.9 353.6,159.0 355.7,158.2 357.8,157.4 359.8,156.6 361.9,155.8 363.9,155.0 366.0,154.3 368.1,153.6 370.1,152.9 372.2,152.2 374.2,151.5 376.3,150.9 378.4,150.2 380.4,149.6 382.5,149.0 384.6,148.4 386.6,147.8 388.7,147.3 390.8,146.7 392.8,146.2 394.9,145.7 396.9,145.1 399.0,144.6 401.1,144.2 403.1,143.7 405.2,143.2 407.2,142.8 409.3,142.3 411.4,141.9 413.4,141.5 415.5,141.1 417.6,140.7 419.6,140.3 421.7,139.9 423.8,139.6 425.8,139.2 427.9,138.8 429.9,138.5 432.0,138.2 434.1,137.8 436.1,137.5 438.2,137.2 440.2,136.9 442.3,136.6 444.4,136.3 446.4,136.1 448.5,135.8 450.6,135.5 452.6,135.3 454.7,135.0 456.8,134.8 458.8,134.5 460.9,134.3 462.9,134.0 465.0,133.8 467.1,133.6 469.1,133.4 471.2,133.2 473.2,133.0 475.3,132.8 477.4,132.6 479.4,132.4 481.5,132.2 483.6,132.0 485.6,131.9 487.7,131.7 489.8,131.5 491.8,131.4 493.9,131.2 495.9,131.1 498.0,130.9 500.1,130.8 502.1,130.6 504.2,130.5 506.2,130.4 508.3,130.2 510.4,130.1 512.4,130.0 514.5,129.8 516.6,129.7 518.6,129.6 520.7,129.5 522.8,129.4 524.8,129.3 526.9,129.2 528.9,129.1 531.0,129.0 533.1,128.9 535.1,128.8 537.2,128.7 539.2,128.6 541.3,128.5 543.4,128.4 545.4,128.3 547.5,128.2 549.6,128.2 551.6,128.1 553.7,128.0 555.8,127.9 557.8,127.9 559.9,127.8 561.9,127.7 564.0,127.7 566.1,127.6 568.1,127.5 570.2,127.5 572.2,127.4 574.3,127.3 576.4,127.3 578.4,127.2 580.5,127.2 582.6,127.1 584.6,127.1 586.7,127.0 588.8,127.0 590.8,126.9 592.9,126.9 594.9,126.8 597.0,126.8 599.1,126.7 601.1,126.7 603.2,126.7 605.2,126.6 607.3,126.6 609.4,126.5 611.4,126.5 613.5,126.5 615.6,126.4 617.6,126.4 619.7,126.4 621.8,126.3 623.8,126.3 625.9,126.3 627.9,126.2 630.0,126.2" fill="none" stroke="#8a8f98" stroke-width="1.0" stroke-linejoin="round" stroke-dasharray="3 3"/>
+<polyline points="300.0,125.0 301.1,122.4 302.2,119.9 303.3,117.5 304.4,115.1 305.5,112.9 306.6,110.7 307.7,108.6 308.8,106.6 309.9,104.6 311.0,102.8 312.1,101.0 313.2,99.3 314.3,97.8 315.4,96.3 316.5,94.9 317.6,93.5 318.7,92.3 319.8,91.2 320.9,90.1 322.0,89.2 323.1,88.3 324.2,87.5 325.3,86.8 326.4,86.2 327.5,85.7 328.6,85.2 329.7,84.9 330.8,84.6 331.9,84.4 333.0,84.3 334.1,84.2 335.2,84.2 336.3,84.3 337.4,84.5 338.5,84.7 339.6,85.0 340.7,85.3 341.8,85.8 342.9,86.2 344.0,86.8 345.1,87.3 346.2,88.0 347.3,88.6 348.4,89.4 349.5,90.1 350.6,91.0 351.7,91.8 352.8,92.7 353.9,93.6 355.0,94.6 356.1,95.5 357.2,96.5 358.3,97.6 359.4,98.6 360.5,99.7 361.6,100.8 362.7,101.9 363.8,103.0 364.9,104.1 366.0,105.2 367.1,106.3 368.2,107.5 369.3,108.6 370.4,109.7 371.5,110.9 372.6,112.0 373.7,113.1 374.8,114.2 375.9,115.3 377.0,116.4 378.1,117.5 379.2,118.5 380.3,119.6 381.4,120.6 382.5,121.6 383.6,122.6 384.7,123.6 385.8,124.5 386.9,125.4 388.0,126.3 389.1,127.2 390.2,128.0 391.3,128.8 392.4,129.6 393.5,130.4 394.6,131.1 395.7,131.8 396.8,132.5 397.9,133.1 399.0,133.7 400.1,134.3 401.2,134.8 402.3,135.3 403.4,135.8 404.5,136.2 405.6,136.7 406.7,137.0 407.8,137.4 408.9,137.7 410.0,138.0 411.1,138.3 412.2,138.5 413.3,138.7 414.4,138.9 415.5,139.0 416.6,139.1 417.7,139.2 418.8,139.3 419.9,139.3 421.0,139.3 422.1,139.3 423.2,139.3 424.3,139.2 425.4,139.1 426.5,139.0 427.6,138.9 428.7,138.7 429.8,138.5 430.9,138.3 432.0,138.1 433.1,137.9 434.2,137.6 435.3,137.4 436.4,137.1 437.5,136.8 438.6,136.5 439.7,136.2 440.8,135.9 441.9,135.5 443.0,135.2 444.1,134.8 445.2,134.5 446.3,134.1 447.4,133.7 448.5,133.3 449.6,132.9 450.7,132.6 451.8,132.2 452.9,131.8 454.0,131.4 455.1,131.0 456.2,130.6 457.3,130.2 458.4,129.8 459.5,129.4 460.6,129.0 461.7,128.6 462.8,128.2 463.9,127.8 465.0,127.5 466.1,127.1 467.2,126.7 468.3,126.4 469.4,126.0 470.5,125.7 471.6,125.4 472.7,125.0 473.8,124.7 474.9,124.4 476.0,124.1 477.1,123.8 478.2,123.5 479.3,123.3 480.4,123.0 481.5,122.7 482.6,122.5 483.7,122.3 484.8,122.1 485.9,121.9 487.0,121.7 488.1,121.5 489.2,121.3 490.3,121.1 491.4,121.0 492.5,120.8 493.6,120.7 494.7,120.6 495.8,120.5 496.9,120.4 498.0,120.3 499.1,120.2 500.2,120.2 501.3,120.1 502.4,120.1 503.5,120.0 504.6,120.0 505.7,120.0 506.8,120.0 507.9,120.0 509.0,120.0 510.1,120.0 511.2,120.0 512.3,120.1 513.4,120.1 514.5,120.2 515.6,120.2 516.7,120.3 517.8,120.4 518.9,120.4 520.0,120.5 521.1,120.6 522.2,120.7 523.3,120.8 524.4,120.9 525.5,121.0 526.6,121.1 527.7,121.2 528.8,121.4 529.9,121.5 531.0,121.6 532.1,121.7 533.2,121.9 534.3,122.0 535.4,122.1 536.5,122.3 537.6,122.4 538.7,122.6 539.8,122.7 540.9,122.8 542.0,123.0 543.1,123.1 544.2,123.2 545.3,123.4 546.4,123.5 547.5,123.7 548.6,123.8 549.7,123.9 550.8,124.1 551.9,124.2 553.0,124.3 554.1,124.4 555.2,124.6 556.3,124.7 557.4,124.8 558.5,124.9 559.6,125.0 560.7,125.2 561.8,125.3 562.9,125.4 564.0,125.5 565.1,125.6 566.2,125.7 567.3,125.7 568.4,125.8 569.5,125.9 570.6,126.0 571.7,126.1 572.8,126.1 573.9,126.2 575.0,126.3 576.1,126.3 577.2,126.4 578.3,126.4 579.4,126.5 580.5,126.5 581.6,126.6 582.7,126.6 583.8,126.6 584.9,126.7 586.0,126.7 587.1,126.7 588.2,126.7 589.3,126.7 590.4,126.8 591.5,126.8 592.6,126.8 593.7,126.8 594.8,126.8 595.9,126.8 597.0,126.7 598.1,126.7 599.2,126.7 600.3,126.7 601.4,126.7 602.5,126.7 603.6,126.6 604.7,126.6 605.8,126.6 606.9,126.6 608.0,126.5 609.1,126.5 610.2,126.5 611.3,126.4 612.4,126.4 613.5,126.3 614.6,126.3 615.7,126.3 616.8,126.2 617.9,126.2 619.0,126.1 620.1,126.1 621.2,126.0 622.3,126.0 623.4,125.9 624.5,125.9 625.6,125.8 626.7,125.8 627.8,125.7 628.9,125.7 630.0,125.6" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="465.0" y="30.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">sin 3t (blue)  ×  e⁻ᵗ  =  e⁻ᵗ sin 3t (red)</text>
+<text x="345.0" y="262.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Multiply by e⁻ᵃᵗ in time ⇔ replace s by s + a: every pole slides a to the left, so the wave now decays.</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg5-properties') AND cs.slug = 'main'), 'ss5-scaling', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 238">
+<line x1="50.0" y1="180.0" x2="320.0" y2="180.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="322.0,180.0 316.0,177.0 316.0,183.0" fill="currentColor"/>
+<line x1="50.0" y1="180.0" x2="50.0" y2="42.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="50.0,40.0 47.0,46.0 53.0,46.0" fill="currentColor"/>
+<text x="326.0" y="180.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="43.0" y="191.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="93.3" y1="177.0" x2="93.3" y2="183.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="93.3" y="193.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0.5</text>
+<line x1="136.7" y1="177.0" x2="136.7" y2="183.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="136.7" y="193.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="223.3" y1="177.0" x2="223.3" y2="183.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="223.3" y="193.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="310.0" y1="177.0" x2="310.0" y2="183.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="310.0" y="193.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3</text>
+<line x1="47.0" y1="87.1" x2="53.0" y2="87.1" stroke="currentColor" stroke-width="1.2"/>
+<text x="44.0" y="87.1" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<polyline points="50.0,87.1 51.6,88.9 53.2,90.6 54.9,92.2 56.5,93.9 58.1,95.5 59.8,97.0 61.4,98.6 63.0,100.1 64.6,101.6 66.2,103.0 67.9,104.4 69.5,105.9 71.1,107.2 72.8,108.6 74.4,109.9 76.0,111.2 77.6,112.5 79.2,113.7 80.9,115.0 82.5,116.2 84.1,117.4 85.8,118.5 87.4,119.7 89.0,120.8 90.6,121.9 92.2,123.0 93.9,124.0 95.5,125.1 97.1,126.1 98.8,127.1 100.4,128.1 102.0,129.0 103.6,130.0 105.2,130.9 106.9,131.8 108.5,132.7 110.1,133.6 111.8,134.5 113.4,135.3 115.0,136.1 116.6,137.0 118.2,137.8 119.9,138.5 121.5,139.3 123.1,140.1 124.8,140.8 126.4,141.5 128.0,142.2 129.6,142.9 131.2,143.6 132.9,144.3 134.5,145.0 136.1,145.6 137.8,146.3 139.4,146.9 141.0,147.5 142.6,148.1 144.2,148.7 145.9,149.3 147.5,149.9 149.1,150.4 150.8,151.0 152.4,151.5 154.0,152.0 155.6,152.6 157.2,153.1 158.9,153.6 160.5,154.1 162.1,154.5 163.8,155.0 165.4,155.5 167.0,155.9 168.6,156.4 170.2,156.8 171.9,157.2 173.5,157.7 175.1,158.1 176.8,158.5 178.4,158.9 180.0,159.3 181.6,159.7 183.3,160.0 184.9,160.4 186.5,160.8 188.1,161.1 189.8,161.5 191.4,161.8 193.0,162.2 194.6,162.5 196.2,162.8 197.9,163.1 199.5,163.5 201.1,163.8 202.8,164.1 204.4,164.4 206.0,164.7 207.6,164.9 209.2,165.2 210.9,165.5 212.5,165.8 214.1,166.0 215.8,166.3 217.4,166.5 219.0,166.8 220.6,167.0 222.2,167.3 223.9,167.5 225.5,167.7 227.1,168.0 228.8,168.2 230.4,168.4 232.0,168.6 233.6,168.8 235.2,169.0 236.9,169.3 238.5,169.5 240.1,169.6 241.7,169.8 243.4,170.0 245.0,170.2 246.6,170.4 248.3,170.6 249.9,170.7 251.5,170.9 253.1,171.1 254.8,171.3 256.4,171.4 258.0,171.6 259.6,171.7 261.2,171.9 262.9,172.0 264.5,172.2 266.1,172.3 267.8,172.5 269.4,172.6 271.0,172.7 272.6,172.9 274.2,173.0 275.9,173.1 277.5,173.3 279.1,173.4 280.8,173.5 282.4,173.6 284.0,173.8 285.6,173.9 287.2,174.0 288.9,174.1 290.5,174.2 292.1,174.3 293.8,174.4 295.4,174.5 297.0,174.6 298.6,174.7 300.2,174.8 301.9,174.9 303.5,175.0 305.1,175.1 306.8,175.2 308.4,175.3 310.0,175.4" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="50.0,87.1 51.6,90.6 53.2,93.9 54.9,97.0 56.5,100.1 58.1,103.0 59.8,105.9 61.4,108.6 63.0,111.2 64.6,113.7 66.2,116.2 67.9,118.5 69.5,120.8 71.1,123.0 72.8,125.1 74.4,127.1 76.0,129.0 77.6,130.9 79.2,132.7 80.9,134.5 82.5,136.1 84.1,137.8 85.8,139.3 87.4,140.8 89.0,142.2 90.6,143.6 92.2,145.0 93.9,146.3 95.5,147.5 97.1,148.7 98.8,149.9 100.4,151.0 102.0,152.0 103.6,153.1 105.2,154.1 106.9,155.0 108.5,155.9 110.1,156.8 111.8,157.7 113.4,158.5 115.0,159.3 116.6,160.0 118.2,160.8 119.9,161.5 121.5,162.2 123.1,162.8 124.8,163.5 126.4,164.1 128.0,164.7 129.6,165.2 131.2,165.8 132.9,166.3 134.5,166.8 136.1,167.3 137.8,167.7 139.4,168.2 141.0,168.6 142.6,169.0 144.2,169.5 145.9,169.8 147.5,170.2 149.1,170.6 150.8,170.9 152.4,171.3 154.0,171.6 155.6,171.9 157.2,172.2 158.9,172.5 160.5,172.7 162.1,173.0 163.8,173.3 165.4,173.5 167.0,173.8 168.6,174.0 170.2,174.2 171.9,174.4 173.5,174.6 175.1,174.8 176.8,175.0 178.4,175.2 180.0,175.4 181.6,175.5 183.3,175.7 184.9,175.9 186.5,176.0 188.1,176.2 189.8,176.3 191.4,176.4 193.0,176.6 194.6,176.7 196.2,176.8 197.9,176.9 199.5,177.1 201.1,177.2 202.8,177.3 204.4,177.4 206.0,177.5 207.6,177.6 209.2,177.6 210.9,177.7 212.5,177.8 214.1,177.9 215.8,178.0 217.4,178.0 219.0,178.1 220.6,178.2 222.2,178.3 223.9,178.3 225.5,178.4 227.1,178.4 228.8,178.5 230.4,178.6 232.0,178.6 233.6,178.7 235.2,178.7 236.9,178.8 238.5,178.8 240.1,178.8 241.7,178.9 243.4,178.9 245.0,179.0 246.6,179.0 248.3,179.0 249.9,179.1 251.5,179.1 253.1,179.1 254.8,179.2 256.4,179.2 258.0,179.2 259.6,179.3 261.2,179.3 262.9,179.3 264.5,179.3 266.1,179.4 267.8,179.4 269.4,179.4 271.0,179.4 272.6,179.5 274.2,179.5 275.9,179.5 277.5,179.5 279.1,179.5 280.8,179.5 282.4,179.6 284.0,179.6 285.6,179.6 287.2,179.6 288.9,179.6 290.5,179.6 292.1,179.7 293.8,179.7 295.4,179.7 297.0,179.7 298.6,179.7 300.2,179.7 301.9,179.7 303.5,179.7 305.1,179.7 306.8,179.8 308.4,179.8 310.0,179.8" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="136.7" y1="145.8" x2="136.7" y2="180.0" stroke="#2f6bff" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="93.3" y1="145.8" x2="93.3" y2="180.0" stroke="#e5484d" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="93.3" y1="145.8" x2="136.7" y2="145.8" stroke="#8a8f98" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="154.0" y="63.9" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="600">blue: f(t) = e⁻ᵗ</text>
+<text x="154.0" y="82.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="600">red: f(2t) = e⁻²ᵗ</text>
+<text x="141.0" y="138.2" font-size="10" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">both reach 0.37</text>
+<text x="190.0" y="28.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">time squeezed by 2: things happen twice as fast</text>
+<line x1="385.0" y1="120.0" x2="595.5" y2="120.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="597.5,120.0 591.5,117.0 591.5,123.0" fill="currentColor"/>
+<line x1="520.0" y1="187.5" x2="520.0" y2="44.5" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="520.0,42.5 517.0,48.5 523.0,48.5" fill="currentColor"/>
+<text x="601.5" y="120.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">σ</text>
+<text x="526.0" y="42.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">jω</text>
+<line x1="469.5" y1="114.5" x2="480.5" y2="125.5" stroke="#2f6bff" stroke-width="2.4"/><line x1="469.5" y1="125.5" x2="480.5" y2="114.5" stroke="#2f6bff" stroke-width="2.4"/>
+<line x1="424.5" y1="114.5" x2="435.5" y2="125.5" stroke="#e5484d" stroke-width="2.4"/><line x1="424.5" y1="125.5" x2="435.5" y2="114.5" stroke="#e5484d" stroke-width="2.4"/>
+<text x="475.0" y="138.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">−1</text>
+<text x="430.0" y="138.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">−2</text>
+<line x1="468.2" y1="99.8" x2="443.8" y2="99.8" stroke="currentColor" stroke-width="1.4"/><polygon points="436.8,99.8 443.8,96.6 443.8,102.9" fill="currentColor"/>
+<text x="520.0" y="28.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">pole moves twice as far from 0</text>
+<text x="345.0" y="222.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">f(at) ⇔ (1/a)·F(s/a): squeeze time by a, stretch the s-plane by a (poles go a times further out).</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg5-properties') AND cs.slug = 'main'), 'ss5-diff-jump', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 245">
+<line x1="40.0" y1="112.5" x2="290.0" y2="112.5" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="292.0,112.5 286.0,109.5 286.0,115.5" fill="currentColor"/>
+<line x1="100.0" y1="170.0" x2="100.0" y2="42.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="100.0,40.0 97.0,46.0 103.0,46.0" fill="currentColor"/>
+<text x="296.0" y="112.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="93.0" y="123.5" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="160.0" y1="109.5" x2="160.0" y2="115.5" stroke="currentColor" stroke-width="1.2"/>
+<text x="160.0" y="125.5" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="220.0" y1="109.5" x2="220.0" y2="115.5" stroke="currentColor" stroke-width="1.2"/>
+<text x="220.0" y="125.5" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="40.0" y1="112.5" x2="100.0" y2="112.5" stroke="#2f6bff" stroke-width="2.4"/>
+<polyline points="100.0,62.5 101.1,63.4 102.2,64.3 103.4,65.2 104.5,66.1 105.6,67.0 106.8,67.8 107.9,68.7 109.0,69.5 110.1,70.3 111.2,71.0 112.4,71.8 113.5,72.6 114.6,73.3 115.8,74.0 116.9,74.8 118.0,75.5 119.1,76.1 120.2,76.8 121.4,77.5 122.5,78.1 123.6,78.8 124.8,79.4 125.9,80.0 127.0,80.6 128.1,81.2 129.2,81.8 130.4,82.4 131.5,82.9 132.6,83.5 133.8,84.0 134.9,84.5 136.0,85.1 137.1,85.6 138.2,86.1 139.4,86.6 140.5,87.0 141.6,87.5 142.8,88.0 143.9,88.4 145.0,88.9 146.1,89.3 147.2,89.8 148.4,90.2 149.5,90.6 150.6,91.0 151.8,91.4 152.9,91.8 154.0,92.2 155.1,92.5 156.2,92.9 157.4,93.3 158.5,93.6 159.6,94.0 160.8,94.3 161.9,94.7 163.0,95.0 164.1,95.3 165.2,95.6 166.4,96.0 167.5,96.3 168.6,96.6 169.8,96.9 170.9,97.2 172.0,97.4 173.1,97.7 174.2,98.0 175.4,98.3 176.5,98.5 177.6,98.8 178.8,99.0 179.9,99.3 181.0,99.5 182.1,99.8 183.2,100.0 184.4,100.2 185.5,100.5 186.6,100.7 187.8,100.9 188.9,101.1 190.0,101.3 191.1,101.6 192.2,101.8 193.4,102.0 194.5,102.1 195.6,102.3 196.8,102.5 197.9,102.7 199.0,102.9 200.1,103.1 201.2,103.3 202.4,103.4 203.5,103.6 204.6,103.8 205.8,103.9 206.9,104.1 208.0,104.2 209.1,104.4 210.2,104.5 211.4,104.7 212.5,104.8 213.6,105.0 214.8,105.1 215.9,105.3 217.0,105.4 218.1,105.5 219.2,105.6 220.4,105.8 221.5,105.9 222.6,106.0 223.8,106.1 224.9,106.3 226.0,106.4 227.1,106.5 228.2,106.6 229.4,106.7 230.5,106.8 231.6,106.9 232.8,107.0 233.9,107.1 235.0,107.2 236.1,107.3 237.2,107.4 238.4,107.5 239.5,107.6 240.6,107.7 241.8,107.8 242.9,107.9 244.0,108.0 245.1,108.0 246.2,108.1 247.4,108.2 248.5,108.3 249.6,108.4 250.8,108.4 251.9,108.5 253.0,108.6 254.1,108.7 255.2,108.7 256.4,108.8 257.5,108.9 258.6,108.9 259.8,109.0 260.9,109.1 262.0,109.1 263.1,109.2 264.2,109.3 265.4,109.3 266.5,109.4 267.6,109.4 268.8,109.5 269.9,109.6 271.0,109.6 272.1,109.7 273.2,109.7 274.4,109.8 275.5,109.8 276.6,109.9 277.8,109.9 278.9,110.0 280.0,110.0" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="100.0" cy="112.5" r="4" fill="#2f6bff"/>
+<circle cx="100.0" cy="62.5" r="4.0" stroke="#2f6bff" stroke-width="1.8" fill="none"/>
+<text x="94.0" y="138.5" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">f(0⁻) = 0</text>
+<text x="110.0" y="56.5" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">f(0⁺) = 1</text>
+<text x="170.0" y="25.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">f(t) = e⁻ᵗ u(t): jumps at t = 0</text>
+<line x1="400.0" y1="112.5" x2="650.0" y2="112.5" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="652.0,112.5 646.0,109.5 646.0,115.5" fill="currentColor"/>
+<line x1="460.0" y1="170.0" x2="460.0" y2="42.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="460.0,40.0 457.0,46.0 463.0,46.0" fill="currentColor"/>
+<text x="656.0" y="112.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="453.0" y="123.5" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="520.0" y1="109.5" x2="520.0" y2="115.5" stroke="currentColor" stroke-width="1.2"/>
+<text x="520.0" y="125.5" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="580.0" y1="109.5" x2="580.0" y2="115.5" stroke="currentColor" stroke-width="1.2"/>
+<text x="580.0" y="125.5" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="457.0" y1="162.5" x2="463.0" y2="162.5" stroke="currentColor" stroke-width="1.2"/>
+<text x="454.0" y="162.5" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">−1</text>
+<line x1="460.0" y1="112.5" x2="460.0" y2="59.5" stroke="#1f9d55" stroke-width="2.4"/><polygon points="460.0,52.5 456.0,60.5 464.0,60.5" fill="currentColor"/>
+<text x="470.0" y="60.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">δ(t): the jump (size 1)</text>
+<polyline points="460.1,162.5 461.2,161.5 462.3,160.6 463.4,159.7 464.6,158.8 465.7,158.0 466.8,157.1 467.9,156.3 469.1,155.5 470.2,154.7 471.3,153.9 472.4,153.1 473.6,152.4 474.7,151.6 475.8,150.9 476.9,150.2 478.1,149.5 479.2,148.8 480.3,148.1 481.4,147.5 482.6,146.8 483.7,146.2 484.8,145.6 485.9,145.0 487.1,144.4 488.2,143.8 489.3,143.2 490.4,142.6 491.5,142.1 492.7,141.5 493.8,141.0 494.9,140.4 496.0,139.9 497.2,139.4 498.3,138.9 499.4,138.4 500.5,137.9 501.7,137.5 502.8,137.0 503.9,136.5 505.0,136.1 506.2,135.7 507.3,135.2 508.4,134.8 509.5,134.4 510.7,134.0 511.8,133.6 512.9,133.2 514.0,132.8 515.2,132.4 516.3,132.1 517.4,131.7 518.5,131.3 519.7,131.0 520.8,130.7 521.9,130.3 523.0,130.0 524.2,129.7 525.3,129.3 526.4,129.0 527.5,128.7 528.7,128.4 529.8,128.1 530.9,127.8 532.0,127.6 533.2,127.3 534.3,127.0 535.4,126.7 536.5,126.5 537.7,126.2 538.8,125.9 539.9,125.7 541.0,125.5 542.2,125.2 543.3,125.0 544.4,124.7 545.5,124.5 546.7,124.3 547.8,124.1 548.9,123.9 550.0,123.7 551.2,123.4 552.3,123.2 553.4,123.0 554.5,122.8 555.7,122.7 556.8,122.5 557.9,122.3 559.0,122.1 560.2,121.9 561.3,121.7 562.4,121.6 563.5,121.4 564.7,121.2 565.8,121.1 566.9,120.9 568.0,120.8 569.1,120.6 570.3,120.5 571.4,120.3 572.5,120.2 573.6,120.0 574.8,119.9 575.9,119.7 577.0,119.6 578.1,119.5 579.3,119.3 580.4,119.2 581.5,119.1 582.6,119.0 583.8,118.9 584.9,118.7 586.0,118.6 587.1,118.5 588.3,118.4 589.4,118.3 590.5,118.2 591.6,118.1 592.8,118.0 593.9,117.9 595.0,117.8 596.1,117.7 597.3,117.6 598.4,117.5 599.5,117.4 600.6,117.3 601.8,117.2 602.9,117.1 604.0,117.0 605.1,117.0 606.3,116.9 607.4,116.8 608.5,116.7 609.6,116.6 610.8,116.6 611.9,116.5 613.0,116.4 614.1,116.3 615.3,116.3 616.4,116.2 617.5,116.1 618.6,116.1 619.8,116.0 620.9,115.9 622.0,115.9 623.1,115.8 624.3,115.7 625.4,115.7 626.5,115.6 627.6,115.6 628.8,115.5 629.9,115.4 631.0,115.4 632.1,115.3 633.3,115.3 634.4,115.2 635.5,115.2 636.6,115.1 637.8,115.1 638.9,115.0 640.0,115.0" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="538.0" y="140.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">−e⁻ᵗ: the slope</text>
+<text x="520.0" y="25.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">f′(t) = δ(t) − e⁻ᵗ u(t)</text>
+<text x="345.0" y="210.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">s·F(s) − f(0⁻) = s/(s + 1) − 0 = 1 − 1/(s + 1): the ''1'' is the impulse, −1/(s + 1) is −e⁻ᵗ.</text>
+<text x="345.0" y="230.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Starting the integral at 0⁻ (just before the switch) keeps the jump; starting at 0⁺ would lose it.</text>
+</svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg5-properties') AND cs.slug = 'main'), 'ss5-integral-area', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 228">
+<line x1="40.0" y1="170.0" x2="300.0" y2="170.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="302.0,170.0 296.0,167.0 296.0,173.0" fill="currentColor"/>
+<line x1="40.0" y1="170.0" x2="40.0" y2="42.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="40.0,40.0 37.0,46.0 43.0,46.0" fill="currentColor"/>
+<text x="306.0" y="170.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">time</text>
+<text x="33.0" y="181.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="102.5" y1="167.0" x2="102.5" y2="173.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="102.5" y="183.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="165.0" y1="167.0" x2="165.0" y2="173.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="165.0" y="183.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="290.0" y1="167.0" x2="290.0" y2="173.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="290.0" y="183.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4</text>
+<line x1="37.0" y1="65.7" x2="43.0" y2="65.7" stroke="currentColor" stroke-width="1.2"/>
+<text x="34.0" y="65.7" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<polygon points="40.0,170.0 40.0,65.7 40.8,66.9 41.6,68.2 42.3,69.5 43.1,70.7 43.9,72.0 44.7,73.2 45.5,74.4 46.2,75.6 47.0,76.8 47.8,77.9 48.6,79.1 49.4,80.2 50.2,81.3 50.9,82.4 51.7,83.5 52.5,84.6 53.3,85.6 54.1,86.7 54.8,87.7 55.6,88.7 56.4,89.7 57.2,90.7 58.0,91.7 58.8,92.7 59.5,93.7 60.3,94.6 61.1,95.5 61.9,96.5 62.7,97.4 63.4,98.3 64.2,99.2 65.0,100.1 65.8,100.9 66.6,101.8 67.3,102.6 68.1,103.5 68.9,104.3 69.7,105.1 70.5,105.9 71.2,106.7 72.0,107.5 72.8,108.3 73.6,109.0 74.4,109.8 75.2,110.5 75.9,111.3 76.7,112.0 77.5,112.7 78.3,113.4 79.1,114.1 79.8,114.8 80.6,115.5 81.4,116.2 82.2,116.9 83.0,117.5 83.8,118.2 84.5,118.8 85.3,119.5 86.1,120.1 86.9,120.7 87.7,121.3 88.4,121.9 89.2,122.5 90.0,123.1 90.8,123.7 91.6,124.3 92.3,124.8 93.1,125.4 93.9,126.0 94.7,126.5 95.5,127.0 96.2,127.6 97.0,128.1 97.8,128.6 98.6,129.1 99.4,129.6 100.2,130.1 100.9,130.6 101.7,131.1 102.5,131.6 103.3,132.1 104.1,132.6 104.8,133.0 105.6,133.5 106.4,133.9 107.2,134.4 108.0,134.8 108.8,135.3 109.5,135.7 110.3,136.1 111.1,136.5 111.9,137.0 112.7,137.4 113.4,137.8 114.2,138.2 115.0,138.6 115.8,139.0 116.6,139.3 117.3,139.7 118.1,140.1 118.9,140.5 119.7,140.8 120.5,141.2 121.2,141.6 122.0,141.9 122.8,142.3 123.6,142.6 124.4,142.9 125.2,143.3 125.9,143.6 126.7,143.9 127.5,144.3 128.3,144.6 129.1,144.9 129.8,145.2 130.6,145.5 131.4,145.8 132.2,146.1 133.0,146.4 133.8,146.7 133.8,170.0" fill="#1f9d55" fill-opacity="0.25" stroke="none"/>
+<polyline points="40.0,65.7 41.6,68.2 43.1,70.7 44.7,73.2 46.2,75.6 47.8,77.9 49.4,80.2 50.9,82.4 52.5,84.6 54.1,86.7 55.6,88.7 57.2,90.7 58.8,92.7 60.3,94.6 61.9,96.5 63.4,98.3 65.0,100.1 66.6,101.8 68.1,103.5 69.7,105.1 71.2,106.7 72.8,108.3 74.4,109.8 75.9,111.3 77.5,112.7 79.1,114.1 80.6,115.5 82.2,116.9 83.8,118.2 85.3,119.5 86.9,120.7 88.4,121.9 90.0,123.1 91.6,124.3 93.1,125.4 94.7,126.5 96.2,127.6 97.8,128.6 99.4,129.6 100.9,130.6 102.5,131.6 104.1,132.6 105.6,133.5 107.2,134.4 108.8,135.3 110.3,136.1 111.9,137.0 113.4,137.8 115.0,138.6 116.6,139.3 118.1,140.1 119.7,140.8 121.2,141.6 122.8,142.3 124.4,142.9 125.9,143.6 127.5,144.3 129.1,144.9 130.6,145.5 132.2,146.1 133.8,146.7 135.3,147.3 136.9,147.9 138.4,148.4 140.0,148.9 141.6,149.5 143.1,150.0 144.7,150.5 146.2,150.9 147.8,151.4 149.4,151.9 150.9,152.3 152.5,152.8 154.1,153.2 155.6,153.6 157.2,154.0 158.8,154.4 160.3,154.8 161.9,155.2 163.4,155.5 165.0,155.9 166.6,156.2 168.1,156.6 169.7,156.9 171.2,157.2 172.8,157.5 174.4,157.8 175.9,158.1 177.5,158.4 179.1,158.7 180.6,159.0 182.2,159.3 183.8,159.5 185.3,159.8 186.9,160.0 188.4,160.3 190.0,160.5 191.6,160.8 193.1,161.0 194.7,161.2 196.2,161.4 197.8,161.6 199.4,161.9 200.9,162.1 202.5,162.2 204.1,162.4 205.6,162.6 207.2,162.8 208.8,163.0 210.3,163.2 211.9,163.3 213.4,163.5 215.0,163.7 216.6,163.8 218.1,164.0 219.7,164.1 221.2,164.3 222.8,164.4 224.4,164.5 225.9,164.7 227.5,164.8 229.1,164.9 230.6,165.1 232.2,165.2 233.8,165.3 235.3,165.4 236.9,165.5 238.4,165.6 240.0,165.7 241.6,165.9 243.1,166.0 244.7,166.1 246.2,166.2 247.8,166.2 249.4,166.3 250.9,166.4 252.5,166.5 254.1,166.6 255.6,166.7 257.2,166.8 258.8,166.8 260.3,166.9 261.9,167.0 263.4,167.1 265.0,167.1 266.6,167.2 268.1,167.3 269.7,167.4 271.2,167.4 272.8,167.5 274.4,167.5 275.9,167.6 277.5,167.7 279.1,167.7 280.6,167.8 282.2,167.8 283.8,167.9 285.3,167.9 286.9,168.0 288.4,168.0 290.0,168.1" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="133.8" y1="170.0" x2="133.8" y2="146.7" stroke="#1f9d55" stroke-width="1.4" stroke-dasharray="3 3"/>
+<text x="133.8" y="183.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-style="italic">t</text>
+<text x="170.0" y="25.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">f = e⁻ᵗ: area shaded from 0 up to time t</text>
+<line x1="400.0" y1="170.0" x2="660.0" y2="170.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="662.0,170.0 656.0,167.0 656.0,173.0" fill="currentColor"/>
+<line x1="400.0" y1="170.0" x2="400.0" y2="42.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="400.0,40.0 397.0,46.0 403.0,46.0" fill="currentColor"/>
+<text x="666.0" y="170.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="393.0" y="181.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="462.5" y1="167.0" x2="462.5" y2="173.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="462.5" y="183.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="525.0" y1="167.0" x2="525.0" y2="173.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="525.0" y="183.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="650.0" y1="167.0" x2="650.0" y2="173.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="650.0" y="183.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4</text>
+<line x1="397.0" y1="65.7" x2="403.0" y2="65.7" stroke="currentColor" stroke-width="1.2"/>
+<text x="394.0" y="65.7" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<polyline points="400.0,170.0 401.6,167.4 403.1,164.9 404.7,162.5 406.2,160.1 407.8,157.7 409.4,155.5 410.9,153.2 412.5,151.1 414.1,149.0 415.6,146.9 417.2,144.9 418.8,143.0 420.3,141.0 421.9,139.2 423.4,137.4 425.0,135.6 426.6,133.9 428.1,132.2 429.7,130.5 431.2,128.9 432.8,127.4 434.4,125.9 435.9,124.4 437.5,122.9 439.1,121.5 440.6,120.1 442.2,118.8 443.8,117.5 445.3,116.2 446.9,114.9 448.4,113.7 450.0,112.5 451.6,111.4 453.1,110.3 454.7,109.2 456.2,108.1 457.8,107.0 459.4,106.0 460.9,105.0 462.5,104.0 464.1,103.1 465.6,102.2 467.2,101.3 468.8,100.4 470.3,99.5 471.9,98.7 473.4,97.9 475.0,97.1 476.6,96.3 478.1,95.5 479.7,94.8 481.2,94.1 482.8,93.4 484.4,92.7 485.9,92.0 487.5,91.4 489.1,90.7 490.6,90.1 492.2,89.5 493.8,88.9 495.3,88.4 496.9,87.8 498.4,87.3 500.0,86.7 501.6,86.2 503.1,85.7 504.7,85.2 506.2,84.7 507.8,84.2 509.4,83.8 510.9,83.3 512.5,82.9 514.1,82.5 515.6,82.1 517.2,81.7 518.8,81.3 520.3,80.9 521.9,80.5 523.4,80.1 525.0,79.8 526.6,79.4 528.1,79.1 529.7,78.8 531.2,78.4 532.8,78.1 534.4,77.8 535.9,77.5 537.5,77.2 539.1,76.9 540.6,76.7 542.2,76.4 543.8,76.1 545.3,75.9 546.9,75.6 548.4,75.4 550.0,75.1 551.6,74.9 553.1,74.7 554.7,74.4 556.2,74.2 557.8,74.0 559.4,73.8 560.9,73.6 562.5,73.4 564.1,73.2 565.6,73.0 567.2,72.8 568.8,72.7 570.3,72.5 571.9,72.3 573.4,72.2 575.0,72.0 576.6,71.8 578.1,71.7 579.7,71.5 581.2,71.4 582.8,71.3 584.4,71.1 585.9,71.0 587.5,70.8 589.1,70.7 590.6,70.6 592.2,70.5 593.8,70.4 595.3,70.2 596.9,70.1 598.4,70.0 600.0,69.9 601.6,69.8 603.1,69.7 604.7,69.6 606.2,69.5 607.8,69.4 609.4,69.3 610.9,69.2 612.5,69.1 614.1,69.0 615.6,69.0 617.2,68.9 618.8,68.8 620.3,68.7 621.9,68.6 623.4,68.6 625.0,68.5 626.6,68.4 628.1,68.4 629.7,68.3 631.2,68.2 632.8,68.2 634.4,68.1 635.9,68.0 637.5,68.0 639.1,67.9 640.6,67.9 642.2,67.8 643.8,67.8 645.3,67.7 646.9,67.7 648.4,67.6 650.0,67.6" fill="none" stroke="#1f9d55" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="493.8" cy="88.9" r="4" fill="#1f9d55"/>
+<line x1="400.0" y1="65.7" x2="650.0" y2="65.7" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="525.0" y="25.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">g(t) = area so far = 1 − e⁻ᵗ</text>
+<text x="345.0" y="212.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Integrating collects area, which grows slowly: in s it is division by s. 1/(s + 1) ÷ s = 1/(s(s + 1)).</text>
+</svg>
+', 5) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg5-properties') AND cs.slug = 'main'), 'ss5-conv-product', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 220">
+<text x="345.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">The same system, seen two ways</text>
+<text x="60.0" y="70.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-style="italic">x(t)</text>
+<line x1="85.0" y1="70.0" x2="151.0" y2="70.0" stroke="currentColor" stroke-width="1.6"/><polygon points="160.0,70.0 151.0,74.0 151.0,66.0" fill="currentColor"/>
+<rect x="165.0" y="46.0" width="120.0" height="48.0" rx="6" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="225.0" y="70.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">h(t)</text>
+<line x1="290.0" y1="70.0" x2="356.0" y2="70.0" stroke="currentColor" stroke-width="1.6"/><polygon points="365.0,70.0 356.0,74.0 356.0,66.0" fill="currentColor"/>
+<text x="372.0" y="70.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#e5484d">y(t) = x(t) * h(t)</text>
+<text x="560.0" y="60.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">flip, slide, multiply, add:</text>
+<text x="560.0" y="78.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">one integral for every t</text>
+<text x="60.0" y="160.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-style="italic">X(s)</text>
+<line x1="85.0" y1="160.0" x2="151.0" y2="160.0" stroke="currentColor" stroke-width="1.6"/><polygon points="160.0,160.0 151.0,164.1 151.0,155.9" fill="currentColor"/>
+<rect x="165.0" y="136.0" width="120.0" height="48.0" rx="6" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="225.0" y="160.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">H(s)</text>
+<line x1="290.0" y1="160.0" x2="356.0" y2="160.0" stroke="currentColor" stroke-width="1.6"/><polygon points="365.0,160.0 356.0,164.1 356.0,155.9" fill="currentColor"/>
+<text x="372.0" y="160.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">Y(s) = H(s)·X(s)</text>
+<text x="560.0" y="160.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">one multiplication</text>
+<line x1="225.0" y1="98.0" x2="225.0" y2="125.0" stroke="#8a8f98" stroke-width="1.4"/><polygon points="225.0,132.0 221.8,125.0 228.2,125.0" fill="#8a8f98"/>
+<text x="232.0" y="115.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">Laplace</text>
+<text x="345.0" y="205.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Convolution in time becomes plain multiplication in s.</text>
+</svg>
+', 6) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg5-properties') AND cs.slug = 'main'), 'ss5-periodic', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 230">
+<line x1="40.0" y1="155.0" x2="650.0" y2="155.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="652.0,155.0 646.0,152.0 646.0,158.0" fill="currentColor"/>
+<line x1="40.0" y1="155.0" x2="40.0" y2="37.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="40.0,35.0 37.0,41.0 43.0,41.0" fill="currentColor"/>
+<text x="656.0" y="155.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="33.0" y="166.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="136.8" y1="152.0" x2="136.8" y2="158.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="136.8" y="168.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="233.5" y1="152.0" x2="233.5" y2="158.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="233.5" y="168.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2 = T</text>
+<line x1="330.3" y1="152.0" x2="330.3" y2="158.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="330.3" y="168.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3</text>
+<line x1="427.1" y1="152.0" x2="427.1" y2="158.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="427.1" y="168.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4 = 2T</text>
+<line x1="620.6" y1="152.0" x2="620.6" y2="158.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="620.6" y="168.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">6 = 3T</text>
+<line x1="37.0" y1="70.4" x2="43.0" y2="70.4" stroke="currentColor" stroke-width="1.2"/>
+<text x="34.0" y="70.4" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<polyline points="40.0,155.0 40.0,70.4 136.8,70.4 136.8,155.0 233.5,155.0" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="88.4" y="56.4" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">first period: F₁(s)</text>
+<text x="136.8" y="185.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">F₁(s)</text>
+<polyline points="233.5,155.0 233.5,70.4 330.3,70.4 330.3,155.0 427.1,155.0" fill="none" stroke="#1f9d55" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="281.9" y="56.4" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">copy delayed by T</text>
+<text x="330.3" y="185.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">+ F₁(s)·(delay T)</text>
+<polyline points="427.1,155.0 427.1,70.4 523.9,70.4 523.9,155.0 620.6,155.0" fill="none" stroke="#d9822b" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="475.5" y="56.4" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">copy delayed by 2T</text>
+<text x="523.9" y="185.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">+ F₁(s)·(delay 2T)</text>
+<text x="345.0" y="215.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A periodic signal = its first period + the same piece delayed by T, 2T, 3T, … (a geometric series in s).</text>
+</svg>
+', 7) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg5-inverse'), 1, 'Inverse Laplace transform by partial fractions', '## Coming back to time
 
-After solving a problem in $s$, we need $f(t)$ again: the **inverse Laplace transform**. In practice we never use the inverse integral. Instead:
+After solving a problem in $s$, we need the answer as a time signal $f(t)$ again. This is the **inverse Laplace transform**, written $f(t) = \mathcal L^{-1}\{F(s)\}$.
 
-1. Break $F(s)$ into simple fractions (**partial fractions**).
-2. Read each fraction from the table of topic 1.
+There is a formula for it (an integral along a vertical line in the s-plane), but it needs complex-variable theory that is beyond GATE, and nobody uses it in practice. We use a far easier route, which works because **each right-sided signal has exactly one transform, and each transform (with its ROC) has exactly one signal**. So if we can write $F(s)$ as a sum of pieces that are already in our table, we can read the answer off the table, piece by piece.
 
-This works when $F(s)$ is a ratio of polynomials $N(s)/D(s)$ with the degree of $N$ **less** than that of $D$ (a **proper** fraction). If not, divide first.
+The method has two steps:
 
-## Case 1: distinct real poles
+1. Break $F(s)$ into simple fractions, one for each pole (**partial fractions**).
+2. Read each fraction from the table of lesson 1.
+
+![Partial fractions split 2/((s+1)(s+3)) into 1/(s+1) and -1/(s+3); in time these are e^(-t) and -e^(-3t), and their sum is the answer](fig:ss5-pf-split)
+
+It is the prism idea again: one complicated fraction is split into "pure colours", one simple term per pole, and each pure colour is a signal we already know.
+
+## Before splitting: is the fraction proper?
+
+Almost every $F(s)$ in this chapter is a **ratio of two polynomials**, $F(s) = \dfrac{N(s)}{D(s)}$. $N$ is the numerator, $D$ the denominator. The **degree** of a polynomial is its highest power of $s$: $3s^2 + 5$ has degree 2.
+
+```definition
+- $F(s)$ is **proper** if degree of $N$ < degree of $D$. Partial fractions work only on proper fractions.
+- If degree of $N$ ≥ degree of $D$, first **divide** (long division) to pull out a polynomial part. A constant $k$ left over is $k\,\delta(t)$, an impulse at $t = 0$.
+- The **poles** are the roots of $D(s) = 0$; the **zeros** are the roots of $N(s) = 0$.
+```
+
+```example An improper fraction: divide first
+:::given
+$F(s) = \dfrac{s^2 + 4s + 5}{s^2 + 3s + 2}$.
+:::find
+$f(t)$.
+:::step Degrees are equal (2 and 2), so divide. The top contains the bottom once
+$s^2 + 4s + 5 = 1\cdot(s^2 + 3s + 2) + (s + 3)$
+:::step So
+$F(s) = 1 + \dfrac{s+3}{s^2+3s+2}$
+:::step Factor the bottom: two numbers that multiply to 2 and add to 3 are 1 and 2
+$s^2 + 3s + 2 = (s+1)(s+2)$
+:::step Split the proper part (cover-up, explained just below): at $s = -1$, $\dfrac{-1+3}{-1+2}$
+$2$
+:::step At $s = -2$, $\dfrac{-2+3}{-2+1}$
+$-1$
+:::step Read from the table: $1 \to \delta(t)$, $\dfrac{2}{s+1} \to 2e^{-t}$, $\dfrac{-1}{s+2} \to -e^{-2t}$
+$\delta(t) + 2e^{-t} - e^{-2t}$
+:::answer
+$f(t) = \delta(t) + (2e^{-t} - e^{-2t})u(t)$. Equal degrees always mean an impulse at $t = 0$.
+```
+
+## Case 1: distinct real poles, and the cover-up method
+
+If the denominator splits into different factors $(s - p_1)(s - p_2)\cdots$, then
 
 $$F(s) = \frac{N(s)}{(s - p_1)(s - p_2)\cdots} = \frac{A_1}{s - p_1} + \frac{A_2}{s - p_2} + \cdots$$
 
+and each term $\dfrac{A_k}{s - p_k}$ is $A_k e^{p_k t}$ in time. We only need the numbers $A_k$ (called **residues**).
+
+**Why the cover-up method works.** Take $F(s) = \dfrac{2}{(s+1)(s+3)} = \dfrac{A}{s+1} + \dfrac{B}{s+3}$. Multiply both sides by $(s + 1)$:
+
+$$\frac{2}{s+3} = A + B\,\frac{s+1}{s+3}$$
+
+Now put $s = -1$. The $B$ term has the factor $(s + 1) = 0$, so it **vanishes**, and only $A$ is left: $A = \dfrac{2}{-1 + 3} = 1$. Look at what we did to the left side: we just **removed (covered) the factor $(s + 1)$** from $F(s)$ and put $s = -1$ in what was left.
+
+![The cover-up method: hide the factor of the pole you want, then put s equal to that pole in what remains](fig:ss5-coverup)
+
 ```definition
-**Cover-up rule:** $A_k = \left[(s - p_k)F(s)\right]_{s = p_k}$. In words: cover the factor $(s - p_k)$ in $F(s)$ and put $s = p_k$ in what is left.
+**Cover-up rule** (for a simple, non-repeated pole $p_k$):
+$$A_k = \Big[(s - p_k)\,F(s)\Big]_{s = p_k}$$
+In words: cover the factor $(s - p_k)$ in $F(s)$ and put $s = p_k$ in what is left. Every other term dies there.
 ```
 
 ```example Two real poles
@@ -11201,60 +12350,204 @@ $F(s) = \dfrac{2}{(s+1)(s+3)}$.
 :::find
 $f(t)$.
 :::step Cover $(s+1)$, put $s = -1$
-$\dfrac{2}{-1+3} = 1$
+$A = \dfrac{2}{-1+3} = 1$
 :::step Cover $(s+3)$, put $s = -3$
-$\dfrac{2}{-3+1} = -1$
+$B = \dfrac{2}{-3+1} = -1$
 :::step Fractions
 $\dfrac{1}{s+1} - \dfrac{1}{s+3}$
+:::step Table
+$e^{-t} - e^{-3t}$
 :::answer
-$f(t) = e^{-t} - e^{-3t}$. Check: $f(0) = 0$ ✓ (denominator 2 degrees above numerator).
+$f(t) = e^{-t} - e^{-3t}$ for $t \ge 0$. Check: $f(0) = 1 - 1 = 0$ ✓ (the denominator is 2 degrees above the numerator, and lesson 4 shows such signals start at 0).
+```
+
+```example A pole at the origin
+:::given
+$F(s) = \dfrac{1}{s(s+1)}$.
+:::find
+$f(t)$.
+:::step Cover $s$, put $s = 0$
+$A = \dfrac{1}{0+1} = 1$
+:::step Cover $(s+1)$, put $s = -1$
+$B = \dfrac{1}{-1} = -1$
+:::step Fractions
+$\dfrac1s - \dfrac{1}{s+1}$
+:::answer
+$f(t) = 1 - e^{-t}$: it starts at 0 and rises to 1. (The same pair we met as "the area under $e^{-t}$" in lesson 2.)
+```
+
+```example Three poles
+:::given
+$F(s) = \dfrac{s+5}{s(s+1)(s+2)}$.
+:::find
+$f(t)$.
+:::step Cover $s$, put $s = 0$: $\dfrac{0+5}{(0+1)(0+2)}$
+$A = \dfrac52 = 2.5$
+:::step Cover $(s+1)$, put $s = -1$: $\dfrac{-1+5}{(-1)(-1+2)} = \dfrac{4}{-1}$
+$B = -4$
+:::step Cover $(s+2)$, put $s = -2$: $\dfrac{-2+5}{(-2)(-2+1)} = \dfrac{3}{2}$
+$C = 1.5$
+:::step Table
+$2.5 - 4e^{-t} + 1.5e^{-2t}$
+:::answer
+$f(t) = 2.5 - 4e^{-t} + 1.5e^{-2t}$. Check: $f(0) = 2.5 - 4 + 1.5 = 0$ ✓; as $t \to \infty$, $f \to 2.5$, which is $A$, the term from the pole at the origin.
 ```
 
 ## Case 2: a repeated pole
 
-For $(s - p)^2$ we need two fractions: $\dfrac{A}{s - p} + \dfrac{B}{(s - p)^2}$. A neat trick is to rewrite the numerator in powers of $(s - p)$.
+If a factor appears twice, $(s - p)^2$, one fraction is not enough. To rebuild a denominator $(s - p)^2$ we need **two** fractions:
 
-```example Double pole
+$$\frac{A}{s - p} + \frac{B}{(s - p)^2}$$
+
+and the second one is $B\,t\,e^{pt}$ in time (lesson 1: $t\,e^{-at} \leftrightarrow 1/(s+a)^2$). A triple pole needs three fractions, up to $(s - p)^3$, and so on.
+
+![A double pole at -1 gives two terms, e^(-t) and t·e^(-t); the t·e^(-t) term rises, peaks at t = 1/a, then falls](fig:ss5-repeated)
+
+### Method A: rewrite the numerator in powers of $(s - p)$
+
+When there is only the repeated factor, this trick is the fastest.
+
+```example Double pole, by rewriting
 :::given
 $H(s) = \dfrac{s+3}{s^2+2s+1}$.
 :::find
 $h(t)$ for $t \ge 0$.
-:::step Factor the denominator
+:::step Factor the denominator: $s^2 + 2s + 1$ is a perfect square
 $(s+1)^2$
 :::step Write $s + 3$ as $(s+1) + 2$
 $\dfrac{(s+1) + 2}{(s+1)^2}$
-:::step Split
+:::step Split into two fractions
+$\dfrac{s+1}{(s+1)^2} + \dfrac{2}{(s+1)^2}$
+:::step Cancel one $(s+1)$ in the first
 $\dfrac{1}{s+1} + \dfrac{2}{(s+1)^2}$
 :::step Table: $\dfrac{1}{s+1} \to e^{-t}$, $\dfrac{1}{(s+1)^2} \to te^{-t}$
 $e^{-t} + 2te^{-t}$
 :::answer
-$h(t) = (1 + 2t)e^{-t}$. Check: $h(0) = 1$ = ratio of the leading coefficients ✓.
+$h(t) = (1 + 2t)e^{-t}$. Check: $h(0) = 1$ = ratio of the leading coefficients ✓ (lesson 4). (GATE 2019; taking the "3" straight from the numerator gives the wrong option $3te^{-t} + e^{-t}$.)
+```
+
+### Method B: cover-up for the top power, then a derivative
+
+Write $F(s) = \dfrac{A}{s-p} + \dfrac{B}{(s-p)^2} + (\text{other terms})$. Multiply everything by $(s - p)^2$:
+
+$$(s - p)^2F(s) = A\,(s - p) + B + (s - p)^2\cdot(\text{other terms})$$
+
+- Put $s = p$: everything with a factor $(s - p)$ vanishes, leaving $B$. So **$B$ is found by covering $(s-p)^2$**, just like before.
+- Differentiate both sides with respect to $s$ first: the right side becomes $A + (\text{terms that still have a factor } (s - p))$. Then put $s = p$: only $A$ is left.
+
+```formula
+For a double pole at $p$:
+$$B = \Big[(s-p)^2F(s)\Big]_{s=p}, \qquad A = \left[\frac{d}{ds}\Big((s-p)^2F(s)\Big)\right]_{s=p}$$
+The plain cover-up gives only $B$, the coefficient of the **highest** power.
+```
+
+```example Double pole at the origin plus one more pole
+:::given
+$F(s) = \dfrac{1}{s^2(s+1)} = \dfrac{A}{s} + \dfrac{B}{s^2} + \dfrac{C}{s+1}$.
+:::find
+$f(t)$.
+:::step $C$: cover $(s+1)$, put $s = -1$: $\dfrac{1}{(-1)^2}$
+$C = 1$
+:::step $B$: cover $s^2$, what is left is $\dfrac{1}{s+1}$; put $s = 0$
+$B = 1$
+:::step $A$: differentiate what was left, $\dfrac{d}{ds}(s+1)^{-1} = -(s+1)^{-2}$; put $s = 0$
+$A = -1$
+:::step Fractions
+$-\dfrac1s + \dfrac{1}{s^2} + \dfrac{1}{s+1}$
+:::step Table
+$-1 + t + e^{-t}$
+:::answer
+$f(t) = t - 1 + e^{-t}$. Check: $f(0) = 0 - 1 + 1 = 0$ ✓. For large $t$ the $e^{-t}$ dies and $f$ runs parallel to the ramp $t$, one unit below it.
 ```
 
 ## Case 3: complex poles
 
-Complete the square in the denominator to match $(s + a)^2 + \omega^2$, then split the numerator into a $(s + a)$ part (→ cosine) and a constant part (→ sine).
+A quadratic like $s^2 + 2s + 5$ has no real roots (the formula gives $-1 \pm j2$). We can keep it in one piece and match the damped sine and cosine pairs of lesson 1, which have $(s + a)^2 + \omega^2$ underneath.
 
-```example Complex poles
+### Method A: complete the square
+
+To complete the square of $s^2 + bs + c$: half of $b$ gives $a = b/2$; then $s^2 + bs + c = (s + a)^2 + (c - a^2)$, and $\omega^2 = c - a^2$.
+
+Then split the numerator into a part that is a multiple of $(s + a)$ (that becomes the **cosine**) and a constant (that becomes the **sine**, once it is written as a multiple of $\omega$).
+
+```example Complex poles by completing the square
 :::given
 $F(s) = \dfrac{s + 3}{s^2 + 2s + 5}$.
 :::find
 $f(t)$.
-:::step Complete the square: $s^2 + 2s + 5$
-$(s+1)^2 + 4$, so $a = 1$, $\omega = 2$
+:::step Half of 2 is 1, so $a = 1$; $c - a^2 = 5 - 1$
+$s^2 + 2s + 5 = (s+1)^2 + 4$, so $\omega = 2$
 :::step Numerator in terms of $(s+1)$
-$(s + 1) + 2$
+$s + 3 = (s + 1) + 2$
 :::step Split
 $\dfrac{s+1}{(s+1)^2 + 4} + \dfrac{2}{(s+1)^2 + 4}$
-:::step Table
-$e^{-t}\cos2t + e^{-t}\sin2t$
+:::step First: the damped cosine with $a = 1$, $\omega = 2$
+$e^{-t}\cos2t$
+:::step Second: the damped sine needs $\omega = 2$ on top, and we have exactly 2
+$e^{-t}\sin2t$
 :::answer
-$f(t) = e^{-t}(\cos2t + \sin2t)$.
+$f(t) = e^{-t}(\cos2t + \sin2t)$. Check: $f(0) = 1$ ✓ (leading coefficients 1/1).
 ```
 
-## Case 4: with a delay factor
+![Poles at -1 ± j2: the real part -1 sets the decay, the imaginary part 2 sets the swing; the signal e^(-t)(cos 2t + sin 2t) swings inside a shrinking envelope](fig:ss5-complex)
 
-Take the $e^{-sT}$ aside, invert the rest, then delay the answer by $T$.
+If the constant is not a multiple of $\omega$, adjust it: $\dfrac{1}{(s+1)^2 + 4} = \dfrac12\cdot\dfrac{2}{(s+1)^2+4} \to \dfrac12 e^{-t}\sin2t$.
+
+### Method B: cover-up with a complex number
+
+The cover-up rule works for complex poles too. The two poles $p = -a + j\omega$ and $\bar p = -a - j\omega$ (the "conjugate", with the sign of $j$ flipped) give residues $K$ and $\bar K$, and the two terms add up to a real wave:
+
+$$K e^{pt} + \bar K e^{\bar p t} = 2\,\text{Re}\{K e^{pt}\} = 2|K|\,e^{-at}\cos(\omega t + \angle K)$$
+
+(A number plus its conjugate is twice its real part; and $K e^{pt} = |K|e^{-at}e^{j(\omega t + \angle K)}$, whose real part has the cosine.)
+
+```example The same F by complex cover-up
+:::given
+$F(s) = \dfrac{s+3}{(s + 1 - j2)(s + 1 + j2)}$, the same as above.
+:::find
+$f(t)$ in the form $2|K|e^{-t}\cos(2t + \angle K)$.
+:::step Cover $(s + 1 - j2)$, put $s = -1 + j2$: top $-1 + j2 + 3$
+$2 + j2$
+:::step Bottom: $-1 + j2 + 1 + j2$
+$j4$
+:::step $K = \dfrac{2 + j2}{j4}$; multiply top and bottom by $-j$ (because $j\cdot(-j) = 1$)
+$K = \dfrac{(2 + j2)(-j)}{4} = \dfrac{-j2 + 2}{4}$
+:::step So
+$K = 0.5 - j0.5$
+:::step Size: $|K| = \sqrt{0.5^2 + 0.5^2} = \sqrt{0.5}$
+$0.707$
+:::step Angle: real part $+0.5$, imaginary part $-0.5$
+$\angle K = -45^\circ$
+:::step $2|K| = 2\times0.707$
+$1.414 = \sqrt2$
+:::answer
+$f(t) = \sqrt2\,e^{-t}\cos(2t - 45^\circ)$. Check: $\cos(2t - 45^\circ) = 0.707\cos2t + 0.707\sin2t$, and $\sqrt2\times0.707 = 1$, so this is $e^{-t}(\cos2t + \sin2t)$ ✓. This form also shows the envelope $\pm\sqrt2e^{-t}$ in the picture.
+```
+
+### Real and complex poles together
+
+```example A pole at 0 and a pair on the jω axis
+:::given
+$F(s) = \dfrac{1}{s(s^2+4)}$.
+:::find
+$f(t)$.
+:::step The pole at 0: cover $s$, put $s = 0$
+$A = \dfrac{1}{4}$
+:::step Subtract that term to find the rest: $\dfrac{1}{s(s^2+4)} - \dfrac{1}{4s}$ over the common denominator $4s(s^2+4)$
+$\dfrac{4 - (s^2 + 4)}{4s(s^2+4)}$
+:::step Simplify the top: $4 - s^2 - 4 = -s^2$; cancel one $s$
+$-\dfrac{s}{4(s^2+4)}$
+:::step Table: $\dfrac{s}{s^2+4} \to \cos2t$
+$-\dfrac14\cos2t$
+:::answer
+$f(t) = \dfrac14(1 - \cos2t)$: it swings between 0 and 0.5 for ever. (Lesson 4 uses this signal as a final-value trap.)
+```
+
+## Case 4: a delay factor
+
+If $F(s)$ contains $e^{-sT}$, that is a delay tag (lesson 2). Put it aside, invert the rest, then slide the whole answer $T$ seconds to the right.
+
+![1/(s+1) gives e^(-t)u(t); with the factor e^(-2s) the same curve is slid 2 seconds to the right](fig:ss5-delay-inverse)
 
 ```example Delayed exponential
 :::given
@@ -11263,46 +12556,314 @@ $F(s) = \dfrac{e^{-2s}}{s+1}$.
 $f(t)$.
 :::step Without the delay
 $e^{-t}u(t)$
-:::step Delay by 2
+:::step Slide by 2: write $t - 2$ for every $t$, including inside $u$
 $e^{-(t-2)}u(t-2)$
 :::answer
 $f(t) = e^{-(t-2)}u(t-2)$.
 ```
 
+```example Ramp that stops rising
+:::given
+$F(s) = \dfrac{1 - e^{-s}}{s^2}$.
+:::find
+$f(t)$.
+:::step Split by linearity
+$\dfrac{1}{s^2} - \dfrac{e^{-s}}{s^2}$
+:::step First: the ramp; second: the ramp delayed by 1
+$t\,u(t) - (t - 1)\,u(t - 1)$
+:::step For $0 \le t < 1$ only the first part is on
+$f = t$
+:::step For $t \ge 1$: $t - (t - 1)$
+$f = 1$
+:::answer
+$f(t)$ rises as a ramp to 1 at $t = 1$ and then stays flat at 1. (It is the area under a pulse of width 1.)
+```
+
+## Which signal? The ROC decides
+
+In the unilateral transform every answer is right-sided, so we multiply each term by $u(t)$. In the **two-sided** transform the ROC decides, term by term (lesson 1): a pole to the **left** of the ROC gives a right-sided term, a pole to the **right** of the ROC gives a left-sided term.
+
+```example Same F, strip ROC
+:::given
+$X(s) = \dfrac{1}{(s+1)(s-2)}$ with ROC $-1 < \sigma < 2$.
+:::find
+$x(t)$.
+:::step Cover-up at $s = -1$: $\dfrac{1}{-1-2}$
+$-\dfrac13$
+:::step Cover-up at $s = 2$: $\dfrac{1}{2+1}$
+$\dfrac13$
+:::step Pole $-1$ is left of the strip → right-sided: $-\dfrac13 e^{-t}u(t)$
+right part
+:::step Pole $2$ is right of the strip → left-sided: $\dfrac13\cdot\left(-e^{2t}u(-t)\right)$
+left part
+:::answer
+$x(t) = -\dfrac13\left[e^{-t}u(t) + e^{2t}u(-t)\right]$. With ROC $\sigma > 2$ the same formula would instead give $\left(-\dfrac13e^{-t} + \dfrac13e^{2t}\right)u(t)$.
+```
+
+## Quick checks on any answer
+
+Two checks take seconds and catch most mistakes (lesson 4 proves them):
+- **Start:** $f(0^+) = \lim_{s\to\infty} sF(s)$. If the denominator is two or more degrees above the numerator, $f(0^+) = 0$; if one degree above, $f(0^+)$ = ratio of the leading coefficients.
+- **End:** if all poles of $sF(s)$ are in the left half, $f(\infty) = \lim_{s\to0} sF(s)$.
+
 ## How the exam asks it
 
 ```remember
-- Partial fractions, then the table.
-- Cover-up rule for simple poles.
-- Double pole: rewrite the numerator in powers of $(s - p)$.
-- Complex poles: complete the square; $(s+a)$ part → $\cos$, constant part → $\sin$.
+- Proper fraction first (divide if needed; a leftover constant is an impulse). Then partial fractions, then the table.
+- Cover-up rule for simple poles: $A_k = [(s - p_k)F(s)]_{s = p_k}$.
+- Double pole: two fractions $\dfrac{A}{s-p} + \dfrac{B}{(s-p)^2}$; $B$ by cover-up, $A$ by differentiating first (or rewrite the numerator in powers of $(s - p)$).
+- Complex poles: complete the square; $(s+a)$ part → $\cos$, constant part → $\sin$ (after making it a multiple of $\omega$). Or: $2|K|e^{-at}\cos(\omega t + \angle K)$.
 - Delay: invert without $e^{-sT}$, then shift.
-- Check with $f(0^+)$ and $f(\infty)$ (topic 4).
+- Check with $f(0^+)$ and $f(\infty)$ (lesson 4).
 ```
 
 ```watchout
 - $\dfrac{1}{(s+a)^2}$ is $te^{-at}$, not $e^{-2at}$.
-- Do the cover-up only for **simple** poles.
+- The plain cover-up works only for **simple** poles; at a double pole it gives only the top coefficient.
+- When shifting, change $t$ to $t - T$ **everywhere**, including inside $u(\cdot)$.
+- For a sine term, the numerator must be $\omega$ itself; fix the constant first.
 ```
 
 **Typical GATE-style question:** The inverse Laplace transform of 1/(s(s + 1)) is (A) e^{−t} (B) 1 − e^{−t} (C) 1 + e^{−t} (D) te^{−t}. Answer: (B)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg5-inverse') AND cs.slug = 'main'), 'ss5-pf-split', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 242">
+<rect x="20.0" y="60.0" width="180.0" height="50.0" rx="6" stroke="#8e4ec6" stroke-width="1.6" fill="#8e4ec6" fill-opacity="0.15"/>
+<text x="110.0" y="85.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">F(s) = 2 / ((s + 1)(s + 3))</text>
+<line x1="200.0" y1="75.0" x2="233.7" y2="58.1" stroke="currentColor" stroke-width="1.4"/><polygon points="240.0,55.0 235.1,60.9 232.3,55.3" fill="currentColor"/>
+<line x1="200.0" y1="95.0" x2="234.4" y2="120.8" stroke="currentColor" stroke-width="1.4"/><polygon points="240.0,125.0 232.5,123.3 236.3,118.3" fill="currentColor"/>
+<text x="245.0" y="50.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="600">1/(s + 1) → e⁻ᵗ</text>
+<text x="245.0" y="130.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="600">−1/(s + 3) → −e⁻³ᵗ</text>
+<text x="110.0" y="140.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">one hard fraction</text>
+<text x="300.0" y="165.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">two easy ones from the table</text>
+<line x1="430.0" y1="110.0" x2="660.0" y2="110.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="662.0,110.0 656.0,107.0 656.0,113.0" fill="currentColor"/>
+<line x1="430.0" y1="190.0" x2="430.0" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="430.0,20.0 427.0,26.0 433.0,26.0" fill="currentColor"/>
+<text x="666.0" y="110.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="423.0" y="121.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="503.3" y1="107.0" x2="503.3" y2="113.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="503.3" y="123.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="576.7" y1="107.0" x2="576.7" y2="113.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="576.7" y="123.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="650.0" y1="107.0" x2="650.0" y2="113.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="650.0" y="123.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3</text>
+<line x1="427.0" y1="37.3" x2="433.0" y2="37.3" stroke="currentColor" stroke-width="1.2"/>
+<text x="424.0" y="37.3" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="427.0" y1="182.7" x2="433.0" y2="182.7" stroke="currentColor" stroke-width="1.2"/>
+<text x="424.0" y="182.7" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">−1</text>
+<polyline points="430.0,37.3 431.4,38.6 432.8,39.9 434.1,41.3 435.5,42.5 436.9,43.8 438.2,45.0 439.6,46.2 441.0,47.4 442.4,48.6 443.8,49.7 445.1,50.8 446.5,51.9 447.9,53.0 449.2,54.1 450.6,55.1 452.0,56.1 453.4,57.1 454.8,58.1 456.1,59.1 457.5,60.0 458.9,60.9 460.2,61.9 461.6,62.7 463.0,63.6 464.4,64.5 465.8,65.3 467.1,66.2 468.5,67.0 469.9,67.8 471.2,68.6 472.6,69.3 474.0,70.1 475.4,70.8 476.8,71.6 478.1,72.3 479.5,73.0 480.9,73.7 482.2,74.3 483.6,75.0 485.0,75.6 486.4,76.3 487.8,76.9 489.1,77.5 490.5,78.1 491.9,78.7 493.2,79.3 494.6,79.9 496.0,80.4 497.4,81.0 498.8,81.5 500.1,82.0 501.5,82.6 502.9,83.1 504.2,83.6 505.6,84.1 507.0,84.5 508.4,85.0 509.8,85.5 511.1,85.9 512.5,86.4 513.9,86.8 515.2,87.3 516.6,87.7 518.0,88.1 519.4,88.5 520.8,88.9 522.1,89.3 523.5,89.7 524.9,90.1 526.2,90.4 527.6,90.8 529.0,91.1 530.4,91.5 531.8,91.8 533.1,92.2 534.5,92.5 535.9,92.8 537.2,93.2 538.6,93.5 540.0,93.8 541.4,94.1 542.8,94.4 544.1,94.7 545.5,94.9 546.9,95.2 548.2,95.5 549.6,95.8 551.0,96.0 552.4,96.3 553.8,96.5 555.1,96.8 556.5,97.0 557.9,97.3 559.2,97.5 560.6,97.8 562.0,98.0 563.4,98.2 564.8,98.4 566.1,98.6 567.5,98.8 568.9,99.1 570.2,99.3 571.6,99.5 573.0,99.7 574.4,99.8 575.8,100.0 577.1,100.2 578.5,100.4 579.9,100.6 581.2,100.8 582.6,100.9 584.0,101.1 585.4,101.3 586.8,101.4 588.1,101.6 589.5,101.7 590.9,101.9 592.2,102.0 593.6,102.2 595.0,102.3 596.4,102.5 597.8,102.6 599.1,102.8 600.5,102.9 601.9,103.0 603.2,103.2 604.6,103.3 606.0,103.4 607.4,103.5 608.8,103.6 610.1,103.8 611.5,103.9 612.9,104.0 614.2,104.1 615.6,104.2 617.0,104.3 618.4,104.4 619.8,104.5 621.1,104.6 622.5,104.7 623.9,104.8 625.2,104.9 626.6,105.0 628.0,105.1 629.4,105.2 630.8,105.3 632.1,105.4 633.5,105.5 634.9,105.5 636.2,105.6 637.6,105.7 639.0,105.8 640.4,105.9 641.8,105.9 643.1,106.0 644.5,106.1 645.9,106.2 647.2,106.2 648.6,106.3 650.0,106.4" fill="none" stroke="#2f6bff" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<polyline points="430.0,182.7 431.4,178.7 432.8,175.0 434.1,171.4 435.5,168.1 436.9,164.9 438.2,161.9 439.6,159.1 441.0,156.4 442.4,153.8 443.8,151.4 445.1,149.2 446.5,147.0 447.9,145.0 449.2,143.1 450.6,141.3 452.0,139.6 453.4,138.0 454.8,136.4 456.1,135.0 457.5,133.6 458.9,132.3 460.2,131.1 461.6,129.9 463.0,128.9 464.4,127.8 465.8,126.8 467.1,125.9 468.5,125.1 469.9,124.2 471.2,123.5 472.6,122.7 474.0,122.0 475.4,121.4 476.8,120.7 478.1,120.2 479.5,119.6 480.9,119.1 482.2,118.6 483.6,118.1 485.0,117.7 486.4,117.2 487.8,116.8 489.1,116.5 490.5,116.1 491.9,115.8 493.2,115.5 494.6,115.2 496.0,114.9 497.4,114.6 498.8,114.4 500.1,114.1 501.5,113.9 502.9,113.7 504.2,113.5 505.6,113.3 507.0,113.1 508.4,112.9 509.8,112.8 511.1,112.6 512.5,112.5 513.9,112.4 515.2,112.2 516.6,112.1 518.0,112.0 519.4,111.9 520.8,111.8 522.1,111.7 523.5,111.6 524.9,111.5 526.2,111.4 527.6,111.3 529.0,111.3 530.4,111.2 531.8,111.1 533.1,111.1 534.5,111.0 535.9,111.0 537.2,110.9 538.6,110.9 540.0,110.8 541.4,110.8 542.8,110.7 544.1,110.7 545.5,110.6 546.9,110.6 548.2,110.6 549.6,110.5 551.0,110.5 552.4,110.5 553.8,110.5 555.1,110.4 556.5,110.4 557.9,110.4 559.2,110.4 560.6,110.3 562.0,110.3 563.4,110.3 564.8,110.3 566.1,110.3 567.5,110.3 568.9,110.2 570.2,110.2 571.6,110.2 573.0,110.2 574.4,110.2 575.8,110.2 577.1,110.2 578.5,110.2 579.9,110.2 581.2,110.1 582.6,110.1 584.0,110.1 585.4,110.1 586.8,110.1 588.1,110.1 589.5,110.1 590.9,110.1 592.2,110.1 593.6,110.1 595.0,110.1 596.4,110.1 597.8,110.1 599.1,110.1 600.5,110.1 601.9,110.1 603.2,110.1 604.6,110.1 606.0,110.1 607.4,110.1 608.8,110.0 610.1,110.0 611.5,110.0 612.9,110.0 614.2,110.0 615.6,110.0 617.0,110.0 618.4,110.0 619.8,110.0 621.1,110.0 622.5,110.0 623.9,110.0 625.2,110.0 626.6,110.0 628.0,110.0 629.4,110.0 630.8,110.0 632.1,110.0 633.5,110.0 634.9,110.0 636.2,110.0 637.6,110.0 639.0,110.0 640.4,110.0 641.8,110.0 643.1,110.0 644.5,110.0 645.9,110.0 647.2,110.0 648.6,110.0 650.0,110.0" fill="none" stroke="#e5484d" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<polyline points="430.0,110.0 431.4,107.4 432.8,104.9 434.1,102.7 435.5,100.6 436.9,98.7 438.2,96.9 439.6,95.3 441.0,93.8 442.4,92.4 443.8,91.1 445.1,90.0 446.5,89.0 447.9,88.0 449.2,87.2 450.6,86.4 452.0,85.7 453.4,85.1 454.8,84.5 456.1,84.0 457.5,83.6 458.9,83.3 460.2,83.0 461.6,82.7 463.0,82.5 464.4,82.3 465.8,82.2 467.1,82.1 468.5,82.0 469.9,82.0 471.2,82.0 472.6,82.0 474.0,82.1 475.4,82.2 476.8,82.3 478.1,82.4 479.5,82.6 480.9,82.7 482.2,82.9 483.6,83.1 485.0,83.3 486.4,83.5 487.8,83.8 489.1,84.0 490.5,84.2 491.9,84.5 493.2,84.8 494.6,85.0 496.0,85.3 497.4,85.6 498.8,85.9 500.1,86.2 501.5,86.5 502.9,86.8 504.2,87.1 505.6,87.4 507.0,87.7 508.4,88.0 509.8,88.3 511.1,88.6 512.5,88.9 513.9,89.2 515.2,89.5 516.6,89.8 518.0,90.1 519.4,90.4 520.8,90.7 522.1,91.0 523.5,91.3 524.9,91.6 526.2,91.8 527.6,92.1 529.0,92.4 530.4,92.7 531.8,93.0 533.1,93.2 534.5,93.5 535.9,93.8 537.2,94.1 538.6,94.3 540.0,94.6 541.4,94.8 542.8,95.1 544.1,95.3 545.5,95.6 546.9,95.8 548.2,96.1 549.6,96.3 551.0,96.5 552.4,96.8 553.8,97.0 555.1,97.2 556.5,97.5 557.9,97.7 559.2,97.9 560.6,98.1 562.0,98.3 563.4,98.5 564.8,98.7 566.1,98.9 567.5,99.1 568.9,99.3 570.2,99.5 571.6,99.7 573.0,99.9 574.4,100.0 575.8,100.2 577.1,100.4 578.5,100.6 579.9,100.7 581.2,100.9 582.6,101.1 584.0,101.2 585.4,101.4 586.8,101.5 588.1,101.7 589.5,101.8 590.9,102.0 592.2,102.1 593.6,102.3 595.0,102.4 596.4,102.6 597.8,102.7 599.1,102.8 600.5,103.0 601.9,103.1 603.2,103.2 604.6,103.3 606.0,103.5 607.4,103.6 608.8,103.7 610.1,103.8 611.5,103.9 612.9,104.0 614.2,104.1 615.6,104.3 617.0,104.4 618.4,104.5 619.8,104.6 621.1,104.7 622.5,104.8 623.9,104.9 625.2,105.0 626.6,105.0 628.0,105.1 629.4,105.2 630.8,105.3 632.1,105.4 633.5,105.5 634.9,105.6 636.2,105.6 637.6,105.7 639.0,105.8 640.4,105.9 641.8,106.0 643.1,106.0 644.5,106.1 645.9,106.2 647.2,106.3 648.6,106.3 650.0,106.4" fill="none" stroke="#1f9d55" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="518.0" y="72.2" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="600">sum: f(t) = e⁻ᵗ − e⁻³ᵗ</text>
+<text x="345.0" y="228.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Like a prism splitting white light into colours: partial fractions split F(s) into one simple term per pole.</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg5-inverse') AND cs.slug = 'main'), 'ss5-coverup', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 230">
+<text x="40.0" y="60.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="600">A =</text>
+<text x="150.0" y="46.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="85.0" y1="60.0" x2="215.0" y2="60.0" stroke="currentColor" stroke-width="1.4"/>
+<text x="120.0" y="76.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(s + 1)</text>
+<text x="180.0" y="76.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(s + 3)</text>
+<rect x="92.0" y="63.0" width="58.0" height="26.0" rx="4" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="1.0"/>
+<text x="120.0" y="76.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#ffffff" font-weight="700">covered</text>
+<line x1="235.0" y1="60.0" x2="293.0" y2="60.0" stroke="currentColor" stroke-width="1.4"/><polygon points="300.0,60.0 293.0,63.1 293.0,56.9" fill="currentColor"/>
+<text x="268.0" y="48.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">put s = −1</text>
+<text x="320.0" y="60.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="600">2 / (−1 + 3) = 2/2 = 1</text>
+<text x="40.0" y="150.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="600">B =</text>
+<text x="150.0" y="136.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="85.0" y1="150.0" x2="215.0" y2="150.0" stroke="currentColor" stroke-width="1.4"/>
+<text x="120.0" y="166.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(s + 1)</text>
+<text x="180.0" y="166.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(s + 3)</text>
+<rect x="152.0" y="153.0" width="58.0" height="26.0" rx="4" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="1.0"/>
+<text x="180.0" y="166.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#ffffff" font-weight="700">covered</text>
+<line x1="235.0" y1="150.0" x2="293.0" y2="150.0" stroke="currentColor" stroke-width="1.4"/><polygon points="300.0,150.0 293.0,153.2 293.0,146.8" fill="currentColor"/>
+<text x="268.0" y="138.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">put s = −3</text>
+<text x="320.0" y="150.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="600">2 / (−3 + 1) = 2/(−2) = −1</text>
+<text x="345.0" y="215.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Cover the factor of the pole you want, put s = that pole in what is left. Every other term dies there.</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg5-inverse') AND cs.slug = 'main'), 'ss5-repeated', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 240">
+<line x1="50.0" y1="200.0" x2="440.0" y2="200.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="442.0,200.0 436.0,197.0 436.0,203.0" fill="currentColor"/>
+<line x1="50.0" y1="200.0" x2="50.0" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="50.0,30.0 47.0,36.0 53.0,36.0" fill="currentColor"/>
+<text x="446.0" y="200.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="43.0" y="211.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="126.0" y1="197.0" x2="126.0" y2="203.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="126.0" y="213.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="202.0" y1="197.0" x2="202.0" y2="203.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="202.0" y="213.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="278.0" y1="197.0" x2="278.0" y2="203.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="278.0" y="213.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3</text>
+<line x1="354.0" y1="197.0" x2="354.0" y2="203.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="354.0" y="213.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4</text>
+<line x1="430.0" y1="197.0" x2="430.0" y2="203.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="430.0" y="213.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">5</text>
+<line x1="47.0" y1="108.6" x2="53.0" y2="108.6" stroke="currentColor" stroke-width="1.2"/>
+<text x="44.0" y="108.6" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<polyline points="50.0,108.6 52.4,111.4 54.8,114.1 57.1,116.8 59.5,119.3 61.9,121.8 64.2,124.2 66.6,126.5 69.0,128.8 71.4,131.0 73.8,133.1 76.1,135.2 78.5,137.2 80.9,139.1 83.2,141.0 85.6,142.8 88.0,144.5 90.4,146.3 92.8,147.9 95.1,149.5 97.5,151.1 99.9,152.6 102.2,154.0 104.6,155.4 107.0,156.8 109.4,158.1 111.8,159.4 114.1,160.7 116.5,161.9 118.9,163.1 121.2,164.2 123.6,165.3 126.0,166.4 128.4,167.4 130.8,168.4 133.1,169.4 135.5,170.3 137.9,171.2 140.2,172.1 142.6,173.0 145.0,173.8 147.4,174.6 149.8,175.4 152.1,176.1 154.5,176.9 156.9,177.6 159.2,178.3 161.6,179.0 164.0,179.6 166.4,180.2 168.8,180.8 171.1,181.4 173.5,182.0 175.9,182.6 178.2,183.1 180.6,183.6 183.0,184.1 185.4,184.6 187.8,185.1 190.1,185.5 192.5,186.0 194.9,186.4 197.2,186.8 199.6,187.2 202.0,187.6 204.4,188.0 206.8,188.4 209.1,188.7 211.5,189.1 213.9,189.4 216.2,189.7 218.6,190.1 221.0,190.4 223.4,190.7 225.8,190.9 228.1,191.2 230.5,191.5 232.9,191.8 235.2,192.0 237.6,192.3 240.0,192.5 242.4,192.7 244.7,192.9 247.1,193.2 249.5,193.4 251.9,193.6 254.2,193.8 256.6,194.0 259.0,194.2 261.4,194.3 263.8,194.5 266.1,194.7 268.5,194.8 270.9,195.0 273.2,195.2 275.6,195.3 278.0,195.4 280.4,195.6 282.8,195.7 285.1,195.9 287.5,196.0 289.9,196.1 292.2,196.2 294.6,196.3 297.0,196.5 299.4,196.6 301.8,196.7 304.1,196.8 306.5,196.9 308.9,197.0 311.2,197.1 313.6,197.2 316.0,197.2 318.4,197.3 320.8,197.4 323.1,197.5 325.5,197.6 327.9,197.6 330.2,197.7 332.6,197.8 335.0,197.8 337.4,197.9 339.8,198.0 342.1,198.0 344.5,198.1 346.9,198.2 349.2,198.2 351.6,198.3 354.0,198.3 356.4,198.4 358.8,198.4 361.1,198.5 363.5,198.5 365.9,198.6 368.2,198.6 370.6,198.7 373.0,198.7 375.4,198.7 377.8,198.8 380.1,198.8 382.5,198.8 384.9,198.9 387.2,198.9 389.6,199.0 392.0,199.0 394.4,199.0 396.8,199.0 399.1,199.1 401.5,199.1 403.9,199.1 406.2,199.2 408.6,199.2 411.0,199.2 413.4,199.2 415.8,199.3 418.1,199.3 420.5,199.3 422.9,199.3 425.2,199.3 427.6,199.4 430.0,199.4" fill="none" stroke="#2f6bff" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<polyline points="50.0,200.0 52.4,194.5 54.8,189.3 57.1,184.4 59.5,179.8 61.9,175.6 64.2,171.6 66.6,167.9 69.0,164.4 71.4,161.2 73.8,158.2 76.1,155.4 78.5,152.9 80.9,150.5 83.2,148.3 85.6,146.4 88.0,144.5 90.4,142.9 92.8,141.4 95.1,140.0 97.5,138.8 99.9,137.7 102.2,136.8 104.6,135.9 107.0,135.2 109.4,134.6 111.8,134.1 114.1,133.6 116.5,133.3 118.9,133.0 121.2,132.9 123.6,132.8 126.0,132.7 128.4,132.8 130.8,132.9 133.1,133.0 135.5,133.2 137.9,133.5 140.2,133.8 142.6,134.1 145.0,134.5 147.4,134.9 149.8,135.4 152.1,135.9 154.5,136.4 156.9,137.0 159.2,137.6 161.6,138.2 164.0,138.8 166.4,139.4 168.8,140.1 171.1,140.8 173.5,141.5 175.9,142.2 178.2,142.9 180.6,143.7 183.0,144.4 185.4,145.1 187.8,145.9 190.1,146.7 192.5,147.4 194.9,148.2 197.2,149.0 199.6,149.7 202.0,150.5 204.4,151.3 206.8,152.1 209.1,152.8 211.5,153.6 213.9,154.4 216.2,155.1 218.6,155.9 221.0,156.6 223.4,157.4 225.8,158.1 228.1,158.9 230.5,159.6 232.9,160.3 235.2,161.1 237.6,161.8 240.0,162.5 242.4,163.2 244.7,163.9 247.1,164.6 249.5,165.2 251.9,165.9 254.2,166.6 256.6,167.2 259.0,167.9 261.4,168.5 263.8,169.1 266.1,169.7 268.5,170.3 270.9,170.9 273.2,171.5 275.6,172.1 278.0,172.7 280.4,173.3 282.8,173.8 285.1,174.4 287.5,174.9 289.9,175.4 292.2,175.9 294.6,176.5 297.0,177.0 299.4,177.5 301.8,177.9 304.1,178.4 306.5,178.9 308.9,179.3 311.2,179.8 313.6,180.2 316.0,180.7 318.4,181.1 320.8,181.5 323.1,181.9 325.5,182.3 327.9,182.7 330.2,183.1 332.6,183.5 335.0,183.9 337.4,184.2 339.8,184.6 342.1,184.9 344.5,185.3 346.9,185.6 349.2,186.0 351.6,186.3 354.0,186.6 356.4,186.9 358.8,187.2 361.1,187.5 363.5,187.8 365.9,188.1 368.2,188.4 370.6,188.6 373.0,188.9 375.4,189.2 377.8,189.4 380.1,189.7 382.5,189.9 384.9,190.2 387.2,190.4 389.6,190.6 392.0,190.9 394.4,191.1 396.8,191.3 399.1,191.5 401.5,191.7 403.9,191.9 406.2,192.1 408.6,192.3 411.0,192.5 413.4,192.7 415.8,192.8 418.1,193.0 420.5,193.2 422.9,193.4 425.2,193.5 427.6,193.7 430.0,193.8" fill="none" stroke="#e5484d" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<polyline points="50.0,108.6 52.4,105.8 54.8,103.4 57.1,101.1 59.5,99.1 61.9,97.4 64.2,95.8 66.6,94.4 69.0,93.2 71.4,92.2 73.8,91.3 76.1,90.6 78.5,90.0 80.9,89.6 83.2,89.3 85.6,89.1 88.0,89.1 90.4,89.1 92.8,89.3 95.1,89.5 97.5,89.9 99.9,90.3 102.2,90.8 104.6,91.4 107.0,92.0 109.4,92.7 111.8,93.5 114.1,94.3 116.5,95.2 118.9,96.1 121.2,97.1 123.6,98.1 126.0,99.1 128.4,100.2 130.8,101.3 133.1,102.4 135.5,103.5 137.9,104.7 140.2,105.9 142.6,107.1 145.0,108.3 147.4,109.6 149.8,110.8 152.1,112.1 154.5,113.3 156.9,114.6 159.2,115.8 161.6,117.1 164.0,118.4 166.4,119.7 168.8,120.9 171.1,122.2 173.5,123.5 175.9,124.7 178.2,126.0 180.6,127.3 183.0,128.5 185.4,129.7 187.8,131.0 190.1,132.2 192.5,133.4 194.9,134.6 197.2,135.8 199.6,137.0 202.0,138.1 204.4,139.3 206.8,140.4 209.1,141.6 211.5,142.7 213.9,143.8 216.2,144.9 218.6,145.9 221.0,147.0 223.4,148.0 225.8,149.1 228.1,150.1 230.5,151.1 232.9,152.1 235.2,153.1 237.6,154.0 240.0,155.0 242.4,155.9 244.7,156.8 247.1,157.7 249.5,158.6 251.9,159.5 254.2,160.3 256.6,161.2 259.0,162.0 261.4,162.8 263.8,163.6 266.1,164.4 268.5,165.2 270.9,165.9 273.2,166.7 275.6,167.4 278.0,168.1 280.4,168.8 282.8,169.5 285.1,170.2 287.5,170.9 289.9,171.5 292.2,172.2 294.6,172.8 297.0,173.4 299.4,174.0 301.8,174.6 304.1,175.2 306.5,175.8 308.9,176.3 311.2,176.9 313.6,177.4 316.0,177.9 318.4,178.4 320.8,178.9 323.1,179.4 325.5,179.9 327.9,180.4 330.2,180.8 332.6,181.3 335.0,181.7 337.4,182.2 339.8,182.6 342.1,183.0 344.5,183.4 346.9,183.8 349.2,184.2 351.6,184.6 354.0,184.9 356.4,185.3 358.8,185.6 361.1,186.0 363.5,186.3 365.9,186.7 368.2,187.0 370.6,187.3 373.0,187.6 375.4,187.9 377.8,188.2 380.1,188.5 382.5,188.8 384.9,189.1 387.2,189.3 389.6,189.6 392.0,189.8 394.4,190.1 396.8,190.3 399.1,190.6 401.5,190.8 403.9,191.0 406.2,191.3 408.6,191.5 411.0,191.7 413.4,191.9 415.8,192.1 418.1,192.3 420.5,192.5 422.9,192.7 425.2,192.9 427.6,193.0 430.0,193.2" fill="none" stroke="#1f9d55" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="126.0" cy="132.7" r="4" fill="#e5484d"/>
+<text x="171.6" y="51.9" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">red: 2te⁻ᵗ, peak (dot) at t = 1/a = 1</text>
+<text x="97.1" y="163.4" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">e⁻ᵗ</text>
+<text x="217.2" y="133.3" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="600">h(t) = (1 + 2t)e⁻ᵗ</text>
+<text x="570.0" y="70.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">a double pole at −1</text>
+<text x="570.0" y="85.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">gives TWO terms:</text>
+<text x="570.0" y="100.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor"></text>
+<text x="570.0" y="115.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1/(s + 1) → e⁻ᵗ</text>
+<text x="570.0" y="130.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1/(s + 1)² → te⁻ᵗ</text>
+<text x="570.0" y="145.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor"></text>
+<text x="570.0" y="160.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">t·e⁻ᵗ first rises</text>
+<text x="570.0" y="175.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(the t wins), then falls</text>
+<text x="570.0" y="190.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(the e⁻ᵗ wins)</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg5-inverse') AND cs.slug = 'main'), 'ss5-complex', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 278">
+<line x1="43.2" y1="140.0" x2="176.0" y2="140.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="178.0,140.0 172.0,137.0 172.0,143.0" fill="currentColor"/>
+<line x1="120.0" y1="223.2" x2="120.0" y2="48.8" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="120.0,46.8 117.0,52.8 123.0,52.8" fill="currentColor"/>
+<text x="182.0" y="140.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">σ</text>
+<text x="126.0" y="46.8" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">jω</text>
+<line x1="82.5" y1="70.5" x2="93.5" y2="81.5" stroke="#e5484d" stroke-width="2.4"/><line x1="82.5" y1="81.5" x2="93.5" y2="70.5" stroke="#e5484d" stroke-width="2.4"/>
+<line x1="88.0" y1="76.0" x2="120.0" y2="76.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="82.5" y1="198.5" x2="93.5" y2="209.5" stroke="#e5484d" stroke-width="2.4"/><line x1="82.5" y1="209.5" x2="93.5" y2="198.5" stroke="#e5484d" stroke-width="2.4"/>
+<line x1="88.0" y1="204.0" x2="120.0" y2="204.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="88.0" y1="140.0" x2="88.0" y2="76.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="88.0" y="154.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−1</text>
+<text x="128.0" y="76.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">j2</text>
+<text x="128.0" y="204.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">−j2</text>
+<text x="120.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">poles −1 ± j2</text>
+<text x="120.0" y="250.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">real part −1 → decays like e⁻ᵗ</text>
+<text x="120.0" y="265.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">imaginary part 2 → waves at 2 rad/s</text>
+<line x1="290.0" y1="135.0" x2="660.0" y2="135.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="662.0,135.0 656.0,132.0 656.0,138.0" fill="currentColor"/>
+<line x1="290.0" y1="215.0" x2="290.0" y2="47.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="290.0,45.0 287.0,51.0 293.0,51.0" fill="currentColor"/>
+<text x="666.0" y="135.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="283.0" y="146.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="370.0" y1="132.0" x2="370.0" y2="138.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="370.0" y="148.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="450.0" y1="132.0" x2="450.0" y2="138.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="450.0" y="148.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="530.0" y1="132.0" x2="530.0" y2="138.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="530.0" y="148.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3</text>
+<line x1="610.0" y1="132.0" x2="610.0" y2="138.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="610.0" y="148.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4</text>
+<line x1="287.0" y1="81.7" x2="293.0" y2="81.7" stroke="currentColor" stroke-width="1.2"/>
+<text x="284.0" y="81.7" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="287.0" y1="188.3" x2="293.0" y2="188.3" stroke="currentColor" stroke-width="1.2"/>
+<text x="284.0" y="188.3" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">−1</text>
+<polyline points="290.0,59.6 292.2,61.7 294.5,63.7 296.8,65.7 299.0,67.6 301.2,69.5 303.5,71.3 305.8,73.1 308.0,74.8 310.2,76.4 312.5,78.1 314.8,79.6 317.0,81.2 319.2,82.7 321.5,84.1 323.8,85.5 326.0,86.9 328.2,88.2 330.5,89.5 332.8,90.8 335.0,92.0 337.2,93.2 339.5,94.4 341.8,95.5 344.0,96.6 346.2,97.7 348.5,98.7 350.8,99.7 353.0,100.7 355.2,101.6 357.5,102.6 359.8,103.5 362.0,104.3 364.2,105.2 366.5,106.0 368.8,106.8 371.0,107.6 373.2,108.4 375.5,109.1 377.8,109.8 380.0,110.5 382.2,111.2 384.5,111.9 386.8,112.5 389.0,113.1 391.2,113.7 393.5,114.3 395.8,114.9 398.0,115.4 400.2,116.0 402.5,116.5 404.8,117.0 407.0,117.5 409.2,118.0 411.5,118.5 413.8,118.9 416.0,119.4 418.2,119.8 420.5,120.2 422.8,120.6 425.0,121.0 427.2,121.4 429.5,121.8 431.8,122.2 434.0,122.5 436.2,122.9 438.5,123.2 440.8,123.5 443.0,123.9 445.2,124.2 447.5,124.5 449.8,124.8 452.0,125.0 454.2,125.3 456.5,125.6 458.8,125.8 461.0,126.1 463.2,126.4 465.5,126.6 467.8,126.8 470.0,127.1 472.2,127.3 474.5,127.5 476.8,127.7 479.0,127.9 481.2,128.1 483.5,128.3 485.8,128.5 488.0,128.7 490.2,128.8 492.5,129.0 494.8,129.2 497.0,129.3 499.2,129.5 501.5,129.6 503.8,129.8 506.0,129.9 508.2,130.1 510.5,130.2 512.8,130.3 515.0,130.5 517.2,130.6 519.5,130.7 521.8,130.8 524.0,131.0 526.2,131.1 528.5,131.2 530.8,131.3 533.0,131.4 535.2,131.5 537.5,131.6 539.8,131.7 542.0,131.8 544.2,131.9 546.5,131.9 548.8,132.0 551.0,132.1 553.2,132.2 555.5,132.3 557.8,132.3 560.0,132.4 562.2,132.5 564.5,132.6 566.8,132.6 569.0,132.7 571.2,132.8 573.5,132.8 575.8,132.9 578.0,132.9 580.2,133.0 582.5,133.1 584.8,133.1 587.0,133.2 589.2,133.2 591.5,133.3 593.8,133.3 596.0,133.4 598.2,133.4 600.5,133.4 602.8,133.5 605.0,133.5 607.2,133.6 609.5,133.6 611.8,133.6 614.0,133.7 616.2,133.7 618.5,133.8 620.8,133.8 623.0,133.8 625.2,133.9 627.5,133.9 629.8,133.9 632.0,134.0 634.2,134.0 636.5,134.0 638.8,134.0 641.0,134.1 643.2,134.1 645.5,134.1 647.8,134.1 650.0,134.2" fill="none" stroke="#8a8f98" stroke-width="1.0" stroke-linejoin="round" stroke-dasharray="3 3"/>
+<polyline points="290.0,210.4 292.2,208.3 294.5,206.3 296.8,204.3 299.0,202.4 301.2,200.5 303.5,198.7 305.8,196.9 308.0,195.2 310.2,193.6 312.5,191.9 314.8,190.4 317.0,188.8 319.2,187.3 321.5,185.9 323.8,184.5 326.0,183.1 328.2,181.8 330.5,180.5 332.8,179.2 335.0,178.0 337.2,176.8 339.5,175.6 341.8,174.5 344.0,173.4 346.2,172.3 348.5,171.3 350.8,170.3 353.0,169.3 355.2,168.4 357.5,167.4 359.8,166.5 362.0,165.7 364.2,164.8 366.5,164.0 368.8,163.2 371.0,162.4 373.2,161.6 375.5,160.9 377.8,160.2 380.0,159.5 382.2,158.8 384.5,158.1 386.8,157.5 389.0,156.9 391.2,156.3 393.5,155.7 395.8,155.1 398.0,154.6 400.2,154.0 402.5,153.5 404.8,153.0 407.0,152.5 409.2,152.0 411.5,151.5 413.8,151.1 416.0,150.6 418.2,150.2 420.5,149.8 422.8,149.4 425.0,149.0 427.2,148.6 429.5,148.2 431.8,147.8 434.0,147.5 436.2,147.1 438.5,146.8 440.8,146.5 443.0,146.1 445.2,145.8 447.5,145.5 449.8,145.2 452.0,145.0 454.2,144.7 456.5,144.4 458.8,144.2 461.0,143.9 463.2,143.6 465.5,143.4 467.8,143.2 470.0,142.9 472.2,142.7 474.5,142.5 476.8,142.3 479.0,142.1 481.2,141.9 483.5,141.7 485.8,141.5 488.0,141.3 490.2,141.2 492.5,141.0 494.8,140.8 497.0,140.7 499.2,140.5 501.5,140.4 503.8,140.2 506.0,140.1 508.2,139.9 510.5,139.8 512.8,139.7 515.0,139.5 517.2,139.4 519.5,139.3 521.8,139.2 524.0,139.0 526.2,138.9 528.5,138.8 530.8,138.7 533.0,138.6 535.2,138.5 537.5,138.4 539.8,138.3 542.0,138.2 544.2,138.1 546.5,138.1 548.8,138.0 551.0,137.9 553.2,137.8 555.5,137.7 557.8,137.7 560.0,137.6 562.2,137.5 564.5,137.4 566.8,137.4 569.0,137.3 571.2,137.2 573.5,137.2 575.8,137.1 578.0,137.1 580.2,137.0 582.5,136.9 584.8,136.9 587.0,136.8 589.2,136.8 591.5,136.7 593.8,136.7 596.0,136.6 598.2,136.6 600.5,136.6 602.8,136.5 605.0,136.5 607.2,136.4 609.5,136.4 611.8,136.4 614.0,136.3 616.2,136.3 618.5,136.2 620.8,136.2 623.0,136.2 625.2,136.1 627.5,136.1 629.8,136.1 632.0,136.0 634.2,136.0 636.5,136.0 638.8,136.0 641.0,135.9 643.2,135.9 645.5,135.9 647.8,135.9 650.0,135.8" fill="none" stroke="#8a8f98" stroke-width="1.0" stroke-linejoin="round" stroke-dasharray="3 3"/>
+<polyline points="290.0,81.7 291.2,80.9 292.4,80.2 293.6,79.6 294.8,79.1 296.0,78.7 297.2,78.3 298.4,78.0 299.6,77.8 300.8,77.7 302.0,77.6 303.2,77.6 304.4,77.6 305.6,77.7 306.8,77.9 308.0,78.1 309.2,78.4 310.4,78.8 311.6,79.1 312.8,79.6 314.0,80.1 315.2,80.6 316.4,81.2 317.6,81.8 318.8,82.5 320.0,83.2 321.2,83.9 322.4,84.7 323.6,85.5 324.8,86.4 326.0,87.2 327.2,88.1 328.4,89.0 329.6,90.0 330.8,90.9 332.0,91.9 333.2,92.9 334.4,94.0 335.6,95.0 336.8,96.1 338.0,97.1 339.2,98.2 340.4,99.3 341.6,100.4 342.8,101.5 344.0,102.6 345.2,103.7 346.4,104.8 347.6,105.9 348.8,107.0 350.0,108.1 351.2,109.2 352.4,110.3 353.6,111.4 354.8,112.5 356.0,113.5 357.2,114.6 358.4,115.7 359.6,116.7 360.8,117.8 362.0,118.8 363.2,119.8 364.4,120.8 365.6,121.8 366.8,122.8 368.0,123.8 369.2,124.7 370.4,125.6 371.6,126.5 372.8,127.4 374.0,128.3 375.2,129.2 376.4,130.0 377.6,130.8 378.8,131.6 380.0,132.4 381.2,133.2 382.4,133.9 383.6,134.6 384.8,135.3 386.0,136.0 387.2,136.7 388.4,137.3 389.6,137.9 390.8,138.5 392.0,139.1 393.2,139.6 394.4,140.1 395.6,140.6 396.8,141.1 398.0,141.6 399.2,142.0 400.4,142.5 401.6,142.9 402.8,143.2 404.0,143.6 405.2,143.9 406.4,144.3 407.6,144.6 408.8,144.8 410.0,145.1 411.2,145.3 412.4,145.6 413.6,145.8 414.8,146.0 416.0,146.1 417.2,146.3 418.4,146.4 419.6,146.5 420.8,146.6 422.0,146.7 423.2,146.8 424.4,146.9 425.6,146.9 426.8,146.9 428.0,146.9 429.2,146.9 430.4,146.9 431.6,146.9 432.8,146.9 434.0,146.8 435.2,146.7 436.4,146.7 437.6,146.6 438.8,146.5 440.0,146.4 441.2,146.3 442.4,146.1 443.6,146.0 444.8,145.9 446.0,145.7 447.2,145.6 448.4,145.4 449.6,145.2 450.8,145.1 452.0,144.9 453.2,144.7 454.4,144.5 455.6,144.3 456.8,144.1 458.0,143.9 459.2,143.7 460.4,143.5 461.6,143.3 462.8,143.0 464.0,142.8 465.2,142.6 466.4,142.4 467.6,142.1 468.8,141.9 470.0,141.7 471.2,141.5 472.4,141.2 473.6,141.0 474.8,140.8 476.0,140.5 477.2,140.3 478.4,140.1 479.6,139.8 480.8,139.6 482.0,139.4 483.2,139.2 484.4,139.0 485.6,138.7 486.8,138.5 488.0,138.3 489.2,138.1 490.4,137.9 491.6,137.7 492.8,137.5 494.0,137.3 495.2,137.1 496.4,136.9 497.6,136.7 498.8,136.5 500.0,136.3 501.2,136.2 502.4,136.0 503.6,135.8 504.8,135.7 506.0,135.5 507.2,135.3 508.4,135.2 509.6,135.0 510.8,134.9 512.0,134.8 513.2,134.6 514.4,134.5 515.6,134.4 516.8,134.2 518.0,134.1 519.2,134.0 520.4,133.9 521.6,133.8 522.8,133.7 524.0,133.6 525.2,133.5 526.4,133.4 527.6,133.3 528.8,133.3 530.0,133.2 531.2,133.1 532.4,133.1 533.6,133.0 534.8,132.9 536.0,132.9 537.2,132.8 538.4,132.8 539.6,132.7 540.8,132.7 542.0,132.7 543.2,132.6 544.4,132.6 545.6,132.6 546.8,132.6 548.0,132.6 549.2,132.5 550.4,132.5 551.6,132.5 552.8,132.5 554.0,132.5 555.2,132.5 556.4,132.5 557.6,132.5 558.8,132.5 560.0,132.5 561.2,132.6 562.4,132.6 563.6,132.6 564.8,132.6 566.0,132.6 567.2,132.7 568.4,132.7 569.6,132.7 570.8,132.7 572.0,132.8 573.2,132.8 574.4,132.8 575.6,132.9 576.8,132.9 578.0,133.0 579.2,133.0 580.4,133.0 581.6,133.1 582.8,133.1 584.0,133.2 585.2,133.2 586.4,133.3 587.6,133.3 588.8,133.3 590.0,133.4 591.2,133.4 592.4,133.5 593.6,133.5 594.8,133.6 596.0,133.6 597.2,133.7 598.4,133.7 599.6,133.8 600.8,133.8 602.0,133.9 603.2,133.9 604.4,134.0 605.6,134.0 606.8,134.1 608.0,134.1 609.2,134.1 610.4,134.2 611.6,134.2 612.8,134.3 614.0,134.3 615.2,134.4 616.4,134.4 617.6,134.5 618.8,134.5 620.0,134.5 621.2,134.6 622.4,134.6 623.6,134.7 624.8,134.7 626.0,134.7 627.2,134.8 628.4,134.8 629.6,134.8 630.8,134.9 632.0,134.9 633.2,134.9 634.4,135.0 635.6,135.0 636.8,135.0 638.0,135.1 639.2,135.1 640.4,135.1 641.6,135.1 642.8,135.2 644.0,135.2 645.2,135.2 646.4,135.2 647.6,135.3 648.8,135.3 650.0,135.3" fill="none" stroke="#e5484d" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="362.0" y="71.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">envelope ±√2·e⁻ᵗ</text>
+<text x="470.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">f(t) = e⁻ᵗ(cos 2t + sin 2t)</text>
+<text x="470.0" y="250.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">starts at f(0) = 1, swings at 2 rad/s inside a shrinking envelope</text>
+</svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg5-inverse') AND cs.slug = 'main'), 'ss5-delay-inverse', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 222">
+<line x1="60.0" y1="170.0" x2="590.0" y2="170.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="592.0,170.0 586.0,167.0 586.0,173.0" fill="currentColor"/>
+<line x1="60.0" y1="170.0" x2="60.0" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="60.0,30.0 57.0,36.0 63.0,36.0" fill="currentColor"/>
+<text x="596.0" y="170.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="53.0" y="181.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="146.7" y1="167.0" x2="146.7" y2="173.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="146.7" y="183.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="233.3" y1="167.0" x2="233.3" y2="173.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="233.3" y="183.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="320.0" y1="167.0" x2="320.0" y2="173.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="320.0" y="183.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3</text>
+<line x1="406.7" y1="167.0" x2="406.7" y2="173.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="406.7" y="183.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4</text>
+<line x1="493.3" y1="167.0" x2="493.3" y2="173.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="493.3" y="183.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">5</text>
+<line x1="580.0" y1="167.0" x2="580.0" y2="173.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="580.0" y="183.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">6</text>
+<line x1="57.0" y1="57.0" x2="63.0" y2="57.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="54.0" y="57.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<polyline points="60.0,57.0 63.2,61.1 66.5,65.1 69.8,69.0 73.0,72.7 76.2,76.3 79.5,79.7 82.8,83.1 86.0,86.3 89.2,89.3 92.5,92.3 95.8,95.2 99.0,97.9 102.2,100.6 105.5,103.1 108.8,105.6 112.0,108.0 115.2,110.2 118.5,112.4 121.8,114.6 125.0,116.6 128.2,118.6 131.5,120.5 134.8,122.3 138.0,124.0 141.2,125.7 144.5,127.4 147.8,128.9 151.0,130.4 154.2,131.9 157.5,133.3 160.8,134.7 164.0,136.0 167.2,137.2 170.5,138.4 173.8,139.6 177.0,140.7 180.2,141.8 183.5,142.8 186.8,143.8 190.0,144.8 193.3,145.7 196.5,146.6 199.8,147.5 203.0,148.3 206.2,149.1 209.5,149.9 212.8,150.6 216.0,151.3 219.2,152.0 222.5,152.7 225.8,153.3 229.0,153.9 232.2,154.5 235.5,155.1 238.8,155.6 242.0,156.2 245.2,156.7 248.5,157.2 251.7,157.6 255.0,158.1 258.2,158.5 261.5,158.9 264.8,159.4 268.0,159.7 271.2,160.1 274.5,160.5 277.8,160.8 281.0,161.2 284.2,161.5 287.5,161.8 290.8,162.1 294.0,162.4 297.2,162.7 300.5,163.0 303.8,163.2 307.0,163.5 310.2,163.7 313.5,163.9 316.8,164.2 320.0,164.4 323.2,164.6 326.5,164.8 329.7,165.0 333.0,165.2 336.2,165.3 339.5,165.5 342.8,165.7 346.0,165.8 349.2,166.0 352.5,166.1 355.8,166.3 359.0,166.4 362.2,166.5 365.5,166.7 368.8,166.8 372.0,166.9 375.3,167.0 378.5,167.1 381.8,167.2 385.0,167.3 388.2,167.4 391.5,167.5 394.7,167.6 398.0,167.7 401.2,167.8 404.5,167.9 407.8,168.0 411.0,168.0 414.2,168.1 417.5,168.2 420.8,168.2 424.0,168.3 427.2,168.4 430.5,168.4 433.8,168.5 437.0,168.5 440.3,168.6 443.5,168.6 446.8,168.7 450.0,168.7 453.2,168.8 456.5,168.8 459.7,168.9 463.0,168.9 466.2,169.0 469.5,169.0 472.8,169.0 476.0,169.1 479.2,169.1 482.5,169.1 485.8,169.2 489.0,169.2 492.2,169.2 495.5,169.3 498.8,169.3 502.0,169.3 505.3,169.3 508.5,169.4 511.8,169.4 515.0,169.4 518.2,169.4 521.5,169.4 524.8,169.5 528.0,169.5 531.2,169.5 534.5,169.5 537.8,169.5 541.0,169.6 544.2,169.6 547.5,169.6 550.8,169.6 554.0,169.6 557.2,169.6 560.5,169.6 563.8,169.7 567.0,169.7 570.2,169.7 573.5,169.7 576.8,169.7 580.0,169.7" fill="none" stroke="#2f6bff" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<line x1="60.0" y1="170.0" x2="233.3" y2="170.0" stroke="#e5484d" stroke-width="2.6"/>
+<polyline points="233.3,57.0 235.5,59.7 237.7,62.5 239.8,65.1 242.0,67.7 244.2,70.2 246.3,72.7 248.5,75.1 250.7,77.4 252.8,79.7 255.0,82.0 257.2,84.1 259.3,86.3 261.5,88.3 263.7,90.3 265.8,92.3 268.0,94.2 270.2,96.1 272.3,97.9 274.5,99.7 276.7,101.4 278.8,103.1 281.0,104.8 283.2,106.4 285.3,108.0 287.5,109.5 289.7,111.0 291.8,112.4 294.0,113.9 296.2,115.3 298.3,116.6 300.5,117.9 302.7,119.2 304.8,120.5 307.0,121.7 309.2,122.9 311.3,124.0 313.5,125.2 315.7,126.3 317.8,127.4 320.0,128.4 322.2,129.4 324.3,130.4 326.5,131.4 328.7,132.4 330.8,133.3 333.0,134.2 335.2,135.1 337.3,136.0 339.5,136.8 341.7,137.6 343.8,138.4 346.0,139.2 348.2,140.0 350.3,140.7 352.5,141.4 354.7,142.1 356.8,142.8 359.0,143.5 361.2,144.1 363.3,144.8 365.5,145.4 367.7,146.0 369.8,146.6 372.0,147.2 374.2,147.7 376.3,148.3 378.5,148.8 380.7,149.3 382.8,149.9 385.0,150.4 387.2,150.8 389.3,151.3 391.5,151.8 393.7,152.2 395.8,152.7 398.0,153.1 400.2,153.5 402.3,153.9 404.5,154.3 406.7,154.7 408.8,155.1 411.0,155.4 413.2,155.8 415.3,156.2 417.5,156.5 419.7,156.8 421.8,157.2 424.0,157.5 426.2,157.8 428.3,158.1 430.5,158.4 432.7,158.7 434.8,158.9 437.0,159.2 439.2,159.5 441.3,159.7 443.5,160.0 445.7,160.2 447.8,160.5 450.0,160.7 452.2,160.9 454.3,161.2 456.5,161.4 458.7,161.6 460.8,161.8 463.0,162.0 465.2,162.2 467.3,162.4 469.5,162.6 471.7,162.8 473.8,163.0 476.0,163.1 478.2,163.3 480.3,163.5 482.5,163.6 484.7,163.8 486.8,163.9 489.0,164.1 491.2,164.2 493.3,164.4 495.5,164.5 497.7,164.6 499.8,164.8 502.0,164.9 504.2,165.0 506.3,165.2 508.5,165.3 510.7,165.4 512.8,165.5 515.0,165.6 517.2,165.7 519.3,165.8 521.5,165.9 523.7,166.0 525.8,166.1 528.0,166.2 530.2,166.3 532.3,166.4 534.5,166.5 536.7,166.6 538.8,166.7 541.0,166.8 543.2,166.8 545.3,166.9 547.5,167.0 549.7,167.1 551.8,167.1 554.0,167.2 556.2,167.3 558.3,167.3 560.5,167.4 562.7,167.5 564.8,167.5 567.0,167.6 569.2,167.7 571.3,167.7 573.5,167.8 575.7,167.8 577.8,167.9 580.0,167.9" fill="none" stroke="#e5484d" stroke-width="2.6" stroke-linejoin="round"/>
+<line x1="73.0" y1="54.7" x2="213.3" y2="54.7" stroke="#8a8f98" stroke-width="1.4"/><polygon points="220.3,54.7 213.3,57.8 213.3,51.5" fill="#8a8f98"/>
+<text x="146.7" y="42.7" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">slide by 2</text>
+<text x="99.0" y="79.6" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">e⁻ᵗ u(t)</text>
+<text x="294.0" y="102.2" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="600">e⁻⁽ᵗ⁻²⁾ u(t − 2) ← e⁻²ˢ/(s + 1)</text>
+<text x="345.0" y="208.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1/(s + 1) gives e⁻ᵗ u(t). For e⁻²ˢ/(s + 1): put e⁻²ˢ aside, invert the rest, then slide the answer 2 s right.</text>
+</svg>
+', 5) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg5-laplace'), 1, 'Initial and final value theorems', '## Getting the start and the end without inverting
 
-Often we only want to know where a signal **starts** ($t = 0^+$) or where it **ends up** ($t \to \infty$). Two theorems give these straight from $F(s)$, without any partial fractions.
+Often we only want to know two things about a signal: where it **starts** (just after $t = 0$, written $t = 0^+$) and where it **ends up** (as $t \to \infty$). Where does a capacitor voltage begin the moment a switch closes? What value does a motor speed finally settle at? Two theorems give these straight from $F(s)$, with no partial fractions at all.
 
 ```formula
 $$\textbf{Initial value theorem:}\quad f(0^+) = \lim_{s\to\infty} sF(s)$$
-$$\textbf{Final value theorem:}\quad f(\infty) = \lim_{s\to0} sF(s)$$
+$$\textbf{Final value theorem:}\quad f(\infty) = \lim_{s\to0} sF(s) \quad (\text{only if } f \text{ settles: all poles of } sF(s) \text{ in the left half})$$
 ```
 
-Where they come from: in the differentiation property $\mathcal L\{f''\} = sF(s) - f(0)$, let $s \to \infty$ (the integral dies, leaving the start value) or $s \to 0$ (the integral of $f''$ becomes $f(\infty) - f(0)$).
+These are not to be memorised as magic. Below we first see **why** they should be true (a picture), then **prove** them from the differentiation property of lesson 2, then see exactly **when the final value theorem lies** to you.
 
-## The initial value theorem
+## The picture: $sF(s)$ is a weighted average
+
+Write $sF(s)$ out with the definition:
+
+$$sF(s) = \int_{0^-}^{\infty} f(t)\cdot\big(s\,e^{-st}\big)\,dt$$
+
+The bracket $s\,e^{-st}$ is a **weight**. Its total area is always 1, whatever $s$ is (for a real $s > 0$):
+
+$$\int_0^\infty s\,e^{-st}\,dt = s\cdot\frac1s = 1$$
+
+(we used the step''s result $\int_0^\infty e^{-st}dt = 1/s$). So $sF(s)$ is a **weighted average of $f(t)$**: like a final exam mark made of 30 % of the first test and 70 % of the second, it is $f$ at different times, mixed in proportions that add up to 1.
+
+![The weight s·e^(-st) for three values of s: for a large s it is crowded near t = 0+, for a small s it is spread far out](fig:ss5-weight-window)
+
+Now move $s$:
+- **$s$ very large:** the weight is a tall, thin spike that lives only in the first $1/s$ seconds. The average sees only the values of $f$ just after $t = 0$. So $sF(s) \to f(0^+)$.
+- **$s$ very small:** the weight is low and spread over a very long time (about $1/s$ seconds). The early part of $f$ hardly counts; the average is ruled by the far end. So, **if $f$ settles to a final value**, $sF(s) \to f(\infty)$.
+
+The picture already shows the catch in the second case: an average of a signal that keeps swinging or keeps growing is not a "final value". We will come back to that.
+
+## Proof of the initial value theorem
+
+Start from the differentiation property (lesson 2):
+
+$$\int_{0^-}^{\infty} f''(t)\,e^{-st}\,dt = sF(s) - f(0^-)$$
+
+Split the integral on the left at $t = 0^+$ into two pieces.
+
+1. **From $0^-$ to $0^+$**, a gap of zero width. If $f$ jumps at $t = 0$, $f''$ has an impulse there whose size is the jump. Inside this tiny gap $e^{-st} = 1$, so this piece is just the jump: $f(0^+) - f(0^-)$. It does not depend on $s$ at all.
+2. **From $0^+$ to $\infty$**, where $f''$ is an ordinary function. As $s \to \infty$, $e^{-st}$ crushes every $t > 0$ to zero, so this piece $\to 0$.
+
+![f(t) jumps from 1 to 3 at t = 0, so f''(t) has an impulse of size 2 at t = 0 plus a smooth part; for a large s the factor e^(-st) wipes out the smooth part but not the impulse](fig:ss5-ivt-proof)
+
+So as $s \to \infty$, the left side tends to $f(0^+) - f(0^-)$. The right side tends to $\lim sF(s) - f(0^-)$. Set them equal:
+
+$$f(0^+) - f(0^-) = \lim_{s\to\infty} sF(s) - f(0^-) \quad\Rightarrow\quad f(0^+) = \lim_{s\to\infty} sF(s)$$
+
+The $f(0^-)$ cancels. Notice what the proof did **not** need: anything about the poles. Only the first instant matters, so **the initial value theorem works even for unstable signals.**
+
+**One condition.** The proof assumed $f$ has no impulse **at** $t = 0$ itself. An impulse in $f$ shows up as a constant term in $F(s)$ (lesson 3: equal degrees). Then $sF(s) \to \infty$. In that case, take the constant out first (that is the impulse) and apply the theorem to the proper part that is left.
+
+```formula
+$$f(0^+) = \lim_{s\to\infty} sF(s) \qquad \text{for a strictly proper } F(s) \text{ (degree of top < degree of bottom)}$$
+Valid whatever the poles are. If the degrees are equal, remove the constant (an impulse at $t = 0$) first.
+```
+
+### The degree-gap shortcut
+
+Let the top of $F(s)$ have degree $m$ and leading coefficient $b$, and the bottom have degree $n$ and leading coefficient $a$. Multiplying by $s$ raises the top''s degree to $m + 1$. For very large $s$ only the highest powers matter, so $sF(s) \approx \dfrac{b\,s^{m+1}}{a\,s^n}$.
+
+- **Gap $n - m = 1$:** the powers are equal, so $sF(s) \to \dfrac{b}{a}$, the ratio of the leading coefficients.
+- **Gap 2 or more:** the bottom wins, so $sF(s) \to 0$. The signal starts at 0.
+- **Gap 0:** there is an impulse at $t = 0$ (see the condition above).
+
+![How a signal starts: degree gap 2 or more starts at 0; gap 1 starts at the ratio of leading coefficients; gap 0 has an impulse at t = 0](fig:ss5-ivt-degree)
 
 ```remember
-- Works for any proper $F(s)$; the poles do **not** matter (the signal may even be unstable).
-- Shortcut: if the denominator''s degree is **two or more** above the numerator''s, $f(0^+) = 0$. If it is **one** above, $f(0^+)$ = (leading coefficient of numerator) ÷ (leading coefficient of denominator).
+- Initial value: degree gap ≥ 2 → $f(0^+) = 0$; gap 1 → $f(0^+)$ = (leading coefficient of top) ÷ (leading coefficient of bottom); gap 0 → impulse at $t = 0$.
+- The initial value theorem does **not** care where the poles are.
 ```
 
 ```example Degree one apart
@@ -11310,56 +12871,127 @@ Where they come from: in the differentiation property $\mathcal L\{f''\} = sF(s)
 $X(s) = \dfrac{3s + 5}{s^2 + 10s + 21}$.
 :::find
 $x(0^+)$.
-:::step $sX(s) = \dfrac{3s^2 + 5s}{s^2 + 10s + 21}$
-divide top and bottom by $s^2$
-:::step As $s \to \infty$
+:::step Multiply by $s$
+$sX(s) = \dfrac{3s^2 + 5s}{s^2 + 10s + 21}$
+:::step Divide top and bottom by $s^2$
+$\dfrac{3 + 5/s}{1 + 10/s + 21/s^2}$
+:::step As $s \to \infty$ every term with $s$ underneath goes to 0
 $\dfrac{3}{1} = 3$
 :::answer
-$x(0^+) = 3$.
+$x(0^+) = 3$. (GATE 2014.) Trap: $5/21$ is $X(0)$, the value of the transform at $s = 0$, which is not the initial value of anything.
 ```
 
-```example Degree two apart
+```example Degree two apart, and its final value
 :::given
 $F(s) = \dfrac{5}{s(s^2 + 3s + 2)}$.
 :::find
-$f(0^+)$.
-:::step Numerator degree 0, denominator degree 3
-$sF(s) = \dfrac{5}{s^2 + 3s + 2} \to 0$
+$f(0^+)$ and $f(\infty)$.
+:::step Numerator degree 0, denominator degree 3; $sF(s)$
+$\dfrac{5}{s^2 + 3s + 2}$
+:::step $s \to \infty$: the bottom grows, the top stays 5
+$f(0^+) = 0$
+:::step Final value: poles of $sF(s)$ are the roots of $s^2 + 3s + 2 = (s+1)(s+2)$, at $-1$ and $-2$, both in the left half
+theorem valid
+:::step $s \to 0$
+$\dfrac{5}{0 + 0 + 2} = \dfrac52$
 :::answer
-$f(0^+) = 0$.
+$f(0^+) = 0$ and $f(\infty) = 5/2$. (GATE 2004, asked word for word in APSC AE (PHE) 2024 Q34: the answer for the **initial** value is 0; $5/2$ is the trap, being the **final** value.)
 ```
 
 ```example A system with a right-half pole
 :::given
-$X(s) = \dfrac{s + 2}{s^2 + 2s - 2}$ (one root of the denominator is positive).
+$X(s) = \dfrac{s + 2}{s^2 + 2s - 2}$ (one root of the denominator is positive: $-1 + \sqrt3 \approx 0.73$).
 :::find
 $x(0^+)$.
-:::step $sX = \dfrac{s^2 + 2s}{s^2 + 2s - 2}$
+:::step $sX = \dfrac{s^2 + 2s}{s^2 + 2s - 2}$: equal degrees, leading coefficients 1 and 1
 $\to 1$
 :::answer
 $x(0^+) = 1$. The unstable pole does not matter for the initial value. (The value $X(0) = -1$ is **not** an initial value.)
 ```
 
-## The final value theorem
+```example Equal degrees: take the impulse out first
+:::given
+$X(s) = \dfrac{s+2}{s+1}$.
+:::find
+$x(0^+)$.
+:::step Blindly: $sX = \dfrac{s^2 + 2s}{s+1}$ grows without limit as $s \to \infty$
+not usable
+:::step Divide: $s + 2 = 1\cdot(s+1) + 1$
+$X = 1 + \dfrac{1}{s+1}$
+:::step The "1" is $\delta(t)$, sitting at $t = 0$, gone at $0^+$. Apply the theorem to $\dfrac{1}{s+1}$
+$\lim_{s\to\infty}\dfrac{s}{s+1} = 1$
+:::answer
+$x(t) = \delta(t) + e^{-t}$, so $x(0^+) = 1$.
+```
 
-```remember
-The final value theorem is valid **only if $sF(s)$ has all its poles in the left half plane** (a single pole of $F(s)$ at the origin is fine, because the $s$ cancels it). Otherwise $f(t)$ has no final value:
-- a pole on the $j\omega$ axis (other than one at the origin of $F$) → $f(t)$ keeps oscillating;
-- a pole in the right half plane → $f(t)$ grows without limit (unbounded).
+### Bonus: the starting slope
+
+Apply the same theorem to $f''(t)$. If $f$ jumps at $t = 0$, $f''$ contains an impulse of size $f(0^+) - f(0^-)$, which we must remove first; what is left has transform $sF(s) - f(0^+)$. So
+
+$$f''(0^+) = \lim_{s\to\infty} s\big[sF(s) - f(0^+)\big]$$
+
+```example Starting slope of (1 + 2t)e^(-t)
+:::given
+$F(s) = \dfrac{s+3}{(s+1)^2}$, so $f(0^+) = 1$ (gap 1, coefficients 1/1).
+:::find
+$f''(0^+)$.
+:::step $sF - 1 = \dfrac{s(s+3) - (s+1)^2}{(s+1)^2}$
+$\dfrac{s^2 + 3s - s^2 - 2s - 1}{(s+1)^2} = \dfrac{s - 1}{(s+1)^2}$
+:::step Multiply by $s$
+$\dfrac{s^2 - s}{(s+1)^2}$
+:::step $s \to \infty$: equal degrees, coefficients 1/1
+$1$
+:::answer
+$f''(0^+) = 1$. Check with lesson 3''s answer $f = (1 + 2t)e^{-t}$: $f'' = 2e^{-t} - (1+2t)e^{-t} = (1 - 2t)e^{-t}$, which is 1 at $t = 0$ ✓.
+```
+
+## Proof of the final value theorem, and when it works
+
+**First way (the differentiation property).** Let $s \to 0$ in the same equation. Then $e^{-st} \to 1$ and the left side becomes
+
+$$\int_{0^-}^{\infty} f''(t)\,dt = f(\infty) - f(0^-)$$
+
+(the total change of $f$ from start to end), **provided $f$ actually has an end value**. Setting it equal to $\lim_{s\to0}sF(s) - f(0^-)$ gives $f(\infty) = \lim_{s\to0} sF(s)$. But notice the proviso. Putting $s = 0$ inside the integral is only allowed if the integral still makes sense at $s = 0$, which needs $f$ to settle. The formula itself cannot tell you whether that is so.
+
+**Second way (partial fractions), which also tells us when.** Split $F(s)$ into partial fractions (lesson 3). Suppose $F(s)$ has at most a single pole at the origin:
+
+$$F(s) = \frac{A}{s} + (\text{terms from the other poles}) \quad\Rightarrow\quad f(t) = A + (\text{terms from the other poles})$$
+
+- If **every other pole is in the left half**, every other term dies out (lesson 1), and $f(\infty) = A$.
+- Multiply by $s$: $sF(s) = A + s\cdot(\text{other terms})$. The other terms are finite at $s = 0$ (none of their poles is at 0), so $s \cdot(\dots) \to 0$ and $sF(s) \to A$. The formula gives the right answer.
+- If any other pole is **on the $j\omega$ axis**, its term keeps swinging for ever; if any pole is **in the right half**, its term grows without limit; if the pole at the origin is **double**, there is a ramp. In all these cases $f$ has **no** final value, whatever number the formula gives.
+
+Multiplying by $s$ removes exactly one pole at the origin, so the whole condition fits in one line:
+
+```formula
+$$f(\infty) = \lim_{s\to0} sF(s) \qquad \text{only if every pole of } sF(s) \text{ is in the open left half}$$
+(A single pole of $F(s)$ at the origin is fine: the $s$ cancels it.)
+- A pole of $sF(s)$ on the $j\omega$ axis → $f$ keeps oscillating: **no final value**.
+- A pole in the right half → $f$ grows without limit: **unbounded**.
 Always check the poles **first**.
 ```
+
+![Four cases: stable poles (settles, formula right); poles on the j-omega axis (oscillates, formula says 0); a right-half pole (grows, formula says -1); a double pole of F at 0 (ramp, no final value)](fig:ss5-fvt-cases)
+
+### A fast way to check a quadratic
+
+For $s^2 + bs + c$, the two roots $r_1, r_2$ satisfy $r_1 + r_2 = -b$ and $r_1 r_2 = c$ (multiply out $(s - r_1)(s - r_2)$ and compare). If $b > 0$ and $c > 0$:
+- real roots: their product is positive, so they have the same sign; their sum is negative, so both are negative;
+- complex roots $\alpha \pm j\beta$: their sum $2\alpha = -b$ is negative, so $\alpha < 0$.
+
+So **a quadratic with all three coefficients positive has both roots in the left half**, and a quadratic with a negative or missing coefficient does not. For cubic and higher polynomials, positive coefficients are needed but are **not enough**: $s^3 + s^2 + 2s + 8 = (s+2)(s^2 - s + 4)$ has two roots in the right half. There, use the Routh test (Control Systems).
 
 ```example A valid case
 :::given
 $Y(s) = \dfrac{10}{s(s^2 + s + 100\sqrt2)}$.
 :::find
 $y(\infty)$.
-:::step Poles of $sY$: roots of $s^2 + s + 100\sqrt2$ — all coefficients positive (2nd order)
-left half → valid
-:::step $sY = \dfrac{10}{s^2 + s + 100\sqrt2}$ at $s = 0$
+:::step Poles of $sY$: roots of $s^2 + s + 100\sqrt2$; all three coefficients positive
+left half, theorem valid
+:::step $sY = \dfrac{10}{s^2 + s + 100\sqrt2}$; put $s = 0$
 $\dfrac{10}{100\sqrt2}$
 :::answer
-$\dfrac{1}{10\sqrt2}$.
+$y(\infty) = \dfrac{1}{10\sqrt2}$. (GATE 2019.)
 ```
 
 ```example A sine has no final value
@@ -11369,92 +13001,469 @@ $F(s) = \dfrac{\omega}{s^2 + \omega^2}$.
 $f(\infty)$.
 :::step Poles at $\pm j\omega$: on the axis
 theorem not valid
+:::step What the formula would say: $s\cdot\dfrac{\omega}{s^2+\omega^2}$ at $s = 0$
+$0$ (a false answer)
 :::answer
-No final value ($f = \sin\omega t$ keeps oscillating). Blindly using the formula gives 0 — wrong. Answer "none of the above".
+No final value: $f = \sin\omega t$ keeps oscillating. Answer "none of the above" (GATE 1995). Blindly using the formula gives 0, which is wrong.
 ```
 
 ```example An unbounded signal
 :::given
 $Y(s) = \dfrac{1}{s(s - 1)}$.
 :::find
-Final value.
-:::step Pole at $s = +1$: right half
+Its final value.
+:::step Poles of $sY = \dfrac{1}{s-1}$: at $s = +1$, the right half
 theorem not valid
-:::step Actual signal: $\dfrac{1}{s(s-1)} = \dfrac{1}{s-1} - \dfrac1s$
+:::step The actual signal: cover-up gives $\dfrac{1}{s-1} - \dfrac1s$
 $y = e^t - 1$
 :::answer
-Unbounded. (The formula would wrongly give −1.)
+Unbounded. The formula would wrongly give $-1$. (AEGCL 2023; GATE EC 2007 asked the same.)
+```
+
+```example The formula gives the average, not a final value
+:::given
+$F(s) = \dfrac{1}{s(s^2 + 4)}$, whose signal is $\dfrac14(1 - \cos2t)$ (lesson 3).
+:::find
+Is $f(\infty) = \lim sF(s)$?
+:::step Poles of $sF = \dfrac{1}{s^2+4}$: at $\pm j2$, on the axis
+theorem not valid
+:::step The formula: $\dfrac{1}{0 + 4}$
+$\dfrac14$
+:::answer
+No final value: $f$ swings between 0 and 0.5 for ever. The formula''s $1/4$ is only the **average** level of the swing, exactly what the weighted-average picture predicts. It is not a final value.
+```
+
+## A use you will meet again: dc gain
+
+If a stable system $H(s)$ gets a unit step, the output is $Y(s) = H(s)/s$. Then $sY(s) = H(s)$, and the final value theorem gives
+
+$$y(\infty) = \lim_{s\to0} H(s) = H(0)$$
+
+$H(0)$ is called the **dc gain**: the factor by which a steady (dc) input is finally multiplied.
+
+```example Final value of a step response
+:::given
+$F(s) = \dfrac{10}{s(s + 5)}$.
+:::find
+$f(\infty)$.
+:::step Poles of $sF = \dfrac{10}{s+5}$: at $-5$, left half
+valid
+:::step Put $s = 0$
+$\dfrac{10}{5} = 2$
+:::answer
+$f(\infty) = 2$. Sense check by inverting: $\dfrac{10}{s(s+5)} = \dfrac2s - \dfrac{2}{s+5}$, so $f = 2 - 2e^{-5t} \to 2$ ✓.
 ```
 
 ## How the exam asks it
 
 ```remember
-- $f(0^+) = \lim_{s\to\infty}sF(s)$: always valid; degree gap ≥ 2 → 0; gap 1 → ratio of leading coefficients.
-- $f(\infty) = \lim_{s\to0}sF(s)$: only if all poles of $sF(s)$ are in the left half.
-- $j\omega$-axis poles → oscillates; RHP poles → unbounded.
+- $f(0^+) = \lim_{s\to\infty}sF(s)$: always valid for a strictly proper $F$, stable or not; degree gap ≥ 2 → 0; gap 1 → ratio of leading coefficients; gap 0 → impulse at 0 (remove it first).
+- $f(\infty) = \lim_{s\to0}sF(s)$: only if all poles of $sF(s)$ are in the open left half (one pole of $F$ at the origin is fine).
+- $j\omega$-axis poles → oscillates (no final value); right-half poles → unbounded.
+- Quadratic: all coefficients positive ⇔ both roots in the left half.
+- Step response of a stable system ends at $H(0)$, the dc gain.
 ```
 
 ```watchout
-- Check stability before the final value theorem, never after.
-- The initial value is a limit at $s \to \infty$, not the value at $s = 0$.
+- Check stability **before** the final value theorem, never after.
+- The initial value is a limit at $s \to \infty$, not the value $F(0)$; the final value is a limit of $sF(s)$, not of $F(s)$.
+- When the final value theorem is not valid, the formula still produces a number (0, −1, an average). That number is a trap.
 ```
 
 **Typical GATE-style question:** The final value of f(t) whose transform is F(s) = 10/(s(s + 5)) is (A) 10 (B) 0 (C) 2 (D) 5. Answer: (C)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg5-laplace') AND cs.slug = 'main'), 'ss5-weight-window', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 255">
+<line x1="60.0" y1="205.0" x2="590.0" y2="205.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="592.0,205.0 586.0,202.0 586.0,208.0" fill="currentColor"/>
+<line x1="60.0" y1="205.0" x2="60.0" y2="37.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="60.0,35.0 57.0,41.0 63.0,41.0" fill="currentColor"/>
+<text x="596.0" y="205.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="53.0" y="216.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="190.0" y1="202.0" x2="190.0" y2="208.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="190.0" y="218.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="320.0" y1="202.0" x2="320.0" y2="208.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="320.0" y="218.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="450.0" y1="202.0" x2="450.0" y2="208.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="450.0" y="218.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3</text>
+<line x1="580.0" y1="202.0" x2="580.0" y2="208.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="580.0" y="218.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4</text>
+<line x1="57.0" y1="167.8" x2="63.0" y2="167.8" stroke="currentColor" stroke-width="1.2"/>
+<text x="54.0" y="167.8" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="57.0" y1="56.2" x2="63.0" y2="56.2" stroke="currentColor" stroke-width="1.2"/>
+<text x="54.0" y="56.2" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">4</text>
+<polygon points="60.0,205.0 60.0,186.4 64.3,186.7 68.7,187.0 73.0,187.3 77.3,187.6 81.7,187.9 86.0,188.2 90.3,188.4 94.7,188.7 99.0,189.0 103.3,189.3 107.7,189.5 112.0,189.8 116.3,190.0 120.7,190.3 125.0,190.5 129.3,190.8 133.7,191.0 138.0,191.2 142.3,191.4 146.7,191.7 151.0,191.9 155.3,192.1 159.7,192.3 164.0,192.5 168.3,192.7 172.7,192.9 177.0,193.1 181.3,193.3 185.7,193.5 190.0,193.7 194.3,193.9 198.7,194.1 203.0,194.3 207.3,194.4 211.7,194.6 216.0,194.8 220.3,195.0 224.7,195.1 229.0,195.3 233.3,195.4 237.7,195.6 242.0,195.8 246.3,195.9 250.7,196.1 255.0,196.2 259.3,196.4 263.7,196.5 268.0,196.6 272.3,196.8 276.7,196.9 281.0,197.0 285.3,197.2 289.7,197.3 294.0,197.4 298.3,197.6 302.7,197.7 307.0,197.8 311.3,197.9 315.7,198.0 320.0,198.2 324.3,198.3 328.7,198.4 333.0,198.5 337.3,198.6 341.7,198.7 346.0,198.8 350.3,198.9 354.7,199.0 359.0,199.1 363.3,199.2 367.7,199.3 372.0,199.4 376.3,199.5 380.7,199.6 385.0,199.7 389.3,199.8 393.7,199.8 398.0,199.9 402.3,200.0 406.7,200.1 411.0,200.2 415.3,200.3 419.7,200.3 424.0,200.4 428.3,200.5 432.7,200.6 437.0,200.6 441.3,200.7 445.7,200.8 450.0,200.8 454.3,200.9 458.7,201.0 463.0,201.1 467.3,201.1 471.7,201.2 476.0,201.2 480.3,201.3 484.7,201.4 489.0,201.4 493.3,201.5 497.7,201.5 502.0,201.6 506.3,201.7 510.7,201.7 515.0,201.8 519.3,201.8 523.7,201.9 528.0,201.9 532.3,202.0 536.7,202.0 541.0,202.1 545.3,202.1 549.7,202.2 554.0,202.2 558.3,202.3 562.7,202.3 567.0,202.4 571.3,202.4 575.7,202.4 580.0,202.5 580.0,205.0" fill="#2f6bff" fill-opacity="0.08" stroke="none"/>
+<polyline points="60.0,186.4 61.7,186.5 63.5,186.6 65.2,186.8 66.9,186.9 68.7,187.0 70.4,187.1 72.1,187.2 73.9,187.4 75.6,187.5 77.3,187.6 79.1,187.7 80.8,187.8 82.5,187.9 84.3,188.1 86.0,188.2 87.7,188.3 89.5,188.4 91.2,188.5 92.9,188.6 94.7,188.7 96.4,188.8 98.1,188.9 99.9,189.0 101.6,189.1 103.3,189.3 105.1,189.4 106.8,189.5 108.5,189.6 110.3,189.7 112.0,189.8 113.7,189.9 115.5,190.0 117.2,190.1 118.9,190.2 120.7,190.3 122.4,190.4 124.1,190.5 125.9,190.6 127.6,190.7 129.3,190.8 131.1,190.8 132.8,190.9 134.5,191.0 136.3,191.1 138.0,191.2 139.7,191.3 141.5,191.4 143.2,191.5 144.9,191.6 146.7,191.7 148.4,191.8 150.1,191.8 151.9,191.9 153.6,192.0 155.3,192.1 157.1,192.2 158.8,192.3 160.5,192.4 162.3,192.4 164.0,192.5 165.7,192.6 167.5,192.7 169.2,192.8 170.9,192.9 172.7,192.9 174.4,193.0 176.1,193.1 177.9,193.2 179.6,193.3 181.3,193.3 183.1,193.4 184.8,193.5 186.5,193.6 188.3,193.6 190.0,193.7 191.7,193.8 193.5,193.9 195.2,193.9 196.9,194.0 198.7,194.1 200.4,194.2 202.1,194.2 203.9,194.3 205.6,194.4 207.3,194.4 209.1,194.5 210.8,194.6 212.5,194.7 214.3,194.7 216.0,194.8 217.7,194.9 219.5,194.9 221.2,195.0 222.9,195.1 224.7,195.1 226.4,195.2 228.1,195.3 229.9,195.3 231.6,195.4 233.3,195.4 235.1,195.5 236.8,195.6 238.5,195.6 240.3,195.7 242.0,195.8 243.7,195.8 245.5,195.9 247.2,195.9 248.9,196.0 250.7,196.1 252.4,196.1 254.1,196.2 255.9,196.2 257.6,196.3 259.3,196.4 261.1,196.4 262.8,196.5 264.5,196.5 266.3,196.6 268.0,196.6 269.7,196.7 271.5,196.8 273.2,196.8 274.9,196.9 276.7,196.9 278.4,197.0 280.1,197.0 281.9,197.1 283.6,197.1 285.3,197.2 287.1,197.2 288.8,197.3 290.5,197.3 292.3,197.4 294.0,197.4 295.7,197.5 297.5,197.5 299.2,197.6 300.9,197.6 302.7,197.7 304.4,197.7 306.1,197.8 307.9,197.8 309.6,197.9 311.3,197.9 313.1,198.0 314.8,198.0 316.5,198.1 318.3,198.1 320.0,198.2 321.7,198.2 323.5,198.2 325.2,198.3 326.9,198.3 328.7,198.4 330.4,198.4 332.1,198.5 333.9,198.5 335.6,198.6 337.3,198.6 339.1,198.6 340.8,198.7 342.5,198.7 344.3,198.8 346.0,198.8 347.7,198.8 349.5,198.9 351.2,198.9 352.9,199.0 354.7,199.0 356.4,199.0 358.1,199.1 359.9,199.1 361.6,199.2 363.3,199.2 365.1,199.2 366.8,199.3 368.5,199.3 370.3,199.4 372.0,199.4 373.7,199.4 375.5,199.5 377.2,199.5 378.9,199.5 380.7,199.6 382.4,199.6 384.1,199.7 385.9,199.7 387.6,199.7 389.3,199.8 391.1,199.8 392.8,199.8 394.5,199.9 396.3,199.9 398.0,199.9 399.7,200.0 401.5,200.0 403.2,200.0 404.9,200.1 406.7,200.1 408.4,200.1 410.1,200.2 411.9,200.2 413.6,200.2 415.3,200.3 417.1,200.3 418.8,200.3 420.5,200.4 422.3,200.4 424.0,200.4 425.7,200.4 427.5,200.5 429.2,200.5 430.9,200.5 432.7,200.6 434.4,200.6 436.1,200.6 437.9,200.7 439.6,200.7 441.3,200.7 443.1,200.7 444.8,200.8 446.5,200.8 448.3,200.8 450.0,200.8 451.7,200.9 453.5,200.9 455.2,200.9 456.9,201.0 458.7,201.0 460.4,201.0 462.1,201.0 463.9,201.1 465.6,201.1 467.3,201.1 469.1,201.1 470.8,201.2 472.5,201.2 474.3,201.2 476.0,201.2 477.7,201.3 479.5,201.3 481.2,201.3 482.9,201.3 484.7,201.4 486.4,201.4 488.1,201.4 489.9,201.4 491.6,201.5 493.3,201.5 495.1,201.5 496.8,201.5 498.5,201.6 500.3,201.6 502.0,201.6 503.7,201.6 505.5,201.6 507.2,201.7 508.9,201.7 510.7,201.7 512.4,201.7 514.1,201.8 515.9,201.8 517.6,201.8 519.3,201.8 521.1,201.8 522.8,201.9 524.5,201.9 526.3,201.9 528.0,201.9 529.7,201.9 531.5,202.0 533.2,202.0 534.9,202.0 536.7,202.0 538.4,202.0 540.1,202.1 541.9,202.1 543.6,202.1 545.3,202.1 547.1,202.1 548.8,202.2 550.5,202.2 552.3,202.2 554.0,202.2 555.7,202.2 557.5,202.3 559.2,202.3 560.9,202.3 562.7,202.3 564.4,202.3 566.1,202.3 567.9,202.4 569.6,202.4 571.3,202.4 573.1,202.4 574.8,202.4 576.5,202.4 578.3,202.5 580.0,202.5" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="406.0" y="189.9" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="600">s = 0.5: weight spread far out</text>
+<polygon points="60.0,205.0 60.0,149.2 64.3,151.9 68.7,154.5 73.0,157.0 77.3,159.3 81.7,161.5 86.0,163.7 90.3,165.7 94.7,167.6 99.0,169.4 103.3,171.1 107.7,172.8 112.0,174.4 116.3,175.9 120.7,177.3 125.0,178.6 129.3,179.9 133.7,181.1 138.0,182.3 142.3,183.4 146.7,184.5 151.0,185.5 155.3,186.4 159.7,187.3 164.0,188.2 168.3,189.0 172.7,189.8 177.0,190.5 181.3,191.2 185.7,191.9 190.0,192.5 194.3,193.2 198.7,193.7 203.0,194.3 207.3,194.8 211.7,195.3 216.0,195.8 220.3,196.2 224.7,196.7 229.0,197.1 233.3,197.4 237.7,197.8 242.0,198.2 246.3,198.5 250.7,198.8 255.0,199.1 259.3,199.4 263.7,199.7 268.0,199.9 272.3,200.2 276.7,200.4 281.0,200.6 285.3,200.9 289.7,201.1 294.0,201.2 298.3,201.4 302.7,201.6 307.0,201.8 311.3,201.9 315.7,202.1 320.0,202.2 324.3,202.4 328.7,202.5 333.0,202.6 337.3,202.7 341.7,202.8 346.0,202.9 350.3,203.0 354.7,203.1 359.0,203.2 363.3,203.3 367.7,203.4 372.0,203.5 376.3,203.5 380.7,203.6 385.0,203.7 389.3,203.8 393.7,203.8 398.0,203.9 402.3,203.9 406.7,204.0 411.0,204.0 415.3,204.1 419.7,204.1 424.0,204.2 428.3,204.2 432.7,204.2 437.0,204.3 441.3,204.3 445.7,204.3 450.0,204.4 454.3,204.4 458.7,204.4 463.0,204.5 467.3,204.5 471.7,204.5 476.0,204.5 480.3,204.6 484.7,204.6 489.0,204.6 493.3,204.6 497.7,204.6 502.0,204.7 506.3,204.7 510.7,204.7 515.0,204.7 519.3,204.7 523.7,204.7 528.0,204.7 532.3,204.8 536.7,204.8 541.0,204.8 545.3,204.8 549.7,204.8 554.0,204.8 558.3,204.8 562.7,204.8 567.0,204.8 571.3,204.8 575.7,204.9 580.0,204.9 580.0,205.0" fill="#1f9d55" fill-opacity="0.08" stroke="none"/>
+<polyline points="60.0,149.2 61.7,150.3 63.5,151.4 65.2,152.4 66.9,153.5 68.7,154.5 70.4,155.5 72.1,156.5 73.9,157.4 75.6,158.4 77.3,159.3 79.1,160.2 80.8,161.1 82.5,162.0 84.3,162.8 86.0,163.7 87.7,164.5 89.5,165.3 91.2,166.1 92.9,166.8 94.7,167.6 96.4,168.3 98.1,169.1 99.9,169.8 101.6,170.5 103.3,171.1 105.1,171.8 106.8,172.5 108.5,173.1 110.3,173.7 112.0,174.4 113.7,175.0 115.5,175.6 117.2,176.2 118.9,176.7 120.7,177.3 122.4,177.8 124.1,178.4 125.9,178.9 127.6,179.4 129.3,179.9 131.1,180.4 132.8,180.9 134.5,181.4 136.3,181.8 138.0,182.3 139.7,182.8 141.5,183.2 143.2,183.6 144.9,184.1 146.7,184.5 148.4,184.9 150.1,185.3 151.9,185.7 153.6,186.0 155.3,186.4 157.1,186.8 158.8,187.1 160.5,187.5 162.3,187.8 164.0,188.2 165.7,188.5 167.5,188.8 169.2,189.2 170.9,189.5 172.7,189.8 174.4,190.1 176.1,190.4 177.9,190.7 179.6,191.0 181.3,191.2 183.1,191.5 184.8,191.8 186.5,192.0 188.3,192.3 190.0,192.5 191.7,192.8 193.5,193.0 195.2,193.3 196.9,193.5 198.7,193.7 200.4,194.0 202.1,194.2 203.9,194.4 205.6,194.6 207.3,194.8 209.1,195.0 210.8,195.2 212.5,195.4 214.3,195.6 216.0,195.8 217.7,196.0 219.5,196.1 221.2,196.3 222.9,196.5 224.7,196.7 226.4,196.8 228.1,197.0 229.9,197.1 231.6,197.3 233.3,197.4 235.1,197.6 236.8,197.7 238.5,197.9 240.3,198.0 242.0,198.2 243.7,198.3 245.5,198.4 247.2,198.6 248.9,198.7 250.7,198.8 252.4,198.9 254.1,199.1 255.9,199.2 257.6,199.3 259.3,199.4 261.1,199.5 262.8,199.6 264.5,199.7 266.3,199.8 268.0,199.9 269.7,200.0 271.5,200.1 273.2,200.2 274.9,200.3 276.7,200.4 278.4,200.5 280.1,200.6 281.9,200.7 283.6,200.8 285.3,200.9 287.1,200.9 288.8,201.0 290.5,201.1 292.3,201.2 294.0,201.2 295.7,201.3 297.5,201.4 299.2,201.5 300.9,201.5 302.7,201.6 304.4,201.7 306.1,201.7 307.9,201.8 309.6,201.9 311.3,201.9 313.1,202.0 314.8,202.0 316.5,202.1 318.3,202.2 320.0,202.2 321.7,202.3 323.5,202.3 325.2,202.4 326.9,202.4 328.7,202.5 330.4,202.5 332.1,202.6 333.9,202.6 335.6,202.7 337.3,202.7 339.1,202.8 340.8,202.8 342.5,202.9 344.3,202.9 346.0,202.9 347.7,203.0 349.5,203.0 351.2,203.1 352.9,203.1 354.7,203.1 356.4,203.2 358.1,203.2 359.9,203.2 361.6,203.3 363.3,203.3 365.1,203.3 366.8,203.4 368.5,203.4 370.3,203.4 372.0,203.5 373.7,203.5 375.5,203.5 377.2,203.6 378.9,203.6 380.7,203.6 382.4,203.6 384.1,203.7 385.9,203.7 387.6,203.7 389.3,203.8 391.1,203.8 392.8,203.8 394.5,203.8 396.3,203.8 398.0,203.9 399.7,203.9 401.5,203.9 403.2,203.9 404.9,204.0 406.7,204.0 408.4,204.0 410.1,204.0 411.9,204.0 413.6,204.1 415.3,204.1 417.1,204.1 418.8,204.1 420.5,204.1 422.3,204.1 424.0,204.2 425.7,204.2 427.5,204.2 429.2,204.2 430.9,204.2 432.7,204.2 434.4,204.3 436.1,204.3 437.9,204.3 439.6,204.3 441.3,204.3 443.1,204.3 444.8,204.3 446.5,204.4 448.3,204.4 450.0,204.4 451.7,204.4 453.5,204.4 455.2,204.4 456.9,204.4 458.7,204.4 460.4,204.5 462.1,204.5 463.9,204.5 465.6,204.5 467.3,204.5 469.1,204.5 470.8,204.5 472.5,204.5 474.3,204.5 476.0,204.5 477.7,204.5 479.5,204.6 481.2,204.6 482.9,204.6 484.7,204.6 486.4,204.6 488.1,204.6 489.9,204.6 491.6,204.6 493.3,204.6 495.1,204.6 496.8,204.6 498.5,204.6 500.3,204.7 502.0,204.7 503.7,204.7 505.5,204.7 507.2,204.7 508.9,204.7 510.7,204.7 512.4,204.7 514.1,204.7 515.9,204.7 517.6,204.7 519.3,204.7 521.1,204.7 522.8,204.7 524.5,204.7 526.3,204.7 528.0,204.7 529.7,204.8 531.5,204.8 533.2,204.8 534.9,204.8 536.7,204.8 538.4,204.8 540.1,204.8 541.9,204.8 543.6,204.8 545.3,204.8 547.1,204.8 548.8,204.8 550.5,204.8 552.3,204.8 554.0,204.8 555.7,204.8 557.5,204.8 559.2,204.8 560.9,204.8 562.7,204.8 564.4,204.8 566.1,204.8 567.9,204.8 569.6,204.8 571.3,204.8 573.1,204.9 574.8,204.9 576.5,204.9 578.3,204.9 580.0,204.9" fill="none" stroke="#1f9d55" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="185.0" y="180.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="600">s = 1.5</text>
+<polygon points="60.0,205.0 60.0,56.2 64.3,74.7 68.7,91.0 73.0,105.2 77.3,117.7 81.7,128.6 86.0,138.1 90.3,146.5 94.7,153.8 99.0,160.2 103.3,165.8 107.7,170.7 112.0,175.0 116.3,178.7 120.7,182.0 125.0,184.9 129.3,187.4 133.7,189.6 138.0,191.5 142.3,193.2 146.7,194.7 151.0,195.9 155.3,197.1 159.7,198.1 164.0,198.9 168.3,199.7 172.7,200.4 177.0,200.9 181.3,201.4 185.7,201.9 190.0,202.3 194.3,202.6 198.7,202.9 203.0,203.2 207.3,203.4 211.7,203.6 216.0,203.8 220.3,203.9 224.7,204.1 229.0,204.2 233.3,204.3 237.7,204.4 242.0,204.4 246.3,204.5 250.7,204.6 255.0,204.6 259.3,204.7 263.7,204.7 268.0,204.8 272.3,204.8 276.7,204.8 281.0,204.8 285.3,204.9 289.7,204.9 294.0,204.9 298.3,204.9 302.7,204.9 307.0,204.9 311.3,204.9 315.7,204.9 320.0,205.0 324.3,205.0 328.7,205.0 333.0,205.0 337.3,205.0 341.7,205.0 346.0,205.0 350.3,205.0 354.7,205.0 359.0,205.0 363.3,205.0 367.7,205.0 372.0,205.0 376.3,205.0 380.7,205.0 385.0,205.0 389.3,205.0 393.7,205.0 398.0,205.0 402.3,205.0 406.7,205.0 411.0,205.0 415.3,205.0 419.7,205.0 424.0,205.0 428.3,205.0 432.7,205.0 437.0,205.0 441.3,205.0 445.7,205.0 450.0,205.0 454.3,205.0 458.7,205.0 463.0,205.0 467.3,205.0 471.7,205.0 476.0,205.0 480.3,205.0 484.7,205.0 489.0,205.0 493.3,205.0 497.7,205.0 502.0,205.0 506.3,205.0 510.7,205.0 515.0,205.0 519.3,205.0 523.7,205.0 528.0,205.0 532.3,205.0 536.7,205.0 541.0,205.0 545.3,205.0 549.7,205.0 554.0,205.0 558.3,205.0 562.7,205.0 567.0,205.0 571.3,205.0 575.7,205.0 580.0,205.0 580.0,205.0" fill="#e5484d" fill-opacity="0.08" stroke="none"/>
+<polyline points="60.0,56.2 61.7,63.9 63.5,71.2 65.2,78.2 66.9,84.8 68.7,91.0 70.4,96.9 72.1,102.5 73.9,107.9 75.6,112.9 77.3,117.7 79.1,122.2 80.8,126.5 82.5,130.6 84.3,134.5 86.0,138.1 87.7,141.6 89.5,144.9 91.2,148.0 92.9,151.0 94.7,153.8 96.4,156.4 98.1,159.0 99.9,161.4 101.6,163.6 103.3,165.8 105.1,167.8 106.8,169.7 108.5,171.6 110.3,173.3 112.0,175.0 113.7,176.5 115.5,178.0 117.2,179.4 118.9,180.7 120.7,182.0 122.4,183.2 124.1,184.3 125.9,185.4 127.6,186.4 129.3,187.4 131.1,188.3 132.8,189.2 134.5,190.0 136.3,190.8 138.0,191.5 139.7,192.2 141.5,192.9 143.2,193.5 144.9,194.1 146.7,194.7 148.4,195.2 150.1,195.7 151.9,196.2 153.6,196.6 155.3,197.1 157.1,197.5 158.8,197.9 160.5,198.3 162.3,198.6 164.0,198.9 165.7,199.2 167.5,199.5 169.2,199.8 170.9,200.1 172.7,200.4 174.4,200.6 176.1,200.8 177.9,201.0 179.6,201.2 181.3,201.4 183.1,201.6 184.8,201.8 186.5,202.0 188.3,202.1 190.0,202.3 191.7,202.4 193.5,202.5 195.2,202.7 196.9,202.8 198.7,202.9 200.4,203.0 202.1,203.1 203.9,203.2 205.6,203.3 207.3,203.4 209.1,203.5 210.8,203.6 212.5,203.6 214.3,203.7 216.0,203.8 217.7,203.8 219.5,203.9 221.2,204.0 222.9,204.0 224.7,204.1 226.4,204.1 228.1,204.2 229.9,204.2 231.6,204.2 233.3,204.3 235.1,204.3 236.8,204.4 238.5,204.4 240.3,204.4 242.0,204.4 243.7,204.5 245.5,204.5 247.2,204.5 248.9,204.6 250.7,204.6 252.4,204.6 254.1,204.6 255.9,204.6 257.6,204.7 259.3,204.7 261.1,204.7 262.8,204.7 264.5,204.7 266.3,204.7 268.0,204.8 269.7,204.8 271.5,204.8 273.2,204.8 274.9,204.8 276.7,204.8 278.4,204.8 280.1,204.8 281.9,204.8 283.6,204.8 285.3,204.9 287.1,204.9 288.8,204.9 290.5,204.9 292.3,204.9 294.0,204.9 295.7,204.9 297.5,204.9 299.2,204.9 300.9,204.9 302.7,204.9 304.4,204.9 306.1,204.9 307.9,204.9 309.6,204.9 311.3,204.9 313.1,204.9 314.8,204.9 316.5,204.9 318.3,204.9 320.0,205.0 321.7,205.0 323.5,205.0 325.2,205.0 326.9,205.0 328.7,205.0 330.4,205.0 332.1,205.0 333.9,205.0 335.6,205.0 337.3,205.0 339.1,205.0 340.8,205.0 342.5,205.0 344.3,205.0 346.0,205.0 347.7,205.0 349.5,205.0 351.2,205.0 352.9,205.0 354.7,205.0 356.4,205.0 358.1,205.0 359.9,205.0 361.6,205.0 363.3,205.0 365.1,205.0 366.8,205.0 368.5,205.0 370.3,205.0 372.0,205.0 373.7,205.0 375.5,205.0 377.2,205.0 378.9,205.0 380.7,205.0 382.4,205.0 384.1,205.0 385.9,205.0 387.6,205.0 389.3,205.0 391.1,205.0 392.8,205.0 394.5,205.0 396.3,205.0 398.0,205.0 399.7,205.0 401.5,205.0 403.2,205.0 404.9,205.0 406.7,205.0 408.4,205.0 410.1,205.0 411.9,205.0 413.6,205.0 415.3,205.0 417.1,205.0 418.8,205.0 420.5,205.0 422.3,205.0 424.0,205.0 425.7,205.0 427.5,205.0 429.2,205.0 430.9,205.0 432.7,205.0 434.4,205.0 436.1,205.0 437.9,205.0 439.6,205.0 441.3,205.0 443.1,205.0 444.8,205.0 446.5,205.0 448.3,205.0 450.0,205.0 451.7,205.0 453.5,205.0 455.2,205.0 456.9,205.0 458.7,205.0 460.4,205.0 462.1,205.0 463.9,205.0 465.6,205.0 467.3,205.0 469.1,205.0 470.8,205.0 472.5,205.0 474.3,205.0 476.0,205.0 477.7,205.0 479.5,205.0 481.2,205.0 482.9,205.0 484.7,205.0 486.4,205.0 488.1,205.0 489.9,205.0 491.6,205.0 493.3,205.0 495.1,205.0 496.8,205.0 498.5,205.0 500.3,205.0 502.0,205.0 503.7,205.0 505.5,205.0 507.2,205.0 508.9,205.0 510.7,205.0 512.4,205.0 514.1,205.0 515.9,205.0 517.6,205.0 519.3,205.0 521.1,205.0 522.8,205.0 524.5,205.0 526.3,205.0 528.0,205.0 529.7,205.0 531.5,205.0 533.2,205.0 534.9,205.0 536.7,205.0 538.4,205.0 540.1,205.0 541.9,205.0 543.6,205.0 545.3,205.0 547.1,205.0 548.8,205.0 550.5,205.0 552.3,205.0 554.0,205.0 555.7,205.0 557.5,205.0 559.2,205.0 560.9,205.0 562.7,205.0 564.4,205.0 566.1,205.0 567.9,205.0 569.6,205.0 571.3,205.0 573.1,205.0 574.8,205.0 576.5,205.0 578.3,205.0 580.0,205.0" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="100.5" y="140.2" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="600">s = 4: weight crowded near t = 0⁺</text>
+<text x="320.0" y="22.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">The weight s·e⁻ˢᵗ always has area 1. sF(s) = ∫ f(t)·(s·e⁻ˢᵗ) dt is a weighted average of f(t).</text>
+<text x="320.0" y="240.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">s → ∞: the average only sees f near 0⁺ (initial value).   s → 0: it sees only the far end (final value).</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg5-laplace') AND cs.slug = 'main'), 'ss5-ivt-proof', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 250">
+<line x1="40.0" y1="160.5" x2="300.0" y2="160.5" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="302.0,160.5 296.0,157.5 296.0,163.5" fill="currentColor"/>
+<line x1="81.7" y1="180.0" x2="81.7" y2="42.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="81.7,40.0 78.7,46.0 84.7,46.0" fill="currentColor"/>
+<text x="306.0" y="160.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="74.7" y="171.5" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="151.1" y1="157.5" x2="151.1" y2="163.5" stroke="currentColor" stroke-width="1.2"/>
+<text x="151.1" y="173.5" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="220.6" y1="157.5" x2="220.6" y2="163.5" stroke="currentColor" stroke-width="1.2"/>
+<text x="220.6" y="173.5" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="40.0" y1="128.0" x2="81.7" y2="128.0" stroke="#2f6bff" stroke-width="2.4"/>
+<polyline points="81.7,63.0 83.0,65.4 84.3,67.7 85.6,69.9 86.9,72.1 88.2,74.1 89.5,76.1 90.8,78.0 92.1,79.8 93.4,81.6 94.7,83.3 96.0,85.0 97.3,86.6 98.6,88.1 99.9,89.5 101.2,91.0 102.5,92.3 103.8,93.6 105.1,94.9 106.4,96.1 107.7,97.3 109.0,98.4 110.3,99.5 111.6,100.6 112.9,101.6 114.2,102.5 115.5,103.5 116.8,104.4 118.1,105.3 119.4,106.1 120.7,106.9 122.0,107.7 123.3,108.4 124.6,109.1 125.9,109.8 127.2,110.5 128.5,111.1 129.8,111.8 131.1,112.4 132.4,112.9 133.8,113.5 135.1,114.0 136.4,114.5 137.7,115.0 139.0,115.5 140.3,116.0 141.6,116.4 142.9,116.8 144.2,117.3 145.5,117.7 146.8,118.0 148.1,118.4 149.4,118.8 150.7,119.1 152.0,119.4 153.3,119.7 154.6,120.0 155.9,120.3 157.2,120.6 158.5,120.9 159.8,121.1 161.1,121.4 162.4,121.6 163.7,121.9 165.0,122.1 166.3,122.3 167.6,122.5 168.9,122.7 170.2,122.9 171.5,123.1 172.8,123.3 174.1,123.5 175.4,123.6 176.7,123.8 178.0,123.9 179.3,124.1 180.6,124.2 181.9,124.4 183.2,124.5 184.5,124.6 185.8,124.8 187.1,124.9 188.4,125.0 189.7,125.1 191.0,125.2 192.3,125.3 193.6,125.4 194.9,125.5 196.2,125.6 197.6,125.7 198.9,125.8 200.2,125.9 201.5,125.9 202.8,126.0 204.1,126.1 205.4,126.2 206.7,126.2 208.0,126.3 209.3,126.4 210.6,126.4 211.9,126.5 213.2,126.5 214.5,126.6 215.8,126.6 217.1,126.7 218.4,126.7 219.7,126.8 221.0,126.8 222.3,126.9 223.6,126.9 224.9,126.9 226.2,127.0 227.5,127.0 228.8,127.1 230.1,127.1 231.4,127.1 232.7,127.2 234.0,127.2 235.3,127.2 236.6,127.3 237.9,127.3 239.2,127.3 240.5,127.3 241.8,127.4 243.1,127.4 244.4,127.4 245.7,127.4 247.0,127.4 248.3,127.5 249.6,127.5 250.9,127.5 252.2,127.5 253.5,127.5 254.8,127.6 256.1,127.6 257.4,127.6 258.8,127.6 260.1,127.6 261.4,127.6 262.7,127.6 264.0,127.7 265.3,127.7 266.6,127.7 267.9,127.7 269.2,127.7 270.5,127.7 271.8,127.7 273.1,127.7 274.4,127.7 275.7,127.8 277.0,127.8 278.3,127.8 279.6,127.8 280.9,127.8 282.2,127.8 283.5,127.8 284.8,127.8 286.1,127.8 287.4,127.8 288.7,127.8 290.0,127.8" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="81.7" cy="63.0" r="4.0" stroke="#2f6bff" stroke-width="1.8" fill="none"/>
+<circle cx="81.7" cy="128.0" r="4" fill="#2f6bff"/>
+<text x="89.7" y="63.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">f(0⁺) = 3</text>
+<text x="60.8" y="114.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">f(0⁻) = 1</text>
+<text x="170.0" y="25.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">f(t): jumps from 1 to 3 at t = 0</text>
+<line x1="400.0" y1="99.7" x2="660.0" y2="99.7" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="662.0,99.7 656.0,96.7 656.0,102.7" fill="currentColor"/>
+<line x1="441.7" y1="180.0" x2="441.7" y2="42.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="441.7,40.0 438.7,46.0 444.7,46.0" fill="currentColor"/>
+<text x="666.0" y="99.7" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="434.7" y="110.7" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="511.1" y1="96.7" x2="511.1" y2="102.7" stroke="currentColor" stroke-width="1.2"/>
+<text x="511.1" y="112.7" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="580.6" y1="96.7" x2="580.6" y2="102.7" stroke="currentColor" stroke-width="1.2"/>
+<text x="580.6" y="112.7" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="441.7" y1="99.7" x2="441.7" y2="60.8" stroke="#1f9d55" stroke-width="2.4"/><polygon points="441.7,53.8 437.7,61.8 445.7,61.8" fill="currentColor"/>
+<text x="449.7" y="57.6" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">jump: 2·δ(t)</text>
+<polyline points="441.7,176.0 443.0,173.2 444.3,170.5 445.6,167.9 446.9,165.4 448.2,163.0 449.5,160.7 450.8,158.4 452.1,156.2 453.5,154.2 454.8,152.2 456.1,150.2 457.4,148.4 458.7,146.6 460.0,144.9 461.3,143.2 462.6,141.6 463.9,140.1 465.2,138.6 466.5,137.1 467.8,135.8 469.1,134.4 470.4,133.2 471.7,131.9 473.0,130.7 474.3,129.6 475.6,128.5 476.9,127.4 478.2,126.4 479.5,125.4 480.8,124.5 482.1,123.6 483.4,122.7 484.7,121.9 486.0,121.0 487.3,120.3 488.6,119.5 489.9,118.8 491.2,118.1 492.5,117.4 493.8,116.7 495.1,116.1 496.4,115.5 497.7,114.9 499.0,114.4 500.3,113.8 501.6,113.3 502.9,112.8 504.2,112.3 505.5,111.9 506.8,111.4 508.1,111.0 509.4,110.6 510.7,110.2 512.0,109.8 513.3,109.4 514.6,109.1 515.9,108.7 517.2,108.4 518.5,108.1 519.8,107.8 521.1,107.5 522.4,107.2 523.7,106.9 525.0,106.6 526.3,106.4 527.6,106.1 528.9,105.9 530.2,105.7 531.5,105.5 532.9,105.2 534.2,105.0 535.5,104.8 536.8,104.7 538.1,104.5 539.4,104.3 540.7,104.1 542.0,104.0 543.3,103.8 544.6,103.7 545.9,103.5 547.2,103.4 548.5,103.2 549.8,103.1 551.1,103.0 552.4,102.9 553.7,102.7 555.0,102.6 556.3,102.5 557.6,102.4 558.9,102.3 560.2,102.2 561.5,102.1 562.8,102.0 564.1,102.0 565.4,101.9 566.7,101.8 568.0,101.7 569.3,101.6 570.6,101.6 571.9,101.5 573.2,101.4 574.5,101.4 575.8,101.3 577.1,101.3 578.4,101.2 579.7,101.1 581.0,101.1 582.3,101.0 583.6,101.0 584.9,100.9 586.2,100.9 587.5,100.9 588.8,100.8 590.1,100.8 591.4,100.7 592.7,100.7 594.0,100.7 595.3,100.6 596.6,100.6 597.9,100.6 599.2,100.5 600.5,100.5 601.8,100.5 603.1,100.4 604.4,100.4 605.7,100.4 607.0,100.4 608.3,100.3 609.6,100.3 611.0,100.3 612.3,100.3 613.6,100.2 614.9,100.2 616.2,100.2 617.5,100.2 618.8,100.2 620.1,100.2 621.4,100.1 622.7,100.1 624.0,100.1 625.3,100.1 626.6,100.1 627.9,100.1 629.2,100.1 630.5,100.0 631.8,100.0 633.1,100.0 634.4,100.0 635.7,100.0 637.0,100.0 638.3,100.0 639.6,100.0 640.9,100.0 642.2,99.9 643.5,99.9 644.8,99.9 646.1,99.9 647.4,99.9 648.7,99.9 650.0,99.9" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="483.3" y="145.6" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">smooth part of f′</text>
+<polyline points="441.7,61.5 443.0,65.5 444.3,69.2 445.6,72.4 446.9,75.3 448.2,77.9 449.5,80.2 450.8,82.3 452.1,84.2 453.4,85.8 454.7,87.3 456.0,88.6 457.3,89.8 458.6,90.8 459.9,91.8 461.2,92.6 462.5,93.4 463.8,94.1 465.1,94.7 466.4,95.2 467.7,95.7 469.0,96.1 470.3,96.5 471.6,96.8 472.9,97.1 474.2,97.4 475.5,97.7 476.8,97.9 478.1,98.1 479.4,98.2 480.7,98.4 482.0,98.5 483.3,98.7 484.6,98.8 485.9,98.9 487.2,99.0 488.5,99.0 489.8,99.1 491.1,99.2 492.4,99.2 493.8,99.3 495.1,99.3 496.4,99.4 497.7,99.4 499.0,99.4 500.3,99.5 501.6,99.5 502.9,99.5 504.2,99.5 505.5,99.6 506.8,99.6 508.1,99.6 509.4,99.6 510.7,99.6 512.0,99.6 513.3,99.6 514.6,99.6 515.9,99.6 517.2,99.6 518.5,99.7 519.8,99.7 521.1,99.7 522.4,99.7 523.7,99.7 525.0,99.7 526.3,99.7 527.6,99.7 528.9,99.7 530.2,99.7 531.5,99.7 532.8,99.7 534.1,99.7 535.4,99.7 536.7,99.7 538.0,99.7 539.3,99.7 540.6,99.7 541.9,99.7 543.2,99.7 544.5,99.7 545.8,99.7 547.1,99.7 548.4,99.7 549.7,99.7 551.0,99.7 552.3,99.7 553.6,99.7 554.9,99.7 556.2,99.7 557.6,99.7 558.9,99.7 560.2,99.7 561.5,99.7 562.8,99.7 564.1,99.7 565.4,99.7 566.7,99.7 568.0,99.7 569.3,99.7 570.6,99.7 571.9,99.7 573.2,99.7 574.5,99.7 575.8,99.7 577.1,99.7 578.4,99.7 579.7,99.7 581.0,99.7 582.3,99.7 583.6,99.7 584.9,99.7 586.2,99.7 587.5,99.7 588.8,99.7 590.1,99.7 591.4,99.7 592.7,99.7 594.0,99.7 595.3,99.7 596.6,99.7 597.9,99.7 599.2,99.7 600.5,99.7 601.8,99.7 603.1,99.7 604.4,99.7 605.7,99.7 607.0,99.7 608.3,99.7 609.6,99.7 610.9,99.7 612.2,99.7 613.5,99.7 614.8,99.7 616.1,99.7 617.4,99.7 618.8,99.7 620.1,99.7 621.4,99.7 622.7,99.7 624.0,99.7 625.3,99.7 626.6,99.7 627.9,99.7 629.2,99.7 630.5,99.7 631.8,99.7 633.1,99.7 634.4,99.7 635.7,99.7 637.0,99.7 638.3,99.7 639.6,99.7 640.9,99.7 642.2,99.7 643.5,99.7 644.8,99.7 646.1,99.7 647.4,99.7 648.7,99.7 650.0,99.7" fill="none" stroke="#8e4ec6" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<text x="493.8" y="82.5" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">e⁻ˢᵗ for a large s</text>
+<text x="525.0" y="25.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">f′(t) and the factor e⁻ˢᵗ</text>
+<text x="345.0" y="215.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">As s → ∞, e⁻ˢᵗ wipes out the smooth part but not the impulse sitting AT t = 0 (there e⁻ˢᵗ = 1).</text>
+<text x="345.0" y="235.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">So ∫ f′e⁻ˢᵗ dt → size of the jump = f(0⁺) − f(0⁻). That is the whole initial value theorem.</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg5-laplace') AND cs.slug = 'main'), 'ss5-ivt-degree', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 240">
+<line x1="30.0" y1="160.0" x2="210.0" y2="160.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="212.0,160.0 206.0,157.0 206.0,163.0" fill="currentColor"/>
+<line x1="30.0" y1="160.0" x2="30.0" y2="42.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="30.0,40.0 27.0,46.0 33.0,46.0" fill="currentColor"/>
+<text x="216.0" y="160.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="23.0" y="171.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="86.7" y1="157.0" x2="86.7" y2="163.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="86.7" y="173.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="143.3" y1="157.0" x2="143.3" y2="163.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="143.3" y="173.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="27.0" y1="126.7" x2="33.0" y2="126.7" stroke="currentColor" stroke-width="1.2"/>
+<text x="24.0" y="126.7" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="27.0" y1="60.0" x2="33.0" y2="60.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="24.0" y="60.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">3</text>
+<polyline points="30.0,160.0 31.1,160.0 32.1,159.9 33.2,159.8 34.2,159.6 35.3,159.3 36.4,159.1 37.4,158.7 38.5,158.4 39.6,158.0 40.6,157.6 41.7,157.1 42.8,156.6 43.8,156.1 44.9,155.6 45.9,155.0 47.0,154.4 48.1,153.8 49.1,153.2 50.2,152.5 51.2,151.9 52.3,151.2 53.4,150.5 54.4,149.8 55.5,149.1 56.6,148.3 57.6,147.6 58.7,146.8 59.8,146.1 60.8,145.3 61.9,144.6 62.9,143.8 64.0,143.0 65.1,142.3 66.1,141.5 67.2,140.7 68.2,139.9 69.3,139.1 70.4,138.4 71.4,137.6 72.5,136.8 73.6,136.0 74.6,135.2 75.7,134.5 76.8,133.7 77.8,132.9 78.9,132.2 79.9,131.4 81.0,130.7 82.1,129.9 83.1,129.2 84.2,128.4 85.2,127.7 86.3,126.9 87.4,126.2 88.4,125.5 89.5,124.8 90.6,124.1 91.6,123.4 92.7,122.7 93.8,122.0 94.8,121.3 95.9,120.6 96.9,120.0 98.0,119.3 99.1,118.7 100.1,118.0 101.2,117.4 102.2,116.7 103.3,116.1 104.4,115.5 105.4,114.9 106.5,114.3 107.6,113.7 108.6,113.1 109.7,112.5 110.8,111.9 111.8,111.4 112.9,110.8 113.9,110.3 115.0,109.7 116.1,109.2 117.1,108.6 118.2,108.1 119.2,107.6 120.3,107.1 121.4,106.6 122.4,106.1 123.5,105.6 124.6,105.1 125.6,104.6 126.7,104.2 127.8,103.7 128.8,103.3 129.9,102.8 130.9,102.4 132.0,101.9 133.1,101.5 134.1,101.1 135.2,100.7 136.2,100.3 137.3,99.9 138.4,99.5 139.4,99.1 140.5,98.7 141.6,98.3 142.6,97.9 143.7,97.6 144.8,97.2 145.8,96.9 146.9,96.5 147.9,96.2 149.0,95.8 150.1,95.5 151.1,95.2 152.2,94.8 153.2,94.5 154.3,94.2 155.4,93.9 156.4,93.6 157.5,93.3 158.6,93.0 159.6,92.7 160.7,92.4 161.8,92.2 162.8,91.9 163.9,91.6 164.9,91.4 166.0,91.1 167.1,90.8 168.1,90.6 169.2,90.3 170.2,90.1 171.3,89.9 172.4,89.6 173.4,89.4 174.5,89.2 175.6,88.9 176.6,88.7 177.7,88.5 178.8,88.3 179.8,88.1 180.9,87.9 181.9,87.7 183.0,87.5 184.1,87.3 185.1,87.1 186.2,86.9 187.2,86.7 188.3,86.6 189.4,86.4 190.4,86.2 191.5,86.0 192.6,85.9 193.6,85.7 194.7,85.5 195.8,85.4 196.8,85.2 197.9,85.1 198.9,84.9 200.0,84.8" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="30.0" cy="160.0" r="4" fill="#2f6bff"/>
+<text x="125.0" y="28.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">gap 2 or more: starts at 0</text>
+<text x="125.0" y="198.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">5/(s(s² + 3s + 2))</text>
+<line x1="255.0" y1="148.1" x2="435.0" y2="148.1" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="437.0,148.1 431.0,145.1 431.0,151.1" fill="currentColor"/>
+<line x1="255.0" y1="160.0" x2="255.0" y2="42.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="255.0,40.0 252.0,46.0 258.0,46.0" fill="currentColor"/>
+<text x="441.0" y="148.1" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="248.0" y="159.1" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="311.7" y1="145.1" x2="311.7" y2="151.1" stroke="currentColor" stroke-width="1.2"/>
+<text x="311.7" y="161.1" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="368.3" y1="145.1" x2="368.3" y2="151.1" stroke="currentColor" stroke-width="1.2"/>
+<text x="368.3" y="161.1" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="252.0" y1="118.4" x2="258.0" y2="118.4" stroke="currentColor" stroke-width="1.2"/>
+<text x="249.0" y="118.4" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="252.0" y1="58.9" x2="258.0" y2="58.9" stroke="currentColor" stroke-width="1.2"/>
+<text x="249.0" y="58.9" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">3</text>
+<polyline points="255.0,58.9 256.1,71.9 257.1,83.2 258.2,93.0 259.2,101.5 260.3,108.9 261.4,115.2 262.4,120.7 263.5,125.5 264.6,129.5 265.6,133.0 266.7,136.1 267.8,138.6 268.8,140.8 269.9,142.7 270.9,144.3 272.0,145.6 273.1,146.8 274.1,147.7 275.2,148.5 276.2,149.1 277.3,149.7 278.4,150.1 279.4,150.5 280.5,150.7 281.6,150.9 282.6,151.1 283.7,151.2 284.8,151.2 285.8,151.3 286.9,151.3 287.9,151.3 289.0,151.2 290.1,151.2 291.1,151.1 292.2,151.1 293.2,151.0 294.3,150.9 295.4,150.8 296.4,150.7 297.5,150.6 298.6,150.5 299.6,150.4 300.7,150.3 301.8,150.2 302.8,150.1 303.9,150.1 304.9,150.0 306.0,149.9 307.1,149.8 308.1,149.7 309.2,149.6 310.2,149.6 311.3,149.5 312.4,149.4 313.4,149.4 314.5,149.3 315.6,149.2 316.6,149.2 317.7,149.1 318.8,149.1 319.8,149.0 320.9,149.0 321.9,148.9 323.0,148.9 324.1,148.9 325.1,148.8 326.2,148.8 327.2,148.7 328.3,148.7 329.4,148.7 330.4,148.6 331.5,148.6 332.6,148.6 333.6,148.6 334.7,148.5 335.8,148.5 336.8,148.5 337.9,148.5 338.9,148.5 340.0,148.4 341.1,148.4 342.1,148.4 343.2,148.4 344.2,148.4 345.3,148.4 346.4,148.3 347.4,148.3 348.5,148.3 349.6,148.3 350.6,148.3 351.7,148.3 352.8,148.3 353.8,148.3 354.9,148.3 355.9,148.2 357.0,148.2 358.1,148.2 359.1,148.2 360.2,148.2 361.2,148.2 362.3,148.2 363.4,148.2 364.4,148.2 365.5,148.2 366.6,148.2 367.6,148.2 368.7,148.2 369.8,148.2 370.8,148.2 371.9,148.2 372.9,148.2 374.0,148.2 375.1,148.2 376.1,148.2 377.2,148.2 378.2,148.2 379.3,148.1 380.4,148.1 381.4,148.1 382.5,148.1 383.6,148.1 384.6,148.1 385.7,148.1 386.8,148.1 387.8,148.1 388.9,148.1 389.9,148.1 391.0,148.1 392.1,148.1 393.1,148.1 394.2,148.1 395.2,148.1 396.3,148.1 397.4,148.1 398.4,148.1 399.5,148.1 400.6,148.1 401.6,148.1 402.7,148.1 403.8,148.1 404.8,148.1 405.9,148.1 406.9,148.1 408.0,148.1 409.1,148.1 410.1,148.1 411.2,148.1 412.2,148.1 413.3,148.1 414.4,148.1 415.4,148.1 416.5,148.1 417.6,148.1 418.6,148.1 419.7,148.1 420.8,148.1 421.8,148.1 422.9,148.1 423.9,148.1 425.0,148.1" fill="none" stroke="#1f9d55" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="255.0" cy="58.9" r="4" fill="#1f9d55"/>
+<text x="350.0" y="28.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">gap 1: starts at 3 (= 3/1)</text>
+<text x="350.0" y="198.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">(3s + 5)/(s² + 10s + 21)</text>
+<line x1="480.0" y1="160.0" x2="660.0" y2="160.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="662.0,160.0 656.0,157.0 656.0,163.0" fill="currentColor"/>
+<line x1="480.0" y1="160.0" x2="480.0" y2="42.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="480.0,40.0 477.0,46.0 483.0,46.0" fill="currentColor"/>
+<text x="666.0" y="160.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="473.0" y="171.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="536.7" y1="157.0" x2="536.7" y2="163.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="536.7" y="173.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="593.3" y1="157.0" x2="593.3" y2="163.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="593.3" y="173.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="477.0" y1="126.7" x2="483.0" y2="126.7" stroke="currentColor" stroke-width="1.2"/>
+<text x="474.0" y="126.7" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<polyline points="480.0,126.7 481.1,127.3 482.1,127.9 483.2,128.5 484.2,129.1 485.3,129.6 486.4,130.2 487.4,130.8 488.5,131.3 489.6,131.8 490.6,132.4 491.7,132.9 492.8,133.4 493.8,133.9 494.9,134.4 495.9,134.8 497.0,135.3 498.1,135.8 499.1,136.2 500.2,136.7 501.2,137.1 502.3,137.5 503.4,137.9 504.4,138.3 505.5,138.7 506.6,139.1 507.6,139.5 508.7,139.9 509.8,140.3 510.8,140.6 511.9,141.0 512.9,141.4 514.0,141.7 515.1,142.0 516.1,142.4 517.2,142.7 518.2,143.0 519.3,143.3 520.4,143.7 521.4,144.0 522.5,144.3 523.6,144.5 524.6,144.8 525.7,145.1 526.8,145.4 527.8,145.7 528.9,145.9 529.9,146.2 531.0,146.4 532.1,146.7 533.1,146.9 534.2,147.2 535.2,147.4 536.3,147.7 537.4,147.9 538.4,148.1 539.5,148.3 540.6,148.6 541.6,148.8 542.7,149.0 543.8,149.2 544.8,149.4 545.9,149.6 546.9,149.8 548.0,150.0 549.1,150.1 550.1,150.3 551.2,150.5 552.2,150.7 553.3,150.9 554.4,151.0 555.4,151.2 556.5,151.4 557.6,151.5 558.6,151.7 559.7,151.8 560.8,152.0 561.8,152.1 562.9,152.3 563.9,152.4 565.0,152.6 566.1,152.7 567.1,152.8 568.2,153.0 569.2,153.1 570.3,153.2 571.4,153.4 572.4,153.5 573.5,153.6 574.6,153.7 575.6,153.8 576.7,153.9 577.8,154.1 578.8,154.2 579.9,154.3 580.9,154.4 582.0,154.5 583.1,154.6 584.1,154.7 585.2,154.8 586.2,154.9 587.3,155.0 588.4,155.1 589.4,155.2 590.5,155.3 591.6,155.3 592.6,155.4 593.7,155.5 594.8,155.6 595.8,155.7 596.9,155.8 597.9,155.8 599.0,155.9 600.1,156.0 601.1,156.1 602.2,156.1 603.2,156.2 604.3,156.3 605.4,156.4 606.4,156.4 607.5,156.5 608.6,156.6 609.6,156.6 610.7,156.7 611.8,156.7 612.8,156.8 613.9,156.9 614.9,156.9 616.0,157.0 617.1,157.0 618.1,157.1 619.2,157.1 620.2,157.2 621.3,157.2 622.4,157.3 623.4,157.3 624.5,157.4 625.6,157.4 626.6,157.5 627.7,157.5 628.8,157.6 629.8,157.6 630.9,157.7 631.9,157.7 633.0,157.8 634.1,157.8 635.1,157.8 636.2,157.9 637.2,157.9 638.3,158.0 639.4,158.0 640.4,158.0 641.5,158.1 642.6,158.1 643.6,158.1 644.7,158.2 645.8,158.2 646.8,158.2 647.9,158.3 648.9,158.3 650.0,158.3" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="482.0" y1="160.0" x2="482.0" y2="63.7" stroke="#e5484d" stroke-width="2.2"/><polygon points="482.0,56.7 478.0,64.7 486.0,64.7" fill="currentColor"/>
+<text x="490.0" y="60.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">δ(t)</text>
+<circle cx="480.0" cy="126.7" r="4" fill="#e5484d"/>
+<text x="575.0" y="28.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">gap 0: impulse at 0, then 1</text>
+<text x="575.0" y="198.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">(s + 2)/(s + 1) = 1 + 1/(s + 1)</text>
+<text x="345.0" y="225.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Degree gap = (degree of denominator) − (degree of numerator). It decides how the signal starts.</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg5-laplace') AND cs.slug = 'main'), 'ss5-fvt-cases', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 330">
+<text x="88.0" y="20.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">valid: settles</text>
+<text x="88.0" y="38.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">F(s) = 10/(s(s + 5))</text>
+<line x1="31.0" y1="100.0" x2="132.0" y2="100.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="134.0,100.0 128.0,97.0 128.0,103.0" fill="currentColor"/>
+<line x1="88.0" y1="139.0" x2="88.0" y2="53.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="88.0,51.0 85.0,57.0 91.0,57.0" fill="currentColor"/>
+<text x="138.0" y="100.0" font-size="10" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">σ</text>
+<text x="94.0" y="51.0" font-size="10" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">jω</text>
+<rect x="31.0" y="61.0" width="57.0" height="78.0" fill="#1f9d55" fill-opacity="0.1" stroke="none"/>
+<line x1="29.5" y1="95.5" x2="38.5" y2="104.5" stroke="#1f9d55" stroke-width="2.0"/><line x1="29.5" y1="104.5" x2="38.5" y2="95.5" stroke="#1f9d55" stroke-width="2.0"/>
+<text x="88.0" y="152.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">poles of sF(s)</text>
+<line x1="26.0" y1="249.1" x2="156.0" y2="249.1" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="158.0,249.1 152.0,246.1 152.0,252.1" fill="currentColor"/>
+<line x1="26.0" y1="262.0" x2="26.0" y2="164.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="26.0,162.0 23.0,168.0 29.0,168.0" fill="currentColor"/>
+<text x="162.0" y="249.1" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="19.0" y="260.1" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<polyline points="26.0,249.1 26.6,245.4 27.2,242.0 27.8,238.8 28.4,235.8 29.0,233.1 29.6,230.5 30.2,228.1 30.8,225.9 31.4,223.9 32.0,222.0 32.6,220.3 33.2,218.6 33.8,217.1 34.4,215.7 35.0,214.4 35.6,213.2 36.2,212.1 36.8,211.0 37.4,210.1 38.0,209.2 38.6,208.4 39.2,207.6 39.8,206.9 40.4,206.2 41.0,205.6 41.6,205.0 42.2,204.5 42.8,204.0 43.4,203.6 44.0,203.1 44.6,202.7 45.2,202.4 45.8,202.0 46.4,201.7 47.0,201.4 47.6,201.2 48.2,200.9 48.8,200.7 49.4,200.5 50.0,200.3 50.6,200.1 51.2,199.9 51.8,199.8 52.4,199.6 53.0,199.5 53.6,199.3 54.2,199.2 54.8,199.1 55.4,199.0 56.0,198.9 56.6,198.8 57.2,198.8 57.8,198.7 58.4,198.6 59.0,198.5 59.6,198.5 60.2,198.4 60.8,198.4 61.4,198.3 62.0,198.3 62.6,198.2 63.2,198.2 63.8,198.2 64.4,198.1 65.0,198.1 65.6,198.1 66.2,198.1 66.8,198.0 67.4,198.0 68.0,198.0 68.6,198.0 69.2,197.9 69.8,197.9 70.4,197.9 71.0,197.9 71.6,197.9 72.2,197.9 72.8,197.9 73.4,197.9 74.0,197.8 74.6,197.8 75.2,197.8 75.8,197.8 76.4,197.8 77.0,197.8 77.6,197.8 78.2,197.8 78.8,197.8 79.4,197.8 80.0,197.8 80.6,197.8 81.2,197.8 81.8,197.8 82.4,197.8 83.0,197.8 83.6,197.8 84.2,197.7 84.8,197.7 85.4,197.7 86.0,197.7 86.6,197.7 87.2,197.7 87.8,197.7 88.4,197.7 89.0,197.7 89.6,197.7 90.2,197.7 90.8,197.7 91.4,197.7 92.0,197.7 92.6,197.7 93.2,197.7 93.8,197.7 94.4,197.7 95.0,197.7 95.6,197.7 96.2,197.7 96.8,197.7 97.4,197.7 98.0,197.7 98.6,197.7 99.2,197.7 99.8,197.7 100.4,197.7 101.0,197.7 101.6,197.7 102.2,197.7 102.8,197.7 103.4,197.7 104.0,197.7 104.6,197.7 105.2,197.7 105.8,197.7 106.4,197.7 107.0,197.7 107.6,197.7 108.2,197.7 108.8,197.7 109.4,197.7 110.0,197.7 110.6,197.7 111.2,197.7 111.8,197.7 112.4,197.7 113.0,197.7 113.6,197.7 114.2,197.7 114.8,197.7 115.4,197.7 116.0,197.7 116.6,197.7 117.2,197.7 117.8,197.7 118.4,197.7 119.0,197.7 119.6,197.7 120.2,197.7 120.8,197.7 121.4,197.7 122.0,197.7 122.6,197.7 123.2,197.7 123.8,197.7 124.4,197.7 125.0,197.7 125.6,197.7 126.2,197.7 126.8,197.7 127.4,197.7 128.0,197.7 128.6,197.7 129.2,197.7 129.8,197.7 130.4,197.7 131.0,197.7 131.6,197.7 132.2,197.7 132.8,197.7 133.4,197.7 134.0,197.7 134.6,197.7 135.2,197.7 135.8,197.7 136.4,197.7 137.0,197.7 137.6,197.7 138.2,197.7 138.8,197.7 139.4,197.7 140.0,197.7 140.6,197.7 141.2,197.7 141.8,197.7 142.4,197.7 143.0,197.7 143.6,197.7 144.2,197.7 144.8,197.7 145.4,197.7 146.0,197.7" fill="none" stroke="#1f9d55" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="26.0" y1="197.7" x2="146.0" y2="197.7" stroke="#1f9d55" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="88.0" y="290.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">y(∞) = 2 = formula ✓</text>
+<text x="260.0" y="20.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="700">poles on jω axis</text>
+<text x="260.0" y="38.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">F(s) = 2/(s² + 4)</text>
+<line x1="203.0" y1="100.0" x2="304.0" y2="100.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="306.0,100.0 300.0,97.0 300.0,103.0" fill="currentColor"/>
+<line x1="260.0" y1="139.0" x2="260.0" y2="53.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="260.0,51.0 257.0,57.0 263.0,57.0" fill="currentColor"/>
+<text x="310.0" y="100.0" font-size="10" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">σ</text>
+<text x="266.0" y="51.0" font-size="10" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">jω</text>
+<rect x="203.0" y="61.0" width="57.0" height="78.0" fill="#1f9d55" fill-opacity="0.1" stroke="none"/>
+<line x1="255.5" y1="65.5" x2="264.5" y2="74.5" stroke="#d9822b" stroke-width="2.0"/><line x1="255.5" y1="74.5" x2="264.5" y2="65.5" stroke="#d9822b" stroke-width="2.0"/>
+<line x1="255.5" y1="125.5" x2="264.5" y2="134.5" stroke="#d9822b" stroke-width="2.0"/><line x1="255.5" y1="134.5" x2="264.5" y2="125.5" stroke="#d9822b" stroke-width="2.0"/>
+<text x="260.0" y="152.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">poles of sF(s)</text>
+<line x1="198.0" y1="221.7" x2="328.0" y2="221.7" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="330.0,221.7 324.0,218.7 324.0,224.7" fill="currentColor"/>
+<line x1="198.0" y1="262.0" x2="198.0" y2="164.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="198.0,162.0 195.0,168.0 201.0,168.0" fill="currentColor"/>
+<text x="334.0" y="221.7" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="191.0" y="232.7" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<polyline points="198.0,221.7 198.6,220.7 199.2,219.8 199.8,218.9 200.4,217.9 201.0,217.0 201.6,216.1 202.2,215.2 202.8,214.3 203.4,213.4 204.0,212.5 204.6,211.6 205.2,210.7 205.8,209.9 206.4,209.0 207.0,208.2 207.6,207.3 208.2,206.5 208.8,205.7 209.4,204.9 210.0,204.1 210.6,203.4 211.2,202.6 211.8,201.9 212.4,201.2 213.0,200.5 213.6,199.8 214.2,199.2 214.8,198.5 215.4,197.9 216.0,197.3 216.6,196.8 217.2,196.2 217.8,195.7 218.4,195.2 219.0,194.7 219.6,194.3 220.2,193.9 220.8,193.5 221.4,193.1 222.0,192.7 222.6,192.4 223.2,192.1 223.8,191.8 224.4,191.6 225.0,191.4 225.6,191.2 226.2,191.0 226.8,190.9 227.4,190.8 228.0,190.7 228.6,190.6 229.2,190.6 229.8,190.6 230.4,190.7 231.0,190.7 231.6,190.8 232.2,190.9 232.8,191.1 233.4,191.2 234.0,191.4 234.6,191.7 235.2,191.9 235.8,192.2 236.4,192.5 237.0,192.8 237.6,193.2 238.2,193.6 238.8,194.0 239.4,194.4 240.0,194.9 240.6,195.3 241.2,195.9 241.8,196.4 242.4,196.9 243.0,197.5 243.6,198.1 244.2,198.7 244.8,199.4 245.4,200.0 246.0,200.7 246.6,201.4 247.2,202.1 247.8,202.8 248.4,203.6 249.0,204.3 249.6,205.1 250.2,205.9 250.8,206.7 251.4,207.6 252.0,208.4 252.6,209.2 253.2,210.1 253.8,211.0 254.4,211.8 255.0,212.7 255.6,213.6 256.2,214.5 256.8,215.4 257.4,216.4 258.0,217.3 258.6,218.2 259.2,219.1 259.8,220.1 260.4,221.0 261.0,221.9 261.6,222.8 262.2,223.8 262.8,224.7 263.4,225.6 264.0,226.6 264.6,227.5 265.2,228.4 265.8,229.3 266.4,230.2 267.0,231.1 267.6,232.0 268.2,232.8 268.8,233.7 269.4,234.5 270.0,235.4 270.6,236.2 271.2,237.0 271.8,237.8 272.4,238.6 273.0,239.4 273.6,240.1 274.2,240.9 274.8,241.6 275.4,242.3 276.0,243.0 276.6,243.7 277.2,244.3 277.8,244.9 278.4,245.5 279.0,246.1 279.6,246.7 280.2,247.2 280.8,247.7 281.4,248.2 282.0,248.7 282.6,249.1 283.2,249.6 283.8,250.0 284.4,250.3 285.0,250.7 285.6,251.0 286.2,251.3 286.8,251.5 287.4,251.8 288.0,252.0 288.6,252.2 289.2,252.3 289.8,252.5 290.4,252.6 291.0,252.6 291.6,252.7 292.2,252.7 292.8,252.7 293.4,252.6 294.0,252.6 294.6,252.5 295.2,252.4 295.8,252.2 296.4,252.0 297.0,251.8 297.6,251.6 298.2,251.3 298.8,251.0 299.4,250.7 300.0,250.4 300.6,250.0 301.2,249.6 301.8,249.2 302.4,248.8 303.0,248.3 303.6,247.8 304.2,247.3 304.8,246.8 305.4,246.2 306.0,245.6 306.6,245.0 307.2,244.4 307.8,243.8 308.4,243.1 309.0,242.4 309.6,241.7 310.2,241.0 310.8,240.3 311.4,239.5 312.0,238.7 312.6,238.0 313.2,237.2 313.8,236.3 314.4,235.5 315.0,234.7 315.6,233.8 316.2,233.0 316.8,232.1 317.4,231.2 318.0,230.3" fill="none" stroke="#d9822b" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="198.0" y1="221.7" x2="318.0" y2="221.7" stroke="#d9822b" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="260.0" y="290.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="600">formula says 0 ✗</text>
+<text x="432.0" y="20.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">pole in right half</text>
+<text x="432.0" y="38.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">F(s) = 1/(s(s − 1))</text>
+<line x1="375.0" y1="100.0" x2="476.0" y2="100.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="478.0,100.0 472.0,97.0 472.0,103.0" fill="currentColor"/>
+<line x1="432.0" y1="139.0" x2="432.0" y2="53.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="432.0,51.0 429.0,57.0 435.0,57.0" fill="currentColor"/>
+<text x="482.0" y="100.0" font-size="10" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">σ</text>
+<text x="438.0" y="51.0" font-size="10" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">jω</text>
+<rect x="375.0" y="61.0" width="57.0" height="78.0" fill="#1f9d55" fill-opacity="0.1" stroke="none"/>
+<line x1="442.5" y1="95.5" x2="451.5" y2="104.5" stroke="#e5484d" stroke-width="2.0"/><line x1="442.5" y1="104.5" x2="451.5" y2="95.5" stroke="#e5484d" stroke-width="2.0"/>
+<text x="432.0" y="152.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">poles of sF(s)</text>
+<line x1="370.0" y1="234.8" x2="500.0" y2="234.8" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="502.0,234.8 496.0,231.8 496.0,237.8" fill="currentColor"/>
+<line x1="370.0" y1="262.0" x2="370.0" y2="164.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="370.0,162.0 367.0,168.0 373.0,168.0" fill="currentColor"/>
+<text x="506.0" y="234.8" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="363.0" y="245.8" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<polyline points="370.0,234.8 370.3,234.6 370.6,234.5 370.8,234.4 371.1,234.2 371.4,234.1 371.7,233.9 371.9,233.8 372.2,233.6 372.5,233.4 372.8,233.3 373.0,233.1 373.3,233.0 373.6,232.8 373.9,232.7 374.1,232.5 374.4,232.3 374.7,232.2 375.0,232.0 375.2,231.9 375.5,231.7 375.8,231.5 376.1,231.4 376.3,231.2 376.6,231.0 376.9,230.9 377.2,230.7 377.5,230.5 377.7,230.3 378.0,230.2 378.3,230.0 378.6,229.8 378.8,229.6 379.1,229.4 379.4,229.3 379.7,229.1 379.9,228.9 380.2,228.7 380.5,228.5 380.8,228.3 381.0,228.1 381.3,227.9 381.6,227.8 381.9,227.6 382.1,227.4 382.4,227.2 382.7,227.0 383.0,226.8 383.2,226.6 383.5,226.4 383.8,226.2 384.1,226.0 384.4,225.8 384.6,225.5 384.9,225.3 385.2,225.1 385.5,224.9 385.7,224.7 386.0,224.5 386.3,224.3 386.6,224.1 386.8,223.8 387.1,223.6 387.4,223.4 387.7,223.2 387.9,222.9 388.2,222.7 388.5,222.5 388.8,222.3 389.0,222.0 389.3,221.8 389.6,221.6 389.9,221.3 390.1,221.1 390.4,220.8 390.7,220.6 391.0,220.4 391.3,220.1 391.5,219.9 391.8,219.6 392.1,219.4 392.4,219.1 392.6,218.9 392.9,218.6 393.2,218.4 393.5,218.1 393.7,217.8 394.0,217.6 394.3,217.3 394.6,217.0 394.8,216.8 395.1,216.5 395.4,216.2 395.7,216.0 395.9,215.7 396.2,215.4 396.5,215.1 396.8,214.8 397.0,214.6 397.3,214.3 397.6,214.0 397.9,213.7 398.2,213.4 398.4,213.1 398.7,212.8 399.0,212.5 399.3,212.2 399.5,211.9 399.8,211.6 400.1,211.3 400.4,211.0 400.6,210.7 400.9,210.4 401.2,210.1 401.5,209.8 401.7,209.4 402.0,209.1 402.3,208.8 402.6,208.5 402.8,208.1 403.1,207.8 403.4,207.5 403.7,207.2 403.9,206.8 404.2,206.5 404.5,206.1 404.8,205.8 405.1,205.4 405.3,205.1 405.6,204.7 405.9,204.4 406.2,204.0 406.4,203.7 406.7,203.3 407.0,203.0 407.3,202.6 407.5,202.2 407.8,201.9 408.1,201.5 408.4,201.1 408.6,200.7 408.9,200.3 409.2,200.0 409.5,199.6 409.7,199.2 410.0,198.8 410.3,198.4 410.6,198.0 410.8,197.6 411.1,197.2 411.4,196.8 411.7,196.4 412.0,196.0 412.2,195.6 412.5,195.2 412.8,194.7 413.1,194.3 413.3,193.9 413.6,193.5 413.9,193.0 414.2,192.6 414.4,192.2 414.7,191.7 415.0,191.3 415.3,190.8 415.5,190.4 415.8,189.9 416.1,189.5 416.4,189.0 416.6,188.5 416.9,188.1 417.2,187.6 417.5,187.1 417.7,186.7 418.0,186.2 418.3,185.7 418.6,185.2 418.9,184.7 419.1,184.2 419.4,183.7 419.7,183.2 420.0,182.7 420.2,182.2 420.5,181.7 420.8,181.2 421.1,180.7 421.3,180.2 421.6,179.7 421.9,179.1 422.2,178.6 422.4,178.1 422.7,177.5 423.0,177.0 423.3,176.4 423.5,175.9 423.8,175.3 424.1,174.8 424.4,174.2 424.6,173.7 424.9,173.1 425.2,172.5" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="370.0" y1="255.7" x2="490.0" y2="255.7" stroke="#e5484d" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="432.0" y="290.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">formula says −1 ✗</text>
+<text x="604.0" y="20.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="700">F has a double pole at 0</text>
+<text x="604.0" y="38.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">F(s) = 1/s²  (ramp)</text>
+<line x1="547.0" y1="100.0" x2="648.0" y2="100.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="650.0,100.0 644.0,97.0 644.0,103.0" fill="currentColor"/>
+<line x1="604.0" y1="139.0" x2="604.0" y2="53.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="604.0,51.0 601.0,57.0 607.0,57.0" fill="currentColor"/>
+<text x="654.0" y="100.0" font-size="10" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">σ</text>
+<text x="610.0" y="51.0" font-size="10" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">jω</text>
+<rect x="547.0" y="61.0" width="57.0" height="78.0" fill="#1f9d55" fill-opacity="0.1" stroke="none"/>
+<line x1="599.5" y1="95.5" x2="608.5" y2="104.5" stroke="#8e4ec6" stroke-width="2.0"/><line x1="599.5" y1="104.5" x2="608.5" y2="95.5" stroke="#8e4ec6" stroke-width="2.0"/>
+<text x="604.0" y="152.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">poles of sF(s)</text>
+<line x1="542.0" y1="253.8" x2="672.0" y2="253.8" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="674.0,253.8 668.0,250.8 668.0,256.8" fill="currentColor"/>
+<line x1="542.0" y1="262.0" x2="542.0" y2="164.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="542.0,162.0 539.0,168.0 545.0,168.0" fill="currentColor"/>
+<text x="678.0" y="253.8" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="535.0" y="264.8" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<polyline points="542.0,253.8 542.6,253.4 543.2,253.0 543.8,252.6 544.4,252.2 545.0,251.8 545.6,251.4 546.2,251.0 546.8,250.5 547.4,250.1 548.0,249.7 548.6,249.3 549.2,248.9 549.8,248.5 550.4,248.1 551.0,247.7 551.6,247.3 552.2,246.9 552.8,246.5 553.4,246.0 554.0,245.6 554.6,245.2 555.2,244.8 555.8,244.4 556.4,244.0 557.0,243.6 557.6,243.2 558.2,242.8 558.8,242.4 559.4,242.0 560.0,241.5 560.6,241.1 561.2,240.7 561.8,240.3 562.4,239.9 563.0,239.5 563.6,239.1 564.2,238.7 564.8,238.3 565.4,237.9 566.0,237.5 566.6,237.0 567.2,236.6 567.8,236.2 568.4,235.8 569.0,235.4 569.6,235.0 570.2,234.6 570.8,234.2 571.4,233.8 572.0,233.4 572.6,233.0 573.2,232.5 573.8,232.1 574.4,231.7 575.0,231.3 575.6,230.9 576.2,230.5 576.8,230.1 577.4,229.7 578.0,229.3 578.6,228.9 579.2,228.5 579.8,228.0 580.4,227.6 581.0,227.2 581.6,226.8 582.2,226.4 582.8,226.0 583.4,225.6 584.0,225.2 584.6,224.8 585.2,224.4 585.8,224.0 586.4,223.5 587.0,223.1 587.6,222.7 588.2,222.3 588.8,221.9 589.4,221.5 590.0,221.1 590.6,220.7 591.2,220.3 591.8,219.9 592.4,219.5 593.0,219.0 593.6,218.6 594.2,218.2 594.8,217.8 595.4,217.4 596.0,217.0 596.6,216.6 597.2,216.2 597.8,215.8 598.4,215.4 599.0,215.0 599.6,214.5 600.2,214.1 600.8,213.7 601.4,213.3 602.0,212.9 602.6,212.5 603.2,212.1 603.8,211.7 604.4,211.3 605.0,210.9 605.6,210.5 606.2,210.0 606.8,209.6 607.4,209.2 608.0,208.8 608.6,208.4 609.2,208.0 609.8,207.6 610.4,207.2 611.0,206.8 611.6,206.4 612.2,206.0 612.8,205.5 613.4,205.1 614.0,204.7 614.6,204.3 615.2,203.9 615.8,203.5 616.4,203.1 617.0,202.7 617.6,202.3 618.2,201.9 618.8,201.5 619.4,201.0 620.0,200.6 620.6,200.2 621.2,199.8 621.8,199.4 622.4,199.0 623.0,198.6 623.6,198.2 624.2,197.8 624.8,197.4 625.4,197.0 626.0,196.5 626.6,196.1 627.2,195.7 627.8,195.3 628.4,194.9 629.0,194.5 629.6,194.1 630.2,193.7 630.8,193.3 631.4,192.9 632.0,192.5 632.6,192.0 633.2,191.6 633.8,191.2 634.4,190.8 635.0,190.4 635.6,190.0 636.2,189.6 636.8,189.2 637.4,188.8 638.0,188.4 638.6,188.0 639.2,187.5 639.8,187.1 640.4,186.7 641.0,186.3 641.6,185.9 642.2,185.5 642.8,185.1 643.4,184.7 644.0,184.3 644.6,183.9 645.2,183.5 645.8,183.0 646.4,182.6 647.0,182.2 647.6,181.8 648.2,181.4 648.8,181.0 649.4,180.6 650.0,180.2 650.6,179.8 651.2,179.4 651.8,179.0 652.4,178.5 653.0,178.1 653.6,177.7 654.2,177.3 654.8,176.9 655.4,176.5 656.0,176.1 656.6,175.7 657.2,175.3 657.8,174.9 658.4,174.5 659.0,174.0 659.6,173.6 660.2,173.2 660.8,172.8 661.4,172.4 662.0,172.0" fill="none" stroke="#8e4ec6" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="604.0" y="290.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="600">formula says ∞: no value ✗</text>
+<text x="345.0" y="316.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Shaded = open left half. Final value theorem is safe only if every pole of sF(s) is in the shaded part.</text>
+</svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg5-lti-response'), 1, 'System response: transfer, impulse and step', '## The transfer function
 
-For an LTI system that starts **at rest** (zero initial conditions), the output is the convolution of the input with the impulse response, $y = x * h$. In the $s$ domain:
+Chapter 2 told us that an LTI system (linear and time-invariant) is completely described by its **impulse response** $h(t)$: the output when the input is a unit impulse $\delta(t)$ and the system starts **at rest** (nothing stored in it: every capacitor uncharged, every inductor without current, every initial value zero). For any other input $x(t)$ the output is the convolution $y = x * h$.
+
+Lesson 2 proved that convolution in time is multiplication in $s$. So in the s-domain a system is just a **multiplier**:
 
 ```definition
 $$Y(s) = H(s)\,X(s), \qquad H(s) = \frac{Y(s)}{X(s)} = \mathcal L\{h(t)\}$$
-$H(s)$ is the **transfer function**; $h(t)$, the output when the input is $\delta(t)$, is the **impulse response**.
+- $H(s)$ is the **transfer function**: the ratio (output transform) ÷ (input transform), with the system starting at rest.
+- $h(t)$, the output when the input is $\delta(t)$, is the **impulse response**. Since $\mathcal L\{\delta\} = 1$, $Y = H\cdot1$: the impulse response is simply $\mathcal L^{-1}\{H(s)\}$.
 ```
 
 Three kinds of questions, three operations:
-- output from input: $Y = HX$;
+- output from input: $Y = H\,X$;
 - input from output: $X = Y/H$;
 - system from input and output: $H = Y/X$.
 
-## From a differential equation
+**Why "at rest"?** If something was stored before $t = 0$ (a charged capacitor), the output has an extra part caused by that energy, even with no input at all. That part does not scale with the input, so the ratio $Y/X$ would no longer describe the system alone. We handle stored energy separately, later in this lesson.
 
-With zero initial conditions, $\dfrac{d}{dt} \to s$:
+## From a differential equation to $H(s)$
+
+Circuits and machines are described by differential equations. The differentiation property (lesson 2) with zero initial values says $\mathcal L\{y''\} = sY(s)$, $\mathcal L\{y''''\} = s^2Y(s)$, and so on: **every $d/dt$ becomes a factor $s$**.
+
+![Four moves: the differential equation, its s-domain form, the transfer function H = Y/X, and the impulse response by inverse transform](fig:ss5-ode-to-h)
 
 ```example Impulse response from a differential equation
 :::given
-$\dfrac{dy}{dt} + 3y = 2x$.
+$\dfrac{dy}{dt} + 3y = 2x$, system at rest.
 :::find
-$h(t)$.
-:::step Transform
+$H(s)$ and $h(t)$.
+:::step Transform each term ($dy/dt \to sY$)
 $sY + 3Y = 2X$
-:::step Factor
+:::step Take $Y$ out as a common factor
 $(s + 3)Y = 2X$
 :::step $H = Y/X$
 $\dfrac{2}{s+3}$
-:::step Inverse
+:::step Inverse: $\dfrac{1}{s+a} \to e^{-at}u(t)$, times 2
 $2e^{-3t}u(t)$
 :::answer
-$h(t) = 2e^{-3t}u(t)$.
+$h(t) = 2e^{-3t}u(t)$. (GATE 2023.) The option $2e^{-3t}$ without $u(t)$ would exist before $t = 0$ too: not causal. Time constant $= 1/3$ s.
 ```
 
-## Output for a given input
+The same steps work for any order. For
+
+$$a_n\frac{d^ny}{dt^n} + \cdots + a_1\frac{dy}{dt} + a_0y = b_m\frac{d^mx}{dt^m} + \cdots + b_1\frac{dx}{dt} + b_0x$$
+
+every derivative becomes a power of $s$ on both sides, $Y$ and $X$ come out as common factors, and
+
+```formula
+$$H(s) = \frac{b_ms^m + \cdots + b_1s + b_0}{a_ns^n + \cdots + a_1s + a_0}$$
+- The **input side** of the equation gives the numerator; the **output side** gives the denominator.
+- **Characteristic equation:** denominator $= 0$. Its roots are the **poles** of the system. The roots of the numerator are the **zeros**.
+- **Order** of the system = $n$, the highest derivative of $y$ = the number of poles.
+```
+
+```example A second-order system
+:::given
+$y'''' + 3y'' + 2y = x$, at rest.
+:::find
+$h(t)$.
+:::step Transform
+$s^2Y + 3sY + 2Y = X$
+:::step $H = \dfrac{1}{s^2 + 3s + 2}$; factor (1 and 2 multiply to 2 and add to 3)
+$\dfrac{1}{(s+1)(s+2)}$
+:::step Cover-up at $-1$: $\dfrac{1}{-1+2}$; at $-2$: $\dfrac{1}{-2+1}$
+$1$ and $-1$
+:::answer
+$h(t) = (e^{-t} - e^{-2t})u(t)$: two poles, two exponential terms, both dying out.
+```
+
+```example Derivatives on the input side
+:::given
+$y'' + 2y = x'' + 3x$, at rest.
+:::find
+$h(t)$.
+:::step Transform both sides
+$(s + 2)Y = (s + 3)X$
+:::step $H = \dfrac{s+3}{s+2}$: equal degrees, so divide
+$1 + \dfrac{1}{s+2}$
+:::answer
+$h(t) = \delta(t) + e^{-2t}u(t)$. Part of the input passes straight through (the impulse), because the input''s derivative appears on the right.
+```
+
+## Impulse response and step response
+
+The unit step $u(t)$ is the running area of the unit impulse (the impulse''s area of 1 arrives at $t = 0$ and then stays collected). For an LTI system, whatever we do to the input happens to the output. So:
+
+- step input = integral of impulse input → **step response = integral of the impulse response**;
+- in $s$: $U(s) = 1/s$, so $Y_{step}(s) = H(s)\cdot\dfrac1s$ (integration = divide by $s$).
+
+```formula
+$$y_{step}(t) = \int_0^t h(\tau)\,d\tau, \qquad h(t) = \frac{d}{dt}y_{step}(t), \qquad Y_{step}(s) = \frac{H(s)}{s}, \qquad H(s) = s\,Y_{step}(s)$$
+The ramp response is the integral of the step response ($\times\frac1s$ again).
+```
+
+![Left: the impulse response h(t) = 2e^(-3t) with the area up to t shaded. Right: the step response, which is that running area, rising to 2/3 = H(0)](fig:ss5-impulse-step)
+
+For $H(s) = \dfrac{2}{s+3}$: $Y_{step} = \dfrac{2}{s(s+3)} = \dfrac{2/3}{s} - \dfrac{2/3}{s+3}$, so $y_{step} = \dfrac23(1 - e^{-3t})$. It settles at $\dfrac23 = H(0)$, the **dc gain** (lesson 4).
+
+```example Impulse response from a step response
+:::given
+The unit step response has transform $\dfrac{1}{s^2 + 4s}$.
+:::find
+The impulse response.
+:::step $H = s\times Y_{step}$; factor the bottom $s^2 + 4s = s(s+4)$
+$\dfrac{s}{s(s+4)}$
+:::step Cancel $s$
+$\dfrac{1}{s+4}$
+:::answer
+$h(t) = e^{-4t}u(t)$. (APGCL 2023. The option $\tfrac14(1 - e^{-4t})u(t)$ is the step response itself. APSC''s provisional key gave $-e^{-4t}u(t)$, but $1/(s+4)$ has no minus sign: $e^{-4t}u(t)$ is right.)
+```
+
+```example DC gain
+:::given
+$H(s) = \dfrac{1}{s + 2}$.
+:::find
+Its dc gain.
+:::step The pole $-2$ is in the left half, so the step response settles; dc gain $= H(0)$
+$\dfrac{1}{0 + 2}$
+:::answer
+$0.5$. A steady input of 1 V ends up as 0.5 V at the output.
+```
+
+## Output for any input: forced part and natural part
 
 ```example Exponential input
 :::given
 $\dfrac{dy}{dt} + \dfrac16y = 3x$, input $x = 3e^{-t/3}u(t)$, system at rest.
 :::find
 $y(t)$.
-:::step Transfer function
+:::step Transfer function: $(s + \tfrac16)Y = 3X$
 $H = \dfrac{3}{s + 1/6}$
 :::step Input transform
 $X = \dfrac{3}{s + 1/3}$
-:::step Output
-$Y = HX = \dfrac{9}{(s + 1/6)(s + 1/3)}$
+:::step Output $= H\times X$
+$Y = \dfrac{9}{(s + 1/6)(s + 1/3)}$
 :::step Cover-up at $s = -1/6$: $\dfrac{9}{-1/6 + 1/3} = \dfrac{9}{1/6}$
 $54$
 :::step Cover-up at $s = -1/3$: $\dfrac{9}{-1/3 + 1/6} = \dfrac{9}{-1/6}$
 $-54$
 :::answer
-$y(t) = 54\left(e^{-t/6} - e^{-t/3}\right)u(t)$. Check: $y(0) = 0$ ✓.
+$y(t) = 54\left(e^{-t/6} - e^{-t/3}\right)u(t)$. Check: $y(0) = 0$ ✓ (gap 2).
+```
+
+Look at where each term came from. $54e^{-t/6}$ came from the pole at $-1/6$, which belongs to the **system**. $-54e^{-t/3}$ came from the pole at $-1/3$, which belongs to the **input**. This is always so, because partial fractions give one term per pole of $Y = HX$, and the poles of $Y$ are the poles of $H$ plus the poles of $X$:
+
+```definition
+- **Forced response:** the terms from the poles of the **input** $X(s)$. They have the shape of the input.
+- **Natural response:** the terms from the poles of the **system** $H(s)$. Their shapes are the system''s own **natural modes**, the same whatever the input; the input only decides their sizes.
+```
+
+![A step into H = 2/(s+3): the forced part 2/3 (from the input''s pole at 0) plus the natural part -(2/3)e^(-3t) (from the system''s pole at -3) give the total response](fig:ss5-forced-natural)
+
+A bell is a good picture. However you strike it (with a hammer, a stick, a finger), it rings with **its own** notes: those are its natural modes, set by its shape, like the poles. How hard you strike sets only how loud each note is.
+
+### Pole position decides the shape of each mode
+
+A real pole at $p$ gives $e^{pt}$; a complex pair $\sigma \pm j\omega$ gives $e^{\sigma t}\cos(\omega t + \phi)$ (lesson 3). So the position of each pole draws the shape of its mode:
+
+![Six pole positions and the natural mode each one gives: real left (decays), origin (constant), real right (grows), complex left (decaying ringing), on the j-omega axis (rings for ever), complex right (growing ringing)](fig:ss5-pole-shapes)
+
+- The **real part** of a pole says how fast its mode dies (negative) or grows (positive). Further left = faster decay: a pole at $-a$ falls to 37 % in $1/a$ seconds (the **time constant**).
+- The **imaginary part** says how fast it rings (rad/s). On the real axis: no ringing.
+
+```formula
+**Stability (causal LTI system):** every natural mode must die out, so
+- **all poles in the open left half** → stable (a bounded input always gives a bounded output);
+- simple poles on the $j\omega$ axis, none in the right half → **marginally stable** (rings or stays for ever);
+- any pole in the right half, or a repeated pole on the $j\omega$ axis → **unstable**.
+For a causal system the ROC is to the right of the rightmost pole, so "stable" is the same as "the ROC contains the $j\omega$ axis", that is, the frequency response $H(j\omega)$ exists.
+```
+
+### Sine in, sine out
+
+Feed a **stable** system the input $e^{j\omega_0 t}$, whose transform is $\dfrac{1}{s - j\omega_0}$ (a pole on the axis at $j\omega_0$). Then $Y(s) = \dfrac{H(s)}{s - j\omega_0}$. The cover-up at $s = j\omega_0$ gives the forced term $H(j\omega_0)e^{j\omega_0 t}$; all natural terms die. Taking real parts, a cosine input gives, in the steady state,
+
+```formula
+$$\cos\omega_0 t \;\longrightarrow\; |H(j\omega_0)|\,\cos\big(\omega_0 t + \angle H(j\omega_0)\big)$$
+The size is multiplied by $|H(j\omega_0)|$ and the phase is shifted by $\angle H(j\omega_0)$ (stable system, after the natural part has died).
 ```
 
 ## Input from output
@@ -11463,93 +13472,394 @@ $y(t) = 54\left(e^{-t/6} - e^{-t/3}\right)u(t)$. Check: $y(0) = 0$ ✓.
 :::given
 $h = e^{-5t}u(t)$; output $y = (e^{-3t} - e^{-5t})u(t)$.
 :::find
-Input $x(t)$.
-:::step $Y = \dfrac{1}{s+3} - \dfrac{1}{s+5}$
+The input $x(t)$.
+:::step $Y = \dfrac{1}{s+3} - \dfrac{1}{s+5}$; common denominator, top $(s+5) - (s+3)$
 $\dfrac{2}{(s+3)(s+5)}$
 :::step System
 $H = \dfrac{1}{s+5}$
-:::step $X = Y/H$
-$\dfrac{2}{s+3}$
+:::step $X = Y/H$: dividing by $\dfrac{1}{s+5}$ is multiplying by $(s+5)$
+$\dfrac{2}{(s+3)(s+5)}\times(s+5) = \dfrac{2}{s+3}$
 :::answer
-$x(t) = 2e^{-3t}u(t)$.
+$x(t) = 2e^{-3t}u(t)$. (GATE 2014; missing the 2 from the subtraction picks $e^{-3t}u(t)$.)
 ```
 
 ```example Feeding a system its own impulse response
 :::given
 $h = e^{-2t}u(t)$; wanted output $te^{-2t}u(t)$.
 :::find
-Input.
+The input.
 :::step Transforms
 $Y = \dfrac{1}{(s+2)^2}$, $H = \dfrac{1}{s+2}$
 :::step $X = Y/H$
 $\dfrac{1}{s+2}$
 :::answer
-$x = e^{-2t}u(t)$.
+$x = e^{-2t}u(t)$. (GATE 1995.) A first-order system fed its own impulse response gives $t\,h(t)$: the input sits exactly on the system''s pole, making a double pole (resonance).
 ```
 
-## Step response and impulse response
+## When the system does not start at rest
 
-The unit step is the integral of the impulse, so:
+Then we use the full differentiation rule, with the initial values, and the answer splits into two honest parts.
 
-```formula
-$$y_{step}(t) = \int_0^t h(\tau)\,d\tau, \qquad h(t) = \frac{d}{dt}y_{step}(t), \qquad Y_{step}(s) = \frac{H(s)}{s}$$
-```
-
-```example Impulse response from a step response
+```example A charged system with a step input
 :::given
-The step response has transform $\dfrac{1}{s^2 + 4s}$.
+$\dfrac{dy}{dt} + 2y = 4u(t)$, with $y(0^-) = 1$.
 :::find
-Impulse response.
-:::step $H = s\times Y_{step}$
-$\dfrac{s}{s(s+4)}$
-:::step Cancel $s$
-$\dfrac{1}{s+4}$
+$y(t)$.
+:::step Transform, keeping the initial value: $\mathcal L\{y''\} = sY - y(0^-)$
+$sY - 1 + 2Y = \dfrac4s$
+:::step Move the 1 across and take $Y$ out
+$(s + 2)Y = \dfrac4s + 1 = \dfrac{4 + s}{s}$
+:::step Solve
+$Y = \dfrac{s+4}{s(s+2)}$
+:::step Cover-up at 0: $\dfrac{4}{2}$; at $-2$: $\dfrac{-2+4}{-2}$
+$2$ and $-1$
+:::step Back to time
+$y = 2 - e^{-2t}$
 :::answer
-$h(t) = e^{-4t}u(t)$.
+$y(t) = 2 - e^{-2t}$ for $t \ge 0$. Checks: $y(0) = 2 - 1 = 1$ ✓ (the stored value); $y(\infty) = 2 = 4\times H(0) = 4\times\dfrac12$ ✓.
+The two parts: from the stored value alone, $\dfrac{1}{s+2} \to e^{-2t}$ (**zero-input response**); from the input alone, $\dfrac{4}{s(s+2)} \to 2 - 2e^{-2t}$ (**zero-state response**). Their sum is the answer.
 ```
+
+## Systems joined together
+
+- **Cascade** (one after the other): the first output is the second input. $Y = H_2(H_1X)$, so $H = H_1H_2$. In time, the impulse responses **convolve**: $h = h_1 * h_2$.
+- **Parallel** (same input, outputs added): $Y = H_1X + H_2X$, so $H = H_1 + H_2$.
+- **Feedback** (the output, through $H_2$, is subtracted from the input): the error is $E = X - H_2Y$ and $Y = H_1E$. So $Y = H_1X - H_1H_2Y$, which gives $H = \dfrac{H_1}{1 + H_1H_2}$ (Control Systems uses this all the time).
+
+```example Two pulse systems in cascade
+:::given
+A system G has impulse response $g(t)$ = a rectangular pulse of height 1 from $t = 0$ to $t = 1$. Two G blocks are cascaded.
+:::find
+The largest value of the overall impulse response.
+:::step $G(s)$, the pulse of width 1 (lesson 1)
+$\dfrac{1 - e^{-s}}{s}$
+:::step Cascade: $H = G^2$; expand $(1 - e^{-s})^2 = 1 - 2e^{-s} + e^{-2s}$
+$\dfrac{1 - 2e^{-s} + e^{-2s}}{s^2}$
+:::step Each term is a ramp, the last two delayed (lesson 2)
+$h = t\,u(t) - 2(t-1)u(t-1) + (t-2)u(t-2)$
+:::step For $0 \le t \le 1$: $h = t$, rising to 1
+$h(1) = 1$
+:::step For $1 \le t \le 2$: $t - 2(t - 1) = 2 - t$, falling to 0; after 2: $2 - t + (t - 2) = 0$
+triangle
+:::answer
+A triangle from 0 to 2 with peak **1** at $t = 1$. (GATE 2015.) Sense check: the peak equals the full overlap area of the two unit pulses, $1\times1 = 1$.
+```
+
+![The three delayed ramps of G squared add up to a triangle with peak 1 at t = 1](fig:ss5-cascade-tri)
 
 ## Time invariance and delay
 
-Passing the input through $e^{-sT}$ (a delay of $T$) gives an output $e^{-sT}Y(s)$: the same output, delayed by $T$.
+A pure delay of $T$ seconds is the system $H(s) = e^{-sT}$. Passing any input through it gives $e^{-sT}X(s)$: the same signal, $T$ seconds later (lesson 2). On the $j\omega$ axis, $H(j\omega) = e^{-j\omega T}$ has size 1 at every frequency and phase $-\omega T$. So **a delay changes the phase only, never the size**, and the phase falls in a straight line with frequency (**linear phase**).
+
+A system is time-invariant exactly when delaying its input just delays its output: with $Y = HX$, a delayed input $e^{-sT}X$ gives $H e^{-sT}X = e^{-sT}Y$.
 
 ## The moving average: a linear-phase filter
 
-A moving average $y(t) = \dfrac1T\int_{t-T}^t u(\tau)\,d\tau$ has
+A **moving average** over a window of $T$ seconds outputs, at each instant, the average of the input over the last $T$ seconds:
 
-$$H(s) = \frac{1 - e^{-sT}}{sT}$$
+$$y(t) = \frac1T\int_{t-T}^{t} u(\tau)\,d\tau$$
 
-On the $j\omega$ axis its phase is $-\omega T/2$: it acts as a low-pass filter with a **pure delay of $T/2$**.
+(here $u(\tau)$ is the input signal, not the step; this is the letter the question uses).
+
+**Finding $H(s)$.** Let $g(t) = \int_0^t u(\tau)\,d\tau$, the running area of the input, with $G(s) = U(s)/s$. The area over the window from $t - T$ to $t$ is "area up to $t$" minus "area up to $t - T$": $\;y(t) = \dfrac1T\big[g(t) - g(t - T)\big]$. Transform, using the delay tag:
+
+$$Y(s) = \frac1T\left[G(s) - e^{-sT}G(s)\right] = \frac1T\cdot\frac{1 - e^{-sT}}{s}\,U(s) \quad\Rightarrow\quad H(s) = \frac{1 - e^{-sT}}{sT}$$
+
+**Its phase.** Put $s = j\omega$ and take out $e^{-j\omega T/2}$ from the top:
+
+$$H(j\omega) = \frac{e^{-j\omega T/2}\left(e^{j\omega T/2} - e^{-j\omega T/2}\right)}{j\omega T} = e^{-j\omega T/2}\cdot\frac{2j\sin(\omega T/2)}{j\omega T} = e^{-j\omega T/2}\cdot\frac{\sin(\omega T/2)}{\omega T/2}$$
+
+(using $e^{j\theta} - e^{-j\theta} = 2j\sin\theta$). The second factor is real (a sinc shape, positive while $\omega T/2 < \pi$); it passes low frequencies and weakens high ones, so it is a **low-pass filter**. The first factor is a **pure delay of $T/2$**: phase $-\omega T/2$. That makes sense: averaging over the last $T$ seconds "centres" the output in the middle of the window, $T/2$ in the past.
+
+![A sine of period 2T and its moving average over T: the output is the same wave delayed by T/2, a quarter period (90°), and shrunk to 2/π](fig:ss5-moving-avg)
 
 ```example Phase lag of a moving average
 :::given
-Window $T$; sine input of frequency $\dfrac{1}{2T}$ Hz.
+Window $T$; a sine input of frequency $\dfrac{1}{2T}$ Hz.
 :::find
-Phase lag.
-:::step $\omega = 2\pi\times\dfrac{1}{2T}$
+The phase lag of the output, in steady state.
+:::step Angular frequency $\omega = 2\pi f = 2\pi\times\dfrac{1}{2T}$
 $\dfrac{\pi}{T}$
-:::step Lag $= \omega T/2$
-$\dfrac{\pi}{2}$
+:::step Lag $= \omega T/2 = \dfrac{\pi}{T}\times\dfrac{T}{2}$
+$\dfrac{\pi}{2}$ rad
+:::step Check the sinc factor is positive: $\omega T/2 = \pi/2$, and $\sin(\pi/2) = 1 > 0$
+no extra 180°
 :::answer
-90°.
+$90^\circ$. (GATE 2015.) The size is multiplied by $\dfrac{\sin(\pi/2)}{\pi/2} = \dfrac{2}{\pi} \approx 0.64$. Trap: the window is $T$ but the delay is only $T/2$.
 ```
 
 ## How the exam asks it
 
 ```remember
-- $H = Y/X = \mathcal L\{h\}$ (zero initial conditions).
-- Differential equation: $d/dt \to s$.
-- $Y_{step} = H/s$; $h = dy_{step}/dt$.
-- Delay $T$ → output delayed by $T$.
-- Moving average over $T$: delay $T/2$, phase $-\omega T/2$.
+- $H = Y/X = \mathcal L\{h\}$ (system at rest). Output $Y = HX$; input $X = Y/H$.
+- Differential equation: $d/dt \to s$; input side → numerator, output side → denominator; characteristic equation = denominator = 0.
+- $Y_{step} = H/s$; $h = dy_{step}/dt$, i.e. $H = s\,Y_{step}$. dc gain $= H(0)$ = final value of the unit step response (if stable).
+- Poles of $H$ → natural modes (shape fixed by pole position); poles of $X$ → forced response.
+- Stable ⇔ all poles in the open left half ⇔ (causal) ROC contains the $j\omega$ axis.
+- Not at rest: use $sY - y(0^-)$; answer = zero-input + zero-state.
+- Cascade $H_1H_2$ (impulse responses convolve); parallel $H_1 + H_2$; feedback $H_1/(1 + H_1H_2)$.
+- Delay $T$ → $e^{-sT}$, size 1, phase $-\omega T$.
+- Moving average over $T$: $H = (1 - e^{-sT})/(sT)$; delay $T/2$, phase $-\omega T/2$, low-pass.
 ```
 
 ```watchout
 - Do not confuse $H(s)$ with $Y_{step}(s)$; they differ by a factor $s$.
 - Initial conditions must be zero for $H = Y/X$.
+- An impulse response without $u(t)$ (like $2e^{-3t}$ for all $t$) is not causal.
+- In "find the input" questions, combine the output''s fractions first; the numerator constant (like the 2) is easy to lose.
 ```
 
 **Typical GATE-style question:** A system has H(s) = 1/(s + 2). Its dc gain is (A) 1 (B) 0.5 (C) 2 (D) 0. Answer: (B)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg5-lti-response') AND cs.slug = 'main'), 'ss5-ode-to-h', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 165">
+<rect x="15.0" y="50.0" width="150.0" height="50.0" rx="6" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.1"/>
+<text x="90.0" y="75.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">dy/dt + 3y = 2x</text>
+<text x="90.0" y="118.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">differential equation</text>
+<line x1="167.0" y1="75.0" x2="177.0" y2="75.0" stroke="currentColor" stroke-width="1.4"/><polygon points="183.0,75.0 177.0,77.7 177.0,72.3" fill="currentColor"/>
+<rect x="185.0" y="50.0" width="150.0" height="50.0" rx="6" stroke="#8e4ec6" stroke-width="1.6" fill="#8e4ec6" fill-opacity="0.1"/>
+<text x="260.0" y="75.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="600">sY + 3Y = 2X</text>
+<text x="260.0" y="118.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">d/dt → s (rest at 0⁻)</text>
+<line x1="337.0" y1="75.0" x2="347.0" y2="75.0" stroke="currentColor" stroke-width="1.4"/><polygon points="353.0,75.0 347.0,77.7 347.0,72.3" fill="currentColor"/>
+<rect x="355.0" y="50.0" width="150.0" height="50.0" rx="6" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.1"/>
+<text x="430.0" y="75.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">H(s) = 2/(s + 3)</text>
+<text x="430.0" y="118.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">H = Y/X</text>
+<line x1="507.0" y1="75.0" x2="517.0" y2="75.0" stroke="currentColor" stroke-width="1.4"/><polygon points="523.0,75.0 517.0,77.7 517.0,72.3" fill="currentColor"/>
+<rect x="525.0" y="50.0" width="150.0" height="50.0" rx="6" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.1"/>
+<text x="600.0" y="75.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">h(t) = 2e⁻³ᵗ u(t)</text>
+<text x="600.0" y="118.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">inverse transform</text>
+<text x="345.0" y="25.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">From a differential equation to the impulse response, in four moves</text>
+<text x="345.0" y="150.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Calculus (derivatives) becomes algebra (multiplying by s); the algebra is solved; then we come back to time.</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg5-lti-response') AND cs.slug = 'main'), 'ss5-impulse-step', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 230">
+<line x1="40.0" y1="180.0" x2="300.0" y2="180.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="302.0,180.0 296.0,177.0 296.0,183.0" fill="currentColor"/>
+<line x1="40.0" y1="180.0" x2="40.0" y2="42.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="40.0,40.0 37.0,46.0 43.0,46.0" fill="currentColor"/>
+<text x="306.0" y="180.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="33.0" y="191.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="81.7" y1="177.0" x2="81.7" y2="183.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="81.7" y="193.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1/3</text>
+<line x1="165.0" y1="177.0" x2="165.0" y2="183.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="165.0" y="193.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="290.0" y1="177.0" x2="290.0" y2="183.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="290.0" y="193.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="37.0" y1="61.8" x2="43.0" y2="61.8" stroke="currentColor" stroke-width="1.2"/>
+<text x="34.0" y="61.8" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">2</text>
+<polygon points="40.0,180.0 40.0,61.8 40.6,63.6 41.2,65.3 41.9,67.0 42.5,68.7 43.1,70.4 43.8,72.0 44.4,73.6 45.0,75.2 45.6,76.7 46.2,78.3 46.9,79.8 47.5,81.3 48.1,82.8 48.8,84.2 49.4,85.6 50.0,87.0 50.6,88.4 51.2,89.8 51.9,91.1 52.5,92.4 53.1,93.8 53.8,95.0 54.4,96.3 55.0,97.5 55.6,98.8 56.2,100.0 56.9,101.2 57.5,102.3 58.1,103.5 58.8,104.6 59.4,105.8 60.0,106.9 60.6,108.0 61.2,109.0 61.9,110.1 62.5,111.1 63.1,112.2 63.8,113.2 64.4,114.2 65.0,115.1 65.6,116.1 66.2,117.1 66.9,118.0 67.5,118.9 68.1,119.8 68.8,120.7 69.4,121.6 70.0,122.5 70.6,123.3 71.2,124.2 71.9,125.0 72.5,125.8 73.1,126.6 73.8,127.4 74.4,128.2 75.0,129.0 75.6,129.7 76.2,130.5 76.9,131.2 77.5,132.0 78.1,132.7 78.8,133.4 79.4,134.1 80.0,134.7 80.6,135.4 81.2,136.1 81.9,136.7 82.5,137.4 83.1,138.0 83.8,138.6 84.4,139.3 85.0,139.9 85.6,140.5 86.2,141.1 86.9,141.6 87.5,142.2 88.1,142.8 88.8,143.3 89.4,143.9 90.0,144.4 90.6,144.9 91.2,145.5 91.9,146.0 92.5,146.5 93.1,147.0 93.8,147.5 94.4,148.0 95.0,148.4 95.6,148.9 96.2,149.4 96.9,149.8 97.5,150.3 98.1,150.7 98.8,151.1 99.4,151.6 100.0,152.0 100.6,152.4 101.2,152.8 101.9,153.2 102.5,153.6 103.1,154.0 103.8,154.4 104.4,154.8 105.0,155.2 105.6,155.5 106.2,155.9 106.9,156.3 107.5,156.6 108.1,157.0 108.8,157.3 109.4,157.6 110.0,158.0 110.6,158.3 111.2,158.6 111.9,158.9 112.5,159.3 113.1,159.6 113.8,159.9 114.4,160.2 115.0,160.5 115.0,180.0" fill="#1f9d55" fill-opacity="0.25" stroke="none"/>
+<polyline points="40.0,61.8 41.6,66.2 43.1,70.4 44.7,74.4 46.2,78.3 47.8,82.0 49.4,85.6 50.9,89.1 52.5,92.4 54.1,95.7 55.6,98.8 57.2,101.8 58.8,104.6 60.3,107.4 61.9,110.1 63.4,112.7 65.0,115.1 66.6,117.5 68.1,119.8 69.7,122.0 71.2,124.2 72.8,126.2 74.4,128.2 75.9,130.1 77.5,132.0 79.1,133.7 80.6,135.4 82.2,137.1 83.8,138.6 85.3,140.2 86.9,141.6 88.4,143.0 90.0,144.4 91.6,145.7 93.1,147.0 94.7,148.2 96.2,149.4 97.8,150.5 99.4,151.6 100.9,152.6 102.5,153.6 104.1,154.6 105.6,155.5 107.2,156.4 108.8,157.3 110.3,158.1 111.9,158.9 113.4,159.7 115.0,160.5 116.6,161.2 118.1,161.9 119.7,162.5 121.2,163.2 122.8,163.8 124.4,164.4 125.9,165.0 127.5,165.5 129.1,166.1 130.6,166.6 132.2,167.1 133.8,167.5 135.3,168.0 136.9,168.4 138.4,168.9 140.0,169.3 141.6,169.7 143.1,170.1 144.7,170.4 146.2,170.8 147.8,171.1 149.4,171.4 150.9,171.8 152.5,172.1 154.1,172.3 155.6,172.6 157.2,172.9 158.8,173.2 160.3,173.4 161.9,173.7 163.4,173.9 165.0,174.1 166.6,174.3 168.1,174.5 169.7,174.7 171.2,174.9 172.8,175.1 174.4,175.3 175.9,175.5 177.5,175.6 179.1,175.8 180.6,176.0 182.2,176.1 183.8,176.2 185.3,176.4 186.9,176.5 188.4,176.6 190.0,176.8 191.6,176.9 193.1,177.0 194.7,177.1 196.2,177.2 197.8,177.3 199.4,177.4 200.9,177.5 202.5,177.6 204.1,177.7 205.6,177.8 207.2,177.9 208.8,177.9 210.3,178.0 211.9,178.1 213.4,178.2 215.0,178.2 216.6,178.3 218.1,178.4 219.7,178.4 221.2,178.5 222.8,178.5 224.4,178.6 225.9,178.6 227.5,178.7 229.1,178.7 230.6,178.8 232.2,178.8 233.8,178.9 235.3,178.9 236.9,179.0 238.4,179.0 240.0,179.0 241.6,179.1 243.1,179.1 244.7,179.1 246.2,179.2 247.8,179.2 249.4,179.2 250.9,179.3 252.5,179.3 254.1,179.3 255.6,179.3 257.2,179.4 258.8,179.4 260.3,179.4 261.9,179.4 263.4,179.4 265.0,179.5 266.6,179.5 268.1,179.5 269.7,179.5 271.2,179.5 272.8,179.6 274.4,179.6 275.9,179.6 277.5,179.6 279.1,179.6 280.6,179.6 282.2,179.6 283.8,179.7 285.3,179.7 286.9,179.7 288.4,179.7 290.0,179.7" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="165.0" y="25.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">impulse response h(t) = 2e⁻³ᵗ</text>
+<text x="127.2" y="147.5" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">area up to t</text>
+<line x1="400.0" y1="180.0" x2="660.0" y2="180.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="662.0,180.0 656.0,177.0 656.0,183.0" fill="currentColor"/>
+<line x1="400.0" y1="180.0" x2="400.0" y2="42.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="400.0,40.0 397.0,46.0 403.0,46.0" fill="currentColor"/>
+<text x="666.0" y="180.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="393.0" y="191.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="441.7" y1="177.0" x2="441.7" y2="183.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="441.7" y="193.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1/3</text>
+<line x1="525.0" y1="177.0" x2="525.0" y2="183.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="525.0" y="193.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="650.0" y1="177.0" x2="650.0" y2="183.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="650.0" y="193.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="397.0" y1="71.7" x2="403.0" y2="71.7" stroke="currentColor" stroke-width="1.2"/>
+<text x="394.0" y="71.7" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">2/3</text>
+<line x1="400.0" y1="71.7" x2="650.0" y2="71.7" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 3"/>
+<polyline points="400.0,180.0 401.6,176.0 403.1,172.2 404.7,168.5 406.2,164.9 407.8,161.5 409.4,158.2 410.9,155.0 412.5,151.9 414.1,149.0 415.6,146.1 417.2,143.4 418.8,140.7 420.3,138.2 421.9,135.8 423.4,133.4 425.0,131.1 426.6,128.9 428.1,126.8 429.7,124.8 431.2,122.8 432.8,121.0 434.4,119.1 435.9,117.4 437.5,115.7 439.1,114.1 440.6,112.5 442.2,111.0 443.8,109.6 445.3,108.2 446.9,106.8 448.4,105.5 450.0,104.3 451.6,103.1 453.1,101.9 454.7,100.8 456.2,99.8 457.8,98.7 459.4,97.7 460.9,96.8 462.5,95.8 464.1,94.9 465.6,94.1 467.2,93.3 468.8,92.5 470.3,91.7 471.9,91.0 473.4,90.3 475.0,89.6 476.6,88.9 478.1,88.3 479.7,87.7 481.2,87.1 482.8,86.5 484.4,86.0 485.9,85.4 487.5,84.9 489.1,84.4 490.6,84.0 492.2,83.5 493.8,83.1 495.3,82.7 496.9,82.3 498.4,81.9 500.0,81.5 501.6,81.1 503.1,80.8 504.7,80.4 506.2,80.1 507.8,79.8 509.4,79.5 510.9,79.2 512.5,78.9 514.1,78.7 515.6,78.4 517.2,78.2 518.8,77.9 520.3,77.7 521.9,77.5 523.4,77.3 525.0,77.1 526.6,76.9 528.1,76.7 529.7,76.5 531.2,76.3 532.8,76.1 534.4,76.0 535.9,75.8 537.5,75.7 539.1,75.5 540.6,75.4 542.2,75.2 543.8,75.1 545.3,75.0 546.9,74.9 548.4,74.7 550.0,74.6 551.6,74.5 553.1,74.4 554.7,74.3 556.2,74.2 557.8,74.1 559.4,74.0 560.9,73.9 562.5,73.9 564.1,73.8 565.6,73.7 567.2,73.6 568.8,73.6 570.3,73.5 571.9,73.4 573.4,73.4 575.0,73.3 576.6,73.2 578.1,73.2 579.7,73.1 581.2,73.1 582.8,73.0 584.4,73.0 585.9,72.9 587.5,72.9 589.1,72.8 590.6,72.8 592.2,72.7 593.8,72.7 595.3,72.7 596.9,72.6 598.4,72.6 600.0,72.6 601.6,72.5 603.1,72.5 604.7,72.5 606.2,72.4 607.8,72.4 609.4,72.4 610.9,72.4 612.5,72.3 614.1,72.3 615.6,72.3 617.2,72.3 618.8,72.2 620.3,72.2 621.9,72.2 623.4,72.2 625.0,72.2 626.6,72.1 628.1,72.1 629.7,72.1 631.2,72.1 632.8,72.1 634.4,72.1 635.9,72.0 637.5,72.0 639.1,72.0 640.6,72.0 642.2,72.0 643.8,72.0 645.3,72.0 646.9,72.0 648.4,71.9 650.0,71.9" fill="none" stroke="#1f9d55" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="475.0" cy="89.6" r="4" fill="#1f9d55"/>
+<text x="525.0" y="25.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">step response = (2/3)(1 − e⁻³ᵗ)</text>
+<text x="443.8" y="59.7" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">final value 2/3 = H(0) = dc gain</text>
+<text x="345.0" y="215.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Step response = running area of h(t)  (in s: H(s)/s).   h(t) = slope of the step response  (in s: × s).</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg5-lti-response') AND cs.slug = 'main'), 'ss5-forced-natural', '<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 255">
+<line x1="60.0" y1="130.0" x2="500.0" y2="130.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="502.0,130.0 496.0,127.0 496.0,133.0" fill="currentColor"/>
+<line x1="60.0" y1="205.0" x2="60.0" y2="37.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="60.0,35.0 57.0,41.0 63.0,41.0" fill="currentColor"/>
+<text x="506.0" y="130.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="53.0" y="141.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="131.7" y1="127.0" x2="131.7" y2="133.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="131.7" y="143.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1/3</text>
+<line x1="275.0" y1="127.0" x2="275.0" y2="133.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="275.0" y="143.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="490.0" y1="127.0" x2="490.0" y2="133.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="490.0" y="143.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="57.0" y1="63.3" x2="63.0" y2="63.3" stroke="currentColor" stroke-width="1.2"/>
+<text x="54.0" y="63.3" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">2/3</text>
+<line x1="57.0" y1="196.7" x2="63.0" y2="196.7" stroke="currentColor" stroke-width="1.2"/>
+<text x="54.0" y="196.7" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">−2/3</text>
+<line x1="60.0" y1="63.3" x2="490.0" y2="63.3" stroke="#1f9d55" stroke-width="2.0" stroke-dasharray="6 4"/>
+<polyline points="60.0,196.7 62.7,194.2 65.4,191.8 68.1,189.6 70.8,187.4 73.4,185.3 76.1,183.2 78.8,181.3 81.5,179.4 84.2,177.6 86.9,175.8 89.6,174.1 92.2,172.5 94.9,170.9 97.6,169.4 100.3,168.0 103.0,166.6 105.7,165.2 108.4,163.9 111.1,162.7 113.8,161.5 116.4,160.3 119.1,159.2 121.8,158.1 124.5,157.1 127.2,156.1 129.9,155.1 132.6,154.2 135.2,153.3 137.9,152.5 140.6,151.6 143.3,150.8 146.0,150.1 148.7,149.3 151.4,148.6 154.1,147.9 156.8,147.3 159.4,146.6 162.1,146.0 164.8,145.4 167.5,144.9 170.2,144.3 172.9,143.8 175.6,143.3 178.2,142.8 180.9,142.3 183.6,141.9 186.3,141.4 189.0,141.0 191.7,140.6 194.4,140.2 197.1,139.8 199.8,139.5 202.4,139.1 205.1,138.8 207.8,138.5 210.5,138.2 213.2,137.9 215.9,137.6 218.6,137.3 221.2,137.0 223.9,136.8 226.6,136.5 229.3,136.3 232.0,136.0 234.7,135.8 237.4,135.6 240.1,135.4 242.8,135.2 245.4,135.0 248.1,134.8 250.8,134.7 253.5,134.5 256.2,134.3 258.9,134.2 261.6,134.0 264.2,133.9 266.9,133.7 269.6,133.6 272.3,133.4 275.0,133.3 277.7,133.2 280.4,133.1 283.1,133.0 285.8,132.9 288.4,132.8 291.1,132.7 293.8,132.6 296.5,132.5 299.2,132.4 301.9,132.3 304.6,132.2 307.2,132.1 309.9,132.0 312.6,132.0 315.3,131.9 318.0,131.8 320.7,131.8 323.4,131.7 326.1,131.6 328.8,131.6 331.4,131.5 334.1,131.5 336.8,131.4 339.5,131.3 342.2,131.3 344.9,131.3 347.6,131.2 350.2,131.2 352.9,131.1 355.6,131.1 358.3,131.0 361.0,131.0 363.7,131.0 366.4,130.9 369.1,130.9 371.8,130.9 374.4,130.8 377.1,130.8 379.8,130.8 382.5,130.7 385.2,130.7 387.9,130.7 390.6,130.7 393.2,130.6 395.9,130.6 398.6,130.6 401.3,130.6 404.0,130.5 406.7,130.5 409.4,130.5 412.1,130.5 414.8,130.5 417.4,130.5 420.1,130.4 422.8,130.4 425.5,130.4 428.2,130.4 430.9,130.4 433.6,130.4 436.2,130.3 438.9,130.3 441.6,130.3 444.3,130.3 447.0,130.3 449.7,130.3 452.4,130.3 455.1,130.3 457.8,130.3 460.4,130.2 463.1,130.2 465.8,130.2 468.5,130.2 471.2,130.2 473.9,130.2 476.6,130.2 479.2,130.2 481.9,130.2 484.6,130.2 487.3,130.2 490.0,130.2" fill="none" stroke="#e5484d" stroke-width="2.0" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<polyline points="60.0,130.0 62.7,127.5 65.4,125.2 68.1,122.9 70.8,120.7 73.4,118.6 76.1,116.6 78.8,114.6 81.5,112.7 84.2,110.9 86.9,109.2 89.6,107.5 92.2,105.8 94.9,104.3 97.6,102.8 100.3,101.3 103.0,99.9 105.7,98.6 108.4,97.3 111.1,96.0 113.8,94.8 116.4,93.7 119.1,92.5 121.8,91.5 124.5,90.4 127.2,89.4 129.9,88.5 132.6,87.6 135.2,86.7 137.9,85.8 140.6,85.0 143.3,84.2 146.0,83.4 148.7,82.7 151.4,82.0 154.1,81.3 156.8,80.6 159.4,80.0 162.1,79.4 164.8,78.8 167.5,78.2 170.2,77.7 172.9,77.1 175.6,76.6 178.2,76.1 180.9,75.7 183.6,75.2 186.3,74.8 189.0,74.4 191.7,73.9 194.4,73.6 197.1,73.2 199.8,72.8 202.4,72.5 205.1,72.1 207.8,71.8 210.5,71.5 213.2,71.2 215.9,70.9 218.6,70.6 221.2,70.4 223.9,70.1 226.6,69.9 229.3,69.6 232.0,69.4 234.7,69.2 237.4,68.9 240.1,68.7 242.8,68.5 245.4,68.3 248.1,68.2 250.8,68.0 253.5,67.8 256.2,67.6 258.9,67.5 261.6,67.3 264.2,67.2 266.9,67.0 269.6,66.9 272.3,66.8 275.0,66.7 277.7,66.5 280.4,66.4 283.1,66.3 285.8,66.2 288.4,66.1 291.1,66.0 293.8,65.9 296.5,65.8 299.2,65.7 301.9,65.6 304.6,65.5 307.2,65.4 309.9,65.4 312.6,65.3 315.3,65.2 318.0,65.2 320.7,65.1 323.4,65.0 326.1,65.0 328.8,64.9 331.4,64.8 334.1,64.8 336.8,64.7 339.5,64.7 342.2,64.6 344.9,64.6 347.6,64.5 350.2,64.5 352.9,64.5 355.6,64.4 358.3,64.4 361.0,64.3 363.7,64.3 366.4,64.3 369.1,64.2 371.8,64.2 374.4,64.2 377.1,64.1 379.8,64.1 382.5,64.1 385.2,64.0 387.9,64.0 390.6,64.0 393.2,64.0 395.9,63.9 398.6,63.9 401.3,63.9 404.0,63.9 406.7,63.9 409.4,63.8 412.1,63.8 414.8,63.8 417.4,63.8 420.1,63.8 422.8,63.8 425.5,63.7 428.2,63.7 430.9,63.7 433.6,63.7 436.2,63.7 438.9,63.7 441.6,63.7 444.3,63.6 447.0,63.6 449.7,63.6 452.4,63.6 455.1,63.6 457.8,63.6 460.4,63.6 463.1,63.6 465.8,63.6 468.5,63.6 471.2,63.5 473.9,63.5 476.6,63.5 479.2,63.5 481.9,63.5 484.6,63.5 487.3,63.5 490.0,63.5" fill="none" stroke="#2f6bff" stroke-width="2.8" stroke-linejoin="round"/>
+<text x="605.0" y="70.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">forced part 2/3</text>
+<text x="605.0" y="85.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">from the input''s</text>
+<text x="605.0" y="100.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">pole at s = 0</text>
+<text x="605.0" y="140.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">natural part −(2/3)e⁻³ᵗ</text>
+<text x="605.0" y="155.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">from the system''s</text>
+<text x="605.0" y="170.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">pole at s = −3</text>
+<text x="275.0" y="80.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="600">total y(t)</text>
+<text x="345.0" y="240.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Every response = (terms from the input''s poles) + (terms from the system''s poles, the natural modes).</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg5-lti-response') AND cs.slug = 'main'), 'ss5-pole-shapes', '<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 375">
+<text x="115.0" y="28.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">real, left half</text>
+<line x1="18.6" y1="105.0" x2="96.8" y2="105.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="98.8,105.0 92.8,102.0 92.8,108.0" fill="currentColor"/>
+<line x1="60.0" y1="151.8" x2="60.0" y2="50.2" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="60.0,48.2 57.0,54.2 63.0,54.2" fill="currentColor"/>
+<text x="102.8" y="105.0" font-size="10" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">σ</text>
+<text x="66.0" y="48.2" font-size="10" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">jω</text>
+<line x1="28.5" y1="100.5" x2="37.5" y2="109.5" stroke="#1f9d55" stroke-width="2.0"/><line x1="28.5" y1="109.5" x2="37.5" y2="100.5" stroke="#1f9d55" stroke-width="2.0"/>
+<line x1="122.0" y1="105.0" x2="227.0" y2="105.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="229.0,105.0 223.0,102.0 223.0,108.0" fill="currentColor"/>
+<line x1="122.0" y1="145.0" x2="122.0" y2="57.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="122.0,55.0 119.0,61.0 125.0,61.0" fill="currentColor"/>
+<text x="233.0" y="105.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<polyline points="122.0,70.2 122.4,70.7 122.8,71.2 123.1,71.7 123.5,72.2 123.9,72.7 124.3,73.2 124.7,73.7 125.0,74.2 125.4,74.6 125.8,75.1 126.2,75.5 126.6,75.9 126.9,76.4 127.3,76.8 127.7,77.2 128.1,77.6 128.5,78.0 128.8,78.4 129.2,78.8 129.6,79.2 130.0,79.6 130.4,80.0 130.7,80.4 131.1,80.7 131.5,81.1 131.9,81.5 132.3,81.8 132.6,82.1 133.0,82.5 133.4,82.8 133.8,83.2 134.2,83.5 134.5,83.8 134.9,84.1 135.3,84.4 135.7,84.7 136.1,85.0 136.4,85.3 136.8,85.6 137.2,85.9 137.6,86.2 138.0,86.5 138.3,86.8 138.7,87.0 139.1,87.3 139.5,87.6 139.9,87.8 140.2,88.1 140.6,88.3 141.0,88.6 141.4,88.8 141.8,89.1 142.1,89.3 142.5,89.5 142.9,89.8 143.3,90.0 143.7,90.2 144.0,90.4 144.4,90.6 144.8,90.9 145.2,91.1 145.6,91.3 145.9,91.5 146.3,91.7 146.7,91.9 147.1,92.1 147.5,92.3 147.8,92.5 148.2,92.6 148.6,92.8 149.0,93.0 149.4,93.2 149.7,93.4 150.1,93.5 150.5,93.7 150.9,93.9 151.3,94.0 151.6,94.2 152.0,94.4 152.4,94.5 152.8,94.7 153.2,94.8 153.5,95.0 153.9,95.1 154.3,95.3 154.7,95.4 155.1,95.6 155.4,95.7 155.8,95.8 156.2,96.0 156.6,96.1 157.0,96.2 157.3,96.4 157.7,96.5 158.1,96.6 158.5,96.8 158.9,96.9 159.2,97.0 159.6,97.1 160.0,97.2 160.4,97.4 160.8,97.5 161.1,97.6 161.5,97.7 161.9,97.8 162.3,97.9 162.7,98.0 163.0,98.1 163.4,98.2 163.8,98.3 164.2,98.4 164.6,98.5 164.9,98.6 165.3,98.7 165.7,98.8 166.1,98.9 166.5,99.0 166.8,99.1 167.2,99.2 167.6,99.3 168.0,99.3 168.4,99.4 168.7,99.5 169.1,99.6 169.5,99.7 169.9,99.7 170.3,99.8 170.6,99.9 171.0,100.0 171.4,100.1 171.8,100.1 172.2,100.2 172.5,100.3 172.9,100.3 173.3,100.4 173.7,100.5 174.1,100.5 174.4,100.6 174.8,100.7 175.2,100.7 175.6,100.8 176.0,100.9 176.3,100.9 176.7,101.0 177.1,101.0 177.5,101.1 177.9,101.2 178.2,101.2 178.6,101.3 179.0,101.3 179.4,101.4 179.8,101.4 180.1,101.5 180.5,101.5 180.9,101.6 181.3,101.6 181.7,101.7 182.0,101.7 182.4,101.8 182.8,101.8 183.2,101.9 183.6,101.9 183.9,102.0 184.3,102.0 184.7,102.1 185.1,102.1 185.5,102.2 185.8,102.2 186.2,102.2 186.6,102.3 187.0,102.3 187.4,102.4 187.7,102.4 188.1,102.4 188.5,102.5 188.9,102.5 189.3,102.6 189.6,102.6 190.0,102.6 190.4,102.7 190.8,102.7 191.2,102.7 191.5,102.8 191.9,102.8 192.3,102.8 192.7,102.9 193.1,102.9 193.4,102.9 193.8,103.0 194.2,103.0 194.6,103.0 195.0,103.0 195.3,103.1 195.7,103.1 196.1,103.1 196.5,103.2 196.9,103.2 197.2,103.2 197.6,103.2 198.0,103.3 198.4,103.3 198.8,103.3 199.1,103.3 199.5,103.4 199.9,103.4 200.3,103.4 200.7,103.4 201.0,103.5 201.4,103.5 201.8,103.5 202.2,103.5 202.6,103.6 202.9,103.6 203.3,103.6 203.7,103.6 204.1,103.6 204.5,103.7 204.8,103.7 205.2,103.7 205.6,103.7 206.0,103.7 206.4,103.8 206.7,103.8 207.1,103.8 207.5,103.8 207.9,103.8 208.3,103.8 208.6,103.9 209.0,103.9 209.4,103.9 209.8,103.9 210.2,103.9 210.5,103.9 210.9,104.0 211.3,104.0 211.7,104.0 212.1,104.0 212.4,104.0 212.8,104.0 213.2,104.0 213.6,104.1 214.0,104.1 214.3,104.1 214.7,104.1 215.1,104.1 215.5,104.1 215.9,104.1 216.2,104.2 216.6,104.2 217.0,104.2" fill="none" stroke="#1f9d55" stroke-width="2.0" stroke-linejoin="round"/>
+<text x="115.0" y="170.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">decays: stable</text>
+<text x="337.0" y="28.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="700">at the origin</text>
+<line x1="240.6" y1="105.0" x2="318.8" y2="105.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="320.8,105.0 314.8,102.0 314.8,108.0" fill="currentColor"/>
+<line x1="282.0" y1="151.8" x2="282.0" y2="50.2" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="282.0,48.2 279.0,54.2 285.0,54.2" fill="currentColor"/>
+<text x="324.8" y="105.0" font-size="10" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">σ</text>
+<text x="288.0" y="48.2" font-size="10" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">jω</text>
+<line x1="277.5" y1="100.5" x2="286.5" y2="109.5" stroke="#d9822b" stroke-width="2.0"/><line x1="277.5" y1="109.5" x2="286.5" y2="100.5" stroke="#d9822b" stroke-width="2.0"/>
+<line x1="344.0" y1="105.0" x2="449.0" y2="105.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="451.0,105.0 445.0,102.0 445.0,108.0" fill="currentColor"/>
+<line x1="344.0" y1="145.0" x2="344.0" y2="57.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="344.0,55.0 341.0,61.0 347.0,61.0" fill="currentColor"/>
+<text x="455.0" y="105.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<polyline points="344.0,70.2 344.4,70.2 344.8,70.2 345.1,70.2 345.5,70.2 345.9,70.2 346.3,70.2 346.7,70.2 347.0,70.2 347.4,70.2 347.8,70.2 348.2,70.2 348.6,70.2 348.9,70.2 349.3,70.2 349.7,70.2 350.1,70.2 350.5,70.2 350.8,70.2 351.2,70.2 351.6,70.2 352.0,70.2 352.4,70.2 352.7,70.2 353.1,70.2 353.5,70.2 353.9,70.2 354.3,70.2 354.6,70.2 355.0,70.2 355.4,70.2 355.8,70.2 356.2,70.2 356.5,70.2 356.9,70.2 357.3,70.2 357.7,70.2 358.1,70.2 358.4,70.2 358.8,70.2 359.2,70.2 359.6,70.2 360.0,70.2 360.3,70.2 360.7,70.2 361.1,70.2 361.5,70.2 361.9,70.2 362.2,70.2 362.6,70.2 363.0,70.2 363.4,70.2 363.8,70.2 364.1,70.2 364.5,70.2 364.9,70.2 365.3,70.2 365.7,70.2 366.0,70.2 366.4,70.2 366.8,70.2 367.2,70.2 367.6,70.2 367.9,70.2 368.3,70.2 368.7,70.2 369.1,70.2 369.5,70.2 369.8,70.2 370.2,70.2 370.6,70.2 371.0,70.2 371.4,70.2 371.7,70.2 372.1,70.2 372.5,70.2 372.9,70.2 373.3,70.2 373.6,70.2 374.0,70.2 374.4,70.2 374.8,70.2 375.2,70.2 375.5,70.2 375.9,70.2 376.3,70.2 376.7,70.2 377.1,70.2 377.4,70.2 377.8,70.2 378.2,70.2 378.6,70.2 379.0,70.2 379.3,70.2 379.7,70.2 380.1,70.2 380.5,70.2 380.9,70.2 381.2,70.2 381.6,70.2 382.0,70.2 382.4,70.2 382.8,70.2 383.1,70.2 383.5,70.2 383.9,70.2 384.3,70.2 384.7,70.2 385.0,70.2 385.4,70.2 385.8,70.2 386.2,70.2 386.6,70.2 386.9,70.2 387.3,70.2 387.7,70.2 388.1,70.2 388.5,70.2 388.8,70.2 389.2,70.2 389.6,70.2 390.0,70.2 390.4,70.2 390.7,70.2 391.1,70.2 391.5,70.2 391.9,70.2 392.3,70.2 392.6,70.2 393.0,70.2 393.4,70.2 393.8,70.2 394.2,70.2 394.5,70.2 394.9,70.2 395.3,70.2 395.7,70.2 396.1,70.2 396.4,70.2 396.8,70.2 397.2,70.2 397.6,70.2 398.0,70.2 398.3,70.2 398.7,70.2 399.1,70.2 399.5,70.2 399.9,70.2 400.2,70.2 400.6,70.2 401.0,70.2 401.4,70.2 401.8,70.2 402.1,70.2 402.5,70.2 402.9,70.2 403.3,70.2 403.7,70.2 404.0,70.2 404.4,70.2 404.8,70.2 405.2,70.2 405.6,70.2 405.9,70.2 406.3,70.2 406.7,70.2 407.1,70.2 407.5,70.2 407.8,70.2 408.2,70.2 408.6,70.2 409.0,70.2 409.4,70.2 409.7,70.2 410.1,70.2 410.5,70.2 410.9,70.2 411.3,70.2 411.6,70.2 412.0,70.2 412.4,70.2 412.8,70.2 413.2,70.2 413.5,70.2 413.9,70.2 414.3,70.2 414.7,70.2 415.1,70.2 415.4,70.2 415.8,70.2 416.2,70.2 416.6,70.2 417.0,70.2 417.3,70.2 417.7,70.2 418.1,70.2 418.5,70.2 418.9,70.2 419.2,70.2 419.6,70.2 420.0,70.2 420.4,70.2 420.8,70.2 421.1,70.2 421.5,70.2 421.9,70.2 422.3,70.2 422.7,70.2 423.0,70.2 423.4,70.2 423.8,70.2 424.2,70.2 424.6,70.2 424.9,70.2 425.3,70.2 425.7,70.2 426.1,70.2 426.5,70.2 426.8,70.2 427.2,70.2 427.6,70.2 428.0,70.2 428.4,70.2 428.7,70.2 429.1,70.2 429.5,70.2 429.9,70.2 430.3,70.2 430.6,70.2 431.0,70.2 431.4,70.2 431.8,70.2 432.2,70.2 432.5,70.2 432.9,70.2 433.3,70.2 433.7,70.2 434.1,70.2 434.4,70.2 434.8,70.2 435.2,70.2 435.6,70.2 436.0,70.2 436.3,70.2 436.7,70.2 437.1,70.2 437.5,70.2 437.9,70.2 438.2,70.2 438.6,70.2 439.0,70.2" fill="none" stroke="#d9822b" stroke-width="2.0" stroke-linejoin="round"/>
+<text x="337.0" y="170.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">stays constant</text>
+<text x="559.0" y="28.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">real, right half</text>
+<line x1="462.6" y1="105.0" x2="540.8" y2="105.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="542.8,105.0 536.8,102.0 536.8,108.0" fill="currentColor"/>
+<line x1="504.0" y1="151.8" x2="504.0" y2="50.2" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="504.0,48.2 501.0,54.2 507.0,54.2" fill="currentColor"/>
+<text x="546.8" y="105.0" font-size="10" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">σ</text>
+<text x="510.0" y="48.2" font-size="10" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">jω</text>
+<line x1="517.5" y1="100.5" x2="526.5" y2="109.5" stroke="#e5484d" stroke-width="2.0"/><line x1="517.5" y1="109.5" x2="526.5" y2="100.5" stroke="#e5484d" stroke-width="2.0"/>
+<line x1="566.0" y1="105.0" x2="671.0" y2="105.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="673.0,105.0 667.0,102.0 667.0,108.0" fill="currentColor"/>
+<line x1="566.0" y1="145.0" x2="566.0" y2="57.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="566.0,55.0 563.0,61.0 569.0,61.0" fill="currentColor"/>
+<text x="677.0" y="105.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<polyline points="566.0,102.1 566.4,102.1 566.8,102.1 567.1,102.1 567.5,102.0 567.9,102.0 568.3,102.0 568.7,101.9 569.0,101.9 569.4,101.9 569.8,101.8 570.2,101.8 570.6,101.8 570.9,101.7 571.3,101.7 571.7,101.7 572.1,101.6 572.5,101.6 572.8,101.6 573.2,101.5 573.6,101.5 574.0,101.5 574.4,101.4 574.7,101.4 575.1,101.4 575.5,101.3 575.9,101.3 576.3,101.3 576.6,101.2 577.0,101.2 577.4,101.1 577.8,101.1 578.2,101.1 578.5,101.0 578.9,101.0 579.3,100.9 579.7,100.9 580.1,100.9 580.4,100.8 580.8,100.8 581.2,100.7 581.6,100.7 582.0,100.7 582.3,100.6 582.7,100.6 583.1,100.5 583.5,100.5 583.9,100.4 584.2,100.4 584.6,100.3 585.0,100.3 585.4,100.2 585.8,100.2 586.1,100.1 586.5,100.1 586.9,100.1 587.3,100.0 587.7,100.0 588.0,99.9 588.4,99.8 588.8,99.8 589.2,99.7 589.6,99.7 589.9,99.6 590.3,99.6 590.7,99.5 591.1,99.5 591.5,99.4 591.8,99.4 592.2,99.3 592.6,99.3 593.0,99.2 593.4,99.1 593.7,99.1 594.1,99.0 594.5,99.0 594.9,98.9 595.3,98.8 595.6,98.8 596.0,98.7 596.4,98.6 596.8,98.6 597.2,98.5 597.5,98.5 597.9,98.4 598.3,98.3 598.7,98.3 599.1,98.2 599.4,98.1 599.8,98.0 600.2,98.0 600.6,97.9 601.0,97.8 601.3,97.8 601.7,97.7 602.1,97.6 602.5,97.5 602.9,97.5 603.2,97.4 603.6,97.3 604.0,97.2 604.4,97.2 604.8,97.1 605.1,97.0 605.5,96.9 605.9,96.8 606.3,96.8 606.7,96.7 607.0,96.6 607.4,96.5 607.8,96.4 608.2,96.3 608.6,96.2 608.9,96.2 609.3,96.1 609.7,96.0 610.1,95.9 610.5,95.8 610.8,95.7 611.2,95.6 611.6,95.5 612.0,95.4 612.4,95.3 612.7,95.2 613.1,95.1 613.5,95.0 613.9,94.9 614.3,94.8 614.6,94.7 615.0,94.6 615.4,94.5 615.8,94.4 616.2,94.3 616.5,94.2 616.9,94.1 617.3,94.0 617.7,93.9 618.1,93.8 618.4,93.7 618.8,93.5 619.2,93.4 619.6,93.3 620.0,93.2 620.3,93.1 620.7,92.9 621.1,92.8 621.5,92.7 621.9,92.6 622.2,92.5 622.6,92.3 623.0,92.2 623.4,92.1 623.8,91.9 624.1,91.8 624.5,91.7 624.9,91.5 625.3,91.4 625.7,91.3 626.0,91.1 626.4,91.0 626.8,90.9 627.2,90.7 627.6,90.6 627.9,90.4 628.3,90.3 628.7,90.1 629.1,90.0 629.5,89.8 629.8,89.7 630.2,89.5 630.6,89.4 631.0,89.2 631.4,89.1 631.7,88.9 632.1,88.7 632.5,88.6 632.9,88.4 633.3,88.2 633.6,88.1 634.0,87.9 634.4,87.7 634.8,87.6 635.2,87.4 635.5,87.2 635.9,87.0 636.3,86.8 636.7,86.7 637.1,86.5 637.4,86.3 637.8,86.1 638.2,85.9 638.6,85.7 639.0,85.5 639.3,85.3 639.7,85.1 640.1,84.9 640.5,84.7 640.9,84.5 641.2,84.3 641.6,84.1 642.0,83.9 642.4,83.7 642.8,83.5 643.1,83.3 643.5,83.0 643.9,82.8 644.3,82.6 644.7,82.4 645.0,82.1 645.4,81.9 645.8,81.7 646.2,81.5 646.6,81.2 646.9,81.0 647.3,80.7 647.7,80.5 648.1,80.2 648.5,80.0 648.8,79.7 649.2,79.5 649.6,79.2 650.0,79.0 650.4,78.7 650.7,78.4 651.1,78.2 651.5,77.9 651.9,77.6 652.3,77.4 652.6,77.1 653.0,76.8 653.4,76.5 653.8,76.2 654.2,75.9 654.5,75.7 654.9,75.4 655.3,75.1 655.7,74.8 656.1,74.5 656.4,74.2 656.8,73.8 657.2,73.5 657.6,73.2 658.0,72.9 658.3,72.6 658.7,72.2 659.1,71.9 659.5,71.6 659.9,71.2 660.2,70.9 660.6,70.6 661.0,70.2" fill="none" stroke="#e5484d" stroke-width="2.0" stroke-linejoin="round"/>
+<text x="559.0" y="170.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">grows: unstable</text>
+<text x="115.0" y="203.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">complex, left half</text>
+<line x1="18.6" y1="280.0" x2="96.8" y2="280.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="98.8,280.0 92.8,277.0 92.8,283.0" fill="currentColor"/>
+<line x1="60.0" y1="326.8" x2="60.0" y2="225.2" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="60.0,223.2 57.0,229.2 63.0,229.2" fill="currentColor"/>
+<text x="102.8" y="280.0" font-size="10" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">σ</text>
+<text x="66.0" y="223.2" font-size="10" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">jω</text>
+<line x1="42.9" y1="239.5" x2="51.9" y2="248.5" stroke="#1f9d55" stroke-width="2.0"/><line x1="42.9" y1="248.5" x2="51.9" y2="239.5" stroke="#1f9d55" stroke-width="2.0"/>
+<line x1="42.9" y1="311.5" x2="51.9" y2="320.5" stroke="#1f9d55" stroke-width="2.0"/><line x1="42.9" y1="320.5" x2="51.9" y2="311.5" stroke="#1f9d55" stroke-width="2.0"/>
+<line x1="122.0" y1="280.0" x2="227.0" y2="280.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="229.0,280.0 223.0,277.0 223.0,283.0" fill="currentColor"/>
+<line x1="122.0" y1="320.0" x2="122.0" y2="232.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="122.0,230.0 119.0,236.0 125.0,236.0" fill="currentColor"/>
+<text x="233.0" y="280.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<polyline points="122.0,245.2 122.4,245.5 122.8,245.9 123.1,246.5 123.5,247.1 123.9,247.9 124.3,248.8 124.7,249.8 125.0,250.8 125.4,252.0 125.8,253.2 126.2,254.6 126.6,256.0 126.9,257.4 127.3,259.0 127.7,260.5 128.1,262.2 128.5,263.8 128.8,265.5 129.2,267.3 129.6,269.0 130.0,270.8 130.4,272.6 130.7,274.4 131.1,276.2 131.5,277.9 131.9,279.7 132.3,281.4 132.6,283.1 133.0,284.8 133.4,286.4 133.8,288.0 134.2,289.5 134.5,291.0 134.9,292.4 135.3,293.7 135.7,295.0 136.1,296.2 136.4,297.4 136.8,298.4 137.2,299.4 137.6,300.3 138.0,301.1 138.3,301.8 138.7,302.4 139.1,302.9 139.5,303.4 139.9,303.7 140.2,304.0 140.6,304.2 141.0,304.3 141.4,304.3 141.8,304.2 142.1,304.0 142.5,303.7 142.9,303.4 143.3,302.9 143.7,302.4 144.0,301.9 144.4,301.2 144.8,300.5 145.2,299.7 145.6,298.9 145.9,298.0 146.3,297.0 146.7,296.0 147.1,295.0 147.5,293.9 147.8,292.8 148.2,291.6 148.6,290.4 149.0,289.2 149.4,288.0 149.7,286.8 150.1,285.6 150.5,284.3 150.9,283.1 151.3,281.9 151.6,280.7 152.0,279.4 152.4,278.3 152.8,277.1 153.2,276.0 153.5,274.9 153.9,273.8 154.3,272.7 154.7,271.8 155.1,270.8 155.4,269.9 155.8,269.0 156.2,268.2 156.6,267.5 157.0,266.8 157.3,266.2 157.7,265.6 158.1,265.1 158.5,264.6 158.9,264.2 159.2,263.9 159.6,263.6 160.0,263.4 160.4,263.3 160.8,263.2 161.1,263.2 161.5,263.2 161.9,263.3 162.3,263.5 162.7,263.7 163.0,264.0 163.4,264.3 163.8,264.7 164.2,265.1 164.6,265.6 164.9,266.1 165.3,266.7 165.7,267.3 166.1,268.0 166.5,268.6 166.8,269.4 167.2,270.1 167.6,270.9 168.0,271.7 168.4,272.5 168.7,273.3 169.1,274.1 169.5,275.0 169.9,275.8 170.3,276.7 170.6,277.5 171.0,278.4 171.4,279.2 171.8,280.1 172.2,280.9 172.5,281.7 172.9,282.5 173.3,283.3 173.7,284.0 174.1,284.8 174.4,285.5 174.8,286.1 175.2,286.8 175.6,287.4 176.0,288.0 176.3,288.5 176.7,289.0 177.1,289.4 177.5,289.9 177.9,290.2 178.2,290.6 178.6,290.8 179.0,291.1 179.4,291.3 179.8,291.4 180.1,291.6 180.5,291.6 180.9,291.7 181.3,291.6 181.7,291.6 182.0,291.5 182.4,291.4 182.8,291.2 183.2,291.0 183.6,290.7 183.9,290.4 184.3,290.1 184.7,289.7 185.1,289.4 185.5,288.9 185.8,288.5 186.2,288.0 186.6,287.6 187.0,287.1 187.4,286.5 187.7,286.0 188.1,285.4 188.5,284.9 188.9,284.3 189.3,283.7 189.6,283.1 190.0,282.5 190.4,281.9 190.8,281.3 191.2,280.7 191.5,280.2 191.9,279.6 192.3,279.0 192.7,278.5 193.1,277.9 193.4,277.4 193.8,276.9 194.2,276.4 194.6,275.9 195.0,275.5 195.3,275.0 195.7,274.6 196.1,274.2 196.5,273.9 196.9,273.6 197.2,273.3 197.6,273.0 198.0,272.8 198.4,272.6 198.8,272.4 199.1,272.2 199.5,272.1 199.9,272.0 200.3,272.0 200.7,271.9 201.0,271.9 201.4,271.9 201.8,272.0 202.2,272.1 202.6,272.2 202.9,272.3 203.3,272.5 203.7,272.7 204.1,272.9 204.5,273.2 204.8,273.4 205.2,273.7 205.6,274.0 206.0,274.3 206.4,274.6 206.7,275.0 207.1,275.3 207.5,275.7 207.9,276.1 208.3,276.5 208.6,276.9 209.0,277.3 209.4,277.7 209.8,278.1 210.2,278.5 210.5,278.9 210.9,279.3 211.3,279.8 211.7,280.2 212.1,280.5 212.4,280.9 212.8,281.3 213.2,281.7 213.6,282.0 214.0,282.4 214.3,282.7 214.7,283.0 215.1,283.3 215.5,283.6 215.9,283.9 216.2,284.1 216.6,284.4 217.0,284.6" fill="none" stroke="#1f9d55" stroke-width="2.0" stroke-linejoin="round"/>
+<text x="115.0" y="345.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">decaying ringing: stable</text>
+<text x="337.0" y="203.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="700">on the jω axis</text>
+<line x1="240.6" y1="280.0" x2="318.8" y2="280.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="320.8,280.0 314.8,277.0 314.8,283.0" fill="currentColor"/>
+<line x1="282.0" y1="326.8" x2="282.0" y2="225.2" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="282.0,223.2 279.0,229.2 285.0,229.2" fill="currentColor"/>
+<text x="324.8" y="280.0" font-size="10" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">σ</text>
+<text x="288.0" y="223.2" font-size="10" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">jω</text>
+<line x1="277.5" y1="239.5" x2="286.5" y2="248.5" stroke="#d9822b" stroke-width="2.0"/><line x1="277.5" y1="248.5" x2="286.5" y2="239.5" stroke="#d9822b" stroke-width="2.0"/>
+<line x1="277.5" y1="311.5" x2="286.5" y2="320.5" stroke="#d9822b" stroke-width="2.0"/><line x1="277.5" y1="320.5" x2="286.5" y2="311.5" stroke="#d9822b" stroke-width="2.0"/>
+<line x1="344.0" y1="280.0" x2="449.0" y2="280.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="451.0,280.0 445.0,277.0 445.0,283.0" fill="currentColor"/>
+<line x1="344.0" y1="320.0" x2="344.0" y2="232.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="344.0,230.0 341.0,236.0 347.0,236.0" fill="currentColor"/>
+<text x="455.0" y="280.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<polyline points="344.0,245.2 344.4,245.3 344.8,245.5 345.1,245.8 345.5,246.2 345.9,246.8 346.3,247.4 346.7,248.2 347.0,249.1 347.4,250.2 347.8,251.3 348.2,252.5 348.6,253.9 348.9,255.3 349.3,256.8 349.7,258.4 350.1,260.1 350.5,261.8 350.8,263.6 351.2,265.5 351.6,267.4 352.0,269.4 352.4,271.4 352.7,273.4 353.1,275.5 353.5,277.5 353.9,279.6 354.3,281.7 354.6,283.8 355.0,285.9 355.4,287.9 355.8,289.9 356.2,291.9 356.5,293.8 356.9,295.7 357.3,297.6 357.7,299.3 358.1,301.0 358.4,302.7 358.8,304.2 359.2,305.6 359.6,307.0 360.0,308.3 360.3,309.4 360.7,310.5 361.1,311.4 361.5,312.3 361.9,313.0 362.2,313.6 362.6,314.1 363.0,314.4 363.4,314.7 363.8,314.8 364.1,314.8 364.5,314.6 364.9,314.3 365.3,314.0 365.7,313.4 366.0,312.8 366.4,312.1 366.8,311.2 367.2,310.2 367.6,309.1 367.9,307.9 368.3,306.6 368.7,305.2 369.1,303.8 369.5,302.2 369.8,300.6 370.2,298.8 370.6,297.1 371.0,295.2 371.4,293.3 371.7,291.3 372.1,289.4 372.5,287.3 372.9,285.3 373.3,283.2 373.6,281.1 374.0,279.0 374.4,277.0 374.8,274.9 375.2,272.8 375.5,270.8 375.9,268.8 376.3,266.9 376.7,264.9 377.1,263.1 377.4,261.3 377.8,259.6 378.2,257.9 378.6,256.4 379.0,254.9 379.3,253.5 379.7,252.2 380.1,251.0 380.5,249.9 380.9,248.9 381.2,248.0 381.6,247.2 382.0,246.6 382.4,246.1 382.8,245.7 383.1,245.4 383.5,245.2 383.9,245.2 384.3,245.3 384.7,245.5 385.0,245.9 385.4,246.4 385.8,246.9 386.2,247.7 386.6,248.5 386.9,249.4 387.3,250.5 387.7,251.6 388.1,252.9 388.5,254.2 388.8,255.7 389.2,257.2 389.6,258.8 390.0,260.5 390.4,262.3 390.7,264.1 391.1,266.0 391.5,267.9 391.9,269.9 392.3,271.9 392.6,274.0 393.0,276.0 393.4,278.1 393.8,280.2 394.2,282.3 394.5,284.4 394.9,286.4 395.3,288.5 395.7,290.5 396.1,292.4 396.4,294.4 396.8,296.2 397.2,298.1 397.6,299.8 398.0,301.5 398.3,303.1 398.7,304.6 399.1,306.0 399.5,307.4 399.9,308.6 400.2,309.7 400.6,310.8 401.0,311.7 401.4,312.5 401.8,313.2 402.1,313.7 402.5,314.2 402.9,314.5 403.3,314.7 403.7,314.8 404.0,314.7 404.4,314.6 404.8,314.3 405.2,313.8 405.6,313.3 405.9,312.6 406.3,311.8 406.7,310.9 407.1,309.9 407.5,308.8 407.8,307.6 408.2,306.3 408.6,304.8 409.0,303.3 409.4,301.8 409.7,300.1 410.1,298.3 410.5,296.5 410.9,294.7 411.3,292.8 411.6,290.8 412.0,288.8 412.4,286.8 412.8,284.7 413.2,282.6 413.5,280.5 413.9,278.5 414.3,276.4 414.7,274.3 415.1,272.3 415.4,270.2 415.8,268.3 416.2,266.3 416.6,264.4 417.0,262.6 417.3,260.8 417.7,259.1 418.1,257.5 418.5,255.9 418.9,254.5 419.2,253.1 419.6,251.8 420.0,250.6 420.4,249.6 420.8,248.6 421.1,247.8 421.5,247.1 421.9,246.4 422.3,246.0 422.7,245.6 423.0,245.3 423.4,245.2 423.8,245.2 424.2,245.4 424.6,245.6 424.9,246.0 425.3,246.5 425.7,247.1 426.1,247.9 426.5,248.7 426.8,249.7 427.2,250.8 427.6,252.0 428.0,253.3 428.4,254.6 428.7,256.1 429.1,257.7 429.5,259.3 429.9,261.0 430.3,262.8 430.6,264.6 431.0,266.5 431.4,268.5 431.8,270.5 432.2,272.5 432.5,274.6 432.9,276.6 433.3,278.7 433.7,280.8 434.1,282.9 434.4,285.0 434.8,287.0 435.2,289.0 435.6,291.0 436.0,293.0 436.3,294.9 436.7,296.8 437.1,298.6 437.5,300.3 437.9,301.9 438.2,303.5 438.6,305.0 439.0,306.4" fill="none" stroke="#d9822b" stroke-width="2.0" stroke-linejoin="round"/>
+<text x="337.0" y="345.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">rings for ever: marginal</text>
+<text x="559.0" y="203.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">complex, right half</text>
+<line x1="462.6" y1="280.0" x2="540.8" y2="280.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="542.8,280.0 536.8,277.0 536.8,283.0" fill="currentColor"/>
+<line x1="504.0" y1="326.8" x2="504.0" y2="225.2" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="504.0,223.2 501.0,229.2 507.0,229.2" fill="currentColor"/>
+<text x="546.8" y="280.0" font-size="10" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">σ</text>
+<text x="510.0" y="223.2" font-size="10" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">jω</text>
+<line x1="510.3" y1="239.5" x2="519.3" y2="248.5" stroke="#e5484d" stroke-width="2.0"/><line x1="510.3" y1="248.5" x2="519.3" y2="239.5" stroke="#e5484d" stroke-width="2.0"/>
+<line x1="510.3" y1="311.5" x2="519.3" y2="320.5" stroke="#e5484d" stroke-width="2.0"/><line x1="510.3" y1="320.5" x2="519.3" y2="311.5" stroke="#e5484d" stroke-width="2.0"/>
+<line x1="566.0" y1="280.0" x2="671.0" y2="280.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="673.0,280.0 667.0,277.0 667.0,283.0" fill="currentColor"/>
+<line x1="566.0" y1="320.0" x2="566.0" y2="232.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="566.0,230.0 563.0,236.0 569.0,236.0" fill="currentColor"/>
+<text x="677.0" y="280.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<polyline points="566.0,272.2 566.4,272.2 566.8,272.2 567.1,272.2 567.5,272.3 567.9,272.4 568.3,272.5 568.7,272.6 569.0,272.8 569.4,273.0 569.8,273.2 570.2,273.5 570.6,273.7 570.9,274.0 571.3,274.4 571.7,274.7 572.1,275.1 572.5,275.5 572.8,275.9 573.2,276.4 573.6,276.8 574.0,277.3 574.4,277.8 574.7,278.3 575.1,278.8 575.5,279.4 575.9,279.9 576.3,280.4 576.6,281.0 577.0,281.6 577.4,282.1 577.8,282.7 578.2,283.2 578.5,283.8 578.9,284.3 579.3,284.8 579.7,285.4 580.1,285.9 580.4,286.3 580.8,286.8 581.2,287.3 581.6,287.7 582.0,288.1 582.3,288.5 582.7,288.9 583.1,289.2 583.5,289.5 583.9,289.8 584.2,290.0 584.6,290.2 585.0,290.4 585.4,290.5 585.8,290.6 586.1,290.7 586.5,290.7 586.9,290.7 587.3,290.6 587.7,290.5 588.0,290.4 588.4,290.2 588.8,290.0 589.2,289.7 589.6,289.4 589.9,289.1 590.3,288.7 590.7,288.3 591.1,287.9 591.5,287.4 591.8,286.9 592.2,286.4 592.6,285.8 593.0,285.2 593.4,284.6 593.7,283.9 594.1,283.3 594.5,282.6 594.9,281.9 595.3,281.1 595.6,280.4 596.0,279.7 596.4,278.9 596.8,278.1 597.2,277.4 597.5,276.6 597.9,275.9 598.3,275.1 598.7,274.4 599.1,273.6 599.4,272.9 599.8,272.2 600.2,271.5 600.6,270.9 601.0,270.3 601.3,269.7 601.7,269.1 602.1,268.5 602.5,268.0 602.9,267.6 603.2,267.1 603.6,266.8 604.0,266.4 604.4,266.1 604.8,265.9 605.1,265.7 605.5,265.5 605.9,265.4 606.3,265.4 606.7,265.4 607.0,265.4 607.4,265.6 607.8,265.7 608.2,266.0 608.6,266.2 608.9,266.6 609.3,266.9 609.7,267.4 610.1,267.9 610.5,268.4 610.8,269.0 611.2,269.6 611.6,270.3 612.0,271.0 612.4,271.8 612.7,272.6 613.1,273.4 613.5,274.3 613.9,275.2 614.3,276.1 614.6,277.1 615.0,278.1 615.4,279.1 615.8,280.1 616.2,281.1 616.5,282.2 616.9,283.2 617.3,284.2 617.7,285.3 618.1,286.3 618.4,287.3 618.8,288.3 619.2,289.3 619.6,290.3 620.0,291.2 620.3,292.2 620.7,293.0 621.1,293.9 621.5,294.7 621.9,295.4 622.2,296.1 622.6,296.8 623.0,297.4 623.4,297.9 623.8,298.4 624.1,298.9 624.5,299.2 624.9,299.5 625.3,299.7 625.7,299.9 626.0,300.0 626.4,300.0 626.8,300.0 627.2,299.8 627.6,299.6 627.9,299.3 628.3,299.0 628.7,298.6 629.1,298.1 629.5,297.5 629.8,296.9 630.2,296.2 630.6,295.4 631.0,294.5 631.4,293.6 631.7,292.7 632.1,291.6 632.5,290.5 632.9,289.4 633.3,288.2 633.6,287.0 634.0,285.7 634.4,284.4 634.8,283.1 635.2,281.7 635.5,280.4 635.9,279.0 636.3,277.5 636.7,276.1 637.1,274.7 637.4,273.3 637.8,271.9 638.2,270.5 638.6,269.1 639.0,267.7 639.3,266.4 639.7,265.1 640.1,263.8 640.5,262.6 640.9,261.4 641.2,260.3 641.6,259.2 642.0,258.3 642.4,257.3 642.8,256.5 643.1,255.7 643.5,255.0 643.9,254.4 644.3,253.9 644.7,253.4 645.0,253.1 645.4,252.8 645.8,252.7 646.2,252.6 646.6,252.6 646.9,252.8 647.3,253.0 647.7,253.4 648.1,253.8 648.5,254.4 648.8,255.0 649.2,255.7 649.6,256.6 650.0,257.5 650.4,258.6 650.7,259.7 651.1,260.9 651.5,262.2 651.9,263.6 652.3,265.0 652.6,266.5 653.0,268.1 653.4,269.8 653.8,271.5 654.2,273.3 654.5,275.1 654.9,276.9 655.3,278.8 655.7,280.7 656.1,282.7 656.4,284.6 656.8,286.6 657.2,288.5 657.6,290.5 658.0,292.4 658.3,294.3 658.7,296.2 659.1,298.0 659.5,299.8 659.9,301.6 660.2,303.2 660.6,304.9 661.0,306.4" fill="none" stroke="#e5484d" stroke-width="2.0" stroke-linejoin="round"/>
+<text x="559.0" y="345.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">growing ringing: unstable</text>
+</svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg5-lti-response') AND cs.slug = 'main'), 'ss5-cascade-tri', '<svg xmlns="http://www.w3.org/2000/svg" width="720" viewBox="0 0 720 260">
+<line x1="60.0" y1="128.9" x2="510.0" y2="128.9" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="512.0,128.9 506.0,125.9 506.0,131.9" fill="currentColor"/>
+<line x1="60.0" y1="210.0" x2="60.0" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="60.0,30.0 57.0,36.0 63.0,36.0" fill="currentColor"/>
+<text x="516.0" y="128.9" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="53.0" y="139.9" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="206.7" y1="125.9" x2="206.7" y2="131.9" stroke="currentColor" stroke-width="1.2"/>
+<text x="206.7" y="141.9" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="353.3" y1="125.9" x2="353.3" y2="131.9" stroke="currentColor" stroke-width="1.2"/>
+<text x="353.3" y="141.9" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="500.0" y1="125.9" x2="500.0" y2="131.9" stroke="currentColor" stroke-width="1.2"/>
+<text x="500.0" y="141.9" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3</text>
+<line x1="57.0" y1="90.2" x2="63.0" y2="90.2" stroke="currentColor" stroke-width="1.2"/>
+<text x="54.0" y="90.2" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="57.0" y1="51.6" x2="63.0" y2="51.6" stroke="currentColor" stroke-width="1.2"/>
+<text x="54.0" y="51.6" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="57.0" y1="206.1" x2="63.0" y2="206.1" stroke="currentColor" stroke-width="1.2"/>
+<text x="54.0" y="206.1" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">−2</text>
+<polyline points="60.0,128.9 62.1,128.3 64.1,127.8 66.2,127.2 68.2,126.7 70.3,126.1 72.4,125.6 74.4,125.1 76.5,124.5 78.6,124.0 80.6,123.4 82.7,122.9 84.8,122.3 86.8,121.8 88.9,121.3 90.9,120.7 93.0,120.2 95.1,119.6 97.1,119.1 99.2,118.5 101.2,118.0 103.3,117.5 105.4,116.9 107.4,116.4 109.5,115.8 111.6,115.3 113.6,114.7 115.7,114.2 117.8,113.7 119.8,113.1 121.9,112.6 123.9,112.0 126.0,111.5 128.1,110.9 130.1,110.4 132.2,109.8 134.2,109.3 136.3,108.8 138.4,108.2 140.4,107.7 142.5,107.1 144.6,106.6 146.6,106.0 148.7,105.5 150.8,105.0 152.8,104.4 154.9,103.9 156.9,103.3 159.0,102.8 161.1,102.2 163.1,101.7 165.2,101.2 167.2,100.6 169.3,100.1 171.4,99.5 173.4,99.0 175.5,98.4 177.6,97.9 179.6,97.4 181.7,96.8 183.8,96.3 185.8,95.7 187.9,95.2 189.9,94.6 192.0,94.1 194.1,93.5 196.1,93.0 198.2,92.5 200.3,91.9 202.3,91.4 204.4,90.8 206.4,90.3 208.5,89.7 210.6,89.2 212.6,88.7 214.7,88.1 216.8,87.6 218.8,87.0 220.9,86.5 222.9,85.9 225.0,85.4 227.1,84.9 229.1,84.3 231.2,83.8 233.2,83.2 235.3,82.7 237.4,82.1 239.4,81.6 241.5,81.1 243.6,80.5 245.6,80.0 247.7,79.4 249.7,78.9 251.8,78.3 253.9,77.8 255.9,77.2 258.0,76.7 260.1,76.2 262.1,75.6 264.2,75.1 266.2,74.5 268.3,74.0 270.4,73.4 272.4,72.9 274.5,72.4 276.6,71.8 278.6,71.3 280.7,70.7 282.8,70.2 284.8,69.6 286.9,69.1 288.9,68.6 291.0,68.0 293.1,67.5 295.1,66.9 297.2,66.4 299.2,65.8 301.3,65.3 303.4,64.8 305.4,64.2 307.5,63.7 309.6,63.1 311.6,62.6 313.7,62.0 315.8,61.5 317.8,60.9 319.9,60.4 321.9,59.9 324.0,59.3 326.1,58.8 328.1,58.2 330.2,57.7 332.2,57.1 334.3,56.6 336.4,56.1 338.4,55.5 340.5,55.0 342.6,54.4 344.6,53.9 346.7,53.3 348.8,52.8 350.8,52.3 352.9,51.7 354.9,51.2 357.0,50.6 359.1,50.1 361.1,49.5 363.2,49.0 365.2,48.5 367.3,47.9 369.4,47.4 371.4,46.8 373.5,46.3 375.6,45.7 377.6,45.2 379.7,44.6 381.8,44.1 383.8,43.6 385.9,43.0 387.9,42.5 390.0,41.9" fill="none" stroke="#2f6bff" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<polyline points="60.0,128.9 61.9,128.9 63.7,128.9 65.6,128.9 67.4,128.9 69.3,128.9 71.2,128.9 73.0,128.9 74.9,128.9 76.7,128.9 78.6,128.9 80.5,128.9 82.3,128.9 84.2,128.9 86.1,128.9 87.9,128.9 89.8,128.9 91.6,128.9 93.5,128.9 95.4,128.9 97.2,128.9 99.1,128.9 100.9,128.9 102.8,128.9 104.7,128.9 106.5,128.9 108.4,128.9 110.2,128.9 112.1,128.9 114.0,128.9 115.8,128.9 117.7,128.9 119.5,128.9 121.4,128.9 123.3,128.9 125.1,128.9 127.0,128.9 128.9,128.9 130.7,128.9 132.6,128.9 134.4,128.9 136.3,128.9 138.2,128.9 140.0,128.9 141.9,128.9 143.7,128.9 145.6,128.9 147.5,128.9 149.3,128.9 151.2,128.9 153.0,128.9 154.9,128.9 156.8,128.9 158.6,128.9 160.5,128.9 162.3,128.9 164.2,128.9 166.1,128.9 167.9,128.9 169.8,128.9 171.6,128.9 173.5,128.9 175.4,128.9 177.2,128.9 179.1,128.9 181.0,128.9 182.8,128.9 184.7,128.9 186.5,128.9 188.4,128.9 190.3,128.9 192.1,128.9 194.0,128.9 195.8,128.9 197.7,128.9 199.6,128.9 201.4,128.9 203.3,128.9 205.1,128.9 207.0,129.0 208.9,130.0 210.7,131.0 212.6,132.0 214.4,133.0 216.3,133.9 218.2,134.9 220.0,135.9 221.9,136.9 223.8,137.9 225.6,138.8 227.5,139.8 229.3,140.8 231.2,141.8 233.1,142.8 234.9,143.7 236.8,144.7 238.6,145.7 240.5,146.7 242.4,147.7 244.2,148.7 246.1,149.6 247.9,150.6 249.8,151.6 251.7,152.6 253.5,153.6 255.4,154.5 257.2,155.5 259.1,156.5 261.0,157.5 262.8,158.5 264.7,159.4 266.6,160.4 268.4,161.4 270.3,162.4 272.1,163.4 274.0,164.3 275.9,165.3 277.7,166.3 279.6,167.3 281.4,168.3 283.3,169.2 285.2,170.2 287.0,171.2 288.9,172.2 290.7,173.2 292.6,174.1 294.5,175.1 296.3,176.1 298.2,177.1 300.0,178.1 301.9,179.0 303.8,180.0 305.6,181.0 307.5,182.0 309.4,183.0 311.2,183.9 313.1,184.9 314.9,185.9 316.8,186.9 318.7,187.9 320.5,188.8 322.4,189.8 324.2,190.8 326.1,191.8 328.0,192.8 329.8,193.7 331.7,194.7 333.5,195.7 335.4,196.7 337.3,197.7 339.1,198.7 341.0,199.6 342.8,200.6 344.7,201.6 346.6,202.6 348.4,203.6 350.3,204.5 352.2,205.5 354.0,206.5 355.9,207.5 357.7,208.5" fill="none" stroke="#e5484d" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<polyline points="60.0,128.9 62.8,128.9 65.5,128.9 68.2,128.9 71.0,128.9 73.8,128.9 76.5,128.9 79.2,128.9 82.0,128.9 84.8,128.9 87.5,128.9 90.2,128.9 93.0,128.9 95.8,128.9 98.5,128.9 101.2,128.9 104.0,128.9 106.8,128.9 109.5,128.9 112.2,128.9 115.0,128.9 117.8,128.9 120.5,128.9 123.2,128.9 126.0,128.9 128.8,128.9 131.5,128.9 134.2,128.9 137.0,128.9 139.8,128.9 142.5,128.9 145.2,128.9 148.0,128.9 150.8,128.9 153.5,128.9 156.2,128.9 159.0,128.9 161.8,128.9 164.5,128.9 167.2,128.9 170.0,128.9 172.8,128.9 175.5,128.9 178.2,128.9 181.0,128.9 183.8,128.9 186.5,128.9 189.2,128.9 192.0,128.9 194.7,128.9 197.5,128.9 200.3,128.9 203.0,128.9 205.8,128.9 208.5,128.9 211.2,128.9 214.0,128.9 216.8,128.9 219.5,128.9 222.2,128.9 225.0,128.9 227.8,128.9 230.5,128.9 233.2,128.9 236.0,128.9 238.8,128.9 241.5,128.9 244.2,128.9 247.0,128.9 249.7,128.9 252.5,128.9 255.3,128.9 258.0,128.9 260.8,128.9 263.5,128.9 266.2,128.9 269.0,128.9 271.8,128.9 274.5,128.9 277.2,128.9 280.0,128.9 282.8,128.9 285.5,128.9 288.2,128.9 291.0,128.9 293.8,128.9 296.5,128.9 299.2,128.9 302.0,128.9 304.8,128.9 307.5,128.9 310.2,128.9 313.0,128.9 315.8,128.9 318.5,128.9 321.2,128.9 324.0,128.9 326.8,128.9 329.5,128.9 332.2,128.9 335.0,128.9 337.8,128.9 340.5,128.9 343.2,128.9 346.0,128.9 348.8,128.9 351.5,128.9 354.3,128.6 357.0,127.9 359.8,127.2 362.5,126.4 365.2,125.7 368.0,125.0 370.7,124.3 373.5,123.6 376.2,122.8 379.0,122.1 381.8,121.4 384.5,120.7 387.2,119.9 390.0,119.2 392.8,118.5 395.5,117.8 398.2,117.0 401.0,116.3 403.8,115.6 406.5,114.9 409.3,114.1 412.0,113.4 414.8,112.7 417.5,112.0 420.2,111.2 423.0,110.5 425.7,109.8 428.5,109.1 431.2,108.3 434.0,107.6 436.8,106.9 439.5,106.2 442.2,105.4 445.0,104.7 447.8,104.0 450.5,103.3 453.2,102.5 456.0,101.8 458.8,101.1 461.5,100.4 464.3,99.6 467.0,98.9 469.8,98.2 472.5,97.5 475.2,96.7 478.0,96.0 480.7,95.3 483.5,94.6 486.2,93.8 489.0,93.1 491.8,92.4 494.5,91.7 497.2,91.0 500.0,90.2" fill="none" stroke="#1f9d55" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<polyline points="60.0,128.9 206.7,90.2 353.3,128.9 500.0,128.9" fill="none" stroke="#8e4ec6" stroke-width="3.0" stroke-linejoin="round"/>
+<text x="206.7" y="111.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="600">peak 1 at t = 1</text>
+<text x="560.0" y="60.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">blue: t·u(t)</text>
+<text x="560.0" y="80.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">red: −2(t − 1)u(t − 1)</text>
+<text x="560.0" y="100.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">green: (t − 2)u(t − 2)</text>
+<text x="560.0" y="120.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6" font-weight="600">purple: their sum</text>
+<text x="560.0" y="155.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">(1 − e⁻ˢ)²/s²</text>
+<text x="560.0" y="175.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">= (1 − 2e⁻ˢ + e⁻²ˢ)/s²</text>
+<text x="345.0" y="245.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Two unit pulses in cascade: H = G·G. Each term of G² is a delayed ramp; together they draw a triangle.</text>
+</svg>
+', 5) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg5-lti-response') AND cs.slug = 'main'), 'ss5-moving-avg', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 245">
+<line x1="50.0" y1="125.0" x2="620.0" y2="125.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="622.0,125.0 616.0,122.0 616.0,128.0" fill="currentColor"/>
+<line x1="50.0" y1="200.0" x2="50.0" y2="42.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="50.0,40.0 47.0,46.0 53.0,46.0" fill="currentColor"/>
+<text x="626.0" y="125.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="43.0" y="136.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="120.0" y1="122.0" x2="120.0" y2="128.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="120.0" y="138.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">T/2</text>
+<line x1="190.0" y1="122.0" x2="190.0" y2="128.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="190.0" y="138.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">T</text>
+<line x1="330.0" y1="122.0" x2="330.0" y2="128.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="330.0" y="138.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2T</text>
+<line x1="470.0" y1="122.0" x2="470.0" y2="128.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="470.0" y="138.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3T</text>
+<line x1="610.0" y1="122.0" x2="610.0" y2="128.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="610.0" y="138.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4T</text>
+<line x1="47.0" y1="62.5" x2="53.0" y2="62.5" stroke="currentColor" stroke-width="1.2"/>
+<text x="44.0" y="62.5" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<rect x="260.0" y="50.0" width="140.0" height="150.0" fill="#d9822b" fill-opacity="0.12" stroke="none"/>
+<text x="330.0" y="42.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">window of width T</text>
+<polyline points="50.0,125.0 51.9,122.4 53.7,119.8 55.6,117.2 57.5,114.6 59.3,112.0 61.2,109.5 63.1,106.9 64.9,104.4 66.8,102.0 68.7,99.6 70.5,97.2 72.4,94.9 74.3,92.6 76.1,90.4 78.0,88.3 79.9,86.2 81.7,84.2 83.6,82.2 85.5,80.3 87.3,78.6 89.2,76.8 91.1,75.2 92.9,73.7 94.8,72.2 96.7,70.9 98.5,69.6 100.4,68.4 102.3,67.4 104.1,66.4 106.0,65.6 107.9,64.8 109.7,64.2 111.6,63.6 113.5,63.2 115.3,62.8 117.2,62.6 119.1,62.5 120.9,62.5 122.8,62.6 124.7,62.8 126.5,63.2 128.4,63.6 130.3,64.2 132.1,64.8 134.0,65.6 135.9,66.4 137.7,67.4 139.6,68.4 141.5,69.6 143.3,70.9 145.2,72.2 147.1,73.7 148.9,75.2 150.8,76.8 152.7,78.6 154.5,80.3 156.4,82.2 158.3,84.2 160.1,86.2 162.0,88.3 163.9,90.4 165.7,92.6 167.6,94.9 169.5,97.2 171.3,99.6 173.2,102.0 175.1,104.4 176.9,106.9 178.8,109.5 180.7,112.0 182.5,114.6 184.4,117.2 186.3,119.8 188.1,122.4 190.0,125.0 191.9,127.6 193.7,130.2 195.6,132.8 197.5,135.4 199.3,138.0 201.2,140.5 203.1,143.1 204.9,145.6 206.8,148.0 208.7,150.4 210.5,152.8 212.4,155.1 214.3,157.4 216.1,159.6 218.0,161.7 219.9,163.8 221.7,165.8 223.6,167.8 225.5,169.7 227.3,171.4 229.2,173.2 231.1,174.8 232.9,176.3 234.8,177.8 236.7,179.1 238.5,180.4 240.4,181.6 242.3,182.6 244.1,183.6 246.0,184.4 247.9,185.2 249.7,185.8 251.6,186.4 253.5,186.8 255.3,187.2 257.2,187.4 259.1,187.5 260.9,187.5 262.8,187.4 264.7,187.2 266.5,186.8 268.4,186.4 270.3,185.8 272.1,185.2 274.0,184.4 275.9,183.6 277.7,182.6 279.6,181.6 281.5,180.4 283.3,179.1 285.2,177.8 287.1,176.3 288.9,174.8 290.8,173.2 292.7,171.4 294.5,169.7 296.4,167.8 298.3,165.8 300.1,163.8 302.0,161.7 303.9,159.6 305.7,157.4 307.6,155.1 309.5,152.8 311.3,150.4 313.2,148.0 315.1,145.6 316.9,143.1 318.8,140.5 320.7,138.0 322.5,135.4 324.4,132.8 326.3,130.2 328.1,127.6 330.0,125.0 331.9,122.4 333.7,119.8 335.6,117.2 337.5,114.6 339.3,112.0 341.2,109.5 343.1,106.9 344.9,104.4 346.8,102.0 348.7,99.6 350.5,97.2 352.4,94.9 354.3,92.6 356.1,90.4 358.0,88.3 359.9,86.2 361.7,84.2 363.6,82.2 365.5,80.3 367.3,78.6 369.2,76.8 371.1,75.2 372.9,73.7 374.8,72.2 376.7,70.9 378.5,69.6 380.4,68.4 382.3,67.4 384.1,66.4 386.0,65.6 387.9,64.8 389.7,64.2 391.6,63.6 393.5,63.2 395.3,62.8 397.2,62.6 399.1,62.5 400.9,62.5 402.8,62.6 404.7,62.8 406.5,63.2 408.4,63.6 410.3,64.2 412.1,64.8 414.0,65.6 415.9,66.4 417.7,67.4 419.6,68.4 421.5,69.6 423.3,70.9 425.2,72.2 427.1,73.7 428.9,75.2 430.8,76.8 432.7,78.6 434.5,80.3 436.4,82.2 438.3,84.2 440.1,86.2 442.0,88.3 443.9,90.4 445.7,92.6 447.6,94.9 449.5,97.2 451.3,99.6 453.2,102.0 455.1,104.4 456.9,106.9 458.8,109.5 460.7,112.0 462.5,114.6 464.4,117.2 466.3,119.8 468.1,122.4 470.0,125.0 471.9,127.6 473.7,130.2 475.6,132.8 477.5,135.4 479.3,138.0 481.2,140.5 483.1,143.1 484.9,145.6 486.8,148.0 488.7,150.4 490.5,152.8 492.4,155.1 494.3,157.4 496.1,159.6 498.0,161.7 499.9,163.8 501.7,165.8 503.6,167.8 505.5,169.7 507.3,171.4 509.2,173.2 511.1,174.8 512.9,176.3 514.8,177.8 516.7,179.1 518.5,180.4 520.4,181.6 522.3,182.6 524.1,183.6 526.0,184.4 527.9,185.2 529.7,185.8 531.6,186.4 533.5,186.8 535.3,187.2 537.2,187.4 539.1,187.5 540.9,187.5 542.8,187.4 544.7,187.2 546.5,186.8 548.4,186.4 550.3,185.8 552.1,185.2 554.0,184.4 555.9,183.6 557.7,182.6 559.6,181.6 561.5,180.4 563.3,179.1 565.2,177.8 567.1,176.3 568.9,174.8 570.8,173.2 572.7,171.4 574.5,169.7 576.4,167.8 578.3,165.8 580.1,163.8 582.0,161.7 583.9,159.6 585.7,157.4 587.6,155.1 589.5,152.8 591.3,150.4 593.2,148.0 595.1,145.6 596.9,143.1 598.8,140.5 600.7,138.0 602.5,135.4 604.4,132.8 606.3,130.2 608.1,127.6 610.0,125.0" fill="none" stroke="#2f6bff" stroke-width="2.0" stroke-linejoin="round"/>
+<polyline points="50.0,164.8 51.9,164.8 53.7,164.6 55.6,164.5 57.5,164.2 59.3,163.9 61.2,163.5 63.1,163.1 64.9,162.6 66.8,162.0 68.7,161.3 70.5,160.6 72.4,159.9 74.3,159.0 76.1,158.1 78.0,157.2 79.9,156.2 81.7,155.1 83.6,154.0 85.5,152.8 87.3,151.6 89.2,150.4 91.1,149.1 92.9,147.7 94.8,146.3 96.7,144.9 98.5,143.4 100.4,141.9 102.3,140.4 104.1,138.9 106.0,137.3 107.9,135.7 109.7,134.1 111.6,132.5 113.5,130.8 115.3,129.2 117.2,127.5 119.1,125.8 120.9,124.2 122.8,122.5 124.7,120.8 126.5,119.2 128.4,117.5 130.3,115.9 132.1,114.3 134.0,112.7 135.9,111.1 137.7,109.6 139.6,108.1 141.5,106.6 143.3,105.1 145.2,103.7 147.1,102.3 148.9,100.9 150.8,99.6 152.7,98.4 154.5,97.2 156.4,96.0 158.3,94.9 160.1,93.8 162.0,92.8 163.9,91.9 165.7,91.0 167.6,90.1 169.5,89.4 171.3,88.7 173.2,88.0 175.1,87.4 176.9,86.9 178.8,86.5 180.7,86.1 182.5,85.8 184.4,85.5 186.3,85.4 188.1,85.2 190.0,85.2 191.9,85.2 193.7,85.4 195.6,85.5 197.5,85.8 199.3,86.1 201.2,86.5 203.1,86.9 204.9,87.4 206.8,88.0 208.7,88.7 210.5,89.4 212.4,90.1 214.3,91.0 216.1,91.9 218.0,92.8 219.9,93.8 221.7,94.9 223.6,96.0 225.5,97.2 227.3,98.4 229.2,99.6 231.1,100.9 232.9,102.3 234.8,103.7 236.7,105.1 238.5,106.6 240.4,108.1 242.3,109.6 244.1,111.1 246.0,112.7 247.9,114.3 249.7,115.9 251.6,117.5 253.5,119.2 255.3,120.8 257.2,122.5 259.1,124.2 260.9,125.8 262.8,127.5 264.7,129.2 266.5,130.8 268.4,132.5 270.3,134.1 272.1,135.7 274.0,137.3 275.9,138.9 277.7,140.4 279.6,141.9 281.5,143.4 283.3,144.9 285.2,146.3 287.1,147.7 288.9,149.1 290.8,150.4 292.7,151.6 294.5,152.8 296.4,154.0 298.3,155.1 300.1,156.2 302.0,157.2 303.9,158.1 305.7,159.0 307.6,159.9 309.5,160.6 311.3,161.3 313.2,162.0 315.1,162.6 316.9,163.1 318.8,163.5 320.7,163.9 322.5,164.2 324.4,164.5 326.3,164.6 328.1,164.8 330.0,164.8 331.9,164.8 333.7,164.6 335.6,164.5 337.5,164.2 339.3,163.9 341.2,163.5 343.1,163.1 344.9,162.6 346.8,162.0 348.7,161.3 350.5,160.6 352.4,159.9 354.3,159.0 356.1,158.1 358.0,157.2 359.9,156.2 361.7,155.1 363.6,154.0 365.5,152.8 367.3,151.6 369.2,150.4 371.1,149.1 372.9,147.7 374.8,146.3 376.7,144.9 378.5,143.4 380.4,141.9 382.3,140.4 384.1,138.9 386.0,137.3 387.9,135.7 389.7,134.1 391.6,132.5 393.5,130.8 395.3,129.2 397.2,127.5 399.1,125.8 400.9,124.2 402.8,122.5 404.7,120.8 406.5,119.2 408.4,117.5 410.3,115.9 412.1,114.3 414.0,112.7 415.9,111.1 417.7,109.6 419.6,108.1 421.5,106.6 423.3,105.1 425.2,103.7 427.1,102.3 428.9,100.9 430.8,99.6 432.7,98.4 434.5,97.2 436.4,96.0 438.3,94.9 440.1,93.8 442.0,92.8 443.9,91.9 445.7,91.0 447.6,90.1 449.5,89.4 451.3,88.7 453.2,88.0 455.1,87.4 456.9,86.9 458.8,86.5 460.7,86.1 462.5,85.8 464.4,85.5 466.3,85.4 468.1,85.2 470.0,85.2 471.9,85.2 473.7,85.4 475.6,85.5 477.5,85.8 479.3,86.1 481.2,86.5 483.1,86.9 484.9,87.4 486.8,88.0 488.7,88.7 490.5,89.4 492.4,90.1 494.3,91.0 496.1,91.9 498.0,92.8 499.9,93.8 501.7,94.9 503.6,96.0 505.5,97.2 507.3,98.4 509.2,99.6 511.1,100.9 512.9,102.3 514.8,103.7 516.7,105.1 518.5,106.6 520.4,108.1 522.3,109.6 524.1,111.1 526.0,112.7 527.9,114.3 529.7,115.9 531.6,117.5 533.5,119.2 535.3,120.8 537.2,122.5 539.1,124.2 540.9,125.8 542.8,127.5 544.7,129.2 546.5,130.8 548.4,132.5 550.3,134.1 552.1,135.7 554.0,137.3 555.9,138.9 557.7,140.4 559.6,141.9 561.5,143.4 563.3,144.9 565.2,146.3 567.1,147.7 568.9,149.1 570.8,150.4 572.7,151.6 574.5,152.8 576.4,154.0 578.3,155.1 580.1,156.2 582.0,157.2 583.9,158.1 585.7,159.0 587.6,159.9 589.5,160.6 591.3,161.3 593.2,162.0 595.1,162.6 596.9,163.1 598.8,163.5 600.7,163.9 602.5,164.2 604.4,164.5 606.3,164.6 608.1,164.8 610.0,164.8" fill="none" stroke="#e5484d" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="120.0" y1="57.5" x2="184.0" y2="57.5" stroke="#8a8f98" stroke-width="1.2"/><polygon points="190.0,57.5 184.0,60.2 184.0,54.8" fill="#8a8f98"/>
+<text x="155.0" y="47.5" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">lag T/2</text>
+<text x="330.0" y="25.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">blue: input sine of period 2T.   red: its moving average over a window of width T.</text>
+<text x="330.0" y="228.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">The output is the input delayed by T/2 = a quarter of the period = 90°, and shrunk to 2/π ≈ 0.64.</text>
+</svg>
+', 6) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg6-sampling'), 1, 'Sampling theorem and aliasing', 'To put a signal into a computer we only record its value at regular instants, like frames of a film. The big question is how often is often enough. Sample too slowly and a fast signal pretends to be a slow one, the way car wheels in a film seem to turn backwards. That fake is called aliasing, and the sampling theorem tells you exactly how fast you must sample to avoid it.
 
 ## Sampling

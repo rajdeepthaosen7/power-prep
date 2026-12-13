@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 165">
+<rect x="15.0" y="50.0" width="150.0" height="50.0" rx="6" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.1"/>
+<text x="90.0" y="75.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">dy/dt + 3y = 2x</text>
+<text x="90.0" y="118.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">differential equation</text>
+<line x1="167.0" y1="75.0" x2="177.0" y2="75.0" stroke="currentColor" stroke-width="1.4"/><polygon points="183.0,75.0 177.0,77.7 177.0,72.3" fill="currentColor"/>
+<rect x="185.0" y="50.0" width="150.0" height="50.0" rx="6" stroke="#8e4ec6" stroke-width="1.6" fill="#8e4ec6" fill-opacity="0.1"/>
+<text x="260.0" y="75.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="600">sY + 3Y = 2X</text>
+<text x="260.0" y="118.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">d/dt → s (rest at 0⁻)</text>
+<line x1="337.0" y1="75.0" x2="347.0" y2="75.0" stroke="currentColor" stroke-width="1.4"/><polygon points="353.0,75.0 347.0,77.7 347.0,72.3" fill="currentColor"/>
+<rect x="355.0" y="50.0" width="150.0" height="50.0" rx="6" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.1"/>
+<text x="430.0" y="75.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">H(s) = 2/(s + 3)</text>
+<text x="430.0" y="118.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">H = Y/X</text>
+<line x1="507.0" y1="75.0" x2="517.0" y2="75.0" stroke="currentColor" stroke-width="1.4"/><polygon points="523.0,75.0 517.0,77.7 517.0,72.3" fill="currentColor"/>
+<rect x="525.0" y="50.0" width="150.0" height="50.0" rx="6" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.1"/>
+<text x="600.0" y="75.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">h(t) = 2e⁻³ᵗ u(t)</text>
+<text x="600.0" y="118.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">inverse transform</text>
+<text x="345.0" y="25.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">From a differential equation to the impulse response, in four moves</text>
+<text x="345.0" y="150.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Calculus (derivatives) becomes algebra (multiplying by s); the algebra is solved; then we come back to time.</text>
+</svg>

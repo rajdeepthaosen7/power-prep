@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 230">
+<line x1="40.0" y1="155.0" x2="650.0" y2="155.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="652.0,155.0 646.0,152.0 646.0,158.0" fill="currentColor"/>
+<line x1="40.0" y1="155.0" x2="40.0" y2="37.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="40.0,35.0 37.0,41.0 43.0,41.0" fill="currentColor"/>
+<text x="656.0" y="155.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="33.0" y="166.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="136.8" y1="152.0" x2="136.8" y2="158.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="136.8" y="168.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="233.5" y1="152.0" x2="233.5" y2="158.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="233.5" y="168.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2 = T</text>
+<line x1="330.3" y1="152.0" x2="330.3" y2="158.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="330.3" y="168.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3</text>
+<line x1="427.1" y1="152.0" x2="427.1" y2="158.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="427.1" y="168.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4 = 2T</text>
+<line x1="620.6" y1="152.0" x2="620.6" y2="158.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="620.6" y="168.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">6 = 3T</text>
+<line x1="37.0" y1="70.4" x2="43.0" y2="70.4" stroke="currentColor" stroke-width="1.2"/>
+<text x="34.0" y="70.4" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<polyline points="40.0,155.0 40.0,70.4 136.8,70.4 136.8,155.0 233.5,155.0" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="88.4" y="56.4" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">first period: F₁(s)</text>
+<text x="136.8" y="185.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">F₁(s)</text>
+<polyline points="233.5,155.0 233.5,70.4 330.3,70.4 330.3,155.0 427.1,155.0" fill="none" stroke="#1f9d55" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="281.9" y="56.4" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">copy delayed by T</text>
+<text x="330.3" y="185.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">+ F₁(s)·(delay T)</text>
+<polyline points="427.1,155.0 427.1,70.4 523.9,70.4 523.9,155.0 620.6,155.0" fill="none" stroke="#d9822b" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="475.5" y="56.4" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">copy delayed by 2T</text>
+<text x="523.9" y="185.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">+ F₁(s)·(delay 2T)</text>
+<text x="345.0" y="215.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A periodic signal = its first period + the same piece delayed by T, 2T, 3T, … (a geometric series in s).</text>
+</svg>
