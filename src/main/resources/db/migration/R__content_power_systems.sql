@@ -5178,7 +5178,7 @@ To us a transmission line looks like three wires on towers. To the power flowing
 - **Capacitance C** (shunt): the conductors and the ground act like the plates of a long capacitor.
 - **Conductance G** (shunt): leakage over insulators; so small that it is ignored.
 
-Every later chapter (line performance, power flow, stability) uses these numbers. This topic finds R and L; the next finds C.
+Every later chapter (line performance, power flow, stability) uses these numbers. This topic finds R and L from first principles, so that each formula is something you can rebuild in the exam hall; the next topic finds C.
 
 ## Resistance and the skin effect
 
@@ -5186,37 +5186,100 @@ Every later chapter (line performance, power flow, stability) uses these numbers
 $$R_{dc} = \frac{\rho\ell}{A}$$
 ```
 
-With AC the resistance is a little higher. Current near the centre of a conductor is linked by more flux than current near the surface, so the centre has more "inductive opposition" and the current crowds towards the **surface**. This is the **skin effect**: less effective area, more resistance. It grows with **frequency**, conductor **size** and **permeability**. Nearby conductors push the current to one side as well (**proximity effect**).
+A stranded conductor is a little longer than the line itself, because each strand is wound in a spiral round the centre. So its real resistance is about 1 to 2 % more than $\rho\ell/A$ worked out with the line length. Resistance also rises with temperature, which is why a line''s resistance is quoted at its working temperature (often 50 to 75 °C), not at room temperature.
 
-```remember
-Skin effect is negligible at 50 Hz for normal sizes, but is why large conductors are made **stranded** or hollow, and why ACSR has its steel (which carries little current) at the centre.
+**Why AC sees more resistance.** Think of the conductor as many thin threads side by side. A thread at the **centre** is surrounded by the magnetic flux of all the current around it, so it links more flux than a thread at the **surface**. More flux linkage means more inductance, and with AC that means more opposition. So the AC current takes the easier path and **crowds towards the surface**. This is the **skin effect**: less of the area is used, so the resistance is higher.
+
+![Current density is highest at the surface and falls off inside; the skin depth is about 12 mm for aluminium at 50 Hz](fig:c-ps5-skin)
+
+How deep does the current go? The current density falls off with depth, and the depth at which it has fallen to about 37 % of the surface value is the **skin depth**:
+
+```formula
+$$\fx{\delta = \sqrt{\frac{2\rho}{\omega\mu}}}$$
+It is smaller (worse) for higher frequency, lower resistivity and higher permeability.
 ```
 
-## Where the inductance comes from
+```example Worked example 1: skin depth in aluminium at 50 Hz
+Find the skin depth in aluminium ($\given{\rho = 2.8\times10^{-8}\ \Omega\text{m}}$, non-magnetic so $\mu = \mu_0$) at $\given{50\ \text{Hz}}$.
+:::given $\rho = 2.8\times10^{-8}$ Ω m, $\mu_0 = 4\pi\times10^{-7}$ H/m, $\omega = 314.16$ rad/s
+:::find $\delta$
+:::step $\omega\mu_0$
+$314.16 \times 1.2566\times10^{-6} = 3.948\times10^{-4}$
+:::step $\fx{\delta = \sqrt{2\rho / (\omega\mu)}}$
+$\sqrt{5.6\times10^{-8} \div 3.948\times10^{-4}} = \sqrt{1.418\times10^{-4}}$
+:::step Work it out
+$0.0119$ m
+:::answer $\ans{\delta \approx 12\ \text{mm}}$ (copper, with its lower resistivity, gives about 9.3 mm)
+```
 
-![Flux inside and outside a conductor](fig:c-ps5-flux)
+This number explains the practice. A conductor of radius well under 12 mm uses nearly all its area at 50 Hz, so skin effect hardly matters. A very fat conductor would waste its centre, so large conductors are **stranded** or hollow, and ACSR puts its steel (which carries little current anyway) right at the centre where the current would not go. Nearby conductors also push the current to one side (**proximity effect**), for the same reason.
 
-Inductance is flux linkage per ampere. A current in a round conductor makes circular flux lines both **inside** and **outside** it.
+```remember
+Skin effect is negligible at 50 Hz for normal sizes, but is why large conductors are made **stranded** or hollow, and why ACSR has its steel at the centre. It grows with **frequency**, conductor **size** and **permeability**.
+```
 
-- The flux **outside**, out to a distance $D$, links the whole current: it gives $2\times10^{-7}\ln(D/r)$ H/m.
-- The flux **inside** links only the part of the current inside each circle: it adds a fixed $\mu_0/8\pi = 0.5\times10^{-7}$ H/m, whatever the radius.
+## Where the inductance comes from: the flux outside
 
-Carrying two terms is clumsy, so we use a trick: pretend the conductor is a thin tube with no flux inside, but of a slightly **smaller** radius $r''$, chosen so that the extra outside flux makes up for the missing inside flux.
+Inductance is **flux linkage per ampere**. So we need the flux a current makes, and how much of the current each bit of flux goes round.
+
+![Ampère''s law round a circle of radius x outside the conductor](fig:c-ps5-ampere)
+
+Take a straight conductor carrying current $I$. Draw a circle of radius $x$ round it, outside the conductor. By symmetry the magnetic field $H$ is the same all round the circle, and Ampère''s law says (field) × (length of the path) = (current enclosed):
+
+$$H \cdot 2\pi x = I \quad\Rightarrow\quad B = \mu_0 H = \frac{\mu_0 I}{2\pi x}$$
+
+A thin ring between $x$ and $x + dx$, one metre long, carries flux $B\,dx$. This flux goes round the whole current, so its linkage is $B\,dx \times 1$. Add all the rings from the surface $r$ out to a distance $D$:
+
+$$\lambda_{ext} = \int_r^D \frac{\mu_0 I}{2\pi x}dx = \frac{\mu_0 I}{2\pi}\ln\frac{D}{r} = 2\times10^{-7}\,I\ln\frac{D}{r}$$
+
+(using $\mu_0 / 2\pi = 4\pi\times10^{-7} / 2\pi = 2\times10^{-7}$). The logarithm appears because the field gets weaker as $1/x$: each doubling of the distance adds the same amount of flux.
+
+## The flux inside the conductor
+
+Flux also exists **inside** the metal. At a radius $x$ less than $r$, the circle encloses only part of the current. If the current is spread evenly, the part inside is $I \cdot x^2 / r^2$ (area ratio), so:
+
+$$H \cdot 2\pi x = I\frac{x^2}{r^2} \quad\Rightarrow\quad B = \frac{\mu_0 I x}{2\pi r^2}$$
+
+![Flux density rises in a straight line inside the conductor and falls as 1/x outside](fig:c-ps5-b-profile)
+
+A ring of this inside flux goes round only the fraction $x^2/r^2$ of the current, so it counts only that fraction towards the linkage:
+
+$$\lambda_{int} = \int_0^r \frac{\mu_0 I x}{2\pi r^2}\cdot\frac{x^2}{r^2}\,dx = \frac{\mu_0 I}{2\pi r^4}\cdot\frac{r^4}{4} = \frac{\mu_0 I}{8\pi}$$
+
+The $r$ cancels completely. So the inside part adds a fixed $\mu_0/8\pi = 0.5\times10^{-7}$ H/m, **whatever the conductor''s size**. A fat conductor has more flux inside, but it is spread over a bigger area; the two effects balance exactly.
+
+## The r′ trick: one formula instead of two
+
+Adding the two parts per ampere:
+
+$$L = 2\times10^{-7}\left(\ln\frac{D}{r} + \frac{1}{4}\right) = 2\times10^{-7}\left(\ln\frac{D}{r} + \ln e^{1/4}\right) = 2\times10^{-7}\ln\frac{D}{r e^{-1/4}}$$
+
+So the solid conductor behaves exactly like a thin tube (no flux inside) of a slightly **smaller** radius $re^{-1/4}$. The extra outside flux between that smaller radius and $r$ makes up exactly for the inside flux we dropped.
+
+![A solid conductor of radius r links the same flux as a thin tube of radius 0.7788 r](fig:c-ps5-rprime)
 
 ```formula
 $$\fx{r'' = re^{-1/4} = 0.7788\,r}$$
 $$L = 2\times10^{-7}\ln\frac{D}{r''}\ \text{H/m per conductor}$$
 ```
 
-## Single-phase line
+```watchout
+$r''$ exists only because of the flux **inside** the metal. Capacitance depends on the electric field, which has no "inside" part, so capacitance always uses the **actual** radius $r$.
+```
 
-The two wires carry equal and opposite currents. Each has $2\times10^{-7}\ln(D/r'')$; the loop has twice that.
+## Single-phase line: why D is the spacing
+
+Out to what distance $D$ do we count the flux? In a single-phase line the second wire carries the same current back. A circle that encloses only the first wire (radius less than the spacing) encloses $+I$. A circle bigger than the spacing encloses both wires, $+I$ and $-I$, a net current of zero, so there is **no flux** out there. So the flux of wire A that matters stops, roughly, at the other wire: $D$ is the spacing.
+
+![Up to the return wire a circle encloses +I; beyond it, +I and −I cancel](fig:c-ps5-loop)
+
+Each wire contributes $2\times10^{-7}\ln(D/r'')$, and the loop (go and return) has twice that.
 
 ```formula
 $$\fx{L_{loop} = 4\times10^{-7}\ln\frac{D}{r''}}\ \text{H/m}$$
 ```
 
-```example Worked example 1: loop inductance
+```example Worked example 2: loop inductance
 A single-phase line is $\given{10\ \text{km}}$ long. The conductors are $\given{1\ \text{cm}}$ in diameter and $\given{1.5\ \text{m}}$ apart. Find the loop inductance.
 :::given $r = 0.5$ cm, $D = 150$ cm, length $10^4$ m
 :::find $L_{loop}$
@@ -5231,15 +5294,25 @@ $2.38\times10^{-6} \times 10^4 = 0.0238$ H
 :::answer $\ans{23.8\ \text{mH}}$
 ```
 
-## Three-phase line
+## Three-phase line, equal spacing
 
-If the three conductors sit at the corners of an equilateral triangle of side $D$, each phase gets the same formula as one wire:
+Now there are three currents, and each one''s flux links conductor a. Using the same "flux from a current out to a distance" result for each current, the linkage of conductor a is:
+
+$$\lambda_a = 2\times10^{-7}\left(I_a\ln\frac{1}{r''} + I_b\ln\frac{1}{D_{ab}} + I_c\ln\frac{1}{D_{ac}}\right)$$
+
+(The far-away parts cancel because $I_a + I_b + I_c = 0$, just as the far flux cancelled in the single-phase line.) If the three conductors sit at the corners of an equilateral triangle of side $D$, then $D_{ab} = D_{ac} = D$, and since $I_b + I_c = -I_a$:
+
+$$\lambda_a = 2\times10^{-7}\left(I_a\ln\frac{1}{r''} - I_a\ln\frac{1}{D}\right) = 2\times10^{-7}\,I_a\ln\frac{D}{r''}$$
 
 ```formula
+Equilateral spacing $D$:
 $$L = 2\times10^{-7}\ln\frac{D}{r''}\ \text{H/m per phase}$$
+The same as one wire of a single-phase line: the other two phases together play the part of the return wire.
 ```
 
-Real towers usually put the conductors in a row or in some uneven shape. Then each phase would see a different inductance, and the phase voltages would come out unequal. The cure is **transposition**.
+## Unequal spacing and transposition
+
+Real towers usually put the conductors in a row or in some uneven shape. Then $D_{ab}$ and $D_{ac}$ differ, the $I_b$ and $I_c$ terms no longer combine neatly, and each phase ends up with a different inductance. The phase voltage drops then differ and the receiving-end voltages come out unbalanced. The cure is **transposition**.
 
 ![Transposition: each phase takes each position for a third of the length](fig:c-ps5-transposition)
 
@@ -5247,30 +5320,48 @@ Real towers usually put the conductors in a row or in some uneven shape. Then ea
 **Transposition:** swapping the positions of the three conductors at intervals so that each one occupies each position for one-third of the length. The average L and C of the three phases become **equal**, the system stays balanced, and interference with nearby telephone lines falls.
 ```
 
-For a transposed line, replace $D$ by the **geometric mean** of the three spacings:
+**Where the geometric mean comes from.** Follow conductor a through the three sections. In each section it sees $I_b$ and $I_c$ at two of the three spacings, and over the three sections each of $I_b$ and $I_c$ meets each spacing once. So the average linkage is:
+
+$$\lambda_a = 2\times10^{-7}\left[I_a\ln\frac{1}{r''} + (I_b + I_c)\cdot\frac{1}{3}\left(\ln\frac{1}{D_{ab}} + \ln\frac{1}{D_{bc}} + \ln\frac{1}{D_{ca}}\right)\right]$$
+
+The average of three logarithms is the logarithm of the cube root of the product, and $I_b + I_c = -I_a$ again, so the transposed line acts exactly like an equilateral one with side $\sqrt[3]{D_{ab}D_{bc}D_{ca}}$.
 
 ```formula
 $$\fx{D_{eq} = \sqrt[3]{D_{ab}D_{bc}D_{ca}}}, \qquad L = 2\times10^{-7}\ln\frac{D_{eq}}{r''}\ \text{H/m per phase}$$
 ```
 
-```example Worked example 2: unsymmetrical spacing
-A transposed 3-phase line has conductors of radius $\given{1\ \text{cm}}$ with spacings $\given{2\ \text{m}}$, $\given{2.5\ \text{m}}$ and $\given{4.5\ \text{m}}$. Find the inductance per km per phase.
+```example Worked example 3: unsymmetrical spacing
+A transposed 3-phase, 50 Hz line has conductors of radius $\given{1\ \text{cm}}$ with spacings $\given{2\ \text{m}}$, $\given{2.5\ \text{m}}$ and $\given{4.5\ \text{m}}$. Find the inductance and the reactance per km per phase.
 :::given $r = 1$ cm; spacings 2, 2.5, 4.5 m
-:::find $L$ per km
+:::find $L$ and $X$ per km
 :::step $\fx{D_{eq} = \sqrt[3]{D_{ab}D_{bc}D_{ca}}}$
 $\sqrt[3]{2 \times 2.5 \times 4.5} = \sqrt[3]{22.5} = 2.823$ m
 :::step $r'' = 0.7788$ cm; ratio $D_{eq}/r''$
 $282.3 \div 0.7788 = 362.5$, $\ln 362.5 = 5.893$
 :::step $\fx{L = 2\times10^{-7}\ln(D_{eq}/r'')}$ per metre, × 1000
 $2\times10^{-7} \times 5.893 \times 1000 = 1.18\times10^{-3}$ H
-:::answer $\ans{1.18\ \text{mH/km per phase}}$, the typical "about 1 mH/km" of an overhead line
+:::step $X = \omega L$
+$314.16 \times 1.18\times10^{-3} = 0.37$ Ω
+:::answer $\ans{L = 1.18\ \text{mH/km},\ X = 0.37\ \Omega\text{/km per phase}}$, the typical figures for an overhead line
 ```
+
+**Why L changes so slowly.** Spacing enters only through a logarithm. If the spacings in this example were all doubled, $\ln(D_{eq}/r'')$ would go from 5.893 to $5.893 + \ln 2 = 6.586$: the inductance rises by only about 12 % for twice the spacing. That is why almost every overhead line, from 33 kV to 400 kV, ends up near 1 mH/km.
 
 ```remember
 - $L$ **rises** with spacing and **falls** with conductor radius (but only as a logarithm, so slowly).
 - Overhead line: about 1 mH/km per phase, $X \approx 0.3$ to $0.4$ Ω/km at 50 Hz.
 - Cables: conductors very close, so **much smaller L** and **much larger C** than overhead lines.
 ```
+
+## The reason behind each result
+
+- **Skin effect:** central threads link more flux, so AC current moves to the surface; skin depth about 12 mm in aluminium at 50 Hz.
+- **$2\times10^{-7}\ln(D/r)$:** Ampère''s law gives $B \propto 1/x$; adding the rings gives a logarithm.
+- **Inside part fixed at $0.5\times10^{-7}$:** more flux in a fat conductor, but each ring links a smaller share of the current; the radius cancels.
+- **$r'' = 0.7788r$:** the fixed $\frac{1}{4}$ inside the bracket is $\ln e^{1/4}$, folded into the radius.
+- **D = spacing:** beyond the return wire the enclosed current is zero.
+- **Equilateral three-phase = one wire:** $I_b + I_c = -I_a$, so the other two phases act as the return.
+- **$D_{eq}$ is a geometric mean:** transposition averages the logarithms of the three spacings.
 
 ## How the exam asks it
 
@@ -5279,28 +5370,96 @@ $2\times10^{-7} \times 5.893 \times 1000 = 1.18\times10^{-3}$ H
 - Single phase loop: $4\times10^{-7}\ln(D/r'')$; per phase (3-phase): $2\times10^{-7}\ln(D_{eq}/r'')$.
 - $D_{eq} = \sqrt[3]{D_{ab}D_{bc}D_{ca}}$.
 - Transposition balances the phases and reduces telephone interference.
-- Skin effect: AC resistance > DC resistance; rises with frequency.
+- Skin effect: AC resistance > DC resistance; rises with frequency; skin depth $\delta = \sqrt{2\rho/\omega\mu}$.
 ```
 
 **Typical GATE-style question:** *"Transposition of a transmission line is done to…"* **Balance the inductance and capacitance of the three phases** (and reduce interference with communication lines).
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps5-inductance') AND cs.slug = 'main'), 'c-ps5-flux', '<svg xmlns="http://www.w3.org/2000/svg" width="640" viewBox="0 0 640 265">
-<circle cx="170.0" cy="130.0" r="55.0" stroke="#2f6bff" fill="none" stroke-width="1.4" stroke-dasharray="6 4"/>
-<circle cx="170.0" cy="130.0" r="80.0" stroke="#2f6bff" fill="none" stroke-width="1.4" stroke-dasharray="6 4"/>
-<circle cx="170.0" cy="130.0" r="105.0" stroke="#2f6bff" fill="none" stroke-width="1.4" stroke-dasharray="6 4"/>
-<circle cx="170.0" cy="130.0" r="30.0" stroke="currentColor" fill="#d9822b" fill-opacity="0.25" stroke-width="1.8"/>
-<circle cx="170.0" cy="130.0" r="12.0" stroke="#e5484d" fill="none" stroke-width="1.2" stroke-dasharray="3 3"/>
-<circle cx="170.0" cy="130.0" r="22.0" stroke="#e5484d" fill="none" stroke-width="1.2" stroke-dasharray="3 3"/>
-<circle cx="170.0" cy="130.0" r="3.0" fill="currentColor" stroke="none"/>
-<text x="170.0" y="252.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">current out of the page</text>
-<text x="330.0" y="70.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">flux inside the conductor (red):</text>
-<text x="330.0" y="90.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">links only part of the current; adds μ0/8π</text>
-<text x="330.0" y="130.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">flux outside (blue): links all of it;</text>
-<text x="330.0" y="150.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">adds 2×10⁻⁷ ln(D/r)</text>
-<text x="330.0" y="195.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">Both together = a hollow tube of radius</text>
-<text x="330.0" y="215.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="600">r′ = 0.7788 r with no inside flux</text>
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps5-inductance') AND cs.slug = 'main'), 'c-ps5-skin', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 255">
+<line x1="55.0" y1="205.0" x2="365.0" y2="205.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="367.0,205.0 361.0,202.0 361.0,208.0" fill="currentColor"/>
+<line x1="55.0" y1="205.0" x2="55.0" y2="47.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="55.0,45.0 52.0,51.0 58.0,51.0" fill="currentColor"/>
+<text x="365.0" y="235.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">depth below the surface (mm)</text>
+<text x="61.0" y="47.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">current density (share of surface value)</text>
+<polyline points="55.0,62.1 57.5,65.1 60.0,68.0 62.5,70.9 65.0,73.7 67.5,76.4 70.0,79.1 72.5,81.7 75.0,84.2 77.5,86.8 80.0,89.2 82.5,91.6 85.0,94.0 87.5,96.3 90.0,98.5 92.5,100.8 95.0,102.9 97.5,105.0 100.0,107.1 102.5,109.2 105.0,111.2 107.5,113.1 110.0,115.0 112.5,116.9 115.0,118.7 117.5,120.5 120.0,122.3 122.5,124.0 125.0,125.7 127.5,127.3 130.0,128.9 132.5,130.5 135.0,132.1 137.5,133.6 140.0,135.1 142.5,136.5 145.0,137.9 147.5,139.3 150.0,140.7 152.5,142.0 155.0,143.3 157.5,144.6 160.0,145.9 162.5,147.1 165.0,148.3 167.5,149.5 170.0,150.6 172.5,151.8 175.0,152.9 177.5,154.0 180.0,155.0 182.5,156.1 185.0,157.1 187.5,158.1 190.0,159.1 192.5,160.0 195.0,160.9 197.5,161.9 200.0,162.8 202.5,163.6 205.0,164.5 207.5,165.3 210.0,166.2 212.5,167.0 215.0,167.8 217.5,168.5 220.0,169.3 222.5,170.0 225.0,170.8 227.5,171.5 230.0,172.2 232.5,172.9 235.0,173.5 237.5,174.2 240.0,174.8 242.5,175.4 245.0,176.1 247.5,176.7 250.0,177.3 252.5,177.8 255.0,178.4 257.5,178.9 260.0,179.5 262.5,180.0 265.0,180.5 267.5,181.0 270.0,181.5 272.5,182.0 275.0,182.5 277.5,183.0 280.0,183.4 282.5,183.9 285.0,184.3 287.5,184.8 290.0,185.2 292.5,185.6 295.0,186.0 297.5,186.4 300.0,186.8 302.5,187.1 305.0,187.5 307.5,187.9 310.0,188.2 312.5,188.6 315.0,188.9 317.5,189.3 320.0,189.6 322.5,189.9 325.0,190.2 327.5,190.5 330.0,190.8 332.5,191.1 335.0,191.4 337.5,191.7 340.0,192.0 342.5,192.2 345.0,192.5 347.5,192.8 350.0,193.0 352.5,193.3 355.0,193.5" fill="none" stroke="#2f6bff" stroke-width="2.6" stroke-linejoin="round"/>
+<line x1="174.0" y1="205.0" x2="174.0" y2="152.4" stroke="#8a8f98" stroke-width="1.2" stroke-dasharray="4 3"/>
+<circle cx="174.0" cy="152.4" r="4" fill="#e5484d"/>
+<text x="182.0" y="144.4" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">skin depth δ = 11.9 mm (aluminium, 50 Hz)</text>
+<text x="174.0" y="221.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">11.9</text>
+<text x="63.0" y="62.1" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">full density at the surface</text>
+<text x="205.0" y="20.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">current crowds to the surface; deep inside it thins out</text>
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps5-inductance') AND cs.slug = 'main'), 'c-ps5-ampere', '<svg xmlns="http://www.w3.org/2000/svg" width="480" viewBox="0 0 480 250">
+<circle cx="150.0" cy="140.0" r="30.0" stroke="#d9822b" stroke-width="2" fill="#d9822b" fill-opacity="0.3"/>
+<text x="150.0" y="145.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">I</text>
+<circle cx="150.0" cy="140.0" r="80.0" stroke="#2f6bff" stroke-width="2.2" fill="none"/>
+<circle cx="150.0" cy="140.0" r="92.0" stroke="#2f6bff" stroke-width="1.2" fill="none" stroke-dasharray="4 3"/>
+<line x1="206.6" y1="196.6" x2="203.0" y2="200.1" stroke="#2f6bff" stroke-width="2"/><polygon points="196.7,206.5 200.2,197.2 205.9,203.0" fill="#2f6bff"/>
+<line x1="93.4" y1="196.6" x2="89.9" y2="193.0" stroke="#2f6bff" stroke-width="2"/><polygon points="83.5,186.7 92.8,190.2 87.0,195.9" fill="#2f6bff"/>
+<line x1="93.4" y1="83.4" x2="97.0" y2="79.9" stroke="#2f6bff" stroke-width="2"/><polygon points="103.3,73.5 99.8,82.8 94.1,77.0" fill="#2f6bff"/>
+<line x1="206.6" y1="83.4" x2="210.1" y2="87.0" stroke="#2f6bff" stroke-width="2"/><polygon points="216.5,93.3 207.2,89.8 213.0,84.1" fill="#2f6bff"/>
+<line x1="180.0" y1="140.0" x2="223.0" y2="140.0" stroke="currentColor" stroke-width="1.4"/><polygon points="230.0,140.0 223.0,143.2 223.0,136.8" fill="currentColor"/>
+<text x="205.0" y="134.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">x</text>
+<text x="258.0" y="85.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">dx</text>
+<text x="300.0" y="70.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">path of length 2πx</text>
+<text x="300.0" y="85.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">encloses all of I:</text>
+<text x="300.0" y="108.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="600">H × 2πx = I</text>
+<text x="300.0" y="128.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="600">B = μ0 I / (2πx)</text>
+<text x="300.0" y="160.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">flux in the thin ring dx</text>
+<text x="300.0" y="175.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">per metre of line = B dx</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps5-inductance') AND cs.slug = 'main'), 'c-ps5-b-profile', '<svg xmlns="http://www.w3.org/2000/svg" width="400" viewBox="0 0 400 230">
+<line x1="55.0" y1="180.0" x2="365.0" y2="180.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="367.0,180.0 361.0,177.0 361.0,183.0" fill="currentColor"/>
+<line x1="55.0" y1="180.0" x2="55.0" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="55.0,30.0 52.0,36.0 58.0,36.0" fill="currentColor"/>
+<text x="365.0" y="210.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">distance from the centre (in radii)</text>
+<text x="61.0" y="32.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">flux density B</text>
+<rect x="55.0" y="40.0" width="75.0" height="140.0" rx="0" stroke="#d9822b" stroke-width="0" fill="#d9822b" fill-opacity="0.12"/>
+<polyline points="55.0,180.0 130.0,58.3" fill="none" stroke="#e5484d" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="130.0,58.3 131.9,61.2 133.8,64.1 135.6,66.8 137.5,69.3 139.4,71.8 141.2,74.1 143.1,76.4 145.0,78.6 146.9,80.6 148.8,82.6 150.6,84.5 152.5,86.4 154.4,88.1 156.2,89.8 158.1,91.5 160.0,93.0 161.9,94.6 163.8,96.0 165.6,97.5 167.5,98.8 169.4,100.2 171.2,101.5 173.1,102.7 175.0,103.9 176.9,105.1 178.8,106.2 180.6,107.3 182.5,108.4 184.4,109.4 186.2,110.4 188.1,111.4 190.0,112.4 191.9,113.3 193.8,114.2 195.6,115.1 197.5,115.9 199.4,116.8 201.2,117.6 203.1,118.4 205.0,119.1 206.9,119.9 208.8,120.6 210.6,121.3 212.5,122.0 214.4,122.7 216.2,123.4 218.1,124.0 220.0,124.7 221.9,125.3 223.8,125.9 225.6,126.5 227.5,127.1 229.4,127.6 231.2,128.2 233.1,128.7 235.0,129.3 236.9,129.8 238.8,130.3 240.6,130.8 242.5,131.3 244.4,131.8 246.2,132.3 248.1,132.7 250.0,133.2 251.9,133.6 253.8,134.1 255.6,134.5 257.5,134.9 259.4,135.3 261.2,135.7 263.1,136.1 265.0,136.5 266.9,136.9 268.8,137.3 270.6,137.7 272.5,138.0 274.4,138.4 276.2,138.7 278.1,139.1 280.0,139.4 281.9,139.8 283.8,140.1 285.6,140.4 287.5,140.7 289.4,141.0 291.2,141.4 293.1,141.7 295.0,142.0 296.9,142.3 298.8,142.5 300.6,142.8 302.5,143.1 304.4,143.4 306.2,143.7 308.1,143.9 310.0,144.2 311.9,144.5 313.8,144.7 315.6,145.0 317.5,145.2 319.4,145.5 321.2,145.7 323.1,145.9 325.0,146.2 326.9,146.4 328.8,146.6 330.6,146.9 332.5,147.1 334.4,147.3 336.2,147.5 338.1,147.8 340.0,148.0 341.9,148.2 343.8,148.4 345.6,148.6 347.5,148.8 349.4,149.0 351.2,149.2 353.1,149.4 355.0,149.6" fill="none" stroke="#2f6bff" stroke-width="2.6" stroke-linejoin="round"/>
+<line x1="130.0" y1="180.0" x2="130.0" y2="58.3" stroke="#8a8f98" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="130.0" y="196.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">r</text>
+<text x="100.0" y="143.5" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">inside:</text>
+<text x="100.0" y="158.5" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">grows with x</text>
+<text x="235.0" y="104.5" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">outside: falls as 1/x</text>
+<text x="92.5" y="48.5" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">conductor</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps5-inductance') AND cs.slug = 'main'), 'c-ps5-rprime', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 265">
+<text x="110.0" y="30.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">solid conductor, radius r</text>
+<text x="330.0" y="30.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">thin tube, radius 0.7788 r</text>
+<circle cx="110.0" cy="120.0" r="60.0" stroke="#d9822b" stroke-width="2" fill="#d9822b" fill-opacity="0.3"/>
+<circle cx="110.0" cy="120.0" r="18.0" stroke="#2f6bff" stroke-width="1.3" fill="none" stroke-dasharray="3 3"/>
+<circle cx="110.0" cy="120.0" r="34.0" stroke="#2f6bff" stroke-width="1.3" fill="none" stroke-dasharray="3 3"/>
+<circle cx="110.0" cy="120.0" r="50.0" stroke="#2f6bff" stroke-width="1.3" fill="none" stroke-dasharray="3 3"/>
+<text x="110.0" y="205.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">flux inside too, linking part of I</text>
+<circle cx="330.0" cy="120.0" r="46.7" stroke="#d9822b" stroke-width="3" fill="none"/>
+<text x="330.0" y="125.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">no flux inside</text>
+<text x="330.0" y="205.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">the outside flux from 0.7788 r to r</text>
+<text x="330.0" y="220.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">makes up for the missing inside flux</text>
+<text x="220.0" y="120.0" font-size="26" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">=</text>
+<text x="220.0" y="250.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">same flux linkage, so the same inductance, but only one formula</text>
+</svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps5-inductance') AND cs.slug = 'main'), 'c-ps5-loop', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 -40 440 360">
+<circle cx="150.0" cy="120.0" r="14.0" stroke="#d9822b" stroke-width="2" fill="#d9822b" fill-opacity="0.35"/>
+<circle cx="270.0" cy="120.0" r="14.0" stroke="#d9822b" stroke-width="2" fill="#d9822b" fill-opacity="0.35"/>
+<text x="150.0" y="125.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">+I</text>
+<text x="270.0" y="125.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">−I</text>
+<circle cx="150.0" cy="120.0" r="120.0" stroke="#2f6bff" stroke-width="1.8" fill="none"/>
+<circle cx="150.0" cy="120.0" r="150.0" stroke="#8a8f98" stroke-width="1.4" fill="none" stroke-dasharray="5 4"/>
+<line x1="150.0" y1="90.0" x2="270.0" y2="90.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="210.0" y="84.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">D</text>
+<text x="150.0" y="165.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">circles up to D</text>
+<text x="150.0" y="180.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">enclose only +I</text>
+<text x="300.0" y="295.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">a circle bigger than D encloses +I and −I:</text>
+<text x="300.0" y="310.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">net current 0, so no flux out there</text>
+</svg>
+', 5) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps5-inductance') AND cs.slug = 'main'), 'c-ps5-transposition', '<svg xmlns="http://www.w3.org/2000/svg" width="580" viewBox="0 0 580 230">
 <line x1="40.0" y1="50.0" x2="180.0" y2="50.0" stroke="#e5484d" stroke-width="2.4"/>
 <text x="110.0" y="38.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">a</text>
@@ -5331,10 +5490,10 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="430.0" y="185.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">one third of the length</text>
 <text x="290.0" y="215.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">each phase sits in each position for a third of the line, so all three see the same L and C</text>
 </svg>
-', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+', 6) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps5-gmd'), 1, 'GMD, bundling and capacitance', '## Real conductors are made of strands
 
-A transmission conductor is not a solid rod; it is many strands twisted together, and on EHV lines each phase is two to four separate conductors held apart by spacers. We do not want a new formula for every shape. So we replace any arrangement by one **equivalent round conductor** and one **equivalent spacing**, and keep the same simple formula.
+A transmission conductor is not a solid rod; it is many strands twisted together, and on EHV lines each phase is two to four separate conductors held apart by spacers. We do not want a new formula for every shape. So we replace any arrangement by one **equivalent round conductor** and one **equivalent spacing**, and keep the same simple formula from the previous topic.
 
 ## Geometric mean distances
 
@@ -5344,7 +5503,11 @@ A transmission conductor is not a solid rod; it is many strands twisted together
 $$\fx{L = 2\times10^{-7}\ln\frac{D_m}{D_s}}\ \text{H/m}$$
 ```
 
-Why a **geometric** mean? Because inductance depends on the **logarithm** of distance, and the average of logarithms is the logarithm of the geometric mean.
+**Why a geometric mean, and why the strand''s own $r''$?** Say a conductor has $n$ equal strands, each carrying $I/n$. Each strand''s flux linkage is a sum of terms like $\frac{I}{n}\ln\frac{1}{d}$, one for every strand of its own conductor (with $d = r''$ for itself, because of its own inside flux) and one for every strand of the return conductor. So a strand''s linkage is an **average of logarithms** of distances. The strands are in parallel, so the conductor''s inductance comes from the average over all its strands, which is again an average of logarithms. And an average of logarithms is the logarithm of the geometric mean:
+
+$$\frac{1}{N}\left(\ln d_1 + \ln d_2 + \dots + \ln d_N\right) = \ln\sqrt[N]{d_1 d_2 \cdots d_N}$$
+
+That is all a GMD is: it lets one distance stand for many, inside the same logarithm.
 
 ```example Worked example 1: GMR of four strands
 Four equal strands of radius $\given{r}$ touch each other with their centres on the corners of a square of side $\given{2r}$. Find the GMR.
@@ -5359,8 +5522,12 @@ $1.723r$
 :::answer $\ans{D_s = 1.723r}$
 ```
 
+![Seven-strand conductor: the distances from one outer strand](fig:c-ps5-seven)
+
+The common **seven-strand** conductor (one in the centre, six round it) works the same way, with 49 distances. The centre strand sees itself ($r''$) and six strands at $2r$. Each outer strand sees itself ($r''$), its two neighbours and the centre at $2r$, two strands at $2\sqrt3 r$ and the opposite one at $4r$. Multiplying all 49 and taking the 49th root gives $D_s = 2.177r$. The outer diameter is $6r$, so the GMR is about 0.726 of the outer radius $3r$.
+
 ```remember
-- Seven-strand conductor (one in the centre, six round it): GMR $= 2.177r$.
+- Seven-strand conductor (one in the centre, six round it): GMR $= 2.177r$, about $0.726 \times$ the overall radius.
 - Self-GMD uses $r''$ and is **only for inductance**. For **capacitance** use the **actual outer radius** $r$: the electric field has no "inside" part.
 ```
 
@@ -5368,7 +5535,7 @@ $1.723r$
 
 ![Bundled conductors behave like one conductor of a larger radius](fig:c-ps5-bundle)
 
-At 400 kV and above each phase is a **bundle** of 2, 3 or 4 sub-conductors, a few tens of centimetres apart. The bundle behaves like a single conductor of much **larger** radius.
+At 400 kV and above each phase is a **bundle** of 2, 3 or 4 sub-conductors, a few tens of centimetres apart. The bundle behaves like a single conductor of much **larger** radius. The formulas come straight from the GMR definition. For a twin bundle the four distances are $r''$, $d$, $d$, $r''$, so $D_s = \sqrt[4]{r''^2d^2} = \sqrt{r''d}$. For a square bundle each sub-conductor sees itself, two neighbours at $d$ and one diagonal at $\sqrt2 d$, so $D_s = \sqrt[4]{r'' \cdot d \cdot d \cdot \sqrt2 d} = 2^{1/8}\sqrt[4]{r''d^3} = 1.09\sqrt[4]{r''d^3}$.
 
 ```formula
 Spacing between sub-conductors $d$:
@@ -5378,16 +5545,26 @@ Spacing between sub-conductors $d$:
 For capacitance, use $r$ in place of $r''$.
 ```
 
-```example Worked example 2: what a twin bundle gains
-Each sub-conductor has radius $\given{1\ \text{cm}}$; the two are $\given{40\ \text{cm}}$ apart. Find the equivalent radius for inductance.
-:::given $r'' = 0.7788$ cm, $d = 40$ cm
-:::find $D_s$
-:::step $\fx{D_s = \sqrt{r''d}}$
-$\sqrt{0.7788 \times 40} = \sqrt{31.15}$
-:::step Work it out
-$5.58$ cm
-:::answer $\ans{D_s = 5.58\ \text{cm}}$, about seven times the single conductor''s 0.78 cm. So $\ln(D/D_s)$ is smaller and the inductance falls (by roughly 30 % on a typical line).
+```example Worked example 2: what a twin bundle gains at 400 kV
+Each sub-conductor has radius $\given{1\ \text{cm}}$; the two are $\given{40\ \text{cm}}$ apart. The phases are transposed with $\given{D_{eq} = 10\ \text{m}}$. Compare a single conductor with the twin bundle for L, C, surge impedance and surge impedance loading at $\given{400\ \text{kV}}$.
+:::given $r = 1$ cm, $r'' = 0.7788$ cm, $d = 40$ cm, $D_{eq} = 1000$ cm
+:::find $L$, $C$, $Z_c$ and SIL, single against bundle
+:::step Equivalent radius for L, $\fx{D_s = \sqrt{r''d}}$
+$\sqrt{0.7788 \times 40} = 5.58$ cm (single: 0.7788 cm)
+:::step $L = 2\times10^{-7}\ln(D_{eq}/D_s)$ per km
+single $2\times10^{-4}\ln 1284 = 1.43$ mH/km; bundle $2\times10^{-4}\ln 179.2 = 1.04$ mH/km
+:::step Equivalent radius for C uses $r$: $\sqrt{rd}$
+$\sqrt{1 \times 40} = 6.32$ cm (single: 1 cm)
+:::step $C = 2\pi\varepsilon_0 / \ln(D_{eq}/r_{eq})$ per km
+single $55.6 \div \ln 1000 = 8.05$ nF/km; bundle $55.6 \div \ln 158.1 = 10.99$ nF/km
+:::step $Z_c = \sqrt{L/C}$
+single $\sqrt{1.43\times10^{-3} \div 8.05\times10^{-9}} = 422$ Ω; bundle 307 Ω
+:::step $\text{SIL} = V^2 / Z_c$
+single $400^2 \div 422 = 379$ MW; bundle $400^2 \div 307 = 521$ MW
+:::answer $\ans{\text{L falls 27 \%, C rises 36 \%, SIL rises from about 380 MW to 520 MW}}$
 ```
+
+So a second sub-conductor, 40 cm away, lets the same line carry about 37 % more power at its natural loading, and (as the corona topic showed) it also lowers the surface gradient because the charge is shared over two surfaces.
 
 ```remember
 Bundling **increases** the effective radius, so:
@@ -5395,19 +5572,42 @@ Bundling **increases** the effective radius, so:
 - the **surface voltage gradient falls** → **less corona loss and radio interference**.
 ```
 
-## Capacitance
+## Capacitance: start with one charged wire
 
-The conductors carry charge, and the air between them is the dielectric, so the line is a long capacitor. The electric field lines run from one conductor to the other (or to the neutral).
+The conductors carry charge, and the air between them is the dielectric, so the line is a long capacitor. To find its capacitance we need the voltage between the wires for a given charge. Start with one long wire carrying charge $q$ coulombs per metre.
+
+![Gauss''s law: an imaginary cylinder of radius x round a charged conductor](fig:c-ps5-gauss)
+
+Draw an imaginary cylinder of radius $x$ and length one metre round the wire. By symmetry the field points straight outward and has the same strength all over the cylinder. Gauss''s law says (field) × (area) = (charge inside) / $\varepsilon_0$:
+
+$$E \cdot 2\pi x \cdot 1 = \frac{q}{\varepsilon_0} \quad\Rightarrow\quad E = \frac{q}{2\pi\varepsilon_0 x}$$
+
+The same $1/x$ shape as the magnetic field, so the voltage between two distances $D_1$ and $D_2$ from the wire is again a logarithm:
+
+$$V_{12} = \int_{D_1}^{D_2}\frac{q}{2\pi\varepsilon_0 x}dx = \frac{q}{2\pi\varepsilon_0}\ln\frac{D_2}{D_1}$$
+
+The charge sits on the **surface** of the metal and there is no field inside, which is why capacitance uses the actual radius $r$ and never $r''$.
+
+## Single-phase line
+
+Wire a carries $+q$ and wire b carries $-q$, a distance $D$ apart. The voltage of a above b is the sum of what each charge does:
+
+- $+q$ on a: from a''s surface ($r$) to b ($D$) gives $\frac{q}{2\pi\varepsilon_0}\ln\frac{D}{r}$.
+- $-q$ on b: from a ($D$ away from b) to b''s surface ($r$) gives $\frac{-q}{2\pi\varepsilon_0}\ln\frac{r}{D} = \frac{q}{2\pi\varepsilon_0}\ln\frac{D}{r}$.
+
+The two add, so $V_{ab} = \frac{q}{\pi\varepsilon_0}\ln\frac{D}{r}$, and $C_{ab} = q/V_{ab}$.
+
+![The neutral plane lies halfway; line-to-line capacitance is two line-to-neutral capacitances in series](fig:c-ps5-neutral)
+
+By symmetry the plane halfway between the wires is at zero volts (the neutral). Each wire sees half of $V_{ab}$ to that plane, so its capacitance to neutral is twice $C_{ab}$: two equal capacitors $C_n$ in series make $C_{ab} = C_n/2$.
 
 ```formula
 Single-phase line:
 $$C_{ab} = \frac{\pi\varepsilon_0}{\ln(D/r)}\ \text{(line to line)}, \qquad \fx{C_n = \frac{2\pi\varepsilon_0}{\ln(D/r)}}\ \text{(line to neutral)}$$
-Three-phase, transposed:
+Three-phase, transposed (the same steps as for inductance, with $I_a + I_b + I_c = 0$ replaced by $q_a + q_b + q_c = 0$):
 $$C_n = \frac{2\pi\varepsilon_0}{\ln(D_{eq}/r)}\ \text{F/m per phase}$$
-Useful number: $2\pi\varepsilon_0 = 55.6\times10^{-12}$ F/m.
+Useful number: $2\pi\varepsilon_0 = 2\pi \times 8.854\times10^{-12} = 55.6\times10^{-12}$ F/m.
 ```
-
-Line-to-neutral capacitance is **twice** the line-to-line value, because the neutral plane sits halfway between the conductors (two equal capacitors in series make the line-to-line value).
 
 ```example Worked example 3: capacitance per phase
 For the line of the previous topic ($\given{r = 1\ \text{cm}}$, $\given{D_{eq} = 2.823\ \text{m}}$), find the capacitance to neutral per km.
@@ -5422,12 +5622,29 @@ $9.86\times10^{-9}$ F
 :::answer $\ans{C_n \approx 0.0099\ \mu\text{F/km}}$
 ```
 
+## L and C together: why waves travel at the speed of light
+
+Put the two results side by side (taking $r'' \approx r$, since both sit inside a logarithm):
+
+$$L \cdot C = \frac{\mu_0}{2\pi}\ln\frac{D}{r''} \times \frac{2\pi\varepsilon_0}{\ln(D/r)} \approx \mu_0\varepsilon_0$$
+
+The spacing and the radius cancel. So the speed of a wave along the line, $v = 1/\sqrt{LC}$, is about $1/\sqrt{\mu_0\varepsilon_0} = 3\times10^8$ m/s, the speed of light, whatever the line''s dimensions. For the line in the examples, $L = 1.18$ mH/km and $C = 9.86$ nF/km give $v = 1/\sqrt{1.18\times10^{-3} \times 9.86\times10^{-9}} \approx 2.93\times10^5$ km/s, just under the speed of light (the small gap is the $r''$ against $r$ difference).
+
+This is also why L and C always move in opposite directions: their product is nearly fixed, so anything that lowers L (bundling, closer spacing) must raise C.
+
+## The earth as a mirror
+
+![The ground acts like a mirror charge −q at the same depth below the surface](fig:c-ps5-image)
+
+The ground is a conductor at zero volts. The field above it is exactly what you would get if the ground were removed and a **mirror charge** $-q$ placed as far below the surface as the wire is above it. That mirror is an extra "other plate" quite close to the wire, so the earth slightly **increases** the capacitance. On a line 15 to 20 m high, with phases a few metres apart, the effect is small, which is why the simple formula is used unless a question asks for the earth effect.
+
 ## Charging current
 
-Even with no load connected, the line capacitance draws a leading current from the sending end.
+Even with no load connected, the line capacitance draws a current from the sending end, leading the voltage by 90°.
 
 ```formula
 $$\fx{I_c = V_{ph}\,\omega C_n\ell}\ \text{per phase}$$
+It is just $I = V/X_C$ with $X_C = 1/(\omega C)$ for the whole line''s capacitance.
 ```
 
 ```example Worked example 4: charging current
@@ -5443,11 +5660,24 @@ $23.9$ A
 :::answer $\ans{\approx 24\ \text{A per phase}}$
 ```
 
+Compare this with the cable chapter: a 132 kV cable draws about 7.2 A for every km, this overhead line only about 0.24 A per km. The cable''s conductors are millimetres apart with a solid dielectric, the line''s are metres apart in air, so the cable''s capacitance is about thirty times larger.
+
 ```remember
 - The **earth** acts like an image conductor below the line; it slightly **increases** C.
 - $LC \approx \mu_0\varepsilon_0$, so waves on an overhead line travel at nearly the **speed of light**.
 - C **falls** with spacing; L **rises** with spacing.
 ```
+
+## The reason behind each result
+
+- **GMD and GMR:** inductance is an average of logarithms of distances; that average is the logarithm of the geometric mean.
+- **Seven strands give 2.177r:** 49 distances, multiplied and rooted.
+- **Bundle formulas:** the GMR definition applied to 2, 3 or 4 sub-conductors; a bigger equivalent radius lowers L and raises C.
+- **$C_n = 2\pi\varepsilon_0/\ln(D/r)$:** Gauss''s law gives $E \propto 1/x$, so the voltage is a logarithm.
+- **Capacitance uses $r$:** charge sits on the surface; no field inside.
+- **$C_n = 2C_{ab}$:** the neutral plane is halfway; two equal capacitors in series.
+- **Speed of light:** $LC \approx \mu_0\varepsilon_0$, independent of the line''s size.
+- **Earth raises C:** the mirror charge is a nearby second plate.
 
 ## How the exam asks it
 
@@ -5461,6 +5691,33 @@ $23.9$ A
 
 **Typical GATE-style question:** *"Bundled conductors in EHV lines reduce…"* **Corona loss and line inductance** (and raise the capacitance and SIL).
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps5-gmd') AND cs.slug = 'main'), 'c-ps5-seven', '<svg xmlns="http://www.w3.org/2000/svg" width="570" viewBox="0 0 570 260">
+<circle cx="160.0" cy="140.0" r="34.0" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.25"/>
+<circle cx="228.0" cy="140.0" r="34.0" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.25"/>
+<circle cx="194.0" cy="198.9" r="34.0" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.25"/>
+<circle cx="126.0" cy="198.9" r="34.0" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.25"/>
+<circle cx="92.0" cy="140.0" r="34.0" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.25"/>
+<circle cx="126.0" cy="81.1" r="34.0" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.25"/>
+<circle cx="194.0" cy="81.1" r="34.0" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.25"/>
+<line x1="228.0" y1="140.0" x2="92.0" y2="140.0" stroke="#e5484d" stroke-width="2"/>
+<line x1="228.0" y1="140.0" x2="126.0" y2="81.1" stroke="#2f6bff" stroke-width="2"/>
+<line x1="228.0" y1="140.0" x2="194.0" y2="198.9" stroke="#1f9d55" stroke-width="2"/>
+<circle cx="160.0" cy="140.0" r="3" fill="currentColor"/>
+<circle cx="228.0" cy="140.0" r="3" fill="currentColor"/>
+<circle cx="194.0" cy="198.9" r="3" fill="currentColor"/>
+<circle cx="126.0" cy="198.9" r="3" fill="currentColor"/>
+<circle cx="92.0" cy="140.0" r="3" fill="currentColor"/>
+<circle cx="126.0" cy="81.1" r="3" fill="currentColor"/>
+<circle cx="194.0" cy="81.1" r="3" fill="currentColor"/>
+<text x="330.0" y="80.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">from one outer strand:</text>
+<text x="330.0" y="95.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">itself: r′ = 0.7788 r</text>
+<text x="330.0" y="110.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">2 neighbours and the centre: 2r</text>
+<text x="330.0" y="140.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">2 strands: 2√3 r</text>
+<text x="330.0" y="160.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">opposite strand: 4r</text>
+<text x="330.0" y="195.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6" font-weight="600">GMR = 2.177 r</text>
+<text x="345.0" y="232.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">(green: 2r to a neighbour)</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps5-gmd') AND cs.slug = 'main'), 'c-ps5-bundle', '<svg xmlns="http://www.w3.org/2000/svg" width="660" viewBox="0 0 660 210">
 <circle cx="70.0" cy="100.0" r="9.0" stroke="currentColor" fill="#d9822b" fill-opacity="0.35" stroke-width="1.6"/>
 <text x="70.0" y="160.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">single conductor</text>
@@ -5481,7 +5738,65 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="300.0" y="30.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Bundling makes the phase look like one fat conductor</text>
 <text x="300.0" y="195.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">bigger effective radius → lower L, higher C, lower surge impedance, less corona</text>
 </svg>
-', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps5-gmd') AND cs.slug = 'main'), 'c-ps5-gauss', '<svg xmlns="http://www.w3.org/2000/svg" width="500" viewBox="0 0 500 260">
+<circle cx="150.0" cy="135.0" r="30.0" stroke="#d9822b" stroke-width="2" fill="#d9822b" fill-opacity="0.3"/>
+<text x="150.0" y="140.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">+q</text>
+<circle cx="150.0" cy="135.0" r="85.0" stroke="#8e4ec6" stroke-width="1.8" fill="none" stroke-dasharray="6 4"/>
+<line x1="184.0" y1="135.0" x2="254.0" y2="135.0" stroke="#e5484d" stroke-width="1.8"/><polygon points="262.0,135.0 254.0,138.6 254.0,131.4" fill="#e5484d"/>
+<line x1="174.0" y1="159.0" x2="223.5" y2="208.5" stroke="#e5484d" stroke-width="1.8"/><polygon points="229.2,214.2 221.0,211.1 226.1,206.0" fill="#e5484d"/>
+<line x1="150.0" y1="169.0" x2="150.0" y2="239.0" stroke="#e5484d" stroke-width="1.8"/><polygon points="150.0,247.0 146.4,239.0 153.6,239.0" fill="#e5484d"/>
+<line x1="126.0" y1="159.0" x2="76.5" y2="208.5" stroke="#e5484d" stroke-width="1.8"/><polygon points="70.8,214.2 73.9,206.0 79.0,211.1" fill="#e5484d"/>
+<line x1="116.0" y1="135.0" x2="46.0" y2="135.0" stroke="#e5484d" stroke-width="1.8"/><polygon points="38.0,135.0 46.0,131.4 46.0,138.6" fill="#e5484d"/>
+<line x1="126.0" y1="111.0" x2="76.5" y2="61.5" stroke="#e5484d" stroke-width="1.8"/><polygon points="70.8,55.8 79.0,58.9 73.9,64.0" fill="#e5484d"/>
+<line x1="150.0" y1="101.0" x2="150.0" y2="31.0" stroke="#e5484d" stroke-width="1.8"/><polygon points="150.0,23.0 153.6,31.0 146.4,31.0" fill="#e5484d"/>
+<line x1="174.0" y1="111.0" x2="223.5" y2="61.5" stroke="#e5484d" stroke-width="1.8"/><polygon points="229.2,55.8 226.1,64.0 221.0,58.9" fill="#e5484d"/>
+<text x="220.0" y="45.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">imaginary cylinder, radius x</text>
+<text x="300.0" y="100.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">charge q per metre inside it:</text>
+<text x="300.0" y="115.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">E × 2πx = q / ε0</text>
+<text x="300.0" y="145.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="600">E = q / (2π ε0 x)</text>
+<text x="300.0" y="175.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">field lines leave the surface;</text>
+<text x="300.0" y="190.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">there is no field inside the metal</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps5-gmd') AND cs.slug = 'main'), 'c-ps5-neutral', '<svg xmlns="http://www.w3.org/2000/svg" width="460" viewBox="0 0 460 275">
+<circle cx="80.0" cy="80.0" r="16.0" stroke="#d9822b" stroke-width="2" fill="#d9822b" fill-opacity="0.35"/>
+<circle cx="380.0" cy="80.0" r="16.0" stroke="#d9822b" stroke-width="2" fill="#d9822b" fill-opacity="0.35"/>
+<text x="80.0" y="85.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">+q</text>
+<text x="380.0" y="85.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">−q</text>
+<line x1="230.0" y1="30.0" x2="230.0" y2="130.0" stroke="#1f9d55" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="230.0" y="150.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">neutral plane: halfway, at zero volts</text>
+<line x1="80.0" y1="96.0" x2="80.0" y2="200.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="380.0" y1="96.0" x2="380.0" y2="200.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="80.0" y1="200.0" x2="140.0" y2="200.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="155.0" y1="186.0" x2="155.0" y2="214.0" stroke="currentColor" stroke-width="2.2"/>
+<line x1="165.0" y1="186.0" x2="165.0" y2="214.0" stroke="currentColor" stroke-width="2.2"/>
+<line x1="165.0" y1="200.0" x2="295.0" y2="200.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="295.0" y1="186.0" x2="295.0" y2="214.0" stroke="currentColor" stroke-width="2.2"/>
+<line x1="305.0" y1="186.0" x2="305.0" y2="214.0" stroke="currentColor" stroke-width="2.2"/>
+<line x1="305.0" y1="200.0" x2="380.0" y2="200.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="230.0" cy="200.0" r="4" fill="#1f9d55"/>
+<text x="160.0" y="232.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Cn</text>
+<text x="300.0" y="232.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Cn</text>
+<text x="230.0" y="260.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">two equal capacitors in series: Cab = Cn / 2, so Cn = 2 Cab</text>
+</svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps5-gmd') AND cs.slug = 'main'), 'c-ps5-image', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 285">
+<circle cx="200.0" cy="60.0" r="14.0" stroke="#d9822b" stroke-width="2" fill="#d9822b" fill-opacity="0.35"/>
+<text x="200.0" y="65.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">+q</text>
+<circle cx="200.0" cy="200.0" r="14.0" stroke="#8a8f98" stroke-width="1.6" fill="none" stroke-dasharray="4 3"/>
+<text x="200.0" y="205.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">−q</text>
+<rect x="40.0" y="130.0" width="320.0" height="6.0" rx="0" stroke="#1f9d55" stroke-width="0" fill="#1f9d55" fill-opacity="0.35"/>
+<text x="370.0" y="136.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">ground</text>
+<line x1="200.0" y1="76.0" x2="200.0" y2="120.0" stroke="#e5484d" stroke-width="1.8"/><polygon points="200.0,128.0 196.4,120.0 203.6,120.0" fill="#e5484d"/>
+<path d="M 190.0 70.0 Q 140.0 95.0 160.0 128.0" stroke="#e5484d" stroke-width="1.6" fill="none"/>
+<path d="M 210.0 70.0 Q 260.0 95.0 240.0 128.0" stroke="#e5484d" stroke-width="1.6" fill="none"/>
+<line x1="240.0" y1="60.0" x2="240.0" y2="130.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="248.0" y="99.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">h</text>
+<text x="200.0" y="240.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">the field above ground is the same as if a mirror charge −q sat at depth h:</text>
+<text x="200.0" y="255.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">the ''other plate'' is closer, so C rises a little</text>
+</svg>
+', 5) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps6-line-models'), 1, 'Line constants and the short line', '## The story of this chapter
 
 Picture a power station at one end of a line and a town at the other end. The station is the **sending end** (S). The town is the **receiving end** (R). Between them is a few kilometres, or a few hundred kilometres, of aluminium wire hung on towers.
