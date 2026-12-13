@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" viewBox="0 0 720 310">
+<line x1="30.0" y1="190.0" x2="270.0" y2="190.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="272.0,190.0 266.0,187.0 266.0,193.0" fill="currentColor"/>
+<line x1="150.0" y1="226.0" x2="150.0" y2="52.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="150.0,50.0 147.0,56.0 153.0,56.0" fill="currentColor"/>
+<text x="274.0" y="203.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">σ</text>
+<text x="156.0" y="56.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">jω</text>
+<line x1="90.0" y1="190.0" x2="145.0" y2="107.5" stroke="#2f6bff" stroke-width="2.0"/><polygon points="150.0,100.0 148.4,109.7 141.6,105.2" fill="#2f6bff"/>
+<line x1="210.0" y1="190.0" x2="155.0" y2="107.5" stroke="#1f9d55" stroke-width="2.0"/><polygon points="150.0,100.0 158.4,105.2 151.6,109.7" fill="#1f9d55"/>
+<line x1="84.0" y1="184.0" x2="96.0" y2="196.0" stroke="#2f6bff" stroke-width="2.2"/><line x1="84.0" y1="196.0" x2="96.0" y2="184.0" stroke="#2f6bff" stroke-width="2.2"/>
+<circle cx="210.0" cy="190.0" r="6.0" stroke="#1f9d55" stroke-width="2.2" fill="none"/>
+<circle cx="150.0" cy="100.0" r="4.5" fill="currentColor"/>
+<text x="158.0" y="90.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">s = jω</text>
+<text x="90.0" y="208.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">pole at −a</text>
+<text x="210.0" y="208.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">zero at +a</text>
+<text x="150.0" y="245.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Arrow from the zero ÷ arrow from the</text>
+<text x="150.0" y="260.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">pole: equal lengths, so |G| = 1</text>
+<text x="150.0" y="275.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">at every frequency.</text>
+<text x="150.0" y="22.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">All-pass (1 − s/a)/(1 + s/a)</text>
+<line x1="360.0" y1="70.0" x2="688.0" y2="70.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="690.0,70.0 684.0,67.0 684.0,73.0" fill="currentColor"/>
+<line x1="360.0" y1="48.0" x2="360.0" y2="80.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="354.0" y="70.0" font-size="10" text-anchor="end" dominant-baseline="middle" fill="currentColor">0 dB</text>
+<line x1="360.0" y1="70.0" x2="680.0" y2="70.0" stroke="#8e4ec6" stroke-width="3.0"/>
+<text x="520.0" y="57.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">magnitude of both: 0 dB at every ω</text>
+<line x1="360.0" y1="110.0" x2="690.0" y2="110.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="692.0,110.0 686.0,107.0 686.0,113.0" fill="currentColor"/>
+<line x1="360.0" y1="285.0" x2="360.0" y2="102.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="360.0,100.0 357.0,106.0 363.0,106.0" fill="currentColor"/>
+<text x="690.0" y="140.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">ω (rad/s)</text>
+<line x1="357.0" y1="153.8" x2="363.0" y2="153.8" stroke="currentColor" stroke-width="1.2"/>
+<text x="354.0" y="153.8" font-size="10" text-anchor="end" dominant-baseline="middle" fill="currentColor">−90°</text>
+<line x1="357.0" y1="197.5" x2="363.0" y2="197.5" stroke="currentColor" stroke-width="1.2"/>
+<text x="354.0" y="197.5" font-size="10" text-anchor="end" dominant-baseline="middle" fill="currentColor">−180°</text>
+<line x1="357.0" y1="241.2" x2="363.0" y2="241.2" stroke="currentColor" stroke-width="1.2"/>
+<text x="354.0" y="241.2" font-size="10" text-anchor="end" dominant-baseline="middle" fill="currentColor">−270°</text>
+<line x1="357.0" y1="285.0" x2="363.0" y2="285.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="354.0" y="285.0" font-size="10" text-anchor="end" dominant-baseline="middle" fill="currentColor">−360°</text>
+<text x="466.7" y="100.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<text x="573.3" y="100.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4</text>
+<text x="680.0" y="100.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">6</text>
+<line x1="360.0" y1="197.5" x2="680.0" y2="197.5" stroke="#8a8f98" stroke-width="1.0" stroke-dasharray="5 4"/>
+<polyline points="360.0,110.0 361.6,111.7 363.2,113.3 364.8,115.0 366.4,116.7 368.0,118.3 369.6,119.9 371.2,121.5 372.8,123.1 374.4,124.7 376.0,126.2 377.6,127.8 379.2,129.2 380.8,130.7 382.4,132.1 384.0,133.6 385.6,134.9 387.2,136.3 388.8,137.6 390.4,138.9 392.0,140.1 393.6,141.3 395.2,142.5 396.8,143.6 398.4,144.8 400.0,145.8 401.6,146.9 403.2,147.9 404.8,148.9 406.4,149.9 408.0,150.8 409.6,151.7 411.2,152.6 412.8,153.5 414.4,154.3 416.0,155.1 417.6,155.9 419.2,156.7 420.8,157.4 422.4,158.1 424.0,158.8 425.6,159.5 427.2,160.1 428.8,160.8 430.4,161.4 432.0,162.0 433.6,162.6 435.2,163.1 436.8,163.7 438.4,164.2 440.0,164.7 441.6,165.3 443.2,165.7 444.8,166.2 446.4,166.7 448.0,167.1 449.6,167.6 451.2,168.0 452.8,168.4 454.4,168.9 456.0,169.3 457.6,169.6 459.2,170.0 460.8,170.4 462.4,170.8 464.0,171.1 465.6,171.4 467.2,171.8 468.8,172.1 470.4,172.4 472.0,172.7 473.6,173.0 475.2,173.3 476.8,173.6 478.4,173.9 480.0,174.2 481.6,174.5 483.2,174.7 484.8,175.0 486.4,175.3 488.0,175.5 489.6,175.8 491.2,176.0 492.8,176.2 494.4,176.5 496.0,176.7 497.6,176.9 499.2,177.1 500.8,177.3 502.4,177.5 504.0,177.7 505.6,177.9 507.2,178.1 508.8,178.3 510.4,178.5 512.0,178.7 513.6,178.9 515.2,179.1 516.8,179.2 518.4,179.4 520.0,179.6 521.6,179.7 523.2,179.9 524.8,180.1 526.4,180.2 528.0,180.4 529.6,180.5 531.2,180.7 532.8,180.8 534.4,181.0 536.0,181.1 537.6,181.2 539.2,181.4 540.8,181.5 542.4,181.7 544.0,181.8 545.6,181.9 547.2,182.0 548.8,182.2 550.4,182.3 552.0,182.4 553.6,182.5 555.2,182.6 556.8,182.8 558.4,182.9 560.0,183.0 561.6,183.1 563.2,183.2 564.8,183.3 566.4,183.4 568.0,183.5 569.6,183.6 571.2,183.7 572.8,183.8 574.4,183.9 576.0,184.0 577.6,184.1 579.2,184.2 580.8,184.3 582.4,184.4 584.0,184.5 585.6,184.6 587.2,184.7 588.8,184.7 590.4,184.8 592.0,184.9 593.6,185.0 595.2,185.1 596.8,185.2 598.4,185.2 600.0,185.3 601.6,185.4 603.2,185.5 604.8,185.6 606.4,185.6 608.0,185.7 609.6,185.8 611.2,185.8 612.8,185.9 614.4,186.0 616.0,186.1 617.6,186.1 619.2,186.2 620.8,186.3 622.4,186.3 624.0,186.4 625.6,186.5 627.2,186.5 628.8,186.6 630.4,186.7 632.0,186.7 633.6,186.8 635.2,186.8 636.8,186.9 638.4,187.0 640.0,187.0 641.6,187.1 643.2,187.1 644.8,187.2 646.4,187.2 648.0,187.3 649.6,187.4 651.2,187.4 652.8,187.5 654.4,187.5 656.0,187.6 657.6,187.6 659.2,187.7 660.8,187.7 662.4,187.8 664.0,187.8 665.6,187.9 667.2,187.9 668.8,188.0 670.4,188.0 672.0,188.1 673.6,188.1 675.2,188.2 676.8,188.2 678.4,188.3 680.0,188.3" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="360.0,110.0 363.2,111.7 366.4,113.3 369.6,115.0 372.8,116.7 376.0,118.4 379.2,120.0 382.4,121.7 385.6,123.4 388.8,125.0 392.0,126.7 395.2,128.4 398.4,130.1 401.6,131.7 404.8,133.4 408.0,135.1 411.2,136.7 414.4,138.4 417.6,140.1 420.8,141.8 424.0,143.4 427.2,145.1 430.4,146.8 433.6,148.4 436.8,150.1 440.0,151.8 443.2,153.4 446.4,155.1 449.6,156.8 452.8,158.5 456.0,160.1 459.2,161.8 462.4,163.5 465.6,165.1 468.8,166.8 472.0,168.5 475.2,170.2 478.4,171.8 481.6,173.5 484.8,175.2 488.0,176.8 491.2,178.5 494.4,180.2 497.6,181.9 500.8,183.5 504.0,185.2 507.2,186.9 510.4,188.5 513.6,190.2 516.8,191.9 520.0,193.6 523.2,195.2 526.4,196.9 529.6,198.6 532.8,200.2 536.0,201.9 539.2,203.6 542.4,205.3 545.6,206.9 548.8,208.6 552.0,210.3 555.2,211.9 558.4,213.6 561.6,215.3 564.8,217.0 568.0,218.6 571.2,220.3 574.4,222.0 577.6,223.6 580.8,225.3 584.0,227.0 587.2,228.7 590.4,230.3 593.6,232.0 596.8,233.7 600.0,235.3 603.2,237.0 606.4,238.7 609.6,240.3 612.8,242.0 616.0,243.7 619.2,245.4 622.4,247.0 625.6,248.7 628.8,250.4 632.0,252.0 635.2,253.7 638.4,255.4 641.6,257.1 644.8,258.7 648.0,260.4 651.2,262.1 654.4,263.7 657.6,265.4 660.8,267.1 664.0,268.8 667.2,270.4 670.4,272.1 673.6,273.8 676.8,275.4 680.0,277.1" fill="none" stroke="#e5484d" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="680.0" y="207.2" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">all-pass, a = 1:</text>
+<text x="680.0" y="217.9" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">stops at −180°</text>
+<text x="370.7" y="255.8" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">delay e^(−s), T = 1 s:</text>
+<text x="370.7" y="268.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">−57.3ω degrees, no limit</text>
+</svg>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" viewBox="0 0 720 400">
+<line x1="20.0" y1="190.0" x2="310.0" y2="190.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="312.0,190.0 306.0,187.0 306.0,193.0" fill="currentColor"/>
+<line x1="150.0" y1="335.0" x2="150.0" y2="50.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="150.0,48.0 147.0,54.0 153.0,54.0" fill="currentColor"/>
+<text x="308.0" y="203.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">σ</text>
+<text x="158.0" y="54.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">jω</text>
+<path d="M 150.0 70.0 A 120 120 0 0 1 150.0 310.0 Z" fill="#1f9d55" fill-opacity="0.08" stroke="none"/>
+<line x1="150.0" y1="310.0" x2="150.0" y2="70.0" stroke="#2f6bff" stroke-width="2.6"/>
+<line x1="150.0" y1="230.0" x2="150.0" y2="161.0" stroke="#2f6bff" stroke-width="2.6"/><polygon points="150.0,150.0 154.9,161.0 145.1,161.0" fill="#2f6bff"/>
+<text x="142.0" y="130.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">jω axis:</text>
+<text x="142.0" y="145.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">−j∞ up to +j∞</text>
+<text x="150.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">(a) the Nyquist contour</text>
+<text x="150.0" y="365.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">It encloses the whole right half-plane</text>
+<text x="150.0" y="380.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">and is travelled clockwise.</text>
+<path d="M 150.0 70.0 A 120 120 0 0 1 150.0 310.0" stroke="#2f6bff" stroke-width="2.6" fill="none"/>
+<line x1="253.9" y1="130.0" x2="258.1" y2="139.0" stroke="#2f6bff" stroke-width="2.6"/><polygon points="262.8,149.0 253.6,141.1 262.6,136.9" fill="#2f6bff"/>
+<text x="246.4" y="95.6" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">radius R → ∞</text>
+<text x="212.0" y="160.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">right half-plane</text>
+<line x1="380.0" y1="190.0" x2="670.0" y2="190.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="672.0,190.0 666.0,187.0 666.0,193.0" fill="currentColor"/>
+<line x1="510.0" y1="335.0" x2="510.0" y2="50.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="510.0,48.0 507.0,54.0 513.0,54.0" fill="currentColor"/>
+<text x="668.0" y="203.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">σ</text>
+<text x="518.0" y="54.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">jω</text>
+<path d="M 510.0 70.0 A 120 120 0 0 1 510.0 310.0 Z" fill="#1f9d55" fill-opacity="0.08" stroke="none"/>
+<line x1="510.0" y1="310.0" x2="510.0" y2="212.0" stroke="#2f6bff" stroke-width="2.6"/>
+<line x1="510.0" y1="168.0" x2="510.0" y2="70.0" stroke="#2f6bff" stroke-width="2.6"/>
+<path d="M 510.0 212.0 A 22 22 0 0 0 510.0 168.0" stroke="#2f6bff" stroke-width="2.6" fill="none"/>
+<line x1="510.0" y1="140.0" x2="510.0" y2="121.0" stroke="#2f6bff" stroke-width="2.6"/><polygon points="510.0,110.0 515.0,121.0 505.1,121.0" fill="#2f6bff"/>
+<line x1="505.0" y1="185.0" x2="515.0" y2="195.0" stroke="#e5484d" stroke-width="2.2"/><line x1="505.0" y1="195.0" x2="515.0" y2="185.0" stroke="#e5484d" stroke-width="2.2"/>
+<text x="502.0" y="208.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#e5484d">pole at 0</text>
+<line x1="570.0" y1="245.0" x2="538.6" y2="202.8" stroke="currentColor" stroke-width="1.2"/><polygon points="535.0,198.0 540.7,201.2 536.4,204.4" fill="currentColor"/>
+<text x="572.0" y="258.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">small semicircle,</text>
+<text x="572.0" y="273.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">radius ε</text>
+<text x="510.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">(b) a pole on the jω axis is stepped around</text>
+<text x="510.0" y="365.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">The detour keeps the pole outside the contour,</text>
+<text x="510.0" y="380.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">so it is not counted in P.</text>
+<path d="M 510.0 70.0 A 120 120 0 0 1 510.0 310.0" stroke="#2f6bff" stroke-width="2.6" fill="none"/>
+<line x1="613.9" y1="130.0" x2="618.1" y2="139.0" stroke="#2f6bff" stroke-width="2.6"/><polygon points="622.8,149.0 613.6,141.1 622.6,136.9" fill="#2f6bff"/>
+<text x="606.4" y="95.6" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">radius R → ∞</text>
+<text x="572.0" y="160.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">right half-plane</text>
+</svg>
