@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" viewBox="0 0 540 260">
+<circle cx="50.0" cy="60.0" r="18.0" stroke="currentColor" stroke-width="2" fill="none"/>
+<text x="50.0" y="65.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">G</text>
+<line x1="68.0" y1="60.0" x2="112.0" y2="60.0" stroke="currentColor" stroke-width="2"/>
+<circle cx="122.0" cy="60.0" r="12.0" stroke="currentColor" stroke-width="1.8" fill="none"/>
+<circle cx="138.0" cy="60.0" r="12.0" stroke="currentColor" stroke-width="1.8" fill="none"/>
+<line x1="150.0" y1="60.0" x2="330.0" y2="60.0" stroke="currentColor" stroke-width="2"/>
+<circle cx="342.0" cy="60.0" r="12.0" stroke="currentColor" stroke-width="1.8" fill="none"/>
+<circle cx="358.0" cy="60.0" r="12.0" stroke="currentColor" stroke-width="1.8" fill="none"/>
+<line x1="370.0" y1="60.0" x2="480.0" y2="60.0" stroke="currentColor" stroke-width="2"/>
+<line x1="480.0" y1="60.0" x2="493.6" y2="73.6" stroke="currentColor" stroke-width="1.6"/><polygon points="500.0,80.0 490.8,76.5 496.5,70.8" fill="currentColor"/>
+<text x="505.0" y="94.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">load bus</text>
+<text x="90.0" y="34.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">11 kV zone</text>
+<text x="240.0" y="34.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">132 kV zone</text>
+<text x="430.0" y="34.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">33 kV zone</text>
+<text x="50.0" y="98.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">50 MVA, 11 kV</text>
+<text x="50.0" y="113.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">X = 0.2</text>
+<text x="130.0" y="98.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">50 MVA</text>
+<text x="130.0" y="113.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">11/132 kV</text>
+<text x="130.0" y="128.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">X = 0.1</text>
+<text x="240.0" y="98.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">line 50 Ω</text>
+<text x="350.0" y="98.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">40 MVA</text>
+<text x="350.0" y="113.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">132/33 kV</text>
+<text x="350.0" y="128.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">X = 0.08</text>
+<line x1="20.0" y1="200.0" x2="40.0" y2="200.0" stroke="currentColor" stroke-width="2"/>
+<rect x="50.0" y="188.0" width="80.0" height="24.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.15"/>
+<text x="90.0" y="205.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">G 0.4</text>
+<line x1="40.0" y1="200.0" x2="50.0" y2="200.0" stroke="currentColor" stroke-width="2"/>
+<line x1="130.0" y1="200.0" x2="140.0" y2="200.0" stroke="currentColor" stroke-width="2"/>
+<rect x="150.0" y="188.0" width="80.0" height="24.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.15"/>
+<text x="190.0" y="205.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">T1 0.2</text>
+<line x1="140.0" y1="200.0" x2="150.0" y2="200.0" stroke="currentColor" stroke-width="2"/>
+<line x1="230.0" y1="200.0" x2="240.0" y2="200.0" stroke="currentColor" stroke-width="2"/>
+<rect x="250.0" y="188.0" width="80.0" height="24.0" rx="0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.15"/>
+<text x="290.0" y="205.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">line 0.287</text>
+<line x1="240.0" y1="200.0" x2="250.0" y2="200.0" stroke="currentColor" stroke-width="2"/>
+<line x1="330.0" y1="200.0" x2="340.0" y2="200.0" stroke="currentColor" stroke-width="2"/>
+<rect x="350.0" y="188.0" width="80.0" height="24.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.15"/>
+<text x="390.0" y="205.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">T2 0.2</text>
+<line x1="340.0" y1="200.0" x2="350.0" y2="200.0" stroke="currentColor" stroke-width="2"/>
+<line x1="430.0" y1="200.0" x2="440.0" y2="200.0" stroke="currentColor" stroke-width="2"/>
+<text x="270.0" y="240.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">on 100 MVA: one series chain, no transformers, total j1.087 pu</text>
+<text x="270.0" y="160.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">↓ per unit on 100 MVA, 11 / 132 / 33 kV bases</text>
+</svg>

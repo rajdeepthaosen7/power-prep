@@ -8421,91 +8421,198 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="156.0" y="86.6" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="600">f = 50 √k</text>
 </svg>
 ', 6) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps8-per-unit'), 1, 'Per-unit system', '## The idea in one line
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps8-per-unit'), 1, 'Per-unit system', '## The story of this chapter
 
-Instead of saying "the generator''s reactance is 0.6 Ω", say "its reactance is 0.25 of its natural size". That is all per unit means: every quantity is written as a fraction of a chosen **base**. It sounds like extra work, but it removes the most annoying job in power systems, which is carrying impedances through transformers. And it makes numbers easy to judge at a glance: a transformer with 0.08 pu impedance is normal, one with 8 pu is a typing mistake.
+Two students show you their marks. One got 45 out of 60. The other got 70 out of 100. Who did better? You cannot tell from the raw numbers. You turn both into a fraction of the full marks: 0.75 and 0.70. Now the answer is obvious.
 
-## Why per unit?
+Power engineers have the same problem, only worse. One system has a 50 MVA generator at 11 kV, a 132 kV line and a 33 kV feeder. Its impedances in ohms look like random numbers: 0.484 Ω here, 50 Ω there, 1.21 Ω somewhere else. Worse, every time you cross a transformer, an ohm value changes by the turns ratio squared, so you must keep "referring" impedances from one side to the other.
 
-A power system has many voltage levels (11 kV, 132 kV, 400 kV …). Working in ohms means referring every impedance through every transformer. In the **per-unit (pu) system**, every quantity is expressed as a fraction of a chosen **base**:
+The **per-unit (pu) system** is the "fraction of full marks" idea for circuits. Every quantity is written as a fraction of a chosen **base**. In this chapter we will see three gifts that come out of it, and we will prove each one instead of just listing it:
+
+1. The transformers **disappear** from the circuit.
+2. The $\sqrt3$ factors **disappear** from 3-phase power.
+3. Machines of every size have impedances in a **narrow, familiar range**, so a wrong number stands out at once.
 
 ```definition
 $$\text{Quantity in pu} = \frac{\text{actual value}}{\text{base value (same unit)}}$$
+A pu value has no unit. "Percent" is just pu × 100: 0.08 pu is 8 %.
 ```
 
-```remember
-Advantages:
-- Transformer impedances in pu are the **same on both sides**, so the ideal transformers disappear from the diagram.
-- Machine impedances fall in a narrow range (easy to check data).
-- $\sqrt3$ factors vanish from 3-phase calculations.
-```
+## Choosing the bases: two you pick, two that follow
 
-![Each transformer starts a new voltage zone; the MVA base is the same everywhere](fig:c-ps8-zones)
+Power, voltage, current and impedance are tied together by two laws: $S = \sqrt3VI$ (3-phase power) and $V = IZ$ (Ohm''s law). If we picked bases for all four freely, these laws would break in pu. So we pick only **two**, and let the laws give us the other two.
 
-## Choosing bases
+![Choose the MVA base and the kV base; the current and impedance bases follow from them](fig:c-ps8-bases)
 
-Choose two bases freely — usually the **3-phase MVA** ($S_B$) for the whole system and the **line-to-line kV** ($V_B$) in one zone. Voltage bases in the other zones follow the **transformer ratios**. The others are derived:
+- **$S_B$**: the 3-phase MVA base. One value for the **whole** system, often 100 MVA.
+- **$V_B$**: the line-to-line kV base, chosen in **one** zone. The other zones get their kV base from the transformer ratios (we will see why below).
+
+**Base current.** The 3-phase power law must hold for the bases themselves: $S_B = \sqrt3V_BI_B$. So
+$$I_B = \frac{S_B}{\sqrt3V_B}$$
+
+**Base impedance.** Ohm''s law works per phase. The per-phase base voltage is $V_B/\sqrt3$. So
+$$Z_B = \frac{V_B/\sqrt3}{I_B} = \frac{V_B}{\sqrt3}\times\frac{\sqrt3V_B}{S_B} = \frac{V_B^2}{S_B}$$
+The two $\sqrt3$ factors cancel, which is why $Z_B$ has no $\sqrt3$. With $V_B$ in kV and $S_B$ in MVA, the answer comes out straight in ohms (the $10^6$ on top and bottom cancel).
 
 ```formula
 $$I_B = \frac{S_B}{\sqrt3V_B}, \qquad Z_B = \frac{V_B^2}{S_B}\ \ (\text{kV}^2/\text{MVA} = \Omega)$$
 $$Z_{pu} = \frac{Z_\Omega}{Z_B} = Z_\Omega\frac{S_B}{V_B^2}$$
-Per-unit voltage is the same whether line or phase values are used.
 ```
 
-```example Base current and voltage
-:::given
-3-phase base 100 MVA, base current 437.38 A. A star load is at 0.9 pu voltage.
-:::find
-Line-to-line load voltage in kV.
-:::step $V_B = \dfrac{S_B}{\sqrt3I_B} = \dfrac{100\times10^6}{\sqrt3\times437.38}$
-$132$ kV
-:::step $V = 0.9\times132$
-$118.8$ kV
-:::answer
-**118.8 kV.**
+```example Worked example 1: from base current back to base voltage
+A system uses a 3-phase base of $\given{100\ \text{MVA}}$ and, in one zone, a base current of $\given{437.38\ \text{A}}$. A star load in that zone is at $\given{0.9\ \text{pu}}$ voltage. Find its line-to-line voltage in kV.
+:::given $S_B = 100$ MVA, $I_B = 437.38$ A, $V = 0.9$ pu
+:::find line-to-line voltage in kV
+:::step Turn $\fx{I_B = S_B/(\sqrt3V_B)}$ round for $V_B$
+$V_B = 100\times10^6 \div (1.732 \times 437.38) = 132$ kV
+:::step Actual voltage = pu value × base
+$0.9 \times 132 = 118.8$ kV
+:::answer $\ans{118.8\ \text{kV}}$
 ```
+
+## Gift 1: the $\sqrt3$ disappears
+
+In actual units, 3-phase power is $S = \sqrt3V_LI$. Divide both sides by the base power, and write the base power as $\sqrt3V_BI_B$:
+$$S_{pu} = \frac{\sqrt3V_LI}{\sqrt3V_BI_B} = \frac{V_L}{V_B}\times\frac{I}{I_B} = V_{pu}\,I_{pu}$$
+The $\sqrt3$ on top cancels the $\sqrt3$ in the base. In pu, 3-phase power is simply **voltage × current**, the same as a single-phase circuit.
+
+The same thing happens with line and phase voltages. The phase voltage is $V_L/\sqrt3$ and the phase base is $V_B/\sqrt3$, so
+$$V_{ph,pu} = \frac{V_L/\sqrt3}{V_B/\sqrt3} = \frac{V_L}{V_B} = V_{L,pu}$$
+A bus at 0.95 pu is at 0.95 pu whether you measure line or phase voltage. You never have to ask "line or phase?" again.
+
+## Gift 2: the transformers disappear
+
+This is the big one. Take a 10 MVA, 11/132 kV transformer whose leakage impedance, seen from the 11 kV side, is 1.21 Ω. The turns ratio is $a = 132/11 = 12$.
+
+**Seen from the LV side.** Base impedance $= 11^2/10 = 12.1$ Ω. So $Z_{pu} = 1.21/12.1 = 0.1$ pu.
+
+**Seen from the HV side.** An impedance moved across a transformer to the side with $a$ times the voltage is multiplied by $a^2$: $1.21 \times 144 = 174.24$ Ω. The HV base is $132^2/10 = 1742.4$ Ω. So $Z_{pu} = 174.24/1742.4 = 0.1$ pu again.
+
+![The same transformer impedance is 0.1 pu from either side](fig:c-ps8-both-sides)
+
+Why the same? Because the HV voltage base is $a$ times the LV base (that is how we chose it, by the turns ratio), so the HV base impedance $V_B^2/S_B$ is $a^2$ times bigger. The ohms grew by $a^2$, the base grew by $a^2$, and their ratio did not move.
+
+The same choice makes the **ideal** part of the transformer vanish too. The real voltage on the HV side is $a$ times the LV voltage, and the HV base is also $a$ times the LV base, so the pu voltage is the **same on both sides**. The current is $a$ times smaller and its base is $a$ times smaller, so the pu current is also the same. An ideal transformer whose input and output are equal is just a wire. So in pu, a transformer is nothing but its small series impedance.
+
+```remember
+Choose each zone''s kV base by the transformer''s turns ratio. Then:
+- a transformer''s pu impedance is the **same from either side**;
+- the ideal transformer becomes a 1:1 link and **drops out** of the diagram;
+- one MVA base is used everywhere, so pu power is also the same in every zone.
+```
+
+![Each transformer starts a new voltage zone; the MVA base is the same everywhere](fig:c-ps8-zones)
+
+## Gift 3: every machine looks alike
+
+What does "a transformer of 0.1 pu impedance" actually mean? Write the base impedance as base voltage over base current (per phase), and pick the bases equal to the transformer''s own rating:
+$$Z_{pu} = \frac{Z}{V_{rated}/I_{rated}} = \frac{I_{rated}\times Z}{V_{rated}}$$
+The top line is the voltage drop across the impedance at **full-load current**. So 0.1 pu means: **at full load, this impedance eats 10 % of the rated voltage**. It also means that on a dead short at rated voltage, the current is $1/0.1 = 10$ times the rated current.
+
+A designer must keep that full-load drop to a sensible size whatever the machine''s size: too big and the voltage sags badly under load, too small and a short circuit lets a huge current through. A big machine has a big rating, so its ohms come out small; a small machine has larger ohms. In pu, all of them land in the same narrow band.
+
+![In ohms the two machines look nothing alike; in pu they are equal](fig:c-ps8-range)
+
+The 50 MVA, 11 kV machine has $Z_B = 121/50 = 2.42$ Ω, so 0.2 pu is 0.484 Ω. The 500 MVA, 21 kV machine has $Z_B = 441/500 = 0.882$ Ω, so 0.2 pu is only 0.176 Ω. In ohms they look unrelated. In pu they are twins. That is why a value like "8 pu" for a transformer jumps out at once as a typing mistake, while "0.08 Ω" tells you nothing until you know the rating.
 
 ## Change of base
 
-Nameplate impedances are given on the **equipment''s own rating**. To use them in a system study, convert to the common base:
+A nameplate gives the impedance in pu on the **machine''s own rating**. In a system study everything must be on **one common base**. How do we convert?
+
+The impedance in ohms is a real, physical thing; it does not care what base we choose. Write it both ways and set them equal:
+$$Z_\Omega = Z_{pu,old}\times\frac{V_{B,old}^2}{S_{B,old}} = Z_{pu,new}\times\frac{V_{B,new}^2}{S_{B,new}}$$
+Solve for the new value:
 
 ```formula
 $$Z_{pu,new} = Z_{pu,old}\times\frac{S_{B,new}}{S_{B,old}}\times\left(\frac{V_{B,old}}{V_{B,new}}\right)^2$$
 ```
 
-```example New base
-:::given
-A generator has $X = 0.25$ pu on 50 MVA, 11 kV. System base: 100 MVA, 11 kV.
-:::find
-$X$ on the system base.
-:::step MVA ratio $100/50$
-$2$
-:::step kV ratio squared $(11/11)^2$
-$1$
-:::step $X = 0.25\times2\times1$
-$0.5$ pu
-:::answer
-**0.5 pu.**
+Read it in words: a bigger MVA base makes the pu value bigger (the base impedance shrinks), and a bigger kV base makes it smaller (the base impedance grows with the square).
+
+```example Worked example 2: a new MVA base
+A generator has $\given{X = 0.25\ \text{pu}}$ on its own rating of $\given{50\ \text{MVA, 11 kV}}$. The system base is $\given{100\ \text{MVA, 11 kV}}$. Find $X$ on the system base.
+:::given $X_{old} = 0.25$ pu; 50 → 100 MVA; 11 → 11 kV
+:::find $X$ on 100 MVA, 11 kV
+:::step MVA ratio $S_{new}/S_{old}$
+$100 \div 50 = 2$
+:::step kV ratio squared $(V_{old}/V_{new})^2$
+$(11 \div 11)^2 = 1$
+:::step $\fx{X_{new} = X_{old}\times2\times1}$
+$0.25 \times 2 = 0.5$ pu
+:::answer $\ans{0.5\ \text{pu}}$
 ```
 
-```example Both bases halved
-:::given
-$Z = 0.30$ pu. Base kV and base MVA are both halved.
-:::find
-New pu value.
-:::step $Z_{pu} \propto S_B/V_B^2$: factor $\dfrac{0.5}{0.5^2}$
-$2$
-:::step $0.30\times2$
-$0.60$ pu
-:::answer
-**0.60 pu.**
+```example Worked example 3: when the kV does not match (off-nominal)
+A generator has $\given{X = 0.2\ \text{pu}}$ on its rating of $\given{50\ \text{MVA, 10.5 kV}}$. It is placed in a zone whose base is $\given{100\ \text{MVA, 11 kV}}$. Find $X$ on the system base.
+:::given $X_{old} = 0.2$ pu; 50 → 100 MVA; 10.5 → 11 kV
+:::find $X$ on 100 MVA, 11 kV
+:::step MVA ratio
+$100 \div 50 = 2$
+:::step kV ratio squared
+$(10.5 \div 11)^2 = 0.9545^2 = 0.911$
+:::step $\fx{X_{new} = 0.2 \times 2 \times 0.911}$
+$0.364$ pu
+:::answer $\ans{0.364\ \text{pu (not 0.4: the kV factor matters)}}$
 ```
+
+```example Worked example 4: both bases halved
+An impedance is $\given{0.30\ \text{pu}}$. The base kV and the base MVA are both halved. Find the new pu value.
+:::given $Z = 0.30$ pu; $S_B$ and $V_B$ both × 0.5
+:::find new pu value
+:::step $Z_{pu} = Z_\Omega\,S_B/V_B^2$, so the factor is $0.5 \div 0.5^2$
+$0.5 \div 0.25 = 2$
+:::step New value
+$0.30 \times 2 = 0.60$ pu
+:::answer $\ans{0.60\ \text{pu}}$
+```
+
+## Putting it together: a whole system in pu
+
+Here is where all three gifts pay off at once. A 50 MVA, 11 kV generator feeds a 132 kV line through a step-up transformer, and a step-down transformer brings it to 33 kV at the load.
+
+![A three-zone system becomes one series chain of pu reactances](fig:c-ps8-system)
+
+```example Worked example 5: a fault at the far end
+$\given{G: 50\ \text{MVA, 11 kV}, X = 0.2\ \text{pu}}$. $\given{T_1: 50\ \text{MVA, 11/132 kV}, X = 0.1\ \text{pu}}$. $\given{\text{Line}: X = 50\ \Omega}$. $\given{T_2: 40\ \text{MVA, 132/33 kV}, X = 0.08\ \text{pu}}$. Use a 100 MVA base, 11 kV in the generator zone. With the generator EMF at 1.0 pu, find the current for a 3-phase short circuit at the 33 kV load bus.
+:::given $S_B = 100$ MVA; kV bases 11, 132, 33 (by the turns ratios)
+:::find fault current in pu and in amperes at 33 kV
+:::step Generator: MVA ratio 2, kV same
+$0.2 \times 2 = 0.4$ pu
+:::step $T_1$: MVA ratio 2
+$0.1 \times 2 = 0.2$ pu
+:::step Line: $\fx{Z_B = 132^2/100}$
+$Z_B = 174.24$ Ω, so $50 \div 174.24 = 0.287$ pu
+:::step $T_2$: MVA ratio $100/40$
+$0.08 \times 2.5 = 0.2$ pu
+:::step Add the series chain
+$0.4 + 0.2 + 0.287 + 0.2 = 1.087$ pu
+:::step $I = E/X$
+$1 \div 1.087 = 0.920$ pu
+:::step Base current at 33 kV: $\fx{I_B = S_B/(\sqrt3V_B)}$
+$100\times10^6 \div (1.732 \times 33000) = 1749.5$ A
+:::step Actual current
+$0.920 \times 1749.5 = 1610$ A
+:::answer $\ans{0.92\ \text{pu, about 1610 A at 33 kV}}$
+```
+
+Notice what we did **not** do: we never referred an ohm value through a transformer. And the same 0.92 pu current is true in every zone. At 11 kV the base current is 5249 A, so the generator carries $0.92 \times 5249 \approx 4830$ A. On the 132 kV line the base is 437 A, so the line carries about 402 A. Check with the real turns ratio: $4830 \div 12 = 402$ A. The pu system did the transformer arithmetic for us.
 
 ```watchout
-- Use the **voltage base of the zone** where the element is. A wrong voltage base is the most common error.
-- If a transformer''s rated voltages do not match the chosen bases (off-nominal), its pu impedance must be converted with the $(V_{old}/V_{new})^2$ factor.
-- Per-unit impedance of a transformer referred to either side is the **same**.
+- Use the **voltage base of the zone** the element sits in. A line in the 132 kV zone uses $Z_B = 132^2/S_B$, not $11^2/S_B$. This is the most common mistake.
+- When a machine''s rated kV differs from the zone''s base kV (off-nominal), do **not** forget the $(V_{old}/V_{new})^2$ factor.
+- $S_B$ is the **3-phase** MVA and $V_B$ the **line-to-line** kV. Mixing in a per-phase MVA or a phase kV breaks $Z_B = V_B^2/S_B$.
+- A transformer''s pu impedance is the same from either side **only** when the kV bases follow its turns ratio.
 ```
+
+## The reason behind each result
+
+- $I_B = S_B/(\sqrt3V_B)$: the 3-phase power law must hold for the bases too.
+- $Z_B = V_B^2/S_B$: Ohm''s law per phase; the two $\sqrt3$ factors cancel.
+- No $\sqrt3$ in pu power: the $\sqrt3$ in $S = \sqrt3VI$ is already inside $S_B$.
+- Line and phase pu are equal: both the value and its base carry the same $1/\sqrt3$.
+- Same pu on both sides of a transformer: the ohms and the base both scale by $a^2$.
+- Narrow range: pu impedance is the fraction of rated voltage lost at full load, which designers keep in a sensible band for every size.
+- Change of base: the ohm value is physical and does not depend on the base, so set the two expressions for it equal.
 
 ## How the exam asks it
 
@@ -8514,10 +8621,46 @@ $0.60$ pu
 - Change of base: $Z_{new} = Z_{old}\,(S_{new}/S_{old})\,(V_{old}/V_{new})^2$.
 - A transformer''s pu impedance is the **same from either side**.
 - One MVA base for the whole system; the kV base follows the transformer ratios zone by zone.
+- 0.1 pu impedance = 10 % of rated voltage dropped at full load = short-circuit current 10 times rated.
 ```
 
 **Typical GATE-style question:** *"A generator has $X = 0.2$ pu on its own 50 MVA, 11 kV rating. On a 100 MVA, 11 kV base it is…"* $0.2 \times 100/50 =$ **0.4 pu**.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps8-per-unit') AND cs.slug = 'main'), 'c-ps8-bases', '<svg xmlns="http://www.w3.org/2000/svg" width="540" viewBox="0 0 540 200">
+<rect x="30.0" y="40.0" width="170.0" height="50.0" rx="6" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.15"/>
+<text x="115.0" y="57.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">S_B: 3-phase MVA</text>
+<text x="115.0" y="72.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(one value everywhere)</text>
+<rect x="30.0" y="130.0" width="170.0" height="50.0" rx="6" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.15"/>
+<text x="115.0" y="147.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">V_B: line-to-line kV</text>
+<text x="115.0" y="162.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(one zone; others by ratio)</text>
+<rect x="320.0" y="40.0" width="190.0" height="50.0" rx="6" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.15"/>
+<text x="415.0" y="65.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">I_B = S_B / (√3 V_B)</text>
+<rect x="320.0" y="130.0" width="190.0" height="50.0" rx="6" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.15"/>
+<text x="415.0" y="155.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Z_B = V_B² / S_B</text>
+<line x1="200.0" y1="65.0" x2="309.0" y2="65.0" stroke="currentColor" stroke-width="1.8"/><polygon points="318.0,65.0 309.0,69.0 309.0,61.0" fill="currentColor"/>
+<line x1="200.0" y1="155.0" x2="309.0" y2="155.0" stroke="currentColor" stroke-width="1.8"/><polygon points="318.0,155.0 309.0,159.1 309.0,150.9" fill="currentColor"/>
+<line x1="200.0" y1="80.0" x2="310.1" y2="140.7" stroke="#8a8f98" stroke-width="1.4"/><polygon points="318.0,145.0 308.2,144.2 312.1,137.1" fill="#8a8f98"/>
+<line x1="200.0" y1="140.0" x2="310.0" y2="84.1" stroke="#8a8f98" stroke-width="1.4"/><polygon points="318.0,80.0 311.8,87.7 308.1,80.5" fill="#8a8f98"/>
+<text x="115.0" y="25.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">you choose</text>
+<text x="415.0" y="25.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">they follow</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps8-per-unit') AND cs.slug = 'main'), 'c-ps8-both-sides', '<svg xmlns="http://www.w3.org/2000/svg" width="540" viewBox="0 0 540 260">
+<circle cx="246.0" cy="120.0" r="32.0" stroke="currentColor" stroke-width="2" fill="none"/>
+<circle cx="274.0" cy="120.0" r="32.0" stroke="currentColor" stroke-width="2" fill="none"/>
+<text x="260.0" y="70.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">10 MVA, 11 kV / 132 kV</text>
+<line x1="60.0" y1="120.0" x2="214.0" y2="120.0" stroke="currentColor" stroke-width="2"/>
+<line x1="306.0" y1="120.0" x2="460.0" y2="120.0" stroke="currentColor" stroke-width="2"/>
+<text x="130.0" y="160.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">LV side: Z = 1.21 Ω</text>
+<text x="130.0" y="175.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">base 11² / 10 = 12.1 Ω</text>
+<text x="130.0" y="190.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">1.21 / 12.1 = 0.1 pu</text>
+<text x="390.0" y="160.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">HV side: Z = 1.21 × 12² = 174.24 Ω</text>
+<text x="390.0" y="175.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">base 132² / 10 = 1742.4 Ω</text>
+<text x="390.0" y="190.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">174.24 / 1742.4 = 0.1 pu</text>
+<text x="260.0" y="230.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">ohms and base both grow by the turns ratio squared (12² = 144),</text>
+<text x="260.0" y="245.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">so their ratio does not change</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps8-per-unit') AND cs.slug = 'main'), 'c-ps8-zones', '<svg xmlns="http://www.w3.org/2000/svg" width="540" viewBox="0 0 540 200">
 <circle cx="50.0" cy="80.0" r="22.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
 <text x="50.0" y="80.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">G</text>
@@ -8541,7 +8684,69 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="441.0" y="143.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">zone 3: base 33 kV</text>
 <text x="268.0" y="185.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">one MVA base everywhere; the kV base changes by each transformer''s ratio</text>
 </svg>
-', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps8-per-unit') AND cs.slug = 'main'), 'c-ps8-range', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 255">
+<line x1="70.0" y1="185.0" x2="380.0" y2="185.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="382.0,185.0 376.0,182.0 376.0,188.0" fill="currentColor"/>
+<line x1="70.0" y1="185.0" x2="70.0" y2="47.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="70.0,45.0 67.0,51.0 73.0,51.0" fill="currentColor"/>
+<text x="76.0" y="47.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">ohms</text>
+<rect x="107.5" y="80.1" width="75.0" height="104.9" rx="0" stroke="#2f6bff" stroke-width="0" fill="#2f6bff" fill-opacity="0.55"/>
+<text x="145.0" y="74.1" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">0.484 Ω</text>
+<rect x="257.5" y="146.9" width="75.0" height="38.1" rx="0" stroke="#e5484d" stroke-width="0" fill="#e5484d" fill-opacity="0.55"/>
+<text x="295.0" y="140.9" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">0.176 Ω</text>
+<text x="145.0" y="205.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">50 MVA, 11 kV</text>
+<text x="145.0" y="220.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">X = 0.2 pu</text>
+<text x="295.0" y="205.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">500 MVA, 21 kV</text>
+<text x="295.0" y="220.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">X = 0.2 pu</text>
+<text x="220.0" y="20.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">in ohms the machines look nothing alike; in pu they are the same</text>
+</svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps8-per-unit') AND cs.slug = 'main'), 'c-ps8-system', '<svg xmlns="http://www.w3.org/2000/svg" width="540" viewBox="0 0 540 260">
+<circle cx="50.0" cy="60.0" r="18.0" stroke="currentColor" stroke-width="2" fill="none"/>
+<text x="50.0" y="65.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">G</text>
+<line x1="68.0" y1="60.0" x2="112.0" y2="60.0" stroke="currentColor" stroke-width="2"/>
+<circle cx="122.0" cy="60.0" r="12.0" stroke="currentColor" stroke-width="1.8" fill="none"/>
+<circle cx="138.0" cy="60.0" r="12.0" stroke="currentColor" stroke-width="1.8" fill="none"/>
+<line x1="150.0" y1="60.0" x2="330.0" y2="60.0" stroke="currentColor" stroke-width="2"/>
+<circle cx="342.0" cy="60.0" r="12.0" stroke="currentColor" stroke-width="1.8" fill="none"/>
+<circle cx="358.0" cy="60.0" r="12.0" stroke="currentColor" stroke-width="1.8" fill="none"/>
+<line x1="370.0" y1="60.0" x2="480.0" y2="60.0" stroke="currentColor" stroke-width="2"/>
+<line x1="480.0" y1="60.0" x2="493.6" y2="73.6" stroke="currentColor" stroke-width="1.6"/><polygon points="500.0,80.0 490.8,76.5 496.5,70.8" fill="currentColor"/>
+<text x="505.0" y="94.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">load bus</text>
+<text x="90.0" y="34.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">11 kV zone</text>
+<text x="240.0" y="34.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">132 kV zone</text>
+<text x="430.0" y="34.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">33 kV zone</text>
+<text x="50.0" y="98.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">50 MVA, 11 kV</text>
+<text x="50.0" y="113.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">X = 0.2</text>
+<text x="130.0" y="98.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">50 MVA</text>
+<text x="130.0" y="113.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">11/132 kV</text>
+<text x="130.0" y="128.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">X = 0.1</text>
+<text x="240.0" y="98.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">line 50 Ω</text>
+<text x="350.0" y="98.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">40 MVA</text>
+<text x="350.0" y="113.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">132/33 kV</text>
+<text x="350.0" y="128.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">X = 0.08</text>
+<line x1="20.0" y1="200.0" x2="40.0" y2="200.0" stroke="currentColor" stroke-width="2"/>
+<rect x="50.0" y="188.0" width="80.0" height="24.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.15"/>
+<text x="90.0" y="205.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">G 0.4</text>
+<line x1="40.0" y1="200.0" x2="50.0" y2="200.0" stroke="currentColor" stroke-width="2"/>
+<line x1="130.0" y1="200.0" x2="140.0" y2="200.0" stroke="currentColor" stroke-width="2"/>
+<rect x="150.0" y="188.0" width="80.0" height="24.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.15"/>
+<text x="190.0" y="205.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">T1 0.2</text>
+<line x1="140.0" y1="200.0" x2="150.0" y2="200.0" stroke="currentColor" stroke-width="2"/>
+<line x1="230.0" y1="200.0" x2="240.0" y2="200.0" stroke="currentColor" stroke-width="2"/>
+<rect x="250.0" y="188.0" width="80.0" height="24.0" rx="0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.15"/>
+<text x="290.0" y="205.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">line 0.287</text>
+<line x1="240.0" y1="200.0" x2="250.0" y2="200.0" stroke="currentColor" stroke-width="2"/>
+<line x1="330.0" y1="200.0" x2="340.0" y2="200.0" stroke="currentColor" stroke-width="2"/>
+<rect x="350.0" y="188.0" width="80.0" height="24.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.15"/>
+<text x="390.0" y="205.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">T2 0.2</text>
+<line x1="340.0" y1="200.0" x2="350.0" y2="200.0" stroke="currentColor" stroke-width="2"/>
+<line x1="430.0" y1="200.0" x2="440.0" y2="200.0" stroke="currentColor" stroke-width="2"/>
+<text x="270.0" y="240.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">on 100 MVA: one series chain, no transformers, total j1.087 pu</text>
+<text x="270.0" y="160.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">↓ per unit on 100 MVA, 11 / 132 / 33 kV bases</text>
+</svg>
+', 5) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps9-ybus'), 1, 'Y-bus and bus types', '## What load flow is for
 
 Before a new line, generator or factory is connected, the grid operator wants to know: what will every bus voltage be, how much will flow on every line, and what will the losses be? Answering that is **load flow** (power flow). It is a steady-state calculation, run thousands of times a day in every control centre. It needs two things: a compact description of the network (the **bus admittance matrix**, $Y_{bus}$) and a list of what is known at each bus.

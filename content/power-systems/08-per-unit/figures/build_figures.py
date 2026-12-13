@@ -102,3 +102,84 @@ if __name__ == "__main__":
     for k in keys:
         FIGS[k]()
         print("wrote", k)
+
+
+# ---------------------------------------------------------------------------
+# Figures for the full rewrite (shared figkit helpers)
+# ---------------------------------------------------------------------------
+from figkit import (BLUE, CC, GRAY, GREEN, ORANGE, PURPLE, RED, TEAL, axes, circle, cline, curve,  # noqa: E402,F811
+                    coil_v, dot, lines, note, path, poly, polygon, rbox, tbox, vec)
+
+save = write
+
+# Pick two bases, the others follow
+g = []
+g.append(tbox(30, 40, 200, 90, ["S_B: 3-phase MVA", "(one value everywhere)"], BLUE, fill=BLUE, size=12))
+g.append(tbox(30, 130, 200, 180, ["V_B: line-to-line kV", "(one zone; others by ratio)"], BLUE, fill=BLUE, size=12))
+g.append(tbox(320, 40, 510, 90, ["I_B = S_B / (√3 V_B)"], GREEN, fill=GREEN, size=12))
+g.append(tbox(320, 130, 510, 180, ["Z_B = V_B² / S_B"], GREEN, fill=GREEN, size=12))
+g.append(vec(200, 65, 318, 65, CC, 1.8))
+g.append(vec(200, 155, 318, 155, CC, 1.8))
+g.append(vec(200, 80, 318, 145, GRAY, 1.4))
+g.append(vec(200, 140, 318, 80, GRAY, 1.4))
+g.append(note(115, 25, "you choose", 12, weight="600", color=BLUE))
+g.append(note(415, 25, "they follow", 12, weight="600", color=GREEN))
+save("c-ps8-bases", svg(540, 200, *g))
+
+# A transformer's pu impedance is the same from either side
+g = []
+cx = 260
+g.append(circle(cx - 14, 120, 32, CC, width=2))
+g.append(circle(cx + 14, 120, 32, CC, width=2))
+g.append(note(cx, 70, "10 MVA, 11 kV / 132 kV", 12, weight="600"))
+g.append(cline(60, 120, cx - 46, 120, CC, 2))
+g.append(cline(cx + 46, 120, 460, 120, CC, 2))
+g.append(lines(130, 160, ["LV side: Z = 1.21 Ω", "base 11² / 10 = 12.1 Ω", "1.21 / 12.1 = 0.1 pu"], 12, color=BLUE))
+g.append(lines(390, 160, ["HV side: Z = 1.21 × 12² = 174.24 Ω", "base 132² / 10 = 1742.4 Ω", "174.24 / 1742.4 = 0.1 pu"], 12, color=RED))
+g.append(lines(cx, 230, ["ohms and base both grow by the turns ratio squared (12² = 144),", "so their ratio does not change"], 12, color=GREEN))
+save("c-ps8-both-sides", svg(540, 260, *g))
+
+# A small system reduced to one per-unit chain
+g = []
+y = 60
+g.append(circle(50, y, 18, CC, width=2))
+g.append(note(50, y + 5, "G", 13, weight="600"))
+pts = [(68, 110), (130, 140), (170, 300), (340, 380), (420, 480)]
+g.append(cline(68, y, 112, y, CC, 2))
+g.append(circle(122, y, 12, CC, width=1.8)); g.append(circle(138, y, 12, CC, width=1.8))
+g.append(cline(150, y, 330, y, CC, 2))
+g.append(circle(342, y, 12, CC, width=1.8)); g.append(circle(358, y, 12, CC, width=1.8))
+g.append(cline(370, y, 480, y, CC, 2))
+g.append(vec(480, y, 500, y + 20, CC, 1.6))
+g.append(note(505, y + 34, "load bus", 11, anchor="end"))
+for x, lab, col in [(90, "11 kV zone", BLUE), (240, "132 kV zone", RED), (430, "33 kV zone", GREEN)]:
+    g.append(note(x, y - 26, lab, 11, color=col, weight="600"))
+g.append(lines(50, y + 38, ["50 MVA, 11 kV", "X = 0.2"], 10))
+g.append(lines(130, y + 38, ["50 MVA", "11/132 kV", "X = 0.1"], 10))
+g.append(lines(240, y + 38, ["line 50 Ω"], 10))
+g.append(lines(350, y + 38, ["40 MVA", "132/33 kV", "X = 0.08"], 10))
+yy = 200
+xs = [40, 140, 240, 340, 440]
+labs = [("G 0.4", BLUE), ("T1 0.2", BLUE), ("line 0.287", RED), ("T2 0.2", GREEN)]
+g.append(cline(20, yy, 40, yy, CC, 2))
+for i, (lab, col) in enumerate(labs):
+    x1, x2 = xs[i] + 10, xs[i + 1] - 10
+    g.append(rbox(x1, yy - 12, x2, yy + 12, col, fill=col, op=0.15))
+    g.append(note((x1 + x2) / 2, yy + 5, lab, 12, color=col, weight="600"))
+    g.append(cline(xs[i], yy, x1, yy, CC, 2))
+    g.append(cline(x2, yy, xs[i + 1], yy, CC, 2))
+g.append(note(270, yy + 40, "on 100 MVA: one series chain, no transformers, total j1.087 pu", 12, weight="600"))
+g.append(note(270, 160, "↓ per unit on 100 MVA, 11 / 132 / 33 kV bases", 12, color=PURPLE))
+save("c-ps8-system", svg(540, 260, *g))
+
+# Same pu, very different ohms
+g = []
+X, Y, Pp = axes(70, 55, 300, 130, 0, 4, 0, 0.6, "", "ohms")
+g += Pp
+for xb, h, col, lab in [(0.5, 0.484, BLUE, "0.484 Ω"), (2.5, 0.176, RED, "0.176 Ω")]:
+    g.append(rbox(X(xb), Y(h), X(xb + 1), Y(0), col, fill=col, op=0.55, width=0))
+    g.append(note(X(xb + 0.5), Y(h) - 6, lab, 12, color=col, weight="600"))
+g.append(lines(X(1), Y(0) + 20, ["50 MVA, 11 kV", "X = 0.2 pu"], 11))
+g.append(lines(X(3), Y(0) + 20, ["500 MVA, 21 kV", "X = 0.2 pu"], 11))
+g.append(note(220, 20, "in ohms the machines look nothing alike; in pu they are the same", 12, weight="600"))
+save("c-ps8-range", svg(440, 255, *g))
