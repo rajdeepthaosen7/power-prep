@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" viewBox="0 0 520 215">
+<line x1="40.0" y1="130.0" x2="281.0" y2="130.0" stroke="#2f6bff" stroke-width="2.6"/><polygon points="290.0,130.0 281.0,134.1 281.0,126.0" fill="#2f6bff"/>
+<line x1="290.0" y1="130.0" x2="309.9" y2="141.5" stroke="#d9822b" stroke-width="2.4"/><polygon points="316.0,145.0 308.3,144.2 311.5,138.8" fill="#d9822b"/>
+<line x1="316.0" y1="145.0" x2="349.0" y2="87.8" stroke="#8e4ec6" stroke-width="2.4"/><polygon points="353.5,80.0 352.5,89.9 345.5,85.8" fill="#8e4ec6"/>
+<line x1="40.0" y1="130.0" x2="344.6" y2="81.5" stroke="#e5484d" stroke-width="2.2"/><polygon points="353.5,80.0 345.2,85.5 344.0,77.5" fill="#e5484d"/>
+<line x1="353.5" y1="80.0" x2="353.5" y2="182.0" stroke="#8a8f98" stroke-width="1.1" stroke-dasharray="4 3"/>
+<line x1="290.0" y1="130.0" x2="290.0" y2="182.0" stroke="#8a8f98" stroke-width="1.1" stroke-dasharray="4 3"/>
+<line x1="290.0" y1="176.0" x2="346.5" y2="176.0" stroke="currentColor" stroke-width="1.6"/><polygon points="353.5,176.0 346.5,179.2 346.5,172.8" fill="currentColor"/>
+<text x="321.7" y="196.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">drop ≈ IR cos φ + IX sin φ</text>
+<text x="170.0" y="148.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">V_R</text>
+<text x="361.5" y="159.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#d9822b">IR (along I)</text>
+<text x="361.5" y="112.5" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">IX (at right angles to I)</text>
+<text x="212.4" y="92.5" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">V_S</text>
+<text x="250.0" y="24.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">only the part along V_R matters for the size of the drop</text>
+</svg>
