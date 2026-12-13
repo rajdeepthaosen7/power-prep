@@ -1,75 +1,149 @@
-## What load flow is for
+## The story of this chapter
 
-Before a new line, generator or factory is connected, the grid operator wants to know: what will every bus voltage be, how much will flow on every line, and what will the losses be? Answering that is **load flow** (power flow). It is a steady-state calculation, run thousands of times a day in every control centre. It needs two things: a compact description of the network (the **bus admittance matrix**, $Y_{bus}$) and a list of what is known at each bus.
+A grid operator is asked: "Can we connect a new 200 MW factory at this substation tomorrow?" Before saying yes, they must know what every bus voltage will be, how much power will flow on every line, and whether any line will be overloaded. Nobody can measure tomorrow's grid, so they **calculate** it. That calculation is **load flow** (also called power flow). It is the steady-state "photograph" of the grid for one set of loads and generators, and control centres run it thousands of times a day.
 
-## Why a bus admittance matrix?
+To do it, we need two things:
 
-Load flow solves the network's node equations $\mathbf I = \mathbf Y_{bus}\mathbf V$ at every bus. $\mathbf Y_{bus}$ is built directly from the line and transformer data.
+1. A compact description of the network: the **bus admittance matrix**, $Y_{bus}$. This note builds it from Kirchhoff's current law, so you will see where every entry comes from.
+2. A list of what is **known** at each bus and what we must **find**: the **bus types**. We will see why there are exactly three types and why one bus must be special.
 
-## Building Y-bus by inspection
+The next note solves the equations.
+
+## Building Y-bus from KCL
+
+Take a small 3-bus network. Each line has a series impedance; turn each into an admittance $y = 1/z$. At every bus, some current $I_i$ is **injected** from outside (by a generator, or drawn out by a load as a negative injection).
+
+![Current injected at a bus must leave through the lines connected to it](fig:c-ps9-kcl)
+
+Kirchhoff's current law at bus 1: the current coming in, $I_1$, must leave through everything connected to bus 1. The current in line 1-2 is $y_{12}(V_1 - V_2)$, in line 1-3 it is $y_{13}(V_1 - V_3)$, and through the half line-charging to ground it is $y_{sh}V_1$. So
+$$I_1 = y_{12}(V_1 - V_2) + y_{13}(V_1 - V_3) + y_{sh}V_1$$
+Now collect the terms by voltage:
+$$I_1 = (y_{12} + y_{13} + y_{sh})\,V_1 \;-\; y_{12}\,V_2 \;-\; y_{13}\,V_3$$
+That is one row of a matrix equation. Doing the same at every bus gives
+$$\mathbf I = \mathbf Y_{bus}\,\mathbf V$$
+and the pattern of the entries jumps straight out of the line above:
 
 ```formula
-For each line between buses i and k with series admittance $y_{ik} = 1/z_{ik}$ and total shunt (charging) admittance $y_{sh}$ (half at each end in the π model):
-- **Diagonal:** $Y_{ii} = \sum_k y_{ik} + \sum(\text{half-shunts at bus } i)$ (sum of everything connected to bus i)
-- **Off-diagonal:** $Y_{ik} = -y_{ik}$
-Shunt elements at a bus (capacitors, reactors) are added to $Y_{ii}$ only.
+For a line between buses $i$ and $k$ with series admittance $y_{ik} = 1/z_{ik}$ and total charging admittance $y_{sh}$ (half at each end in the π model):
+- **Diagonal:** $Y_{ii}$ = sum of **all** admittances connected to bus $i$, including half-charging and any shunt capacitor or reactor at the bus.
+- **Off-diagonal:** $Y_{ik} = -y_{ik}$ (minus the admittance joining $i$ and $k$; zero if they are not joined).
 ```
 
-```example Two parallel lines
-:::given
-$Y_{bus} = \begin{bmatrix}-j8 & j20\\ j20 & -j8\end{bmatrix}$ for two identical parallel lines.
-:::find
-Series reactance of each line.
-:::step $Y_{12} = -(y + y) = -2y$; each $y = 1/(jX) = -j/X$
-$-2(-j/X) = j2/X$
+So you never need to "derive" Y-bus in an exam. You build it **by inspection**: add up what is at each bus for the diagonal, and copy each line with a minus sign for the off-diagonals.
+
+```example Worked example 1: building Y-bus for the 3-bus network
+Lines: $\given{1\text{-}2:\ j0.1}$, $\given{1\text{-}3:\ j0.2}$, $\given{2\text{-}3:\ j0.25}$ pu. Line 1-2 has total charging admittance $\given{j0.04}$ pu. Build $Y_{bus}$.
+:::given three lines; charging only on line 1-2
+:::find all entries of $Y_{bus}$
+:::step Series admittances $y = 1/(jX)$
+$y_{12} = -j10,\ y_{13} = -j5,\ y_{23} = -j4$
+:::step Half the charging at each end of line 1-2
+$j0.04 \div 2 = j0.02$ at bus 1 and at bus 2
+:::step $\fx{Y_{11} = y_{12} + y_{13} + y_{sh}}$
+$-j10 - j5 + j0.02 = -j14.98$
+:::step $Y_{22} = y_{12} + y_{23} + y_{sh}$
+$-j10 - j4 + j0.02 = -j13.98$
+:::step $Y_{33} = y_{13} + y_{23}$
+$-j5 - j4 = -j9$
+:::step $\fx{Y_{ik} = -y_{ik}}$
+$Y_{12} = j10,\ Y_{13} = j5,\ Y_{23} = j4$
+:::answer $\ans{Y_{bus} = \begin{bmatrix}-j14.98 & j10 & j5\\ j10 & -j13.98 & j4\\ j5 & j4 & -j9\end{bmatrix}}$
+```
+
+**What an entry means physically.** Put $V_1 = 1$ and short buses 2 and 3 to ground ($V_2 = V_3 = 0$). Then $\mathbf I = \mathbf Y_{bus}\mathbf V$ gives $I_1 = Y_{11}$ and $I_2 = Y_{21}$. So $Y_{11}$ is the current you must push into bus 1 to raise it by 1 V with every other bus held at zero (the admittance "looking into" bus 1). $Y_{21}$ is the current then injected at bus 2. It is **negative**, because current actually flows out of bus 2 down its short. That is the reason for the minus sign on every off-diagonal entry.
+
+```example Worked example 2: two parallel lines
+Two identical lines join buses 1 and 2, and $\given{Y_{bus} = \begin{bmatrix}-j8 & j20\\ j20 & -j8\end{bmatrix}}$. Find the series reactance of each line.
+:::given two identical parallel lines; $Y_{12} = j20$, $Y_{11} = -j8$
+:::find $X$ of each line
+:::step Each line's $y = 1/(jX) = -j/X$; two in parallel
+$Y_{12} = -(y + y) = j2/X$
 :::step Set $j2/X = j20$
 $X = 0.1$ pu
-:::step Shunt check: $Y_{11} + Y_{12}$
-$-j8 + j20 = j12$ (total line charging at bus 1)
-:::answer
-**X = 0.1 pu per line.**
+:::step Shunt check: $Y_{11} - (\text{series part})$
+$-j8 - (-j20) = j12$ (total line charging at bus 1)
+:::answer $\ans{X = 0.1\ \text{pu per line}}$
 ```
+
+## Why Y-bus is symmetric and sparse
+
+**Symmetric.** A plain line or transformer passes current equally well in both directions, so the admittance between $i$ and $k$ is the same seen from either end: $Y_{ik} = Y_{ki}$. Only a **phase-shifting transformer** breaks this, because it shifts the angle one way going forward and the other way coming back.
+
+**Sparse.** A bus is joined only to its neighbours, typically 2 to 4 of them, not to every other bus in the country. An entry $Y_{ik}$ is non-zero only if a line joins $i$ and $k$. Count them:
+- every bus gives one diagonal entry: $N$ entries;
+- every branch between two different buses gives **two** off-diagonal entries, $Y_{ik}$ and $Y_{ki}$: $2b$ entries.
+
+![Most of Y-bus is zero: only the diagonal and the joined pairs are filled](fig:c-ps9-sparse)
+
+A 1000-bus grid with about 1500 branches has $1000 + 3000 = 4000$ non-zero entries out of $10^6$, which is 0.4 %. Computers store and solve only the non-zero ones, and that is what makes load flow on huge grids fast.
+
+```formula
+$$\text{Non-zero entries of } Y_{bus} = N + 2b$$
+$N$ = buses, $b$ = branches joining different pairs of buses.
+```
+
+```example Worked example 3: sparsity
+A $\given{1000\times1000}$ Y-bus has $\given{8000}$ non-zero elements. Find the number of branches.
+:::given $N = 1000$, non-zero = 8000
+:::find $b$
+:::step $\fx{8000 = N + 2b}$
+$2b = 8000 - 1000 = 7000$
+:::step Divide by 2
+$b = 3500$
+:::answer $\ans{3500\ \text{branches}}$
+```
+
+**Why $Z_{bus}$ is full.** $Z_{bus} = Y_{bus}^{-1}$ answers the opposite question: inject 1 A at one bus, how much does the voltage rise **everywhere**? In a connected grid every bus feels it a little, through some chain of lines. So every entry of $Z_{bus}$ is non-zero. $Z_{bus}$ is full; it is used in fault studies, where we need the voltage at all buses for a current at one.
 
 ```remember
-- $Y_{bus}$ is **symmetric** (unless there are phase-shifting transformers) and **sparse** (most buses connect to few others).
-- Number of non-zero entries $= N + 2b$ ($N$ buses, $b$ branches between different bus pairs).
-- Shunt compensation of lines changes only the **diagonal** entries.
-- $Z_{bus} = Y_{bus}^{-1}$ is full (not sparse); used in fault studies.
+- $Y_{bus}$ is **symmetric** (except with phase shifters) and **sparse**; non-zero entries $= N + 2b$.
+- A shunt capacitor or reactor at a bus, or line charging, changes only the **diagonal** entry of that bus.
+- $Z_{bus} = Y_{bus}^{-1}$ is **full**.
 ```
 
-```example Sparsity
-:::given
-$1000\times1000$ Y-bus with 8000 non-zero elements.
-:::find
-Minimum number of branches.
-:::step $8000 = 1000 + 2b$
-$2b = 7000$
-:::answer
-**b = 3500.**
-```
+## Bus types: what is known and what we find
+
+Each bus has **four** quantities: real power $P$, reactive power $Q$, voltage size $|V|$ and voltage angle $\delta$. But each bus gives only **two** equations (the real and imaginary parts of $S = VI^*$). Two equations can find two unknowns, so at every bus **two quantities must be given** and two are found. Which two are given depends on what equipment sits there.
 
 ![The three kinds of bus and what is given at each](fig:c-ps9-bus-types)
 
-## Bus types
+| Bus | Given | Found | Why |
+|---|---|---|---|
+| **PQ (load)** | $P$, $Q$ | $\lvert V\rvert$, δ | A load takes what it takes; its voltage is whatever the grid gives it. |
+| **PV (generator)** | $P$, $\lvert V\rvert$ | $Q$, δ | The turbine is set to a power, and the exciter holds the voltage by giving out whatever $Q$ is needed. |
+| **Slack (swing)** | $\lvert V\rvert$, δ = 0 | $P$, $Q$ | It balances the books (below). |
 
-| Bus | Specified | Unknown |
-|---|---|---|
-| **Slack (swing, reference)** | $\lvert V\rvert$, δ (= 0) | P, Q |
-| **PV (generator, voltage-controlled)** | P, $\lvert V\rvert$ | Q, δ |
-| **PQ (load)** | P, Q | $\lvert V\rvert$, δ |
+**Why we need a slack bus.** Total generation must equal total load **plus losses**. The loads are known and the PV generators are scheduled, but the **losses depend on the currents, which depend on the voltages we are still solving for**. So we cannot fix the power of every generator in advance: the books would not balance. One generator is left free to supply whatever is missing once the solution is known. That is the slack bus.
+
+![Losses are known only after solving, so the slack bus covers the gap](fig:c-ps9-slack)
+
+The slack bus also gives the **angle reference**. Only angle **differences** drive power (chapter 7), so one angle must be fixed, and we fix the slack bus at $\delta = 0$.
+
+**When a PV bus becomes a PQ bus.** A generator holds its voltage by giving out reactive power. Every generator has a **Q limit** (its field winding can only take so much current). If holding the set voltage would need more Q than the limit, the generator simply gives its maximum Q and can no longer hold the voltage. Now Q is known (it is the limit) and $|V|$ is unknown, which is exactly a PQ bus.
 
 ```remember
-- Every load flow needs **one slack bus**: it supplies the losses, which are not known in advance. A standalone source (e.g. a UPS feeding a house) is a slack bus.
-- P at PV buses comes from **economic load dispatch**.
-- If a PV generator hits its **Q limit**, Q is fixed at that limit and the bus is treated as **PQ**.
+- Every load flow needs **one slack bus**: it supplies the losses, which are not known in advance, and it fixes the angle reference.
+- $P$ at the PV buses comes from economic load dispatch (chapter 10).
+- A PV generator that hits its **Q limit** is held at that Q and treated as a **PQ** bus.
+- A standalone source, such as a UPS feeding a house, is a slack bus: it supplies whatever the load and losses need.
 ```
+
+## The reason behind each result
+
+- $Y_{ii}$ = sum of everything at bus $i$; $Y_{ik} = -y_{ik}$: this is KCL at bus $i$ with terms collected by voltage.
+- Off-diagonal entries are negative: with bus $i$ raised and others shorted, current flows **out** of the neighbours.
+- Symmetric: a line conducts the same both ways.
+- Sparse, $N + 2b$ non-zeros: one diagonal per bus, two entries per branch.
+- $Z_{bus}$ full: a current at one bus changes the voltage at every connected bus.
+- Two quantities given per bus: four quantities, two equations.
+- Slack bus: losses are unknown until the voltages are found, and angles need a reference.
 
 ## How the exam asks it
 
 ```remember
 - $Y_{ii}$ = sum of all admittances at bus $i$ (including half line charging); $Y_{ik} = -y_{ik}$.
 - $Y_{bus}$ is **symmetric and sparse**; non-zero entries $= N + 2b$.
-- Slack bus: $|V|$, δ given. PV: P, $|V|$ given. PQ: P, Q given.
+- Slack bus: $|V|$, δ given. PV: $P$, $|V|$ given. PQ: $P$, $Q$ given.
 - A PV bus that hits its Q limit becomes a **PQ** bus.
 ```
 
