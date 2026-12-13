@@ -100,3 +100,99 @@ if __name__ == "__main__":
     for k in keys:
         FIGS[k]()
         print("wrote", k)
+
+
+# ---------------------------------------------------------------------------
+# Figures for the full rewrite (shared figkit helpers)
+# ---------------------------------------------------------------------------
+from figkit import (BLUE, CC, GRAY, GREEN, ORANGE, PURPLE, RED, TEAL, axes, cline, curve,  # noqa: E402,F811
+                    dot, lines, note, path, poly, polygon, rbox, tbox)
+from figkit import vec as fvec  # noqa: E402
+
+save = write
+
+# Water tank picture of the power balance
+g = []
+g.append(rbox(200, 70, 340, 230, CC, width=2))
+g.append(rbox(202, 130, 338, 228, BLUE, fill=BLUE, op=0.35, width=0))
+g.append(cline(195, 130, 345, 130, BLUE, 1.6, "5 4"))
+g.append(note(355, 134, "level = frequency (50 Hz)", 12, color=BLUE, anchor="start", weight="bold"))
+g.append(fvec(120, 45, 230, 45, GREEN, 3))
+g.append(cline(230, 45, 230, 80, GREEN, 3))
+g.append(note(110, 40, "tap = generation", 12, color=GREEN, anchor="end", weight="bold"))
+g.append(note(110, 56, "(fuel / steam)", 11, color=GREEN, anchor="end"))
+g.append(cline(310, 230, 310, 255, RED, 3))
+g.append(fvec(310, 255, 430, 255, RED, 3))
+g.append(note(440, 252, "drain = load", 12, color=RED, anchor="start", weight="bold"))
+g.append(lines(270, 290, ["tap = drain: level steady.  More load: level falls, until the tap is opened more.",
+                          "the stored water is the rotors' kinetic energy: it buys time, it cannot last"], 12, color=PURPLE))
+save("c-ps11-tank", svg(560, 320, *g))
+
+# Rate of fall right after a power shortfall depends on inertia
+g = []
+X, Y, P = axes(80, 55, 380, 190, 0, 1.6, 48.3, 50.2, "time after the loss (s)", "f (Hz)")
+g += P
+g.append(poly([(X(0), Y(50)), (X(1.6), Y(50 - 0.5 * 1.6))], BLUE, 2.4))
+g.append(poly([(X(0), Y(50)), (X(1.6), Y(50 - 1.0 * 1.6))], RED, 2.4))
+for v in (50, 49.5, 49, 48.5):
+    g.append(note(X(0) - 8, Y(v) + 4, str(v), 11, color=GRAY, anchor="end"))
+for t in (0.5, 1, 1.5):
+    g.append(note(X(t), Y(48.3) + 16, str(t), 11, color=GRAY))
+g.append(note(X(1.6), Y(49.62), "H = 5 s: 0.5 Hz per s", 12, color=BLUE, anchor="end", weight="bold"))
+g.append(note(X(1.1), Y(48.5) + 4, "H = 2.5 s: 1 Hz per s", 12, color=RED, anchor="end", weight="bold"))
+g.append(note(270, 300, "a sudden 10 % shortfall, before the governors act: less inertia, faster fall", 12, color=PURPLE))
+save("c-ps11-rocof", svg(540, 315, *g))
+
+# Two droop lines meet one frequency: each extra output read off its own line
+g = []
+X, Y, P = axes(80, 55, 380, 190, 0, 60, 49.45, 50.05, "extra output ΔP (MW)", "f (Hz)")
+g += P
+g.append(poly(curve(lambda p: 50 - p / 100, 0, 55, X, Y), BLUE, 2.4))
+g.append(poly(curve(lambda p: 50 - p / 40, 0, 21, X, Y), RED, 2.4))
+g.append(cline(X(0), Y(49.7), X(60), Y(49.7), GREEN, 1.4, "5 4"))
+for p in (12, 30):
+    g.append(dot(X(p), Y(49.7), 4.5))
+    g.append(cline(X(p), Y(49.7), X(p), Y(49.45), GRAY, 0.8, "3 3"))
+    g.append(note(X(p), Y(49.45) + 16, str(p), 11, color=GRAY))
+for v in (50, 49.7, 49.5):
+    g.append(note(X(0) - 8, Y(v) + 4, str(v), 11, color=GRAY, anchor="end"))
+g.append(note(X(60), Y(50.0), "unit 1: 200 MW, 4 % → 100 MW per Hz", 12, color=BLUE, anchor="end", weight="bold"))
+g.append(note(X(60), Y(49.93), "unit 2: 100 MW, 5 % → 40 MW per Hz", 12, color=RED, anchor="end", weight="bold"))
+g.append(lines(270, 300, ["a 42 MW load rise pulls the frequency down 0.3 Hz;",
+                          "each unit gives what its own line says at 49.7 Hz: 30 + 12 = 42 MW"], 12, color=GREEN))
+save("c-ps11-share", svg(540, 330, *g))
+
+# Secondary control slides the droop line up
+g = []
+X, Y, P = axes(80, 55, 380, 190, 0, 200, 49.5, 50.3, "output (MW)", "f (Hz)")
+g += P
+g.append(poly(curve(lambda p: 51.0 - p / 100, 72, 150, X, Y), BLUE, 2.4))
+g.append(poly(curve(lambda p: 51.3 - p / 100, 102, 180, X, Y), GREEN, 2.4, dash="7 5"))
+g.append(cline(X(0), Y(50), X(200), Y(50), GRAY, 1, "3 3"))
+pts = [(100, 50.0, "A: before, 100 MW at 50 Hz", CC), (130, 49.7, "B: governor alone, 130 MW at 49.7 Hz", RED),
+       (130, 50.0, "C", GREEN)]
+for p, f, lab, col in pts:
+    g.append(dot(X(p), Y(f), 5, col))
+g.append(note(X(100) - 6, Y(50) - 10, "A", 13, color=CC, anchor="end", weight="bold"))
+g.append(note(X(130) - 8, Y(49.7) + 4, "B", 13, color=RED, anchor="end", weight="bold"))
+g.append(note(X(130) + 8, Y(50) - 8, "C", 13, color=GREEN, anchor="start", weight="bold"))
+g.append(fvec(X(150), Y(49.85), X(150) + 20, Y(49.85) - 22, GREEN, 1.8))
+g.append(lines(X(200), Y(50.25), ["set point raised:", "line moves up"], 12, anchor="end", color=GREEN))
+for v in (50, 49.7):
+    g.append(note(X(0) - 8, Y(v) + 4, str(v), 11, color=GRAY, anchor="end"))
+g.append(lines(270, 290, ["A → B: primary control, in seconds; frequency stays low",
+                          "B → C: secondary control, over minutes; frequency back to 50 Hz"], 12, color=PURPLE))
+save("c-ps11-shift", svg(540, 320, *g))
+
+# Two areas joined by a tie line
+g = []
+g.append(tbox(40, 60, 200, 150, ["area 1", "β₁ = 840 MW/Hz", "no load change"], BLUE, fill=BLUE))
+g.append(tbox(340, 60, 500, 150, ["area 2", "β₂ = 840 MW/Hz", "load +100 MW"], RED, fill=RED))
+g.append(cline(200, 105, 340, 105, CC, 3))
+g.append(fvec(230, 90, 310, 90, ORANGE, 2.2))
+g.append(note(270, 80, "tie: +50 MW", 12, color=ORANGE, weight="bold"))
+g.append(note(270, 40, "Δf = −0.0595 Hz everywhere", 11, color=GRAY))
+g.append(lines(120, 185, ["ACE₁ = ΔP_tie + βΔf", "= 50 − 50 = 0", "area 1 does nothing more"], 12, color=BLUE, gap=17))
+g.append(lines(420, 185, ["ACE₂ = ΔP_tie + βΔf", "= −50 − 50 = −100", "area 2 raises 100 MW"], 12, color=RED, gap=17))
+g.append(note(270, 260, "each area ends up covering its own load change; the tie flow goes back to schedule", 12, color=PURPLE))
+save("c-ps11-twoarea", svg(540, 280, *g))

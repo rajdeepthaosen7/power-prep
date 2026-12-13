@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" viewBox="0 0 560 320">
+<rect x="200.0" y="70.0" width="140.0" height="160.0" rx="0" stroke="currentColor" stroke-width="2" fill="none"/>
+<rect x="202.0" y="130.0" width="136.0" height="98.0" rx="0" stroke="#2f6bff" stroke-width="0" fill="#2f6bff" fill-opacity="0.35"/>
+<line x1="195.0" y1="130.0" x2="345.0" y2="130.0" stroke="#2f6bff" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="355.0" y="134.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">level = frequency (50 Hz)</text>
+<line x1="120.0" y1="45.0" x2="221.0" y2="45.0" stroke="#1f9d55" stroke-width="3"/><polygon points="230.0,45.0 221.0,49.0 221.0,41.0" fill="#1f9d55"/>
+<line x1="230.0" y1="45.0" x2="230.0" y2="80.0" stroke="#1f9d55" stroke-width="3"/>
+<text x="110.0" y="40.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">tap = generation</text>
+<text x="110.0" y="56.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#1f9d55">(fuel / steam)</text>
+<line x1="310.0" y1="230.0" x2="310.0" y2="255.0" stroke="#e5484d" stroke-width="3"/>
+<line x1="310.0" y1="255.0" x2="421.0" y2="255.0" stroke="#e5484d" stroke-width="3"/><polygon points="430.0,255.0 421.0,259.1 421.0,250.9" fill="#e5484d"/>
+<text x="440.0" y="252.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">drain = load</text>
+<text x="270.0" y="290.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">tap = drain: level steady.  More load: level falls, until the tap is opened more.</text>
+<text x="270.0" y="305.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">the stored water is the rotors' kinetic energy: it buys time, it cannot last</text>
+</svg>

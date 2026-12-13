@@ -9785,79 +9785,212 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="280.0" y="305.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">the gap above the load is spinning reserve</text>
 </svg>
 ', 6) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps11-lfc'), 1, 'Load frequency control', '## Frequency is the grid''s speedometer
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps11-lfc'), 1, 'Load frequency control', '## The story of this chapter
 
-Every generator in the grid spins in step, and their common speed is the frequency. When load rises and nobody adds fuel, the extra energy comes out of the spinning rotors, they slow down, and the frequency falls. So the frequency is a live measure of the balance between generation and load: falling means "short of power", rising means "too much". Load frequency control is the system that watches the frequency and adjusts the steam or water to every turbine to keep it at 50 Hz.
+Ride a bicycle on flat road at a steady speed. Now the road starts to climb. If you keep pedalling with the same force, you slow down. To get your speed back, you must push harder.
 
-## Frequency and load balance
+Every generator in a grid is like that bicycle, and they are all locked together, like the wagons of one train: they turn in step, and their common speed is the **frequency**. The "hill" is the load. When the load rises and nobody adds steam or water to the turbines, the rotors slow down and the frequency falls. When load drops, the frequency rises.
 
-When load rises, generators slow down (their kinetic energy supplies the difference), and the frequency falls. **Load frequency control (LFC)** adjusts **turbine input** (steam/water) to match load and hold frequency.
+So the frequency is a live meter of the balance between generation and load, read anywhere in the grid from any socket. **Load frequency control (LFC)** watches that meter and adjusts the turbines to keep it at 50 Hz. In this note we will see why the frequency falls, how fast, why governors are built to let it fall a little ("droop"), and why a second, slower controller is needed to bring it all the way back.
 
-```remember
-Two control loops act almost independently:
-- **P–f loop:** governor → turbine input → real power and frequency.
-- **Q–V loop:** automatic voltage regulator (AVR) → excitation → reactive power and voltage.
+## Why frequency falls: the energy in the rotors
+
+Think of the grid as a water tank. Generation is the tap, load is the drain, and the water level is the frequency.
+
+![The power balance as a water tank: the level is the frequency](fig:c-ps11-tank)
+
+When tap and drain match, the level stays put. When the drain opens wider (more load), the extra water comes out of the tank and the level falls. In the grid, the "water in the tank" is the **kinetic energy** stored in all the spinning rotors. It supplies the shortfall for a few seconds, and as it is used up the rotors slow down.
+
+How fast? The stored energy is measured by the **inertia constant** $H$: the stored kinetic energy in MJ per MVA of rating, typically 2 to 9 seconds.
+$$KE = H\times S$$
+Kinetic energy goes with speed squared, $KE \propto f^2$. So a small change in frequency changes the energy by
+$$\frac{d(KE)}{dt} = \frac{2\,KE}{f}\cdot\frac{df}{dt}$$
+The energy is drained at the rate of the power shortfall $\Delta P$ (negative for a shortfall). Setting the two equal and putting in $KE = HS$:
+
+```formula
+**Rate of change of frequency** just after a power imbalance (before any control acts):
+$$\frac{df}{dt} = \frac{\Delta P}{S}\cdot\frac{f}{2H}$$
+$\Delta P/S$ is the imbalance in pu of the system rating; $H$ in seconds.
 ```
 
-## Speed governor and droop
+```example Worked example 1: how fast the frequency falls
+A grid with $\given{H = 5\ \text{s}}$ at $\given{50\ \text{Hz}}$ suddenly loses $\given{10\ \%}$ of its generation. Find the initial rate of fall, and the same with half the inertia.
+:::given $\Delta P/S = -0.1$ pu, $f = 50$ Hz
+:::find $df/dt$ for $H = 5$ s and $H = 2.5$ s
+:::step $\fx{df/dt = (\Delta P/S) \cdot f/(2H)}$ with $H = 5$
+$-0.1 \times 50 \div 10 = -0.5$ Hz/s
+:::step With $H = 2.5$ s
+$-0.1 \times 50 \div 5 = -1.0$ Hz/s
+:::answer $\ans{0.5\ \text{Hz/s, and twice as fast (1 Hz/s) with half the inertia}}$
+```
+
+![Less stored energy, faster fall](fig:c-ps11-rocof)
+
+At 1 Hz per second, the frequency would fall by 1.5 Hz in only 1.5 s, deep enough for under-frequency relays to start cutting off load. Inertia **buys time** for the governors to act; it cannot fix the shortfall itself. This is why grids with many solar panels and wind turbines, which add power through electronics and have no spinning mass, need extra care: they have less $H$.
+
+## The load helps a little: load damping
+
+Many loads are motors. When the frequency falls, they turn a little slower and draw a little less power. So a falling frequency **reduces** the load by itself.
 
 ```definition
-**Speed regulation (droop) R:** the fall in frequency per unit rise in output:
-$$R = \frac{\Delta f}{\Delta P}\ \ (\text{Hz/MW or pu})$$
-A 4 % droop means the frequency falls 4 % (2 Hz on 50 Hz) when the unit goes from no load to full load.
-Without droop (isochronous), parallel units could not share load stably.
+**Load damping** $D$: the fall in load per unit fall in frequency (pu MW per pu Hz, or MW/Hz).
+$D = 1$ pu means a 1 % fall in frequency reduces the load by 1 %.
 ```
 
-```example Droop line
-:::given
-Generator at 100 MW, 50 Hz. Load rises; output +10 MW and frequency falls to 49.75 Hz. Later the frequency is 49.25 Hz.
-:::find
-Output then.
-:::step Droop slope: 10 MW per 0.25 Hz
-$40$ MW per Hz
-:::step Total fall from 50 Hz
-$0.75$ Hz
-:::step Extra output $= 0.75\times40$
-$30$ MW
-:::answer
-**130 MW.**
-```
+## The governor and its droop
+
+The **speed governor** is the turbine''s cruise control. It senses the speed and opens the steam or water valve when the speed falls. But it is deliberately **not** made to hold exactly 50 Hz. Instead it follows a **droop line**: the more output the unit gives, the lower the frequency it settles at.
 
 ![Governor droop characteristic](fig:c-ps11-droop)
 
-## Several units in one area
+```definition
+**Speed regulation (droop) R:** the fall in frequency per unit rise in output:
+$$R = \frac{\Delta f}{\Delta P}\ \ (\text{Hz/MW, or pu on the unit''s own rating})$$
+A 4 % droop means the frequency falls 4 % (2 Hz on 50 Hz) as the unit goes from no load to full load.
+In MW per Hz, a unit''s stiffness is $\dfrac{1}{R} = \dfrac{\text{rating (MW)}}{R_{pu}\times 50\ \text{Hz}}$.
+```
+
+**Why build in droop?** Picture two units in parallel, both with perfect "hold exactly 50 Hz" governors. Their speed sensors can never be exactly equal: one thinks 50 Hz is 50.00, the other thinks it is 50.01. Each keeps opening its valve until **its own** idea of 50 Hz is reached. They fight: one ends up carrying all the load and the other none, or they swing back and forth. With droop, each unit has a definite output for each frequency. When the load rises, the frequency falls a little, and every unit moves down its own line to a definite new output. The sharing is stable and predictable.
+
+```example Worked example 2: reading a droop line
+A generator runs at $\given{100\ \text{MW, 50 Hz}}$. A load rise makes it give $\given{+10\ \text{MW}}$ as the frequency falls to $\given{49.75\ \text{Hz}}$. Later the frequency is $\given{49.25\ \text{Hz}}$. Find the output then.
+:::given 10 MW per 0.25 Hz
+:::find output at 49.25 Hz
+:::step Droop slope
+$10 \div 0.25 = 40$ MW per Hz
+:::step Total fall from 50 Hz
+$50 - 49.25 = 0.75$ Hz
+:::step Extra output $= 0.75\times40$
+$30$ MW
+:::answer $\ans{130\ \text{MW}}$
+```
+
+## Several units: who takes how much?
+
+All units see the same frequency. When the load rises, the frequency falls by $\Delta f$ and each unit moves along its own droop line by $\Delta P_i = -\Delta f/R_i$. A **stiff** unit (small $R$, steep in MW per Hz) gives more.
+
+![One frequency fall, read off each unit''s own droop line](fig:c-ps11-share)
+
+Now balance the books. The extra generation must cover the load rise $\Delta P_L$, less the load that disappears by itself through damping ($D\,\Delta f$, negative when $\Delta f$ is negative):
+$$\sum_i\left(-\frac{\Delta f}{R_i}\right) = \Delta P_L + D\,\Delta f$$
+Collect the $\Delta f$ terms:
 
 ```formula
-Units in parallel share a load change in inverse proportion to their droops:
-$$\Delta f = -\frac{\Delta P_L}{\frac{1}{R_1} + \frac{1}{R_2} + \cdots + D}$$
-$D$ = load damping (pu MW per pu Hz; load falls with frequency). $\beta = \sum\frac1R + D$ is the **area frequency response characteristic**.
-Each unit''s share: $\Delta P_i = -\Delta f/R_i$.
+$$\Delta f = -\frac{\Delta P_L}{\dfrac{1}{R_1} + \dfrac{1}{R_2} + \cdots + D} = -\frac{\Delta P_L}{\beta}$$
+$\beta = \sum 1/R + D$ is the **area frequency response characteristic** (MW per Hz). Each unit''s share: $\Delta P_i = -\Delta f/R_i$, so units share a load change in proportion to $1/R_i$.
 ```
 
-```example Two units
-:::given
-$R_1 = 0.1$ pu, $R_2 = 0.08$ pu, load change 0.09 pu, $D = 0$.
-:::find
-Frequency change and sharing.
-:::step $\frac1{R_1} + \frac1{R_2} = 10 + 12.5$
-$22.5$
-:::step $\Delta f = -0.09/22.5$
-$-0.004$ pu (−0.2 Hz)
-:::step Shares $0.004\times10$ and $0.004\times12.5$
-$0.04$ and $0.05$ pu
-:::answer
-**Δf = −0.004 pu; unit 1 takes 0.04 pu, unit 2 takes 0.05 pu.**
+```example Worked example 3: two units on a common base
+$\given{R_1 = 0.1\ \text{pu}}$, $\given{R_2 = 0.08\ \text{pu}}$ (same base), load rise $\given{0.09\ \text{pu}}$, $\given{D = 0}$. Find the frequency change and each unit''s share.
+:::given $D = 0$; $f = 50$ Hz
+:::find $\Delta f$, $\Delta P_1$, $\Delta P_2$
+:::step $\fx{\beta = 1/R_1 + 1/R_2}$
+$10 + 12.5 = 22.5$
+:::step $\Delta f = -0.09 \div 22.5$
+$-0.004$ pu $= -0.2$ Hz
+:::step Shares $\Delta P_i = 0.004/R_i$
+$0.004 \times 10 = 0.04$ pu; $0.004 \times 12.5 = 0.05$ pu
+:::answer $\ans{\Delta f = -0.2\ \text{Hz; unit 1 takes 0.04 pu, unit 2 takes 0.05 pu}}$
 ```
+
+```example Worked example 4: a whole area, with load damping
+An area has $\given{2000\ \text{MW}}$ of running generation, all with $\given{5\ \%}$ droop, and load damping $\given{D = 1\ \text{pu}}$ on 2000 MW. The load rises by $\given{100\ \text{MW}}$. Find the frequency fall and where the 100 MW comes from.
+:::given $f = 50$ Hz; ratings 2000 MW
+:::find $\Delta f$; generator share and load relief
+:::step Governors $\fx{1/R = \text{rating}/(R_{pu} \times 50)}$
+$2000 \div (0.05 \times 50) = 800$ MW/Hz
+:::step Damping $D$ in MW/Hz
+$1 \times 2000 \div 50 = 40$ MW/Hz
+:::step $\beta = 800 + 40$
+$840$ MW/Hz
+:::step $\Delta f = -100 \div 840$
+$-0.119$ Hz
+:::step Generators: $800 \times 0.119$
+$95.2$ MW
+:::step Load relief: $40 \times 0.119$
+$4.8$ MW (95.2 + 4.8 = 100 ✓)
+:::answer $\ans{\Delta f = -0.119\ \text{Hz; governors give 95.2 MW, the load drops 4.8 MW}}$
+```
+
+## Primary control leaves an error: why
+
+Look at the droop line again. A governor gives **extra** output only when the frequency is **below** 50 Hz, because that is how it knows to give more. If the frequency came back to exactly 50 Hz, the governor would go back to its old output, and the shortfall would return. So the governor alone settles at a frequency a little below 50 Hz: in example 4, at 49.88 Hz. This is the **steady-state frequency error** of primary control.
+
+It is like a spring holding up a weight: the spring gives more force only when it is stretched more. Add weight and it stretches to a new length; it cannot hold the extra weight at the old length.
+
+## Secondary control: bringing the frequency back
+
+To return to 50 Hz, someone must **move the droop line itself**: raise each governor''s set point, so that at 50 Hz the unit gives the higher output. That is **secondary control**, also called supplementary control or **automatic generation control (AGC)**.
+
+![Secondary control slides the droop line up until the frequency is back at 50 Hz](fig:c-ps11-shift)
+
+AGC uses an **integral** controller. An integral controller keeps adding to its output as long as the error is not zero: every second the frequency is low, it raises the set points a little more. The only way for it to stop changing is for the error to become **zero**. That is why integral control removes the steady-state error, which a proportional (droop) controller cannot do.
 
 ![Frequency after a load increase, with and without secondary control](fig:c-ps11-response)
 
-## Primary and secondary control
-
 ```remember
-- **Primary control** (governor droop): acts in seconds; arrests the fall but leaves a **steady-state frequency error**.
-- **Secondary control (supplementary / automatic generation control, AGC):** an **integral** controller resets the governor set points to bring frequency back to 50 Hz (zero steady-state error).
-- **Two-area systems:** each area controls its **area control error** $ACE = \Delta P_{tie} + B\Delta f$, so each area absorbs its own load change and tie-line flow returns to schedule.
+Three layers act one after another after a sudden load rise:
+- **Inertia** (first seconds): rotor energy supplies the shortfall; the frequency falls at $df/dt = (\Delta P/S)\,f/(2H)$.
+- **Primary control** (governors, seconds): stops the fall; leaves a **steady-state error** $\Delta f = -\Delta P_L/\beta$.
+- **Secondary control** (AGC, integral, minutes): moves the set points; returns the frequency to **50 Hz** exactly.
+Economic dispatch (chapter 10) then re-shares the new load at least cost.
 ```
+
+## Two areas joined by a tie line
+
+Real grids are made of **areas** (for example, states or regions) joined by **tie lines**, with an agreed power flow on each tie. When the load rises in area 2, the frequency falls in **both** areas, so the governors in **both** areas respond. Area 1 helps area 2, and the extra help flows over the tie. That is good for a few seconds (it shares the shock), but in the end each area should cover its own load and the tie flow should return to the agreed value.
+
+So each area''s AGC does not look at frequency alone. It looks at the **area control error**:
+
+```formula
+$$ACE = \Delta P_{tie} + B\,\Delta f$$
+$\Delta P_{tie}$ = extra power **exported** over the tie; $B$ = frequency bias, usually set equal to the area''s $\beta$. Each area''s AGC drives its own ACE to zero.
+```
+
+Why $B = \beta$? Because then an area whose own load did **not** change sees its export and its frequency term cancel exactly, and does nothing more. Only the area where the load changed sees a non-zero ACE.
+
+![Each area''s ACE points to the area that must act](fig:c-ps11-twoarea)
+
+```example Worked example 5: who must act?
+Two equal areas, each with $\given{\beta = 840\ \text{MW/Hz}}$ and $\given{B = \beta}$. The load in area 2 rises by $\given{100\ \text{MW}}$. Find $\Delta f$, the tie flow after primary control, and each area''s ACE.
+:::given total $\beta = 1680$ MW/Hz
+:::find $\Delta f$, $\Delta P_{tie}$, $ACE_1$, $ACE_2$
+:::step $\Delta f = -100 \div 1680$
+$-0.0595$ Hz
+:::step Area 1''s response $\beta_1 \times 0.0595$
+$50$ MW, all exported to area 2
+:::step $\fx{ACE_1 = \Delta P_{tie,1} + B\Delta f}$
+$50 + 840 \times (-0.0595) = 50 - 50 = 0$
+:::step $ACE_2$ (area 2 imports 50 MW)
+$-50 - 50 = -100$ MW
+:::answer $\ans{ACE_1 = 0:\ \text{area 1 does nothing; } ACE_2 = -100:\ \text{area 2 raises 100 MW}}$
+```
+
+## The two loops: P–f and Q–V
+
+A generator has two controllers that hardly disturb each other:
+- **P–f loop:** governor → turbine input → real power and frequency (this chapter).
+- **Q–V loop:** automatic voltage regulator (AVR) → excitation → reactive power and voltage.
+
+They are nearly independent for the same reason as in chapter 7: on a line where $X$ is much bigger than $R$, real power depends on **angle** (and the angle moves when the rotor speeds up or slows down), while reactive power depends on **voltage size**. So each can be designed on its own.
+
+```watchout
+- Droops given in % are on each unit''s **own rating**. To compare units of different sizes, convert to MW per Hz first: a 200 MW unit at 4 % (100 MW/Hz) and a 100 MW unit at 5 % (40 MW/Hz) share in the ratio 5 : 2, not 5 : 4.
+- Primary control alone always leaves $\Delta f \ne 0$ after a load change; only integral (secondary) control brings it to zero.
+- In $\Delta f = -\Delta P_L/\beta$, include $D$ in β if it is given.
+```
+
+## The reason behind each result
+
+- Frequency falls when load rises: the shortfall is drawn from the rotors'' kinetic energy, which slows them.
+- $df/dt = (\Delta P/S)f/(2H)$: kinetic energy $\propto f^2$, drained at the rate of the shortfall.
+- Load damping: motor loads draw less power at lower speed.
+- Droop is needed: without it, parallel units with slightly different settings fight over the load.
+- Units share in proportion to $1/R$: they all see the same $\Delta f$ and each moves along its own line.
+- $\Delta f = -\Delta P_L/\beta$: extra generation plus load relief must equal the load rise.
+- Primary control leaves an error: the governor gives extra output only while the frequency is low.
+- Integral control removes it: it keeps changing until the error is zero.
+- $ACE = \Delta P_{tie} + \beta\Delta f$: for an area whose load did not change, the two terms cancel.
 
 ## How the exam asks it
 
@@ -9871,6 +10004,43 @@ $0.04$ and $0.05$ pu
 
 **Typical GATE-style question:** *"Two generators with droops of 4 % and 5 % (same base) share a load increase in the ratio…"* $1/0.04 : 1/0.05 =$ **5 : 4**.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps11-lfc') AND cs.slug = 'main'), 'c-ps11-tank', '<svg xmlns="http://www.w3.org/2000/svg" width="560" viewBox="0 0 560 320">
+<rect x="200.0" y="70.0" width="140.0" height="160.0" rx="0" stroke="currentColor" stroke-width="2" fill="none"/>
+<rect x="202.0" y="130.0" width="136.0" height="98.0" rx="0" stroke="#2f6bff" stroke-width="0" fill="#2f6bff" fill-opacity="0.35"/>
+<line x1="195.0" y1="130.0" x2="345.0" y2="130.0" stroke="#2f6bff" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="355.0" y="134.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">level = frequency (50 Hz)</text>
+<line x1="120.0" y1="45.0" x2="221.0" y2="45.0" stroke="#1f9d55" stroke-width="3"/><polygon points="230.0,45.0 221.0,49.0 221.0,41.0" fill="#1f9d55"/>
+<line x1="230.0" y1="45.0" x2="230.0" y2="80.0" stroke="#1f9d55" stroke-width="3"/>
+<text x="110.0" y="40.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">tap = generation</text>
+<text x="110.0" y="56.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#1f9d55">(fuel / steam)</text>
+<line x1="310.0" y1="230.0" x2="310.0" y2="255.0" stroke="#e5484d" stroke-width="3"/>
+<line x1="310.0" y1="255.0" x2="421.0" y2="255.0" stroke="#e5484d" stroke-width="3"/><polygon points="430.0,255.0 421.0,259.1 421.0,250.9" fill="#e5484d"/>
+<text x="440.0" y="252.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">drain = load</text>
+<text x="270.0" y="290.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">tap = drain: level steady.  More load: level falls, until the tap is opened more.</text>
+<text x="270.0" y="305.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">the stored water is the rotors'' kinetic energy: it buys time, it cannot last</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps11-lfc') AND cs.slug = 'main'), 'c-ps11-rocof', '<svg xmlns="http://www.w3.org/2000/svg" width="540" viewBox="0 0 540 315">
+<line x1="80.0" y1="245.0" x2="470.0" y2="245.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="472.0,245.0 466.0,242.0 466.0,248.0" fill="currentColor"/>
+<line x1="80.0" y1="245.0" x2="80.0" y2="47.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="80.0,45.0 77.0,51.0 83.0,51.0" fill="currentColor"/>
+<text x="470.0" y="275.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">time after the loss (s)</text>
+<text x="86.0" y="47.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">f (Hz)</text>
+<polyline points="80.0,75.0 460.0,155.0" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="80.0,75.0 460.0,235.0" fill="none" stroke="#e5484d" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="72.0" y="79.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">50</text>
+<text x="72.0" y="129.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">49.5</text>
+<text x="72.0" y="179.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">49</text>
+<text x="72.0" y="229.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">48.5</text>
+<text x="198.8" y="261.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">0.5</text>
+<text x="317.5" y="261.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">1</text>
+<text x="436.2" y="261.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">1.5</text>
+<text x="460.0" y="113.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">H = 5 s: 0.5 Hz per s</text>
+<text x="341.2" y="229.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#e5484d" font-weight="bold">H = 2.5 s: 1 Hz per s</text>
+<text x="270.0" y="300.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">a sudden 10 % shortfall, before the governors act: less inertia, faster fall</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps11-lfc') AND cs.slug = 'main'), 'c-ps11-droop', '<svg xmlns="http://www.w3.org/2000/svg" width="650" viewBox="0 0 650 290">
 <line x1="60.0" y1="254.0" x2="505.5" y2="254.0" stroke="currentColor" stroke-width="1.2"/>
 <polygon points="507.5,254.0 501.5,251.0 501.5,257.0" fill="currentColor"/>
@@ -9890,7 +10060,57 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="216.9" y="75.1" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">4 % droop: frequency falls 2 Hz from no load to full load</text>
 <text x="236.5" y="97.9" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">R = Δf / ΔP; a smaller R means a stiffer unit that takes more load</text>
 </svg>
-', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps11-lfc') AND cs.slug = 'main'), 'c-ps11-share', '<svg xmlns="http://www.w3.org/2000/svg" width="540" viewBox="0 0 540 330">
+<line x1="80.0" y1="245.0" x2="470.0" y2="245.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="472.0,245.0 466.0,242.0 466.0,248.0" fill="currentColor"/>
+<line x1="80.0" y1="245.0" x2="80.0" y2="47.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="80.0,45.0 77.0,51.0 83.0,51.0" fill="currentColor"/>
+<text x="470.0" y="275.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">extra output ΔP (MW)</text>
+<text x="86.0" y="47.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">f (Hz)</text>
+<polyline points="80.0,70.8 82.9,72.3 85.8,73.7 88.7,75.2 91.6,76.6 94.5,78.1 97.4,79.5 100.3,81.0 103.2,82.4 106.1,83.9 109.0,85.3 111.9,86.8 114.8,88.2 117.7,89.7 120.6,91.2 123.5,92.6 126.4,94.1 129.3,95.5 132.2,97.0 135.2,98.4 138.1,99.9 141.0,101.3 143.9,102.8 146.8,104.2 149.7,105.7 152.6,107.1 155.5,108.6 158.4,110.0 161.3,111.5 164.2,112.9 167.1,114.4 170.0,115.8 172.9,117.3 175.8,118.7 178.7,120.2 181.6,121.6 184.5,123.1 187.4,124.5 190.3,126.0 193.2,127.4 196.1,128.9 199.0,130.3 201.9,131.8 204.8,133.2 207.7,134.7 210.6,136.1 213.5,137.6 216.4,139.0 219.3,140.5 222.2,142.0 225.1,143.4 228.0,144.9 230.9,146.3 233.8,147.8 236.8,149.2 239.7,150.7 242.6,152.1 245.5,153.6 248.4,155.0 251.3,156.5 254.2,157.9 257.1,159.4 260.0,160.8 262.9,162.3 265.8,163.7 268.7,165.2 271.6,166.6 274.5,168.1 277.4,169.5 280.3,171.0 283.2,172.4 286.1,173.9 289.0,175.3 291.9,176.8 294.8,178.2 297.7,179.7 300.6,181.1 303.5,182.6 306.4,184.0 309.3,185.5 312.2,186.9 315.1,188.4 318.0,189.8 320.9,191.3 323.8,192.7 326.7,194.2 329.6,195.7 332.5,197.1 335.4,198.6 338.3,200.0 341.2,201.5 344.2,202.9 347.1,204.4 350.0,205.8 352.9,207.3 355.8,208.7 358.7,210.2 361.6,211.6 364.5,213.1 367.4,214.5 370.3,216.0 373.2,217.4 376.1,218.9 379.0,220.3 381.9,221.8 384.8,223.2 387.7,224.7 390.6,226.1 393.5,227.6 396.4,229.0 399.3,230.5 402.2,231.9 405.1,233.4 408.0,234.8 410.9,236.3 413.8,237.7 416.7,239.2 419.6,240.6 422.5,242.1 425.4,243.5 428.3,245.0" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="80.0,70.8 81.1,72.2 82.2,73.6 83.3,75.0 84.4,76.4 85.5,77.8 86.7,79.1 87.8,80.5 88.9,81.9 90.0,83.3 91.1,84.7 92.2,86.1 93.3,87.5 94.4,88.8 95.5,90.2 96.6,91.6 97.7,93.0 98.8,94.4 100.0,95.8 101.1,97.2 102.2,98.5 103.3,99.9 104.4,101.3 105.5,102.7 106.6,104.1 107.7,105.5 108.8,106.9 109.9,108.2 111.0,109.6 112.1,111.0 113.2,112.4 114.4,113.8 115.5,115.2 116.6,116.6 117.7,117.9 118.8,119.3 119.9,120.7 121.0,122.1 122.1,123.5 123.2,124.9 124.3,126.2 125.4,127.6 126.5,129.0 127.7,130.4 128.8,131.8 129.9,133.2 131.0,134.6 132.1,135.9 133.2,137.3 134.3,138.7 135.4,140.1 136.5,141.5 137.6,142.9 138.7,144.3 139.8,145.6 141.0,147.0 142.1,148.4 143.2,149.8 144.3,151.2 145.4,152.6 146.5,154.0 147.6,155.3 148.7,156.7 149.8,158.1 150.9,159.5 152.0,160.9 153.2,162.3 154.3,163.7 155.4,165.0 156.5,166.4 157.6,167.8 158.7,169.2 159.8,170.6 160.9,172.0 162.0,173.4 163.1,174.7 164.2,176.1 165.3,177.5 166.4,178.9 167.6,180.3 168.7,181.7 169.8,183.1 170.9,184.4 172.0,185.8 173.1,187.2 174.2,188.6 175.3,190.0 176.4,191.4 177.5,192.7 178.6,194.1 179.8,195.5 180.9,196.9 182.0,198.3 183.1,199.7 184.2,201.1 185.3,202.4 186.4,203.8 187.5,205.2 188.6,206.6 189.7,208.0 190.8,209.4 191.9,210.8 193.1,212.1 194.2,213.5 195.3,214.9 196.4,216.3 197.5,217.7 198.6,219.1 199.7,220.5 200.8,221.8 201.9,223.2 203.0,224.6 204.1,226.0 205.2,227.4 206.3,228.8 207.5,230.2 208.6,231.5 209.7,232.9 210.8,234.3 211.9,235.7 213.0,237.1" fill="none" stroke="#e5484d" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="80.0" y1="165.8" x2="460.0" y2="165.8" stroke="#1f9d55" stroke-width="1.4" stroke-dasharray="5 4"/>
+<circle cx="156.0" cy="165.8" r="4.5" fill="currentColor"/>
+<line x1="156.0" y1="165.8" x2="156.0" y2="245.0" stroke="#8a8f98" stroke-width="0.8" stroke-dasharray="3 3"/>
+<text x="156.0" y="261.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">12</text>
+<circle cx="270.0" cy="165.8" r="4.5" fill="currentColor"/>
+<line x1="270.0" y1="165.8" x2="270.0" y2="245.0" stroke="#8a8f98" stroke-width="0.8" stroke-dasharray="3 3"/>
+<text x="270.0" y="261.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">30</text>
+<text x="72.0" y="74.8" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">50</text>
+<text x="72.0" y="169.8" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">49.7</text>
+<text x="72.0" y="233.2" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">49.5</text>
+<text x="460.0" y="70.8" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">unit 1: 200 MW, 4 % → 100 MW per Hz</text>
+<text x="460.0" y="93.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#e5484d" font-weight="bold">unit 2: 100 MW, 5 % → 40 MW per Hz</text>
+<text x="270.0" y="300.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">a 42 MW load rise pulls the frequency down 0.3 Hz;</text>
+<text x="270.0" y="315.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">each unit gives what its own line says at 49.7 Hz: 30 + 12 = 42 MW</text>
+</svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps11-lfc') AND cs.slug = 'main'), 'c-ps11-shift', '<svg xmlns="http://www.w3.org/2000/svg" width="540" viewBox="0 0 540 320">
+<line x1="80.0" y1="245.0" x2="470.0" y2="245.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="472.0,245.0 466.0,242.0 466.0,248.0" fill="currentColor"/>
+<line x1="80.0" y1="245.0" x2="80.0" y2="47.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="80.0,45.0 77.0,51.0 83.0,51.0" fill="currentColor"/>
+<text x="470.0" y="275.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">output (MW)</text>
+<text x="86.0" y="47.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">f (Hz)</text>
+<polyline points="216.8,59.7 218.0,61.3 219.3,62.8 220.5,64.4 221.7,65.9 223.0,67.5 224.2,69.0 225.4,70.6 226.7,72.1 227.9,73.6 229.2,75.2 230.4,76.7 231.6,78.3 232.9,79.8 234.1,81.4 235.3,82.9 236.6,84.4 237.8,86.0 239.0,87.5 240.3,89.1 241.5,90.6 242.7,92.2 244.0,93.7 245.2,95.3 246.4,96.8 247.7,98.3 248.9,99.9 250.1,101.4 251.4,103.0 252.6,104.5 253.8,106.1 255.1,107.6 256.3,109.1 257.6,110.7 258.8,112.2 260.0,113.8 261.3,115.3 262.5,116.9 263.7,118.4 265.0,120.0 266.2,121.5 267.4,123.0 268.7,124.6 269.9,126.1 271.1,127.7 272.4,129.2 273.6,130.8 274.8,132.3 276.1,133.8 277.3,135.4 278.5,136.9 279.8,138.5 281.0,140.0 282.3,141.6 283.5,143.1 284.7,144.7 286.0,146.2 287.2,147.7 288.4,149.3 289.7,150.8 290.9,152.4 292.1,153.9 293.4,155.5 294.6,157.0 295.8,158.6 297.1,160.1 298.3,161.6 299.5,163.2 300.8,164.7 302.0,166.3 303.2,167.8 304.5,169.4 305.7,170.9 307.0,172.4 308.2,174.0 309.4,175.5 310.7,177.1 311.9,178.6 313.1,180.2 314.4,181.7 315.6,183.3 316.8,184.8 318.1,186.3 319.3,187.9 320.5,189.4 321.8,191.0 323.0,192.5 324.2,194.1 325.5,195.6 326.7,197.1 327.9,198.7 329.2,200.2 330.4,201.8 331.7,203.3 332.9,204.9 334.1,206.4 335.4,208.0 336.6,209.5 337.8,211.0 339.1,212.6 340.3,214.1 341.5,215.7 342.8,217.2 344.0,218.8 345.2,220.3 346.5,221.8 347.7,223.4 348.9,224.9 350.2,226.5 351.4,228.0 352.7,229.6 353.9,231.1 355.1,232.7 356.4,234.2 357.6,235.7 358.8,237.3 360.1,238.8 361.3,240.4 362.5,241.9 363.8,243.5 365.0,245.0" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="273.8,59.8 275.0,61.3 276.3,62.8 277.5,64.4 278.7,65.9 280.0,67.5 281.2,69.0 282.4,70.6 283.7,72.1 284.9,73.6 286.1,75.2 287.4,76.7 288.6,78.3 289.9,79.8 291.1,81.4 292.3,82.9 293.6,84.5 294.8,86.0 296.0,87.5 297.3,89.1 298.5,90.6 299.7,92.2 301.0,93.7 302.2,95.3 303.4,96.8 304.7,98.3 305.9,99.9 307.1,101.4 308.4,103.0 309.6,104.5 310.9,106.1 312.1,107.6 313.3,109.2 314.6,110.7 315.8,112.2 317.0,113.8 318.3,115.3 319.5,116.9 320.7,118.4 322.0,120.0 323.2,121.5 324.4,123.0 325.7,124.6 326.9,126.1 328.1,127.7 329.4,129.2 330.6,130.8 331.8,132.3 333.1,133.9 334.3,135.4 335.5,136.9 336.8,138.5 338.0,140.0 339.3,141.6 340.5,143.1 341.7,144.7 343.0,146.2 344.2,147.7 345.4,149.3 346.7,150.8 347.9,152.4 349.1,153.9 350.4,155.5 351.6,157.0 352.8,158.6 354.1,160.1 355.3,161.6 356.5,163.2 357.8,164.7 359.0,166.3 360.2,167.8 361.5,169.4 362.7,170.9 364.0,172.4 365.2,174.0 366.4,175.5 367.7,177.1 368.9,178.6 370.1,180.2 371.4,181.7 372.6,183.3 373.8,184.8 375.1,186.3 376.3,187.9 377.5,189.4 378.8,191.0 380.0,192.5 381.2,194.1 382.5,195.6 383.7,197.1 384.9,198.7 386.2,200.2 387.4,201.8 388.7,203.3 389.9,204.9 391.1,206.4 392.4,208.0 393.6,209.5 394.8,211.0 396.1,212.6 397.3,214.1 398.5,215.7 399.8,217.2 401.0,218.8 402.2,220.3 403.5,221.8 404.7,223.4 405.9,224.9 407.2,226.5 408.4,228.0 409.7,229.6 410.9,231.1 412.1,232.7 413.4,234.2 414.6,235.7 415.8,237.3 417.1,238.8 418.3,240.4 419.5,241.9 420.8,243.5 422.0,245.0" fill="none" stroke="#1f9d55" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<line x1="80.0" y1="126.2" x2="460.0" y2="126.2" stroke="#8a8f98" stroke-width="1" stroke-dasharray="3 3"/>
+<circle cx="270.0" cy="126.2" r="5" fill="currentColor"/>
+<circle cx="327.0" cy="197.5" r="5" fill="#e5484d"/>
+<circle cx="327.0" cy="126.2" r="5" fill="#1f9d55"/>
+<text x="264.0" y="116.2" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-weight="bold">A</text>
+<text x="319.0" y="201.5" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#e5484d" font-weight="bold">B</text>
+<text x="335.0" y="118.2" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">C</text>
+<line x1="365.0" y1="161.9" x2="378.9" y2="146.5" stroke="#1f9d55" stroke-width="1.8"/><polygon points="385.0,139.9 381.9,149.3 375.9,143.8" fill="#1f9d55"/>
+<text x="460.0" y="66.9" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#1f9d55">set point raised:</text>
+<text x="460.0" y="81.9" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#1f9d55">line moves up</text>
+<text x="72.0" y="130.2" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">50</text>
+<text x="72.0" y="201.5" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">49.7</text>
+<text x="270.0" y="290.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">A → B: primary control, in seconds; frequency stays low</text>
+<text x="270.0" y="305.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">B → C: secondary control, over minutes; frequency back to 50 Hz</text>
+</svg>
+', 5) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps11-lfc') AND cs.slug = 'main'), 'c-ps11-response', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 290">
 <line x1="50.0" y1="80.9" x2="620.5" y2="80.9" stroke="currentColor" stroke-width="1.2"/>
 <polygon points="622.5,80.9 616.5,77.9 616.5,83.9" fill="currentColor"/>
@@ -9904,7 +10124,29 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="253.6" y="203.7" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">primary only (dashed): settles with a steady error</text>
 <text x="307.9" y="46.3" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">with secondary (integral) control: back to zero</text>
 </svg>
-', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+', 6) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps11-lfc') AND cs.slug = 'main'), 'c-ps11-twoarea', '<svg xmlns="http://www.w3.org/2000/svg" width="540" viewBox="0 0 540 280">
+<rect x="40.0" y="60.0" width="160.0" height="90.0" rx="6" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.15"/>
+<text x="120.0" y="90.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">area 1</text>
+<text x="120.0" y="105.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">β₁ = 840 MW/Hz</text>
+<text x="120.0" y="120.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">no load change</text>
+<rect x="340.0" y="60.0" width="160.0" height="90.0" rx="6" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.15"/>
+<text x="420.0" y="90.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">area 2</text>
+<text x="420.0" y="105.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">β₂ = 840 MW/Hz</text>
+<text x="420.0" y="120.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">load +100 MW</text>
+<line x1="200.0" y1="105.0" x2="340.0" y2="105.0" stroke="currentColor" stroke-width="3"/>
+<line x1="230.0" y1="90.0" x2="301.0" y2="90.0" stroke="#d9822b" stroke-width="2.2"/><polygon points="310.0,90.0 301.0,94.0 301.0,86.0" fill="#d9822b"/>
+<text x="270.0" y="80.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">tie: +50 MW</text>
+<text x="270.0" y="40.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">Δf = −0.0595 Hz everywhere</text>
+<text x="120.0" y="185.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">ACE₁ = ΔP_tie + βΔf</text>
+<text x="120.0" y="202.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">= 50 − 50 = 0</text>
+<text x="120.0" y="219.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">area 1 does nothing more</text>
+<text x="420.0" y="185.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">ACE₂ = ΔP_tie + βΔf</text>
+<text x="420.0" y="202.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">= −50 − 50 = −100</text>
+<text x="420.0" y="219.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">area 2 raises 100 MW</text>
+<text x="270.0" y="260.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">each area ends up covering its own load change; the tie flow goes back to schedule</text>
+</svg>
+', 7) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps12-swing'), 1, 'Inertia constant and swing equation', '## A tug of war on every rotor
 
 Every generator''s rotor is pulled two ways at once: the turbine pushes it forward with mechanical power $P_m$, and the grid holds it back with electrical power $P_e$. In steady running the two balance and the rotor turns at exactly synchronous speed. A fault, a sudden load change or a line tripping upsets the balance for a moment. The rotor then speeds up or slows down, its angle $\delta$ swings, and the question is simple: does it swing back and settle, or swing so far that it slips out of step? That is what stability is about.

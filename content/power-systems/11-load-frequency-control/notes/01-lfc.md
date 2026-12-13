@@ -1,76 +1,209 @@
-## Frequency is the grid's speedometer
+## The story of this chapter
 
-Every generator in the grid spins in step, and their common speed is the frequency. When load rises and nobody adds fuel, the extra energy comes out of the spinning rotors, they slow down, and the frequency falls. So the frequency is a live measure of the balance between generation and load: falling means "short of power", rising means "too much". Load frequency control is the system that watches the frequency and adjusts the steam or water to every turbine to keep it at 50 Hz.
+Ride a bicycle on flat road at a steady speed. Now the road starts to climb. If you keep pedalling with the same force, you slow down. To get your speed back, you must push harder.
 
-## Frequency and load balance
+Every generator in a grid is like that bicycle, and they are all locked together, like the wagons of one train: they turn in step, and their common speed is the **frequency**. The "hill" is the load. When the load rises and nobody adds steam or water to the turbines, the rotors slow down and the frequency falls. When load drops, the frequency rises.
 
-When load rises, generators slow down (their kinetic energy supplies the difference), and the frequency falls. **Load frequency control (LFC)** adjusts **turbine input** (steam/water) to match load and hold frequency.
+So the frequency is a live meter of the balance between generation and load, read anywhere in the grid from any socket. **Load frequency control (LFC)** watches that meter and adjusts the turbines to keep it at 50 Hz. In this note we will see why the frequency falls, how fast, why governors are built to let it fall a little ("droop"), and why a second, slower controller is needed to bring it all the way back.
 
-```remember
-Two control loops act almost independently:
-- **P–f loop:** governor → turbine input → real power and frequency.
-- **Q–V loop:** automatic voltage regulator (AVR) → excitation → reactive power and voltage.
+## Why frequency falls: the energy in the rotors
+
+Think of the grid as a water tank. Generation is the tap, load is the drain, and the water level is the frequency.
+
+![The power balance as a water tank: the level is the frequency](fig:c-ps11-tank)
+
+When tap and drain match, the level stays put. When the drain opens wider (more load), the extra water comes out of the tank and the level falls. In the grid, the "water in the tank" is the **kinetic energy** stored in all the spinning rotors. It supplies the shortfall for a few seconds, and as it is used up the rotors slow down.
+
+How fast? The stored energy is measured by the **inertia constant** $H$: the stored kinetic energy in MJ per MVA of rating, typically 2 to 9 seconds.
+$$KE = H\times S$$
+Kinetic energy goes with speed squared, $KE \propto f^2$. So a small change in frequency changes the energy by
+$$\frac{d(KE)}{dt} = \frac{2\,KE}{f}\cdot\frac{df}{dt}$$
+The energy is drained at the rate of the power shortfall $\Delta P$ (negative for a shortfall). Setting the two equal and putting in $KE = HS$:
+
+```formula
+**Rate of change of frequency** just after a power imbalance (before any control acts):
+$$\frac{df}{dt} = \frac{\Delta P}{S}\cdot\frac{f}{2H}$$
+$\Delta P/S$ is the imbalance in pu of the system rating; $H$ in seconds.
 ```
 
-## Speed governor and droop
+```example Worked example 1: how fast the frequency falls
+A grid with $\given{H = 5\ \text{s}}$ at $\given{50\ \text{Hz}}$ suddenly loses $\given{10\ \%}$ of its generation. Find the initial rate of fall, and the same with half the inertia.
+:::given $\Delta P/S = -0.1$ pu, $f = 50$ Hz
+:::find $df/dt$ for $H = 5$ s and $H = 2.5$ s
+:::step $\fx{df/dt = (\Delta P/S) \cdot f/(2H)}$ with $H = 5$
+$-0.1 \times 50 \div 10 = -0.5$ Hz/s
+:::step With $H = 2.5$ s
+$-0.1 \times 50 \div 5 = -1.0$ Hz/s
+:::answer $\ans{0.5\ \text{Hz/s, and twice as fast (1 Hz/s) with half the inertia}}$
+```
+
+![Less stored energy, faster fall](fig:c-ps11-rocof)
+
+At 1 Hz per second, the frequency would fall by 1.5 Hz in only 1.5 s, deep enough for under-frequency relays to start cutting off load. Inertia **buys time** for the governors to act; it cannot fix the shortfall itself. This is why grids with many solar panels and wind turbines, which add power through electronics and have no spinning mass, need extra care: they have less $H$.
+
+## The load helps a little: load damping
+
+Many loads are motors. When the frequency falls, they turn a little slower and draw a little less power. So a falling frequency **reduces** the load by itself.
 
 ```definition
-**Speed regulation (droop) R:** the fall in frequency per unit rise in output:
-$$R = \frac{\Delta f}{\Delta P}\ \ (\text{Hz/MW or pu})$$
-A 4 % droop means the frequency falls 4 % (2 Hz on 50 Hz) when the unit goes from no load to full load.
-Without droop (isochronous), parallel units could not share load stably.
+**Load damping** $D$: the fall in load per unit fall in frequency (pu MW per pu Hz, or MW/Hz).
+$D = 1$ pu means a 1 % fall in frequency reduces the load by 1 %.
 ```
 
-```example Droop line
-:::given
-Generator at 100 MW, 50 Hz. Load rises; output +10 MW and frequency falls to 49.75 Hz. Later the frequency is 49.25 Hz.
-:::find
-Output then.
-:::step Droop slope: 10 MW per 0.25 Hz
-$40$ MW per Hz
-:::step Total fall from 50 Hz
-$0.75$ Hz
-:::step Extra output $= 0.75\times40$
-$30$ MW
-:::answer
-**130 MW.**
-```
+## The governor and its droop
+
+The **speed governor** is the turbine's cruise control. It senses the speed and opens the steam or water valve when the speed falls. But it is deliberately **not** made to hold exactly 50 Hz. Instead it follows a **droop line**: the more output the unit gives, the lower the frequency it settles at.
 
 ![Governor droop characteristic](fig:c-ps11-droop)
 
-## Several units in one area
+```definition
+**Speed regulation (droop) R:** the fall in frequency per unit rise in output:
+$$R = \frac{\Delta f}{\Delta P}\ \ (\text{Hz/MW, or pu on the unit's own rating})$$
+A 4 % droop means the frequency falls 4 % (2 Hz on 50 Hz) as the unit goes from no load to full load.
+In MW per Hz, a unit's stiffness is $\dfrac{1}{R} = \dfrac{\text{rating (MW)}}{R_{pu}\times 50\ \text{Hz}}$.
+```
+
+**Why build in droop?** Picture two units in parallel, both with perfect "hold exactly 50 Hz" governors. Their speed sensors can never be exactly equal: one thinks 50 Hz is 50.00, the other thinks it is 50.01. Each keeps opening its valve until **its own** idea of 50 Hz is reached. They fight: one ends up carrying all the load and the other none, or they swing back and forth. With droop, each unit has a definite output for each frequency. When the load rises, the frequency falls a little, and every unit moves down its own line to a definite new output. The sharing is stable and predictable.
+
+```example Worked example 2: reading a droop line
+A generator runs at $\given{100\ \text{MW, 50 Hz}}$. A load rise makes it give $\given{+10\ \text{MW}}$ as the frequency falls to $\given{49.75\ \text{Hz}}$. Later the frequency is $\given{49.25\ \text{Hz}}$. Find the output then.
+:::given 10 MW per 0.25 Hz
+:::find output at 49.25 Hz
+:::step Droop slope
+$10 \div 0.25 = 40$ MW per Hz
+:::step Total fall from 50 Hz
+$50 - 49.25 = 0.75$ Hz
+:::step Extra output $= 0.75\times40$
+$30$ MW
+:::answer $\ans{130\ \text{MW}}$
+```
+
+## Several units: who takes how much?
+
+All units see the same frequency. When the load rises, the frequency falls by $\Delta f$ and each unit moves along its own droop line by $\Delta P_i = -\Delta f/R_i$. A **stiff** unit (small $R$, steep in MW per Hz) gives more.
+
+![One frequency fall, read off each unit's own droop line](fig:c-ps11-share)
+
+Now balance the books. The extra generation must cover the load rise $\Delta P_L$, less the load that disappears by itself through damping ($D\,\Delta f$, negative when $\Delta f$ is negative):
+$$\sum_i\left(-\frac{\Delta f}{R_i}\right) = \Delta P_L + D\,\Delta f$$
+Collect the $\Delta f$ terms:
 
 ```formula
-Units in parallel share a load change in inverse proportion to their droops:
-$$\Delta f = -\frac{\Delta P_L}{\frac{1}{R_1} + \frac{1}{R_2} + \cdots + D}$$
-$D$ = load damping (pu MW per pu Hz; load falls with frequency). $\beta = \sum\frac1R + D$ is the **area frequency response characteristic**.
-Each unit's share: $\Delta P_i = -\Delta f/R_i$.
+$$\Delta f = -\frac{\Delta P_L}{\dfrac{1}{R_1} + \dfrac{1}{R_2} + \cdots + D} = -\frac{\Delta P_L}{\beta}$$
+$\beta = \sum 1/R + D$ is the **area frequency response characteristic** (MW per Hz). Each unit's share: $\Delta P_i = -\Delta f/R_i$, so units share a load change in proportion to $1/R_i$.
 ```
 
-```example Two units
-:::given
-$R_1 = 0.1$ pu, $R_2 = 0.08$ pu, load change 0.09 pu, $D = 0$.
-:::find
-Frequency change and sharing.
-:::step $\frac1{R_1} + \frac1{R_2} = 10 + 12.5$
-$22.5$
-:::step $\Delta f = -0.09/22.5$
-$-0.004$ pu (−0.2 Hz)
-:::step Shares $0.004\times10$ and $0.004\times12.5$
-$0.04$ and $0.05$ pu
-:::answer
-**Δf = −0.004 pu; unit 1 takes 0.04 pu, unit 2 takes 0.05 pu.**
+```example Worked example 3: two units on a common base
+$\given{R_1 = 0.1\ \text{pu}}$, $\given{R_2 = 0.08\ \text{pu}}$ (same base), load rise $\given{0.09\ \text{pu}}$, $\given{D = 0}$. Find the frequency change and each unit's share.
+:::given $D = 0$; $f = 50$ Hz
+:::find $\Delta f$, $\Delta P_1$, $\Delta P_2$
+:::step $\fx{\beta = 1/R_1 + 1/R_2}$
+$10 + 12.5 = 22.5$
+:::step $\Delta f = -0.09 \div 22.5$
+$-0.004$ pu $= -0.2$ Hz
+:::step Shares $\Delta P_i = 0.004/R_i$
+$0.004 \times 10 = 0.04$ pu; $0.004 \times 12.5 = 0.05$ pu
+:::answer $\ans{\Delta f = -0.2\ \text{Hz; unit 1 takes 0.04 pu, unit 2 takes 0.05 pu}}$
 ```
+
+```example Worked example 4: a whole area, with load damping
+An area has $\given{2000\ \text{MW}}$ of running generation, all with $\given{5\ \%}$ droop, and load damping $\given{D = 1\ \text{pu}}$ on 2000 MW. The load rises by $\given{100\ \text{MW}}$. Find the frequency fall and where the 100 MW comes from.
+:::given $f = 50$ Hz; ratings 2000 MW
+:::find $\Delta f$; generator share and load relief
+:::step Governors $\fx{1/R = \text{rating}/(R_{pu} \times 50)}$
+$2000 \div (0.05 \times 50) = 800$ MW/Hz
+:::step Damping $D$ in MW/Hz
+$1 \times 2000 \div 50 = 40$ MW/Hz
+:::step $\beta = 800 + 40$
+$840$ MW/Hz
+:::step $\Delta f = -100 \div 840$
+$-0.119$ Hz
+:::step Generators: $800 \times 0.119$
+$95.2$ MW
+:::step Load relief: $40 \times 0.119$
+$4.8$ MW (95.2 + 4.8 = 100 ✓)
+:::answer $\ans{\Delta f = -0.119\ \text{Hz; governors give 95.2 MW, the load drops 4.8 MW}}$
+```
+
+## Primary control leaves an error: why
+
+Look at the droop line again. A governor gives **extra** output only when the frequency is **below** 50 Hz, because that is how it knows to give more. If the frequency came back to exactly 50 Hz, the governor would go back to its old output, and the shortfall would return. So the governor alone settles at a frequency a little below 50 Hz: in example 4, at 49.88 Hz. This is the **steady-state frequency error** of primary control.
+
+It is like a spring holding up a weight: the spring gives more force only when it is stretched more. Add weight and it stretches to a new length; it cannot hold the extra weight at the old length.
+
+## Secondary control: bringing the frequency back
+
+To return to 50 Hz, someone must **move the droop line itself**: raise each governor's set point, so that at 50 Hz the unit gives the higher output. That is **secondary control**, also called supplementary control or **automatic generation control (AGC)**.
+
+![Secondary control slides the droop line up until the frequency is back at 50 Hz](fig:c-ps11-shift)
+
+AGC uses an **integral** controller. An integral controller keeps adding to its output as long as the error is not zero: every second the frequency is low, it raises the set points a little more. The only way for it to stop changing is for the error to become **zero**. That is why integral control removes the steady-state error, which a proportional (droop) controller cannot do.
 
 ![Frequency after a load increase, with and without secondary control](fig:c-ps11-response)
 
-## Primary and secondary control
-
 ```remember
-- **Primary control** (governor droop): acts in seconds; arrests the fall but leaves a **steady-state frequency error**.
-- **Secondary control (supplementary / automatic generation control, AGC):** an **integral** controller resets the governor set points to bring frequency back to 50 Hz (zero steady-state error).
-- **Two-area systems:** each area controls its **area control error** $ACE = \Delta P_{tie} + B\Delta f$, so each area absorbs its own load change and tie-line flow returns to schedule.
+Three layers act one after another after a sudden load rise:
+- **Inertia** (first seconds): rotor energy supplies the shortfall; the frequency falls at $df/dt = (\Delta P/S)\,f/(2H)$.
+- **Primary control** (governors, seconds): stops the fall; leaves a **steady-state error** $\Delta f = -\Delta P_L/\beta$.
+- **Secondary control** (AGC, integral, minutes): moves the set points; returns the frequency to **50 Hz** exactly.
+Economic dispatch (chapter 10) then re-shares the new load at least cost.
 ```
+
+## Two areas joined by a tie line
+
+Real grids are made of **areas** (for example, states or regions) joined by **tie lines**, with an agreed power flow on each tie. When the load rises in area 2, the frequency falls in **both** areas, so the governors in **both** areas respond. Area 1 helps area 2, and the extra help flows over the tie. That is good for a few seconds (it shares the shock), but in the end each area should cover its own load and the tie flow should return to the agreed value.
+
+So each area's AGC does not look at frequency alone. It looks at the **area control error**:
+
+```formula
+$$ACE = \Delta P_{tie} + B\,\Delta f$$
+$\Delta P_{tie}$ = extra power **exported** over the tie; $B$ = frequency bias, usually set equal to the area's $\beta$. Each area's AGC drives its own ACE to zero.
+```
+
+Why $B = \beta$? Because then an area whose own load did **not** change sees its export and its frequency term cancel exactly, and does nothing more. Only the area where the load changed sees a non-zero ACE.
+
+![Each area's ACE points to the area that must act](fig:c-ps11-twoarea)
+
+```example Worked example 5: who must act?
+Two equal areas, each with $\given{\beta = 840\ \text{MW/Hz}}$ and $\given{B = \beta}$. The load in area 2 rises by $\given{100\ \text{MW}}$. Find $\Delta f$, the tie flow after primary control, and each area's ACE.
+:::given total $\beta = 1680$ MW/Hz
+:::find $\Delta f$, $\Delta P_{tie}$, $ACE_1$, $ACE_2$
+:::step $\Delta f = -100 \div 1680$
+$-0.0595$ Hz
+:::step Area 1's response $\beta_1 \times 0.0595$
+$50$ MW, all exported to area 2
+:::step $\fx{ACE_1 = \Delta P_{tie,1} + B\Delta f}$
+$50 + 840 \times (-0.0595) = 50 - 50 = 0$
+:::step $ACE_2$ (area 2 imports 50 MW)
+$-50 - 50 = -100$ MW
+:::answer $\ans{ACE_1 = 0:\ \text{area 1 does nothing; } ACE_2 = -100:\ \text{area 2 raises 100 MW}}$
+```
+
+## The two loops: P–f and Q–V
+
+A generator has two controllers that hardly disturb each other:
+- **P–f loop:** governor → turbine input → real power and frequency (this chapter).
+- **Q–V loop:** automatic voltage regulator (AVR) → excitation → reactive power and voltage.
+
+They are nearly independent for the same reason as in chapter 7: on a line where $X$ is much bigger than $R$, real power depends on **angle** (and the angle moves when the rotor speeds up or slows down), while reactive power depends on **voltage size**. So each can be designed on its own.
+
+```watchout
+- Droops given in % are on each unit's **own rating**. To compare units of different sizes, convert to MW per Hz first: a 200 MW unit at 4 % (100 MW/Hz) and a 100 MW unit at 5 % (40 MW/Hz) share in the ratio 5 : 2, not 5 : 4.
+- Primary control alone always leaves $\Delta f \ne 0$ after a load change; only integral (secondary) control brings it to zero.
+- In $\Delta f = -\Delta P_L/\beta$, include $D$ in β if it is given.
+```
+
+## The reason behind each result
+
+- Frequency falls when load rises: the shortfall is drawn from the rotors' kinetic energy, which slows them.
+- $df/dt = (\Delta P/S)f/(2H)$: kinetic energy $\propto f^2$, drained at the rate of the shortfall.
+- Load damping: motor loads draw less power at lower speed.
+- Droop is needed: without it, parallel units with slightly different settings fight over the load.
+- Units share in proportion to $1/R$: they all see the same $\Delta f$ and each moves along its own line.
+- $\Delta f = -\Delta P_L/\beta$: extra generation plus load relief must equal the load rise.
+- Primary control leaves an error: the governor gives extra output only while the frequency is low.
+- Integral control removes it: it keeps changing until the error is zero.
+- $ACE = \Delta P_{tie} + \beta\Delta f$: for an area whose load did not change, the two terms cancel.
 
 ## How the exam asks it
 
