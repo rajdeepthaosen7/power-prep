@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" viewBox="0 0 660 310">
+<polygon points="170.0,150.0 71.3,185.9 74.8,194.4 79.1,202.5 84.0,210.2 89.6,217.5 95.8,224.2 102.5,230.4 109.8,236.0 117.5,240.9 125.6,245.2 134.1,248.7 142.8,251.4 151.8,253.4 160.8,254.6 170.0,255.0 179.2,254.6 188.2,253.4 197.2,251.4 205.9,248.7 214.4,245.2 222.5,240.9 230.2,236.0 237.5,230.4 244.2,224.2 250.4,217.5 256.0,210.2 260.9,202.5 265.2,194.4 268.7,185.9 271.4,177.2 273.4,168.2 274.6,159.2 275.0,150.0 274.6,140.8 273.4,131.8 271.4,122.8 268.7,114.1" stroke="#1f9d55" stroke-width="0.8" fill="#1f9d55" fill-opacity="0.12"/>
+<text x="170.0" y="30.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">fault in front of the relay</text>
+<line x1="170.0" y1="150.0" x2="271.0" y2="150.0" stroke="#2f6bff" stroke-width="2.6"/><polygon points="280.0,150.0 271.0,154.1 271.0,145.9" fill="#2f6bff"/>
+<text x="292.0" y="154.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">V</text>
+<line x1="170.0" y1="150.0" x2="196.0" y2="221.4" stroke="#e5484d" stroke-width="2.6"/><polygon points="199.1,229.9 192.2,222.8 199.8,220.0" fill="#e5484d"/>
+<text x="204.2" y="248.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">I</text>
+<text x="170.0" y="296.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">trip</text>
+<polygon points="490.0,150.0 391.3,185.9 394.8,194.4 399.1,202.5 404.0,210.2 409.6,217.5 415.8,224.2 422.5,230.4 429.8,236.0 437.5,240.9 445.6,245.2 454.1,248.7 462.8,251.4 471.8,253.4 480.8,254.6 490.0,255.0 499.2,254.6 508.2,253.4 517.2,251.4 525.9,248.7 534.4,245.2 542.5,240.9 550.2,236.0 557.5,230.4 564.2,224.2 570.4,217.5 576.0,210.2 580.9,202.5 585.2,194.4 588.7,185.9 591.4,177.2 593.4,168.2 594.6,159.2 595.0,150.0 594.6,140.8 593.4,131.8 591.4,122.8 588.7,114.1" stroke="#1f9d55" stroke-width="0.8" fill="#1f9d55" fill-opacity="0.12"/>
+<text x="490.0" y="30.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">fault behind the relay</text>
+<line x1="490.0" y1="150.0" x2="591.0" y2="150.0" stroke="#2f6bff" stroke-width="2.6"/><polygon points="600.0,150.0 591.0,154.1 591.0,145.9" fill="#2f6bff"/>
+<text x="612.0" y="154.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">V</text>
+<line x1="490.0" y1="150.0" x2="464.0" y2="78.6" stroke="#e5484d" stroke-width="2.6"/><polygon points="460.9,70.1 467.8,77.2 460.2,80.0" fill="#e5484d"/>
+<text x="455.8" y="60.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">I</text>
+<text x="490.0" y="296.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">block</text>
+<text x="250.0" y="200.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">trip region</text>
+<text x="570.0" y="200.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">trip region</text>
+<text x="170.0" y="268.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">I lags V by about 70°</text>
+<text x="490.0" y="268.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">I has turned round by 180°</text>
+</svg>

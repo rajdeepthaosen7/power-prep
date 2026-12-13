@@ -12168,7 +12168,7 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 ', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps15-basics'), 1, 'Protection basics, zones and relays', '## Why we need protection
 
-Faults (short circuits, earth faults, overloads) will happen on any power system. A fault current can be 10–20 times the normal current. If it is not removed quickly, it melts conductors, burns insulation, damages machines and can make generators lose synchronism.
+Faults (short circuits, earth faults, overloads) will happen on any power system. Chapter 13 showed why a fault current is so large: the load impedance is bypassed, and only the small source and line impedances are left to limit the current. A fault current can be 10–20 times the normal current. Heat grows as $I^2t$, so 15 times the current means 225 times the heating: conductors melt and insulation burns in seconds. A fault left on also drags the voltage down, and chapter 12 showed that the longer it stays, the closer generators come to losing synchronism.
 
 The **protection system** has one job: **find the faulty part and disconnect only that part, quickly**, so the rest of the system keeps running.
 
@@ -12179,18 +12179,24 @@ The **protection system** has one job: **find the faulty part and disconnect onl
 - **Circuit breaker:** the "muscle". It opens the main circuit and breaks the fault current.
 ```
 
-A relay never breaks the fault current itself. It only sends the trip signal.
+Think of a smoke alarm wired to a sprinkler valve. The alarm (relay) only senses and decides; the valve (breaker) does the heavy work. A relay never breaks the fault current itself. Its contacts are small and only close a low-power DC circuit, fed from the station battery so that it works even when the AC supply has collapsed because of the fault.
+
+![The protection chain: CT, relay, trip coil and circuit breaker](fig:c-ps15-chain)
 
 ## Qualities of a good protection system
 
+Each quality answers one way protection can let the system down:
+
 ```remember
-- **Selectivity (discrimination):** trip only the faulty section.
-- **Speed:** clear the fault fast (a few cycles) to limit damage and keep stability.
-- **Sensitivity:** detect even small fault currents.
+- **Selectivity (discrimination):** trip only the faulty section. (Otherwise healthy customers lose supply.)
+- **Speed:** clear the fault fast (a few cycles) to limit damage and keep stability. (Damage grows with $I^2t$.)
+- **Sensitivity:** detect even small fault currents. (A high-resistance earth fault gives little current.)
 - **Reliability:** operate every time it should.
 - **Stability:** must **not** operate for faults outside its zone or for normal load and through-faults.
 - **Simplicity and economy.**
 ```
+
+Speed and selectivity pull against each other: to be sure which section is faulty, a relay may have to wait. Time grading (below) is the usual compromise.
 
 ## Protective zones
 
@@ -12200,7 +12206,9 @@ The power system is divided into **zones**: generator zone, transformer zone, bu
 **Protective zone:** the part of the system that one protection scheme looks after. Its boundary is set by the **location of the current transformers (CTs)** that feed the relay.
 ```
 
-Neighbouring zones are made to **overlap**, usually around a circuit breaker. If they did not overlap, a fault in the small gap between two zones would not be seen by anyone.
+Why the CTs? A relay knows only what its CTs tell it. A fault between two CTs changes the currents they measure in a way an outside fault cannot, so the CTs mark the edge of what the relay can "see".
+
+Neighbouring zones are made to **overlap**, usually around a circuit breaker. To do this, the CTs of each zone are placed on the far side of the breaker, so each zone reaches a little into the next. If they did not overlap, a fault in the small gap between two zones would not be seen by anyone.
 
 ```watchout
 A fault in the overlap region trips the breakers of **both** zones. This is accepted because the overlap is very small.
@@ -12213,37 +12221,62 @@ A fault in the overlap region trips the breakers of **both** zones. This is acce
 - **Primary protection:** the first line of defence. It should clear the fault in its zone.
 - **Back-up protection:** a second scheme that operates (after a time delay) if the primary protection or its breaker fails. Usually the relay of the next section upstream acts as back-up.
 
-## Basic relay ideas
+Why the delay? Back-up must give the primary protection a fair chance first. If it tripped at the same moment, it would disconnect a larger part of the system every time.
+
+## Overcurrent relay settings
 
 **Pick-up value:** the smallest value of the actuating quantity (current) at which the relay just operates.
 
-**Plug setting multiplier (PSM):**
+The relay is told its pick-up by a **plug setting**, a percentage of its rated current (for a 5 A relay, 125 % means it picks up at 6.25 A). How hard a fault "pushes" the relay is measured as a multiple of that pick-up current:
 
 ```formula
 $$\text{PSM} = \frac{\text{fault current in relay coil}}{\text{relay current setting}} = \frac{I_f/\text{CT ratio}}{\text{rated relay current}\times\text{plug setting}}$$
-**Time setting multiplier (TSM):** scales the time from the relay curve: actual time = TSM × time read at that PSM.
+**Time setting multiplier (TSM or TMS):** scales the time from the relay curve: actual time = TSM × time read at that PSM.
 ```
 
+Using PSM instead of amperes lets one printed curve serve every relay, whatever its CT and plug setting. The TSM then slides the whole curve up or down in time, like turning a timer knob.
+
 ```example PSM of an overcurrent relay
-:::given
-Relay rated 5 A, plug setting 125 %, CT ratio 400/5, fault current 4000 A.
-:::find
-PSM.
+A relay rated $\given{5\ \text{A}}$ has a plug setting of $\given{125\ \%}$ on a CT of ratio $\given{400/5}$. The fault current is $\given{4000\ \text{A}}$. Find the PSM.
+:::given relay 5 A, plug setting 125 %, CT 400/5, $I_f = 4000$ A
+:::find PSM
 :::step Relay current setting
 $5\times1.25 = 6.25$ A
 :::step Fault current in the relay coil
 $4000\times\dfrac{5}{400} = 50$ A
 :::step PSM
 $\dfrac{50}{6.25} = 8$
-:::answer
-**PSM = 8.** Read the time at PSM 8 from the relay curve and multiply by the TSM.
+:::answer $\ans{\text{PSM} = 8}$. Read the time at PSM 8 from the relay curve and multiply by the TSM.
+```
+
+The standard (normal inverse) IDMT curve is the formula form of that printed curve:
+
+```formula
+$$t = \frac{0.14\times\text{TMS}}{\text{PSM}^{0.02} - 1}\ \text{seconds}$$
+```
+
+The small power 0.02 makes the curve flatten at high PSM: $8^{0.02}$ is only 1.042, and $20^{0.02}$ is 1.062, so going from PSM 8 to 20 cuts the time only from 3.3 s to 2.3 s (at TMS 1).
+
+```example Operating time from the IDMT formula
+Continue the last example: PSM $\given{= 8}$ and TMS $\given{= 0.2}$. Find the operating time.
+:::given PSM 8, TMS 0.2
+:::find $t$
+:::step $8^{0.02} = e^{0.02\ln8}$
+$1.0425$
+:::step Time at TMS 1: $0.14/(1.0425 - 1)$
+$3.30$ s
+:::step Multiply by TMS
+$0.2\times3.30 = 0.66$ s
+:::answer $\ans{t \approx 0.66\ \text{s}}$
 ```
 
 ## Types of relays by operating principle
 
-**1. Electromagnetic attraction relays** (attracted armature, plunger, balanced beam). Instant operation. Work on AC and DC.
+**1. Electromagnetic attraction relays** (attracted armature, plunger, balanced beam). A coil pulls an iron armature. The pull is proportional to (flux)², so it works the same whether the current is positive or negative: these relays work on AC and DC, and they operate instantly.
 
-**2. Induction relays** (induction disc, induction cup). Work on AC only. Two fluxes, displaced in time and space, induce eddy currents in a disc and make it turn.
+**2. Induction relays** (induction disc, induction cup). Work on AC only. Two alternating fluxes, displaced in time and space, induce eddy currents in an aluminium disc and make it turn.
+
+**Why two fluxes, and why the $\sin\alpha$?** Each flux, say $\phi_1$, induces an eddy current $i_1$ in the disc, driven by an emf that is 90° behind $\phi_1$ (it is $-d\phi_1/dt$). A current pushed by one flux feels no net force from that same flux, but it does feel a force from the other flux. So there are two forces: $\phi_2$ acting on $i_1$, and $\phi_1$ acting on $i_2$. They push in opposite directions. If the two fluxes are in phase, the forces are equal and cancel, and the disc does not move. If $\phi_2$ lags $\phi_1$ by $\alpha$, the averages over a cycle come out unequal, and the difference is proportional to $\phi_1\phi_2\sin\alpha$. It is the same trick as a two-phase motor: two fields shifted in time and space make a field that "moves" across the disc and drags it along.
 
 ```formula
 Torque of an induction relay:
@@ -12259,20 +12292,24 @@ where $\alpha$ is the phase angle between the two fluxes.
 
 - **Instantaneous:** operates with no intentional delay once the current exceeds the setting.
 - **Definite time:** operates after a fixed time, whatever the current (above pick-up).
-- **Inverse time:** the larger the current, the faster it operates.
+- **Inverse time:** the larger the current, the faster it operates. In an induction disc, torque grows like $I^2$, so the disc spins faster and reaches its trip contact sooner.
 - **IDMT (Inverse Definite Minimum Time):** inverse at moderate currents, but the time never falls below a **definite minimum** at very large currents.
 
 ```remember
-In an electromagnetic IDMT relay, the **minimum time** feature comes from **saturation** of the magnetic circuit: once the core saturates, the operating torque stops rising, so the disc speed (and time) levels off.
+In an electromagnetic IDMT relay, the **minimum time** feature comes from **saturation** of the magnetic circuit: once the core saturates, the flux stops rising with current, so the operating torque, the disc speed and the time all level off.
 ```
 
-Other forms: very inverse and extremely inverse (for feeders where the fault current depends strongly on distance).
+Other forms: very inverse and extremely inverse (for feeders where the fault current depends strongly on distance). The steeper the curve, the more the time changes from one end of a feeder to the other, which helps grading.
 
 ![Inverse-time overcurrent relay characteristics](fig:c-ps15-idmt)
 
 ## Directional relay
 
-An ordinary overcurrent relay operates for current in either direction. In ring mains and parallel feeders this causes wrong tripping. A **directional relay** operates only when power (current) flows in a **chosen direction**. It compares the phase of the current with a reference voltage.
+An ordinary overcurrent relay operates for current in either direction. In ring mains and parallel feeders, fault current can reach a relay from behind, and the relay would trip a healthy line. A **directional relay** operates only when power (current) flows in a **chosen direction**.
+
+**How it tells direction.** Current alone cannot say which way it flows: an AC current reverses every half cycle anyway. What it can do is compare the current with the **voltage**. A fault circuit is mostly reactance, so for a fault in front of the relay the current lags the voltage by about 60° to 80°. For a fault behind the relay, the current through the relay is reversed, so it is 180° away from that position. The relay is a two-coil induction unit whose torque goes as $VI\cos(\theta - \tau)$, where $\tau$ is its maximum-torque angle. Forward faults give positive torque; reverse faults give negative torque, which only presses the disc against its back stop.
+
+![Directional relay: the same voltage, but a reversed current for a fault behind it](fig:c-ps15-direction)
 
 ```remember
 - Fault current is inductive: it **lags** the voltage when measured in the direction from the relay **towards** the fault.
@@ -12282,7 +12319,26 @@ An ordinary overcurrent relay operates for current in either direction. In ring 
 
 ## Relay coordination (grading)
 
-On a radial feeder with relays at several points, the relay nearest the fault must trip first. Upstream relays are set with a time margin (grading margin, about 0.3–0.5 s) so they act only as back-up.
+On a radial feeder, fault current from the source passes through **every** relay between the source and the fault. All of them see an overcurrent. Only the relay nearest the fault should trip, because opening its breaker disconnects the least. So each upstream relay is set to wait a little longer than the one below it.
+
+The **grading margin** (about 0.3–0.5 s) must cover: the downstream breaker''s opening time, the time the relay disc keeps moving after the current stops (overtravel), and errors in relay curves and CTs. If the margin were too small, the upstream relay could trip just before the downstream breaker finished its job.
+
+![Time grading on a radial feeder](fig:c-ps15-grading)
+
+```example Grading three relays
+A radial feeder A–B–C–D has relays R1 at A, R2 at B and R3 at C. R3 is set to trip in $\given{0.2\ \text{s}}$ for a fault beyond C. Use a grading margin of $\given{0.4\ \text{s}}$. Find the settings of R2 and R1 for that fault, and say what happens if R3''s breaker fails.
+:::given R3 time 0.2 s, margin 0.4 s
+:::find times of R2 and R1
+:::step R2 waits one margin longer
+$0.2 + 0.4 = 0.6$ s
+:::step R1 waits one more margin
+$0.6 + 0.4 = 1.0$ s
+:::step If C''s breaker fails
+R2 trips at 0.6 s, losing only section B–C as well
+:::answer $\ans{R2 = 0.6\ \text{s},\ R1 = 1.0\ \text{s}}$. Each relay is the back-up of the one below it.
+```
+
+The price of grading is speed: the relay nearest the source, where fault current is largest, is the slowest. Inverse relays soften this, because the larger current near the source makes them faster.
 
 ## How the exam asks it
 
@@ -12296,6 +12352,46 @@ On a radial feeder with relays at several points, the relay nearest the fault mu
 
 **Typical GATE-style question:** *"A relay set at 125 % on a 400/5 CT sees a fault current of 4000 A. The PSM is…"* $4000 / (80 \times 6.25) =$ **8**.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps15-basics') AND cs.slug = 'main'), 'c-ps15-chain', '<svg xmlns="http://www.w3.org/2000/svg" width="660" viewBox="0 0 660 300">
+<line x1="20.0" y1="70.0" x2="470.0" y2="70.0" stroke="currentColor" stroke-width="2.4"/>
+<line x1="530.0" y1="70.0" x2="640.0" y2="70.0" stroke="currentColor" stroke-width="2.4"/>
+<polyline points="470.0,70.0 500.0,48.0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="470.0" cy="70.0" r="4" fill="currentColor"/>
+<circle cx="530.0" cy="70.0" r="4" fill="currentColor"/>
+<text x="500.0" y="36.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">circuit breaker</text>
+<polyline points="615.0,74.0 605.0,90.0 623.0,98.0 615.0,114.0" fill="none" stroke="#e5484d" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="615.0" y="132.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">fault</text>
+<circle cx="110.0" cy="70.0" r="14.0" stroke="currentColor" stroke-width="2" fill="none"/>
+<text x="110.0" y="46.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">CT</text>
+<line x1="110.0" y1="84.0" x2="110.0" y2="150.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="110.0" y1="150.0" x2="190.0" y2="150.0" stroke="currentColor" stroke-width="1.6"/>
+<rect x="190.0" y="128.0" width="100.0" height="44.0" rx="6" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.15"/>
+<text x="240.0" y="136.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">relay</text>
+<text x="240.0" y="150.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(compares I</text>
+<text x="240.0" y="164.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">with setting)</text>
+<text x="150.0" y="142.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">5 A side</text>
+<line x1="290.0" y1="140.0" x2="327.0" y2="140.0" stroke="#2f6bff" stroke-width="1.4"/><polygon points="336.0,140.0 327.0,144.1 327.0,135.9" fill="#2f6bff"/>
+<line x1="316.0" y1="150.0" x2="330.0" y2="150.0" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="330.0,150.0 352.0,138.0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="330.0" cy="150.0" r="3" fill="currentColor"/>
+<circle cx="356.0" cy="150.0" r="3" fill="currentColor"/>
+<text x="343.0" y="128.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">relay contact</text>
+<line x1="356.0" y1="150.0" x2="430.0" y2="150.0" stroke="currentColor" stroke-width="1.6"/>
+<rect x="430.0" y="130.0" width="80.0" height="40.0" rx="6" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.15"/>
+<text x="470.0" y="150.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">trip coil</text>
+<line x1="510.0" y1="150.0" x2="560.0" y2="150.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="560.0" y1="150.0" x2="560.0" y2="205.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="316.0" y1="205.0" x2="560.0" y2="205.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="316.0" y1="205.0" x2="316.0" y2="150.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="455.0" y1="196.0" x2="455.0" y2="214.0" stroke="currentColor" stroke-width="2.4"/>
+<line x1="465.0" y1="200.0" x2="465.0" y2="210.0" stroke="currentColor" stroke-width="2.4"/>
+<text x="460.0" y="232.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">station battery (DC)</text>
+<line x1="470.0" y1="128.0" x2="486.0" y2="96.0" stroke="#d9822b" stroke-width="2"/><polygon points="490.0,88.0 489.6,97.9 482.4,94.2" fill="#d9822b"/>
+<text x="470.0" y="108.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#d9822b">pulls the latch</text>
+<text x="330.0" y="268.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1. CT makes a small copy of the line current.  2. Relay decides: fault or not?</text>
+<text x="330.0" y="285.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3. Relay contact closes the DC trip circuit.  4. Trip coil releases the breaker, which breaks the current.</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps15-basics') AND cs.slug = 'main'), 'c-ps15-zones', '<svg xmlns="http://www.w3.org/2000/svg" width="680" viewBox="0 0 680 215">
 <circle cx="40.0" cy="100.0" r="20.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
 <text x="40.0" y="100.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">G</text>
@@ -12318,7 +12414,7 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="577.5" y="170.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">line zone</text>
 <text x="340.0" y="200.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">zones overlap at every breaker (small squares), so no part is left unprotected</text>
 </svg>
-', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps15-basics') AND cs.slug = 'main'), 'c-ps15-idmt', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 310">
 <line x1="55.0" y1="274.0" x2="605.5" y2="274.0" stroke="currentColor" stroke-width="1.2"/>
 <polygon points="607.5,274.0 601.5,271.0 601.5,277.0" fill="currentColor"/>
@@ -12339,15 +12435,87 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="123.0" y="258.6" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">extremely inverse</text>
 <text x="159.7" y="43.6" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">higher current (plug setting multiplier) → faster trip</text>
 </svg>
-', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps15-basics') AND cs.slug = 'main'), 'c-ps15-direction', '<svg xmlns="http://www.w3.org/2000/svg" width="660" viewBox="0 0 660 310">
+<polygon points="170.0,150.0 71.3,185.9 74.8,194.4 79.1,202.5 84.0,210.2 89.6,217.5 95.8,224.2 102.5,230.4 109.8,236.0 117.5,240.9 125.6,245.2 134.1,248.7 142.8,251.4 151.8,253.4 160.8,254.6 170.0,255.0 179.2,254.6 188.2,253.4 197.2,251.4 205.9,248.7 214.4,245.2 222.5,240.9 230.2,236.0 237.5,230.4 244.2,224.2 250.4,217.5 256.0,210.2 260.9,202.5 265.2,194.4 268.7,185.9 271.4,177.2 273.4,168.2 274.6,159.2 275.0,150.0 274.6,140.8 273.4,131.8 271.4,122.8 268.7,114.1" stroke="#1f9d55" stroke-width="0.8" fill="#1f9d55" fill-opacity="0.12"/>
+<text x="170.0" y="30.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">fault in front of the relay</text>
+<line x1="170.0" y1="150.0" x2="271.0" y2="150.0" stroke="#2f6bff" stroke-width="2.6"/><polygon points="280.0,150.0 271.0,154.1 271.0,145.9" fill="#2f6bff"/>
+<text x="292.0" y="154.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">V</text>
+<line x1="170.0" y1="150.0" x2="196.0" y2="221.4" stroke="#e5484d" stroke-width="2.6"/><polygon points="199.1,229.9 192.2,222.8 199.8,220.0" fill="#e5484d"/>
+<text x="204.2" y="248.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">I</text>
+<text x="170.0" y="296.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">trip</text>
+<polygon points="490.0,150.0 391.3,185.9 394.8,194.4 399.1,202.5 404.0,210.2 409.6,217.5 415.8,224.2 422.5,230.4 429.8,236.0 437.5,240.9 445.6,245.2 454.1,248.7 462.8,251.4 471.8,253.4 480.8,254.6 490.0,255.0 499.2,254.6 508.2,253.4 517.2,251.4 525.9,248.7 534.4,245.2 542.5,240.9 550.2,236.0 557.5,230.4 564.2,224.2 570.4,217.5 576.0,210.2 580.9,202.5 585.2,194.4 588.7,185.9 591.4,177.2 593.4,168.2 594.6,159.2 595.0,150.0 594.6,140.8 593.4,131.8 591.4,122.8 588.7,114.1" stroke="#1f9d55" stroke-width="0.8" fill="#1f9d55" fill-opacity="0.12"/>
+<text x="490.0" y="30.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">fault behind the relay</text>
+<line x1="490.0" y1="150.0" x2="591.0" y2="150.0" stroke="#2f6bff" stroke-width="2.6"/><polygon points="600.0,150.0 591.0,154.1 591.0,145.9" fill="#2f6bff"/>
+<text x="612.0" y="154.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">V</text>
+<line x1="490.0" y1="150.0" x2="464.0" y2="78.6" stroke="#e5484d" stroke-width="2.6"/><polygon points="460.9,70.1 467.8,77.2 460.2,80.0" fill="#e5484d"/>
+<text x="455.8" y="60.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">I</text>
+<text x="490.0" y="296.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">block</text>
+<text x="250.0" y="200.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">trip region</text>
+<text x="570.0" y="200.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">trip region</text>
+<text x="170.0" y="268.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">I lags V by about 70°</text>
+<text x="490.0" y="268.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">I has turned round by 180°</text>
+</svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps15-basics') AND cs.slug = 'main'), 'c-ps15-grading', '<svg xmlns="http://www.w3.org/2000/svg" width="730" viewBox="0 0 730 340">
+<circle cx="40.0" cy="50.0" r="16.0" stroke="currentColor" stroke-width="1.8" fill="none"/>
+<text x="40.0" y="54.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">G</text>
+<line x1="56.0" y1="50.0" x2="640.0" y2="50.0" stroke="currentColor" stroke-width="2.2"/>
+<line x1="90.0" y1="34.0" x2="90.0" y2="66.0" stroke="currentColor" stroke-width="4"/>
+<text x="90.0" y="28.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">A</text>
+<line x1="260.0" y1="34.0" x2="260.0" y2="66.0" stroke="currentColor" stroke-width="4"/>
+<text x="260.0" y="28.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">B</text>
+<line x1="430.0" y1="34.0" x2="430.0" y2="66.0" stroke="currentColor" stroke-width="4"/>
+<text x="430.0" y="28.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">C</text>
+<line x1="600.0" y1="34.0" x2="600.0" y2="66.0" stroke="currentColor" stroke-width="4"/>
+<text x="600.0" y="28.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">D</text>
+<rect x="96.0" y="56.0" width="30.0" height="22.0" rx="3" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.15"/>
+<text x="111.0" y="71.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">R1</text>
+<rect x="266.0" y="56.0" width="30.0" height="22.0" rx="3" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.15"/>
+<text x="281.0" y="71.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">R2</text>
+<rect x="436.0" y="56.0" width="30.0" height="22.0" rx="3" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.15"/>
+<text x="451.0" y="71.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">R3</text>
+<line x1="90.0" y1="300.0" x2="631.0" y2="300.0" stroke="currentColor" stroke-width="1.4"/><polygon points="640.0,300.0 631.0,304.1 631.0,295.9" fill="currentColor"/>
+<line x1="90.0" y1="300.0" x2="90.0" y2="124.0" stroke="currentColor" stroke-width="1.4"/><polygon points="90.0,115.0 94.0,124.0 86.0,124.0" fill="currentColor"/>
+<text x="645.0" y="304.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">distance</text>
+<text x="82.0" y="112.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">time (s)</text>
+<line x1="90.0" y1="160.0" x2="620.0" y2="160.0" stroke="#2f6bff" stroke-width="3"/>
+<text x="94.0" y="151.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">R1: 1.0 s</text>
+<text x="84.0" y="164.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">1.0</text>
+<line x1="260.0" y1="216.0" x2="620.0" y2="216.0" stroke="#1f9d55" stroke-width="3"/>
+<text x="264.0" y="207.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">R2: 0.6 s</text>
+<text x="84.0" y="220.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">0.6</text>
+<line x1="430.0" y1="272.0" x2="620.0" y2="272.0" stroke="#e5484d" stroke-width="3"/>
+<text x="434.0" y="263.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">R3: 0.2 s</text>
+<text x="84.0" y="276.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">0.2</text>
+<line x1="560.0" y1="272.0" x2="560.0" y2="225.0" stroke="#8a8f98" stroke-width="1.4"/><polygon points="560.0,216.0 564.0,225.0 556.0,225.0" fill="#8a8f98"/>
+<text x="566.0" y="248.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">0.4 s margin</text>
+<text x="365.0" y="324.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">fault beyond C: R3 trips at 0.2 s; R2 and R1 wait, ready as back-up</text>
+</svg>
+', 5) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps15-distance'), 1, 'Distance protection', '## The idea of distance protection
 
-On a long line, the fault current changes a lot with source strength, so a plain overcurrent relay cannot judge where the fault is. A **distance relay** measures the **impedance** from the relay to the fault:
+**Why overcurrent is not enough on a line.** The fault current at a relay is $I = E/(Z_s + zx)$, where $Z_s$ is the source impedance behind the relay and $zx$ is the line impedance up to the fault. $Z_s$ changes all day as generators and lines are switched in and out. So the same current can come from a far fault with a strong source or a near fault with a weak one, and an overcurrent relay cannot tell them apart.
+
+```example Same current, different places
+A line has impedance $\given{0.4\ \text{pu}}$, and $\given{E = 1\ \text{pu}}$. Compare (a) a strong source, $\given{Z_s = 0.1}$, with a fault at the far end, and (b) a weak source, $\given{Z_s = 0.4}$, with a fault one quarter of the way along.
+:::given line 0.4 pu, $E = 1$; (a) $Z_s = 0.1$, fault at 100 %; (b) $Z_s = 0.4$, fault at 25 %
+:::find the fault current in each case
+:::step (a) $1/(0.1 + 0.4)$
+$2$ pu
+:::step (b) $1/(0.4 + 0.1)$
+$2$ pu
+:::answer $\ans{\text{both } 2\ \text{pu}}$. An overcurrent relay sees the same current for faults 75 % of a line apart.
+```
+
+A **distance relay** measures the **impedance** from the relay to the fault. At the relay, the voltage is the drop along the line up to the fault: $V = I\cdot zx$ (for a solid fault). Divide by $I$ and the source disappears:
 
 ```formula
 $$Z_{seen} = \frac{V_{relay}}{I_{relay}}$$
 For a solid fault at a distance $x$ along a line of impedance $z$ per km: $Z_{seen} = zx$. So the relay really measures **distance to the fault**.
 ```
+
+In the example above, the relay would see 0.4 pu in case (a) and 0.1 pu in case (b): two clearly different answers.
 
 The relay operates when the measured impedance is **less** than its setting:
 
@@ -12355,30 +12523,30 @@ The relay operates when the measured impedance is **less** than its setting:
 **Distance relay operates when** $\dfrac{V}{I} < Z_{set}$. The setting is called the **reach** of the relay.
 ```
 
-Because $Z = V/I$ does not depend much on source strength, the reach stays fixed.
+Because $Z = V/I$ does not depend on source strength, the reach stays fixed. Normal load gives a large $V/I$ (full voltage, modest current), so load never looks like a fault.
 
 ```example Threshold current of a distance relay
-:::given
-A lossless line of reactance 0.2 pu, relay at the generator bus set to cover 80 % of the line, generator voltage 1 pu, no source at the far end.
-:::find
-The smallest fault current (solid 3-phase fault) for which the relay operates.
+A lossless line has reactance $\given{0.2\ \text{pu}}$. The relay at the generator bus is set to cover $\given{80\ \%}$ of the line. The generator voltage is $\given{1\ \text{pu}}$, with no source at the far end. Find the smallest fault current (solid 3-phase fault) for which the relay operates.
+:::given $X = 0.2$ pu, reach 80 %, $V = 1$ pu
+:::find threshold fault current
 :::step Reach of the relay
 $0.8\times0.2 = 0.16$ pu
 :::step Fault exactly at the reach point: current
 $I = \dfrac{V}{X_{reach}} = \dfrac{1}{0.16} = 6.25$ pu
-:::answer
-**6.25 pu.** A fault inside the reach gives more current and the relay operates; a fault beyond gives less.
+:::answer $\ans{6.25\ \text{pu}}$. A fault inside the reach gives more current and the relay operates; a fault beyond gives less.
 ```
 
 ## The R–X diagram
 
-Every distance relay is drawn as a region on the **R–X plane** (resistance on the x-axis, reactance on the y-axis). If the measured impedance falls **inside** the region, the relay operates.
+Every distance relay is drawn as a region on the **R–X plane** (resistance on the x-axis, reactance on the y-axis). The measured $Z = V/I$ is a point on this plane. If the point falls **inside** the region, the relay operates. A line''s impedance is a straight segment from the origin at the line angle (about 70° to 85°), and faults along it fall on that segment.
 
-**1. Impedance relay (plain):** a circle centred at the origin. It operates for any $|Z| < Z_{set}$ in **any** direction, so it is **non-directional** and needs a separate directional unit.
+**1. Impedance relay (plain):** a circle centred at the origin. It operates for any $|Z| < Z_{set}$ in **any** direction, so it is **non-directional** and needs a separate directional unit. A fault behind the relay gives a $Z$ in the third quadrant, still inside the circle.
 
 **2. Reactance relay:** a horizontal straight line $X = X_{set}$. It measures only reactance, so **fault (arc) resistance does not affect its reach**. It is non-directional, so it needs a mho starter.
 
 **3. Mho (admittance) relay:** a circle that **passes through the origin**, with its diameter along the line angle. It lies only in the first quadrant direction, so it is **inherently directional**.
+
+**Why the mho is a circle through the origin.** The relay compares two phasors: the voltage $V$ and a "replica" drop $IZ_{set}$. It trips when the angle between $V$ and $(IZ_{set} - V)$ is less than 90°. Divide both by $I$: the angle between $Z$ and $(Z_{set} - Z)$ must be under 90°. By the geometry of a circle (the angle in a semicircle is 90°), the points where it is exactly 90° form a circle with the segment from $0$ to $Z_{set}$ as its diameter. Inside that circle the angle is larger than 90° at $Z$ itself, which means the two phasors point less than 90° apart: trip. Since the origin is on the circle, a fault behind the relay (third quadrant) is outside it.
 
 ```remember
 | Relay | Shape on R–X | Directional? | Best for |
@@ -12388,19 +12556,57 @@ Every distance relay is drawn as a region on the **R–X plane** (resistance on 
 | Mho | circle through origin | **yes** | **long lines** (least affected by power swings) |
 ```
 
+## Arc resistance and under-reach
+
+A real fault often has an arc, or a path through a tower and its footing to earth. That adds a resistance $R_f$ in series, so the relay sees $Z_{seen} = zx + R_f$: the point moves straight to the **right** on the R–X plane. Moving right can take it out of the mho circle even though the fault is inside the line section. The relay then behaves as if the fault were farther away: **under-reach**. The reactance relay''s boundary is horizontal, so a sideways move does not change its decision.
+
+![Arc resistance pushes the seen impedance to the right](fig:c-ps15-reach)
+
+```example Arc resistance on a mho relay
+A mho relay has reach $\given{8\ \Omega}$ at $\given{75^\circ}$. A fault occurs at $\given{5\ \Omega}$ along the line (same angle), through an arc of $\given{4\ \Omega}$. Does the mho relay operate? Would a reactance relay set to the same reactance operate?
+:::given $Z_{set} = 8\angle75^\circ\ \Omega$, fault at $5\angle75^\circ\ \Omega$, $R_f = 4\ \Omega$
+:::find mho and reactance decisions
+:::step Fault impedance: $5\cos75^\circ + j5\sin75^\circ$
+$1.29 + j4.83\ \Omega$
+:::step Add arc resistance
+$5.29 + j4.83\ \Omega$
+:::step Mho centre $4\angle75^\circ = 1.04 + j3.86$, radius 4. Distance from centre
+$\sqrt{4.25^2 + 0.97^2} = 4.37 > 4$: outside
+:::step Reactance setting $8\sin75^\circ$
+$7.73\ \Omega > 4.83$: inside
+:::answer $\ans{\text{mho does not operate; reactance relay operates}}$
+```
+
 ```watchout
 - Arc or tower-footing resistance adds $R$ to the measured impedance. An impedance or mho relay may then see the fault as "farther" and **under-reach**. A reactance relay is not affected.
 - During a **power swing**, the measured impedance moves across the R–X plane. The mho relay occupies the smallest area, so it is least likely to trip wrongly on swings.
 ```
 
+**Why swings matter.** In chapter 12''s swing, the angle between the two ends of a line grows and shrinks. When the angle is large, the voltage at the middle of the line dips while current is high, so $V/I$ falls and the seen impedance wanders towards the origin even though there is no fault. A relay with a large area (the plain impedance circle) is easy to wander into; the mho, a narrow circle along the line, is harder to enter by mistake.
+
 ## Zones of a distance relay (step distance protection)
 
-A distance relay is never set to 100 % of the line, because the CT/PT errors and line data errors might make it over-reach into the next line. So three zones are used:
+A distance relay is never set to 100 % of the line. CT and PT errors, and errors in the line data, could make a fault just past the far bus look like it is inside, and the relay would trip instantly for a fault that belongs to the next line (**over-reach**). So three zones are used:
 
 ```remember
 - **Zone 1:** about **80–90 %** of the protected line. **Instantaneous** trip.
 - **Zone 2:** 100 % of the protected line + about **20–50 %** of the next line. Time delay about 0.3–0.5 s. Covers the end of its own line and backs up the next line.
 - **Zone 3:** 100 % of own line + 100 % of next line + part of the third line. Longer delay (about 1 s). Full back-up.
+```
+
+Zone 2''s delay is the same idea as grading in note 01: it reaches into the next line, so it must give that line''s own zone 1 time to act first.
+
+```example Setting the three zones
+Line AB is $\given{10\ \Omega}$, the next line BC is $\given{8\ \Omega}$, and the line after that, CD, is $\given{8\ \Omega}$. Set the zones of the relay at A using 80 % for zone 1, AB + 50 % of BC for zone 2, and AB + BC + 25 % of CD for zone 3.
+:::given AB 10 Ω, BC 8 Ω, CD 8 Ω
+:::find reach of zones 1, 2, 3
+:::step Zone 1: $0.8\times10$
+$8\ \Omega$, instant
+:::step Zone 2: $10 + 0.5\times8$
+$14\ \Omega$, about 0.3 s
+:::step Zone 3: $10 + 8 + 0.25\times8$
+$20\ \Omega$, about 1 s
+:::answer $\ans{8\ \Omega,\ 14\ \Omega,\ 20\ \Omega}$
 ```
 
 Zone 1 at the two ends overlap in the middle of the line, so the middle of every line gets instant tripping from both ends. The ends (last 10–20 %) are cleared by zone 2 of the far relay, unless a **carrier (pilot) scheme** is used to speed it up.
@@ -12409,16 +12615,7 @@ Zone 1 at the two ends overlap in the middle of the line, so the middle of every
 
 ## Pilot (carrier) protection
 
-For instant tripping over 100 % of the line, the two ends talk to each other via power line carrier, microwave or fibre. Example: **carrier current protection** (directional comparison). It is used on important EHV lines.
-
-## Summary
-
-```remember
-- Distance relay measures $Z = V/I$; it is the main protection for transmission lines.
-- **Mho** = inherently directional, long lines.
-- **Reactance** = earth faults, short lines.
-- **Zone 1 ≈ 80 %, instantaneous.**
-```
+For instant tripping over 100 % of the line, the two ends talk to each other via power line carrier, microwave or fibre. Example: **carrier current protection** (directional comparison). Each end decides "is the fault in front of me?". If both ends say yes, the fault must be on this line, and both trip at once. It is used on important EHV lines.
 
 ## How the exam asks it
 
@@ -12432,6 +12629,27 @@ For instant tripping over 100 % of the line, the two ends talk to each other via
 
 **Typical GATE-style question:** *"For long transmission lines, the distance relay most suitable is…"* **Mho relay.**
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps15-distance') AND cs.slug = 'main'), 'c-ps15-reach', '<svg xmlns="http://www.w3.org/2000/svg" width="580" viewBox="0 0 580 370">
+<line x1="140.0" y1="300.0" x2="521.0" y2="300.0" stroke="currentColor" stroke-width="1.4"/><polygon points="530.0,300.0 521.0,304.1 521.0,295.9" fill="currentColor"/>
+<line x1="200.0" y1="320.0" x2="200.0" y2="59.0" stroke="currentColor" stroke-width="1.4"/><polygon points="200.0,50.0 204.1,59.0 195.9,59.0" fill="currentColor"/>
+<text x="538.0" y="304.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">R</text>
+<text x="190.0" y="52.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">X</text>
+<line x1="200.0" y1="300.0" x2="256.9" y2="87.5" stroke="currentColor" stroke-width="2.4"/>
+<text x="262.9" y="87.5" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">line impedance</text>
+<circle cx="222.8" cy="215.0" r="88.0" stroke="#e5484d" stroke-width="2.2" fill="none"/>
+<text x="128.8" y="215.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#e5484d">mho (zone 1)</text>
+<line x1="150.0" y1="130.0" x2="510.0" y2="130.0" stroke="#2f6bff" stroke-width="2.2" stroke-dasharray="6 4"/>
+<text x="512.0" y="120.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">reactance relay setting</text>
+<circle cx="235.3" cy="168.2" r="5" fill="currentColor"/>
+<text x="227.3" y="162.2" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-weight="bold">F</text>
+<line x1="235.3" y1="168.2" x2="318.3" y2="168.2" stroke="#d9822b" stroke-width="2.4"/><polygon points="327.3,168.2 318.3,172.3 318.3,164.2" fill="#d9822b"/>
+<text x="281.3" y="186.2" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">+ arc R</text>
+<circle cx="327.3" cy="168.2" r="5" fill="#d9822b"/>
+<text x="335.3" y="172.2" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#d9822b" font-weight="bold">F′ seen</text>
+<text x="330.0" y="340.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">F′ is outside the mho circle (mho misses it: under-reach)</text>
+<text x="330.0" y="357.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">but still below the reactance line (reactance relay trips)</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps15-distance') AND cs.slug = 'main'), 'c-ps15-mho', '<svg xmlns="http://www.w3.org/2000/svg" width="620" viewBox="0 0 620 290">
 <line x1="50.0" y1="250.0" x2="513.0" y2="250.0" stroke="currentColor" stroke-width="1.2"/><polygon points="520.0,250.0 513.0,253.2 513.0,246.8" fill="currentColor"/>
 <line x1="200.0" y1="280.0" x2="200.0" y2="22.0" stroke="currentColor" stroke-width="1.2"/><polygon points="200.0,15.0 203.2,22.0 196.8,22.0" fill="currentColor"/>
@@ -12447,40 +12665,63 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="245.8" y="56.8" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">line impedance</text>
 <text x="360.0" y="276.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">mho relay: trips when the measured Z falls inside its circle</text>
 </svg>
-', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps15-equipment'), 1, 'Generator, transformer and bus protection', '## Differential protection: the main idea
+
+A healthy piece of equipment cannot store or lose current: whatever goes in at one end must come out at the other (Kirchhoff''s current law). The only way the two can differ is if some current leaves through a path it should not have, which is exactly what a fault is. So compare the two ends.
 
 ```definition
 **Differential (Merz–Price) protection:** compares the current **entering** a protected unit with the current **leaving** it. In health (or for a fault outside the unit) the two are equal, and the relay operating coil carries zero. For an **internal** fault, the difference flows through the operating coil and the relay trips.
 ```
 
-CTs of the same ratio are placed at both ends of the unit. Their secondaries are joined so that the healthy currents circulate between the CTs, and only the difference goes through the operating coil.
+CTs of the same ratio are placed at both ends of the unit. Their secondaries are joined so that the healthy currents circulate between the CTs, and only the difference goes through the operating coil. It is like a ticket checker who counts people entering and leaving a hall: as long as the counts match, nobody is lost inside.
 
 ```formula
 $$I_{\text{operating coil}} = \frac{|I_1 - I_2|}{\text{CT ratio}}$$
 ```
 
+![Merz–Price differential protection](fig:c-ps15-diff)
+
+This is why differential protection is so selective: a fault outside the unit, however large, flows **through** both CTs and leaves the difference at zero. It needs no time grading and can trip instantly.
+
 ```example Current in the operating coil
-:::given
-An alternator winding has an internal high-resistance earth fault. Current at the line end $= 250$ A, at the neutral end $= 220$ A (both in phase). CTs of ratio 400/5 A at both ends.
-:::find
-Operating coil current.
+An alternator winding has an internal high-resistance earth fault. Current at the line end is $\given{250\ \text{A}}$ and at the neutral end $\given{220\ \text{A}}$ (both in phase). CTs of ratio $\given{400/5\ \text{A}}$ are fitted at both ends. Find the operating coil current.
+:::given $I_1 = 250$ A, $I_2 = 220$ A, CT 400/5
+:::find operating coil current
 :::step Difference of primary currents
 $250 - 220 = 30$ A
 :::step Refer to the CT secondary
 $30\times\dfrac{5}{400} = 0.375$ A
-:::answer
-**0.375 A** flows in the operating coil.
+:::answer $\ans{0.375\ \text{A}}$ flows in the operating coil.
 ```
 
-**Percentage (biased) differential relay:** CTs never match perfectly, and during a heavy through-fault a small error current flows through the operating coil. To avoid false trips, a **restraining coil** carries the average through current. The relay operates only when the difference exceeds a set **percentage** of the through current.
+### The percentage (biased) differential relay
+
+Real CTs never match perfectly. During a heavy through-fault, one CT may saturate a little more than the other, and a small error current flows in the operating coil. A plain relay set sensitive enough for internal faults would then trip for an outside fault. The cure is to let the relay judge the difference **in proportion to** the through current: a 1 A error out of 100 A through current is harmless; 1 A out of 2 A is not.
+
+So a **restraining coil** carries the average through current $\frac12(I_1 + I_2)$ and holds the relay back, while the operating coil carries $|I_1 - I_2|$. The relay operates only when the difference exceeds a set **percentage** (the bias, or slope) of the through current.
+
+![Percentage differential characteristic](fig:c-ps15-bias)
+
+```formula
+Trip when $\quad |I_1 - I_2| > k\cdot\dfrac{|I_1 + I_2|}{2}$, $\quad k$ = bias (slope).
+```
+
+```example Through-fault or internal fault?
+A biased differential relay has a slope of $\given{30\ \%}$. On the CT secondary side, case (a) a through-fault gives $\given{I_1 = 10\ \text{A}}$, $\given{I_2 = 9\ \text{A}}$ (CT error); case (b) an internal fault gives $\given{I_1 = 10\ \text{A}}$, $\given{I_2 = 2\ \text{A}}$. Decide in each case.
+:::given slope 0.3; (a) 10 A and 9 A; (b) 10 A and 2 A
+:::find trip or not
+:::step (a) operate $10 - 9$, restraint $(10 + 9)/2$
+$1$ A against $0.3\times9.5 = 2.85$ A: no trip
+:::step (b) operate $10 - 2$, restraint $(10 + 2)/2$
+$8$ A against $0.3\times6 = 1.8$ A: trip
+:::answer $\ans{\text{(a) stays stable, (b) trips}}$
+```
 
 ```remember
 - Differential protection is used for **generators, transformers, large motors and bus bars**.
 - In a biased relay, bias $= \dfrac{\text{operating coil current}}{\text{restraining coil current}}$.
 ```
-
-![Merz–Price differential protection](fig:c-ps15-diff)
 
 ## Generator (alternator) protection
 
@@ -12493,26 +12734,28 @@ $30\times\dfrac{5}{400} = 0.375$ A
 | Motoring (prime mover fails) | Reverse power relay |
 | Over-speed, over-voltage, over-heating | dedicated relays |
 
-**Why the negative sequence relay?** Unbalanced stator currents contain a negative-sequence part. It makes a magnetic field rotating **backwards** at synchronous speed, so relative to the rotor it moves at $2N_s$. It induces **double-frequency (100 Hz) currents** in the rotor surface and wedges, causing dangerous heating. The relay limits $I_2^2t$.
+**Why the negative sequence relay?** Unbalanced stator currents contain a negative-sequence part (chapter 14). Negative-sequence currents make a magnetic field rotating **backwards** at synchronous speed. The rotor turns forwards at $N_s$, so the field slips past the rotor at $N_s + N_s = 2N_s$. A field sweeping past at twice synchronous speed induces **double-frequency (100 Hz) currents** in the rotor surface and wedges. These eddy currents flow in solid steel not built to carry them, causing dangerous heating. The heat grows as $I_2^2t$, so the relay limits $I_2^2t$.
 
 ```formula
 For a **line-to-line fault**: $I_1 = -I_2 = \dfrac{I_f}{\sqrt3}$, $I_0 = 0$. So $|I_2| = \dfrac{I_f}{\sqrt3}$.
 ```
 
+This follows from chapter 14: in an LL fault the faulted-phase current is $I_b = (a^2 - a)I_1 = -j\sqrt3I_1$, so $|I_f| = \sqrt3|I_1| = \sqrt3|I_2|$.
+
 ```example Negative sequence relay pick-up
-:::given
-Negative sequence relay plug setting 0.2 A, CT ratio 5:1.
-:::find
-Smallest line-to-line fault current that operates it.
+A negative sequence relay has a plug setting of $\given{0.2\ \text{A}}$ on a CT of ratio $\given{5:1}$. Find the smallest line-to-line fault current that operates it.
+:::given setting 0.2 A, CT 5:1
+:::find smallest LL fault current
 :::step Primary negative-sequence current needed
 $0.2\times5 = 1$ A
 :::step For an LL fault $I_f = \sqrt3|I_2|$
 $\sqrt3\times1 = 1.732$ A
-:::answer
-**1.732 A.**
+:::answer $\ans{1.732\ \text{A}}$
 ```
 
-**Loss of excitation:** when the field fails, the machine runs as an induction generator and draws large reactive power from the grid. The impedance seen at its terminals moves into the **negative reactance** region. An **offset mho relay** (a mho circle shifted down along the −X axis) detects this. This is the most common relay for loss of field.
+**Loss of excitation:** when the field fails, the internal emf collapses. The machine keeps turning, so it runs as an induction generator and draws large reactive power from the grid instead of supplying it. Drawing reactive power means the current now leads the terminal voltage, so $V/I$ moves into the **negative reactance** region of the R–X plane. An **offset mho relay** (a mho circle shifted down along the −X axis, usually by about $X''_d/2$) waits there. The offset keeps the circle away from the origin, so ordinary faults and swings near the origin do not enter it. This is the most common relay for loss of field.
+
+![Loss of excitation: the seen impedance slides into the offset mho circle](fig:c-ps15-lof)
 
 ## Transformer protection
 
@@ -12523,11 +12766,44 @@ $\sqrt3\times1 = 1.732$ A
 | Over-current, through faults | over-current, earth fault relays |
 | Over-fluxing | V/f relay |
 
+Differential protection on a transformer is harder than on a generator, because the two ends do **not** carry equal currents even in health. Three things must be corrected.
+
+**1. Different currents (turns ratio).** The CT ratios are chosen so that both CT secondaries give the same current at full load.
+
+**2. The 30° phase shift.** A star-delta transformer shifts the line currents by 30°. Even with equal magnitudes, two currents 30° apart would leave a difference. Connecting the CTs on the **star** side in **delta** adds the same 30° shift, so the two secondary currents line up again.
+
+**3. Zero-sequence current.** For an earth fault **outside** the transformer on the star side, zero-sequence current flows in the star winding but is trapped inside the delta (chapter 14), so it never appears in the delta-side lines. The star-side CTs would see it and the delta-side CTs would not: a false difference. A delta of CTs on the star side traps it again, just as the power delta does.
+
+That is why the rule is: **CTs in delta on the star side, and in star on the delta side** (the opposite of the power winding).
+
+```example CT ratio on a star-delta transformer
+A $\given{33/11\ \text{kV}}$ delta-star transformer has CTs of ratio $\given{500/5}$ on its 33 kV (delta) side, connected in star. Find the ratio of the CTs on the 11 kV (star) side, which are connected in delta.
+:::given 33/11 kV, delta–star; 33 kV CTs 500/5 in star
+:::find ratio of 11 kV CTs
+:::step Line current on 11 kV side when 33 kV side carries 500 A: $500\times33/11$
+$1500$ A
+:::step Delta-connected CTs: line output $= \sqrt3\times$ CT secondary; it must equal 5 A
+CT secondary $= 5/\sqrt3 = 2.887$ A
+:::step Ratio
+$1500 : 2.887$
+:::answer $\ans{1500 : 5/\sqrt3\ \ (\approx 520:1)}$
+```
+
+**4. Magnetising inrush.** When a transformer is switched on, the core flux cannot jump. If the switch closes near a voltage zero, the flux has to swing to about twice its normal peak (plus any flux left over from the last switch-off) to follow the voltage. The core saturates deeply, and the primary draws a huge, peaky current for a few cycles: often many times full-load current. It flows only in the primary, so the differential relay sees it as an internal fault.
+
+![Magnetising inrush current](fig:c-ps15-inrush)
+
+How to tell it apart: inrush peaks are **one-sided** (all on one half of the wave). A wave whose positive and negative halves are mirror images contains only odd harmonics; inrush breaks that symmetry, so it is rich in **even** harmonics, mostly the **second**. A fault current is a near-sinusoid with little second harmonic. So the relay measures the second harmonic and **blocks tripping** when it is a large share of the current (**second-harmonic restraint**).
+
 ```definition
 **Buchholz relay:** a gas-operated relay fitted in the pipe between the main tank and the **conservator** of an oil-immersed transformer.
 - A **slow** internal fault decomposes the oil and makes gas. The gas collects at the top of the relay, the oil level drops, the upper float tilts → **alarm**. This **anticipates** a major fault.
 - A **severe** fault makes a surge of oil towards the conservator → the lower float (flap) tilts → **trip**.
 ```
+
+![Buchholz relay between the tank and the conservator](fig:c-ps15-buchholz)
+
+Why in the pipe? Gas bubbles rise, and the pipe slopes up towards the conservator, so every bubble from the tank passes through the relay on its way. And an oil surge from a big fault rushes along the same pipe.
 
 ```watchout
 - Buchholz relay can be used **only** on oil-immersed transformers with a conservator (usually above about 500 kVA).
@@ -12537,7 +12813,7 @@ $\sqrt3\times1 = 1.732$ A
 
 ## Bus bar and feeder protection
 
-- **Bus bars:** differential protection (current summation) or frame leakage.
+- **Bus bars:** differential protection (current summation: the currents of all circuits on the bus must add to zero in health) or frame leakage.
 - **Feeders and large bus bars:** distance and differential relays; radial feeders use graded overcurrent relays; translay relays are a pilot-wire form for feeders.
 
 ## How the exam asks it
@@ -12575,6 +12851,82 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="310.0" y="265.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">healthy or outside fault: I1 = I2, relay current 0; inside fault: I1 ≠ I2, relay trips</text>
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps15-equipment') AND cs.slug = 'main'), 'c-ps15-bias', '<svg xmlns="http://www.w3.org/2000/svg" width="720" viewBox="0 0 720 300">
+<line x1="90.0" y1="270.0" x2="541.0" y2="270.0" stroke="currentColor" stroke-width="1.4"/><polygon points="550.0,270.0 541.0,274.1 541.0,265.9" fill="currentColor"/>
+<line x1="90.0" y1="270.0" x2="90.0" y2="39.0" stroke="currentColor" stroke-width="1.4"/><polygon points="90.0,30.0 94.0,39.0 86.0,39.0" fill="currentColor"/>
+<text x="554.0" y="274.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">through current (restraint)</text>
+<text x="96.0" y="22.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">difference current (operate)</text>
+<polygon points="90.0,50.0 90.0,252.0 150.0,252.0 530.0,138.0 530.0,50.0" stroke="#e5484d" stroke-width="0" fill="#e5484d" fill-opacity="0.1"/>
+<polyline points="90.0,252.0 150.0,252.0 530.0,138.0" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="230.0" y="100.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">TRIP</text>
+<text x="330.0" y="256.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">NO TRIP</text>
+<text x="524.0" y="128.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">slope = bias, say 30 %</text>
+<circle cx="480.0" cy="210.0" r="6" fill="#1f9d55"/>
+<text x="480.0" y="234.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">through-fault with CT error</text>
+<circle cx="210.0" cy="130.0" r="6" fill="#e5484d"/>
+<text x="222.0" y="134.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">internal fault</text>
+<text x="84.0" y="256.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">pick-up</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps15-equipment') AND cs.slug = 'main'), 'c-ps15-lof', '<svg xmlns="http://www.w3.org/2000/svg" width="580" viewBox="0 0 580 350">
+<line x1="60.0" y1="110.0" x2="511.0" y2="110.0" stroke="currentColor" stroke-width="1.4"/><polygon points="520.0,110.0 511.0,114.0 511.0,106.0" fill="currentColor"/>
+<line x1="280.0" y1="330.0" x2="280.0" y2="39.0" stroke="currentColor" stroke-width="1.4"/><polygon points="280.0,30.0 284.1,39.0 275.9,39.0" fill="currentColor"/>
+<text x="526.0" y="114.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">R</text>
+<text x="272.0" y="34.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">X</text>
+<circle cx="280.0" cy="225.0" r="90.0" stroke="#e5484d" stroke-width="2.2" fill="#e5484d" fill-opacity="0.18"/>
+<text x="376.0" y="305.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">offset mho relay</text>
+<text x="288.0" y="131.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">offset X′d/2</text>
+<circle cx="440.0" cy="62.0" r="6" fill="#1f9d55"/>
+<text x="448.0" y="52.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">normal load</text>
+<path d="M440,62 C 470,150 380,230 310,245.0" stroke="#d9822b" stroke-width="2.4" fill="none"/>
+<line x1="326.0" y1="239.0" x2="318.4" y2="241.8" stroke="#d9822b" stroke-width="2.4"/><polygon points="310.0,245.0 317.0,238.0 319.8,245.6" fill="#d9822b"/>
+<text x="430.0" y="200.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#d9822b">field lost:</text>
+<text x="430.0" y="216.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#d9822b">Z slides into -X</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps15-equipment') AND cs.slug = 'main'), 'c-ps15-inrush', '<svg xmlns="http://www.w3.org/2000/svg" width="680" viewBox="0 0 680 290">
+<line x1="70.0" y1="200.0" x2="641.0" y2="200.0" stroke="currentColor" stroke-width="1.4"/><polygon points="650.0,200.0 641.0,204.1 641.0,195.9" fill="currentColor"/>
+<line x1="70.0" y1="250.0" x2="70.0" y2="39.0" stroke="currentColor" stroke-width="1.4"/><polygon points="70.0,30.0 74.0,39.0 66.0,39.0" fill="currentColor"/>
+<text x="654.0" y="204.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="62.0" y="28.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">i</text>
+<polyline points="70.0,200.0 70.9,199.2 71.9,198.5 72.8,197.8 73.7,197.0 74.7,196.3 75.6,195.6 76.5,194.9 77.5,194.2 78.4,193.6 79.3,192.9 80.3,192.4 81.2,191.8 82.1,191.3 83.1,190.8 84.0,190.3 84.9,189.9 85.9,189.5 86.8,189.1 87.7,188.8 88.7,188.6 89.6,188.4 90.5,188.2 91.5,188.1 92.4,188.0 93.3,188.0 94.3,188.0 95.2,188.1 96.1,188.2 97.1,188.4 98.0,188.6 98.9,188.8 99.9,189.1 100.8,189.5 101.7,189.9 102.7,190.3 103.6,190.8 104.5,191.3 105.5,191.8 106.4,192.4 107.3,192.9 108.3,193.6 109.2,194.2 110.1,194.9 111.1,195.6 112.0,196.3 112.9,197.0 113.9,197.8 114.8,198.5 115.7,199.2 116.7,200.0 117.6,200.8 118.5,201.5 119.5,202.2 120.4,203.0 121.3,203.7 122.3,204.4 123.2,205.1 124.1,205.8 125.1,206.4 126.0,207.1 126.9,207.6 127.9,208.2 128.8,208.7 129.7,209.2 130.7,209.7 131.6,210.1 132.5,210.5 133.5,210.9 134.4,211.2 135.3,211.4 136.3,211.6 137.2,211.8 138.1,211.9 139.1,212.0 140.0,212.0 140.9,212.0 141.9,211.9 142.8,211.8 143.7,211.6 144.7,211.4 145.6,211.2 146.5,210.9 147.5,210.5 148.4,210.1 149.3,209.7 150.3,209.2 151.2,208.7 152.1,208.2 153.1,207.6 154.0,207.1 154.9,206.4 155.9,205.8 156.8,205.1 157.7,204.4 158.7,203.7 159.6,203.0 160.5,202.2 161.5,201.5 162.4,200.8 163.3,200.0 164.3,199.2 165.2,198.5 166.1,197.8 167.1,197.0 168.0,196.3 168.9,195.6 169.9,194.9 170.8,194.2 171.7,193.6 172.7,192.9 173.6,192.4 174.5,191.8 175.5,191.3 176.4,190.8 177.3,190.3 178.3,189.9 179.2,189.5 180.1,189.1 181.1,188.8 182.0,188.6 182.9,188.4 183.9,188.2 184.8,188.1 185.7,188.0 186.7,188.0 187.6,188.0 188.5,188.1 189.5,188.2 190.4,188.4 191.3,188.6 192.3,188.8 193.2,189.1 194.1,189.5 195.1,189.9 196.0,190.3 196.9,190.8 197.9,191.3 198.8,191.8 199.7,192.4 200.7,192.9 201.6,193.6 202.5,194.2 203.5,194.9 204.4,195.6 205.3,196.3 206.3,197.0 207.2,197.8 208.1,198.5 209.1,199.2 210.0,200.0 210.9,200.8 211.9,201.5 212.8,202.2 213.7,203.0 214.7,203.7 215.6,204.4 216.5,205.1 217.5,205.8 218.4,206.4 219.3,207.1 220.3,207.6 221.2,208.2 222.1,208.7 223.1,209.2 224.0,209.7 224.9,210.1 225.9,210.5 226.8,210.9 227.7,211.2 228.7,211.4 229.6,211.6 230.5,211.8 231.5,211.9 232.4,212.0 233.3,212.0 234.3,212.0 235.2,211.9 236.1,211.8 237.1,211.6 238.0,211.4 238.9,211.2 239.9,210.9 240.8,210.5 241.7,210.1 242.7,209.7 243.6,209.2 244.5,208.7 245.5,208.2 246.4,207.6 247.3,207.1 248.3,206.4 249.2,205.8 250.1,205.1 251.1,204.4 252.0,203.7 252.9,203.0 253.9,202.2 254.8,201.5 255.7,200.8 256.7,200.0 257.6,199.2 258.5,198.5 259.5,197.8 260.4,197.0 261.3,196.3 262.3,195.6 263.2,194.9 264.1,194.2 265.1,193.6 266.0,192.9 266.9,192.4 267.9,191.8 268.8,191.3 269.7,190.8 270.7,190.3 271.6,189.9 272.5,189.5 273.5,189.1 274.4,188.8 275.3,188.6 276.3,188.4 277.2,188.2 278.1,188.1 279.1,188.0 280.0,188.0 280.9,188.0 281.9,188.1 282.8,188.2 283.7,188.4 284.7,188.6 285.6,188.8 286.5,189.1 287.5,189.5 288.4,189.9 289.3,190.3 290.3,190.8 291.2,191.3 292.1,191.8 293.1,192.4 294.0,192.9 294.9,193.6 295.9,194.2 296.8,194.9 297.7,195.6 298.7,196.3 299.6,197.0 300.5,197.8 301.5,198.5 302.4,199.2 303.3,200.0 304.3,200.8 305.2,201.5 306.1,202.2 307.1,203.0 308.0,203.7 308.9,204.4 309.9,205.1 310.8,205.8 311.7,206.4 312.7,207.1 313.6,207.6 314.5,208.2 315.5,208.7 316.4,209.2 317.3,209.7 318.3,210.1 319.2,210.5 320.1,210.9 321.1,211.2 322.0,211.4 322.9,211.6 323.9,211.8 324.8,211.9 325.7,212.0 326.7,212.0 327.6,212.0 328.5,211.9 329.5,211.8 330.4,211.6 331.3,211.4 332.3,211.2 333.2,210.9 334.1,210.5 335.1,210.1 336.0,209.7 336.9,209.2 337.9,208.7 338.8,208.2 339.7,207.6 340.7,207.1 341.6,206.4 342.5,205.8 343.5,205.1 344.4,204.4 345.3,203.7 346.3,203.0 347.2,202.2 348.1,201.5 349.1,200.8 350.0,200.0 350.9,199.2 351.9,198.5 352.8,197.8 353.7,197.0 354.7,196.3 355.6,195.6 356.5,194.9 357.5,194.2 358.4,193.6 359.3,192.9 360.3,192.4 361.2,191.8 362.1,191.3 363.1,190.8 364.0,190.3 364.9,189.9 365.9,189.5 366.8,189.1 367.7,188.8 368.7,188.6 369.6,188.4 370.5,188.2 371.5,188.1 372.4,188.0 373.3,188.0 374.3,188.0 375.2,188.1 376.1,188.2 377.1,188.4 378.0,188.6 378.9,188.8 379.9,189.1 380.8,189.5 381.7,189.9 382.7,190.3 383.6,190.8 384.5,191.3 385.5,191.8 386.4,192.4 387.3,192.9 388.3,193.6 389.2,194.2 390.1,194.9 391.1,195.6 392.0,196.3 392.9,197.0 393.9,197.8 394.8,198.5 395.7,199.2 396.7,200.0 397.6,200.8 398.5,201.5 399.5,202.2 400.4,203.0 401.3,203.7 402.3,204.4 403.2,205.1 404.1,205.8 405.1,206.4 406.0,207.1 406.9,207.6 407.9,208.2 408.8,208.7 409.7,209.2 410.7,209.7 411.6,210.1 412.5,210.5 413.5,210.9 414.4,211.2 415.3,211.4 416.3,211.6 417.2,211.8 418.1,211.9 419.1,212.0 420.0,212.0 420.9,212.0 421.9,211.9 422.8,211.8 423.7,211.6 424.7,211.4 425.6,211.2 426.5,210.9 427.5,210.5 428.4,210.1 429.3,209.7 430.3,209.2 431.2,208.7 432.1,208.2 433.1,207.6 434.0,207.1 434.9,206.4 435.9,205.8 436.8,205.1 437.7,204.4 438.7,203.7 439.6,203.0 440.5,202.2 441.5,201.5 442.4,200.8 443.3,200.0 444.3,199.2 445.2,198.5 446.1,197.8 447.1,197.0 448.0,196.3 448.9,195.6 449.9,194.9 450.8,194.2 451.7,193.6 452.7,192.9 453.6,192.4 454.5,191.8 455.5,191.3 456.4,190.8 457.3,190.3 458.3,189.9 459.2,189.5 460.1,189.1 461.1,188.8 462.0,188.6 462.9,188.4 463.9,188.2 464.8,188.1 465.7,188.0 466.7,188.0 467.6,188.0 468.5,188.1 469.5,188.2 470.4,188.4 471.3,188.6 472.3,188.8 473.2,189.1 474.1,189.5 475.1,189.9 476.0,190.3 476.9,190.8 477.9,191.3 478.8,191.8 479.7,192.4 480.7,192.9 481.6,193.6 482.5,194.2 483.5,194.9 484.4,195.6 485.3,196.3 486.3,197.0 487.2,197.8 488.1,198.5 489.1,199.2 490.0,200.0 490.9,200.8 491.9,201.5 492.8,202.2 493.7,203.0 494.7,203.7 495.6,204.4 496.5,205.1 497.5,205.8 498.4,206.4 499.3,207.1 500.3,207.6 501.2,208.2 502.1,208.7 503.1,209.2 504.0,209.7 504.9,210.1 505.9,210.5 506.8,210.9 507.7,211.2 508.7,211.4 509.6,211.6 510.5,211.8 511.5,211.9 512.4,212.0 513.3,212.0 514.3,212.0 515.2,211.9 516.1,211.8 517.1,211.6 518.0,211.4 518.9,211.2 519.9,210.9 520.8,210.5 521.7,210.1 522.7,209.7 523.6,209.2 524.5,208.7 525.5,208.2 526.4,207.6 527.3,207.1 528.3,206.4 529.2,205.8 530.1,205.1 531.1,204.4 532.0,203.7 532.9,203.0 533.9,202.2 534.8,201.5 535.7,200.8 536.7,200.0 537.6,199.2 538.5,198.5 539.5,197.8 540.4,197.0 541.3,196.3 542.3,195.6 543.2,194.9 544.1,194.2 545.1,193.6 546.0,192.9 546.9,192.4 547.9,191.8 548.8,191.3 549.7,190.8 550.7,190.3 551.6,189.9 552.5,189.5 553.5,189.1 554.4,188.8 555.3,188.6 556.3,188.4 557.2,188.2 558.1,188.1 559.1,188.0 560.0,188.0 560.9,188.0 561.9,188.1 562.8,188.2 563.7,188.4 564.7,188.6 565.6,188.8 566.5,189.1 567.5,189.5 568.4,189.9 569.3,190.3 570.3,190.8 571.2,191.3 572.1,191.8 573.1,192.4 574.0,192.9 574.9,193.6 575.9,194.2 576.8,194.9 577.7,195.6 578.7,196.3 579.6,197.0 580.5,197.8 581.5,198.5 582.4,199.2 583.3,200.0 584.3,200.8 585.2,201.5 586.1,202.2 587.1,203.0 588.0,203.7 588.9,204.4 589.9,205.1 590.8,205.8 591.7,206.4 592.7,207.1 593.6,207.6 594.5,208.2 595.5,208.7 596.4,209.2 597.3,209.7 598.3,210.1 599.2,210.5 600.1,210.9 601.1,211.2 602.0,211.4 602.9,211.6 603.9,211.8 604.8,211.9 605.7,212.0 606.7,212.0 607.6,212.0 608.5,211.9 609.5,211.8 610.4,211.6 611.3,211.4 612.3,211.2 613.2,210.9 614.1,210.5 615.1,210.1 616.0,209.7 616.9,209.2 617.9,208.7 618.8,208.2 619.7,207.6 620.7,207.1 621.6,206.4 622.5,205.8 623.5,205.1 624.4,204.4 625.3,203.7 626.3,203.0 627.2,202.2 628.1,201.5 629.1,200.8 630.0,200.0" fill="none" stroke="#2f6bff" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="70.0,200.0 70.9,200.0 71.9,200.0 72.8,200.0 73.7,200.0 74.7,200.0 75.6,199.5 76.5,194.9 77.5,187.7 78.4,178.6 79.3,168.3 80.3,157.2 81.2,145.4 82.1,133.5 83.1,121.5 84.0,109.8 84.9,98.6 85.9,88.0 86.8,78.3 87.7,69.5 88.7,61.9 89.6,55.6 90.5,50.6 91.5,47.1 92.4,45.0 93.3,44.4 94.3,45.3 95.2,47.7 96.1,51.6 97.1,56.9 98.0,63.5 98.9,71.3 99.9,80.1 100.8,90.0 101.7,100.6 102.7,111.8 103.6,123.4 104.5,135.2 105.5,147.0 106.4,158.5 107.3,169.4 108.3,179.4 109.2,188.1 110.1,195.1 111.1,199.5 112.0,200.0 112.9,200.0 113.9,200.0 114.8,200.0 115.7,200.0 116.7,200.0 117.6,200.0 118.5,200.0 119.5,200.0 120.4,200.0 121.3,200.0 122.3,200.0 123.2,200.0 124.1,200.0 125.1,200.0 126.0,200.0 126.9,200.0 127.9,200.0 128.8,200.0 129.7,200.0 130.7,200.0 131.6,200.0 132.5,200.0 133.5,200.0 134.4,200.0 135.3,200.0 136.3,200.0 137.2,200.0 138.1,200.0 139.1,200.0 140.0,200.0 140.9,200.0 141.9,200.0 142.8,200.0 143.7,200.0 144.7,200.0 145.6,200.0 146.5,200.0 147.5,200.0 148.4,200.0 149.3,200.0 150.3,200.0 151.2,200.0 152.1,200.0 153.1,200.0 154.0,200.0 154.9,200.0 155.9,200.0 156.8,200.0 157.7,200.0 158.7,200.0 159.6,200.0 160.5,200.0 161.5,200.0 162.4,200.0 163.3,200.0 164.3,200.0 165.2,200.0 166.1,200.0 167.1,200.0 168.0,200.0 168.9,199.5 169.9,195.4 170.8,189.0 171.7,180.9 172.7,171.7 173.6,161.7 174.5,151.2 175.5,140.5 176.4,129.8 177.3,119.3 178.3,109.2 179.2,99.8 180.1,91.1 181.1,83.3 182.0,76.5 182.9,70.8 183.9,66.3 184.8,63.1 185.7,61.3 186.7,60.7 187.6,61.6 188.5,63.7 189.5,67.2 190.4,71.9 191.3,77.8 192.3,84.8 193.2,92.7 194.1,101.5 195.1,111.0 196.0,121.1 196.9,131.5 197.9,142.0 198.8,152.6 199.7,162.8 200.7,172.6 201.6,181.6 202.5,189.4 203.5,195.6 204.4,199.6 205.3,200.0 206.3,200.0 207.2,200.0 208.1,200.0 209.1,200.0 210.0,200.0 210.9,200.0 211.9,200.0 212.8,200.0 213.7,200.0 214.7,200.0 215.6,200.0 216.5,200.0 217.5,200.0 218.4,200.0 219.3,200.0 220.3,200.0 221.2,200.0 222.1,200.0 223.1,200.0 224.0,200.0 224.9,200.0 225.9,200.0 226.8,200.0 227.7,200.0 228.7,200.0 229.6,200.0 230.5,200.0 231.5,200.0 232.4,200.0 233.3,200.0 234.3,200.0 235.2,200.0 236.1,200.0 237.1,200.0 238.0,200.0 238.9,200.0 239.9,200.0 240.8,200.0 241.7,200.0 242.7,200.0 243.6,200.0 244.5,200.0 245.5,200.0 246.4,200.0 247.3,200.0 248.3,200.0 249.2,200.0 250.1,200.0 251.1,200.0 252.0,200.0 252.9,200.0 253.9,200.0 254.8,200.0 255.7,200.0 256.7,200.0 257.6,200.0 258.5,200.0 259.5,200.0 260.4,200.0 261.3,200.0 262.3,199.6 263.2,195.9 264.1,190.1 265.1,182.9 266.0,174.6 266.9,165.7 267.9,156.3 268.8,146.7 269.7,137.2 270.7,127.8 271.6,118.8 272.5,110.3 273.5,102.5 274.4,95.5 275.3,89.4 276.3,84.4 277.2,80.4 278.1,77.5 279.1,75.9 280.0,75.4 280.9,76.1 281.9,78.1 282.8,81.2 283.7,85.4 284.7,90.7 285.6,96.9 286.5,104.0 287.5,111.9 288.4,120.4 289.3,129.4 290.3,138.7 291.2,148.1 292.1,157.6 293.1,166.8 294.0,175.5 294.9,183.5 295.9,190.5 296.8,196.1 297.7,199.6 298.7,200.0 299.6,200.0 300.5,200.0 301.5,200.0 302.4,200.0 303.3,200.0 304.3,200.0 305.2,200.0 306.1,200.0 307.1,200.0 308.0,200.0 308.9,200.0 309.9,200.0 310.8,200.0 311.7,200.0 312.7,200.0 313.6,200.0 314.5,200.0 315.5,200.0 316.4,200.0 317.3,200.0 318.3,200.0 319.2,200.0 320.1,200.0 321.1,200.0 322.0,200.0 322.9,200.0 323.9,200.0 324.8,200.0 325.7,200.0 326.7,200.0 327.6,200.0 328.5,200.0 329.5,200.0 330.4,200.0 331.3,200.0 332.3,200.0 333.2,200.0 334.1,200.0 335.1,200.0 336.0,200.0 336.9,200.0 337.9,200.0 338.8,200.0 339.7,200.0 340.7,200.0 341.6,200.0 342.5,200.0 343.5,200.0 344.4,200.0 345.3,200.0 346.3,200.0 347.2,200.0 348.1,200.0 349.1,200.0 350.0,200.0 350.9,200.0 351.9,200.0 352.8,200.0 353.7,200.0 354.7,200.0 355.6,199.6 356.5,196.3 357.5,191.2 358.4,184.7 359.3,177.3 360.3,169.3 361.2,160.9 362.1,152.3 363.1,143.8 364.0,135.4 364.9,127.3 365.9,119.7 366.8,112.8 367.7,106.5 368.7,101.1 369.6,96.5 370.5,93.0 371.5,90.4 372.4,88.9 373.3,88.5 374.3,89.2 375.2,90.9 376.1,93.7 377.1,97.4 378.0,102.2 378.9,107.8 379.9,114.1 380.8,121.2 381.7,128.8 382.7,136.8 383.6,145.1 384.5,153.6 385.5,162.0 386.4,170.2 387.3,178.1 388.3,185.2 389.2,191.5 390.1,196.5 391.1,199.6 392.0,200.0 392.9,200.0 393.9,200.0 394.8,200.0 395.7,200.0 396.7,200.0 397.6,200.0 398.5,200.0 399.5,200.0 400.4,200.0 401.3,200.0 402.3,200.0 403.2,200.0 404.1,200.0 405.1,200.0 406.0,200.0 406.9,200.0 407.9,200.0 408.8,200.0 409.7,200.0 410.7,200.0 411.6,200.0 412.5,200.0 413.5,200.0 414.4,200.0 415.3,200.0 416.3,200.0 417.2,200.0 418.1,200.0 419.1,200.0 420.0,200.0 420.9,200.0 421.9,200.0 422.8,200.0 423.7,200.0 424.7,200.0 425.6,200.0 426.5,200.0 427.5,200.0 428.4,200.0 429.3,200.0 430.3,200.0 431.2,200.0 432.1,200.0 433.1,200.0 434.0,200.0 434.9,200.0 435.9,200.0 436.8,200.0 437.7,200.0 438.7,200.0 439.6,200.0 440.5,200.0 441.5,200.0 442.4,200.0 443.3,200.0 444.3,200.0 445.2,200.0 446.1,200.0 447.1,200.0 448.0,200.0 448.9,199.7 449.9,196.7 450.8,192.1 451.7,186.3 452.7,179.7 453.6,172.5 454.5,165.0 455.5,157.3 456.4,149.7 457.3,142.2 458.3,135.0 459.2,128.2 460.1,121.9 461.1,116.3 462.0,111.5 462.9,107.4 463.9,104.2 464.8,101.9 465.7,100.6 466.7,100.2 467.6,100.8 468.5,102.4 469.5,104.9 470.4,108.2 471.3,112.5 472.3,117.5 473.2,123.1 474.1,129.5 475.1,136.3 476.0,143.4 476.9,150.9 477.9,158.5 478.8,166.0 479.7,173.4 480.7,180.4 481.6,186.8 482.5,192.4 483.5,196.9 484.4,199.7 485.3,200.0 486.3,200.0 487.2,200.0 488.1,200.0 489.1,200.0 490.0,200.0 490.9,200.0 491.9,200.0 492.8,200.0 493.7,200.0 494.7,200.0 495.6,200.0 496.5,200.0 497.5,200.0 498.4,200.0 499.3,200.0 500.3,200.0 501.2,200.0 502.1,200.0 503.1,200.0 504.0,200.0 504.9,200.0 505.9,200.0 506.8,200.0 507.7,200.0 508.7,200.0 509.6,200.0 510.5,200.0 511.5,200.0 512.4,200.0 513.3,200.0 514.3,200.0 515.2,200.0 516.1,200.0 517.1,200.0 518.0,200.0 518.9,200.0 519.9,200.0 520.8,200.0 521.7,200.0 522.7,200.0 523.6,200.0 524.5,200.0 525.5,200.0 526.4,200.0 527.3,200.0 528.3,200.0 529.2,200.0 530.1,200.0 531.1,200.0 532.0,200.0 532.9,200.0 533.9,200.0 534.8,200.0 535.7,200.0 536.7,200.0 537.6,200.0 538.5,200.0 539.5,200.0 540.4,200.0 541.3,200.0 542.3,199.7 543.2,197.1 544.1,192.9 545.1,187.7 546.0,181.8 546.9,175.4 547.9,168.7 548.8,161.8 549.7,155.0 550.7,148.3 551.6,141.8 552.5,135.7 553.5,130.2 554.4,125.1 555.3,120.8 556.3,117.2 557.2,114.3 558.1,112.2 559.1,111.0 560.0,110.7 560.9,111.2 561.9,112.6 562.8,114.9 563.7,117.9 564.7,121.7 565.6,126.1 566.5,131.2 567.5,136.9 568.4,143.0 569.3,149.4 570.3,156.1 571.2,162.8 572.1,169.6 573.1,176.2 574.0,182.4 574.9,188.2 575.9,193.2 576.8,197.2 577.7,199.7 578.7,200.0 579.6,200.0 580.5,200.0 581.5,200.0 582.4,200.0 583.3,200.0 584.3,200.0 585.2,200.0 586.1,200.0 587.1,200.0 588.0,200.0 588.9,200.0 589.9,200.0 590.8,200.0 591.7,200.0 592.7,200.0 593.6,200.0 594.5,200.0 595.5,200.0 596.4,200.0 597.3,200.0 598.3,200.0 599.2,200.0 600.1,200.0 601.1,200.0 602.0,200.0 602.9,200.0 603.9,200.0 604.8,200.0 605.7,200.0 606.7,200.0 607.6,200.0 608.5,200.0 609.5,200.0 610.4,200.0 611.3,200.0 612.3,200.0 613.2,200.0 614.1,200.0 615.1,200.0 616.0,200.0 616.9,200.0 617.9,200.0 618.8,200.0 619.7,200.0 620.7,200.0 621.6,200.0 622.5,200.0 623.5,200.0 624.4,200.0 625.3,200.0 626.3,200.0 627.2,200.0 628.1,200.0 629.1,200.0 630.0,200.0" fill="none" stroke="#e5484d" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="160.0" y="44.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">inrush at switch-on</text>
+<text x="400.0" y="234.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">normal magnetising current (tiny)</text>
+<text x="350.0" y="262.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">one-sided peaks, many times full-load current, flowing in the primary only:</text>
+<text x="350.0" y="279.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">looks like an internal fault, but it is rich in 2nd harmonic</text>
+</svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps15-equipment') AND cs.slug = 'main'), 'c-ps15-buchholz', '<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 300">
+<rect x="30.0" y="100.0" width="190.0" height="170.0" rx="0" stroke="currentColor" stroke-width="2" fill="none"/>
+<rect x="32.0" y="122.0" width="186.0" height="146.0" rx="0" stroke="#2f6bff" stroke-width="0" fill="#2f6bff" fill-opacity="0.15"/>
+<text x="125.0" y="92.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">main tank (full of oil)</text>
+<path d="M 85.0 160.0 a 8.0 8.0 0 0 1 0 16.0 a 8.0 8.0 0 0 1 0 16.0 a 8.0 8.0 0 0 1 0 16.0 a 8.0 8.0 0 0 1 0 16.0 a 8.0 8.0 0 0 1 0 16.0 " stroke="currentColor" stroke-width="1.6" fill="none"/>
+<path d="M 165.0 160.0 a 8.0 8.0 0 0 1 0 16.0 a 8.0 8.0 0 0 1 0 16.0 a 8.0 8.0 0 0 1 0 16.0 a 8.0 8.0 0 0 1 0 16.0 a 8.0 8.0 0 0 1 0 16.0 " stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="125.0" y="290.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">windings</text>
+<polyline points="220.0,112.0 300.0,100.0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="220.0,128.0 300.0,116.0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="400.0,86.0 470.0,76.0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="400.0,102.0 470.0,92.0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<rect x="300.0" y="60.0" width="100.0" height="90.0" rx="0" stroke="#d9822b" stroke-width="2.2" fill="none"/>
+<rect x="302.0" y="84.0" width="96.0" height="64.0" rx="0" stroke="#2f6bff" stroke-width="0" fill="#2f6bff" fill-opacity="0.15"/>
+<rect x="302.0" y="62.0" width="96.0" height="22.0" rx="0" stroke="#8a8f98" stroke-width="0" fill="#8a8f98" fill-opacity="0.12"/>
+<text x="350.0" y="77.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">gas</text>
+<circle cx="330.0" cy="92.0" r="9.0" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.5"/>
+<polyline points="330.0,92.0 360.0,92.0" fill="none" stroke="#d9822b" stroke-width="2" stroke-linejoin="round"/>
+<rect x="365.0" y="110.0" width="10.0" height="35.0" rx="0" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.5"/>
+<text x="350.0" y="50.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">Buchholz relay</text>
+<rect x="470.0" y="40.0" width="170.0" height="80.0" rx="30" stroke="currentColor" stroke-width="2" fill="none"/>
+<rect x="472.0" y="72.0" width="166.0" height="46.0" rx="20" stroke="#2f6bff" stroke-width="0" fill="#2f6bff" fill-opacity="0.15"/>
+<text x="555.0" y="32.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">conservator</text>
+<line x1="260.0" y1="180.0" x2="314.6" y2="107.2" stroke="#8a8f98" stroke-width="1.4"/><polygon points="320.0,100.0 317.8,109.6 311.4,104.8" fill="#8a8f98"/>
+<text x="240.0" y="196.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">slow fault: oil breaks down into gas,</text>
+<text x="240.0" y="212.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#d9822b" font-weight="bold">gas rises, upper float drops: ALARM</text>
+<line x1="480.0" y1="232.0" x2="378.9" y2="145.8" stroke="#8a8f98" stroke-width="1.4"/><polygon points="372.0,140.0 381.5,142.8 376.2,148.9" fill="#8a8f98"/>
+<text x="460.0" y="250.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">severe fault: oil surges towards the</text>
+<text x="460.0" y="266.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">conservator, flap tilts: TRIP</text>
+</svg>
+', 5) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps16-arc'), 1, 'Arc interruption and recovery voltage', '## What a circuit breaker does
 
 ```definition

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="580" viewBox="0 0 580 370">
+<line x1="140.0" y1="300.0" x2="521.0" y2="300.0" stroke="currentColor" stroke-width="1.4"/><polygon points="530.0,300.0 521.0,304.1 521.0,295.9" fill="currentColor"/>
+<line x1="200.0" y1="320.0" x2="200.0" y2="59.0" stroke="currentColor" stroke-width="1.4"/><polygon points="200.0,50.0 204.1,59.0 195.9,59.0" fill="currentColor"/>
+<text x="538.0" y="304.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">R</text>
+<text x="190.0" y="52.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">X</text>
+<line x1="200.0" y1="300.0" x2="256.9" y2="87.5" stroke="currentColor" stroke-width="2.4"/>
+<text x="262.9" y="87.5" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">line impedance</text>
+<circle cx="222.8" cy="215.0" r="88.0" stroke="#e5484d" stroke-width="2.2" fill="none"/>
+<text x="128.8" y="215.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#e5484d">mho (zone 1)</text>
+<line x1="150.0" y1="130.0" x2="510.0" y2="130.0" stroke="#2f6bff" stroke-width="2.2" stroke-dasharray="6 4"/>
+<text x="512.0" y="120.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">reactance relay setting</text>
+<circle cx="235.3" cy="168.2" r="5" fill="currentColor"/>
+<text x="227.3" y="162.2" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-weight="bold">F</text>
+<line x1="235.3" y1="168.2" x2="318.3" y2="168.2" stroke="#d9822b" stroke-width="2.4"/><polygon points="327.3,168.2 318.3,172.3 318.3,164.2" fill="#d9822b"/>
+<text x="281.3" y="186.2" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">+ arc R</text>
+<circle cx="327.3" cy="168.2" r="5" fill="#d9822b"/>
+<text x="335.3" y="172.2" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#d9822b" font-weight="bold">F′ seen</text>
+<text x="330.0" y="340.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">F′ is outside the mho circle (mho misses it: under-reach)</text>
+<text x="330.0" y="357.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">but still below the reactance line (reactance relay trips)</text>
+</svg>
