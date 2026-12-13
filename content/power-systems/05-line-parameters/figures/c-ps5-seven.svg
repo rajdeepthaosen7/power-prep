@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="570" viewBox="0 0 570 260">
+<circle cx="160.0" cy="140.0" r="34.0" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.25"/>
+<circle cx="228.0" cy="140.0" r="34.0" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.25"/>
+<circle cx="194.0" cy="198.9" r="34.0" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.25"/>
+<circle cx="126.0" cy="198.9" r="34.0" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.25"/>
+<circle cx="92.0" cy="140.0" r="34.0" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.25"/>
+<circle cx="126.0" cy="81.1" r="34.0" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.25"/>
+<circle cx="194.0" cy="81.1" r="34.0" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.25"/>
+<line x1="228.0" y1="140.0" x2="92.0" y2="140.0" stroke="#e5484d" stroke-width="2"/>
+<line x1="228.0" y1="140.0" x2="126.0" y2="81.1" stroke="#2f6bff" stroke-width="2"/>
+<line x1="228.0" y1="140.0" x2="194.0" y2="198.9" stroke="#1f9d55" stroke-width="2"/>
+<circle cx="160.0" cy="140.0" r="3" fill="currentColor"/>
+<circle cx="228.0" cy="140.0" r="3" fill="currentColor"/>
+<circle cx="194.0" cy="198.9" r="3" fill="currentColor"/>
+<circle cx="126.0" cy="198.9" r="3" fill="currentColor"/>
+<circle cx="92.0" cy="140.0" r="3" fill="currentColor"/>
+<circle cx="126.0" cy="81.1" r="3" fill="currentColor"/>
+<circle cx="194.0" cy="81.1" r="3" fill="currentColor"/>
+<text x="330.0" y="80.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">from one outer strand:</text>
+<text x="330.0" y="95.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">itself: r′ = 0.7788 r</text>
+<text x="330.0" y="110.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">2 neighbours and the centre: 2r</text>
+<text x="330.0" y="140.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">2 strands: 2√3 r</text>
+<text x="330.0" y="160.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">opposite strand: 4r</text>
+<text x="330.0" y="195.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6" font-weight="600">GMR = 2.177 r</text>
+<text x="345.0" y="232.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">(green: 2r to a neighbour)</text>
+</svg>
