@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 400">
+<line x1="31.0" y1="200.0" x2="415.0" y2="200.0" stroke="currentColor" stroke-width="1.2"/><polygon points="422.0,200.0 415.0,203.2 415.0,196.8" fill="currentColor"/>
+<line x1="330.0" y1="382.0" x2="330.0" y2="25.0" stroke="currentColor" stroke-width="1.2"/><polygon points="330.0,18.0 333.1,25.0 326.9,25.0" fill="currentColor"/>
+<text x="428.0" y="200.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">σ</text>
+<text x="338.0" y="22.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">jω</text>
+<polyline points="100.0,200.0 102.0,200.0 104.0,200.0 106.0,200.0 108.1,200.0 110.1,200.0 112.1,200.0 114.1,200.0 116.1,200.0 118.2,200.0 120.2,200.0 122.2,200.0 124.3,200.0 126.3,200.0 128.3,200.0 130.3,200.0 132.4,200.0 134.4,200.0 136.5,200.0 138.5,200.0 140.5,200.0 142.6,200.0 144.6,200.0 146.7,200.0 148.8,200.0 150.8,200.0 152.9,200.0 155.0,200.0 157.1,200.0 159.2,200.0 161.3,200.0 163.4,200.0 165.6,200.0 167.7,200.0 169.8,200.0 171.9,200.0 173.9,200.0 176.0,200.0 178.3,200.0 180.5,200.0 182.8,200.0 184.9,200.0 187.2,200.0 189.3,200.0 191.3,200.0 193.4,200.0 195.5,200.0 197.5,200.0 199.6,200.0 201.7,200.0 203.7,200.0 205.8,200.0 207.8,200.0 209.9,200.0 212.0,200.0 214.0,200.0 215.0,198.2 215.0,196.2 215.0,194.2 215.0,192.2 215.0,190.2 215.0,188.1 215.0,186.0 215.0,184.0 215.0,181.9 215.0,179.8 215.0,177.7 215.0,175.6 215.0,173.6 215.0,171.5 215.0,169.5 215.0,167.4 215.0,165.4 215.0,163.3 215.0,161.3 215.0,159.3 215.0,157.2 215.0,155.2 215.0,153.1 215.0,151.1 215.0,149.0 215.0,147.0 215.0,145.0 215.0,142.9 215.0,140.8 215.0,138.8 215.0,136.8 215.0,134.7 215.0,132.7 215.0,130.7 215.0,128.6 215.0,126.6 215.0,124.6 215.0,122.6 215.0,120.5 215.0,118.5 215.0,116.5 215.0,114.5 215.0,112.5 215.0,110.5 215.0,108.5 215.0,106.5 215.0,104.5 215.0,102.5 215.0,100.5 215.0,98.5 215.0,96.5 215.0,94.5 215.0,92.5 215.0,90.4 215.0,88.4 215.0,86.4 215.0,84.4 215.0,82.3 215.0,80.3 215.0,78.3 215.0,76.2 215.0,74.2 215.0,72.1 215.0,70.0 215.0,68.0 215.0,65.9 215.0,63.9 215.0,61.9 215.0,59.9 215.0,57.9 215.0,55.8 215.0,53.8 215.0,51.8 215.0,49.7 215.0,47.7 215.0,45.6 215.0,43.6 215.0,41.5 215.0,39.5 215.0,37.5 215.0,35.4 215.0,33.4 215.0,31.4 215.0,29.4 215.0,27.4 215.0,25.3 215.0,23.3" stroke="#2f6bff" fill="none" stroke-width="1.6"/>
+<polyline points="330.0,200.0 328.0,200.0 326.0,200.0 324.0,200.0 321.9,200.0 319.9,200.0 317.9,200.0 315.9,200.0 313.9,200.0 311.8,200.0 309.8,200.0 307.8,200.0 305.7,200.0 303.7,200.0 301.7,200.0 299.7,200.0 297.6,200.0 295.6,200.0 293.5,200.0 291.5,200.0 289.5,200.0 287.4,200.0 285.4,200.0 283.3,200.0 281.2,200.0 279.2,200.0 277.1,200.0 275.0,200.0 272.9,200.0 270.8,200.0 268.7,200.0 266.6,200.0 264.4,200.0 262.3,200.0 260.2,200.0 258.1,200.0 256.1,200.0 254.0,200.0 251.7,200.0 249.5,200.0 247.2,200.0 245.1,200.0 242.8,200.0 240.7,200.0 238.7,200.0 236.6,200.0 234.5,200.0 232.5,200.0 230.4,200.0 228.3,200.0 226.3,200.0 224.2,200.0 222.2,200.0 220.1,200.0 218.0,200.0 216.0,200.0 215.0,201.8 215.0,203.8 215.0,205.8 215.0,207.8 215.0,209.8 215.0,211.9 215.0,214.0 215.0,216.0 215.0,218.1 215.0,220.2 215.0,222.3 215.0,224.4 215.0,226.4 215.0,228.5 215.0,230.5 215.0,232.6 215.0,234.6 215.0,236.7 215.0,238.7 215.0,240.7 215.0,242.8 215.0,244.8 215.0,246.9 215.0,248.9 215.0,251.0 215.0,253.0 215.0,255.0 215.0,257.1 215.0,259.2 215.0,261.2 215.0,263.2 215.0,265.3 215.0,267.3 215.0,269.3 215.0,271.4 215.0,273.4 215.0,275.4 215.0,277.4 215.0,279.5 215.0,281.5 215.0,283.5 215.0,285.5 215.0,287.5 215.0,289.5 215.0,291.5 215.0,293.5 215.0,295.5 215.0,297.5 215.0,299.5 215.0,301.5 215.0,303.5 215.0,305.5 215.0,307.5 215.0,309.6 215.0,311.6 215.0,313.6 215.0,315.6 215.0,317.7 215.0,319.7 215.0,321.7 215.0,323.8 215.0,325.8 215.0,327.9 215.0,330.0 215.0,332.0 215.0,334.1 215.0,336.1 215.0,338.1 215.0,340.1 215.0,342.1 215.0,344.2 215.0,346.2 215.0,348.2 215.0,350.3 215.0,352.3 215.0,354.4 215.0,356.4 215.0,358.5 215.0,360.5 215.0,362.5 215.0,364.6 215.0,366.6 215.0,368.6 215.0,370.6 215.0,372.6 215.0,374.7 215.0,376.7" stroke="#2f6bff" fill="none" stroke-width="1.6"/>
+<line x1="324.0" y1="194.0" x2="336.0" y2="206.0" stroke="currentColor" stroke-width="2"/>
+<line x1="324.0" y1="206.0" x2="336.0" y2="194.0" stroke="currentColor" stroke-width="2"/>
+<line x1="94.0" y1="194.0" x2="106.0" y2="206.0" stroke="currentColor" stroke-width="2"/>
+<line x1="94.0" y1="206.0" x2="106.0" y2="194.0" stroke="currentColor" stroke-width="2"/>
+<text x="100.0" y="216.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−2</text>
+<text x="338.0" y="216.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<text x="100.0" y="183.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">K = 0</text>
+<text x="338.0" y="183.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">K = 0</text>
+<circle cx="133.7" cy="200.0" r="4.0" fill="#8e4ec6" stroke="none"/>
+<text x="133.7" y="217.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">0.5</text>
+<circle cx="296.3" cy="200.0" r="4.0" fill="#8e4ec6" stroke="none"/>
+<text x="296.3" y="217.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">0.5</text>
+<circle cx="157.5" cy="200.0" r="4.0" fill="#8e4ec6" stroke="none"/>
+<text x="157.5" y="183.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">0.75</text>
+<circle cx="272.5" cy="200.0" r="4.0" fill="#8e4ec6" stroke="none"/>
+<text x="272.5" y="183.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">0.75</text>
+<circle cx="215.0" cy="200.0" r="5.0" fill="#e5484d" stroke="none"/>
+<circle cx="215.0" cy="148.0" r="4.0" fill="#8e4ec6" stroke="none"/>
+<circle cx="215.0" cy="252.0" r="4.0" fill="#8e4ec6" stroke="none"/>
+<text x="227.0" y="148.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">K = 2:  −1 ± j1</text>
+<circle cx="215.0" cy="96.0" r="4.0" fill="#8e4ec6" stroke="none"/>
+<circle cx="215.0" cy="304.0" r="4.0" fill="#8e4ec6" stroke="none"/>
+<text x="227.0" y="96.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">K = 5:  −1 ± j2</text>
+<circle cx="215.0" cy="44.0" r="4.0" fill="#8e4ec6" stroke="none"/>
+<circle cx="215.0" cy="356.0" r="4.0" fill="#8e4ec6" stroke="none"/>
+<text x="227.0" y="44.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">K = 10:  −1 ± j3</text>
+<text x="203.0" y="240.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#e5484d">K = 1: both poles meet at −1</text>
+<text x="470.0" y="40.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">s² + 2s + K = 0</text>
+<text x="470.0" y="66.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">K below 1: two real poles,</text>
+<text x="470.0" y="82.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">sliding towards each other</text>
+<text x="470.0" y="106.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">K above 1: a complex pair,</text>
+<text x="470.0" y="122.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">moving up and down the line σ = −1</text>
+</svg>

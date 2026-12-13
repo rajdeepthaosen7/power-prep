@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" viewBox="0 0 640 420">
+<line x1="80.0" y1="205.0" x2="553.0" y2="205.0" stroke="currentColor" stroke-width="1.2"/><polygon points="560.0,205.0 553.0,208.2 553.0,201.8" fill="currentColor"/>
+<line x1="470.0" y1="392.5" x2="470.0" y2="9.5" stroke="currentColor" stroke-width="1.2"/><polygon points="470.0,2.5 473.1,9.5 466.9,9.5" fill="currentColor"/>
+<text x="566.0" y="205.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">σ</text>
+<text x="478.0" y="6.5" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">jω</text>
+<line x1="170.0" y1="202.0" x2="170.0" y2="208.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="170.0" y="219.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−2</text>
+<text x="308.0" y="219.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−1</text>
+<line x1="464.0" y1="199.0" x2="476.0" y2="211.0" stroke="currentColor" stroke-width="2"/>
+<line x1="464.0" y1="211.0" x2="476.0" y2="199.0" stroke="currentColor" stroke-width="2"/>
+<line x1="314.0" y1="49.0" x2="326.0" y2="61.0" stroke="currentColor" stroke-width="2"/>
+<line x1="314.0" y1="61.0" x2="326.0" y2="49.0" stroke="currentColor" stroke-width="2"/>
+<line x1="314.0" y1="349.0" x2="326.0" y2="361.0" stroke="currentColor" stroke-width="2"/>
+<line x1="314.0" y1="361.0" x2="326.0" y2="349.0" stroke="currentColor" stroke-width="2"/>
+<circle cx="320.0" cy="55.0" r="22.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="3 3" fill="none"/>
+<line x1="470.0" y1="205.0" x2="332.4" y2="67.4" stroke="#8e4ec6" stroke-width="1.6" stroke-dasharray="6 4"/><polygon points="326.0,61.0 335.2,64.5 329.5,70.2" fill="#8e4ec6"/>
+<line x1="320.0" y1="355.0" x2="320.0" y2="73.0" stroke="#0f9d9a" stroke-width="2"/><polygon points="320.0,64.0 324.1,73.0 315.9,73.0" fill="#0f9d9a"/>
+<line x1="470.0" y1="205.0" x2="530.0" y2="205.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="320.0" y1="355.0" x2="380.0" y2="355.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="3 3"/>
+<polyline points="500.0,205.0 499.9,202.9 499.7,200.7 499.3,198.6 498.8,196.5 498.1,194.5 497.3,192.5 496.3,190.6 495.2,188.8 494.0,187.0 492.7,185.4 491.2,183.8 489.6,182.3 488.0,181.0 486.2,179.8 484.4,178.7 482.5,177.7 480.5,176.9 478.5,176.2 476.4,175.7 474.3,175.3 472.1,175.1 470.0,175.0 467.9,175.1 465.7,175.3 463.6,175.7 461.5,176.2 459.5,176.9 457.5,177.7 455.6,178.7 453.8,179.8 452.0,181.0 450.4,182.3 448.8,183.8" stroke="#8e4ec6" fill="none" stroke-width="1.6"/>
+<text x="484.0" y="165.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">135°</text>
+<polyline points="346.0,355.0 345.9,353.1 345.7,351.3 345.4,349.5 344.9,347.7 344.4,345.9 343.7,344.2 342.8,342.5 341.9,340.9 340.8,339.4 339.6,338.0 338.4,336.6 337.0,335.4 335.6,334.2 334.1,333.1 332.5,332.2 330.8,331.3 329.1,330.6 327.3,330.1 325.5,329.6 323.7,329.3 321.9,329.1 320.0,329.0" stroke="#0f9d9a" fill="none" stroke-width="1.6"/>
+<text x="352.0" y="331.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#0f9d9a">90°</text>
+<line x1="320.0" y1="55.0" x2="380.8" y2="115.8" stroke="#e5484d" stroke-width="2.6"/><polygon points="387.2,122.2 377.9,118.7 383.7,112.9" fill="#e5484d"/>
+<line x1="320.0" y1="55.0" x2="390.0" y2="55.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="3 3"/>
+<polyline points="348.3,83.3 350.2,81.2 352.0,79.0 353.7,76.6 355.1,74.2 356.4,71.6 357.5,69.0 358.4,66.3 359.1,63.5 359.6,60.7 359.9,57.9 360.0,55.0" stroke="#e5484d" fill="none" stroke-width="1.6"/>
+<text x="396.0" y="61.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">θd = −45°</text>
+<text x="300.0" y="21.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">tiny circle: test point very close to the pole</text>
+<text x="292.0" y="59.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">pole −1 + j1</text>
+<text x="306.0" y="355.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">pole −1 − j1</text>
+<text x="20.0" y="300.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">G0 = 1 / (s(s² + 2s + 2))</text>
+<text x="20.0" y="322.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">θd = 180° − 135° − 90° = −45°</text>
+<text x="20.0" y="344.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">(here the branch happens to leave</text>
+<text x="20.0" y="359.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">pointing at the origin)</text>
+</svg>
