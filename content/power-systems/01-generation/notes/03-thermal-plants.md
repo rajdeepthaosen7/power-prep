@@ -1,6 +1,6 @@
 ## The idea in one line
 
-A steam (thermal) power station burns coal to boil water, and the high-pressure steam spins a **turbine**, which drives the **alternator**. Most of India's electricity still comes from coal plants, so this is the plant you must know best.
+A steam (thermal) power station burns coal to boil water, and the high-pressure steam spins a **turbine**, which drives the **alternator**. It is a giant pressure cooker whose whistle, instead of blowing off, pushes on the blades of a wheel. Most of India's electricity still comes from coal plants, so this is the plant you must know best.
 
 ![Steam power plant: the water–steam loop, and the path of the flue gas](fig:c-ps1-thermal)
 
@@ -8,23 +8,43 @@ A steam (thermal) power station burns coal to boil water, and the high-pressure 
 
 The working fluid (water/steam) goes round a **closed loop**:
 
-1. **Feed pump:** pumps water from the condenser into the boiler at **high pressure**. *The pressure of the whole cycle is developed by the feed pump.* Pumping water (a liquid) needs very little work compared with what the turbine gives.
+1. **Feed pump:** pumps water from the condenser into the boiler at **high pressure**. *The pressure of the whole cycle is developed by the feed pump.*
 2. **Boiler:** heats the high-pressure water until it becomes steam (at constant pressure).
 3. **Superheater:** heats the steam further, **above its saturation temperature**, so it is completely dry.
 4. **Turbine:** the steam expands from high pressure to a very low pressure and its heat energy becomes mechanical work.
 5. **Condenser:** the exhaust steam is cooled by cooling water and turns back to water. This water goes back to the feed pump. The loop is complete.
 
-> **Remember the jobs:** pump → raises **pressure**; boiler → makes **steam**; superheater → raises **temperature** of steam; turbine → gives **work**; condenser → turns steam back to **water** at low pressure.
+```remember
+Pump → raises **pressure**; boiler → makes **steam**; superheater → raises **temperature** of steam; turbine → gives **work**; condenser → turns steam back to **water** at low pressure.
+```
+
+### Why pump water, and not steam?
+
+Why not just compress the exhaust steam and send it back to the boiler? Because squeezing a gas takes a great deal of work, while pushing a liquid takes very little. One kilogram of steam at the condenser fills a room-sized volume; one kilogram of water fills a one-litre bottle. Work to raise pressure is (volume) × (pressure rise), so pumping the tiny volume of water costs perhaps 1 % of what the turbine gives. That is the whole trick of the steam cycle: **expand a big volume (steam) to get work, then shrink it back to a small volume (water) by cooling, which costs no work, and pump the small volume**.
+
+### Why does the condenser throw away so much heat?
+
+To turn steam back into water we must take away its **latent heat** (about 2300 kJ for every kg). This heat cannot be avoided: without condensing, we would have to compress steam, which, as we just saw, would eat up the turbine's work. And the condenser is cold (about 40 °C), so this heat is at too low a temperature to do useful work. It goes into the cooling water and then into the air at the cooling tower.
+
+That is why **the biggest loss in a steam plant is in the condenser**, about half of all the heat in the coal.
+
+![Where 100 units of coal heat go in a steam power station](fig:c-ps1-heat-flow)
+
+### Why does a vacuum in the condenser give more work?
+
+Water boils at 100 °C at normal air pressure, but at a lower temperature when the pressure is lower (that is why food cooks slowly in the hills). Cooling water at about 30 °C can condense steam at about 40 °C, and at 40 °C the steam pressure is only about **0.07 bar**, a strong vacuum.
+
+The turbine's work comes from the steam falling from the boiler pressure to the exhaust pressure. Just as water falling from a greater height gives more energy, steam that can expand down to 0.07 bar instead of 1 bar gives noticeably more work from the same steam. So the condenser does two jobs: it **lowers the back pressure** (more work) and it **recovers the pure water** for re-use.
 
 ## The main parts and what each one does
 
 ### Coal handling and the furnace
 
-Coal is crushed and ground to fine powder (**pulverised**) in mills and blown into the furnace with air. Pulverised coal burns quickly and completely, like a gas.
+Coal is crushed and ground to fine powder (**pulverised**) in mills and blown into the furnace with air. A fine powder has a huge surface area touching the air, so it burns quickly and completely, like a gas. (A log burns slowly; sawdust blown into a flame burns in a flash.)
 
 ### Boiler
 
-Modern big stations use **water-tube boilers** (water inside the tubes, hot gases outside); they can work at very high pressure. In **fire-tube boilers** the hot gases go inside the tubes; they are small and low-pressure.
+Modern big stations use **water-tube boilers** (water inside the tubes, hot gases outside). A thin tube can hold very high pressure safely, just as a narrow pipe is harder to burst than a big drum, so water-tube boilers work at very high pressure. In **fire-tube boilers** the hot gases go inside the tubes and the water is in a big shell; they are small and low-pressure.
 
 **Requirements of a good boiler (exam list):**
 
@@ -38,24 +58,24 @@ Modern big stations use **water-tube boilers** (water inside the tubes, hot gase
 
 Raises the steam temperature above saturation. Superheated (dry) steam:
 
-- gives more work per kg of steam (higher efficiency);
-- does not condense inside the turbine too early, so the blades are not eroded by water drops.
+- gives more work per kg of steam. The reason is the same as for any heat engine: heat taken in at a **higher temperature** can be turned into work more completely (the best possible efficiency is $1 - T_{\text{cold}}/T_{\text{hot}}$, with temperatures in kelvin);
+- does not condense inside the turbine too early, so the blades are not eroded by water drops, which hit the fast-moving blades like sand-blasting.
 
 In **modern high-pressure utility boilers**, the latent heat of water becomes small at high pressure, so a large part of the heat goes into superheating. **More than 40 % of the total heat absorbed in making steam is taken up in the superheaters.**
 
-A **reheater** heats the steam again after it has passed the high-pressure part of the turbine. This also improves efficiency and keeps the steam dry.
+A **reheater** heats the steam again after it has passed the high-pressure part of the turbine. This also improves efficiency and keeps the steam dry in the last stages.
 
 ### Economiser
 
-The hot **flue gases** (the gases left after burning) still carry a lot of heat. The economiser uses them to **heat the feed water** before it enters the boiler. *The feed water coming to the economiser is heated by the flue gases.* This saves fuel ("economy").
+The hot **flue gases** (the gases left after burning) still carry a lot of heat. The economiser uses them to **heat the feed water** before it enters the boiler. *The feed water coming to the economiser is heated by the flue gases.* Heat that would have gone up the chimney is caught and put back, so less coal is burnt: hence the name "economy".
 
 ### Air preheater
 
-After the economiser, the flue gases heat the **air** going into the furnace. Hot air helps the coal burn better.
+After the economiser, the flue gases heat the **air** going into the furnace. Cold air would first have to be warmed up by the flame itself, cooling the flame; hot air lets the coal burn better and saves more fuel.
 
 ### Electrostatic precipitator (ESP)
 
-Indian coal has a lot of ash. Fine ash ("fly ash") is carried by the flue gases. Before the gases go up the chimney, the ESP gives the dust particles an electric charge and collects them on charged plates. *The electrostatic precipitator collects the dust (ash) particles from the flue gases.*
+Indian coal has a lot of ash. Fine ash ("fly ash") is carried by the flue gases. Before the gases go up the chimney, the ESP gives the dust particles an electric charge and collects them on plates of the opposite charge, the way a rubbed balloon picks up bits of paper. *The electrostatic precipitator collects the dust (ash) particles from the flue gases.*
 
 ### Draught system and chimney
 
@@ -63,37 +83,68 @@ Fans move the air and gases: the **forced draught (FD) fan** pushes air into the
 
 ### Condenser and cooling tower
 
-The condenser keeps a **vacuum** at the turbine exhaust. Low back pressure lets the steam expand further, so the turbine gives more work. It also recovers the pure water for re-use. The cooling water that takes heat from the condenser is cooled in a **cooling tower** (or taken from a river).
+The condenser keeps a **vacuum** at the turbine exhaust (see above). The cooling water that takes heat from the condenser is cooled in a **cooling tower** (or taken from a river).
 
 ### Ash handling, water treatment
 
-Bottom ash and fly ash are removed and disposed of. Feed water is treated to remove salts, which would form scale in the boiler tubes.
+Bottom ash and fly ash are removed and disposed of. Feed water is treated to remove salts, which would form scale in the boiler tubes. Scale is a poor conductor of heat, so the tube metal gets too hot and may burst.
 
 ## Efficiency, heat rate and coal consumption
 
 - **Thermal efficiency** (heat → mechanical work at the turbine shaft): about 30–40 %. Most of the heat is lost in the condenser.
 - **Electrical (generator) efficiency:** about 95–98 %.
-- **Overall efficiency** = thermal efficiency × electrical efficiency.
+- **Overall efficiency** = thermal efficiency × electrical efficiency (energy passes through both stages one after the other, so the fractions multiply).
 
-Useful conversions:
+### Where does 860 come from?
 
-$$1\ \text{kWh} = 3600\ \text{kJ} = 860\ \text{kcal}$$
+$$1\ \text{kWh} = 1000\ \text{W}\times3600\ \text{s} = 3\,600\,000\ \text{J} = 3600\ \text{kJ}$$
 
-**Coal needed per hour:**
+One kilocalorie is the heat that warms 1 kg of water by 1 °C, which is 4.186 kJ. So
 
+```formula
+$$1\ \text{kWh} = 3600\ \text{kJ} = \frac{3600}{4.186}\ \text{kcal} \approx 860\ \text{kcal}$$
+```
+
+### Coal needed per hour
+
+In one hour a station of $P$ kW sends out $P$ kWh. That is $860P$ kcal of electrical energy. With overall efficiency $\eta$, the coal must supply $860P/\eta$ kcal of heat. Each kg of coal gives CV kcal (its calorific value). So:
+
+```formula
 $$\text{coal (kg/h)} = \frac{P\ (\text{kW})\times 860}{\eta_{\text{overall}}\times\text{calorific value (kcal/kg)}}$$
+**Heat rate** = heat input per kWh $= 860/\eta$ kcal/kWh (or $3600/\eta$ kJ/kWh). A lower heat rate means a better plant.
+```
 
-because in one hour the station gives $P$ kWh of electrical energy, which needs $P\times860/\eta$ kcal of heat from the coal.
+```example Coal burnt per hour
+:::given
+A 50 MW station has an overall efficiency of 25 % and burns coal of calorific value 5000 kcal/kg.
+:::find
+Coal burnt per hour, and the heat rate.
+:::step Heat needed per hour
+50 000 kW × 860 / 0.25 = 43 000 000 / 0.25 = 172 000 000 kcal/h
+:::step Divide by the heat in each kg of coal
+172 000 000 / 5000 = 34 400 kg/h
+:::step Heat rate = 860 / η
+860 / 0.25 = 3440 kcal/kWh
+:::answer
+About **34.4 tonnes of coal per hour**; heat rate **3440 kcal/kWh**. Without a calculator: 860/0.25 = 3440 and 50 000/5000 = 10, so 3440 × 10 = 34 400 kg.
+```
 
-**Example 1.** A 50 MW station has an overall efficiency of 25 % and burns coal of calorific value 5000 kcal/kg. Coal per hour $= \dfrac{50\,000\times860}{0.25\times5000} = \dfrac{43\,000\,000}{1250} = 34\,400$ kg = 34.4 tonnes.
-
-**Without a calculator:** $860/0.25 = 3440$; $50\,000/5000 = 10$; so $3440\times10 = 34\,400$ kg.
-
-**Heat rate** = heat input per kWh $= 860/\eta$ kcal/kWh. A lower heat rate means a better plant. At 25 % efficiency the heat rate is 3440 kcal/kWh.
+```example Overall efficiency of a station
+:::given
+Boiler efficiency 85 %, turbine (thermal) efficiency 42 %, generator efficiency 97 %.
+:::find
+Overall efficiency.
+:::step The stages are in a chain, so multiply
+0.85 × 0.42 × 0.97 = 0.357 × 0.97 ≈ 0.346
+:::answer
+Overall efficiency ≈ **35 %**.
+```
 
 ## Supercritical plants
 
-Above the **critical point of water** (about 221 bar and 374 °C) water turns to steam **without boiling**: there is no separate water and steam. A **supercritical** boiler works above this pressure. It needs no steam drum (it is a "once-through" boiler).
+Above the **critical point of water** (about 221 bar and 374 °C) water turns to steam **without boiling**: there is no separate water and steam, no bubbles, it just gets thinner and thinner as it heats. A **supercritical** boiler works above this pressure. Since there is nothing to separate, it needs no steam drum (it is a "once-through" boiler).
+
+**Why is it more efficient?** In an ordinary boiler a big part of the heat goes in at the boiling temperature (about 300 °C at normal boiler pressure). In a supercritical boiler the steam reaches 540–600 °C and more of the heat goes in at high temperature. Heat taken in at a higher average temperature turns into work more completely ($1 - T_{\text{cold}}/T_{\text{hot}}$ again).
 
 Advantages:
 
@@ -101,13 +152,20 @@ Advantages:
 - so **less CO₂, SOx and NOx per kWh** and less ash;
 - coal burns more completely; exam lists also add that low-grade coal can be used.
 
-> **Trap:** emissions are **reduced**, never "completely eliminated". An option saying NOx is completely eliminated is false.
+```watchout
+Emissions are **reduced**, never "completely eliminated". An option saying NOx is completely eliminated is false.
+```
 
 India's new coal units are mostly supercritical (660 MW and 800 MW units) and ultra-supercritical.
 
 ## Choosing the site (in short)
 
-Near the **coal supply** (pit-head plants) or a good rail link; plenty of **water** for the condenser; land for ash disposal; away from towns (pollution) but not too far from the load.
+Each point has a plain reason:
+
+- Near the **coal supply** (pit-head plants) or a good rail link: a 500 MW plant burns about 7000 tonnes of coal a day, so carrying coal far is costly.
+- Plenty of **water** for the condenser: half the coal's heat goes into the cooling water.
+- Land for **ash disposal**: Indian coal can be 30–40 % ash.
+- Away from towns (pollution) but not too far from the load (transmission cost).
 
 ## Advantages and disadvantages
 
@@ -118,14 +176,15 @@ Near the **coal supply** (pit-head plants) or a good rail link; plenty of **wate
 | Large unit sizes (500–800 MW) | Low efficiency (35–40 %) |
 | Less space than hydro | Takes hours to start from cold: not good for sudden peaks |
 
-Because a big coal unit is slow to start and cheap to run at full load, it is best used as a **base load** plant.
+**Why slow to start?** A boiler holds hundreds of tonnes of thick steel and water. Heating them too fast would crack the thick metal, because the hot inside would expand before the cool outside. So it is warmed slowly, over hours. Because a big coal unit is slow to start and cheap to run at full load, it is best used as a **base load** plant.
 
 ## Summary of this topic
 
 - Feed pump builds the pressure; boiler makes steam; superheater raises its temperature; turbine gives work; condenser turns it back to water (keeps vacuum).
+- Biggest loss: the condenser (latent heat at low temperature). We pump water, not steam, because pumping a liquid costs almost nothing.
 - Economiser: flue gas heats feed water. Air preheater: flue gas heats air. ESP: removes dust (fly ash) from flue gas.
-- Coal per hour $= P\times860/(\eta\times\text{CV})$; overall η = thermal η × generator η.
-- Supercritical: above 221 bar, once-through, higher efficiency, lower emissions (not zero).
+- 1 kWh = 3600 kJ = 860 kcal. Coal per hour $= P\times860/(\eta\times\text{CV})$; overall η = product of the stage efficiencies.
+- Supercritical: above 221 bar, once-through, higher efficiency (heat taken in at higher temperature), lower emissions (not zero).
 
 ## How the exam asks it
 

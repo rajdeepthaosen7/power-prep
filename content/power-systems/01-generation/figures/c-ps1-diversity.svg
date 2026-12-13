@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" viewBox="0 0 380 330">
+<line x1="50.0" y1="230.0" x2="360.0" y2="230.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="362.0,230.0 356.0,227.0 356.0,233.0" fill="currentColor"/>
+<line x1="50.0" y1="230.0" x2="50.0" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="50.0,20.0 47.0,26.0 53.0,26.0" fill="currentColor"/>
+<text x="360.0" y="260.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">hour</text>
+<text x="56.0" y="22.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">load (MW)</text>
+<polyline points="50.0,210.0 75.0,210.0 75.0,210.0 100.0,210.0 100.0,210.0 125.0,210.0 125.0,190.0 150.0,190.0 150.0,130.0 175.0,130.0 175.0,110.0 200.0,110.0 200.0,110.0 225.0,110.0 225.0,120.0 250.0,120.0 250.0,150.0 275.0,150.0 275.0,190.0 300.0,190.0 300.0,200.0 325.0,200.0 325.0,210.0 350.0,210.0" fill="none" stroke="#2f6bff" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="50.0,190.0 75.0,190.0 75.0,200.0 100.0,200.0 100.0,200.0 125.0,200.0 125.0,180.0 150.0,180.0 150.0,170.0 175.0,170.0 175.0,180.0 200.0,180.0 200.0,180.0 225.0,180.0 225.0,180.0 250.0,180.0 250.0,160.0 275.0,160.0 275.0,110.0 300.0,110.0 300.0,120.0 325.0,120.0 325.0,170.0 350.0,170.0" fill="none" stroke="#d9822b" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="50.0,170.0 75.0,170.0 75.0,180.0 100.0,180.0 100.0,180.0 125.0,180.0 125.0,140.0 150.0,140.0 150.0,70.0 175.0,70.0 175.0,60.0 200.0,60.0 200.0,60.0 225.0,60.0 225.0,70.0 250.0,70.0 250.0,80.0 275.0,80.0 275.0,70.0 300.0,70.0 300.0,90.0 325.0,90.0 325.0,150.0 350.0,150.0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="50.0" y1="60.0" x2="350.0" y2="60.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="44.0" y="110.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">60</text>
+<text x="44.0" y="60.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">85</text>
+<text x="125.0" y="243.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">6</text>
+<text x="200.0" y="243.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">12</text>
+<text x="275.0" y="243.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">18</text>
+<text x="350.0" y="243.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">24</text>
+<text x="200.0" y="48.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">whole area: peak 85, not 60 + 60 = 120</text>
+<line x1="40.0" y1="285.0" x2="60.0" y2="285.0" stroke="#2f6bff" stroke-width="2.4"/>
+<text x="64.0" y="285.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">offices (peak 60 at noon)</text>
+<line x1="40.0" y1="302.0" x2="60.0" y2="302.0" stroke="#d9822b" stroke-width="2.4"/>
+<text x="64.0" y="302.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">homes (peak 60 at 6-8 pm)</text>
+<line x1="40.0" y1="319.0" x2="60.0" y2="319.0" stroke="currentColor" stroke-width="2.4"/>
+<text x="64.0" y="319.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">whole area (offices + homes)</text>
+</svg>

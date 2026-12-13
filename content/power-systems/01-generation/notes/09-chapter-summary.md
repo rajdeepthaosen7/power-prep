@@ -4,7 +4,8 @@
 
 | What | Formula |
 |---|---|
-| Line loss for the same power | $\propto 1/V^2$ |
+| Line loss for the same power | $\propto 1/V^2$ (because $I \propto 1/V$ and loss $= I^2R$) |
+| Conductor volume for the same power and loss | $\propto 1/V^2$ |
 | Average load | energy ÷ hours (year = 8760 h) |
 | Demand factor | MD ÷ connected load (≤ 1) |
 | Load factor | average load ÷ MD (≤ 1) |
@@ -14,12 +15,15 @@
 | Reserve capacity | capacity − MD |
 | Coal per hour | $P(\text{kW})\times860\,/\,(\eta_{overall}\times CV)$ kg |
 | Overall efficiency | thermal η × generator η |
+| Combined cycle | $\eta_1 + \eta_2(1-\eta_1)$ |
 | Hydro power | $9.81\,Q\,H\,\eta$ kW |
 | Specific speed | $N\sqrt P/H^{5/4}$ |
-| Wind power | $\tfrac12\rho AV^3$; Betz limit 16/27 = 59.3 % |
+| Wind power | $\tfrac12\rho AV^3$; $C_p = 4a(1-a)^2$, Betz limit 16/27 = 59.3 % at $a = 1/3$ |
 | Fill factor | $V_{mp}I_{mp}/(V_{oc}I_{sc})$ |
 | Cost per kWh | $F/(P_m\times LF\times8760) + c$ |
 | Straight-line depreciation | (cost − salvage) ÷ life |
+| Sinking fund deposit | $(P-S)\,r/[(1+r)^n-1]$ |
+| Gas or coal? (screening) | yearly cost of 1 kW = fixed + running × hours; the lines cross at the dividing hours |
 
 ### One-line facts that are asked again and again
 

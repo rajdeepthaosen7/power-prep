@@ -1,19 +1,24 @@
 ## Why loads matter to a power station
 
-Electrical energy cannot be stored in large amounts. So a power station must produce, **at every moment**, exactly what the consumers are using. But the consumers' demand keeps changing: low at night, high in the evening. The size of the plant is fixed by the **highest** demand, while the money earned comes from the **energy** sold. The "load factors" in this topic measure how well a plant is used. They decide the cost of each unit of electricity.
+Electrical energy cannot be stored in large amounts. So a power station must produce, **at every moment**, exactly what the consumers are using. But the consumers' demand keeps changing: low at night, high in the evening.
+
+Here is the problem in one line: the **size** (and so the cost) of the plant is fixed by the **highest** demand, but the **money earned** comes from the **energy** sold. A plant built for 100 MW that runs at 100 MW only for one hour a day and at 30 MW the rest of the time earns little for its size. It is like a restaurant with 100 seats that is full only at dinner time: the rent is paid for 100 seats all day.
+
+The "factors" in this topic simply measure **how well the plant is used**. They decide the cost of each unit of electricity.
 
 ## The words we need
 
 **Connected load:** the sum of the ratings (in kW) of all the equipment connected by a consumer. A house with ten 60 W lamps, a 1 kW heater and a 2 kW geyser has a connected load of $0.6 + 1 + 2 = 3.6$ kW.
 
-**Maximum demand (MD):** the greatest load actually drawn at any time during a given period (day, month, year). All the equipment is never ON together, so the maximum demand is **less than** the connected load.
+**Maximum demand (MD):** the greatest load actually drawn at any time during a given period (day, month, year). Nobody switches on every lamp, the heater and the geyser all at once, so the maximum demand is **less than** the connected load.
 
-**Average load:** the steady load that would give the same energy in the same time:
+**Average load:** the steady load that would give the same energy in the same time. If the load went up and down all day but gave 2400 kWh, a steady 100 kW for 24 hours would give the same 2400 kWh. So the average load is 100 kW.
 
+```formula
 $$\text{Average load} = \frac{\text{energy (kWh) in a period}}{\text{hours in the period}}$$
-
 - Daily average load = units in the day ÷ 24
 - Annual average load = units in the year ÷ 8760 (= 365 × 24)
+```
 
 ## The load curve and the load duration curve
 
@@ -28,108 +33,206 @@ From the load curve we read:
 - the **average load** = area ÷ 24,
 - the hours of peak load, which decide the plants needed (see *Base load and peak load plants*).
 
-A **load duration curve** is made from the same data by arranging the loads in **decreasing order**, the largest first. The time axis now shows "for how many hours the load was at least this much". The area under it is still the same energy.
+**Why is energy the area?** Energy = power × time. In a thin slice of time $\Delta t$ the load is nearly steady at $P$, so the energy in that slice is $P\,\Delta t$: a thin rectangle of height $P$ and width $\Delta t$. Adding all the thin rectangles gives the area under the curve. In the same way, the **average load** is the height of a rectangle 24 hours wide with the **same area**: flatten the hills into the valleys and the level you get is the average (the dashed line).
+
+A **load duration curve** is made from the same data by arranging the loads in **decreasing order**, the largest first. The time axis now shows "for how many hours the load was at least this much". It is the same set of rectangles, only re-arranged, so the area under it is still the same energy.
 
 ![Load duration curve: the same loads arranged from largest to smallest](fig:c-ps1-load-duration)
 
-The load duration curve is useful for choosing how much base-load and peak-load capacity to install.
+The load duration curve is useful for choosing plants. Read it sideways: the bottom strip (25 MW here) is needed for all 24 hours, so a plant that likes to run all the time should supply it; the top strip is needed for only a few hours, so a plant that is cheap to build should supply it.
 
-## The factors (learn the definitions exactly)
+## The factors, one by one, with the reason behind each
+
+The picture below shows all four quantities for one station as bars. Every factor is just the ratio of two of these bars.
+
+![Connected load, plant capacity, maximum demand and average load as bars; each factor is a ratio of two bars](fig:c-ps1-factors)
 
 ### 1. Demand factor
 
+```formula
 $$\text{Demand factor} = \frac{\text{maximum demand}}{\text{connected load}} \qquad (\le 1)$$
+```
 
-**Example 1.** A factory has a connected load of 400 kW and a maximum demand of 300 kW. Demand factor $= 300/400 = 0.75$.
+**Why ≤ 1?** The maximum demand can at most equal the connected load (if everything were ON together). In practice it is less. A low demand factor tells the supplier: "this consumer has a lot of equipment but never uses it all together", so the supply can be planned for less.
+
+```example Demand factor of a factory
+:::given
+Connected load = 400 kW; maximum demand = 300 kW.
+:::find
+Demand factor.
+:::step MD ÷ connected load
+300 / 400
+:::answer
+Demand factor = **0.75**.
+```
 
 ### 2. Load factor (the most important one)
 
+```formula
 $$\text{Load factor} = \frac{\text{average load}}{\text{maximum demand}} \qquad (\le 1)$$
-
-Multiplying top and bottom by the hours $T$:
-
+Multiply top and bottom by the hours $T$:
 $$\text{Load factor} = \frac{\text{energy in } T}{\text{maximum demand}\times T}$$
-
 So **annual load factor** $= \dfrac{\text{units generated per year}}{\text{MD}\times 8760}$.
+```
 
-A load factor of 1 means the load is flat (always at its maximum). A low load factor means a sharp peak with long idle hours.
+**What it means:** the bottom line, MD × T, is the energy we **could** have sent if the load had stayed at its peak all the time. The top line is the energy we **actually** sent. So the load factor says "what fraction of the peak-sized supply was really used".
 
-**Example 2.** A consumer takes 300 kW for 8 hours and 100 kW for the other 16 hours of the day.
-Energy $= 300\times8 + 100\times16 = 2400 + 1600 = 4000$ kWh. Average $= 4000/24 = 166.7$ kW. Load factor $= 166.7/300 = 0.556$.
+**Why ≤ 1?** The average of a set of values can never be more than the largest of them. It equals 1 only when the load is flat (always at its maximum). A low load factor means a sharp peak with long idle hours, exactly the restaurant that is full only at dinner.
 
-**Without a calculator:** load factor $= \dfrac{4000}{300\times24} = \dfrac{4000}{7200} = \dfrac{5}{9} \approx 0.56$.
+```example Load factor from two levels
+:::given
+A consumer takes 300 kW for 8 hours and 100 kW for the other 16 hours of the day.
+:::find
+Daily load factor.
+:::step Energy = sum of power × time
+300 × 8 + 100 × 16 = 2400 + 1600 = 4000 kWh
+:::step Average load = energy ÷ 24
+4000 / 24 = 166.7 kW
+:::step Load factor = average ÷ maximum
+166.7 / 300 = 0.556
+:::answer
+Load factor ≈ **0.56**. Without a calculator: 4000 / (300 × 24) = 4000 / 7200 = 5/9 ≈ 0.56.
+```
 
-**Example 3 (time-weighted shortcut).** Load = 2 units for half the day and 1 unit for the other half. Average = 1.5 units, maximum = 2 units, load factor = 0.75. When the load stays at each level for **equal times**, the average is just the plain average of the levels.
+```example Equal times at each level (a shortcut)
+:::given
+Load = 2 units for half the day and 1 unit for the other half.
+:::find
+Load factor.
+:::step Equal times, so the average is the plain average of the levels
+average = (2 + 1) / 2 = 1.5 units; maximum = 2 units
+:::answer
+Load factor = 1.5 / 2 = **0.75**. This shortcut works only when the load stays at each level for **equal** times.
+```
 
-> **Trap:** the load factor uses **kW (real power)**. A power factor given in the question (for example "1000 kW at 0.8 lag") does **not** enter the load factor. It is a distractor.
+```watchout
+The load factor uses **kW (real power)**. A power factor given in the question (for example "1000 kW at 0.8 lag") does **not** enter the load factor. It is a distractor.
+```
 
 ### 3. Diversity factor
 
-The maximum demands of different consumers do not occur at the same time. So
+The maximum demands of different consumers do not occur at the same time (the offices and homes picture in *What is a power system?*). So
 
+```formula
 $$\text{Diversity factor} = \frac{\text{sum of the individual maximum demands}}{\text{maximum demand of the whole group (station)}} \qquad (\ge 1)$$
+```
 
-**Example 4.** Three consumers have maximum demands of 50, 40 and 30 kW. The maximum demand of the three together (at the feeder) is 80 kW. Diversity factor $= (50+40+30)/80 = 120/80 = 1.5$.
+**Why ≥ 1?** The group's load at any moment is the sum of everyone's load at that moment. At the group's peak moment, each consumer is drawing **at most** their own peak, and usually less (someone has already finished, someone has not started). So the group peak is at most the sum of the separate peaks. It equals the sum only if everyone peaks at exactly the same moment, giving a diversity factor of exactly 1.
+
+```example Diversity of three consumers
+:::given
+Three consumers have maximum demands of 50, 40 and 30 kW. The maximum demand of the three together (at the feeder) is 80 kW.
+:::find
+Diversity factor.
+:::step Sum of individual MDs ÷ group MD
+(50 + 40 + 30) / 80 = 120 / 80
+:::answer
+Diversity factor = **1.5**.
+```
 
 A higher diversity factor means the station needs a **smaller** capacity to serve the same consumers. Domestic lighting loads (all peak at night) have low diversity; a mix of domestic, commercial, industrial and agricultural loads has high diversity.
 
 ### 4. Plant capacity factor
 
-$$\text{Plant capacity factor} = \frac{\text{average load}}{\text{rated capacity of the plant}} = \frac{\text{actual energy produced}}{\text{maximum possible energy (capacity}\times\text{hours)}}$$
+```formula
+$$\text{Plant capacity factor} = \frac{\text{average load}}{\text{rated capacity of the plant}} = \frac{\text{actual energy produced}}{\text{capacity}\times\text{hours}}$$
+```
 
-Since the capacity is at least the maximum demand, the capacity factor is **less than or equal to** the load factor. They are equal only if the plant capacity equals the maximum demand (no reserve).
+**Why is it ≤ the load factor?** Both have the same top line (average load). The load factor divides by the maximum demand; the capacity factor divides by the plant capacity. A plant is always built at least as big as the maximum demand (it must meet the peak), and usually bigger (it keeps a reserve). Dividing by a bigger number gives a smaller result. They are equal only if the plant capacity equals the maximum demand (no reserve at all).
 
 ### 5. Utilisation factor
 
-$$\text{Utilisation factor} = \frac{\text{maximum demand}}{\text{rated capacity}}$$
+```formula
+$$\text{Utilisation factor} = \frac{\text{maximum demand}}{\text{rated capacity}} \qquad (\le 1)$$
+```
 
-and so: **capacity factor = load factor × utilisation factor.**
+It tells how much of the plant's size was ever needed, even at the peak.
+
+### Why capacity factor = load factor × utilisation factor
+
+Write the capacity factor and slip the maximum demand in, on top and below (multiplying by MD/MD changes nothing):
+
+$$\frac{\text{average}}{\text{capacity}} = \frac{\text{average}}{\text{MD}}\times\frac{\text{MD}}{\text{capacity}}$$
+
+The first fraction is the load factor, the second is the utilisation factor.
+
+```formula
+$$\text{capacity factor} = \text{load factor} \times \text{utilisation factor}$$
+```
 
 ### 6. Reserve capacity
 
+```formula
 $$\text{Reserve capacity} = \text{plant capacity} - \text{maximum demand}$$
+```
+
+This is the spare kept for breakdowns, repairs and growth of load.
 
 ### 7. Plant use factor
 
+```formula
 $$\text{Plant use factor} = \frac{\text{actual energy produced}}{\text{capacity}\times\text{hours the plant actually ran}}$$
+```
 
-It is like the capacity factor, but only the running hours count.
+It is like the capacity factor, but only the running hours count. A peak plant that runs 1000 hours a year at full load has a tiny capacity factor (1000/8760) but a use factor of 1: when it runs, it runs well.
 
-**Example 5 (all factors together).** A station of 125 MW capacity has a maximum demand of 100 MW and produces 438 000 MWh in a year.
+```example All factors together
+:::given
+A station of 125 MW capacity has a maximum demand of 100 MW and produces 438 000 MWh in a year.
+:::find
+Average load, load factor, capacity factor, utilisation factor and reserve.
+:::step Average load = yearly energy ÷ 8760
+438 000 / 8760 = 50 MW
+:::step Load factor = average ÷ MD
+50 / 100 = 0.5
+:::step Capacity factor = average ÷ capacity
+50 / 125 = 0.4
+:::step Utilisation factor = MD ÷ capacity
+100 / 125 = 0.8; check 0.5 × 0.8 = 0.4 ✓
+:::step Reserve = capacity − MD
+125 − 100 = 25 MW
+:::answer
+Average 50 MW, load factor **0.5**, capacity factor **0.4**, utilisation **0.8**, reserve **25 MW**. Tip: 8760 = 365 × 24 and 438 000 = 50 × 8760. Many exam numbers are built this way, so try dividing by 8760 in your head first.
+```
 
-- Average load $= 438\,000/8760 = 50$ MW.
-- Load factor $= 50/100 = 0.5$.
-- Capacity factor $= 50/125 = 0.4$.
-- Utilisation factor $= 100/125 = 0.8$; check: $0.5\times0.8 = 0.4$ ✓.
-- Reserve capacity $= 125 - 100 = 25$ MW.
-
-**Without a calculator:** remember $8760 = 365\times24$ and $438\,000 = 50\times8760$. Many exam numbers are built this way, so try dividing by 8760 in your head first.
-
-**Example 6.** A station supplies four feeders with maximum demands 10, 8, 6 and 6 MW. The diversity factor is 1.5 and the annual load factor is 0.6. Find the station's maximum demand and its annual energy.
-
-Station MD $= (10+8+6+6)/1.5 = 30/1.5 = 20$ MW. Energy $= 20\times0.6\times8760 = 12\times8760 = 105\,120$ MWh.
+```example From feeders to the station
+:::given
+A station supplies four feeders with maximum demands 10, 8, 6 and 6 MW. The diversity factor is 1.5 and the annual load factor is 0.6.
+:::find
+The station's maximum demand and its annual energy.
+:::step Station MD = sum of MDs ÷ diversity factor
+(10 + 8 + 6 + 6) / 1.5 = 30 / 1.5 = 20 MW
+:::step Energy = MD × load factor × 8760
+20 × 0.6 × 8760 = 12 × 8760
+:::answer
+Station MD = **20 MW**; energy = **105 120 MWh** a year.
+```
 
 ## Why high load factor and high diversity mean cheap power
 
 The cost of a station has two parts (see *Cost of generation and tariffs*):
 
-- a **fixed** part (interest, depreciation) that depends on the **size** of the plant (its kW capacity), and
+- a **fixed** part (interest, depreciation) that depends on the **size** of the plant (its kW capacity), paid every year whether it runs or not, and
 - a **running** part (fuel) that depends on the **energy** (kWh).
 
-- A **high load factor** means more kWh are produced from the same plant, so the fixed cost is spread over more units: the cost per unit falls.
-- A **high diversity factor** means a smaller maximum demand for the same consumers, so a smaller (cheaper) plant is enough: again the cost per unit falls.
+Now follow the money:
 
-> **Remember:** for cheap energy, **both** the load factor and the diversity factor should be **high**.
+- A **high load factor** means more kWh are produced from the same plant. The fixed cost is the same, but it is shared by more units, so the cost per unit falls. (The restaurant that is full all day can charge less per meal.)
+- A **high diversity factor** means a smaller maximum demand for the same consumers, so a smaller (cheaper) plant is enough. The fixed cost itself falls, and again the cost per unit falls.
+
+```remember
+For cheap energy, **both** the load factor and the diversity factor should be **high**.
+```
 
 ## Summary of this topic
 
-| Factor | Formula | Range |
-|---|---|---|
-| Demand factor | MD ÷ connected load | ≤ 1 |
-| Load factor | average load ÷ MD | ≤ 1 |
-| Diversity factor | Σ individual MDs ÷ MD of group | ≥ 1 |
-| Capacity factor | average load ÷ plant capacity | ≤ load factor |
-| Utilisation factor | MD ÷ plant capacity | ≤ 1 |
+| Factor | Formula | Range | Why |
+|---|---|---|---|
+| Demand factor | MD ÷ connected load | ≤ 1 | never all ON together |
+| Load factor | average load ÷ MD | ≤ 1 | average ≤ largest value |
+| Diversity factor | Σ individual MDs ÷ MD of group | ≥ 1 | peaks come at different times |
+| Capacity factor | average load ÷ plant capacity | ≤ load factor | capacity ≥ MD |
+| Utilisation factor | MD ÷ plant capacity | ≤ 1 | plant built for at least the peak |
 
 - Energy = area under the load curve; average load = energy ÷ hours.
 - Capacity factor = load factor × utilisation factor.

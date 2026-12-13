@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" viewBox="0 0 390 272">
+<rect x="10.0" y="20.0" width="80.0" height="44.0" rx="6" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="50.0" y="42.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">compressor</text>
+<rect x="110.0" y="20.0" width="80.0" height="44.0" rx="6" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.15"/>
+<text x="150.0" y="34.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">combustion</text>
+<text x="150.0" y="49.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">chamber</text>
+<rect x="210.0" y="20.0" width="80.0" height="44.0" rx="6" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="250.0" y="34.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">gas</text>
+<text x="250.0" y="49.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">turbine</text>
+<rect x="310.0" y="20.0" width="70.0" height="44.0" rx="6" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="345.0" y="42.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">G1</text>
+<line x1="90.0" y1="42.0" x2="101.0" y2="42.0" stroke="currentColor" stroke-width="2.0"/><polygon points="110.0,42.0 101.0,46.0 101.0,38.0" fill="currentColor"/>
+<line x1="190.0" y1="42.0" x2="201.0" y2="42.0" stroke="currentColor" stroke-width="2.0"/><polygon points="210.0,42.0 201.0,46.0 201.0,38.0" fill="currentColor"/>
+<line x1="290.0" y1="42.0" x2="310.0" y2="42.0" stroke="currentColor" stroke-width="3"/>
+<text x="50.0" y="82.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">air in</text>
+<text x="150.0" y="80.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">fuel (gas) in</text>
+<path d="M 50 92 L 50 100 L 230 100 L 230 64" stroke="#8a8f98" stroke-width="3" fill="none"/>
+<text x="140.0" y="116.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">shared shaft: about 2/3 of the turbine's</text>
+<text x="140.0" y="130.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">work goes to turn the compressor</text>
+<line x1="272.0" y1="64.0" x2="272.0" y2="141.0" stroke="#e5484d" stroke-width="2"/><polygon points="272.0,150.0 267.9,141.0 276.1,141.0" fill="#e5484d"/>
+<text x="280.0" y="100.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">exhaust</text>
+<text x="280.0" y="114.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">500-600 °C</text>
+<rect x="180.0" y="150.0" width="140.0" height="44.0" rx="6" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.15"/>
+<text x="250.0" y="164.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">heat recovery</text>
+<text x="250.0" y="179.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">steam generator</text>
+<line x1="250.0" y1="194.0" x2="250.0" y2="211.0" stroke="currentColor" stroke-width="2"/><polygon points="250.0,220.0 245.9,211.0 254.1,211.0" fill="currentColor"/>
+<text x="258.0" y="207.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">steam</text>
+<rect x="180.0" y="220.0" width="140.0" height="40.0" rx="6" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="250.0" y="240.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">steam turbine → G2</text>
+<text x="85.0" y="175.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">simple gas turbine:</text>
+<text x="85.0" y="190.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">about 30-35 %</text>
+<text x="85.0" y="205.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor"></text>
+<text x="85.0" y="220.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">combined cycle:</text>
+<text x="85.0" y="235.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">about 50-60 %</text>
+</svg>

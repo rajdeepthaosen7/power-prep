@@ -1,6 +1,6 @@
 ## What is a power system?
 
-A **power system** is the whole network that makes electrical energy and brings it to our homes, shops and factories. It has three main parts:
+A **power system** is the whole network that makes electrical energy and brings it to our homes, shops and factories. Think of it like the water supply of a town: a big source (the dam), big pipes across the country, and small pipes to every house. It has three main parts:
 
 1. **Generation:** power stations turn some natural energy (coal, falling water, uranium, sunlight, wind) into electrical energy.
 2. **Transmission:** high-voltage lines carry this energy over long distances, from the power stations to the load areas.
@@ -10,35 +10,91 @@ A **power system** is the whole network that makes electrical energy and brings 
 
 So the **main function of a power system** is to **convert energy** from a natural form into electrical form and **transmit (deliver) it to the consumers**, with the **highest possible efficiency**, at a steady voltage and frequency, at low cost and without interruption.
 
-> **Remember:** generating stations + transmission system + distribution network = the three main parts of a power system. A question listing these three wants "all three".
+```remember
+Generating stations + transmission system + distribution network = the three main parts of a power system. A question listing these three wants "all three".
+```
 
 In Assam, these three jobs are even done by three separate companies: **APGCL** generates, **AEGCL** transmits (the grid company) and **APDCL** distributes. These are exactly the three companies of your exam.
 
 ## Why do we transmit at high voltage?
 
-The power carried by a three-phase line is
+Let us not just learn "high voltage is better". Let us see **why**, step by step.
+
+**Step 1: the power we must send is fixed.** A town needs, say, 100 MW. The line must carry that power whatever voltage we choose. For a three-phase line
 
 $$P = \sqrt3\,V_L I_L\cos\phi$$
 
-For the same power $P$ (and the same power factor), the current is
+**Step 2: so the current depends on the voltage.** Keep $P$ and $\cos\phi$ fixed and solve for the current:
 
-$$I \propto \frac{1}{V}$$
+$$I_L = \frac{P}{\sqrt3\,V_L\cos\phi} \quad\Rightarrow\quad I \propto \frac{1}{V}$$
 
-The loss in the line is $I^2R$, so
+Double the voltage and the same power needs only half the current. It is like carrying 100 litres of water: you can make 100 trips with a 1-litre mug, or 10 trips with a 10-litre bucket. "Voltage" is the size of the bucket; "current" is the number of trips.
 
-$$\text{line loss} \propto I^2 \propto \frac{1}{V^2}$$
+**Step 3: the loss depends on the square of the current.** The wire has resistance $R$, and the heat lost in it is $I^2R$ (per phase, $3I^2R$ for three phases). Put in step 2:
 
-This is the whole reason for high-voltage transmission.
+$$\text{line loss} = 3I^2R \propto \frac{1}{V^2}$$
 
-- Double the voltage → current becomes half → loss becomes **one quarter**.
-- For the same loss, the conductor can be much thinner: the conductor volume needed is also $\propto 1/V^2$.
-- Less current also means less voltage drop, so better voltage regulation.
+```formula
+For the same power, power factor and conductor:
+$$I \propto \frac{1}{V}, \qquad \text{line loss} \propto \frac{1}{V^2}$$
+```
 
-The price we pay: more insulation, taller towers and costly transformers and switchgear. So a very high voltage is worth it only for long lines and large power.
+### Why the conductor also gets lighter
 
-**Example 1.** A line carries 100 MW at 220 kV with a loss of 4 MW. The same power is now sent at 440 kV on the same line. Loss = $4 \times (220/440)^2 = 4\times\tfrac14 = 1$ MW.
+Now turn the question round. Suppose we allow a fixed loss (say 2 % of the power). How thick must the wire be?
 
-**Example 2.** If the voltage is raised by 10 %, the loss falls to $1/1.1^2 \approx 1/1.21 \approx 0.83$ of the old value (about 17 % less).
+- Resistance of one wire: $R = \dfrac{\rho l}{A}$ (longer wire → more resistance; thicker wire → less).
+- Loss $= 3I^2\dfrac{\rho l}{A}$. Keep the loss and the length fixed: $A \propto I^2$.
+- But $I \propto 1/V$, so $A \propto \dfrac{1}{V^2}$.
+
+The volume (and so the weight and cost) of copper or aluminium is $A \times l$, so for a fixed length:
+
+```formula
+For the same power, the same loss and the same length:
+$$\text{conductor area (and volume)} \propto \frac{1}{V^2}$$
+```
+
+Double the voltage and you need only **one quarter** of the metal. That is a huge saving on a 300 km line.
+
+### The other gains, and the price we pay
+
+- Less current also means a smaller voltage drop $IZ$, so the voltage at the far end stays nearer its proper value (better regulation).
+- The price: more insulation (bigger insulator strings), taller towers (more clearance from the ground), costlier transformers and circuit breakers.
+
+So a very high voltage is worth it only when the line is **long** and the **power is large**. A rough thumb rule (Still's formula, used for a first guess) says the economical voltage rises with both length and power.
+
+```example Loss when the voltage is doubled
+:::given
+A line carries 100 MW at 220 kV with a loss of 4 MW. The same power is now sent at 440 kV on the same line.
+:::find
+The new loss.
+:::step Current halves, loss goes as current squared
+loss ∝ 1/V², so new loss = 4 × (220/440)² = 4 × (1/2)²
+:::answer
+New loss = 4 × 1/4 = **1 MW**.
+```
+
+```example A 10 % rise in voltage
+:::given
+The voltage of a line is raised by 10 %; the power sent is the same.
+:::find
+By how much does the loss fall?
+:::step Use loss ∝ 1/V²
+new loss / old loss = 1 / 1.1² = 1 / 1.21 ≈ 0.83
+:::answer
+The loss falls to about 0.83 of its old value, about **17 % less**. A small rise in voltage gives a bigger fall in loss, because of the square.
+```
+
+```example Conductor needed at double voltage
+:::given
+A line is to be rebuilt to carry the same power, with the same loss and length, at twice the voltage.
+:::find
+The conductor area needed, as a fraction of the old one.
+:::step Area ∝ 1/V²
+new area / old area = (1/2)² = 1/4
+:::answer
+**One quarter** of the old area (and of the old weight of metal).
+```
 
 ## Voltage levels used in India
 
@@ -52,24 +108,34 @@ The price we pay: more insulation, taller towers and costly transformers and swi
 
 The frequency is **50 Hz** all over India.
 
+**Why is the generator voltage so low (only 11 to 25 kV)?** The voltage of an alternator is made inside its slots. Higher voltage needs thicker insulation in the slots, which leaves less room for copper and makes the machine bigger and costlier. So the alternator makes a "comfortable" voltage, and a **step-up transformer** (which is cheap to insulate, because it sits in oil) raises it for transmission.
+
+**Why come down in steps?** Each consumer needs a safe, low voltage, but a 400 kV line cannot go into a town street. So the voltage is lowered stage by stage: big lines to a city, smaller lines to an area, then a street, then a house. Each step is a **substation**.
+
 A **substation** changes the voltage from one level to another (step-up at the power station, step-down near the loads) and also holds the switchgear and protection.
 
 ## The grid: why we interconnect
 
 In the early days every city had its own power station. Today the power stations and loads of a whole region (even the whole country) are joined by transmission lines into one **interconnected system** called the **grid**. India's five regional grids were joined step by step; since the end of 2013 the whole country runs as **one national grid at one frequency** ("One Nation, One Grid, One Frequency").
 
-**Advantages of a large interconnected grid:**
+The biggest gain is easy to see in a picture. Offices use most power at noon, homes in the evening. Each area alone needs a plant big enough for its own peak. Joined together, the two peaks do not come at the same time, so the combined peak is much less than the sum of the two peaks.
 
-1. **Less reserve capacity is needed.** Each station keeps some spare capacity for breakdowns. In a grid, the stations share their reserves, so the total spare capacity can be smaller.
-2. **Diversity of loads.** Peak demands of different areas come at different times. So the maximum demand of the whole grid is less than the sum of the separate maximum demands. A **smaller total installed capacity can meet the same demand** (or the same installed capacity can meet a **higher** demand).
-3. **Economy (cheapest plants run most).** The most efficient, lowest-cost plants can be run at full load all the time and their energy sent wherever needed.
+![Two areas peak at different times, so the whole area's peak is less than the sum of the separate peaks](fig:c-ps1-diversity)
+
+**Advantages of a large interconnected grid** (each with its reason):
+
+1. **Less reserve capacity is needed.** Each station must keep spare capacity in case its biggest machine breaks down. Alone, every station keeps its own spare. Joined, they can lean on each other, just as neighbours share one spare ladder instead of each buying one. So the total spare capacity can be smaller.
+2. **Diversity of loads.** As the picture shows, peak demands of different areas come at different times. So the maximum demand of the whole grid is less than the sum of the separate maximum demands. A **smaller total installed capacity can meet the same demand** (or the same installed capacity can meet a **higher** demand).
+3. **Economy (cheapest plants run most).** The most efficient, lowest-cost plants can be run at full load all the time and their energy sent wherever needed. Costly plants run only for the peak.
 4. **Better co-ordination of hydro, thermal, nuclear and renewable plants.** For example, hydro power in the rainy season can be used to save coal; surplus solar at noon can be sent to other regions. This also saves (conserves) energy.
-5. **Better frequency control.** A large system has huge rotating mass (inertia). A sudden change of load in one place changes the frequency only a little, and many generators share the correction (load frequency control works better).
-6. **Higher reliability.** If one plant or line fails, power comes through other routes.
+5. **Better frequency control.** The frequency falls when the load is more than the generation, because the missing energy is taken from the spinning rotors, which slow down. A large grid has a huge total rotating mass (inertia), like a heavy flywheel. A sudden load change in one place then changes the frequency only a little, and many generators share the correction.
+6. **Higher reliability.** If one plant or line fails, power comes through other routes, like traffic taking another road when one is closed.
 
-**Disadvantages:** a big fault can spread across the system (cascade tripping, blackouts like July 2012 in North India); fault currents (fault levels) become higher, so circuit breakers must be stronger; operation needs central co-ordination (load despatch centres).
+**Disadvantages:** a big fault can spread across the system (cascade tripping, blackouts like July 2012 in North India); fault currents (fault levels) become higher, because every machine in the grid feeds into a fault, so circuit breakers must be stronger; operation needs central co-ordination (load despatch centres).
 
-> **Trap:** "Same total installed capacity can meet **lower** demands" is the wrong way round. Interconnection lets the same capacity meet **higher** demand. Read such statements slowly.
+```watchout
+"Same total installed capacity can meet **lower** demands" is the wrong way round. Interconnection lets the same capacity meet **higher** demand. Read such statements slowly.
+```
 
 ## Reliability, reserve and quality: three words that get mixed up
 
@@ -77,14 +143,26 @@ In the early days every city had its own power station. Today the power stations
 - **Reserve generating capacity:** the spare generating capacity kept above the maximum demand. It is one of the *means* of reliability, not the name of the ability itself.
 - **Power quality:** how "clean" the supply is at any instant: steady voltage, steady 50 Hz, a pure sine wave (no harmonics), no flicker.
 
-**Example 3.** "The ability to serve all demands without failure over long periods, due to interconnection and line redundancy, is called …" → **reliability**.
+A simple way to keep them apart: reliability asks "**is** the power there?"; quality asks "**how good** is it while it is there?"; reserve is one of the tools used to keep it there.
+
+```example Naming the ability
+:::given
+"The ability to serve all demands without failure over long periods, due to interconnection and line redundancy, is called …"
+:::find
+The correct word.
+:::step It is about supply without failure over a long time
+That is the definition of reliability, not reserve (a tool) and not quality (how clean the supply is).
+:::answer
+**Reliability.**
+```
 
 ## Summary of this topic
 
 - Power system = generation + transmission + distribution.
 - Main function: convert energy to electrical form and transmit it to consumers with maximum efficiency.
-- Line loss $\propto 1/V^2$ for the same power: that is why we transmit at high voltage.
-- Grid advantages: less reserve, diversity (less installed capacity for the same demand), economy, hydro-thermal-nuclear-renewable co-ordination, better frequency control, reliability.
+- For the same power: $I \propto 1/V$, so line loss $\propto 1/V^2$, and for the same loss the conductor volume $\propto 1/V^2$.
+- Generators make 11 to 25 kV (slot insulation limits it); transformers step it up and down.
+- Grid advantages: less reserve, diversity (less installed capacity for the same demand), economy, hydro-thermal-nuclear-renewable co-ordination, better frequency control, reliability. Drawback: higher fault levels, faults can spread.
 - Reliability = supply without failure over long periods.
 
 ## How the exam asks it
