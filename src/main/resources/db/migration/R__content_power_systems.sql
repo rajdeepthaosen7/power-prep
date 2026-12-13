@@ -2238,13 +2238,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps2-conductors-supports'), 1, 'Line conductors and supports', '## Main parts of an overhead line
 
-An overhead line carries power on bare conductors held high in the air. Its main parts are:
+An overhead line carries power on **bare** conductors held high in the air. Why bare? Because air is a free insulator. Wrapping hundreds of kilometres of wire in plastic rated for 400 kV would cost far more than simply holding the wire far away from everything else. So the whole design of an overhead line is about three jobs: carry the current, hold the wire up, and keep it away from the earthed tower.
 
 1. **Conductors:** carry the current (usually ACSR).
 2. **Supports:** poles or towers that hold the conductors up.
 3. **Insulators:** fixed to the supports; they hold the conductors and keep them insulated from the earthed support.
 4. **Cross-arms:** carry the insulators on the support.
-5. **Earth (ground) wire:** a steel wire at the top of the tower that shields the line from lightning.
+5. **Earth (ground) wire:** a steel wire at the top of the tower. Lightning strikes the highest thing around, so this wire takes the strike and leads it to earth through the tower, instead of letting it hit a phase conductor.
 6. **Others:** lightning arresters, vibration dampers, fuses and isolating switches, phase plates, danger plates.
 
 ## Conductor materials
@@ -2252,6 +2252,8 @@ An overhead line carries power on bare conductors held high in the air. Its main
 ```definition
 A good line conductor should have **high conductivity**, **high tensile strength** (so it can hang across long spans), **low weight per metre**, **low cost** and should not rust or corrode.
 ```
+
+These wishes pull against each other. The best conductor (silver, then copper) is heavy and costly. The strongest wire (steel) conducts poorly. No single metal wins, which is why the winner, ACSR, is two metals working together.
 
 ```formula
 | Material | Good points | Weak points | Use |
@@ -2263,11 +2265,81 @@ A good line conductor should have **high conductivity**, **high tensile strength
 | Galvanised steel | very strong, cheap | poor conductivity | earth wire, stay wire, very long river spans |
 ```
 
+### Why aluminium beats copper on a line, even though copper conducts better
+
+Take two wires with the **same resistance per kilometre**. Resistance is $R = \rho l / A$, so for equal $R$ and equal length, the area must be in the ratio of the resistivities:
+
+$$\frac{A_\text{Al}}{A_\text{Cu}} = \frac{\rho_\text{Al}}{\rho_\text{Cu}} \approx \frac{2.8}{1.7} \approx 1.65$$
+
+The aluminium wire must be about 1.65 times thicker in area. Now weigh them. Mass = density × area × length, and aluminium''s density (2.7 g/cm³) is about 0.3 of copper''s (8.9 g/cm³):
+
+$$\frac{m_\text{Al}}{m_\text{Cu}} \approx 1.65 \times 0.30 \approx 0.5$$
+
+So for the same job, aluminium is **half the weight**. Lighter wire means lighter towers, and aluminium is also cheaper per kilogram. And the thicker aluminium wire has a bonus: a larger diameter means a weaker electric field at its surface, so **less corona** (lesson 5 shows why).
+
+```example Same resistance, how much lighter?
+:::given
+A copper line needs a conductor of 100 mm² area. Take $\rho_\text{Al}/\rho_\text{Cu} = 1.6$ and density ratio 2.7 / 8.9.
+:::find
+Area and relative weight of an aluminium conductor with the same resistance.
+:::step Same R means area in the ratio of resistivity
+$A_\text{Al} = 1.6 \times 100 = 160$ mm²
+:::step Weight ratio = area ratio × density ratio
+$1.6 \times 2.7 / 8.9 = 1.6 \times 0.303 = 0.49$
+:::answer
+Aluminium needs **160 mm²** but weighs only **about half** as much as the copper conductor.
+```
+
+### ACSR: two metals, each doing what it is good at
+
+![ACSR cross-section: steel strands in the centre (grey), aluminium strands around them (blue)](fig:c-ps2-acsr)
+
+Aluminium alone is weak; a long span of it would stretch and sag too much. So we put a few **steel** strands in the middle to take the pull, and wrap **aluminium** strands around them to carry the current. Why is the steel inside and not outside?
+
+- **Current crowds to the outside of a conductor at 50 Hz** (skin effect). The outer layers carry most of the current, so the good conductor must sit there.
+- Steel conducts poorly and is magnetic. Placed outside, it would carry current badly and heat up. Inside, it carries almost no current and just does the mechanical work.
+- The aluminium on the outside also covers the steel and protects it from rain.
+
+Think of a rope with a strong nylon core and a soft cotton cover: the core takes the load, the cover does the work you touch.
+
+### Why stranded, and the $3n^2 - 3n + 1$ rule
+
+A solid rod 30 mm thick would be stiff, impossible to wind on a drum, and would crack where it bends in the wind. Many thin wires twisted together bend easily, just as a rope bends where a rod would not.
+
+Now count the strands. Round wires of equal size pack around a centre wire like coins around a coin: exactly **6** fit in the first ring. Each new ring is one wire-width bigger in radius, so its circumference has room for 6 more wires than the ring inside it. So the layers hold
+
+$$1,\ 6,\ 12,\ 18,\ \dots \qquad \text{layer } k \text{ (for } k \ge 2) \text{ holds } 6(k-1)$$
+
+Add them up for $n$ layers:
+
+$$N = 1 + 6(1 + 2 + \dots + (n-1)) = 1 + 6\cdot\frac{(n-1)n}{2} = 3n^2 - 3n + 1$$
+
+```formula
+Strands in a conductor of $n$ layers (centre wire = layer 1):
+$$N = 3n^2 - 3n + 1 \qquad\Rightarrow\qquad 7,\ 19,\ 37,\ 61, \dots$$
+Overall diameter $D = (2n - 1)\,d$, where $d$ is the diameter of one strand.
+```
+
+The diameter rule comes from the same picture: going straight across the centre you pass through the centre wire once and through each outer layer twice, so $1 + 2(n-1) = 2n - 1$ strand widths.
+
+```example Strands and diameter of a 3-layer conductor
+:::given
+A stranded conductor has 3 layers (including the centre), each strand 3 mm in diameter.
+:::find
+Number of strands and overall diameter.
+:::step Count: 1 + 6 + 12
+$N = 3(3)^2 - 3(3) + 1 = 27 - 9 + 1 = 19$
+:::step Diameter: (2n − 1) strand widths
+$D = (2 \times 3 - 1) \times 3 = 15$ mm
+:::answer
+**19 strands**, overall diameter **15 mm**.
+```
+
 ```remember
-- In **ACSR** the **inner (core) strands are steel** and the **outer strands are aluminium**. Current flows mostly in the aluminium.
-- For the same resistance, an aluminium conductor has a **larger diameter** than copper. A larger diameter lowers the surface voltage gradient, so there is **less corona**.
-- Conductors are **stranded** (many thin wires twisted together) to make them flexible. With $n$ layers (counting the centre wire as layer 1) the number of strands is $3n^2 - 3n + 1$: 7, 19, 37, 61, …
-- A **hollow conductor** has a larger radius for the same cross-section of metal, so it has less corona (and less skin effect).
+- In **ACSR** the **inner (core) strands are steel** and the **outer strands are aluminium**. Current flows mostly in the aluminium, because of skin effect and because steel conducts poorly.
+- For the same resistance, an aluminium conductor has a **larger diameter** than copper but about **half the weight**. The larger diameter lowers the surface voltage gradient, so there is **less corona**.
+- Strands with $n$ layers: $3n^2 - 3n + 1$ (7, 19, 37, 61); diameter $(2n-1)d$.
+- A **hollow conductor** has a larger radius for the same metal, so it has less corona, and the metal sits where the current is (less skin effect).
 ```
 
 ## Line supports
@@ -2281,22 +2353,29 @@ A good line conductor should have **high conductivity**, **high tensile strength
 | **Steel lattice towers** | all high-voltage transmission (66 kV and above), long spans (200–400 m) |
 ```
 
+**Why lattice towers for high voltage?** High voltage needs the wire high above the ground and far from the tower body, so the support must be tall and wide. A solid steel column that tall would be very heavy. A lattice of angle-iron members gives the same stiffness with a fraction of the steel, the same reason a bridge truss is made of triangles. Fewer, taller towers also allow long spans (300 m or more), so fewer insulators and foundations per kilometre.
+
+**Why not one huge span with no towers?** The sag (lesson 2) grows as the **square** of the span. Double the span and the wire droops four times as far, so the tower would need to be much taller. Somewhere there is a cheapest span; for most lines it lands at a few hundred metres.
+
 ```remember
 - A support must be strong, light, cheap, long-lasting and easy to reach for line work.
-- **Vibration dampers** (Stockbridge dampers) are fixed near the clamps to stop wind-driven ("aeolian") vibration, which can break strands at the clamp.
+- **Vibration dampers** (Stockbridge dampers) are fixed near the clamps. A steady light wind sheds little whirls off the wire that make it shake up and down many times a second ("aeolian" vibration). Each shake bends the strands at the clamp, and thousands of bends a day break them by fatigue, like bending a paper clip back and forth. The damper''s swinging weights soak up that energy.
 - **Spacing** between conductors must be enough to avoid flashover when conductors swing in the wind; it grows with voltage.
 - Higher voltage needs taller towers (more ground clearance), more insulator discs and wider spacing.
 ```
 
 ```watchout
 - In ACSR it is the **steel** that is in the **centre**, not the aluminium.
-- Aluminium is not chosen for higher conductivity (copper is better); it is chosen because it is cheaper and lighter, and its larger diameter reduces corona.
+- Aluminium is not chosen for higher conductivity (copper is better); it is chosen because, for the same resistance, it is about half the weight and cheaper, and its larger diameter reduces corona.
+- In $3n^2 - 3n + 1$, the centre wire counts as layer 1. A conductor described as "two layers around a centre wire" has $n = 3$.
 ```
 
 ## Summary of this topic
 
-- Line = conductors + supports + insulators + cross-arms + earth wire.
-- ACSR: steel core for strength, aluminium outside for conduction.
+- Line = conductors + supports + insulators + cross-arms + earth wire. Bare wire, because air is the cheapest insulator.
+- Same resistance: aluminium is 1.6 times the area but half the weight of copper.
+- ACSR: steel core for strength, aluminium outside where the current flows.
+- Strands $3n^2 - 3n + 1$, because each layer holds 6 more than the one inside.
 - Steel lattice towers for transmission; wooden, steel or RCC poles for distribution.
 - Larger diameter (aluminium, ACSR, hollow) means less corona.
 
@@ -2305,13 +2384,63 @@ A good line conductor should have **high conductivity**, **high tensile strength
 ```remember
 - ACSR: aluminium carries the current, the steel core gives strength. Most used for transmission.
 - Supports: wooden and RCC poles for low voltage; steel towers for high voltage.
+- Strand count: 7, 19, 37, 61 for 2, 3, 4, 5 layers.
 ```
 
 **Typical GATE-style question:** *"In an ACSR conductor, the steel core is there to…"* **Give mechanical strength.**
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps2-conductors-supports') AND cs.slug = 'main'), 'c-ps2-acsr', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 240">
+<circle cx="120.0" cy="120.0" r="14.0" stroke="#8a8f98" stroke-width="1.2" fill="#8a8f98" fill-opacity="0.35"/>
+<circle cx="147.1" cy="127.2" r="14.0" stroke="#8a8f98" stroke-width="1.2" fill="#8a8f98" fill-opacity="0.35"/>
+<circle cx="127.3" cy="147.0" r="14.0" stroke="#8a8f98" stroke-width="1.2" fill="#8a8f98" fill-opacity="0.35"/>
+<circle cx="100.2" cy="139.8" r="14.0" stroke="#8a8f98" stroke-width="1.2" fill="#8a8f98" fill-opacity="0.35"/>
+<circle cx="92.9" cy="112.8" r="14.0" stroke="#8a8f98" stroke-width="1.2" fill="#8a8f98" fill-opacity="0.35"/>
+<circle cx="112.7" cy="93.0" r="14.0" stroke="#8a8f98" stroke-width="1.2" fill="#8a8f98" fill-opacity="0.35"/>
+<circle cx="139.8" cy="100.2" r="14.0" stroke="#8a8f98" stroke-width="1.2" fill="#8a8f98" fill-opacity="0.35"/>
+<circle cx="176.0" cy="120.0" r="14.0" stroke="#2f6bff" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.35"/>
+<circle cx="168.5" cy="148.0" r="14.0" stroke="#2f6bff" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.35"/>
+<circle cx="148.0" cy="168.5" r="14.0" stroke="#2f6bff" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.35"/>
+<circle cx="120.0" cy="176.0" r="14.0" stroke="#2f6bff" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.35"/>
+<circle cx="92.0" cy="168.5" r="14.0" stroke="#2f6bff" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.35"/>
+<circle cx="71.5" cy="148.0" r="14.0" stroke="#2f6bff" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.35"/>
+<circle cx="64.0" cy="120.0" r="14.0" stroke="#2f6bff" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.35"/>
+<circle cx="71.5" cy="92.0" r="14.0" stroke="#2f6bff" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.35"/>
+<circle cx="92.0" cy="71.5" r="14.0" stroke="#2f6bff" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.35"/>
+<circle cx="120.0" cy="64.0" r="14.0" stroke="#2f6bff" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.35"/>
+<circle cx="148.0" cy="71.5" r="14.0" stroke="#2f6bff" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.35"/>
+<circle cx="168.5" cy="92.0" r="14.0" stroke="#2f6bff" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.35"/>
+<circle cx="201.2" cy="141.6" r="14.0" stroke="#2f6bff" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.35"/>
+<circle cx="188.9" cy="168.1" r="14.0" stroke="#2f6bff" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.35"/>
+<circle cx="168.3" cy="188.7" r="14.0" stroke="#2f6bff" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.35"/>
+<circle cx="141.9" cy="201.1" r="14.0" stroke="#2f6bff" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.35"/>
+<circle cx="112.8" cy="203.7" r="14.0" stroke="#2f6bff" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.35"/>
+<circle cx="84.6" cy="196.2" r="14.0" stroke="#2f6bff" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.35"/>
+<circle cx="60.7" cy="179.5" r="14.0" stroke="#2f6bff" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.35"/>
+<circle cx="43.9" cy="155.6" r="14.0" stroke="#2f6bff" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.35"/>
+<circle cx="36.3" cy="127.5" r="14.0" stroke="#2f6bff" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.35"/>
+<circle cx="38.8" cy="98.4" r="14.0" stroke="#2f6bff" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.35"/>
+<circle cx="51.1" cy="71.9" r="14.0" stroke="#2f6bff" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.35"/>
+<circle cx="71.7" cy="51.3" r="14.0" stroke="#2f6bff" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.35"/>
+<circle cx="98.1" cy="38.9" r="14.0" stroke="#2f6bff" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.35"/>
+<circle cx="127.2" cy="36.3" r="14.0" stroke="#2f6bff" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.35"/>
+<circle cx="155.4" cy="43.8" r="14.0" stroke="#2f6bff" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.35"/>
+<circle cx="179.3" cy="60.5" r="14.0" stroke="#2f6bff" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.35"/>
+<circle cx="196.1" cy="84.4" r="14.0" stroke="#2f6bff" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.35"/>
+<circle cx="203.7" cy="112.5" r="14.0" stroke="#2f6bff" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.35"/>
+<text x="270.0" y="55.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="bold">steel core (grey):</text>
+<text x="270.0" y="72.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">7 strands, strength</text>
+<text x="270.0" y="110.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="bold">aluminium (blue):</text>
+<text x="270.0" y="127.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">12 + 18 = 30 strands,</text>
+<text x="270.0" y="144.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">carry the current</text>
+<text x="270.0" y="190.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">layers 1, 6, 12, 18:</text>
+<text x="270.0" y="207.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">each adds 6 more</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps2-sag'), 1, 'Sag and tension', '## Why a line sags
 
-A conductor hung between two supports cannot be pulled perfectly straight: that would need an infinite tension. So it hangs in a curve. The vertical drop of the lowest point below the line joining the supports is the **sag**.
+Hang a washing line and pull it as hard as you can. It still droops in the middle. Why can''t you pull it straight?
+
+The wire has weight, which pulls **down**. The only thing holding it up is the tension at the ends, and tension acts **along** the wire. If the wire were perfectly straight and level, the tension would be purely sideways, with no upward part at all to hold the weight. To get even a tiny upward part from a nearly flat wire, the tension must be enormous. A perfectly straight wire would need **infinite** tension. So every real line hangs in a curve, and the drop of its lowest point below the line joining the supports is the **sag**.
 
 ![A conductor between two supports at the same level: span l, sag S and ground clearance](fig:c-ps2-sag)
 
@@ -2323,10 +2452,33 @@ A conductor hung between two supports cannot be pulled perfectly straight: that 
 - Sag **increases with temperature** (the conductor expands) and **decreases in cold weather** (it shrinks and the tension rises). Lines are strung by **stringing charts** that give sag and tension for each temperature.
 ```
 
-## Supports at the same level
+## Finding the shape of the wire
+
+Put the origin at the lowest point O. Cut out the piece of wire from O to some point P that is a horizontal distance $x$ away and a height $y$ above O. That piece is in balance under three forces:
+
+![Free body of the piece from the lowest point O to a point P: tension T at O, weight w x at the middle, and the tension at P](fig:c-ps2-sag-fbd)
+
+1. At O the wire is level, so the pull there is **horizontal**: tension $T$.
+2. The **weight** of the piece. Real sags are small (2 to 10 m on a 300 m span), so the wire''s length is almost exactly $x$. Its weight is $w x$, acting at its middle, a distance $x/2$ from O.
+3. The **tension at P**, along the wire there. We do not know it, so we take moments about P to get rid of it.
+
+Moments about P must balance. $T$ acts at a vertical distance $y$ below P; the weight acts at a horizontal distance $x/2$ from P:
+
+$$T \cdot y = (w x)\cdot\frac{x}{2} \qquad\Rightarrow\qquad y = \frac{w x^2}{2T}$$
+
+The wire hangs as a **parabola**. (The exact curve is a catenary, but for small sags the two match to well within a centimetre.)
+
+### Supports at the same level
+
+With both supports at the same height, the lowest point is at mid-span. The support is at $x = l/2$, and there the height above O is the sag:
+
+$$S = \frac{w (l/2)^2}{2T} = \frac{w l^2}{8T}$$
+
+Read the formula like a story: a heavier wire ($w$ up) sags more; a tighter wire ($T$ up) sags less; and the span enters **squared**, because a longer span both adds more weight **and** gives that weight a longer lever arm.
 
 ```formula
-- Sag: $S = \dfrac{wl^2}{8T}$
+- Shape: $y = \dfrac{w x^2}{2T}$ (from the lowest point)
+- Sag, equal supports: $S = \dfrac{wl^2}{8T}$
   - $w$ = weight of the conductor per unit length (N/m or kg/m), $l$ = span, $T$ = tension at the lowest point.
 - Length of conductor in one span: $L = l + \dfrac{8S^2}{3l}$
 - Sag is proportional to $l^2$: **doubling the span makes the sag four times**.
@@ -2344,15 +2496,54 @@ $S = \dfrac{0.6 \times 40\,000}{8 \times 1500} = \dfrac{24\,000}{12\,000}$
 :::answer $\ans{S = 2\ \text{m}}$
 ```
 
+### Where the length formula comes from
+
+A tiny piece of the curve with horizontal width $dx$ has length $\sqrt{dx^2 + dy^2} = dx\sqrt{1 + (dy/dx)^2}$. The slope is small, and for small $u$, $\sqrt{1+u^2} \approx 1 + u^2/2$. With $dy/dx = wx/T$:
+
+$$\text{half length} \approx \int_0^{l/2}\left(1 + \frac{w^2x^2}{2T^2}\right)dx = \frac{l}{2} + \frac{w^2 l^3}{48 T^2}$$
+
+Double it for the whole span, and swap $w/T = 8S/l^2$ (from the sag formula):
+
+$$L = l + \frac{w^2 l^3}{24T^2} = l + \frac{8S^2}{3l}$$
+
+This has a surprising lesson. On a 200 m span with 2 m sag, $L = 200 + 8(4)/600 = 200.053$ m: only **5 cm** of extra wire makes the whole 2 m sag. Turn it round: if a hot day stretches the wire by just a few centimetres, the sag grows by tens of centimetres. That is why sag is so sensitive to temperature, and why lines are strung from a chart for the day''s temperature.
+
+```example A few centimetres of wire, a lot of sag
+:::given
+Span 200 m. On a cold morning the sag is 2 m. By afternoon the wire has expanded so that its length is 200.090 m (ignore any change in stretch).
+:::find
+The new sag.
+:::step Extra length over the span
+$L - l = 0.090$ m
+:::step Use $L - l = 8S^2/3l$
+$S^2 = \dfrac{3 \times 200 \times 0.090}{8} = 6.75$
+:::step Square root
+$S = 2.6$ m
+:::answer
+Only 3.7 cm more wire than the morning''s 200.053 m, yet the sag grows from 2 m to about **2.6 m**.
+```
+
 ## Supports at different levels
 
-On hills the two supports are at different heights. The lowest point O is no longer at the middle; it moves towards the **lower** support.
+On hills the two supports are at different heights. The wire still hangs as the same parabola $y = wx^2/2T$; we just see a different stretch of it. The higher support is further up the curve, so it must be further along it: the lowest point O moves towards the **lower** support.
+
+![Supports at different levels: the lowest point O is nearer the lower support; S1 and S2 are measured from O](fig:c-ps2-unequal)
+
+Let O be $x_1$ from the lower support and $x_2$ from the higher one. Two facts fix them:
+
+1. The two pieces fill the span: $x_1 + x_2 = l$.
+2. Each support sits on the parabola, and their heights differ by $h$:
+$$S_2 - S_1 = \frac{w x_2^2}{2T} - \frac{w x_1^2}{2T} = \frac{w}{2T}(x_2 - x_1)(x_2 + x_1) = h$$
+
+Put $x_1 + x_2 = l$ into the second fact: $x_2 - x_1 = \dfrac{2Th}{wl}$. Now we know the sum and the difference, so each one is half of (sum ± difference):
 
 ```formula
 - Let the span be $l$, the difference in height of the supports $h$.
 - Horizontal distance of O from the lower support: $x_1 = \dfrac{l}{2} - \dfrac{Th}{wl}$; from the higher support: $x_2 = \dfrac{l}{2} + \dfrac{Th}{wl}$.
 - Sags measured from each support: $S_1 = \dfrac{wx_1^2}{2T}$, $S_2 = \dfrac{wx_2^2}{2T}$, with $S_2 - S_1 = h$.
 ```
+
+The shift $Th/(wl)$ makes sense: a bigger height difference $h$ pushes O further over, and so does a tighter, flatter wire (large $T$), since a flat parabola has to travel a long way sideways to climb a given height.
 
 ```example Worked example 2: unequal supports
 Span 300 m, $w = 1$ kg/m, $T = 2250$ kg, one support 6 m higher than the other. Find the sag from the lower support.
@@ -2367,27 +2558,59 @@ $S_1 = \dfrac{1 \times 105^2}{2 \times 2250} = \dfrac{11\,025}{4500} = 2.45\ \te
 :::answer $\ans{S_1 = 2.45\ \text{m}}$ (check: $x_2 = 195$ m, $S_2 = 8.45$ m, and $S_2 - S_1 = 6$ m ✓)
 ```
 
+```watchout
+If $\dfrac{Th}{wl}$ comes out **larger than** $\dfrac{l}{2}$, then $x_1$ is negative. That is not an error: it means the lowest point of the parabola lies outside the span, beyond the lower support. The wire climbs all the way from the lower support to the higher one, with no dip in between (common on steep hill crossings).
+```
+
 ## Effect of wind and ice
+
+![Ice of thickness t makes the conductor heavier; wind pushes it sideways; the two add as a right-angled triangle](fig:c-ps2-wind-ice)
+
+**Ice adds weight.** A ring of ice of thickness $t$ round a wire of diameter $d$ has outer diameter $d + 2t$. Its cross-section is the big circle minus the small one:
+
+$$\frac{\pi}{4}\left[(d+2t)^2 - d^2\right] = \frac{\pi}{4}\left[4dt + 4t^2\right] = \pi t(d + t)$$
+
+Multiply by the density of ice to get its weight per metre.
+
+**Wind pushes sideways.** Wind pressure $p$ acts on the shadow the iced wire throws, which is $(d + 2t)$ wide for each metre of length. So the sideways force per metre is $p(d + 2t)$.
+
+**Adding them.** The weight is straight down; the wind is straight across. Two forces at right angles add by Pythagoras. The wire then hangs in the plane of this resultant, tilted by angle $\theta$ from the vertical, like a pendulum blown sideways. The sag formula gives the sag along that tilted plane; its vertical part is $S\cos\theta$.
 
 ```formula
 - Ice of radial thickness $t$ on a conductor of diameter $d$ adds weight $w_i = \rho_{\text{ice}} \cdot \pi t(d + t)$ per metre.
 - Wind of pressure $p$ (per unit projected area) pushes sideways with $w_w = p(d + 2t)$ per metre.
 - Total (resultant) weight per metre: $w_t = \sqrt{(w + w_i)^2 + w_w^2}$.
-- Sag in the slant direction: $S = \dfrac{w_tl^2}{8T}$; **vertical sag** $= S\cos\theta$, where $\tan\theta = \dfrac{w_w}{w + w_i}$.
+- Sag in the slant direction: $S = \dfrac{w_tl^2}{8T}$; **vertical sag** $= S\cos\theta$, where $\tan\theta = \dfrac{w_w}{w + w_i}$ and $\cos\theta = \dfrac{w + w_i}{w_t}$.
+```
+
+```example Worked example 3: wind and ice together
+The line of example 1 ($w = 0.6$ kg/m, $l = 200$ m, $T = 1500$ kg) carries ice weighing 0.4 kg/m and feels a wind force of 0.75 kg/m.
+:::given $\given{w + w_i = 1.0\ \text{kg/m}},\ \given{w_w = 0.75\ \text{kg/m}}$
+:::find Slant sag and vertical sag
+:::step Resultant weight by Pythagoras.
+$w_t = \sqrt{1.0^2 + 0.75^2} = \sqrt{1.5625} = 1.25\ \text{kg/m}$
+:::step Slant sag.
+$S = \dfrac{1.25 \times 40\,000}{8 \times 1500} = 4.17\ \text{m}$
+:::step Vertical part.
+$\cos\theta = \dfrac{1.0}{1.25} = 0.8$, so $S\cos\theta = 3.33\ \text{m}$
+:::answer $\ans{S = 4.17\ \text{m}}$ along the tilt, $\ans{3.33\ \text{m}}$ vertically, against 2 m on a calm, ice-free day. This worst case is what sets the tower height.
 ```
 
 ```watchout
 - Sag goes with the **square** of the span: double span → 4 times sag, not 2 times.
 - With wind, the conductor swings sideways: the vertical sag is $S\cos\theta$, smaller than the slant sag $S$.
 - On unequal supports the lowest point is nearer the **lower** support.
+- Ice adds to the **weight** (vertical); wind adds a **sideways** force. Never add wind to weight directly; combine them by Pythagoras.
 ```
 
 ## Summary of this topic
 
-- $S = \dfrac{wl^2}{8T}$; $L = l + \dfrac{8S^2}{3l}$.
+- A straight wire would need infinite tension, so every line sags.
+- Moments on the piece from O: $Ty = wx \cdot x/2$, so the wire is a parabola $y = wx^2/2T$.
+- $S = \dfrac{wl^2}{8T}$; $L = l + \dfrac{8S^2}{3l}$ (a few cm of extra wire makes metres of sag).
 - Maximum sag decides ground clearance and tower height.
-- Sag rises with temperature, ice and span (as $l^2$).
-- Unequal supports: $x_{1,2} = \dfrac{l}{2} \mp \dfrac{Th}{wl}$, $S = \dfrac{wx^2}{2T}$.
+- Unequal supports: sum $x_1 + x_2 = l$, difference $2Th/wl$, so $x_{1,2} = \dfrac{l}{2} \mp \dfrac{Th}{wl}$, and $S = \dfrac{wx^2}{2T}$.
+- Wind and ice: $w_t = \sqrt{(w + w_i)^2 + w_w^2}$, vertical sag $S\cos\theta$.
 
 ## How the exam asks it
 
@@ -2424,9 +2647,77 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="352.0" y="155.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">ground clearance</text>
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps2-sag') AND cs.slug = 'main'), 'c-ps2-sag-fbd', '<svg xmlns="http://www.w3.org/2000/svg" width="390" viewBox="0 0 390 280">
+<g transform="translate(0,40)">
+<polyline points="60.0,190.0 65.0,189.9 70.0,189.7 75.0,189.4 80.0,188.9 85.0,188.2 90.0,187.5 95.0,186.6 100.0,185.5 105.0,184.3 110.0,183.0 115.0,181.5 120.0,179.9 125.0,178.2 130.0,176.3 135.0,174.2 140.0,172.1 145.0,169.8 150.0,167.3 155.0,164.7 160.0,162.0 165.0,159.1 170.0,156.1 175.0,153.0 180.0,149.7 185.0,146.2 190.0,142.7 195.0,139.0 200.0,135.1 205.0,131.1 210.0,127.0 215.0,122.7 220.0,118.3 225.0,113.8 230.0,109.1 235.0,104.2 240.0,99.3 245.0,94.2 250.0,88.9 255.0,83.5 260.0,78.0 265.0,72.3 270.0,66.5 275.0,60.6 280.0,54.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="60.0" cy="190.0" r="4" fill="currentColor"/>
+<text x="56.0" y="206.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">O (lowest point)</text>
+<line x1="60.0" y1="190.0" x2="19.0" y2="190.0" stroke="#e5484d" stroke-width="2"/><polygon points="10.0,190.0 19.0,185.9 19.0,194.1" fill="#e5484d"/>
+<text x="10.0" y="178.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">T</text>
+<circle cx="280.0" cy="54.5" r="4" fill="currentColor"/>
+<text x="288.0" y="60.5" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="bold">P</text>
+<line x1="280.0" y1="54.5" x2="302.7" y2="26.5" stroke="#e5484d" stroke-width="2"/><polygon points="308.4,19.5 305.8,29.1 299.5,24.0" fill="#e5484d"/>
+<text x="320.0" y="2.5" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">tension at P</text>
+<line x1="170.0" y1="126.1" x2="170.0" y2="173.1" stroke="#2f6bff" stroke-width="2"/><polygon points="170.0,182.1 165.9,173.1 174.1,173.1" fill="#2f6bff"/>
+<text x="164.0" y="122.1" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">weight w x, acting at x/2</text>
+<line x1="60.0" y1="220.0" x2="280.0" y2="220.0" stroke="#8a8f98" stroke-width="1"/>
+<text x="170.0" y="232.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">x</text>
+<line x1="310.0" y1="54.5" x2="310.0" y2="190.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="60.0" y1="190.0" x2="314.0" y2="190.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="318.0" y="122.2" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">y</text>
+</g>
+<text x="195.0" y="18.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">take moments about P:  T · y = (w x) · x/2</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps2-sag') AND cs.slug = 'main'), 'c-ps2-unequal', '<svg xmlns="http://www.w3.org/2000/svg" width="400" viewBox="0 0 400 305">
+<polyline points="40.0,150.0 43.0,154.3 46.0,158.5 49.0,162.6 52.0,166.5 55.0,170.3 58.0,174.0 61.0,177.6 64.0,181.1 67.0,184.5 70.0,187.7 73.0,190.8 76.0,193.8 79.0,196.7 82.0,199.4 85.0,202.1 88.0,204.6 91.0,207.0 94.0,209.3 97.0,211.4 100.0,213.5 103.0,215.4 106.0,217.2 109.0,218.9 112.0,220.5 115.0,221.9 118.0,223.2 121.0,224.4 124.0,225.5 127.0,226.5 130.0,227.4 133.0,228.1 136.0,228.7 139.0,229.2 142.0,229.6 145.0,229.8 148.0,230.0 151.0,230.0 154.0,229.9 157.0,229.7 160.0,229.3 163.0,228.9 166.0,228.3 169.0,227.6 172.0,226.8 175.0,225.9 178.0,224.8 181.0,223.6 184.0,222.4 187.0,220.9 190.0,219.4 193.0,217.8 196.0,216.0 199.0,214.1 202.0,212.1 205.0,210.0 208.0,207.8 211.0,205.4 214.0,202.9 217.0,200.3 220.0,197.6 223.0,194.8 226.0,191.8 229.0,188.7 232.0,185.5 235.0,182.2 238.0,178.8 241.0,175.2 244.0,171.6 247.0,167.8 250.0,163.9 253.0,159.9 256.0,155.7 259.0,151.4 262.0,147.1 265.0,142.6 268.0,137.9 271.0,133.2 274.0,128.3 277.0,123.4 280.0,118.3 283.0,113.0 286.0,107.7 289.0,102.3 292.0,96.7 295.0,91.0 298.0,85.2 301.0,79.2 304.0,73.2 307.0,67.0 310.0,60.7 313.0,54.3 316.0,47.8 319.0,41.2 322.0,34.4 325.0,27.5 328.0,20.5 331.0,13.4 334.0,6.2 337.0,-1.2 340.0,-8.7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="40.0" y1="130.0" x2="40.0" y2="270.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="340.0" y1="-28.7" x2="340.0" y2="270.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="150.0" cy="230.0" r="4" fill="#e5484d"/>
+<text x="150.0" y="246.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">O</text>
+<line x1="40.0" y1="230.0" x2="370.0" y2="230.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="40.0" y1="150.0" x2="70.0" y2="150.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="340.0" y1="-8.7" x2="370.0" y2="-8.7" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="60.0" y1="190.0" x2="60.0" y2="159.0" stroke="#2f6bff" stroke-width="1.4"/><polygon points="60.0,152.0 63.1,159.0 56.9,159.0" fill="#2f6bff"/>
+<line x1="60.0" y1="190.0" x2="60.0" y2="221.0" stroke="#2f6bff" stroke-width="1.4"/><polygon points="60.0,228.0 56.9,221.0 63.1,221.0" fill="#2f6bff"/>
+<text x="66.0" y="218.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">S1</text>
+<line x1="362.0" y1="110.7" x2="362.0" y2="0.3" stroke="#2f6bff" stroke-width="1.4"/><polygon points="362.0,-6.7 365.1,0.3 358.9,0.3" fill="#2f6bff"/>
+<line x1="362.0" y1="110.7" x2="362.0" y2="221.0" stroke="#2f6bff" stroke-width="1.4"/><polygon points="362.0,228.0 358.9,221.0 365.1,221.0" fill="#2f6bff"/>
+<text x="368.0" y="110.7" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">S2</text>
+<line x1="40.0" y1="255.0" x2="150.0" y2="255.0" stroke="#8a8f98" stroke-width="1"/>
+<text x="95.0" y="267.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">x1</text>
+<line x1="150.0" y1="255.0" x2="340.0" y2="255.0" stroke="#8a8f98" stroke-width="1"/>
+<text x="245.0" y="267.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">x2</text>
+<text x="34.0" y="124.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">lower support</text>
+<text x="346.0" y="-34.7" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">higher support</text>
+<text x="200.0" y="290.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">S2 − S1 = h, and x1 + x2 = l</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps2-sag') AND cs.slug = 'main'), 'c-ps2-wind-ice', '<svg xmlns="http://www.w3.org/2000/svg" width="400" viewBox="0 0 400 225">
+<circle cx="90.0" cy="110.0" r="50.0" stroke="#0f9d9a" stroke-width="1.6" fill="#0f9d9a" fill-opacity="0.15"/>
+<circle cx="90.0" cy="110.0" r="22.0" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.5"/>
+<text x="90.0" y="110.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">d</text>
+<text x="90.0" y="172.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#0f9d9a">ice of thickness t</text>
+<text x="90.0" y="186.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">outer diameter d + 2t</text>
+<line x1="5.0" y1="80.0" x2="27.0" y2="80.0" stroke="#8e4ec6" stroke-width="1.4"/><polygon points="34.0,80.0 27.0,83.2 27.0,76.8" fill="#8e4ec6"/>
+<line x1="5.0" y1="100.0" x2="27.0" y2="100.0" stroke="#8e4ec6" stroke-width="1.4"/><polygon points="34.0,100.0 27.0,103.2 27.0,96.8" fill="#8e4ec6"/>
+<line x1="5.0" y1="120.0" x2="27.0" y2="120.0" stroke="#8e4ec6" stroke-width="1.4"/><polygon points="34.0,120.0 27.0,123.2 27.0,116.8" fill="#8e4ec6"/>
+<line x1="5.0" y1="140.0" x2="27.0" y2="140.0" stroke="#8e4ec6" stroke-width="1.4"/><polygon points="34.0,140.0 27.0,143.2 27.0,136.8" fill="#8e4ec6"/>
+<text x="20.0" y="60.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">wind</text>
+<line x1="230.0" y1="40.0" x2="230.0" y2="171.0" stroke="#2f6bff" stroke-width="2.4"/><polygon points="230.0,180.0 225.9,171.0 234.1,171.0" fill="#2f6bff"/>
+<text x="224.0" y="110.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">w + wi</text>
+<line x1="230.0" y1="180.0" x2="311.0" y2="180.0" stroke="#8e4ec6" stroke-width="2.4"/><polygon points="320.0,180.0 311.0,184.1 311.0,175.9" fill="#8e4ec6"/>
+<text x="275.0" y="196.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">ww (wind)</text>
+<line x1="230.0" y1="40.0" x2="315.1" y2="172.4" stroke="#e5484d" stroke-width="2.6"/><polygon points="320.0,180.0 311.7,174.6 318.5,170.2" fill="#e5484d"/>
+<text x="286.0" y="96.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">wt</text>
+<path d="M 230 74 A 34 34 0 0 0 248.4 68.6" stroke="currentColor" stroke-width="1.2" fill="none"/>
+<text x="238.0" y="88.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">θ</text>
+<text x="275.0" y="212.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">wt = √((w + wi)² + ww²)</text>
+</svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps2-insulators'), 1, 'Insulator types and materials', '## What an insulator must do
 
-The tower is earthed. The insulator holds the live conductor on the tower and stops current leaking to earth.
+The tower is earthed. The insulator holds the live conductor on the tower and stops current leaking to earth. So it has two jobs at once: a **mechanical** job (hold up hundreds of kilograms of wire in wind and ice) and an **electrical** job (stand between full line voltage and earth without letting current through). Each wish in the list below comes from one of those two jobs.
 
 ```definition
 A good insulator should have:
@@ -2435,6 +2726,43 @@ A good insulator should have:
 - a non-porous surface, free from cracks and impurities, so that moisture and gases cannot enter;
 - **puncture strength much higher than flashover voltage**, so that if the voltage is too high, the arc flashes **over** the surface through air (the insulator survives) instead of **punching through** the material (the insulator is destroyed). Safety factor = puncture strength ÷ flashover voltage, about 10 for pin insulators.
 ```
+
+## Flashover and puncture: choosing how it fails
+
+![Flashover is an arc through the air round the outside; puncture is a breakdown through the body of the insulator](fig:c-ps2-flashover)
+
+Sooner or later a lightning surge or a switching surge will be more than any insulator can hold. Something will break down. We cannot stop that, but we can **choose where** it happens.
+
+- **Flashover:** the arc jumps through the **air** round the outside. Air heals itself: once the surge passes and the breaker clears the arc, the air is as good as new. The insulator may get a scorch mark but keeps working.
+- **Puncture:** the arc drills **through** the porcelain or glass. A solid does not heal. The insulator now has a conducting path inside it and must be replaced.
+
+So the insulator is shaped so that the air path breaks down long before the solid does. It is the same idea as a fuse: build in a weak point, and put it where failure is cheap.
+
+```formula
+$$\text{Safety factor} = \frac{\text{puncture strength}}{\text{flashover voltage}} \qquad (\approx 10 \text{ for pin insulators})$$
+```
+
+```example Safety factor of a pin insulator
+:::given
+A pin insulator flashes over at 80 kV. Its body punctures at 800 kV.
+:::find
+Safety factor.
+:::step Puncture ÷ flashover
+800 / 80
+:::answer
+Safety factor = **10**. A surge would have to be ten times above the flashover level before it damaged the insulator itself.
+```
+
+## Why sheds, and why insulators fear moisture
+
+A clean dry insulator surface hardly conducts at all. But rain mixed with dust, salt or smoke leaves a thin **wet film** that does conduct. Current creeps along this film from the live end to the earthed end. If the creeping path is short, this leakage grows into a flashover at normal voltage.
+
+The **sheds** (petticoats, rain-sheds, flanged discs) fix this in two ways:
+
+1. They make the surface path wind in and out, so the **creepage distance** is several times the straight distance.
+2. The **underside of each shed stays dry**, like the underside of an umbrella in rain. A dry band breaks the wet path.
+
+**Heat makes it worse.** An insulator has very few free charges to carry current. Heat gives more of them enough energy to break free, so the resistance **falls as temperature rises**: a **negative temperature coefficient**. That can run away: leakage heats the insulator, heat lowers its resistance, which lets more leakage through, which heats it more.
 
 ```remember
 - **Flashover**: an arc through the air along the outside of the insulator. **Puncture**: breakdown through the body of the insulator.
@@ -2452,7 +2780,11 @@ A good insulator should have:
 | **Polymer (composite)** | fibreglass rod with silicone-rubber sheds; very light, water-repellent, good in pollution; used more and more on new lines |
 ```
 
+**Why toughened glass is easy to inspect.** Toughened glass is made with its outer skin squeezed tight and its inside pulled. When it is damaged, that locked-in stress is released all at once and the whole shell shatters. A lineman on the ground sees the gap in the string straight away. A crack in porcelain, by contrast, can hide inside the body until it fails.
+
 ## Types of insulators
+
+![Pin insulator with the conductor on top, and a suspension string of discs with the conductor hanging below](fig:c-ps2-insulators)
 
 ```formula
 | Type | How it is used | Voltage |
@@ -2464,6 +2796,31 @@ A good insulator should have:
 | **Post type** | rigid column bolted on a base | substations, bus bars |
 ```
 
+### Why pin insulators stop at about 33 kV
+
+A higher voltage needs a longer flashover path and thicker porcelain. A pin insulator is **one piece**, so it simply has to grow. That causes three problems together:
+
+1. **Making it.** Porcelain is baked. A very thick piece cools unevenly in the kiln and gets hidden cracks and air pockets inside, which are exactly the flaws that cause puncture.
+2. **Holding it.** The pin is a cantilever. A taller, heavier insulator with the conductor on top puts a big bending load on the pin.
+3. **Replacing it.** If one big piece fails, the whole costly piece goes.
+
+The suspension string avoids all three. Every disc is the **same small standard unit** (good for about 11 kV), easy to make flaw-free. For more voltage, add more discs, like adding carriages to a train. A damaged disc is replaced alone, the string can swing and so is not bent, and the conductor hangs **below** the cross-arm, which leaves the earth wire on top a better position to shield it from lightning.
+
+```example How many discs for a 132 kV line?
+:::given
+A 132 kV three-phase line; each disc is good for about 11 kV.
+:::find
+A rough number of discs per string.
+:::step A string sits between one phase and the earthed tower, so it sees the phase voltage
+$132 / \sqrt{3} = 76.2$ kV
+:::step Divide by the rating of one disc
+76.2 / 11 = 6.9, so 7 discs
+:::step Add margin: the discs do not share the voltage equally (lesson 4), and one disc may fail
+7 + 2 = 9
+:::answer
+About **9 discs**, which is what 132 kV strings in India commonly use. The same reasoning gives 13 to 14 discs at 220 kV and 23 to 24 at 400 kV.
+```
+
 ```remember
 - Advantages of suspension insulators over pin insulators: each disc is designed for about 11 kV, so any voltage is covered by adding discs; a damaged disc is replaced alone; the string swings and takes up stresses; the conductor hangs lower, which helps lightning protection by the earth wire.
 - Where the line is **dead-ended**, takes a **sharp turn**, or crosses a river or road, there is a big pull on the insulator: use **strain** insulators.
@@ -2472,13 +2829,16 @@ A good insulator should have:
 ```watchout
 - Strain insulators are not the same as shackle insulators. Shackles are small LT insulators; strain insulators are high-voltage strings that take the line pull.
 - Sheds **increase** creepage distance; they do not decrease it.
+- A string sees the **phase** voltage (line voltage ÷ √3), not the line voltage, because it sits between one conductor and the earthed tower.
 ```
 
 ## Summary of this topic
 
-- Puncture strength ≫ flashover voltage, so failure is a harmless flashover.
-- Porcelain (most common), toughened glass, polymer.
-- Pin (≤ 33 kV), suspension (> 33 kV, ~11 kV per disc), strain (dead ends, turns, crossings), shackle (LT), post (substations).
+- Puncture strength ≫ flashover voltage, so failure is a harmless flashover through self-healing air.
+- Sheds lengthen the creepage path and keep a dry band under each shed.
+- Insulators have a negative temperature coefficient: hot and wet means more leakage.
+- Porcelain (most common), toughened glass (shatters, so faults are easy to see), polymer.
+- Pin (≤ 33 kV, one piece gets too big), suspension (> 33 kV, ~11 kV per disc, add discs), strain (dead ends, turns, crossings), shackle (LT), post (substations).
 
 ## How the exam asks it
 
@@ -2489,13 +2849,83 @@ A good insulator should have:
 
 **Typical GATE-style question:** *"Pin insulators are not used above about…"* **33 kV.**
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps2-insulators') AND cs.slug = 'main'), 'c-ps2-flashover', '<svg xmlns="http://www.w3.org/2000/svg" width="460" viewBox="0 0 460 248">
+<g transform="translate(60,0)">
+<polygon points="80.0,160.0 240.0,160.0 215.0,100.0 200.0,60.0 120.0,60.0 105.0,100.0" stroke="currentColor" stroke-width="1.4" fill="#d9822b" fill-opacity="0.25"/>
+<circle cx="160.0" cy="50.0" r="8.0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.8"/>
+<text x="160.0" y="30.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">live conductor</text>
+<line x1="160.0" y1="160.0" x2="160.0" y2="200.0" stroke="#8a8f98" stroke-width="4"/>
+<text x="160.0" y="215.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">earthed pin</text>
+<path d="M 168 54 Q 230 60 230 100 Q 258 140 245 165 Q 220 178 166 190" stroke="#8e4ec6" stroke-width="2.2" fill="none" stroke-dasharray="5 3"/>
+<text x="262.0" y="110.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6" font-weight="bold">flashover:</text>
+<text x="262.0" y="126.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">arc through the air,</text>
+<text x="262.0" y="140.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">insulator survives</text>
+<path d="M 156 58 L 150 90 L 162 110 L 152 140 L 158 160" stroke="#e5484d" stroke-width="2" fill="none"/>
+<text x="60.0" y="90.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#e5484d" font-weight="bold">puncture:</text>
+<text x="60.0" y="106.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">through the body,</text>
+<text x="60.0" y="120.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">insulator destroyed</text>
+</g>
+<text x="230.0" y="236.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">design: puncture strength much higher than flashover voltage</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps2-insulators') AND cs.slug = 'main'), 'c-ps2-insulators', '<svg xmlns="http://www.w3.org/2000/svg" width="400" viewBox="0 0 400 245">
+<line x1="20.0" y1="50.0" x2="170.0" y2="50.0" stroke="currentColor" stroke-width="5"/>
+<text x="95.0" y="34.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">cross-arm</text>
+<line x1="95.0" y1="50.0" x2="95.0" y2="90.0" stroke="#8a8f98" stroke-width="4"/>
+<polygon points="60.0,140.0 130.0,140.0 115.0,110.0 108.0,90.0 82.0,90.0 75.0,110.0" stroke="currentColor" stroke-width="1.4" fill="#d9822b" fill-opacity="0.3"/>
+<circle cx="95.0" cy="82.0" r="5.0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.8"/>
+<text x="95.0" y="160.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">pin type: conductor</text>
+<text x="95.0" y="174.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">on top; up to 33 kV</text>
+<line x1="210.0" y1="30.0" x2="380.0" y2="30.0" stroke="currentColor" stroke-width="5"/>
+<text x="295.0" y="16.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">cross-arm</text>
+<line x1="295.0" y1="36.0" x2="295.0" y2="42.0" stroke="currentColor" stroke-width="2"/>
+<path d="M 270 52 Q 295 38 320 52 Z" stroke="currentColor" stroke-width="1.4" fill="#d9822b" fill-opacity="0.3"/>
+<line x1="295.0" y1="62.0" x2="295.0" y2="68.0" stroke="currentColor" stroke-width="2"/>
+<path d="M 270 78 Q 295 64 320 78 Z" stroke="currentColor" stroke-width="1.4" fill="#d9822b" fill-opacity="0.3"/>
+<line x1="295.0" y1="88.0" x2="295.0" y2="94.0" stroke="currentColor" stroke-width="2"/>
+<path d="M 270 104 Q 295 90 320 104 Z" stroke="currentColor" stroke-width="1.4" fill="#d9822b" fill-opacity="0.3"/>
+<line x1="295.0" y1="114.0" x2="295.0" y2="120.0" stroke="currentColor" stroke-width="2"/>
+<path d="M 270 130 Q 295 116 320 130 Z" stroke="currentColor" stroke-width="1.4" fill="#d9822b" fill-opacity="0.3"/>
+<line x1="295.0" y1="140.0" x2="295.0" y2="146.0" stroke="currentColor" stroke-width="2"/>
+<path d="M 270 156 Q 295 142 320 156 Z" stroke="currentColor" stroke-width="1.4" fill="#d9822b" fill-opacity="0.3"/>
+<line x1="295.0" y1="166.0" x2="295.0" y2="172.0" stroke="currentColor" stroke-width="2"/>
+<path d="M 270 182 Q 295 168 320 182 Z" stroke="currentColor" stroke-width="1.4" fill="#d9822b" fill-opacity="0.3"/>
+<line x1="295.0" y1="30.0" x2="295.0" y2="36.0" stroke="currentColor" stroke-width="2"/>
+<circle cx="295.0" cy="198.0" r="6.0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.8"/>
+<text x="345.0" y="100.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">one disc</text>
+<text x="345.0" y="114.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">≈ 11 kV</text>
+<text x="295.0" y="220.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">suspension string: conductor</text>
+<text x="295.0" y="234.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">hangs below; above 33 kV</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps2-string-efficiency'), 1, 'Voltage across a string and string efficiency', '## Why the voltage is not shared equally
 
-Each disc of a suspension string is like a capacitor $C$ (its **self capacitance**). Each metal link between two discs also has a small capacitance $C_1$ to the earthed tower (the **shunt capacitance**). Let $m = \dfrac{C_1}{C}$.
+If a string of identical discs were alone in space, each disc would take an equal share of the voltage, like identical resistors in series. But the string hangs right next to a big earthed steel tower, and that changes everything.
+
+Each disc is two metal parts with porcelain between them, so it acts like a capacitor $C$ (its **self capacitance**). Each metal link between two discs is also a piece of metal near the earthed tower, so it has a small capacitance $C_1$ to the tower (the **shunt capacitance**). Let $m = \dfrac{C_1}{C}$; on real towers $m$ is about 0.1.
 
 ![Equivalent circuit of a three-disc string: self capacitance C for each disc and shunt capacitance mC from each link to the tower](fig:c-ps2-string)
 
-The charging current of the shunt capacitors also has to flow through the discs below them. So the disc **nearest the line conductor** carries the largest current and has the **largest voltage** across it; the disc nearest the cross-arm has the smallest.
+### Following the current
+
+On AC, a capacitor passes a current $I = \omega C V$. Charging current enters the string from the live conductor at the bottom and flows up towards the earthed cross-arm. On the way, at every link, some of it **leaks off sideways** to the tower through the shunt capacitance.
+
+Think of a hose with small holes along it. The section nearest the tap carries all the water: the water for the end of the hose **plus** all the water that will leak out of the holes. Here the "tap" is the line conductor, so the disc **nearest the line** carries the most current. A capacitor with more current through it has more voltage across it ($V = I/\omega C$). So the line-end disc is the most stressed.
+
+### Working it out for three discs
+
+Number the discs from the cross-arm (top, disc 1) down to the line (disc 3). The cross-arm is at earth, so link 1 is at voltage $V_1$ above earth, and link 2 is at $V_1 + V_2$.
+
+**At link 1:** the current through disc 2 (coming up) splits into the current through disc 1 and the current through the shunt to the tower:
+
+$$\omega C V_2 = \omega C V_1 + \omega (mC) V_1 \quad\Rightarrow\quad V_2 = V_1(1 + m)$$
+
+**At link 2:** the current through disc 3 splits into disc 2''s current and the shunt current at link 2, which sees $V_1 + V_2$ to earth:
+
+$$\omega C V_3 = \omega C V_2 + \omega (mC)(V_1 + V_2)$$
+$$V_3 = V_1(1+m) + m\,V_1(2 + m) = V_1(1 + 3m + m^2)$$
+
+Each step down the string adds another leak, so each disc carries a little more than the one above it.
 
 ```formula
 Numbering from the cross-arm (top) down to the line:
@@ -2504,6 +2934,8 @@ Numbering from the cross-arm (top) down to the line:
 - **String efficiency** $\eta = \dfrac{\text{voltage across the whole string}}{n \times \text{voltage across the disc nearest the line}} \times 100\% = \dfrac{V}{n\,V_n} \times 100\%$.
 - Here $V$ is the voltage of the conductor to earth: the **phase voltage** $V_L/\sqrt3$ for a three-phase line.
 ```
+
+**What the efficiency means.** A string of $n$ discs could safely hold $n$ times the voltage one disc can hold, **if** they shared equally. But the line-end disc reaches its limit first. String efficiency says what fraction of that ideal you actually get. At 80% efficiency, a third of a disc''s worth of porcelain in a 3-disc string is doing nothing useful.
 
 ```example Worked example 1: two-disc string, m = 1
 Two identical discs, each of capacitance $C$, form a string. The link to earth capacitance is also $C$. Find the string efficiency.
@@ -2533,11 +2965,42 @@ $\eta = \dfrac{19.05}{3 \times 7.32} = 0.867$
 :::answer $\ans{\eta \approx 86.7\%}$
 ```
 
+![Voltage across each disc of the 33 kV string: the line-end disc takes 7.32 kV against an equal share of 6.35 kV](fig:c-ps2-disc-share)
+
+The picture shows the cost: an equal share would be 6.35 kV each, but the line-end disc carries 7.32 kV, about 15% more. It is the disc that would flash over first.
+
+**Why more discs means lower efficiency.** Every extra disc adds another link, and so another leak. The current reaching the line-end disc grows with every link above it, so the line-end disc gets a bigger and bigger share. One disc has no links at all, so it is 100% efficient. On **DC**, capacitors pass no steady current; the voltage divides by the discs'' leakage resistance, which has no sideways path of the same kind, so the efficiency is nearly 100%.
+
 ## Improving the string efficiency
+
+There are three ways, and each one attacks the shunt current.
+
+**1. Longer cross-arms.** Move the string further from the tower and $C_1$ (and so $m$) gets smaller: less leaks off. But a longer arm means a heavier, costlier tower, so $m$ cannot go much below about 0.1.
+
+**2. Capacitance grading.** If the lower discs must carry more current, give them **more capacitance**, so the larger current still makes the same voltage. For equal voltage $V$ on every disc, link $k$ sits at $kV$, so KCL at link $k$ gives
+
+$$C_{k+1} V = C_k V + mC\,(kV) \quad\Rightarrow\quad C_{k+1} = C_k + k\,mC$$
+
+So $C_1 = C$, $C_2 = C(1 + m)$, $C_3 = C(1 + 3m)$, and so on. The **largest capacitance goes next to the line**. The catch: every disc in the string is a different size, so spares are awkward to stock.
+
+```example Grading a three-disc string
+:::given
+A three-disc string with $m = 0.1$; the top disc has capacitance $C$.
+:::find
+Capacitances of discs 2 and 3 for equal voltage on all three.
+:::step Link 1 is at V: disc 2 must also carry the leak there
+$C_2 = C + 0.1C \times 1 = 1.1C$
+:::step Link 2 is at 2V
+$C_3 = 1.1C + 0.1C \times 2 = 1.3C$
+:::answer
+$C_2 = $ **1.1 C**, $C_3 = $ **1.3 C**. Then every disc takes exactly one third of the voltage: 100% efficiency.
+```
+
+**3. Static shielding with a guard ring.** A metal ring round the bottom of the string, connected to the **line conductor**. The ring has its own capacitance to each link. Through these, the ring feeds each link exactly the charging current that the link leaks to the tower. The discs then no longer have to carry the leaks, so they all carry the same current and share the voltage equally. It is like a second pipe that tops up each hole in the hose from outside, so the hose itself carries a steady flow. The ring also spreads the field at the line end, which reduces corona there.
 
 ```remember
 - **Longer cross-arms**: the string is farther from the tower, so $C_1$ and $m$ are smaller. (Limited by cost and tower strength; $m$ is usually about 0.1.)
-- **Capacitance grading**: discs of different capacitance, the **largest capacitance next to the line**, so each disc gets nearly the same voltage.
+- **Capacitance grading**: discs of different capacitance, the **largest capacitance next to the line**, so each disc gets nearly the same voltage. Rule: $C_{k+1} = C_k + k\,mC$.
 - **Static shielding with a guard ring**: a metal ring connected to the line conductor round the bottom of the string. Its capacitance to each link supplies the shunt charging current, making the voltage nearly equal.
 - String efficiency **falls as the number of discs increases**. One disc gives 100%. With DC the voltage divides by leakage resistance, not capacitance, so efficiency is nearly 100%.
 - If $m = 0$ (no shunt capacitance) the efficiency is 100%.
@@ -2547,13 +3010,15 @@ $\eta = \dfrac{19.05}{3 \times 7.32} = 0.867$
 - The highest voltage is across the disc **nearest the line conductor**, not nearest the cross-arm.
 - For a three-phase line use the **phase** voltage $V_L/\sqrt3$ for the voltage across the string.
 - In grading, the **largest** capacitance goes next to the **line**.
+- At link 2 the shunt sees $V_1 + V_2$ (its height above earth), not just $V_2$. Forgetting this gives $V_3 = V_1(1+m)^2$, which is wrong.
 ```
 
 ## Summary of this topic
 
-- $m = C_{\text{shunt}}/C_{\text{self}}$; $V_2 = V_1(1 + m)$, $V_3 = V_1(1 + 3m + m^2)$.
-- $\eta = \dfrac{V}{nV_n}$; drops as $n$ rises; 100% for one disc or $m = 0$.
-- Improve by longer cross-arms, capacitance grading, guard ring.
+- Shunt capacitance to the tower leaks charging current at every link, so lower discs carry more current and more voltage.
+- KCL at each link: $V_2 = V_1(1 + m)$, $V_3 = V_1(1 + 3m + m^2)$.
+- $\eta = \dfrac{V}{nV_n}$; drops as $n$ rises; 100% for one disc, for $m = 0$, and nearly so on DC.
+- Improve by longer cross-arms (smaller $m$), capacitance grading ($C_{k+1} = C_k + kmC$), guard ring (supplies the leaks).
 
 ## How the exam asks it
 
@@ -2617,9 +3082,28 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="310.0" y="180.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">is the largest</text>
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps2-string-efficiency') AND cs.slug = 'main'), 'c-ps2-disc-share', '<svg xmlns="http://www.w3.org/2000/svg" width="400" viewBox="0 0 400 215">
+<rect x="120.0" y="40.0" width="167.7" height="30.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.3"/>
+<text x="112.0" y="55.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">disc 1</text>
+<text x="293.7" y="55.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="bold">5.59 kV</text>
+<rect x="120.0" y="90.0" width="184.5" height="30.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.3"/>
+<text x="112.0" y="105.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">disc 2</text>
+<text x="310.5" y="105.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="bold">6.15 kV</text>
+<rect x="120.0" y="140.0" width="219.6" height="30.0" rx="0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.3"/>
+<text x="112.0" y="155.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">disc 3</text>
+<text x="345.6" y="155.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="bold">7.32 kV</text>
+<text x="60.0" y="22.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">cross-arm end</text>
+<text x="60.0" y="205.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">line end</text>
+<line x1="120.0" y1="32.0" x2="120.0" y2="180.0" stroke="#8a8f98" stroke-width="1"/>
+<line x1="310.5" y1="32.0" x2="310.5" y2="180.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="310.5" y="195.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">equal share 6.35 kV</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps2-corona'), 1, 'Corona', '## What corona is
 
-Air is normally an insulator. Near the surface of a high-voltage conductor the electric field is strongest. When this surface field goes above the breakdown strength of air (about **30 kV/cm peak, or 21.1 kV/cm rms**, at normal temperature and pressure), the air around the conductor becomes **ionised** and partly conducting. This is **corona**.
+Air is normally an insulator. But air always holds a few stray free electrons (made by cosmic rays and natural radioactivity). In a strong electric field, such an electron speeds up between collisions with air molecules. If the field is strong enough, it hits a molecule hard enough to knock out another electron. Now there are two, then four, then eight: an **avalanche**. The air in that region becomes **ionised** and partly conducting.
+
+In ordinary air this needs a field of about **30 kV/cm peak, or 21.1 kV/cm rms** (at 25 °C and normal pressure). The field is strongest right at the surface of a conductor, so that is where it happens first. When the surface field goes above this value, a thin layer of air round the conductor breaks down. This is **corona**.
 
 ```remember
 Signs of corona:
@@ -2629,6 +3113,42 @@ Signs of corona:
 - **power loss**, and a non-sinusoidal charging current (rich in third harmonics);
 - **radio and TV interference** (radio influence voltage, RIV), and interference with nearby telephone lines.
 ```
+
+Each sign comes from the avalanches. The glow is light given off when knocked-about molecules settle down. The hiss is the sound of millions of tiny sparks. Ozone ($O_3$) forms when oxygen molecules are split and rejoin in threes. The loss is the energy spent accelerating the electrons. And each tiny spark is a small burst of current that sends out radio noise.
+
+## Where the surface field comes from
+
+![The field falls as 1/x away from the conductor; only the thin layer of air where it is above about 30 kV/cm peak breaks down](fig:c-ps2-field)
+
+Let each conductor carry a charge $q$ per metre. By Gauss''s law, the field at distance $x$ from the centre of a long round wire spreads over a cylinder of area $2\pi x$ per metre:
+
+$$E(x) = \frac{q}{2\pi\varepsilon_0\,x}$$
+
+The voltage of a conductor to neutral, for two or three conductors spaced $d$ apart (the same result as chapter 5''s capacitance), is
+
+$$V = \frac{q}{2\pi\varepsilon_0}\ln\frac{d}{r} \quad\Rightarrow\quad \frac{q}{2\pi\varepsilon_0} = \frac{V}{\ln(d/r)}$$
+
+Put this into $E(x)$:
+
+$$E(x) = \frac{V}{x\,\ln(d/r)}$$
+
+The field is largest where $x$ is smallest, at the surface $x = r$:
+
+$$g_\text{surface} = \frac{V}{r\ln(d/r)}$$
+
+Corona starts when this reaches $g_0$, the breakdown strength of air. Setting $g_\text{surface} = g_0$ and solving for $V$ gives the **critical disruptive voltage**:
+
+$$V_d = g_0\, r\ln\frac{d}{r}$$
+
+This explains at once why a **thin wire** gets corona more easily. Its charge sits on a small surface, so the field there is concentrated, just as pressing with a pin point hurts where a thumb does not.
+
+### Two correction factors
+
+**Rough surface, $m_0$.** A stranded conductor is not a smooth cylinder. Each strand is a small curve of radius much less than $r$, and on top of each strand the field is pushed higher than on a smooth surface of radius $r$. Dirt and scratches are tiny points that do the same. So corona starts at a lower voltage. The factor $m_0$ (1 for a polished wire, about 0.8 to 0.87 for stranded) scales $V_d$ down.
+
+**Thin air, $\delta$.** In thinner air, molecules are further apart, so an electron runs further between collisions and picks up more energy from the same field. It ionises more easily. So the breakdown strength is proportional to the air density. By the gas law, density is proportional to pressure ÷ absolute temperature. Measure it relative to 76 cm of mercury and 25 °C (298 K):
+
+$$\delta = \frac{b}{76}\times\frac{298}{273 + t} = \frac{3.92\,b}{273 + t}$$
 
 ## Critical voltages
 
@@ -2642,6 +3162,12 @@ Signs of corona:
   $$P = \frac{242.2}{\delta}(f + 25)\sqrt{\frac{r}{d}}\,(V - V_d)^2 \times 10^{-5}\ \text{kW/km/phase}$$
   So the loss is proportional to $(f + 25)$ and to $(V - V_d)^2$.
 ```
+
+**Why the glow needs a higher voltage.** At $V_d$ only the air touching the surface is at breakdown, and that layer is too thin to see. To get a visible glow, the field must stay above $g_0$ for some distance out into the air, so the surface field must be a bit higher than $g_0$. The extra factor $(1 + 0.3/\sqrt{\delta r})$ is bigger for a thin wire, because the field near a thin wire falls off faster with distance, so it needs more extra push to keep the field high over that distance.
+
+**Where Peek''s formula comes from.** F. W. Peek found it by measurement on test lines, not from theory, but its shape makes sense. Below $V_d$ there is no ionised layer and no loss. Above it, both the thickness of the ionised layer and the current flowing through it grow with the excess voltage $(V - V_d)$, so the power (excess × current) grows roughly as its square. Loss also happens every half cycle, so more cycles per second means more loss, which is the $(f + 25)$ factor.
+
+![Corona loss is zero up to Vd and then rises as the square of the excess voltage](fig:c-ps2-corona-loss)
 
 ```example Worked example 1: corona loss at another frequency
 A line has a corona loss of 1 kW/km per phase at 50 Hz. Find the loss at 60 Hz, all else the same.
@@ -2665,6 +3191,42 @@ $\sqrt3 \times 87.4 \approx 151\ \text{kV}$
 :::answer $\ans{V_{d,\text{line}} \approx 151\ \text{kV}}$
 ```
 
+```example Worked example 3: the same line in the hills
+The line of example 2 is built at a hill site where the pressure is 65 cm of mercury and the temperature is 15 °C.
+:::given $\given{b = 65\ \text{cm}},\ \given{t = 15\ ^\circ\text{C}}$
+:::find $\delta$ and the new $V_d$ (line value)
+:::step Air density factor.
+$\delta = \dfrac{3.92 \times 65}{273 + 15} = \dfrac{254.8}{288} = 0.885$
+:::step $V_d$ is proportional to $\delta$.
+$151 \times 0.885 \approx 134\ \text{kV}$
+:::answer $\ans{\delta \approx 0.885}$, so corona now starts at about $\ans{134\ \text{kV}}$ instead of 151 kV. Thin air is why hill lines need fatter conductors.
+```
+
+## How big should the conductor be?
+
+![For a fixed spacing d, Vd is proportional to r ln(d/r), which is largest at r = d/e](fig:c-ps2-vd-max)
+
+For a fixed spacing, $V_d \propto r\ln(d/r)$. Make $r$ bigger and two things happen: $r$ itself grows (good, the charge spreads over a bigger surface), but $\ln(d/r)$ shrinks (the conductors are getting closer to touching each other). Find where they balance by setting the slope to zero:
+
+$$\frac{d}{dr}\left[r\ln\frac{d}{r}\right] = \ln\frac{d}{r} - 1 = 0 \quad\Rightarrow\quad r = \frac{d}{e}$$
+
+In real lines $r$ is a centimetre or two and $d$ is several metres, so $r \ll d/e$. We are always far up the rising side of the curve, where **a bigger radius always helps**.
+
+```example Worked example 4: doubling the radius
+:::given
+Spacing 100 cm. Compare $r = 0.5$ cm with $r = 1$ cm ($\ln 200 = 5.30$, $\ln 100 = 4.61$).
+:::find
+How much $V_d$ rises.
+:::step $r \ln(d/r)$ for the thin wire
+$0.5 \times 5.30 = 2.65$
+:::step $r \ln(d/r)$ for the thick wire
+$1 \times 4.61 = 4.61$
+:::step Ratio
+4.61 / 2.65 = 1.74
+:::answer
+Doubling the radius raises the corona starting voltage by about **74%**. This is why EHV lines use thick ACSR, hollow conductors and bundles.
+```
+
 ```remember
 - For a fixed spacing $d$, $V_d \propto r\ln(d/r)$. It is largest when $\ln(d/r) = 1$, i.e. **$r = d/e$**.
 ```
@@ -2683,6 +3245,13 @@ $\sqrt3 \times 87.4 \approx 151\ \text{kV}$
 | **Position** | in a flat (horizontal) arrangement the **middle conductor** has the highest gradient and the most corona |
 ```
 
+Each row follows from $g = V/(r\ln(d/r))$ and the avalanche picture:
+
+- **Spacing** helps only weakly, because it sits inside a logarithm: doubling $d$ from 100 to 200 cm only raises $\ln(d/r)$ from 4.6 to 5.3.
+- **Rain** puts water drops on the wire. Each drop is a little point that pushes the local field up, so corona starts lower.
+- **The middle conductor** of a flat line has close neighbours on **both** sides; an outer conductor has one close neighbour and one far away. The middle one therefore holds more charge for the same voltage, so its surface field is higher.
+- **The load current** does not matter at all. Corona is caused by the **electric** field, which comes from the voltage (charge). Current flowing along the wire makes a magnetic field, which does not ionise air.
+
 ```remember
 - The **current** in the conductor (the load) does **not** affect corona; corona depends on **voltage**, not current.
 - The **length** of the conductor does not change whether corona starts (it only scales the total loss).
@@ -2696,7 +3265,11 @@ $\sqrt3 \times 87.4 \approx 151\ \text{kV}$
 - **Good**: corona makes the air around the conductor conduct, which increases the effective conductor size and lowers the stress between conductors; it **attenuates (reduces) lightning and switching surges** travelling along the line, acting like a safety valve.
 ```
 
+**Why corona tames surges.** A lightning surge pushes the voltage far above $V_d$. Corona then bursts out round the conductor and, by Peek''s formula, the loss grows as the square of that excess, so it soaks energy out of the top of the surge fastest. The ionised sheath also makes the conductor act fatter, which raises its capacitance and slows the steep front of the wave. Like a pressure-relief valve on a boiler, it does nothing at normal pressure and opens only when the pressure is too high.
+
 ## Ways to reduce corona
+
+![One conductor of radius r against a four-conductor bundle, which behaves like one conductor of much larger radius](fig:c-ps2-bundle)
 
 ```remember
 - Use **larger-diameter conductors**: ACSR, hollow conductors (more radius for the same metal).
@@ -2704,6 +3277,8 @@ $\sqrt3 \times 87.4 \approx 151\ \text{kV}$
 - Increase the **spacing** between conductors (limited by tower cost).
 - Keep the surfaces **smooth**; avoid sharp points on hardware; fit **corona (grading) rings** at the line end of insulator strings.
 ```
+
+**Why a bundle works.** The phase''s charge is shared among the sub-conductors, so each carries only a part of it. Seen from a few metres away, the group acts like one big conductor whose radius is close to the size of the bundle itself (tens of centimetres, not one or two). That big "effective radius" lowers the field at every sub-conductor''s surface. It costs much less than one solid conductor that thick would.
 
 ```formula
 | Advantages of bundled conductors |
@@ -2719,12 +3294,16 @@ $\sqrt3 \times 87.4 \approx 151\ \text{kV}$
 - Corona loss is **more** in hilly areas (thin air), not less.
 - Rain **increases** corona loss.
 - Bundled conductors are used mainly to **reduce corona**, not to reduce sag or increase mechanical strength.
+- $g_0 = 30$ kV/cm is the **peak** value; in the formula with rms voltages use **21.1 kV/cm** (= 30/√2).
 ```
 
 ## Summary of this topic
 
-- Corona = ionisation of air near a conductor when the surface field exceeds about 21.1 kV/cm rms.
-- $V_d = m_0g_0\delta r\ln(d/r)$; max at $r = d/e$; loss $\propto (f + 25)(V - V_d)^2$.
+- Corona = avalanche ionisation of air near a conductor when the surface field exceeds about 21.1 kV/cm rms.
+- Gauss: $E = V/(x\ln(d/r))$, largest at the surface, so $V_d = m_0g_0\delta r\ln(d/r)$.
+- $\delta \propto$ pressure ÷ absolute temperature: thin air ionises more easily.
+- $V_d$ is largest at $r = d/e$; real lines are far below that, so a bigger radius always helps.
+- Loss $\propto (f + 25)(V - V_d)^2$ (Peek, by measurement).
 - More corona: higher voltage, thinner conductor, rough surface, thin or wet air, middle conductor.
 - Remedies: bigger diameter, hollow, bundled conductors, more spacing, smooth hardware.
 
@@ -2739,16 +3318,94 @@ $\sqrt3 \times 87.4 \approx 151\ \text{kV}$
 
 **Typical GATE-style question:** *"Bundled conductors are used in EHV lines mainly to…"* **Reduce corona** (and line reactance).
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps2-corona') AND cs.slug = 'main'), 'c-ps2-field', '<svg xmlns="http://www.w3.org/2000/svg" width="380" viewBox="0 0 380 250">
+<line x1="55.0" y1="195.0" x2="355.0" y2="195.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="357.0,195.0 351.0,192.0 351.0,198.0" fill="currentColor"/>
+<line x1="55.0" y1="195.0" x2="55.0" y2="17.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="55.0,15.0 52.0,21.0 58.0,21.0" fill="currentColor"/>
+<text x="355.0" y="225.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">distance x from the centre (cm)</text>
+<text x="61.0" y="17.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">field (kV/cm)</text>
+<polygon points="55.0,195.0 103.3,195.0 103.3,25.0 55.0,25.0" stroke="#8a8f98" stroke-width="0" fill="#8a8f98" fill-opacity="0.3"/>
+<text x="79.2" y="76.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">metal</text>
+<polyline points="103.3,67.5 105.3,72.6 107.4,77.3 109.4,81.7 111.4,85.7 113.4,89.5 115.4,93.0 117.4,96.3 119.4,99.4 121.5,102.3 123.5,105.0 125.5,107.6 127.5,110.0 129.5,112.3 131.5,114.5 133.5,116.5 135.6,118.5 137.6,120.4 139.6,122.1 141.6,123.8 143.6,125.5 145.6,127.0 147.6,128.5 149.7,129.9 151.7,131.2 153.7,132.6 155.7,133.8 157.7,135.0 159.7,136.2 161.7,137.3 163.8,138.3 165.8,139.4 167.8,140.4 169.8,141.3 171.8,142.2 173.8,143.1 175.8,144.0 177.8,144.8 179.9,145.6 181.9,146.4 183.9,147.2 185.9,147.9 187.9,148.6 189.9,149.3 191.9,150.0 194.0,150.7 196.0,151.3 198.0,151.9 200.0,152.5 202.0,153.1 204.0,153.6 206.0,154.2 208.1,154.7 210.1,155.3 212.1,155.8 214.1,156.3 216.1,156.8 218.1,157.2 220.1,157.7 222.2,158.1 224.2,158.6 226.2,159.0 228.2,159.4 230.2,159.8 232.2,160.2 234.2,160.6 236.2,161.0 238.3,161.4 240.3,161.7 242.3,162.1 244.3,162.4 246.3,162.8 248.3,163.1 250.3,163.5 252.4,163.8 254.4,164.1 256.4,164.4 258.4,164.7 260.4,165.0 262.4,165.3 264.4,165.6 266.5,165.9 268.5,166.1 270.5,166.4 272.5,166.7 274.5,166.9 276.5,167.2 278.5,167.4 280.6,167.7 282.6,167.9 284.6,168.2 286.6,168.4 288.6,168.6 290.6,168.8 292.6,169.1 294.7,169.3 296.7,169.5 298.7,169.7 300.7,169.9 302.7,170.1 304.7,170.3 306.7,170.5 308.8,170.7 310.8,170.9 312.8,171.1 314.8,171.3 316.8,171.5 318.8,171.6 320.8,171.8 322.8,172.0 324.9,172.2 326.9,172.3 328.9,172.5 330.9,172.7 332.9,172.8 334.9,173.0 336.9,173.1 339.0,173.3 341.0,173.5 343.0,173.6 345.0,173.8" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="55.0" y1="110.0" x2="345.0" y2="110.0" stroke="#e5484d" stroke-width="1.2" stroke-dasharray="5 3"/>
+<text x="345.0" y="100.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#e5484d">breakdown of air ≈ 30 kV/cm (peak)</text>
+<polygon points="103.3,195.0 127.5,195.0 127.5,110.0 103.3,67.5" stroke="#8e4ec6" stroke-width="0" fill="#8e4ec6" fill-opacity="0.25"/>
+<text x="132.3" y="59.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">corona: air ionised here</text>
+<text x="103.3" y="208.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">r</text>
+<text x="248.3" y="144.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">E = V / (x ln(d/r))</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps2-corona') AND cs.slug = 'main'), 'c-ps2-corona-loss', '<svg xmlns="http://www.w3.org/2000/svg" width="380" viewBox="0 0 380 240">
+<line x1="55.0" y1="185.0" x2="355.0" y2="185.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="357.0,185.0 351.0,182.0 351.0,188.0" fill="currentColor"/>
+<line x1="55.0" y1="185.0" x2="55.0" y2="17.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="55.0,15.0 52.0,21.0 58.0,21.0" fill="currentColor"/>
+<text x="355.0" y="215.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">line voltage V</text>
+<text x="61.0" y="17.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">corona loss</text>
+<polyline points="55.0,185.0 200.0,185.0 200.0,185.0 201.2,185.0 202.4,185.0 203.6,184.9 204.8,184.8 206.0,184.7 207.2,184.6 208.5,184.5 209.7,184.4 210.9,184.2 212.1,184.0 213.3,183.8 214.5,183.5 215.7,183.3 216.9,183.0 218.1,182.7 219.3,182.4 220.5,182.1 221.8,181.7 223.0,181.4 224.2,181.0 225.4,180.5 226.6,180.1 227.8,179.7 229.0,179.2 230.2,178.7 231.4,178.2 232.6,177.6 233.8,177.1 235.0,176.5 236.2,175.9 237.5,175.3 238.7,174.7 239.9,174.0 241.1,173.3 242.3,172.6 243.5,171.9 244.7,171.2 245.9,170.4 247.1,169.6 248.3,168.8 249.5,168.0 250.8,167.2 252.0,166.3 253.2,165.4 254.4,164.5 255.6,163.6 256.8,162.7 258.0,161.7 259.2,160.7 260.4,159.7 261.6,158.7 262.8,157.7 264.0,156.6 265.2,155.5 266.5,154.4 267.7,153.3 268.9,152.2 270.1,151.0 271.3,149.8 272.5,148.6 273.7,147.4 274.9,146.2 276.1,144.9 277.3,143.6 278.5,142.3 279.8,141.0 281.0,139.7 282.2,138.3 283.4,136.9 284.6,135.5 285.8,134.1 287.0,132.6 288.2,131.2 289.4,129.7 290.6,128.2 291.8,126.7 293.0,125.1 294.2,123.5 295.5,122.0 296.7,120.4 297.9,118.7 299.1,117.1 300.3,115.4 301.5,113.7 302.7,112.0 303.9,110.3 305.1,108.5 306.3,106.8 307.5,105.0 308.8,103.2 310.0,101.4 311.2,99.5 312.4,97.6 313.6,95.7 314.8,93.8 316.0,91.9 317.2,90.0 318.4,88.0 319.6,86.0 320.8,84.0 322.0,82.0 323.2,79.9 324.5,77.8 325.7,75.7 326.9,73.6 328.1,71.5 329.3,69.4 330.5,67.2 331.7,65.0 332.9,62.8 334.1,60.5 335.3,58.3 336.5,56.0 337.8,53.7 339.0,51.4 340.2,49.1 341.4,46.7 342.6,44.4 343.8,42.0 345.0,39.5" fill="none" stroke="#e5484d" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="200.0" y1="185.0" x2="200.0" y2="54.1" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="200.0" y="198.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Vd</text>
+<text x="200.0" y="45.4" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">corona starts</text>
+<text x="275.4" y="155.9" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">rises as</text>
+<text x="275.4" y="170.9" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">(V − Vd)²</text>
+<text x="127.5" y="167.5" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">no loss</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps2-corona') AND cs.slug = 'main'), 'c-ps2-vd-max', '<svg xmlns="http://www.w3.org/2000/svg" width="380" viewBox="0 0 380 240">
+<line x1="55.0" y1="185.0" x2="355.0" y2="185.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="357.0,185.0 351.0,182.0 351.0,188.0" fill="currentColor"/>
+<line x1="55.0" y1="185.0" x2="55.0" y2="17.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="55.0,15.0 52.0,21.0 58.0,21.0" fill="currentColor"/>
+<text x="355.0" y="215.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">r / d</text>
+<text x="61.0" y="17.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">Vd rises as r ln(d/r)</text>
+<polyline points="55.3,182.4 57.7,168.4 60.1,157.9 62.5,148.9 64.9,140.9 67.4,133.8 69.8,127.2 72.2,121.2 74.6,115.6 77.0,110.4 79.4,105.6 81.8,101.1 84.3,96.8 86.7,92.9 89.1,89.1 91.5,85.6 93.9,82.3 96.3,79.2 98.7,76.3 101.2,73.6 103.6,71.0 106.0,68.6 108.4,66.3 110.8,64.2 113.2,62.2 115.6,60.3 118.1,58.6 120.5,57.0 122.9,55.5 125.3,54.1 127.7,52.9 130.1,51.7 132.5,50.6 135.0,49.7 137.4,48.8 139.8,48.0 142.2,47.3 144.6,46.8 147.0,46.2 149.4,45.8 151.9,45.5 154.3,45.2 156.7,45.0 159.1,44.9 161.5,44.9 163.9,44.9 166.3,45.0 168.8,45.2 171.2,45.4 173.6,45.7 176.0,46.1 178.4,46.5 180.8,47.0 183.2,47.5 185.7,48.2 188.1,48.8 190.5,49.6 192.9,50.3 195.3,51.2 197.7,52.1 200.1,53.0 202.6,54.0 205.0,55.1 207.4,56.2 209.8,57.3 212.2,58.6 214.6,59.8 217.0,61.1 219.5,62.5 221.9,63.9 224.3,65.3 226.7,66.8 229.1,68.3 231.5,69.9 233.9,71.5 236.4,73.2 238.8,74.9 241.2,76.6 243.6,78.4 246.0,80.2 248.4,82.1 250.8,84.0 253.3,86.0 255.7,87.9 258.1,90.0 260.5,92.0 262.9,94.1 265.3,96.3 267.7,98.4 270.2,100.6 272.6,102.9 275.0,105.2 277.4,107.5 279.8,109.8 282.2,112.2 284.6,114.6 287.1,117.1 289.5,119.5 291.9,122.0 294.3,124.6 296.7,127.2 299.1,129.8 301.5,132.4 304.0,135.1 306.4,137.8 308.8,140.5 311.2,143.3 313.6,146.1 316.0,148.9 318.4,151.8 320.9,154.6 323.3,157.6 325.7,160.5 328.1,163.5 330.5,166.5 332.9,169.5 335.3,172.5 337.8,175.6 340.2,178.7 342.6,181.8 345.0,185.0" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="161.7" y1="185.0" x2="161.7" y2="44.9" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 3"/>
+<circle cx="161.7" cy="44.9" r="4" fill="#e5484d"/>
+<text x="161.7" y="198.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1/e ≈ 0.37</text>
+<text x="169.7" y="32.9" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">largest when r = d/e</text>
+<text x="345.0" y="198.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps2-corona') AND cs.slug = 'main'), 'c-ps2-bundle', '<svg xmlns="http://www.w3.org/2000/svg" width="400" viewBox="0 0 400 200">
+<circle cx="90.0" cy="100.0" r="9.0" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.6"/>
+<text x="90.0" y="170.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">one conductor</text>
+<text x="90.0" y="184.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">radius r</text>
+<circle cx="250.0" cy="70.0" r="9.0" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.6"/>
+<circle cx="310.0" cy="70.0" r="9.0" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.6"/>
+<circle cx="250.0" cy="130.0" r="9.0" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.6"/>
+<circle cx="310.0" cy="130.0" r="9.0" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.6"/>
+<circle cx="280.0" cy="100.0" r="52.0" stroke="#2f6bff" stroke-width="1.4" fill="none" stroke-dasharray="5 4"/>
+<text x="280.0" y="170.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">four-conductor bundle</text>
+<text x="280.0" y="184.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">acts like a big radius (dashed)</text>
+<text x="195.0" y="18.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">bigger effective radius → lower surface field → less corona</text>
+</svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps2-chapter-summary'), 1, 'Chapter 2 at a glance', '## The whole chapter on one page
 
 ### Formulas
 
 ```formula
+- Strands: $N = 3n^2 - 3n + 1$ (layer $k$ holds $6(k-1)$); diameter $(2n - 1)d$.
+- Same resistance: $A_\text{Al}/A_\text{Cu} \approx 1.6$, weight about half.
+- Shape of the wire: $y = \dfrac{wx^2}{2T}$ (moments about P: $Ty = wx \cdot x/2$).
 - Sag (equal supports): $S = \dfrac{wl^2}{8T}$; conductor length $L = l + \dfrac{8S^2}{3l}$; $T$ = breaking strength ÷ factor of safety.
 - Unequal supports: $x_{1,2} = \dfrac{l}{2} \mp \dfrac{Th}{wl}$; $S_{1,2} = \dfrac{wx_{1,2}^2}{2T}$.
 - Wind and ice: $w_i = \rho\pi t(d + t)$, $w_w = p(d + 2t)$, $w_t = \sqrt{(w + w_i)^2 + w_w^2}$; vertical sag $= S\cos\theta$.
-- String: $m = C_{\text{shunt}}/C_{\text{self}}$; $V_2 = V_1(1 + m)$; $V_3 = V_1(1 + 3m + m^2)$; $\eta = \dfrac{V}{nV_n}$.
+- String: $m = C_{\text{shunt}}/C_{\text{self}}$; $V_2 = V_1(1 + m)$; $V_3 = V_1(1 + 3m + m^2)$; $\eta = \dfrac{V}{nV_n}$; grading for equal voltage: $C_{k+1} = C_k + k\,mC$.
+- Surface field: $g = \dfrac{V}{r\ln(d/r)}$ (from Gauss, $E = q/2\pi\varepsilon_0 x$).
 - Corona: $V_d = m_0g_0\delta r\ln\dfrac{d}{r}$ ($g_0 = 21.1$ kV/cm rms); $\delta = \dfrac{3.92b}{273 + t}$; Peek''s loss $\propto (f + 25)\sqrt{r/d}\,(V - V_d)^2/\delta$.
+```
+
+### The reason behind each result
+
+```remember
+- Lines sag because a straight wire would need infinite tension to hold its weight.
+- Sag goes as span² because a longer span adds weight and gives it a longer lever arm.
+- A few centimetres of extra wire make metres of sag, so sag is very sensitive to temperature.
+- Discs nearest the line carry the most voltage because every link above leaks charging current to the tower.
+- Puncture strength is kept far above flashover so that failure happens in self-healing air.
+- Corona starts at the surface because that is where the field ($\propto 1/x$) is strongest; thin wires and thin air make it worse.
 ```
 
 ### One-line facts that are asked again and again

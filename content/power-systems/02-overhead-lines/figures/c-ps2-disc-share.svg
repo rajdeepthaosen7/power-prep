@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" viewBox="0 0 400 215">
+<rect x="120.0" y="40.0" width="167.7" height="30.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.3"/>
+<text x="112.0" y="55.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">disc 1</text>
+<text x="293.7" y="55.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="bold">5.59 kV</text>
+<rect x="120.0" y="90.0" width="184.5" height="30.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.3"/>
+<text x="112.0" y="105.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">disc 2</text>
+<text x="310.5" y="105.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="bold">6.15 kV</text>
+<rect x="120.0" y="140.0" width="219.6" height="30.0" rx="0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.3"/>
+<text x="112.0" y="155.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">disc 3</text>
+<text x="345.6" y="155.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="bold">7.32 kV</text>
+<text x="60.0" y="22.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">cross-arm end</text>
+<text x="60.0" y="205.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">line end</text>
+<line x1="120.0" y1="32.0" x2="120.0" y2="180.0" stroke="#8a8f98" stroke-width="1"/>
+<line x1="310.5" y1="32.0" x2="310.5" y2="180.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="310.5" y="195.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">equal share 6.35 kV</text>
+</svg>
