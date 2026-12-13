@@ -4587,11 +4587,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps4-systems'), 1, 'Distribution systems', '## The last mile
 
-Transmission lines bring power at 132 kV or 400 kV to a substation near a town. From there, **distribution** takes it the last few kilometres to every house, shop and factory. This part of the system is huge (it has far more wire than transmission) and it is where most of the losses and most of the complaints about voltage happen. So the questions here are practical: how is the network arranged, and how do we keep the voltage good at the far end?
+Transmission lines bring power at 132 kV or 400 kV to a substation near a town. From there, **distribution** takes it the last few kilometres to every house, shop and factory. This part of the system is huge (it has far more wire than transmission) and it is where most of the losses and most of the complaints about voltage happen. So the questions here are practical: how is the network arranged, why is each level at the voltage it is, and how do we keep the voltage good at the far end?
 
 ## Feeder, distributor and service mains
 
 Picture a tree. The trunk carries everything, the branches carry less, and the leaves take what they need.
+
+![Feeder, distributor and service mains, drawn as a tree](fig:c-ps4-tree)
 
 ```definition
 - **Feeder:** carries power from the substation to an area. **No consumer is tapped from it**, so the current is the same all along. It is sized for **current-carrying capacity** (heating).
@@ -4599,24 +4601,68 @@ Picture a tree. The trunk carries everything, the branches carry less, and the l
 - **Service mains:** the short cable from the distributor into a consumer''s premises.
 ```
 
-The pair "feeder → current, distributor → voltage drop" is asked very often. A feeder never has a far-end customer to worry about; a distributor always does.
+**Why the two are sized differently.** Ask, for each one, "who suffers if the voltage at its far end is low?"
 
-## Voltage levels
+- At the far end of a **feeder** there is no consumer, only a distribution transformer or a distributor''s feeding point. If the voltage there sags a little, the transformer''s tap changer or the substation''s voltage control puts it right. So voltage drop does not decide the feeder''s size. What can hurt a feeder is **heat**: it carries the full current of the whole area along its whole length, and $I^2R$ heating is what limits it.
+- Along a **distributor** there are consumers at every point, and nobody can adjust the voltage at each house. The last house gets whatever is left after every drop on the way. So the distributor must be thick enough that this last house stays within about 6 %. Its current is not even the same all along, so "carrying capacity" is not the tight limit; **voltage drop** is.
+
+The pair "feeder → current, distributor → voltage drop" is asked very often, and now you know the reason behind it rather than just the pair.
+
+## Voltage levels, and why 400 V and 230 V go together
 
 ```remember
 - **Primary distribution:** 11 kV (sometimes 33 kV), 3-phase, 3-wire.
 - **Secondary distribution:** **400/230 V, 3-phase, 4-wire**. 400 V between lines for motors, 230 V line to neutral for lights and fans.
 ```
 
-The 4th wire (neutral) is what lets single-phase houses and 3-phase motors share the same distributor.
+Where do the two numbers come from? A star-connected transformer secondary has three windings, each with one end joined at the **neutral**. Each winding gives 230 V, and the three voltages are 120° apart. The voltage between two line wires is the gap between the tips of two of these 230 V arrows.
+
+![Phase voltages 230 V, 120° apart; the voltage between two tips is 400 V](fig:c-ps4-400-230)
+
+Join the tips of two arrows that are 120° apart. Drop a perpendicular from the neutral onto that line: it splits the line into two equal halves, each opposite a 60° angle, so each half is $230 \sin 60° = 230 \times \frac{\sqrt{3}}{2}$.
+
+```formula
+$$\fx{V_{line} = 2 \times 230 \times \frac{\sqrt{3}}{2} = \sqrt{3} \times 230 \approx 400\ \text{V}}$$
+In any balanced star: line voltage $= \sqrt{3} \times$ phase voltage.
+```
+
+**Why a 4th wire?** A house needs only one phase and a return path. The neutral is that return path, so houses are spread across the three phases, each between one line and the neutral. If the three phases were loaded exactly equally, the three return currents (equal in size, 120° apart) would add up to zero and the neutral would carry nothing, just as the three 230 V arrows above add up to zero. Real streets are never exactly balanced, so the neutral carries the small **difference** current. That is why it can be thinner than the line wires (often half the size), but it can never be left out.
+
+## Why distribute at 11 kV at all? Loss goes as one over voltage squared
+
+For the same power, a higher voltage needs a smaller current. Loss in the wire is $I^2R$, so halving the current cuts the loss to a quarter.
+
+```formula
+For the same power $P$ over the same wire (resistance $R$), at power factor $\cos\phi$:
+$$I = \frac{P}{\sqrt{3}\,V\cos\phi}\quad\Rightarrow\quad \fx{P_{loss} = 3I^2R = \frac{P^2 R}{V^2\cos^2\phi}}$$
+So the loss is proportional to $1/V^2$ (and also to $1/\cos^2\phi$, which is why a poor power factor is so costly).
+```
+
+```example Worked example 1: the same 100 kW at 400 V and at 11 kV
+A load of $\given{100\ \text{kW}}$ at unity power factor is to be carried over the same 3-phase line, first at $\given{400\ \text{V}}$ and then at $\given{11\ \text{kV}}$. Compare the line currents and the losses.
+:::given $P = 100$ kW, unity pf, same wire both times
+:::find current in each case, and how many times larger the loss is at 400 V
+:::step Current at 400 V, from $\fx{I = P / (\sqrt{3} V)}$
+$100000 \div (1.732 \times 400) = 144.3$ A
+:::step Current at 11 kV
+$100000 \div (1.732 \times 11000) = 5.25$ A
+:::step Loss goes as current squared, so the ratio is $(144.3 / 5.25)^2 = (11000/400)^2$
+$27.5^2 \approx 756$
+:::answer $\ans{144\ \text{A against}\ 5.25\ \text{A; the loss at 400 V is about 756 times larger}}$
+```
+
+That is the whole reason for the layout: carry power at 11 kV for kilometres, and step down to 400/230 V only in the last few hundred metres, close to the consumers.
 
 ## How the network is laid out
 
 ![Radial and ring main systems](fig:c-ps4-schemes)
 
-**Radial system.** Each distributor is fed from one end only, like the branches of a tree. It is the simplest and cheapest. But it has two weaknesses: a fault anywhere cuts off **every consumer beyond it**, and the consumer at the far end sees the **lowest and most fluctuating voltage**.
+**Radial system.** Each distributor is fed from one end only, like the branches of a tree. It is the simplest and cheapest. But it has two weaknesses, and both follow from "one path only":
 
-**Ring main.** The distributors form a closed loop, so every consumer is fed from **two sides**. If one section fails, it is isolated and the supply comes round the other way. The voltage is also steadier. It costs a little more.
+- A fault anywhere cuts off **every consumer beyond it**, because there is no other way for power to reach them.
+- The consumer at the far end sees the **lowest and most fluctuating voltage**. Every section between that consumer and the substation carries current for other people too, and the voltage at the far end is the supply voltage minus the drop in **all** those sections. When anyone upstream switches on a load, that drop changes, so the far-end voltage moves even though the far-end consumer did nothing.
+
+**Ring main.** The distributors form a closed loop, so every consumer is fed from **two sides**. If one section fails, it is isolated and the supply comes round the other way. The voltage is also steadier, because each load''s current now splits between two paths, so each path carries less and drops less. It costs a little more (extra cable to close the loop, and more switches).
 
 **Interconnected (mesh) system.** A ring fed from more than one substation. The most reliable and the most expensive; used in big cities.
 
@@ -4628,19 +4674,45 @@ The 4th wire (neutral) is what lets single-phase houses and 3-phase motors share
 
 ## AC or DC distribution?
 
-AC is used almost everywhere for one reason: a **transformer** can raise or lower its voltage cheaply. DC distribution survives where DC is needed anyway: electric traction, electrolysis, battery charging and, more and more, data centres and solar systems.
+AC is used almost everywhere for one reason: a **transformer** can raise or lower its voltage cheaply, and the example above shows how much that is worth. DC distribution survives where DC is needed anyway: electric traction, electrolysis, battery charging and, more and more, data centres and solar systems.
 
 ## Distribution transformers: built for all-day efficiency
 
-A distribution transformer stays switched on 24 hours a day, but it is fully loaded for only a few evening hours. Its **core loss** goes on all day; its **copper loss** is large only at peak hours. So it is designed with a **small core loss** (smaller than the full-load copper loss), which puts its maximum efficiency at about half to three-quarter load. The figure of merit is the **all-day efficiency** (energy out ÷ energy in over 24 hours).
+A distribution transformer has two kinds of loss, and they behave very differently:
 
-```example Worked example 1: all-day efficiency (exam type)
+- **Core loss** ($P_i$, hysteresis and eddy currents in the iron) depends on the voltage and the frequency. Both stay fixed, so this loss is **the same at every load**, and it goes on all 24 hours, even at night when nobody draws anything.
+- **Copper loss** is $I^2R$ in the windings. At a fraction $x$ of full load the current is $x$ times full-load current, so the copper loss is $x^2 P_{cu}$, where $P_{cu}$ is the full-load copper loss.
+
+**Where is the efficiency highest?** At load fraction $x$ (with full-load rating $S$ and power factor $\cos\phi$):
+
+$$\eta = \frac{xS\cos\phi}{xS\cos\phi + P_i + x^2 P_{cu}}$$
+
+Divide top and bottom by $x$. The efficiency is highest when the bottom''s extra part, $\dfrac{P_i}{x} + xP_{cu}$, is smallest. The first term falls as $x$ grows and the second rises, so the smallest total is where the slope is zero:
+
+$$-\frac{P_i}{x^2} + P_{cu} = 0 \quad\Rightarrow\quad x^2 P_{cu} = P_i$$
+
+```formula
+Maximum efficiency occurs when **copper loss = core loss**:
+$$\fx{x^2 P_{cu} = P_i \quad\Rightarrow\quad x = \sqrt{\frac{P_i}{P_{cu}}}}$$
+```
+
+![Core loss stays flat; copper loss grows as load squared; they cross at the best-efficiency load](fig:c-ps4-losses-load)
+
+Now the design choice makes sense. A distribution transformer is fully loaded for only a few evening hours and lightly loaded the rest of the day. If it had a large core loss, it would waste that all day and all night. So it is built with a **small core loss**, smaller than its full-load copper loss. With $P_i = 1$ kW and $P_{cu} = 2$ kW, maximum efficiency comes at $x = \sqrt{1/2} \approx 0.71$, roughly three-quarter load, which is where the transformer actually spends its busy hours. A **power** transformer in a generating station, which runs near full load all the time, is designed the other way, with its maximum efficiency close to full load.
+
+Because the load changes through the day, a single efficiency figure at one load means little. The figure of merit is the **all-day efficiency**:
+
+```definition
+**All-day efficiency** = energy output in 24 hours ÷ energy input in 24 hours (both in kWh).
+```
+
+```example Worked example 2: all-day efficiency (exam type)
 A $\given{100\ \text{kVA}}$ distribution transformer has core loss $\given{1\ \text{kW}}$ and full-load copper loss $\given{2\ \text{kW}}$. In a day it supplies full load at unity pf for $\given{6\ \text{h}}$ and half load at unity pf for $\given{10\ \text{h}}$, and no load for the rest. Find the all-day efficiency.
 :::given 100 kVA, $P_i = 1$ kW, $P_{cu,fl} = 2$ kW
 :::find $\eta_{\text{all-day}}$
 :::step Output energy
 $100 \times 6 + 50 \times 10 = 1100$ kWh
-:::step Core loss runs all 24 hours
+:::step Core loss runs all 24 hours, loaded or not
 $1 \times 24 = 24$ kWh
 :::step Copper loss goes as (load)²: full load $2 \times 6$, half load $2 \times 0.25 \times 10$
 $12 + 5 = 17$ kWh
@@ -4649,17 +4721,75 @@ $1100 \div (1100 + 24 + 17) = 1100 \div 1141$
 :::answer $\ans{\eta_{\text{all-day}} \approx 96.4\ \%}$
 ```
 
+Notice that the core loss (24 kWh) is bigger than the copper loss (17 kWh) over the day, even though the core loss is only half the full-load copper loss. That is the "all day" effect, and it is exactly why designers keep the core loss small.
+
+## The reason behind each result
+
+- **Feeder sized for current:** no consumer on it, so its end voltage can be corrected; only heating limits it.
+- **Distributor sized for voltage drop:** the last consumer gets what is left and nobody can correct it.
+- **400 = √3 × 230:** two 230 V phases 120° apart; the gap between their tips is $2 \times 230 \sin 60°$.
+- **Neutral can be thin:** balanced return currents cancel; it carries only the imbalance.
+- **High-voltage distribution:** loss $\propto 1/V^2$; 11 kV instead of 400 V cuts loss about 756 times.
+- **Radial far end fluctuates:** it carries the drop of every section upstream, and other people''s loads change that drop.
+- **Best efficiency at copper loss = core loss:** minimising $P_i/x + xP_{cu}$.
+- **Small core loss for distribution transformers:** core loss runs 24 hours; full load lasts only a few.
+
 ## How the exam asks it
 
 ```remember
 - Feeder: sized for **current**; distributor: sized for **voltage drop**.
-- Secondary distribution: **3-phase, 4-wire, 400/230 V**.
+- Secondary distribution: **3-phase, 4-wire, 400/230 V**; line voltage $= \sqrt{3} \times$ phase voltage.
+- Line loss $\propto 1/V^2$ and $\propto 1/\cos^2\phi$ for the same power.
 - Ring main is more reliable than radial; radial is the cheapest.
+- Maximum transformer efficiency when **copper loss = core loss**, at $x = \sqrt{P_i/P_{cu}}$.
 - Distribution transformers: **core loss less than full-load copper loss**; judged by **all-day efficiency**.
+```
+
+```watchout
+In all-day efficiency, the core loss is counted for **all 24 hours**, including the hours at no load. Copper loss is counted only for the loaded hours, and scaled by (load fraction)².
 ```
 
 **Typical GATE-style question:** *"The main criterion for choosing the size of a distributor in a radial system is…"* **Voltage drop.**
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps4-systems') AND cs.slug = 'main'), 'c-ps4-tree', '<svg xmlns="http://www.w3.org/2000/svg" width="540" viewBox="0 0 540 240">
+<rect x="10.0" y="70.0" width="90.0" height="50.0" rx="6" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.15"/>
+<text x="55.0" y="88.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">substation</text>
+<text x="55.0" y="102.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">11 kV / 400 V</text>
+<line x1="100.0" y1="95.0" x2="240.0" y2="95.0" stroke="#e5484d" stroke-width="3.5"/>
+<text x="170.0" y="84.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">feeder: no taps</text>
+<text x="170.0" y="114.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">same current all along</text>
+<circle cx="240.0" cy="95.0" r="5" fill="currentColor"/>
+<line x1="240.0" y1="95.0" x2="520.0" y2="95.0" stroke="#2f6bff" stroke-width="2.6"/>
+<text x="380.0" y="84.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">distributor: taps all along</text>
+<line x1="270.0" y1="95.0" x2="270.0" y2="140.0" stroke="#1f9d55" stroke-width="1.4"/>
+<rect x="260.0" y="140.0" width="20.0" height="18.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.2"/>
+<line x1="320.0" y1="95.0" x2="320.0" y2="140.0" stroke="#1f9d55" stroke-width="1.4"/>
+<rect x="310.0" y="140.0" width="20.0" height="18.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.2"/>
+<line x1="370.0" y1="95.0" x2="370.0" y2="140.0" stroke="#1f9d55" stroke-width="1.4"/>
+<rect x="360.0" y="140.0" width="20.0" height="18.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.2"/>
+<line x1="420.0" y1="95.0" x2="420.0" y2="140.0" stroke="#1f9d55" stroke-width="1.4"/>
+<rect x="410.0" y="140.0" width="20.0" height="18.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.2"/>
+<line x1="470.0" y1="95.0" x2="470.0" y2="140.0" stroke="#1f9d55" stroke-width="1.4"/>
+<rect x="460.0" y="140.0" width="20.0" height="18.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.2"/>
+<text x="395.0" y="180.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">service mains into each house</text>
+<text x="380.0" y="210.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">feeder: sized for current (heating)</text>
+<text x="380.0" y="225.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">distributor: sized for voltage drop at the far end</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps4-systems') AND cs.slug = 'main'), 'c-ps4-400-230', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 255">
+<line x1="150.0" y1="140.0" x2="150.0" y2="49.0" stroke="#2f6bff" stroke-width="2"/><polygon points="150.0,40.0 154.1,49.0 145.9,49.0" fill="#2f6bff"/>
+<text x="150.0" y="34.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">VR = 230</text>
+<line x1="150.0" y1="140.0" x2="228.8" y2="185.5" stroke="#2f6bff" stroke-width="2"/><polygon points="236.6,190.0 226.8,189.0 230.8,182.0" fill="#2f6bff"/>
+<text x="248.6" y="206.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">VY = 230</text>
+<line x1="150.0" y1="140.0" x2="71.2" y2="185.5" stroke="#2f6bff" stroke-width="2"/><polygon points="63.4,190.0 69.2,182.0 73.2,189.0" fill="#2f6bff"/>
+<text x="51.4" y="206.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">VB = 230</text>
+<line x1="236.6" y1="190.0" x2="154.5" y2="47.8" stroke="#e5484d" stroke-width="2.2"/><polygon points="150.0,40.0 158.0,45.8 151.0,49.8" fill="#e5484d"/>
+<text x="209.3" y="115.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">VRY = √3 × 230 = 400</text>
+<circle cx="150.0" cy="140.0" r="4" fill="currentColor"/>
+<text x="140.0" y="136.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">neutral</text>
+<text x="210.0" y="240.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">phases 120° apart: the gap between two tips is √3 times one arm</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps4-systems') AND cs.slug = 'main'), 'c-ps4-schemes', '<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 225">
 <text x="150.0" y="20.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Radial: fed from one end</text>
 <rect x="20" y="95" width="40" height="30" stroke="currentColor" fill="none" stroke-width="1.6"/>
@@ -4692,20 +4822,39 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <line x1="420.0" y1="150.0" x2="471.0" y2="150.0" stroke="#1f9d55" stroke-width="1.6"/><polygon points="480.0,150.0 471.0,154.1 471.0,145.9" fill="#1f9d55"/>
 <text x="520.0" y="210.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">any one section can be lost without losing supply</text>
 </svg>
-', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps4-systems') AND cs.slug = 'main'), 'c-ps4-losses-load', '<svg xmlns="http://www.w3.org/2000/svg" width="390" viewBox="0 0 390 240">
+<line x1="55.0" y1="185.0" x2="355.0" y2="185.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="357.0,185.0 351.0,182.0 351.0,188.0" fill="currentColor"/>
+<line x1="55.0" y1="185.0" x2="55.0" y2="17.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="55.0,15.0 52.0,21.0 58.0,21.0" fill="currentColor"/>
+<text x="355.0" y="215.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">load (fraction of full load) x</text>
+<text x="61.0" y="17.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">loss (kW)</text>
+<polyline points="55.0,135.0 345.0,135.0" fill="none" stroke="#d9822b" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="55.0,185.0 57.4,185.0 59.8,185.0 62.2,184.9 64.7,184.8 67.1,184.7 69.5,184.6 71.9,184.5 74.3,184.3 76.8,184.1 79.2,183.9 81.6,183.7 84.0,183.4 86.4,183.2 88.8,182.9 91.2,182.6 93.7,182.2 96.1,181.9 98.5,181.5 100.9,181.1 103.3,180.7 105.8,180.2 108.2,179.7 110.6,179.3 113.0,178.8 115.4,178.2 117.8,177.7 120.2,177.1 122.7,176.5 125.1,175.9 127.5,175.2 129.9,174.6 132.3,173.9 134.8,173.2 137.2,172.5 139.6,171.7 142.0,170.9 144.4,170.1 146.8,169.3 149.2,168.5 151.7,167.6 154.1,166.8 156.5,165.9 158.9,164.9 161.3,164.0 163.8,163.0 166.2,162.0 168.6,161.0 171.0,160.0 173.4,158.9 175.8,157.9 178.2,156.8 180.7,155.7 183.1,154.5 185.5,153.4 187.9,152.2 190.3,151.0 192.8,149.7 195.2,148.5 197.6,147.2 200.0,145.9 202.4,144.6 204.8,143.3 207.2,141.9 209.7,140.6 212.1,139.2 214.5,137.7 216.9,136.3 219.3,134.8 221.8,133.3 224.2,131.8 226.6,130.3 229.0,128.8 231.4,127.2 233.8,125.6 236.2,124.0 238.7,122.3 241.1,120.7 243.5,119.0 245.9,117.3 248.3,115.6 250.8,113.8 253.2,112.0 255.6,110.2 258.0,108.4 260.4,106.6 262.8,104.7 265.2,102.9 267.7,101.0 270.1,99.1 272.5,97.1 274.9,95.1 277.3,93.2 279.8,91.2 282.2,89.1 284.6,87.1 287.0,85.0 289.4,82.9 291.8,80.8 294.2,78.7 296.7,76.5 299.1,74.3 301.5,72.1 303.9,69.9 306.3,67.6 308.8,65.4 311.2,63.1 313.6,60.8 316.0,58.4 318.4,56.1 320.8,53.7 323.2,51.3 325.7,48.9 328.1,46.4 330.5,44.0 332.9,41.5 335.3,39.0 337.8,36.5 340.2,33.9 342.6,31.3 345.0,28.8" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="219.0" cy="135.0" r="4" fill="#e5484d"/>
+<line x1="219.0" y1="135.0" x2="219.0" y2="185.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="219.0" y="200.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">x = 0.71</text>
+<text x="342.7" y="151.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#d9822b">core loss 1 kW (all day)</text>
+<text x="283.0" y="55.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">copper loss 2x² kW</text>
+<text x="211.0" y="122.5" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#e5484d">equal: best efficiency</text>
+</svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps4-design'), 1, 'Voltage drop and conductor design', '## The problem: the last house gets the lowest voltage
 
-Every metre of a distributor has some resistance, and current flowing through it causes a voltage drop. The consumers near the substation get nearly full voltage; the ones at the end get what is left. The rule of thumb is that the consumer at the far end must still be within about 6 % of the declared voltage. This topic shows how to work out that drop quickly, and how feeding the distributor from both ends helps so much.
+Every metre of a distributor has some resistance, and current flowing through it causes a voltage drop. The consumers near the substation get nearly full voltage; the ones at the end get what is left. The rule is that the consumer at the far end must still be within about 6 % of the declared voltage. This topic shows how to work out that drop quickly, why feeding the distributor from both ends helps so much, where to open a ring, and how to pick the cheapest wire size.
+
+Think of a water pipe along a street with a tap at every house. The pipe near the tank carries water for every tap on the street, so the pressure falls fastest there. Near the last house the pipe carries water for one tap only. Current in a distributor behaves the same way.
 
 ## The one rule: a section carries every load beyond it
 
 ![The current in each section is the sum of the loads beyond it](fig:c-ps4-one-end)
 
-Walk from the feeding end towards the far end. The first section must carry the current of **every** load after it. After the first tapping, that load has been "dropped off", so the next section carries less, and so on. Then:
+Walk from the feeding end towards the far end. The first section must carry the current of **every** load after it, because there is no other way for that current to get there (this is just KCL at each tapping point). After the first tapping, that load has been "dropped off", so the next section carries less, and so on. Each section then drops (its current) × (its resistance), and the drops simply add up along the way:
 
 ```formula
 $$\fx{\text{Voltage drop} = \sum (\text{section current} \times \text{section resistance})}$$
-Use the **loop** resistance (go and return wire) for a 2-wire DC distributor.
+Use the **loop** resistance (go and return wire) for a 2-wire DC distributor, because the current flows out along one wire and back along the other, and both wires drop voltage.
 ```
 
 ```example Worked example 1: concentrated loads
@@ -4721,9 +4870,21 @@ $8 + 3 = 11$ V
 :::answer $\ans{11\ \text{V}}$
 ```
 
-## Uniformly loaded distributor
+Notice that the near section, with 80 A in it, causes most of the drop. That is the pattern for every distributor.
 
-Sometimes the load is spread evenly along the street (houses all along it): $i$ amperes per metre over a length $\ell$. The current falls steadily from $i\ell$ at the start to zero at the end, so the drop builds up like the area of a triangle.
+## Uniformly loaded distributor: where the "half" comes from
+
+Sometimes the load is spread evenly along the street (houses all along it): $i$ amperes per metre over a length $\ell$, with loop resistance $r$ ohms per metre. Apply the one rule at a point $x$ metres from the fed end. Everything beyond that point, a length $\ell - x$, still has to be fed through it:
+
+$$\text{current at } x = i(\ell - x)$$
+
+So the current falls in a straight line, from $i\ell$ at the fed end to zero at the far end. A short piece $dx$ at that point has resistance $r\,dx$ and drops $i(\ell - x)\,r\,dx$. Add up all the pieces from the fed end to a point $x$:
+
+$$v(x) = \int_0^x i r(\ell - s)\,ds = ir\left(\ell x - \frac{x^2}{2}\right)$$
+
+![Current falls in a straight line; the drop builds up as a parabola, steep near the fed end and flat near the far end](fig:c-ps4-uniform)
+
+The drop grows quickly near the fed end (big current) and hardly at all near the far end (almost no current), so its graph is a parabola that flattens out. At the far end, $x = \ell$:
 
 ```formula
 Fed at one end (total load $I = i\ell$, total loop resistance $R = r\ell$):
@@ -4731,17 +4892,23 @@ $$\fx{V_{drop,max} = \frac{ir\ell^2}{2} = \frac{IR}{2}}$$
 That is **half** of the drop you would get with the whole load bunched at the far end.
 ```
 
-## Feeding from both ends
+**Why half?** If the whole current $I$ had to travel the whole length, the drop would be $IR$. With the load spread out, the average current along the wire is only half of $I$ (the current triangle''s average height), so the drop is half of $IR$. A quick way to remember it: a uniform load behaves like the **same total load placed at the middle**, since $I \times \frac{R}{2}$ is the drop of $I$ flowing through half the length.
+
+## Feeding from both ends: where the "quarter" comes from
 
 ![Voltage along a uniformly loaded distributor, fed at one end and at both ends](fig:c-ps4-profile)
 
-If the same distributor is fed from **both** ends at equal voltage, each half is fed from its own end. The lowest voltage moves to the **middle**, and each feeding point supplies only half the length.
+If the same distributor is fed from **both** ends at equal voltage, then by symmetry the point in the middle gets no current from either side: the left half is fed only from the left end, and the right half only from the right end. So each half is just a one-end distributor of length $\ell/2$. Put $\ell/2$ in place of $\ell$ in the one-end result:
+
+$$V_{drop,max} = \frac{ir(\ell/2)^2}{2} = \frac{ir\ell^2}{8}$$
 
 ```formula
 Uniform loading, fed at both ends at equal voltage:
 $$\fx{V_{drop,max} = \frac{ir\ell^2}{8}}\quad\text{at the middle}$$
 That is **one quarter** of the one-end value. Feeding from both ends also means a fault can be isolated without losing supply.
 ```
+
+The quarter comes from two halvings working together. Each feeding point now supplies **half the load** (half the current) and that current travels through **half the length** (half the resistance). Half × half = a quarter.
 
 ```example Worked example 2: one end versus both ends
 A $\given{500\ \text{m}}$ distributor carries a uniform load of $\given{0.4\ \text{A/m}}$. Its loop resistance is $\given{0.05\ \Omega}$ per 100 m. Find the maximum drop when fed (a) at one end, (b) at both ends at equal voltage.
@@ -4756,11 +4923,69 @@ $25 \div 4 = 6.25$ V
 :::answer $\ans{(a)\ 25\ \text{V},\ (b)\ 6.25\ \text{V}}$
 ```
 
-When the two ends are at **different** voltages, the point of minimum voltage shifts towards the lower-voltage end. Find it by letting a current $I_A$ come in from end A, writing the drop from A to B through all the loads, and equating it to $V_A - V_B$. The minimum is where the current from A has "run out" (where the section current changes direction).
+With one end, 25 V is more than 6 % of 230 V (13.8 V), so the far houses would get poor voltage. Fed from both ends, the same wire is well inside the limit. That is why feeding from both ends is such a cheap fix.
+
+## Both ends at different voltages
+
+When the two ends are at **different** voltages, the symmetry is gone, so we cannot say "the middle gets nothing". Instead, let an unknown current $I_A$ come in at end A. Every section''s current then follows from the one rule (subtract each load as you pass it). The total drop from A to B through all the sections must equal $V_A - V_B$, which gives one equation for $I_A$.
+
+```example Worked example 3: fed at 230 V and 228 V
+A $\given{300\ \text{m}}$ distributor AB is fed at A at $\given{230\ \text{V}}$ and at B at $\given{228\ \text{V}}$. It has loads of $\given{40\ \text{A}}$ at C, $\given{100\ \text{m}}$ from A, and $\given{60\ \text{A}}$ at D, $\given{200\ \text{m}}$ from A. The loop resistance is $\given{0.1\ \Omega}$ per 100 m. Find the current from each end and the lowest voltage.
+:::given three 100 m sections, each 0.1 Ω; loads 40 A at C and 60 A at D
+:::find $I_A$, $I_B$ and the point of lowest voltage
+:::step Section currents in terms of $I_A$ (subtract each load as you pass it)
+AC: $I_A$, CD: $I_A - 40$, DB: $I_A - 100$
+:::step Drop from A to B equals $V_A - V_B$
+$0.1 I_A + 0.1(I_A - 40) + 0.1(I_A - 100) = 230 - 228 = 2$
+:::step Solve
+$0.3 I_A - 14 = 2 \Rightarrow I_A = 53.33$ A
+:::step Current from B is the rest of the load
+$I_B = 100 - 53.33 = 46.67$ A
+:::step Voltage at C
+$230 - 53.33 \times 0.1 = 224.67$ V
+:::step Voltage at D (section CD carries $53.33 - 40 = 13.33$ A)
+$224.67 - 13.33 \times 0.1 = 223.33$ V
+:::step Check from the B side: section DB carries 46.67 A from B
+$228 - 46.67 \times 0.1 = 223.33$ V, the same
+:::answer $\ans{I_A = 53.33\ \text{A},\ I_B = 46.67\ \text{A, lowest voltage 223.33 V at D}}$
+```
+
+![Voltage along the distributor: it falls from both ends and is lowest at D](fig:c-ps4-two-end)
+
+**Why is D the lowest point?** Walking from A, the voltage keeps falling as long as current flows away from A. The current from A is 53.33 A, which covers the 40 A load at C, and the leftover 13.33 A reaches D. At D it is used up, and beyond D the current flows the other way, coming from B. The lowest voltage is always where the two currents meet: the load point where the current from one end **runs out**. Note also that the higher end, A, supplies the bigger share, so the meeting point moves towards the **lower-voltage** end.
 
 ## Choosing where to open a ring
 
-A ring main is often **run as a radial system** with one switch left open (the tie point), because radial protection is simpler. Which branch should be opened? The one whose opening disturbs the current pattern least. When the ring is closed, current splits naturally in the way that gives the **least loss**. So:
+A ring main is often **run as a radial system** with one switch left open (the tie point), because radial protection is simpler. Which branch should be opened?
+
+```example Worked example 4: currents in a closed ring, and the losses with each branch open
+A ring ABC is fed at A. Loads: $\given{60\ \text{A}}$ at B and $\given{40\ \text{A}}$ at C. Resistances: AB $\given{0.1\ \Omega}$, BC $\given{0.1\ \Omega}$, CA $\given{0.2\ \Omega}$. Find the currents in the closed ring, and compare the losses when each branch is opened.
+:::given loads 60 A at B, 40 A at C; AB 0.1 Ω, BC 0.1 Ω, CA 0.2 Ω
+:::find branch currents and losses
+:::step Let $x$ amperes flow from A to B, and subtract each load as you pass it
+AB: $x$, BC: $x - 60$, CA: $x - 100$
+:::step Going round the closed loop, the drops must add to zero (KVL)
+$0.1x + 0.1(x - 60) + 0.2(x - 100) = 0$
+:::step Solve
+$0.4x = 26 \Rightarrow x = 65$ A
+:::step Branch currents
+AB $= 65$ A, BC $= 65 - 60 = 5$ A (B to C), AC $= 100 - 65 = 35$ A (A to C)
+:::step Loss with the ring closed
+$65^2 \times 0.1 + 5^2 \times 0.1 + 35^2 \times 0.2 = 422.5 + 2.5 + 245 = 670$ W
+:::step Open BC: AB carries 60 A, AC carries 40 A
+$360 + 320 = 680$ W
+:::step Open AB: AC carries 100 A, CB carries 60 A
+$2000 + 360 = 2360$ W
+:::answer $\ans{\text{AB 65 A, BC 5 A, AC 35 A; opening BC (least current) costs only 10 W extra}}$
+```
+
+![Closed ring: the least current flows in BC, so that is the branch to open](fig:c-ps4-ring)
+
+**Why does the closed ring give the least loss?** Write the loss in terms of $x$:
+
+$$P = 0.1x^2 + 0.1(x - 60)^2 + 0.2(x - 100)^2$$
+
+The loss is least where its slope is zero: $0.2x + 0.2(x - 60) + 0.4(x - 100) = 0$. That is exactly twice the KVL equation above. So the current pattern that nature picks in a closed ring is the very one that makes the $I^2R$ loss smallest. Opening a branch forces the current in it to zero. Opening the branch that was carrying almost nothing anyway disturbs that best pattern the least, so the loss rises only a little (670 W to 680 W). Opening a busy branch forces a very different pattern and the loss jumps (to 2360 W).
 
 ```remember
 Open the branch that carries the **least current** when the ring is closed. The radial network then stays close to the minimum-loss current pattern.
@@ -4768,13 +4993,45 @@ Open the branch that carries the **least current** when the ring is closed. The 
 
 ## Kelvin''s law: the cheapest conductor size
 
-A thicker conductor costs more to buy, but loses less energy every year. Kelvin''s law balances the two:
+A thicker conductor costs more to buy, but loses less energy every year. Look at the two yearly costs that depend on the cross-section $a$:
+
+- **Interest and depreciation** on the copper or aluminium: more metal means more money tied up, so this grows in proportion to $a$. Call it $P \cdot a$ per year.
+- **Cost of energy lost:** the loss is $I^2R$ and $R = \rho L / a$, so this falls as $1/a$. Call it $Q / a$ per year.
+
+The yearly cost that depends on the size is $C = Pa + \dfrac{Q}{a}$. It is least where its slope is zero:
+
+$$\frac{dC}{da} = P - \frac{Q}{a^2} = 0 \quad\Rightarrow\quad Pa = \frac{Q}{a}$$
 
 ```formula
-The most economical cross-section is the one for which the **annual cost of energy lost** equals the **annual interest and depreciation** on the part of the capital cost that depends on the cross-section.
+**Kelvin''s law:** the most economical cross-section is the one for which the **annual cost of energy lost** equals the **annual interest and depreciation** on the part of the capital cost that depends on the cross-section.
+$$\fx{Pa = \frac{Q}{a} \quad\Rightarrow\quad a = \sqrt{\frac{Q}{P}}}$$
 ```
 
-It gives the cheapest size, but it ignores voltage drop and heating, so the size is always checked against both afterwards.
+![Interest grows with size, energy loss falls with size; the total is least where they are equal](fig:c-ps4-kelvin)
+
+```example Worked example 5: Kelvin''s law
+For a feeder, the yearly interest and depreciation that depend on size come to $\given{₹ 40}$ per mm² of cross-section, and the yearly cost of energy lost is $\given{1.6 \times 10^6 / a}$ rupees, with $a$ in mm². Find the most economical cross-section.
+:::given $P = 40$ ₹/mm² per year, $Q = 1.6 \times 10^6$ ₹·mm² per year
+:::find the economical $a$
+:::step $\fx{a = \sqrt{Q/P}}$
+$\sqrt{1.6 \times 10^6 \div 40} = \sqrt{40000}$
+:::step So
+$a = 200$ mm²
+:::step Check: both costs are equal there
+$40 \times 200 = 8000$ ₹ and $1.6 \times 10^6 \div 200 = 8000$ ₹
+:::answer $\ans{a = 200\ \text{mm}^2,\ \text{each yearly cost}\ ₹\ 8000}$
+```
+
+It is the same "two terms, one rising and one falling, least where they are equal" idea as the transformer''s best-efficiency load in the previous topic. Kelvin''s law gives the cheapest size, but it ignores voltage drop and heating, so the size is always checked against both afterwards. For a distributor, the voltage-drop check usually wins.
+
+## The reason behind each result
+
+- **Section current = sum of loads beyond it:** KCL at each tapping; there is no other path.
+- **Uniform load, one end, $IR/2$:** current falls in a straight line, so its average is half of $I$.
+- **Both ends, $ir\ell^2/8$:** each end feeds half the load through half the length; half × half.
+- **Different end voltages:** one unknown current, one equation (total drop = $V_A - V_B$); the lowest point is where the current from one end runs out.
+- **Open the least-current branch:** the closed ring already has the minimum-loss pattern; opening a near-idle branch changes it least.
+- **Kelvin''s law:** minimise $Pa + Q/a$; the slope is zero where the two terms are equal.
 
 ## How the exam asks it
 
@@ -4782,8 +5039,13 @@ It gives the cheapest size, but it ignores voltage drop and heating, so the size
 - Section current = sum of all loads beyond it; drop = $\sum IR$.
 - Uniform load, one end: drop $= IR/2$ (half of the lumped value).
 - Uniform load, both ends equal voltage: drop $= ir\ell^2/8$, **a quarter** of the one-end value, minimum at the middle.
+- Unequal end voltages: lowest voltage at the load where the current from the higher end runs out; it shifts towards the lower-voltage end.
 - To run a ring radially with least loss, open the branch with the **least** current.
-- Kelvin''s law: annual energy-loss cost = annual interest and depreciation.
+- Kelvin''s law: annual energy-loss cost = annual interest and depreciation; $a = \sqrt{Q/P}$.
+```
+
+```watchout
+For a 2-wire distributor, use the **loop** resistance (both wires). If a question gives the resistance of one conductor, double it.
 ```
 
 **Typical GATE-style question:** *"A uniformly loaded distributor fed at one end has a maximum drop of 20 V. If it is fed at both ends at the same voltage, the maximum drop becomes…"* **5 V.**
@@ -4805,6 +5067,29 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="300.0" y="162.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">so the first section carries the most current and has the biggest drop</text>
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps4-design') AND cs.slug = 'main'), 'c-ps4-uniform', '<svg xmlns="http://www.w3.org/2000/svg" width="390" viewBox="0 0 390 300">
+<line x1="55.0" y1="115.0" x2="345.0" y2="115.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="347.0,115.0 341.0,112.0 341.0,118.0" fill="currentColor"/>
+<line x1="55.0" y1="115.0" x2="55.0" y2="17.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="55.0,15.0 52.0,21.0 58.0,21.0" fill="currentColor"/>
+<text x="61.0" y="17.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">section current</text>
+<polygon points="55.0,115.0 55.0,33.2 335.0,115.0" stroke="#2f6bff" stroke-width="1.4" fill="#2f6bff" fill-opacity="0.15"/>
+<polyline points="55.0,33.2 335.0,115.0" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="63.0" y="83.2" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">i ℓ at the fed end</text>
+<text x="335.0" y="130.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">0 at the far end</text>
+<line x1="55.0" y1="255.0" x2="345.0" y2="255.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="347.0,255.0 341.0,252.0 341.0,258.0" fill="currentColor"/>
+<line x1="55.0" y1="255.0" x2="55.0" y2="157.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="55.0,155.0 52.0,161.0 58.0,161.0" fill="currentColor"/>
+<text x="345.0" y="285.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">distance from the fed end</text>
+<text x="61.0" y="157.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">voltage drop</text>
+<polyline points="55.0,255.0 57.3,253.6 59.7,252.3 62.0,251.0 64.3,249.6 66.7,248.3 69.0,247.0 71.3,245.7 73.7,244.5 76.0,243.2 78.3,241.9 80.7,240.7 83.0,239.5 85.3,238.2 87.7,237.0 90.0,235.8 92.3,234.6 94.7,233.5 97.0,232.3 99.3,231.1 101.7,230.0 104.0,228.9 106.3,227.8 108.7,226.6 111.0,225.5 113.3,224.5 115.7,223.4 118.0,222.3 120.3,221.3 122.7,220.2 125.0,219.2 127.3,218.2 129.7,217.2 132.0,216.2 134.3,215.2 136.7,214.2 139.0,213.3 141.3,212.3 143.7,211.4 146.0,210.5 148.3,209.5 150.7,208.6 153.0,207.8 155.3,206.9 157.7,206.0 160.0,205.1 162.3,204.3 164.7,203.5 167.0,202.6 169.3,201.8 171.7,201.0 174.0,200.2 176.3,199.5 178.7,198.7 181.0,197.9 183.3,197.2 185.7,196.5 188.0,195.7 190.3,195.0 192.7,194.3 195.0,193.6 197.3,193.0 199.7,192.3 202.0,191.6 204.3,191.0 206.7,190.4 209.0,189.8 211.3,189.1 213.7,188.5 216.0,188.0 218.3,187.4 220.7,186.8 223.0,186.3 225.3,185.7 227.7,185.2 230.0,184.7 232.3,184.2 234.7,183.7 237.0,183.2 239.3,182.7 241.7,182.3 244.0,181.8 246.3,181.4 248.7,181.0 251.0,180.5 253.3,180.1 255.7,179.8 258.0,179.4 260.3,179.0 262.7,178.6 265.0,178.3 267.3,178.0 269.7,177.6 272.0,177.3 274.3,177.0 276.7,176.7 279.0,176.5 281.3,176.2 283.7,175.9 286.0,175.7 288.3,175.5 290.7,175.2 293.0,175.0 295.3,174.8 297.7,174.6 300.0,174.5 302.3,174.3 304.7,174.1 307.0,174.0 309.3,173.9 311.7,173.8 314.0,173.6 316.3,173.5 318.7,173.5 321.0,173.4 323.3,173.3 325.7,173.3 328.0,173.2 330.3,173.2 332.7,173.2 335.0,173.2" fill="none" stroke="#e5484d" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="335.0" cy="173.2" r="4" fill="#e5484d"/>
+<text x="329.0" y="163.2" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#e5484d">i r ℓ² / 2 = IR/2</text>
+<text x="181.0" y="235.4" font-size="10" text-anchor="start" dominant-baseline="middle" fill="currentColor">steep where the current is big,</text>
+<text x="181.0" y="249.4" font-size="10" text-anchor="start" dominant-baseline="middle" fill="currentColor">flat where it is small</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps4-design') AND cs.slug = 'main'), 'c-ps4-profile', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 310">
 <line x1="60.0" y1="274.0" x2="568.0" y2="274.0" stroke="currentColor" stroke-width="1.2"/>
 <polygon points="570.0,274.0 564.0,271.0 564.0,277.0" fill="currentColor"/>
@@ -4824,7 +5109,66 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="224.7" y="246.4" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">fed at one end: lowest at the far end</text>
 <text x="201.1" y="104.6" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">fed at both ends: lowest in the middle, drop only a quarter</text>
 </svg>
-', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps4-design') AND cs.slug = 'main'), 'c-ps4-two-end', '<svg xmlns="http://www.w3.org/2000/svg" width="400" viewBox="0 0 400 225">
+<line x1="55.0" y1="175.0" x2="365.0" y2="175.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="367.0,175.0 361.0,172.0 361.0,178.0" fill="currentColor"/>
+<line x1="55.0" y1="175.0" x2="55.0" y2="17.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="55.0,15.0 52.0,21.0 58.0,21.0" fill="currentColor"/>
+<text x="365.0" y="205.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">distance from A (m)</text>
+<text x="61.0" y="17.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">voltage (V)</text>
+<polyline points="55.0,38.6 155.0,111.3 255.0,129.6 355.0,65.9" fill="none" stroke="#e5484d" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="55.0" cy="38.6" r="4" fill="currentColor"/>
+<text x="63.0" y="28.6" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">A 230</text>
+<circle cx="155.0" cy="111.3" r="4" fill="currentColor"/>
+<text x="155.0" y="129.3" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">C</text>
+<circle cx="255.0" cy="129.6" r="4" fill="#e5484d"/>
+<text x="255.0" y="147.6" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">D (lowest)</text>
+<circle cx="355.0" cy="65.9" r="4" fill="currentColor"/>
+<text x="355.0" y="55.9" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B 228</text>
+<text x="155.0" y="190.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">100</text>
+<text x="255.0" y="190.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">200</text>
+<text x="240.0" y="49.5" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">current from A runs out at D;</text>
+<text x="240.0" y="62.5" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">beyond D it comes from B</text>
+</svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps4-design') AND cs.slug = 'main'), 'c-ps4-ring', '<svg xmlns="http://www.w3.org/2000/svg" width="460" viewBox="0 0 460 240">
+<line x1="80.0" y1="150.0" x2="300.0" y2="60.0" stroke="currentColor" stroke-width="2.2"/>
+<line x1="300.0" y1="60.0" x2="300.0" y2="210.0" stroke="#e5484d" stroke-width="2.2" stroke-dasharray="6 4"/>
+<line x1="300.0" y1="210.0" x2="80.0" y2="150.0" stroke="currentColor" stroke-width="2.2"/>
+<circle cx="80.0" cy="150.0" r="5" fill="currentColor"/>
+<text x="70.0" y="154.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-weight="bold">A (supply)</text>
+<circle cx="300.0" cy="60.0" r="5" fill="currentColor"/>
+<text x="310.0" y="64.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="bold">B: 60 A load</text>
+<circle cx="300.0" cy="210.0" r="5" fill="currentColor"/>
+<text x="310.0" y="214.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="bold">C: 40 A load</text>
+<text x="170.0" y="80.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">AB: 65 A (0.1 Ω)</text>
+<text x="185.0" y="205.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">AC: 35 A (0.2 Ω)</text>
+<text x="312.0" y="140.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">BC: 5 A (0.1 Ω)</text>
+<text x="312.0" y="156.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">least: open here</text>
+</svg>
+', 5) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps4-design') AND cs.slug = 'main'), 'c-ps4-kelvin', '<svg xmlns="http://www.w3.org/2000/svg" width="400" viewBox="0 0 400 250">
+<line x1="55.0" y1="195.0" x2="365.0" y2="195.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="367.0,195.0 361.0,192.0 361.0,198.0" fill="currentColor"/>
+<line x1="55.0" y1="195.0" x2="55.0" y2="17.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="55.0,15.0 52.0,21.0 58.0,21.0" fill="currentColor"/>
+<text x="365.0" y="225.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">cross-section a (mm²)</text>
+<text x="61.0" y="17.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">annual cost (thousand ₹)</text>
+<polyline points="55.0,195.0 57.5,194.1 60.0,193.1 62.5,192.2 65.0,191.2 67.5,190.3 70.0,189.3 72.5,188.4 75.0,187.4 77.5,186.5 80.0,185.6 82.5,184.6 85.0,183.7 87.5,182.7 90.0,181.8 92.5,180.8 95.0,179.9 97.5,178.9 100.0,178.0 102.5,177.1 105.0,176.1 107.5,175.2 110.0,174.2 112.5,173.3 115.0,172.3 117.5,171.4 120.0,170.4 122.5,169.5 125.0,168.6 127.5,167.6 130.0,166.7 132.5,165.7 135.0,164.8 137.5,163.8 140.0,162.9 142.5,161.9 145.0,161.0 147.5,160.1 150.0,159.1 152.5,158.2 155.0,157.2 157.5,156.3 160.0,155.3 162.5,154.4 165.0,153.4 167.5,152.5 170.0,151.6 172.5,150.6 175.0,149.7 177.5,148.7 180.0,147.8 182.5,146.8 185.0,145.9 187.5,144.9 190.0,144.0 192.5,143.1 195.0,142.1 197.5,141.2 200.0,140.2 202.5,139.3 205.0,138.3 207.5,137.4 210.0,136.4 212.5,135.5 215.0,134.6 217.5,133.6 220.0,132.7 222.5,131.7 225.0,130.8 227.5,129.8 230.0,128.9 232.5,127.9 235.0,127.0 237.5,126.1 240.0,125.1 242.5,124.2 245.0,123.2 247.5,122.3 250.0,121.3 252.5,120.4 255.0,119.4 257.5,118.5 260.0,117.6 262.5,116.6 265.0,115.7 267.5,114.7 270.0,113.8 272.5,112.8 275.0,111.9 277.5,110.9 280.0,110.0 282.5,109.1 285.0,108.1 287.5,107.2 290.0,106.2 292.5,105.3 295.0,104.3 297.5,103.4 300.0,102.4 302.5,101.5 305.0,100.6 307.5,99.6 310.0,98.7 312.5,97.7 315.0,96.8 317.5,95.8 320.0,94.9 322.5,93.9 325.0,93.0 327.5,92.1 330.0,91.1 332.5,90.2 335.0,89.2 337.5,88.3 340.0,87.3 342.5,86.4 345.0,85.4 347.5,84.5 350.0,83.6 352.5,82.6 355.0,81.7" fill="none" stroke="#d9822b" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="88.0,30.2 90.2,40.6 92.4,49.7 94.7,57.9 96.9,65.2 99.1,71.7 101.3,77.6 103.6,83.0 105.8,87.9 108.0,92.4 110.2,96.5 112.5,100.4 114.7,103.9 116.9,107.2 119.1,110.2 121.4,113.0 123.6,115.7 125.8,118.2 128.1,120.5 130.3,122.7 132.5,124.8 134.7,126.8 136.9,128.6 139.2,130.4 141.4,132.0 143.6,133.6 145.9,135.1 148.1,136.6 150.3,137.9 152.5,139.2 154.8,140.5 157.0,141.7 159.2,142.8 161.4,143.9 163.6,144.9 165.9,145.9 168.1,146.9 170.3,147.8 172.6,148.7 174.8,149.6 177.0,150.4 179.2,151.2 181.4,152.0 183.7,152.7 185.9,153.4 188.1,154.1 190.3,154.8 192.6,155.5 194.8,156.1 197.0,156.7 199.2,157.3 201.5,157.9 203.7,158.4 205.9,159.0 208.1,159.5 210.4,160.0 212.6,160.5 214.8,161.0 217.1,161.4 219.3,161.9 221.5,162.3 223.7,162.8 225.9,163.2 228.2,163.6 230.4,164.0 232.6,164.4 234.9,164.8 237.1,165.1 239.3,165.5 241.5,165.8 243.8,166.2 246.0,166.5 248.2,166.8 250.4,167.2 252.7,167.5 254.9,167.8 257.1,168.1 259.3,168.4 261.6,168.7 263.8,168.9 266.0,169.2 268.2,169.5 270.4,169.8 272.7,170.0 274.9,170.3 277.1,170.5 279.4,170.8 281.6,171.0 283.8,171.2 286.0,171.5 288.2,171.7 290.5,171.9 292.7,172.1 294.9,172.3 297.1,172.5 299.4,172.7 301.6,172.9 303.8,173.1 306.0,173.3 308.3,173.5 310.5,173.7 312.7,173.9 314.9,174.1 317.2,174.3 319.4,174.4 321.6,174.6 323.9,174.8 326.1,174.9 328.3,175.1 330.5,175.3 332.8,175.4 335.0,175.6 337.2,175.7 339.4,175.9 341.6,176.0 343.9,176.2 346.1,176.3 348.3,176.5 350.6,176.6 352.8,176.7 355.0,176.9" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="97.0,49.6 99.2,55.1 101.3,60.0 103.5,64.4 105.6,68.4 107.8,71.9 109.9,75.2 112.0,78.1 114.2,80.7 116.3,83.2 118.5,85.3 120.6,87.3 122.8,89.2 125.0,90.8 127.1,92.3 129.2,93.7 131.4,94.9 133.6,96.1 135.7,97.1 137.8,98.0 140.0,98.9 142.1,99.7 144.3,100.3 146.4,101.0 148.6,101.5 150.8,102.0 152.9,102.4 155.1,102.8 157.2,103.2 159.4,103.4 161.5,103.7 163.6,103.9 165.8,104.0 167.9,104.2 170.1,104.3 172.2,104.3 174.4,104.3 176.6,104.3 178.7,104.3 180.8,104.2 183.0,104.1 185.1,104.0 187.3,103.9 189.5,103.7 191.6,103.6 193.8,103.4 195.9,103.2 198.1,102.9 200.2,102.7 202.4,102.4 204.5,102.1 206.6,101.8 208.8,101.5 210.9,101.2 213.1,100.9 215.3,100.5 217.4,100.2 219.5,99.8 221.7,99.4 223.8,99.0 226.0,98.6 228.2,98.2 230.3,97.7 232.5,97.3 234.6,96.9 236.7,96.4 238.9,95.9 241.1,95.5 243.2,95.0 245.3,94.5 247.5,94.0 249.6,93.5 251.8,93.0 254.0,92.5 256.1,92.0 258.2,91.5 260.4,90.9 262.6,90.4 264.7,89.8 266.9,89.3 269.0,88.7 271.1,88.2 273.3,87.6 275.4,87.0 277.6,86.5 279.8,85.9 281.9,85.3 284.0,84.7 286.2,84.1 288.4,83.5 290.5,82.9 292.6,82.3 294.8,81.7 296.9,81.1 299.1,80.5 301.2,79.9 303.4,79.3 305.5,78.6 307.7,78.0 309.9,77.4 312.0,76.7 314.1,76.1 316.3,75.5 318.4,74.8 320.6,74.2 322.8,73.5 324.9,72.9 327.1,72.2 329.2,71.6 331.3,70.9 333.5,70.3 335.6,69.6 337.8,68.9 340.0,68.3 342.1,67.6 344.2,66.9 346.4,66.2 348.6,65.6 350.7,64.9 352.9,64.2 355.0,63.5" fill="none" stroke="#e5484d" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="175.0" cy="104.3" r="4" fill="#e5484d"/>
+<circle cx="175.0" cy="149.7" r="4" fill="#8e4ec6"/>
+<line x1="175.0" y1="104.3" x2="175.0" y2="195.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="175.0" y="210.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">200</text>
+<text x="352.0" y="141.2" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#d9822b">interest +</text>
+<text x="352.0" y="156.2" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#d9822b">depreciation</text>
+<text x="124.0" y="36.3" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">energy lost</text>
+<text x="217.0" y="30.7" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">total is least where</text>
+<text x="217.0" y="45.7" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">the two are equal</text>
+</svg>
+', 6) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps5-inductance'), 1, 'Resistance and inductance', '## A line is not just a wire
 
 To us a transmission line looks like three wires on towers. To the power flowing through it, it is a long circuit with four properties spread evenly along every kilometre:

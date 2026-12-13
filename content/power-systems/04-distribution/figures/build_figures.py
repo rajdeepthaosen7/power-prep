@@ -129,3 +129,120 @@ if __name__ == "__main__":
     for k in keys:
         FIGS[k]()
         print("wrote", k)
+
+
+# ---------------------------------------------------------------------------
+# Figures for the full rewrite (shared figkit helpers)
+# ---------------------------------------------------------------------------
+from figkit import (BLUE, CC, GRAY, GREEN, ORANGE, PURPLE, RED, TEAL, axes, circle, cline, curve,  # noqa: E402
+                    dot, lines, note, path, poly, polygon, rbox, tbox, vec)
+
+save = write
+
+# Feeder, distributor, service mains
+g = []
+g.append(tbox(10, 70, 100, 120, ["substation", "11 kV / 400 V"], CC, fill=GRAY, size=11))
+g.append(cline(100, 95, 240, 95, RED, 3.5))
+g.append(note(170, 84, "feeder: no taps", 11, color=RED, weight="bold"))
+g.append(note(170, 114, "same current all along", 10, color=RED))
+g.append(dot(240, 95, 5))
+g.append(cline(240, 95, 520, 95, BLUE, 2.6))
+g.append(note(380, 84, "distributor: taps all along", 11, color=BLUE, weight="bold"))
+for k, x in enumerate(range(270, 520, 50)):
+    g.append(cline(x, 95, x, 140, GREEN, 1.4))
+    g.append(rbox(x - 10, 140, x + 10, 158, GREEN, fill=GREEN, op=0.2))
+g.append(note(395, 180, "service mains into each house", 11, color=GREEN))
+g.append(lines(380, 210, ["feeder: sized for current (heating)", "distributor: sized for voltage drop at the far end"], 11))
+save("c-ps4-tree", svg(540, 240, *g))
+
+# 400 / 230 V: line voltage is the difference of two phase voltages
+g = []
+ox, oy = 150, 140
+L = 100
+pts = {}
+for lab, a in (("R", 90), ("Y", -30), ("B", 210)):
+    x, y = ox + L * math.cos(math.radians(a)), oy - L * math.sin(math.radians(a))
+    pts[lab] = (x, y)
+    g.append(vec(ox, oy, x, y, BLUE, 2))
+    g.append(note(x + (12 if x > ox else -12 if x < ox else 0), y + (-6 if y < oy else 16), "V" + lab + " = 230", 11, color=BLUE))
+g.append(vec(pts["Y"][0], pts["Y"][1], pts["R"][0], pts["R"][1], RED, 2.2))
+g.append(note((pts["Y"][0] + pts["R"][0]) / 2 + 16, (pts["Y"][1] + pts["R"][1]) / 2, "VRY = √3 × 230 = 400", 12, color=RED, anchor="start", weight="bold"))
+g.append(dot(ox, oy, 4))
+g.append(note(ox - 10, oy - 4, "neutral", 11, anchor="end"))
+g.append(note(210, 240, "phases 120° apart: the gap between two tips is √3 times one arm", 11))
+save("c-ps4-400-230", svg(420, 255, *g))
+
+# Transformer losses against load: core loss flat, copper loss rising as x^2
+X, Y, P = axes(55, 25, 290, 160, 0, 1.25, 0, 3.2, "load (fraction of full load) x", "loss (kW)")
+g = list(P)
+g.append(poly([(X(0), Y(1)), (X(1.25), Y(1))], ORANGE, 2.2))
+g.append(poly(curve(lambda x: 2 * x * x, 0, 1.25, X, Y), BLUE, 2.2))
+xm = math.sqrt(0.5)
+g.append(dot(X(xm), Y(1), 4, RED))
+g.append(cline(X(xm), Y(1), X(xm), Y(0), GRAY, 1, "4 3"))
+g.append(note(X(xm), Y(0) + 15, "x = 0.71", 11, color=RED))
+g.append(note(X(1.24), Y(1) + 16, "core loss 1 kW (all day)", 11, color=ORANGE, anchor="end"))
+g.append(note(X(1.0) - 4, Y(2.6), "copper loss 2x² kW", 11, color=BLUE, anchor="end"))
+g.append(note(X(xm) - 8, Y(1.25), "equal: best efficiency", 11, color=RED, anchor="end"))
+save("c-ps4-losses-load", svg(390, 240, *g))
+
+# Uniform load fed at one end: current falls in a straight line; drop grows as a parabola
+g = []
+X, Y, P = axes(55, 25, 280, 90, 0, 1, 0, 1.1, "", "section current")
+g += P
+g.append(polygon([(X(0), Y(0)), (X(0), Y(1)), (X(1), Y(0))], BLUE, fill=BLUE, op=0.15))
+g.append(poly([(X(0), Y(1)), (X(1), Y(0))], BLUE, 2.4))
+g.append(note(X(0) + 8, Y(1) + 50, "i ℓ at the fed end", 11, color=BLUE, anchor="start"))
+g.append(note(X(1), Y(0) + 15, "0 at the far end", 11, color=BLUE, anchor="end"))
+X2, Y2, P2 = axes(55, 165, 280, 90, 0, 1, 0, 0.55, "distance from the fed end", "voltage drop")
+g += P2
+g.append(poly(curve(lambda s: s - s * s / 2, 0, 1, X2, Y2), RED, 2.4))
+g.append(dot(X2(1), Y2(0.5), 4, RED))
+g.append(note(X2(1) - 6, Y2(0.5) - 10, "i r ℓ² / 2 = IR/2", 11, color=RED, anchor="end"))
+g.append(note(X2(0.45), Y2(0.12), "steep where the current is big,", 10, anchor="start"))
+g.append(note(X2(0.45), Y2(0.12) + 14, "flat where it is small", 10, anchor="start"))
+save("c-ps4-uniform", svg(390, 300, *g))
+
+# Two ends at different voltages: the lowest point moves towards the lower end
+X, Y, P = axes(55, 25, 300, 150, 0, 300, 220, 231, "distance from A (m)", "voltage (V)")
+g = list(P)
+pts = [(0, 230), (100, 224.67), (200, 223.33), (300, 228)]
+g.append(poly([(X(a), Y(b)) for a, b in pts], RED, 2.4))
+for (a, b), lab in zip(pts, ("A 230", "C", "D (lowest)", "B 228")):
+    g.append(dot(X(a), Y(b), 4, RED if lab.startswith("D") else CC))
+    g.append(note(X(a) + (8 if a == 0 else 0), Y(b) + (18 if b < 226 else -10), lab, 11, anchor="start" if a == 0 else "middle"))
+for a in (100, 200):
+    g.append(note(X(a), Y(220) + 15, f"{a}", 10))
+g.append(note(X(185), Y(229.2), "current from A runs out at D;", 10, color=BLUE))
+g.append(note(X(185), Y(229.2) + 13, "beyond D it comes from B", 10, color=BLUE))
+save("c-ps4-two-end", svg(400, 225, *g))
+
+# A ring: open the branch that carries the least current
+g = []
+A, B, C = (80, 150), (300, 60), (300, 210)
+g.append(cline(*A, *B, CC, 2.2))
+g.append(cline(*B, *C, RED, 2.2, "6 4"))
+g.append(cline(*C, *A, CC, 2.2))
+for (x, y), lab in ((A, "A (supply)"), (B, "B: 60 A load"), (C, "C: 40 A load")):
+    g.append(dot(x, y, 5))
+    g.append(note(x + (10 if x > 100 else -10), y + 4, lab, 11, anchor="start" if x > 100 else "end", weight="bold"))
+g.append(note(170, 80, "AB: 65 A (0.1 Ω)", 11, color=BLUE))
+g.append(note(185, 205, "AC: 35 A (0.2 Ω)", 11, color=BLUE))
+g.append(note(312, 140, "BC: 5 A (0.1 Ω)", 11, color=RED, anchor="start"))
+g.append(note(312, 156, "least: open here", 11, color=RED, anchor="start", weight="bold"))
+save("c-ps4-ring", svg(460, 240, *g))
+
+# Kelvin's law: annual cost against cross-section
+X, Y, P = axes(55, 25, 300, 170, 0, 500, 0, 30, "cross-section a (mm²)", "annual cost (thousand ₹)")
+g = list(P)
+g.append(poly(curve(lambda a: 0.04 * a, 0, 500, X, Y), ORANGE, 2.2))
+g.append(poly(curve(lambda a: 1600 / a, 55, 500, X, Y), BLUE, 2.2))
+g.append(poly(curve(lambda a: 0.04 * a + 1600 / a, 70, 500, X, Y), RED, 2.6))
+g.append(dot(X(200), Y(16), 4, RED))
+g.append(dot(X(200), Y(8), 4, PURPLE))
+g.append(cline(X(200), Y(16), X(200), Y(0), GRAY, 1, "4 3"))
+g.append(note(X(200), Y(0) + 15, "200", 11, color=RED))
+g.append(lines(X(495), Y(9.5), ["interest +", "depreciation"], 11, anchor="end", color=ORANGE))
+g.append(note(X(115), Y(28), "energy lost", 11, color=BLUE, anchor="start"))
+g.append(lines(X(270), Y(29), ["total is least where", "the two are equal"], 11, anchor="start", color=RED))
+save("c-ps4-kelvin", svg(400, 250, *g))
