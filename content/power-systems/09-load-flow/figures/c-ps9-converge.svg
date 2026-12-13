@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" viewBox="0 0 540 300">
+<line x1="70.0" y1="250.0" x2="460.0" y2="250.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="462.0,250.0 456.0,247.0 456.0,253.0" fill="currentColor"/>
+<line x1="70.0" y1="250.0" x2="70.0" y2="42.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="70.0,40.0 67.0,46.0 73.0,46.0" fill="currentColor"/>
+<text x="460.0" y="280.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">iteration</text>
+<text x="76.0" y="42.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">correct digits</text>
+<text x="114.7" y="266.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">1</text>
+<text x="159.4" y="266.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">2</text>
+<text x="204.1" y="266.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">3</text>
+<text x="248.8" y="266.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">4</text>
+<text x="293.5" y="266.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">5</text>
+<text x="338.2" y="266.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">6</text>
+<text x="382.9" y="266.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">7</text>
+<text x="427.6" y="266.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">8</text>
+<text x="62.0" y="187.3" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">5</text>
+<line x1="70.0" y1="183.3" x2="450.0" y2="183.3" stroke="#8a8f98" stroke-width="0.5" stroke-dasharray="2 4"/>
+<text x="62.0" y="120.7" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">10</text>
+<line x1="70.0" y1="116.7" x2="450.0" y2="116.7" stroke="#8a8f98" stroke-width="0.5" stroke-dasharray="2 4"/>
+<text x="62.0" y="54.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">15</text>
+<line x1="70.0" y1="50.0" x2="450.0" y2="50.0" stroke="#8a8f98" stroke-width="0.5" stroke-dasharray="2 4"/>
+<polyline points="70.0,250.0 114.7,227.6 159.4,216.5 204.1,205.6 248.8,194.8 293.5,183.9 338.2,173.1 382.9,162.1 427.6,151.3" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="70.0,250.0 114.7,225.7 159.4,202.0 204.1,154.8 248.8,60.8" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="114.7" cy="227.6" r="3.5" fill="#2f6bff"/>
+<circle cx="159.4" cy="216.5" r="3.5" fill="#2f6bff"/>
+<circle cx="204.1" cy="205.6" r="3.5" fill="#2f6bff"/>
+<circle cx="248.8" cy="194.8" r="3.5" fill="#2f6bff"/>
+<circle cx="293.5" cy="183.9" r="3.5" fill="#2f6bff"/>
+<circle cx="338.2" cy="173.1" r="3.5" fill="#2f6bff"/>
+<circle cx="382.9" cy="162.1" r="3.5" fill="#2f6bff"/>
+<circle cx="427.6" cy="151.3" r="3.5" fill="#2f6bff"/>
+<circle cx="114.7" cy="225.7" r="3.5" fill="#e5484d"/>
+<circle cx="159.4" cy="202.0" r="3.5" fill="#e5484d"/>
+<circle cx="204.1" cy="154.8" r="3.5" fill="#e5484d"/>
+<circle cx="248.8" cy="60.8" r="3.5" fill="#e5484d"/>
+<text x="258.8" y="64.7" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">Newton–Raphson: digits double each step</text>
+<text x="445.5" y="218.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">Gauss–Seidel: about one digit more each step</text>
+</svg>
