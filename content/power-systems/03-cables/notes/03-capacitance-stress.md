@@ -1,6 +1,16 @@
 ## Capacitance of a single-core cable
 
-The core and the earthed sheath are two coaxial cylinders with insulation between them: a **cylindrical capacitor**.
+The core and the earthed sheath are two metal cylinders, one inside the other, with insulation between them. That is exactly a capacitor, rolled up: a **cylindrical capacitor**.
+
+**Deriving it.** Put a charge $q$ on each metre of the core. By symmetry the field points straight outwards. Gauss's law over a cylinder of radius $x$ and length 1 m (area $2\pi x$) gives
+
+$$D = \frac{q}{2\pi x}, \qquad g = \frac{D}{\varepsilon} = \frac{q}{2\pi\varepsilon x}$$
+
+The voltage between core and sheath is the field added up across the insulation:
+
+$$V = \int_r^R \frac{q}{2\pi\varepsilon x}\,dx = \frac{q}{2\pi\varepsilon}\ln\frac{R}{r}$$
+
+Capacitance is charge per volt, so per metre $C = q/V = 2\pi\varepsilon / \ln(R/r)$. Multiply by the length for the whole cable. The per-km number comes from putting in $\varepsilon_0$ and 1000 m and changing to $\log_{10}$: $\dfrac{2\pi \times 8.854 \times 10^{-12} \times 1000}{2.303} = 0.0241 \times 10^{-6}$ F.
 
 ```formula
 - $C = \dfrac{2\pi\varepsilon_0\varepsilon_r\,l}{\ln(R/r)}$ farad; per km: $C = \dfrac{0.0241\,\varepsilon_r}{\log_{10}(R/r)}\ \mu\text{F/km}$
@@ -23,7 +33,7 @@ $I_c = 2\pi \times 50 \times 1.12 \times 10^{-6} \times 6600 = 2.33\ \text{A}$
 
 ## Dielectric stress
 
-**Dielectric stress** (electric field) at a point in the insulation = potential gradient there, in kV/cm. Using Gauss's law with charge $q$ per metre on the core, $g = \dfrac{q}{2\pi\varepsilon x}$, and with $V = \dfrac{q}{2\pi\varepsilon}\ln\dfrac{R}{r}$:
+**Dielectric stress** (electric field) at a point in the insulation = potential gradient there, in kV/cm. We already have both pieces from the capacitance working: $g = \dfrac{q}{2\pi\varepsilon x}$ and $\dfrac{q}{2\pi\varepsilon} = \dfrac{V}{\ln(R/r)}$. Put one into the other:
 
 ![Dielectric stress against distance x from the centre: largest at the core surface (x = r), smallest at the sheath (x = R)](fig:c-ps3-stress)
 
@@ -33,6 +43,8 @@ $I_c = 2\pi \times 50 \times 1.12 \times 10^{-6} \times 6600 = 2.33\ \text{A}$
 - **Minimum** at the **sheath** ($x = R$): $g_{\min} = \dfrac{V}{R\ln(R/r)}$
 - $\dfrac{g_{\max}}{g_{\min}} = \dfrac{R}{r}$
 ```
+
+**Why largest at the core.** The same flux leaves every metre of the core, but near the core it is squeezed through a small circumference; further out it spreads over a bigger circle. Like water from a sprinkler: drenching next to the nozzle, a light mist further out. So the insulation next to the core works hardest, and it decides how thick the insulation must be. The outer insulation is under-used (lesson 4 is about fixing that).
 
 ```example Worked example 2: maximum and minimum stress
 A cable has core diameter 2 cm and sheath inner diameter 5 cm. It works at 66 kV between core and sheath. Take $\ln 2.5 = 0.916$.
@@ -48,6 +60,19 @@ $g_{\min} = \dfrac{72.1}{2.5} = 28.8\ \text{kV/cm}$
 ## Most economical conductor size
 
 For a given voltage $V$ and a safe maximum stress $g_{\max}$, we want the **smallest overall size** (sheath radius $R$), because that needs the least insulation and the smallest sheath.
+
+![Overall radius R against core radius r for a fixed voltage and safe stress: too thin a core needs very thick insulation, too fat a core is big itself; the best is R = e r](fig:c-ps3-econ-size)
+
+There is a tug of war:
+
+- **Thin core:** the stress at its surface, $V/(r\ln(R/r))$, is very high, so we need a lot of insulation to bring it down. $R$ is large.
+- **Fat core:** the stress is easy to handle, but the core itself is already big. $R$ is large again.
+
+So somewhere in between, $R$ is smallest. Solve the stress formula for $R$: $\ln(R/r) = \dfrac{V}{r\,g_{\max}}$, so $\ln R = \ln r + \dfrac{V}{r\,g_{\max}}$. Set its slope to zero:
+
+$$\frac{d(\ln R)}{dr} = \frac{1}{r} - \frac{V}{r^2 g_{\max}} = 0 \quad\Rightarrow\quad r = \frac{V}{g_{\max}}$$
+
+and then $\ln(R/r) = 1$, so $R = e\,r$.
 
 ```formula
 - From $g_{\max} = \dfrac{V}{r\ln(R/r)}$: $R = r\,e^{V/(r\,g_{\max})}$. This is smallest when $\ln\dfrac{R}{r} = 1$, i.e. $\dfrac{R}{r} = e = 2.718$.
@@ -75,6 +100,7 @@ $D = e \times 2.5 = 6.8\ \text{cm}$
 
 ## Summary of this topic
 
+- Gauss: $g = q/(2\pi\varepsilon x)$; add it up across the insulation for $V$; $C = q/V$.
 - $C = \dfrac{2\pi\varepsilon l}{\ln(R/r)}$; $I_c = \omega CV$.
 - $g = \dfrac{V}{x\ln(R/r)}$; largest at the core, $g_{\max}/g_{\min} = R/r$.
 - Economical size: $R/r = e$, $d = 2V/g_{\max}$, $D = ed$.

@@ -3452,9 +3452,39 @@ In towns, near airports, under rivers and inside power stations, overhead lines 
 | Voltage | any | up to about 66 kV common; above that, special pressure cables |
 ```
 
+### Why a cable has so much more capacitance
+
+Every row of that table follows from one fact: in a cable, the "other plate" is very close. In an overhead line the conductors are metres apart with air between them. In a cable the earthed sheath is a centimetre or two from the core, with insulation of relative permittivity 3 to 4 in between.
+
+Capacitance per metre goes as $\dfrac{\varepsilon_r}{\ln(\text{spacing}/\text{radius})}$ (chapter 5 for lines, lesson 3 here for cables). Compare a typical case:
+
+- **Overhead line:** radius 1 cm, spacing 4 m: $\ln(400) \approx 6$, with $\varepsilon_r = 1$.
+- **Cable:** core radius 1 cm, sheath 2 cm: $\ln(2) \approx 0.7$, with $\varepsilon_r = 3.5$.
+
+$$\frac{C_\text{cable}}{C_\text{line}} \approx \frac{3.5 / 0.7}{1 / 6} = 30$$
+
+About thirty times more capacitance per kilometre. And the conductors are close together, so the loop that the magnetic field threads is small: the **inductance is smaller**. The surge impedance $\sqrt{L/C}$, with $L$ down and $C$ up a lot, drops from about 400 Ω to about 40 Ω.
+
+```example Why long a.c. cables do not work
+:::given
+A 132 kV cable has a capacitance of 0.3 μF/km. Its conductor can carry 700 A.
+:::find
+How many kilometres of cable use up the whole current rating in charging current alone.
+:::step Phase voltage
+$132 / \sqrt3 = 76.2$ kV
+:::step Charging current per km, $I = \omega C V$
+$314 \times 0.3 \times 10^{-6} \times 76\,200 = 7.2$ A per km
+:::step Length that uses 700 A
+700 / 7.2 = 97 km
+:::answer
+After about **100 km** the cable is full of its own charging current and can carry no load at all. Long submarine links therefore use **d.c.** (chapter 17), where there is no steady charging current.
+```
+
 ## Parts of a cable
 
 ![Cross-section of a single-core cable showing core, insulation, metallic sheath, bedding, armouring and serving](fig:c-ps3-layers)
+
+Each layer is there to protect the layer inside it from one particular enemy. Read the list from the inside out and ask "what is this one guarding against?".
 
 ```definition
 From the centre outwards:
@@ -3472,6 +3502,22 @@ From the centre outwards:
 - Copper: specific gravity about 8.89, tensile strength about 40 kg/mm². Aluminium: specific gravity about 2.71, tensile strength about 15 kg/mm². Aluminium is light and cheap but needs a larger cross-section.
 ```
 
+**Why the sheath must keep out water.** Paper insulation is made of fibres that soak up water like blotting paper, and wet paper conducts. A pinhole in the sheath lets moisture creep along the cable and slowly ruin its insulation from the inside. That is why the old paper cables needed a continuous lead sheath, and why the bedding is there to stop the sheath corroding through.
+
+## Why voids are dangerous
+
+![An air void in paper insulation: the flux density is the same in both, so the field in the air is εr times the field in the paper](fig:c-ps3-void)
+
+Paper cables heat up under load and cool at night. The impregnating compound expands and shrinks with the temperature, and when it shrinks it can leave tiny **voids** (air pockets) behind.
+
+A void sits **in series** with the paper around it, in the path of the field. Across a boundary like this, the electric flux density $D = \varepsilon E$ is the same on both sides (the same lines of flux pass through both). So
+
+$$\varepsilon_\text{air} E_\text{air} = \varepsilon_\text{paper} E_\text{paper} \quad\Rightarrow\quad E_\text{air} = \varepsilon_r\,E_\text{paper} \approx 3.5\,E_\text{paper}$$
+
+So the void gets a field **3.5 times stronger** than the paper around it, and air is also much weaker than paper: it breaks down at about 30 kV/cm. The void ionises at a voltage the paper would easily stand. Each little discharge chars the paper at the walls of the void, the void grows, and in months or years the insulation fails. This slow failure is called **partial discharge**.
+
+The cure is to stop voids forming: fill the cable with oil under pressure (any gap fills with oil, not air), or press on it with gas so the gaps are squeezed shut. XLPE, being a solid plastic with no compound to shrink, avoids the problem in a different way.
+
 ## Types of cables
 
 ```formula
@@ -3484,6 +3530,10 @@ From the centre outwards:
 | **Gas-pressure cable** | above 66 kV | nitrogen under pressure presses on the cable |
 ```
 
+![Belted cable: part of the field runs along the paper layers; screened cable: each core is in an earthed screen, so the field is purely radial](fig:c-ps3-belted-screened)
+
+**Why belted cables stop at 11 kV.** In a belted cable the three cores share one belt, so the field between two cores does not just run straight out from each core: some of it runs **along** the paper tapes (tangential stress). Paper is strong **across** its layers but weak **along** them, because the boundaries between tapes are full of tiny gaps where current can creep. At low voltage this does not matter; above about 11 kV the creeping leakage heats and breaks down the paper. The screened (H-type) cable wraps each core in its own earthed metal screen, so each core''s field runs straight out to its own screen, purely radial, and only ever crosses the paper.
+
 ```remember
 - In paper cables, small **voids** (air pockets) form when the cable heats and cools. Air in a void breaks down (ionises) at a low voltage and damages the paper. In **oil-filled and gas-pressure cables**, the pressure stops voids from forming. This is why EHT cables are filled with oil under pressure or with gas.
 - Laying methods: **direct laying** in a trench (cheap, but hard to repair), **draw-in** through ducts or pipes (easy to add or repair, costly), **solid system** (in troughs filled with bitumen).
@@ -3493,6 +3543,7 @@ From the centre outwards:
 - The bedding is **over the metallic sheath** (under the armouring); the serving is over the armouring.
 - Oil or gas pressure is used to **prevent voids**, not to give mechanical strength.
 - Belted cables are not used above about 11 kV because of **tangential stress**.
+- The field in a void is **higher** than in the paper around it (by the factor $\varepsilon_r$), not lower.
 ```
 
 ## Summary of this topic
@@ -3500,7 +3551,9 @@ From the centre outwards:
 - Cables: costly, few faults, large capacitance, low surge impedance.
 - Layers: core → insulation → metallic sheath → bedding → armouring → serving.
 - Belted (≤ 11 kV), screened H-type and S.L. (22–66 kV), oil-filled and gas-pressure (> 66 kV).
-- Pressure cables exist to stop voids.
+- Cable capacitance is about 30 times a line''s: close sheath, $\varepsilon_r \approx 3.5$. Charging current fills a long a.c. cable, so long links use d.c.
+- A void takes $\varepsilon_r$ times the field of the paper and breaks down first; pressure cables exist to stop voids.
+- Belted cables have tangential stress along the paper; screened cables make the field radial.
 
 ## How the exam asks it
 
@@ -3557,9 +3610,90 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="304.0" y="254.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">core (Cu / Al)</text>
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps3-construction') AND cs.slug = 'main'), 'c-ps3-void', '<svg xmlns="http://www.w3.org/2000/svg" width="470" viewBox="0 0 470 195">
+<rect x="40.0" y="40.0" width="260.0" height="110.0" rx="0" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.25"/>
+<path d="M 140 95 C 140 75 200 75 200 95 C 200 115 140 115 140 95 Z" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.15"/>
+<text x="170.0" y="128.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">air void</text>
+<line x1="40.0" y1="30.0" x2="300.0" y2="30.0" stroke="currentColor" stroke-width="3"/>
+<line x1="40.0" y1="160.0" x2="300.0" y2="160.0" stroke="#8a8f98" stroke-width="3"/>
+<text x="170.0" y="22.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">core side</text>
+<text x="170.0" y="178.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">sheath side</text>
+<line x1="70.0" y1="44.0" x2="70.0" y2="140.0" stroke="#8a8f98" stroke-width="1.2"/><polygon points="70.0,146.0 67.3,140.0 72.7,140.0" fill="#8a8f98"/>
+<line x1="100.0" y1="44.0" x2="100.0" y2="140.0" stroke="#8a8f98" stroke-width="1.2"/><polygon points="100.0,146.0 97.3,140.0 102.7,140.0" fill="#8a8f98"/>
+<line x1="240.0" y1="44.0" x2="240.0" y2="140.0" stroke="#8a8f98" stroke-width="1.2"/><polygon points="240.0,146.0 237.3,140.0 242.7,140.0" fill="#8a8f98"/>
+<line x1="270.0" y1="44.0" x2="270.0" y2="140.0" stroke="#8a8f98" stroke-width="1.2"/><polygon points="270.0,146.0 267.3,140.0 272.7,140.0" fill="#8a8f98"/>
+<line x1="158.0" y1="80.0" x2="158.0" y2="103.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="158.0,110.0 154.8,103.0 161.2,103.0" fill="#e5484d"/>
+<line x1="170.0" y1="80.0" x2="170.0" y2="103.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="170.0,110.0 166.8,103.0 173.2,103.0" fill="#e5484d"/>
+<line x1="182.0" y1="80.0" x2="182.0" y2="103.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="182.0,110.0 178.8,103.0 185.2,103.0" fill="#e5484d"/>
+<text x="85.0" y="130.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">paper: εr ≈ 3.5</text>
+<text x="320.0" y="60.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">same flux density D</text>
+<text x="320.0" y="75.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">in paper and void,</text>
+<text x="320.0" y="90.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">and E = D / ε,</text>
+<text x="320.0" y="120.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">so E in the air</text>
+<text x="320.0" y="135.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">is εr ≈ 3.5 times</text>
+<text x="320.0" y="150.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">E in the paper</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps3-construction') AND cs.slug = 'main'), 'c-ps3-belted-screened', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 255">
+<circle cx="110.0" cy="120.0" r="90.0" stroke="#8a8f98" stroke-width="3" fill="none"/>
+<circle cx="110.0" cy="120.0" r="70.0" stroke="#d9822b" stroke-width="1.6" fill="none" stroke-dasharray="4 3"/>
+<circle cx="110.0" cy="86.0" r="16.0" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.6"/>
+<text x="110.0" y="90.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">R</text>
+<circle cx="139.4" cy="137.0" r="16.0" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.6"/>
+<text x="139.4" y="141.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">Y</text>
+<circle cx="80.6" cy="137.0" r="16.0" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.6"/>
+<text x="80.6" y="141.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">B</text>
+<path d="M 124 86 Q 182 90 150 126" stroke="#e5484d" stroke-width="2.2" fill="none" stroke-dasharray="5 3"/>
+<text x="110.0" y="228.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">belted: field partly along the</text>
+<text x="110.0" y="243.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">paper layers (tangential)</text>
+<circle cx="330.0" cy="120.0" r="90.0" stroke="#8a8f98" stroke-width="3" fill="none"/>
+<circle cx="330.0" cy="80.0" r="26.0" stroke="#0f9d9a" stroke-width="2" fill="none"/>
+<circle cx="330.0" cy="80.0" r="14.0" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.6"/>
+<text x="330.0" y="84.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">R</text>
+<line x1="345.0" y1="80.0" x2="355.0" y2="80.0" stroke="#e5484d" stroke-width="1.2"/>
+<line x1="337.5" y1="93.0" x2="342.5" y2="101.7" stroke="#e5484d" stroke-width="1.2"/>
+<line x1="322.5" y1="93.0" x2="317.5" y2="101.7" stroke="#e5484d" stroke-width="1.2"/>
+<line x1="315.0" y1="80.0" x2="305.0" y2="80.0" stroke="#e5484d" stroke-width="1.2"/>
+<line x1="322.5" y1="67.0" x2="317.5" y2="58.3" stroke="#e5484d" stroke-width="1.2"/>
+<line x1="337.5" y1="67.0" x2="342.5" y2="58.3" stroke="#e5484d" stroke-width="1.2"/>
+<circle cx="364.6" cy="140.0" r="26.0" stroke="#0f9d9a" stroke-width="2" fill="none"/>
+<circle cx="364.6" cy="140.0" r="14.0" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.6"/>
+<text x="364.6" y="144.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">Y</text>
+<line x1="379.6" y1="140.0" x2="389.6" y2="140.0" stroke="#e5484d" stroke-width="1.2"/>
+<line x1="372.1" y1="153.0" x2="377.1" y2="161.7" stroke="#e5484d" stroke-width="1.2"/>
+<line x1="357.1" y1="153.0" x2="352.1" y2="161.7" stroke="#e5484d" stroke-width="1.2"/>
+<line x1="349.6" y1="140.0" x2="339.6" y2="140.0" stroke="#e5484d" stroke-width="1.2"/>
+<line x1="357.1" y1="127.0" x2="352.1" y2="118.3" stroke="#e5484d" stroke-width="1.2"/>
+<line x1="372.1" y1="127.0" x2="377.1" y2="118.3" stroke="#e5484d" stroke-width="1.2"/>
+<circle cx="295.4" cy="140.0" r="26.0" stroke="#0f9d9a" stroke-width="2" fill="none"/>
+<circle cx="295.4" cy="140.0" r="14.0" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.6"/>
+<text x="295.4" y="144.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">B</text>
+<line x1="310.4" y1="140.0" x2="320.4" y2="140.0" stroke="#e5484d" stroke-width="1.2"/>
+<line x1="302.9" y1="153.0" x2="307.9" y2="161.7" stroke="#e5484d" stroke-width="1.2"/>
+<line x1="287.9" y1="153.0" x2="282.9" y2="161.7" stroke="#e5484d" stroke-width="1.2"/>
+<line x1="280.4" y1="140.0" x2="270.4" y2="140.0" stroke="#e5484d" stroke-width="1.2"/>
+<line x1="287.9" y1="127.0" x2="282.9" y2="118.3" stroke="#e5484d" stroke-width="1.2"/>
+<line x1="302.9" y1="127.0" x2="307.9" y2="118.3" stroke="#e5484d" stroke-width="1.2"/>
+<text x="330.0" y="228.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">screened (H-type): each core in an</text>
+<text x="330.0" y="243.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#0f9d9a">earthed screen, field purely radial</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps3-insulation-resistance'), 1, 'Insulation resistance', '## Insulation resistance of a single-core cable
 
-The leakage current flows **radially**, from the core through the insulation to the sheath. A thin ring of insulation at radius $x$, thickness $dx$, length $l$ has resistance $\dfrac{\rho\,dx}{2\pi x l}$. Adding all the rings from the core radius $r$ to the sheath radius $R$:
+No insulation is perfect. A tiny **leakage** current always finds its way from the core to the earthed sheath. Which way does it go? Not along the cable, but straight **outwards**, from the core through the insulation to the sheath all round, because that is the shortest path between the two metals.
+
+![Leakage flows radially outwards; one thin ring of insulation at radius x is a path of length dx and area 2πx l](fig:c-ps3-leak-rings)
+
+The insulation is not a simple block, because the path gets wider as it goes out. So cut it into thin rings, like the rings of an onion. One ring at radius $x$ and thickness $dx$:
+
+- the current crosses it, so its **length** (in the direction of the current) is $dx$;
+- the current passes through its whole curved surface, so its **area** is the circumference times the cable length: $2\pi x\,l$.
+
+With $R = \rho \times \text{length}/\text{area}$, one ring has resistance $dR = \dfrac{\rho\,dx}{2\pi x l}$. The current goes through every ring one after another, so the rings are **in series**: add them all from the core ($x = r$) to the sheath ($x = R$):
+
+$$R_\text{ins} = \int_r^R \frac{\rho\,dx}{2\pi l\,x} = \frac{\rho}{2\pi l}\ln\frac{R}{r}$$
+
+The $1/x$ tells a story: the inner rings are narrow, so they give most of the resistance; the outer rings are wide and add little. That is why the answer grows only as the **log** of the thickness. Doubling the insulation thickness does not double the resistance.
 
 ```formula
 - $R_{\text{ins}} = \dfrac{\rho}{2\pi l}\ln\dfrac{R}{r}$
@@ -3581,7 +3715,11 @@ $3.98 \times 10^{8} \times 0.588 = 2.34 \times 10^{8}\ \Omega$
 :::answer $\ans{R_{\text{ins}} \approx 234\ \text{M}\Omega}$
 ```
 
+**Why longer means less resistance.** A longer cable gives the leakage current a longer strip of insulation to cross, side by side. It is like a leaky pipe: a pipe twice as long has twice as many places to leak, so twice the leakage at the same pressure. Twice the current at the same voltage means half the resistance. The conductor is the opposite, because there the current has to travel along the whole length.
+
 ## Cables joined together
+
+![Two cables end to end: their conductor resistances are in series along the core, but their insulation resistances are in parallel, each leaking to the sheath](fig:c-ps3-ins-parallel)
 
 ```remember
 - Two cables joined **in series** (end to end): their **conductor** resistances add, but their **insulation** resistances are in **parallel** (each cable leaks to its own sheath, side by side).
@@ -3602,6 +3740,8 @@ $\dfrac{360 \times 10^6}{1.2}$
 ```
 
 ## Measuring insulation resistance
+
+**Why a megger, and why at high voltage.** Insulation resistance is hundreds of megohms. With an ordinary 1.5 V ohmmeter, the current would be a few nanoamperes, too small to read. A megger has its own generator giving 500 V to 5 kV, which pushes a readable current through the insulation. It also tests the insulation at a voltage closer to what it meets in service, so a weak spot shows up.
 
 ```remember
 - Insulation resistance is measured with a **megger** (insulation tester), usually at 500 V, 1 kV or more.
@@ -3628,6 +3768,7 @@ $V_V = 1000 \times \dfrac{49.4}{49.4 + 6000}$
 ## Summary of this topic
 
 - $R_{\text{ins}} = \dfrac{\rho}{2\pi l}\ln\dfrac{R}{r}$, inversely proportional to length.
+- Leakage is radial: thin rings in series, each $\rho\,dx/(2\pi x l)$, give the log.
 - Cables in series: conductor resistances add, insulation resistances are in parallel.
 - Measured with a megger; voltmeter readings are worked out as a potential divider.
 
@@ -3641,9 +3782,69 @@ $V_V = 1000 \times \dfrac{49.4}{49.4 + 6000}$
 
 **Typical GATE-style question:** *"If the length of a cable is doubled, its insulation resistance…"* **Halves.**
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps3-insulation-resistance') AND cs.slug = 'main'), 'c-ps3-leak-rings', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 260">
+<circle cx="130.0" cy="130.0" r="100.0" stroke="#8a8f98" stroke-width="3" fill="#8a8f98" fill-opacity="0.25"/>
+<circle cx="130.0" cy="130.0" r="100.0" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.18"/>
+<circle cx="130.0" cy="130.0" r="64.0" stroke="#0f9d9a" stroke-width="2.2" fill="none"/>
+<circle cx="130.0" cy="130.0" r="72.0" stroke="#0f9d9a" stroke-width="2.2" fill="none"/>
+<circle cx="130.0" cy="130.0" r="34.0" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.7"/>
+<line x1="167.2" y1="137.5" x2="217.2" y2="147.7" stroke="#e5484d" stroke-width="1.5"/><polygon points="224.1,149.1 216.6,150.8 217.9,144.6" fill="#e5484d"/>
+<line x1="151.0" y1="161.7" x2="179.2" y2="204.2" stroke="#e5484d" stroke-width="1.5"/><polygon points="183.0,210.0 176.5,205.9 181.8,202.4" fill="#e5484d"/>
+<line x1="122.5" y1="167.2" x2="112.3" y2="217.2" stroke="#e5484d" stroke-width="1.5"/><polygon points="110.9,224.1 109.2,216.6 115.4,217.9" fill="#e5484d"/>
+<line x1="98.3" y1="151.0" x2="55.8" y2="179.2" stroke="#e5484d" stroke-width="1.5"/><polygon points="50.0,183.0 54.1,176.5 57.6,181.8" fill="#e5484d"/>
+<line x1="92.8" y1="122.5" x2="42.8" y2="112.3" stroke="#e5484d" stroke-width="1.5"/><polygon points="35.9,110.9 43.4,109.2 42.1,115.4" fill="#e5484d"/>
+<line x1="109.0" y1="98.3" x2="80.8" y2="55.8" stroke="#e5484d" stroke-width="1.5"/><polygon points="77.0,50.0 83.5,54.1 78.2,57.6" fill="#e5484d"/>
+<line x1="137.5" y1="92.8" x2="147.7" y2="42.8" stroke="#e5484d" stroke-width="1.5"/><polygon points="149.1,35.9 150.8,43.4 144.6,42.1" fill="#e5484d"/>
+<line x1="161.7" y1="109.0" x2="204.2" y2="80.8" stroke="#e5484d" stroke-width="1.5"/><polygon points="210.0,77.0 205.9,83.5 202.4,78.2" fill="#e5484d"/>
+<text x="130.0" y="134.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">core</text>
+<text x="250.0" y="40.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">sheath (earthed) at R</text>
+<text x="250.0" y="55.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">core radius r</text>
+<text x="250.0" y="92.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#0f9d9a" font-weight="bold">thin ring at radius x,</text>
+<text x="250.0" y="107.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#0f9d9a">thickness dx</text>
+<text x="250.0" y="140.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">path length dx</text>
+<text x="250.0" y="155.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">path area 2πx·l</text>
+<text x="250.0" y="182.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#0f9d9a" font-weight="bold">dR = ρ dx / (2πx l)</text>
+<text x="250.0" y="214.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">leakage goes outwards</text>
+<text x="250.0" y="229.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">in every direction</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps3-insulation-resistance') AND cs.slug = 'main'), 'c-ps3-ins-parallel', '<svg xmlns="http://www.w3.org/2000/svg" width="350" viewBox="0 0 350 200">
+<line x1="20.0" y1="50.0" x2="60.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="60.0,50.0 65.8,56.0 71.7,44.0 77.5,56.0 83.3,44.0 89.2,56.0 95.0,44.0 100.8,56.0 106.7,44.0 112.5,56.0 118.3,44.0 124.2,56.0 130.0,50.0" fill="none" stroke="#2f6bff" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="130.0" y1="50.0" x2="210.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="210.0,50.0 215.8,56.0 221.7,44.0 227.5,56.0 233.3,44.0 239.2,56.0 245.0,44.0 250.8,56.0 256.7,44.0 262.5,56.0 268.3,44.0 274.2,56.0 280.0,50.0" fill="none" stroke="#2f6bff" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="280.0" y1="50.0" x2="330.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="95.0" y="36.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">Rc1</text>
+<text x="245.0" y="36.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">Rc2</text>
+<circle cx="150.0" cy="50.0" r="3" fill="currentColor"/>
+<line x1="150.0" y1="50.0" x2="150.0" y2="75.0" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="150.0,75.0 156.0,79.2 144.0,83.3 156.0,87.5 144.0,91.7 156.0,95.8 144.0,100.0 156.0,104.2 144.0,108.3 156.0,112.5 144.0,116.7 156.0,120.8 150.0,125.0" fill="none" stroke="#e5484d" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="150.0" y1="125.0" x2="150.0" y2="150.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="162.0" y="104.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">Ri1</text>
+<circle cx="300.0" cy="50.0" r="3" fill="currentColor"/>
+<line x1="300.0" y1="50.0" x2="300.0" y2="75.0" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="300.0,75.0 306.0,79.2 294.0,83.3 306.0,87.5 294.0,91.7 306.0,95.8 294.0,100.0 306.0,104.2 294.0,108.3 306.0,112.5 294.0,116.7 306.0,120.8 300.0,125.0" fill="none" stroke="#e5484d" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="300.0" y1="125.0" x2="300.0" y2="150.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="312.0" y="104.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">Ri2</text>
+<line x1="20.0" y1="150.0" x2="330.0" y2="150.0" stroke="#8a8f98" stroke-width="3"/>
+<text x="175.0" y="170.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">sheath (earth)</text>
+<text x="175.0" y="14.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">current goes along the core: resistances add</text>
+<text x="175.0" y="190.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">leakage goes down through each cable side by side: parallel</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps3-capacitance-stress'), 1, 'Capacitance and dielectric stress', '## Capacitance of a single-core cable
 
-The core and the earthed sheath are two coaxial cylinders with insulation between them: a **cylindrical capacitor**.
+The core and the earthed sheath are two metal cylinders, one inside the other, with insulation between them. That is exactly a capacitor, rolled up: a **cylindrical capacitor**.
+
+**Deriving it.** Put a charge $q$ on each metre of the core. By symmetry the field points straight outwards. Gauss''s law over a cylinder of radius $x$ and length 1 m (area $2\pi x$) gives
+
+$$D = \frac{q}{2\pi x}, \qquad g = \frac{D}{\varepsilon} = \frac{q}{2\pi\varepsilon x}$$
+
+The voltage between core and sheath is the field added up across the insulation:
+
+$$V = \int_r^R \frac{q}{2\pi\varepsilon x}\,dx = \frac{q}{2\pi\varepsilon}\ln\frac{R}{r}$$
+
+Capacitance is charge per volt, so per metre $C = q/V = 2\pi\varepsilon / \ln(R/r)$. Multiply by the length for the whole cable. The per-km number comes from putting in $\varepsilon_0$ and 1000 m and changing to $\log_{10}$: $\dfrac{2\pi \times 8.854 \times 10^{-12} \times 1000}{2.303} = 0.0241 \times 10^{-6}$ F.
 
 ```formula
 - $C = \dfrac{2\pi\varepsilon_0\varepsilon_r\,l}{\ln(R/r)}$ farad; per km: $C = \dfrac{0.0241\,\varepsilon_r}{\log_{10}(R/r)}\ \mu\text{F/km}$
@@ -3666,7 +3867,7 @@ $I_c = 2\pi \times 50 \times 1.12 \times 10^{-6} \times 6600 = 2.33\ \text{A}$
 
 ## Dielectric stress
 
-**Dielectric stress** (electric field) at a point in the insulation = potential gradient there, in kV/cm. Using Gauss''s law with charge $q$ per metre on the core, $g = \dfrac{q}{2\pi\varepsilon x}$, and with $V = \dfrac{q}{2\pi\varepsilon}\ln\dfrac{R}{r}$:
+**Dielectric stress** (electric field) at a point in the insulation = potential gradient there, in kV/cm. We already have both pieces from the capacitance working: $g = \dfrac{q}{2\pi\varepsilon x}$ and $\dfrac{q}{2\pi\varepsilon} = \dfrac{V}{\ln(R/r)}$. Put one into the other:
 
 ![Dielectric stress against distance x from the centre: largest at the core surface (x = r), smallest at the sheath (x = R)](fig:c-ps3-stress)
 
@@ -3676,6 +3877,8 @@ $I_c = 2\pi \times 50 \times 1.12 \times 10^{-6} \times 6600 = 2.33\ \text{A}$
 - **Minimum** at the **sheath** ($x = R$): $g_{\min} = \dfrac{V}{R\ln(R/r)}$
 - $\dfrac{g_{\max}}{g_{\min}} = \dfrac{R}{r}$
 ```
+
+**Why largest at the core.** The same flux leaves every metre of the core, but near the core it is squeezed through a small circumference; further out it spreads over a bigger circle. Like water from a sprinkler: drenching next to the nozzle, a light mist further out. So the insulation next to the core works hardest, and it decides how thick the insulation must be. The outer insulation is under-used (lesson 4 is about fixing that).
 
 ```example Worked example 2: maximum and minimum stress
 A cable has core diameter 2 cm and sheath inner diameter 5 cm. It works at 66 kV between core and sheath. Take $\ln 2.5 = 0.916$.
@@ -3691,6 +3894,19 @@ $g_{\min} = \dfrac{72.1}{2.5} = 28.8\ \text{kV/cm}$
 ## Most economical conductor size
 
 For a given voltage $V$ and a safe maximum stress $g_{\max}$, we want the **smallest overall size** (sheath radius $R$), because that needs the least insulation and the smallest sheath.
+
+![Overall radius R against core radius r for a fixed voltage and safe stress: too thin a core needs very thick insulation, too fat a core is big itself; the best is R = e r](fig:c-ps3-econ-size)
+
+There is a tug of war:
+
+- **Thin core:** the stress at its surface, $V/(r\ln(R/r))$, is very high, so we need a lot of insulation to bring it down. $R$ is large.
+- **Fat core:** the stress is easy to handle, but the core itself is already big. $R$ is large again.
+
+So somewhere in between, $R$ is smallest. Solve the stress formula for $R$: $\ln(R/r) = \dfrac{V}{r\,g_{\max}}$, so $\ln R = \ln r + \dfrac{V}{r\,g_{\max}}$. Set its slope to zero:
+
+$$\frac{d(\ln R)}{dr} = \frac{1}{r} - \frac{V}{r^2 g_{\max}} = 0 \quad\Rightarrow\quad r = \frac{V}{g_{\max}}$$
+
+and then $\ln(R/r) = 1$, so $R = e\,r$.
 
 ```formula
 - From $g_{\max} = \dfrac{V}{r\ln(R/r)}$: $R = r\,e^{V/(r\,g_{\max})}$. This is smallest when $\ln\dfrac{R}{r} = 1$, i.e. $\dfrac{R}{r} = e = 2.718$.
@@ -3718,6 +3934,7 @@ $D = e \times 2.5 = 6.8\ \text{cm}$
 
 ## Summary of this topic
 
+- Gauss: $g = q/(2\pi\varepsilon x)$; add it up across the insulation for $V$; $C = q/V$.
 - $C = \dfrac{2\pi\varepsilon l}{\ln(R/r)}$; $I_c = \omega CV$.
 - $g = \dfrac{V}{x\ln(R/r)}$; largest at the core, $g_{\max}/g_{\min} = R/r$.
 - Economical size: $R/r = e$, $d = 2V/g_{\max}$, $D = ed$.
@@ -3751,9 +3968,29 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <polyline points="115.5,35.7 117.7,38.1 119.8,40.5 122.0,42.7 124.1,44.7 126.3,46.7 128.5,48.6 130.6,50.4 132.8,52.1 135.0,53.8 137.1,55.3 139.3,56.8 141.4,58.3 143.6,59.6 145.8,60.9 147.9,62.2 150.1,63.4 152.3,64.6 154.4,65.7 156.6,66.8 158.7,67.8 160.9,68.8 163.1,69.8 165.2,70.7 167.4,71.6 169.5,72.5 171.7,73.4 173.9,74.2 176.0,75.0 178.2,75.7 180.4,76.5 182.5,77.2 184.7,77.9 186.8,78.6 189.0,79.2 191.2,79.9 193.3,80.5 195.5,81.1 197.6,81.7 199.8,82.3 202.0,82.8 204.1,83.4 206.3,83.9 208.5,84.4 210.6,84.9 212.8,85.4 214.9,85.9 217.1,86.3 219.3,86.8 221.4,87.2 223.6,87.7 225.8,88.1 227.9,88.5 230.1,88.9 232.2,89.3 234.4,89.7 236.6,90.1 238.7,90.4 240.9,90.8 243.0,91.2 245.2,91.5" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps3-capacitance-stress') AND cs.slug = 'main'), 'c-ps3-econ-size', '<svg xmlns="http://www.w3.org/2000/svg" width="390" viewBox="0 0 390 250">
+<line x1="55.0" y1="195.0" x2="355.0" y2="195.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="357.0,195.0 351.0,192.0 351.0,198.0" fill="currentColor"/>
+<line x1="55.0" y1="195.0" x2="55.0" y2="17.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="55.0,15.0 52.0,21.0 58.0,21.0" fill="currentColor"/>
+<text x="355.0" y="225.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">core radius r (in units of V / gmax)</text>
+<text x="61.0" y="17.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">sheath radius R</text>
+<polyline points="63.6,95.3 65.9,103.6 68.3,110.2 70.6,115.6 73.0,120.0 75.3,123.6 77.7,126.7 80.0,129.3 82.4,131.4 84.7,133.3 87.0,134.9 89.4,136.3 91.7,137.4 94.1,138.4 96.4,139.3 98.8,140.1 101.1,140.7 103.5,141.3 105.8,141.8 108.1,142.2 110.5,142.5 112.8,142.8 115.2,143.0 117.5,143.2 119.9,143.4 122.2,143.5 124.6,143.6 126.9,143.6 129.3,143.7 131.6,143.7 133.9,143.6 136.3,143.6 138.6,143.5 141.0,143.4 143.3,143.3 145.7,143.2 148.0,143.1 150.4,142.9 152.7,142.8 155.1,142.6 157.4,142.4 159.7,142.2 162.1,142.0 164.4,141.8 166.8,141.6 169.1,141.4 171.5,141.2 173.8,140.9 176.2,140.7 178.5,140.4 180.8,140.2 183.2,139.9 185.5,139.6 187.9,139.4 190.2,139.1 192.6,138.8 194.9,138.5 197.3,138.2 199.6,137.9 202.0,137.6 204.3,137.3 206.6,137.0 209.0,136.7 211.3,136.4 213.7,136.1 216.0,135.8 218.4,135.4 220.7,135.1 223.1,134.8 225.4,134.5 227.7,134.1 230.1,133.8 232.4,133.5 234.8,133.1 237.1,132.8 239.5,132.4 241.8,132.1 244.2,131.8 246.5,131.4 248.9,131.1 251.2,130.7 253.5,130.4 255.9,130.0 258.2,129.7 260.6,129.3 262.9,128.9 265.3,128.6 267.6,128.2 270.0,127.9 272.3,127.5 274.6,127.2 277.0,126.8 279.3,126.4 281.7,126.1 284.0,125.7 286.4,125.3 288.7,125.0 291.1,124.6 293.4,124.2 295.8,123.8 298.1,123.5 300.4,123.1 302.8,122.7 305.1,122.4 307.5,122.0 309.8,121.6 312.2,121.2 314.5,120.9 316.9,120.5 319.2,120.1 321.5,119.7 323.9,119.3 326.2,119.0 328.6,118.6 330.9,118.2 333.3,117.8 335.6,117.4 338.0,117.1 340.3,116.7 342.7,116.3 345.0,115.9" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="130.2" cy="143.7" r="4" fill="#e5484d"/>
+<line x1="130.2" y1="143.7" x2="130.2" y2="195.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="130.2" y="210.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">r = V / gmax</text>
+<text x="138.2" y="163.7" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">smallest: R = e·r</text>
+<text x="71.1" y="38.2" font-size="10" text-anchor="start" dominant-baseline="middle" fill="currentColor">thin core: huge stress,</text>
+<text x="71.1" y="53.2" font-size="10" text-anchor="start" dominant-baseline="middle" fill="currentColor">needs thick insulation</text>
+<text x="259.1" y="72.2" font-size="10" text-anchor="start" dominant-baseline="middle" fill="currentColor">fat core: the core</text>
+<text x="259.1" y="87.2" font-size="10" text-anchor="start" dominant-baseline="middle" fill="currentColor">itself is too big</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps3-grading'), 1, 'Grading of cables', '## Why grading is needed
 
 In a plain cable the stress is high near the core and low near the sheath. The insulation near the sheath is hardly used, while the insulation near the core decides the thickness. **Grading** makes the stress more even, so a thinner cable (or a higher voltage) is possible.
+
+Picture a team where one person carries most of the load while the others stroll. The team can only go as fast as that one tired person allows. In a cable the insulation next to the core is that person: it sets the limit, while the outer insulation is barely stressed (lesson 3: $g_{\max}/g_{\min} = R/r$). Grading shares the load out.
 
 There are two methods: **capacitance grading** and **intersheath grading**.
 
@@ -3763,6 +4000,18 @@ There are two methods: **capacitance grading** and **intersheath grading**.
 The insulation is made of layers of different permittivity, with the **highest permittivity next to the core** and lower permittivity outwards ($\varepsilon_1 > \varepsilon_2 > \varepsilon_3$).
 ```
 
+**Why it works.** The flux density $D = q/(2\pi x)$ depends only on the charge and the radius; it does not care what material it passes through. The stress is $g = D/\varepsilon$. So in a layer of **high** $\varepsilon$ the same flux makes **less** stress. Put the high-$\varepsilon$ material where the flux is most crowded, next to the core, and the peak comes down there.
+
+**The equal-peak rule.** In each layer the stress is highest at its inner radius (smallest $x$). For layer 1 (from $r$) and layer 2 (from $r_1$):
+
+$$g_{1,\max} = \frac{q}{2\pi\varepsilon_1 r}, \qquad g_{2,\max} = \frac{q}{2\pi\varepsilon_2 r_1}$$
+
+Making these equal gives $\varepsilon_1 r = \varepsilon_2 r_1$. Each layer then reaches the same safe peak, so every layer works hard.
+
+![Stress across the insulation: ungraded falls steadily from the core; with two graded layers the stress jumps back up to the same peak at r1, so the area under the curve (the voltage carried) is larger](fig:c-ps3-grading-stress)
+
+The area under the stress curve is the voltage, because voltage is stress added up across the thickness. The graded curve has the same peak but more area: **the same cable now carries more voltage**.
+
 ```formula
 - In a layer of permittivity $\varepsilon$, $g = \dfrac{q}{2\pi\varepsilon x}$. So a larger $\varepsilon$ near the core brings the stress down there.
 - Ideal: $\varepsilon \propto 1/x$ gives a perfectly uniform stress (not possible in practice).
@@ -3770,10 +4019,46 @@ The insulation is made of layers of different permittivity, with the **highest p
 - The potential difference across each layer: $V_k = g_{\max}\,r_{k-1}\ln\dfrac{r_k}{r_{k-1}}$; the total working voltage is the sum.
 ```
 
+```example Worked example 2: how much more voltage grading buys
+:::given
+Core radius 1 cm, sheath radius 2.5 cm, safe peak stress 60 kV/cm. Graded cable: inner layer $\varepsilon_r = 5$ up to 1.25 cm, outer layer $\varepsilon_r = 4$ (from example 1). Ungraded cable: one material, same size. Take $\ln 1.25 = 0.223$, $\ln 2 = 0.693$, $\ln 2.5 = 0.916$.
+:::find
+Safe working voltage of each.
+:::step Ungraded: $V = g_{\max}\,r\ln(R/r)$
+$60 \times 1 \times 0.916 = 55.0$ kV
+:::step Graded, layer 1: peak 60 at $r = 1$
+$V_1 = 60 \times 1 \times \ln 1.25 = 13.4$ kV
+:::step Graded, layer 2: peak 60 at $r_1 = 1.25$
+$V_2 = 60 \times 1.25 \times \ln 2 = 52.0$ kV
+:::step Add the layers
+$13.4 + 52.0 = 65.4$ kV
+:::answer
+Grading raises the safe voltage from **55 kV** to about **65 kV**, nearly 19% more, from the same size of cable.
+```
+
 ## Intersheath grading
 
 ```definition
 One kind of insulation is used, but thin **metallic intersheaths** are placed inside it. Each intersheath is held at a fixed potential (from taps on a transformer) between the core voltage and zero, so each layer carries only part of the voltage.
+```
+
+![Intersheath grading: metal intersheaths held at 2V/3 and V/3 split the insulation into layers that each carry only part of the voltage](fig:c-ps3-intersheath)
+
+**Why it works.** Each intersheath is a metal cylinder held at a fixed voltage, so it acts as the "sheath" for the layer inside it and the "core" for the layer outside it. Each layer is then a small cable of its own, carrying only its share of the voltage. Its stress formula starts afresh at its own inner radius: $g = V_k / (r_{k-1}\ln(r_k/r_{k-1}))$. By choosing the intersheath voltages, the peak in every layer can be made equal.
+
+```example Worked example 3: one intersheath
+:::given
+A 66 kV cable (core to sheath) has core radius 1 cm and sheath radius 2.5 cm. One intersheath is placed at 1.5 cm. Take $\ln 1.5 = 0.405$ and $\ln(2.5/1.5) = 0.511$.
+:::find
+The voltage to hold the intersheath at, so the two layers have equal peak stress, and that peak.
+:::step Peak in each layer: $V_a / (1 \times 0.405)$ and $V_b / (1.5 \times 0.511)$
+Equal peaks mean $V_a / 0.405 = V_b / 0.766$
+:::step With $V_a + V_b = 66$
+$V_a = 66 \times \dfrac{0.405}{0.405 + 0.766} = 22.8$ kV, $V_b = 43.2$ kV
+:::step Peak stress
+$22.8 / 0.405 = 56.3$ kV/cm
+:::answer
+The intersheath is held at **43.2 kV** (66 − 22.8). The peak stress falls from **72 kV/cm** (ungraded, lesson 3 example 2) to about **56 kV/cm**.
 ```
 
 ```remember
@@ -3795,11 +4080,13 @@ $5 \times 1 = 4 \times r_1$
 ```watchout
 - In capacitance grading the **highest** permittivity goes **next to the core**.
 - Grading evens out the stress; it does not reduce the capacitance or the charging current.
+- In an intersheath cable the voltage given in the question is usually to be **shared** between the layers; each intersheath''s voltage to earth is the sum of the layers outside it.
 ```
 
 ## Summary of this topic
 
-- Grading evens the stress so the insulation is used better.
+- Grading evens the stress so the insulation is used better: the same peak with more area under the stress curve means more voltage.
+- $D = q/2\pi x$ in every layer, $g = D/\varepsilon$, so high $\varepsilon$ goes where $D$ is crowded.
 - Capacitance grading: layers with $\varepsilon$ falling outwards; equal $g_{\max}$ needs $\varepsilon_1 r = \varepsilon_2 r_1 = \ldots$
 - Intersheath grading: metal intersheaths at set potentials; costly, rarely used.
 
@@ -3813,6 +4100,46 @@ $5 \times 1 = 4 \times r_1$
 
 **Typical GATE-style question:** *"In capacitance grading, the material with the highest permittivity is placed…"* **Nearest the conductor.**
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps3-grading') AND cs.slug = 'main'), 'c-ps3-grading-stress', '<svg xmlns="http://www.w3.org/2000/svg" width="400" viewBox="0 0 400 240">
+<line x1="55.0" y1="185.0" x2="365.0" y2="185.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="367.0,185.0 361.0,182.0 361.0,188.0" fill="currentColor"/>
+<line x1="55.0" y1="185.0" x2="55.0" y2="17.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="55.0,15.0 52.0,21.0 58.0,21.0" fill="currentColor"/>
+<text x="365.0" y="215.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">distance x from the centre</text>
+<text x="61.0" y="17.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">stress g</text>
+<polyline points="55.0,39.5 57.5,41.9 60.0,44.2 62.5,46.5 65.0,48.6 67.5,50.7 70.0,52.8 72.5,54.7 75.0,56.7 77.5,58.5 80.0,60.3 82.5,62.1 85.0,63.8 87.5,65.4 90.0,67.1 92.5,68.6 95.0,70.2 97.5,71.7 100.0,73.1 102.5,74.5 105.0,75.9 107.5,77.3 110.0,78.6 112.5,79.9 115.0,81.1 117.5,82.3 120.0,83.5 122.5,84.7 125.0,85.8 127.5,86.9 130.0,88.0 132.5,89.1 135.0,90.1 137.5,91.2 140.0,92.2 142.5,93.1 145.0,94.1 147.5,95.0 150.0,95.9 152.5,96.8 155.0,97.7 157.5,98.6 160.0,99.4 162.5,100.3 165.0,101.1 167.5,101.9 170.0,102.7 172.5,103.4 175.0,104.2 177.5,104.9 180.0,105.7 182.5,106.4 185.0,107.1 187.5,107.8 190.0,108.4 192.5,109.1 195.0,109.8 197.5,110.4 200.0,111.0 202.5,111.7 205.0,112.3 207.5,112.9 210.0,113.5 212.5,114.0 215.0,114.6 217.5,115.2 220.0,115.7 222.5,116.3 225.0,116.8 227.5,117.3 230.0,117.9 232.5,118.4 235.0,118.9 237.5,119.4 240.0,119.9 242.5,120.4 245.0,120.8 247.5,121.3 250.0,121.8 252.5,122.2 255.0,122.7 257.5,123.1 260.0,123.5 262.5,124.0 265.0,124.4 267.5,124.8 270.0,125.2 272.5,125.6 275.0,126.0 277.5,126.4 280.0,126.8 282.5,127.2 285.0,127.6 287.5,128.0 290.0,128.3 292.5,128.7 295.0,129.1 297.5,129.4 300.0,129.8 302.5,130.1 305.0,130.5 307.5,130.8 310.0,131.1 312.5,131.5 315.0,131.8 317.5,132.1 320.0,132.4 322.5,132.7 325.0,133.1 327.5,133.4 330.0,133.7 332.5,134.0 335.0,134.3 337.5,134.6 340.0,134.8 342.5,135.1 345.0,135.4 347.5,135.7 350.0,136.0 352.5,136.2 355.0,136.5" fill="none" stroke="#8a8f98" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<polyline points="55.0,39.5 55.7,40.3 56.5,41.0 57.2,41.7 58.0,42.4 58.7,43.1 59.5,43.8 60.2,44.5 61.0,45.1 61.7,45.8 62.5,46.5 63.2,47.1 64.0,47.8 64.8,48.4 65.5,49.1 66.2,49.7 67.0,50.3 67.8,50.9 68.5,51.6 69.2,52.2 70.0,52.8 70.8,53.4 71.5,54.0 72.2,54.5 73.0,55.1 73.8,55.7 74.5,56.3 75.2,56.8 76.0,57.4 76.8,58.0 77.5,58.5 78.2,59.1 79.0,59.6 79.8,60.1 80.5,60.7 81.2,61.2 82.0,61.7 82.8,62.3 83.5,62.8 84.3,63.3 85.0,63.8 85.8,64.3 86.5,64.8 87.3,65.3 88.0,65.8 88.8,66.3 89.5,66.7 90.3,67.2 91.0,67.7 91.8,68.2 92.5,68.6 93.3,69.1 94.0,69.6 94.8,70.0 95.5,70.5 96.3,70.9 97.0,71.4 97.8,71.8 98.5,72.2 99.2,72.7 100.0,73.1 100.8,73.5 101.5,74.0 102.2,74.4 103.0,74.8 103.8,75.2 104.5,75.6 105.2,76.0 106.0,76.5 106.8,76.9 107.5,77.3 108.2,77.7 109.0,78.0 109.8,78.4 110.5,78.8 111.2,79.2 112.0,79.6 112.8,80.0 113.5,80.4 114.2,80.7 115.0,81.1 115.8,81.5 116.5,81.8 117.2,82.2 118.0,82.6 118.8,82.9 119.5,83.3 120.3,83.6 121.0,84.0 121.8,84.3 122.5,84.7 123.3,85.0 124.0,85.4 124.8,85.7 125.5,86.1 126.3,86.4 127.0,86.7 127.8,87.1 128.5,87.4 129.2,87.7 130.0,88.0 130.8,88.4 131.5,88.7 132.2,89.0 133.0,89.3 133.8,89.6 134.5,89.9 135.3,90.2 136.0,90.5 136.8,90.9 137.5,91.2 138.3,91.5 139.0,91.8 139.8,92.1 140.5,92.4 141.3,92.6 142.0,92.9 142.8,93.2 143.5,93.5 144.3,93.8 145.0,94.1" fill="none" stroke="#e5484d" stroke-width="2.6" stroke-linejoin="round"/>
+<line x1="145.0" y1="94.1" x2="145.0" y2="39.5" stroke="#e5484d" stroke-width="2.2"/>
+<polyline points="145.0,39.5 146.8,40.6 148.5,41.6 150.2,42.7 152.0,43.7 153.8,44.7 155.5,45.6 157.2,46.6 159.0,47.6 160.8,48.5 162.5,49.4 164.3,50.3 166.0,51.2 167.8,52.1 169.5,53.0 171.2,53.9 173.0,54.7 174.8,55.6 176.5,56.4 178.2,57.2 180.0,58.1 181.8,58.9 183.5,59.7 185.2,60.4 187.0,61.2 188.8,62.0 190.5,62.7 192.2,63.5 194.0,64.2 195.8,64.9 197.5,65.7 199.2,66.4 201.0,67.1 202.8,67.8 204.5,68.4 206.2,69.1 208.0,69.8 209.8,70.5 211.5,71.1 213.3,71.8 215.0,72.4 216.8,73.0 218.5,73.6 220.2,74.3 222.0,74.9 223.8,75.5 225.5,76.1 227.2,76.7 229.0,77.3 230.8,77.8 232.5,78.4 234.3,79.0 236.0,79.5 237.8,80.1 239.5,80.6 241.2,81.2 243.0,81.7 244.8,82.3 246.5,82.8 248.2,83.3 250.0,83.8 251.7,84.3 253.5,84.8 255.2,85.3 257.0,85.8 258.8,86.3 260.5,86.8 262.2,87.3 264.0,87.8 265.8,88.2 267.5,88.7 269.2,89.2 271.0,89.6 272.8,90.1 274.5,90.5 276.2,91.0 278.0,91.4 279.8,91.8 281.5,92.3 283.2,92.7 285.0,93.1 286.8,93.6 288.5,94.0 290.2,94.4 292.0,94.8 293.8,95.2 295.5,95.6 297.2,96.0 299.0,96.4 300.8,96.8 302.5,97.2 304.2,97.6 306.0,97.9 307.8,98.3 309.5,98.7 311.2,99.1 313.0,99.4 314.7,99.8 316.5,100.2 318.2,100.5 320.0,100.9 321.8,101.2 323.5,101.6 325.2,101.9 327.0,102.3 328.8,102.6 330.5,103.0 332.3,103.3 334.0,103.6 335.8,104.0 337.5,104.3 339.2,104.6 341.0,104.9 342.7,105.3 344.5,105.6 346.2,105.9 348.0,106.2 349.8,106.5 351.5,106.8 353.2,107.1 355.0,107.4" fill="none" stroke="#e5484d" stroke-width="2.6" stroke-linejoin="round"/>
+<line x1="145.0" y1="185.0" x2="145.0" y2="32.3" stroke="#8a8f98" stroke-width="1" stroke-dasharray="2 3"/>
+<text x="100.0" y="30.8" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">layer ε1</text>
+<text x="250.0" y="30.8" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">layer ε2 (smaller)</text>
+<text x="55.0" y="200.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">r</text>
+<text x="145.0" y="200.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">r1</text>
+<text x="287.5" y="153.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">ungraded</text>
+<text x="362.5" y="51.2" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#e5484d">graded: same peak,</text>
+<text x="362.5" y="66.2" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#e5484d">more area under it</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps3-grading') AND cs.slug = 'main'), 'c-ps3-intersheath', '<svg xmlns="http://www.w3.org/2000/svg" width="400" viewBox="0 0 400 275">
+<circle cx="120.0" cy="120.0" r="100.0" stroke="#8a8f98" stroke-width="3" fill="none"/>
+<circle cx="120.0" cy="120.0" r="76.0" stroke="#0f9d9a" stroke-width="2.4" fill="none"/>
+<circle cx="120.0" cy="120.0" r="52.0" stroke="#0f9d9a" stroke-width="2.4" fill="none"/>
+<circle cx="120.0" cy="120.0" r="100.0" stroke="#d9822b" stroke-width="0.1" fill="#d9822b" fill-opacity="0.15"/>
+<circle cx="120.0" cy="120.0" r="28.0" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.7"/>
+<text x="120.0" y="124.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">V</text>
+<line x1="191.0" y1="49.0" x2="250.0" y2="43.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="254.0" y="47.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">sheath: 0</text>
+<line x1="174.0" y1="66.0" x2="250.0" y2="60.0" stroke="#0f9d9a" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="254.0" y="64.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#0f9d9a">intersheath 1: V/3</text>
+<line x1="156.9" y1="83.1" x2="250.0" y2="77.1" stroke="#0f9d9a" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="254.0" y="81.1" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#0f9d9a">intersheath 2: 2V/3</text>
+<line x1="139.9" y1="100.1" x2="250.0" y2="94.1" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="254.0" y="98.1" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">core: V</text>
+<text x="120.0" y="245.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">each layer carries only V/3, so its stress</text>
+<text x="120.0" y="260.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">starts again from a lower value</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps3-three-core'), 1, 'Three-core cables', '## Capacitances in a three-core cable
 
 In a three-core cable there are two kinds of capacitance:
@@ -3820,6 +4147,18 @@ In a three-core cable there are two kinds of capacitance:
 - $C_c$: between **each pair of cores** (three of them, in delta).
 
 ![Three-core cable: core-to-core capacitance Cc between each pair of cores and core-to-sheath capacitance Cs from each core to the sheath](fig:c-ps3-three-core)
+
+The charging current of a phase is what we need, and it flows into both kinds of capacitance. The trick is to turn everything into "capacitance from one core to neutral", the way a per-phase calculation wants it.
+
+![The delta of Cc between the cores behaves like a star of 3Cc to a neutral point; that star sits in parallel with Cs to the sheath](fig:c-ps3-delta-star)
+
+**Why the delta of $C_c$ acts like $3C_c$ to neutral.** Follow the current out of core R into its two $C_c$''s. Each one has the **line** voltage, $\sqrt3\,V_\text{ph}$, across it, so each carries $\omega C_c\sqrt3\,V_\text{ph}$. The two line voltages R–Y and R–B are 60° apart, and two equal phasors 60° apart add to $\sqrt3$ times one of them:
+
+$$I = \sqrt3 \times \omega C_c\sqrt3\,V_\text{ph} = \omega(3C_c)V_\text{ph}$$
+
+So, as far as core R''s current goes, the two $C_c$''s look like one capacitor of $3C_c$ connected to neutral. (The general rule is the same: for capacitors, star value = 3 × delta value, because capacitive impedance is $1/\omega C$ and the star impedance is one third of the delta impedance.)
+
+**Why it adds to $C_s$.** In a balanced system the star point of this equivalent sits at neutral potential, and the sheath is earthed, which is also at neutral potential. So $3C_c$ and $C_s$ both connect core R to the same potential: they are in parallel and simply add.
 
 ```formula
 - The delta of $C_c$ changes to an equivalent star of $3C_c$ (for capacitors, star value = 3 × delta value).
@@ -3841,6 +4180,13 @@ $314.16 \times 1.25 \times 10^{-6} \times 6351 = 2.49\ \text{A}$
 ```
 
 ## Measuring Cc and Cs
+
+$C_c$ and $C_s$ cannot be measured one at a time, because every core is linked to every other and to the sheath. So we make two connections that short some capacitors out and leave a simple combination.
+
+![Test 1: all three cores joined and measured against the sheath. Test 2: cores 2 and 3 joined to the sheath, core 1 measured against the sheath](fig:c-ps3-tests)
+
+- **Test 1:** join all three cores. Now there is no voltage between any two cores, so the $C_c$''s carry nothing and drop out. What is left is the three $C_s$''s in parallel: $C_1 = 3C_s$.
+- **Test 2:** join cores 2 and 3 to the sheath. Core 1 now sees the sheath through its own $C_s$, and also through its two $C_c$''s (because cores 2 and 3 are now tied to the sheath). The other $C_s$''s are shorted. So $C_2 = C_s + 2C_c$.
 
 ```formula
 Two tests with a capacitance bridge:
@@ -3870,6 +4216,7 @@ $C_N = 0.6 + 3 \times 0.2 = 1.2\ \mu\text{F}$ (check: $1.5 \times 1.0 - 1.8/6 = 
 
 ## Summary of this topic
 
+- Each $C_c$ has the line voltage on it; two such currents 60° apart give $\omega(3C_c)V_\text{ph}$.
 - $C_N = C_s + 3C_c$; $I_c = \omega C_N V_L/\sqrt3$.
 - Tests: bunched cores give $3C_s$; two cores to sheath give $C_s + 2C_c$.
 
@@ -3924,6 +4271,71 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="80.9" y="194.2" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">Cs</text>
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps3-three-core') AND cs.slug = 'main'), 'c-ps3-delta-star', '<svg xmlns="http://www.w3.org/2000/svg" width="470" viewBox="0 0 470 230">
+<g transform="translate(20,0)">
+<polygon points="80.0,40.0 150.0,160.0 10.0,160.0" stroke="#2f6bff" stroke-width="1.4" fill="none"/>
+<text x="127.0" y="100.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">Cc</text>
+<text x="92.0" y="176.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">Cc</text>
+<text x="57.0" y="100.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">Cc</text>
+<circle cx="80.0" cy="40.0" r="4" fill="currentColor"/>
+<circle cx="150.0" cy="160.0" r="4" fill="currentColor"/>
+<circle cx="10.0" cy="160.0" r="4" fill="currentColor"/>
+<text x="80.0" y="30.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">R</text>
+<text x="160.0" y="172.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">Y</text>
+<text x="0.0" y="172.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">B</text>
+<text x="80.0" y="200.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">delta of Cc between cores</text>
+<line x1="175.0" y1="110.0" x2="221.0" y2="110.0" stroke="currentColor" stroke-width="2"/><polygon points="230.0,110.0 221.0,114.0 221.0,106.0" fill="currentColor"/>
+<text x="203.0" y="98.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">same as</text>
+<line x1="330.0" y1="120.0" x2="330.0" y2="40.0" stroke="#2f6bff" stroke-width="1.6"/>
+<circle cx="330.0" cy="40.0" r="4" fill="currentColor"/>
+<text x="344.0" y="80.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">3Cc</text>
+<text x="330.0" y="32.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">R</text>
+<line x1="330.0" y1="120.0" x2="400.0" y2="165.0" stroke="#2f6bff" stroke-width="1.6"/>
+<circle cx="400.0" cy="165.0" r="4" fill="currentColor"/>
+<text x="379.0" y="142.5" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">3Cc</text>
+<text x="410.5" y="175.8" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">Y</text>
+<line x1="330.0" y1="120.0" x2="260.0" y2="165.0" stroke="#2f6bff" stroke-width="1.6"/>
+<circle cx="260.0" cy="165.0" r="4" fill="currentColor"/>
+<text x="309.0" y="142.5" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">3Cc</text>
+<text x="249.5" y="175.8" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">B</text>
+<circle cx="330.0" cy="120.0" r="4" fill="#e5484d"/>
+<text x="322.0" y="114.0" font-size="10" text-anchor="end" dominant-baseline="middle" fill="#e5484d">neutral</text>
+<text x="330.0" y="200.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">star of 3Cc, beside Cs to the sheath:</text>
+<text x="330.0" y="216.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">CN = Cs + 3Cc</text>
+</g>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps3-three-core') AND cs.slug = 'main'), 'c-ps3-tests', '<svg xmlns="http://www.w3.org/2000/svg" width="470" viewBox="0 0 470 230">
+<circle cx="120.0" cy="110.0" r="70.0" stroke="#8a8f98" stroke-width="3" fill="none"/>
+<circle cx="120.0" cy="78.0" r="14.0" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.6"/>
+<text x="120.0" y="82.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<circle cx="150.0" cy="130.0" r="14.0" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.6"/>
+<text x="150.0" y="134.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<circle cx="90.0" cy="130.0" r="14.0" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.6"/>
+<text x="90.0" y="134.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3</text>
+<line x1="120.0" y1="92.0" x2="120.0" y2="110.0" stroke="#e5484d" stroke-width="2"/>
+<line x1="138.4" y1="122.2" x2="120.0" y2="110.0" stroke="#e5484d" stroke-width="2"/>
+<line x1="101.6" y1="122.2" x2="120.0" y2="110.0" stroke="#e5484d" stroke-width="2"/>
+<circle cx="120.0" cy="110.0" r="4" fill="#e5484d"/>
+<text x="120.0" y="200.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">core group to sheath: Cc shorted,</text>
+<text x="120.0" y="216.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">C1 = 3Cs</text>
+<text x="120.0" y="22.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">test 1: all three cores joined</text>
+<circle cx="370.0" cy="110.0" r="70.0" stroke="#8a8f98" stroke-width="3" fill="none"/>
+<circle cx="370.0" cy="78.0" r="14.0" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.6"/>
+<text x="370.0" y="82.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<circle cx="400.0" cy="130.0" r="14.0" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.6"/>
+<text x="400.0" y="134.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<circle cx="340.0" cy="130.0" r="14.0" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.6"/>
+<text x="340.0" y="134.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3</text>
+<line x1="411.6" y1="137.8" x2="428.2" y2="148.8" stroke="#e5484d" stroke-width="2"/>
+<circle cx="428.2" cy="148.8" r="4" fill="#e5484d"/>
+<line x1="328.4" y1="137.8" x2="311.8" y2="148.8" stroke="#e5484d" stroke-width="2"/>
+<circle cx="311.8" cy="148.8" r="4" fill="#e5484d"/>
+<text x="370.0" y="200.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">core 1 to sheath sees Cs + 2Cc:</text>
+<text x="370.0" y="216.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">C2 = Cs + 2Cc</text>
+<text x="370.0" y="22.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">test 2: two cores joined to the sheath</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps3-losses-rating'), 1, 'Cable losses and current rating', '## Losses in a cable
 
 Heat in a cable comes from three places:
@@ -3936,6 +4348,16 @@ All three are real, and together they decide how much current the cable can carr
 ## Dielectric loss and the loss angle
 
 A perfect insulator would draw a charging current exactly 90° ahead of the voltage. A real one also lets a small in-phase (leakage) current through, so the current leads by a little less than 90°. The small angle by which it falls short is the **loss angle** $\delta$; $\tan\delta$ is the **dissipation factor**.
+
+![Phasors of the insulation current: Ic leads V by 90°; the small in-phase part Ir tilts the total current back by the loss angle δ](fig:c-ps3-loss-angle)
+
+**Deriving the loss.** Only the part of the current **in step with the voltage** carries power; the 90° part just charges and discharges the capacitor each half cycle and gives the energy back. From the phasor triangle, the in-step part is $I_r = I_c\tan\delta$, and the charging part is $I_c = \omega C V$. So
+
+$$P = V I_r = V \cdot \omega C V \cdot \tan\delta = \omega C V^2\tan\delta$$
+
+Two things to notice. The loss grows with $V^2$, because a higher voltage both pushes more charging current **and** multiplies it. And it grows with frequency: more charge-discharge cycles each second, each wasting a little heat, like a rubber ball that warms up when squeezed again and again.
+
+For three single-core cables in a three-phase system, each has $V_\text{ph}$ across it: $3 \times \omega C (V_L/\sqrt3)^2\tan\delta = \omega C V_L^2\tan\delta$.
 
 ```formula
 - Dielectric loss: $P = \omega C V^2 \tan\delta$ (watt), with $V$ the voltage across the insulation (core to sheath; phase voltage on three-phase).
@@ -3959,6 +4381,12 @@ $6.28 \times 10^{-5} \times 1.452 \times 10^{9} \times 0.003 = 274\ \text{W}$
 
 ## Sheath losses and cross-bonding
 
+**Where sheath voltages come from.** A single-core cable is like a transformer with one turn on each side: the core current is the primary, and the metal sheath wrapped round it is a one-turn secondary. The alternating magnetic field of the core (and of the two neighbouring cables) induces a voltage along each sheath. Join the sheaths at both ends and that voltage drives a **circulating current** round the loop, heating the sheath and taking away current rating.
+
+![Cross-bonding: the sheaths are swapped round at two joints so that each sheath path runs beside phases A, B and C in turn](fig:c-ps3-cross-bond)
+
+**Why cross-bonding cancels it.** Split the route into three equal sections and swap the sheaths round at each joint, so each continuous sheath path runs one third of the way beside phase A, one third beside B and one third beside C. The voltage it picks up is then the sum of three equal voltages 120° apart, and three equal phasors 120° apart add to **zero**. No net voltage, no circulating current, yet the sheaths are still earthed at the ends for safety.
+
 ```remember
 - Single-core cables carrying a.c. induce voltages in their own metallic sheaths. If the sheaths are bonded (joined) and earthed at both ends, **circulating currents** flow in them: **sheath loss**. There are also **eddy currents** inside each sheath.
 - **Cross-bonding**: the route is split into three equal sections; at each joint the sheaths are cross-connected so that each sheath path passes alongside all three phases in turn. The three induced voltages then add to (nearly) zero and the circulating current goes away.
@@ -3967,6 +4395,33 @@ $6.28 \times 10^{-5} \times 1.452 \times 10^{9} \times 0.003 = 274\ \text{W}$
 ```
 
 ## Current rating and voltage drop
+
+![The heat path: heat made in the core flows out through the insulation, sheath and serving and the soil, each a thermal resistance in series, like resistors carrying a current](fig:c-ps3-heat-path)
+
+**Heat flows like current.** Treat heat (watts) like current, temperature difference like voltage, and each layer''s opposition to heat flow like a resistance (the **thermal resistance**, in °C per watt). Then the heat leaving each metre of cable obeys an "Ohm''s law for heat":
+
+$$\theta_\text{core} - \theta_\text{ambient} = (\text{heat per metre}) \times R_\text{th}$$
+
+The heat is mostly $I^2R$. Set the core at its highest safe temperature and solve for $I$:
+
+$$I^2 R \cdot R_\text{th} = \theta_{\max} - \theta_a \quad\Rightarrow\quad I_\text{rating} = \sqrt{\frac{\theta_{\max} - \theta_a}{R\,R_\text{th}}}$$
+
+Everything in the rating rules falls out of this: hotter soil (bigger $\theta_a$) or a lower insulation limit (smaller $\theta_{\max}$) leaves less temperature room; dry soil, deep laying or neighbouring cables raise $R_\text{th}$; and all of them lower $I$.
+
+```example Worked example 3: current rating and grouping
+:::given
+A cable has conductor resistance $6 \times 10^{-5}$ Ω/m and a total thermal resistance (insulation + serving + soil) of 1.2 °C·m/W. XLPE limit 90 °C, soil at 30 °C. Ignore dielectric loss.
+:::find
+The current rating, and the rating when grouping with other cables raises the thermal resistance to 1.8 °C·m/W.
+:::step Temperature room
+$90 - 30 = 60$ °C
+:::step Rating alone
+$I = \sqrt{\dfrac{60}{6 \times 10^{-5} \times 1.2}} = \sqrt{833\,000} = 913$ A
+:::step Rating when grouped
+$I = \sqrt{\dfrac{60}{6 \times 10^{-5} \times 1.8}} = \sqrt{556\,000} = 745$ A
+:::answer
+About **913 A** alone and **745 A** when grouped: the same cable loses nearly a fifth of its rating just from sitting next to its neighbours.
+```
 
 ```remember
 - The **current rating** is the current at which the conductor reaches its highest safe temperature (about 70 °C for PVC, 90 °C for XLPE, 65 °C for paper). Heat must flow out through the insulation, the sheath, the serving and the soil. Each has a **thermal resistance**.
@@ -3993,7 +4448,8 @@ $8.33 \times 10/20$
 ## Summary of this topic
 
 - Heat sources: $I^2R$, dielectric loss, sheath and armour loss.
-- $P_{\text{diel}} = \omega CV^2\tan\delta$.
+- $P_{\text{diel}} = V \times I_c\tan\delta = \omega CV^2\tan\delta$: only the in-step part of the current wastes power.
+- Rating: $I = \sqrt{(\theta_{\max} - \theta_a)/(R\,R_\text{th})}$, an Ohm''s law for heat.
 - Cross-bonding with transposition removes circulating sheath currents.
 - Current rating is a heat limit; voltage drop scales with current × length.
 
@@ -4007,6 +4463,75 @@ $8.33 \times 10/20$
 
 **Typical GATE-style question:** *"Dielectric loss in a cable is proportional to…"* **The square of the voltage** (and to frequency and $\tan\delta$).
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps3-losses-rating') AND cs.slug = 'main'), 'c-ps3-loss-angle', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 225">
+<line x1="60.0" y1="200.0" x2="301.0" y2="200.0" stroke="currentColor" stroke-width="2.2"/><polygon points="310.0,200.0 301.0,204.1 301.0,195.9" fill="currentColor"/>
+<text x="315.0" y="204.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="bold">V</text>
+<line x1="60.0" y1="200.0" x2="93.5" y2="42.5" stroke="#e5484d" stroke-width="2.4"/><polygon points="95.3,33.7 97.4,43.4 89.5,41.7" fill="#e5484d"/>
+<text x="103.3" y="33.7" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">I (total)</text>
+<line x1="60.0" y1="200.0" x2="60.0" y2="42.7" stroke="#2f6bff" stroke-width="1.8"/><polygon points="60.0,33.7 64.0,42.7 56.0,42.7" fill="#2f6bff"/>
+<text x="52.0" y="116.9" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">Ic = ωCV</text>
+<line x1="60.0" y1="33.7" x2="89.3" y2="33.7" stroke="#d9822b" stroke-width="1.8"/><polygon points="95.3,33.7 89.3,36.4 89.3,31.0" fill="#d9822b"/>
+<text x="77.7" y="25.7" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">Ir</text>
+<line x1="95.3" y1="33.7" x2="95.3" y2="200.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="3 3"/>
+<path d="M 60 130 A 70 70 0 0 1 74.6 131.5" stroke="currentColor" stroke-width="1.2" fill="none"/>
+<text x="82.0" y="120.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">δ</text>
+<text x="220.0" y="60.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">perfect insulator: I at 90°</text>
+<text x="220.0" y="75.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">real one: a small Ir in step</text>
+<text x="220.0" y="90.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">with V wastes power</text>
+<text x="220.0" y="105.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">P = V·Ir = V·Ic·tan δ</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps3-losses-rating') AND cs.slug = 'main'), 'c-ps3-cross-bond', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 240">
+<line x1="30.0" y1="50.0" x2="390.0" y2="50.0" stroke="currentColor" stroke-width="3"/>
+<text x="14.0" y="54.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">A</text>
+<line x1="30.0" y1="100.0" x2="390.0" y2="100.0" stroke="currentColor" stroke-width="3"/>
+<text x="14.0" y="104.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">B</text>
+<line x1="30.0" y1="150.0" x2="390.0" y2="150.0" stroke="currentColor" stroke-width="3"/>
+<text x="14.0" y="154.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">C</text>
+<line x1="38.0" y1="40.0" x2="142.0" y2="40.0" stroke="#2f6bff" stroke-width="1.6" stroke-dasharray="5 3"/>
+<line x1="38.0" y1="90.0" x2="142.0" y2="90.0" stroke="#2f6bff" stroke-width="1.6" stroke-dasharray="5 3"/>
+<line x1="38.0" y1="140.0" x2="142.0" y2="140.0" stroke="#2f6bff" stroke-width="1.6" stroke-dasharray="5 3"/>
+<line x1="158.0" y1="40.0" x2="262.0" y2="40.0" stroke="#2f6bff" stroke-width="1.6" stroke-dasharray="5 3"/>
+<line x1="158.0" y1="90.0" x2="262.0" y2="90.0" stroke="#2f6bff" stroke-width="1.6" stroke-dasharray="5 3"/>
+<line x1="158.0" y1="140.0" x2="262.0" y2="140.0" stroke="#2f6bff" stroke-width="1.6" stroke-dasharray="5 3"/>
+<line x1="278.0" y1="40.0" x2="382.0" y2="40.0" stroke="#2f6bff" stroke-width="1.6" stroke-dasharray="5 3"/>
+<line x1="278.0" y1="90.0" x2="382.0" y2="90.0" stroke="#2f6bff" stroke-width="1.6" stroke-dasharray="5 3"/>
+<line x1="278.0" y1="140.0" x2="382.0" y2="140.0" stroke="#2f6bff" stroke-width="1.6" stroke-dasharray="5 3"/>
+<line x1="142.0" y1="40.0" x2="158.0" y2="90.0" stroke="#e5484d" stroke-width="1.4"/>
+<line x1="142.0" y1="90.0" x2="158.0" y2="140.0" stroke="#e5484d" stroke-width="1.4"/>
+<line x1="142.0" y1="140.0" x2="158.0" y2="40.0" stroke="#e5484d" stroke-width="1.4"/>
+<text x="150.0" y="175.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">joint: sheaths</text>
+<text x="150.0" y="188.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">swapped round</text>
+<line x1="262.0" y1="40.0" x2="278.0" y2="90.0" stroke="#e5484d" stroke-width="1.4"/>
+<line x1="262.0" y1="90.0" x2="278.0" y2="140.0" stroke="#e5484d" stroke-width="1.4"/>
+<line x1="262.0" y1="140.0" x2="278.0" y2="40.0" stroke="#e5484d" stroke-width="1.4"/>
+<text x="270.0" y="175.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">joint: sheaths</text>
+<text x="270.0" y="188.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">swapped round</text>
+<text x="210.0" y="18.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">sheaths (dashed) of three single-core cables</text>
+<text x="210.0" y="210.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">each sheath path meets the voltage of A, B and C in turn:</text>
+<text x="210.0" y="225.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">the three induced voltages add up to about zero</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps3-losses-rating') AND cs.slug = 'main'), 'c-ps3-heat-path', '<svg xmlns="http://www.w3.org/2000/svg" width="445" viewBox="0 0 445 140">
+<rect x="10.0" y="40.0" width="80.0" height="40.0" rx="6" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.15"/>
+<text x="50.0" y="53.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">core</text>
+<text x="50.0" y="67.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">I²R watts</text>
+<polyline points="90.0,60.0 95.8,66.0 101.7,54.0 107.5,66.0 113.3,54.0 119.2,66.0 125.0,54.0 130.8,66.0 136.7,54.0 142.5,66.0 148.3,54.0 154.2,66.0 160.0,60.0" fill="none" stroke="#d9822b" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="125.0" y="45.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">insulation</text>
+<line x1="160.0" y1="60.0" x2="175.0" y2="60.0" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="175.0,60.0 180.8,66.0 186.7,54.0 192.5,66.0 198.3,54.0 204.2,66.0 210.0,54.0 215.8,66.0 221.7,54.0 227.5,66.0 233.3,54.0 239.2,66.0 245.0,60.0" fill="none" stroke="#d9822b" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="210.0" y="45.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">sheath + serving</text>
+<line x1="245.0" y1="60.0" x2="260.0" y2="60.0" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="260.0,60.0 265.8,66.0 271.7,54.0 277.5,66.0 283.3,54.0 289.2,66.0 295.0,54.0 300.8,66.0 306.7,54.0 312.5,66.0 318.3,54.0 324.2,66.0 330.0,60.0" fill="none" stroke="#d9822b" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="295.0" y="45.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">soil</text>
+<line x1="330.0" y1="60.0" x2="345.0" y2="60.0" stroke="currentColor" stroke-width="1.6"/>
+<rect x="345.0" y="40.0" width="80.0" height="40.0" rx="6" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.15"/>
+<text x="385.0" y="53.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">ground</text>
+<text x="385.0" y="67.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">θ ambient</text>
+<line x1="30.0" y1="110.0" x2="396.0" y2="110.0" stroke="#e5484d" stroke-width="1.6"/><polygon points="405.0,110.0 396.0,114.0 396.0,106.0" fill="#e5484d"/>
+<text x="217.5" y="128.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">heat flows like current: temperature rise = heat × thermal resistance</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps3-chapter-summary'), 1, 'Chapter 3 at a glance', '## The whole chapter on one page
 
 ### Formulas
@@ -4019,6 +4544,21 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 - Capacitance grading for equal $g_{\max}$: $\varepsilon_1 r = \varepsilon_2 r_1 = \varepsilon_3 r_2$.
 - Three-core: $C_N = C_s + 3C_c$; tests: $C_1 = 3C_s$, $C_2 = C_s + 2C_c$, $C_N = \tfrac{3}{2}C_2 - \tfrac{1}{6}C_1$.
 - Dielectric loss: $P = \omega CV^2\tan\delta$.
+- Field in a void: $E_\text{air} = \varepsilon_r E_\text{paper}$.
+- Current rating: $I = \sqrt{(\theta_{\max} - \theta_a)/(R\,R_\text{th})}$.
+```
+
+### The reason behind each result
+
+```remember
+- Leakage is radial, through thin rings in series; inner rings are narrowest, so the result is a log.
+- Longer cable = more leakage paths side by side, so less insulation resistance.
+- Stress is largest at the core because the same flux is squeezed through the smallest circle.
+- Economical size: a thin core needs thick insulation, a fat core is big itself; the best is $R = er$.
+- Grading: $D$ depends only on radius, $g = D/\varepsilon$, so high $\varepsilon$ goes next to the core.
+- $3C_c$: each $C_c$ has the line voltage on it, and two currents 60° apart add to √3 times one.
+- Voids take $\varepsilon_r$ times the paper''s field and air is weak, so they ionise first: pressure cables stop voids.
+- Cross-bonding makes each sheath pick up three equal voltages 120° apart, which add to zero.
 ```
 
 ### One-line facts that are asked again and again
@@ -4033,7 +4573,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 - Capacitance grading: highest $\varepsilon$ next to the core.
 - Heat: $I^2R$ + dielectric + sheath/armour losses.
 - Sheath loss removed by cross-bonding with transposition.
-- Cable vs line: much higher capacitance, lower inductance, lower surge impedance.
+- Cable vs line: about 30 times the capacitance, lower inductance, lower surge impedance; long a.c. cables fill up with charging current.
 ```
 
 ### Traps

@@ -10,6 +10,21 @@
 - Capacitance grading for equal $g_{\max}$: $\varepsilon_1 r = \varepsilon_2 r_1 = \varepsilon_3 r_2$.
 - Three-core: $C_N = C_s + 3C_c$; tests: $C_1 = 3C_s$, $C_2 = C_s + 2C_c$, $C_N = \tfrac{3}{2}C_2 - \tfrac{1}{6}C_1$.
 - Dielectric loss: $P = \omega CV^2\tan\delta$.
+- Field in a void: $E_\text{air} = \varepsilon_r E_\text{paper}$.
+- Current rating: $I = \sqrt{(\theta_{\max} - \theta_a)/(R\,R_\text{th})}$.
+```
+
+### The reason behind each result
+
+```remember
+- Leakage is radial, through thin rings in series; inner rings are narrowest, so the result is a log.
+- Longer cable = more leakage paths side by side, so less insulation resistance.
+- Stress is largest at the core because the same flux is squeezed through the smallest circle.
+- Economical size: a thin core needs thick insulation, a fat core is big itself; the best is $R = er$.
+- Grading: $D$ depends only on radius, $g = D/\varepsilon$, so high $\varepsilon$ goes next to the core.
+- $3C_c$: each $C_c$ has the line voltage on it, and two currents 60° apart add to √3 times one.
+- Voids take $\varepsilon_r$ times the paper's field and air is weak, so they ionise first: pressure cables stop voids.
+- Cross-bonding makes each sheath pick up three equal voltages 120° apart, which add to zero.
 ```
 
 ### One-line facts that are asked again and again
@@ -24,7 +39,7 @@
 - Capacitance grading: highest $\varepsilon$ next to the core.
 - Heat: $I^2R$ + dielectric + sheath/armour losses.
 - Sheath loss removed by cross-bonding with transposition.
-- Cable vs line: much higher capacitance, lower inductance, lower surge impedance.
+- Cable vs line: about 30 times the capacitance, lower inductance, lower surge impedance; long a.c. cables fill up with charging current.
 ```
 
 ### Traps

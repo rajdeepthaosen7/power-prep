@@ -15,9 +15,39 @@ In towns, near airports, under rivers and inside power stations, overhead lines 
 | Voltage | any | up to about 66 kV common; above that, special pressure cables |
 ```
 
+### Why a cable has so much more capacitance
+
+Every row of that table follows from one fact: in a cable, the "other plate" is very close. In an overhead line the conductors are metres apart with air between them. In a cable the earthed sheath is a centimetre or two from the core, with insulation of relative permittivity 3 to 4 in between.
+
+Capacitance per metre goes as $\dfrac{\varepsilon_r}{\ln(\text{spacing}/\text{radius})}$ (chapter 5 for lines, lesson 3 here for cables). Compare a typical case:
+
+- **Overhead line:** radius 1 cm, spacing 4 m: $\ln(400) \approx 6$, with $\varepsilon_r = 1$.
+- **Cable:** core radius 1 cm, sheath 2 cm: $\ln(2) \approx 0.7$, with $\varepsilon_r = 3.5$.
+
+$$\frac{C_\text{cable}}{C_\text{line}} \approx \frac{3.5 / 0.7}{1 / 6} = 30$$
+
+About thirty times more capacitance per kilometre. And the conductors are close together, so the loop that the magnetic field threads is small: the **inductance is smaller**. The surge impedance $\sqrt{L/C}$, with $L$ down and $C$ up a lot, drops from about 400 Ω to about 40 Ω.
+
+```example Why long a.c. cables do not work
+:::given
+A 132 kV cable has a capacitance of 0.3 μF/km. Its conductor can carry 700 A.
+:::find
+How many kilometres of cable use up the whole current rating in charging current alone.
+:::step Phase voltage
+$132 / \sqrt3 = 76.2$ kV
+:::step Charging current per km, $I = \omega C V$
+$314 \times 0.3 \times 10^{-6} \times 76\,200 = 7.2$ A per km
+:::step Length that uses 700 A
+700 / 7.2 = 97 km
+:::answer
+After about **100 km** the cable is full of its own charging current and can carry no load at all. Long submarine links therefore use **d.c.** (chapter 17), where there is no steady charging current.
+```
+
 ## Parts of a cable
 
 ![Cross-section of a single-core cable showing core, insulation, metallic sheath, bedding, armouring and serving](fig:c-ps3-layers)
+
+Each layer is there to protect the layer inside it from one particular enemy. Read the list from the inside out and ask "what is this one guarding against?".
 
 ```definition
 From the centre outwards:
@@ -35,6 +65,22 @@ From the centre outwards:
 - Copper: specific gravity about 8.89, tensile strength about 40 kg/mm². Aluminium: specific gravity about 2.71, tensile strength about 15 kg/mm². Aluminium is light and cheap but needs a larger cross-section.
 ```
 
+**Why the sheath must keep out water.** Paper insulation is made of fibres that soak up water like blotting paper, and wet paper conducts. A pinhole in the sheath lets moisture creep along the cable and slowly ruin its insulation from the inside. That is why the old paper cables needed a continuous lead sheath, and why the bedding is there to stop the sheath corroding through.
+
+## Why voids are dangerous
+
+![An air void in paper insulation: the flux density is the same in both, so the field in the air is εr times the field in the paper](fig:c-ps3-void)
+
+Paper cables heat up under load and cool at night. The impregnating compound expands and shrinks with the temperature, and when it shrinks it can leave tiny **voids** (air pockets) behind.
+
+A void sits **in series** with the paper around it, in the path of the field. Across a boundary like this, the electric flux density $D = \varepsilon E$ is the same on both sides (the same lines of flux pass through both). So
+
+$$\varepsilon_\text{air} E_\text{air} = \varepsilon_\text{paper} E_\text{paper} \quad\Rightarrow\quad E_\text{air} = \varepsilon_r\,E_\text{paper} \approx 3.5\,E_\text{paper}$$
+
+So the void gets a field **3.5 times stronger** than the paper around it, and air is also much weaker than paper: it breaks down at about 30 kV/cm. The void ionises at a voltage the paper would easily stand. Each little discharge chars the paper at the walls of the void, the void grows, and in months or years the insulation fails. This slow failure is called **partial discharge**.
+
+The cure is to stop voids forming: fill the cable with oil under pressure (any gap fills with oil, not air), or press on it with gas so the gaps are squeezed shut. XLPE, being a solid plastic with no compound to shrink, avoids the problem in a different way.
+
 ## Types of cables
 
 ```formula
@@ -47,6 +93,10 @@ From the centre outwards:
 | **Gas-pressure cable** | above 66 kV | nitrogen under pressure presses on the cable |
 ```
 
+![Belted cable: part of the field runs along the paper layers; screened cable: each core is in an earthed screen, so the field is purely radial](fig:c-ps3-belted-screened)
+
+**Why belted cables stop at 11 kV.** In a belted cable the three cores share one belt, so the field between two cores does not just run straight out from each core: some of it runs **along** the paper tapes (tangential stress). Paper is strong **across** its layers but weak **along** them, because the boundaries between tapes are full of tiny gaps where current can creep. At low voltage this does not matter; above about 11 kV the creeping leakage heats and breaks down the paper. The screened (H-type) cable wraps each core in its own earthed metal screen, so each core's field runs straight out to its own screen, purely radial, and only ever crosses the paper.
+
 ```remember
 - In paper cables, small **voids** (air pockets) form when the cable heats and cools. Air in a void breaks down (ionises) at a low voltage and damages the paper. In **oil-filled and gas-pressure cables**, the pressure stops voids from forming. This is why EHT cables are filled with oil under pressure or with gas.
 - Laying methods: **direct laying** in a trench (cheap, but hard to repair), **draw-in** through ducts or pipes (easy to add or repair, costly), **solid system** (in troughs filled with bitumen).
@@ -56,6 +106,7 @@ From the centre outwards:
 - The bedding is **over the metallic sheath** (under the armouring); the serving is over the armouring.
 - Oil or gas pressure is used to **prevent voids**, not to give mechanical strength.
 - Belted cables are not used above about 11 kV because of **tangential stress**.
+- The field in a void is **higher** than in the paper around it (by the factor $\varepsilon_r$), not lower.
 ```
 
 ## Summary of this topic
@@ -63,7 +114,9 @@ From the centre outwards:
 - Cables: costly, few faults, large capacitance, low surge impedance.
 - Layers: core → insulation → metallic sheath → bedding → armouring → serving.
 - Belted (≤ 11 kV), screened H-type and S.L. (22–66 kV), oil-filled and gas-pressure (> 66 kV).
-- Pressure cables exist to stop voids.
+- Cable capacitance is about 30 times a line's: close sheath, $\varepsilon_r \approx 3.5$. Charging current fills a long a.c. cable, so long links use d.c.
+- A void takes $\varepsilon_r$ times the field of the paper and breaks down first; pressure cables exist to stop voids.
+- Belted cables have tangential stress along the paper; screened cables make the field radial.
 
 ## How the exam asks it
 

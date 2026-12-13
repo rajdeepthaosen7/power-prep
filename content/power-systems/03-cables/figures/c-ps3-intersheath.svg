@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" viewBox="0 0 400 275">
+<circle cx="120.0" cy="120.0" r="100.0" stroke="#8a8f98" stroke-width="3" fill="none"/>
+<circle cx="120.0" cy="120.0" r="76.0" stroke="#0f9d9a" stroke-width="2.4" fill="none"/>
+<circle cx="120.0" cy="120.0" r="52.0" stroke="#0f9d9a" stroke-width="2.4" fill="none"/>
+<circle cx="120.0" cy="120.0" r="100.0" stroke="#d9822b" stroke-width="0.1" fill="#d9822b" fill-opacity="0.15"/>
+<circle cx="120.0" cy="120.0" r="28.0" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.7"/>
+<text x="120.0" y="124.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">V</text>
+<line x1="191.0" y1="49.0" x2="250.0" y2="43.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="254.0" y="47.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">sheath: 0</text>
+<line x1="174.0" y1="66.0" x2="250.0" y2="60.0" stroke="#0f9d9a" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="254.0" y="64.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#0f9d9a">intersheath 1: V/3</text>
+<line x1="156.9" y1="83.1" x2="250.0" y2="77.1" stroke="#0f9d9a" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="254.0" y="81.1" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#0f9d9a">intersheath 2: 2V/3</text>
+<line x1="139.9" y1="100.1" x2="250.0" y2="94.1" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="254.0" y="98.1" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">core: V</text>
+<text x="120.0" y="245.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">each layer carries only V/3, so its stress</text>
+<text x="120.0" y="260.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">starts again from a lower value</text>
+</svg>
