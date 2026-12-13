@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" viewBox="0 0 540 310">
+<line x1="80.0" y1="250.0" x2="470.0" y2="250.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="472.0,250.0 466.0,247.0 466.0,253.0" fill="currentColor"/>
+<line x1="80.0" y1="250.0" x2="80.0" y2="42.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="80.0,40.0 77.0,46.0 83.0,46.0" fill="currentColor"/>
+<text x="470.0" y="280.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">output P (MW)</text>
+<text x="86.0" y="42.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">fuel cost C (per hour)</text>
+<polyline points="80.0,221.4 83.2,220.5 86.3,219.5 89.5,218.5 92.7,217.6 95.8,216.6 99.0,215.6 102.2,214.6 105.3,213.6 108.5,212.5 111.7,211.5 114.8,210.5 118.0,209.4 121.2,208.4 124.3,207.3 127.5,206.2 130.7,205.2 133.8,204.1 137.0,203.0 140.2,201.9 143.3,200.8 146.5,199.7 149.7,198.6 152.8,197.4 156.0,196.3 159.2,195.1 162.3,194.0 165.5,192.8 168.7,191.7 171.8,190.5 175.0,189.3 178.2,188.1 181.3,186.9 184.5,185.7 187.7,184.5 190.8,183.2 194.0,182.0 197.2,180.8 200.3,179.5 203.5,178.2 206.7,177.0 209.8,175.7 213.0,174.4 216.2,173.1 219.3,171.8 222.5,170.5 225.7,169.2 228.8,167.9 232.0,166.6 235.2,165.2 238.3,163.9 241.5,162.5 244.7,161.2 247.8,159.8 251.0,158.4 254.2,157.0 257.3,155.7 260.5,154.2 263.7,152.8 266.8,151.4 270.0,150.0 273.2,148.6 276.3,147.1 279.5,145.7 282.7,144.2 285.8,142.8 289.0,141.3 292.2,139.8 295.3,138.3 298.5,136.8 301.7,135.3 304.8,133.8 308.0,132.3 311.2,130.8 314.3,129.2 317.5,127.7 320.7,126.1 323.8,124.6 327.0,123.0 330.2,121.4 333.3,119.8 336.5,118.2 339.7,116.7 342.8,115.0 346.0,113.4 349.2,111.8 352.3,110.2 355.5,108.5 358.7,106.9 361.8,105.2 365.0,103.6 368.2,101.9 371.3,100.2 374.5,98.5 377.7,96.8 380.8,95.1 384.0,93.4 387.2,91.7 390.3,90.0 393.5,88.2 396.7,86.5 399.8,84.8 403.0,83.0 406.2,81.2 409.3,79.5 412.5,77.7 415.7,75.9 418.8,74.1 422.0,72.3 425.2,70.5 428.3,68.7 431.5,66.8 434.7,65.0 437.8,63.1 441.0,61.3 444.2,59.4 447.3,57.6 450.5,55.7 453.7,53.8 456.8,51.9 460.0,50.0" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="108.5" y1="214.3" x2="241.5" y2="164.3" stroke="#1f9d55" stroke-width="2"/>
+<circle cx="175.0" cy="189.3" r="4" fill="#1f9d55"/>
+<line x1="175.0" y1="189.3" x2="175.0" y2="250.0" stroke="#8a8f98" stroke-width="0.8" stroke-dasharray="3 3"/>
+<line x1="298.5" y1="138.6" x2="431.5" y2="68.6" stroke="#e5484d" stroke-width="2"/>
+<circle cx="365.0" cy="103.6" r="4" fill="#e5484d"/>
+<line x1="365.0" y1="103.6" x2="365.0" y2="250.0" stroke="#8a8f98" stroke-width="0.8" stroke-dasharray="3 3"/>
+<text x="181.0" y="167.3" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">slope 2.5 at 50 MW</text>
+<text x="355.0" y="93.6" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#e5484d" font-weight="bold">slope 3.5 at 150 MW</text>
+<text x="88.0" y="237.4" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">no-load cost</text>
+<text x="270.0" y="296.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">incremental cost = slope = cost of the next MW; it rises as the unit is pushed</text>
+</svg>
