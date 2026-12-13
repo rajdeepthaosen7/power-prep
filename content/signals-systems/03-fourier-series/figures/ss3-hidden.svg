@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="750" viewBox="0 0 750 220">
+<line x1="87.7" y1="113.9" x2="225.0" y2="113.9" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="227.0,113.9 221.0,110.9 221.0,116.9" fill="currentColor"/>
+<line x1="87.7" y1="150.0" x2="87.7" y2="42.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="87.7,40.0 84.7,46.0 90.7,46.0" fill="currentColor"/>
+<text x="225.0" y="143.9" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">t</text>
+<line x1="40.0" y1="113.9" x2="87.7" y2="113.9" stroke="currentColor" stroke-width="1.2"/>
+<polyline points="40.0,58.3 48.0,58.3 48.0,113.9 87.7,113.9 87.7,58.3 127.5,58.3 127.5,113.9 167.3,113.9 167.3,58.3 207.0,58.3 207.0,113.9 215.0,113.9" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="35.0" y="58.3" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">2</text><text x="35.0" y="86.1" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="40.0" y1="86.1" x2="215.0" y2="86.1" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="130.0" y="25.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">0-to-2 square wave</text>
+<text x="130.0" y="175.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">no half-wave symmetry</text>
+<line x1="232.0" y1="100.0" x2="263.0" y2="100.0" stroke="currentColor" stroke-width="2"/><polygon points="272.0,100.0 263.0,104.0 263.0,96.0" fill="currentColor"/>
+<text x="252.0" y="85.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">− DC 1</text>
+<line x1="334.1" y1="113.9" x2="475.0" y2="113.9" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="477.0,113.9 471.0,110.9 471.0,116.9" fill="currentColor"/>
+<line x1="334.1" y1="150.0" x2="334.1" y2="42.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="334.1,40.0 331.1,46.0 337.1,46.0" fill="currentColor"/>
+<text x="475.0" y="143.9" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">t</text>
+<line x1="285.0" y1="113.9" x2="334.1" y2="113.9" stroke="currentColor" stroke-width="1.2"/>
+<polyline points="285.0,86.1 293.2,86.1 293.2,141.7 334.1,141.7 334.1,86.1 375.0,86.1 375.0,141.7 415.9,141.7 415.9,86.1 456.8,86.1 456.8,141.7 465.0,141.7" fill="none" stroke="#1f9d55" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="280.0" y="86.1" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text><text x="280.0" y="141.7" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">−1</text>
+<text x="385.0" y="25.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">±1 square wave</text>
+<text x="385.0" y="175.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">odd + half-wave: odd sines</text>
+<line x1="487.0" y1="100.0" x2="518.0" y2="100.0" stroke="currentColor" stroke-width="2"/><polygon points="527.0,100.0 518.0,104.0 518.0,96.0" fill="currentColor"/>
+<text x="507.0" y="85.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">shift T/4</text>
+<line x1="589.1" y1="113.9" x2="730.0" y2="113.9" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="732.0,113.9 726.0,110.9 726.0,116.9" fill="currentColor"/>
+<line x1="589.1" y1="150.0" x2="589.1" y2="42.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="589.1,40.0 586.1,46.0 592.1,46.0" fill="currentColor"/>
+<text x="730.0" y="143.9" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">t</text>
+<line x1="540.0" y1="113.9" x2="589.1" y2="113.9" stroke="currentColor" stroke-width="1.2"/>
+<polyline points="540.0,141.7 568.6,141.7 568.6,86.1 609.5,86.1 609.5,141.7 650.5,141.7 650.5,86.1 691.4,86.1 691.4,141.7 720.0,141.7" fill="none" stroke="#d9822b" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="640.0" y="25.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">same wave, moved</text>
+<text x="640.0" y="175.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">even + half-wave: odd cosines</text>
+<text x="380.0" y="205.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">the sizes of the harmonics (4/nπ for odd n) are the same in all three</text>
+</svg>
