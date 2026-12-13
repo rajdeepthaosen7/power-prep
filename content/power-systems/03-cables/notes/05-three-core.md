@@ -6,6 +6,18 @@ In a three-core cable there are two kinds of capacitance:
 
 ![Three-core cable: core-to-core capacitance Cc between each pair of cores and core-to-sheath capacitance Cs from each core to the sheath](fig:c-ps3-three-core)
 
+The charging current of a phase is what we need, and it flows into both kinds of capacitance. The trick is to turn everything into "capacitance from one core to neutral", the way a per-phase calculation wants it.
+
+![The delta of Cc between the cores behaves like a star of 3Cc to a neutral point; that star sits in parallel with Cs to the sheath](fig:c-ps3-delta-star)
+
+**Why the delta of $C_c$ acts like $3C_c$ to neutral.** Follow the current out of core R into its two $C_c$'s. Each one has the **line** voltage, $\sqrt3\,V_\text{ph}$, across it, so each carries $\omega C_c\sqrt3\,V_\text{ph}$. The two line voltages R–Y and R–B are 60° apart, and two equal phasors 60° apart add to $\sqrt3$ times one of them:
+
+$$I = \sqrt3 \times \omega C_c\sqrt3\,V_\text{ph} = \omega(3C_c)V_\text{ph}$$
+
+So, as far as core R's current goes, the two $C_c$'s look like one capacitor of $3C_c$ connected to neutral. (The general rule is the same: for capacitors, star value = 3 × delta value, because capacitive impedance is $1/\omega C$ and the star impedance is one third of the delta impedance.)
+
+**Why it adds to $C_s$.** In a balanced system the star point of this equivalent sits at neutral potential, and the sheath is earthed, which is also at neutral potential. So $3C_c$ and $C_s$ both connect core R to the same potential: they are in parallel and simply add.
+
 ```formula
 - The delta of $C_c$ changes to an equivalent star of $3C_c$ (for capacitors, star value = 3 × delta value).
 - So each core sees, to the neutral: $C_N = C_s + 3C_c$
@@ -26,6 +38,13 @@ $314.16 \times 1.25 \times 10^{-6} \times 6351 = 2.49\ \text{A}$
 ```
 
 ## Measuring Cc and Cs
+
+$C_c$ and $C_s$ cannot be measured one at a time, because every core is linked to every other and to the sheath. So we make two connections that short some capacitors out and leave a simple combination.
+
+![Test 1: all three cores joined and measured against the sheath. Test 2: cores 2 and 3 joined to the sheath, core 1 measured against the sheath](fig:c-ps3-tests)
+
+- **Test 1:** join all three cores. Now there is no voltage between any two cores, so the $C_c$'s carry nothing and drop out. What is left is the three $C_s$'s in parallel: $C_1 = 3C_s$.
+- **Test 2:** join cores 2 and 3 to the sheath. Core 1 now sees the sheath through its own $C_s$, and also through its two $C_c$'s (because cores 2 and 3 are now tied to the sheath). The other $C_s$'s are shorted. So $C_2 = C_s + 2C_c$.
 
 ```formula
 Two tests with a capacitance bridge:
@@ -55,6 +74,7 @@ $C_N = 0.6 + 3 \times 0.2 = 1.2\ \mu\text{F}$ (check: $1.5 \times 1.0 - 1.8/6 = 
 
 ## Summary of this topic
 
+- Each $C_c$ has the line voltage on it; two such currents 60° apart give $\omega(3C_c)V_\text{ph}$.
 - $C_N = C_s + 3C_c$; $I_c = \omega C_N V_L/\sqrt3$.
 - Tests: bunched cores give $3C_s$; two cores to sheath give $C_s + 2C_c$.
 

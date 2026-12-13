@@ -1,6 +1,19 @@
 ## Insulation resistance of a single-core cable
 
-The leakage current flows **radially**, from the core through the insulation to the sheath. A thin ring of insulation at radius $x$, thickness $dx$, length $l$ has resistance $\dfrac{\rho\,dx}{2\pi x l}$. Adding all the rings from the core radius $r$ to the sheath radius $R$:
+No insulation is perfect. A tiny **leakage** current always finds its way from the core to the earthed sheath. Which way does it go? Not along the cable, but straight **outwards**, from the core through the insulation to the sheath all round, because that is the shortest path between the two metals.
+
+![Leakage flows radially outwards; one thin ring of insulation at radius x is a path of length dx and area 2πx l](fig:c-ps3-leak-rings)
+
+The insulation is not a simple block, because the path gets wider as it goes out. So cut it into thin rings, like the rings of an onion. One ring at radius $x$ and thickness $dx$:
+
+- the current crosses it, so its **length** (in the direction of the current) is $dx$;
+- the current passes through its whole curved surface, so its **area** is the circumference times the cable length: $2\pi x\,l$.
+
+With $R = \rho \times \text{length}/\text{area}$, one ring has resistance $dR = \dfrac{\rho\,dx}{2\pi x l}$. The current goes through every ring one after another, so the rings are **in series**: add them all from the core ($x = r$) to the sheath ($x = R$):
+
+$$R_\text{ins} = \int_r^R \frac{\rho\,dx}{2\pi l\,x} = \frac{\rho}{2\pi l}\ln\frac{R}{r}$$
+
+The $1/x$ tells a story: the inner rings are narrow, so they give most of the resistance; the outer rings are wide and add little. That is why the answer grows only as the **log** of the thickness. Doubling the insulation thickness does not double the resistance.
 
 ```formula
 - $R_{\text{ins}} = \dfrac{\rho}{2\pi l}\ln\dfrac{R}{r}$
@@ -22,7 +35,11 @@ $3.98 \times 10^{8} \times 0.588 = 2.34 \times 10^{8}\ \Omega$
 :::answer $\ans{R_{\text{ins}} \approx 234\ \text{M}\Omega}$
 ```
 
+**Why longer means less resistance.** A longer cable gives the leakage current a longer strip of insulation to cross, side by side. It is like a leaky pipe: a pipe twice as long has twice as many places to leak, so twice the leakage at the same pressure. Twice the current at the same voltage means half the resistance. The conductor is the opposite, because there the current has to travel along the whole length.
+
 ## Cables joined together
+
+![Two cables end to end: their conductor resistances are in series along the core, but their insulation resistances are in parallel, each leaking to the sheath](fig:c-ps3-ins-parallel)
 
 ```remember
 - Two cables joined **in series** (end to end): their **conductor** resistances add, but their **insulation** resistances are in **parallel** (each cable leaks to its own sheath, side by side).
@@ -43,6 +60,8 @@ $\dfrac{360 \times 10^6}{1.2}$
 ```
 
 ## Measuring insulation resistance
+
+**Why a megger, and why at high voltage.** Insulation resistance is hundreds of megohms. With an ordinary 1.5 V ohmmeter, the current would be a few nanoamperes, too small to read. A megger has its own generator giving 500 V to 5 kV, which pushes a readable current through the insulation. It also tests the insulation at a voltage closer to what it meets in service, so a weak spot shows up.
 
 ```remember
 - Insulation resistance is measured with a **megger** (insulation tester), usually at 500 V, 1 kV or more.
@@ -69,6 +88,7 @@ $V_V = 1000 \times \dfrac{49.4}{49.4 + 6000}$
 ## Summary of this topic
 
 - $R_{\text{ins}} = \dfrac{\rho}{2\pi l}\ln\dfrac{R}{r}$, inversely proportional to length.
+- Leakage is radial: thin rings in series, each $\rho\,dx/(2\pi x l)$, give the log.
 - Cables in series: conductor resistances add, insulation resistances are in parallel.
 - Measured with a megger; voltmeter readings are worked out as a potential divider.
 

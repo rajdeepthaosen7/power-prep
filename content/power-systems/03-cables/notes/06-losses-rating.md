@@ -11,6 +11,16 @@ All three are real, and together they decide how much current the cable can carr
 
 A perfect insulator would draw a charging current exactly 90° ahead of the voltage. A real one also lets a small in-phase (leakage) current through, so the current leads by a little less than 90°. The small angle by which it falls short is the **loss angle** $\delta$; $\tan\delta$ is the **dissipation factor**.
 
+![Phasors of the insulation current: Ic leads V by 90°; the small in-phase part Ir tilts the total current back by the loss angle δ](fig:c-ps3-loss-angle)
+
+**Deriving the loss.** Only the part of the current **in step with the voltage** carries power; the 90° part just charges and discharges the capacitor each half cycle and gives the energy back. From the phasor triangle, the in-step part is $I_r = I_c\tan\delta$, and the charging part is $I_c = \omega C V$. So
+
+$$P = V I_r = V \cdot \omega C V \cdot \tan\delta = \omega C V^2\tan\delta$$
+
+Two things to notice. The loss grows with $V^2$, because a higher voltage both pushes more charging current **and** multiplies it. And it grows with frequency: more charge-discharge cycles each second, each wasting a little heat, like a rubber ball that warms up when squeezed again and again.
+
+For three single-core cables in a three-phase system, each has $V_\text{ph}$ across it: $3 \times \omega C (V_L/\sqrt3)^2\tan\delta = \omega C V_L^2\tan\delta$.
+
 ```formula
 - Dielectric loss: $P = \omega C V^2 \tan\delta$ (watt), with $V$ the voltage across the insulation (core to sheath; phase voltage on three-phase).
 - For a three-phase system of three single-core cables, total loss $= 3 \times \omega C V_{\text{ph}}^2\tan\delta = \omega C V_L^2\tan\delta$.
@@ -33,6 +43,12 @@ $6.28 \times 10^{-5} \times 1.452 \times 10^{9} \times 0.003 = 274\ \text{W}$
 
 ## Sheath losses and cross-bonding
 
+**Where sheath voltages come from.** A single-core cable is like a transformer with one turn on each side: the core current is the primary, and the metal sheath wrapped round it is a one-turn secondary. The alternating magnetic field of the core (and of the two neighbouring cables) induces a voltage along each sheath. Join the sheaths at both ends and that voltage drives a **circulating current** round the loop, heating the sheath and taking away current rating.
+
+![Cross-bonding: the sheaths are swapped round at two joints so that each sheath path runs beside phases A, B and C in turn](fig:c-ps3-cross-bond)
+
+**Why cross-bonding cancels it.** Split the route into three equal sections and swap the sheaths round at each joint, so each continuous sheath path runs one third of the way beside phase A, one third beside B and one third beside C. The voltage it picks up is then the sum of three equal voltages 120° apart, and three equal phasors 120° apart add to **zero**. No net voltage, no circulating current, yet the sheaths are still earthed at the ends for safety.
+
 ```remember
 - Single-core cables carrying a.c. induce voltages in their own metallic sheaths. If the sheaths are bonded (joined) and earthed at both ends, **circulating currents** flow in them: **sheath loss**. There are also **eddy currents** inside each sheath.
 - **Cross-bonding**: the route is split into three equal sections; at each joint the sheaths are cross-connected so that each sheath path passes alongside all three phases in turn. The three induced voltages then add to (nearly) zero and the circulating current goes away.
@@ -41,6 +57,33 @@ $6.28 \times 10^{-5} \times 1.452 \times 10^{9} \times 0.003 = 274\ \text{W}$
 ```
 
 ## Current rating and voltage drop
+
+![The heat path: heat made in the core flows out through the insulation, sheath and serving and the soil, each a thermal resistance in series, like resistors carrying a current](fig:c-ps3-heat-path)
+
+**Heat flows like current.** Treat heat (watts) like current, temperature difference like voltage, and each layer's opposition to heat flow like a resistance (the **thermal resistance**, in °C per watt). Then the heat leaving each metre of cable obeys an "Ohm's law for heat":
+
+$$\theta_\text{core} - \theta_\text{ambient} = (\text{heat per metre}) \times R_\text{th}$$
+
+The heat is mostly $I^2R$. Set the core at its highest safe temperature and solve for $I$:
+
+$$I^2 R \cdot R_\text{th} = \theta_{\max} - \theta_a \quad\Rightarrow\quad I_\text{rating} = \sqrt{\frac{\theta_{\max} - \theta_a}{R\,R_\text{th}}}$$
+
+Everything in the rating rules falls out of this: hotter soil (bigger $\theta_a$) or a lower insulation limit (smaller $\theta_{\max}$) leaves less temperature room; dry soil, deep laying or neighbouring cables raise $R_\text{th}$; and all of them lower $I$.
+
+```example Worked example 3: current rating and grouping
+:::given
+A cable has conductor resistance $6 \times 10^{-5}$ Ω/m and a total thermal resistance (insulation + serving + soil) of 1.2 °C·m/W. XLPE limit 90 °C, soil at 30 °C. Ignore dielectric loss.
+:::find
+The current rating, and the rating when grouping with other cables raises the thermal resistance to 1.8 °C·m/W.
+:::step Temperature room
+$90 - 30 = 60$ °C
+:::step Rating alone
+$I = \sqrt{\dfrac{60}{6 \times 10^{-5} \times 1.2}} = \sqrt{833\,000} = 913$ A
+:::step Rating when grouped
+$I = \sqrt{\dfrac{60}{6 \times 10^{-5} \times 1.8}} = \sqrt{556\,000} = 745$ A
+:::answer
+About **913 A** alone and **745 A** when grouped: the same cable loses nearly a fifth of its rating just from sitting next to its neighbours.
+```
 
 ```remember
 - The **current rating** is the current at which the conductor reaches its highest safe temperature (about 70 °C for PVC, 90 °C for XLPE, 65 °C for paper). Heat must flow out through the insulation, the sheath, the serving and the soil. Each has a **thermal resistance**.
@@ -67,7 +110,8 @@ $8.33 \times 10/20$
 ## Summary of this topic
 
 - Heat sources: $I^2R$, dielectric loss, sheath and armour loss.
-- $P_{\text{diel}} = \omega CV^2\tan\delta$.
+- $P_{\text{diel}} = V \times I_c\tan\delta = \omega CV^2\tan\delta$: only the in-step part of the current wastes power.
+- Rating: $I = \sqrt{(\theta_{\max} - \theta_a)/(R\,R_\text{th})}$, an Ohm's law for heat.
 - Cross-bonding with transposition removes circulating sheath currents.
 - Current rating is a heat limit; voltage drop scales with current × length.
 
