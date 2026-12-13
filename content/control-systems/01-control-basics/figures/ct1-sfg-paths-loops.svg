@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 365">
+<text x="20.0" y="18.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="600">(a) The forward path: R → e₁ → e₂ → x → c → C, gain P₁ = G₁G₂G₃</text>
+<path d="M 53.4 95.0 Q 100.0 95.0 146.6 95.0" fill="none" stroke="#2f6bff" stroke-width="1.6"/>
+<polygon points="104.0,95.0 95.8,98.7 95.8,91.3" fill="#2f6bff"/>
+<text x="100.0" y="81.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-style="italic">1</text>
+<path d="M 153.4 95.0 Q 210.0 95.0 266.6 95.0" fill="none" stroke="#2f6bff" stroke-width="1.6"/>
+<polygon points="214.0,95.0 205.8,98.7 205.8,91.3" fill="#2f6bff"/>
+<text x="210.0" y="81.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-style="italic">G₁</text>
+<path d="M 273.4 95.0 Q 330.0 95.0 386.6 95.0" fill="none" stroke="#2f6bff" stroke-width="1.6"/>
+<polygon points="334.0,95.0 325.8,98.7 325.8,91.3" fill="#2f6bff"/>
+<text x="330.0" y="81.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-style="italic">G₂</text>
+<path d="M 393.4 95.0 Q 450.0 95.0 506.6 95.0" fill="none" stroke="#2f6bff" stroke-width="1.6"/>
+<polygon points="454.0,95.0 445.8,98.7 445.8,91.3" fill="#2f6bff"/>
+<text x="450.0" y="81.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-style="italic">G₃</text>
+<path d="M 513.4 95.0 Q 560.0 95.0 606.6 95.0" fill="none" stroke="#2f6bff" stroke-width="1.6"/>
+<polygon points="564.0,95.0 555.8,98.7 555.8,91.3" fill="#2f6bff"/>
+<text x="560.0" y="81.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-style="italic">1</text>
+<path d="M 506.6 95.0 Q 390.0 175.0 273.4 95.0" fill="none" stroke="#8a8f98" stroke-width="1.6"/>
+<polygon points="386.0,135.0 394.2,131.3 394.2,138.7" fill="#8a8f98"/>
+<text x="390.0" y="149.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-style="italic">−H₂</text>
+<path d="M 386.6 95.0 Q 270.0 15.0 153.4 95.0" fill="none" stroke="#8a8f98" stroke-width="1.6"/>
+<polygon points="266.0,55.0 274.2,51.3 274.2,58.7" fill="#8a8f98"/>
+<text x="270.0" y="41.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-style="italic">−H₁</text>
+<circle cx="50.0" cy="95.0" r="3.4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="41.0" y="95.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">R</text>
+<circle cx="150.0" cy="95.0" r="3.4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="150.0" y="81.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">e₁</text>
+<circle cx="270.0" cy="95.0" r="3.4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="270.0" y="81.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">e₂</text>
+<circle cx="390.0" cy="95.0" r="3.4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="390.0" y="81.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">x</text>
+<circle cx="510.0" cy="95.0" r="3.4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="510.0" y="81.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">c</text>
+<circle cx="610.0" cy="95.0" r="3.4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="619.0" y="95.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">C</text>
+<text x="20.0" y="205.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="600">(b) The two loops: L₁ = −G₂G₃H₂ (red), L₂ = −G₁G₂H₁ (green); they share e₂ and x, so they touch</text>
+<path d="M 53.4 285.0 Q 100.0 285.0 146.6 285.0" fill="none" stroke="#8a8f98" stroke-width="1.6"/>
+<polygon points="104.0,285.0 95.8,288.7 95.8,281.3" fill="#8a8f98"/>
+<text x="100.0" y="271.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-style="italic">1</text>
+<path d="M 153.4 285.0 Q 210.0 285.0 266.6 285.0" fill="none" stroke="#1f9d55" stroke-width="1.6"/>
+<polygon points="214.0,285.0 205.8,288.7 205.8,281.3" fill="#1f9d55"/>
+<text x="210.0" y="270.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-style="italic">G₁</text>
+<path d="M 273.4 285.0 Q 330.0 285.0 386.6 285.0" fill="none" stroke="#8e4ec6" stroke-width="1.6"/>
+<polygon points="334.0,285.0 325.8,288.7 325.8,281.3" fill="#8e4ec6"/>
+<text x="330.0" y="270.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-style="italic">G₂</text>
+<path d="M 393.4 285.0 Q 450.0 285.0 506.6 285.0" fill="none" stroke="#e5484d" stroke-width="1.6"/>
+<polygon points="454.0,285.0 445.8,288.7 445.8,281.3" fill="#e5484d"/>
+<text x="450.0" y="270.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">G₃</text>
+<path d="M 513.4 285.0 Q 560.0 285.0 606.6 285.0" fill="none" stroke="#8a8f98" stroke-width="1.6"/>
+<polygon points="564.0,285.0 555.8,288.7 555.8,281.3" fill="#8a8f98"/>
+<text x="560.0" y="271.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-style="italic">1</text>
+<path d="M 506.6 285.0 Q 390.0 365.0 273.4 285.0" fill="none" stroke="#e5484d" stroke-width="1.6"/>
+<polygon points="386.0,325.0 394.2,321.3 394.2,328.7" fill="#e5484d"/>
+<text x="390.0" y="339.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">−H₂</text>
+<path d="M 386.6 285.0 Q 270.0 205.0 153.4 285.0" fill="none" stroke="#1f9d55" stroke-width="1.6"/>
+<polygon points="266.0,245.0 274.2,241.3 274.2,248.7" fill="#1f9d55"/>
+<text x="270.0" y="231.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-style="italic">−H₁</text>
+<circle cx="50.0" cy="285.0" r="3.4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="41.0" y="285.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">R</text>
+<circle cx="150.0" cy="285.0" r="3.4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="150.0" y="271.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">e₁</text>
+<circle cx="270.0" cy="285.0" r="3.4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="270.0" y="271.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">e₂</text>
+<circle cx="390.0" cy="285.0" r="3.4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="390.0" y="271.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">x</text>
+<circle cx="510.0" cy="285.0" r="3.4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="510.0" y="271.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">c</text>
+<circle cx="610.0" cy="285.0" r="3.4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="619.0" y="285.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">C</text>
+<text x="330.0" y="352.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">the G₂ branch (purple) belongs to both loops</text>
+</svg>

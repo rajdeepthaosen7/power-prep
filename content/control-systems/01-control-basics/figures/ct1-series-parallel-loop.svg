@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" viewBox="0 0 660 385">
+<text x="20.0" y="20.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="600">1. Series (cascade): multiply</text>
+<rect x="95.0" y="43.0" width="50.0" height="34.0" rx="0" stroke="#2f6bff" stroke-width="1.5" fill="#2f6bff" fill-opacity="0.12"/><text x="120.0" y="61.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">G₁</text>
+<rect x="195.0" y="43.0" width="50.0" height="34.0" rx="0" stroke="#2f6bff" stroke-width="1.5" fill="#2f6bff" fill-opacity="0.12"/><text x="220.0" y="61.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">G₂</text>
+<polyline points="40.0,60.0 95.0,60.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="95.0,60.0 87.7,63.3 87.7,56.7" fill="currentColor"/>
+<polyline points="145.0,60.0 195.0,60.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="195.0,60.0 187.7,63.3 187.7,56.7" fill="currentColor"/>
+<polyline points="245.0,60.0 300.0,60.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="300.0,60.0 292.7,63.3 292.7,56.7" fill="currentColor"/>
+<text x="48.0" y="46.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">X</text>
+<text x="170.0" y="46.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">G₁X</text>
+<text x="292.0" y="46.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">G₂G₁X</text>
+<text x="370.0" y="60.0" font-size="22" text-anchor="middle" dominant-baseline="middle" fill="currentColor">⇒</text>
+<rect x="480.0" y="43.0" width="80.0" height="34.0" rx="0" stroke="#8e4ec6" stroke-width="1.5" fill="#8e4ec6" fill-opacity="0.12"/><text x="520.0" y="61.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">G₁G₂</text>
+<polyline points="440.0,60.0 480.0,60.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="480.0,60.0 472.7,63.3 472.7,56.7" fill="currentColor"/>
+<polyline points="560.0,60.0 620.0,60.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="620.0,60.0 612.7,63.3 612.7,56.7" fill="currentColor"/>
+<text x="20.0" y="115.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="600">2. Parallel (same input, outputs added): add</text>
+<line x1="40.0" y1="190.0" x2="90.0" y2="190.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="90.0" cy="190.0" r="3.5" fill="currentColor"/>
+<rect x="145.0" y="138.0" width="50.0" height="34.0" rx="0" stroke="#2f6bff" stroke-width="1.5" fill="#2f6bff" fill-opacity="0.12"/><text x="170.0" y="156.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">G₁</text>
+<rect x="145.0" y="208.0" width="50.0" height="34.0" rx="0" stroke="#2f6bff" stroke-width="1.5" fill="#2f6bff" fill-opacity="0.12"/><text x="170.0" y="226.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">G₂</text>
+<polyline points="90.0,190.0 90.0,155.0 145.0,155.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="145.0,155.0 137.7,158.3 137.7,151.7" fill="currentColor"/>
+<polyline points="90.0,190.0 90.0,225.0 145.0,225.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="145.0,225.0 137.7,228.3 137.7,221.7" fill="currentColor"/>
+<circle cx="260.0" cy="190.0" r="11.0" stroke="currentColor" stroke-width="1.5" fill="none"/>
+<text x="269.0" y="172.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="269.0" y="209.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">±</text>
+<polyline points="195.0,155.0 260.0,155.0 260.0,179.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="260.0,179.0 256.7,171.7 263.3,171.7" fill="currentColor"/>
+<polyline points="195.0,225.0 260.0,225.0 260.0,201.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="260.0,201.0 263.3,208.3 256.7,208.3" fill="currentColor"/>
+<polyline points="271.0,190.0 310.0,190.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="310.0,190.0 302.7,193.3 302.7,186.7" fill="currentColor"/>
+<text x="48.0" y="176.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">X</text>
+<text x="370.0" y="190.0" font-size="22" text-anchor="middle" dominant-baseline="middle" fill="currentColor">⇒</text>
+<rect x="475.0" y="173.0" width="90.0" height="34.0" rx="0" stroke="#8e4ec6" stroke-width="1.5" fill="#8e4ec6" fill-opacity="0.12"/><text x="520.0" y="191.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">G₁ ± G₂</text>
+<polyline points="440.0,190.0 475.0,190.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="475.0,190.0 467.7,193.3 467.7,186.7" fill="currentColor"/>
+<polyline points="565.0,190.0 620.0,190.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="620.0,190.0 612.7,193.3 612.7,186.7" fill="currentColor"/>
+<text x="20.0" y="262.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="600">3. Feedback loop: forward over (1 + loop)</text>
+<circle cx="90.0" cy="310.0" r="11.0" stroke="currentColor" stroke-width="1.5" fill="none"/>
+<text x="73.0" y="301.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="99.0" y="329.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<rect x="155.0" y="293.0" width="50.0" height="34.0" rx="0" stroke="#2f6bff" stroke-width="1.5" fill="#2f6bff" fill-opacity="0.12"/><text x="180.0" y="311.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">G</text>
+<rect x="155.0" y="348.0" width="50.0" height="34.0" rx="0" stroke="#d9822b" stroke-width="1.5" fill="#d9822b" fill-opacity="0.12"/><text x="180.0" y="366.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">H</text>
+<polyline points="30.0,310.0 79.0,310.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="79.0,310.0 71.7,313.3 71.7,306.7" fill="currentColor"/>
+<polyline points="101.0,310.0 155.0,310.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="155.0,310.0 147.7,313.3 147.7,306.7" fill="currentColor"/>
+<polyline points="205.0,310.0 310.0,310.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="310.0,310.0 302.7,313.3 302.7,306.7" fill="currentColor"/>
+<circle cx="265.0" cy="310.0" r="3.5" fill="currentColor"/>
+<polyline points="265.0,310.0 265.0,365.0 205.0,365.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="205.0,365.0 212.3,361.7 212.3,368.3" fill="currentColor"/>
+<polyline points="155.0,365.0 90.0,365.0 90.0,321.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="90.0,321.0 93.3,328.3 86.7,328.3" fill="currentColor"/>
+<text x="36.0" y="296.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">R</text>
+<text x="300.0" y="296.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">C</text>
+<text x="370.0" y="310.0" font-size="22" text-anchor="middle" dominant-baseline="middle" fill="currentColor">⇒</text>
+<rect x="460.0" y="293.0" width="120.0" height="34.0" rx="0" stroke="#8e4ec6" stroke-width="1.5" fill="#8e4ec6" fill-opacity="0.12"/><text x="520.0" y="311.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">G / (1 + GH)</text>
+<polyline points="440.0,310.0 460.0,310.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="460.0,310.0 452.7,313.3 452.7,306.7" fill="currentColor"/>
+<polyline points="580.0,310.0 620.0,310.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="620.0,310.0 612.7,313.3 612.7,306.7" fill="currentColor"/>
+<text x="520.0" y="350.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(1 − GH for positive feedback)</text>
+</svg>

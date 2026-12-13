@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 310">
+<text x="170.0" y="20.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">A geyser with a thermostat</text>
+<text x="540.0" y="20.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Water temperature over time</text>
+<rect x="40.0" y="60.0" width="170.0" height="200.0" rx="10" stroke="currentColor" stroke-width="2" fill="none"/>
+<rect x="42.0" y="95.0" width="166.0" height="163.0" rx="8" stroke="#2f6bff" stroke-width="0.1" fill="#2f6bff" fill-opacity="0.15"/>
+<text x="100.0" y="112.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">water (the plant)</text>
+<polyline points="60.0,235.0 71.0,228.0 82.0,242.0 93.0,228.0 104.0,242.0 115.0,228.0 126.0,242.0 137.0,228.0 148.0,242.0 159.0,228.0 170.0,242.0 181.0,228.0 190.0,235.0" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="125.0" y="252.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">heater (actuator)</text>
+<line x1="60.0" y1="235.0" x2="60.0" y2="285.0" stroke="#e5484d" stroke-width="1.6"/>
+<line x1="190.0" y1="235.0" x2="190.0" y2="275.0" stroke="#e5484d" stroke-width="1.6"/>
+<line x1="170.0" y1="40.0" x2="170.0" y2="165.0" stroke="#1f9d55" stroke-width="3"/>
+<circle cx="170.0" cy="170.0" r="6.0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.6"/>
+<text x="165.0" y="185.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#1f9d55">sensor bulb</text>
+<text x="165.0" y="198.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#1f9d55">(measures temp.)</text>
+<rect x="255.0" y="40.0" width="90.0" height="52.0" rx="6" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.15"/>
+<text x="300.0" y="58.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">thermostat</text>
+<text x="300.0" y="73.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(controller)</text>
+<line x1="170.0" y1="40.0" x2="170.0" y2="30.0" stroke="#1f9d55" stroke-width="1.6"/>
+<polyline points="170.0,30.0 300.0,30.0 300.0,40.0" fill="none" stroke="#1f9d55" stroke-width="1.6" stroke-linejoin="round"/><polygon points="300.0,40.0 296.7,32.7 303.3,32.7" fill="#1f9d55"/>
+<text x="258.0" y="118.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">knob set</text>
+<text x="258.0" y="131.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">at 60 °C</text>
+<text x="258.0" y="144.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">(reference)</text>
+<line x1="300.0" y1="92.0" x2="300.0" y2="285.0" stroke="#d9822b" stroke-width="1.6"/>
+<line x1="60.0" y1="285.0" x2="300.0" y2="285.0" stroke="#d9822b" stroke-width="1.6"/>
+<text x="240.0" y="298.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">switch: ON if colder than 60 °C, OFF if hotter</text>
+<line x1="190.0" y1="275.0" x2="250.0" y2="275.0" stroke="#e5484d" stroke-width="1.6"/>
+<text x="250.0" y="262.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">230 V</text>
+<line x1="400.0" y1="250.0" x2="660.0" y2="250.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="662.0,250.0 656.0,247.0 656.0,253.0" fill="currentColor"/>
+<line x1="400.0" y1="250.0" x2="400.0" y2="52.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="400.0,50.0 397.0,56.0 403.0,56.0" fill="currentColor"/>
+<text x="660.0" y="280.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">time</text>
+<text x="406.0" y="52.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">temperature (°C)</text>
+<text x="394.0" y="231.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">25</text>
+<text x="394.0" y="98.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">60</text>
+<line x1="400.0" y1="90.4" x2="650.0" y2="90.4" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="400.0" y1="105.6" x2="650.0" y2="105.6" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 3"/>
+<polyline points="400.0,231.0 401.0,227.2 402.0,223.5 403.0,219.9 404.0,216.4 405.0,213.0 406.0,209.7 407.0,206.4 408.0,203.2 409.0,200.1 410.0,197.1 411.0,194.2 412.0,191.3 413.0,188.5 414.0,185.8 415.0,183.1 416.0,180.5 417.0,178.0 418.0,175.5 419.0,173.1 420.0,170.7 421.0,168.4 422.0,166.2 423.0,164.0 424.0,161.9 425.0,159.8 426.0,157.8 427.0,155.8 428.0,153.9 429.0,152.0 430.0,150.2 431.0,148.4 432.0,146.7 433.0,145.0 434.0,143.3 435.0,141.7 436.0,140.1 437.0,138.6 438.0,137.1 439.0,135.6 440.0,134.2 441.0,132.8 442.0,131.4 443.0,130.1 444.0,128.8 445.0,127.6 446.0,126.3 447.0,125.1 448.0,124.0 449.0,122.8 450.0,121.7 451.0,120.6 452.0,119.6 453.0,118.5 454.0,117.5 455.0,116.6 456.0,115.6 457.0,114.7 458.0,113.8 459.0,112.9 460.0,112.0 461.0,111.2 462.0,110.3 463.0,109.5 464.0,108.8 465.0,108.0 466.0,107.2 467.0,106.5 468.0,105.8 469.0,105.1 470.0,104.4 471.0,103.8 472.0,103.1 473.0,102.5 474.0,101.9 475.0,101.3 476.0,100.7 477.0,100.2 478.0,99.6 479.0,99.1 480.0,98.6 481.0,98.0 482.0,97.5 483.0,97.1 484.0,96.6 485.0,96.1 486.0,95.7 487.0,95.2 488.0,94.8 489.0,94.4 490.0,94.0 491.0,93.6 492.0,93.2 493.0,92.8 494.0,92.4 495.0,92.1 496.0,91.7 497.0,91.4 498.0,91.0 499.0,90.7 500.0,90.4 527.5,105.6 542.5,90.4 570.0,105.6 585.0,90.4 612.5,105.6 627.5,90.4" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="430.0" y="128.4" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">heater ON</text>
+<text x="650.0" y="71.4" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">it stays near 60 °C</text>
+<text x="650.0" y="81.7" font-size="10" text-anchor="start" dominant-baseline="middle" fill="currentColor">62</text>
+<text x="650.0" y="111.3" font-size="10" text-anchor="start" dominant-baseline="middle" fill="currentColor">58</text>
+</svg>

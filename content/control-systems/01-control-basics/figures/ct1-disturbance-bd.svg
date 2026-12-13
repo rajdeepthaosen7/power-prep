@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" viewBox="0 0 660 200">
+<text x="330.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">A disturbance D entering between G₁ and G₂ (unity feedback)</text>
+<circle cx="90.0" cy="90.0" r="11.0" stroke="currentColor" stroke-width="1.5" fill="none"/>
+<text x="73.0" y="81.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="99.0" y="109.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<rect x="165.0" y="73.0" width="50.0" height="34.0" rx="0" stroke="#2f6bff" stroke-width="1.5" fill="#2f6bff" fill-opacity="0.12"/><text x="190.0" y="91.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">G₁</text>
+<circle cx="290.0" cy="90.0" r="11.0" stroke="#e5484d" stroke-width="1.5" fill="none"/>
+<text x="273.0" y="81.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="299.0" y="72.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<rect x="365.0" y="73.0" width="50.0" height="34.0" rx="0" stroke="#2f6bff" stroke-width="1.5" fill="#2f6bff" fill-opacity="0.12"/><text x="390.0" y="91.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">G₂</text>
+<polyline points="30.0,90.0 79.0,90.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="79.0,90.0 71.7,93.3 71.7,86.7" fill="currentColor"/>
+<polyline points="101.0,90.0 165.0,90.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="165.0,90.0 157.7,93.3 157.7,86.7" fill="currentColor"/>
+<polyline points="215.0,90.0 279.0,90.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="279.0,90.0 271.7,93.3 271.7,86.7" fill="currentColor"/>
+<polyline points="301.0,90.0 365.0,90.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="365.0,90.0 357.7,93.3 357.7,86.7" fill="currentColor"/>
+<polyline points="415.0,90.0 540.0,90.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="540.0,90.0 532.7,93.3 532.7,86.7" fill="currentColor"/>
+<polyline points="290.0,40.0 290.0,79.0" fill="none" stroke="#e5484d" stroke-width="1.6" stroke-linejoin="round"/><polygon points="290.0,79.0 286.7,71.7 293.3,71.7" fill="#e5484d"/>
+<text x="36.0" y="77.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">R</text>
+<text x="532.0" y="77.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">C</text>
+<text x="302.0" y="40.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">D (load torque, wind, load current)</text>
+<circle cx="480.0" cy="90.0" r="3.5" fill="currentColor"/>
+<polyline points="480.0,90.0 480.0,140.0 90.0,140.0 90.0,101.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="90.0,101.0 93.3,108.3 86.7,108.3" fill="currentColor"/>
+<text x="140.0" y="78.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">E</text>
+<text x="330.0" y="170.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">C = [G₁G₂/(1 + G₁G₂)] R + [G₂/(1 + G₁G₂)] D</text>
+<text x="330.0" y="185.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">a big G₁ (before the disturbance) shrinks the D term</text>
+</svg>
