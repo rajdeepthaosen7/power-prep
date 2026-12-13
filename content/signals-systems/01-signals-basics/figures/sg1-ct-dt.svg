@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="770" viewBox="0 0 770 200">
+<line x1="40.0" y1="85.0" x2="330.0" y2="85.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="332.0,85.0 326.0,82.0 326.0,88.0" fill="currentColor"/>
+<line x1="40.0" y1="140.0" x2="40.0" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="40.0,20.0 37.0,26.0 43.0,26.0" fill="currentColor"/>
+<text x="46.0" y="22.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">x(t)</text>
+<text x="336.0" y="85.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="33.0" y="96.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<polyline points="40.0,59.6 41.8,57.7 43.5,55.8 45.2,54.1 47.0,52.4 48.8,50.8 50.5,49.4 52.2,48.0 54.0,46.7 55.8,45.5 57.5,44.4 59.2,43.5 61.0,42.6 62.8,41.9 64.5,41.3 66.2,40.8 68.0,40.4 69.8,40.1 71.5,40.0 73.2,40.0 75.0,40.1 76.8,40.4 78.5,40.7 80.2,41.2 82.0,41.8 83.8,42.5 85.5,43.4 87.2,44.3 89.0,45.4 90.8,46.6 92.5,47.9 94.2,49.2 96.0,50.7 97.8,52.3 99.5,54.0 101.2,55.7 103.0,57.5 104.8,59.4 106.5,61.4 108.2,63.4 110.0,65.5 111.8,67.7 113.5,69.9 115.2,72.1 117.0,74.4 118.8,76.7 120.5,79.0 122.2,81.4 124.0,83.7 125.8,86.1 127.5,88.4 129.2,90.8 131.0,93.1 132.8,95.4 134.5,97.7 136.2,99.9 138.0,102.1 139.8,104.3 141.5,106.4 143.2,108.4 145.0,110.4 146.8,112.3 148.5,114.2 150.2,115.9 152.0,117.6 153.8,119.2 155.5,120.6 157.2,122.0 159.0,123.3 160.8,124.5 162.5,125.6 164.2,126.5 166.0,127.4 167.8,128.1 169.5,128.7 171.2,129.2 173.0,129.6 174.8,129.9 176.5,130.0 178.2,130.0 180.0,129.9 181.8,129.6 183.5,129.3 185.2,128.8 187.0,128.2 188.8,127.5 190.5,126.6 192.2,125.7 194.0,124.6 195.8,123.4 197.5,122.1 199.2,120.8 201.0,119.3 202.8,117.7 204.5,116.0 206.2,114.3 208.0,112.5 209.8,110.6 211.5,108.6 213.2,106.6 215.0,104.5 216.8,102.3 218.5,100.1 220.2,97.9 222.0,95.6 223.8,93.3 225.5,91.0 227.2,88.6 229.0,86.3 230.8,83.9 232.5,81.6 234.2,79.2 236.0,76.9 237.8,74.6 239.5,72.3 241.2,70.1 243.0,67.9 244.8,65.7 246.5,63.6 248.2,61.6 250.0,59.6 251.8,57.7 253.5,55.8 255.2,54.1 257.0,52.4 258.8,50.8 260.5,49.4 262.2,48.0 264.0,46.7 265.8,45.5 267.5,44.4 269.2,43.5 271.0,42.6 272.8,41.9 274.5,41.3 276.2,40.8 278.0,40.4 279.8,40.1 281.5,40.0 283.2,40.0 285.0,40.1 286.8,40.4 288.5,40.7 290.2,41.2 292.0,41.8 293.8,42.5 295.5,43.4 297.2,44.3 299.0,45.4 300.8,46.6 302.5,47.9 304.2,49.2 306.0,50.7 307.8,52.3 309.5,54.0 311.2,55.7 313.0,57.5 314.8,59.4 316.5,61.4 318.2,63.4 320.0,65.5" fill="none" stroke="#2f6bff" stroke-width="2.0" stroke-linejoin="round"/>
+<line x1="420.0" y1="85.0" x2="710.0" y2="85.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="712.0,85.0 706.0,82.0 706.0,88.0" fill="currentColor"/>
+<line x1="420.0" y1="140.0" x2="420.0" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="420.0,20.0 417.0,26.0 423.0,26.0" fill="currentColor"/>
+<text x="426.0" y="22.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">x[n]</text>
+<text x="716.0" y="85.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">n</text>
+<text x="413.0" y="96.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<polyline points="420.0,59.6 421.8,57.7 423.5,55.8 425.2,54.1 427.0,52.4 428.8,50.8 430.5,49.4 432.2,48.0 434.0,46.7 435.8,45.5 437.5,44.4 439.2,43.5 441.0,42.6 442.8,41.9 444.5,41.3 446.2,40.8 448.0,40.4 449.8,40.1 451.5,40.0 453.2,40.0 455.0,40.1 456.8,40.4 458.5,40.7 460.2,41.2 462.0,41.8 463.8,42.5 465.5,43.4 467.2,44.3 469.0,45.4 470.8,46.6 472.5,47.9 474.2,49.2 476.0,50.7 477.8,52.3 479.5,54.0 481.2,55.7 483.0,57.5 484.8,59.4 486.5,61.4 488.2,63.4 490.0,65.5 491.8,67.7 493.5,69.9 495.2,72.1 497.0,74.4 498.8,76.7 500.5,79.0 502.2,81.4 504.0,83.7 505.8,86.1 507.5,88.4 509.2,90.8 511.0,93.1 512.8,95.4 514.5,97.7 516.2,99.9 518.0,102.1 519.8,104.3 521.5,106.4 523.2,108.4 525.0,110.4 526.8,112.3 528.5,114.2 530.2,115.9 532.0,117.6 533.8,119.2 535.5,120.6 537.2,122.0 539.0,123.3 540.8,124.5 542.5,125.6 544.2,126.5 546.0,127.4 547.8,128.1 549.5,128.7 551.2,129.2 553.0,129.6 554.8,129.9 556.5,130.0 558.2,130.0 560.0,129.9 561.8,129.6 563.5,129.3 565.2,128.8 567.0,128.2 568.8,127.5 570.5,126.6 572.2,125.7 574.0,124.6 575.8,123.4 577.5,122.1 579.2,120.8 581.0,119.3 582.8,117.7 584.5,116.0 586.2,114.3 588.0,112.5 589.8,110.6 591.5,108.6 593.2,106.6 595.0,104.5 596.8,102.3 598.5,100.1 600.2,97.9 602.0,95.6 603.8,93.3 605.5,91.0 607.2,88.6 609.0,86.3 610.8,83.9 612.5,81.6 614.2,79.2 616.0,76.9 617.8,74.6 619.5,72.3 621.2,70.1 623.0,67.9 624.8,65.7 626.5,63.6 628.2,61.6 630.0,59.6 631.8,57.7 633.5,55.8 635.2,54.1 637.0,52.4 638.8,50.8 640.5,49.4 642.2,48.0 644.0,46.7 645.8,45.5 647.5,44.4 649.2,43.5 651.0,42.6 652.8,41.9 654.5,41.3 656.2,40.8 658.0,40.4 659.8,40.1 661.5,40.0 663.2,40.0 665.0,40.1 666.8,40.4 668.5,40.7 670.2,41.2 672.0,41.8 673.8,42.5 675.5,43.4 677.2,44.3 679.0,45.4 680.8,46.6 682.5,47.9 684.2,49.2 686.0,50.7 687.8,52.3 689.5,54.0 691.2,55.7 693.0,57.5 694.8,59.4 696.5,61.4 698.2,63.4 700.0,65.5" fill="none" stroke="#8a8f98" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="4 3"/>
+<line x1="420.0" y1="85.0" x2="420.0" y2="59.6" stroke="#2f6bff" stroke-width="1.6"/>
+<circle cx="420.0" cy="59.6" r="3.4" fill="#2f6bff"/>
+<line x1="455.0" y1="85.0" x2="455.0" y2="40.1" stroke="#2f6bff" stroke-width="1.6"/>
+<circle cx="455.0" cy="40.1" r="3.4" fill="#2f6bff"/>
+<line x1="490.0" y1="85.0" x2="490.0" y2="65.5" stroke="#2f6bff" stroke-width="1.6"/>
+<circle cx="490.0" cy="65.5" r="3.4" fill="#2f6bff"/>
+<line x1="525.0" y1="85.0" x2="525.0" y2="110.4" stroke="#2f6bff" stroke-width="1.6"/>
+<circle cx="525.0" cy="110.4" r="3.4" fill="#2f6bff"/>
+<line x1="560.0" y1="85.0" x2="560.0" y2="129.9" stroke="#2f6bff" stroke-width="1.6"/>
+<circle cx="560.0" cy="129.9" r="3.4" fill="#2f6bff"/>
+<line x1="595.0" y1="85.0" x2="595.0" y2="104.5" stroke="#2f6bff" stroke-width="1.6"/>
+<circle cx="595.0" cy="104.5" r="3.4" fill="#2f6bff"/>
+<line x1="630.0" y1="85.0" x2="630.0" y2="59.6" stroke="#2f6bff" stroke-width="1.6"/>
+<circle cx="630.0" cy="59.6" r="3.4" fill="#2f6bff"/>
+<line x1="665.0" y1="85.0" x2="665.0" y2="40.1" stroke="#2f6bff" stroke-width="1.6"/>
+<circle cx="665.0" cy="40.1" r="3.4" fill="#2f6bff"/>
+<line x1="700.0" y1="85.0" x2="700.0" y2="65.5" stroke="#2f6bff" stroke-width="1.6"/>
+<circle cx="700.0" cy="65.5" r="3.4" fill="#2f6bff"/>
+<line x1="455.0" y1="82.0" x2="455.0" y2="88.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="455.0" y="98.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="490.0" y1="82.0" x2="490.0" y2="88.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="490.0" y="98.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="525.0" y1="82.0" x2="525.0" y2="88.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="525.0" y="75.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3</text>
+<line x1="560.0" y1="82.0" x2="560.0" y2="88.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="560.0" y="75.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4</text>
+<line x1="595.0" y1="82.0" x2="595.0" y2="88.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="595.0" y="75.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">5</text>
+<line x1="630.0" y1="82.0" x2="630.0" y2="88.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="630.0" y="98.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">6</text>
+<line x1="665.0" y1="82.0" x2="665.0" y2="88.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="665.0" y="98.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">7</text>
+<line x1="700.0" y1="82.0" x2="700.0" y2="88.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="700.0" y="98.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">8</text>
+<text x="180.0" y="165.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">continuous time: a value at every instant</text>
+<text x="560.0" y="165.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">discrete time: one value per sample (dots only)</text>
+<text x="560.0" y="182.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">x[n] = x(nTs); the dashed curve is not part of x[n]</text>
+</svg>

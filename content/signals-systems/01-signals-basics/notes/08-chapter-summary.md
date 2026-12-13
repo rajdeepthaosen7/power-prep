@@ -1,5 +1,11 @@
 ## The whole chapter on one page
 
+This page gathers the chapter in one place for revision. Every line below was worked out in Topics 1 to 7; if a line looks unfamiliar, go back to that topic and redo its worked example rather than learning the line by heart.
+
+The basic signals form one family: each is the running integral of the one before it, and each is the derivative of the one after it.
+
+![The impulse, step and ramp: integrate to move right, differentiate to move left. The sign function, the rectangular pulse and the discrete impulse are all built from steps](fig:sg1-summary-family)
+
 ### Formulas
 
 ```formula
@@ -15,6 +21,10 @@
 - Average $= \frac1T\int_0^T x$; RMS $= \sqrt{\frac1T\int_0^T x^2}$. Ramp piece $a \to b$: mean square $\frac{a^2 + ab + b^2}{3}$.
 - DC + sinusoids of different frequencies: $X_{\text{rms}}^2 = A_0^2 + \sum A_k^2/2$.
 ```
+
+For average and RMS values, it helps to see the standard waveforms side by side (all for peak $A$). The RMS is never below the average, and the two are equal only for a steady DC.
+
+![Average (red) and RMS (green) of the standard waveforms, as fractions of the peak A](fig:sg1-summary-avg-rms)
 
 ### One-line facts that are asked again and again
 
@@ -34,7 +44,15 @@
 - Ideal impulse sampler $\sum x(kT)\delta(t - kT)$: linear, time-varying.
 - $y[n] = (1 + (-1)^n)x[n]$: not invertible (odd samples lost), time-varying.
 - LTI: $x(t - \tau)$ into $h(t - \tau)$ gives $y(t - 2\tau)$.
+- $x(t)\,x(t - 1)$ and $5x(t) + 2$: non-linear but time-invariant. $\sin[x(t)]$: non-linear, stable.
+- $x(t^2)$: linear, non-causal (at $t = 2$ it reads $x(4)$), time-varying.
+- Differentiator $dx/dt$: unstable (a step gives an impulse) and not invertible (a constant is lost).
+- $\dfrac{dy}{dt} + 2y = x$ starting at rest: LTI. The identity system $y = x$ has every good property.
 ```
+
+### The six system tests in one picture
+
+![For each property, the question to ask and some systems that fail it](fig:sg1-summary-tests)
 
 ### Traps
 

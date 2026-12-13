@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="750" viewBox="0 0 750 210">
+<rect x="40.0" y="40.0" width="170.0" height="120.0" rx="8" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.06"/>
+<text x="125.0" y="58.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">δ(t)</text>
+<text x="125.0" y="148.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">unit impulse</text>
+<rect x="290.0" y="40.0" width="170.0" height="120.0" rx="8" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.06"/>
+<text x="375.0" y="58.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">u(t)</text>
+<text x="375.0" y="148.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">unit step</text>
+<rect x="540.0" y="40.0" width="170.0" height="120.0" rx="8" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.06"/>
+<text x="625.0" y="58.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">r(t) = t u(t)</text>
+<text x="625.0" y="148.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">unit ramp</text>
+<line x1="65.0" y1="130.0" x2="190.0" y2="130.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="192.0,130.0 186.0,127.0 186.0,133.0" fill="currentColor"/>
+<line x1="109.2" y1="130.0" x2="109.2" y2="67.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="109.2,65.0 106.2,71.0 112.2,71.0" fill="currentColor"/>
+<text x="196.0" y="130.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<line x1="109.2" y1="130.0" x2="109.2" y2="88.6" stroke="#e5484d" stroke-width="2.2"/>
+<polygon points="109.2,81.6 105.2,89.6 113.2,89.6" fill="#e5484d"/>
+<text x="116.2" y="84.6" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">area 1</text>
+<line x1="315.0" y1="130.0" x2="440.0" y2="130.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="442.0,130.0 436.0,127.0 436.0,133.0" fill="currentColor"/>
+<line x1="359.2" y1="130.0" x2="359.2" y2="67.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="359.2,65.0 356.2,71.0 362.2,71.0" fill="currentColor"/>
+<text x="446.0" y="130.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<polyline points="315.0,130.0 359.2,130.0 359.2,86.0 430.0,86.0" fill="none" stroke="#2f6bff" stroke-width="2.0" stroke-linejoin="round"/>
+<line x1="565.0" y1="130.0" x2="690.0" y2="130.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="692.0,130.0 686.0,127.0 686.0,133.0" fill="currentColor"/>
+<line x1="609.2" y1="130.0" x2="609.2" y2="67.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="609.2,65.0 606.2,71.0 612.2,71.0" fill="currentColor"/>
+<text x="696.0" y="130.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<polyline points="565.0,130.0 609.2,130.0 664.5,75.0" fill="none" stroke="#1f9d55" stroke-width="2.0" stroke-linejoin="round"/>
+<line x1="215.0" y1="82.0" x2="276.0" y2="82.0" stroke="currentColor" stroke-width="1.6"/><polygon points="285.0,82.0 276.0,86.0 276.0,78.0" fill="currentColor"/>
+<text x="250.0" y="72.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">integrate</text>
+<line x1="285.0" y1="122.0" x2="224.0" y2="122.0" stroke="#8e4ec6" stroke-width="1.6"/><polygon points="215.0,122.0 224.0,118.0 224.0,126.0" fill="#8e4ec6"/>
+<text x="250.0" y="136.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">d/dt</text>
+<line x1="465.0" y1="82.0" x2="526.0" y2="82.0" stroke="currentColor" stroke-width="1.6"/><polygon points="535.0,82.0 526.0,86.0 526.0,78.0" fill="currentColor"/>
+<text x="500.0" y="72.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">integrate</text>
+<line x1="535.0" y1="122.0" x2="474.0" y2="122.0" stroke="#8e4ec6" stroke-width="1.6"/><polygon points="465.0,122.0 474.0,118.0 474.0,126.0" fill="#8e4ec6"/>
+<text x="500.0" y="136.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">d/dt</text>
+<text x="125.0" y="190.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">sgn(t) = 2u(t) − 1</text>
+<text x="375.0" y="190.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">pulse = u(t) − u(t − T)</text>
+<text x="625.0" y="190.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">δ[n] = u[n] − u[n − 1]</text>
+</svg>

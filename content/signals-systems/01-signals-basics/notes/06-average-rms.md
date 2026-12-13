@@ -5,7 +5,9 @@ For a periodic waveform (a supply voltage, a rectifier output, an inverter outpu
 - the **average** (DC) value: what a moving-coil meter reads, the part that charges a battery;
 - the **RMS** (root mean square) value: the part that heats a resistor, what a true-RMS meter reads.
 
-Both are worked out over **one period**.
+Both are worked out over **one period**. Why one period is enough was shown in Topic 5: every period is the same, so the average over one period is the average over all time.
+
+Think of a water tank with a pipe that sometimes fills it and sometimes drains it. The **average** flow tells you whether the tank level rises or falls in the long run: flows in and out cancel. But the pump's **wear** does not care about the direction; pumping in and pumping out both wear it. The average is like the tank level; the RMS is like the wear.
 
 ```definition
 For a periodic signal $x(t)$ with period $T$:
@@ -19,11 +21,35 @@ For a periodic signal $x(t)$ with period $T$:
 **Physical meaning of RMS:** a steady DC of $X_{\text{rms}}$ heats a resistor exactly as much as the waveform does.
 ```
 
+### The average: levelling the area
+
+The average is the height of a flat line that has the **same net area** as the waveform over one period. Area above the axis counts plus, area below counts minus. Imagine the waveform made of sand: level it out flat over the period, and the height of the flat sand is the average.
+
+![One period of a current: a ramp from 0 to 4 A over T/2 (area +T, green) and a flat −4 A over T/2 (area −2T, red). The net area −T spread over T gives the average −1 A](fig:sg1-avg-balance)
+
+### The RMS: why "root of mean of square" equals "same heating"
+
+Pass the waveform $x(t)$ (a current) through a resistor $R$. At each instant the heating power is $x^2(t)R$, so the heat in one period is $R\int_0^T x^2(t)\,dt$. A steady DC current $X$ in the same resistor gives $X^2R$ watt, so $X^2RT$ joule in the same time. Make the two heats equal:
+$$X^2RT = R\int_0^T x^2(t)\,dt \quad\Rightarrow\quad X^2 = \frac{1}{T}\int_0^T x^2(t)\,dt \quad\Rightarrow\quad X = \sqrt{\frac1T\int_0^T x^2\,dt}$$
+The $R$ cancels, so the answer is a property of the waveform alone. Read the name backwards and you get the recipe: **square** it, take the **mean**, take the **root**.
+
+![A square wave of ±5: its average is 0, but its square is 25 all the time, so the mean of the square is 25 and the RMS is √25 = 5](fig:sg1-rms-steps)
+
 **Small number check:** a square wave that is +5 for half the time and −5 for the other half has average $(5 \times \tfrac{T}{2} - 5 \times \tfrac{T}{2})/T = 0$, but its square is 25 all the time, so $X_{\text{rms}} = \sqrt{25} = 5$.
 
 ## The piece-by-piece method (no calculator needed)
 
-Most exam waveforms are made of flat pieces and straight ramps. Then no integration is needed:
+Most exam waveforms are made of flat pieces and straight ramps. Then no integration is needed, once we know two small results.
+
+**Step 1: split the period into pieces.** The area over a period is the sum of the areas over its pieces. Dividing by $T$: each piece contributes its **own mean** times the **fraction of the period** it lasts. (A piece lasting $\tfrac14$ of the period with mean 8 adds $8 \times \tfrac14 = 2$.)
+
+**Step 2: the mean square of one piece.**
+- A **flat** piece at height $A$: $x^2 = A^2$ all along, so its mean square is $A^2$.
+- A **ramp** from height $a$ to height $b$: let $s$ run from 0 to 1 across the piece (0 at the start, 1 at the end), so $x = a + (b - a)s$. The mean of $x^2$ over the piece is
+$$\int_0^1 [a + (b - a)s]^2\,ds = a^2 + a(b - a) + \frac{(b - a)^2}{3}$$
+Put everything over 3: $\dfrac{3a^2 + 3ab - 3a^2 + b^2 - 2ab + a^2}{3} = \dfrac{a^2 + ab + b^2}{3}$.
+
+For a ramp from 0 to $A$ ($a = 0$, $b = A$) this gives $A^2/3$: the same "one third of the box" we saw for energy in Topic 5. The mean of the ramp itself is simply the middle height $(a + b)/2$, because a straight line is balanced about its midpoint.
 
 ```remember
 **Mean square = sum over the pieces of (mean square of the piece × fraction of the period it lasts).**
@@ -53,6 +79,20 @@ $I_{\text{rms}} = \sqrt{32/3} = 4\sqrt{2/3} \approx 4 \times 0.816 = 3.27$ A
 **Sense check:** the RMS lies between the RMS of the ramp alone ($4/\sqrt3 = 2.31$) and the flat part (4). ✓ (With height $A$ in place of 4 the RMS is $\sqrt{2/3}\,A$: GATE 1995 asked this.)
 ```
 
+```example A waveform of three flat levels
+In each period of 4 ms a voltage is $\given{+6}$ V for 1 ms, $\given{-2}$ V for 2 ms and 0 for 1 ms. Find its average, mean square and RMS.
+:::given levels 6, −2, 0 for fractions ¼, ½, ¼
+:::find $V_{\text{avg}}$, mean square, $V_{\text{rms}}$
+:::step Average. $\fx{\sum (\text{level} \times \text{fraction})}$
+$6 \times \tfrac14 + (-2) \times \tfrac12 + 0 \times \tfrac14 = 1.5 - 1 + 0 = 0.5$ V
+:::step Mean square. $\fx{\sum (\text{level}^2 \times \text{fraction})}$
+$36 \times \tfrac14 + 4 \times \tfrac12 + 0 = 9 + 2 = 11$
+:::step RMS.
+$\sqrt{11} \approx 3.32$ V
+:::answer $\ans{V_{\text{avg}} = 0.5\ \text{V},\ \text{mean square} = 11,\ V_{\text{rms}} \approx 3.32\ \text{V}}$
+Notice the −2 V level **lowers** the average but **raises** the mean square: squaring removes the sign.
+```
+
 ```example Worked example 2: a pulse train (duty cycle)
 A voltage is $\given{10}$ V for $\given{25\%}$ of each period and 0 for the rest. Find its average and RMS values.
 :::given height 10 V, on for $D = 0.25$ of the period
@@ -67,7 +107,100 @@ $\sqrt{25} = 5$ V
 **Rule:** pulse of height $A$, duty cycle $D$: average $AD$, RMS $A\sqrt{D}$. A "half-wave rectified square wave" of 2 A ($D = \tfrac12$) has RMS $2\sqrt{1/2} = \sqrt2$ A.
 ```
 
+![A pulse train of height A that is on for a fraction D of each period (D = ¼ here). The average is AD and the RMS is A√D, which is higher](fig:sg1-duty-pulse)
+
+**Why the RMS is above the average here.** With $D = \tfrac14$: average $= A/4$ but RMS $= A/2$. Squaring favours the tall parts: a short burst of 10 V heats a resistor much more than a long trickle of 2.5 V. The RMS is never below the size of the average; the two are equal only for a flat DC.
+
+```example Unequal halves
+A current is $\given{+6}$ A for one quarter of each period and $\given{-2}$ A for the other three quarters. Find the average and RMS.
+:::given $+6$ A for $\tfrac14$; $-2$ A for $\tfrac34$
+:::find $I_{\text{avg}}$, $I_{\text{rms}}$
+:::step Average.
+$6 \times \tfrac14 + (-2) \times \tfrac34 = 1.5 - 1.5 = 0$
+:::step Mean square.
+$36 \times \tfrac14 + 4 \times \tfrac34 = 9 + 3 = 12$
+:::step RMS.
+$\sqrt{12} = 2\sqrt3 \approx 3.46$ A
+:::answer $\ans{I_{\text{avg}} = 0,\ I_{\text{rms}} = 2\sqrt3 \approx 3.46\ \text{A}}$
+A zero average does not mean zero heating ✓.
+```
+
+## Waveforms made from a sine
+
+For pieces of a sine wave we need the area under $\sin^2$. From $\cos 2\theta = 1 - 2\sin^2\theta$ we get
+$$\sin^2\theta = \frac{1 - \cos 2\theta}{2} \quad\Rightarrow\quad \int\sin^2\theta\,d\theta = \frac{\theta}{2} - \frac{\sin 2\theta}{4}$$
+Over any whole half cycle (0 to $\pi$) the $\sin 2\theta$ term is zero at both ends, so the area is just $\pi/2$: half the width. That is the picture of Topic 5 again: $\sin^2$ and $\cos^2$ swing between 0 and 1 and average exactly $\tfrac12$.
+
+![cos ωt (dashed) and cos²ωt (solid): the humps above ½ fill the dips below, so the average of the square is ½](fig:sg1-cos-squared)
+
+**RMS of a sine.** Mean square of $A\sin\omega t$ $= A^2 \times \tfrac12$, so $X_{\text{rms}} = A/\sqrt2 \approx 0.707A$. For the 230 V mains, $230$ V is the RMS, and the peak is $230 \times \sqrt2 \approx 325$ V.
+
+**Average of a sine.** Over a full period the positive half cancels the negative half: average 0. So for a sine we also quote the average over **one half cycle**. Area of one hump: $\int_0^{\pi}A\sin\theta\,d\theta = A[-\cos\theta]_0^{\pi} = A(1 + 1) = 2A$. Spread over the half cycle (width $\pi$): $2A/\pi \approx 0.637A$.
+
+**Rectified sines.**
+- **Full-wave** $|A\sin\omega t|$: every half cycle is a positive hump, period $\pi$, so the average is $2A/\pi$. Squaring removes the sign, so $x^2$ is **the same** as for the plain sine, and the RMS stays $A/\sqrt2$.
+- **Half-wave**: one hump (area $2A$) in each period $2\pi$, the other half is zero. Average $= 2A/2\pi = A/\pi \approx 0.318A$. Its mean square is half that of the full sine (only half the time is "on"), $\tfrac12 \times A^2/2 = A^2/4$, so RMS $= A/2$.
+
+![Left: half-wave rectified sine, one hump per period 2π, average Vm/π. Right: full-wave rectified sine, two humps per 2π, average 2Vm/π](fig:sg1-rectified)
+
+```example Worked example 4: RMS of a half-wave rectified sine
+$v(\theta) = V_m\sin\theta$ for $0 < \theta < \pi$ and 0 for $\pi < \theta < 2\pi$. Find the RMS value.
+:::given one period $2\pi$ (in angle $\theta = \omega t$)
+:::find $V_{\text{rms}}$
+:::step Area under $v^2$ in the "on" half. $\fx{\sin^2\theta = (1 - \cos2\theta)/2}$
+$\int_0^{\pi} V_m^2\sin^2\theta\,d\theta = V_m^2 \int_0^{\pi} \dfrac{1 - \cos 2\theta}{2}\,d\theta$
+$= V_m^2\left[\dfrac{\theta}{2} - \dfrac{\sin 2\theta}{4}\right]_0^{\pi} = V_m^2 \times \dfrac{\pi}{2}$
+:::step Divide by the period $2\pi$.
+mean square $= \dfrac{V_m^2\,\pi/2}{2\pi} = \dfrac{V_m^2}{4}$
+:::step Square root.
+$V_{\text{rms}} = V_m/2$
+:::answer $\ans{V_{\text{rms}} = V_m/2}$
+**Quick way:** the full sine has mean square $V_m^2/2$; keeping only half the time halves it to $V_m^2/4$.
+```
+
+```example A sine switched on half way through each hump
+A controlled rectifier passes $v = V_m\sin\theta$ only from $\theta = \pi/2$ to $\pi$ in each period of $2\pi$, and gives 0 at all other times. Find its RMS value.
+:::given "on" from $\pi/2$ to $\pi$; period $2\pi$
+:::find $V_{\text{rms}}$
+:::step Area under $\sin^2$ from $\pi/2$ to $\pi$. $\fx{\int\sin^2 = \tfrac{\theta}{2} - \tfrac{\sin 2\theta}{4}}$
+at $\pi$: $\tfrac{\pi}{2} - \tfrac{\sin 2\pi}{4} = \tfrac{\pi}{2} - 0$
+at $\pi/2$: $\tfrac{\pi}{4} - \tfrac{\sin\pi}{4} = \tfrac{\pi}{4} - 0$
+difference: $\tfrac{\pi}{2} - \tfrac{\pi}{4} = \tfrac{\pi}{4}$
+:::step Mean square: multiply by $V_m^2$ and divide by the period $2\pi$.
+$V_m^2 \times \tfrac{\pi}{4} \div 2\pi = \tfrac{V_m^2}{8}$
+:::step Square root.
+$V_{\text{rms}} = \tfrac{V_m}{\sqrt8} = \tfrac{V_m}{2\sqrt2} \approx 0.354V_m$
+:::answer $\ans{V_{\text{rms}} = V_m/(2\sqrt2) \approx 0.354V_m}$
+Sense check: this is exactly half of each half-wave hump, so its mean square is half of $V_m^2/4$, that is $V_m^2/8$ ✓.
+```
+
+## Sawtooth and triangle waves
+
+A **sawtooth** rises in a straight line from 0 to $A$, drops back, and repeats. The whole period is one ramp piece from 0 to $A$: average $A/2$ (the middle height), mean square $A^2/3$, RMS $A/\sqrt3 \approx 0.577A$.
+
+A **triangle** from $-A$ to $+A$ is made of ramp pieces each going from $-A$ to $A$ (or back). Use the ramp rule with $a = -A$, $b = A$: mean square $= \dfrac{A^2 + (-A)(A) + A^2}{3} = \dfrac{A^2}{3}$. So it has the **same** RMS, $A/\sqrt3$, with average 0. A triangle from 0 to $A$ (rising and falling) is also all ramps from 0 to $A$, so again RMS $A/\sqrt3$ and average $A/2$.
+
+![Left: sawtooth from 0 to A, average A/2, RMS A/√3. Right: triangle from −A to A, average 0, RMS still A/√3 because every piece is a straight ramp of the same kind](fig:sg1-saw-tri)
+
+```example A sawtooth and a triangle
+(a) A sawtooth voltage rises from 0 to $\given{12}$ V in each period. (b) A triangular voltage swings between $\given{-9}$ V and $\given{+9}$ V. Find the RMS of each.
+:::given (a) ramp 0 → 12; (b) ramps between −9 and 9
+:::find $V_{\text{rms}}$ of each
+:::step (a) Mean square of a ramp from 0 to $A$. $\fx{A^2/3}$
+$12^2/3 = 144/3 = 48$
+:::step (a) Root.
+$\sqrt{48} = 4\sqrt3 \approx 6.93$ V
+:::step (b) Ramp from $-9$ to $9$. $\fx{(a^2 + ab + b^2)/3}$
+$(81 - 81 + 81)/3 = 27$
+:::step (b) Root.
+$\sqrt{27} = 3\sqrt3 \approx 5.20$ V
+:::answer $\ans{(a)\ 4\sqrt3 \approx 6.93\ \text{V};\ (b)\ 3\sqrt3 \approx 5.20\ \text{V}}$
+Both are "peak ÷ √3" ✓.
+```
+
 ## Standard results to remember
+
+Every row below has been worked out above.
 
 ```formula
 | Waveform (peak $A$) | Average | RMS |
@@ -85,15 +218,31 @@ $\sqrt{25} = 5$ V
 
 The full-wave rectified sine has the **same RMS** as the sine itself: squaring removes the sign, so $x^2$ is unchanged.
 
+**Form factor of a sine, exactly:** $\dfrac{A/\sqrt2}{2A/\pi} = \dfrac{\pi}{2\sqrt2} = \dfrac{3.1416}{2.8284} \approx 1.11$. **Crest factor:** $\dfrac{A}{A/\sqrt2} = \sqrt2 \approx 1.414$. For a square wave both are 1 (it is "flat" in size). A large crest factor warns that the peaks are tall compared with the heating value.
+
 ## DC plus sinusoids: add the mean squares
 
-When a waveform is a sum of a DC part and sinusoids of **different** frequencies, the cross terms average to zero over a period, so the mean squares simply add:
+When a waveform is a sum of a DC part and sinusoids, square it and see what each term does. Take $x = A_0 + A_1\cos\omega_1 t + A_2\cos\omega_2 t$:
+
+$$x^2 = A_0^2 + A_1^2\cos^2\omega_1 t + A_2^2\cos^2\omega_2 t + 2A_0A_1\cos\omega_1 t + 2A_0A_2\cos\omega_2 t + 2A_1A_2\cos\omega_1 t\cos\omega_2 t$$
+
+Now take the mean over a common period, term by term:
+- $A_0^2$ stays $A_0^2$.
+- $A_k^2\cos^2$ averages to $A_k^2/2$ (as shown above).
+- $2A_0A_k\cos\omega_k t$ is a plain cosine: mean 0.
+- The **cross term** $\cos\omega_1 t\cos\omega_2 t = \tfrac12[\cos(\omega_1 - \omega_2)t + \cos(\omega_1 + \omega_2)t]$ is two cosines; when $\omega_1 \ne \omega_2$ both have non-zero frequency, so the mean is 0.
+
+![Left: cos t and cos 2t. Right: their product; the areas above the axis (green) and below (red) cancel over a period, so the cross term adds nothing to the mean square](fig:sg1-cross-terms)
+
+Only the squares survive, so the mean squares simply add:
 
 ```formula
 $$x(t) = A_0 + A_1\cos(\omega_1 t + \phi_1) + A_2\cos(\omega_2 t + \phi_2) + \dots \quad (\omega\text{'s all different})$$
 $$\fx{X_{\text{rms}}^2 = A_0^2 + \frac{A_1^2}{2} + \frac{A_2^2}{2} + \dots}$$
 In words: (DC)² plus (RMS of each sinusoid)². Never add the RMS values themselves.
 ```
+
+It is like Pythagoras: two sides at right angles add as squares, not as lengths. Signals of different frequencies are "at right angles" to each other in this sense (their cross term averages to zero).
 
 ```example Worked example 3: DC plus AC in one wire
 A wire carries $\given{6}$ A DC together with a sinusoidal current of peak $\given{8}$ A. Find the RMS current.
@@ -110,11 +259,34 @@ $I_{\text{rms}} = \sqrt{68} \approx 8.25$ A
 **Trap:** $6 + 8/\sqrt2 = 11.66$ A is wrong (RMS values do not add). **Estimate without a calculator:** $\sqrt{64} = 8$ and $\sqrt{81} = 9$, so $\sqrt{68}$ is a little above 8.
 ```
 
+```example DC and two harmonics
+Find the RMS value of $x(t) = 2 + 3\cos t + 4\sin 2t$.
+:::given DC 2; sinusoid of peak 3 at $\omega = 1$; sinusoid of peak 4 at $\omega = 2$ (different frequencies)
+:::find $X_{\text{rms}}$
+:::step DC part. $\fx{A_0^2}$
+$2^2 = 4$
+:::step First sinusoid. $\fx{A^2/2}$
+$3^2/2 = 9/2 = 4.5$
+:::step Second sinusoid (a sine is a shifted cosine, same rule).
+$4^2/2 = 16/2 = 8$
+:::step Add and take the root.
+$4 + 4.5 + 8 = 16.5$
+$\sqrt{16.5} \approx 4.06$
+:::answer $\ans{X_{\text{rms}} = \sqrt{16.5} \approx 4.06}$
+The mean square 16.5 is also the **power** of this signal in 1 Ω (Topic 5).
+```
+
 ```watchout
 The rule needs **different** frequencies. Two sinusoids of the **same** frequency must first be added into one sinusoid. Example: $3\sin\omega t + 4\sin\omega t = 7\sin\omega t$, RMS $7/\sqrt2 \approx 4.95$; adding mean squares would wrongly give $\sqrt{9/2 + 16/2} \approx 3.54$.
 ```
 
+Why does it fail at the same frequency? The cross term becomes $\sin^2\omega t$, whose mean is $\tfrac12$, not 0. The two waves rise and fall together and reinforce each other. With different frequencies (say $6\sin\omega t + 8\sin 3\omega t$) the rule holds: $\sqrt{36/2 + 64/2} = \sqrt{50} \approx 7.07$.
+
 ## Effect of shifting and scaling
+
+Let $y(t) = k\,x(t - T)$, where $T$ is any fixed delay.
+- **Shift.** Over one period, $x(t - T)$ passes through exactly the same values as $x(t)$, only starting at a different point of the cycle. So the area and the area of the square are unchanged: same average, same RMS.
+- **Scale by $k$.** The area is multiplied by $k$, so the average becomes $k\,X_{\text{avg}}$ (it can turn negative). The square becomes $k^2x^2$, so the mean square is multiplied by $k^2$ and the RMS by $\sqrt{k^2} = |k|$.
 
 ```remember
 For $y(t) = k\,x(t - T)$:
@@ -124,31 +296,29 @@ For $y(t) = k\,x(t - T)$:
 So $y_{\text{avg}} = k\,x_{\text{avg}}$ always, but $y_{\text{rms}} = k\,x_{\text{rms}}$ only when $k \ge 0$.
 ```
 
-## Waveforms made from a sine
-
-For pieces of a sine wave use $\sin^2\theta = \dfrac{1 - \cos 2\theta}{2}$:
-
-```example Worked example 4: RMS of a half-wave rectified sine
-$v(\theta) = V_m\sin\theta$ for $0 < \theta < \pi$ and 0 for $\pi < \theta < 2\pi$. Find the RMS value.
-:::given one period $2\pi$ (in angle $\theta = \omega t$)
-:::find $V_{\text{rms}}$
-:::step Area under $v^2$ in the "on" half. $\fx{\sin^2\theta = (1 - \cos2\theta)/2}$
-$\int_0^{\pi} V_m^2\sin^2\theta\,d\theta = V_m^2 \int_0^{\pi} \dfrac{1 - \cos 2\theta}{2}\,d\theta$
-$= V_m^2\left[\dfrac{\theta}{2} - \dfrac{\sin 2\theta}{4}\right]_0^{\pi} = V_m^2 \times \dfrac{\pi}{2}$
-:::step Divide by the period $2\pi$.
-mean square $= \dfrac{V_m^2\,\pi/2}{2\pi} = \dfrac{V_m^2}{4}$
-:::step Square root.
-$V_{\text{rms}} = V_m/2$
-:::answer $\ans{V_{\text{rms}} = V_m/2}$
-**Quick way:** the full sine has mean square $V_m^2/2$; keeping only half the time halves it to $V_m^2/4$.
+```example A shifted, inverted and amplified waveform
+A periodic voltage $x(t)$ has average $\given{1.5}$ V and RMS $\given{4}$ V. Find the average and RMS of $y(t) = -3x(t + 1)$.
+:::given $X_{\text{avg}} = 1.5$ V, $X_{\text{rms}} = 4$ V; $k = -3$, shift 1
+:::find $Y_{\text{avg}}$, $Y_{\text{rms}}$
+:::step Shift: no effect.
+still 1.5 V and 4 V
+:::step Average scales by $k$.
+$-3 \times 1.5 = -4.5$ V
+:::step RMS scales by $|k|$.
+$|-3| \times 4 = 3 \times 4 = 12$ V
+:::answer $\ans{Y_{\text{avg}} = -4.5\ \text{V},\ Y_{\text{rms}} = 12\ \text{V}}$
+Sense check: turning a waveform upside down flips its average but not its heating ✓.
 ```
 
 ## How the exam asks it
 
-- Average = area ÷ period; RMS = √(area under $x^2$ ÷ period); mean square = power in 1 Ω.
+```remember
+- Average = area ÷ period; RMS = √(area under $x^2$ ÷ period); mean square = power in 1 Ω; RMS = the DC that gives the same heat.
 - Piece by piece: flat $A$ → $A^2$; ramp $a \to b$ → $(a^2 + ab + b^2)/3$; weight by fraction of the period.
-- Sine: RMS $A/\sqrt2$; half-wave: avg $A/\pi$, RMS $A/2$; full-wave: avg $2A/\pi$, RMS $A/\sqrt2$; sawtooth: RMS $A/\sqrt3$; pulse: avg $AD$, RMS $A\sqrt D$.
-- DC + sinusoids of different frequencies: add the mean squares.
+- Sine: RMS $A/\sqrt2$; half-wave: avg $A/\pi$, RMS $A/2$; full-wave: avg $2A/\pi$, RMS $A/\sqrt2$; sawtooth and triangle: RMS $A/\sqrt3$; pulse: avg $AD$, RMS $A\sqrt D$.
+- Form factor of a sine 1.11; crest factor $\sqrt2$.
+- DC + sinusoids of different frequencies: add the mean squares. Same frequency: combine first.
 - Time shift changes nothing; scaling by $k$ scales the average by $k$ and the RMS by $|k|$.
+```
 
 **Typical GATE-style question:** The rms value of v(t) = 3 + 4 sin ωt is (A) 5 (B) 7 (C) √17 (D) √25. Answer: (C), because 9 + 16/2 = 17.

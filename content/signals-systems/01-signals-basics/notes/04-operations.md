@@ -5,7 +5,9 @@ We can change a signal in two ways:
 - change its **values** (the vertical axis): multiply by a number, add a constant, add or multiply two signals;
 - change its **time** (the horizontal axis): shift it, reverse it, squeeze or stretch it.
 
-The first kind is easy. The second kind causes most mistakes in exams, so we go slowly.
+Think of a song played on a music app. Turning the volume up changes the **values** (every sound gets louder) but the song still plays at the same times. Pressing "play 3 seconds later", "play backwards" or "play at double speed" changes the **time**. The first kind is easy. The second kind causes most mistakes in exams, so we go slowly and **reason** every rule instead of memorising it.
+
+Throughout this lesson we use a pulse that is easy to follow: it jumps up to 1 at $t = 0$ and falls in a straight line to 0 at $t = 2$. Because its two ends look different (a sharp jump and a slow fall), you can always see which way round it is.
 
 ## Operations on the values
 
@@ -16,6 +18,22 @@ The first kind is easy. The second kind causes most mistakes in exams, so we go 
 - **Multiplication** of two signals: $y(t) = x_1(t)\,x_2(t)$, multiplied point by point. Multiplying by $u(t)$ switches a signal on at $t = 0$.
 ```
 
+![The pulse x(t), then 2x(t) (twice as tall), −x(t) (upside down) and x(t) + 0.5 (lifted by 0.5). The jump stays at t = 0 and the end stays at t = 2 in every panel](fig:sg1-value-ops)
+
+Notice in the picture that the **times** never move: the jump is at 0 and the end is at 2 in all four panels. A value operation only works on the number $x(t)$ **after** it has been found; it never touches the $t$ inside the bracket. That is the clue to tell the two kinds apart: if the change is **outside** the bracket of $x(\ )$, it is a value operation; if it is **inside**, it is a time operation.
+
+```example Reading values after a value operation
+The pulse above has $x(0.5) = 0.75$ and $x(3) = 0$. Find $y(0.5)$ and $y(3)$ for $y(t) = 3 - 2x(t)$.
+:::given $x(0.5) = 0.75$, $x(3) = 0$
+:::find $y(0.5)$, $y(3)$
+:::step At $t = 0.5$. $\fx{y = 3 - 2x}$
+$y(0.5) = 3 - 2 \times 0.75 = 3 - 1.5 = 1.5$
+:::step At $t = 3$.
+$y(3) = 3 - 2 \times 0 = 3$
+:::answer $\ans{y(0.5) = 1.5,\ y(3) = 3}$
+The graph of $y$ is $x$ flipped, doubled and lifted by 3; its corners are still at $t = 0$ and $t = 2$ ✓.
+```
+
 ## Time shift
 
 ```definition
@@ -23,6 +41,16 @@ $y(t) = x(t - t_0)$ is $x(t)$ **shifted** by $t_0$ seconds.
 - $t_0 > 0$: the graph moves **right**: a **delay**. Whatever $x$ did at time 0, $y$ does at time $t_0$.
 - $t_0 < 0$: the graph moves **left**: an **advance**.
 ```
+
+**Why a minus sign means "later".** Take $y(t) = x(t - 3)$ and ask what $y$ does at a few times:
+
+| time $t$ | 0 | 3 | 4 | 5 |
+|---|---|---|---|---|
+| $y(t) = x(t - 3)$ | $x(-3)$ | $x(0)$ | $x(1)$ | $x(2)$ |
+
+At $t = 3$, $y$ shows what $x$ showed at time 0. At $t = 4$, it shows what $x$ showed at time 1. Every value of $x$ turns up in $y$ **3 seconds later**. Like an echo: you hear the shout 3 s after it was made. So the whole graph slides **right** by 3.
+
+![The dashed pulse x(t) and the solid pulse x(t − 3): the jump that x makes at t = 0 appears at t = 3, and the point at t = 1 appears at t = 4; every point moves 3 s to the right](fig:sg1-shift-why)
 
 **The safe way to think:** ask "when does $y$ do what $x$ did at $t = 0$?" Set the bracket equal to 0: $t - t_0 = 0$ gives $t = t_0$. So $x(t - 3)$ does at $t = 3$ what $x$ did at $t = 0$: a delay of 3 s.
 
@@ -36,6 +64,8 @@ The minus sign fools people: $x(t - 3)$ moves **right** (later), $x(t + 3)$ move
 $y(t) = x(-t)$ is the mirror image of $x(t)$ about the vertical axis. What $x$ did at $t = 2$, $y$ does at $t = -2$.
 ```
 
+**Why.** At $t = -2$ we get $y(-2) = x(-(-2)) = x(2)$. At $t = -1$ we get $x(1)$. Each value of $x$ at time $t_x$ appears in $y$ at time $-t_x$, so the graph is flipped left-to-right about $t = 0$. Like playing a recording backwards: the end of the song comes first. In our pulse, the sharp jump (at 0) stays at 0, but the slow fall now happens on the **left**, from $-2$ up to 0.
+
 ## Time scaling
 
 ```definition
@@ -45,11 +75,37 @@ $y(t) = x(at)$ with $a > 0$:
 - A point of $x$ at time $t_x$ moves to time $t_x/a$.
 ```
 
+**Why "times 2" means "faster".** In $y(t) = x(2t)$, at $t = 1$ the bracket is already 2, so $y$ shows at 1 s what $x$ showed at 2 s. $y$ gets everywhere **twice as early**: it is $x$ played at double speed. In general, $y$ shows $x$'s value from time $t_x$ when the bracket equals $t_x$: $at = t_x$, so $t = t_x/a$. With $a = 2$ every time is halved (compressed); with $a = \tfrac12$ every time is doubled (stretched). Notice that the point at $t = 0$ stays at $0/a = 0$: scaling squeezes or stretches **about the origin**.
+
 ![A pulse x(t) on 0 to 2 s, and the same pulse delayed x(t − 1), reversed x(−t) and compressed x(2t)](fig:sg1-operations)
+
+```example Range after a squeeze
+A signal $x(t)$ is non-zero only for $0 < t < 9$. Where is $x(3t)$ non-zero? And $x(t/3)$?
+:::given $x$ on $(0, 9)$
+:::find the ranges of $x(3t)$ and $x(t/3)$
+:::step $x(3t)$: a point at $t_x$ moves to $t_x/3$. $\fx{t = t_x/a}$
+$0 \to 0/3 = 0$
+$9 \to 9/3 = 3$
+:::step $x(t/3)$: here $a = 1/3$, so $t_x$ moves to $t_x \div (1/3) = 3t_x$.
+$0 \to 0$
+$9 \to 27$
+:::answer $\ans{x(3t): 0 < t < 3;\ \ x(t/3): 0 < t < 27}$
+Sense check: "times 3 inside" plays 3 times faster, so it lasts a third as long; "divided by 3" plays 3 times slower ✓.
+```
 
 ## Shift and scale together: $x(at + b)$
 
-Here people get it wrong most often. Two safe methods:
+Here people get it wrong most often, because the order matters. Let us find **where each point of $x$ goes**, which never fails.
+
+$y(t) = x(at + b)$ shows the value that $x$ had at time $t_x$ exactly when the bracket equals $t_x$:
+
+$$at + b = t_x \quad\Rightarrow\quad at = t_x - b \quad\Rightarrow\quad t = \frac{t_x - b}{a}$$
+
+Read the last step as two moves: first **subtract $b$** (a shift), then **divide by $a$** (a scale). That is the reason the safe order is "shift first, then scale".
+
+![Top row: x(t) on 0 to 4; shift first, v(t) = x(t − 2) on 2 to 6; then squeeze by 2, y(t) = v(2t) = x(2t − 2) on 1 to 3. Bottom row (wrong): squeeze first, x(2t) on 0 to 2, then move 2 right, on 2 to 4, which is really x(2t − 4)](fig:sg1-shift-scale-steps)
+
+**Why "scale first, then shift by $b$" goes wrong.** After squeezing, $v(t) = x(2t)$. Shifting $v$ by 2 means replacing **every** $t$ in $v$ by $t - 2$: $v(t - 2) = x(2(t - 2)) = x(2t - 4)$. The 2 inside got multiplied by the scale too. To reach $x(2t - 2)$ from $x(2t)$ you must shift by only $b/a = 1$: write the bracket as $2(t - 1)$ and the shift is 1.
 
 ```remember
 **Method 1: move the key points (best for MCQs).** A point of $x$ at time $t_x$ appears in $y(t) = x(at + b)$ at the time $t$ where the bracket equals $t_x$:
@@ -78,6 +134,38 @@ $t = 5$ ✓ (end of $g$)
 
 ![f(t), a unit pulse on 0 to 1, and g(t), a unit pulse on 3 to 5](fig:q-gate2010-50)
 
+```example Stretch and shift: where does the signal live?
+$x(t)$ is non-zero only for $-2 < t < 6$. Where is $y(t) = x\!\left(\dfrac{t}{2} + 1\right)$ non-zero?
+:::given $x$ on $(-2, 6)$; $a = \tfrac12$, $b = 1$
+:::find the range of $y$
+:::step Start point $t_x = -2$. $\fx{t = (t_x - b)/a}$
+$t = (-2 - 1)/\tfrac12$
+$= -3 \times 2 = -6$
+:::step End point $t_x = 6$.
+$t = (6 - 1)/\tfrac12$
+$= 5 \times 2 = 10$
+:::answer $\ans{-6 < t < 10}$
+Sense check: $x$ lasts 8 s; stretched by 2 it should last 16 s, and $10 - (-6) = 16$ ✓.
+```
+
+### Reversal with a shift: $x(b - t)$
+
+A negative $a$ also reverses. In $x(3 - t)$ we have $a = -1$, $b = 3$, so a point at $t_x$ goes to $t = (t_x - 3)/(-1) = 3 - t_x$. Doing it in two moves: first **advance by 3**, $v(t) = x(t + 3)$; then **reverse**, $v(-t) = x(-t + 3) = x(3 - t)$ ✓.
+
+![x(t) on −1 to 2; advanced by 3, x(t + 3) on −4 to −1; reversed, x(3 − t) on 1 to 4](fig:sg1-reverse-shift)
+
+```example Range of a reversed and shifted signal
+$x(t)$ is non-zero only for $-1 < t < 2$. Where is $x(3 - t)$ non-zero?
+:::given $x$ on $(-1, 2)$; $y(t) = x(3 - t)$
+:::find the range of $y$
+:::step Point $t_x = -1$. $\fx{t = 3 - t_x}$
+$t = 3 - (-1) = 4$
+:::step Point $t_x = 2$.
+$t = 3 - 2 = 1$
+:::answer $\ans{1 < t < 4}$
+The start of $x$ became the **end** of $y$ (4) and the end became the start (1): that is the reversal. The jump at $t_x = -1$ now sits at $t = 4$, as in the picture ✓.
+```
+
 ## Operations on discrete signals
 
 ```definition
@@ -86,6 +174,12 @@ $t = 5$ ✓ (end of $g$)
 - **Decimation (down-sampling):** $x[Mn]$ keeps only every $M$-th sample ($x[0], x[M], x[2M], \dots$). The samples in between are **lost**.
 - **Interpolation (up-sampling):** $x[n/M]$ for $n$ a multiple of $M$, and 0 (or a filled-in value) otherwise. It spreads the samples apart.
 ```
+
+**Why decimation loses samples.** In $y[n] = x[2n]$, the output asks for $x[0]$ at $n = 0$, $x[2]$ at $n = 1$, $x[4]$ at $n = 2$, and so on. It never asks for $x[1]$, $x[3]$, $x[5]$: no whole number $n$ makes $2n$ odd. Those samples are simply gone, and nothing can bring them back. In continuous time, $x(2t)$ loses nothing (every value is still there, just earlier); in discrete time it does.
+
+**Why interpolation needs zeros.** In $y[n] = x[n/2]$, at $n = 1$ the bracket is $\tfrac12$, and $x[\tfrac12]$ does not exist. So we put 0 there (or fill in a value by some rule). The old samples spread out to every other place.
+
+![Top left: x[n] with the odd-numbered samples in grey. Top right: x[2n] keeps x[0], x[2], x[4], x[6], x[8]; the grey ones are lost. Bottom: x[n/2] spreads the samples to even n and puts zeros at odd n](fig:sg1-decimation)
 
 Because decimation throws samples away, the **order** of operations matters for discrete signals. Use Method 2 (shift first) and check by substitution.
 
@@ -107,6 +201,16 @@ $v_2[n - 3] = x[-4(n - 3)] = x[12 - 4n]$ ✗
 **Rule seen here:** each step replaces $n$ in the **current** signal; a later step acts on the whole bracket built so far.
 ```
 
+**A quick numerical check of (i).** At $n = 0$ the target is $x[3]$; at $n = 1$ it is $x[-1]$. In procedure (i): after advancing, $z_1[0] = x[3]$ and $z_1[-4] = x[-1]$. Keeping every 4th sample keeps $z_1[0]$ at $n = 0$ and $z_1[-4]$ at $n = -1$. Reversing moves the latter to $n = +1$. So $z_3[0] = x[3]$ and $z_3[1] = x[-1]$ ✓.
+
+## How shifting and scaling change the size of a signal
+
+Topics 5 and 6 measure how "big" a signal is (energy, power, average, RMS). The rules below follow from the pictures in this lesson, and Topic 5 derives the energy rule with an integral.
+
+- A **shift** or a **reversal** moves the waveform without changing any height or any width. Every measure built from heights and widths stays the same.
+- **Amplitude scaling** by $A$ multiplies every height by $A$. Energy and power are built from the **square** of the height, so they get $A^2$; the RMS is a square root of a square, so it gets $|A|$; the average is built from the height itself, so it gets $A$.
+- **Time scaling** $x(at)$ keeps every height but changes every width by $1/|a|$. A one-off pulse then holds $1/|a|$ of its energy. A periodic signal has **all** its periods squeezed by the same factor, so its averages over one period do not change.
+
 ```remember
 **How the operations change size measures** (used in Topics 5 and 6)
 - Shift: energy, power, average and RMS do **not** change (the same waveform, only later).
@@ -117,8 +221,11 @@ $v_2[n - 3] = x[-4(n - 3)] = x[12 - 4n]$ ✗
 
 ## How the exam asks it
 
-- $x(t - t_0)$: delay by $t_0$ (right); $x(-t)$: mirror; $x(at)$: compress if $a > 1$, stretch if $a < 1$.
+```remember
+- $x(t - t_0)$: delay by $t_0$ (right); $x(-t)$: mirror; $x(at)$: compress if $a > 1$, stretch if $a < 1$; a point at $t_x$ goes to $t_x/a$.
 - For $x(at + b)$: a point at $t_x$ moves to $t = (t_x - b)/a$. Or shift first, then scale.
+- $x(b - t)$: advance by $b$, then reverse; a point at $t_x$ goes to $b - t_x$.
 - Discrete: $x[Mn]$ keeps every $M$-th sample and loses the rest; order of operations matters; check by substituting.
+```
 
 **Typical GATE-style question:** If x(t) is nonzero only for 0 ≤ t ≤ 4, then x(2t − 2) is nonzero for (A) 0 ≤ t ≤ 2 (B) 1 ≤ t ≤ 3 (C) 2 ≤ t ≤ 6 (D) −1 ≤ t ≤ 1. Answer: (B)

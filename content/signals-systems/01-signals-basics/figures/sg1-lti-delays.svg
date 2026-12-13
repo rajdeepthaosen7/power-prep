@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" viewBox="0 0 720 155">
+<text x="40.0" y="80.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">x(t)</text>
+<line x1="62.0" y1="80.0" x2="89.0" y2="80.0" stroke="currentColor" stroke-width="1.4"/><polygon points="98.0,80.0 89.0,84.0 89.0,76.0" fill="currentColor"/>
+<rect x="100.0" y="62.0" width="100.0" height="36.0" rx="6" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.15"/>
+<text x="150.0" y="80.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">delay τ</text>
+<line x1="200.0" y1="80.0" x2="269.0" y2="80.0" stroke="currentColor" stroke-width="1.4"/><polygon points="278.0,80.0 269.0,84.0 269.0,76.0" fill="currentColor"/>
+<text x="240.0" y="68.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">x(t − τ)</text>
+<rect x="280.0" y="62.0" width="100.0" height="36.0" rx="6" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.15"/>
+<text x="330.0" y="80.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">h(t)</text>
+<line x1="380.0" y1="80.0" x2="429.0" y2="80.0" stroke="currentColor" stroke-width="1.4"/><polygon points="438.0,80.0 429.0,84.0 429.0,76.0" fill="currentColor"/>
+<text x="409.0" y="68.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">y(t − τ)</text>
+<rect x="440.0" y="62.0" width="100.0" height="36.0" rx="6" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.15"/>
+<text x="490.0" y="80.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">delay τ</text>
+<line x1="540.0" y1="80.0" x2="589.0" y2="80.0" stroke="currentColor" stroke-width="1.4"/><polygon points="598.0,80.0 589.0,84.0 589.0,76.0" fill="currentColor"/>
+<text x="606.0" y="80.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6" font-weight="bold">y(t − 2τ)</text>
+<rect x="270.0" y="46.0" width="280.0" height="68.0" rx="8" stroke="#8e4ec6" stroke-width="1.4" fill="none" stroke-dasharray="5 4"/>
+<text x="410.0" y="32.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">together: the system with impulse response h(t − τ)</text>
+<text x="370.0" y="140.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">each delay adds τ: two delays give 2τ</text>
+</svg>
