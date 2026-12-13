@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="790" viewBox="0 0 790 275">
+<text x="220.0" y="30.0" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">z⁻¹  +  1.5z⁻²  +  1.75z⁻³  +  ...</text>
+<line x1="210.0" y1="46.0" x2="570.0" y2="46.0" stroke="currentColor" stroke-width="1.4"/>
+<path d="M202.0 78 Q 214.0 62 210.0 46" stroke="currentColor" stroke-width="1.4" fill="none"/>
+<text x="196.0" y="66.0" font-size="15" text-anchor="end" dominant-baseline="middle" fill="#8e4ec6">z² − 1.5z + 0.5</text>
+<text x="224.0" y="66.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="currentColor">z</text>
+<text x="224.0" y="96.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#e5484d">− ( z  −  1.5  +  0.5z⁻¹ )</text>
+<text x="630.0" y="96.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">z⁻¹ × divisor</text>
+<text x="224.0" y="130.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="currentColor">1.5  −  0.5z⁻¹</text>
+<text x="630.0" y="130.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">what is left</text>
+<text x="224.0" y="160.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#e5484d">− ( 1.5  −  2.25z⁻¹  +  0.75z⁻² )</text>
+<text x="630.0" y="160.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">1.5z⁻² × divisor</text>
+<text x="224.0" y="194.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="currentColor">1.75z⁻¹  −  0.75z⁻²</text>
+<text x="630.0" y="194.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">what is left</text>
+<text x="224.0" y="224.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#e5484d">− ( 1.75z⁻¹ − 2.625z⁻² + 0.875z⁻³ )</text>
+<text x="630.0" y="224.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">1.75z⁻³ × divisor</text>
+<text x="224.0" y="258.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="currentColor">1.875z⁻²  −  0.875z⁻³    ...</text>
+<text x="630.0" y="258.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">and so on</text>
+<line x1="220.0" y1="113.0" x2="510.0" y2="113.0" stroke="currentColor" stroke-width="1.0"/>
+<line x1="220.0" y1="177.0" x2="510.0" y2="177.0" stroke="currentColor" stroke-width="1.0"/>
+<line x1="220.0" y1="241.0" x2="510.0" y2="241.0" stroke="currentColor" stroke-width="1.0"/>
+<text x="196.0" y="88.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#8e4ec6">(the divisor)</text>
+<text x="590.0" y="22.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">quotient = the samples:</text>
+<text x="590.0" y="40.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">x[1] = 1, x[2] = 1.5, x[3] = 1.75</text>
+</svg>

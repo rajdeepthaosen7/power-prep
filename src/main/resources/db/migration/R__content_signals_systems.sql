@@ -15916,16 +15916,251 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="360.0" y="272.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">log₂N stages, N/2 butterflies in each: (N/2)·log₂N multiplications in all</text>
 </svg>
 ', 7) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg7-transform'), 1, 'Z-transform, pairs and inverse', 'The z-transform does for sampled signals what Laplace does for continuous ones: it turns difference equations into algebra and convolution into multiplication. Think of z⁻¹ as "one sample of delay" and most of the subject falls into place.
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg7-transform'), 1, 'Z-transform, pairs and inverse', '## The story of this chapter
 
-## Definition
+In chapter 6 we met signals that are **lists of numbers**: one number per sample, written $x[n]$. Here $n$ is the **sample number** (an integer: …, −2, −1, 0, 1, 2, …; it has no unit). For example, the temperature read once every hour, or the samples of a song on a CD.
 
-```formula
-$$X(z) = \sum_{n=-\infty}^{\infty}x[n]z^{-n}$$
-On the unit circle ($z = e^{j\omega}$) it becomes the DTFT. It plays the same role for discrete systems as the Laplace transform for continuous ones.
+For such signals we already have one tool, the **DTFT** (discrete-time Fourier transform). It breaks a sequence into waves of different frequencies, like a prism splits white light into colours:
+
+$$X(e^{j\omega}) = \sum_{n=-\infty}^{\infty} x[n]\,e^{-j\omega n}$$
+
+Here $\omega$ (omega) is the **digital frequency**, in radians per sample: how much the phase of a wave turns from one sample to the next.
+
+The z-transform does for sampled signals what the Laplace transform does for continuous ones. It turns difference equations into ordinary algebra, and convolution into plain multiplication. Think of $z^{-1}$ as "**one sample of delay**" and most of this subject falls into place.
+
+But first: why do we need it at all, when we already have the DTFT?
+
+## Why the DTFT is not enough
+
+The DTFT is an infinite sum. An infinite sum gives a number only if it **settles** (converges). Try it on a signal that grows, like money in a bank that pays 20 % interest every year:
+
+$$x[n] = (1.2)^n\,u[n] = 1,\ 1.2,\ 1.44,\ 1.73,\ 2.07,\ \dots$$
+
+($u[n]$ is the unit step sequence: 1 for $n \ge 0$, 0 for $n < 0$. Multiplying by it just switches the signal on at $n = 0$.)
+
+The size of each term of the DTFT is $|x[n]e^{-j\omega n}| = (1.2)^n$, because $|e^{-j\omega n}| = 1$ always. The terms keep getting bigger, so the sum runs away to infinity. **No DTFT.** The same happens for the plain step $u[n]$ (adding 1 + 1 + 1 + … forever never settles), and for the impulse response of every unstable system. Yet these are exactly the signals an engineer must study.
+
+### The fix: multiply by a "taming" factor
+
+The Laplace transform solved this for continuous signals by multiplying with $e^{-\sigma t}$. We do the same thing for sequences: multiply $x[n]$ by $r^{-n}$, where $r$ is a positive real number we are free to choose.
+
+Why does this help? If $r = 1.5$, then $r^{-n} = (1/1.5)^n = (0.667)^n$, which **shrinks** quickly as $n$ grows. It is like a bank working out "today''s value" of money promised in the future: money far in the future is worth less today, so it is divided down. Multiply our growing signal by it:
+
+$$(1.2)^n \times (1.5)^{-n} = \left(\frac{1.2}{1.5}\right)^n = (0.8)^n$$
+
+Now the terms shrink, and the sum settles.
+
+![A growing sequence (1.2)^n times the shrinking weight (1.5)^(-n) gives the decaying sequence (0.8)^n, whose sum is finite](fig:ss7-taming)
+
+Now take the DTFT of the tamed signal $x[n]\,r^{-n}$:
+
+$$\sum_{n} x[n]\,r^{-n}\,e^{-j\omega n} = \sum_n x[n]\,\left(r\,e^{j\omega}\right)^{-n}$$
+
+The two factors joined into one, because $r^{-n}e^{-j\omega n} = (re^{j\omega})^{-n}$. Give the bracket a short name: $z = re^{j\omega}$. This is the z-transform.
+
+```definition
+**z-transform** of a sequence $x[n]$:
+$$X(z) = \sum_{n=-\infty}^{\infty} x[n]\,z^{-n}$$
+- $z$ is a **complex number**, $z = re^{j\omega}$: $r = |z|$ is its distance from the origin (the taming factor), $\omega$ is its angle (the frequency, radians per sample).
+- It is the DTFT of $x[n]\,r^{-n}$. It plays the same role for discrete systems as the Laplace transform for continuous ones.
 ```
 
-## Common pairs
+## The z-plane and the unit circle
+
+Since $z$ is a complex number, every value of $z$ is a point on a flat plane, the **z-plane**. The point $z = re^{j\omega}$ sits at distance $r$ from the centre, at angle $\omega$ from the positive real axis.
+
+![The z-plane: a point z = r e^(jω) at distance r and angle ω; the unit circle r = 1 with ω = 0 at z = 1 and ω = π at z = −1](fig:ss7-z-plane)
+
+The most important curve in this plane is the **unit circle**, $|z| = 1$ (radius $r = 1$). On it, $r^{-n} = 1^{-n} = 1$, so the taming factor does nothing, and the z-transform becomes the plain DTFT:
+
+$$X(z)\Big|_{z = e^{j\omega}} = \sum_n x[n]\,e^{-j\omega n} = X(e^{j\omega})$$
+
+Walking round the unit circle is the same as sweeping the frequency:
+- $z = 1$ is angle $\omega = 0$: **DC** (a constant, no change from sample to sample).
+- $z = j$ is $\omega = \pi/2$: a wave that repeats every 4 samples.
+- $z = -1$ is $\omega = \pi$: the **fastest** possible wave, $+1, -1, +1, -1, \dots$ (it flips sign every sample).
+
+Points **inside** the circle have $r < 1$; points **outside** have $r > 1$. Keep this in mind: in the next lesson the region where the sum settles turns out to be a ring around the centre.
+
+```remember
+- On the unit circle ($z = e^{j\omega}$) the z-transform becomes the DTFT.
+- $z = 1$ ↔ $\omega = 0$ (DC); $z = -1$ ↔ $\omega = \pi$ (highest frequency); $z = \pm j$ ↔ $\omega = \pi/2$.
+- In the s-plane the frequency axis is the $j\Omega$ axis; in the z-plane it is the unit circle.
+```
+
+### $X(z)$ as a labelled list
+
+Write out the sum for a sequence that starts at $n = 0$:
+
+$$X(z) = x[0] + x[1]\,z^{-1} + x[2]\,z^{-2} + x[3]\,z^{-3} + \dots$$
+
+So the z-transform is just the list of samples, each one tied to a **label** $z^{-n}$ that says where it sits, like coach numbers on a train. The power of $z^{-1}$ tells you the sample number. That is why $z^{-1}$ means "one sample later".
+
+```example Reading samples off X(z)
+:::given $\given{X(z) = 3 + z^{-1} + 2z^{-2}}$
+:::find $\find{x[n]}$ and where the sum converges
+:::step The term with $z^{0}$ is sample $n = 0$
+$x[0] = 3$
+:::step The term with $z^{-1}$ is sample $n = 1$
+$x[1] = 1$
+:::step The term with $z^{-2}$ is sample $n = 2$
+$x[2] = 2$
+:::step Where can the sum fail? $z^{-1} = 1/z$ and $z^{-2} = 1/z^2$ blow up only at $z = 0$
+fails only at $z = 0$
+:::answer $\ans{x[n] = \{3, 1, 2\}}$ at $n = 0, 1, 2$; it converges for every $z$ except $z = 0$. A list with a finite number of samples is a finite sum, so it can only fail where a single term blows up.
+```
+
+## The one tool we need: the geometric series
+
+Almost every z-transform in the exam comes from one sum. Let us prove it once and then use it again and again.
+
+Take a number $q$ and add its powers: $S_N = 1 + q + q^2 + \dots + q^{N-1}$ ($N$ terms). Multiply by $q$: $qS_N = q + q^2 + \dots + q^N$. Subtract the first line from the second; everything cancels except the two ends:
+
+$$qS_N - S_N = q^N - 1 \quad\Rightarrow\quad S_N = \frac{1 - q^N}{1 - q}$$
+
+Now let $N \to \infty$. If $|q| < 1$, then $q^N$ shrinks to 0 (half of a half of a half … of a cake is almost nothing), and $S_N \to \dfrac{1}{1-q}$. If $|q| \ge 1$, $q^N$ does not shrink and the sum never settles.
+
+```formula
+$$\sum_{n=0}^{\infty} q^n = \frac{1}{1 - q}\quad \text{only if } |q| < 1, \qquad\qquad \sum_{n=1}^{\infty} q^n = \frac{q}{1 - q}\quad \text{only if } |q| < 1$$
+(The second one is the first one minus its first term: $\frac{1}{1-q} - 1 = \frac{q}{1-q}$.)
+```
+
+The condition "$|q| < 1$" is the whole secret of the region of convergence. Watch it in every pair below.
+
+## Standard pairs, each derived
+
+### Pair 1: the impulse $\delta[n]$
+
+$\delta[n]$ (the unit impulse) is 1 at $n = 0$ and 0 everywhere else. In the sum only one term survives:
+
+$$X(z) = \delta[0]\,z^{0} = 1$$
+
+It is a single number, finite for every $z$. **ROC: all $z$.** (ROC means **region of convergence**: the set of $z$ where the sum settles.)
+
+A shifted impulse $\delta[n - k]$ is 1 only at $n = k$, so $X(z) = z^{-k}$. For a delay $k > 0$ this is $1/z^k$, which blows up at $z = 0$: **ROC: all $z$ except 0.** (For an advance, $k < 0$, the term $z^{|k|}$ blows up at $z = \infty$ instead.)
+
+### Pair 2: the unit step $u[n]$
+
+$$X(z) = \sum_{n=0}^{\infty} 1\cdot z^{-n} = \sum_{n=0}^{\infty} \left(z^{-1}\right)^n$$
+
+This is the geometric series with $q = z^{-1}$:
+
+$$X(z) = \frac{1}{1 - z^{-1}} = \frac{z}{z - 1} \qquad(\text{multiply top and bottom by } z)$$
+
+Condition: $|q| = |z^{-1}| < 1$, that is $|z| > 1$. **ROC: $|z| > 1$**, everything outside the unit circle.
+
+### Pair 3: the right-sided exponential $a^n u[n]$
+
+$a$ is any number (real or complex). Now each term is $a^n z^{-n} = (az^{-1})^n$, so $q = az^{-1}$:
+
+$$X(z) = \sum_{n=0}^{\infty}\left(az^{-1}\right)^n = \frac{1}{1 - az^{-1}} = \frac{z}{z - a}$$
+
+Condition: $|az^{-1}| < 1$, that is $|z| > |a|$. **ROC: outside the circle of radius $|a|$.**
+
+$X(z)$ is infinite at $z = a$ (the bottom becomes zero). Such a point is called a **pole**, marked × on the z-plane. $X(z)$ is zero at $z = 0$ (the top becomes zero), called a **zero**, marked ○. The step is the special case $a = 1$.
+
+```example Signals that grow
+:::given $\given{x[n] = 3^n u[n]}$
+:::find $\find{X(z)}$ and its ROC
+:::step Match with $a^n u[n]$
+$a = 3$
+:::step Use the pair
+$X(z) = \dfrac{z}{z - 3}$
+:::step ROC: $|z| > |a|$
+$|z| > 3$
+:::answer $\ans{X(z) = \dfrac{z}{z-3},\ |z| > 3}$. The unit circle ($|z| = 1$) is **not** in the ROC, so this signal has no DTFT; that fits, since $3^n$ grows without limit. Trap: $|z| < 3$ belongs to the left-sided signal $-3^n u[-n-1]$ (Pair 4 below).
+```
+
+```example A sign that flips
+:::given $\given{x[n] = (-0.5)^n u[n] = 1, -0.5, 0.25, -0.125, \dots}$
+:::find $\find{X(z)}$
+:::step Match with $a^n u[n]$
+$a = -0.5$
+:::step Put it in $\dfrac{z}{z-a}$
+$\dfrac{z}{z - (-0.5)} = \dfrac{z}{z + 0.5}$
+:::step ROC: $|z| > |-0.5|$
+$|z| > 0.5$
+:::answer $\ans{\dfrac{z}{z + 0.5},\ |z| > 0.5}$. A pole on the **negative** real axis means a sign that flips every sample. Trap: $\dfrac{z}{z + 1}$ is $(-1)^n u[n]$, not the step.
+```
+
+### Pair 4: the left-sided exponential $-a^n u[-n-1]$: same formula, different ROC
+
+$u[-n-1]$ is 1 when $-n - 1 \ge 0$, that is for $n \le -1$. So this signal lives only at **negative** sample numbers: it runs backwards in time from $n = -1$ to $-\infty$.
+
+$$X(z) = \sum_{n=-\infty}^{-1} -a^n z^{-n}$$
+
+Negative $n$ is awkward, so count backwards: put $m = -n$, so $m$ runs from 1 to $\infty$, and $a^n z^{-n} = a^{-m}z^{m} = (z/a)^m$:
+
+$$X(z) = -\sum_{m=1}^{\infty}\left(\frac{z}{a}\right)^m = -\frac{z/a}{1 - z/a}$$
+
+(the second geometric sum, with $q = z/a$). Multiply top and bottom by $a$:
+
+$$X(z) = -\frac{z}{a - z} = \frac{z}{z - a}$$
+
+**Exactly the same formula as Pair 3!** Only the condition is different: $|q| = |z/a| < 1$, that is $|z| < |a|$. **ROC: inside the circle of radius $|a|$.**
+
+![a^n u[n] and −a^n u[−n−1] have the same X(z) = z/(z − a); only the ROC (outside or inside the pole circle) tells them apart](fig:ss7-same-formula)
+
+This is the most important idea of the chapter. **A formula $X(z)$ alone does not fix the signal.** The ROC is the name tag that says which signal it is: outside the pole means the signal runs forward in time; inside the pole means it runs backward.
+
+```watchout
+- $\dfrac{z}{z - a}$ with $|z| > |a|$ is $a^n u[n]$ (right-sided). The same $\dfrac{z}{z-a}$ with $|z| < |a|$ is $-a^n u[-n-1]$ (left-sided). Never write an inverse z-transform without checking the ROC.
+- If a question gives no ROC, it means the **causal** (right-sided) one.
+```
+
+### Pair 5: $n\,a^n u[n]$ (a ramp times an exponential)
+
+Start from the geometric series and **differentiate both sides with respect to $q$**:
+
+$$\sum_{n=0}^{\infty} q^n = \frac{1}{1-q} \quad\Rightarrow\quad \sum_{n=0}^{\infty} n\,q^{n-1} = \frac{1}{(1-q)^2}$$
+
+(the derivative of $q^n$ is $nq^{n-1}$; the derivative of $(1-q)^{-1}$ is $(1-q)^{-2}$). Multiply both sides by $q$:
+
+$$\sum_{n=0}^{\infty} n\,q^{n} = \frac{q}{(1-q)^2}$$
+
+Put $q = az^{-1}$, then multiply top and bottom by $z^2$:
+
+$$\sum_n n\,a^n z^{-n} = \frac{az^{-1}}{(1 - az^{-1})^2} = \frac{az}{(z - a)^2}, \qquad |z| > |a|$$
+
+A **double pole** at $z = a$ means a factor $n$ in the signal. With $a = 1$: the ramp $n\,u[n] \leftrightarrow \dfrac{z}{(z-1)^2}$, $|z| > 1$.
+
+### Pair 6: $\cos(\omega_0 n)\,u[n]$ and $\sin(\omega_0 n)\,u[n]$
+
+A cosine is two rotating exponentials added (Euler''s formula): $\cos(\omega_0 n) = \tfrac12\left(e^{j\omega_0 n} + e^{-j\omega_0 n}\right)$. Here $\omega_0$ is the frequency of the wave (radians per sample). Each part is $a^n$ with $a = e^{\pm j\omega_0}$, a point on the unit circle. Use Pair 3 twice:
+
+$$X(z) = \frac12\left[\frac{z}{z - e^{j\omega_0}} + \frac{z}{z - e^{-j\omega_0}}\right]$$
+
+Bottom, multiplied out: $(z - e^{j\omega_0})(z - e^{-j\omega_0}) = z^2 - z(e^{j\omega_0} + e^{-j\omega_0}) + 1 = z^2 - 2z\cos\omega_0 + 1$.
+
+Top over that common bottom: $z(z - e^{-j\omega_0}) + z(z - e^{j\omega_0}) = 2z^2 - 2z\cos\omega_0$. Half of it is $z^2 - z\cos\omega_0$. So
+
+$$\cos(\omega_0 n)u[n] \leftrightarrow \frac{z(z - \cos\omega_0)}{z^2 - 2z\cos\omega_0 + 1}$$
+
+For the sine, $\sin(\omega_0 n) = \tfrac{1}{2j}\left(e^{j\omega_0 n} - e^{-j\omega_0 n}\right)$. The top becomes $z(z - e^{-j\omega_0}) - z(z - e^{j\omega_0}) = z(e^{j\omega_0} - e^{-j\omega_0}) = z\cdot 2j\sin\omega_0$; divide by $2j$:
+
+$$\sin(\omega_0 n)u[n] \leftrightarrow \frac{z\sin\omega_0}{z^2 - 2z\cos\omega_0 + 1}$$
+
+Both have ROC $|z| > 1$ (both exponentials have $|a| = 1$). The poles sit **on the unit circle** at angles $\pm\omega_0$: a wave that neither grows nor dies.
+
+![cos(πn/3)u[n] repeats every 6 samples; its two poles sit on the unit circle at angles ±π/3, zeros at 0 and cos(π/3) = 0.5](fig:ss7-cos-poles)
+
+```example Check the cosine pair with a simple case
+:::given $\given{x[n] = \cos(\pi n/2)\,u[n] = 1, 0, -1, 0, 1, \dots}$
+:::find $\find{X(z)}$, and check it against the samples
+:::step $\cos\omega_0 = \cos(\pi/2)$
+$0$
+:::step Top: $z(z - 0)$
+$z^2$
+:::step Bottom: $z^2 - 2z(0) + 1$
+$z^2 + 1$
+:::step So $X(z) = \dfrac{z^2}{z^2 + 1}$; divide top and bottom by $z^2$
+$\dfrac{1}{1 + z^{-2}}$
+:::step Geometric series with $q = -z^{-2}$
+$1 - z^{-2} + z^{-4} - z^{-6} + \dots$
+:::answer $\ans{X(z) = \dfrac{z^2}{z^2 + 1}}$, ROC $|z| > 1$. Reading the labels: $x[0] = 1$, $x[2] = -1$, $x[4] = 1$, odd samples 0. Exactly $1, 0, -1, 0, 1$ ✓.
+```
+
+Every pair is now derived, so here is the table for revision:
 
 ```formula
 | $x[n]$ | $X(z)$ | ROC |
@@ -15936,105 +16171,898 @@ On the unit circle ($z = e^{j\omega}$) it becomes the DTFT. It plays the same ro
 | $a^nu[n]$ | $\dfrac{z}{z - a}$ | $\vert z\vert  > \vert a\vert $ |
 | $-a^nu[-n - 1]$ | $\dfrac{z}{z - a}$ | $\vert z\vert  < \vert a\vert $ |
 | $na^nu[n]$ | $\dfrac{az}{(z - a)^2}$ | $\vert z\vert  > \vert a\vert $ |
+| $\cos(\omega_0n)u[n]$ | $\dfrac{z(z - \cos\omega_0)}{z^2 - 2z\cos\omega_0 + 1}$ | $\vert z\vert  > 1$ |
+| $\sin(\omega_0n)u[n]$ | $\dfrac{z\sin\omega_0}{z^2 - 2z\cos\omega_0 + 1}$ | $\vert z\vert  > 1$ |
 ```
 
-## Properties
+## Properties, each derived
+
+Each property below comes from putting the new signal into the definition $\sum x[n]z^{-n}$ and tidying up. There is nothing to learn by heart once you have seen it done.
+
+### Linearity
+
+$$\sum_n \big(\alpha x_1[n] + \beta x_2[n]\big)z^{-n} = \alpha\sum_n x_1[n]z^{-n} + \beta\sum_n x_2[n]z^{-n} = \alpha X_1(z) + \beta X_2(z)$$
+
+($\alpha$, $\beta$ are any constants.) A sum can be split, so the transform of a sum is the sum of the transforms. **The ROC is (at least) the overlap** of the two ROCs, because both sums must settle at the same $z$. (Rarely it is bigger, when a pole of one term is cancelled by a zero of the other.)
+
+### Time shift: a delay multiplies by $z^{-k}$
+
+Let $y[n] = x[n - k]$: the same samples, $k$ places later. Then
+
+$$Y(z) = \sum_n x[n-k]\,z^{-n}$$
+
+Rename the counter: $m = n - k$, so $n = m + k$:
+
+$$Y(z) = \sum_m x[m]\,z^{-(m + k)} = z^{-k}\sum_m x[m]\,z^{-m} = z^{-k}X(z)$$
+
+![Delaying x[n] = {1, 2, 1} by 2 samples raises every power of z⁻¹ by 2: Y(z) = z⁻² X(z)](fig:ss7-shift)
+
+The picture makes it obvious: every sample moves $k$ coaches down the train, so every label $z^{-n}$ becomes $z^{-(n+k)}$. The ROC stays the same, except that $z = 0$ (for a delay) or $z = \infty$ (for an advance) may be added or removed.
+
+```example Delay through a system
+:::given $\given{X(z) = 1 + 2z^{-1} + z^{-2}}$; the system has $\given{h[n] = \delta[n - 4]}$
+:::find $\find{y[3]}$
+:::step Read $x$ from the powers of $z^{-1}$
+$x = \{1, 2, 1\}$ at $n = 0, 1, 2$
+:::step $H(z) = z^{-4}$, so $Y(z) = z^{-4}X(z)$
+$Y(z) = z^{-4} + 2z^{-5} + z^{-6}$
+:::step Read $y$ from the powers
+$y = \{1, 2, 1\}$ at $n = 4, 5, 6$
+:::step There is no $z^{-3}$ term
+$y[3] = 0$
+:::answer $\ans{y[3] = 0}$. Sense check: a system that only delays by 4 has nothing to show before $n = 4$. Trap: delaying by 3 instead of 4.
+```
+
+```example Does a delay change the ROC?
+:::given $\given{x[n] = (1/4)^n u[n]}$, delayed by $k > 0$
+:::find $\find{\text{ROC of } x[n - k]}$
+:::step Transform of $x$: pole at $\tfrac14$
+$\dfrac{1}{1 - \frac14 z^{-1}},\ |z| > \tfrac14$
+:::step Delay multiplies by $z^{-k}$
+$\dfrac{z^{-k}}{1 - \frac14 z^{-1}}$
+:::step $z^{-k}$ only adds trouble at $z = 0$, which is already outside $|z| > \tfrac14$
+ROC unchanged
+:::answer $\ans{|z| > 1/4}$. The delayed signal still runs forward in time, so its ROC is still outside the pole at $\tfrac14$. Trap: $|z| > 4$ uses $1/(1/4)$; the pole is at $\tfrac14$, not 4. (An **advance**, $k < 0$, would instead remove $z = \infty$ from the ROC, because $z^{|k|}$ blows up there.)
+```
+
+### Multiply by $a^n$: the z-plane is stretched
+
+$$\sum_n a^n x[n]\,z^{-n} = \sum_n x[n]\left(\frac{z}{a}\right)^{-n} = X\!\left(\frac{z}{a}\right)$$
+
+Wherever $X$ had $z$, write $z/a$. A pole of $X$ at $z = p$ moves to $z = ap$, and the ROC is stretched by $|a|$.
+
+```example Get a^n u[n] from the step
+:::given $\given{u[n] \leftrightarrow \dfrac{z}{z-1}}$, $|z| > 1$
+:::find $\find{(0.5)^n u[n]}$
+:::step Replace $z$ by $z/0.5 = 2z$
+$\dfrac{2z}{2z - 1}$
+:::step Divide top and bottom by 2
+$\dfrac{z}{z - 0.5}$
+:::step ROC: $|2z| > 1$
+$|z| > 0.5$
+:::answer $\ans{\dfrac{z}{z - 0.5},\ |z| > 0.5}$: the same as Pair 3 ✓. In the same way, $r^n\cos(\omega_0 n)u[n]$ (a dying wave) has its poles pulled in from the unit circle to radius $r$.
+```
+
+### Multiply by $n$: differentiate
+
+Differentiate the definition with respect to $z$. The derivative of $z^{-n}$ is $-n\,z^{-n-1}$:
+
+$$\frac{dX}{dz} = \sum_n x[n]\,(-n)\,z^{-n-1}$$
+
+Multiply both sides by $-z$; the $z^{-1}$ goes and the minus signs cancel:
+
+$$-z\frac{dX}{dz} = \sum_n n\,x[n]\,z^{-n}$$
+
+So $n\,x[n] \leftrightarrow -z\,\dfrac{dX}{dz}$, same ROC. **Check** with Pair 5: for $X = \dfrac{z}{z-a}$, $\dfrac{dX}{dz} = \dfrac{(z - a) - z}{(z-a)^2} = \dfrac{-a}{(z-a)^2}$, and $-z\times\dfrac{-a}{(z-a)^2} = \dfrac{az}{(z-a)^2}$ ✓.
+
+### Time reversal: $z$ becomes $1/z$
+
+Let $y[n] = x[-n]$ (the signal played backwards). Put $m = -n$:
+
+$$Y(z) = \sum_n x[-n]\,z^{-n} = \sum_m x[m]\,z^{m} = \sum_m x[m]\,\left(\frac1z\right)^{-m} = X\!\left(\frac1z\right)$$
+
+The ROC is turned inside out: $|z| > a$ becomes $|1/z| > a$, that is $|z| < 1/a$. A forward signal becomes a backward one, and its ROC goes from outside a circle to inside one. We will use this for $(0.9)^{|n|}$ in the next lesson.
+
+### Convolution becomes multiplication
+
+The output of an LTI system is the convolution $y[n] = \sum_k x[k]\,h[n-k]$ (chapter 2), where $h[n]$ is the impulse response. Transform it and swap the order of the two sums:
+
+$$Y(z) = \sum_n\sum_k x[k]\,h[n-k]\,z^{-n} = \sum_k x[k]\left(\sum_n h[n-k]\,z^{-n}\right)$$
+
+The inner sum is the transform of $h$ delayed by $k$, which by the shift rule is $z^{-k}H(z)$:
+
+$$Y(z) = \sum_k x[k]\,z^{-k}H(z) = X(z)\,H(z)$$
+
+So the long flip-and-slide of convolution becomes one multiplication. $H(z) = Y(z)/X(z)$ is called the **system function** (transfer function).
+
+```example Convolution by multiplying polynomials
+:::given $\given{x = \{1, 1\}}$, $\given{h = \{1, 2\}}$, both starting at $n = 0$
+:::find $\find{y = x * h}$
+:::step Write the transforms
+$X = 1 + z^{-1}$, $H = 1 + 2z^{-1}$
+:::step Multiply: $1\times(1 + 2z^{-1})$
+$1 + 2z^{-1}$
+:::step $z^{-1}\times(1 + 2z^{-1})$
+$z^{-1} + 2z^{-2}$
+:::step Add
+$Y = 1 + 3z^{-1} + 2z^{-2}$
+:::answer $\ans{y = \{1, 3, 2\}}$. Check by direct convolution: $y[1] = x[0]h[1] + x[1]h[0] = 2 + 1 = 3$ ✓. Convolving short sequences is just multiplying polynomials in $z^{-1}$.
+```
+
+### Accumulation (running sum)
+
+A bank balance is the sum of all deposits so far: $y[n] = \sum_{k=-\infty}^{n} x[k]$. Today''s balance = yesterday''s balance + today''s deposit:
+
+$$y[n] - y[n-1] = x[n]$$
+
+Transform with the shift rule: $Y(z) - z^{-1}Y(z) = X(z)$, so
+
+$$Y(z) = \frac{X(z)}{1 - z^{-1}} = \frac{z}{z-1}X(z)$$
+
+That is the same as convolving with $u[n]$ (the step adds up everything before). Check: the running sum of $\delta[n]$ is $u[n]$, and $1\times\dfrac{z}{z-1}$ is indeed the step ✓.
+
+### Initial value theorem
+
+For a **causal** signal ($x[n] = 0$ for $n < 0$):
+
+$$X(z) = x[0] + x[1]z^{-1} + x[2]z^{-2} + \dots$$
+
+Let $z \to \infty$. Every term with $z^{-1}, z^{-2}, \dots$ goes to zero, and only $x[0]$ is left:
+
+$$x[0] = \lim_{z\to\infty} X(z)$$
+
+(Next: $x[1] = \lim_{z\to\infty} z\big(X(z) - x[0]\big)$, by the same trick.)
+
+### Final value theorem
+
+We want $x[\infty]$, the value the signal settles to. Look at the change from one sample to the next, $x[n] - x[n-1]$. By the shift rule its transform is $(1 - z^{-1})X(z)$:
+
+$$(1 - z^{-1})X(z) = \sum_{n=0}^{\infty}\big(x[n] - x[n-1]\big)z^{-n}$$
+
+Now put $z = 1$ (so every $z^{-n} = 1$). The right side becomes a sum of all the changes:
+
+$$(x[0] - 0) + (x[1] - x[0]) + (x[2] - x[1]) + \dots$$
+
+Everything cancels in pairs (like the steps of a staircase adding up to its total height), leaving the last value, $x[\infty]$. And near $z = 1$, $(1 - z^{-1}) = (z-1)/z$ behaves just like $(z - 1)$. So
+
+$$x[\infty] = \lim_{z\to1}(z - 1)X(z)$$
+
+**The condition:** putting $z = 1$ into the sum is allowed only if the sum converges there, which means the signal really does settle. In pole terms: all poles of $(z-1)X(z)$ must be **inside** the unit circle. (An honest note: a full proof of when the limit may be taken is beyond GATE; this is the reason in plain words.)
+
+![x[n] = 2(1 − 0.5^n)u[n] starts at 0 (initial value theorem) and settles at 2 (final value theorem)](fig:ss7-ivt-fvt)
+
+```example Both theorems on one signal
+:::given $\given{X(z) = \dfrac{z}{(z-1)(z-0.5)}}$, causal
+:::find $\find{x[0]}$ and $\find{x[\infty]}$
+:::step Initial value: for large $z$ the top grows like $z$, the bottom like $z^2$
+$X(z) \approx \dfrac{z}{z^2} = \dfrac1z \to 0$
+:::step So
+$x[0] = 0$
+:::step Final value: cancel $(z - 1)$
+$(z-1)X(z) = \dfrac{z}{z - 0.5}$
+:::step Its pole is at 0.5, inside the unit circle, so the theorem may be used. Put $z = 1$
+$\dfrac{1}{1 - 0.5} = \dfrac{1}{0.5}$
+:::step Divide
+$2$
+:::answer $\ans{x[0] = 0,\ x[\infty] = 2}$. The picture above shows this very signal: it starts at 0 and climbs to 2 ✓.
+```
+
+```watchout
+The final value theorem gives nonsense if the signal does not settle. For $X(z) = \dfrac{z}{z - 2}$, blindly putting $z = 1$ gives $(z-1)X(z) \to 0$, but $2^n$ grows to infinity. Always check the poles of $(z-1)X(z)$ first.
+```
+
+Every property is now derived; the list for revision:
 
 ```remember
+- **Linearity:** $\alpha x_1 + \beta x_2 \leftrightarrow \alpha X_1 + \beta X_2$ (ROC at least the overlap).
 - **Time shift:** $x[n - k] \leftrightarrow z^{-k}X(z)$ (delay by $k$).
-- **Convolution:** $x * h \leftrightarrow X(z)H(z)$.
-- **Scaling by $a^n$:** $a^nx[n] \leftrightarrow X(z/a)$.
+- **Scaling by $a^n$:** $a^nx[n] \leftrightarrow X(z/a)$ (poles move from $p$ to $ap$).
 - **Differentiation:** $nx[n] \leftrightarrow -z\dfrac{dX}{dz}$.
+- **Time reversal:** $x[-n] \leftrightarrow X(1/z)$ (ROC turned inside out).
+- **Convolution:** $x * h \leftrightarrow X(z)H(z)$.
+- **Accumulation:** $\sum_{k\le n}x[k] \leftrightarrow \dfrac{z}{z-1}X(z)$.
 - **Initial value:** $x[0] = \lim_{z\to\infty}X(z)$ (causal).
 - **Final value:** $x[\infty] = \lim_{z\to1}(z - 1)X(z)$ (if poles of $(z-1)X(z)$ are inside the unit circle).
 ```
 
-```example Delay through a system
-:::given
-$X(z) = 1 + 2z^{-1} + z^{-2}$; system $h[n] = \delta[n - 4]$.
-:::find
-$y[3]$.
-:::step Read $x$ from the powers of $z^{-1}$
-$x = \{1, 2, 1\}$ at $n = 0, 1, 2$
-:::step $H = z^{-4}$: delay by 4
-$y = \{1, 2, 1\}$ at $n = 4, 5, 6$
-:::answer
-**$y[3] = 0$.**
-```
+## Inverse z-transform: from $X(z)$ back to $x[n]$
 
-## Inverse z-transform
+There are three ways. Use the quickest one that works.
 
-Use **partial fractions of $X(z)/z$**, then match each term to $\dfrac{z}{z - a}$; or long division (power series) for a few samples.
+### Way 1: by inspection
+
+If $X(z)$ already looks like a table entry, just read it. $X(z) = \dfrac{3z}{z - 0.8}$, $|z| > 0.8$, is $3\,(0.8)^n u[n]$. $X(z) = 2 + z^{-3}$ is $2\delta[n] + \delta[n-3]$ (the labels tell you directly).
+
+### Way 2: partial fractions of $X(z)/z$
+
+Every table entry has a **$z$ on top**: $\dfrac{z}{z - a}$. So we want to break $X(z)$ into pieces of the form $\dfrac{Az}{z - a}$. The trick: first divide $X(z)$ by $z$, break $\dfrac{X(z)}{z}$ into simple pieces $\dfrac{A}{z - a}$, then multiply back by $z$. (If you split $X(z)$ itself you get $\dfrac{A}{z-a}$ with no $z$ on top, which is a delayed sequence: correct, but messier.)
+
+The **cover-up** rule finds each $A$: to get the number over $(z - a)$, cover up that factor and put $z = a$ in what is left.
 
 ```example Partial fractions
-:::given
-$X(z) = \dfrac{z}{(z - 1)(z - 0.5)}$, causal.
-:::find
-$x[n]$.
-:::step $\dfrac{X(z)}{z} = \dfrac{1}{(z - 1)(z - 0.5)} = \dfrac{A}{z - 1} + \dfrac{B}{z - 0.5}$
-$A = 2$, $B = -2$
-:::step $X(z) = \dfrac{2z}{z - 1} - \dfrac{2z}{z - 0.5}$
-two standard terms
-:::step Inverse
-$x[n] = 2[1 - (0.5)^n]u[n]$
-:::answer
-**$x[n] = 2(1 - 0.5^n)u[n]$** (rises to 2).
+:::given $\given{X(z) = \dfrac{z}{(z - 1)(z - 0.5)}}$, causal
+:::find $\find{x[n]}$
+:::step Divide by $z$
+$\dfrac{X(z)}{z} = \dfrac{1}{(z - 1)(z - 0.5)} = \dfrac{A}{z - 1} + \dfrac{B}{z - 0.5}$
+:::step $A$: cover up $(z - 1)$, put $z = 1$
+$\dfrac{1}{1 - 0.5} = \dfrac{1}{0.5} = 2$
+:::step $B$: cover up $(z - 0.5)$, put $z = 0.5$
+$\dfrac{1}{0.5 - 1} = \dfrac{1}{-0.5} = -2$
+:::step Multiply back by $z$
+$X(z) = \dfrac{2z}{z - 1} - \dfrac{2z}{z - 0.5}$
+:::step Causal, so both terms are right-sided: use Pairs 2 and 3
+$x[n] = 2u[n] - 2(0.5)^n u[n]$
+:::answer $\ans{x[n] = 2(1 - 0.5^n)u[n]}$ (rises to 2). Checks: $x[0] = 2(1 - 1) = 0$ ✓ (initial value theorem); $x[\infty] = 2$ ✓ (final value theorem).
 ```
 
-## Difference equations and transfer functions
+```example Partial fractions, two decaying terms
+:::given $\given{X(z) = \dfrac{3z^2 - z}{(z - 0.5)(z - 0.25)}}$, causal
+:::find $\find{x[n]}$
+:::step Divide by $z$
+$\dfrac{X(z)}{z} = \dfrac{3z - 1}{(z - 0.5)(z - 0.25)}$
+:::step $A$: cover up $(z - 0.5)$, put $z = 0.5$; top: $3\times0.5 - 1$
+$1.5 - 1 = 0.5$
+:::step Bottom: $0.5 - 0.25$
+$0.25$
+:::step $A = 0.5/0.25$
+$A = 2$
+:::step $B$: cover up $(z - 0.25)$, put $z = 0.25$; top: $3\times0.25 - 1$
+$0.75 - 1 = -0.25$
+:::step Bottom: $0.25 - 0.5$
+$-0.25$
+:::step $B = -0.25/(-0.25)$
+$B = 1$
+:::step Multiply back by $z$ and read the table
+$x[n] = 2(0.5)^n u[n] + (0.25)^n u[n]$
+:::answer $\ans{x[n] = [2(0.5)^n + (0.25)^n]u[n]}$. Check: $x[0] = 2 + 1 = 3$, and $\lim_{z\to\infty}X(z) = 3z^2/z^2 = 3$ ✓.
+```
 
-```formula
-$y[n] + a_1y[n-1] = b_0x[n]$ → $H(z) = \dfrac{Y(z)}{X(z)} = \dfrac{b_0}{1 + a_1z^{-1}} = \dfrac{b_0z}{z + a_1}$
-Pole at $z = -a_1$: stable if $|a_1| < 1$.
+```example A repeated pole
+:::given $\given{X(z) = \dfrac{z}{(z - 0.5)^2}}$, causal
+:::find $\find{x[n]}$
+:::step Pair 5 is $\dfrac{az}{(z - a)^2} \leftrightarrow n\,a^n u[n]$; here $a = 0.5$, so we need $0.5z$ on top
+$\dfrac{z}{(z-0.5)^2} = 2\times\dfrac{0.5z}{(z - 0.5)^2}$
+:::step Read Pair 5
+$x[n] = 2n(0.5)^n u[n]$
+:::answer $\ans{x[n] = 2n(0.5)^n u[n]}$: 0, 1, 1, 0.75, 0.5, … Check by the initial value theorem: $X \approx z/z^2 \to 0$, so $x[0] = 0$ ✓.
+```
+
+### Way 3: long division (power series)
+
+Since $X(z) = x[0] + x[1]z^{-1} + x[2]z^{-2} + \dots$, we can simply **divide** the top by the bottom and read the samples off the answer. It does not give a neat formula, but it is the fastest way to get the first few samples, and it needs no factorising. For a causal signal, divide so that the answer comes out in **falling** powers of $z$ ($z^0, z^{-1}, z^{-2}, \dots$).
+
+![Long division of z by z² − 1.5z + 0.5: the quotient z⁻¹ + 1.5z⁻² + 1.75z⁻³ + … lists the samples](fig:ss7-long-division)
+
+```example Long division, one step at a time
+:::given $\given{X(z) = \dfrac{z}{(z - 1)(z - 0.5)} = \dfrac{z}{z^2 - 1.5z + 0.5}}$, causal
+:::find $\find{x[0], x[1], x[2], x[3]}$
+:::step First term of the quotient: $z \div z^2$
+$z^{-1}$
+:::step Multiply it by the divisor
+$z^{-1}(z^2 - 1.5z + 0.5) = z - 1.5 + 0.5z^{-1}$
+:::step Subtract from $z$
+$z - (z - 1.5 + 0.5z^{-1}) = 1.5 - 0.5z^{-1}$
+:::step Next term: $1.5 \div z^2$
+$1.5z^{-2}$
+:::step Multiply it by the divisor
+$1.5z^{-2}(z^2 - 1.5z + 0.5) = 1.5 - 2.25z^{-1} + 0.75z^{-2}$
+:::step Subtract
+$(-0.5 + 2.25)z^{-1} - 0.75z^{-2} = 1.75z^{-1} - 0.75z^{-2}$
+:::step Next term: $1.75z^{-1} \div z^2$
+$1.75z^{-3}$
+:::step Quotient so far
+$X(z) = 0 + z^{-1} + 1.5z^{-2} + 1.75z^{-3} + \dots$
+:::answer $\ans{x[0] = 0,\ x[1] = 1,\ x[2] = 1.5,\ x[3] = 1.75}$. Check with the partial-fraction answer $2(1 - 0.5^n)$: $n = 3$ gives $2(1 - 0.125) = 1.75$ ✓.
+```
+
+For a **left-sided** signal (ROC inside a circle), divide the other way, so the answer comes out in **rising** powers of $z$ ($z^1, z^2, \dots$), which are the samples at $n = -1, -2, \dots$.
+
+```remember
+**Inverse z-transform:**
+- **Inspection:** match the table directly.
+- **Partial fractions of $X(z)/z$:** split, multiply back by $z$; then each $\dfrac{Az}{z - a}$ is $A\,a^n u[n]$ (if the ROC is outside that pole) or $-A\,a^n u[-n-1]$ (if inside).
+- **Long division:** divide top by bottom; the number in front of $z^{-n}$ is $x[n]$. Best for "find $x[2]$".
 ```
 
 ## How the exam asks it
 
 ```remember
-- $a^n u[n] \leftrightarrow \dfrac{z}{z - a}$, ROC $|z| > |a|$.
-- Delay by k samples: multiply by $z^{-k}$.
-- $\delta[n] \leftrightarrow 1$; $u[n] \leftrightarrow z/(z - 1)$.
-- Final value: $\lim_{z \to 1}(z - 1)X(z)$.
+- $X(z) = \sum x[n]z^{-n}$; on the unit circle $z = e^{j\omega}$ it is the DTFT.
+- $a^n u[n] \leftrightarrow \dfrac{z}{z - a}$, ROC $|z| > |a|$. The same formula with $|z| < |a|$ is $-a^nu[-n-1]$.
+- Delay by $k$ samples: multiply by $z^{-k}$.
+- $\delta[n] \leftrightarrow 1$; $u[n] \leftrightarrow z/(z - 1)$; $na^nu[n] \leftrightarrow az/(z-a)^2$.
+- Convolution ↔ multiplication: $Y(z) = X(z)H(z)$.
+- Initial value: $\lim_{z\to\infty}X(z)$. Final value: $\lim_{z \to 1}(z - 1)X(z)$, only if the signal settles.
+- Inverse: partial fractions of $X(z)/z$, or long division for a few samples.
+```
+
+```watchout
+- $\dfrac{z}{z + 1}$ is $(-1)^nu[n]$, not $u[n]$. The step is $\dfrac{z}{z - 1}$; $\dfrac{1}{z - 1}$ is the step **delayed by one** ($u[n-1]$).
+- Do partial fractions on $X(z)/z$, not on $X(z)$, or you lose the $z$ on top.
+- The same $X(z)$ is a different signal for a different ROC.
 ```
 
 **Typical GATE-style question:** The z-transform of x[n] = (0.5)^n u[n] is (A) z/(z − 0.5), |z| > 0.5 (B) z/(z − 0.5), |z| < 0.5 (C) 1/(z − 0.5) (D) z/(z + 0.5). Answer: (A)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg7-roc'), 1, 'Region of convergence and stability', 'The same formula X(z) can belong to two different signals, one running forward in time and one backward. The region of convergence (ROC) is the tie-breaker, and it also tells you at a glance whether the system is causal and whether it is stable.
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg7-transform') AND cs.slug = 'main'), 'ss7-taming', '<svg xmlns="http://www.w3.org/2000/svg" width="770" viewBox="0 0 770 228">
+<line x1="14.0" y1="168.0" x2="224.0" y2="168.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="226.0,168.0 220.0,165.0 220.0,171.0" fill="currentColor"/>
+<line x1="14.0" y1="168.0" x2="14.0" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="14.0,30.0 11.0,36.0 17.0,36.0" fill="currentColor"/>
+<text x="230.0" y="168.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">n</text>
+<text x="20.0" y="32.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">x[n] = (1.2)^n</text>
+<line x1="14.0" y1="165.0" x2="14.0" y2="171.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="14.0" y="181.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="107.0" y1="165.0" x2="107.0" y2="171.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="107.0" y="181.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4</text>
+<line x1="200.0" y1="165.0" x2="200.0" y2="171.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="200.0" y="181.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">8</text>
+<line x1="14.0" y1="168.0" x2="14.0" y2="140.2" stroke="#e5484d" stroke-width="1.6"/>
+<circle cx="14.0" cy="140.2" r="3.6" fill="#e5484d"/>
+<line x1="37.3" y1="168.0" x2="37.3" y2="134.6" stroke="#e5484d" stroke-width="1.6"/>
+<circle cx="37.3" cy="134.6" r="3.6" fill="#e5484d"/>
+<line x1="60.5" y1="168.0" x2="60.5" y2="127.9" stroke="#e5484d" stroke-width="1.6"/>
+<circle cx="60.5" cy="127.9" r="3.6" fill="#e5484d"/>
+<line x1="83.8" y1="168.0" x2="83.8" y2="119.9" stroke="#e5484d" stroke-width="1.6"/>
+<circle cx="83.8" cy="119.9" r="3.6" fill="#e5484d"/>
+<line x1="107.0" y1="168.0" x2="107.0" y2="110.3" stroke="#e5484d" stroke-width="1.6"/>
+<circle cx="107.0" cy="110.3" r="3.6" fill="#e5484d"/>
+<line x1="130.3" y1="168.0" x2="130.3" y2="98.8" stroke="#e5484d" stroke-width="1.6"/>
+<circle cx="130.3" cy="98.8" r="3.6" fill="#e5484d"/>
+<line x1="153.5" y1="168.0" x2="153.5" y2="84.9" stroke="#e5484d" stroke-width="1.6"/>
+<circle cx="153.5" cy="84.9" r="3.6" fill="#e5484d"/>
+<line x1="176.8" y1="168.0" x2="176.8" y2="68.3" stroke="#e5484d" stroke-width="1.6"/>
+<circle cx="176.8" cy="68.3" r="3.6" fill="#e5484d"/>
+<line x1="200.0" y1="168.0" x2="200.0" y2="48.4" stroke="#e5484d" stroke-width="1.6"/>
+<circle cx="200.0" cy="48.4" r="3.6" fill="#e5484d"/>
+<line x1="269.0" y1="168.0" x2="479.0" y2="168.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="481.0,168.0 475.0,165.0 475.0,171.0" fill="currentColor"/>
+<line x1="269.0" y1="168.0" x2="269.0" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="269.0,30.0 266.0,36.0 272.0,36.0" fill="currentColor"/>
+<text x="485.0" y="168.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">n</text>
+<text x="275.0" y="32.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">weight r^(-n), r = 1.5</text>
+<line x1="269.0" y1="165.0" x2="269.0" y2="171.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="269.0" y="181.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="362.0" y1="165.0" x2="362.0" y2="171.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="362.0" y="181.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4</text>
+<line x1="455.0" y1="165.0" x2="455.0" y2="171.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="455.0" y="181.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">8</text>
+<line x1="269.0" y1="168.0" x2="269.0" y2="65.6" stroke="#8e4ec6" stroke-width="1.6"/>
+<circle cx="269.0" cy="65.6" r="3.6" fill="#8e4ec6"/>
+<line x1="292.3" y1="168.0" x2="292.3" y2="99.7" stroke="#8e4ec6" stroke-width="1.6"/>
+<circle cx="292.3" cy="99.7" r="3.6" fill="#8e4ec6"/>
+<line x1="315.5" y1="168.0" x2="315.5" y2="122.5" stroke="#8e4ec6" stroke-width="1.6"/>
+<circle cx="315.5" cy="122.5" r="3.6" fill="#8e4ec6"/>
+<line x1="338.8" y1="168.0" x2="338.8" y2="137.7" stroke="#8e4ec6" stroke-width="1.6"/>
+<circle cx="338.8" cy="137.7" r="3.6" fill="#8e4ec6"/>
+<line x1="362.0" y1="168.0" x2="362.0" y2="147.8" stroke="#8e4ec6" stroke-width="1.6"/>
+<circle cx="362.0" cy="147.8" r="3.6" fill="#8e4ec6"/>
+<line x1="385.3" y1="168.0" x2="385.3" y2="154.5" stroke="#8e4ec6" stroke-width="1.6"/>
+<circle cx="385.3" cy="154.5" r="3.6" fill="#8e4ec6"/>
+<line x1="408.5" y1="168.0" x2="408.5" y2="159.0" stroke="#8e4ec6" stroke-width="1.6"/>
+<circle cx="408.5" cy="159.0" r="3.6" fill="#8e4ec6"/>
+<line x1="431.8" y1="168.0" x2="431.8" y2="162.0" stroke="#8e4ec6" stroke-width="1.6"/>
+<circle cx="431.8" cy="162.0" r="3.6" fill="#8e4ec6"/>
+<line x1="455.0" y1="168.0" x2="455.0" y2="164.0" stroke="#8e4ec6" stroke-width="1.6"/>
+<circle cx="455.0" cy="164.0" r="3.6" fill="#8e4ec6"/>
+<line x1="524.0" y1="168.0" x2="734.0" y2="168.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="736.0,168.0 730.0,165.0 730.0,171.0" fill="currentColor"/>
+<line x1="524.0" y1="168.0" x2="524.0" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="524.0,30.0 521.0,36.0 527.0,36.0" fill="currentColor"/>
+<text x="740.0" y="168.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">n</text>
+<text x="530.0" y="32.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">x[n] r^(-n) = (0.8)^n</text>
+<line x1="524.0" y1="165.0" x2="524.0" y2="171.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="524.0" y="181.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="617.0" y1="165.0" x2="617.0" y2="171.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="617.0" y="181.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4</text>
+<line x1="710.0" y1="165.0" x2="710.0" y2="171.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="710.0" y="181.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">8</text>
+<line x1="524.0" y1="168.0" x2="524.0" y2="65.6" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="524.0" cy="65.6" r="3.6" fill="#1f9d55"/>
+<line x1="547.3" y1="168.0" x2="547.3" y2="86.1" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="547.3" cy="86.1" r="3.6" fill="#1f9d55"/>
+<line x1="570.5" y1="168.0" x2="570.5" y2="102.5" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="570.5" cy="102.5" r="3.6" fill="#1f9d55"/>
+<line x1="593.8" y1="168.0" x2="593.8" y2="115.6" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="593.8" cy="115.6" r="3.6" fill="#1f9d55"/>
+<line x1="617.0" y1="168.0" x2="617.0" y2="126.1" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="617.0" cy="126.1" r="3.6" fill="#1f9d55"/>
+<line x1="640.3" y1="168.0" x2="640.3" y2="134.4" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="640.3" cy="134.4" r="3.6" fill="#1f9d55"/>
+<line x1="663.5" y1="168.0" x2="663.5" y2="141.2" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="663.5" cy="141.2" r="3.6" fill="#1f9d55"/>
+<line x1="686.8" y1="168.0" x2="686.8" y2="146.5" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="686.8" cy="146.5" r="3.6" fill="#1f9d55"/>
+<line x1="710.0" y1="168.0" x2="710.0" y2="150.8" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="710.0" cy="150.8" r="3.6" fill="#1f9d55"/>
+<text x="250.0" y="105.0" font-size="22" text-anchor="middle" dominant-baseline="middle" fill="currentColor">×</text>
+<text x="505.0" y="105.0" font-size="22" text-anchor="middle" dominant-baseline="middle" fill="currentColor">=</text>
+<text x="130.0" y="212.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">grows: its sum blows up</text>
+<text x="385.0" y="212.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">taming weight: shrinks fast</text>
+<text x="640.0" y="212.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">decays: sum = 1/(1 − 0.8) = 5</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg7-transform') AND cs.slug = 'main'), 'ss7-z-plane', '<svg xmlns="http://www.w3.org/2000/svg" width="760" viewBox="0 0 760 350">
+<line x1="100.0" y1="185.0" x2="400.0" y2="185.0" stroke="currentColor" stroke-width="1.1"/>
+<polygon points="402.0,185.0 396.0,182.0 396.0,188.0" fill="currentColor"/>
+<line x1="250.0" y1="335.0" x2="250.0" y2="35.0" stroke="currentColor" stroke-width="1.1"/>
+<polygon points="250.0,33.0 247.0,39.0 253.0,39.0" fill="currentColor"/>
+<circle cx="250.0" cy="185.0" r="95.0" stroke="#1f9d55" stroke-width="1.3" fill="none" stroke-dasharray="5 4"/>
+<text x="400.0" y="173.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">Re</text>
+<text x="256.0" y="39.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">Im</text>
+<circle cx="250.0" cy="185.0" r="95.0" stroke="#1f9d55" stroke-width="2.2" fill="none"/>
+<line x1="250.0" y1="185.0" x2="336.2" y2="89.3" stroke="#2f6bff" stroke-width="2.2"/><polygon points="342.2,82.6 339.2,92.0 333.1,86.6" fill="#2f6bff"/>
+<circle cx="342.2" cy="82.6" r="4.5" fill="#2f6bff"/>
+<text x="350.2" y="74.6" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-style="italic">z = r e^(jω)</text>
+<text x="279.5" y="130.9" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-style="italic">r</text>
+<path d="M282.0 185.0 A32 32 0 0 0 271.4 161.2" stroke="#d9822b" stroke-width="1.8" fill="none"/>
+<text x="294.0" y="170.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-style="italic">ω</text>
+<circle cx="345.0" cy="185.0" r="4" fill="#1f9d55"/>
+<text x="351.0" y="201.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">z = 1: ω = 0 (DC)</text>
+<circle cx="155.0" cy="185.0" r="4" fill="#1f9d55"/>
+<text x="149.0" y="201.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">z = −1: ω = π (fastest)</text>
+<circle cx="250.0" cy="90.0" r="4" fill="#1f9d55"/>
+<text x="258.0" y="86.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">z = j: ω = π/2</text>
+<text x="210.0" y="230.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">inside: r &lt; 1</text>
+<text x="142.0" y="313.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">outside: r &gt; 1</text>
+<text x="330.0" y="281.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">unit circle r = 1</text>
+<text x="455.0" y="80.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">r = |z|: distance from the centre</text>
+<text x="455.0" y="97.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">(how fast the weight r^(-n) shrinks)</text>
+<text x="455.0" y="114.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor"></text>
+<text x="455.0" y="131.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">ω: the angle, in radians per sample</text>
+<text x="455.0" y="148.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">(the frequency of the wave)</text>
+<text x="455.0" y="165.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor"></text>
+<text x="455.0" y="182.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">on the unit circle (r = 1):</text>
+<text x="455.0" y="199.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">X(z) becomes the DTFT X(e^(jω))</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg7-transform') AND cs.slug = 'main'), 'ss7-same-formula', '<svg xmlns="http://www.w3.org/2000/svg" width="720" viewBox="0 0 720 440">
+<line x1="24.0" y1="123.1" x2="324.0" y2="123.1" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="326.0,123.1 320.0,120.1 320.0,126.1" fill="currentColor"/>
+<line x1="141.6" y1="138.0" x2="141.6" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="141.6,20.0 138.6,26.0 144.6,26.0" fill="currentColor"/>
+<text x="330.0" y="123.1" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">n</text>
+<text x="147.6" y="22.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">a^n u[n]</text>
+<line x1="37.1" y1="120.1" x2="37.1" y2="126.1" stroke="currentColor" stroke-width="1.2"/>
+<text x="37.1" y="136.1" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−4</text>
+<line x1="141.6" y1="120.1" x2="141.6" y2="126.1" stroke="currentColor" stroke-width="1.2"/>
+<text x="141.6" y="136.1" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="246.1" y1="120.1" x2="246.1" y2="126.1" stroke="currentColor" stroke-width="1.2"/>
+<text x="246.1" y="136.1" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4</text>
+<circle cx="37.1" cy="123.1" r="3.6" fill="#1f9d55"/>
+<circle cx="63.2" cy="123.1" r="3.6" fill="#1f9d55"/>
+<circle cx="89.3" cy="123.1" r="3.6" fill="#1f9d55"/>
+<circle cx="115.4" cy="123.1" r="3.6" fill="#1f9d55"/>
+<line x1="141.6" y1="123.1" x2="141.6" y2="48.6" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="141.6" cy="48.6" r="3.6" fill="#1f9d55"/>
+<line x1="167.7" y1="123.1" x2="167.7" y2="63.5" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="167.7" cy="63.5" r="3.6" fill="#1f9d55"/>
+<line x1="193.8" y1="123.1" x2="193.8" y2="75.4" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="193.8" cy="75.4" r="3.6" fill="#1f9d55"/>
+<line x1="219.9" y1="123.1" x2="219.9" y2="85.0" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="219.9" cy="85.0" r="3.6" fill="#1f9d55"/>
+<line x1="246.1" y1="123.1" x2="246.1" y2="92.6" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="246.1" cy="92.6" r="3.6" fill="#1f9d55"/>
+<line x1="272.2" y1="123.1" x2="272.2" y2="98.7" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="272.2" cy="98.7" r="3.6" fill="#1f9d55"/>
+<line x1="298.3" y1="123.1" x2="298.3" y2="103.6" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="298.3" cy="103.6" r="3.6" fill="#1f9d55"/>
+<line x1="384.0" y1="50.2" x2="684.0" y2="50.2" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="686.0,50.2 680.0,47.2 680.0,53.2" fill="currentColor"/>
+<line x1="541.9" y1="138.0" x2="541.9" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="541.9,20.0 538.9,26.0 544.9,26.0" fill="currentColor"/>
+<text x="690.0" y="50.2" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">n</text>
+<text x="547.9" y="22.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">−a^n u[−n−1]</text>
+<line x1="427.1" y1="47.2" x2="427.1" y2="53.2" stroke="currentColor" stroke-width="1.2"/>
+<text x="427.1" y="63.2" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−4</text>
+<line x1="541.9" y1="47.2" x2="541.9" y2="53.2" stroke="currentColor" stroke-width="1.2"/>
+<text x="541.9" y="63.2" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="656.8" y1="47.2" x2="656.8" y2="53.2" stroke="currentColor" stroke-width="1.2"/>
+<text x="656.8" y="63.2" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4</text>
+<line x1="398.4" y1="50.2" x2="398.4" y2="153.2" stroke="#8e4ec6" stroke-width="1.6"/>
+<circle cx="398.4" cy="153.2" r="3.6" fill="#8e4ec6"/>
+<line x1="427.1" y1="50.2" x2="427.1" y2="132.6" stroke="#8e4ec6" stroke-width="1.6"/>
+<circle cx="427.1" cy="132.6" r="3.6" fill="#8e4ec6"/>
+<line x1="455.8" y1="50.2" x2="455.8" y2="116.2" stroke="#8e4ec6" stroke-width="1.6"/>
+<circle cx="455.8" cy="116.2" r="3.6" fill="#8e4ec6"/>
+<line x1="484.5" y1="50.2" x2="484.5" y2="103.0" stroke="#8e4ec6" stroke-width="1.6"/>
+<circle cx="484.5" cy="103.0" r="3.6" fill="#8e4ec6"/>
+<line x1="513.2" y1="50.2" x2="513.2" y2="92.4" stroke="#8e4ec6" stroke-width="1.6"/>
+<circle cx="513.2" cy="92.4" r="3.6" fill="#8e4ec6"/>
+<circle cx="541.9" cy="50.2" r="3.6" fill="#8e4ec6"/>
+<circle cx="570.6" cy="50.2" r="3.6" fill="#8e4ec6"/>
+<circle cx="599.3" cy="50.2" r="3.6" fill="#8e4ec6"/>
+<circle cx="628.1" cy="50.2" r="3.6" fill="#8e4ec6"/>
+<circle cx="656.8" cy="50.2" r="3.6" fill="#8e4ec6"/>
+<text x="175.0" y="172.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">right-sided: starts at n = 0, runs to +∞</text>
+<text x="535.0" y="172.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">left-sided: lives at n ≤ −1, runs to −∞</text>
+<path d="M85.0 228.0 h180.0 v180.0 h-180.0 Z M125.0 318.0 a50.0 50.0 0 1 0 100.0 0 a50.0 50.0 0 1 0 -100.0 0 Z" fill="#1f9d55" fill-rule="evenodd" opacity="0.16"/>
+<line x1="85.0" y1="318.0" x2="265.0" y2="318.0" stroke="currentColor" stroke-width="1.1"/>
+<polygon points="267.0,318.0 261.0,315.0 261.0,321.0" fill="currentColor"/>
+<line x1="175.0" y1="408.0" x2="175.0" y2="228.0" stroke="currentColor" stroke-width="1.1"/>
+<polygon points="175.0,226.0 172.0,232.0 178.0,232.0" fill="currentColor"/>
+<circle cx="175.0" cy="318.0" r="62.0" stroke="currentColor" stroke-width="1.3" fill="none" stroke-dasharray="5 4"/>
+<text x="261.0" y="331.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">Re</text>
+<text x="181.0" y="232.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">Im</text>
+<circle cx="175.0" cy="318.0" r="50.0" stroke="#1f9d55" stroke-width="1.6" fill="none"/>
+<line x1="219.0" y1="312.0" x2="231.0" y2="324.0" stroke="#1f9d55" stroke-width="2.4"/><line x1="219.0" y1="324.0" x2="231.0" y2="312.0" stroke="#1f9d55" stroke-width="2.4"/>
+<circle cx="175.0" cy="318.0" r="5.5" stroke="#1f9d55" stroke-width="2.2" fill="none"/>
+<text x="217.0" y="305.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">0.8</text>
+<text x="175.0" y="422.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">ROC |z| &gt; 0.8 (outside the pole)</text>
+<circle cx="535.0" cy="318.0" r="50.0" fill="#8e4ec6" opacity="0.16" stroke="none"/>
+<line x1="445.0" y1="318.0" x2="625.0" y2="318.0" stroke="currentColor" stroke-width="1.1"/>
+<polygon points="627.0,318.0 621.0,315.0 621.0,321.0" fill="currentColor"/>
+<line x1="535.0" y1="408.0" x2="535.0" y2="228.0" stroke="currentColor" stroke-width="1.1"/>
+<polygon points="535.0,226.0 532.0,232.0 538.0,232.0" fill="currentColor"/>
+<circle cx="535.0" cy="318.0" r="62.0" stroke="currentColor" stroke-width="1.3" fill="none" stroke-dasharray="5 4"/>
+<text x="621.0" y="331.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">Re</text>
+<text x="541.0" y="232.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">Im</text>
+<circle cx="535.0" cy="318.0" r="50.0" stroke="#8e4ec6" stroke-width="1.6" fill="none"/>
+<line x1="579.0" y1="312.0" x2="591.0" y2="324.0" stroke="#8e4ec6" stroke-width="2.4"/><line x1="579.0" y1="324.0" x2="591.0" y2="312.0" stroke="#8e4ec6" stroke-width="2.4"/>
+<circle cx="535.0" cy="318.0" r="5.5" stroke="#8e4ec6" stroke-width="2.2" fill="none"/>
+<text x="577.0" y="305.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">0.8</text>
+<text x="535.0" y="422.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">ROC |z| &lt; 0.8 (inside the pole)</text>
+<text x="355.0" y="197.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">both have the same X(z) = z / (z − 0.8)</text>
+<text x="355.0" y="214.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(a = 0.8; dashed circle = unit circle; x = pole, o = zero)</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg7-transform') AND cs.slug = 'main'), 'ss7-cos-poles', '<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 250">
+<line x1="14.0" y1="114.0" x2="364.0" y2="114.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="366.0,114.0 360.0,111.0 360.0,117.0" fill="currentColor"/>
+<line x1="14.0" y1="188.0" x2="14.0" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="14.0,30.0 11.0,36.0 17.0,36.0" fill="currentColor"/>
+<text x="370.0" y="114.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">n</text>
+<text x="20.0" y="32.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">cos(πn/3) u[n]</text>
+<line x1="14.0" y1="111.0" x2="14.0" y2="117.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="14.0" y="127.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="175.9" y1="111.0" x2="175.9" y2="117.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="175.9" y="127.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">6</text>
+<line x1="337.8" y1="111.0" x2="337.8" y2="117.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="337.8" y="127.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">12</text>
+<line x1="14.0" y1="114.0" x2="14.0" y2="54.8" stroke="#2f6bff" stroke-width="1.6"/>
+<circle cx="14.0" cy="54.8" r="3.6" fill="#2f6bff"/>
+<line x1="41.0" y1="114.0" x2="41.0" y2="84.4" stroke="#2f6bff" stroke-width="1.6"/>
+<circle cx="41.0" cy="84.4" r="3.6" fill="#2f6bff"/>
+<line x1="68.0" y1="114.0" x2="68.0" y2="143.6" stroke="#2f6bff" stroke-width="1.6"/>
+<circle cx="68.0" cy="143.6" r="3.6" fill="#2f6bff"/>
+<line x1="95.0" y1="114.0" x2="95.0" y2="173.2" stroke="#2f6bff" stroke-width="1.6"/>
+<circle cx="95.0" cy="173.2" r="3.6" fill="#2f6bff"/>
+<line x1="121.9" y1="114.0" x2="121.9" y2="143.6" stroke="#2f6bff" stroke-width="1.6"/>
+<circle cx="121.9" cy="143.6" r="3.6" fill="#2f6bff"/>
+<line x1="148.9" y1="114.0" x2="148.9" y2="84.4" stroke="#2f6bff" stroke-width="1.6"/>
+<circle cx="148.9" cy="84.4" r="3.6" fill="#2f6bff"/>
+<line x1="175.9" y1="114.0" x2="175.9" y2="54.8" stroke="#2f6bff" stroke-width="1.6"/>
+<circle cx="175.9" cy="54.8" r="3.6" fill="#2f6bff"/>
+<line x1="202.9" y1="114.0" x2="202.9" y2="84.4" stroke="#2f6bff" stroke-width="1.6"/>
+<circle cx="202.9" cy="84.4" r="3.6" fill="#2f6bff"/>
+<line x1="229.9" y1="114.0" x2="229.9" y2="143.6" stroke="#2f6bff" stroke-width="1.6"/>
+<circle cx="229.9" cy="143.6" r="3.6" fill="#2f6bff"/>
+<line x1="256.9" y1="114.0" x2="256.9" y2="173.2" stroke="#2f6bff" stroke-width="1.6"/>
+<circle cx="256.9" cy="173.2" r="3.6" fill="#2f6bff"/>
+<line x1="283.8" y1="114.0" x2="283.8" y2="143.6" stroke="#2f6bff" stroke-width="1.6"/>
+<circle cx="283.8" cy="143.6" r="3.6" fill="#2f6bff"/>
+<line x1="310.8" y1="114.0" x2="310.8" y2="84.4" stroke="#2f6bff" stroke-width="1.6"/>
+<circle cx="310.8" cy="84.4" r="3.6" fill="#2f6bff"/>
+<line x1="337.8" y1="114.0" x2="337.8" y2="54.8" stroke="#2f6bff" stroke-width="1.6"/>
+<circle cx="337.8" cy="54.8" r="3.6" fill="#2f6bff"/>
+<text x="190.0" y="222.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">repeats every 6 samples; never dies out</text>
+<line x1="455.0" y1="120.0" x2="665.0" y2="120.0" stroke="currentColor" stroke-width="1.1"/>
+<polygon points="667.0,120.0 661.0,117.0 661.0,123.0" fill="currentColor"/>
+<line x1="560.0" y1="225.0" x2="560.0" y2="15.0" stroke="currentColor" stroke-width="1.1"/>
+<polygon points="560.0,13.0 557.0,19.0 563.0,19.0" fill="currentColor"/>
+<circle cx="560.0" cy="120.0" r="80.0" stroke="currentColor" stroke-width="1.3" fill="none" stroke-dasharray="5 4"/>
+<text x="661.0" y="133.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">Re</text>
+<text x="566.0" y="19.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">Im</text>
+<line x1="594.0" y1="44.7" x2="606.0" y2="56.7" stroke="#e5484d" stroke-width="2.4"/><line x1="594.0" y1="56.7" x2="606.0" y2="44.7" stroke="#e5484d" stroke-width="2.4"/>
+<line x1="594.0" y1="183.3" x2="606.0" y2="195.3" stroke="#e5484d" stroke-width="2.4"/><line x1="594.0" y1="195.3" x2="606.0" y2="183.3" stroke="#e5484d" stroke-width="2.4"/>
+<text x="610.0" y="42.7" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">pole e^(jπ/3)</text>
+<text x="610.0" y="199.3" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">pole e^(−jπ/3)</text>
+<circle cx="560.0" cy="120.0" r="5.5" stroke="#2f6bff" stroke-width="2.2" fill="none"/>
+<circle cx="600.0" cy="120.0" r="5.5" stroke="#2f6bff" stroke-width="2.2" fill="none"/>
+<text x="552.0" y="136.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">zero 0</text>
+<text x="600.0" y="138.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">zero 0.5</text>
+<text x="560.0" y="238.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">poles ON the unit circle, at angle ±ω₀</text>
+</svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg7-transform') AND cs.slug = 'main'), 'ss7-shift', '<svg xmlns="http://www.w3.org/2000/svg" width="720" viewBox="0 0 720 232">
+<line x1="14.0" y1="148.0" x2="284.0" y2="148.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="286.0,148.0 280.0,145.0 280.0,151.0" fill="currentColor"/>
+<line x1="35.3" y1="148.0" x2="35.3" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="35.3,30.0 32.3,36.0 38.3,36.0" fill="currentColor"/>
+<text x="290.0" y="148.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">n</text>
+<text x="41.3" y="32.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">x[n]</text>
+<line x1="35.3" y1="145.0" x2="35.3" y2="151.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="35.3" y="161.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="77.9" y1="145.0" x2="77.9" y2="151.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="77.9" y="161.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="120.6" y1="145.0" x2="120.6" y2="151.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="120.6" y="161.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="163.2" y1="145.0" x2="163.2" y2="151.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="163.2" y="161.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3</text>
+<line x1="205.8" y1="145.0" x2="205.8" y2="151.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="205.8" y="161.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4</text>
+<line x1="248.4" y1="145.0" x2="248.4" y2="151.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="248.4" y="161.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">5</text>
+<line x1="35.3" y1="148.0" x2="35.3" y2="103.0" stroke="#2f6bff" stroke-width="1.6"/>
+<circle cx="35.3" cy="103.0" r="3.6" fill="#2f6bff"/>
+<line x1="77.9" y1="148.0" x2="77.9" y2="58.0" stroke="#2f6bff" stroke-width="1.6"/>
+<circle cx="77.9" cy="58.0" r="3.6" fill="#2f6bff"/>
+<line x1="120.6" y1="148.0" x2="120.6" y2="103.0" stroke="#2f6bff" stroke-width="1.6"/>
+<circle cx="120.6" cy="103.0" r="3.6" fill="#2f6bff"/>
+<line x1="404.0" y1="148.0" x2="674.0" y2="148.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="676.0,148.0 670.0,145.0 670.0,151.0" fill="currentColor"/>
+<line x1="425.3" y1="148.0" x2="425.3" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="425.3,30.0 422.3,36.0 428.3,36.0" fill="currentColor"/>
+<text x="680.0" y="148.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">n</text>
+<text x="431.3" y="32.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">y[n] = x[n − 2]</text>
+<line x1="425.3" y1="145.0" x2="425.3" y2="151.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="425.3" y="161.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="467.9" y1="145.0" x2="467.9" y2="151.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="467.9" y="161.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="510.6" y1="145.0" x2="510.6" y2="151.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="510.6" y="161.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="553.2" y1="145.0" x2="553.2" y2="151.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="553.2" y="161.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3</text>
+<line x1="595.8" y1="145.0" x2="595.8" y2="151.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="595.8" y="161.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4</text>
+<line x1="638.4" y1="145.0" x2="638.4" y2="151.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="638.4" y="161.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">5</text>
+<line x1="510.6" y1="148.0" x2="510.6" y2="103.0" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="510.6" cy="103.0" r="3.6" fill="#1f9d55"/>
+<line x1="553.2" y1="148.0" x2="553.2" y2="58.0" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="553.2" cy="58.0" r="3.6" fill="#1f9d55"/>
+<line x1="595.8" y1="148.0" x2="595.8" y2="103.0" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="595.8" cy="103.0" r="3.6" fill="#1f9d55"/>
+<line x1="305.0" y1="95.0" x2="371.0" y2="95.0" stroke="#d9822b" stroke-width="2.2"/><polygon points="380.0,95.0 371.0,99.0 371.0,91.0" fill="#d9822b"/>
+<text x="342.0" y="80.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">delay 2</text>
+<text x="150.0" y="192.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">X(z) = 1 + 2z⁻¹ + z⁻²</text>
+<text x="540.0" y="192.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">Y(z) = z⁻² + 2z⁻³ + z⁻⁴ = z⁻² X(z)</text>
+<text x="345.0" y="218.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">every sample moves 2 places right, so every power of z⁻¹ goes up by 2</text>
+</svg>
+', 5) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg7-transform') AND cs.slug = 'main'), 'ss7-ivt-fvt', '<svg xmlns="http://www.w3.org/2000/svg" width="560" viewBox="0 0 560 250">
+<line x1="14.0" y1="178.0" x2="504.0" y2="178.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="506.0,178.0 500.0,175.0 500.0,181.0" fill="currentColor"/>
+<line x1="14.0" y1="178.0" x2="14.0" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="14.0,20.0 11.0,26.0 17.0,26.0" fill="currentColor"/>
+<text x="510.0" y="178.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">n</text>
+<text x="20.0" y="22.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">x[n] = 2(1 − 0.5^n) u[n]</text>
+<line x1="14.0" y1="175.0" x2="14.0" y2="181.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="14.0" y="191.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="104.6" y1="175.0" x2="104.6" y2="181.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="104.6" y="191.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="195.1" y1="175.0" x2="195.1" y2="181.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="195.1" y="191.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4</text>
+<line x1="285.7" y1="175.0" x2="285.7" y2="181.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="285.7" y="191.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">6</text>
+<line x1="376.3" y1="175.0" x2="376.3" y2="181.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="376.3" y="191.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">8</text>
+<line x1="466.8" y1="175.0" x2="466.8" y2="181.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="466.8" y="191.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">10</text>
+<circle cx="14.0" cy="178.0" r="3.6" fill="#2f6bff"/>
+<line x1="59.3" y1="178.0" x2="59.3" y2="116.3" stroke="#2f6bff" stroke-width="1.6"/>
+<circle cx="59.3" cy="116.3" r="3.6" fill="#2f6bff"/>
+<line x1="104.6" y1="178.0" x2="104.6" y2="85.5" stroke="#2f6bff" stroke-width="1.6"/>
+<circle cx="104.6" cy="85.5" r="3.6" fill="#2f6bff"/>
+<line x1="149.8" y1="178.0" x2="149.8" y2="70.1" stroke="#2f6bff" stroke-width="1.6"/>
+<circle cx="149.8" cy="70.1" r="3.6" fill="#2f6bff"/>
+<line x1="195.1" y1="178.0" x2="195.1" y2="62.4" stroke="#2f6bff" stroke-width="1.6"/>
+<circle cx="195.1" cy="62.4" r="3.6" fill="#2f6bff"/>
+<line x1="240.4" y1="178.0" x2="240.4" y2="58.5" stroke="#2f6bff" stroke-width="1.6"/>
+<circle cx="240.4" cy="58.5" r="3.6" fill="#2f6bff"/>
+<line x1="285.7" y1="178.0" x2="285.7" y2="56.6" stroke="#2f6bff" stroke-width="1.6"/>
+<circle cx="285.7" cy="56.6" r="3.6" fill="#2f6bff"/>
+<line x1="331.0" y1="178.0" x2="331.0" y2="55.6" stroke="#2f6bff" stroke-width="1.6"/>
+<circle cx="331.0" cy="55.6" r="3.6" fill="#2f6bff"/>
+<line x1="376.3" y1="178.0" x2="376.3" y2="55.1" stroke="#2f6bff" stroke-width="1.6"/>
+<circle cx="376.3" cy="55.1" r="3.6" fill="#2f6bff"/>
+<line x1="421.5" y1="178.0" x2="421.5" y2="54.9" stroke="#2f6bff" stroke-width="1.6"/>
+<circle cx="421.5" cy="54.9" r="3.6" fill="#2f6bff"/>
+<line x1="466.8" y1="178.0" x2="466.8" y2="54.8" stroke="#2f6bff" stroke-width="1.6"/>
+<circle cx="466.8" cy="54.8" r="3.6" fill="#2f6bff"/>
+<line x1="14.0" y1="54.7" x2="484.9" y2="54.7" stroke="#1f9d55" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="484.9" y="42.7" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#1f9d55">final value 2 = lim (z − 1)X(z) as z → 1</text>
+<line x1="59.3" y1="212.0" x2="25.1" y2="189.0" stroke="#d9822b" stroke-width="1.8"/><polygon points="17.6,184.0 27.4,185.7 22.8,192.4" fill="#d9822b"/>
+<text x="63.8" y="216.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#d9822b">start: x[0] = 0 = lim X(z) as z → ∞</text>
+</svg>
+', 6) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg7-transform') AND cs.slug = 'main'), 'ss7-long-division', '<svg xmlns="http://www.w3.org/2000/svg" width="790" viewBox="0 0 790 275">
+<text x="220.0" y="30.0" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">z⁻¹  +  1.5z⁻²  +  1.75z⁻³  +  ...</text>
+<line x1="210.0" y1="46.0" x2="570.0" y2="46.0" stroke="currentColor" stroke-width="1.4"/>
+<path d="M202.0 78 Q 214.0 62 210.0 46" stroke="currentColor" stroke-width="1.4" fill="none"/>
+<text x="196.0" y="66.0" font-size="15" text-anchor="end" dominant-baseline="middle" fill="#8e4ec6">z² − 1.5z + 0.5</text>
+<text x="224.0" y="66.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="currentColor">z</text>
+<text x="224.0" y="96.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#e5484d">− ( z  −  1.5  +  0.5z⁻¹ )</text>
+<text x="630.0" y="96.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">z⁻¹ × divisor</text>
+<text x="224.0" y="130.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="currentColor">1.5  −  0.5z⁻¹</text>
+<text x="630.0" y="130.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">what is left</text>
+<text x="224.0" y="160.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#e5484d">− ( 1.5  −  2.25z⁻¹  +  0.75z⁻² )</text>
+<text x="630.0" y="160.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">1.5z⁻² × divisor</text>
+<text x="224.0" y="194.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="currentColor">1.75z⁻¹  −  0.75z⁻²</text>
+<text x="630.0" y="194.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">what is left</text>
+<text x="224.0" y="224.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#e5484d">− ( 1.75z⁻¹ − 2.625z⁻² + 0.875z⁻³ )</text>
+<text x="630.0" y="224.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">1.75z⁻³ × divisor</text>
+<text x="224.0" y="258.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="currentColor">1.875z⁻²  −  0.875z⁻³    ...</text>
+<text x="630.0" y="258.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">and so on</text>
+<line x1="220.0" y1="113.0" x2="510.0" y2="113.0" stroke="currentColor" stroke-width="1.0"/>
+<line x1="220.0" y1="177.0" x2="510.0" y2="177.0" stroke="currentColor" stroke-width="1.0"/>
+<line x1="220.0" y1="241.0" x2="510.0" y2="241.0" stroke="currentColor" stroke-width="1.0"/>
+<text x="196.0" y="88.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#8e4ec6">(the divisor)</text>
+<text x="590.0" y="22.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">quotient = the samples:</text>
+<text x="590.0" y="40.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">x[1] = 1, x[2] = 1.5, x[3] = 1.75</text>
+</svg>
+', 7) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg7-roc'), 1, 'Region of convergence and stability', '## The story of this lesson
 
-## Region of convergence (ROC)
+In lesson 1 we found something surprising: $a^n u[n]$ (running forward in time) and $-a^n u[-n-1]$ (running backward) have the **same** formula, $X(z) = \dfrac{z}{z - a}$. Only the **region of convergence** (ROC) told them apart.
+
+So the ROC is not a footnote. It is the name tag of the signal. In this lesson we find out **why** the ROC always has a simple shape (a disc, the outside of a circle, or a ring), and why it never contains a pole. Then we use it to read two big facts about a system at a glance: is it **causal** (does it never react before the input arrives?) and is it **stable** (does every bounded input give a bounded output?). We end with the link between the s-plane and the z-plane.
 
 ```definition
-**ROC:** the set of $z$ for which the sum $\sum x[n]z^{-n}$ converges. The same $X(z)$ can belong to different signals; the ROC tells which one.
+**ROC (region of convergence):** the set of $z$ for which the sum $\sum x[n]z^{-n}$ converges. The same $X(z)$ can belong to different signals; the ROC tells which one.
 ```
+
+## Why the ROC is made of whole circles
+
+Write $z = re^{j\omega}$ (lesson 1: $r$ is the distance from the centre, $\omega$ the angle). The size of each term of the sum is
+
+$$|x[n]\,z^{-n}| = |x[n]|\cdot r^{-n}\cdot|e^{-j\omega n}| = |x[n]|\,r^{-n}$$
+
+because $|e^{-j\omega n}| = 1$. **The angle has dropped out.** Whether the sum settles depends only on $r = |z|$, not on which direction you look. So if the sum converges at one point of a circle, it converges at every point of that circle.
+
+That is why the ROC is always built from whole circles centred at the origin: a disc, the outside of a circle, or a ring (an **annulus**, like a flat washer or a CD).
+
+## Deriving every ROC rule from the geometric sum
+
+Split any signal at $n = 0$ into a **right part** (samples at $n \ge 0$) and a **left part** (samples at $n < 0$). Each part has its own simple rule.
+
+### Right-sided signals: the ROC is outside a circle
+
+For $n > 0$ the weight $r^{-n} = 1/r^n$ gets **smaller when $r$ gets bigger**. So suppose the sum of $|x[n]|r^{-n}$ settles for some radius $r_0$. Take any bigger radius $r > r_0$: every term is now even smaller, so the sum settles too. Once inside the ROC, you can go **outwards as far as you like**. The ROC is the outside of a circle.
+
+Where is the edge? Take a right-sided signal made of exponentials, like $x[n] = (0.5)^n u[n] + (0.8)^n u[n]$. From lesson 1, the first term needs $|z| > 0.5$ and the second needs $|z| > 0.8$. Both must settle at the same $z$, so we need $|z| > 0.8$: the **larger** pole decides. It is like a convoy of trucks that can move only as fast as its slowest truck: the strictest condition wins.
+
+So a right-sided signal has its ROC **outside the outermost pole**.
+
+### Left-sided signals: the ROC is inside a circle
+
+For $n < 0$, put $m = -n$ (so $m = 1, 2, 3, \dots$). The weight becomes $r^{-n} = r^{m}$, which gets **smaller when $r$ gets smaller**. Exactly the mirror image: once the sum settles at some radius, it settles at every smaller radius. The ROC is the inside of a circle (a disc).
+
+Each term $-b^n u[-n-1]$ needs $|z| < |b|$ (lesson 1, Pair 4). All of them must hold together, so the **smallest** pole decides. A left-sided signal has its ROC **inside the innermost pole**.
+
+### Two-sided signals: a ring, or nothing
+
+A signal that runs to $+\infty$ **and** to $-\infty$ has both parts. The right part needs $|z| > r_1$ (outside its outermost pole); the left part needs $|z| < r_2$ (inside its innermost pole). Both together:
+
+$$r_1 < |z| < r_2$$
+
+a ring. If $r_1 \ge r_2$ the two regions do not meet, and the signal has **no z-transform at all**.
+
+### Finite-length signals: the whole plane (almost)
+
+If $x[n]$ has only a few non-zero samples, the sum has only a few terms. A sum of a few finite numbers is always finite. It can fail only where one single term blows up:
+- a sample at $n > 0$ brings $z^{-n} = 1/z^n$, which blows up at $z = 0$;
+- a sample at $n < 0$ brings $z^{|n|}$, which blows up at $z = \infty$.
+
+So the ROC is the **whole plane**, except perhaps $z = 0$ and/or $z = \infty$. Only $\delta[n]$ (a single sample at $n = 0$) gets the whole plane with no exceptions.
+
+The same idea holds for the Laplace transform of a continuous signal. A signal that is non-zero (and bounded) only over a finite stretch of time, like $e^{t^2}$ switched on only for $1 < t < 10$, has a Laplace integral over a finite stretch, which is always finite: its ROC is the **entire s-plane**, however fast the signal grows inside that stretch.
+
+### The ROC never contains a pole
+
+At a pole, $X(z)$ is infinite (the bottom of the fraction is zero). A sum that settles gives a finite number. So a pole can never be inside the ROC. This is why the edges of the ROC are always circles **through poles**, and the possible ROCs of a given $X(z)$ are the regions **between neighbouring pole circles**.
+
+![The four ROC shapes: right-sided → outside a circle; left-sided → inside a circle; two-sided → a ring; finite length → the whole plane](fig:ss7-roc-rules)
+
+![Region of convergence for a right-sided and a left-sided sequence](fig:ss7-roc)
 
 ```remember
 **Rules:**
 - The ROC is a ring (annulus) centred at the origin; it **never contains a pole**.
 - **Right-sided** (causal) signal → ROC **outside** the outermost pole: $|z| > r_{max}$.
 - **Left-sided** (anti-causal) → ROC **inside** the innermost pole: $|z| < r_{min}$.
-- **Two-sided** → a ring between two poles.
+- **Two-sided** → a ring between two poles (or no ROC at all if the parts do not overlap).
 - **Finite-length** → whole $z$-plane (except perhaps $z = 0$ and/or $\infty$).
 - The **DTFT exists** iff the ROC contains the **unit circle** $|z| = 1$.
 ```
 
 ```example Two-sided exponential
-:::given
-$x[n] = 0.9^{|n|}$.
-:::find
-ROC.
-:::step Right part $0.9^nu[n]$
+:::given $\given{x[n] = 0.9^{|n|}}$ (it falls away on both sides of $n = 0$)
+:::find $\find{\text{ROC}}$
+:::step Right part, $n \ge 0$: $|n| = n$
+$0.9^n u[n]$
+:::step It is $a^n u[n]$ with $a = 0.9$: ROC outside the pole
 $|z| > 0.9$
-:::step Left part $0.9^{-n}$ for $n < 0$
+:::step Left part, $n < 0$: $|n| = -n$, so the samples are $0.9^{-n}$
+$0.9^{-n} = (1/0.9)^n$ for $n \le -1$
+:::step That is $(1/0.9)^n u[-n-1]$: left-sided, pole at $1/0.9$; ROC inside it
 $|z| < 1/0.9 = 1.11$
-:::step Overlap
+:::step Both parts must settle: the overlap
 $0.9 < |z| < 1.11$
-:::answer
-**$0.9 < |z| < 1/0.9$** — a ring containing the unit circle, so the DTFT exists.
+:::answer $\ans{0.9 < |z| < 1/0.9}$: a ring containing the unit circle, so the DTFT exists. Sense check: $0.9^{|n|}$ dies away on both sides, so of course its DTFT exists ✓.
 ```
 
-![Region of convergence for a right-sided and a left-sided sequence](fig:ss7-roc)
+```example A sum of two signals
+:::given $\given{x[n] = (0.5)^{|n|} + (0.8)^n u[n]}$
+:::find $\find{\text{ROC}}$
+:::step $(0.5)^{|n|}$: right part needs $|z| > 0.5$; left part $(1/0.5)^n = 2^n$ for $n \le -1$ needs
+$|z| < 2$
+:::step So the first term alone has
+$0.5 < |z| < 2$
+:::step $(0.8)^n u[n]$ is right-sided
+$|z| > 0.8$
+:::step Overlap of $0.5 < |z| < 2$ and $|z| > 0.8$
+$0.8 < |z| < 2$
+:::answer $\ans{0.8 < |z| < 2}$. The larger right-sided pole (0.8) sets the inner edge. Trap: forgetting the second term and answering $0.5 < |z| < 2$.
+```
+
+```example A signal with no z-transform
+:::given $\given{x[n] = 1}$ for every $n$ (a constant that has always been there)
+:::find whether $X(z)$ exists
+:::step Split: $x = u[n] + u[-n-1]$; right part $u[n]$ needs
+$|z| > 1$
+:::step Left part $u[-n-1]$ is $1^n$ for $n \le -1$, pole at 1; it needs
+$|z| < 1$
+:::step Overlap of $|z| > 1$ and $|z| < 1$
+empty
+:::answer $\ans{\text{No z-transform}}$: no $z$ makes both halves settle. Two-sided signals need a real gap between the poles of the two sides.
+```
+
+## Same $X(z)$, three ROCs, three signals
+
+Now we can finish the inverse z-transform properly. Each pole of $X(z)$ gives one term. Look at where the ROC lies **compared with that pole**:
+- ROC **outside** the pole → that term is right-sided: $\dfrac{Az}{z - a} \to A\,a^n u[n]$.
+- ROC **inside** the pole → that term is left-sided: $\dfrac{Az}{z - a} \to -A\,a^n u[-n-1]$.
+
+```example One formula, three signals
+:::given $\given{X(z) = \dfrac{z}{(z-1)(z-0.5)} = \dfrac{2z}{z - 1} - \dfrac{2z}{z - 0.5}}$ (split in lesson 1)
+:::find $\find{x[n]}$ for each possible ROC
+:::step Pole radii 0.5 and 1 give three regions
+$|z| > 1$, $\ 0.5 < |z| < 1$, $\ |z| < 0.5$
+:::step $|z| > 1$: outside both poles, both terms right-sided
+$x[n] = 2u[n] - 2(0.5)^n u[n]$
+:::step $0.5 < |z| < 1$: outside the pole 0.5 (right-sided), inside the pole 1 (left-sided)
+$x[n] = -2u[-n-1] - 2(0.5)^n u[n]$
+:::step $|z| < 0.5$: inside both poles, both terms left-sided
+$x[n] = -2u[-n-1] + 2(0.5)^n u[-n-1]$
+:::answer $\ans{\text{three different signals}}$: causal, two-sided and anti-causal. None of them has a DTFT: a pole sits **on** the unit circle (at $z = 1$), so no ROC can contain the whole circle.
+```
+
+## When does the DTFT exist?
+
+On the unit circle, $r = 1$, so the sum of sizes is $\sum |x[n]|\cdot 1^{-n} = \sum|x[n]|$. The DTFT exists when this is finite (the signal is **absolutely summable**). That is the same as saying: **the unit circle lies inside the ROC**.
+
+![Poles at 0.2, 2/3 and 3 give four possible ROCs; only the ring 2/3 < |z| < 3 contains the unit circle](fig:ss7-four-rocs)
+
+```example Which ROC gives a DTFT?
+:::given $\given{X(z) = \dfrac{4z}{(z - \frac15)(z - \frac23)(z - 3)}}$
+:::find $\find{\text{the ROC for which the DTFT converges}}$
+:::step Pole radii
+$0.2$, $0.667$, $3$
+:::step Possible ROCs lie between neighbouring pole circles
+$|z| < 0.2$, $\ 0.2 < |z| < 0.667$, $\ 0.667 < |z| < 3$, $\ |z| > 3$
+:::step Which one contains $|z| = 1$? Only the one whose edges are on both sides of 1
+$\tfrac23 < |z| < 3$
+:::answer $\ans{\tfrac23 < |z| < 3}$ (a two-sided signal). Trap: $|z| > 3$ (the causal choice) lies wholly outside the unit circle.
+```
 
 ## Causality and stability from the ROC
+
+Now apply all this to a system, through its impulse response $h[n]$ and system function $H(z)$.
+
+**Causal** means $h[n] = 0$ for $n < 0$: the system never answers before it is hit. Then $h[n]$ is right-sided, so **the ROC is outside the outermost pole** (and it includes $z = \infty$). Quick test: if the top of $H(z)$ has a higher power of $z$ than the bottom, $H(z)$ blows up as $z \to \infty$, so the system cannot be causal.
+
+**Stable** (BIBO) means $\sum|h[n]| < \infty$ (chapter 2). We just saw that this is exactly the condition for the sum to converge on the unit circle. So **the ROC contains the unit circle**.
+
+Put the two together. The ROC must start at the outermost pole and still contain the circle $|z| = 1$. That is possible only if the outermost pole is **inside** the unit circle. So:
+
+**Causal and stable ⟺ all poles inside the unit circle.**
+
+The physical meaning is simple. A pole at $z = p$ puts a term $p^n$ into $h[n]$. If $|p| < 1$ the term fades away, like an echo in a hall. If $|p| > 1$ it grows, like the howl when a microphone is held near its own speaker. If $|p| = 1$ (a pole on the circle) it neither grows nor dies, like a cosine that rings forever; such a system is **not** BIBO stable (an input at that very frequency builds up without limit), and is called marginally stable.
+
+![Three cases: a causal system with its pole inside the unit circle is stable (h[n] dies away); causal with the pole outside is unstable (h[n] grows); anti-causal with the pole outside is stable (h[n] dies going left)](fig:ss7-causal-stable)
+
+An **anti-causal** system works the mirror way: its ROC is inside the innermost pole, and for the ROC to reach out to the unit circle, all poles must be **outside** the unit circle.
 
 ```remember
 | System | ROC must be |
@@ -16045,53 +17073,315 @@ $0.9 < |z| < 1.11$
 | Anti-causal and stable | inside the innermost pole, which must be **outside** the unit circle: $\vert z\vert  < r$, $r > 1$ |
 ```
 
-```example Which ROC gives a DTFT?
-:::given
-$X(z) = \dfrac{4z}{(z - \frac15)(z - \frac23)(z - 3)}$.
-:::find
-ROC for which the DTFT converges.
-:::step Pole radii
-$0.2$, $0.667$, $3$
-:::step Possible rings: $|z| < 0.2$, $0.2$–$0.667$, $0.667$–$3$, $|z| > 3$; which contains $|z| = 1$?
-$\frac23 < |z| < 3$
-:::answer
-**$\frac23 < |z| < 3$** (a two-sided signal).
+```example Poles at 0.5 and 2: every possible system
+:::given A system function with poles at $\given{z = 0.5}$ and $\given{z = 2}$
+:::find $\find{\text{each possible ROC: causal? stable?}}$
+:::step $|z| > 2$: outside the outermost pole, so causal; does it contain $|z| = 1$?
+no → causal, **unstable**
+:::step $0.5 < |z| < 2$: a ring, so two-sided (not causal); does it contain $|z| = 1$?
+yes → non-causal, **stable**
+:::step $|z| < 0.5$: inside the innermost pole, so anti-causal; contains $|z| = 1$?
+no → anti-causal, **unstable**
+:::answer $\ans{\text{Only the ring } 0.5 < |z| < 2 \text{ is stable, and it is not causal.}}$ A causal system with these poles is unstable, because the pole at 2 lies outside the unit circle.
 ```
 
 ```example Anti-causal and stable
-:::given
-Choices: $2 < |z| < 3$, $|z| < 3$, $|z| > 1$, $|z| < 0.5$.
-:::find
-Which can be anti-causal and stable.
-:::step Anti-causal → inside a circle
+:::given Choices: $\given{2 < |z| < 3}$, $\given{|z| < 3}$, $\given{|z| > 1}$, $\given{|z| < 0.5}$
+:::find $\find{\text{which can be anti-causal and stable}}$
+:::step Anti-causal → the inside of a circle
 $|z| < 3$ or $|z| < 0.5$
-:::step Must contain $|z| = 1$
+:::step Stable → must contain $|z| = 1$
 only $|z| < 3$
-:::answer
-**$|z| < 3$.**
+:::answer $\ans{|z| < 3}$. Trap: $|z| < 0.5$ is anti-causal but misses the unit circle, so it is unstable.
+```
+
+## System function from a difference equation
+
+A discrete system is usually given as a **difference equation**: today''s output from today''s input and yesterday''s outputs. The simplest one:
+
+$$y[n] + a_1\,y[n-1] = b_0\,x[n]$$
+
+($a_1$ and $b_0$ are constants.) Rewritten as $y[n] = b_0x[n] - a_1y[n-1]$, it says: take the input, and add $-a_1$ times the previous output. The output is **fed back** through a one-sample delay.
+
+![Block diagram of y[n] = x[n] − a₁y[n − 1]: the output goes through a z⁻¹ delay and a gain −a₁ back to the adder](fig:ss7-diff-eq-block)
+
+Take the z-transform of both sides (starting from rest, so no initial values). By the shift rule, $y[n-1] \to z^{-1}Y(z)$:
+
+$$Y(z) + a_1z^{-1}Y(z) = b_0X(z) \quad\Rightarrow\quad Y(z)\big(1 + a_1z^{-1}\big) = b_0X(z)$$
+
+Divide to get the ratio, then multiply top and bottom by $z$:
+
+```formula
+$y[n] + a_1y[n-1] = b_0x[n]$ → $H(z) = \dfrac{Y(z)}{X(z)} = \dfrac{b_0}{1 + a_1z^{-1}} = \dfrac{b_0z}{z + a_1}$
+Pole at $z = -a_1$: stable if $|a_1| < 1$.
+In general: $y[n] + \sum_k a_ky[n-k] = \sum_k b_kx[n-k]$ gives $H(z) = \dfrac{\sum_k b_kz^{-k}}{1 + \sum_k a_kz^{-k}}$.
+```
+
+A bank account is a good picture: balance today = 1.05 × yesterday''s balance + today''s deposit, $y[n] = 1.05\,y[n-1] + x[n]$. Here $a_1 = -1.05$, so $H(z) = \dfrac{z}{z - 1.05}$, a pole at 1.05, outside the unit circle. A single deposit grows forever: an "unstable" system, which is good news for the saver!
+
+```example A second-order system
+:::given $\given{y[n] - 0.75y[n-1] + 0.125y[n-2] = x[n]}$, causal
+:::find $\find{H(z)}$, stability, and $\find{h[n]}$
+:::step Transform each term ($y[n-2] \to z^{-2}Y$)
+$Y(1 - 0.75z^{-1} + 0.125z^{-2}) = X$
+:::step Divide, then multiply top and bottom by $z^2$
+$H(z) = \dfrac{z^2}{z^2 - 0.75z + 0.125}$
+:::step Factor the bottom: two numbers with product 0.125 and sum 0.75
+$0.5$ and $0.25$: $H(z) = \dfrac{z^2}{(z - 0.5)(z - 0.25)}$
+:::step Both poles inside the unit circle, and the system is causal
+stable
+:::step For $h[n]$: $\dfrac{H(z)}{z} = \dfrac{z}{(z - 0.5)(z - 0.25)}$; cover-up at $z = 0.5$
+$\dfrac{0.5}{0.25} = 2$
+:::step Cover-up at $z = 0.25$
+$\dfrac{0.25}{-0.25} = -1$
+:::step Multiply back by $z$ and read the table
+$h[n] = [2(0.5)^n - (0.25)^n]u[n]$
+:::answer $\ans{h[n] = [2(0.5)^n - (0.25)^n]u[n]}$, stable. Check straight from the equation with $x = \delta$: $h[0] = 1$, and $h[1] = 0.75h[0] = 0.75$. The formula gives $h[0] = 2 - 1 = 1$ ✓ and $h[1] = 1 - 0.25 = 0.75$ ✓.
+```
+
+A system with **no feedback**, like $y[n] = x[n] + x[n-1]$, has $H(z) = 1 + z^{-1} = \dfrac{z + 1}{z}$. Its only pole is at $z = 0$, always inside the unit circle, so such a system (called FIR, finite impulse response) is **always stable**.
+
+## Reading the frequency response from the pole-zero map
+
+The frequency response is $H(z)$ on the unit circle, $H(e^{j\omega})$. Write $H(z)$ in factors:
+
+$$H(z) = K\,\frac{(z - z_1)(z - z_2)\cdots}{(z - p_1)(z - p_2)\cdots}$$
+
+($z_1, z_2, \dots$ are the zeros, $p_1, p_2, \dots$ the poles, $K$ a constant.) At a point $e^{j\omega}$ on the circle, each factor $(e^{j\omega} - z_1)$ is the arrow from the zero $z_1$ to that point, and its size is the **distance** between them. So
+
+$$|H(e^{j\omega})| = |K|\times\frac{\text{product of distances from the zeros}}{\text{product of distances from the poles}}$$
+
+Walk round the circle from $\omega = 0$ (at $z = 1$) to $\omega = \pi$ (at $z = -1$) and watch the distances. A **zero on the circle** makes a distance 0 there: that frequency is killed. A **pole close to the circle** makes a tiny distance on the bottom: that frequency is boosted.
+
+![For H(z) = (z + 1)/z, the zero at −1 and the pole at 0: the distance from the zero is 2 at ω = 0 and 0 at ω = π, so |H| falls from 2 to 0: a low-pass filter](fig:ss7-pz-geometry)
+
+```example A low-pass filter by geometry
+:::given $\given{H(z) = \dfrac{z + 1}{z}}$ (zero at $-1$, pole at $0$)
+:::find $\find{|H|}$ at $\omega = 0$ and $\omega = \pi$
+:::step $\omega = 0$ is the point $z = 1$; distance from the zero at $-1$
+$|1 - (-1)| = 2$
+:::step Distance from the pole at 0 (always 1 on the unit circle)
+$1$
+:::step $|H|$ at $\omega = 0$
+$2 \div 1 = 2$
+:::step $\omega = \pi$ is the point $z = -1$: it sits on the zero
+distance $0$, so $|H| = 0$
+:::answer $\ans{|H(e^{j0})| = 2,\ |H(e^{j\pi})| = 0}$: **low-pass**. Chapter 6 found the same, $|H| = 2|\cos(\omega/2)|$, by algebra.
+```
+
+```remember
+- Zero at $z = -1$ kills $\omega = \pi$ (highest frequency) → **low-pass**.
+- Zero at $z = +1$ kills $\omega = 0$ (DC) → **high-pass**.
+- Zeros at $\pm1$ and poles near $\pm j$ → passes the middle → **band-pass** around $\omega = \pi/2$.
+- Poles at the centre ($z = 0$) are the same distance (1) from every point of the circle, so they favour no frequency.
 ```
 
 ## Mapping between s and z
 
-```formula
+How is the z-plane related to the s-plane of the Laplace transform? Sample a continuous signal.
+
+Let $T$ be the **sampling period** (seconds between samples; e.g. $T = 0.5$ s). Take a continuous exponential $x(t) = e^{s_0t}$, where $s_0 = \sigma_0 + j\Omega_0$ is a point of the s-plane ($\sigma_0$ in 1/s says how fast it grows or decays; $\Omega_0$ in rad/s is its angular frequency). Its samples are
+
+$$x[n] = x(nT) = e^{s_0nT} = \left(e^{s_0T}\right)^n$$
+
+That is a geometric sequence $a^n$ with $a = e^{s_0T}$. From lesson 1, its z-transform has its pole at $z = a = e^{s_0T}$. So a pole at $s_0$ in the s-plane becomes a pole at $e^{s_0T}$ in the z-plane:
+
 $$z = e^{sT}$$
+
+Now split $s = \sigma + j\Omega$:
+
+$$z = e^{\sigma T}\cdot e^{j\Omega T} \quad\Rightarrow\quad |z| = e^{\sigma T}, \qquad \text{angle of } z = \Omega T$$
+
+Read it off:
+- $\sigma < 0$ (left half of the s-plane): $e^{\sigma T} < 1$, so $z$ is **inside** the unit circle. Stable continuous poles become stable discrete poles. Good: sampling does not spoil stability.
+- $\sigma = 0$ (the $j\Omega$ axis): $|z| = 1$, the **unit circle**. The frequency axis maps to the frequency circle, with $\omega = \Omega T$ (the same $\omega = 2\pi f/f_s$ as in chapter 6).
+- $\sigma > 0$ (right half): **outside** the circle.
+- $s = 0$ maps to $z = 1$; $s \to -\infty$ maps to $z = 0$.
+- A vertical line $\sigma = \text{constant}$ maps to a circle of radius $e^{\sigma T}$.
+
+One more thing. The angle $\Omega T$ goes once round the circle as $\Omega$ goes from $-\pi/T$ to $\pi/T$. A higher frequency $\Omega + 2\pi/T$ lands on **exactly the same** $z$. So the whole s-plane is cut into horizontal strips of height $2\pi/T$, and every strip is laid on top of the same z-plane. This is aliasing (chapter 6), seen in the z-plane.
+
+![The map z = e^(sT): the left half of the s-plane goes inside the unit circle, the jΩ axis onto the unit circle, the line σ = −1/T onto the circle of radius e^(−1); each strip of height 2π/T covers the plane once](fig:ss7-s-to-z)
+
+```formula
+$$z = e^{sT}, \qquad |z| = e^{\sigma T}, \qquad \text{angle} = \Omega T$$
 - Left half s-plane → **inside** the unit circle.
-- $j\omega$ axis → the unit circle.
+- $j\Omega$ axis → the unit circle.
 - Right half → outside.
+```
+
+```example Mapping two poles
+:::given $\given{T = 0.25}$ s; s-plane poles at $\given{s = -2}$ and $\given{s = -4 \pm j2\pi}$
+:::find $\find{\text{the z-plane poles}}$
+:::step First pole: $sT = -2\times0.25$
+$-0.5$
+:::step $z = e^{-0.5}$
+$0.607$ (inside the circle, on the positive real axis)
+:::step Second pair: $\sigma T = -4\times0.25$
+$-1$, so $|z| = e^{-1} = 0.368$
+:::step Angle: $\Omega T = 2\pi\times0.25$
+$\pi/2$ (90°)
+:::step A point at radius 0.368 and angle ±90°
+$z = \pm j0.368$
+:::answer $\ans{z = 0.607 \text{ and } z = \pm j0.368}$, all inside the unit circle, as they must be for left-half-plane poles ✓.
 ```
 
 ## How the exam asks it
 
 ```remember
-- ROC never contains a pole.
-- Right-sided (causal): ROC outside the outermost pole. Left-sided: inside the innermost pole.
-- Stable: ROC includes the unit circle $|z| = 1$.
-- Causal and stable: all poles inside the unit circle.
+- ROC never contains a pole; it is a disc, the outside of a circle, or a ring, centred at the origin.
+- Right-sided (causal): ROC outside the outermost pole. Left-sided: inside the innermost pole. Two-sided: a ring. Finite length: the whole plane (maybe not 0 or ∞).
+- ROC of a sum = overlap of the separate ROCs.
+- Stable: ROC includes the unit circle $|z| = 1$. DTFT exists: the same condition.
+- Causal and stable: all poles inside the unit circle. Anti-causal and stable: all poles outside.
+- $y[n] + a_1y[n-1] = b_0x[n]$ → $H(z) = b_0z/(z + a_1)$.
+- Zero at $-1$ → low-pass; zero at $+1$ → high-pass.
 - s to z: $z = e^{sT}$; left half of the s-plane maps inside the unit circle.
+```
+
+```watchout
+- "Causal" alone does not mean "stable": a causal system with a pole at $z = 2$ is unstable.
+- A pole **on** the unit circle (like $z = 1$ for the step) means no ROC can contain the circle: no DTFT in the ordinary sense, and not BIBO stable.
+- For $x[n] = a^{|n|}$, the left part''s pole is at $1/a$, not at $a$.
+- In the z-plane, $z = -1$ is the **highest** frequency ($\omega = \pi$), not DC.
 ```
 
 **Typical GATE-style question:** A causal LTI system has poles at z = 0.5 and z = 2. The system is (A) stable (B) unstable (C) marginally stable (D) non-causal. Answer: (B)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg7-roc') AND cs.slug = 'main'), 'ss7-roc-rules', '<svg xmlns="http://www.w3.org/2000/svg" width="760" viewBox="0 0 760 355">
+<line x1="14.0" y1="104.3" x2="169.0" y2="104.3" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="171.0,104.3 165.0,101.3 165.0,107.3" fill="currentColor"/>
+<line x1="85.9" y1="110.0" x2="85.9" y2="34.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="85.9,32.0 82.9,38.0 88.9,38.0" fill="currentColor"/>
+<text x="175.0" y="104.3" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">n</text>
+<line x1="85.9" y1="101.3" x2="85.9" y2="107.3" stroke="currentColor" stroke-width="1.2"/>
+<text x="85.9" y="117.3" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<circle cx="52.7" cy="104.3" r="3.6" fill="#1f9d55"/>
+<circle cx="63.8" cy="104.3" r="3.6" fill="#1f9d55"/>
+<circle cx="74.9" cy="104.3" r="3.6" fill="#1f9d55"/>
+<line x1="85.9" y1="104.3" x2="85.9" y2="47.7" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="85.9" cy="47.7" r="3.6" fill="#1f9d55"/>
+<line x1="97.0" y1="104.3" x2="97.0" y2="61.8" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="97.0" cy="61.8" r="3.6" fill="#1f9d55"/>
+<line x1="108.1" y1="104.3" x2="108.1" y2="72.5" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="108.1" cy="72.5" r="3.6" fill="#1f9d55"/>
+<line x1="119.2" y1="104.3" x2="119.2" y2="80.4" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="119.2" cy="80.4" r="3.6" fill="#1f9d55"/>
+<line x1="130.2" y1="104.3" x2="130.2" y2="86.4" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="130.2" cy="86.4" r="3.6" fill="#1f9d55"/>
+<line x1="141.3" y1="104.3" x2="141.3" y2="90.9" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="141.3" cy="90.9" r="3.6" fill="#1f9d55"/>
+<line x1="152.4" y1="104.3" x2="152.4" y2="94.2" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="152.4" cy="94.2" r="3.6" fill="#1f9d55"/>
+<text x="95.0" y="12.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">right-sided</text>
+<path d="M15.0 150.0 h160.0 v160.0 h-160.0 Z M55.0 230.0 a40.0 40.0 0 1 0 80.0 0 a40.0 40.0 0 1 0 -80.0 0 Z" fill="#1f9d55" fill-rule="evenodd" opacity="0.16"/>
+<line x1="15.0" y1="230.0" x2="175.0" y2="230.0" stroke="currentColor" stroke-width="1.1"/>
+<polygon points="177.0,230.0 171.0,227.0 171.0,233.0" fill="currentColor"/>
+<line x1="95.0" y1="310.0" x2="95.0" y2="150.0" stroke="currentColor" stroke-width="1.1"/>
+<polygon points="95.0,148.0 92.0,154.0 98.0,154.0" fill="currentColor"/>
+<circle cx="95.0" cy="230.0" r="50.0" stroke="currentColor" stroke-width="1.3" fill="none" stroke-dasharray="5 4"/>
+<circle cx="95.0" cy="230.0" r="40.0" stroke="#1f9d55" stroke-width="1.6" fill="none"/>
+<line x1="130.0" y1="225.0" x2="140.0" y2="235.0" stroke="#1f9d55" stroke-width="2.4"/><line x1="130.0" y1="235.0" x2="140.0" y2="225.0" stroke="#1f9d55" stroke-width="2.4"/>
+<text x="95.0" y="326.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">ROC: outside a circle</text>
+<line x1="204.0" y1="104.3" x2="359.0" y2="104.3" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="361.0,104.3 355.0,101.3 355.0,107.3" fill="currentColor"/>
+<line x1="275.9" y1="110.0" x2="275.9" y2="34.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="275.9,32.0 272.9,38.0 278.9,38.0" fill="currentColor"/>
+<text x="365.0" y="104.3" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">n</text>
+<line x1="275.9" y1="101.3" x2="275.9" y2="107.3" stroke="currentColor" stroke-width="1.2"/>
+<text x="275.9" y="117.3" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="209.5" y1="104.3" x2="209.5" y2="96.8" stroke="#8e4ec6" stroke-width="1.6"/>
+<circle cx="209.5" cy="96.8" r="3.6" fill="#8e4ec6"/>
+<line x1="220.6" y1="104.3" x2="220.6" y2="93.8" stroke="#8e4ec6" stroke-width="1.6"/>
+<circle cx="220.6" cy="93.8" r="3.6" fill="#8e4ec6"/>
+<line x1="231.7" y1="104.3" x2="231.7" y2="89.6" stroke="#8e4ec6" stroke-width="1.6"/>
+<circle cx="231.7" cy="89.6" r="3.6" fill="#8e4ec6"/>
+<line x1="242.7" y1="104.3" x2="242.7" y2="83.7" stroke="#8e4ec6" stroke-width="1.6"/>
+<circle cx="242.7" cy="83.7" r="3.6" fill="#8e4ec6"/>
+<line x1="253.8" y1="104.3" x2="253.8" y2="75.4" stroke="#8e4ec6" stroke-width="1.6"/>
+<circle cx="253.8" cy="75.4" r="3.6" fill="#8e4ec6"/>
+<line x1="264.9" y1="104.3" x2="264.9" y2="63.9" stroke="#8e4ec6" stroke-width="1.6"/>
+<circle cx="264.9" cy="63.9" r="3.6" fill="#8e4ec6"/>
+<circle cx="275.9" cy="104.3" r="3.6" fill="#8e4ec6"/>
+<circle cx="287.0" cy="104.3" r="3.6" fill="#8e4ec6"/>
+<circle cx="298.1" cy="104.3" r="3.6" fill="#8e4ec6"/>
+<circle cx="309.2" cy="104.3" r="3.6" fill="#8e4ec6"/>
+<text x="285.0" y="12.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="bold">left-sided</text>
+<circle cx="285.0" cy="230.0" r="40.0" fill="#8e4ec6" opacity="0.16" stroke="none"/>
+<line x1="205.0" y1="230.0" x2="365.0" y2="230.0" stroke="currentColor" stroke-width="1.1"/>
+<polygon points="367.0,230.0 361.0,227.0 361.0,233.0" fill="currentColor"/>
+<line x1="285.0" y1="310.0" x2="285.0" y2="150.0" stroke="currentColor" stroke-width="1.1"/>
+<polygon points="285.0,148.0 282.0,154.0 288.0,154.0" fill="currentColor"/>
+<circle cx="285.0" cy="230.0" r="50.0" stroke="currentColor" stroke-width="1.3" fill="none" stroke-dasharray="5 4"/>
+<circle cx="285.0" cy="230.0" r="40.0" stroke="#8e4ec6" stroke-width="1.6" fill="none"/>
+<line x1="320.0" y1="225.0" x2="330.0" y2="235.0" stroke="#8e4ec6" stroke-width="2.4"/><line x1="320.0" y1="235.0" x2="330.0" y2="225.0" stroke="#8e4ec6" stroke-width="2.4"/>
+<text x="285.0" y="326.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">ROC: inside a circle</text>
+<line x1="394.0" y1="104.3" x2="549.0" y2="104.3" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="551.0,104.3 545.0,101.3 545.0,107.3" fill="currentColor"/>
+<line x1="465.9" y1="110.0" x2="465.9" y2="34.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="465.9,32.0 462.9,38.0 468.9,38.0" fill="currentColor"/>
+<text x="555.0" y="104.3" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">n</text>
+<line x1="465.9" y1="101.3" x2="465.9" y2="107.3" stroke="currentColor" stroke-width="1.2"/>
+<text x="465.9" y="117.3" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="410.6" y1="104.3" x2="410.6" y2="94.8" stroke="#d9822b" stroke-width="1.6"/>
+<circle cx="410.6" cy="94.8" r="3.6" fill="#d9822b"/>
+<line x1="421.7" y1="104.3" x2="421.7" y2="90.7" stroke="#d9822b" stroke-width="1.6"/>
+<circle cx="421.7" cy="90.7" r="3.6" fill="#d9822b"/>
+<line x1="432.7" y1="104.3" x2="432.7" y2="84.9" stroke="#d9822b" stroke-width="1.6"/>
+<circle cx="432.7" cy="84.9" r="3.6" fill="#d9822b"/>
+<line x1="443.8" y1="104.3" x2="443.8" y2="76.6" stroke="#d9822b" stroke-width="1.6"/>
+<circle cx="443.8" cy="76.6" r="3.6" fill="#d9822b"/>
+<line x1="454.9" y1="104.3" x2="454.9" y2="64.7" stroke="#d9822b" stroke-width="1.6"/>
+<circle cx="454.9" cy="64.7" r="3.6" fill="#d9822b"/>
+<line x1="465.9" y1="104.3" x2="465.9" y2="47.7" stroke="#d9822b" stroke-width="1.6"/>
+<circle cx="465.9" cy="47.7" r="3.6" fill="#d9822b"/>
+<line x1="477.0" y1="104.3" x2="477.0" y2="64.7" stroke="#d9822b" stroke-width="1.6"/>
+<circle cx="477.0" cy="64.7" r="3.6" fill="#d9822b"/>
+<line x1="488.1" y1="104.3" x2="488.1" y2="76.6" stroke="#d9822b" stroke-width="1.6"/>
+<circle cx="488.1" cy="76.6" r="3.6" fill="#d9822b"/>
+<line x1="499.2" y1="104.3" x2="499.2" y2="84.9" stroke="#d9822b" stroke-width="1.6"/>
+<circle cx="499.2" cy="84.9" r="3.6" fill="#d9822b"/>
+<line x1="510.2" y1="104.3" x2="510.2" y2="90.7" stroke="#d9822b" stroke-width="1.6"/>
+<circle cx="510.2" cy="90.7" r="3.6" fill="#d9822b"/>
+<line x1="521.3" y1="104.3" x2="521.3" y2="94.8" stroke="#d9822b" stroke-width="1.6"/>
+<circle cx="521.3" cy="94.8" r="3.6" fill="#d9822b"/>
+<text x="475.0" y="12.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">two-sided</text>
+<path d="M413.0 230.0 a62.0 62.0 0 1 0 124.0 0 a62.0 62.0 0 1 0 -124.0 0 Z M447.0 230.0 a28.0 28.0 0 1 0 56.0 0 a28.0 28.0 0 1 0 -56.0 0 Z" fill="#d9822b" fill-rule="evenodd" opacity="0.16"/>
+<line x1="395.0" y1="230.0" x2="555.0" y2="230.0" stroke="currentColor" stroke-width="1.1"/>
+<polygon points="557.0,230.0 551.0,227.0 551.0,233.0" fill="currentColor"/>
+<line x1="475.0" y1="310.0" x2="475.0" y2="150.0" stroke="currentColor" stroke-width="1.1"/>
+<polygon points="475.0,148.0 472.0,154.0 478.0,154.0" fill="currentColor"/>
+<circle cx="475.0" cy="230.0" r="50.0" stroke="currentColor" stroke-width="1.3" fill="none" stroke-dasharray="5 4"/>
+<circle cx="475.0" cy="230.0" r="28.0" stroke="#d9822b" stroke-width="1.6" fill="none"/>
+<circle cx="475.0" cy="230.0" r="62.0" stroke="#d9822b" stroke-width="1.6" fill="none"/>
+<line x1="498.0" y1="225.0" x2="508.0" y2="235.0" stroke="#d9822b" stroke-width="2.4"/><line x1="498.0" y1="235.0" x2="508.0" y2="225.0" stroke="#d9822b" stroke-width="2.4"/>
+<line x1="532.0" y1="225.0" x2="542.0" y2="235.0" stroke="#d9822b" stroke-width="2.4"/><line x1="532.0" y1="235.0" x2="542.0" y2="225.0" stroke="#d9822b" stroke-width="2.4"/>
+<text x="475.0" y="326.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">ROC: a ring between</text>
+<line x1="584.0" y1="104.3" x2="739.0" y2="104.3" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="741.0,104.3 735.0,101.3 735.0,107.3" fill="currentColor"/>
+<line x1="655.9" y1="110.0" x2="655.9" y2="34.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="655.9,32.0 652.9,38.0 658.9,38.0" fill="currentColor"/>
+<text x="745.0" y="104.3" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">n</text>
+<line x1="655.9" y1="101.3" x2="655.9" y2="107.3" stroke="currentColor" stroke-width="1.2"/>
+<text x="655.9" y="117.3" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="655.9" y1="104.3" x2="655.9" y2="47.7" stroke="#0f9d9a" stroke-width="1.6"/>
+<circle cx="655.9" cy="47.7" r="3.6" fill="#0f9d9a"/>
+<line x1="667.0" y1="104.3" x2="667.0" y2="70.3" stroke="#0f9d9a" stroke-width="1.6"/>
+<circle cx="667.0" cy="70.3" r="3.6" fill="#0f9d9a"/>
+<line x1="678.1" y1="104.3" x2="678.1" y2="53.3" stroke="#0f9d9a" stroke-width="1.6"/>
+<circle cx="678.1" cy="53.3" r="3.6" fill="#0f9d9a"/>
+<text x="665.0" y="12.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#0f9d9a" font-weight="bold">finite length</text>
+<rect x="585" y="150" width="160" height="160" fill="#0f9d9a" opacity="0.16"/>
+<line x1="585.0" y1="230.0" x2="745.0" y2="230.0" stroke="currentColor" stroke-width="1.1"/>
+<polygon points="747.0,230.0 741.0,227.0 741.0,233.0" fill="currentColor"/>
+<line x1="665.0" y1="310.0" x2="665.0" y2="150.0" stroke="currentColor" stroke-width="1.1"/>
+<polygon points="665.0,148.0 662.0,154.0 668.0,154.0" fill="currentColor"/>
+<circle cx="665.0" cy="230.0" r="50.0" stroke="currentColor" stroke-width="1.3" fill="none" stroke-dasharray="5 4"/>
+<circle cx="665" cy="230" r="4.5" fill="white" stroke="#0f9d9a" stroke-width="2"/>
+<text x="665.0" y="326.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#0f9d9a">ROC: the whole plane*</text>
+<text x="380.0" y="345.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">x = pole;  dashed circle = unit circle;  * except perhaps z = 0 and/or z = ∞</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg7-roc') AND cs.slug = 'main'), 'ss7-roc', '<svg xmlns="http://www.w3.org/2000/svg" width="630" viewBox="0 0 630 315">
 <path d="M50 40 h220 v220 h-220 Z M120 150 a40 40 0 1 0 80 0 a40 40 0 1 0 -80 0 Z" fill="#1f9d55" fill-rule="evenodd" opacity="0.12"/>
 <circle cx="160.0" cy="150.0" r="70.0" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
@@ -16114,7 +17404,279 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="315.0" y="285.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">pole at z = a (here |a| &lt; 1). Stable means the ROC contains the unit circle (dashed).</text>
 <text x="315.0" y="303.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">causal and stable: every pole inside the unit circle</text>
 </svg>
-', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg7-roc') AND cs.slug = 'main'), 'ss7-four-rocs', '<svg xmlns="http://www.w3.org/2000/svg" width="760" viewBox="0 0 760 272">
+<circle cx="95.0" cy="110.0" r="14.0" fill="#8a8f98" opacity="0.16" stroke="none"/>
+<line x1="7.0" y1="110.0" x2="183.0" y2="110.0" stroke="currentColor" stroke-width="1.1"/>
+<polygon points="185.0,110.0 179.0,107.0 179.0,113.0" fill="currentColor"/>
+<line x1="95.0" y1="198.0" x2="95.0" y2="22.0" stroke="currentColor" stroke-width="1.1"/>
+<polygon points="95.0,20.0 92.0,26.0 98.0,26.0" fill="currentColor"/>
+<circle cx="95.0" cy="110.0" r="50.0" stroke="#2f6bff" stroke-width="1.3" fill="none" stroke-dasharray="5 4"/>
+<line x1="105.0" y1="106.0" x2="113.0" y2="114.0" stroke="#e5484d" stroke-width="2.4"/><line x1="105.0" y1="114.0" x2="113.0" y2="106.0" stroke="#e5484d" stroke-width="2.4"/>
+<line x1="125.0" y1="106.0" x2="133.0" y2="114.0" stroke="#e5484d" stroke-width="2.4"/><line x1="125.0" y1="114.0" x2="133.0" y2="106.0" stroke="#e5484d" stroke-width="2.4"/>
+<line x1="167.0" y1="106.0" x2="175.0" y2="114.0" stroke="#e5484d" stroke-width="2.4"/><line x1="167.0" y1="114.0" x2="175.0" y2="106.0" stroke="#e5484d" stroke-width="2.4"/>
+<text x="171.0" y="126.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">3</text>
+<text x="109.0" y="96.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">0.2</text>
+<text x="129.0" y="126.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">2/3</text>
+<text x="95.0" y="214.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">|z| &lt; 0.2</text>
+<text x="95.0" y="231.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">misses the unit circle</text>
+<path d="M251.0 110.0 a34.0 34.0 0 1 0 68.0 0 a34.0 34.0 0 1 0 -68.0 0 Z M271.0 110.0 a14.0 14.0 0 1 0 28.0 0 a14.0 14.0 0 1 0 -28.0 0 Z" fill="#8a8f98" fill-rule="evenodd" opacity="0.16"/>
+<line x1="197.0" y1="110.0" x2="373.0" y2="110.0" stroke="currentColor" stroke-width="1.1"/>
+<polygon points="375.0,110.0 369.0,107.0 369.0,113.0" fill="currentColor"/>
+<line x1="285.0" y1="198.0" x2="285.0" y2="22.0" stroke="currentColor" stroke-width="1.1"/>
+<polygon points="285.0,20.0 282.0,26.0 288.0,26.0" fill="currentColor"/>
+<circle cx="285.0" cy="110.0" r="50.0" stroke="#2f6bff" stroke-width="1.3" fill="none" stroke-dasharray="5 4"/>
+<line x1="295.0" y1="106.0" x2="303.0" y2="114.0" stroke="#e5484d" stroke-width="2.4"/><line x1="295.0" y1="114.0" x2="303.0" y2="106.0" stroke="#e5484d" stroke-width="2.4"/>
+<line x1="315.0" y1="106.0" x2="323.0" y2="114.0" stroke="#e5484d" stroke-width="2.4"/><line x1="315.0" y1="114.0" x2="323.0" y2="106.0" stroke="#e5484d" stroke-width="2.4"/>
+<line x1="357.0" y1="106.0" x2="365.0" y2="114.0" stroke="#e5484d" stroke-width="2.4"/><line x1="357.0" y1="114.0" x2="365.0" y2="106.0" stroke="#e5484d" stroke-width="2.4"/>
+<text x="361.0" y="126.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">3</text>
+<text x="299.0" y="96.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">0.2</text>
+<text x="319.0" y="126.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">2/3</text>
+<text x="285.0" y="214.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">0.2 &lt; |z| &lt; 2/3</text>
+<text x="285.0" y="231.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">misses the unit circle</text>
+<path d="M399.0 110.0 a76.0 76.0 0 1 0 152.0 0 a76.0 76.0 0 1 0 -152.0 0 Z M441.0 110.0 a34.0 34.0 0 1 0 68.0 0 a34.0 34.0 0 1 0 -68.0 0 Z" fill="#1f9d55" fill-rule="evenodd" opacity="0.16"/>
+<line x1="387.0" y1="110.0" x2="563.0" y2="110.0" stroke="currentColor" stroke-width="1.1"/>
+<polygon points="565.0,110.0 559.0,107.0 559.0,113.0" fill="currentColor"/>
+<line x1="475.0" y1="198.0" x2="475.0" y2="22.0" stroke="currentColor" stroke-width="1.1"/>
+<polygon points="475.0,20.0 472.0,26.0 478.0,26.0" fill="currentColor"/>
+<circle cx="475.0" cy="110.0" r="50.0" stroke="#2f6bff" stroke-width="1.3" fill="none" stroke-dasharray="5 4"/>
+<line x1="485.0" y1="106.0" x2="493.0" y2="114.0" stroke="#e5484d" stroke-width="2.4"/><line x1="485.0" y1="114.0" x2="493.0" y2="106.0" stroke="#e5484d" stroke-width="2.4"/>
+<line x1="505.0" y1="106.0" x2="513.0" y2="114.0" stroke="#e5484d" stroke-width="2.4"/><line x1="505.0" y1="114.0" x2="513.0" y2="106.0" stroke="#e5484d" stroke-width="2.4"/>
+<line x1="547.0" y1="106.0" x2="555.0" y2="114.0" stroke="#e5484d" stroke-width="2.4"/><line x1="547.0" y1="114.0" x2="555.0" y2="106.0" stroke="#e5484d" stroke-width="2.4"/>
+<text x="551.0" y="126.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">3</text>
+<text x="489.0" y="96.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">0.2</text>
+<text x="509.0" y="126.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">2/3</text>
+<text x="475.0" y="214.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">2/3 &lt; |z| &lt; 3</text>
+<text x="475.0" y="231.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">contains |z| = 1: DTFT exists</text>
+<path d="M577.0 22.0 h176.0 v176.0 h-176.0 Z M589.0 110.0 a76.0 76.0 0 1 0 152.0 0 a76.0 76.0 0 1 0 -152.0 0 Z" fill="#8a8f98" fill-rule="evenodd" opacity="0.16"/>
+<line x1="577.0" y1="110.0" x2="753.0" y2="110.0" stroke="currentColor" stroke-width="1.1"/>
+<polygon points="755.0,110.0 749.0,107.0 749.0,113.0" fill="currentColor"/>
+<line x1="665.0" y1="198.0" x2="665.0" y2="22.0" stroke="currentColor" stroke-width="1.1"/>
+<polygon points="665.0,20.0 662.0,26.0 668.0,26.0" fill="currentColor"/>
+<circle cx="665.0" cy="110.0" r="50.0" stroke="#2f6bff" stroke-width="1.3" fill="none" stroke-dasharray="5 4"/>
+<line x1="675.0" y1="106.0" x2="683.0" y2="114.0" stroke="#e5484d" stroke-width="2.4"/><line x1="675.0" y1="114.0" x2="683.0" y2="106.0" stroke="#e5484d" stroke-width="2.4"/>
+<line x1="695.0" y1="106.0" x2="703.0" y2="114.0" stroke="#e5484d" stroke-width="2.4"/><line x1="695.0" y1="114.0" x2="703.0" y2="106.0" stroke="#e5484d" stroke-width="2.4"/>
+<line x1="737.0" y1="106.0" x2="745.0" y2="114.0" stroke="#e5484d" stroke-width="2.4"/><line x1="737.0" y1="114.0" x2="745.0" y2="106.0" stroke="#e5484d" stroke-width="2.4"/>
+<text x="741.0" y="126.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">3</text>
+<text x="679.0" y="96.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">0.2</text>
+<text x="699.0" y="126.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">2/3</text>
+<text x="665.0" y="214.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">|z| &gt; 3</text>
+<text x="665.0" y="231.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">misses the unit circle</text>
+<text x="380.0" y="260.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">poles at 0.2, 2/3 and 3 (not to scale); blue dashed circle = unit circle</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg7-roc') AND cs.slug = 'main'), 'ss7-causal-stable', '<svg xmlns="http://www.w3.org/2000/svg" width="760" viewBox="0 0 760 415">
+<text x="130.0" y="14.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">causal, pole 0.6</text>
+<path d="M38.0 33.0 h184.0 v184.0 h-184.0 Z M100.0 125.0 a30.0 30.0 0 1 0 60.0 0 a30.0 30.0 0 1 0 -60.0 0 Z" fill="#1f9d55" fill-rule="evenodd" opacity="0.16"/>
+<line x1="38.0" y1="125.0" x2="222.0" y2="125.0" stroke="currentColor" stroke-width="1.1"/>
+<polygon points="224.0,125.0 218.0,122.0 218.0,128.0" fill="currentColor"/>
+<line x1="130.0" y1="217.0" x2="130.0" y2="33.0" stroke="currentColor" stroke-width="1.1"/>
+<polygon points="130.0,31.0 127.0,37.0 133.0,37.0" fill="currentColor"/>
+<circle cx="130.0" cy="125.0" r="50.0" stroke="#2f6bff" stroke-width="1.3" fill="none" stroke-dasharray="5 4"/>
+<circle cx="130.0" cy="125.0" r="30.0" stroke="#1f9d55" stroke-width="1.6" fill="none"/>
+<line x1="155.0" y1="120.0" x2="165.0" y2="130.0" stroke="#e5484d" stroke-width="2.4"/><line x1="155.0" y1="130.0" x2="165.0" y2="120.0" stroke="#e5484d" stroke-width="2.4"/>
+<text x="130.0" y="231.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">ROC |z| &gt; 0.6 holds |z| = 1</text>
+<text x="130.0" y="248.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">STABLE</text>
+<line x1="24.0" y1="361.5" x2="234.0" y2="361.5" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="236.0,361.5 230.0,358.5 230.0,364.5" fill="currentColor"/>
+<line x1="123.3" y1="368.0" x2="123.3" y2="282.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="123.3,280.0 120.3,286.0 126.3,286.0" fill="currentColor"/>
+<text x="240.0" y="361.5" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">n</text>
+<line x1="123.3" y1="358.5" x2="123.3" y2="364.5" stroke="currentColor" stroke-width="1.2"/>
+<text x="123.3" y="374.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<circle cx="83.6" cy="361.5" r="3.6" fill="#1f9d55"/>
+<circle cx="96.8" cy="361.5" r="3.6" fill="#1f9d55"/>
+<circle cx="110.1" cy="361.5" r="3.6" fill="#1f9d55"/>
+<line x1="123.3" y1="361.5" x2="123.3" y2="296.5" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="123.3" cy="296.5" r="3.6" fill="#1f9d55"/>
+<line x1="136.6" y1="361.5" x2="136.6" y2="322.5" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="136.6" cy="322.5" r="3.6" fill="#1f9d55"/>
+<line x1="149.8" y1="361.5" x2="149.8" y2="338.1" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="149.8" cy="338.1" r="3.6" fill="#1f9d55"/>
+<line x1="163.1" y1="361.5" x2="163.1" y2="347.5" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="163.1" cy="347.5" r="3.6" fill="#1f9d55"/>
+<line x1="176.3" y1="361.5" x2="176.3" y2="353.1" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="176.3" cy="353.1" r="3.6" fill="#1f9d55"/>
+<line x1="189.6" y1="361.5" x2="189.6" y2="356.4" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="189.6" cy="356.4" r="3.6" fill="#1f9d55"/>
+<line x1="202.8" y1="361.5" x2="202.8" y2="358.5" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="202.8" cy="358.5" r="3.6" fill="#1f9d55"/>
+<line x1="216.1" y1="361.5" x2="216.1" y2="359.7" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="216.1" cy="359.7" r="3.6" fill="#1f9d55"/>
+<text x="130.0" y="402.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">h[n] = 0.6^n u[n]: dies away</text>
+<text x="380.0" y="14.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">causal, pole 1.5</text>
+<path d="M288.0 33.0 h184.0 v184.0 h-184.0 Z M305.0 125.0 a75.0 75.0 0 1 0 150.0 0 a75.0 75.0 0 1 0 -150.0 0 Z" fill="#e5484d" fill-rule="evenodd" opacity="0.16"/>
+<line x1="288.0" y1="125.0" x2="472.0" y2="125.0" stroke="currentColor" stroke-width="1.1"/>
+<polygon points="474.0,125.0 468.0,122.0 468.0,128.0" fill="currentColor"/>
+<line x1="380.0" y1="217.0" x2="380.0" y2="33.0" stroke="currentColor" stroke-width="1.1"/>
+<polygon points="380.0,31.0 377.0,37.0 383.0,37.0" fill="currentColor"/>
+<circle cx="380.0" cy="125.0" r="50.0" stroke="#2f6bff" stroke-width="1.3" fill="none" stroke-dasharray="5 4"/>
+<circle cx="380.0" cy="125.0" r="75.0" stroke="#e5484d" stroke-width="1.6" fill="none"/>
+<line x1="450.0" y1="120.0" x2="460.0" y2="130.0" stroke="#e5484d" stroke-width="2.4"/><line x1="450.0" y1="130.0" x2="460.0" y2="120.0" stroke="#e5484d" stroke-width="2.4"/>
+<text x="380.0" y="231.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">ROC |z| &gt; 1.5 misses |z| = 1</text>
+<text x="380.0" y="248.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">UNSTABLE</text>
+<line x1="274.0" y1="363.9" x2="484.0" y2="363.9" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="486.0,363.9 480.0,360.9 480.0,366.9" fill="currentColor"/>
+<line x1="373.3" y1="368.0" x2="373.3" y2="282.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="373.3,280.0 370.3,286.0 376.3,286.0" fill="currentColor"/>
+<text x="490.0" y="363.9" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">n</text>
+<line x1="373.3" y1="360.9" x2="373.3" y2="366.9" stroke="currentColor" stroke-width="1.2"/>
+<text x="373.3" y="376.9" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<circle cx="333.6" cy="363.9" r="3.6" fill="#e5484d"/>
+<circle cx="346.8" cy="363.9" r="3.6" fill="#e5484d"/>
+<circle cx="360.1" cy="363.9" r="3.6" fill="#e5484d"/>
+<line x1="373.3" y1="363.9" x2="373.3" y2="359.8" stroke="#e5484d" stroke-width="1.6"/>
+<circle cx="373.3" cy="359.8" r="3.6" fill="#e5484d"/>
+<line x1="386.6" y1="363.9" x2="386.6" y2="357.7" stroke="#e5484d" stroke-width="1.6"/>
+<circle cx="386.6" cy="357.7" r="3.6" fill="#e5484d"/>
+<line x1="399.8" y1="363.9" x2="399.8" y2="354.7" stroke="#e5484d" stroke-width="1.6"/>
+<circle cx="399.8" cy="354.7" r="3.6" fill="#e5484d"/>
+<line x1="413.1" y1="363.9" x2="413.1" y2="350.0" stroke="#e5484d" stroke-width="1.6"/>
+<circle cx="413.1" cy="350.0" r="3.6" fill="#e5484d"/>
+<line x1="426.3" y1="363.9" x2="426.3" y2="343.1" stroke="#e5484d" stroke-width="1.6"/>
+<circle cx="426.3" cy="343.1" r="3.6" fill="#e5484d"/>
+<line x1="439.6" y1="363.9" x2="439.6" y2="332.7" stroke="#e5484d" stroke-width="1.6"/>
+<circle cx="439.6" cy="332.7" r="3.6" fill="#e5484d"/>
+<line x1="452.8" y1="363.9" x2="452.8" y2="317.1" stroke="#e5484d" stroke-width="1.6"/>
+<circle cx="452.8" cy="317.1" r="3.6" fill="#e5484d"/>
+<line x1="466.1" y1="363.9" x2="466.1" y2="293.8" stroke="#e5484d" stroke-width="1.6"/>
+<circle cx="466.1" cy="293.8" r="3.6" fill="#e5484d"/>
+<text x="380.0" y="402.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">h[n] = 1.5^n u[n]: grows</text>
+<text x="630.0" y="14.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">anti-causal, pole 1.5</text>
+<circle cx="630.0" cy="125.0" r="75.0" fill="#1f9d55" opacity="0.16" stroke="none"/>
+<line x1="538.0" y1="125.0" x2="722.0" y2="125.0" stroke="currentColor" stroke-width="1.1"/>
+<polygon points="724.0,125.0 718.0,122.0 718.0,128.0" fill="currentColor"/>
+<line x1="630.0" y1="217.0" x2="630.0" y2="33.0" stroke="currentColor" stroke-width="1.1"/>
+<polygon points="630.0,31.0 627.0,37.0 633.0,37.0" fill="currentColor"/>
+<circle cx="630.0" cy="125.0" r="50.0" stroke="#2f6bff" stroke-width="1.3" fill="none" stroke-dasharray="5 4"/>
+<circle cx="630.0" cy="125.0" r="75.0" stroke="#1f9d55" stroke-width="1.6" fill="none"/>
+<line x1="700.0" y1="120.0" x2="710.0" y2="130.0" stroke="#e5484d" stroke-width="2.4"/><line x1="700.0" y1="130.0" x2="710.0" y2="120.0" stroke="#e5484d" stroke-width="2.4"/>
+<text x="630.0" y="231.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">ROC |z| &lt; 1.5 holds |z| = 1</text>
+<text x="630.0" y="248.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">STABLE</text>
+<line x1="524.0" y1="299.2" x2="734.0" y2="299.2" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="736.0,299.2 730.0,296.2 730.0,302.2" fill="currentColor"/>
+<line x1="623.3" y1="368.0" x2="623.3" y2="282.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="623.3,280.0 620.3,286.0 626.3,286.0" fill="currentColor"/>
+<text x="740.0" y="299.2" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">n</text>
+<line x1="530.6" y1="299.2" x2="530.6" y2="304.5" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="530.6" cy="304.5" r="3.6" fill="#1f9d55"/>
+<line x1="543.9" y1="299.2" x2="543.9" y2="307.2" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="543.9" cy="307.2" r="3.6" fill="#1f9d55"/>
+<line x1="557.1" y1="299.2" x2="557.1" y2="311.3" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="557.1" cy="311.3" r="3.6" fill="#1f9d55"/>
+<line x1="570.4" y1="299.2" x2="570.4" y2="317.3" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="570.4" cy="317.3" r="3.6" fill="#1f9d55"/>
+<line x1="583.6" y1="299.2" x2="583.6" y2="326.4" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="583.6" cy="326.4" r="3.6" fill="#1f9d55"/>
+<line x1="596.8" y1="299.2" x2="596.8" y2="340.0" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="596.8" cy="340.0" r="3.6" fill="#1f9d55"/>
+<line x1="610.1" y1="299.2" x2="610.1" y2="360.4" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="610.1" cy="360.4" r="3.6" fill="#1f9d55"/>
+<circle cx="623.3" cy="299.2" r="3.6" fill="#1f9d55"/>
+<circle cx="636.6" cy="299.2" r="3.6" fill="#1f9d55"/>
+<circle cx="649.8" cy="299.2" r="3.6" fill="#1f9d55"/>
+<circle cx="663.1" cy="299.2" r="3.6" fill="#1f9d55"/>
+<text x="630.0" y="402.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">h[n] = −1.5^n u[−n−1]: dies leftwards</text>
+</svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg7-roc') AND cs.slug = 'main'), 'ss7-diff-eq-block', '<svg xmlns="http://www.w3.org/2000/svg" width="520" viewBox="0 0 520 210">
+<line x1="20.0" y1="60.0" x2="143.0" y2="60.0" stroke="currentColor" stroke-width="1.8"/><polygon points="152.0,60.0 143.0,64.0 143.0,56.0" fill="currentColor"/>
+<text x="30.0" y="44.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">x[n]</text>
+<circle cx="170.0" cy="60.0" r="17.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="170.0" y="60.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<line x1="187.0" y1="60.0" x2="421.0" y2="60.0" stroke="currentColor" stroke-width="1.8"/><polygon points="430.0,60.0 421.0,64.0 421.0,56.0" fill="currentColor"/>
+<text x="440.0" y="60.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">y[n]</text>
+<circle cx="330.0" cy="60.0" r="4" fill="currentColor"/>
+<line x1="330.0" y1="60.0" x2="330.0" y2="125.0" stroke="currentColor" stroke-width="1.8"/>
+<rect x="290.0" y="125.0" width="80.0" height="40.0" rx="6" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.15"/>
+<text x="330.0" y="137.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">z⁻¹</text>
+<text x="330.0" y="152.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">delay 1</text>
+<line x1="290.0" y1="145.0" x2="245.0" y2="145.0" stroke="currentColor" stroke-width="1.8"/>
+<rect x="185.0" y="128.0" width="60.0" height="34.0" rx="6" stroke="#8e4ec6" stroke-width="1.6" fill="#8e4ec6" fill-opacity="0.15"/>
+<text x="215.0" y="145.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−a₁</text>
+<line x1="185.0" y1="145.0" x2="170.0" y2="145.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="170.0" y1="145.0" x2="170.0" y2="88.0" stroke="currentColor" stroke-width="1.8"/><polygon points="170.0,79.0 174.1,88.0 165.9,88.0" fill="currentColor"/>
+<text x="376.0" y="112.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">y[n − 1]</text>
+<text x="160.0" y="112.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">−a₁ y[n − 1]</text>
+<text x="260.0" y="195.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">y[n] = x[n] − a₁ y[n − 1]: the output is fed back through one delay</text>
+</svg>
+', 5) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg7-roc') AND cs.slug = 'main'), 'ss7-pz-geometry', '<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 280">
+<line x1="45.0" y1="130.0" x2="275.0" y2="130.0" stroke="currentColor" stroke-width="1.1"/>
+<polygon points="277.0,130.0 271.0,127.0 271.0,133.0" fill="currentColor"/>
+<line x1="160.0" y1="245.0" x2="160.0" y2="15.0" stroke="currentColor" stroke-width="1.1"/>
+<polygon points="160.0,13.0 157.0,19.0 163.0,19.0" fill="currentColor"/>
+<circle cx="160.0" cy="130.0" r="90.0" stroke="#1f9d55" stroke-width="1.3" fill="none" stroke-dasharray="5 4"/>
+<text x="271.0" y="143.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">Re</text>
+<text x="166.0" y="19.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">Im</text>
+<circle cx="160.0" cy="130.0" r="90.0" stroke="#1f9d55" stroke-width="2" fill="none"/>
+<line x1="70.0" y1="130.0" x2="198.0" y2="48.4" stroke="#2f6bff" stroke-width="2.2"/>
+<line x1="160.0" y1="130.0" x2="198.0" y2="48.4" stroke="#e5484d" stroke-width="2.2"/>
+<circle cx="70.0" cy="130.0" r="6" stroke="#2f6bff" stroke-width="2.2" fill="none"/>
+<line x1="154.0" y1="124.0" x2="166.0" y2="136.0" stroke="#e5484d" stroke-width="2.4"/><line x1="154.0" y1="136.0" x2="166.0" y2="124.0" stroke="#e5484d" stroke-width="2.4"/>
+<circle cx="198.0" cy="48.4" r="4.5" fill="#1f9d55"/>
+<text x="206.0" y="38.4" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-style="italic">e^(jω)</text>
+<text x="62.0" y="146.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">zero −1</text>
+<text x="166.0" y="146.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">pole 0</text>
+<text x="130.0" y="80.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">zero distance</text>
+<text x="182.0" y="86.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">pole</text>
+<text x="182.0" y="100.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">distance 1</text>
+<text x="256.0" y="118.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">ω = 0</text>
+<text x="160.0" y="265.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">|H| = (zero distance) ÷ (pole distance)</text>
+<line x1="380.0" y1="200.0" x2="670.0" y2="200.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="672.0,200.0 666.0,197.0 666.0,203.0" fill="currentColor"/>
+<line x1="380.0" y1="200.0" x2="380.0" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="380.0,30.0 377.0,36.0 383.0,36.0" fill="currentColor"/>
+<text x="670.0" y="230.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">ω</text>
+<text x="386.0" y="32.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">|H(e^(jω))|</text>
+<polyline points="380.0,54.5 382.3,54.6 384.7,54.6 387.0,54.7 389.3,54.7 391.7,54.9 394.0,55.0 396.3,55.2 398.7,55.3 401.0,55.6 403.3,55.8 405.7,56.1 408.0,56.3 410.3,56.6 412.7,57.0 415.0,57.3 417.3,57.7 419.7,58.1 422.0,58.6 424.3,59.0 426.7,59.5 429.0,60.0 431.3,60.5 433.7,61.1 436.0,61.7 438.3,62.3 440.7,62.9 443.0,63.5 445.3,64.2 447.7,64.9 450.0,65.6 452.3,66.4 454.7,67.1 457.0,67.9 459.3,68.7 461.7,69.5 464.0,70.4 466.3,71.3 468.7,72.2 471.0,73.1 473.3,74.0 475.7,75.0 478.0,76.0 480.3,77.0 482.7,78.0 485.0,79.1 487.3,80.1 489.7,81.2 492.0,82.3 494.3,83.5 496.7,84.6 499.0,85.8 501.3,87.0 503.7,88.2 506.0,89.4 508.3,90.6 510.7,91.9 513.0,93.2 515.3,94.5 517.7,95.8 520.0,97.1 522.3,98.5 524.7,99.9 527.0,101.3 529.3,102.7 531.7,104.1 534.0,105.5 536.3,107.0 538.7,108.5 541.0,109.9 543.3,111.5 545.7,113.0 548.0,114.5 550.3,116.1 552.7,117.6 555.0,119.2 557.3,120.8 559.7,122.4 562.0,124.0 564.3,125.6 566.7,127.3 569.0,128.9 571.3,130.6 573.7,132.3 576.0,134.0 578.3,135.7 580.7,137.4 583.0,139.1 585.3,140.8 587.7,142.6 590.0,144.3 592.3,146.1 594.7,147.9 597.0,149.7 599.3,151.4 601.7,153.2 604.0,155.1 606.3,156.9 608.7,158.7 611.0,160.5 613.3,162.4 615.7,164.2 618.0,166.0 620.3,167.9 622.7,169.8 625.0,171.6 627.3,173.5 629.7,175.4 632.0,177.2 634.3,179.1 636.7,181.0 639.0,182.9 641.3,184.8 643.7,186.7 646.0,188.6 648.3,190.5 650.7,192.4 653.0,194.3 655.3,196.2 657.7,198.1 660.0,200.0" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="660.0" y="214.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">π</text>
+<text x="372.0" y="54.5" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">2</text>
+<text x="397.8" y="87.3" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">ω = 0: distance 2, |H| = 2</text>
+<text x="654.0" y="174.5" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">ω = π: on the zero, |H| = 0</text>
+<text x="520.0" y="265.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">H(z) = (z + 1)/z: a low-pass filter</text>
+</svg>
+', 6) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg7-roc') AND cs.slug = 'main'), 'ss7-s-to-z', '<svg xmlns="http://www.w3.org/2000/svg" width="760" viewBox="0 0 760 350">
+<rect x="50" y="95" width="120" height="140" fill="#2f6bff" opacity="0.16"/>
+<line x1="50.0" y1="165.0" x2="290.0" y2="165.0" stroke="currentColor" stroke-width="1.1"/>
+<polygon points="292.0,165.0 286.0,162.0 286.0,168.0" fill="currentColor"/>
+<line x1="170.0" y1="285.0" x2="170.0" y2="45.0" stroke="currentColor" stroke-width="1.1"/>
+<polygon points="170.0,43.0 167.0,49.0 173.0,49.0" fill="currentColor"/>
+<line x1="170.0" y1="95.0" x2="170.0" y2="235.0" stroke="#1f9d55" stroke-width="3"/>
+<line x1="50.0" y1="95.0" x2="290.0" y2="95.0" stroke="#8a8f98" stroke-width="1.1" stroke-dasharray="4 3"/>
+<line x1="50.0" y1="235.0" x2="290.0" y2="235.0" stroke="#8a8f98" stroke-width="1.1" stroke-dasharray="4 3"/>
+<text x="176.0" y="86.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">jπ/T</text>
+<text x="176.0" y="246.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">−jπ/T</text>
+<text x="284.0" y="179.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">σ</text>
+<text x="176.0" y="49.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">jΩ</text>
+<line x1="125.0" y1="95.0" x2="125.0" y2="235.0" stroke="#8e4ec6" stroke-width="2" stroke-dasharray="5 3"/>
+<text x="125.0" y="259.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">σ = −1/T</text>
+<text x="87.0" y="125.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">left half</text>
+<text x="170.0" y="18.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">s-plane</text>
+<circle cx="170.0" cy="165.0" r="4" fill="#d9822b"/>
+<text x="178.0" y="155.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#d9822b">s = 0</text>
+<line x1="320.0" y1="165.0" x2="411.0" y2="165.0" stroke="#d9822b" stroke-width="2.4"/><polygon points="420.0,165.0 411.0,169.1 411.0,160.9" fill="#d9822b"/>
+<text x="370.0" y="148.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">z = e^(sT)</text>
+<circle cx="560.0" cy="165.0" r="95.0" fill="#2f6bff" opacity="0.16" stroke="none"/>
+<line x1="435.0" y1="165.0" x2="685.0" y2="165.0" stroke="currentColor" stroke-width="1.1"/>
+<polygon points="687.0,165.0 681.0,162.0 681.0,168.0" fill="currentColor"/>
+<line x1="560.0" y1="290.0" x2="560.0" y2="40.0" stroke="currentColor" stroke-width="1.1"/>
+<polygon points="560.0,38.0 557.0,44.0 563.0,44.0" fill="currentColor"/>
+<circle cx="560.0" cy="165.0" r="95.0" stroke="currentColor" stroke-width="1.3" fill="none" stroke-dasharray="5 4"/>
+<circle cx="560.0" cy="165.0" r="95.0" stroke="#1f9d55" stroke-width="3" fill="none"/>
+<circle cx="560.0" cy="165.0" r="34.9" stroke="#8e4ec6" stroke-width="2" fill="none" stroke-dasharray="5 3"/>
+<text x="560.0" y="212.9" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">radius e^(−1) = 0.37</text>
+<circle cx="655.0" cy="165.0" r="4.5" fill="#d9822b"/>
+<text x="661.0" y="155.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#d9822b">z = 1</text>
+<text x="459.0" y="155.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">z = −1</text>
+<text x="560.0" y="18.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">z-plane</text>
+<text x="630.0" y="270.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">unit circle</text>
+<text x="510.0" y="110.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">inside</text>
+<text x="380.0" y="318.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">left half → inside the unit circle;  jΩ axis (green) → the unit circle;  right half → outside</text>
+<text x="380.0" y="336.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">the strip from −π/T to +π/T fills the plane once; the next strip lands on top of it (aliasing)</text>
+</svg>
+', 7) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 -- questions
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg1-kinds-of-signals';

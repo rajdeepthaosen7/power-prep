@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" viewBox="0 0 560 250">
+<line x1="14.0" y1="178.0" x2="504.0" y2="178.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="506.0,178.0 500.0,175.0 500.0,181.0" fill="currentColor"/>
+<line x1="14.0" y1="178.0" x2="14.0" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="14.0,20.0 11.0,26.0 17.0,26.0" fill="currentColor"/>
+<text x="510.0" y="178.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">n</text>
+<text x="20.0" y="22.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">x[n] = 2(1 − 0.5^n) u[n]</text>
+<line x1="14.0" y1="175.0" x2="14.0" y2="181.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="14.0" y="191.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="104.6" y1="175.0" x2="104.6" y2="181.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="104.6" y="191.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="195.1" y1="175.0" x2="195.1" y2="181.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="195.1" y="191.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4</text>
+<line x1="285.7" y1="175.0" x2="285.7" y2="181.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="285.7" y="191.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">6</text>
+<line x1="376.3" y1="175.0" x2="376.3" y2="181.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="376.3" y="191.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">8</text>
+<line x1="466.8" y1="175.0" x2="466.8" y2="181.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="466.8" y="191.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">10</text>
+<circle cx="14.0" cy="178.0" r="3.6" fill="#2f6bff"/>
+<line x1="59.3" y1="178.0" x2="59.3" y2="116.3" stroke="#2f6bff" stroke-width="1.6"/>
+<circle cx="59.3" cy="116.3" r="3.6" fill="#2f6bff"/>
+<line x1="104.6" y1="178.0" x2="104.6" y2="85.5" stroke="#2f6bff" stroke-width="1.6"/>
+<circle cx="104.6" cy="85.5" r="3.6" fill="#2f6bff"/>
+<line x1="149.8" y1="178.0" x2="149.8" y2="70.1" stroke="#2f6bff" stroke-width="1.6"/>
+<circle cx="149.8" cy="70.1" r="3.6" fill="#2f6bff"/>
+<line x1="195.1" y1="178.0" x2="195.1" y2="62.4" stroke="#2f6bff" stroke-width="1.6"/>
+<circle cx="195.1" cy="62.4" r="3.6" fill="#2f6bff"/>
+<line x1="240.4" y1="178.0" x2="240.4" y2="58.5" stroke="#2f6bff" stroke-width="1.6"/>
+<circle cx="240.4" cy="58.5" r="3.6" fill="#2f6bff"/>
+<line x1="285.7" y1="178.0" x2="285.7" y2="56.6" stroke="#2f6bff" stroke-width="1.6"/>
+<circle cx="285.7" cy="56.6" r="3.6" fill="#2f6bff"/>
+<line x1="331.0" y1="178.0" x2="331.0" y2="55.6" stroke="#2f6bff" stroke-width="1.6"/>
+<circle cx="331.0" cy="55.6" r="3.6" fill="#2f6bff"/>
+<line x1="376.3" y1="178.0" x2="376.3" y2="55.1" stroke="#2f6bff" stroke-width="1.6"/>
+<circle cx="376.3" cy="55.1" r="3.6" fill="#2f6bff"/>
+<line x1="421.5" y1="178.0" x2="421.5" y2="54.9" stroke="#2f6bff" stroke-width="1.6"/>
+<circle cx="421.5" cy="54.9" r="3.6" fill="#2f6bff"/>
+<line x1="466.8" y1="178.0" x2="466.8" y2="54.8" stroke="#2f6bff" stroke-width="1.6"/>
+<circle cx="466.8" cy="54.8" r="3.6" fill="#2f6bff"/>
+<line x1="14.0" y1="54.7" x2="484.9" y2="54.7" stroke="#1f9d55" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="484.9" y="42.7" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#1f9d55">final value 2 = lim (z − 1)X(z) as z → 1</text>
+<line x1="59.3" y1="212.0" x2="25.1" y2="189.0" stroke="#d9822b" stroke-width="1.8"/><polygon points="17.6,184.0 27.4,185.7 22.8,192.4" fill="#d9822b"/>
+<text x="63.8" y="216.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#d9822b">start: x[0] = 0 = lim X(z) as z → ∞</text>
+</svg>
