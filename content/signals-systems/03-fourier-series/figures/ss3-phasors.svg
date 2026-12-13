@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" viewBox="0 0 680 260">
+<line x1="50.0" y1="130.0" x2="385.0" y2="130.0" stroke="currentColor" stroke-width="1.2"/>
+<line x1="170.0" y1="15.0" x2="170.0" y2="245.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="392.0" y="130.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">Re</text>
+<text x="178.0" y="18.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">Im (j)</text>
+<circle cx="170.0" cy="130.0" r="90.0" stroke="#8a8f98" stroke-width="1" fill="none" stroke-dasharray="4 3"/>
+<line x1="170.0" y1="130.0" x2="232.0" y2="77.9" stroke="#2f6bff" stroke-width="2.4"/><polygon points="238.9,72.1 234.7,81.0 229.4,74.8" fill="#2f6bff"/>
+<line x1="170.0" y1="130.0" x2="232.0" y2="182.1" stroke="#1f9d55" stroke-width="2.4"/><polygon points="238.9,187.9 229.4,185.2 234.7,179.0" fill="#1f9d55"/>
+<line x1="238.9" y1="72.1" x2="307.9" y2="130.0" stroke="#2f6bff" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="238.9" y1="187.9" x2="307.9" y2="130.0" stroke="#1f9d55" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="170.0" y1="132.0" x2="298.9" y2="132.0" stroke="#e5484d" stroke-width="3"/><polygon points="307.9,132.0 298.9,136.1 298.9,128.0" fill="#e5484d"/>
+<text x="244.9" y="62.1" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">e^(jθ): turns anticlockwise</text>
+<text x="244.9" y="199.9" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">e^(−jθ): turns clockwise</text>
+<text x="315.9" y="146.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">sum = 2 cos θ</text>
+<path d="M 200.0 130.0 A 30 30 0 0 0 193.0 110.7" stroke="#2f6bff" stroke-width="1.2" fill="none"/>
+<text x="210.0" y="118.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">θ</text>
+<text x="210.0" y="144.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">−θ</text>
+<text x="530.0" y="70.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">the up-down (j) parts cancel,</text>
+<text x="530.0" y="85.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">the left-right parts add:</text>
+<text x="530.0" y="100.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">cos θ = (e^(jθ) + e^(−jθ)) / 2</text>
+<text x="530.0" y="115.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor"></text>
+<text x="530.0" y="130.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">the clockwise arrow is the</text>
+<text x="530.0" y="145.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">'negative frequency' half</text>
+</svg>
