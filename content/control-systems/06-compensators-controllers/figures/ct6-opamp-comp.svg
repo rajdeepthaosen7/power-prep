@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" viewBox="0 0 660 256">
+<circle cx="24.0" cy="110.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="14.0" y="92.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">vᵢ</text>
+<line x1="28.0" y1="110.0" x2="60.0" y2="110.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="60.0" y1="88.0" x2="60.0" y2="132.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="170.0" y1="88.0" x2="170.0" y2="132.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="60.0" y1="132.0" x2="80.0" y2="132.0" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="80.0,132.0 85.8,138.0 91.7,126.0 97.5,138.0 103.3,126.0 109.2,138.0 115.0,126.0 120.8,138.0 126.7,126.0 132.5,138.0 138.3,126.0 144.2,138.0 150.0,132.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="150.0" y1="132.0" x2="170.0" y2="132.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="60.0" y1="88.0" x2="110.0" y2="88.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="110.0" y1="76.0" x2="110.0" y2="100.0" stroke="currentColor" stroke-width="2"/><line x1="120.0" y1="76.0" x2="120.0" y2="100.0" stroke="currentColor" stroke-width="2"/>
+<line x1="120.0" y1="88.0" x2="170.0" y2="88.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="115.0" y="152.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">R₁</text>
+<text x="115.0" y="68.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">C₁</text>
+<text x="115.0" y="172.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">Z₁</text>
+<line x1="170.0" y1="110.0" x2="230.0" y2="110.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="210.0" cy="110.0" r="3.5" fill="currentColor"/>
+<polygon points="230.0,85.0 230.0,175.0 310.0,130.0" stroke="currentColor" stroke-width="1.4" fill="none"/>
+<text x="240.0" y="110.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<text x="240.0" y="150.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<line x1="215.0" y1="150.0" x2="230.0" y2="150.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="215.0" y1="150.0" x2="215.0" y2="170.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="215.0" y1="170.0" x2="215.0" y2="176.0" stroke="currentColor" stroke-width="1.6"/><line x1="205.0" y1="176.0" x2="225.0" y2="176.0" stroke="currentColor" stroke-width="1.6"/><line x1="209.0" y1="180.0" x2="221.0" y2="180.0" stroke="currentColor" stroke-width="1.6"/><line x1="213.0" y1="184.0" x2="217.0" y2="184.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="310.0" y1="130.0" x2="360.0" y2="130.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="340.0" cy="130.0" r="3.5" fill="currentColor"/>
+<line x1="210.0" y1="110.0" x2="210.0" y2="40.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="340.0" y1="130.0" x2="340.0" y2="40.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="210.0" y1="40.0" x2="230.0" y2="40.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="320.0" y1="40.0" x2="340.0" y2="40.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="230.0" y1="24.0" x2="230.0" y2="56.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="320.0" y1="24.0" x2="320.0" y2="56.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="230.0" y1="56.0" x2="245.0" y2="56.0" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="245.0,56.0 250.0,62.0 255.0,50.0 260.0,62.0 265.0,50.0 270.0,62.0 275.0,50.0 280.0,62.0 285.0,50.0 290.0,62.0 295.0,50.0 300.0,62.0 305.0,56.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="305.0" y1="56.0" x2="320.0" y2="56.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="230.0" y1="24.0" x2="270.0" y2="24.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="270.0" y1="12.0" x2="270.0" y2="36.0" stroke="currentColor" stroke-width="2"/><line x1="280.0" y1="12.0" x2="280.0" y2="36.0" stroke="currentColor" stroke-width="2"/>
+<line x1="280.0" y1="24.0" x2="320.0" y2="24.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="350.0" y="56.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">R₂</text>
+<text x="350.0" y="24.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">C₂</text>
+<text x="222.0" y="18.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#e5484d">Z₂</text>
+<rect x="380.0" y="108.0" width="120.0" height="44.0" rx="6" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="440.0" y="122.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">second op-amp</text>
+<text x="440.0" y="137.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">gain −R₄/R₃</text>
+<line x1="360.0" y1="130.0" x2="373.0" y2="130.0" stroke="currentColor" stroke-width="1.4"/><polygon points="380.0,130.0 373.0,133.2 373.0,126.8" fill="currentColor"/>
+<line x1="500.0" y1="130.0" x2="530.0" y2="130.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="534.0" cy="130.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="552.0" y="130.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">v₀</text>
+<text x="330.0" y="200.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">first stage: v/vᵢ = −Z₂/Z₁ = −(R₂/R₁)·(1 + R₁C₁s)/(1 + R₂C₂s)</text>
+<text x="330.0" y="220.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">both stages: v₀/vᵢ = (R₂R₄/(R₁R₃))·(1 + R₁C₁s)/(1 + R₂C₂s)</text>
+<text x="330.0" y="242.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">lead if R₁C₁ &gt; R₂C₂ (zero nearer the origin);  lag if R₁C₁ &lt; R₂C₂</text>
+</svg>
