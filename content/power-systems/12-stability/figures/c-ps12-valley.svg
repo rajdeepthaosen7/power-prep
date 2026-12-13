@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" viewBox="0 0 560 335">
+<line x1="70.0" y1="245.0" x2="500.0" y2="245.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="502.0,245.0 496.0,242.0 496.0,248.0" fill="currentColor"/>
+<line x1="70.0" y1="245.0" x2="70.0" y2="47.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="70.0,45.0 67.0,51.0 73.0,51.0" fill="currentColor"/>
+<text x="500.0" y="275.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">δ (degrees)</text>
+<text x="76.0" y="47.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">stored-energy height (pu·rad)</text>
+<polyline points="70.0,212.6 73.5,215.8 77.0,218.9 80.5,221.8 84.0,224.5 87.5,227.0 91.0,229.4 94.5,231.6 98.0,233.6 101.5,235.5 105.0,237.1 108.5,238.7 112.0,240.0 115.5,241.2 119.0,242.2 122.5,243.1 126.0,243.8 129.5,244.3 133.0,244.7 136.5,244.9 140.0,245.0 143.5,244.9 147.0,244.7 150.5,244.3 154.0,243.8 157.5,243.2 161.0,242.4 164.5,241.5 168.0,240.4 171.5,239.2 175.0,237.9 178.5,236.5 182.0,234.9 185.5,233.2 189.0,231.5 192.5,229.6 196.0,227.6 199.5,225.5 203.0,223.3 206.5,221.0 210.0,218.6 213.5,216.1 217.0,213.6 220.5,210.9 224.0,208.2 227.5,205.5 231.0,202.6 234.5,199.7 238.0,196.7 241.5,193.7 245.0,190.7 248.5,187.5 252.0,184.4 255.5,181.2 259.0,178.0 262.5,174.7 266.0,171.5 269.5,168.2 273.0,164.9 276.5,161.6 280.0,158.3 283.5,154.9 287.0,151.6 290.5,148.3 294.0,145.0 297.5,141.8 301.0,138.5 304.5,135.3 308.0,132.1 311.5,129.0 315.0,125.8 318.5,122.8 322.0,119.8 325.5,116.8 329.0,113.9 332.5,111.0 336.0,108.3 339.5,105.6 343.0,102.9 346.5,100.4 350.0,97.9 353.5,95.5 357.0,93.2 360.5,91.0 364.0,88.9 367.5,86.9 371.0,85.0 374.5,83.3 378.0,81.6 381.5,80.0 385.0,78.6 388.5,77.3 392.0,76.1 395.5,75.0 399.0,74.1 402.5,73.3 406.0,72.7 409.5,72.2 413.0,71.8 416.5,71.6 420.0,71.5 423.5,71.6 427.0,71.8 430.5,72.2 434.0,72.7 437.5,73.4 441.0,74.3 444.5,75.3 448.0,76.5 451.5,77.8 455.0,79.4 458.5,81.0 462.0,82.9 465.5,84.9 469.0,87.1 472.5,89.5 476.0,92.0 479.5,94.7 483.0,97.6 486.5,100.7 490.0,103.9" fill="none" stroke="#2f6bff" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="140.0" cy="236.0" r="9.0" stroke="#d9822b" stroke-width="1.5" fill="#d9822b" fill-opacity="0.8"/>
+<circle cx="420.0" cy="71.5" r="5" fill="#e5484d"/>
+<line x1="140.0" y1="71.5" x2="420.0" y2="71.5" stroke="#e5484d" stroke-width="1.4" stroke-dasharray="5 4"/>
+<line x1="163.3" y1="245.0" x2="163.3" y2="82.5" stroke="#e5484d" stroke-width="1.6"/><polygon points="163.3,73.5 167.4,82.5 159.3,82.5" fill="#e5484d"/>
+<text x="168.0" y="156.3" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">1.37</text>
+<text x="140.0" y="263.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">30°: valley floor</text>
+<text x="420.0" y="59.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">lip at 150°</text>
+<text x="485.3" y="121.6" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#e5484d">past the lip it rolls away</text>
+<text x="270.0" y="290.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">Pm = 1, Pmax = 2: the rotor rests at the bottom.</text>
+<text x="270.0" y="305.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">a disturbance gives it a kick of energy (area A1).</text>
+<text x="270.0" y="320.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">less than the lip height: it rolls back and forth. More: it goes over.</text>
+</svg>
