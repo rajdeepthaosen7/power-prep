@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 225">
+<text x="345.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Equivalent π of a long line: the nominal π with two small corrections</text>
+<line x1="150.0" y1="70.0" x2="250.0" y2="70.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<rect x="250.0" y="60.0" width="190.0" height="20.0" stroke="#8e4ec6" stroke-width="1.6" fill="#8e4ec6" fill-opacity="0.1"/>
+<line x1="440.0" y1="70.0" x2="540.0" y2="70.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="345.0" y="46.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">Z' = Z × sinh(γl) / (γl)</text>
+<line x1="150.0" y1="160.0" x2="540.0" y2="160.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="190.0" y1="70.0" x2="190.0" y2="110.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="178.0" y1="110.0" x2="202.0" y2="110.0" stroke="#2f6bff" stroke-width="2"/><line x1="178.0" y1="120.0" x2="202.0" y2="120.0" stroke="#2f6bff" stroke-width="2"/>
+<line x1="190.0" y1="120.0" x2="190.0" y2="160.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="500.0" y1="70.0" x2="500.0" y2="110.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="488.0" y1="110.0" x2="512.0" y2="110.0" stroke="#2f6bff" stroke-width="2"/><line x1="488.0" y1="120.0" x2="512.0" y2="120.0" stroke="#2f6bff" stroke-width="2"/>
+<line x1="500.0" y1="120.0" x2="500.0" y2="160.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="176.0" y="115.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">Y'/2</text>
+<text x="514.0" y="115.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">Y'/2</text>
+<text x="345.0" y="115.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">Y'/2 = (Y/2) × tanh(γl/2) / (γl/2)</text>
+<circle cx="150.0" cy="70.0" r="4" stroke="currentColor" fill="none" stroke-width="1.4"/>
+<circle cx="150.0" cy="160.0" r="4" stroke="currentColor" fill="none" stroke-width="1.4"/>
+<circle cx="540.0" cy="70.0" r="4" stroke="currentColor" fill="none" stroke-width="1.4"/>
+<circle cx="540.0" cy="160.0" r="4" stroke="currentColor" fill="none" stroke-width="1.4"/>
+<text x="345.0" y="190.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">For a 300 km line the two factors are only about 0.984 and 1.008,</text>
+<text x="345.0" y="210.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">so the nominal π (factors taken as 1) is within about 2 %: that is why it works up to ~250 km.</text>
+</svg>

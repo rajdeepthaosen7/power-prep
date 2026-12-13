@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 460">
+<text x="345.0" y="20.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Lattice (Bewley) diagram: a 100 kV wave bouncing between the two ends</text>
+<line x1="130.0" y1="60.0" x2="130.0" y2="422.0" stroke="currentColor" stroke-width="2"/>
+<line x1="470.0" y1="60.0" x2="470.0" y2="422.0" stroke="currentColor" stroke-width="2"/>
+<text x="130.0" y="46.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">sending end, Γ = −0.5</text>
+<text x="470.0" y="46.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">open end, Γ = +1</text>
+<line x1="40.0" y1="60.0" x2="40.0" y2="405.0" stroke="#8a8f98" stroke-width="1.2"/><polygon points="40.0,412.0 36.9,405.0 43.1,405.0" fill="#8a8f98"/>
+<text x="30.0" y="236.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">time</text>
+<line x1="130.0" y1="60.0" x2="463.1" y2="103.1" stroke="#2f6bff" stroke-width="1.6"/><polygon points="470.0,104.0 462.7,106.2 463.5,100.0" fill="#2f6bff"/>
+<text x="314.0" y="74.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">+100</text>
+<line x1="470.0" y1="104.0" x2="136.9" y2="147.1" stroke="#2f6bff" stroke-width="1.6"/><polygon points="130.0,148.0 136.5,144.0 137.3,150.2" fill="#2f6bff"/>
+<text x="286.0" y="118.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">+100</text>
+<line x1="130.0" y1="148.0" x2="463.1" y2="191.1" stroke="#e5484d" stroke-width="1.6"/><polygon points="470.0,192.0 462.7,194.2 463.5,188.0" fill="#e5484d"/>
+<text x="314.0" y="162.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">-50</text>
+<line x1="470.0" y1="192.0" x2="136.9" y2="235.1" stroke="#e5484d" stroke-width="1.6"/><polygon points="130.0,236.0 136.5,232.0 137.3,238.2" fill="#e5484d"/>
+<text x="286.0" y="206.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#e5484d">-50</text>
+<line x1="130.0" y1="236.0" x2="463.1" y2="279.1" stroke="#2f6bff" stroke-width="1.6"/><polygon points="470.0,280.0 462.7,282.2 463.5,276.0" fill="#2f6bff"/>
+<text x="314.0" y="250.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">+25</text>
+<line x1="470.0" y1="280.0" x2="136.9" y2="323.1" stroke="#2f6bff" stroke-width="1.6"/><polygon points="130.0,324.0 136.5,320.0 137.3,326.2" fill="#2f6bff"/>
+<text x="286.0" y="294.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">+25</text>
+<line x1="130.0" y1="324.0" x2="463.1" y2="367.1" stroke="#e5484d" stroke-width="1.6"/><polygon points="470.0,368.0 462.7,370.2 463.5,364.0" fill="#e5484d"/>
+<text x="314.0" y="338.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">-12.5</text>
+<line x1="470.0" y1="368.0" x2="136.9" y2="411.1" stroke="#e5484d" stroke-width="1.6"/><polygon points="130.0,412.0 136.5,408.0 137.3,414.2" fill="#e5484d"/>
+<text x="286.0" y="382.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#e5484d">-12.5</text>
+<text x="120.0" y="60.0" font-size="10" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">0T</text>
+<text x="120.0" y="104.0" font-size="10" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">1T</text>
+<text x="120.0" y="148.0" font-size="10" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">2T</text>
+<text x="120.0" y="192.0" font-size="10" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">3T</text>
+<text x="120.0" y="236.0" font-size="10" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">4T</text>
+<text x="120.0" y="280.0" font-size="10" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">5T</text>
+<text x="120.0" y="324.0" font-size="10" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">6T</text>
+<text x="120.0" y="368.0" font-size="10" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">7T</text>
+<text x="120.0" y="412.0" font-size="10" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">8T</text>
+<circle cx="470.0" cy="104.0" r="3.5" fill="#1f9d55"/>
+<text x="482.0" y="104.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">t = 1T: 200 kV</text>
+<circle cx="470.0" cy="192.0" r="3.5" fill="#1f9d55"/>
+<text x="482.0" y="192.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">t = 3T: 200 − 100 = 100 kV</text>
+<circle cx="470.0" cy="280.0" r="3.5" fill="#1f9d55"/>
+<text x="482.0" y="280.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">t = 5T: 100 + 50 = 150 kV</text>
+<circle cx="470.0" cy="368.0" r="3.5" fill="#1f9d55"/>
+<text x="482.0" y="368.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">t = 7T: 150 − 25 = 125 kV</text>
+<text x="482.0" y="412.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="600">… settles at 133 kV</text>
+<text x="345.0" y="446.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">T = time for one trip along the line. Each arrival at the open end adds the wave twice (it doubles).</text>
+</svg>

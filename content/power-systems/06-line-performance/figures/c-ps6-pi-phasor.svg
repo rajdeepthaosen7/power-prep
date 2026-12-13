@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 302">
+<text x="350.0" y="20.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Phasor diagram of the nominal π (lagging load)</text>
+<line x1="50.0" y1="170.0" x2="371.0" y2="170.0" stroke="#2f6bff" stroke-width="2.4"/><polygon points="380.0,170.0 371.0,174.1 371.0,165.9" fill="#2f6bff"/>
+<text x="250.0" y="186.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">V_R (reference)</text>
+<line x1="50.0" y1="170.0" x2="145.8" y2="229.9" stroke="#1f9d55" stroke-width="1.8"/><polygon points="151.8,233.6 144.2,232.6 147.5,227.2" fill="#1f9d55"/>
+<text x="141.8" y="243.6" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#1f9d55">I_R</text>
+<line x1="151.8" y1="233.6" x2="151.8" y2="194.6" stroke="#0f9d9a" stroke-width="1.8"/><polygon points="151.8,187.6 154.9,194.6 148.6,194.6" fill="#0f9d9a"/>
+<text x="159.8" y="214.6" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#0f9d9a">I_C1 = (Y/2)·V_R, 90° ahead of V_R</text>
+<line x1="50.0" y1="170.0" x2="143.9" y2="186.2" stroke="#d9822b" stroke-width="2.0"/><polygon points="151.8,187.6 143.3,189.8 144.5,182.7" fill="#d9822b"/>
+<text x="118.9" y="194.8" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">I</text>
+<line x1="380.0" y1="170.0" x2="422.4" y2="177.3" stroke="#d9822b" stroke-width="1.8"/><polygon points="429.3,178.5 421.8,180.4 422.9,174.2" fill="#d9822b"/>
+<text x="435.3" y="190.5" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#d9822b">IR</text>
+<line x1="429.3" y1="178.5" x2="448.5" y2="67.2" stroke="#8e4ec6" stroke-width="1.8"/><polygon points="449.7,60.3 451.6,67.7 445.4,66.6" fill="#8e4ec6"/>
+<text x="439.3" y="119.4" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">jIX</text>
+<line x1="50.0" y1="170.0" x2="441.0" y2="62.7" stroke="#e5484d" stroke-width="2.4"/><polygon points="449.7,60.3 442.1,66.6 440.0,58.7" fill="#e5484d"/>
+<text x="229.9" y="99.1" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">V_S</text>
+<text x="350.0" y="268.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">I_R + I_C1 = I, the current in Z. The charging current pulls I forward, so I lags less than I_R.</text>
+<text x="350.0" y="288.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Then the drops IR and jIX are added to V_R exactly as in the short line.</text>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 200">
+<text x="345.0" y="20.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Two networks in a row (cascade)</text>
+<rect x="150.0" y="50.0" width="160.0" height="80.0" stroke="currentColor" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.08"/>
+<text x="230.0" y="78.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">network 1</text>
+<text x="230.0" y="104.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">A1  B1  C1  D1</text>
+<rect x="380.0" y="50.0" width="160.0" height="80.0" stroke="currentColor" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.08"/>
+<text x="460.0" y="78.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">network 2</text>
+<text x="460.0" y="104.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">A2  B2  C2  D2</text>
+<line x1="90.0" y1="65.0" x2="150.0" y2="65.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="310.0" y1="65.0" x2="380.0" y2="65.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="540.0" y1="65.0" x2="600.0" y2="65.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="90.0" y1="115.0" x2="150.0" y2="115.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="310.0" y1="115.0" x2="380.0" y2="115.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="540.0" y1="115.0" x2="600.0" y2="115.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="78.0" y="90.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#e5484d">V_S, I_S</text>
+<text x="345.0" y="90.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">V_M, I_M</text>
+<text x="612.0" y="90.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">V_R, I_R</text>
+<text x="345.0" y="162.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Network 2 turns (V_R, I_R) into (V_M, I_M); network 1 then turns (V_M, I_M) into (V_S, I_S).</text>
+<text x="345.0" y="184.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">So the whole thing = [matrix 1] × [matrix 2], in the order the power flows (S side first).</text>
+</svg>

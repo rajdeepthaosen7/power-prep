@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 290">
+<text x="345.0" y="20.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Zoom in on one tiny slice of a long line, of length dx</text>
+<line x1="60.0" y1="80.0" x2="230.0" y2="80.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<rect x="230.0" y="70.0" width="100.0" height="20.0" stroke="#8e4ec6" stroke-width="1.6" fill="#8e4ec6" fill-opacity="0.1"/>
+<text x="280.0" y="56.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">z·dx  (series)</text>
+<line x1="330.0" y1="80.0" x2="620.0" y2="80.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="60.0" y1="180.0" x2="620.0" y2="180.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="450.0" y1="80.0" x2="450.0" y2="115.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<rect x="438.0" y="115.0" width="24.0" height="30.0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.1"/>
+<line x1="450.0" y1="145.0" x2="450.0" y2="180.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="470.0" y="130.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">y·dx  (shunt)</text>
+<circle cx="60.0" cy="80.0" r="4" stroke="currentColor" fill="none" stroke-width="1.4"/>
+<circle cx="60.0" cy="180.0" r="4" stroke="currentColor" fill="none" stroke-width="1.4"/>
+<circle cx="620.0" cy="80.0" r="4" stroke="currentColor" fill="none" stroke-width="1.4"/>
+<circle cx="620.0" cy="180.0" r="4" stroke="currentColor" fill="none" stroke-width="1.4"/>
+<text x="48.0" y="130.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#e5484d">V + dV</text>
+<text x="632.0" y="130.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">V</text>
+<line x1="110.0" y1="68.0" x2="164.0" y2="68.0" stroke="#1f9d55" stroke-width="1.6"/><polygon points="170.0,68.0 164.0,70.7 164.0,65.3" fill="#1f9d55"/>
+<text x="140.0" y="54.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">I + dI</text>
+<line x1="530.0" y1="68.0" x2="584.0" y2="68.0" stroke="#1f9d55" stroke-width="1.6"/><polygon points="590.0,68.0 584.0,70.7 584.0,65.3" fill="#1f9d55"/>
+<text x="560.0" y="54.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">I</text>
+<line x1="470.0" y1="96.0" x2="470.0" y2="106.0" stroke="#2f6bff" stroke-width="1.6"/><polygon points="470.0,112.0 467.3,106.0 472.7,106.0" fill="#2f6bff"/>
+<text x="482.0" y="100.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">dI</text>
+<line x1="620.0" y1="212.0" x2="68.0" y2="212.0" stroke="#8a8f98" stroke-width="1.4"/><polygon points="60.0,212.0 68.0,208.4 68.0,215.6" fill="#8a8f98"/>
+<text x="620.0" y="228.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">x = 0 at the receiving end</text>
+<text x="60.0" y="228.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">x grows towards the sending end</text>
+<text x="345.0" y="256.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Series piece: the current I makes a small drop  →  dV = I · z · dx</text>
+<text x="345.0" y="276.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Shunt piece: the voltage V pushes a small current across  →  dI = V · y · dx</text>
+</svg>
