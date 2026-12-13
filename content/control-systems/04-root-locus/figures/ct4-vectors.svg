@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" viewBox="0 0 820 300">
+<line x1="-30.0" y1="230.0" x2="428.0" y2="230.0" stroke="currentColor" stroke-width="1.2"/><polygon points="435.0,230.0 428.0,233.2 428.0,226.8" fill="currentColor"/>
+<line x1="360.0" y1="290.0" x2="360.0" y2="19.5" stroke="currentColor" stroke-width="1.2"/><polygon points="360.0,12.5 363.1,19.5 356.9,19.5" fill="currentColor"/>
+<text x="441.0" y="230.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">σ</text>
+<text x="368.0" y="16.5" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">jω</text>
+<line x1="60.0" y1="227.0" x2="60.0" y2="233.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="60.0" y="244.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−4</text>
+<line x1="135.0" y1="227.0" x2="135.0" y2="233.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="135.0" y="244.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−3</text>
+<line x1="210.0" y1="227.0" x2="210.0" y2="233.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="210.0" y="244.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−2</text>
+<line x1="285.0" y1="227.0" x2="285.0" y2="233.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="285.0" y="244.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−1</text>
+<line x1="354.0" y1="224.0" x2="366.0" y2="236.0" stroke="currentColor" stroke-width="2"/>
+<line x1="354.0" y1="236.0" x2="366.0" y2="224.0" stroke="currentColor" stroke-width="2"/>
+<line x1="54.0" y1="224.0" x2="66.0" y2="236.0" stroke="currentColor" stroke-width="2"/>
+<line x1="54.0" y1="236.0" x2="66.0" y2="224.0" stroke="currentColor" stroke-width="2"/>
+<line x1="360.0" y1="230.0" x2="430.0" y2="230.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="60.0" y1="230.0" x2="130.0" y2="230.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="60.0" y1="230.0" x2="203.6" y2="86.4" stroke="#d9822b" stroke-width="2.4"/><polygon points="210.0,80.0 206.5,89.2 200.8,83.5" fill="#d9822b"/>
+<line x1="360.0" y1="230.0" x2="216.4" y2="86.4" stroke="#8e4ec6" stroke-width="2.4"/><polygon points="210.0,80.0 219.2,83.5 213.5,89.2" fill="#8e4ec6"/>
+<polyline points="94.0,230.0 93.9,227.6 93.7,225.2 93.2,222.8 92.6,220.4 91.9,218.1 90.9,215.9 89.8,213.7 88.6,211.6 87.2,209.6 85.7,207.7 84.0,206.0" stroke="#d9822b" fill="none" stroke-width="1.6"/>
+<text x="106.0" y="216.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">45°</text>
+<polyline points="386.0,230.0 385.9,228.1 385.7,226.3 385.4,224.5 384.9,222.7 384.4,220.9 383.7,219.2 382.8,217.5 381.9,215.9 380.8,214.4 379.6,213.0 378.4,211.6 377.0,210.4 375.6,209.2 374.1,208.1 372.5,207.2 370.8,206.3 369.1,205.6 367.3,205.1 365.5,204.6 363.7,204.3 361.9,204.1 360.0,204.0 358.1,204.1 356.3,204.3 354.5,204.6 352.7,205.1 350.9,205.6 349.2,206.3 347.5,207.2 345.9,208.1 344.4,209.2 343.0,210.4 341.6,211.6" stroke="#8e4ec6" fill="none" stroke-width="1.6"/>
+<text x="370.0" y="192.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">135°</text>
+<circle cx="210.0" cy="80.0" r="5.0" fill="#e5484d" stroke="none"/>
+<text x="210.0" y="62.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">test point s = −2 + j2</text>
+<text x="121.0" y="159.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#d9822b">length 2.83</text>
+<text x="299.0" y="159.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">length 2.83</text>
+<text x="60.0" y="262.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">pole at −4</text>
+<text x="364.0" y="262.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">pole at 0</text>
+<text x="520.0" y="40.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">G0(s) = 1 / (s(s + 4))</text>
+<text x="520.0" y="70.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">Each factor (s − pole) is an arrow</text>
+<text x="520.0" y="86.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">from that pole to the test point.</text>
+<text x="520.0" y="116.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">Angle of G0 = − (135° + 45°) = −180°</text>
+<text x="520.0" y="134.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">so the point IS on the root locus.</text>
+<text x="520.0" y="164.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">K = 2.83 × 2.83 = 8 (product of lengths)</text>
+</svg>
