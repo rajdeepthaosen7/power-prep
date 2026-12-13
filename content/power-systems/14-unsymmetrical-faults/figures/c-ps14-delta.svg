@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" viewBox="0 0 540 330">
+<line x1="130.0" y1="140.0" x2="130.0" y2="70.0" stroke="currentColor" stroke-width="2"/>
+<line x1="130.0" y1="140.0" x2="70.0" y2="180.0" stroke="currentColor" stroke-width="2"/>
+<line x1="130.0" y1="140.0" x2="190.0" y2="180.0" stroke="currentColor" stroke-width="2"/>
+<line x1="130.0" y1="140.0" x2="130.0" y2="205.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="130.0" y1="205.0" x2="130.0" y2="211.0" stroke="currentColor" stroke-width="1.6"/><line x1="120.0" y1="211.0" x2="140.0" y2="211.0" stroke="currentColor" stroke-width="1.6"/><line x1="124.0" y1="215.0" x2="136.0" y2="215.0" stroke="currentColor" stroke-width="1.6"/><line x1="128.0" y1="219.0" x2="132.0" y2="219.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="144.0" y1="175.0" x2="144.0" y2="196.0" stroke="#d9822b" stroke-width="2"/><polygon points="144.0,205.0 139.9,196.0 148.1,196.0" fill="#d9822b"/>
+<text x="150.0" y="196.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#d9822b">3I0 to earth</text>
+<line x1="130.0" y1="87.5" x2="130.0" y2="113.5" stroke="#2f6bff" stroke-width="2"/><polygon points="130.0,122.5 126.0,113.5 134.1,113.5" fill="#2f6bff"/>
+<line x1="85.0" y1="170.0" x2="107.5" y2="155.0" stroke="#2f6bff" stroke-width="2"/><polygon points="115.0,150.0 109.8,158.4 105.3,151.6" fill="#2f6bff"/>
+<line x1="175.0" y1="170.0" x2="152.5" y2="155.0" stroke="#2f6bff" stroke-width="2"/><polygon points="145.0,150.0 154.7,151.6 150.2,158.4" fill="#2f6bff"/>
+<text x="130.0" y="40.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">star, grounded (side P)</text>
+<polyline points="400.0,70.0 340.0,180.0 460.0,180.0 400.0,70.0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 386 150 A 18 18 0 1 1 414 150" stroke="#1f9d55" stroke-width="2" fill="none"/>
+<line x1="414.0" y1="150.0" x2="413.8" y2="150.6" stroke="#1f9d55" stroke-width="2"/><polygon points="411.0,157.0 410.9,149.3 416.7,151.8" fill="#1f9d55"/>
+<text x="400.0" y="202.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">I0 goes round inside the Δ</text>
+<line x1="400.0" y1="70.0" x2="400.0" y2="58.0" stroke="#8a8f98" stroke-width="1.6"/>
+<line x1="340.0" y1="180.0" x2="310.0" y2="195.0" stroke="#8a8f98" stroke-width="1.6"/>
+<line x1="460.0" y1="180.0" x2="490.0" y2="195.0" stroke="#8a8f98" stroke-width="1.6"/>
+<text x="400.0" y="40.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">delta (side S)</text>
+<text x="400.0" y="220.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">but none leaves into the lines</text>
+<line x1="240.0" y1="125.0" x2="300.0" y2="125.0" stroke="#8a8f98" stroke-width="1.2" stroke-dasharray="4 4"/>
+<text x="270.0" y="115.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">coupled</text>
+<circle cx="70.0" cy="265.0" r="4" fill="currentColor"/>
+<text x="62.0" y="269.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-weight="bold">P</text>
+<line x1="70.0" y1="265.0" x2="110.0" y2="265.0" stroke="currentColor" stroke-width="1.6"/>
+<path d="M 110.0 265.0 a 10.0 10.0 0 0 1 20.0 0 a 10.0 10.0 0 0 1 20.0 0 a 10.0 10.0 0 0 1 20.0 0 " stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<line x1="170.0" y1="265.0" x2="210.0" y2="265.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="210.0" y1="265.0" x2="210.0" y2="275.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="210.0" y1="275.0" x2="210.0" y2="281.0" stroke="currentColor" stroke-width="1.6"/><line x1="200.0" y1="281.0" x2="220.0" y2="281.0" stroke="currentColor" stroke-width="1.6"/><line x1="204.0" y1="285.0" x2="216.0" y2="285.0" stroke="currentColor" stroke-width="1.6"/><line x1="208.0" y1="289.0" x2="212.0" y2="289.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="140.0" y="247.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">Z0</text>
+<circle cx="340.0" cy="265.0" r="4" fill="currentColor"/>
+<text x="332.0" y="269.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-weight="bold">S</text>
+<text x="352.0" y="269.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">open: no path out</text>
+<text x="270.0" y="318.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">zero-sequence equivalent circuit</text>
+</svg>
