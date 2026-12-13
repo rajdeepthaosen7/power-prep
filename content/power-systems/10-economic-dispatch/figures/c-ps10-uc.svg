@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" viewBox="0 0 560 320">
+<line x1="80.0" y1="245.0" x2="490.0" y2="245.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="492.0,245.0 486.0,242.0 486.0,248.0" fill="currentColor"/>
+<line x1="80.0" y1="245.0" x2="80.0" y2="47.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="80.0,45.0 77.0,51.0 83.0,51.0" fill="currentColor"/>
+<text x="490.0" y="275.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">hour of the day</text>
+<text x="86.0" y="47.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">MW</text>
+<rect x="80.0" y="160.6" width="100.0" height="84.4" rx="0" stroke="#1f9d55" stroke-width="0.8" fill="#1f9d55" fill-opacity="0.1"/>
+<text x="130.0" y="154.6" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">A</text>
+<rect x="180.0" y="107.8" width="183.3" height="137.2" rx="0" stroke="#1f9d55" stroke-width="0.8" fill="#1f9d55" fill-opacity="0.1"/>
+<text x="271.7" y="101.8" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">A + B</text>
+<rect x="363.3" y="76.1" width="83.3" height="168.9" rx="0" stroke="#1f9d55" stroke-width="0.8" fill="#1f9d55" fill-opacity="0.1"/>
+<text x="405.0" y="70.1" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">A + B + C</text>
+<rect x="446.7" y="107.8" width="33.3" height="137.2" rx="0" stroke="#1f9d55" stroke-width="0.8" fill="#1f9d55" fill-opacity="0.1"/>
+<text x="463.3" y="101.8" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">A + B</text>
+<polyline points="80.0,175.3 146.7,181.7 180.0,169.0 230.0,126.8 280.0,118.3 330.0,126.8 380.0,93.0 413.3,88.8 446.7,135.2 480.0,173.2" fill="none" stroke="#e5484d" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="80.0" y="261.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">0</text>
+<text x="180.0" y="261.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">6</text>
+<text x="280.0" y="261.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">12</text>
+<text x="380.0" y="261.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">18</text>
+<text x="480.0" y="261.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">24</text>
+<text x="313.3" y="155.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">load</text>
+<text x="280.0" y="290.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">green: capacity switched on (an example day; A 400, B 250, C 150 MW)</text>
+<text x="280.0" y="305.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">the gap above the load is spinning reserve</text>
+</svg>

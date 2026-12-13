@@ -9433,80 +9433,204 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="270.0" y="290.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">power runs from the larger angle to the smaller: P = (δ_i − δ_k) / X</text>
 </svg>
 ', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps10-eld'), 1, 'Economic load dispatch', '## The shopkeeper''s question
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps10-eld'), 1, 'Economic load dispatch', '## The story of this chapter
 
-Suppose two plants together must supply 200 MW. One burns cheap coal but gets expensive quickly as it is pushed harder; the other starts dearer but rises slowly. How should the 200 MW be split so that the total fuel bill is as small as possible? The answer is a beautifully simple rule: keep pushing load to whichever unit can make the **next** megawatt more cheaply, until both make it at the same price.
+Two tailors share an order for 200 shirts. One is quick at first but gets tired and slow as the pile grows. The other starts slower but keeps a steady pace. How should the shirts be split so the whole order costs the least? Not "half each", and not "all to the cheaper one". The smart owner keeps handing the **next** shirt to whoever can do **that next shirt** more cheaply, until both would charge the same for one more.
 
-## The problem
+A power system has exactly this problem every few minutes. Several generators must together supply the load, and each burns fuel at a different rate. **Economic load dispatch (ELD)** finds the split that meets the load at the **least total fuel cost**. The answer is one simple rule, **equal incremental cost**, and in this note we will see why it must be true, not just state it.
 
-Several generators supply a total load $P_D$. Each has a fuel cost curve $C_i(P_i)$ (Rs/h), usually quadratic: $C_i = a_iP_i^2 + b_iP_i + c_i$. **Economic load dispatch (ELD)** finds the outputs that meet the load at **minimum total cost**.
+## The cost curve and its slope
+
+Each unit has a **fuel cost curve**: rupees per hour of fuel burnt against MW produced. It is usually written as a quadratic:
+$$C_i = a_iP_i^2 + b_iP_i + c_i$$
+- $c_i$ is the **no-load cost**: the fuel burnt just to keep the unit spinning, even at zero output.
+- The curve bends **upward**: each extra MW costs a little more than the last, because at high output the boiler, fans and pumps work harder and lose more.
+
+![The slope of the cost curve is the cost of the next MW, and it rises with output](fig:c-ps10-cost)
+
+What matters for sharing load is not the cost itself but its **slope**: how much the bill goes up if the unit makes one more MW.
 
 ```definition
-**Incremental cost (IC):** the extra cost per hour of producing one more MW: $\lambda_i = \dfrac{dC_i}{dP_i}$ (Rs/MWh). For a quadratic cost: $\lambda_i = 2a_iP_i + b_i$.
+**Incremental cost (IC):** the extra cost per hour of producing one more MW,
+$$\lambda_i = \frac{dC_i}{dP_i} = 2a_iP_i + b_i \quad(\text{Rs/MWh})$$
+It is a straight line rising with $P_i$, with slope $2a_i$.
+```
+
+Notice that $c_i$ has disappeared. The no-load cost is paid anyway once the unit is running, so it cannot affect **how** the load is shared.
+
+## Why the incremental costs must be equal
+
+**The shifting argument.** Suppose unit 1 makes its next MW for Rs 3.0 and unit 2 for Rs 3.6. Take 1 MW away from unit 2 (saving about 3.6) and give it to unit 1 (costing about 3.0). The load is still met, and the bill has dropped by about 0.6 per hour. As long as the two ICs differ, such a shift **always** saves money. The shifting can stop only when nothing more can be saved, and that is when the ICs are **equal**.
+
+Let us watch this happen with real numbers. Two units have $\lambda_1 = 2.0 + 0.01P_1$ and $\lambda_2 = 1.6 + 0.02P_2$, and must share 200 MW. Their running costs (leaving out the no-load parts, which do not change) are $2.0P_1 + 0.005P_1^2$ and $1.6P_2 + 0.01P_2^2$.
+
+![Total cost against the split: the lowest point is where the ICs are equal](fig:c-ps10-total)
+
+- Split 100 / 100: costs $250 + 260 = 510$ per hour. ICs are 3.0 and 3.6, unequal.
+- Split 120 / 80: costs $312 + 192 = 504$ per hour. ICs are 3.2 and 3.2, equal.
+- Split 140 / 60: costs $378 + 132 = 510$ per hour. ICs are 3.4 and 2.8, unequal the other way.
+
+The bottom of the bowl is exactly where the ICs match.
+
+**The same thing with calculus.** We want to minimise $C_T = \sum C_i$ subject to $\sum P_i = P_D$. Write $P_2 = P_D - P_1$ and set the slope of the total to zero:
+$$\frac{dC_T}{dP_1} = \frac{dC_1}{dP_1} + \frac{dC_2}{dP_2}\cdot\frac{dP_2}{dP_1} = \frac{dC_1}{dP_1} - \frac{dC_2}{dP_2} = 0$$
+So $dC_1/dP_1 = dC_2/dP_2$. With many units the same result comes out of the Lagrange multiplier method, and the common value is called $\lambda$.
+
+```formula
+At minimum total cost (losses neglected), every running unit has the **same incremental cost**:
+$$\frac{dC_1}{dP_1} = \frac{dC_2}{dP_2} = \cdots = \lambda, \qquad \sum P_i = P_D$$
+within each unit''s limits $P_{i,min} \le P_i \le P_{i,max}$.
 ```
 
 ![Equal incremental cost: one λ line sets both outputs](fig:c-ps10-ic)
 
-## Equal incremental cost rule (losses neglected)
+**What λ means.** λ is the cost of the system''s **next** MW of load. In the example, λ = 3.2. If the load rises from 200 to 201 MW and the units are re-shared, the total cost rises from 504.00 to 507.20 per hour: an extra 3.2, exactly λ. That is why λ is also called the **system marginal cost**, and it is the basis of electricity prices in power markets.
 
-```formula
-At minimum total cost, all units run at the **same incremental cost**:
-$$\frac{dC_1}{dP_1} = \frac{dC_2}{dP_2} = \cdots = \lambda, \qquad \sum P_i = P_D$$
-(within each unit''s limits $P_{i,min} \le P_i \le P_{i,max}$; a unit at a limit is fixed there and the rest share the remainder).
-```
-
-Why? If one unit had a lower IC, shifting 1 MW to it from a higher-IC unit would cut the total cost; this can go on until the ICs are equal.
-
-```example Two units, 200 MW
-:::given
-$\lambda_1 = 2.0 + 0.01P_1$, $\lambda_2 = 1.6 + 0.02P_2$; $P_1 + P_2 = 200$ MW.
-:::find
-$P_1$, $P_2$, λ.
-:::step Put $P_2 = 200 - P_1$ into equal IC
+```example Worked example 1: two units sharing 200 MW
+Two units have $\given{\lambda_1 = 2.0 + 0.01P_1}$ and $\given{\lambda_2 = 1.6 + 0.02P_2}$ (Rs/MWh), and $\given{P_1 + P_2 = 200\ \text{MW}}$. Find $P_1$, $P_2$ and λ.
+:::given IC lines; total 200 MW
+:::find $P_1$, $P_2$, λ
+:::step Put $P_2 = 200 - P_1$ into $\fx{\lambda_1 = \lambda_2}$
 $2.0 + 0.01P_1 = 1.6 + 0.02(200 - P_1)$
-:::step Right side
+:::step Open the bracket on the right
 $1.6 + 4 - 0.02P_1 = 5.6 - 0.02P_1$
-:::step Collect
+:::step Collect the $P_1$ terms
 $0.03P_1 = 3.6$
 :::step Solve
 $P_1 = 120$ MW, $P_2 = 80$ MW
-:::step λ
+:::step λ from either unit
 $2.0 + 1.2 = 3.2$ (check: $1.6 + 1.6 = 3.2$ ✓)
-:::answer
-**$P_1 = 120$ MW, $P_2 = 80$ MW, λ = 3.2 per MWh.**
+:::answer $\ans{P_1 = 120\ \text{MW},\ P_2 = 80\ \text{MW},\ \lambda = 3.2\ \text{Rs/MWh}}$
 ```
 
-```example Calculator-free shortcut
-:::given
-$\lambda_1 = 40 + 0.2P_1$, $\lambda_2 = 32 + 0.4P_2$, load 260 MW.
-:::find
-$P_1$, $P_2$.
+**A formula for λ with many units.** From $\lambda = 2a_iP_i + b_i$, each unit''s output is $P_i = (\lambda - b_i)/(2a_i)$. Add them all up and set the total to $P_D$:
+$$\sum\frac{\lambda - b_i}{2a_i} = P_D \quad\Rightarrow\quad \lambda = \frac{P_D + \sum b_i/(2a_i)}{\sum 1/(2a_i)}$$
+Check with the example: IC slopes 0.01 and 0.02, so $\lambda = (200 + 200 + 80)/(100 + 50) = 480/150 = 3.2$ ✓.
+
+```example Worked example 2: the calculator-free shortcut
+$\given{\lambda_1 = 40 + 0.2P_1}$, $\given{\lambda_2 = 32 + 0.4P_2}$, load $\given{260\ \text{MW}}$. Find $P_1$ and $P_2$.
+:::given IC lines; total 260 MW
+:::find $P_1$, $P_2$
 :::step Equal λ with $P_2 = 260 - P_1$
 $40 + 0.2P_1 = 32 + 104 - 0.4P_1$
 :::step Collect
 $0.6P_1 = 96$
 :::step Solve
-$P_1 = 160$, $P_2 = 100$ MW
-:::answer
-**160 MW and 100 MW** (λ = 72). Check by option elimination: only one option makes both ICs equal.
+$P_1 = 160$ MW, $P_2 = 100$ MW
+:::answer $\ans{160\ \text{MW and}\ 100\ \text{MW}\ (\lambda = 72)}$
 ```
+
+In a multiple-choice question you can often skip the algebra: put each option into both IC formulas, and only the right one makes them equal.
+
+## Who takes a change in load?
+
+When the load rises, λ rises a little, and each unit slides up its own IC line to the new λ. A unit with a **flat** IC line (small slope $2a_i$) must move a long way along the P axis to rise by the same amount of λ, so it picks up **more** of the change.
+
+![When λ rises, the unit with the flatter IC line moves further](fig:c-ps10-share)
+
+From $\Delta P_i = \Delta\lambda/(2a_i)$, each unit''s share is in proportion to $1/(\text{its IC slope})$.
+
+```example Worked example 3: load rises from 200 to 230 MW
+Same two units: IC slopes $\given{0.01}$ and $\given{0.02}$. The load rises by $\given{30\ \text{MW}}$. How is the extra 30 MW shared?
+:::given $\Delta P_D = 30$ MW
+:::find $\Delta P_1$, $\Delta P_2$
+:::step $\fx{\Delta P_i = \Delta\lambda / \text{slope}_i}$, add them up
+$\Delta\lambda(100 + 50) = 30$
+:::step Solve
+$\Delta\lambda = 0.2$, so λ goes 3.2 → 3.4
+:::step Shares
+$\Delta P_1 = 0.2 \div 0.01 = 20$ MW; $\Delta P_2 = 0.2 \div 0.02 = 10$ MW
+:::answer $\ans{\text{unit 1 takes 20 MW, unit 2 takes 10 MW}}$
+```
+
+## When a unit hits its limit
+
+Every unit has a minimum and a maximum output. If equal IC asks a unit for more than its maximum, it simply runs **at** its maximum, and the others share the rest at a common λ among themselves.
+
+```example Worked example 4: a unit at its maximum
+Same two units and 200 MW load, but unit 1 can give at most $\given{110\ \text{MW}}$. Find the dispatch.
+:::given $P_{1,max} = 110$ MW
+:::find $P_1$, $P_2$ and the ICs
+:::step Equal IC wants $P_1 = 120$ MW
+above the 110 MW limit, so fix $P_1 = 110$ MW
+:::step Unit 2 takes the rest
+$P_2 = 200 - 110 = 90$ MW
+:::step ICs now
+$\lambda_1 = 2.0 + 1.1 = 3.1;\ \lambda_2 = 1.6 + 1.8 = 3.4$
+:::answer $\ans{P_1 = 110,\ P_2 = 90\ \text{MW; the ICs are no longer equal}}$
+```
+
+The ICs are not equal here, and that is fine: unit 1 would gladly make more for 3.1, but it cannot. The equal-IC rule applies only among units that are **free to move**.
 
 ```remember
-- The unit with the **flatter** IC curve (smaller slope) picks up more of any load change.
-- Changing a constant term $c_i$ (no-load cost) does not change the dispatch; changing $a_i$ or $b_i$ does.
+- The unit with the **flatter** IC line picks up more of any load change.
+- Changing the constant $c_i$ (no-load cost) does **not** change the dispatch; changing $a_i$ or $b_i$ does.
+- A unit at a limit is fixed there; the others share the remainder at equal IC.
 ```
 
-## Including transmission losses
+## Including transmission losses: the penalty factor
+
+So far a MW made anywhere was a MW delivered. Now suppose plant 2 is far from the load, so part of every extra MW it makes is lost as heat in the long line. What we pay for is a **delivered** MW, not a generated one.
+
+![A distant plant must make more than 1 MW to deliver 1 MW](fig:c-ps10-penalty)
+
+Power delivered = $\sum P_i - P_L$. If plant $i$ makes one more MW, the losses go up by $\partial P_L/\partial P_i$, so the extra power that actually arrives is
+$$\frac{d(\text{delivered})}{dP_i} = 1 - \frac{\partial P_L}{\partial P_i}$$
+To deliver 1 MW, plant $i$ must make $1/(1 - \partial P_L/\partial P_i)$ MW. That number is the **penalty factor** $L_i$, and the cost of a delivered MW from plant $i$ is $IC_i \times L_i$. The shifting argument now applies to **delivered** cost:
 
 ```formula
-Losses $P_L = \sum\sum P_iB_{ij}P_j$ (B-coefficients). Then
-$$\frac{dC_i}{dP_i}\cdot L_i = \lambda, \qquad L_i = \frac{1}{1 - \partial P_L/\partial P_i}$$
-$L_i$ = **penalty factor**: a unit whose output causes more loss is "penalised" and runs less.
+Losses are written with B-coefficients: $P_L = \sum_i\sum_j P_iB_{ij}P_j$. At minimum cost:
+$$IC_i\times L_i = \lambda, \qquad L_i = \frac{1}{1 - \partial P_L/\partial P_i}$$
+A unit whose output causes more loss has $L_i > 1$, so it is "penalised" and runs at a **lower** IC than the others.
 ```
 
-## Unit commitment (brief)
+```example Worked example 5: dispatch with losses
+Plant 1 is beside the load and causes no loss. Plant 2 is far away, with $\given{P_L = 0.001P_2^2}$ MW. $\given{IC_1 = 0.02P_1 + 16}$, $\given{IC_2 = 0.04P_2 + 20}$ (Rs/MWh). The system λ is $\given{26\ \text{Rs/MWh}}$. Find $P_1$, $P_2$, the losses and the load.
+:::given $\partial P_L/\partial P_1 = 0$; $\partial P_L/\partial P_2 = 0.002P_2$
+:::find $P_1$, $P_2$, $P_L$, $P_D$
+:::step Plant 1: $L_1 = 1$, so $IC_1 = 26$
+$0.02P_1 = 10$, so $P_1 = 500$ MW
+:::step Plant 2: $\fx{IC_2 \times L_2 = \lambda}$
+$(0.04P_2 + 20) = 26(1 - 0.002P_2)$
+:::step Collect
+$0.04P_2 + 0.052P_2 = 26 - 20$, so $0.092P_2 = 6$
+:::step Solve
+$P_2 = 65.2$ MW
+:::step Losses $0.001P_2^2$
+$0.001 \times 65.2^2 = 4.25$ MW
+:::step Load = generation − losses
+$500 + 65.2 - 4.25 = 561$ MW
+:::step Check: $L_2 = 1/(1 - 0.130)$, $IC_2 = 22.6$
+$22.6 \times 1.15 = 26.0$ ✓
+:::answer $\ans{P_1 = 500,\ P_2 = 65.2,\ P_L = 4.25,\ P_D \approx 561\ \text{MW}}$
+```
 
-Deciding **which** units to switch on for each hour (start-up costs, minimum up/down times, spinning reserve) comes before ELD, which shares the load among the committed units.
+Plant 2 runs at an IC of only 22.6 while plant 1 runs at 26. Without the penalty, plant 2 would look cheaper and be pushed harder, but much of its extra output would be lost on the way.
+
+## Unit commitment: which units to switch on
+
+ELD shares the load among units that are **already running**. A step before it decides **which** units to run in each hour: **unit commitment**. Why not just keep every unit on? Because each running unit burns its no-load cost $c_i$ even at low output. At night, when the load is low, it is cheaper to switch some units off. But a unit cannot be switched on and off freely: starting a cold boiler costs fuel and hours, and units have minimum up and down times.
+
+![On an example day, more units are switched on as the load rises](fig:c-ps10-uc)
+
+The committed capacity must also stay **above** the load by a margin, the **spinning reserve**, so that if one unit trips, the others can pick up its load at once.
+
+```watchout
+- Equal IC holds only among units that are **not at a limit**.
+- The no-load cost $c_i$ does not change the dispatch, but it **does** matter for unit commitment (whether to run the unit at all).
+- With losses, the units do **not** have equal ICs; they have equal $IC \times L$.
+- The penalty factor is $1/(1 - \partial P_L/\partial P_i)$, not $1 + \partial P_L/\partial P_i$ (the two are close only when losses are small).
+```
+
+## The reason behind each result
+
+- IC = slope of the cost curve: it is the cost of the next MW, which is what matters when deciding where the next MW comes from.
+- Equal IC: while ICs differ, moving load from the dearer to the cheaper unit always saves money.
+- λ = cost of the next MW of load, because at the optimum every unit makes that MW at λ.
+- No-load cost does not affect dispatch: it is paid whatever the split.
+- Flatter IC takes more change: it must move further along P to reach the new λ.
+- Penalty factor: a far plant must make $1/(1 - \partial P_L/\partial P_i)$ MW to deliver 1 MW.
+- Unit commitment first: no-load and start-up costs decide whether a unit should run at all.
 
 ## How the exam asks it
 
@@ -9519,6 +9643,49 @@ Deciding **which** units to switch on for each hour (start-up costs, minimum up/
 
 **Typical GATE-style question:** *"For economic dispatch neglecting losses, the generators must operate at…"* **Equal incremental fuel costs.**
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps10-eld') AND cs.slug = 'main'), 'c-ps10-cost', '<svg xmlns="http://www.w3.org/2000/svg" width="540" viewBox="0 0 540 310">
+<line x1="80.0" y1="250.0" x2="470.0" y2="250.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="472.0,250.0 466.0,247.0 466.0,253.0" fill="currentColor"/>
+<line x1="80.0" y1="250.0" x2="80.0" y2="42.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="80.0,40.0 77.0,46.0 83.0,46.0" fill="currentColor"/>
+<text x="470.0" y="280.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">output P (MW)</text>
+<text x="86.0" y="42.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">fuel cost C (per hour)</text>
+<polyline points="80.0,221.4 83.2,220.5 86.3,219.5 89.5,218.5 92.7,217.6 95.8,216.6 99.0,215.6 102.2,214.6 105.3,213.6 108.5,212.5 111.7,211.5 114.8,210.5 118.0,209.4 121.2,208.4 124.3,207.3 127.5,206.2 130.7,205.2 133.8,204.1 137.0,203.0 140.2,201.9 143.3,200.8 146.5,199.7 149.7,198.6 152.8,197.4 156.0,196.3 159.2,195.1 162.3,194.0 165.5,192.8 168.7,191.7 171.8,190.5 175.0,189.3 178.2,188.1 181.3,186.9 184.5,185.7 187.7,184.5 190.8,183.2 194.0,182.0 197.2,180.8 200.3,179.5 203.5,178.2 206.7,177.0 209.8,175.7 213.0,174.4 216.2,173.1 219.3,171.8 222.5,170.5 225.7,169.2 228.8,167.9 232.0,166.6 235.2,165.2 238.3,163.9 241.5,162.5 244.7,161.2 247.8,159.8 251.0,158.4 254.2,157.0 257.3,155.7 260.5,154.2 263.7,152.8 266.8,151.4 270.0,150.0 273.2,148.6 276.3,147.1 279.5,145.7 282.7,144.2 285.8,142.8 289.0,141.3 292.2,139.8 295.3,138.3 298.5,136.8 301.7,135.3 304.8,133.8 308.0,132.3 311.2,130.8 314.3,129.2 317.5,127.7 320.7,126.1 323.8,124.6 327.0,123.0 330.2,121.4 333.3,119.8 336.5,118.2 339.7,116.7 342.8,115.0 346.0,113.4 349.2,111.8 352.3,110.2 355.5,108.5 358.7,106.9 361.8,105.2 365.0,103.6 368.2,101.9 371.3,100.2 374.5,98.5 377.7,96.8 380.8,95.1 384.0,93.4 387.2,91.7 390.3,90.0 393.5,88.2 396.7,86.5 399.8,84.8 403.0,83.0 406.2,81.2 409.3,79.5 412.5,77.7 415.7,75.9 418.8,74.1 422.0,72.3 425.2,70.5 428.3,68.7 431.5,66.8 434.7,65.0 437.8,63.1 441.0,61.3 444.2,59.4 447.3,57.6 450.5,55.7 453.7,53.8 456.8,51.9 460.0,50.0" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="108.5" y1="214.3" x2="241.5" y2="164.3" stroke="#1f9d55" stroke-width="2"/>
+<circle cx="175.0" cy="189.3" r="4" fill="#1f9d55"/>
+<line x1="175.0" y1="189.3" x2="175.0" y2="250.0" stroke="#8a8f98" stroke-width="0.8" stroke-dasharray="3 3"/>
+<line x1="298.5" y1="138.6" x2="431.5" y2="68.6" stroke="#e5484d" stroke-width="2"/>
+<circle cx="365.0" cy="103.6" r="4" fill="#e5484d"/>
+<line x1="365.0" y1="103.6" x2="365.0" y2="250.0" stroke="#8a8f98" stroke-width="0.8" stroke-dasharray="3 3"/>
+<text x="181.0" y="167.3" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">slope 2.5 at 50 MW</text>
+<text x="355.0" y="93.6" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#e5484d" font-weight="bold">slope 3.5 at 150 MW</text>
+<text x="88.0" y="237.4" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">no-load cost</text>
+<text x="270.0" y="296.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">incremental cost = slope = cost of the next MW; it rises as the unit is pushed</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps10-eld') AND cs.slug = 'main'), 'c-ps10-total', '<svg xmlns="http://www.w3.org/2000/svg" width="540" viewBox="0 0 540 320">
+<line x1="80.0" y1="245.0" x2="470.0" y2="245.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="472.0,245.0 466.0,242.0 466.0,248.0" fill="currentColor"/>
+<line x1="80.0" y1="245.0" x2="80.0" y2="47.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="80.0,45.0 77.0,51.0 83.0,51.0" fill="currentColor"/>
+<text x="470.0" y="275.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">P₁ (MW), with P₂ = 200 − P₁</text>
+<text x="86.0" y="47.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">total cost per hour</text>
+<polyline points="80.0,61.3 83.2,67.0 86.3,72.5 89.5,78.0 92.7,83.4 95.8,88.6 99.0,93.8 102.2,98.9 105.3,103.9 108.5,108.8 111.7,113.6 114.8,118.3 118.0,122.9 121.2,127.4 124.3,131.8 127.5,136.1 130.7,140.4 133.8,144.5 137.0,148.5 140.2,152.5 143.3,156.3 146.5,160.1 149.7,163.7 152.8,167.3 156.0,170.8 159.2,174.1 162.3,177.4 165.5,180.6 168.7,183.7 171.8,186.7 175.0,189.6 178.2,192.4 181.3,195.1 184.5,197.7 187.7,200.2 190.8,202.6 194.0,205.0 197.2,207.2 200.3,209.3 203.5,211.4 206.7,213.3 209.8,215.2 213.0,216.9 216.2,218.6 219.3,220.2 222.5,221.6 225.7,223.0 228.8,224.3 232.0,225.5 235.2,226.6 238.3,227.6 241.5,228.5 244.7,229.3 247.8,230.0 251.0,230.6 254.2,231.1 257.3,231.6 260.5,231.9 263.7,232.1 266.8,232.3 270.0,232.3 273.2,232.3 276.3,232.1 279.5,231.9 282.7,231.6 285.8,231.1 289.0,230.6 292.2,230.0 295.3,229.3 298.5,228.5 301.7,227.6 304.8,226.6 308.0,225.5 311.2,224.3 314.3,223.0 317.5,221.6 320.7,220.2 323.8,218.6 327.0,216.9 330.2,215.2 333.3,213.3 336.5,211.4 339.7,209.3 342.8,207.2 346.0,205.0 349.2,202.6 352.3,200.2 355.5,197.7 358.7,195.1 361.8,192.4 365.0,189.6 368.2,186.7 371.3,183.7 374.5,180.6 377.7,177.4 380.8,174.1 384.0,170.8 387.2,167.3 390.3,163.7 393.5,160.1 396.7,156.3 399.8,152.5 403.0,148.5 406.2,144.5 409.3,140.4 412.5,136.1 415.7,131.8 418.8,127.4 422.0,122.9 425.2,118.3 428.3,113.6 431.5,108.8 434.7,103.9 437.8,98.9 441.0,93.8 444.2,88.6 447.3,83.4 450.5,78.0 453.7,72.5 456.8,67.0 460.0,61.3" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="206.7" cy="213.3" r="4.5" fill="#d9822b"/>
+<text x="206.7" y="201.3" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">100 / 100: 510</text>
+<circle cx="270.0" cy="232.3" r="4.5" fill="#1f9d55"/>
+<text x="270.0" y="252.3" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">120 / 80: 504</text>
+<circle cx="333.3" cy="213.3" r="4.5" fill="#d9822b"/>
+<text x="333.3" y="201.3" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">140 / 60: 510</text>
+<text x="80.0" y="261.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">60</text>
+<text x="206.7" y="261.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">100</text>
+<text x="270.0" y="261.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">120</text>
+<text x="333.3" y="261.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">140</text>
+<text x="460.0" y="261.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">180</text>
+<text x="270.0" y="290.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">at 100 / 100 the ICs are 3.0 and 3.6: move load to unit 1</text>
+<text x="270.0" y="305.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">at 120 / 80 both ICs are 3.2: no move helps, the cost is least</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps10-eld') AND cs.slug = 'main'), 'c-ps10-ic', '<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 310">
 <line x1="60.0" y1="274.0" x2="583.0" y2="274.0" stroke="currentColor" stroke-width="1.2"/>
 <polygon points="585.0,274.0 579.0,271.0 579.0,277.0" fill="currentColor"/>
@@ -9542,7 +9709,82 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="79.9" y="42.6" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">unit 2: 1.6 + 0.02P (steeper)</text>
 <text x="233.8" y="259.2" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">one horizontal λ line: each unit runs where it cuts its IC line</text>
 </svg>
-', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps10-eld') AND cs.slug = 'main'), 'c-ps10-share', '<svg xmlns="http://www.w3.org/2000/svg" width="540" viewBox="0 0 540 330">
+<line x1="80.0" y1="250.0" x2="470.0" y2="250.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="472.0,250.0 466.0,247.0 466.0,253.0" fill="currentColor"/>
+<line x1="80.0" y1="250.0" x2="80.0" y2="42.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="80.0,40.0 77.0,46.0 83.0,46.0" fill="currentColor"/>
+<text x="470.0" y="280.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">P (MW)</text>
+<text x="86.0" y="42.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">incremental cost λ</text>
+<polyline points="80.0,216.7 83.2,215.8 86.3,214.9 89.5,214.0 92.7,213.1 95.8,212.2 99.0,211.3 102.2,210.4 105.3,209.6 108.5,208.7 111.7,207.8 114.8,206.9 118.0,206.0 121.2,205.1 124.3,204.2 127.5,203.3 130.7,202.4 133.8,201.6 137.0,200.7 140.2,199.8 143.3,198.9 146.5,198.0 149.7,197.1 152.8,196.2 156.0,195.3 159.2,194.4 162.3,193.6 165.5,192.7 168.7,191.8 171.8,190.9 175.0,190.0 178.2,189.1 181.3,188.2 184.5,187.3 187.7,186.4 190.8,185.6 194.0,184.7 197.2,183.8 200.3,182.9 203.5,182.0 206.7,181.1 209.8,180.2 213.0,179.3 216.2,178.4 219.3,177.6 222.5,176.7 225.7,175.8 228.8,174.9 232.0,174.0 235.2,173.1 238.3,172.2 241.5,171.3 244.7,170.4 247.8,169.6 251.0,168.7 254.2,167.8 257.3,166.9 260.5,166.0 263.7,165.1 266.8,164.2 270.0,163.3 273.2,162.4 276.3,161.6 279.5,160.7 282.7,159.8 285.8,158.9 289.0,158.0 292.2,157.1 295.3,156.2 298.5,155.3 301.7,154.4 304.8,153.6 308.0,152.7 311.2,151.8 314.3,150.9 317.5,150.0 320.7,149.1 323.8,148.2 327.0,147.3 330.2,146.4 333.3,145.6 336.5,144.7 339.7,143.8 342.8,142.9 346.0,142.0 349.2,141.1 352.3,140.2 355.5,139.3 358.7,138.4 361.8,137.6 365.0,136.7 368.2,135.8 371.3,134.9 374.5,134.0 377.7,133.1 380.8,132.2 384.0,131.3 387.2,130.4 390.3,129.6 393.5,128.7 396.7,127.8 399.8,126.9 403.0,126.0 406.2,125.1 409.3,124.2 412.5,123.3 415.7,122.4 418.8,121.6 422.0,120.7 425.2,119.8 428.3,118.9 431.5,118.0 434.7,117.1 437.8,116.2 441.0,115.3 444.2,114.4 447.3,113.6 450.5,112.7 453.7,111.8 456.8,110.9 460.0,110.0" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="80.0,243.3 82.9,241.7 85.7,240.1 88.6,238.5 91.5,236.9 94.3,235.3 97.2,233.7 100.1,232.1 103.0,230.4 105.8,228.8 108.7,227.2 111.6,225.6 114.4,224.0 117.3,222.4 120.2,220.8 123.0,219.2 125.9,217.6 128.8,215.9 131.7,214.3 134.5,212.7 137.4,211.1 140.3,209.5 143.1,207.9 146.0,206.3 148.9,204.7 151.7,203.1 154.6,201.4 157.5,199.8 160.4,198.2 163.2,196.6 166.1,195.0 169.0,193.4 171.8,191.8 174.7,190.2 177.6,188.6 180.4,186.9 183.3,185.3 186.2,183.7 189.1,182.1 191.9,180.5 194.8,178.9 197.7,177.3 200.5,175.7 203.4,174.1 206.3,172.4 209.1,170.8 212.0,169.2 214.9,167.6 217.8,166.0 220.6,164.4 223.5,162.8 226.4,161.2 229.2,159.6 232.1,157.9 235.0,156.3 237.8,154.7 240.7,153.1 243.6,151.5 246.4,149.9 249.3,148.3 252.2,146.7 255.1,145.1 257.9,143.4 260.8,141.8 263.7,140.2 266.5,138.6 269.4,137.0 272.3,135.4 275.1,133.8 278.0,132.2 280.9,130.6 283.8,128.9 286.6,127.3 289.5,125.7 292.4,124.1 295.2,122.5 298.1,120.9 301.0,119.3 303.8,117.7 306.7,116.1 309.6,114.4 312.5,112.8 315.3,111.2 318.2,109.6 321.1,108.0 323.9,106.4 326.8,104.8 329.7,103.2 332.5,101.6 335.4,99.9 338.3,98.3 341.2,96.7 344.0,95.1 346.9,93.5 349.8,91.9 352.6,90.3 355.5,88.7 358.4,87.1 361.2,85.4 364.1,83.8 367.0,82.2 369.8,80.6 372.7,79.0 375.6,77.4 378.5,75.8 381.3,74.2 384.2,72.6 387.1,70.9 389.9,69.3 392.8,67.7 395.7,66.1 398.5,64.5 401.4,62.9 404.3,61.3 407.2,59.7 410.0,58.1 412.9,56.4 415.8,54.8 418.6,53.2 421.5,51.6 424.4,50.0" fill="none" stroke="#e5484d" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="460.0" y="98.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">unit 1 (flat)</text>
+<text x="317.5" y="70.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#e5484d" font-weight="bold">unit 2 (steep)</text>
+<line x1="80.0" y1="136.7" x2="460.0" y2="136.7" stroke="#8a8f98" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="74.0" y="140.7" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">λ 3.2</text>
+<line x1="80.0" y1="123.3" x2="460.0" y2="123.3" stroke="#1f9d55" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="74.0" y="127.3" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#1f9d55">λ 3.4</text>
+<circle cx="270.0" cy="136.7" r="4" fill="currentColor"/>
+<line x1="270.0" y1="136.7" x2="270.0" y2="250.0" stroke="#8a8f98" stroke-width="0.8" stroke-dasharray="3 3"/>
+<text x="270.0" y="266.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">80</text>
+<circle cx="293.8" cy="123.3" r="4" fill="currentColor"/>
+<line x1="293.8" y1="123.3" x2="293.8" y2="250.0" stroke="#8a8f98" stroke-width="0.8" stroke-dasharray="3 3"/>
+<text x="293.8" y="266.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">90</text>
+<circle cx="365.0" cy="136.7" r="4" fill="currentColor"/>
+<line x1="365.0" y1="136.7" x2="365.0" y2="250.0" stroke="#8a8f98" stroke-width="0.8" stroke-dasharray="3 3"/>
+<text x="365.0" y="266.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">120</text>
+<circle cx="412.5" cy="123.3" r="4" fill="currentColor"/>
+<line x1="412.5" y1="123.3" x2="412.5" y2="250.0" stroke="#8a8f98" stroke-width="0.8" stroke-dasharray="3 3"/>
+<text x="412.5" y="266.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">140</text>
+<text x="270.0" y="296.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">slopes: unit 1 0.01, unit 2 0.02. Load 200 → 230 MW: λ rises 3.2 → 3.4</text>
+<text x="270.0" y="311.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">unit 1 takes +20 MW, unit 2 only +10 MW</text>
+</svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps10-eld') AND cs.slug = 'main'), 'c-ps10-penalty', '<svg xmlns="http://www.w3.org/2000/svg" width="540" viewBox="0 0 540 290">
+<rect x="30.0" y="60.0" width="120.0" height="50.0" rx="6" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.15"/>
+<text x="90.0" y="77.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">plant 1</text>
+<text x="90.0" y="92.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">next to the load</text>
+<rect x="30.0" y="170.0" width="120.0" height="50.0" rx="6" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.15"/>
+<text x="90.0" y="187.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">plant 2</text>
+<text x="90.0" y="202.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">far away</text>
+<rect x="390.0" y="110.0" width="120.0" height="50.0" rx="6" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.15"/>
+<text x="450.0" y="135.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">load</text>
+<line x1="150.0" y1="85.0" x2="379.1" y2="126.4" stroke="#2f6bff" stroke-width="2.2"/><polygon points="388.0,128.0 378.4,130.4 379.9,122.4" fill="#2f6bff"/>
+<line x1="150.0" y1="195.0" x2="379.2" y2="144.0" stroke="#e5484d" stroke-width="2.2" stroke-dasharray="6 4"/><polygon points="388.0,142.0 380.1,147.9 378.3,140.0" fill="#e5484d"/>
+<text x="270.0" y="70.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">1 MW made → about 1 MW delivered</text>
+<text x="270.0" y="205.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">1.15 MW made → 1 MW delivered</text>
+<text x="270.0" y="222.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">(0.15 MW lost on the way)</text>
+<text x="270.0" y="262.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">cost of a delivered MW = IC × L,  L = 1 / (1 − ∂P_L/∂P)</text>
+<text x="270.0" y="277.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">plant 2 is ''penalised'' and runs less than equal IC would give</text>
+</svg>
+', 5) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps10-eld') AND cs.slug = 'main'), 'c-ps10-uc', '<svg xmlns="http://www.w3.org/2000/svg" width="560" viewBox="0 0 560 320">
+<line x1="80.0" y1="245.0" x2="490.0" y2="245.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="492.0,245.0 486.0,242.0 486.0,248.0" fill="currentColor"/>
+<line x1="80.0" y1="245.0" x2="80.0" y2="47.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="80.0,45.0 77.0,51.0 83.0,51.0" fill="currentColor"/>
+<text x="490.0" y="275.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">hour of the day</text>
+<text x="86.0" y="47.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">MW</text>
+<rect x="80.0" y="160.6" width="100.0" height="84.4" rx="0" stroke="#1f9d55" stroke-width="0.8" fill="#1f9d55" fill-opacity="0.1"/>
+<text x="130.0" y="154.6" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">A</text>
+<rect x="180.0" y="107.8" width="183.3" height="137.2" rx="0" stroke="#1f9d55" stroke-width="0.8" fill="#1f9d55" fill-opacity="0.1"/>
+<text x="271.7" y="101.8" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">A + B</text>
+<rect x="363.3" y="76.1" width="83.3" height="168.9" rx="0" stroke="#1f9d55" stroke-width="0.8" fill="#1f9d55" fill-opacity="0.1"/>
+<text x="405.0" y="70.1" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">A + B + C</text>
+<rect x="446.7" y="107.8" width="33.3" height="137.2" rx="0" stroke="#1f9d55" stroke-width="0.8" fill="#1f9d55" fill-opacity="0.1"/>
+<text x="463.3" y="101.8" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">A + B</text>
+<polyline points="80.0,175.3 146.7,181.7 180.0,169.0 230.0,126.8 280.0,118.3 330.0,126.8 380.0,93.0 413.3,88.8 446.7,135.2 480.0,173.2" fill="none" stroke="#e5484d" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="80.0" y="261.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">0</text>
+<text x="180.0" y="261.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">6</text>
+<text x="280.0" y="261.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">12</text>
+<text x="380.0" y="261.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">18</text>
+<text x="480.0" y="261.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">24</text>
+<text x="313.3" y="155.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">load</text>
+<text x="280.0" y="290.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">green: capacity switched on (an example day; A 400, B 250, C 150 MW)</text>
+<text x="280.0" y="305.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">the gap above the load is spinning reserve</text>
+</svg>
+', 6) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps11-lfc'), 1, 'Load frequency control', '## Frequency is the grid''s speedometer
 
 Every generator in the grid spins in step, and their common speed is the frequency. When load rises and nobody adds fuel, the extra energy comes out of the spinning rotors, they slow down, and the frequency falls. So the frequency is a live measure of the balance between generation and load: falling means "short of power", rising means "too much". Load frequency control is the system that watches the frequency and adjusts the steam or water to every turbine to keep it at 50 Hz.
