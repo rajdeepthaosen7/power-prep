@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" viewBox="0 0 680 250">
+<circle cx="110.0" cy="80.0" r="11" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="93.0" y="71.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="119.0" y="99.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<rect x="205.0" y="63.0" width="50.0" height="34" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="230.0" y="81.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">∫</text>
+<rect x="337.0" y="63.0" width="46.0" height="34" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="360.0" y="81.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">2</text>
+<rect x="455.0" y="63.0" width="50.0" height="34" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="480.0" y="81.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">∫</text>
+<polyline points="30.0,80.0 99.0,80.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="99.0,80.0 92.6,82.9 92.6,77.1" fill="currentColor"/>
+<text x="40.0" y="64.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">u</text>
+<polyline points="121.0,80.0 205.0,80.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="205.0,80.0 198.6,82.9 198.6,77.1" fill="currentColor"/>
+<text x="168.0" y="64.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">ẋ₂</text>
+<polyline points="255.0,80.0 337.0,80.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="337.0,80.0 330.6,82.9 330.6,77.1" fill="currentColor"/>
+<text x="300.0" y="64.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">x₂</text>
+<polyline points="383.0,80.0 455.0,80.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="455.0,80.0 448.6,82.9 448.6,77.1" fill="currentColor"/>
+<text x="418.0" y="64.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">ẋ₁</text>
+<polyline points="505.0,80.0 640.0,80.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="640.0,80.0 633.6,82.9 633.6,77.1" fill="currentColor"/>
+<text x="610.0" y="64.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">x₁ = y</text>
+<circle cx="290.0" cy="80.0" r="2.8" fill="currentColor"/>
+<rect x="207.0" y="133.0" width="46.0" height="34" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="230.0" y="151.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">3</text>
+<polyline points="290.0,80.0 290.0,150.0 253.0,150.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="253.0,150.0 259.4,147.1 259.4,152.9" fill="currentColor"/>
+<polyline points="207.0,150.0 110.0,150.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<circle cx="110.0" cy="150.0" r="2.8" fill="currentColor"/>
+<circle cx="560.0" cy="80.0" r="2.8" fill="currentColor"/>
+<rect x="317.0" y="188.0" width="46.0" height="34" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="340.0" y="206.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">1</text>
+<polyline points="560.0,80.0 560.0,205.0 363.0,205.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="363.0,205.0 369.4,202.1 369.4,207.9" fill="currentColor"/>
+<polyline points="317.0,205.0 110.0,205.0 110.0,91.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="110.0,91.0 112.9,97.4 107.1,97.4" fill="currentColor"/>
+<text x="230.0" y="20.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">ẋ₂ = −x₁ − 3x₂ + u (the KVL row)</text>
+<text x="500.0" y="20.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">ẋ₁ = 2x₂ (the KCL row)</text>
+<text x="470.0" y="240.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">one integrator per state: its input is ẋ, its output is x</text>
+</svg>

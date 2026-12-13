@@ -1,19 +1,96 @@
-For a single first-order equation $\dot x = ax$, the answer is $x(t) = e^{at}x(0)$. The state equation is the same idea with a matrix: $x(t) = e^{At}x(0)$. That matrix $e^{At}$ is called the **state transition matrix**: it carries the state from time 0 to time $t$.
+## What we want to find
 
-## Solution of the state equation
+In topic 1 we wrote a system as $\dot x = Ax + Bu$. That equation only tells us how fast the state is changing **right now**. What we really want is the state at every later time: "the capacitor started at 3 V, the step came on at $t = 0$; what is the voltage at $t = 2$ s?"
 
-```formula
-$$x(t) = \Phi(t)x(0) + \int_0^t\Phi(t - \tau)Bu(\tau)\,d\tau$$
-**State transition matrix:** $$\Phi(t) = e^{At} = \mathcal L^{-1}\left[(sI - A)^{-1}\right]$$
+We build the answer the way a good teacher builds anything: first the simplest case (one state, no input), then many states with no input, then the input on top.
+
+## One state, no input: $\dot x = ax$
+
+Think of a cup of hot tea cooling in a room. The hotter it is (above the room), the faster it cools. "Rate proportional to the amount" is the equation $\dot x = ax$, where $x$ is the temperature above the room and $a$ is a negative number (unit: 1/s).
+
+Which function has a derivative equal to $a$ times itself? The exponential: $\dfrac{d}{dt}e^{at} = a\,e^{at}$. So $x(t) = e^{at}\cdot(\text{number})$, and at $t = 0$ the number must be $x(0)$:
+
+$$x(t) = e^{at}x(0)$$
+
+![Solution of x-dot = a x for a negative, zero and positive a](fig:ct7-scalar)
+
+The sign of $a$ decides everything:
+- $a < 0$: $x$ dies away. After one **time constant** $\tau = 1/|a|$ only $e^{-1} = 0.37$ of it is left.
+- $a = 0$: $x$ stays where it is.
+- $a > 0$: $x$ grows without limit (like money at compound interest).
+
+```example A cooling cup
+:::given
+$\dot x = -2x$, $x(0) = 5$ (°C above the room).
+:::find
+$x$ at $t = 0.5$ s.
+:::step $x(t) = e^{at}x(0)$ with $a = -2$, $t = 0.5$
+$at = -2\times0.5 = -1$
+:::step $e^{-1}$
+$0.368$
+:::step $x = 0.368\times5$
+$1.84$
+:::answer
+$\ans{x(0.5) \approx 1.84}$ °C above the room. Sense check: 0.5 s is exactly one time constant ($1/2$ s), so 37 % of 5 is left ✓.
 ```
 
-```remember
-Properties of $\Phi(t)$:
-- $\Phi(0) = I$
-- $\Phi^{-1}(t) = \Phi(-t)$
-- $\Phi(t_1 + t_2) = \Phi(t_1)\Phi(t_2)$
-- $\dot\Phi = A\Phi$
-For a diagonal $A = \text{diag}(\lambda_1, \lambda_2)$: $\Phi = \text{diag}(e^{\lambda_1t}, e^{\lambda_2t})$.
+## Many states, no input: the matrix exponential
+
+For $\dot x = Ax$ we would love to write $x(t) = e^{At}x(0)$. But what does "$e$ to the power of a matrix" mean? Go back to how the ordinary exponential is built, from its series:
+
+$$e^{at} = 1 + at + \frac{(at)^2}{2!} + \frac{(at)^3}{3!} + \ldots$$
+
+Every term is made only of multiplying and adding, and we can multiply and add matrices. So we **define** the matrix exponential by the same series:
+
+```definition
+**State transition matrix (STM):**
+$$\Phi(t) = e^{At} = I + At + \frac{A^2t^2}{2!} + \frac{A^3t^3}{3!} + \ldots$$
+An $n\times n$ matrix of functions of $t$. It "carries" the state from time 0 to time $t$: $x(t) = \Phi(t)\,x(0)$.
+```
+
+**Does it really solve $\dot x = Ax$?** Differentiate the series term by term:
+
+$$\frac{d}{dt}e^{At} = 0 + A + \frac{2A^2t}{2!} + \frac{3A^3t^2}{3!} + \ldots = A\left(I + At + \frac{A^2t^2}{2!} + \ldots\right) = A\,e^{At}$$
+
+So $x(t) = e^{At}x(0)$ gives $\dot x = Ae^{At}x(0) = Ax$ ✓, and at $t = 0$ the series is just $I$, so $x(0) = x(0)$ ✓. It is the solution.
+
+Two cases where the series can be summed by hand:
+
+- **Diagonal $A$.** Powers of a diagonal matrix are diagonal: $\text{diag}(\lambda_1, \lambda_2)^k = \text{diag}(\lambda_1^k, \lambda_2^k)$. So each diagonal place collects its own series $1 + \lambda_it + \ldots = e^{\lambda_it}$. Each state just does its own scalar exponential.
+- **A matrix whose powers become zero.** Then the series stops after a few terms.
+
+```formula
+$$\text{Diagonal: } A = \begin{bmatrix}\lambda_1 & 0\\ 0 & \lambda_2\end{bmatrix} \ \Rightarrow\ \Phi(t) = \begin{bmatrix}e^{\lambda_1t} & 0\\ 0 & e^{\lambda_2t}\end{bmatrix}$$
+```
+
+```example A cart rolling freely (the series stops)
+:::given
+$A = \begin{bmatrix}0 & 1\\ 0 & 0\end{bmatrix}$: $x_1$ = position, $x_2$ = speed, no force.
+:::find
+$\Phi(t)$ and what it means.
+:::step $A^2 = \begin{bmatrix}0 & 1\\ 0 & 0\end{bmatrix}\begin{bmatrix}0 & 1\\ 0 & 0\end{bmatrix}$
+$\begin{bmatrix}0 & 0\\ 0 & 0\end{bmatrix}$, so every later term is zero too
+:::step $\Phi = I + At$
+$\begin{bmatrix}1 & t\\ 0 & 1\end{bmatrix}$
+:::step $x(t) = \Phi x(0)$
+$x_1(t) = x_1(0) + t\,x_2(0)$, $x_2(t) = x_2(0)$
+:::answer
+$\ans{\Phi(t) = \begin{bmatrix}1 & t\\ 0 & 1\end{bmatrix}}$: "new position = old position + speed × time, speed unchanged". Physics ✓.
+```
+
+## Finding Φ(t) with the Laplace transform
+
+The series is good for proving things but slow for a full 2×2 matrix. The Laplace transform is faster. Transform $\dot x = Ax$, this time **keeping** the starting value (the derivative rule is $\mathcal L\{\dot x\} = sX(s) - x(0)$):
+
+1. $sX(s) - x(0) = AX(s)$
+2. $(sI - A)X(s) = x(0)$
+3. $X(s) = (sI - A)^{-1}x(0)$
+
+Compare with $x(t) = \Phi(t)x(0)$. The matrix that multiplies $x(0)$ in the $s$-world is $(sI - A)^{-1}$, so in the time world it must be $\Phi(t)$:
+
+```formula
+**State transition matrix:** $$\Phi(t) = e^{At} = \mathcal L^{-1}\left[(sI - A)^{-1}\right]$$
+($(sI - A)^{-1}$ is called the **resolvent matrix**.) Take the inverse Laplace of **each entry**.
 ```
 
 ```example STM of a triangular matrix
@@ -25,39 +102,255 @@ $\Phi(t)$.
 $(s - 1)^2$
 :::step Inverse $= \dfrac{1}{(s-1)^2}\begin{bmatrix}s - 1 & 0\\ 1 & s - 1\end{bmatrix}$
 $\begin{bmatrix}\frac1{s-1} & 0\\ \frac1{(s-1)^2} & \frac1{s-1}\end{bmatrix}$
-:::step Inverse Laplace each entry
+:::step Inverse Laplace each entry ($\frac{1}{(s-1)^2} \leftrightarrow te^t$)
 $\begin{bmatrix}e^t & 0\\ te^t & e^t\end{bmatrix}$
 :::answer
-**$\Phi(t) = \begin{bmatrix}e^t & 0\\ te^t & e^t\end{bmatrix}$** (check: $\Phi(0) = I$).
+**$\Phi(t) = \begin{bmatrix}e^t & 0\\ te^t & e^t\end{bmatrix}$** (check: $\Phi(0) = I$ ✓). The repeated eigenvalue 1 brings the $te^t$ term.
 ```
 
-```example Free response of a stable system
+```example A full 2×2 matrix with partial fractions
+:::given
+$A = \begin{bmatrix}0 & 1\\ -2 & -3\end{bmatrix}$ (eigenvalues −1, −2).
+:::find
+$\Phi(t)$.
+:::step $sI - A$ and its determinant
+$\begin{bmatrix}s & -1\\ 2 & s + 3\end{bmatrix}$, $\ s(s + 3) + 2 = (s + 1)(s + 2)$
+:::step Swap the diagonal, change the signs of the others
+$(sI - A)^{-1} = \dfrac{1}{(s + 1)(s + 2)}\begin{bmatrix}s + 3 & 1\\ -2 & s\end{bmatrix}$
+:::step $\dfrac{s + 3}{(s+1)(s+2)}$: cover-up at $s = -1$ gives $\frac{2}{1}$, at $s = -2$ gives $\frac{1}{-1}$
+$\dfrac{2}{s + 1} - \dfrac{1}{s + 2} \leftrightarrow 2e^{-t} - e^{-2t}$
+:::step $\dfrac{1}{(s+1)(s+2)}$
+$\dfrac{1}{s + 1} - \dfrac{1}{s + 2} \leftrightarrow e^{-t} - e^{-2t}$
+:::step $\dfrac{-2}{(s+1)(s+2)}$ is −2 times the last one
+$-2e^{-t} + 2e^{-2t}$
+:::step $\dfrac{s}{(s+1)(s+2)}$: cover-up gives $\frac{-1}{1}$ and $\frac{-2}{-1}$
+$-\dfrac{1}{s + 1} + \dfrac{2}{s + 2} \leftrightarrow -e^{-t} + 2e^{-2t}$
+:::answer
+$\ans{\Phi(t) = \begin{bmatrix}2e^{-t} - e^{-2t} & e^{-t} - e^{-2t}\\ -2e^{-t} + 2e^{-2t} & -e^{-t} + 2e^{-2t}\end{bmatrix}}$. Check at $t = 0$: $\begin{bmatrix}1 & 0\\ 0 & 1\end{bmatrix}$ ✓. Every entry is built from $e^{-t}$ and $e^{-2t}$: one exponential per eigenvalue.
+```
+
+That last remark is the key fact of this topic: **every entry of Φ(t) is a mix of $e^{\lambda_it}$ terms, one for each eigenvalue** (with extra $t\,e^{\lambda t}$ terms when an eigenvalue repeats). The reason is the partial fractions: the denominator of every entry is $\det(sI - A)$, whose roots are the eigenvalues.
+
+## Properties of Φ(t), each with its reason
+
+Think of $\Phi(t)$ as a machine: "put in the state now, get out the state $t$ seconds later".
+
+![Phi carries the state along its path: two moves in a row equal one longer move, and Phi(-t) runs back](fig:ct7-stm-carry)
+
+```remember
+Properties of $\Phi(t)$, with the one-line reason:
+- $\Phi(0) = I$: moving forward by zero time changes nothing.
+- $\dot\Phi(t) = A\Phi(t)$: each column of $\Phi$ is itself a solution of $\dot x = Ax$. So $A = \dot\Phi(0)$.
+- $\Phi(t_1 + t_2) = \Phi(t_1)\Phi(t_2)$: going $t_1$ and then $t_2$ is the same as going $t_1 + t_2$ (the system does not change with time).
+- $\Phi^{-1}(t) = \Phi(-t)$: go forward $t$, then back $t$, and you are where you started: $\Phi(-t)\Phi(t) = \Phi(0) = I$.
+- $[\Phi(t)]^k = \Phi(kt)$: $k$ moves of $t$ each make one move of $kt$.
+- $\Phi(t_2 - t_1)\Phi(t_1 - t_0) = \Phi(t_2 - t_0)$: from $t_0$ to $t_1$, then $t_1$ to $t_2$.
+- Eigenvalues of $\Phi(t)$ are $e^{\lambda_it}$, so $\det\Phi(t) = e^{\lambda_1t}e^{\lambda_2t}\cdots = e^{(\text{trace}A)t}$. Since this is never zero, $\Phi(t)$ always has an inverse.
+For a diagonal $A = \text{diag}(\lambda_1, \lambda_2)$: $\Phi = \text{diag}(e^{\lambda_1t}, e^{\lambda_2t})$.
+```
+
+Why are the eigenvalues of $\Phi(t)$ equal to $e^{\lambda t}$? If $Av = \lambda v$ then $A^2v = A(\lambda v) = \lambda^2v$, and so on: $A^kv = \lambda^kv$. Put this into the series: $e^{At}v = \left(1 + \lambda t + \frac{(\lambda t)^2}{2!} + \ldots\right)v = e^{\lambda t}v$.
+
+```example Find A from Φ(t)
+:::given
+$\Phi(t) = \begin{bmatrix}2e^{-t} - e^{-2t} & e^{-t} - e^{-2t}\\ -2e^{-t} + 2e^{-2t} & -e^{-t} + 2e^{-2t}\end{bmatrix}$.
+:::find
+$A$, using $A = \dot\Phi(0)$.
+:::step Differentiate the (1,1) entry and put $t = 0$
+$-2e^{-t} + 2e^{-2t} \to -2 + 2 = 0$
+:::step (1,2) entry
+$-e^{-t} + 2e^{-2t} \to -1 + 2 = 1$
+:::step (2,1) entry
+$2e^{-t} - 4e^{-2t} \to 2 - 4 = -2$
+:::step (2,2) entry
+$e^{-t} - 4e^{-2t} \to 1 - 4 = -3$
+:::answer
+$\ans{A = \begin{bmatrix}0 & 1\\ -2 & -3\end{bmatrix}}$, the matrix we started from ✓. Also $\det\Phi = e^{-3t}$ = $e^{(\text{trace})t}$ with trace −3 ✓.
+```
+
+## Adding the input: the complete solution
+
+**One state first.** $\dot x = ax + bu$. Here is a neat trick: multiply both sides by $e^{-at}$ and notice that the left side becomes one derivative:
+
+$$\frac{d}{dt}\left(e^{-at}x\right) = e^{-at}\dot x - ae^{-at}x = e^{-at}(\dot x - ax) = e^{-at}\,b\,u(t)$$
+
+Integrate from 0 to $t$ (using $\tau$ for the time inside the integral):
+
+$$e^{-at}x(t) - x(0) = \int_0^t e^{-a\tau}\,b\,u(\tau)\,d\tau$$
+
+Multiply by $e^{at}$:
+
+$$x(t) = e^{at}x(0) + \int_0^t e^{a(t - \tau)}\,b\,u(\tau)\,d\tau$$
+
+**What the integral means.** Think of taking a medicine: each small dose $b\,u(\tau)\,d\tau$ given at time $\tau$ then fades in the body for the time that is left, $t - \tau$, so by now it has shrunk by $e^{a(t - \tau)}$. The integral adds up all the faded doses. The first term is what is left of the starting amount.
+
+**Many states.** The same steps work with $e^{-At}$ in place of $e^{-at}$ (it obeys the same derivative rule), so:
+
+```formula
+$$x(t) = \underbrace{\Phi(t)x(0)}_{\text{zero-input response}} + \underbrace{\int_0^t\Phi(t - \tau)Bu(\tau)\,d\tau}_{\text{zero-state response}}$$
+In Laplace form: $X(s) = (sI - A)^{-1}x(0) + (sI - A)^{-1}BU(s)$. Output: $y = Cx + Du$.
+```
+
+The **zero-input** part is what the system does with its memory alone (input switched off). The **zero-state** part is what the input does to a system that started at rest. For a linear system the total is simply their sum.
+
+![Zero-input part, zero-state part and their sum for x-dot = -2x + 4u, x(0) = 3, unit step](fig:ct7-zi-zs)
+
+```example One state with a step input
+:::given
+$\dot x = -2x + 4u$, $x(0) = 3$, $u$ = unit step.
+:::find
+$x(t)$.
+:::step Zero-input part $e^{at}x(0)$
+$3e^{-2t}$
+:::step Zero-state part $\int_0^t e^{-2(t - \tau)}\cdot4\,d\tau$; put $\sigma = t - \tau$
+$4\int_0^t e^{-2\sigma}d\sigma = 4\cdot\dfrac{1 - e^{-2t}}{2}$
+:::step Simplify
+$2(1 - e^{-2t})$
+:::step Add
+$3e^{-2t} + 2 - 2e^{-2t} = 2 + e^{-2t}$
+:::answer
+$\ans{x(t) = 2 + e^{-2t}}$. Sense check: at $t = 0$, $x = 3$ ✓; finally $\dot x = 0$ needs $-2x + 4 = 0$, so $x = 2$ ✓.
+```
+
+```example Two states with a step input
+:::given
+$\dot x = \begin{bmatrix}0 & 1\\ 0 & -3\end{bmatrix}x + \begin{bmatrix}1\\0\end{bmatrix}u$, $x(0) = \begin{bmatrix}-1\\ 3\end{bmatrix}$, $u$ = unit step.
+:::find
+$\Phi(t)$ and $x(t)$.
+:::step $(sI - A)^{-1}$ (triangular, determinant $s(s + 3)$)
+$\begin{bmatrix}\frac1s & \frac{1}{s(s + 3)}\\ 0 & \frac{1}{s + 3}\end{bmatrix}$
+:::step $\dfrac{1}{s(s + 3)} = \dfrac13\left(\dfrac1s - \dfrac{1}{s + 3}\right)$
+$\leftrightarrow \tfrac13(1 - e^{-3t})$
+:::step So
+$\Phi(t) = \begin{bmatrix}1 & \tfrac13(1 - e^{-3t})\\ 0 & e^{-3t}\end{bmatrix}$
+:::step Zero-input, first entry: $1\times(-1) + \tfrac13(1 - e^{-3t})\times3$
+$-1 + 1 - e^{-3t} = -e^{-3t}$
+:::step Zero-input, second entry: $e^{-3t}\times3$
+$3e^{-3t}$
+:::step Zero-state: $(sI - A)^{-1}B\cdot\frac1s$ = first column divided by $s$
+$\begin{bmatrix}1/s^2\\ 0\end{bmatrix} \leftrightarrow \begin{bmatrix}t\\ 0\end{bmatrix}$
+:::step Add
+$x_1 = t - e^{-3t}$, $x_2 = 3e^{-3t}$
+:::answer
+$\ans{x(t) = \begin{bmatrix}t - e^{-3t}\\ 3e^{-3t}\end{bmatrix}}$. Check the first row of the equation: $\dot x_1 = 1 + 3e^{-3t}$ and $x_2 + u = 3e^{-3t} + 1$ ✓.
+```
+
+## Eigenvectors: the natural directions of motion
+
+Suppose the starting state lies exactly along an eigenvector $v$ of $A$, so $x(0) = v$. We showed above that $e^{At}v = e^{\lambda t}v$. So
+
+$$x(t) = e^{\lambda t}v$$
+
+The state **stays on the line of $v$**; it only shrinks (or grows) along it, at the rate set by $\lambda$. Each eigenvector is a "lane" with its own speed limit. These lanes are the **modes** of the system.
+
+Any other starting state can be split into pieces along the eigenvectors: $x(0) = c_1v_1 + c_2v_2$. The system is linear, so each piece moves in its own lane and we add the results:
+
+```formula
+$$x(0) = c_1v_1 + c_2v_2 \ \Rightarrow\ x(t) = c_1e^{\lambda_1t}v_1 + c_2e^{\lambda_2t}v_2$$
+Starting on an eigenvector $v_i$: $x(t) = e^{\lambda_it}v_i$, a straight line into (or out of) the origin.
+```
+
+```example Free response, split into modes
 :::given
 $\dot x = \begin{bmatrix}-3 & 1\\ 0 & -2\end{bmatrix}x$, $x(0) = [10\ \ -10]^T$.
 :::find
-$x(\infty)$.
+$x(t)$ and $x(\infty)$.
 :::step Triangular: eigenvalues are the diagonal
-$-3$, $-2$
-:::step Both negative → every term of $\Phi(t)$ decays
-$\Phi(\infty) = 0$
+$\lambda_1 = -3$, $\lambda_2 = -2$
+:::step Eigenvector for −3: $(A + 3I)v = \begin{bmatrix}0 & 1\\ 0 & 1\end{bmatrix}v = 0$ needs $v_2 = 0$
+$v_1 = [1\ \ 0]^T$
+:::step Eigenvector for −2: $(A + 2I)v = \begin{bmatrix}-1 & 1\\ 0 & 0\end{bmatrix}v = 0$ needs $v_1 = v_2$
+$v_2 = [1\ \ 1]^T$
+:::step Split $[10, -10] = c_1[1, 0] + c_2[1, 1]$: second entries
+$c_2 = -10$
+:::step First entries: $c_1 + c_2 = 10$
+$c_1 = 20$
+:::step Each piece moves in its own lane
+$x(t) = 20e^{-3t}\begin{bmatrix}1\\0\end{bmatrix} - 10e^{-2t}\begin{bmatrix}1\\1\end{bmatrix}$
+:::step Both exponents negative → every term decays
+$x(\infty) = [0\ \ 0]^T$
 :::answer
-**$x(\infty) = [0\ \ 0]^T$.**
+$\ans{x_1 = 20e^{-3t} - 10e^{-2t},\ x_2 = -10e^{-2t};\ x(\infty) = [0\ \ 0]^T}$. The starting value does not matter for $x(\infty)$ in a stable free system.
 ```
 
-## Stability in state space
+![Phase plane of the example: paths come in, the fast mode dies first, and the state arrives along the slow eigenvector](fig:ct7-phase-plane)
+
+The **phase plane** plots $x_2$ against $x_1$, so time is hidden and we see the path of the state. Along the red lane (eigenvalue −3) the state moves fast; along the green lane (−2) more slowly. Starting at $[10, -10]$, the fast part $20e^{-3t}$ dies first, so the path bends round and comes home along the slow green lane. The slowest mode always has the last word.
+
+```example Reading the output directly
+:::given
+$\dot x = \begin{bmatrix}1 & 0\\ 0 & 2\end{bmatrix}x$, $y = x_1 + x_2$, $x(0) = [1\ \ 1]^T$.
+:::find
+$y$ at $t = \ln 2$.
+:::step Diagonal: each state on its own
+$x_1 = e^{t}$, $x_2 = e^{2t}$
+:::step At $t = \ln2$: $e^{\ln2}$
+$2$
+:::step $e^{2\ln2} = (e^{\ln2})^2$
+$4$
+:::step $y = 2 + 4$
+$6$
+:::answer
+$\ans{y = 6}$. The usual slips: $2 + 1 = 3$ (forgetting the 2 in $e^{2t}$) or $2\times2 = 4$.
+```
+
+```example State after one second, from a given Φ
+:::given
+$\Phi(t) = \begin{bmatrix}e^{-2t} & 0\\ 0 & e^{-t}\end{bmatrix}$, $x(0) = [2\ \ 3]^T$, no input.
+:::find
+$x(1)$.
+:::step $x_1(1) = 2e^{-2}$
+$2\times0.135 = 0.271$
+:::step $x_2(1) = 3e^{-1}$
+$3\times0.368 = 1.104$
+:::answer
+$\ans{x(1) = [0.271\ \ 1.10]^T}$. Trap: forgetting to multiply by the starting values gives $[0.135\ \ 0.368]$.
+```
+
+## Stability from the eigenvalues
+
+Every entry of $\Phi(t)$ is a mix of $e^{\lambda_it}$ terms (and $t\,e^{\lambda_it}$ for repeated eigenvalues), and the free response is $\Phi(t)x(0)$. So the fate of the state is the fate of these exponentials. For a complex eigenvalue $\lambda = \sigma + j\omega$, $e^{\lambda t} = e^{\sigma t}(\cos\omega t + j\sin\omega t)$: an oscillation whose size goes as $e^{\sigma t}$. **Only the real part decides growth or decay.**
+
+![Phase portraits: real negative eigenvalues, complex with negative real part, purely imaginary, and one positive](fig:ct7-portraits)
 
 ```remember
-- The system is (asymptotically) stable if **all eigenvalues of A have negative real parts**.
+- The system is (asymptotically) **stable** if **all eigenvalues of A have negative real parts**: every path returns to zero.
+- **Unstable** if any eigenvalue has a positive real part, or a **repeated** eigenvalue sits on the $j\omega$ axis in a way that brings a $t$ term (e.g. $A = \begin{bmatrix}0 & 1\\ 0 & 0\end{bmatrix}$, $\Phi$ contains $t$).
+- **Marginally stable** if the eigenvalues on the $j\omega$ axis are simple and the rest are in the left half: the state neither dies nor grows (constant, or steady oscillation).
 - Response to $x(0)$ along an eigenvector $v_i$ stays along that eigenvector: $x(t) = e^{\lambda_it}v_i$.
 - A general initial state is split into eigenvector parts: $x(0) = c_1v_1 + c_2v_2$ → $x(t) = c_1e^{\lambda_1t}v_1 + c_2e^{\lambda_2t}v_2$.
+```
+
+This is **internal** stability: it watches every state, hidden or not. In topic 1 we saw that a cancelled mode is invisible in $G(s)$. So a system can have a stable-looking transfer function and still be internally unstable; the eigenvalues of $A$ never lie.
+
+```example A quick verdict
+:::given
+$A = \begin{bmatrix}0 & 2\\ 2 & 0\end{bmatrix}$.
+:::find
+Eigenvalues and stability.
+:::step $|sI - A| = \begin{vmatrix}s & -2\\ -2 & s\end{vmatrix}$
+$s^2 - 4$
+:::step Roots
+$s = +2,\ -2$
+:::answer
+$\ans{\pm2}$: one eigenvalue is positive, so the system is **unstable** (a saddle, last panel of the picture). Trap: $\pm j2$ would come from $\begin{bmatrix}0 & 2\\ -2 & 0\end{bmatrix}$, which gives $s^2 + 4$.
 ```
 
 ## How the exam asks it
 
 ```remember
-- $\Phi(t) = e^{At} = \mathcal L^{-1}[(sI - A)^{-1}]$; $\Phi(0) = I$; $\Phi^{-1}(t) = \Phi(-t)$.
+- $\Phi(t) = e^{At} = I + At + A^2t^2/2! + \ldots = \mathcal L^{-1}[(sI - A)^{-1}]$; $x(t) = \Phi(t)x(0)$ with no input.
+- $\Phi(0) = I$; $\Phi^{-1}(t) = \Phi(-t)$; $\Phi(t_1 + t_2) = \Phi(t_1)\Phi(t_2)$; $A = \dot\Phi(0)$; $\det\Phi = e^{(\text{trace}A)t}$.
 - Diagonal A: $\Phi = \text{diag}(e^{\lambda_it})$.
+- Full solution = zero-input $\Phi(t)x(0)$ + zero-state $\int_0^t\Phi(t - \tau)Bu(\tau)d\tau$.
 - Stable when every eigenvalue of A has a negative real part.
+```
+
+```watchout
+- $\Phi(t)$ is **not** $e^{a_{ij}t}$ entry by entry, unless $A$ is diagonal. Use the series or the Laplace route.
+- Check any answer for $\Phi$ at $t = 0$: it must give $I$. This kills most wrong options in one line.
+- $e^{(A + B)t} \ne e^{At}e^{Bt}$ in general (only when $AB = BA$).
+- In $x(t) = \Phi(t)x(0)$, multiply by the starting values; do not drop them.
 ```
 
 **Typical GATE-style question:** For $A = \begin{bmatrix}-1 & 0\\ 0 & -2\end{bmatrix}$, $\Phi(t)$ is (A) $\text{diag}(e^{t}, e^{2t})$ (B) $\text{diag}(e^{-t}, e^{-2t})$ (C) $\text{diag}(-e^{-t}, -2e^{-2t})$ (D) $I$. Answer: (B).

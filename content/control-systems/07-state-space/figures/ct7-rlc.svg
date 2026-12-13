@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" viewBox="0 0 660 305">
+<line x1="80.0" y1="70.0" x2="80.0" y2="132.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="80.0" cy="150.0" r="18.0" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M 71.0 150.0 q 4.5 -8 9 0 t 9 0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<line x1="80.0" y1="168.0" x2="80.0" y2="230.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="54.0" y="150.0" font-size="14" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">u(t)</text>
+<text x="86.0" y="120.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">+</text>
+<line x1="80.0" y1="70.0" x2="140.0" y2="70.0" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="140.0,70.0 145.8,76.0 151.7,64.0 157.5,76.0 163.3,64.0 169.2,76.0 175.0,64.0 180.8,76.0 186.7,64.0 192.5,76.0 198.3,64.0 204.2,76.0 210.0,70.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="210.0" y1="70.0" x2="260.0" y2="70.0" stroke="currentColor" stroke-width="1.6"/>
+<path d="M 260.0 70.0 a 10.0 10.0 0 0 1 20.0 0 a 10.0 10.0 0 0 1 20.0 0 a 10.0 10.0 0 0 1 20.0 0 a 10.0 10.0 0 0 1 20.0 0 " stroke="currentColor" stroke-width="1.6" fill="none"/>
+<line x1="340.0" y1="70.0" x2="420.0" y2="70.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="175.0" y="48.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">R = 3 Ω</text>
+<text x="300.0" y="44.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">L = 1 H</text>
+<line x1="355.0" y1="86.0" x2="391.0" y2="86.0" stroke="#d9822b" stroke-width="2.2"/><polygon points="400.0,86.0 391.0,90.0 391.0,82.0" fill="#d9822b"/>
+<text x="378.0" y="102.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-style="italic">iL = x₂</text>
+<line x1="420.0" y1="70.0" x2="420.0" y2="145.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="404.0" y1="145.0" x2="436.0" y2="145.0" stroke="currentColor" stroke-width="2"/><line x1="404.0" y1="155.0" x2="436.0" y2="155.0" stroke="currentColor" stroke-width="2"/>
+<line x1="420.0" y1="155.0" x2="420.0" y2="230.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="394.0" y="150.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">C = 0.5 F</text>
+<line x1="465.0" y1="205.0" x2="465.0" y2="107.0" stroke="#2f6bff" stroke-width="2.2"/><polygon points="465.0,98.0 469.1,107.0 460.9,107.0" fill="#2f6bff"/>
+<text x="476.0" y="150.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-style="italic">vC = x₁ = y</text>
+<text x="434.0" y="130.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="434.0" y="172.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">−</text>
+<line x1="80.0" y1="230.0" x2="420.0" y2="230.0" stroke="currentColor" stroke-width="1.6"/>
+<path d="M 220 175 A 34 34 0 1 1 268 175" stroke="#8a8f98" stroke-width="1.4" fill="none"/>
+<polygon points="270.0,173.0 267.0,181.5 261.5,176.0" fill="#8a8f98"/>
+<text x="245.0" y="152.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">KVL</text>
+<text x="330.0" y="270.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Two energy stores, so two states: the capacitor remembers its voltage, the coil remembers its current.</text>
+<text x="330.0" y="290.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">KCL at the capacitor gives dvC/dt; KVL round the loop gives diL/dt.</text>
+</svg>
