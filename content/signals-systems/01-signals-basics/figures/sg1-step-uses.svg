@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" viewBox="0 0 780 180">
+<line x1="35.0" y1="114.1" x2="245.0" y2="114.1" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="247.0,114.1 241.0,111.1 241.0,117.1" fill="currentColor"/>
+<line x1="68.3" y1="140.0" x2="68.3" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="68.3,20.0 65.3,26.0 71.3,26.0" fill="currentColor"/>
+<text x="74.3" y="22.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">u(t − 3)</text>
+<text x="251.0" y="114.1" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="61.3" y="125.1" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<polyline points="35.0,114.1 168.3,114.1 168.3,49.4 235.0,49.4" fill="none" stroke="#2f6bff" stroke-width="2.0" stroke-linejoin="round"/>
+<line x1="168.3" y1="111.1" x2="168.3" y2="117.1" stroke="currentColor" stroke-width="1.2"/>
+<text x="168.3" y="127.1" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3</text>
+<line x1="65.3" y1="49.4" x2="71.3" y2="49.4" stroke="currentColor" stroke-width="1.2"/>
+<text x="62.3" y="49.4" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="290.0" y1="86.1" x2="500.0" y2="86.1" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="502.0,86.1 496.0,83.1 496.0,89.1" fill="currentColor"/>
+<line x1="323.3" y1="140.0" x2="323.3" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="323.3,20.0 320.3,26.0 326.3,26.0" fill="currentColor"/>
+<text x="506.0" y="86.1" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="316.3" y="97.1" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<polyline points="290.0,86.1 323.3,86.1 323.3,42.9 490.0,42.9" fill="none" stroke="#2f6bff" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="5 3"/>
+<polyline points="290.0,86.1 390.0,86.1 390.0,129.2 490.0,129.2" fill="none" stroke="#e5484d" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="5 3"/>
+<polyline points="290.0,85.2 323.3,85.2 323.3,42.9 390.0,42.9 390.0,85.2 490.0,85.2" fill="none" stroke="#8e4ec6" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="390.0" y1="83.1" x2="390.0" y2="89.1" stroke="currentColor" stroke-width="1.2"/>
+<text x="390.0" y="99.1" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<text x="326.7" y="34.3" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">u(t) − u(t − 2)</text>
+<text x="400.0" y="50.7" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">u(t)</text>
+<text x="400.0" y="120.6" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">−u(t − 2)</text>
+<line x1="545.0" y1="114.1" x2="755.0" y2="114.1" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="757.0,114.1 751.0,111.1 751.0,117.1" fill="currentColor"/>
+<line x1="578.3" y1="140.0" x2="578.3" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="578.3,20.0 575.3,26.0 581.3,26.0" fill="currentColor"/>
+<text x="761.0" y="114.1" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="571.3" y="125.1" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<polyline points="568.3,29.4 568.4,29.5 568.5,29.6 568.5,29.8 568.6,29.9 568.6,30.1 568.7,30.2 568.8,30.4 568.8,30.5 568.9,30.6 569.0,30.8 569.0,30.9 569.1,31.1 569.1,31.2 569.2,31.3 569.3,31.5 569.3,31.6 569.4,31.8 569.5,31.9 569.5,32.0 569.6,32.2 569.6,32.3 569.7,32.4 569.8,32.6 569.8,32.7 569.9,32.9 570.0,33.0 570.0,33.1 570.1,33.3 570.1,33.4 570.2,33.5 570.3,33.7 570.3,33.8 570.4,33.9 570.5,34.1 570.5,34.2 570.6,34.4 570.6,34.5 570.7,34.6 570.8,34.8 570.8,34.9 570.9,35.0 571.0,35.2 571.0,35.3 571.1,35.4 571.1,35.6 571.2,35.7 571.3,35.8 571.3,36.0 571.4,36.1 571.5,36.2 571.5,36.3 571.6,36.5 571.6,36.6 571.7,36.7 571.8,36.9 571.8,37.0 571.9,37.1 572.0,37.3 572.0,37.4 572.1,37.5 572.1,37.6 572.2,37.8 572.3,37.9 572.3,38.0 572.4,38.2 572.5,38.3 572.5,38.4 572.6,38.5 572.6,38.7 572.7,38.8 572.8,38.9 572.8,39.1 572.9,39.2 573.0,39.3 573.0,39.4 573.1,39.6 573.1,39.7 573.2,39.8 573.3,39.9 573.3,40.1 573.4,40.2 573.5,40.3 573.5,40.4 573.6,40.6 573.6,40.7 573.7,40.8 573.8,40.9 573.8,41.1 573.9,41.2 574.0,41.3 574.0,41.4 574.1,41.5 574.1,41.7 574.2,41.8 574.3,41.9 574.3,42.0 574.4,42.2 574.5,42.3 574.5,42.4 574.6,42.5 574.6,42.6 574.7,42.8 574.8,42.9 574.8,43.0 574.9,43.1 575.0,43.2 575.0,43.4 575.1,43.5 575.1,43.6 575.2,43.7 575.3,43.8 575.3,44.0 575.4,44.1 575.5,44.2 575.5,44.3 575.6,44.4 575.6,44.5 575.7,44.7 575.8,44.8 575.8,44.9 575.9,45.0 576.0,45.1 576.0,45.2 576.1,45.4 576.1,45.5 576.2,45.6 576.3,45.7 576.3,45.8 576.4,45.9 576.5,46.1 576.5,46.2 576.6,46.3 576.6,46.4 576.7,46.5 576.8,46.6 576.8,46.7 576.9,46.9 577.0,47.0 577.0,47.1 577.1,47.2 577.1,47.3 577.2,47.4 577.3,47.5 577.3,47.6 577.4,47.8 577.5,47.9 577.5,48.0 577.6,48.1 577.6,48.2 577.7,48.3 577.8,48.4 577.8,48.5 577.9,48.6 578.0,48.8 578.0,48.9 578.1,49.0 578.1,49.1 578.2,49.2 578.3,49.3 578.3,49.4" fill="none" stroke="#8a8f98" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="5 3"/>
+<polyline points="578.3,49.4 579.4,51.2 580.4,53.0 581.5,54.6 582.5,56.3 583.5,57.9 584.6,59.5 585.6,61.0 586.7,62.4 587.7,63.9 588.8,65.3 589.8,66.6 590.8,67.9 591.9,69.2 592.9,70.5 594.0,71.7 595.0,72.9 596.0,74.0 597.1,75.1 598.1,76.2 599.2,77.2 600.2,78.3 601.2,79.3 602.3,80.2 603.3,81.2 604.4,82.1 605.4,83.0 606.5,83.8 607.5,84.7 608.5,85.5 609.6,86.3 610.6,87.1 611.7,87.8 612.7,88.5 613.8,89.2 614.8,89.9 615.8,90.6 616.9,91.3 617.9,91.9 619.0,92.5 620.0,93.1 621.0,93.7 622.1,94.3 623.1,94.8 624.2,95.3 625.2,95.9 626.2,96.4 627.3,96.9 628.3,97.3 629.4,97.8 630.4,98.3 631.5,98.7 632.5,99.1 633.5,99.5 634.6,99.9 635.6,100.3 636.7,100.7 637.7,101.1 638.8,101.5 639.8,101.8 640.8,102.1 641.9,102.5 642.9,102.8 644.0,103.1 645.0,103.4 646.0,103.7 647.1,104.0 648.1,104.3 649.2,104.6 650.2,104.8 651.2,105.1 652.3,105.3 653.3,105.6 654.4,105.8 655.4,106.0 656.5,106.3 657.5,106.5 658.5,106.7 659.6,106.9 660.6,107.1 661.7,107.3 662.7,107.5 663.8,107.7 664.8,107.8 665.8,108.0 666.9,108.2 667.9,108.4 669.0,108.5 670.0,108.7 671.0,108.8 672.1,109.0 673.1,109.1 674.2,109.3 675.2,109.4 676.2,109.5 677.3,109.6 678.3,109.8 679.4,109.9 680.4,110.0 681.5,110.1 682.5,110.2 683.5,110.3 684.6,110.4 685.6,110.5 686.7,110.6 687.7,110.7 688.8,110.8 689.8,110.9 690.8,111.0 691.9,111.1 692.9,111.2 694.0,111.3 695.0,111.3 696.0,111.4 697.1,111.5 698.1,111.6 699.2,111.6 700.2,111.7 701.2,111.8 702.3,111.8 703.3,111.9 704.4,112.0 705.4,112.0 706.5,112.1 707.5,112.1 708.5,112.2 709.6,112.2 710.6,112.3 711.7,112.3 712.7,112.4 713.8,112.4 714.8,112.5 715.8,112.5 716.9,112.6 717.9,112.6 719.0,112.7 720.0,112.7 721.0,112.7 722.1,112.8 723.1,112.8 724.2,112.9 725.2,112.9 726.2,112.9 727.3,113.0 728.3,113.0 729.4,113.0 730.4,113.1 731.5,113.1 732.5,113.1 733.5,113.1 734.6,113.2 735.6,113.2 736.7,113.2 737.7,113.2 738.8,113.3 739.8,113.3 740.8,113.3 741.9,113.3 742.9,113.4 744.0,113.4 745.0,113.4" fill="none" stroke="#d9822b" stroke-width="2.0" stroke-linejoin="round"/>
+<polyline points="545.0,114.1 578.3,114.1 578.3,49.4" fill="none" stroke="#d9822b" stroke-width="2.0" stroke-linejoin="round"/>
+<text x="595.0" y="41.6" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#d9822b">exp(−2t) u(t)</text>
+<text x="135.0" y="170.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">switch on at t = 3</text>
+<text x="390.0" y="170.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">on at 0, off at 2: a pulse</text>
+<text x="645.0" y="170.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">a step switches a signal on</text>
+</svg>

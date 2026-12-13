@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="770" viewBox="0 0 770 210">
+<line x1="60.0" y1="165.0" x2="350.0" y2="165.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="352.0,165.0 346.0,162.0 346.0,168.0" fill="currentColor"/>
+<line x1="116.0" y1="165.0" x2="116.0" y2="17.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="116.0,15.0 113.0,21.0 119.0,21.0" fill="currentColor"/>
+<text x="122.0" y="17.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">p(t)</text>
+<text x="356.0" y="165.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="109.0" y="176.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<polyline points="60.0,165.0 116.0,165.0 116.0,65.0 265.3,65.0 265.3,165.0 340.0,165.0" fill="none" stroke="#2f6bff" stroke-width="2.0" stroke-linejoin="round"/>
+<line x1="265.3" y1="162.0" x2="265.3" y2="168.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="265.3" y="178.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">ε</text>
+<line x1="113.0" y1="65.0" x2="119.0" y2="65.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="110.0" y="65.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">1/ε</text>
+<polygon points="116.0,165.0 116.0,65.0 117.2,65.0 118.5,65.0 119.7,65.0 121.0,65.0 122.2,65.0 123.5,65.0 124.7,65.0 126.0,65.0 127.2,65.0 128.4,65.0 129.7,65.0 130.9,65.0 132.2,65.0 133.4,65.0 134.7,65.0 135.9,65.0 137.2,65.0 138.4,65.0 139.6,65.0 140.9,65.0 142.1,65.0 143.4,65.0 144.6,65.0 145.9,65.0 147.1,65.0 148.4,65.0 149.6,65.0 150.8,65.0 152.1,65.0 153.3,65.0 154.6,65.0 155.8,65.0 157.1,65.0 158.3,65.0 159.6,65.0 160.8,65.0 162.0,65.0 163.3,65.0 164.5,65.0 165.8,65.0 167.0,65.0 168.3,65.0 169.5,65.0 170.8,65.0 172.0,65.0 173.2,65.0 174.5,65.0 175.7,65.0 177.0,65.0 178.2,65.0 179.5,65.0 180.7,65.0 182.0,65.0 183.2,65.0 184.4,65.0 185.7,65.0 186.9,65.0 188.2,65.0 189.4,65.0 190.7,65.0 191.9,65.0 193.2,65.0 194.4,65.0 195.6,65.0 196.9,65.0 198.1,65.0 199.4,65.0 200.6,65.0 201.9,65.0 203.1,65.0 204.4,65.0 205.6,65.0 206.8,65.0 208.1,65.0 209.3,65.0 210.6,65.0 211.8,65.0 213.1,65.0 214.3,65.0 215.6,65.0 216.8,65.0 218.0,65.0 219.3,65.0 220.5,65.0 221.8,65.0 223.0,65.0 224.3,65.0 225.5,65.0 226.8,65.0 228.0,65.0 229.2,65.0 230.5,65.0 231.7,65.0 233.0,65.0 234.2,65.0 235.5,65.0 236.7,65.0 238.0,65.0 239.2,65.0 240.4,65.0 241.7,65.0 242.9,65.0 244.2,65.0 245.4,65.0 246.7,65.0 247.9,65.0 249.2,65.0 250.4,65.0 251.6,65.0 252.9,65.0 254.1,65.0 255.4,65.0 256.6,65.0 257.9,65.0 259.1,65.0 260.4,65.0 261.6,65.0 262.8,65.0 264.1,65.0 265.3,65.0 265.3,165.0" fill="#2f6bff" fill-opacity="0.15" stroke="none"/>
+<text x="190.7" y="115.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">area 1</text>
+<line x1="430.0" y1="165.0" x2="720.0" y2="165.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="722.0,165.0 716.0,162.0 716.0,168.0" fill="currentColor"/>
+<line x1="486.0" y1="165.0" x2="486.0" y2="17.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="486.0,15.0 483.0,21.0 489.0,21.0" fill="currentColor"/>
+<text x="492.0" y="17.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">p(2t)</text>
+<text x="726.0" y="165.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="479.0" y="176.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<polyline points="430.0,165.0 486.0,165.0 486.0,65.0 560.7,65.0 560.7,165.0 710.0,165.0" fill="none" stroke="#e5484d" stroke-width="2.0" stroke-linejoin="round"/>
+<line x1="560.7" y1="162.0" x2="560.7" y2="168.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="560.7" y="178.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">ε/2</text>
+<line x1="483.0" y1="65.0" x2="489.0" y2="65.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="480.0" y="65.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">1/ε</text>
+<polygon points="486.0,165.0 486.0,65.0 486.6,65.0 487.2,65.0 487.9,65.0 488.5,65.0 489.1,65.0 489.7,65.0 490.4,65.0 491.0,65.0 491.6,65.0 492.2,65.0 492.8,65.0 493.5,65.0 494.1,65.0 494.7,65.0 495.3,65.0 496.0,65.0 496.6,65.0 497.2,65.0 497.8,65.0 498.4,65.0 499.1,65.0 499.7,65.0 500.3,65.0 500.9,65.0 501.6,65.0 502.2,65.0 502.8,65.0 503.4,65.0 504.0,65.0 504.7,65.0 505.3,65.0 505.9,65.0 506.5,65.0 507.2,65.0 507.8,65.0 508.4,65.0 509.0,65.0 509.6,65.0 510.3,65.0 510.9,65.0 511.5,65.0 512.1,65.0 512.8,65.0 513.4,65.0 514.0,65.0 514.6,65.0 515.2,65.0 515.9,65.0 516.5,65.0 517.1,65.0 517.7,65.0 518.4,65.0 519.0,65.0 519.6,65.0 520.2,65.0 520.8,65.0 521.5,65.0 522.1,65.0 522.7,65.0 523.3,65.0 524.0,65.0 524.6,65.0 525.2,65.0 525.8,65.0 526.4,65.0 527.1,65.0 527.7,65.0 528.3,65.0 528.9,65.0 529.6,65.0 530.2,65.0 530.8,65.0 531.4,65.0 532.0,65.0 532.7,65.0 533.3,65.0 533.9,65.0 534.5,65.0 535.2,65.0 535.8,65.0 536.4,65.0 537.0,65.0 537.6,65.0 538.3,65.0 538.9,65.0 539.5,65.0 540.1,65.0 540.8,65.0 541.4,65.0 542.0,65.0 542.6,65.0 543.2,65.0 543.9,65.0 544.5,65.0 545.1,65.0 545.7,65.0 546.4,65.0 547.0,65.0 547.6,65.0 548.2,65.0 548.8,65.0 549.5,65.0 550.1,65.0 550.7,65.0 551.3,65.0 552.0,65.0 552.6,65.0 553.2,65.0 553.8,65.0 554.4,65.0 555.1,65.0 555.7,65.0 556.3,65.0 556.9,65.0 557.6,65.0 558.2,65.0 558.8,65.0 559.4,65.0 560.0,65.0 560.7,65.0 560.7,165.0" fill="#e5484d" fill-opacity="0.15" stroke="none"/>
+<text x="601.7" y="115.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">area ½</text>
+<text x="200.0" y="198.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">narrow pulse of area 1 (becomes δ(t))</text>
+<text x="570.0" y="198.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">squeezed by 2: same height, half width</text>
+</svg>

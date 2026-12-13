@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" viewBox="0 0 780 190">
+<line x1="35.0" y1="140.0" x2="245.0" y2="140.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="247.0,140.0 241.0,137.0 241.0,143.0" fill="currentColor"/>
+<line x1="66.6" y1="140.0" x2="66.6" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="66.6,20.0 63.6,26.0 69.6,26.0" fill="currentColor"/>
+<text x="72.6" y="22.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">x(t)</text>
+<text x="251.0" y="140.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="59.6" y="151.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<polyline points="35.0,140.0 66.6,140.0 66.6,94.2 171.8,94.2 171.8,140.0 235.0,140.0" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
+<polygon points="66.6,140.0 66.6,94.2 67.5,94.2 68.3,94.2 69.2,94.2 70.1,94.2 71.0,94.2 71.8,94.2 72.7,94.2 73.6,94.2 74.5,94.2 75.4,94.2 76.2,94.2 77.1,94.2 78.0,94.2 78.9,94.2 79.7,94.2 80.6,94.2 81.5,94.2 82.4,94.2 83.2,94.2 84.1,94.2 85.0,94.2 85.9,94.2 86.8,94.2 87.6,94.2 88.5,94.2 89.4,94.2 90.3,94.2 91.1,94.2 92.0,94.2 92.9,94.2 93.8,94.2 94.6,94.2 95.5,94.2 96.4,94.2 97.3,94.2 98.2,94.2 99.0,94.2 99.9,94.2 100.8,94.2 101.7,94.2 102.5,94.2 103.4,94.2 104.3,94.2 105.2,94.2 106.1,94.2 106.9,94.2 107.8,94.2 108.7,94.2 109.6,94.2 110.4,94.2 111.3,94.2 112.2,94.2 113.1,94.2 113.9,94.2 114.8,94.2 115.7,94.2 116.6,94.2 117.5,94.2 118.3,94.2 119.2,94.2 120.1,94.2 121.0,94.2 121.8,94.2 122.7,94.2 123.6,94.2 124.5,94.2 125.4,94.2 126.2,94.2 127.1,94.2 128.0,94.2 128.9,94.2 129.7,94.2 130.6,94.2 131.5,94.2 132.4,94.2 133.2,94.2 134.1,94.2 135.0,94.2 135.9,94.2 136.8,94.2 137.6,94.2 138.5,94.2 139.4,94.2 140.3,94.2 141.1,94.2 142.0,94.2 142.9,94.2 143.8,94.2 144.6,94.2 145.5,94.2 146.4,94.2 147.3,94.2 148.2,94.2 149.0,94.2 149.9,94.2 150.8,94.2 151.7,94.2 152.5,94.2 153.4,94.2 154.3,94.2 155.2,94.2 156.1,94.2 156.9,94.2 157.8,94.2 158.7,94.2 159.6,94.2 160.4,94.2 161.3,94.2 162.2,94.2 163.1,94.2 163.9,94.2 164.8,94.2 165.7,94.2 166.6,94.2 167.5,94.2 168.3,94.2 169.2,94.2 170.1,94.2 171.0,94.2 171.8,94.2 171.8,140.0" fill="currentColor" fill-opacity="0.18" stroke="none"/>
+<line x1="171.8" y1="137.0" x2="171.8" y2="143.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="171.8" y="153.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="63.6" y1="94.2" x2="69.6" y2="94.2" stroke="currentColor" stroke-width="1.2"/>
+<text x="60.6" y="94.2" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<text x="119.2" y="85.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">E = 1</text>
+<line x1="290.0" y1="140.0" x2="500.0" y2="140.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="502.0,140.0 496.0,137.0 496.0,143.0" fill="currentColor"/>
+<line x1="321.6" y1="140.0" x2="321.6" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="321.6,20.0 318.6,26.0 324.6,26.0" fill="currentColor"/>
+<text x="327.6" y="22.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">x(2t)</text>
+<text x="506.0" y="140.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="314.6" y="151.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<polyline points="290.0,140.0 321.6,140.0 321.6,94.2 374.2,94.2 374.2,140.0 490.0,140.0" fill="none" stroke="#2f6bff" stroke-width="2.0" stroke-linejoin="round"/>
+<polygon points="321.6,140.0 321.6,94.2 322.0,94.2 322.5,94.2 322.9,94.2 323.3,94.2 323.8,94.2 324.2,94.2 324.6,94.2 325.1,94.2 325.5,94.2 326.0,94.2 326.4,94.2 326.8,94.2 327.3,94.2 327.7,94.2 328.2,94.2 328.6,94.2 329.0,94.2 329.5,94.2 329.9,94.2 330.4,94.2 330.8,94.2 331.2,94.2 331.7,94.2 332.1,94.2 332.5,94.2 333.0,94.2 333.4,94.2 333.9,94.2 334.3,94.2 334.7,94.2 335.2,94.2 335.6,94.2 336.1,94.2 336.5,94.2 336.9,94.2 337.4,94.2 337.8,94.2 338.2,94.2 338.7,94.2 339.1,94.2 339.6,94.2 340.0,94.2 340.4,94.2 340.9,94.2 341.3,94.2 341.8,94.2 342.2,94.2 342.6,94.2 343.1,94.2 343.5,94.2 343.9,94.2 344.4,94.2 344.8,94.2 345.3,94.2 345.7,94.2 346.1,94.2 346.6,94.2 347.0,94.2 347.5,94.2 347.9,94.2 348.3,94.2 348.8,94.2 349.2,94.2 349.6,94.2 350.1,94.2 350.5,94.2 351.0,94.2 351.4,94.2 351.8,94.2 352.3,94.2 352.7,94.2 353.2,94.2 353.6,94.2 354.0,94.2 354.5,94.2 354.9,94.2 355.4,94.2 355.8,94.2 356.2,94.2 356.7,94.2 357.1,94.2 357.5,94.2 358.0,94.2 358.4,94.2 358.9,94.2 359.3,94.2 359.7,94.2 360.2,94.2 360.6,94.2 361.1,94.2 361.5,94.2 361.9,94.2 362.4,94.2 362.8,94.2 363.2,94.2 363.7,94.2 364.1,94.2 364.6,94.2 365.0,94.2 365.4,94.2 365.9,94.2 366.3,94.2 366.8,94.2 367.2,94.2 367.6,94.2 368.1,94.2 368.5,94.2 368.9,94.2 369.4,94.2 369.8,94.2 370.3,94.2 370.7,94.2 371.1,94.2 371.6,94.2 372.0,94.2 372.5,94.2 372.9,94.2 373.3,94.2 373.8,94.2 374.2,94.2 374.2,140.0" fill="#2f6bff" fill-opacity="0.18" stroke="none"/>
+<line x1="374.2" y1="137.0" x2="374.2" y2="143.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="374.2" y="153.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">½</text>
+<line x1="318.6" y1="94.2" x2="324.6" y2="94.2" stroke="currentColor" stroke-width="1.2"/>
+<text x="315.6" y="94.2" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<text x="347.9" y="85.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">E = ½</text>
+<line x1="545.0" y1="140.0" x2="755.0" y2="140.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="757.0,140.0 751.0,137.0 751.0,143.0" fill="currentColor"/>
+<line x1="576.6" y1="140.0" x2="576.6" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="576.6,20.0 573.6,26.0 579.6,26.0" fill="currentColor"/>
+<text x="582.6" y="22.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">2x(2t − 1)</text>
+<text x="761.0" y="140.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="569.6" y="151.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<polyline points="545.0,140.0 629.2,140.0 629.2,48.3 681.8,48.3 681.8,140.0 745.0,140.0" fill="none" stroke="#8e4ec6" stroke-width="2.0" stroke-linejoin="round"/>
+<polygon points="629.2,140.0 629.2,48.3 629.6,48.3 630.1,48.3 630.5,48.3 631.0,48.3 631.4,48.3 631.8,48.3 632.3,48.3 632.7,48.3 633.2,48.3 633.6,48.3 634.0,48.3 634.5,48.3 634.9,48.3 635.4,48.3 635.8,48.3 636.2,48.3 636.7,48.3 637.1,48.3 637.5,48.3 638.0,48.3 638.4,48.3 638.9,48.3 639.3,48.3 639.7,48.3 640.2,48.3 640.6,48.3 641.1,48.3 641.5,48.3 641.9,48.3 642.4,48.3 642.8,48.3 643.2,48.3 643.7,48.3 644.1,48.3 644.6,48.3 645.0,48.3 645.4,48.3 645.9,48.3 646.3,48.3 646.8,48.3 647.2,48.3 647.6,48.3 648.1,48.3 648.5,48.3 648.9,48.3 649.4,48.3 649.8,48.3 650.3,48.3 650.7,48.3 651.1,48.3 651.6,48.3 652.0,48.3 652.5,48.3 652.9,48.3 653.3,48.3 653.8,48.3 654.2,48.3 654.6,48.3 655.1,48.3 655.5,48.3 656.0,48.3 656.4,48.3 656.8,48.3 657.3,48.3 657.7,48.3 658.2,48.3 658.6,48.3 659.0,48.3 659.5,48.3 659.9,48.3 660.4,48.3 660.8,48.3 661.2,48.3 661.7,48.3 662.1,48.3 662.5,48.3 663.0,48.3 663.4,48.3 663.9,48.3 664.3,48.3 664.7,48.3 665.2,48.3 665.6,48.3 666.1,48.3 666.5,48.3 666.9,48.3 667.4,48.3 667.8,48.3 668.2,48.3 668.7,48.3 669.1,48.3 669.6,48.3 670.0,48.3 670.4,48.3 670.9,48.3 671.3,48.3 671.8,48.3 672.2,48.3 672.6,48.3 673.1,48.3 673.5,48.3 673.9,48.3 674.4,48.3 674.8,48.3 675.3,48.3 675.7,48.3 676.1,48.3 676.6,48.3 677.0,48.3 677.5,48.3 677.9,48.3 678.3,48.3 678.8,48.3 679.2,48.3 679.6,48.3 680.1,48.3 680.5,48.3 681.0,48.3 681.4,48.3 681.8,48.3 681.8,140.0" fill="#8e4ec6" fill-opacity="0.18" stroke="none"/>
+<line x1="629.2" y1="137.0" x2="629.2" y2="143.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="629.2" y="153.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">½</text>
+<line x1="681.8" y1="137.0" x2="681.8" y2="143.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="681.8" y="153.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="573.6" y1="48.3" x2="579.6" y2="48.3" stroke="currentColor" stroke-width="1.2"/>
+<text x="570.6" y="48.3" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">2</text>
+<text x="655.5" y="39.2" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">E = 4 × ½ = 2</text>
+<text x="135.0" y="175.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">a unit pulse</text>
+<text x="390.0" y="175.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">half as long: half the energy</text>
+<text x="645.0" y="175.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">twice as tall: 4 times the energy</text>
+</svg>

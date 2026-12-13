@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" viewBox="0 0 760 285">
+<text x="30.0" y="22.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="bold">Property</text>
+<text x="170.0" y="22.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="bold">Ask</text>
+<text x="485.0" y="22.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="bold">Fails for, e.g.</text>
+<rect x="20.0" y="37.0" width="720.0" height="30.0" rx="5" stroke="#1f9d55" stroke-width="1" fill="#1f9d55" fill-opacity="0.08"/>
+<text x="30.0" y="52.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">Memoryless</text>
+<text x="170.0" y="52.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">only x at the same instant?</text>
+<text x="485.0" y="52.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">x(t − 1), ∫ up to t</text>
+<rect x="20.0" y="73.0" width="720.0" height="30.0" rx="5" stroke="#1f9d55" stroke-width="1" fill="#1f9d55" fill-opacity="0.08"/>
+<text x="30.0" y="88.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">Causal</text>
+<text x="170.0" y="88.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">every argument ≤ t, for every t?</text>
+<text x="485.0" y="88.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">x(t + 1), x(2t), x(−t)</text>
+<rect x="20.0" y="109.0" width="720.0" height="30.0" rx="5" stroke="#2f6bff" stroke-width="1" fill="#2f6bff" fill-opacity="0.08"/>
+<text x="30.0" y="124.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">Linear</text>
+<text x="170.0" y="124.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">zero in zero out, x to power 1?</text>
+<text x="485.0" y="124.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">x², 2x + 3, sin x</text>
+<rect x="20.0" y="145.0" width="720.0" height="30.0" rx="5" stroke="#d9822b" stroke-width="1" fill="#d9822b" fill-opacity="0.08"/>
+<text x="30.0" y="160.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#d9822b" font-weight="bold">Time-invariant</text>
+<text x="170.0" y="160.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">no clock t outside x, only shifts inside?</text>
+<text x="485.0" y="160.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">t x(t), x(2t), x(t) cos t</text>
+<rect x="20.0" y="181.0" width="720.0" height="30.0" rx="5" stroke="#e5484d" stroke-width="1" fill="#e5484d" fill-opacity="0.08"/>
+<text x="30.0" y="196.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">BIBO stable</text>
+<text x="170.0" y="196.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">every bounded input, bounded output?</text>
+<text x="485.0" y="196.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">integrator, t x(t), d/dt</text>
+<rect x="20.0" y="217.0" width="720.0" height="30.0" rx="5" stroke="#8e4ec6" stroke-width="1" fill="#8e4ec6" fill-opacity="0.08"/>
+<text x="30.0" y="232.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6" font-weight="bold">Invertible</text>
+<text x="170.0" y="232.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">different inputs, different outputs?</text>
+<text x="485.0" y="232.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">x², d/dt, zeroed samples</text>
+<text x="380.0" y="272.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">to prove “no”, one counter-example is enough</text>
+</svg>

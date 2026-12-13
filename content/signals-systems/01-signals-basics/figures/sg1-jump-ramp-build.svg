@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="770" viewBox="0 0 770 215">
+<line x1="45.0" y1="125.8" x2="355.0" y2="125.8" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="357.0,125.8 351.0,122.8 351.0,128.8" fill="currentColor"/>
+<line x1="70.7" y1="180.0" x2="70.7" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="70.7,20.0 67.7,26.0 73.7,26.0" fill="currentColor"/>
+<text x="76.7" y="22.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">pieces</text>
+<text x="361.0" y="125.8" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="63.7" y="136.8" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<polyline points="45.0,125.8 70.7,125.8 70.7,84.2 345.0,84.2" fill="none" stroke="#2f6bff" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="45.0,125.8 156.4,125.8 156.4,167.5 345.0,167.5" fill="none" stroke="#e5484d" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="45.0,125.8 156.4,125.8 345.0,34.2" fill="none" stroke="#1f9d55" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="45.0,125.8 242.1,125.8 345.0,175.8" fill="none" stroke="#d9822b" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="75.0" y="77.9" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">u(t)</text>
+<text x="160.7" y="173.8" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">−u(t − T)</text>
+<text x="302.1" y="40.4" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#1f9d55">+(t − T)/T · u(t − T)</text>
+<text x="242.1" y="144.6" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#d9822b">−(t − 2T)/T · u(t − 2T)</text>
+<line x1="156.4" y1="122.8" x2="156.4" y2="128.8" stroke="currentColor" stroke-width="1.2"/>
+<text x="156.4" y="115.8" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">T</text>
+<line x1="242.1" y1="122.8" x2="242.1" y2="128.8" stroke="currentColor" stroke-width="1.2"/>
+<text x="242.1" y="115.8" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2T</text>
+<line x1="430.0" y1="125.8" x2="740.0" y2="125.8" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="742.0,125.8 736.0,122.8 736.0,128.8" fill="currentColor"/>
+<line x1="455.7" y1="180.0" x2="455.7" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="455.7,20.0 452.7,26.0 458.7,26.0" fill="currentColor"/>
+<text x="461.7" y="22.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">sum</text>
+<text x="746.0" y="125.8" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="448.7" y="136.8" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<polyline points="430.0,125.8 455.7,125.8 455.7,84.2 541.4,84.2 541.4,125.8 627.1,84.2 730.0,84.2" fill="none" stroke="#8e4ec6" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="541.4" y1="122.8" x2="541.4" y2="128.8" stroke="currentColor" stroke-width="1.2"/>
+<text x="541.4" y="138.8" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">T</text>
+<line x1="627.1" y1="122.8" x2="627.1" y2="128.8" stroke="currentColor" stroke-width="1.2"/>
+<text x="627.1" y="138.8" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2T</text>
+<line x1="452.7" y1="84.2" x2="458.7" y2="84.2" stroke="currentColor" stroke-width="1.2"/>
+<text x="449.7" y="84.2" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<text x="388.0" y="105.0" font-size="22" text-anchor="middle" dominant-baseline="middle" fill="currentColor">=</text>
+<text x="195.0" y="205.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">two steps for the jumps, two ramps for the slope changes</text>
+<text x="580.0" y="205.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">the waveform of GATE 2014</text>
+</svg>

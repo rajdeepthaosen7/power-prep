@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" viewBox="0 0 780 320">
+<line x1="35.0" y1="112.3" x2="255.0" y2="112.3" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="257.0,112.3 251.0,109.3 251.0,115.3" fill="currentColor"/>
+<line x1="61.2" y1="125.0" x2="61.2" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="61.2,20.0 58.2,26.0 64.2,26.0" fill="currentColor"/>
+<text x="67.2" y="22.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">x(t)</text>
+<text x="261.0" y="112.3" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="54.2" y="123.3" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<polyline points="35.0,112.3 61.2,112.3 61.2,49.0 166.2,112.3 245.0,112.3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="166.2" y1="109.3" x2="166.2" y2="115.3" stroke="currentColor" stroke-width="1.2"/>
+<text x="166.2" y="125.3" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4</text>
+<line x1="290.0" y1="112.3" x2="510.0" y2="112.3" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="512.0,112.3 506.0,109.3 506.0,115.3" fill="currentColor"/>
+<line x1="316.2" y1="125.0" x2="316.2" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="316.2,20.0 313.2,26.0 319.2,26.0" fill="currentColor"/>
+<text x="322.2" y="22.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">v(t) = x(t − 2)</text>
+<text x="516.0" y="112.3" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="309.2" y="123.3" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<polyline points="290.0,112.3 368.8,112.3 368.8,49.0 473.8,112.3 500.0,112.3" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="368.8" y1="109.3" x2="368.8" y2="115.3" stroke="currentColor" stroke-width="1.2"/>
+<text x="368.8" y="125.3" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="473.8" y1="109.3" x2="473.8" y2="115.3" stroke="currentColor" stroke-width="1.2"/>
+<text x="473.8" y="125.3" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">6</text>
+<line x1="545.0" y1="112.3" x2="765.0" y2="112.3" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="767.0,112.3 761.0,109.3 761.0,115.3" fill="currentColor"/>
+<line x1="571.2" y1="125.0" x2="571.2" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="571.2,20.0 568.2,26.0 574.2,26.0" fill="currentColor"/>
+<text x="577.2" y="22.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">y(t) = v(2t) = x(2t − 2)</text>
+<text x="771.0" y="112.3" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="564.2" y="123.3" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<polyline points="545.0,112.3 597.5,112.3 597.5,49.0 650.0,112.3 755.0,112.3" fill="none" stroke="#1f9d55" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="597.5" y1="109.3" x2="597.5" y2="115.3" stroke="currentColor" stroke-width="1.2"/>
+<text x="597.5" y="125.3" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="650.0" y1="109.3" x2="650.0" y2="115.3" stroke="currentColor" stroke-width="1.2"/>
+<text x="650.0" y="125.3" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3</text>
+<line x1="290.0" y1="267.3" x2="510.0" y2="267.3" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="512.0,267.3 506.0,264.3 506.0,270.3" fill="currentColor"/>
+<line x1="316.2" y1="280.0" x2="316.2" y2="177.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="316.2,175.0 313.2,181.0 319.2,181.0" fill="currentColor"/>
+<text x="322.2" y="177.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">x(2t)</text>
+<text x="516.0" y="267.3" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="309.2" y="278.3" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<polyline points="290.0,267.3 316.2,267.3 316.2,204.0 368.8,267.3 500.0,267.3" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="368.8" y1="264.3" x2="368.8" y2="270.3" stroke="currentColor" stroke-width="1.2"/>
+<text x="368.8" y="280.3" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="545.0" y1="267.3" x2="765.0" y2="267.3" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="767.0,267.3 761.0,264.3 761.0,270.3" fill="currentColor"/>
+<line x1="571.2" y1="280.0" x2="571.2" y2="177.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="571.2,175.0 568.2,181.0 574.2,181.0" fill="currentColor"/>
+<text x="577.2" y="177.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">x(2t) moved 2 right</text>
+<text x="771.0" y="267.3" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="564.2" y="278.3" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<polyline points="545.0,267.3 623.8,267.3 623.8,204.0 676.2,267.3 755.0,267.3" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="623.8" y1="264.3" x2="623.8" y2="270.3" stroke="currentColor" stroke-width="1.2"/>
+<text x="623.8" y="280.3" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="676.2" y1="264.3" x2="676.2" y2="270.3" stroke="currentColor" stroke-width="1.2"/>
+<text x="676.2" y="280.3" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4</text>
+<text x="263.0" y="80.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">shift</text>
+<text x="263.0" y="95.0" font-size="18" text-anchor="middle" dominant-baseline="middle" fill="currentColor">→</text>
+<text x="518.0" y="80.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">squeeze</text>
+<text x="518.0" y="95.0" font-size="18" text-anchor="middle" dominant-baseline="middle" fill="currentColor">→</text>
+<text x="140.0" y="150.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">✓ shift first, then scale:</text>
+<text x="140.0" y="168.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">on from 1 to 3</text>
+<text x="140.0" y="245.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">✗ scale first, then shift</text>
+<text x="140.0" y="263.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">by 2: on from 2 to 4</text>
+<text x="140.0" y="281.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">= x(2(t − 2)) = x(2t − 4)</text>
+</svg>
