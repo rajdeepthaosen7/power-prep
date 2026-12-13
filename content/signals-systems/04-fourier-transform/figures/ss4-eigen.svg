@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 185">
+<rect x="250.0" y="20.0" width="160.0" height="60.0" rx="6" stroke="#8e4ec6" stroke-width="1.6" fill="#8e4ec6" fill-opacity="0.15"/>
+<text x="330.0" y="42.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">LTI system</text>
+<text x="330.0" y="58.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">h(t)  ↔  H(jω)</text>
+<line x1="150.0" y1="50.0" x2="239.0" y2="50.0" stroke="#2f6bff" stroke-width="2.0"/><polygon points="248.0,50.0 239.0,54.0 239.0,46.0" fill="#2f6bff"/>
+<line x1="412.0" y1="50.0" x2="501.0" y2="50.0" stroke="#e5484d" stroke-width="2.0"/><polygon points="510.0,50.0 501.0,54.0 501.0,46.0" fill="#e5484d"/>
+<text x="80.0" y="50.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">e^(jωt)</text>
+<text x="590.0" y="50.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">H(jω) e^(jωt)</text>
+<rect x="250.0" y="110.0" width="160.0" height="60.0" rx="6" stroke="#8e4ec6" stroke-width="1.6" fill="#8e4ec6" fill-opacity="0.15"/>
+<text x="330.0" y="132.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">same system</text>
+<text x="330.0" y="148.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(real h)</text>
+<line x1="150.0" y1="140.0" x2="239.0" y2="140.0" stroke="#2f6bff" stroke-width="2.0"/><polygon points="248.0,140.0 239.0,144.1 239.0,135.9" fill="#2f6bff"/>
+<line x1="412.0" y1="140.0" x2="501.0" y2="140.0" stroke="#e5484d" stroke-width="2.0"/><polygon points="510.0,140.0 501.0,144.1 501.0,135.9" fill="#e5484d"/>
+<text x="80.0" y="140.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">A cos(ωt + θ)</text>
+<text x="590.0" y="132.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">A|H| cos(ωt + θ + φ)</text>
+<text x="590.0" y="152.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">same ω; size × |H|; phase + φ</text>
+<text x="590.0" y="167.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">(φ = angle of H(jω))</text>
+</svg>

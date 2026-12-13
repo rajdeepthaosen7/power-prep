@@ -8684,96 +8684,595 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="360.0" y="175.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">positive half: A/2 + A/2 = A;  negative half: −A/2 + A/2 = 0</text>
 </svg>
 ', 6) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg4-transform'), 1, 'The Fourier transform and standard pairs', '## From series to transform
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg4-transform'), 1, 'The Fourier transform and standard pairs', '## From a sum of notes to a smooth spectrum
 
-The Fourier series works for **periodic** signals, whose spectrum has lines only at $n\omega_0$. For a **non-periodic** signal (a single pulse), imagine the period growing to infinity: the lines get closer and closer and merge into a **continuous spectrum**. That continuous spectrum is the **Fourier transform**.
+Hold a glass prism in sunlight. White light goes in, and a band of colours comes out: red, orange, yellow, … violet. The prism does not add anything. It only **sorts** the light by frequency and shows how much of each colour was hiding inside.
 
-```formula
-$$X(\omega) = \int_{-\infty}^{\infty}x(t)e^{-j\omega t}dt \qquad\text{(analysis)}$$
-$$x(t) = \frac{1}{2\pi}\int_{-\infty}^{\infty}X(\omega)e^{j\omega t}d\omega \qquad\text{(synthesis, inverse)}$$
+The Fourier series (chapter 3) did this for a **periodic** signal. A periodic signal is like one musical note held forever: it is made of a fundamental frequency and its harmonics (2 times, 3 times, … the fundamental). So its spectrum is a set of separate **lines**.
+
+But most real signals are **not** periodic. A single clap. One radar pulse. One spoken word. They happen once and are gone. Such a signal contains not a few separate frequencies but a smooth **spread** of frequencies. The tool that sorts a non-periodic signal into its frequencies, like the prism, is the **Fourier transform**.
+
+In this lesson we will not just write the formula down. We will **build** it out of the Fourier series, by letting the period grow longer and longer. Then we will work out the standard pairs one by one from the definition.
+
+## The symbols we need
+
+```definition
+- **$t$**: time, in seconds (s).
+- **$\omega$**: angular frequency, in rad/s. $\omega = 2\pi f$, where $f$ is the ordinary frequency in hertz (Hz). So 50 Hz is $\omega = 314$ rad/s.
+- **$T_0$**: the period of a periodic signal (s). Its fundamental angular frequency is $\omega_0 = 2\pi/T_0$. For $T_0 = 4$ s, $\omega_0 = \pi/2 = 1.57$ rad/s.
+- **$C_n$**: the $n$th **exponential Fourier series coefficient** (chapter 3): $x_T(t) = \sum_n C_n e^{jn\omega_0t}$ with $C_n = \dfrac{1}{T_0}\displaystyle\int_{-T_0/2}^{T_0/2} x_T(t)e^{-jn\omega_0t}dt$. It is the amount of the frequency $n\omega_0$ in the signal.
+- **$x(t)$**: a **non-periodic** signal (a single pulse, one burst). **$X(\omega)$**: its Fourier transform (the spectrum we are about to build). Some books write $X(j\omega)$; it is the same thing.
 ```
 
-$|X(\omega)|$ is the **magnitude spectrum** (how much of each frequency), $\angle X(\omega)$ the **phase spectrum**.
+## Step 1: a pulse train and its lines
 
-It exists (in the ordinary sense) when $x(t)$ is absolutely integrable. Signals like a step or a sinusoid need impulses in $X(\omega)$. The Fourier transform is the Laplace transform evaluated on the $j\omega$ axis ($s = j\omega$), when that axis lies in the ROC.
+Take one rectangular pulse $x(t)$: height 1, width $\tau$ (tau, in seconds), centred at $t = 0$. Now repeat it every $T_0$ seconds. This gives a periodic **pulse train** $x_T(t)$. The Fourier series of this train has lines at $0, \pm\omega_0, \pm2\omega_0, \dots$
 
-## Standard pairs
+Look at the formula for $C_n$. Over one period, from $-T_0/2$ to $T_0/2$, the train is just our single pulse $x(t)$, and outside that period the single pulse is zero anyway. So the limits can be stretched to $-\infty$ and $+\infty$ without changing anything:
 
-```formula
-| $x(t)$ | $X(\omega)$ |
-|---|---|
-| $\delta(t)$ | 1 (flat: all frequencies equally) |
-| 1 (constant) | $2\pi\delta(\omega)$ |
-| $e^{-at}u(t)$, $a > 0$ | $\dfrac{1}{a + j\omega}$ |
-| $e^{-a\vert t\vert }$ | $\dfrac{2a}{a^2 + \omega^2}$ |
-| rectangular pulse, height 1, $\vert t\vert  < \tau/2$ | $\tau\,\dfrac{\sin(\omega\tau/2)}{\omega\tau/2}$ (sinc) |
-| $\dfrac{\sin W t}{\pi t}$ | 1 for $\vert \omega\vert  < W$, 0 otherwise (ideal low-pass) |
-| $\cos\omega_0t$ | $\pi[\delta(\omega - \omega_0) + \delta(\omega + \omega_0)]$ |
-| $e^{j\omega_0t}$ | $2\pi\delta(\omega - \omega_0)$ |
-| $u(t)$ | $\pi\delta(\omega) + \dfrac{1}{j\omega}$ |
-| $\text{sgn}(t)$ | $\dfrac{2}{j\omega}$ |
+$$C_n = \frac{1}{T_0}\int_{-\infty}^{\infty}x(t)e^{-jn\omega_0t}dt$$
+
+The integral on the right does not depend on $T_0$ at all. It depends only on the single pulse and on the frequency $n\omega_0$. Give it a name. For **any** frequency $\omega$, define
+
+$$X(\omega) = \int_{-\infty}^{\infty}x(t)e^{-j\omega t}dt$$
+
+Then the line at frequency $n\omega_0$ is simply
+
+$$T_0\,C_n = X(n\omega_0)$$
+
+Read it in plain words: **the lines of the pulse train, multiplied by $T_0$, all sit on one fixed curve $X(\omega)$.** Changing the period does not change the curve. It only changes **where along the curve** the lines are placed, because the spacing between them is $\omega_0 = 2\pi/T_0$.
+
+![The same pulse repeated every 2τ, 4τ and 8τ: the lines T0·Cn sit on one fixed curve and crowd together as T0 grows](fig:ss4-period-grow)
+
+```example One curve, two periods
+:::given
+A pulse of height 1 and width $\tau = 1$ s, centred at 0. It is repeated with period $T_0 = 4$ s (train A) and with $T_0 = 8$ s (train B).
+:::find
+The line at $\omega = \pi/2$ rad/s in each train: $C_n$ and $T_0C_n$.
+:::step $C_n = \dfrac{1}{T_0}\displaystyle\int_{-1/2}^{1/2}e^{-jn\omega_0t}dt$; the integral is $\left[\dfrac{e^{-jn\omega_0t}}{-jn\omega_0}\right]_{-1/2}^{1/2}$
+$\dfrac{e^{jn\omega_0/2} - e^{-jn\omega_0/2}}{jn\omega_0} = \dfrac{2\sin(n\omega_0/2)}{n\omega_0}$
+:::step At $n\omega_0 = \pi/2$: $\sin(\pi/4)$
+$0.7071$
+:::step The integral: $\dfrac{2\times0.7071}{\pi/2} = \dfrac{1.4142}{1.5708}$
+$0.900$
+:::step Train A: $\omega_0 = 2\pi/4 = \pi/2$, so this is $n = 1$; $C_1 = 0.900/4$
+$\given{C_1 = 0.225}$, $\;T_0C_1 = 0.900$
+:::step Train B: $\omega_0 = 2\pi/8 = \pi/4$, so this is $n = 2$; $C_2 = 0.900/8$
+$\given{C_2 = 0.1125}$, $\;T_0C_2 = 0.900$
+:::answer
+The line itself halves when the period doubles ($0.225 \to 0.1125$), because the same pulse is now shared out over a longer time. But $T_0C_n = 0.900$ in both: the same point on the same curve $X(\omega)$.
 ```
 
-```example Rectangular pulse
+## Step 2: let the period grow to infinity
+
+Now let $T_0$ grow without limit. Three things happen, and the picture above shows all three.
+
+1. The pulses move apart. In the limit only **one** pulse is left, at $t = 0$. The periodic train becomes our non-periodic $x(t)$.
+2. The spacing $\omega_0 = 2\pi/T_0$ shrinks towards zero. The lines crowd together until they fill the whole curve.
+3. Each line $C_n = X(n\omega_0)/T_0$ shrinks towards zero, but $T_0C_n$ stays on the curve $X(\omega)$.
+
+Now rebuild the signal. The Fourier series says
+
+$$x_T(t) = \sum_{n=-\infty}^{\infty}C_n e^{jn\omega_0t}$$
+
+Put $C_n = X(n\omega_0)/T_0$, and use $\dfrac{1}{T_0} = \dfrac{\omega_0}{2\pi}$ (just the definition $\omega_0 = 2\pi/T_0$ turned around):
+
+$$x_T(t) = \frac{1}{2\pi}\sum_{n=-\infty}^{\infty}X(n\omega_0)\,e^{jn\omega_0t}\,\omega_0$$
+
+Look at the sum. Each term is (a height, $X(n\omega_0)e^{jn\omega_0t}$) × (a width, $\omega_0$). That is the area of a thin strip. Adding thin strips is exactly how an integral is defined. As $T_0 \to \infty$, the strip width $\omega_0$ becomes the tiny $d\omega$, the points $n\omega_0$ become every value of $\omega$, and the sum becomes an integral:
+
+$$x(t) = \frac{1}{2\pi}\int_{-\infty}^{\infty}X(\omega)e^{j\omega t}d\omega$$
+
+This is where the famous $\dfrac{1}{2\pi}$ comes from: it is the $\dfrac{1}{T_0} = \dfrac{\omega_0}{2\pi}$ of the Fourier series, with $\omega_0$ turned into $d\omega$. (A strict proof needs careful limits. This strip argument is the honest idea behind it and is all GATE needs.)
+
+```formula
+**Fourier transform pair** (ω form):
+$$X(\omega) = \int_{-\infty}^{\infty}x(t)e^{-j\omega t}dt \qquad\text{(analysis: signal → spectrum)}$$
+$$x(t) = \frac{1}{2\pi}\int_{-\infty}^{\infty}X(\omega)e^{j\omega t}d\omega \qquad\text{(synthesis, inverse: spectrum → signal)}$$
+We write $x(t) \leftrightarrow X(\omega)$.
+```
+
+Notice the two signs: $e^{-j\omega t}$ in the analysis, $e^{+j\omega t}$ in the synthesis. And the $\dfrac{1}{2\pi}$ sits only in the inverse.
+
+### The same pair in hertz
+
+Many GATE questions use $f$ instead of $\omega$. Put $\omega = 2\pi f$, so $d\omega = 2\pi\,df$. The $2\pi$ from $d\omega$ cancels the $\dfrac{1}{2\pi}$, and the pair becomes neat and symmetric:
+
+```formula
+**f form:** $\;X(f) = \displaystyle\int_{-\infty}^{\infty}x(t)e^{-j2\pi ft}dt, \qquad x(t) = \int_{-\infty}^{\infty}X(f)e^{j2\pi ft}df$
+(no $2\pi$ in front of either integral). $X(f)$ is simply $X(\omega)$ read at $\omega = 2\pi f$.
+```
+
+## What $X(\omega)$ really tells us
+
+In the Fourier series each line is a definite **amount**, like separate coins on a table. In the transform the amount is spread smoothly along the frequency axis, like sand poured along a line. You can''t ask "how much sand is at exactly this point?" (the answer is zero). You can only ask "how much sand per centimetre here?" That is a **density**.
+
+$X(\omega)$ is such a density: the amount of the signal **per unit of frequency** near $\omega$. That is why its unit is (unit of $x$) × seconds. If $x(t)$ is in volts, $X(\omega)$ is in volt-seconds (V·s), that is, volts per hertz.
+
+$X(\omega)$ is a complex number at each frequency, so we draw it as two pictures:
+
+```definition
+- **Magnitude spectrum** $|X(\omega)|$: how much of each frequency is present.
+- **Phase spectrum** $\angle X(\omega)$: how each frequency component is shifted in time (its starting angle).
+- **$X(0) = \displaystyle\int_{-\infty}^{\infty}x(t)\,dt$**: put $\omega = 0$ in the definition and $e^{0} = 1$. So the spectrum at zero frequency is just the **area** under the signal. This is a quick check on every answer.
+```
+
+## When does the transform exist?
+
+The integral $\int x(t)e^{-j\omega t}dt$ must give a finite number. Since $|e^{-j\omega t}| = 1$, it is enough that the area under $|x(t)|$ is finite:
+
+```definition
+**Existence (sufficient condition):** $x(t)$ is **absolutely integrable**, $\displaystyle\int_{-\infty}^{\infty}|x(t)|\,dt < \infty$, and (Dirichlet conditions) it has only a finite number of maxima, minima and finite jumps in any finite time.
+```
+
+Example: $e^{-2t}u(t)$ (where $u(t)$ is the unit step: 0 before $t = 0$, 1 after) has area $\int_0^\infty e^{-2t}dt = 1/2$. Finite, so it has an ordinary transform. A pulse, a decaying exponential: all fine.
+
+But a constant, a step or a cosine goes on forever; its area is infinite. Their transforms still exist in a wider sense, by allowing **impulses** $\delta(\omega)$ in the spectrum. We will meet them below.
+
+### The link with the Laplace transform
+
+The (two-sided) Laplace transform is $X(s) = \int x(t)e^{-st}dt$ with $s = \sigma + j\omega$. Put $\sigma = 0$, that is $s = j\omega$, and it becomes the Fourier transform. So:
+
+```formula
+$$X(\omega) = X(s)\big|_{s = j\omega}\quad\text{only when the } j\omega \text{ axis lies inside the ROC of } X(s)$$
+```
+
+(ROC = region of convergence: the values of $s$ for which the Laplace integral is finite.)
+- $e^{-3t}u(t)$: $X(s) = \dfrac{1}{s+3}$, ROC $\text{Re}(s) > -3$. The $j\omega$ axis ($\text{Re}(s) = 0$) is inside. So $X(\omega) = \dfrac{1}{3 + j\omega}$. ✓
+- $e^{2t}u(t)$: ROC $\text{Re}(s) > 2$. The axis is outside: the signal grows, and it has **no** Fourier transform.
+- $u(t)$: ROC $\text{Re}(s) > 0$. The axis is the **edge** of the ROC, so $1/s$ with $s = j\omega$ is **not** the whole answer. We will see that an impulse must be added.
+
+## The standard pairs, worked out one by one
+
+### Pair 1: the rectangular pulse gives a sinc
+
+Let $x(t) = A$ for $|t| < \tau/2$ and 0 elsewhere (height $A$, width $\tau$). The integral only runs over the pulse:
+
+$$X(\omega) = A\int_{-\tau/2}^{\tau/2}e^{-j\omega t}dt = A\left[\frac{e^{-j\omega t}}{-j\omega}\right]_{-\tau/2}^{\tau/2} = A\,\frac{e^{j\omega\tau/2} - e^{-j\omega\tau/2}}{j\omega}$$
+
+The top is $2j\sin(\omega\tau/2)$ (Euler: $e^{j\theta} - e^{-j\theta} = 2j\sin\theta$). The $j$ cancels:
+
+$$X(\omega) = \frac{2A\sin(\omega\tau/2)}{\omega} = A\tau\,\frac{\sin(\omega\tau/2)}{\omega\tau/2}$$
+
+The shape $\dfrac{\sin u}{u}$ is so common that it has a name.
+
+```definition
+**sinc function:** $\text{sinc}(x) = \dfrac{\sin(\pi x)}{\pi x}$, with $\text{sinc}(0) = 1$. It is 1 at $x = 0$ and zero at $x = \pm1, \pm2, \dots$
+Since $\omega\tau/2 = \pi f\tau$, the pulse''s spectrum is $A\tau\,\text{sinc}(f\tau)$.
+```
+
+```formula
+$$A\ \text{for}\ |t| < \tfrac{\tau}{2} \quad\leftrightarrow\quad A\tau\,\frac{\sin(\omega\tau/2)}{\omega\tau/2} = A\tau\,\text{sinc}(f\tau)$$
+Peak $A\tau$ at $\omega = 0$ (= area of the pulse). Zeros at $\omega = \pm\dfrac{2\pi}{\tau}, \pm\dfrac{4\pi}{\tau}, \dots$, that is at $f = \pm\dfrac{1}{\tau}, \pm\dfrac{2}{\tau}, \dots$
+```
+
+Why zeros there? At $f = 1/\tau$ exactly one full cycle of the sine fits inside the pulse. Its positive half and negative half cancel, so the pulse contains none of that frequency.
+
+![A rectangular pulse and its sinc-shaped spectrum](fig:ss4-sinc)
+
+```example Rectangular pulse of width 2
 :::given
 $x(t) = 1$ for $|t| < 1$, 0 otherwise.
 :::find
 $X(\omega)$.
 :::step $\int_{-1}^{1}e^{-j\omega t}dt$
 $\left[\dfrac{e^{-j\omega t}}{-j\omega}\right]_{-1}^{1}$
-:::step $\dfrac{e^{j\omega} - e^{-j\omega}}{j\omega}$
+:::step Put in the limits
+$\dfrac{e^{j\omega} - e^{-j\omega}}{j\omega}$
+:::step Euler: top $= 2j\sin\omega$
 $\dfrac{2j\sin\omega}{j\omega}$
+:::step Cancel $j$
+$\ans{X(\omega) = \dfrac{2\sin\omega}{\omega}}$
 :::answer
-$X(\omega) = \dfrac{2\sin\omega}{\omega}$. At $\omega = 0$ it equals 2 = area of the pulse.
+$X(\omega) = \dfrac{2\sin\omega}{\omega}$. Check: as $\omega \to 0$, $\sin\omega \approx \omega$, so $X(0) = 2$ = area of the pulse (height 1 × width 2) ✓. First zero at $\omega = \pi$, which is $2\pi/\tau$ with $\tau = 2$ ✓.
 ```
 
-![A rectangular pulse and its sinc-shaped spectrum](fig:ss4-sinc)
-
-## Time width × bandwidth
-
-```remember
-- A **narrow pulse** has a **wide spectrum**, and a **wide pulse** a narrow spectrum. The product (duration × bandwidth) is roughly constant.
-- In the limit: an impulse (zero width) has a flat spectrum of infinite width; a constant (infinite width) has a single line at $\omega = 0$.
-```
-
-```example Ideal low-pass spectrum
+```example A 1 ms pulse in hertz
 :::given
-$X(\omega) = 1$ for $|\omega| < W_0$, 0 otherwise.
+A 5 V pulse lasting $\tau = 1$ ms.
 :::find
-$x(t)$, and what happens as $W_0 \to \infty$.
-:::step Inverse: $\dfrac{1}{2\pi}\int_{-W_0}^{W_0}e^{j\omega t}d\omega$
-$\dfrac{\sin W_0t}{\pi t}$
-:::step $x(0)$
-$W_0/\pi$ (grows with $W_0$)
-:::step As $W_0 \to \infty$ the spectrum → 1 everywhere
-transform of $\delta(t)$
+Its spectrum at $f = 0$ and its first zero.
+:::step $X(0) = A\tau = 5\times0.001$
+$0.005$ V·s
+:::step First zero at $f = 1/\tau = 1/0.001$
+$1000$ Hz
 :::answer
-$x(t) = \dfrac{\sin W_0t}{\pi t}$, which tends to an impulse as $W_0 \to \infty$.
+$X(0) = 5$ mV·s and the first zero is at 1 kHz. Most of the pulse''s content lies below about 1 kHz.
 ```
 
-## Duality
+### Pair 2: the one-sided exponential $e^{-at}u(t)$
+
+Let $x(t) = e^{-at}$ for $t > 0$ and 0 before, with $a > 0$ (it decays). Then
+
+$$X(\omega) = \int_0^\infty e^{-at}e^{-j\omega t}dt = \int_0^\infty e^{-(a+j\omega)t}dt = \left[\frac{e^{-(a+j\omega)t}}{-(a+j\omega)}\right]_0^\infty$$
+
+At $t \to \infty$: $e^{-at} \to 0$ (this is why we need $a > 0$), and $|e^{-j\omega t}| = 1$ stays bounded, so the top limit gives 0. At $t = 0$ the top is 1. So
+
+$$X(\omega) = 0 - \frac{1}{-(a + j\omega)} = \frac{1}{a + j\omega}$$
+
+Split it into magnitude and phase. For a fraction $1/(a + j\omega)$ the size is $1/\sqrt{a^2 + \omega^2}$ and the angle is $0 - \tan^{-1}(\omega/a)$.
 
 ```formula
-If $x(t) \leftrightarrow X(\omega)$, then $X(t) \leftrightarrow 2\pi x(-\omega)$.
+$$e^{-at}u(t)\ (a > 0) \quad\leftrightarrow\quad \frac{1}{a + j\omega}, \qquad |X| = \frac{1}{\sqrt{a^2 + \omega^2}}, \qquad \angle X = -\tan^{-1}\frac{\omega}{a}$$
 ```
 
-So rect ↔ sinc and sinc ↔ rect. Applying the forward transform twice gives $2\pi x(-t)$: the original signal **time-reversed**. It equals $2\pi x(t)$ only for an **even** signal.
+![e^(−at)u(t), its magnitude and phase spectrum; below, the two-sided e^(−a|t|) and its real spectrum](fig:ss4-exp-pair)
+
+The magnitude is largest at $\omega = 0$ and falls slowly at high frequency: the jump at $t = 0$ needs some high frequencies. The phase goes from $+90^\circ$ to $-90^\circ$ and is $-45^\circ$ at $\omega = a$.
+
+```example Reading the spectrum of e^(−2t)u(t)
+:::given
+$x(t) = e^{-2t}u(t)$, so $a = 2$.
+:::find
+$|X|$ and $\angle X$ at $\omega = 0$ and $\omega = 2$ rad/s.
+:::step At $\omega = 0$: $|X| = 1/\sqrt{4 + 0}$
+$1/2 = 0.5$, phase $0^\circ$
+:::step At $\omega = 2$: $a^2 + \omega^2 = 4 + 4$
+$8$
+:::step $|X| = 1/\sqrt8 = 1/2.828$
+$0.354$
+:::step Phase $= -\tan^{-1}(2/2) = -\tan^{-1}1$
+$-45^\circ$
+:::answer
+$X(0) = 0.5$ and $X(2) = 0.354\angle{-45^\circ}$. Check: the area under $e^{-2t}$ is $1/2$ ✓. At $\omega = a$ the magnitude is $1/\sqrt2$ of its peak, like the cut-off of an RC circuit (topic 3).
+```
+
+### Pair 3: the two-sided exponential $e^{-a|t|}$
+
+Now the signal decays on **both** sides: $e^{-a|t|}$. For $t < 0$, $|t| = -t$, so the signal there is $e^{at}$. Split the integral at 0:
+
+$$X(\omega) = \int_{-\infty}^{0}e^{at}e^{-j\omega t}dt + \int_0^\infty e^{-at}e^{-j\omega t}dt$$
+
+The second part is Pair 2: $\dfrac{1}{a + j\omega}$. The first part is $\displaystyle\int_{-\infty}^0 e^{(a - j\omega)t}dt = \left[\frac{e^{(a-j\omega)t}}{a - j\omega}\right]_{-\infty}^{0} = \frac{1}{a - j\omega}$ (at $-\infty$, $e^{at} \to 0$). Add them over a common bottom, $(a - j\omega)(a + j\omega) = a^2 + \omega^2$:
+
+$$X(\omega) = \frac{(a + j\omega) + (a - j\omega)}{a^2 + \omega^2} = \frac{2a}{a^2 + \omega^2}$$
+
+```formula
+$$e^{-a|t|}\ (a > 0) \quad\leftrightarrow\quad \frac{2a}{a^2 + \omega^2}\quad\text{(real, even, never negative)}$$
+```
+
+The $j$ parts cancelled and the answer is **real**. That is no accident: the signal is **even** (a mirror image about $t = 0$). Topic 2 shows that every real, even signal has a real, even spectrum.
+
+```example Two-sided exponential
+:::given
+$x(t) = e^{-3|t|}$.
+:::find
+$X(0)$ and $X(3)$, and check $X(0)$ against the area.
+:::step $X(0) = \dfrac{2\times3}{9 + 0}$
+$\dfrac{6}{9} = 0.667$
+:::step $X(3) = \dfrac{6}{9 + 9}$
+$\dfrac{6}{18} = 0.333$
+:::step Area: each side $\int_0^\infty e^{-3t}dt = 1/3$; two sides
+$2\times\dfrac13 = 0.667$
+:::answer
+$X(0) = 2/3$ = the area ✓, and at $\omega = a = 3$ the spectrum is half its peak.
+```
+
+### Pair 4: the impulse
+
+The unit impulse $\delta(t)$ is a pulse so short that it has zero width but area 1 (chapter 1). Its key rule is **sifting**: inside an integral, $\delta(t)$ picks out the value of everything else at $t = 0$. So
+
+$$X(\omega) = \int_{-\infty}^{\infty}\delta(t)e^{-j\omega t}dt = e^{-j\omega\cdot0} = 1$$
+
+The spectrum is **flat**: every frequency, equal amount, zero phase. A sharp tap of a hammer on a bell sets **all** its tones ringing at once, for exactly this reason. In the same way, $\delta(t - t_0)$ sifts out $e^{-j\omega t_0}$: magnitude 1, phase $-\omega t_0$.
+
+```formula
+$$\delta(t) \leftrightarrow 1, \qquad \delta(t - t_0) \leftrightarrow e^{-j\omega t_0}$$
+```
+
+### Duality: a free second pair from every pair
+
+Look at the two integrals of the transform pair. They are almost the same: one has $e^{-j\omega t}$ and integrates over $t$, the other has $e^{+j\omega t}$, integrates over $\omega$, and has a $\dfrac{1}{2\pi}$. This likeness gives us a powerful shortcut. Let us derive it.
+
+1. Start from the inverse and multiply by $2\pi$: $\;2\pi x(t) = \displaystyle\int X(\omega)e^{j\omega t}d\omega$.
+2. Replace $t$ by $-t$: $\;2\pi x(-t) = \displaystyle\int X(\omega)e^{-j\omega t}d\omega$.
+3. The letters are only names. Swap the names $t$ and $\omega$ everywhere: $\;2\pi x(-\omega) = \displaystyle\int X(t)e^{-j\omega t}dt$.
+4. The right side is exactly the Fourier transform of the **time** function $X(t)$ (the old spectrum''s shape, now used as a signal).
+
+```formula
+**Duality:** if $x(t) \leftrightarrow X(\omega)$, then $X(t) \leftrightarrow 2\pi\,x(-\omega)$.
+For an even $x$, $x(-\omega) = x(\omega)$, so the shape simply swaps sides (times $2\pi$).
+```
+
+**Transforming twice.** Step 2 says: take a signal, apply the **forward** transform, then apply the forward transform again (that is, with $e^{-j\omega t}$, not the inverse). You get back $2\pi x(-t)$: the original signal, **time-reversed** and scaled by $2\pi$. It equals $2\pi x(t)$ only when $x$ is **even**.
+
+### Pair 5: the constant, by duality
+
+A constant goes on forever, so the integral $\int 1\cdot e^{-j\omega t}dt$ does not settle to a number. Use duality instead. From Pair 4, $\delta(t) \leftrightarrow 1$. Here $x = \delta$ and $X = 1$. Duality says the **time** function $X(t) = 1$ has the transform $2\pi\delta(-\omega) = 2\pi\delta(\omega)$ (the impulse is even).
+
+Check it by the inverse: $\dfrac{1}{2\pi}\displaystyle\int 2\pi\delta(\omega)e^{j\omega t}d\omega = e^{0} = 1$ ✓.
+
+It makes sense: a constant (a pure DC) has **only** zero frequency, so its whole spectrum is piled up at $\omega = 0$ as one impulse.
+
+```formula
+$$1 \leftrightarrow 2\pi\delta(\omega)$$
+```
+
+### Pair 6: the complex exponential, cosine and sine
+
+A pure spinning phasor $e^{j\omega_0t}$ has only the one frequency $\omega_0$, so its spectrum must be one impulse at $\omega_0$. Try $2\pi\delta(\omega - \omega_0)$ and check by the inverse:
+
+$$\frac{1}{2\pi}\int 2\pi\delta(\omega - \omega_0)e^{j\omega t}d\omega = e^{j\omega_0t}\ \checkmark$$
+
+Now Euler''s formula, $\cos\omega_0t = \tfrac12(e^{j\omega_0t} + e^{-j\omega_0t})$ and $\sin\omega_0t = \tfrac{1}{2j}(e^{j\omega_0t} - e^{-j\omega_0t})$, gives the rest at once.
+
+```formula
+$$e^{j\omega_0t} \leftrightarrow 2\pi\delta(\omega - \omega_0)$$
+$$\cos\omega_0t \leftrightarrow \pi[\delta(\omega - \omega_0) + \delta(\omega + \omega_0)], \qquad \sin\omega_0t \leftrightarrow -j\pi[\delta(\omega - \omega_0) - \delta(\omega + \omega_0)]$$
+**Any periodic signal:** $\;\sum C_ne^{jn\omega_0t} \leftrightarrow \sum 2\pi C_n\,\delta(\omega - n\omega_0)$: its Fourier-series lines become impulses of area $2\pi C_n$.
+```
+
+![Impulse ↔ flat spectrum; constant ↔ impulse at ω = 0; cosine ↔ two impulses at ±ω0](fig:ss4-impulse-pairs)
+
+```example DC plus a cosine
+:::given
+$x(t) = 3 + 2\cos5t$.
+:::find
+$X(\omega)$.
+:::step The 3: $3\times2\pi\delta(\omega)$
+$6\pi\delta(\omega)$
+:::step The cosine: $2\times\pi[\delta(\omega - 5) + \delta(\omega + 5)]$
+$2\pi\delta(\omega - 5) + 2\pi\delta(\omega + 5)$
+:::step Add (linearity)
+$\ans{X(\omega) = 6\pi\delta(\omega) + 2\pi\delta(\omega - 5) + 2\pi\delta(\omega + 5)}$
+:::answer
+Three impulses. Check with the Fourier series: $C_0 = 3$ and $C_{\pm1} = 1$, and $2\pi C_n$ gives $6\pi, 2\pi, 2\pi$ ✓.
+```
+
+### Pair 7: the ideal low-pass spectrum gives $\dfrac{\sin Wt}{\pi t}$
+
+Now go the other way. Suppose the spectrum is a flat **box**: $X(\omega) = 1$ for $|\omega| < W$ and 0 outside. This is the spectrum of an ideal low-pass filter (topic 3). Which signal has it? Use the inverse:
+
+$$x(t) = \frac{1}{2\pi}\int_{-W}^{W}e^{j\omega t}d\omega = \frac{1}{2\pi}\cdot\frac{e^{jWt} - e^{-jWt}}{jt} = \frac{1}{2\pi}\cdot\frac{2j\sin Wt}{jt} = \frac{\sin Wt}{\pi t}$$
+
+This is the rect ↔ sinc pair turned around, exactly as duality promised: a box in time gives a sinc in frequency, and a box in frequency gives a sinc in time.
+
+```formula
+$$\frac{\sin Wt}{\pi t} \leftrightarrow \begin{cases}1, & |\omega| < W\\ 0, & |\omega| > W\end{cases}$$
+Peak $x(0) = \dfrac{W}{\pi}$ (= area of the box $\div 2\pi$); zeros at $t = \pm\dfrac{\pi}{W}, \pm\dfrac{2\pi}{W}, \dots$
+```
+
+![A wider box spectrum gives a taller, narrower sin(Wt)/(πt) pulse](fig:ss4-sinc-lpf)
+
+The peak $W/\pi$ comes from the inverse at $t = 0$: $x(0) = \dfrac{1}{2\pi}\int X\,d\omega$, the area of the spectrum over $2\pi$. The wider the box, the **taller and narrower** the pulse. When the box becomes infinitely wide, the spectrum is 1 everywhere, which is the spectrum of $\delta(t)$. So the pulse turns into an impulse.
+
+```example Ideal low-pass spectrum (GATE 2023 type)
+:::given
+$X(\omega) = 1$ for $|\omega| < W_0$, 0 for $|\omega| > W_0$.
+:::find
+$x(t)$; $x(0)$; $x$ at $t = \dfrac{\pi}{2W_0}$; what happens as $W_0 \to \infty$.
+:::step Inverse of the box (Pair 7)
+$x(t) = \dfrac{\sin W_0t}{\pi t}$
+:::step $x(0)$: area of box $\div 2\pi = 2W_0/2\pi$
+$\dfrac{W_0}{\pi}$, which **grows** with $W_0$
+:::step At $t = \dfrac{\pi}{2W_0}$: $W_0t = \pi/2$, so $\sin W_0t$
+$1$
+:::step Bottom: $\pi t = \pi\cdot\dfrac{\pi}{2W_0}$
+$\dfrac{\pi^2}{2W_0}$
+:::step Divide
+$x = \dfrac{2W_0}{\pi^2}$ (not $\pm\dfrac1\pi$)
+:::step As $W_0 \to \infty$ the spectrum → 1 everywhere
+the transform of $\delta(t)$
+:::answer
+$x(t) = \dfrac{\sin W_0t}{\pi t}$ tends to an **impulse** as $W_0 \to \infty$; $x(0) = W_0/\pi$ increases with $W_0$.
+```
+
+```example Transform twice (APDCL 2023, GATE 2014)
+:::given
+$F(\omega) = \displaystyle\int f(t)e^{-j\omega t}dt$, and $g(t) = \displaystyle\int F(u)e^{-jut}du$.
+:::find
+How $g(t)$ is related to $f(t)$.
+:::step The inverse would need $e^{+jut}$; write $e^{-jut} = e^{ju(-t)}$
+$g(t) = \displaystyle\int F(u)e^{ju(-t)}du$
+:::step The inverse formula gives $\int F(u)e^{jus}du = 2\pi f(s)$; here $s = -t$
+$g(t) = 2\pi f(-t)$
+:::answer
+$g(t) = 2\pi f(-t)$. It is proportional to $f(t)$ **only if $f$ is even**. "Always proportional" is the trap.
+```
+
+### Pair 8: the signum function, with care
+
+The **signum** function is $\text{sgn}(t) = +1$ for $t > 0$ and $-1$ for $t < 0$. Its area does not settle (it is $+\infty$ on one side and $-\infty$ on the other), so we cannot integrate it directly. The trick is to see it as the limit of something we **can** integrate:
+
+$$\text{sgn}(t) = \lim_{a\to0}\left[e^{-at}u(t) - e^{at}u(-t)\right]$$
+
+For any $a > 0$ this is a decaying exponential on the right and its upside-down mirror on the left. As $a$ shrinks, both sides flatten out to $+1$ and $-1$.
+
+The right part transforms to $\dfrac{1}{a + j\omega}$ (Pair 2). The left part, $e^{at}u(-t)$, transforms to $\dfrac{1}{a - j\omega}$ (the left half of Pair 3). So
+
+$$\frac{1}{a + j\omega} - \frac{1}{a - j\omega} = \frac{(a - j\omega) - (a + j\omega)}{a^2 + \omega^2} = \frac{-2j\omega}{a^2 + \omega^2}$$
+
+Now let $a \to 0$: $\dfrac{-2j\omega}{\omega^2} = \dfrac{-2j}{\omega} = \dfrac{2}{j\omega}$ (since $\dfrac{1}{j} = -j$).
+
+What about $\omega = 0$ itself? For every $a$, the expression is 0 at $\omega = 0$. That fits: $\text{sgn}(t)$ has zero average (as much $-1$ as $+1$), so it has **no** DC impulse.
+
+```formula
+$$\text{sgn}(t) \leftrightarrow \frac{2}{j\omega}\quad\text{(purely imaginary, odd, no impulse at } \omega = 0)$$
+```
+
+### Pair 9: the unit step, with care
+
+The step is half a constant plus half a signum: $u(t) = \tfrac12 + \tfrac12\text{sgn}(t)$. (Check: for $t > 0$, $\tfrac12 + \tfrac12 = 1$; for $t < 0$, $\tfrac12 - \tfrac12 = 0$ ✓.) Transform each part with Pairs 5 and 8:
+
+$$U(\omega) = \tfrac12\cdot2\pi\delta(\omega) + \tfrac12\cdot\frac{2}{j\omega} = \pi\delta(\omega) + \frac{1}{j\omega}$$
+
+![sgn(t) as the limit of two-sided exponentials, and the step as ½ + ½ sgn(t)](fig:ss4-sign-step)
+
+```formula
+$$u(t) \leftrightarrow \pi\delta(\omega) + \frac{1}{j\omega}$$
+```
+
+**Why not just $1/(j\omega)$ from the Laplace $1/s$?** Because the step has an **average (DC) value of ½**, and DC must appear as an impulse at $\omega = 0$. The Laplace shortcut fails here because the $j\omega$ axis lies on the edge of the ROC, not inside it.
+
+## Narrow in time, wide in frequency
+
+Go back to the rectangular pulse. Its first zero is at $f = 1/\tau$. Halve the width $\tau$, and the first zero moves out to $2/\tau$: the spectrum **doubles** in width. Make the pulse twice as long, and the spectrum shrinks to half the width.
+
+Why must it be so? To build a **short, sharp** event out of sines, you need sines that rise and fall quickly, that is, **high** frequencies, and many of them, so that they add up inside the short pulse and cancel everywhere else. A long, slow pulse needs only slow (low-frequency) sines. Think of a drum hit (sharp, a wide hiss of frequencies) and a long, smooth hum (narrow, nearly one tone).
+
+```remember
+- A **narrow pulse** has a **wide spectrum**; a **wide pulse** has a narrow spectrum. For the rectangle, duration $\tau$ × bandwidth (first zero, $1/\tau$ Hz) $= 1$: the product is constant.
+- The two extremes: an **impulse** (zero width) has a **flat** spectrum of infinite width; a **constant** (infinite width) has a single impulse at $\omega = 0$.
+- Example: a 1 µs pulse needs about 1 MHz of bandwidth; a 1 ms pulse about 1 kHz.
+```
+
+Topic 2 proves this for **any** signal (the time-scaling property).
+
+## The table, for revision
+
+Every row below was worked out above.
+
+```formula
+| $x(t)$ | $X(\omega)$ |
+|---|---|
+| $\delta(t)$ | 1 (flat: all frequencies equally) |
+| $\delta(t - t_0)$ | $e^{-j\omega t_0}$ |
+| 1 (constant) | $2\pi\delta(\omega)$ |
+| $e^{-at}u(t)$, $a > 0$ | $\dfrac{1}{a + j\omega}$ |
+| $e^{-a\vert t\vert }$, $a > 0$ | $\dfrac{2a}{a^2 + \omega^2}$ |
+| rectangular pulse, height $A$, $\vert t\vert  < \tau/2$ | $A\tau\,\dfrac{\sin(\omega\tau/2)}{\omega\tau/2} = A\tau\,\text{sinc}(f\tau)$ |
+| $\dfrac{\sin W t}{\pi t}$ | 1 for $\vert \omega\vert  < W$, 0 otherwise (ideal low-pass) |
+| $e^{j\omega_0t}$ | $2\pi\delta(\omega - \omega_0)$ |
+| $\cos\omega_0t$ | $\pi[\delta(\omega - \omega_0) + \delta(\omega + \omega_0)]$ |
+| $\sin\omega_0t$ | $-j\pi[\delta(\omega - \omega_0) - \delta(\omega + \omega_0)]$ |
+| $\text{sgn}(t)$ | $\dfrac{2}{j\omega}$ |
+| $u(t)$ | $\pi\delta(\omega) + \dfrac{1}{j\omega}$ |
+```
 
 ## How the exam asks it
 
+Questions on this topic test four things: the definition (sign of the exponent, where the $2\pi$ sits), the standard pairs, the meaning of $X(0)$ and $x(0)$ as areas, and the time-width/bandwidth idea.
+
 ```remember
-- $X(\omega) = \int x(t)e^{-j\omega t}dt$; inverse has $\frac{1}{2\pi}$ and $e^{+j\omega t}$.
-- $\delta \leftrightarrow 1$; $1 \leftrightarrow 2\pi\delta(\omega)$; rect ↔ sinc; $e^{-at}u(t) \leftrightarrow 1/(a + j\omega)$.
+- $X(\omega) = \int x(t)e^{-j\omega t}dt$; the inverse has $\dfrac{1}{2\pi}$ and $e^{+j\omega t}$. In the $f$ form neither integral has a $2\pi$ in front.
+- The transform is the limit of the Fourier series as $T_0 \to \infty$: lines $T_0C_n = X(n\omega_0)$ crowd into a continuous spectrum.
+- $X(0)$ = area under $x(t)$; $x(0)$ = (area under $X(\omega)$) $\div 2\pi$.
+- $\delta \leftrightarrow 1$; $1 \leftrightarrow 2\pi\delta(\omega)$; rect ↔ sinc; $e^{-at}u(t) \leftrightarrow 1/(a + j\omega)$; $e^{-a|t|} \leftrightarrow 2a/(a^2 + \omega^2)$.
+- Box spectrum of half-width $W$ ↔ $\dfrac{\sin Wt}{\pi t}$, peak $W/\pi$; it tends to $\delta(t)$ as $W \to \infty$.
 - Narrow in time ↔ wide in frequency.
-- Duality: transform twice → $2\pi x(-t)$.
+- Duality: $X(t) \leftrightarrow 2\pi x(-\omega)$; forward transform twice → $2\pi x(-t)$ (equals $2\pi x(t)$ only for even $x$).
+- $X(\omega) = X(s)|_{s=j\omega}$ only if the $j\omega$ axis is inside the ROC.
 ```
 
 ```watchout
-- The $2\pi$ sits in the inverse transform (in this ω convention).
+- The $2\pi$ sits in the **inverse** transform (in this ω convention).
+- $u(t) \leftrightarrow \pi\delta(\omega) + \dfrac{1}{j\omega}$, **not** just $\dfrac{1}{j\omega}$: the step''s DC value of ½ needs the impulse.
+- $\text{sgn}(t) \leftrightarrow \dfrac{2}{j\omega}$ has **no** impulse: its average is zero.
+- $e^{at}u(t)$ with $a > 0$ grows and has **no** Fourier transform, even though its Laplace transform exists.
+- $\text{sinc}(x)$ means $\dfrac{\sin\pi x}{\pi x}$ (zeros at whole numbers), not $\dfrac{\sin x}{x}$.
 ```
 
 **Typical GATE-style question:** The Fourier transform of a rectangular pulse of height 1 and width τ is (A) τ sinc(fτ) (B) sinc(f) (C) 1/(jω) (D) δ(f). Answer: (A)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg4-transform') AND cs.slug = 'main'), 'ss4-period-grow', '<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 430">
+<line x1="40.0" y1="111.9" x2="310.5" y2="111.9" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="312.5,111.9 306.5,108.9 306.5,114.9" fill="currentColor"/>
+<line x1="168.2" y1="126.0" x2="168.2" y2="36.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="168.2,34.0 165.2,40.0 171.2,40.0" fill="currentColor"/>
+<text x="318.5" y="111.9" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<polyline points="40.0,111.9 47.1,111.9 47.1,61.2 61.4,61.2 61.4,111.9 75.6,111.9 75.6,61.2 89.9,61.2 89.9,111.9 104.1,111.9 104.1,61.2 118.4,61.2 118.4,111.9 132.6,111.9 132.6,61.2 146.9,61.2 146.9,111.9 161.1,111.9 161.1,61.2 175.4,61.2 175.4,111.9 189.6,111.9 189.6,61.2 203.9,61.2 203.9,111.9 218.1,111.9 218.1,61.2 232.4,61.2 232.4,111.9 246.6,111.9 246.6,61.2 260.9,61.2 260.9,111.9 275.1,111.9 275.1,61.2 289.4,61.2 289.4,111.9 296.5,111.9" fill="none" stroke="#2f6bff" stroke-width="2.0" stroke-linejoin="round"/>
+<text x="36.0" y="53.6" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="600">T0 = 2τ</text>
+<line x1="390.0" y1="105.4" x2="670.5" y2="105.4" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="672.5,105.4 666.5,102.4 666.5,108.4" fill="currentColor"/>
+<line x1="523.2" y1="126.0" x2="523.2" y2="36.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="523.2,34.0 520.2,40.0 526.2,40.0" fill="currentColor"/>
+<text x="678.5" y="105.4" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">ω</text>
+<polyline points="390.0,100.9 390.9,101.1 391.8,101.4 392.7,101.6 393.6,101.8 394.4,102.1 395.3,102.4 396.2,102.7 397.1,103.0 398.0,103.3 398.9,103.6 399.8,103.9 400.7,104.2 401.5,104.6 402.4,104.9 403.3,105.2 404.2,105.6 405.1,106.0 406.0,106.3 406.9,106.7 407.8,107.1 408.7,107.4 409.5,107.8 410.4,108.2 411.3,108.5 412.2,108.9 413.1,109.3 414.0,109.7 414.9,110.0 415.8,110.4 416.6,110.7 417.5,111.1 418.4,111.4 419.3,111.8 420.2,112.1 421.1,112.4 422.0,112.7 422.9,113.0 423.8,113.3 424.6,113.6 425.5,113.8 426.4,114.1 427.3,114.3 428.2,114.5 429.1,114.7 430.0,114.9 430.9,115.1 431.8,115.2 432.6,115.3 433.5,115.5 434.4,115.5 435.3,115.6 436.2,115.7 437.1,115.7 438.0,115.7 438.9,115.7 439.7,115.6 440.6,115.6 441.5,115.5 442.4,115.4 443.3,115.2 444.2,115.1 445.1,114.9 446.0,114.7 446.9,114.4 447.7,114.2 448.6,113.9 449.5,113.6 450.4,113.2 451.3,112.9 452.2,112.5 453.1,112.1 454.0,111.6 454.8,111.1 455.7,110.7 456.6,110.1 457.5,109.6 458.4,109.0 459.3,108.4 460.2,107.8 461.1,107.2 462.0,106.5 462.8,105.9 463.7,105.1 464.6,104.4 465.5,103.7 466.4,102.9 467.3,102.1 468.2,101.3 469.1,100.5 469.9,99.7 470.8,98.8 471.7,98.0 472.6,97.1 473.5,96.2 474.4,95.3 475.3,94.4 476.2,93.5 477.1,92.5 477.9,91.6 478.8,90.7 479.7,89.7 480.6,88.7 481.5,87.8 482.4,86.8 483.3,85.9 484.2,84.9 485.1,83.9 485.9,83.0 486.8,82.0 487.7,81.0 488.6,80.1 489.5,79.1 490.4,78.2 491.3,77.3 492.2,76.4 493.0,75.4 493.9,74.5 494.8,73.7 495.7,72.8 496.6,71.9 497.5,71.1 498.4,70.3 499.3,69.5 500.2,68.7 501.0,67.9 501.9,67.2 502.8,66.5 503.7,65.8 504.6,65.1 505.5,64.5 506.4,63.9 507.3,63.3 508.1,62.7 509.0,62.2 509.9,61.7 510.8,61.2 511.7,60.7 512.6,60.3 513.5,59.9 514.4,59.6 515.3,59.3 516.1,59.0 517.0,58.7 517.9,58.5 518.8,58.3 519.7,58.2 520.6,58.0 521.5,57.9 522.4,57.9 523.2,57.9 524.1,57.9 525.0,57.9 525.9,58.0 526.8,58.2 527.7,58.3 528.6,58.5 529.5,58.7 530.4,59.0 531.2,59.3 532.1,59.6 533.0,59.9 533.9,60.3 534.8,60.7 535.7,61.2 536.6,61.7 537.5,62.2 538.4,62.7 539.2,63.3 540.1,63.9 541.0,64.5 541.9,65.1 542.8,65.8 543.7,66.5 544.6,67.2 545.5,67.9 546.3,68.7 547.2,69.5 548.1,70.3 549.0,71.1 549.9,71.9 550.8,72.8 551.7,73.7 552.6,74.5 553.5,75.4 554.3,76.4 555.2,77.3 556.1,78.2 557.0,79.1 557.9,80.1 558.8,81.0 559.7,82.0 560.6,83.0 561.4,83.9 562.3,84.9 563.2,85.9 564.1,86.8 565.0,87.8 565.9,88.7 566.8,89.7 567.7,90.7 568.6,91.6 569.4,92.5 570.3,93.5 571.2,94.4 572.1,95.3 573.0,96.2 573.9,97.1 574.8,98.0 575.7,98.8 576.5,99.7 577.4,100.5 578.3,101.3 579.2,102.1 580.1,102.9 581.0,103.7 581.9,104.4 582.8,105.1 583.7,105.9 584.5,106.5 585.4,107.2 586.3,107.8 587.2,108.4 588.1,109.0 589.0,109.6 589.9,110.1 590.8,110.7 591.7,111.1 592.5,111.6 593.4,112.1 594.3,112.5 595.2,112.9 596.1,113.2 597.0,113.6 597.9,113.9 598.8,114.2 599.6,114.4 600.5,114.7 601.4,114.9 602.3,115.1 603.2,115.2 604.1,115.4 605.0,115.5 605.9,115.6 606.8,115.6 607.6,115.7 608.5,115.7 609.4,115.7 610.3,115.7 611.2,115.6 612.1,115.5 613.0,115.5 613.9,115.3 614.7,115.2 615.6,115.1 616.5,114.9 617.4,114.7 618.3,114.5 619.2,114.3 620.1,114.1 621.0,113.8 621.9,113.6 622.7,113.3 623.6,113.0 624.5,112.7 625.4,112.4 626.3,112.1 627.2,111.8 628.1,111.4 629.0,111.1 629.9,110.7 630.7,110.4 631.6,110.0 632.5,109.7 633.4,109.3 634.3,108.9 635.2,108.5 636.1,108.2 637.0,107.8 637.8,107.4 638.7,107.1 639.6,106.7 640.5,106.3 641.4,106.0 642.3,105.6 643.2,105.2 644.1,104.9 645.0,104.6 645.8,104.2 646.7,103.9 647.6,103.6 648.5,103.3 649.4,103.0 650.3,102.7 651.2,102.4 652.1,102.1 652.9,101.8 653.8,101.6 654.7,101.4 655.6,101.1 656.5,100.9" fill="none" stroke="#e5484d" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<line x1="523.2" y1="105.4" x2="523.2" y2="57.9" stroke="#2f6bff" stroke-width="1.8"/><circle cx="523.2" cy="57.9" r="3.2" fill="#2f6bff"/>
+<line x1="553.2" y1="105.4" x2="553.2" y2="75.1" stroke="#2f6bff" stroke-width="1.8"/><circle cx="553.2" cy="75.1" r="3.2" fill="#2f6bff"/>
+<line x1="493.3" y1="105.4" x2="493.3" y2="75.1" stroke="#2f6bff" stroke-width="1.8"/><circle cx="493.3" cy="75.1" r="3.2" fill="#2f6bff"/>
+<line x1="583.1" y1="105.4" x2="583.1" y2="105.4" stroke="#2f6bff" stroke-width="1.8"/><circle cx="583.1" cy="105.4" r="3.2" fill="#2f6bff"/>
+<line x1="463.4" y1="105.4" x2="463.4" y2="105.4" stroke="#2f6bff" stroke-width="1.8"/><circle cx="463.4" cy="105.4" r="3.2" fill="#2f6bff"/>
+<line x1="613.0" y1="105.4" x2="613.0" y2="115.5" stroke="#2f6bff" stroke-width="1.8"/><circle cx="613.0" cy="115.5" r="3.2" fill="#2f6bff"/>
+<line x1="433.5" y1="105.4" x2="433.5" y2="115.5" stroke="#2f6bff" stroke-width="1.8"/><circle cx="433.5" cy="115.5" r="3.2" fill="#2f6bff"/>
+<line x1="642.9" y1="105.4" x2="642.9" y2="105.4" stroke="#2f6bff" stroke-width="1.8"/><circle cx="642.9" cy="105.4" r="3.2" fill="#2f6bff"/>
+<line x1="403.6" y1="105.4" x2="403.6" y2="105.4" stroke="#2f6bff" stroke-width="1.8"/><circle cx="403.6" cy="105.4" r="3.2" fill="#2f6bff"/>
+<text x="654.5" y="52.2" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">spacing ω0 = π/τ</text>
+<line x1="40.0" y1="239.9" x2="310.5" y2="239.9" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="312.5,239.9 306.5,236.9 306.5,242.9" fill="currentColor"/>
+<line x1="168.2" y1="254.0" x2="168.2" y2="164.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="168.2,162.0 165.2,168.0 171.2,168.0" fill="currentColor"/>
+<text x="318.5" y="239.9" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<polyline points="40.0,239.9 47.1,239.9 47.1,189.2 61.4,189.2 61.4,239.9 104.1,239.9 104.1,189.2 118.4,189.2 118.4,239.9 161.1,239.9 161.1,189.2 175.4,189.2 175.4,239.9 218.1,239.9 218.1,189.2 232.4,189.2 232.4,239.9 275.1,239.9 275.1,189.2 289.4,189.2 289.4,239.9 296.5,239.9" fill="none" stroke="#2f6bff" stroke-width="2.0" stroke-linejoin="round"/>
+<text x="36.0" y="181.6" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="600">T0 = 4τ</text>
+<line x1="390.0" y1="233.4" x2="670.5" y2="233.4" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="672.5,233.4 666.5,230.4 666.5,236.4" fill="currentColor"/>
+<line x1="523.2" y1="254.0" x2="523.2" y2="164.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="523.2,162.0 520.2,168.0 526.2,168.0" fill="currentColor"/>
+<text x="678.5" y="233.4" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">ω</text>
+<polyline points="390.0,228.9 390.9,229.1 391.8,229.4 392.7,229.6 393.6,229.8 394.4,230.1 395.3,230.4 396.2,230.7 397.1,231.0 398.0,231.3 398.9,231.6 399.8,231.9 400.7,232.2 401.5,232.6 402.4,232.9 403.3,233.2 404.2,233.6 405.1,234.0 406.0,234.3 406.9,234.7 407.8,235.1 408.7,235.4 409.5,235.8 410.4,236.2 411.3,236.5 412.2,236.9 413.1,237.3 414.0,237.7 414.9,238.0 415.8,238.4 416.6,238.7 417.5,239.1 418.4,239.4 419.3,239.8 420.2,240.1 421.1,240.4 422.0,240.7 422.9,241.0 423.8,241.3 424.6,241.6 425.5,241.8 426.4,242.1 427.3,242.3 428.2,242.5 429.1,242.7 430.0,242.9 430.9,243.1 431.8,243.2 432.6,243.3 433.5,243.5 434.4,243.5 435.3,243.6 436.2,243.7 437.1,243.7 438.0,243.7 438.9,243.7 439.7,243.6 440.6,243.6 441.5,243.5 442.4,243.4 443.3,243.2 444.2,243.1 445.1,242.9 446.0,242.7 446.9,242.4 447.7,242.2 448.6,241.9 449.5,241.6 450.4,241.2 451.3,240.9 452.2,240.5 453.1,240.1 454.0,239.6 454.8,239.1 455.7,238.7 456.6,238.1 457.5,237.6 458.4,237.0 459.3,236.4 460.2,235.8 461.1,235.2 462.0,234.5 462.8,233.9 463.7,233.1 464.6,232.4 465.5,231.7 466.4,230.9 467.3,230.1 468.2,229.3 469.1,228.5 469.9,227.7 470.8,226.8 471.7,226.0 472.6,225.1 473.5,224.2 474.4,223.3 475.3,222.4 476.2,221.5 477.1,220.5 477.9,219.6 478.8,218.7 479.7,217.7 480.6,216.7 481.5,215.8 482.4,214.8 483.3,213.9 484.2,212.9 485.1,211.9 485.9,211.0 486.8,210.0 487.7,209.0 488.6,208.1 489.5,207.1 490.4,206.2 491.3,205.3 492.2,204.4 493.0,203.4 493.9,202.5 494.8,201.7 495.7,200.8 496.6,199.9 497.5,199.1 498.4,198.3 499.3,197.5 500.2,196.7 501.0,195.9 501.9,195.2 502.8,194.5 503.7,193.8 504.6,193.1 505.5,192.5 506.4,191.9 507.3,191.3 508.1,190.7 509.0,190.2 509.9,189.7 510.8,189.2 511.7,188.7 512.6,188.3 513.5,187.9 514.4,187.6 515.3,187.3 516.1,187.0 517.0,186.7 517.9,186.5 518.8,186.3 519.7,186.2 520.6,186.0 521.5,185.9 522.4,185.9 523.2,185.9 524.1,185.9 525.0,185.9 525.9,186.0 526.8,186.2 527.7,186.3 528.6,186.5 529.5,186.7 530.4,187.0 531.2,187.3 532.1,187.6 533.0,187.9 533.9,188.3 534.8,188.7 535.7,189.2 536.6,189.7 537.5,190.2 538.4,190.7 539.2,191.3 540.1,191.9 541.0,192.5 541.9,193.1 542.8,193.8 543.7,194.5 544.6,195.2 545.5,195.9 546.3,196.7 547.2,197.5 548.1,198.3 549.0,199.1 549.9,199.9 550.8,200.8 551.7,201.7 552.6,202.5 553.5,203.4 554.3,204.4 555.2,205.3 556.1,206.2 557.0,207.1 557.9,208.1 558.8,209.0 559.7,210.0 560.6,211.0 561.4,211.9 562.3,212.9 563.2,213.9 564.1,214.8 565.0,215.8 565.9,216.7 566.8,217.7 567.7,218.7 568.6,219.6 569.4,220.5 570.3,221.5 571.2,222.4 572.1,223.3 573.0,224.2 573.9,225.1 574.8,226.0 575.7,226.8 576.5,227.7 577.4,228.5 578.3,229.3 579.2,230.1 580.1,230.9 581.0,231.7 581.9,232.4 582.8,233.1 583.7,233.9 584.5,234.5 585.4,235.2 586.3,235.8 587.2,236.4 588.1,237.0 589.0,237.6 589.9,238.1 590.8,238.7 591.7,239.1 592.5,239.6 593.4,240.1 594.3,240.5 595.2,240.9 596.1,241.2 597.0,241.6 597.9,241.9 598.8,242.2 599.6,242.4 600.5,242.7 601.4,242.9 602.3,243.1 603.2,243.2 604.1,243.4 605.0,243.5 605.9,243.6 606.8,243.6 607.6,243.7 608.5,243.7 609.4,243.7 610.3,243.7 611.2,243.6 612.1,243.5 613.0,243.5 613.9,243.3 614.7,243.2 615.6,243.1 616.5,242.9 617.4,242.7 618.3,242.5 619.2,242.3 620.1,242.1 621.0,241.8 621.9,241.6 622.7,241.3 623.6,241.0 624.5,240.7 625.4,240.4 626.3,240.1 627.2,239.8 628.1,239.4 629.0,239.1 629.9,238.7 630.7,238.4 631.6,238.0 632.5,237.7 633.4,237.3 634.3,236.9 635.2,236.5 636.1,236.2 637.0,235.8 637.8,235.4 638.7,235.1 639.6,234.7 640.5,234.3 641.4,234.0 642.3,233.6 643.2,233.2 644.1,232.9 645.0,232.6 645.8,232.2 646.7,231.9 647.6,231.6 648.5,231.3 649.4,231.0 650.3,230.7 651.2,230.4 652.1,230.1 652.9,229.8 653.8,229.6 654.7,229.4 655.6,229.1 656.5,228.9" fill="none" stroke="#e5484d" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<line x1="523.2" y1="233.4" x2="523.2" y2="185.9" stroke="#2f6bff" stroke-width="1.8"/><circle cx="523.2" cy="185.9" r="3.2" fill="#2f6bff"/>
+<line x1="538.2" y1="233.4" x2="538.2" y2="190.6" stroke="#2f6bff" stroke-width="1.8"/><circle cx="538.2" cy="190.6" r="3.2" fill="#2f6bff"/>
+<line x1="508.3" y1="233.4" x2="508.3" y2="190.6" stroke="#2f6bff" stroke-width="1.8"/><circle cx="508.3" cy="190.6" r="3.2" fill="#2f6bff"/>
+<line x1="553.2" y1="233.4" x2="553.2" y2="203.1" stroke="#2f6bff" stroke-width="1.8"/><circle cx="553.2" cy="203.1" r="3.2" fill="#2f6bff"/>
+<line x1="493.3" y1="233.4" x2="493.3" y2="203.1" stroke="#2f6bff" stroke-width="1.8"/><circle cx="493.3" cy="203.1" r="3.2" fill="#2f6bff"/>
+<line x1="568.1" y1="233.4" x2="568.1" y2="219.1" stroke="#2f6bff" stroke-width="1.8"/><circle cx="568.1" cy="219.1" r="3.2" fill="#2f6bff"/>
+<line x1="478.4" y1="233.4" x2="478.4" y2="219.1" stroke="#2f6bff" stroke-width="1.8"/><circle cx="478.4" cy="219.1" r="3.2" fill="#2f6bff"/>
+<line x1="583.1" y1="233.4" x2="583.1" y2="233.4" stroke="#2f6bff" stroke-width="1.8"/><circle cx="583.1" cy="233.4" r="3.2" fill="#2f6bff"/>
+<line x1="463.4" y1="233.4" x2="463.4" y2="233.4" stroke="#2f6bff" stroke-width="1.8"/><circle cx="463.4" cy="233.4" r="3.2" fill="#2f6bff"/>
+<line x1="598.0" y1="233.4" x2="598.0" y2="241.9" stroke="#2f6bff" stroke-width="1.8"/><circle cx="598.0" cy="241.9" r="3.2" fill="#2f6bff"/>
+<line x1="448.5" y1="233.4" x2="448.5" y2="241.9" stroke="#2f6bff" stroke-width="1.8"/><circle cx="448.5" cy="241.9" r="3.2" fill="#2f6bff"/>
+<line x1="613.0" y1="233.4" x2="613.0" y2="243.5" stroke="#2f6bff" stroke-width="1.8"/><circle cx="613.0" cy="243.5" r="3.2" fill="#2f6bff"/>
+<line x1="433.5" y1="233.4" x2="433.5" y2="243.5" stroke="#2f6bff" stroke-width="1.8"/><circle cx="433.5" cy="243.5" r="3.2" fill="#2f6bff"/>
+<line x1="627.9" y1="233.4" x2="627.9" y2="239.5" stroke="#2f6bff" stroke-width="1.8"/><circle cx="627.9" cy="239.5" r="3.2" fill="#2f6bff"/>
+<line x1="418.6" y1="233.4" x2="418.6" y2="239.5" stroke="#2f6bff" stroke-width="1.8"/><circle cx="418.6" cy="239.5" r="3.2" fill="#2f6bff"/>
+<line x1="642.9" y1="233.4" x2="642.9" y2="233.4" stroke="#2f6bff" stroke-width="1.8"/><circle cx="642.9" cy="233.4" r="3.2" fill="#2f6bff"/>
+<line x1="403.6" y1="233.4" x2="403.6" y2="233.4" stroke="#2f6bff" stroke-width="1.8"/><circle cx="403.6" cy="233.4" r="3.2" fill="#2f6bff"/>
+<text x="654.5" y="180.2" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">spacing ω0 = π/(2τ)</text>
+<line x1="40.0" y1="367.9" x2="310.5" y2="367.9" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="312.5,367.9 306.5,364.9 306.5,370.9" fill="currentColor"/>
+<line x1="168.2" y1="382.0" x2="168.2" y2="292.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="168.2,290.0 165.2,296.0 171.2,296.0" fill="currentColor"/>
+<text x="318.5" y="367.9" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<polyline points="40.0,367.9 47.1,367.9 47.1,317.2 61.4,317.2 61.4,367.9 161.1,367.9 161.1,317.2 175.4,317.2 175.4,367.9 275.1,367.9 275.1,317.2 289.4,317.2 289.4,367.9 296.5,367.9" fill="none" stroke="#2f6bff" stroke-width="2.0" stroke-linejoin="round"/>
+<text x="36.0" y="309.6" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="600">T0 = 8τ</text>
+<line x1="390.0" y1="361.4" x2="670.5" y2="361.4" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="672.5,361.4 666.5,358.4 666.5,364.4" fill="currentColor"/>
+<line x1="523.2" y1="382.0" x2="523.2" y2="292.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="523.2,290.0 520.2,296.0 526.2,296.0" fill="currentColor"/>
+<text x="678.5" y="361.4" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">ω</text>
+<polyline points="390.0,356.9 390.9,357.1 391.8,357.4 392.7,357.6 393.6,357.8 394.4,358.1 395.3,358.4 396.2,358.7 397.1,359.0 398.0,359.3 398.9,359.6 399.8,359.9 400.7,360.2 401.5,360.6 402.4,360.9 403.3,361.2 404.2,361.6 405.1,362.0 406.0,362.3 406.9,362.7 407.8,363.1 408.7,363.4 409.5,363.8 410.4,364.2 411.3,364.5 412.2,364.9 413.1,365.3 414.0,365.7 414.9,366.0 415.8,366.4 416.6,366.7 417.5,367.1 418.4,367.4 419.3,367.8 420.2,368.1 421.1,368.4 422.0,368.7 422.9,369.0 423.8,369.3 424.6,369.6 425.5,369.8 426.4,370.1 427.3,370.3 428.2,370.5 429.1,370.7 430.0,370.9 430.9,371.1 431.8,371.2 432.6,371.3 433.5,371.5 434.4,371.5 435.3,371.6 436.2,371.7 437.1,371.7 438.0,371.7 438.9,371.7 439.7,371.6 440.6,371.6 441.5,371.5 442.4,371.4 443.3,371.2 444.2,371.1 445.1,370.9 446.0,370.7 446.9,370.4 447.7,370.2 448.6,369.9 449.5,369.6 450.4,369.2 451.3,368.9 452.2,368.5 453.1,368.1 454.0,367.6 454.8,367.1 455.7,366.7 456.6,366.1 457.5,365.6 458.4,365.0 459.3,364.4 460.2,363.8 461.1,363.2 462.0,362.5 462.8,361.9 463.7,361.1 464.6,360.4 465.5,359.7 466.4,358.9 467.3,358.1 468.2,357.3 469.1,356.5 469.9,355.7 470.8,354.8 471.7,354.0 472.6,353.1 473.5,352.2 474.4,351.3 475.3,350.4 476.2,349.5 477.1,348.5 477.9,347.6 478.8,346.7 479.7,345.7 480.6,344.7 481.5,343.8 482.4,342.8 483.3,341.9 484.2,340.9 485.1,339.9 485.9,339.0 486.8,338.0 487.7,337.0 488.6,336.1 489.5,335.1 490.4,334.2 491.3,333.3 492.2,332.4 493.0,331.4 493.9,330.5 494.8,329.7 495.7,328.8 496.6,327.9 497.5,327.1 498.4,326.3 499.3,325.5 500.2,324.7 501.0,323.9 501.9,323.2 502.8,322.5 503.7,321.8 504.6,321.1 505.5,320.5 506.4,319.9 507.3,319.3 508.1,318.7 509.0,318.2 509.9,317.7 510.8,317.2 511.7,316.7 512.6,316.3 513.5,315.9 514.4,315.6 515.3,315.3 516.1,315.0 517.0,314.7 517.9,314.5 518.8,314.3 519.7,314.2 520.6,314.0 521.5,313.9 522.4,313.9 523.2,313.9 524.1,313.9 525.0,313.9 525.9,314.0 526.8,314.2 527.7,314.3 528.6,314.5 529.5,314.7 530.4,315.0 531.2,315.3 532.1,315.6 533.0,315.9 533.9,316.3 534.8,316.7 535.7,317.2 536.6,317.7 537.5,318.2 538.4,318.7 539.2,319.3 540.1,319.9 541.0,320.5 541.9,321.1 542.8,321.8 543.7,322.5 544.6,323.2 545.5,323.9 546.3,324.7 547.2,325.5 548.1,326.3 549.0,327.1 549.9,327.9 550.8,328.8 551.7,329.7 552.6,330.5 553.5,331.4 554.3,332.4 555.2,333.3 556.1,334.2 557.0,335.1 557.9,336.1 558.8,337.0 559.7,338.0 560.6,339.0 561.4,339.9 562.3,340.9 563.2,341.9 564.1,342.8 565.0,343.8 565.9,344.7 566.8,345.7 567.7,346.7 568.6,347.6 569.4,348.5 570.3,349.5 571.2,350.4 572.1,351.3 573.0,352.2 573.9,353.1 574.8,354.0 575.7,354.8 576.5,355.7 577.4,356.5 578.3,357.3 579.2,358.1 580.1,358.9 581.0,359.7 581.9,360.4 582.8,361.1 583.7,361.9 584.5,362.5 585.4,363.2 586.3,363.8 587.2,364.4 588.1,365.0 589.0,365.6 589.9,366.1 590.8,366.7 591.7,367.1 592.5,367.6 593.4,368.1 594.3,368.5 595.2,368.9 596.1,369.2 597.0,369.6 597.9,369.9 598.8,370.2 599.6,370.4 600.5,370.7 601.4,370.9 602.3,371.1 603.2,371.2 604.1,371.4 605.0,371.5 605.9,371.6 606.8,371.6 607.6,371.7 608.5,371.7 609.4,371.7 610.3,371.7 611.2,371.6 612.1,371.5 613.0,371.5 613.9,371.3 614.7,371.2 615.6,371.1 616.5,370.9 617.4,370.7 618.3,370.5 619.2,370.3 620.1,370.1 621.0,369.8 621.9,369.6 622.7,369.3 623.6,369.0 624.5,368.7 625.4,368.4 626.3,368.1 627.2,367.8 628.1,367.4 629.0,367.1 629.9,366.7 630.7,366.4 631.6,366.0 632.5,365.7 633.4,365.3 634.3,364.9 635.2,364.5 636.1,364.2 637.0,363.8 637.8,363.4 638.7,363.1 639.6,362.7 640.5,362.3 641.4,362.0 642.3,361.6 643.2,361.2 644.1,360.9 645.0,360.6 645.8,360.2 646.7,359.9 647.6,359.6 648.5,359.3 649.4,359.0 650.3,358.7 651.2,358.4 652.1,358.1 652.9,357.8 653.8,357.6 654.7,357.4 655.6,357.1 656.5,356.9" fill="none" stroke="#e5484d" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<line x1="523.2" y1="361.4" x2="523.2" y2="313.9" stroke="#2f6bff" stroke-width="1.8"/><circle cx="523.2" cy="313.9" r="3.2" fill="#2f6bff"/>
+<line x1="530.7" y1="361.4" x2="530.7" y2="315.1" stroke="#2f6bff" stroke-width="1.8"/><circle cx="530.7" cy="315.1" r="3.2" fill="#2f6bff"/>
+<line x1="515.8" y1="361.4" x2="515.8" y2="315.1" stroke="#2f6bff" stroke-width="1.8"/><circle cx="515.8" cy="315.1" r="3.2" fill="#2f6bff"/>
+<line x1="538.2" y1="361.4" x2="538.2" y2="318.6" stroke="#2f6bff" stroke-width="1.8"/><circle cx="538.2" cy="318.6" r="3.2" fill="#2f6bff"/>
+<line x1="508.3" y1="361.4" x2="508.3" y2="318.6" stroke="#2f6bff" stroke-width="1.8"/><circle cx="508.3" cy="318.6" r="3.2" fill="#2f6bff"/>
+<line x1="545.7" y1="361.4" x2="545.7" y2="324.1" stroke="#2f6bff" stroke-width="1.8"/><circle cx="545.7" cy="324.1" r="3.2" fill="#2f6bff"/>
+<line x1="500.8" y1="361.4" x2="500.8" y2="324.1" stroke="#2f6bff" stroke-width="1.8"/><circle cx="500.8" cy="324.1" r="3.2" fill="#2f6bff"/>
+<line x1="553.2" y1="361.4" x2="553.2" y2="331.1" stroke="#2f6bff" stroke-width="1.8"/><circle cx="553.2" cy="331.1" r="3.2" fill="#2f6bff"/>
+<line x1="493.3" y1="361.4" x2="493.3" y2="331.1" stroke="#2f6bff" stroke-width="1.8"/><circle cx="493.3" cy="331.1" r="3.2" fill="#2f6bff"/>
+<line x1="560.6" y1="361.4" x2="560.6" y2="339.0" stroke="#2f6bff" stroke-width="1.8"/><circle cx="560.6" cy="339.0" r="3.2" fill="#2f6bff"/>
+<line x1="485.9" y1="361.4" x2="485.9" y2="339.0" stroke="#2f6bff" stroke-width="1.8"/><circle cx="485.9" cy="339.0" r="3.2" fill="#2f6bff"/>
+<line x1="568.1" y1="361.4" x2="568.1" y2="347.1" stroke="#2f6bff" stroke-width="1.8"/><circle cx="568.1" cy="347.1" r="3.2" fill="#2f6bff"/>
+<line x1="478.4" y1="361.4" x2="478.4" y2="347.1" stroke="#2f6bff" stroke-width="1.8"/><circle cx="478.4" cy="347.1" r="3.2" fill="#2f6bff"/>
+<line x1="575.6" y1="361.4" x2="575.6" y2="354.8" stroke="#2f6bff" stroke-width="1.8"/><circle cx="575.6" cy="354.8" r="3.2" fill="#2f6bff"/>
+<line x1="470.9" y1="361.4" x2="470.9" y2="354.8" stroke="#2f6bff" stroke-width="1.8"/><circle cx="470.9" cy="354.8" r="3.2" fill="#2f6bff"/>
+<line x1="583.1" y1="361.4" x2="583.1" y2="361.4" stroke="#2f6bff" stroke-width="1.8"/><circle cx="583.1" cy="361.4" r="3.2" fill="#2f6bff"/>
+<line x1="463.4" y1="361.4" x2="463.4" y2="361.4" stroke="#2f6bff" stroke-width="1.8"/><circle cx="463.4" cy="361.4" r="3.2" fill="#2f6bff"/>
+<line x1="590.5" y1="361.4" x2="590.5" y2="366.5" stroke="#2f6bff" stroke-width="1.8"/><circle cx="590.5" cy="366.5" r="3.2" fill="#2f6bff"/>
+<line x1="456.0" y1="361.4" x2="456.0" y2="366.5" stroke="#2f6bff" stroke-width="1.8"/><circle cx="456.0" cy="366.5" r="3.2" fill="#2f6bff"/>
+<line x1="598.0" y1="361.4" x2="598.0" y2="369.9" stroke="#2f6bff" stroke-width="1.8"/><circle cx="598.0" cy="369.9" r="3.2" fill="#2f6bff"/>
+<line x1="448.5" y1="361.4" x2="448.5" y2="369.9" stroke="#2f6bff" stroke-width="1.8"/><circle cx="448.5" cy="369.9" r="3.2" fill="#2f6bff"/>
+<line x1="605.5" y1="361.4" x2="605.5" y2="371.5" stroke="#2f6bff" stroke-width="1.8"/><circle cx="605.5" cy="371.5" r="3.2" fill="#2f6bff"/>
+<line x1="441.0" y1="361.4" x2="441.0" y2="371.5" stroke="#2f6bff" stroke-width="1.8"/><circle cx="441.0" cy="371.5" r="3.2" fill="#2f6bff"/>
+<line x1="613.0" y1="361.4" x2="613.0" y2="371.5" stroke="#2f6bff" stroke-width="1.8"/><circle cx="613.0" cy="371.5" r="3.2" fill="#2f6bff"/>
+<line x1="433.5" y1="361.4" x2="433.5" y2="371.5" stroke="#2f6bff" stroke-width="1.8"/><circle cx="433.5" cy="371.5" r="3.2" fill="#2f6bff"/>
+<line x1="620.4" y1="361.4" x2="620.4" y2="370.0" stroke="#2f6bff" stroke-width="1.8"/><circle cx="620.4" cy="370.0" r="3.2" fill="#2f6bff"/>
+<line x1="426.1" y1="361.4" x2="426.1" y2="370.0" stroke="#2f6bff" stroke-width="1.8"/><circle cx="426.1" cy="370.0" r="3.2" fill="#2f6bff"/>
+<line x1="627.9" y1="361.4" x2="627.9" y2="367.5" stroke="#2f6bff" stroke-width="1.8"/><circle cx="627.9" cy="367.5" r="3.2" fill="#2f6bff"/>
+<line x1="418.6" y1="361.4" x2="418.6" y2="367.5" stroke="#2f6bff" stroke-width="1.8"/><circle cx="418.6" cy="367.5" r="3.2" fill="#2f6bff"/>
+<line x1="635.4" y1="361.4" x2="635.4" y2="364.5" stroke="#2f6bff" stroke-width="1.8"/><circle cx="635.4" cy="364.5" r="3.2" fill="#2f6bff"/>
+<line x1="411.1" y1="361.4" x2="411.1" y2="364.5" stroke="#2f6bff" stroke-width="1.8"/><circle cx="411.1" cy="364.5" r="3.2" fill="#2f6bff"/>
+<line x1="642.9" y1="361.4" x2="642.9" y2="361.4" stroke="#2f6bff" stroke-width="1.8"/><circle cx="642.9" cy="361.4" r="3.2" fill="#2f6bff"/>
+<line x1="403.6" y1="361.4" x2="403.6" y2="361.4" stroke="#2f6bff" stroke-width="1.8"/><circle cx="403.6" cy="361.4" r="3.2" fill="#2f6bff"/>
+<line x1="650.3" y1="361.4" x2="650.3" y2="358.7" stroke="#2f6bff" stroke-width="1.8"/><circle cx="650.3" cy="358.7" r="3.2" fill="#2f6bff"/>
+<line x1="396.2" y1="361.4" x2="396.2" y2="358.7" stroke="#2f6bff" stroke-width="1.8"/><circle cx="396.2" cy="358.7" r="3.2" fill="#2f6bff"/>
+<text x="654.5" y="308.2" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">spacing ω0 = π/(4τ)</text>
+<text x="165.0" y="14.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">one pulse (width τ) repeated every T0</text>
+<text x="520.0" y="14.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">lines T0·Cn sit on the same curve (dashed)</text>
+<text x="345.0" y="416.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">as T0 grows the lines crowd together (spacing ω0 = 2π/T0); in the limit they fill the curve: X(ω)</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg4-transform') AND cs.slug = 'main'), 'ss4-sinc', '<svg xmlns="http://www.w3.org/2000/svg" width="680" viewBox="0 0 680 235">
 <line x1="123.2" y1="150.4" x2="220.5" y2="150.4" stroke="currentColor" stroke-width="1.2"/>
 <polygon points="222.5,150.4 216.5,147.4 216.5,153.4" fill="currentColor"/>
@@ -8805,10 +9304,765 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="460.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">its spectrum: Aτ sinc(fτ)</text>
 <text x="330.0" y="222.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">first zeros at f = ±1/τ: a narrower pulse has a wider spectrum (time width × bandwidth = constant)</text>
 </svg>
-', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg4-properties'), 1, 'Properties of the Fourier transform', '## Properties of the Fourier transform
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg4-transform') AND cs.slug = 'main'), 'ss4-exp-pair', '<svg xmlns="http://www.w3.org/2000/svg" width="720" viewBox="0 0 720 360">
+<line x1="40.0" y1="130.8" x2="200.5" y2="130.8" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="202.5,130.8 196.5,127.8 196.5,133.8" fill="currentColor"/>
+<line x1="80.0" y1="148.0" x2="80.0" y2="38.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="80.0,36.0 77.0,42.0 83.0,42.0" fill="currentColor"/>
+<text x="208.5" y="130.8" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<line x1="77.0" y1="64.6" x2="83.0" y2="64.6" stroke="currentColor" stroke-width="1.2"/>
+<text x="74.0" y="55.6" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<polyline points="40.0,130.8 80.0,130.8" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="80.0,64.6 80.3,65.4 80.7,66.3 81.0,67.1 81.4,68.0 81.7,68.8 82.1,69.6 82.4,70.5 82.8,71.3 83.2,72.0 83.5,72.8 83.9,73.6 84.2,74.3 84.6,75.1 84.9,75.8 85.3,76.6 85.6,77.3 86.0,78.0 86.3,78.7 86.7,79.4 87.1,80.0 87.4,80.7 87.8,81.4 88.1,82.0 88.5,82.7 88.8,83.3 89.2,83.9 89.5,84.6 89.9,85.2 90.3,85.8 90.6,86.4 91.0,87.0 91.3,87.5 91.7,88.1 92.0,88.7 92.4,89.2 92.7,89.8 93.1,90.3 93.5,90.9 93.8,91.4 94.2,91.9 94.5,92.4 94.9,92.9 95.2,93.4 95.6,93.9 95.9,94.4 96.3,94.9 96.6,95.4 97.0,95.8 97.4,96.3 97.7,96.8 98.1,97.2 98.4,97.7 98.8,98.1 99.1,98.5 99.5,99.0 99.8,99.4 100.2,99.8 100.6,100.2 100.9,100.6 101.3,101.0 101.6,101.4 102.0,101.8 102.3,102.2 102.7,102.6 103.0,102.9 103.4,103.3 103.7,103.7 104.1,104.0 104.5,104.4 104.8,104.7 105.2,105.1 105.5,105.4 105.9,105.7 106.2,106.1 106.6,106.4 106.9,106.7 107.3,107.0 107.7,107.4 108.0,107.7 108.4,108.0 108.7,108.3 109.1,108.6 109.4,108.9 109.8,109.2 110.1,109.4 110.5,109.7 110.9,110.0 111.2,110.3 111.6,110.5 111.9,110.8 112.3,111.1 112.6,111.3 113.0,111.6 113.3,111.9 113.7,112.1 114.0,112.4 114.4,112.6 114.8,112.8 115.1,113.1 115.5,113.3 115.8,113.5 116.2,113.8 116.5,114.0 116.9,114.2 117.2,114.4 117.6,114.6 118.0,114.9 118.3,115.1 118.7,115.3 119.0,115.5 119.4,115.7 119.7,115.9 120.1,116.1 120.4,116.3 120.8,116.5 121.2,116.7 121.5,116.8 121.9,117.0 122.2,117.2 122.6,117.4 122.9,117.6 123.3,117.7 123.6,117.9 124.0,118.1 124.3,118.3 124.7,118.4 125.1,118.6 125.4,118.7 125.8,118.9 126.1,119.1 126.5,119.2 126.8,119.4 127.2,119.5 127.5,119.7 127.9,119.8 128.3,120.0 128.6,120.1 129.0,120.2 129.3,120.4 129.7,120.5 130.0,120.7 130.4,120.8 130.7,120.9 131.1,121.1 131.5,121.2 131.8,121.3 132.2,121.4 132.5,121.6 132.9,121.7 133.2,121.8 133.6,121.9 133.9,122.0 134.3,122.1 134.6,122.3 135.0,122.4 135.4,122.5 135.7,122.6 136.1,122.7 136.4,122.8 136.8,122.9 137.1,123.0 137.5,123.1 137.8,123.2 138.2,123.3 138.6,123.4 138.9,123.5 139.3,123.6 139.6,123.7 140.0,123.8 140.3,123.9 140.7,124.0 141.0,124.1 141.4,124.2 141.8,124.3 142.1,124.3 142.5,124.4 142.8,124.5 143.2,124.6 143.5,124.7 143.9,124.8 144.2,124.8 144.6,124.9 144.9,125.0 145.3,125.1 145.7,125.1 146.0,125.2 146.4,125.3 146.7,125.4 147.1,125.4 147.4,125.5 147.8,125.6 148.1,125.6 148.5,125.7 148.9,125.8 149.2,125.8 149.6,125.9 149.9,126.0 150.3,126.0 150.6,126.1 151.0,126.2 151.3,126.2 151.7,126.3 152.1,126.3 152.4,126.4 152.8,126.5 153.1,126.5 153.5,126.6 153.8,126.6 154.2,126.7 154.5,126.7 154.9,126.8 155.2,126.8 155.6,126.9 156.0,126.9 156.3,127.0 156.7,127.0 157.0,127.1 157.4,127.1 157.7,127.2 158.1,127.2 158.4,127.3 158.8,127.3 159.2,127.4 159.5,127.4 159.9,127.5 160.2,127.5 160.6,127.5 160.9,127.6 161.3,127.6 161.6,127.7 162.0,127.7 162.3,127.8 162.7,127.8 163.1,127.8 163.4,127.9 163.8,127.9 164.1,127.9 164.5,128.0 164.8,128.0 165.2,128.1 165.5,128.1 165.9,128.1 166.3,128.2 166.6,128.2 167.0,128.2 167.3,128.3 167.7,128.3 168.0,128.3 168.4,128.4 168.7,128.4 169.1,128.4 169.5,128.5 169.8,128.5 170.2,128.5 170.5,128.5 170.9,128.6 171.2,128.6 171.6,128.6 171.9,128.7 172.3,128.7 172.6,128.7 173.0,128.7 173.4,128.8 173.7,128.8 174.1,128.8 174.4,128.9 174.8,128.9 175.1,128.9 175.5,128.9 175.8,128.9 176.2,129.0 176.6,129.0 176.9,129.0 177.3,129.0 177.6,129.1 178.0,129.1 178.3,129.1 178.7,129.1 179.0,129.2 179.4,129.2 179.8,129.2 180.1,129.2 180.5,129.2 180.8,129.3 181.2,129.3 181.5,129.3 181.9,129.3 182.2,129.3 182.6,129.4 182.9,129.4 183.3,129.4 183.7,129.4 184.0,129.4 184.4,129.4 184.7,129.5 185.1,129.5 185.4,129.5 185.8,129.5 186.1,129.5 186.5,129.5" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="110.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">e^(−at) u(t)</text>
+<line x1="275.0" y1="136.9" x2="445.5" y2="136.9" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="447.5,136.9 441.5,133.9 441.5,139.9" fill="currentColor"/>
+<line x1="353.2" y1="148.0" x2="353.2" y2="38.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="353.2,36.0 350.2,42.0 356.2,42.0" fill="currentColor"/>
+<text x="453.5" y="136.9" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">ω</text>
+<line x1="368.9" y1="133.9" x2="368.9" y2="139.9" stroke="currentColor" stroke-width="1.2"/>
+<text x="368.9" y="149.9" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">a</text>
+<line x1="337.6" y1="133.9" x2="337.6" y2="139.9" stroke="currentColor" stroke-width="1.2"/>
+<text x="337.6" y="149.9" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−a</text>
+<line x1="350.2" y1="65.8" x2="356.2" y2="65.8" stroke="currentColor" stroke-width="1.2"/>
+<text x="347.2" y="56.8" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">1/a</text>
+<polyline points="275.0,122.9 275.5,122.9 276.0,122.8 276.6,122.7 277.1,122.6 277.6,122.5 278.1,122.4 278.7,122.3 279.2,122.2 279.7,122.1 280.2,122.0 280.7,121.9 281.3,121.8 281.8,121.7 282.3,121.6 282.8,121.5 283.3,121.4 283.9,121.2 284.4,121.1 284.9,121.0 285.4,120.9 286.0,120.8 286.5,120.7 287.0,120.5 287.5,120.4 288.0,120.3 288.6,120.2 289.1,120.0 289.6,119.9 290.1,119.8 290.6,119.6 291.2,119.5 291.7,119.4 292.2,119.2 292.7,119.1 293.3,118.9 293.8,118.8 294.3,118.6 294.8,118.5 295.3,118.3 295.9,118.2 296.4,118.0 296.9,117.9 297.4,117.7 298.0,117.5 298.5,117.4 299.0,117.2 299.5,117.0 300.0,116.8 300.6,116.6 301.1,116.5 301.6,116.3 302.1,116.1 302.6,115.9 303.2,115.7 303.7,115.5 304.2,115.3 304.7,115.1 305.3,114.8 305.8,114.6 306.3,114.4 306.8,114.2 307.3,113.9 307.9,113.7 308.4,113.5 308.9,113.2 309.4,113.0 310.0,112.7 310.5,112.5 311.0,112.2 311.5,111.9 312.0,111.6 312.6,111.4 313.1,111.1 313.6,110.8 314.1,110.5 314.6,110.2 315.2,109.9 315.7,109.5 316.2,109.2 316.7,108.9 317.3,108.5 317.8,108.2 318.3,107.8 318.8,107.5 319.3,107.1 319.9,106.7 320.4,106.3 320.9,105.9 321.4,105.5 321.9,105.1 322.5,104.7 323.0,104.2 323.5,103.8 324.0,103.3 324.6,102.8 325.1,102.4 325.6,101.9 326.1,101.4 326.6,100.8 327.2,100.3 327.7,99.8 328.2,99.2 328.7,98.6 329.3,98.0 329.8,97.4 330.3,96.8 330.8,96.2 331.3,95.6 331.9,94.9 332.4,94.2 332.9,93.5 333.4,92.8 333.9,92.1 334.5,91.4 335.0,90.6 335.5,89.8 336.0,89.1 336.6,88.3 337.1,87.4 337.6,86.6 338.1,85.8 338.6,84.9 339.2,84.0 339.7,83.2 340.2,82.3 340.7,81.4 341.3,80.5 341.8,79.5 342.3,78.6 342.8,77.7 343.3,76.8 343.9,75.9 344.4,75.0 344.9,74.1 345.4,73.3 345.9,72.4 346.5,71.6 347.0,70.9 347.5,70.1 348.0,69.4 348.6,68.8 349.1,68.2 349.6,67.6 350.1,67.2 350.6,66.7 351.2,66.4 351.7,66.1 352.2,65.9 352.7,65.8 353.2,65.8 353.8,65.8 354.3,65.9 354.8,66.1 355.3,66.4 355.9,66.7 356.4,67.2 356.9,67.6 357.4,68.2 357.9,68.8 358.5,69.4 359.0,70.1 359.5,70.9 360.0,71.6 360.6,72.4 361.1,73.3 361.6,74.1 362.1,75.0 362.6,75.9 363.2,76.8 363.7,77.7 364.2,78.6 364.7,79.5 365.2,80.5 365.8,81.4 366.3,82.3 366.8,83.2 367.3,84.0 367.9,84.9 368.4,85.8 368.9,86.6 369.4,87.4 369.9,88.3 370.5,89.1 371.0,89.8 371.5,90.6 372.0,91.4 372.6,92.1 373.1,92.8 373.6,93.5 374.1,94.2 374.6,94.9 375.2,95.6 375.7,96.2 376.2,96.8 376.7,97.4 377.2,98.0 377.8,98.6 378.3,99.2 378.8,99.8 379.3,100.3 379.9,100.8 380.4,101.4 380.9,101.9 381.4,102.4 381.9,102.8 382.5,103.3 383.0,103.8 383.5,104.2 384.0,104.7 384.6,105.1 385.1,105.5 385.6,105.9 386.1,106.3 386.6,106.7 387.2,107.1 387.7,107.5 388.2,107.8 388.7,108.2 389.2,108.5 389.8,108.9 390.3,109.2 390.8,109.5 391.3,109.9 391.9,110.2 392.4,110.5 392.9,110.8 393.4,111.1 393.9,111.4 394.5,111.6 395.0,111.9 395.5,112.2 396.0,112.5 396.5,112.7 397.1,113.0 397.6,113.2 398.1,113.5 398.6,113.7 399.2,113.9 399.7,114.2 400.2,114.4 400.7,114.6 401.2,114.8 401.8,115.1 402.3,115.3 402.8,115.5 403.3,115.7 403.9,115.9 404.4,116.1 404.9,116.3 405.4,116.5 405.9,116.6 406.5,116.8 407.0,117.0 407.5,117.2 408.0,117.4 408.5,117.5 409.1,117.7 409.6,117.9 410.1,118.0 410.6,118.2 411.2,118.3 411.7,118.5 412.2,118.6 412.7,118.8 413.2,118.9 413.8,119.1 414.3,119.2 414.8,119.4 415.3,119.5 415.9,119.6 416.4,119.8 416.9,119.9 417.4,120.0 417.9,120.2 418.5,120.3 419.0,120.4 419.5,120.5 420.0,120.7 420.5,120.8 421.1,120.9 421.6,121.0 422.1,121.1 422.6,121.2 423.2,121.4 423.7,121.5 424.2,121.6 424.7,121.7 425.2,121.8 425.8,121.9 426.3,122.0 426.8,122.1 427.3,122.2 427.8,122.3 428.4,122.4 428.9,122.5 429.4,122.6 429.9,122.7 430.5,122.8 431.0,122.9 431.5,122.9" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="350.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">|X| = 1/√(a² + ω²)</text>
+<line x1="520.0" y1="96.0" x2="690.5" y2="96.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="692.5,96.0 686.5,93.0 686.5,99.0" fill="currentColor"/>
+<line x1="598.2" y1="148.0" x2="598.2" y2="38.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="598.2,36.0 595.2,42.0 601.2,42.0" fill="currentColor"/>
+<text x="698.5" y="96.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">ω</text>
+<line x1="595.2" y1="54.1" x2="601.2" y2="54.1" stroke="currentColor" stroke-width="1.2"/>
+<text x="592.2" y="45.1" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">+90°</text>
+<line x1="595.2" y1="137.9" x2="601.2" y2="137.9" stroke="currentColor" stroke-width="1.2"/>
+<text x="592.2" y="128.9" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">−90°</text>
+<polyline points="520.0,59.4 520.5,59.4 521.0,59.4 521.6,59.5 522.1,59.5 522.6,59.6 523.1,59.6 523.7,59.6 524.2,59.7 524.7,59.7 525.2,59.7 525.7,59.8 526.3,59.8 526.8,59.9 527.3,59.9 527.8,59.9 528.3,60.0 528.9,60.0 529.4,60.1 529.9,60.1 530.4,60.2 531.0,60.2 531.5,60.3 532.0,60.3 532.5,60.3 533.0,60.4 533.6,60.4 534.1,60.5 534.6,60.5 535.1,60.6 535.6,60.6 536.2,60.7 536.7,60.8 537.2,60.8 537.7,60.9 538.3,60.9 538.8,61.0 539.3,61.0 539.8,61.1 540.3,61.2 540.9,61.2 541.4,61.3 541.9,61.3 542.4,61.4 543.0,61.5 543.5,61.5 544.0,61.6 544.5,61.7 545.0,61.7 545.6,61.8 546.1,61.9 546.6,62.0 547.1,62.0 547.6,62.1 548.2,62.2 548.7,62.3 549.2,62.4 549.7,62.4 550.3,62.5 550.8,62.6 551.3,62.7 551.8,62.8 552.3,62.9 552.9,63.0 553.4,63.1 553.9,63.2 554.4,63.3 555.0,63.4 555.5,63.5 556.0,63.6 556.5,63.7 557.0,63.8 557.6,63.9 558.1,64.0 558.6,64.1 559.1,64.3 559.6,64.4 560.2,64.5 560.7,64.6 561.2,64.8 561.7,64.9 562.3,65.0 562.8,65.2 563.3,65.3 563.8,65.5 564.3,65.6 564.9,65.8 565.4,66.0 565.9,66.1 566.4,66.3 567.0,66.5 567.5,66.7 568.0,66.8 568.5,67.0 569.0,67.2 569.6,67.4 570.1,67.6 570.6,67.8 571.1,68.1 571.6,68.3 572.2,68.5 572.7,68.8 573.2,69.0 573.7,69.3 574.3,69.5 574.8,69.8 575.3,70.1 575.8,70.4 576.3,70.7 576.9,71.0 577.4,71.3 577.9,71.6 578.4,71.9 578.9,72.3 579.5,72.6 580.0,73.0 580.5,73.4 581.0,73.8 581.6,74.2 582.1,74.6 582.6,75.1 583.1,75.5 583.6,76.0 584.2,76.5 584.7,77.0 585.2,77.5 585.7,78.0 586.3,78.6 586.8,79.1 587.3,79.7 587.8,80.3 588.3,80.9 588.9,81.6 589.4,82.3 589.9,82.9 590.4,83.6 590.9,84.4 591.5,85.1 592.0,85.9 592.5,86.6 593.0,87.4 593.6,88.2 594.1,89.1 594.6,89.9 595.1,90.7 595.6,91.6 596.2,92.5 596.7,93.3 597.2,94.2 597.7,95.1 598.2,96.0 598.8,96.9 599.3,97.8 599.8,98.7 600.3,99.5 600.9,100.4 601.4,101.3 601.9,102.1 602.4,102.9 602.9,103.8 603.5,104.6 604.0,105.4 604.5,106.1 605.0,106.9 605.6,107.6 606.1,108.4 606.6,109.1 607.1,109.7 607.6,110.4 608.2,111.1 608.7,111.7 609.2,112.3 609.7,112.9 610.2,113.4 610.8,114.0 611.3,114.5 611.8,115.0 612.3,115.5 612.9,116.0 613.4,116.5 613.9,116.9 614.4,117.4 614.9,117.8 615.5,118.2 616.0,118.6 616.5,119.0 617.0,119.4 617.6,119.7 618.1,120.1 618.6,120.4 619.1,120.7 619.6,121.0 620.2,121.3 620.7,121.6 621.2,121.9 621.7,122.2 622.2,122.5 622.8,122.7 623.3,123.0 623.8,123.2 624.3,123.5 624.9,123.7 625.4,123.9 625.9,124.2 626.4,124.4 626.9,124.6 627.5,124.8 628.0,125.0 628.5,125.2 629.0,125.3 629.5,125.5 630.1,125.7 630.6,125.9 631.1,126.0 631.6,126.2 632.2,126.4 632.7,126.5 633.2,126.7 633.7,126.8 634.2,127.0 634.8,127.1 635.3,127.2 635.8,127.4 636.3,127.5 636.9,127.6 637.4,127.7 637.9,127.9 638.4,128.0 638.9,128.1 639.5,128.2 640.0,128.3 640.5,128.4 641.0,128.5 641.5,128.6 642.1,128.7 642.6,128.8 643.1,128.9 643.6,129.0 644.2,129.1 644.7,129.2 645.2,129.3 645.7,129.4 646.2,129.5 646.8,129.6 647.3,129.6 647.8,129.7 648.3,129.8 648.9,129.9 649.4,130.0 649.9,130.0 650.4,130.1 650.9,130.2 651.5,130.3 652.0,130.3 652.5,130.4 653.0,130.5 653.5,130.5 654.1,130.6 654.6,130.7 655.1,130.7 655.6,130.8 656.2,130.8 656.7,130.9 657.2,131.0 657.7,131.0 658.2,131.1 658.8,131.1 659.3,131.2 659.8,131.2 660.3,131.3 660.9,131.4 661.4,131.4 661.9,131.5 662.4,131.5 662.9,131.6 663.5,131.6 664.0,131.7 664.5,131.7 665.0,131.7 665.5,131.8 666.1,131.8 666.6,131.9 667.1,131.9 667.6,132.0 668.2,132.0 668.7,132.1 669.2,132.1 669.7,132.1 670.2,132.2 670.8,132.2 671.3,132.3 671.8,132.3 672.3,132.3 672.8,132.4 673.4,132.4 673.9,132.4 674.4,132.5 674.9,132.5 675.5,132.6 676.0,132.6 676.5,132.6" fill="none" stroke="#8e4ec6" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="520.0" y1="54.1" x2="676.5" y2="54.1" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="520.0" y1="137.9" x2="676.5" y2="137.9" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 3"/>
+<circle cx="613.9" cy="116.9" r="3.5" fill="#8e4ec6"/>
+<text x="621.9" y="120.9" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">−45° at ω = a</text>
+<text x="595.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">phase = −tan⁻¹(ω/a)</text>
+<line x1="40.0" y1="305.8" x2="310.5" y2="305.8" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="312.5,305.8 306.5,302.8 306.5,308.8" fill="currentColor"/>
+<line x1="168.2" y1="323.0" x2="168.2" y2="213.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="168.2,211.0 165.2,217.0 171.2,217.0" fill="currentColor"/>
+<text x="318.5" y="305.8" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<line x1="165.2" y1="239.6" x2="171.2" y2="239.6" stroke="currentColor" stroke-width="1.2"/>
+<text x="162.2" y="230.6" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<polyline points="40.0,304.5 40.9,304.5 41.7,304.5 42.6,304.4 43.4,304.4 44.3,304.4 45.1,304.3 46.0,304.3 46.8,304.3 47.7,304.2 48.5,304.2 49.4,304.1 50.3,304.1 51.1,304.0 52.0,304.0 52.8,303.9 53.7,303.9 54.5,303.9 55.4,303.8 56.2,303.7 57.1,303.7 58.0,303.6 58.8,303.6 59.7,303.5 60.5,303.5 61.4,303.4 62.2,303.3 63.1,303.3 63.9,303.2 64.8,303.1 65.6,303.1 66.5,303.0 67.4,302.9 68.2,302.8 69.1,302.8 69.9,302.7 70.8,302.6 71.6,302.5 72.5,302.4 73.3,302.3 74.2,302.2 75.1,302.1 75.9,302.0 76.8,301.9 77.6,301.8 78.5,301.7 79.3,301.6 80.2,301.5 81.0,301.4 81.9,301.3 82.8,301.2 83.6,301.0 84.5,300.9 85.3,300.8 86.2,300.6 87.0,300.5 87.9,300.4 88.7,300.2 89.6,300.1 90.4,299.9 91.3,299.8 92.2,299.6 93.0,299.4 93.9,299.3 94.7,299.1 95.6,298.9 96.4,298.7 97.3,298.5 98.1,298.3 99.0,298.1 99.8,297.9 100.7,297.7 101.6,297.5 102.4,297.3 103.3,297.0 104.1,296.8 105.0,296.6 105.8,296.3 106.7,296.1 107.5,295.8 108.4,295.5 109.3,295.2 110.1,295.0 111.0,294.7 111.8,294.4 112.7,294.1 113.5,293.7 114.4,293.4 115.2,293.1 116.1,292.7 117.0,292.4 117.8,292.0 118.7,291.7 119.5,291.3 120.4,290.9 121.2,290.5 122.1,290.1 122.9,289.6 123.8,289.2 124.6,288.8 125.5,288.3 126.4,287.8 127.2,287.4 128.1,286.9 128.9,286.3 129.8,285.8 130.6,285.3 131.5,284.7 132.3,284.2 133.2,283.6 134.1,283.0 134.9,282.4 135.8,281.7 136.6,281.1 137.5,280.4 138.3,279.7 139.2,279.0 140.0,278.3 140.9,277.6 141.7,276.8 142.6,276.0 143.5,275.2 144.3,274.4 145.2,273.5 146.0,272.7 146.9,271.8 147.7,270.8 148.6,269.9 149.4,268.9 150.3,267.9 151.2,266.9 152.0,265.9 152.9,264.8 153.7,263.7 154.6,262.5 155.4,261.4 156.3,260.2 157.1,258.9 158.0,257.7 158.8,256.4 159.7,255.0 160.6,253.7 161.4,252.3 162.3,250.8 163.1,249.3 164.0,247.8 164.8,246.3 165.7,244.6 166.5,243.0 167.4,241.3 168.2,239.6 169.1,241.3 170.0,243.0 170.8,244.6 171.7,246.3 172.5,247.8 173.4,249.3 174.2,250.8 175.1,252.3 175.9,253.7 176.8,255.0 177.7,256.4 178.5,257.7 179.4,258.9 180.2,260.2 181.1,261.4 181.9,262.5 182.8,263.7 183.6,264.8 184.5,265.9 185.3,266.9 186.2,267.9 187.1,268.9 187.9,269.9 188.8,270.8 189.6,271.8 190.5,272.7 191.3,273.5 192.2,274.4 193.0,275.2 193.9,276.0 194.8,276.8 195.6,277.6 196.5,278.3 197.3,279.0 198.2,279.7 199.0,280.4 199.9,281.1 200.7,281.7 201.6,282.4 202.4,283.0 203.3,283.6 204.2,284.2 205.0,284.7 205.9,285.3 206.7,285.8 207.6,286.3 208.4,286.9 209.3,287.4 210.1,287.8 211.0,288.3 211.9,288.8 212.7,289.2 213.6,289.6 214.4,290.1 215.3,290.5 216.1,290.9 217.0,291.3 217.8,291.7 218.7,292.0 219.5,292.4 220.4,292.7 221.3,293.1 222.1,293.4 223.0,293.7 223.8,294.1 224.7,294.4 225.5,294.7 226.4,295.0 227.2,295.2 228.1,295.5 229.0,295.8 229.8,296.1 230.7,296.3 231.5,296.6 232.4,296.8 233.2,297.0 234.1,297.3 234.9,297.5 235.8,297.7 236.7,297.9 237.5,298.1 238.4,298.3 239.2,298.5 240.1,298.7 240.9,298.9 241.8,299.1 242.6,299.3 243.5,299.4 244.3,299.6 245.2,299.8 246.1,299.9 246.9,300.1 247.8,300.2 248.6,300.4 249.5,300.5 250.3,300.6 251.2,300.8 252.0,300.9 252.9,301.0 253.8,301.2 254.6,301.3 255.5,301.4 256.3,301.5 257.2,301.6 258.0,301.7 258.9,301.8 259.7,301.9 260.6,302.0 261.4,302.1 262.3,302.2 263.2,302.3 264.0,302.4 264.9,302.5 265.7,302.6 266.6,302.7 267.4,302.8 268.3,302.8 269.1,302.9 270.0,303.0 270.9,303.1 271.7,303.1 272.6,303.2 273.4,303.3 274.3,303.3 275.1,303.4 276.0,303.5 276.8,303.5 277.7,303.6 278.5,303.6 279.4,303.7 280.3,303.7 281.1,303.8 282.0,303.9 282.8,303.9 283.7,303.9 284.5,304.0 285.4,304.0 286.2,304.1 287.1,304.1 287.9,304.2 288.8,304.2 289.7,304.3 290.5,304.3 291.4,304.3 292.2,304.4 293.1,304.4 293.9,304.4 294.8,304.5 295.6,304.5 296.5,304.5" fill="none" stroke="#1f9d55" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="165.0" y="195.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">e^(−a|t|): even, both sides</text>
+<line x1="400.0" y1="311.3" x2="680.5" y2="311.3" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="682.5,311.3 676.5,308.3 676.5,314.3" fill="currentColor"/>
+<line x1="533.2" y1="323.0" x2="533.2" y2="213.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="533.2,211.0 530.2,217.0 536.2,217.0" fill="currentColor"/>
+<text x="688.5" y="311.3" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">ω</text>
+<line x1="559.9" y1="308.3" x2="559.9" y2="314.3" stroke="currentColor" stroke-width="1.2"/>
+<text x="559.9" y="324.3" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">a</text>
+<line x1="506.6" y1="308.3" x2="506.6" y2="314.3" stroke="currentColor" stroke-width="1.2"/>
+<text x="506.6" y="324.3" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−a</text>
+<line x1="530.2" y1="234.5" x2="536.2" y2="234.5" stroke="currentColor" stroke-width="1.2"/>
+<text x="527.2" y="225.5" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">2/a</text>
+<polyline points="400.0,308.4 400.9,308.3 401.8,308.3 402.7,308.2 403.6,308.2 404.4,308.2 405.3,308.1 406.2,308.1 407.1,308.0 408.0,308.0 408.9,307.9 409.8,307.9 410.7,307.9 411.5,307.8 412.4,307.8 413.3,307.7 414.2,307.7 415.1,307.6 416.0,307.5 416.9,307.5 417.8,307.4 418.7,307.4 419.5,307.3 420.4,307.3 421.3,307.2 422.2,307.1 423.1,307.1 424.0,307.0 424.9,306.9 425.8,306.9 426.6,306.8 427.5,306.7 428.4,306.7 429.3,306.6 430.2,306.5 431.1,306.4 432.0,306.3 432.9,306.3 433.8,306.2 434.6,306.1 435.5,306.0 436.4,305.9 437.3,305.8 438.2,305.7 439.1,305.6 440.0,305.5 440.9,305.4 441.8,305.3 442.6,305.2 443.5,305.1 444.4,305.0 445.3,304.9 446.2,304.7 447.1,304.6 448.0,304.5 448.9,304.4 449.7,304.2 450.6,304.1 451.5,303.9 452.4,303.8 453.3,303.6 454.2,303.5 455.1,303.3 456.0,303.2 456.9,303.0 457.7,302.8 458.6,302.6 459.5,302.4 460.4,302.3 461.3,302.1 462.2,301.9 463.1,301.6 464.0,301.4 464.8,301.2 465.7,301.0 466.6,300.7 467.5,300.5 468.4,300.2 469.3,300.0 470.2,299.7 471.1,299.4 472.0,299.1 472.8,298.8 473.7,298.5 474.6,298.2 475.5,297.8 476.4,297.5 477.3,297.1 478.2,296.8 479.1,296.4 479.9,296.0 480.8,295.5 481.7,295.1 482.6,294.7 483.5,294.2 484.4,293.7 485.3,293.2 486.2,292.7 487.1,292.1 487.9,291.6 488.8,291.0 489.7,290.4 490.6,289.7 491.5,289.1 492.4,288.4 493.3,287.7 494.2,286.9 495.1,286.2 495.9,285.4 496.8,284.5 497.7,283.7 498.6,282.8 499.5,281.8 500.4,280.9 501.3,279.8 502.2,278.8 503.0,277.7 503.9,276.6 504.8,275.4 505.7,274.2 506.6,272.9 507.5,271.6 508.4,270.3 509.3,268.9 510.2,267.5 511.0,266.0 511.9,264.5 512.8,263.0 513.7,261.4 514.6,259.8 515.5,258.2 516.4,256.5 517.3,254.8 518.1,253.2 519.0,251.5 519.9,249.9 520.8,248.3 521.7,246.7 522.6,245.1 523.5,243.6 524.4,242.2 525.3,240.9 526.1,239.6 527.0,238.5 527.9,237.5 528.8,236.6 529.7,235.9 530.6,235.3 531.5,234.9 532.4,234.6 533.2,234.5 534.1,234.6 535.0,234.9 535.9,235.3 536.8,235.9 537.7,236.6 538.6,237.5 539.5,238.5 540.4,239.6 541.2,240.9 542.1,242.2 543.0,243.6 543.9,245.1 544.8,246.7 545.7,248.3 546.6,249.9 547.5,251.5 548.4,253.2 549.2,254.8 550.1,256.5 551.0,258.2 551.9,259.8 552.8,261.4 553.7,263.0 554.6,264.5 555.5,266.0 556.3,267.5 557.2,268.9 558.1,270.3 559.0,271.6 559.9,272.9 560.8,274.2 561.7,275.4 562.6,276.6 563.5,277.7 564.3,278.8 565.2,279.8 566.1,280.9 567.0,281.8 567.9,282.8 568.8,283.7 569.7,284.5 570.6,285.4 571.4,286.2 572.3,286.9 573.2,287.7 574.1,288.4 575.0,289.1 575.9,289.7 576.8,290.4 577.7,291.0 578.6,291.6 579.4,292.1 580.3,292.7 581.2,293.2 582.1,293.7 583.0,294.2 583.9,294.7 584.8,295.1 585.7,295.5 586.5,296.0 587.4,296.4 588.3,296.8 589.2,297.1 590.1,297.5 591.0,297.8 591.9,298.2 592.8,298.5 593.7,298.8 594.5,299.1 595.4,299.4 596.3,299.7 597.2,300.0 598.1,300.2 599.0,300.5 599.9,300.7 600.8,301.0 601.7,301.2 602.5,301.4 603.4,301.6 604.3,301.9 605.2,302.1 606.1,302.3 607.0,302.4 607.9,302.6 608.8,302.8 609.6,303.0 610.5,303.2 611.4,303.3 612.3,303.5 613.2,303.6 614.1,303.8 615.0,303.9 615.9,304.1 616.8,304.2 617.6,304.4 618.5,304.5 619.4,304.6 620.3,304.7 621.2,304.9 622.1,305.0 623.0,305.1 623.9,305.2 624.7,305.3 625.6,305.4 626.5,305.5 627.4,305.6 628.3,305.7 629.2,305.8 630.1,305.9 631.0,306.0 631.9,306.1 632.7,306.2 633.6,306.3 634.5,306.3 635.4,306.4 636.3,306.5 637.2,306.6 638.1,306.7 639.0,306.7 639.9,306.8 640.7,306.9 641.6,306.9 642.5,307.0 643.4,307.1 644.3,307.1 645.2,307.2 646.1,307.3 647.0,307.3 647.8,307.4 648.7,307.4 649.6,307.5 650.5,307.5 651.4,307.6 652.3,307.7 653.2,307.7 654.1,307.8 655.0,307.8 655.8,307.9 656.7,307.9 657.6,307.9 658.5,308.0 659.4,308.0 660.3,308.1 661.2,308.1 662.1,308.2 662.9,308.2 663.8,308.2 664.7,308.3 665.6,308.3 666.5,308.4" fill="none" stroke="#1f9d55" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="530.0" y="195.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">X = 2a/(a² + ω²): real, even, phase zero</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg4-transform') AND cs.slug = 'main'), 'ss4-impulse-pairs', '<svg xmlns="http://www.w3.org/2000/svg" width="705" viewBox="0 0 705 410">
+<line x1="40.0" y1="86.0" x2="270.5" y2="86.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="272.5,86.0 266.5,83.0 266.5,89.0" fill="currentColor"/>
+<line x1="148.2" y1="123.0" x2="148.2" y2="38.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="148.2,36.0 145.2,42.0 151.2,42.0" fill="currentColor"/>
+<text x="278.5" y="86.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<line x1="370.0" y1="107.2" x2="640.5" y2="107.2" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="642.5,107.2 636.5,104.2 636.5,110.2" fill="currentColor"/>
+<line x1="498.2" y1="123.0" x2="498.2" y2="38.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="498.2,36.0 495.2,42.0 501.2,42.0" fill="currentColor"/>
+<text x="648.5" y="107.2" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">ω</text>
+<line x1="148.2" y1="86.0" x2="148.2" y2="64.6" stroke="#2f6bff" stroke-width="2.2"/><polygon points="148.2,55.6 152.3,64.6 144.2,64.6" fill="#2f6bff"/><text x="156.2" y="57.6" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">area 1</text>
+<polyline points="370.0,83.5 626.5,83.5" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="568.8" y="71.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">1</text>
+<text x="310.0" y="85.0" font-size="18" text-anchor="middle" dominant-baseline="middle" fill="currentColor">↔</text>
+<text x="136.2" y="42.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">δ(t)</text>
+<text x="510.2" y="42.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">1 (flat: every frequency)</text>
+<line x1="40.0" y1="211.0" x2="270.5" y2="211.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="272.5,211.0 266.5,208.0 266.5,214.0" fill="currentColor"/>
+<line x1="148.2" y1="248.0" x2="148.2" y2="163.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="148.2,161.0 145.2,167.0 151.2,167.0" fill="currentColor"/>
+<text x="278.5" y="211.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<line x1="370.0" y1="232.2" x2="640.5" y2="232.2" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="642.5,232.2 636.5,229.2 636.5,235.2" fill="currentColor"/>
+<line x1="498.2" y1="248.0" x2="498.2" y2="163.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="498.2,161.0 495.2,167.0 501.2,167.0" fill="currentColor"/>
+<text x="648.5" y="232.2" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">ω</text>
+<polyline points="40.0,193.3 256.5,193.3" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="215.9" y="181.3" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">1</text>
+<line x1="498.2" y1="232.2" x2="498.2" y2="193.8" stroke="#e5484d" stroke-width="2.2"/><polygon points="498.2,184.8 502.3,193.8 494.2,193.8" fill="#e5484d"/><text x="506.2" y="186.8" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">area 2π</text>
+<text x="310.0" y="210.0" font-size="18" text-anchor="middle" dominant-baseline="middle" fill="currentColor">↔</text>
+<text x="136.2" y="167.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">1 (constant)</text>
+<text x="510.2" y="167.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">2π δ(ω)</text>
+<line x1="40.0" y1="336.0" x2="270.5" y2="336.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="272.5,336.0 266.5,333.0 266.5,339.0" fill="currentColor"/>
+<line x1="148.2" y1="373.0" x2="148.2" y2="288.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="148.2,286.0 145.2,292.0 151.2,292.0" fill="currentColor"/>
+<text x="278.5" y="336.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<line x1="370.0" y1="357.2" x2="640.5" y2="357.2" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="642.5,357.2 636.5,354.2 636.5,360.2" fill="currentColor"/>
+<line x1="498.2" y1="373.0" x2="498.2" y2="288.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="498.2,286.0 495.2,292.0 501.2,292.0" fill="currentColor"/>
+<text x="648.5" y="357.2" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">ω</text>
+<polyline points="40.0,361.0 40.7,361.2 41.4,361.4 42.2,361.4 42.9,361.3 43.6,361.1 44.3,360.8 45.1,360.5 45.8,360.0 46.5,359.4 47.2,358.7 47.9,357.9 48.7,357.1 49.4,356.1 50.1,355.1 50.8,354.0 51.5,352.8 52.3,351.5 53.0,350.2 53.7,348.9 54.4,347.4 55.2,346.0 55.9,344.4 56.6,342.9 57.3,341.3 58.0,339.7 58.8,338.1 59.5,336.5 60.2,334.9 60.9,333.3 61.6,331.6 62.4,330.1 63.1,328.5 63.8,327.0 64.5,325.5 65.3,324.0 66.0,322.6 66.7,321.3 67.4,320.0 68.1,318.8 68.9,317.6 69.6,316.5 70.3,315.5 71.0,314.6 71.8,313.8 72.5,313.1 73.2,312.4 73.9,311.9 74.6,311.4 75.4,311.1 76.1,310.9 76.8,310.7 77.5,310.7 78.2,310.8 79.0,310.9 79.7,311.2 80.4,311.6 81.1,312.1 81.9,312.6 82.6,313.3 83.3,314.1 84.0,314.9 84.7,315.9 85.5,316.9 86.2,318.0 86.9,319.2 87.6,320.4 88.4,321.7 89.1,323.1 89.8,324.5 90.5,326.0 91.2,327.5 92.0,329.0 92.7,330.6 93.4,332.2 94.1,333.8 94.8,335.4 95.6,337.1 96.3,338.7 97.0,340.3 97.7,341.9 98.5,343.4 99.2,345.0 99.9,346.5 100.6,347.9 101.3,349.3 102.1,350.7 102.8,352.0 103.5,353.2 104.2,354.4 105.0,355.5 105.7,356.5 106.4,357.4 107.1,358.2 107.8,359.0 108.6,359.6 109.3,360.1 110.0,360.6 110.7,361.0 111.4,361.2 112.2,361.3 112.9,361.4 113.6,361.3 114.3,361.2 115.1,360.9 115.8,360.5 116.5,360.1 117.2,359.5 117.9,358.8 118.7,358.1 119.4,357.2 120.1,356.3 120.8,355.3 121.5,354.2 122.3,353.0 123.0,351.8 123.7,350.5 124.4,349.1 125.2,347.7 125.9,346.2 126.6,344.7 127.3,343.2 128.0,341.6 128.8,340.0 129.5,338.4 130.2,336.8 130.9,335.2 131.7,333.5 132.4,331.9 133.1,330.3 133.8,328.8 134.5,327.2 135.3,325.7 136.0,324.3 136.7,322.9 137.4,321.5 138.1,320.2 138.9,319.0 139.6,317.8 140.3,316.7 141.0,315.7 141.8,314.8 142.5,313.9 143.2,313.2 143.9,312.5 144.6,312.0 145.4,311.5 146.1,311.1 146.8,310.9 147.5,310.7 148.2,310.7 149.0,310.7 149.7,310.9 150.4,311.1 151.1,311.5 151.9,312.0 152.6,312.5 153.3,313.2 154.0,313.9 154.7,314.8 155.5,315.7 156.2,316.7 156.9,317.8 157.6,319.0 158.4,320.2 159.1,321.5 159.8,322.9 160.5,324.3 161.2,325.7 162.0,327.2 162.7,328.8 163.4,330.3 164.1,331.9 164.8,333.5 165.6,335.2 166.3,336.8 167.0,338.4 167.7,340.0 168.5,341.6 169.2,343.2 169.9,344.7 170.6,346.2 171.3,347.7 172.1,349.1 172.8,350.5 173.5,351.8 174.2,353.0 175.0,354.2 175.7,355.3 176.4,356.3 177.1,357.2 177.8,358.1 178.6,358.8 179.3,359.5 180.0,360.1 180.7,360.5 181.4,360.9 182.2,361.2 182.9,361.3 183.6,361.4 184.3,361.3 185.1,361.2 185.8,361.0 186.5,360.6 187.2,360.1 187.9,359.6 188.7,359.0 189.4,358.2 190.1,357.4 190.8,356.5 191.5,355.5 192.3,354.4 193.0,353.2 193.7,352.0 194.4,350.7 195.2,349.3 195.9,347.9 196.6,346.5 197.3,345.0 198.0,343.4 198.8,341.9 199.5,340.3 200.2,338.7 200.9,337.1 201.7,335.4 202.4,333.8 203.1,332.2 203.8,330.6 204.5,329.0 205.3,327.5 206.0,326.0 206.7,324.5 207.4,323.1 208.1,321.7 208.9,320.4 209.6,319.2 210.3,318.0 211.0,316.9 211.8,315.9 212.5,314.9 213.2,314.1 213.9,313.3 214.6,312.6 215.4,312.1 216.1,311.6 216.8,311.2 217.5,310.9 218.3,310.8 219.0,310.7 219.7,310.7 220.4,310.9 221.1,311.1 221.9,311.4 222.6,311.9 223.3,312.4 224.0,313.1 224.7,313.8 225.5,314.6 226.2,315.5 226.9,316.5 227.6,317.6 228.4,318.8 229.1,320.0 229.8,321.3 230.5,322.6 231.2,324.0 232.0,325.5 232.7,327.0 233.4,328.5 234.1,330.1 234.8,331.6 235.6,333.3 236.3,334.9 237.0,336.5 237.7,338.1 238.5,339.7 239.2,341.3 239.9,342.9 240.6,344.4 241.3,346.0 242.1,347.4 242.8,348.9 243.5,350.2 244.2,351.5 245.0,352.8 245.7,354.0 246.4,355.1 247.1,356.1 247.8,357.1 248.6,357.9 249.3,358.7 250.0,359.4 250.7,360.0 251.4,360.5 252.2,360.8 252.9,361.1 253.6,361.3 254.3,361.4 255.1,361.4 255.8,361.2 256.5,361.0" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="575.2" y1="357.2" x2="575.2" y2="326.7" stroke="#e5484d" stroke-width="2.2"/><polygon points="575.2,317.7 579.2,326.7 571.2,326.7" fill="#e5484d"/><text x="583.2" y="319.7" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">π</text>
+<line x1="421.3" y1="357.2" x2="421.3" y2="326.7" stroke="#e5484d" stroke-width="2.2"/><polygon points="421.3,317.7 425.4,326.7 417.2,326.7" fill="#e5484d"/><text x="429.3" y="319.7" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">π</text>
+<text x="575.2" y="370.2" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">ω0</text>
+<text x="421.3" y="370.2" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−ω0</text>
+<text x="310.0" y="335.0" font-size="18" text-anchor="middle" dominant-baseline="middle" fill="currentColor">↔</text>
+<text x="136.2" y="292.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">cos ω0t</text>
+<text x="510.2" y="292.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">π[δ(ω − ω0) + δ(ω + ω0)]</text>
+</svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg4-transform') AND cs.slug = 'main'), 'ss4-sinc-lpf', '<svg xmlns="http://www.w3.org/2000/svg" width="710" viewBox="0 0 710 225">
+<line x1="40.0" y1="149.5" x2="280.5" y2="149.5" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="282.5,149.5 276.5,146.5 276.5,152.5" fill="currentColor"/>
+<line x1="153.2" y1="168.0" x2="153.2" y2="38.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="153.2,36.0 150.2,42.0 156.2,42.0" fill="currentColor"/>
+<text x="288.5" y="149.5" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">ω</text>
+<line x1="181.6" y1="146.5" x2="181.6" y2="152.5" stroke="currentColor" stroke-width="1.2"/>
+<text x="181.6" y="162.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">W</text>
+<line x1="238.2" y1="146.5" x2="238.2" y2="152.5" stroke="currentColor" stroke-width="1.2"/>
+<text x="238.2" y="162.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3W</text>
+<line x1="124.9" y1="146.5" x2="124.9" y2="152.5" stroke="currentColor" stroke-width="1.2"/>
+<text x="124.9" y="162.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−W</text>
+<line x1="68.3" y1="146.5" x2="68.3" y2="152.5" stroke="currentColor" stroke-width="1.2"/>
+<text x="68.3" y="162.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−3W</text>
+<line x1="150.2" y1="77.0" x2="156.2" y2="77.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="147.2" y="68.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<polyline points="40.0,148.1 68.3,148.1 68.3,77.0 238.2,77.0 238.2,148.1 266.5,148.1" fill="none" stroke="#e5484d" stroke-width="2.0" stroke-linejoin="round"/>
+<polyline points="40.0,149.5 124.9,149.5 124.9,79.2 181.6,79.2 181.6,149.5 266.5,149.5" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="150.0" y="18.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">box spectra: width 2W (blue), 6W (red)</text>
+<line x1="370.0" y1="138.2" x2="680.5" y2="138.2" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="682.5,138.2 676.5,135.2 676.5,141.2" fill="currentColor"/>
+<line x1="518.2" y1="168.0" x2="518.2" y2="38.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="518.2,36.0 515.2,42.0 521.2,42.0" fill="currentColor"/>
+<text x="688.5" y="138.2" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<polyline points="370.0,140.5 370.5,140.4 371.0,140.4 371.5,140.3 372.0,140.1 372.5,140.0 373.0,139.8 373.5,139.5 374.0,139.3 374.4,139.1 374.9,138.8 375.4,138.5 375.9,138.2 376.4,137.9 376.9,137.7 377.4,137.4 377.9,137.1 378.4,136.9 378.9,136.6 379.4,136.4 379.9,136.2 380.4,136.1 380.9,135.9 381.4,135.8 381.9,135.8 382.4,135.7 382.8,135.7 383.3,135.8 383.8,135.9 384.3,136.0 384.8,136.1 385.3,136.3 385.8,136.5 386.3,136.7 386.8,137.0 387.3,137.3 387.8,137.5 388.3,137.8 388.8,138.2 389.3,138.5 389.8,138.8 390.3,139.1 390.8,139.4 391.2,139.7 391.7,139.9 392.2,140.2 392.7,140.4 393.2,140.6 393.7,140.7 394.2,140.8 394.7,140.9 395.2,141.0 395.7,141.0 396.2,140.9 396.7,140.9 397.2,140.7 397.7,140.6 398.2,140.4 398.7,140.2 399.2,139.9 399.6,139.7 400.1,139.4 400.6,139.0 401.1,138.7 401.6,138.4 402.1,138.0 402.6,137.7 403.1,137.3 403.6,137.0 404.1,136.7 404.6,136.4 405.1,136.1 405.6,135.8 406.1,135.6 406.6,135.5 407.1,135.3 407.6,135.2 408.1,135.2 408.5,135.1 409.0,135.2 409.5,135.3 410.0,135.4 410.5,135.5 411.0,135.7 411.5,136.0 412.0,136.3 412.5,136.6 413.0,136.9 413.5,137.2 414.0,137.6 414.5,138.0 415.0,138.4 415.5,138.8 416.0,139.2 416.5,139.6 416.9,139.9 417.4,140.3 417.9,140.6 418.4,140.9 418.9,141.1 419.4,141.3 419.9,141.5 420.4,141.6 420.9,141.7 421.4,141.7 421.9,141.7 422.4,141.6 422.9,141.5 423.4,141.3 423.9,141.1 424.4,140.8 424.9,140.5 425.3,140.2 425.8,139.8 426.3,139.4 426.8,139.0 427.3,138.6 427.8,138.1 428.3,137.7 428.8,137.2 429.3,136.8 429.8,136.4 430.3,136.0 430.8,135.6 431.3,135.2 431.8,135.0 432.3,134.7 432.8,134.5 433.3,134.3 433.7,134.2 434.2,134.2 434.7,134.2 435.2,134.3 435.7,134.4 436.2,134.6 436.7,134.9 437.2,135.1 437.7,135.5 438.2,135.9 438.7,136.3 439.2,136.8 439.7,137.2 440.2,137.7 440.7,138.3 441.2,138.8 441.7,139.3 442.1,139.8 442.6,140.3 443.1,140.8 443.6,141.2 444.1,141.6 444.6,142.0 445.1,142.3 445.6,142.6 446.1,142.8 446.6,142.9 447.1,143.0 447.6,143.0 448.1,142.9 448.6,142.8 449.1,142.6 449.6,142.3 450.1,142.0 450.5,141.6 451.0,141.1 451.5,140.6 452.0,140.1 452.5,139.5 453.0,138.9 453.5,138.3 454.0,137.7 454.5,137.0 455.0,136.4 455.5,135.8 456.0,135.2 456.5,134.7 457.0,134.2 457.5,133.7 458.0,133.3 458.5,133.0 458.9,132.7 459.4,132.5 459.9,132.4 460.4,132.4 460.9,132.5 461.4,132.6 461.9,132.8 462.4,133.2 462.9,133.5 463.4,134.0 463.9,134.5 464.4,135.1 464.9,135.8 465.4,136.5 465.9,137.2 466.4,138.0 466.9,138.8 467.4,139.6 467.8,140.4 468.3,141.1 468.8,141.9 469.3,142.6 469.8,143.3 470.3,143.9 470.8,144.4 471.3,144.8 471.8,145.2 472.3,145.5 472.8,145.6 473.3,145.7 473.8,145.7 474.3,145.5 474.8,145.3 475.3,144.9 475.8,144.4 476.2,143.9 476.7,143.2 477.2,142.4 477.7,141.6 478.2,140.7 478.7,139.7 479.2,138.7 479.7,137.7 480.2,136.6 480.7,135.5 481.2,134.5 481.7,133.4 482.2,132.4 482.7,131.5 483.2,130.6 483.7,129.9 484.2,129.2 484.6,128.6 485.1,128.2 485.6,127.9 486.1,127.7 486.6,127.7 487.1,127.8 487.6,128.1 488.1,128.6 488.6,129.2 489.1,129.9 489.6,130.8 490.1,131.9 490.6,133.1 491.1,134.3 491.6,135.7 492.1,137.2 492.6,138.8 493.0,140.4 493.5,142.0 494.0,143.7 494.5,145.3 495.0,146.9 495.5,148.5 496.0,150.0 496.5,151.3 497.0,152.6 497.5,153.6 498.0,154.5 498.5,155.3 499.0,155.7 499.5,156.0 500.0,156.0 500.5,155.8 501.0,155.2 501.4,154.4 501.9,153.3 502.4,152.0 502.9,150.3 503.4,148.3 503.9,146.0 504.4,143.5 504.9,140.7 505.4,137.7 505.9,134.4 506.4,130.9 506.9,127.2 507.4,123.3 507.9,119.3 508.4,115.1 508.9,110.9 509.4,106.6 509.8,102.3 510.3,98.1 510.8,93.8 511.3,89.7 511.8,85.6 512.3,81.7 512.8,78.0 513.3,74.5 513.8,71.2 514.3,68.2 514.8,65.5 515.3,63.1 515.8,61.0 516.3,59.3 516.8,57.9 517.3,57.0 517.8,56.4 518.2,56.2 518.7,56.4 519.2,57.0 519.7,57.9 520.2,59.3 520.7,61.0 521.2,63.1 521.7,65.5 522.2,68.2 522.7,71.2 523.2,74.5 523.7,78.0 524.2,81.7 524.7,85.6 525.2,89.7 525.7,93.8 526.2,98.1 526.7,102.3 527.1,106.6 527.6,110.9 528.1,115.1 528.6,119.3 529.1,123.3 529.6,127.2 530.1,130.9 530.6,134.4 531.1,137.7 531.6,140.7 532.1,143.5 532.6,146.0 533.1,148.3 533.6,150.3 534.1,152.0 534.6,153.3 535.1,154.4 535.5,155.2 536.0,155.8 536.5,156.0 537.0,156.0 537.5,155.7 538.0,155.3 538.5,154.5 539.0,153.6 539.5,152.6 540.0,151.3 540.5,150.0 541.0,148.5 541.5,146.9 542.0,145.3 542.5,143.7 543.0,142.0 543.5,140.4 543.9,138.8 544.4,137.2 544.9,135.7 545.4,134.3 545.9,133.1 546.4,131.9 546.9,130.8 547.4,129.9 547.9,129.2 548.4,128.6 548.9,128.1 549.4,127.8 549.9,127.7 550.4,127.7 550.9,127.9 551.4,128.2 551.9,128.6 552.3,129.2 552.8,129.9 553.3,130.6 553.8,131.5 554.3,132.4 554.8,133.4 555.3,134.5 555.8,135.5 556.3,136.6 556.8,137.7 557.3,138.7 557.8,139.7 558.3,140.7 558.8,141.6 559.3,142.4 559.8,143.2 560.3,143.9 560.7,144.4 561.2,144.9 561.7,145.3 562.2,145.5 562.7,145.7 563.2,145.7 563.7,145.6 564.2,145.5 564.7,145.2 565.2,144.8 565.7,144.4 566.2,143.9 566.7,143.3 567.2,142.6 567.7,141.9 568.2,141.1 568.7,140.4 569.1,139.6 569.6,138.8 570.1,138.0 570.6,137.2 571.1,136.5 571.6,135.8 572.1,135.1 572.6,134.5 573.1,134.0 573.6,133.5 574.1,133.2 574.6,132.8 575.1,132.6 575.6,132.5 576.1,132.4 576.6,132.4 577.1,132.5 577.5,132.7 578.0,133.0 578.5,133.3 579.0,133.7 579.5,134.2 580.0,134.7 580.5,135.2 581.0,135.8 581.5,136.4 582.0,137.0 582.5,137.7 583.0,138.3 583.5,138.9 584.0,139.5 584.5,140.1 585.0,140.6 585.5,141.1 586.0,141.6 586.4,142.0 586.9,142.3 587.4,142.6 587.9,142.8 588.4,142.9 588.9,143.0 589.4,143.0 589.9,142.9 590.4,142.8 590.9,142.6 591.4,142.3 591.9,142.0 592.4,141.6 592.9,141.2 593.4,140.8 593.9,140.3 594.4,139.8 594.8,139.3 595.3,138.8 595.8,138.3 596.3,137.7 596.8,137.2 597.3,136.8 597.8,136.3 598.3,135.9 598.8,135.5 599.3,135.1 599.8,134.9 600.3,134.6 600.8,134.4 601.3,134.3 601.8,134.2 602.3,134.2 602.8,134.2 603.2,134.3 603.7,134.5 604.2,134.7 604.7,135.0 605.2,135.2 605.7,135.6 606.2,136.0 606.7,136.4 607.2,136.8 607.7,137.2 608.2,137.7 608.7,138.1 609.2,138.6 609.7,139.0 610.2,139.4 610.7,139.8 611.2,140.2 611.6,140.5 612.1,140.8 612.6,141.1 613.1,141.3 613.6,141.5 614.1,141.6 614.6,141.7 615.1,141.7 615.6,141.7 616.1,141.6 616.6,141.5 617.1,141.3 617.6,141.1 618.1,140.9 618.6,140.6 619.1,140.3 619.6,139.9 620.0,139.6 620.5,139.2 621.0,138.8 621.5,138.4 622.0,138.0 622.5,137.6 623.0,137.2 623.5,136.9 624.0,136.6 624.5,136.3 625.0,136.0 625.5,135.7 626.0,135.5 626.5,135.4 627.0,135.3 627.5,135.2 628.0,135.1 628.4,135.2 628.9,135.2 629.4,135.3 629.9,135.5 630.4,135.6 630.9,135.8 631.4,136.1 631.9,136.4 632.4,136.7 632.9,137.0 633.4,137.3 633.9,137.7 634.4,138.0 634.9,138.4 635.4,138.7 635.9,139.0 636.4,139.4 636.9,139.7 637.3,139.9 637.8,140.2 638.3,140.4 638.8,140.6 639.3,140.7 639.8,140.9 640.3,140.9 640.8,141.0 641.3,141.0 641.8,140.9 642.3,140.8 642.8,140.7 643.3,140.6 643.8,140.4 644.3,140.2 644.8,139.9 645.3,139.7 645.7,139.4 646.2,139.1 646.7,138.8 647.2,138.5 647.7,138.2 648.2,137.8 648.7,137.5 649.2,137.3 649.7,137.0 650.2,136.7 650.7,136.5 651.2,136.3 651.7,136.1 652.2,136.0 652.7,135.9 653.2,135.8 653.7,135.7 654.1,135.7 654.6,135.8 655.1,135.8 655.6,135.9 656.1,136.1 656.6,136.2 657.1,136.4 657.6,136.6 658.1,136.9 658.6,137.1 659.1,137.4 659.6,137.7 660.1,137.9 660.6,138.2 661.1,138.5 661.6,138.8 662.1,139.1 662.5,139.3 663.0,139.5 663.5,139.8 664.0,140.0 664.5,140.1 665.0,140.3 665.5,140.4 666.0,140.4 666.5,140.5" fill="none" stroke="#e5484d" stroke-width="2.0" stroke-linejoin="round"/>
+<polyline points="370.0,139.4 370.5,139.5 371.0,139.6 371.5,139.7 372.0,139.8 372.5,139.8 373.0,139.9 373.5,140.0 374.0,140.0 374.4,140.1 374.9,140.2 375.4,140.2 375.9,140.3 376.4,140.3 376.9,140.4 377.4,140.4 377.9,140.5 378.4,140.5 378.9,140.5 379.4,140.6 379.9,140.6 380.4,140.6 380.9,140.7 381.4,140.7 381.9,140.7 382.4,140.7 382.8,140.7 383.3,140.7 383.8,140.7 384.3,140.7 384.8,140.7 385.3,140.7 385.8,140.7 386.3,140.7 386.8,140.6 387.3,140.6 387.8,140.6 388.3,140.5 388.8,140.5 389.3,140.4 389.8,140.4 390.3,140.3 390.8,140.3 391.2,140.2 391.7,140.2 392.2,140.1 392.7,140.0 393.2,140.0 393.7,139.9 394.2,139.8 394.7,139.7 395.2,139.6 395.7,139.5 396.2,139.4 396.7,139.3 397.2,139.2 397.7,139.1 398.2,139.0 398.7,138.9 399.2,138.8 399.6,138.7 400.1,138.6 400.6,138.5 401.1,138.4 401.6,138.3 402.1,138.2 402.6,138.0 403.1,137.9 403.6,137.8 404.1,137.7 404.6,137.6 405.1,137.4 405.6,137.3 406.1,137.2 406.6,137.1 407.1,137.0 407.6,136.9 408.1,136.7 408.5,136.6 409.0,136.5 409.5,136.4 410.0,136.3 410.5,136.2 411.0,136.1 411.5,136.0 412.0,135.9 412.5,135.8 413.0,135.7 413.5,135.6 414.0,135.5 414.5,135.4 415.0,135.4 415.5,135.3 416.0,135.2 416.5,135.1 416.9,135.1 417.4,135.0 417.9,135.0 418.4,134.9 418.9,134.9 419.4,134.8 419.9,134.8 420.4,134.8 420.9,134.8 421.4,134.7 421.9,134.7 422.4,134.7 422.9,134.7 423.4,134.7 423.9,134.7 424.4,134.7 424.9,134.8 425.3,134.8 425.8,134.8 426.3,134.9 426.8,134.9 427.3,135.0 427.8,135.0 428.3,135.1 428.8,135.1 429.3,135.2 429.8,135.3 430.3,135.4 430.8,135.5 431.3,135.6 431.8,135.7 432.3,135.8 432.8,135.9 433.3,136.0 433.7,136.1 434.2,136.2 434.7,136.4 435.2,136.5 435.7,136.6 436.2,136.8 436.7,136.9 437.2,137.1 437.7,137.2 438.2,137.4 438.7,137.6 439.2,137.7 439.7,137.9 440.2,138.1 440.7,138.2 441.2,138.4 441.7,138.6 442.1,138.8 442.6,138.9 443.1,139.1 443.6,139.3 444.1,139.5 444.6,139.7 445.1,139.9 445.6,140.0 446.1,140.2 446.6,140.4 447.1,140.6 447.6,140.8 448.1,141.0 448.6,141.1 449.1,141.3 449.6,141.5 450.1,141.6 450.5,141.8 451.0,142.0 451.5,142.1 452.0,142.3 452.5,142.4 453.0,142.6 453.5,142.7 454.0,142.9 454.5,143.0 455.0,143.1 455.5,143.2 456.0,143.4 456.5,143.5 457.0,143.6 457.5,143.7 458.0,143.7 458.5,143.8 458.9,143.9 459.4,144.0 459.9,144.0 460.4,144.1 460.9,144.1 461.4,144.1 461.9,144.2 462.4,144.2 462.9,144.2 463.4,144.2 463.9,144.1 464.4,144.1 464.9,144.1 465.4,144.0 465.9,144.0 466.4,143.9 466.9,143.8 467.4,143.7 467.8,143.6 468.3,143.5 468.8,143.4 469.3,143.3 469.8,143.1 470.3,143.0 470.8,142.8 471.3,142.6 471.8,142.4 472.3,142.2 472.8,142.0 473.3,141.8 473.8,141.6 474.3,141.3 474.8,141.1 475.3,140.8 475.8,140.6 476.2,140.3 476.7,140.0 477.2,139.7 477.7,139.4 478.2,139.1 478.7,138.7 479.2,138.4 479.7,138.0 480.2,137.7 480.7,137.3 481.2,136.9 481.7,136.6 482.2,136.2 482.7,135.8 483.2,135.4 483.7,134.9 484.2,134.5 484.6,134.1 485.1,133.7 485.6,133.2 486.1,132.8 486.6,132.4 487.1,131.9 487.6,131.4 488.1,131.0 488.6,130.5 489.1,130.1 489.6,129.6 490.1,129.1 490.6,128.6 491.1,128.2 491.6,127.7 492.1,127.2 492.6,126.7 493.0,126.3 493.5,125.8 494.0,125.3 494.5,124.8 495.0,124.4 495.5,123.9 496.0,123.4 496.5,123.0 497.0,122.5 497.5,122.0 498.0,121.6 498.5,121.1 499.0,120.7 499.5,120.3 500.0,119.8 500.5,119.4 501.0,119.0 501.4,118.6 501.9,118.1 502.4,117.8 502.9,117.4 503.4,117.0 503.9,116.6 504.4,116.2 504.9,115.9 505.4,115.5 505.9,115.2 506.4,114.9 506.9,114.6 507.4,114.3 507.9,114.0 508.4,113.7 508.9,113.4 509.4,113.2 509.8,112.9 510.3,112.7 510.8,112.5 511.3,112.3 511.8,112.1 512.3,111.9 512.8,111.7 513.3,111.6 513.8,111.5 514.3,111.3 514.8,111.2 515.3,111.1 515.8,111.1 516.3,111.0 516.8,110.9 517.3,110.9 517.8,110.9 518.2,110.9 518.7,110.9 519.2,110.9 519.7,110.9 520.2,111.0 520.7,111.1 521.2,111.1 521.7,111.2 522.2,111.3 522.7,111.5 523.2,111.6 523.7,111.7 524.2,111.9 524.7,112.1 525.2,112.3 525.7,112.5 526.2,112.7 526.7,112.9 527.1,113.2 527.6,113.4 528.1,113.7 528.6,114.0 529.1,114.3 529.6,114.6 530.1,114.9 530.6,115.2 531.1,115.5 531.6,115.9 532.1,116.2 532.6,116.6 533.1,117.0 533.6,117.4 534.1,117.8 534.6,118.1 535.1,118.6 535.5,119.0 536.0,119.4 536.5,119.8 537.0,120.3 537.5,120.7 538.0,121.1 538.5,121.6 539.0,122.0 539.5,122.5 540.0,123.0 540.5,123.4 541.0,123.9 541.5,124.4 542.0,124.8 542.5,125.3 543.0,125.8 543.5,126.3 543.9,126.7 544.4,127.2 544.9,127.7 545.4,128.2 545.9,128.6 546.4,129.1 546.9,129.6 547.4,130.1 547.9,130.5 548.4,131.0 548.9,131.4 549.4,131.9 549.9,132.4 550.4,132.8 550.9,133.2 551.4,133.7 551.9,134.1 552.3,134.5 552.8,134.9 553.3,135.4 553.8,135.8 554.3,136.2 554.8,136.6 555.3,136.9 555.8,137.3 556.3,137.7 556.8,138.0 557.3,138.4 557.8,138.7 558.3,139.1 558.8,139.4 559.3,139.7 559.8,140.0 560.3,140.3 560.7,140.6 561.2,140.8 561.7,141.1 562.2,141.3 562.7,141.6 563.2,141.8 563.7,142.0 564.2,142.2 564.7,142.4 565.2,142.6 565.7,142.8 566.2,143.0 566.7,143.1 567.2,143.3 567.7,143.4 568.2,143.5 568.7,143.6 569.1,143.7 569.6,143.8 570.1,143.9 570.6,144.0 571.1,144.0 571.6,144.1 572.1,144.1 572.6,144.1 573.1,144.2 573.6,144.2 574.1,144.2 574.6,144.2 575.1,144.1 575.6,144.1 576.1,144.1 576.6,144.0 577.1,144.0 577.5,143.9 578.0,143.8 578.5,143.7 579.0,143.7 579.5,143.6 580.0,143.5 580.5,143.4 581.0,143.2 581.5,143.1 582.0,143.0 582.5,142.9 583.0,142.7 583.5,142.6 584.0,142.4 584.5,142.3 585.0,142.1 585.5,142.0 586.0,141.8 586.4,141.6 586.9,141.5 587.4,141.3 587.9,141.1 588.4,141.0 588.9,140.8 589.4,140.6 589.9,140.4 590.4,140.2 590.9,140.0 591.4,139.9 591.9,139.7 592.4,139.5 592.9,139.3 593.4,139.1 593.9,138.9 594.4,138.8 594.8,138.6 595.3,138.4 595.8,138.2 596.3,138.1 596.8,137.9 597.3,137.7 597.8,137.6 598.3,137.4 598.8,137.2 599.3,137.1 599.8,136.9 600.3,136.8 600.8,136.6 601.3,136.5 601.8,136.4 602.3,136.2 602.8,136.1 603.2,136.0 603.7,135.9 604.2,135.8 604.7,135.7 605.2,135.6 605.7,135.5 606.2,135.4 606.7,135.3 607.2,135.2 607.7,135.1 608.2,135.1 608.7,135.0 609.2,135.0 609.7,134.9 610.2,134.9 610.7,134.8 611.2,134.8 611.6,134.8 612.1,134.7 612.6,134.7 613.1,134.7 613.6,134.7 614.1,134.7 614.6,134.7 615.1,134.7 615.6,134.8 616.1,134.8 616.6,134.8 617.1,134.8 617.6,134.9 618.1,134.9 618.6,135.0 619.1,135.0 619.6,135.1 620.0,135.1 620.5,135.2 621.0,135.3 621.5,135.4 622.0,135.4 622.5,135.5 623.0,135.6 623.5,135.7 624.0,135.8 624.5,135.9 625.0,136.0 625.5,136.1 626.0,136.2 626.5,136.3 627.0,136.4 627.5,136.5 628.0,136.6 628.4,136.7 628.9,136.9 629.4,137.0 629.9,137.1 630.4,137.2 630.9,137.3 631.4,137.4 631.9,137.6 632.4,137.7 632.9,137.8 633.4,137.9 633.9,138.0 634.4,138.2 634.9,138.3 635.4,138.4 635.9,138.5 636.4,138.6 636.9,138.7 637.3,138.8 637.8,138.9 638.3,139.0 638.8,139.1 639.3,139.2 639.8,139.3 640.3,139.4 640.8,139.5 641.3,139.6 641.8,139.7 642.3,139.8 642.8,139.9 643.3,140.0 643.8,140.0 644.3,140.1 644.8,140.2 645.3,140.2 645.7,140.3 646.2,140.3 646.7,140.4 647.2,140.4 647.7,140.5 648.2,140.5 648.7,140.6 649.2,140.6 649.7,140.6 650.2,140.7 650.7,140.7 651.2,140.7 651.7,140.7 652.2,140.7 652.7,140.7 653.2,140.7 653.7,140.7 654.1,140.7 654.6,140.7 655.1,140.7 655.6,140.7 656.1,140.6 656.6,140.6 657.1,140.6 657.6,140.5 658.1,140.5 658.6,140.5 659.1,140.4 659.6,140.4 660.1,140.3 660.6,140.3 661.1,140.2 661.6,140.2 662.1,140.1 662.5,140.0 663.0,140.0 663.5,139.9 664.0,139.8 664.5,139.8 665.0,139.7 665.5,139.6 666.0,139.5 666.5,139.4" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="515.0" y="18.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">x(t) = sin(Wt)/(πt): wider box → taller, narrower pulse</text>
+<text x="557.1" y="152.2" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">π/W</text>
+<text x="528.2" y="56.2" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">3W/π</text>
+<text x="533.1" y="102.9" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">W/π</text>
+<text x="350.0" y="212.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">As W → ∞ the box covers every frequency (flat 1) and the pulse becomes δ(t).</text>
+</svg>
+', 5) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg4-transform') AND cs.slug = 'main'), 'ss4-sign-step', '<svg xmlns="http://www.w3.org/2000/svg" width="710" viewBox="0 0 710 355">
+<line x1="40.0" y1="101.0" x2="310.5" y2="101.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="312.5,101.0 306.5,98.0 306.5,104.0" fill="currentColor"/>
+<line x1="168.2" y1="158.0" x2="168.2" y2="38.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="168.2,36.0 165.2,42.0 171.2,42.0" fill="currentColor"/>
+<text x="318.5" y="101.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<polyline points="40.0,101.3 40.4,101.3 40.9,101.3 41.3,101.4 41.7,101.4 42.1,101.4 42.6,101.4 43.0,101.4 43.4,101.4 43.8,101.4 44.3,101.4 44.7,101.4 45.1,101.4 45.6,101.4 46.0,101.4 46.4,101.4 46.8,101.4 47.3,101.4 47.7,101.4 48.1,101.5 48.5,101.5 49.0,101.5 49.4,101.5 49.8,101.5 50.3,101.5 50.7,101.5 51.1,101.5 51.5,101.5 52.0,101.5 52.4,101.5 52.8,101.5 53.2,101.6 53.7,101.6 54.1,101.6 54.5,101.6 55.0,101.6 55.4,101.6 55.8,101.6 56.2,101.6 56.7,101.6 57.1,101.6 57.5,101.6 58.0,101.7 58.4,101.7 58.8,101.7 59.2,101.7 59.7,101.7 60.1,101.7 60.5,101.7 60.9,101.7 61.4,101.7 61.8,101.8 62.2,101.8 62.7,101.8 63.1,101.8 63.5,101.8 63.9,101.8 64.4,101.8 64.8,101.8 65.2,101.9 65.6,101.9 66.1,101.9 66.5,101.9 66.9,101.9 67.4,101.9 67.8,101.9 68.2,102.0 68.6,102.0 69.1,102.0 69.5,102.0 69.9,102.0 70.3,102.0 70.8,102.1 71.2,102.1 71.6,102.1 72.1,102.1 72.5,102.1 72.9,102.1 73.3,102.2 73.8,102.2 74.2,102.2 74.6,102.2 75.0,102.2 75.5,102.3 75.9,102.3 76.3,102.3 76.8,102.3 77.2,102.3 77.6,102.4 78.0,102.4 78.5,102.4 78.9,102.4 79.3,102.5 79.7,102.5 80.2,102.5 80.6,102.5 81.0,102.6 81.5,102.6 81.9,102.6 82.3,102.6 82.7,102.7 83.2,102.7 83.6,102.7 84.0,102.7 84.4,102.8 84.9,102.8 85.3,102.8 85.7,102.9 86.2,102.9 86.6,102.9 87.0,102.9 87.4,103.0 87.9,103.0 88.3,103.0 88.7,103.1 89.2,103.1 89.6,103.1 90.0,103.2 90.4,103.2 90.9,103.3 91.3,103.3 91.7,103.3 92.1,103.4 92.6,103.4 93.0,103.4 93.4,103.5 93.9,103.5 94.3,103.6 94.7,103.6 95.1,103.6 95.6,103.7 96.0,103.7 96.4,103.8 96.8,103.8 97.3,103.9 97.7,103.9 98.1,104.0 98.6,104.0 99.0,104.1 99.4,104.1 99.8,104.1 100.3,104.2 100.7,104.3 101.1,104.3 101.5,104.4 102.0,104.4 102.4,104.5 102.8,104.5 103.3,104.6 103.7,104.6 104.1,104.7 104.5,104.8 105.0,104.8 105.4,104.9 105.8,104.9 106.2,105.0 106.7,105.1 107.1,105.1 107.5,105.2 108.0,105.3 108.4,105.3 108.8,105.4 109.2,105.5 109.7,105.6 110.1,105.6 110.5,105.7 110.9,105.8 111.4,105.9 111.8,105.9 112.2,106.0 112.7,106.1 113.1,106.2 113.5,106.3 113.9,106.3 114.4,106.4 114.8,106.5 115.2,106.6 115.6,106.7 116.1,106.8 116.5,106.9 116.9,107.0 117.4,107.1 117.8,107.2 118.2,107.3 118.6,107.4 119.1,107.5 119.5,107.6 119.9,107.7 120.3,107.8 120.8,107.9 121.2,108.0 121.6,108.1 122.1,108.2 122.5,108.4 122.9,108.5 123.3,108.6 123.8,108.7 124.2,108.8 124.6,109.0 125.1,109.1 125.5,109.2 125.9,109.4 126.3,109.5 126.8,109.6 127.2,109.8 127.6,109.9 128.0,110.1 128.5,110.2 128.9,110.3 129.3,110.5 129.8,110.7 130.2,110.8 130.6,111.0 131.0,111.1 131.5,111.3 131.9,111.5 132.3,111.6 132.7,111.8 133.2,112.0 133.6,112.1 134.0,112.3 134.5,112.5 134.9,112.7 135.3,112.9 135.7,113.1 136.2,113.3 136.6,113.5 137.0,113.7 137.4,113.9 137.9,114.1 138.3,114.3 138.7,114.5 139.2,114.7 139.6,114.9 140.0,115.2 140.4,115.4 140.9,115.6 141.3,115.9 141.7,116.1 142.1,116.3 142.6,116.6 143.0,116.8 143.4,117.1 143.9,117.4 144.3,117.6 144.7,117.9 145.1,118.2 145.6,118.4 146.0,118.7 146.4,119.0 146.8,119.3 147.3,119.6 147.7,119.9 148.1,120.2 148.6,120.5 149.0,120.8 149.4,121.1 149.8,121.5 150.3,121.8 150.7,122.1 151.1,122.5 151.5,122.8 152.0,123.2 152.4,123.5 152.8,123.9 153.3,124.3 153.7,124.6 154.1,125.0 154.5,125.4 155.0,125.8 155.4,126.2 155.8,126.6 156.3,127.0 156.7,127.4 157.1,127.9 157.5,128.3 158.0,128.7 158.4,129.2 158.8,129.6 159.2,130.1 159.7,130.6 160.1,131.0 160.5,131.5 161.0,132.0 161.4,132.5 161.8,133.0 162.2,133.6 162.7,134.1 163.1,134.6 163.5,135.2 163.9,135.7 164.4,136.3 164.8,136.8 165.2,137.4 165.7,138.0 166.1,138.6 166.5,139.2 166.9,139.8 167.4,140.4 167.8,141.1 168.2,141.7" fill="none" stroke="#d9822b" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<polyline points="168.3,60.3 168.7,60.9 169.1,61.6 169.6,62.2 170.0,62.8 170.4,63.4 170.8,64.0 171.3,64.6 171.7,65.2 172.1,65.7 172.6,66.3 173.0,66.8 173.4,67.4 173.8,67.9 174.3,68.4 174.7,69.0 175.1,69.5 175.5,70.0 176.0,70.5 176.4,71.0 176.8,71.4 177.3,71.9 177.7,72.4 178.1,72.8 178.5,73.3 179.0,73.7 179.4,74.1 179.8,74.6 180.2,75.0 180.7,75.4 181.1,75.8 181.5,76.2 182.0,76.6 182.4,77.0 182.8,77.4 183.2,77.7 183.7,78.1 184.1,78.5 184.5,78.8 185.0,79.2 185.4,79.5 185.8,79.9 186.2,80.2 186.7,80.5 187.1,80.9 187.5,81.2 187.9,81.5 188.4,81.8 188.8,82.1 189.2,82.4 189.7,82.7 190.1,83.0 190.5,83.3 190.9,83.6 191.4,83.8 191.8,84.1 192.2,84.4 192.6,84.6 193.1,84.9 193.5,85.2 193.9,85.4 194.4,85.7 194.8,85.9 195.2,86.1 195.6,86.4 196.1,86.6 196.5,86.8 196.9,87.1 197.3,87.3 197.8,87.5 198.2,87.7 198.6,87.9 199.1,88.1 199.5,88.3 199.9,88.5 200.3,88.7 200.8,88.9 201.2,89.1 201.6,89.3 202.0,89.5 202.5,89.7 202.9,89.9 203.3,90.0 203.8,90.2 204.2,90.4 204.6,90.5 205.0,90.7 205.5,90.9 205.9,91.0 206.3,91.2 206.7,91.3 207.2,91.5 207.6,91.7 208.0,91.8 208.5,91.9 208.9,92.1 209.3,92.2 209.7,92.4 210.2,92.5 210.6,92.6 211.0,92.8 211.4,92.9 211.9,93.0 212.3,93.2 212.7,93.3 213.2,93.4 213.6,93.5 214.0,93.6 214.4,93.8 214.9,93.9 215.3,94.0 215.7,94.1 216.2,94.2 216.6,94.3 217.0,94.4 217.4,94.5 217.9,94.6 218.3,94.7 218.7,94.8 219.1,94.9 219.6,95.0 220.0,95.1 220.4,95.2 220.9,95.3 221.3,95.4 221.7,95.5 222.1,95.6 222.6,95.7 223.0,95.7 223.4,95.8 223.8,95.9 224.3,96.0 224.7,96.1 225.1,96.1 225.6,96.2 226.0,96.3 226.4,96.4 226.8,96.4 227.3,96.5 227.7,96.6 228.1,96.7 228.5,96.7 229.0,96.8 229.4,96.9 229.8,96.9 230.3,97.0 230.7,97.1 231.1,97.1 231.5,97.2 232.0,97.2 232.4,97.3 232.8,97.4 233.2,97.4 233.7,97.5 234.1,97.5 234.5,97.6 235.0,97.6 235.4,97.7 235.8,97.7 236.2,97.8 236.7,97.9 237.1,97.9 237.5,97.9 237.9,98.0 238.4,98.0 238.8,98.1 239.2,98.1 239.7,98.2 240.1,98.2 240.5,98.3 240.9,98.3 241.4,98.4 241.8,98.4 242.2,98.4 242.6,98.5 243.1,98.5 243.5,98.6 243.9,98.6 244.4,98.6 244.8,98.7 245.2,98.7 245.6,98.7 246.1,98.8 246.5,98.8 246.9,98.9 247.3,98.9 247.8,98.9 248.2,99.0 248.6,99.0 249.1,99.0 249.5,99.1 249.9,99.1 250.3,99.1 250.8,99.1 251.2,99.2 251.6,99.2 252.1,99.2 252.5,99.3 252.9,99.3 253.3,99.3 253.8,99.3 254.2,99.4 254.6,99.4 255.0,99.4 255.5,99.4 255.9,99.5 256.3,99.5 256.8,99.5 257.2,99.5 257.6,99.6 258.0,99.6 258.5,99.6 258.9,99.6 259.3,99.7 259.7,99.7 260.2,99.7 260.6,99.7 261.0,99.7 261.5,99.8 261.9,99.8 262.3,99.8 262.7,99.8 263.2,99.8 263.6,99.9 264.0,99.9 264.4,99.9 264.9,99.9 265.3,99.9 265.7,99.9 266.2,100.0 266.6,100.0 267.0,100.0 267.4,100.0 267.9,100.0 268.3,100.0 268.7,100.1 269.1,100.1 269.6,100.1 270.0,100.1 270.4,100.1 270.9,100.1 271.3,100.1 271.7,100.2 272.1,100.2 272.6,100.2 273.0,100.2 273.4,100.2 273.8,100.2 274.3,100.2 274.7,100.2 275.1,100.3 275.6,100.3 276.0,100.3 276.4,100.3 276.8,100.3 277.3,100.3 277.7,100.3 278.1,100.3 278.5,100.3 279.0,100.4 279.4,100.4 279.8,100.4 280.3,100.4 280.7,100.4 281.1,100.4 281.5,100.4 282.0,100.4 282.4,100.4 282.8,100.4 283.3,100.4 283.7,100.5 284.1,100.5 284.5,100.5 285.0,100.5 285.4,100.5 285.8,100.5 286.2,100.5 286.7,100.5 287.1,100.5 287.5,100.5 288.0,100.5 288.4,100.5 288.8,100.6 289.2,100.6 289.7,100.6 290.1,100.6 290.5,100.6 290.9,100.6 291.4,100.6 291.8,100.6 292.2,100.6 292.7,100.6 293.1,100.6 293.5,100.6 293.9,100.6 294.4,100.6 294.8,100.6 295.2,100.6 295.6,100.7 296.1,100.7 296.5,100.7" fill="none" stroke="#d9822b" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<polyline points="40.0,111.1 40.4,111.1 40.9,111.1 41.3,111.2 41.7,111.2 42.1,111.3 42.6,111.3 43.0,111.4 43.4,111.4 43.8,111.5 44.3,111.5 44.7,111.6 45.1,111.6 45.6,111.7 46.0,111.7 46.4,111.8 46.8,111.8 47.3,111.9 47.7,111.9 48.1,112.0 48.5,112.0 49.0,112.1 49.4,112.1 49.8,112.2 50.3,112.2 50.7,112.3 51.1,112.4 51.5,112.4 52.0,112.5 52.4,112.5 52.8,112.6 53.2,112.6 53.7,112.7 54.1,112.7 54.5,112.8 55.0,112.8 55.4,112.9 55.8,112.9 56.2,113.0 56.7,113.1 57.1,113.1 57.5,113.2 58.0,113.2 58.4,113.3 58.8,113.3 59.2,113.4 59.7,113.5 60.1,113.5 60.5,113.6 60.9,113.6 61.4,113.7 61.8,113.8 62.2,113.8 62.7,113.9 63.1,113.9 63.5,114.0 63.9,114.1 64.4,114.1 64.8,114.2 65.2,114.2 65.6,114.3 66.1,114.4 66.5,114.4 66.9,114.5 67.4,114.6 67.8,114.6 68.2,114.7 68.6,114.7 69.1,114.8 69.5,114.9 69.9,114.9 70.3,115.0 70.8,115.1 71.2,115.1 71.6,115.2 72.1,115.3 72.5,115.3 72.9,115.4 73.3,115.5 73.8,115.5 74.2,115.6 74.6,115.7 75.0,115.7 75.5,115.8 75.9,115.9 76.3,115.9 76.8,116.0 77.2,116.1 77.6,116.2 78.0,116.2 78.5,116.3 78.9,116.4 79.3,116.4 79.7,116.5 80.2,116.6 80.6,116.7 81.0,116.7 81.5,116.8 81.9,116.9 82.3,117.0 82.7,117.0 83.2,117.1 83.6,117.2 84.0,117.3 84.4,117.3 84.9,117.4 85.3,117.5 85.7,117.6 86.2,117.6 86.6,117.7 87.0,117.8 87.4,117.9 87.9,118.0 88.3,118.0 88.7,118.1 89.2,118.2 89.6,118.3 90.0,118.4 90.4,118.4 90.9,118.5 91.3,118.6 91.7,118.7 92.1,118.8 92.6,118.8 93.0,118.9 93.4,119.0 93.9,119.1 94.3,119.2 94.7,119.3 95.1,119.4 95.6,119.4 96.0,119.5 96.4,119.6 96.8,119.7 97.3,119.8 97.7,119.9 98.1,120.0 98.6,120.1 99.0,120.1 99.4,120.2 99.8,120.3 100.3,120.4 100.7,120.5 101.1,120.6 101.5,120.7 102.0,120.8 102.4,120.9 102.8,121.0 103.3,121.1 103.7,121.1 104.1,121.2 104.5,121.3 105.0,121.4 105.4,121.5 105.8,121.6 106.2,121.7 106.7,121.8 107.1,121.9 107.5,122.0 108.0,122.1 108.4,122.2 108.8,122.3 109.2,122.4 109.7,122.5 110.1,122.6 110.5,122.7 110.9,122.8 111.4,122.9 111.8,123.0 112.2,123.1 112.7,123.2 113.1,123.3 113.5,123.4 113.9,123.5 114.4,123.6 114.8,123.7 115.2,123.9 115.6,124.0 116.1,124.1 116.5,124.2 116.9,124.3 117.4,124.4 117.8,124.5 118.2,124.6 118.6,124.7 119.1,124.8 119.5,124.9 119.9,125.1 120.3,125.2 120.8,125.3 121.2,125.4 121.6,125.5 122.1,125.6 122.5,125.7 122.9,125.9 123.3,126.0 123.8,126.1 124.2,126.2 124.6,126.3 125.1,126.4 125.5,126.6 125.9,126.7 126.3,126.8 126.8,126.9 127.2,127.0 127.6,127.2 128.0,127.3 128.5,127.4 128.9,127.5 129.3,127.7 129.8,127.8 130.2,127.9 130.6,128.0 131.0,128.2 131.5,128.3 131.9,128.4 132.3,128.5 132.7,128.7 133.2,128.8 133.6,128.9 134.0,129.1 134.5,129.2 134.9,129.3 135.3,129.5 135.7,129.6 136.2,129.7 136.6,129.9 137.0,130.0 137.4,130.1 137.9,130.3 138.3,130.4 138.7,130.5 139.2,130.7 139.6,130.8 140.0,131.0 140.4,131.1 140.9,131.2 141.3,131.4 141.7,131.5 142.1,131.7 142.6,131.8 143.0,131.9 143.4,132.1 143.9,132.2 144.3,132.4 144.7,132.5 145.1,132.7 145.6,132.8 146.0,133.0 146.4,133.1 146.8,133.3 147.3,133.4 147.7,133.6 148.1,133.7 148.6,133.9 149.0,134.0 149.4,134.2 149.8,134.3 150.3,134.5 150.7,134.7 151.1,134.8 151.5,135.0 152.0,135.1 152.4,135.3 152.8,135.5 153.3,135.6 153.7,135.8 154.1,135.9 154.5,136.1 155.0,136.3 155.4,136.4 155.8,136.6 156.3,136.8 156.7,136.9 157.1,137.1 157.5,137.3 158.0,137.4 158.4,137.6 158.8,137.8 159.2,138.0 159.7,138.1 160.1,138.3 160.5,138.5 161.0,138.6 161.4,138.8 161.8,139.0 162.2,139.2 162.7,139.4 163.1,139.5 163.5,139.7 163.9,139.9 164.4,140.1 164.8,140.3 165.2,140.4 165.7,140.6 166.1,140.8 166.5,141.0 166.9,141.2 167.4,141.4 167.8,141.6 168.2,141.8" fill="none" stroke="#8e4ec6" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<polyline points="168.3,60.2 168.7,60.4 169.1,60.6 169.6,60.8 170.0,61.0 170.4,61.2 170.8,61.4 171.3,61.6 171.7,61.7 172.1,61.9 172.6,62.1 173.0,62.3 173.4,62.5 173.8,62.6 174.3,62.8 174.7,63.0 175.1,63.2 175.5,63.4 176.0,63.5 176.4,63.7 176.8,63.9 177.3,64.0 177.7,64.2 178.1,64.4 178.5,64.6 179.0,64.7 179.4,64.9 179.8,65.1 180.2,65.2 180.7,65.4 181.1,65.6 181.5,65.7 182.0,65.9 182.4,66.1 182.8,66.2 183.2,66.4 183.7,66.5 184.1,66.7 184.5,66.9 185.0,67.0 185.4,67.2 185.8,67.3 186.2,67.5 186.7,67.7 187.1,67.8 187.5,68.0 187.9,68.1 188.4,68.3 188.8,68.4 189.2,68.6 189.7,68.7 190.1,68.9 190.5,69.0 190.9,69.2 191.4,69.3 191.8,69.5 192.2,69.6 192.6,69.8 193.1,69.9 193.5,70.1 193.9,70.2 194.4,70.3 194.8,70.5 195.2,70.6 195.6,70.8 196.1,70.9 196.5,71.0 196.9,71.2 197.3,71.3 197.8,71.5 198.2,71.6 198.6,71.7 199.1,71.9 199.5,72.0 199.9,72.1 200.3,72.3 200.8,72.4 201.2,72.5 201.6,72.7 202.0,72.8 202.5,72.9 202.9,73.1 203.3,73.2 203.8,73.3 204.2,73.5 204.6,73.6 205.0,73.7 205.5,73.8 205.9,74.0 206.3,74.1 206.7,74.2 207.2,74.3 207.6,74.5 208.0,74.6 208.5,74.7 208.9,74.8 209.3,75.0 209.7,75.1 210.2,75.2 210.6,75.3 211.0,75.4 211.4,75.6 211.9,75.7 212.3,75.8 212.7,75.9 213.2,76.0 213.6,76.1 214.0,76.3 214.4,76.4 214.9,76.5 215.3,76.6 215.7,76.7 216.2,76.8 216.6,76.9 217.0,77.1 217.4,77.2 217.9,77.3 218.3,77.4 218.7,77.5 219.1,77.6 219.6,77.7 220.0,77.8 220.4,77.9 220.9,78.0 221.3,78.1 221.7,78.3 222.1,78.4 222.6,78.5 223.0,78.6 223.4,78.7 223.8,78.8 224.3,78.9 224.7,79.0 225.1,79.1 225.6,79.2 226.0,79.3 226.4,79.4 226.8,79.5 227.3,79.6 227.7,79.7 228.1,79.8 228.5,79.9 229.0,80.0 229.4,80.1 229.8,80.2 230.3,80.3 230.7,80.4 231.1,80.5 231.5,80.6 232.0,80.7 232.4,80.8 232.8,80.9 233.2,80.9 233.7,81.0 234.1,81.1 234.5,81.2 235.0,81.3 235.4,81.4 235.8,81.5 236.2,81.6 236.7,81.7 237.1,81.8 237.5,81.9 237.9,81.9 238.4,82.0 238.8,82.1 239.2,82.2 239.7,82.3 240.1,82.4 240.5,82.5 240.9,82.6 241.4,82.6 241.8,82.7 242.2,82.8 242.6,82.9 243.1,83.0 243.5,83.1 243.9,83.2 244.4,83.2 244.8,83.3 245.2,83.4 245.6,83.5 246.1,83.6 246.5,83.6 246.9,83.7 247.3,83.8 247.8,83.9 248.2,84.0 248.6,84.0 249.1,84.1 249.5,84.2 249.9,84.3 250.3,84.4 250.8,84.4 251.2,84.5 251.6,84.6 252.1,84.7 252.5,84.7 252.9,84.8 253.3,84.9 253.8,85.0 254.2,85.0 254.6,85.1 255.0,85.2 255.5,85.3 255.9,85.3 256.3,85.4 256.8,85.5 257.2,85.6 257.6,85.6 258.0,85.7 258.5,85.8 258.9,85.8 259.3,85.9 259.7,86.0 260.2,86.1 260.6,86.1 261.0,86.2 261.5,86.3 261.9,86.3 262.3,86.4 262.7,86.5 263.2,86.5 263.6,86.6 264.0,86.7 264.4,86.7 264.9,86.8 265.3,86.9 265.7,86.9 266.2,87.0 266.6,87.1 267.0,87.1 267.4,87.2 267.9,87.3 268.3,87.3 268.7,87.4 269.1,87.4 269.6,87.5 270.0,87.6 270.4,87.6 270.9,87.7 271.3,87.8 271.7,87.8 272.1,87.9 272.6,87.9 273.0,88.0 273.4,88.1 273.8,88.1 274.3,88.2 274.7,88.2 275.1,88.3 275.6,88.4 276.0,88.4 276.4,88.5 276.8,88.5 277.3,88.6 277.7,88.7 278.1,88.7 278.5,88.8 279.0,88.8 279.4,88.9 279.8,88.9 280.3,89.0 280.7,89.1 281.1,89.1 281.5,89.2 282.0,89.2 282.4,89.3 282.8,89.3 283.3,89.4 283.7,89.4 284.1,89.5 284.5,89.5 285.0,89.6 285.4,89.6 285.8,89.7 286.2,89.8 286.7,89.8 287.1,89.9 287.5,89.9 288.0,90.0 288.4,90.0 288.8,90.1 289.2,90.1 289.7,90.2 290.1,90.2 290.5,90.3 290.9,90.3 291.4,90.4 291.8,90.4 292.2,90.5 292.7,90.5 293.1,90.6 293.5,90.6 293.9,90.7 294.4,90.7 294.8,90.8 295.2,90.8 295.6,90.9 296.1,90.9 296.5,90.9" fill="none" stroke="#8e4ec6" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<polyline points="40.0,141.8 168.2,141.8" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="168.2,60.2 296.5,60.2" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="283.7" y="50.2" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">+1</text>
+<text x="52.8" y="153.8" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">−1</text>
+<text x="165.0" y="18.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">sgn(t) (blue) as the limit of two-sided exponentials</text>
+<text x="238.8" y="90.8" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">a = 1.2</text>
+<text x="261.2" y="75.7" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">a = 0.35</text>
+<line x1="400.0" y1="101.0" x2="680.5" y2="101.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="682.5,101.0 676.5,98.0 676.5,104.0" fill="currentColor"/>
+<line x1="533.2" y1="158.0" x2="533.2" y2="38.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="533.2,36.0 530.2,42.0 536.2,42.0" fill="currentColor"/>
+<text x="688.5" y="101.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">ω</text>
+<polyline points="400.0,93.3 400.9,93.2 401.8,93.2 402.7,93.2 403.6,93.1 404.4,93.1 405.3,93.0 406.2,93.0 407.1,92.9 408.0,92.9 408.9,92.8 409.8,92.8 410.7,92.7 411.5,92.6 412.4,92.6 413.3,92.5 414.2,92.5 415.1,92.4 416.0,92.4 416.9,92.3 417.8,92.3 418.7,92.2 419.5,92.1 420.4,92.1 421.3,92.0 422.2,92.0 423.1,91.9 424.0,91.8 424.9,91.8 425.8,91.7 426.6,91.6 427.5,91.6 428.4,91.5 429.3,91.5 430.2,91.4 431.1,91.3 432.0,91.2 432.9,91.2 433.8,91.1 434.6,91.0 435.5,91.0 436.4,90.9 437.3,90.8 438.2,90.7 439.1,90.7 440.0,90.6 440.9,90.5 441.8,90.4 442.6,90.3 443.5,90.3 444.4,90.2 445.3,90.1 446.2,90.0 447.1,89.9 448.0,89.8 448.9,89.7 449.7,89.7 450.6,89.6 451.5,89.5 452.4,89.4 453.3,89.3 454.2,89.2 455.1,89.1 456.0,89.0 456.9,88.9 457.7,88.8 458.6,88.7 459.5,88.6 460.4,88.5 461.3,88.4 462.2,88.3 463.1,88.2 464.0,88.1 464.8,88.0 465.7,87.9 466.6,87.7 467.5,87.6 468.4,87.5 469.3,87.4 470.2,87.3 471.1,87.2 472.0,87.1 472.8,87.0 473.7,86.8 474.6,86.7 475.5,86.6 476.4,86.5 477.3,86.4 478.2,86.2 479.1,86.1 479.9,86.0 480.8,85.9 481.7,85.8 482.6,85.7 483.5,85.5 484.4,85.4 485.3,85.3 486.2,85.2 487.1,85.1 487.9,85.0 488.8,84.9 489.7,84.8 490.6,84.7 491.5,84.6 492.4,84.5 493.3,84.4 494.2,84.3 495.1,84.3 495.9,84.2 496.8,84.2 497.7,84.1 498.6,84.1 499.5,84.0 500.4,84.0 501.3,84.0 502.2,84.0 503.0,84.0 503.9,84.1 504.8,84.1 505.7,84.2 506.6,84.3 507.5,84.4 508.4,84.5 509.3,84.7 510.2,84.9 511.0,85.1 511.9,85.3 512.8,85.6 513.7,85.9 514.6,86.2 515.5,86.6 516.4,87.0 517.3,87.4 518.1,87.9 519.0,88.4 519.9,88.9 520.8,89.5 521.7,90.1 522.6,90.8 523.5,91.5 524.4,92.2 525.3,93.0 526.1,93.8 527.0,94.6 527.9,95.5 528.8,96.4 529.7,97.3 530.6,98.2 531.5,99.1 532.4,100.1 533.2,101.0 534.1,101.9 535.0,102.9 535.9,103.8 536.8,104.7 537.7,105.6 538.6,106.5 539.5,107.4 540.4,108.2 541.2,109.0 542.1,109.8 543.0,110.5 543.9,111.2 544.8,111.9 545.7,112.5 546.6,113.1 547.5,113.6 548.4,114.1 549.2,114.6 550.1,115.0 551.0,115.4 551.9,115.8 552.8,116.1 553.7,116.4 554.6,116.7 555.5,116.9 556.3,117.1 557.2,117.3 558.1,117.5 559.0,117.6 559.9,117.7 560.8,117.8 561.7,117.9 562.6,117.9 563.5,118.0 564.3,118.0 565.2,118.0 566.1,118.0 567.0,118.0 567.9,117.9 568.8,117.9 569.7,117.8 570.6,117.8 571.4,117.7 572.3,117.7 573.2,117.6 574.1,117.5 575.0,117.4 575.9,117.3 576.8,117.2 577.7,117.1 578.6,117.0 579.4,116.9 580.3,116.8 581.2,116.7 582.1,116.6 583.0,116.5 583.9,116.3 584.8,116.2 585.7,116.1 586.5,116.0 587.4,115.9 588.3,115.8 589.2,115.6 590.1,115.5 591.0,115.4 591.9,115.3 592.8,115.2 593.7,115.0 594.5,114.9 595.4,114.8 596.3,114.7 597.2,114.6 598.1,114.5 599.0,114.4 599.9,114.3 600.8,114.1 601.7,114.0 602.5,113.9 603.4,113.8 604.3,113.7 605.2,113.6 606.1,113.5 607.0,113.4 607.9,113.3 608.8,113.2 609.6,113.1 610.5,113.0 611.4,112.9 612.3,112.8 613.2,112.7 614.1,112.6 615.0,112.5 615.9,112.4 616.8,112.3 617.6,112.3 618.5,112.2 619.4,112.1 620.3,112.0 621.2,111.9 622.1,111.8 623.0,111.7 623.9,111.7 624.7,111.6 625.6,111.5 626.5,111.4 627.4,111.3 628.3,111.3 629.2,111.2 630.1,111.1 631.0,111.0 631.9,111.0 632.7,110.9 633.6,110.8 634.5,110.8 635.4,110.7 636.3,110.6 637.2,110.5 638.1,110.5 639.0,110.4 639.9,110.4 640.7,110.3 641.6,110.2 642.5,110.2 643.4,110.1 644.3,110.0 645.2,110.0 646.1,109.9 647.0,109.9 647.8,109.8 648.7,109.7 649.6,109.7 650.5,109.6 651.4,109.6 652.3,109.5 653.2,109.5 654.1,109.4 655.0,109.4 655.8,109.3 656.7,109.2 657.6,109.2 658.5,109.1 659.4,109.1 660.3,109.0 661.2,109.0 662.1,108.9 662.9,108.9 663.8,108.8 664.7,108.8 665.6,108.8 666.5,108.7" fill="none" stroke="#d9822b" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<polyline points="400.0,92.9 400.9,92.8 401.8,92.8 402.7,92.7 403.6,92.7 404.4,92.6 405.3,92.6 406.2,92.5 407.1,92.4 408.0,92.4 408.9,92.3 409.8,92.3 410.7,92.2 411.5,92.1 412.4,92.1 413.3,92.0 414.2,91.9 415.1,91.9 416.0,91.8 416.9,91.7 417.8,91.7 418.7,91.6 419.5,91.5 420.4,91.4 421.3,91.4 422.2,91.3 423.1,91.2 424.0,91.1 424.9,91.0 425.8,91.0 426.6,90.9 427.5,90.8 428.4,90.7 429.3,90.6 430.2,90.5 431.1,90.5 432.0,90.4 432.9,90.3 433.8,90.2 434.6,90.1 435.5,90.0 436.4,89.9 437.3,89.8 438.2,89.7 439.1,89.6 440.0,89.5 440.9,89.4 441.8,89.2 442.6,89.1 443.5,89.0 444.4,88.9 445.3,88.8 446.2,88.7 447.1,88.5 448.0,88.4 448.9,88.3 449.7,88.1 450.6,88.0 451.5,87.9 452.4,87.7 453.3,87.6 454.2,87.4 455.1,87.3 456.0,87.1 456.9,87.0 457.7,86.8 458.6,86.7 459.5,86.5 460.4,86.3 461.3,86.1 462.2,86.0 463.1,85.8 464.0,85.6 464.8,85.4 465.7,85.2 466.6,85.0 467.5,84.8 468.4,84.6 469.3,84.4 470.2,84.1 471.1,83.9 472.0,83.7 472.8,83.4 473.7,83.2 474.6,82.9 475.5,82.7 476.4,82.4 477.3,82.1 478.2,81.8 479.1,81.5 479.9,81.2 480.8,80.9 481.7,80.6 482.6,80.2 483.5,79.9 484.4,79.5 485.3,79.2 486.2,78.8 487.1,78.4 487.9,78.0 488.8,77.6 489.7,77.1 490.6,76.7 491.5,76.2 492.4,75.7 493.3,75.2 494.2,74.7 495.1,74.2 495.9,73.6 496.8,73.0 497.7,72.4 498.6,71.8 499.5,71.1 500.4,70.4 501.3,69.7 502.2,68.9 503.0,68.2 503.9,67.3 504.8,66.5 505.7,65.6 506.6,64.7 507.5,63.7 508.4,62.7 509.3,61.7 510.2,60.6 511.0,59.4 511.9,58.2 512.8,57.0 513.7,55.7 514.6,54.4 515.5,53.1 516.4,51.7 517.3,50.3 518.1,48.9 519.0,47.6 519.9,46.3 520.8,45.1 521.7,44.1 522.6,43.3 523.5,42.8 524.4,42.8 525.3,43.4 526.1,44.8 527.0,47.2 527.9,50.8 528.8,55.8 529.7,62.2 530.6,70.2 531.5,79.6 532.4,90.0 533.2,101.0 534.1,112.0 535.0,122.4 535.9,131.8 536.8,139.8 537.7,146.2 538.6,151.2 539.5,154.8 540.4,157.2 541.2,158.6 542.1,159.2 543.0,159.2 543.9,158.7 544.8,157.9 545.7,156.9 546.6,155.7 547.5,154.4 548.4,153.1 549.2,151.7 550.1,150.3 551.0,148.9 551.9,147.6 552.8,146.3 553.7,145.0 554.6,143.8 555.5,142.6 556.3,141.4 557.2,140.3 558.1,139.3 559.0,138.3 559.9,137.3 560.8,136.4 561.7,135.5 562.6,134.7 563.5,133.8 564.3,133.1 565.2,132.3 566.1,131.6 567.0,130.9 567.9,130.2 568.8,129.6 569.7,129.0 570.6,128.4 571.4,127.8 572.3,127.3 573.2,126.8 574.1,126.3 575.0,125.8 575.9,125.3 576.8,124.9 577.7,124.4 578.6,124.0 579.4,123.6 580.3,123.2 581.2,122.8 582.1,122.5 583.0,122.1 583.9,121.8 584.8,121.4 585.7,121.1 586.5,120.8 587.4,120.5 588.3,120.2 589.2,119.9 590.1,119.6 591.0,119.3 591.9,119.1 592.8,118.8 593.7,118.6 594.5,118.3 595.4,118.1 596.3,117.9 597.2,117.6 598.1,117.4 599.0,117.2 599.9,117.0 600.8,116.8 601.7,116.6 602.5,116.4 603.4,116.2 604.3,116.0 605.2,115.9 606.1,115.7 607.0,115.5 607.9,115.3 608.8,115.2 609.6,115.0 610.5,114.9 611.4,114.7 612.3,114.6 613.2,114.4 614.1,114.3 615.0,114.1 615.9,114.0 616.8,113.9 617.6,113.7 618.5,113.6 619.4,113.5 620.3,113.3 621.2,113.2 622.1,113.1 623.0,113.0 623.9,112.9 624.7,112.8 625.6,112.6 626.5,112.5 627.4,112.4 628.3,112.3 629.2,112.2 630.1,112.1 631.0,112.0 631.9,111.9 632.7,111.8 633.6,111.7 634.5,111.6 635.4,111.5 636.3,111.5 637.2,111.4 638.1,111.3 639.0,111.2 639.9,111.1 640.7,111.0 641.6,111.0 642.5,110.9 643.4,110.8 644.3,110.7 645.2,110.6 646.1,110.6 647.0,110.5 647.8,110.4 648.7,110.3 649.6,110.3 650.5,110.2 651.4,110.1 652.3,110.1 653.2,110.0 654.1,109.9 655.0,109.9 655.8,109.8 656.7,109.7 657.6,109.7 658.5,109.6 659.4,109.6 660.3,109.5 661.2,109.4 662.1,109.4 662.9,109.3 663.8,109.3 664.7,109.2 665.6,109.2 666.5,109.1" fill="none" stroke="#8e4ec6" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<polyline points="554.0,153.3 554.4,152.3 554.8,151.4 555.2,150.6 555.5,149.8 555.9,148.9 556.3,148.2 556.7,147.4 557.0,146.7 557.4,146.0 557.8,145.3 558.2,144.6 558.5,144.0 558.9,143.3 559.3,142.7 559.7,142.1 560.0,141.6 560.4,141.0 560.8,140.5 561.2,139.9 561.5,139.4 561.9,138.9 562.3,138.4 562.7,137.9 563.0,137.5 563.4,137.0 563.8,136.6 564.2,136.2 564.5,135.7 564.9,135.3 565.3,134.9 565.7,134.5 566.0,134.1 566.4,133.8 566.8,133.4 567.2,133.0 567.5,132.7 567.9,132.3 568.3,132.0 568.7,131.7 569.0,131.4 569.4,131.0 569.8,130.7 570.2,130.4 570.5,130.1 570.9,129.9 571.3,129.6 571.7,129.3 572.0,129.0 572.4,128.7 572.8,128.5 573.2,128.2 573.5,128.0 573.9,127.7 574.3,127.5 574.7,127.2 575.0,127.0 575.4,126.8 575.8,126.5 576.2,126.3 576.5,126.1 576.9,125.9 577.3,125.7 577.7,125.5 578.0,125.3 578.4,125.1 578.8,124.9 579.2,124.7 579.5,124.5 579.9,124.3 580.3,124.1 580.7,123.9 581.0,123.7 581.4,123.6 581.8,123.4 582.2,123.2 582.5,123.0 582.9,122.9 583.3,122.7 583.7,122.6 584.0,122.4 584.4,122.2 584.8,122.1 585.2,121.9 585.5,121.8 585.9,121.6 586.3,121.5 586.7,121.3 587.0,121.2 587.4,121.1 587.8,120.9 588.2,120.8 588.5,120.7 588.9,120.5 589.3,120.4 589.7,120.3 590.0,120.1 590.4,120.0 590.8,119.9 591.1,119.8 591.5,119.6 591.9,119.5 592.3,119.4 592.6,119.3 593.0,119.2 593.4,119.1 593.8,119.0 594.1,118.8 594.5,118.7 594.9,118.6 595.3,118.5 595.6,118.4 596.0,118.3 596.4,118.2 596.8,118.1 597.1,118.0 597.5,117.9 597.9,117.8 598.3,117.7 598.6,117.6 599.0,117.5 599.4,117.4 599.8,117.3 600.1,117.2 600.5,117.2 600.9,117.1 601.3,117.0 601.6,116.9 602.0,116.8 602.4,116.7 602.8,116.6 603.1,116.5 603.5,116.5 603.9,116.4 604.3,116.3 604.6,116.2 605.0,116.1 605.4,116.1 605.8,116.0 606.1,115.9 606.5,115.8 606.9,115.8 607.3,115.7 607.6,115.6 608.0,115.5 608.4,115.5 608.8,115.4 609.1,115.3 609.5,115.2 609.9,115.2 610.3,115.1 610.6,115.0 611.0,115.0 611.4,114.9 611.8,114.8 612.1,114.8 612.5,114.7 612.9,114.6 613.3,114.6 613.6,114.5 614.0,114.5 614.4,114.4 614.8,114.3 615.1,114.3 615.5,114.2 615.9,114.1 616.3,114.1 616.6,114.0 617.0,114.0 617.4,113.9 617.8,113.9 618.1,113.8 618.5,113.7 618.9,113.7 619.3,113.6 619.6,113.6 620.0,113.5 620.4,113.5 620.8,113.4 621.1,113.4 621.5,113.3 621.9,113.3 622.3,113.2 622.6,113.2 623.0,113.1 623.4,113.1 623.8,113.0 624.1,113.0 624.5,112.9 624.9,112.9 625.3,112.8 625.6,112.8 626.0,112.7 626.4,112.7 626.8,112.6 627.1,112.6 627.5,112.5 627.9,112.5 628.3,112.4 628.6,112.4 629.0,112.3 629.4,112.3 629.8,112.3 630.1,112.2 630.5,112.2 630.9,112.1 631.3,112.1 631.6,112.0 632.0,112.0 632.4,112.0 632.8,111.9 633.1,111.9 633.5,111.8 633.9,111.8 634.3,111.8 634.6,111.7 635.0,111.7 635.4,111.6 635.8,111.6 636.1,111.6 636.5,111.5 636.9,111.5 637.3,111.4 637.6,111.4 638.0,111.4 638.4,111.3 638.8,111.3 639.1,111.3 639.5,111.2 639.9,111.2 640.3,111.2 640.6,111.1 641.0,111.1 641.4,111.0 641.8,111.0 642.1,111.0 642.5,110.9 642.9,110.9 643.3,110.9 643.6,110.8 644.0,110.8 644.4,110.8 644.8,110.7 645.1,110.7 645.5,110.7 645.9,110.6 646.3,110.6 646.6,110.6 647.0,110.6 647.4,110.5 647.8,110.5 648.1,110.5 648.5,110.4 648.9,110.4 649.3,110.4 649.6,110.3 650.0,110.3 650.4,110.3 650.8,110.2 651.1,110.2 651.5,110.2 651.9,110.2 652.3,110.1 652.6,110.1 653.0,110.1 653.4,110.0 653.8,110.0 654.1,110.0 654.5,110.0 654.9,109.9 655.3,109.9 655.6,109.9 656.0,109.9 656.4,109.8 656.8,109.8 657.1,109.8 657.5,109.7 657.9,109.7 658.3,109.7 658.6,109.7 659.0,109.6 659.4,109.6 659.8,109.6 660.1,109.6 660.5,109.5 660.9,109.5 661.3,109.5 661.6,109.5 662.0,109.4 662.4,109.4 662.8,109.4 663.1,109.4 663.5,109.3 663.9,109.3 664.3,109.3 664.6,109.3 665.0,109.2 665.4,109.2 665.8,109.2 666.1,109.2 666.5,109.2" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="400.0,92.8 400.4,92.8 400.7,92.8 401.1,92.8 401.5,92.8 401.9,92.7 402.2,92.7 402.6,92.7 403.0,92.7 403.4,92.6 403.7,92.6 404.1,92.6 404.5,92.6 404.9,92.5 405.2,92.5 405.6,92.5 406.0,92.5 406.4,92.4 406.7,92.4 407.1,92.4 407.5,92.4 407.9,92.3 408.2,92.3 408.6,92.3 409.0,92.3 409.4,92.2 409.7,92.2 410.1,92.2 410.5,92.1 410.9,92.1 411.2,92.1 411.6,92.1 412.0,92.0 412.4,92.0 412.7,92.0 413.1,92.0 413.5,91.9 413.9,91.9 414.2,91.9 414.6,91.8 415.0,91.8 415.4,91.8 415.7,91.8 416.1,91.7 416.5,91.7 416.9,91.7 417.2,91.6 417.6,91.6 418.0,91.6 418.4,91.5 418.7,91.5 419.1,91.5 419.5,91.4 419.9,91.4 420.2,91.4 420.6,91.4 421.0,91.3 421.4,91.3 421.7,91.3 422.1,91.2 422.5,91.2 422.9,91.2 423.2,91.1 423.6,91.1 424.0,91.1 424.4,91.0 424.7,91.0 425.1,91.0 425.5,90.9 425.9,90.9 426.2,90.8 426.6,90.8 427.0,90.8 427.4,90.7 427.7,90.7 428.1,90.7 428.5,90.6 428.9,90.6 429.2,90.6 429.6,90.5 430.0,90.5 430.4,90.4 430.7,90.4 431.1,90.4 431.5,90.3 431.9,90.3 432.2,90.2 432.6,90.2 433.0,90.2 433.4,90.1 433.7,90.1 434.1,90.0 434.5,90.0 434.9,90.0 435.2,89.9 435.6,89.9 436.0,89.8 436.4,89.8 436.7,89.7 437.1,89.7 437.5,89.7 437.9,89.6 438.2,89.6 438.6,89.5 439.0,89.5 439.4,89.4 439.7,89.4 440.1,89.3 440.5,89.3 440.9,89.2 441.2,89.2 441.6,89.1 442.0,89.1 442.4,89.0 442.7,89.0 443.1,88.9 443.5,88.9 443.9,88.8 444.2,88.8 444.6,88.7 445.0,88.7 445.4,88.6 445.7,88.6 446.1,88.5 446.5,88.5 446.9,88.4 447.2,88.4 447.6,88.3 448.0,88.3 448.4,88.2 448.7,88.1 449.1,88.1 449.5,88.0 449.9,88.0 450.2,87.9 450.6,87.9 451.0,87.8 451.4,87.7 451.7,87.7 452.1,87.6 452.5,87.5 452.9,87.5 453.2,87.4 453.6,87.4 454.0,87.3 454.4,87.2 454.7,87.2 455.1,87.1 455.5,87.0 455.9,87.0 456.2,86.9 456.6,86.8 457.0,86.8 457.4,86.7 457.7,86.6 458.1,86.5 458.5,86.5 458.9,86.4 459.2,86.3 459.6,86.2 460.0,86.2 460.4,86.1 460.7,86.0 461.1,85.9 461.5,85.9 461.9,85.8 462.2,85.7 462.6,85.6 463.0,85.5 463.4,85.5 463.7,85.4 464.1,85.3 464.5,85.2 464.9,85.1 465.2,85.0 465.6,84.9 466.0,84.8 466.4,84.8 466.7,84.7 467.1,84.6 467.5,84.5 467.9,84.4 468.2,84.3 468.6,84.2 469.0,84.1 469.4,84.0 469.7,83.9 470.1,83.8 470.5,83.7 470.9,83.6 471.2,83.5 471.6,83.4 472.0,83.3 472.4,83.2 472.7,83.0 473.1,82.9 473.5,82.8 473.9,82.7 474.2,82.6 474.6,82.5 475.0,82.4 475.4,82.2 475.7,82.1 476.1,82.0 476.5,81.9 476.8,81.7 477.2,81.6 477.6,81.5 478.0,81.3 478.3,81.2 478.7,81.1 479.1,80.9 479.5,80.8 479.8,80.7 480.2,80.5 480.6,80.4 481.0,80.2 481.3,80.1 481.7,79.9 482.1,79.8 482.5,79.6 482.8,79.4 483.2,79.3 483.6,79.1 484.0,79.0 484.3,78.8 484.7,78.6 485.1,78.4 485.5,78.3 485.8,78.1 486.2,77.9 486.6,77.7 487.0,77.5 487.3,77.3 487.7,77.1 488.1,76.9 488.5,76.7 488.8,76.5 489.2,76.3 489.6,76.1 490.0,75.9 490.3,75.7 490.7,75.5 491.1,75.2 491.5,75.0 491.8,74.8 492.2,74.5 492.6,74.3 493.0,74.0 493.3,73.8 493.7,73.5 494.1,73.3 494.5,73.0 494.8,72.7 495.2,72.4 495.6,72.1 496.0,71.9 496.3,71.6 496.7,71.3 497.1,71.0 497.5,70.6 497.8,70.3 498.2,70.0 498.6,69.7 499.0,69.3 499.3,69.0 499.7,68.6 500.1,68.2 500.5,67.9 500.8,67.5 501.2,67.1 501.6,66.7 502.0,66.3 502.3,65.8 502.7,65.4 503.1,65.0 503.5,64.5 503.8,64.1 504.2,63.6 504.6,63.1 505.0,62.6 505.3,62.1 505.7,61.5 506.1,61.0 506.5,60.4 506.8,59.9 507.2,59.3 507.6,58.7 508.0,58.0 508.3,57.4 508.7,56.7 509.1,56.0 509.5,55.3 509.8,54.6 510.2,53.8 510.6,53.1 511.0,52.2 511.3,51.4 511.7,50.6 512.1,49.7 512.5,48.7" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="530.0" y="18.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">imaginary part of the spectrum: −2ω/(a² + ω²) → −2/ω</text>
+<text x="599.9" y="129.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">−2/ω</text>
+<line x1="40.0" y1="275.9" x2="180.5" y2="275.9" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="182.5,275.9 176.5,272.9 176.5,278.9" fill="currentColor"/>
+<line x1="103.2" y1="303.0" x2="103.2" y2="223.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="103.2,221.0 100.2,227.0 106.2,227.0" fill="currentColor"/>
+<text x="188.5" y="275.9" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<line x1="100.2" y1="242.9" x2="106.2" y2="242.9" stroke="currentColor" stroke-width="1.2"/>
+<text x="97.2" y="233.9" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<polyline points="40.0,275.9 103.2,275.9 103.2,242.9 166.5,242.9" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="100.0" y="209.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">u(t)</text>
+<text x="215.0" y="270.0" font-size="18" text-anchor="middle" dominant-baseline="middle" fill="currentColor">=</text>
+<line x1="270.0" y1="275.9" x2="410.5" y2="275.9" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="412.5,275.9 406.5,272.9 406.5,278.9" fill="currentColor"/>
+<line x1="333.2" y1="303.0" x2="333.2" y2="223.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="333.2,221.0 330.2,227.0 336.2,227.0" fill="currentColor"/>
+<text x="418.5" y="275.9" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<line x1="330.2" y1="259.4" x2="336.2" y2="259.4" stroke="currentColor" stroke-width="1.2"/>
+<text x="327.2" y="250.4" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">½</text>
+<polyline points="270.0,259.4 396.5,259.4" fill="none" stroke="#1f9d55" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="330.0" y="209.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">½ (a constant)</text>
+<text x="445.0" y="270.0" font-size="18" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<line x1="500.0" y1="275.9" x2="660.5" y2="275.9" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="662.5,275.9 656.5,272.9 656.5,278.9" fill="currentColor"/>
+<line x1="573.2" y1="303.0" x2="573.2" y2="223.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="573.2,221.0 570.2,227.0 576.2,227.0" fill="currentColor"/>
+<text x="668.5" y="275.9" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<line x1="570.2" y1="259.4" x2="576.2" y2="259.4" stroke="currentColor" stroke-width="1.2"/>
+<text x="567.2" y="250.4" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">½</text>
+<polyline points="500.0,292.4 573.2,292.4 573.2,259.4 646.5,259.4" fill="none" stroke="#d9822b" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="570.0" y="209.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">½ sgn(t)</text>
+<text x="100.0" y="337.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">U(ω) =</text>
+<text x="330.0" y="337.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">π δ(ω)</text>
+<text x="445.0" y="337.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="570.0" y="337.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">1/(jω)</text>
+</svg>
+', 6) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg4-properties'), 1, 'Properties of the Fourier transform', '## Why we need properties
 
-As with Laplace, we use properties instead of integrating every time.
+In topic 1 we worked out about ten pairs by doing the integral each time. But exam signals are rarely that plain. They come delayed, squeezed, multiplied by a cosine, differentiated or convolved. Doing the full integral every time is slow and easy to get wrong.
+
+The **properties** are rules that say: "if you do *this* to the signal, *that* happens to its spectrum". With ten pairs and a dozen rules, you can build hundreds of transforms in a line or two, like making many shapes from a few Lego bricks.
+
+There is no need to memorise them blindly. Every property comes straight out of the definition in two or three lines, and each one has a plain physical meaning. We derive all of them below, one by one. Only at the end are they collected in a table for revision.
+
+```definition
+Throughout this lesson: $x(t) \leftrightarrow X(\omega)$, $x_1(t) \leftrightarrow X_1(\omega)$, $x_2(t) \leftrightarrow X_2(\omega)$, with
+$$X(\omega) = \int_{-\infty}^{\infty}x(t)e^{-j\omega t}dt, \qquad x(t) = \frac{1}{2\pi}\int_{-\infty}^{\infty}X(\omega)e^{j\omega t}d\omega$$
+New letters are named where they first appear: $t_0$ a time delay (s), $\omega_0$ a fixed frequency (rad/s), $a$ a plain number (scale factor).
+```
+
+## 1. Linearity
+
+The integral of a sum is the sum of the integrals, and a constant comes out of an integral:
+
+$$\int[a\,x_1(t) + b\,x_2(t)]e^{-j\omega t}dt = a\int x_1e^{-j\omega t}dt + b\int x_2e^{-j\omega t}dt = aX_1(\omega) + bX_2(\omega)$$
+
+```formula
+**Linearity:** $\;a\,x_1(t) + b\,x_2(t) \leftrightarrow a\,X_1(\omega) + b\,X_2(\omega)$
+```
+
+We already used this for $3 + 2\cos5t$ in topic 1.
+
+## 2. Time shift: a delay changes only the phase
+
+Shout across a valley and the echo comes back a second later. It is the **same** sound: same pitches, same loudness of each pitch. Only its timing has changed. So we expect a delay to leave the magnitude spectrum alone. Let us check.
+
+Find the transform of $x(t - t_0)$, the signal delayed by $t_0$ seconds. Substitute $u = t - t_0$, so $t = u + t_0$ and $dt = du$:
+
+$$\int x(t - t_0)e^{-j\omega t}dt = \int x(u)e^{-j\omega(u + t_0)}du = e^{-j\omega t_0}\int x(u)e^{-j\omega u}du = e^{-j\omega t_0}X(\omega)$$
+
+The factor $e^{-j\omega t_0}$ has size 1 at every frequency. So the **magnitude is unchanged**. Its angle is $-\omega t_0$, a straight line through the origin with slope $-t_0$. Why a straight line? A delay of $t_0$ seconds is a small part of a cycle for a slow sine and a large part of a cycle for a fast one. In angle, one cycle is $2\pi$, so a sine of frequency $\omega$ loses $\omega t_0$ radians: proportional to $\omega$.
+
+```formula
+**Time shift:** $\;x(t - t_0) \leftrightarrow e^{-j\omega t_0}X(\omega)$
+$|X|$ unchanged; the phase gets an extra $-\omega t_0$ (a straight line of slope $-t_0$).
+```
+
+![A delay leaves the magnitude spectrum unchanged and adds a straight-line phase −ωt0](fig:ss4-time-shift)
+
+```example A pulse that starts at zero
+:::given
+$x(t) = 1$ for $0 < t < 2$, 0 otherwise.
+:::find
+$X(\omega)$ using the shift rule.
+:::step It is the centred pulse of width 2 (topic 1: $\dfrac{2\sin\omega}{\omega}$) moved right by
+$t_0 = 1$
+:::step Multiply by $e^{-j\omega t_0}$
+$\ans{X(\omega) = e^{-j\omega}\dfrac{2\sin\omega}{\omega}}$
+:::answer
+Same magnitude $\left|\dfrac{2\sin\omega}{\omega}\right|$ as the centred pulse, extra phase $-\omega$. Check: $X(0) = 2$ = area ✓.
+```
+
+## 3. Time reversal and conjugation
+
+**Reversal.** Play a tape backwards: $x(-t)$. Substitute $u = -t$, so $dt = -du$, and the limits swap ($t = -\infty$ gives $u = +\infty$). The minus sign of $du$ swaps them back:
+
+$$\int x(-t)e^{-j\omega t}dt = \int_{-\infty}^{\infty}x(u)e^{+j\omega u}du = \int x(u)e^{-j(-\omega)u}du = X(-\omega)$$
+
+**Conjugation.** Take the complex conjugate (change every $j$ into $-j$) of the signal, $x^*(t)$. The conjugate can be pulled outside the integral if we also flip the $j$ in the exponent:
+
+$$\int x^*(t)e^{-j\omega t}dt = \left[\int x(t)e^{+j\omega t}dt\right]^* = [X(-\omega)]^*$$
+
+```formula
+**Time reversal:** $\;x(-t) \leftrightarrow X(-\omega)$ $\qquad$ **Conjugation:** $\;x^*(t) \leftrightarrow X^*(-\omega)$
+```
+
+## 4. Symmetry of the spectrum
+
+Real signals (a voltage, a current) are what we measure. The conjugation rule tells us something special about their spectra.
+
+**A real signal.** If $x(t)$ is real, then $x^*(t) = x(t)$. So their transforms are equal too: $X^*(-\omega) = X(\omega)$, or (taking the conjugate of both sides) $X(-\omega) = X^*(\omega)$. In words: the spectrum at $-\omega$ is the **mirror (conjugate)** of the spectrum at $+\omega$. So
+
+- $|X(-\omega)| = |X(\omega)|$: the **magnitude is even**;
+- $\angle X(-\omega) = -\angle X(\omega)$: the **phase is odd**;
+- equally, the real part of $X$ is even and the imaginary part is odd.
+
+Check with $e^{-at}u(t)$: $X(\omega) = \dfrac{1}{a + j\omega}$ and $X(-\omega) = \dfrac{1}{a - j\omega}$, which is indeed the conjugate ✓. This is why for real signals we often draw only $\omega \ge 0$: the negative side is just the mirror.
+
+**A real and even signal.** Break $e^{-j\omega t} = \cos\omega t - j\sin\omega t$:
+
+$$X(\omega) = \int x(t)\cos\omega t\,dt - j\int x(t)\sin\omega t\,dt$$
+
+If $x$ is even, then $x(t)\sin\omega t$ is **odd** (even × odd). An odd function has equal and opposite areas on the two sides of $t = 0$, so its total area is 0. The second integral vanishes:
+
+$$X(\omega) = \int x(t)\cos\omega t\,dt = 2\int_0^\infty x(t)\cos\omega t\,dt$$
+
+This is **real** (everything in it is real) and **even** in $\omega$ (because $\cos(-\omega t) = \cos\omega t$).
+
+**A real and odd signal.** Now $x(t)\cos\omega t$ is odd, so the **first** integral vanishes:
+
+$$X(\omega) = -j\int x(t)\sin\omega t\,dt = -2j\int_0^\infty x(t)\sin\omega t\,dt$$
+
+This is **purely imaginary**, and **odd** in $\omega$ (because $\sin(-\omega t) = -\sin\omega t$).
+
+Any real signal is an even part plus an odd part. So the even part makes the real part of $X$, and the odd part makes the imaginary part of $X$.
+
+![A real even signal has a real even spectrum; a real odd signal has an imaginary odd spectrum](fig:ss4-symmetry)
+
+```formula
+| $x(t)$ | $X(\omega)$ |
+|---|---|
+| real | $X(-\omega) = X^*(\omega)$: $\vert X\vert $ even, phase odd |
+| real and **even** | **real and even** |
+| real and **odd** | **imaginary and odd** |
+```
+
+```example Odd real pulse pair (GATE 2014)
+:::given
+$f(t) = +\tfrac12$ for $0 < t < T/2$, $-\tfrac12$ for $-T/2 < t < 0$, 0 elsewhere.
+:::find
+The nature of $F(\omega)$, and $F(\omega)$ itself.
+:::step Real, and $f(-t) = -f(t)$
+real and odd, so $F$ is imaginary and odd
+:::step Check: $F = -2j\displaystyle\int_0^{T/2}\tfrac12\sin\omega t\,dt = -j\left[\dfrac{-\cos\omega t}{\omega}\right]_0^{T/2}$
+$-j\,\dfrac{1 - \cos(\omega T/2)}{\omega}$
+:::answer
+$F(\omega) = -j\,\dfrac{1 - \cos(\omega T/2)}{\omega}$: **imaginary and odd** (change $\omega$ to $-\omega$ and it changes sign) ✓.
+```
+
+```example Mirror-image spectra (GATE 2016)
+:::given
+$X_1(\omega)$ is real-valued but **not** mirror-symmetric about $\omega = 0$, and $X_2(\omega) = X_1(-\omega)$ (the mirror image of $X_1$).
+:::find
+Are $x_1$, $x_2$ real? Is $x_1(t)x_2(t)$ real?
+:::step A real signal needs $X(-\omega) = X^*(\omega)$; for a real-valued plot that means a mirror-symmetric plot. $X_1$ is not
+$x_1(t)$ is **complex**; likewise $x_2(t)$
+:::step Conjugation rule: $x_1^*(t) \leftrightarrow X_1^*(-\omega)$; $X_1$ is real-valued, so this is
+$X_1(-\omega) = X_2(\omega)$
+:::step So
+$x_2(t) = x_1^*(t)$
+:::step Product
+$x_1x_2 = x_1x_1^* = |x_1(t)|^2$
+:::answer
+$x_1$ and $x_2$ are complex, but their product $|x_1|^2$ is **real** (and never negative).
+```
+
+```example x(t) + x(−t)
+:::given
+$x(t) = 1$ for $0 < t < 1$, 0 otherwise.
+:::find
+The transform of $y(t) = x(t) + x(-t)$.
+:::step $X(\omega) = \displaystyle\int_0^1e^{-j\omega t}dt$
+$\dfrac{1 - e^{-j\omega}}{j\omega}$
+:::step Reversal: $X(-\omega)$, put $-\omega$ for $\omega$
+$\dfrac{1 - e^{j\omega}}{-j\omega} = \dfrac{e^{j\omega} - 1}{j\omega}$
+:::step Add
+$\dfrac{e^{j\omega} - e^{-j\omega}}{j\omega} = \dfrac{2j\sin\omega}{j\omega}$
+:::answer
+$Y(\omega) = \dfrac{2\sin\omega}{\omega}$. Sense check: $x(t) + x(-t)$ is just the centred pulse $|t| < 1$, whose transform we found in topic 1 ✓. It is real because $y$ is even.
+```
+
+## 5. Time scaling: squeeze in time, stretch in frequency
+
+Play a tape at double speed. The song finishes in half the time, and every voice goes up in pitch (the "chipmunk" effect): every frequency is doubled. Squeezing in time stretches in frequency. Let us see exactly how.
+
+Find the transform of $x(at)$. First take $a > 0$. Substitute $u = at$, so $t = u/a$ and $dt = du/a$:
+
+$$\int x(at)e^{-j\omega t}dt = \frac{1}{a}\int x(u)e^{-j(\omega/a)u}du = \frac{1}{a}X\!\left(\frac{\omega}{a}\right)$$
+
+If $a < 0$, the substitution also swaps the limits (as in reversal), which brings in an extra minus sign: $-\dfrac1a X(\omega/a)$. Since $a$ is negative, $-\dfrac1a = \dfrac{1}{|a|}$. Both cases together:
+
+```formula
+**Time scaling:** $\;x(at) \leftrightarrow \dfrac{1}{|a|}X\!\left(\dfrac{\omega}{a}\right)$
+$|a| > 1$: the signal is squeezed, the spectrum is **stretched** (wider) and **lowered**. $|a| < 1$: the opposite.
+```
+
+**Why the $\dfrac{1}{|a|}$?** Squeezing $x(t)$ does not change its value at $t = 0$. Recall $x(0) = \dfrac{1}{2\pi}\times$(area under the spectrum). When the spectrum is stretched sideways by $a$, its area grows $a$ times, so its height must shrink by $\dfrac1a$ to keep the area, and $x(0)$, the same. This is also the general proof of "narrow in time, wide in frequency" from topic 1: whatever the shape, duration × bandwidth stays the same.
+
+![Halving the pulse width doubles the width of its spectrum and halves its height](fig:ss4-scaling)
+
+```example Scaling a known pair
+:::given
+$e^{-|t|} \leftrightarrow \dfrac{2}{1 + \omega^2}$ (topic 1, $a = 1$).
+:::find
+The transform of $e^{-3|t|}$ by scaling, and check it against Pair 3.
+:::step $e^{-3|t|} = x(3t)$, so $a = 3$: $\dfrac13X\!\left(\dfrac{\omega}{3}\right)$
+$\dfrac13\cdot\dfrac{2}{1 + \omega^2/9}$
+:::step Multiply top and bottom by 9
+$\dfrac13\cdot\dfrac{18}{9 + \omega^2}$
+:::step Simplify
+$\ans{\dfrac{6}{9 + \omega^2}}$
+:::answer
+$\dfrac{6}{9 + \omega^2}$, the same as Pair 3 with $a = 3$: $\dfrac{2a}{a^2 + \omega^2}$ ✓.
+```
+
+## 6. Frequency shift
+
+Multiply the signal by a spinning phasor $e^{j\omega_0t}$. In the integral the two exponents simply combine:
+
+$$\int e^{j\omega_0t}x(t)e^{-j\omega t}dt = \int x(t)e^{-j(\omega - \omega_0)t}dt = X(\omega - \omega_0)$$
+
+The whole spectrum slides to the right by $\omega_0$. Compare with the time shift: a shift in one domain is a multiplication by a phasor in the other. (This is duality at work.)
+
+```formula
+**Frequency shift:** $\;e^{j\omega_0t}x(t) \leftrightarrow X(\omega - \omega_0)$
+```
+
+```example A burst of a complex tone
+:::given
+$x(t) = e^{j10t}$ for $|t| < 1$, 0 otherwise.
+:::find
+$X(\omega)$.
+:::step It is $e^{j10t}$ times the pulse $|t| < 1$, whose transform is
+$\dfrac{2\sin\omega}{\omega}$
+:::step Shift right by $\omega_0 = 10$: put $\omega - 10$ for $\omega$
+$\ans{X(\omega) = \dfrac{2\sin(\omega - 10)}{\omega - 10}}$
+:::answer
+A sinc centred at $\omega = 10$ instead of 0, with peak 2 there. Sense check: the burst "contains" mostly the frequency 10 rad/s ✓.
+```
+
+## 7. Modulation: moving a spectrum up the band
+
+A radio station cannot send your voice (0 to 5 kHz) through the air directly, and if every station did so, all the voices would sit on top of each other. Instead each station **multiplies** the voice by its own cosine, the **carrier**, and the voice''s spectrum moves up next to the carrier frequency. Different stations use different carriers, so their spectra sit side by side without overlapping.
+
+The rule comes from Euler and the frequency shift. Since $\cos\omega_0t = \tfrac12e^{j\omega_0t} + \tfrac12e^{-j\omega_0t}$, each half shifts a copy of the spectrum, one up and one down:
+
+$$x(t)\cos\omega_0t \leftrightarrow \tfrac12X(\omega - \omega_0) + \tfrac12X(\omega + \omega_0)$$
+
+```formula
+**Modulation:** $\;x(t)\cos\omega_0t \leftrightarrow \tfrac12[X(\omega - \omega_0) + X(\omega + \omega_0)]$
+$\qquad\qquad\;\; x(t)\sin\omega_0t \leftrightarrow \tfrac{1}{2j}[X(\omega - \omega_0) - X(\omega + \omega_0)]$
+Two copies of the spectrum, at $+\omega_0$ and $-\omega_0$, each at **half** height.
+```
+
+![Multiplying by cos ω0t places two half-height copies of the spectrum at ±ω0](fig:ss4-modulation)
+
+```example Highest frequency after modulation (GATE 2016)
+:::given
+A signal band-limited to 5 kHz is multiplied by $\cos(2000\pi t)$.
+:::find
+The maximum frequency in the product.
+:::step $\cos(2000\pi t) = \cos(2\pi\times1000\,t)$
+carrier $f_0 = 1$ kHz
+:::step The spectrum $-5$ to $+5$ kHz is copied, centred at $\pm1$ kHz; the right copy spans
+$1 - 5 = -4$ to $1 + 5 = 6$ kHz
+:::answer
+**6 kHz**. Sense check: the highest frequency after modulation is the carrier plus the highest frequency of the signal.
+```
+
+## 8. Differentiation in time
+
+Differentiate the synthesis formula with respect to $t$. Only $e^{j\omega t}$ depends on $t$, and its derivative is $j\omega\,e^{j\omega t}$:
+
+$$\frac{dx}{dt} = \frac{1}{2\pi}\int[j\omega X(\omega)]e^{j\omega t}d\omega$$
+
+This has exactly the form of an inverse transform, with $j\omega X(\omega)$ in place of $X(\omega)$. So:
+
+```formula
+**Differentiation:** $\;\dfrac{dx}{dt} \leftrightarrow j\omega X(\omega), \qquad \dfrac{d^nx}{dt^n} \leftrightarrow (j\omega)^nX(\omega)$
+```
+
+**Meaning.** The factor $|j\omega| = \omega$ grows with frequency. So differentiating **boosts high frequencies** and kills DC ($\omega = 0$ gives 0). That is why a differentiator makes sharp edges sharper and makes noise worse.
+
+```example Differentiate a pulse: check by impulses
+:::given
+$x(t) = 1$ for $|t| < 1$, so $X = \dfrac{2\sin\omega}{\omega}$.
+:::find
+The transform of $dx/dt$ two ways.
+:::step By the rule: $j\omega\cdot\dfrac{2\sin\omega}{\omega}$
+$2j\sin\omega$
+:::step Directly: $dx/dt$ is a jump up at $t = -1$ and down at $t = +1$
+$\delta(t + 1) - \delta(t - 1)$
+:::step Transform each impulse (time shift)
+$e^{j\omega} - e^{-j\omega}$
+:::step Euler
+$2j\sin\omega$
+:::answer
+Both ways give $2j\sin\omega$ ✓. (The same check on the step: $j\omega\left[\pi\delta(\omega) + \dfrac{1}{j\omega}\right] = 0 + 1 = 1$, the transform of $\delta(t) = du/dt$ ✓, because $\omega\delta(\omega) = 0$.)
+```
+
+```example Even signal and its derivative (GATE 2014)
+:::given
+$x(t)$ is real and even; $y(t) = dx/dt$.
+:::find
+The nature of $X(\omega)$ and $Y(\omega)$.
+:::step Real and even
+$X(\omega)$ real and even
+:::step $Y = j\omega X$: $j$ × (real)
+$Y(\omega)$ imaginary
+:::answer
+$X$ is real, $Y$ is imaginary (and odd). It agrees with symmetry: the derivative of an even signal is odd.
+```
+
+## 9. Multiplication by $t$ (differentiation in frequency)
+
+Now differentiate the **analysis** formula with respect to $\omega$. Only $e^{-j\omega t}$ depends on $\omega$, and its derivative is $-jt\,e^{-j\omega t}$:
+
+$$\frac{dX}{d\omega} = \int x(t)(-jt)e^{-j\omega t}dt = -j\int[t\,x(t)]e^{-j\omega t}dt$$
+
+So the transform of $t\,x(t)$ is $\dfrac{1}{-j}\dfrac{dX}{d\omega} = j\dfrac{dX}{d\omega}$.
+
+```formula
+**Multiplication by $t$:** $\;t\,x(t) \leftrightarrow j\dfrac{dX}{d\omega}$
+**Slope at zero:** $\;\dfrac{dX}{d\omega}\Big|_{\omega=0} = -j\displaystyle\int t\,x(t)\,dt$. For an **even** $x(t)$ this is **zero**.
+```
+
+The slope rule is the first line with $\omega = 0$ put in. For an even $x$, $t\,x(t)$ is odd, so its area is 0.
+
+```example t times an exponential
+:::given
+$e^{-at}u(t) \leftrightarrow \dfrac{1}{a + j\omega}$.
+:::find
+The transform of $t\,e^{-at}u(t)$.
+:::step Write $\dfrac{1}{a + j\omega} = (a + j\omega)^{-1}$; differentiate (chain rule, inner derivative $j$)
+$\dfrac{dX}{d\omega} = -j(a + j\omega)^{-2}$
+:::step Multiply by $j$
+$j\cdot(-j)(a + j\omega)^{-2}$
+:::step $j\times(-j) = -j^2 = 1$
+$\ans{\dfrac{1}{(a + j\omega)^2}}$
+:::answer
+$t\,e^{-at}u(t) \leftrightarrow \dfrac{1}{(a + j\omega)^2}$. Check: $X(0) = 1/a^2$, and the area $\int_0^\infty te^{-at}dt = 1/a^2$ ✓.
+```
+
+```example Reading x(t) back (GATE 2017 type)
+:::given
+$X(\omega) = \dfrac{1}{(10 + j\omega)^2}$.
+:::find
+$\ln x(t)$ at $t = 1$.
+:::step From the pair above with $a = 10$
+$x(t) = t\,e^{-10t}u(t)$
+:::step At $t = 1$
+$x(1) = 1\times e^{-10}$
+:::step Natural log
+$\ln e^{-10} = -10$
+:::answer
+$\ln x(1) = -10$.
+```
+
+```example Slope at ω = 0 (GATE 2024)
+:::given
+$x(t) = e^{-t^4}\cos t$ for all $t$.
+:::find
+$\dfrac{dX}{d\omega}$ at $\omega = 0$.
+:::step $e^{-t^4}$ is even, $\cos t$ is even; even × even
+$x(t)$ is even
+:::step Slope rule: $-j\displaystyle\int t\,x(t)\,dt$; $t\,x(t)$ is odd
+the integral is 0
+:::answer
+**0.0**. No need to find $X(\omega)$ (it has no simple form): symmetry settles it.
+```
+
+```example Even signal with dF/dω = −ωF (GATE 2019)
+:::given
+$f(t)$ is even, $F(0) = 1$, and $\dfrac{dF}{d\omega} = -\omega F(\omega)$.
+:::find
+$f(0)$.
+:::step Try $F = e^{-\omega^2/2}$: its derivative is $-\omega e^{-\omega^2/2}$, and $F(0) = 1$
+$F(\omega) = e^{-\omega^2/2}$ (a bell curve)
+:::step $f(0) = \dfrac{1}{2\pi}\displaystyle\int F\,d\omega$; the bell-curve area is a standard result
+$\displaystyle\int_{-\infty}^{\infty}e^{-\omega^2/2}d\omega = \sqrt{2\pi} = 2.507$
+:::step $f(0) = 2.507/(2\times3.1416)$
+$2.507/6.283 = 0.399$
+:::answer
+$f(0) = \dfrac{1}{\sqrt{2\pi}} \approx 0.4$, which is **less than 1**.
+```
+
+## 10. Convolution becomes multiplication
+
+This is the most useful property of all, because the output of an LTI system is the convolution $y = x * h$ (chapter 2), and convolution is a hard integral of "flip and slide". Let us see what the transform does to it. Write $y(t) = \displaystyle\int x_1(\tau)x_2(t - \tau)d\tau$ and transform:
+
+$$Y(\omega) = \int\left[\int x_1(\tau)x_2(t - \tau)d\tau\right]e^{-j\omega t}dt$$
+
+Swap the order of the two integrals (do $t$ first):
+
+$$Y(\omega) = \int x_1(\tau)\left[\int x_2(t - \tau)e^{-j\omega t}dt\right]d\tau$$
+
+The inner integral is the transform of $x_2$ delayed by $\tau$. By the time-shift rule it is $e^{-j\omega\tau}X_2(\omega)$. $X_2(\omega)$ does not depend on $\tau$, so it comes out:
+
+$$Y(\omega) = X_2(\omega)\int x_1(\tau)e^{-j\omega\tau}d\tau = X_1(\omega)X_2(\omega)$$
+
+```formula
+**Convolution:** $\;x_1(t) * x_2(t) \leftrightarrow X_1(\omega)\,X_2(\omega)$
+For a system: $\;y = x * h \;\Rightarrow\; Y(\omega) = X(\omega)H(\omega)$.
+```
+
+The messy flip-and-slide in time becomes a simple product in frequency. This is the main reason engineers study systems in the frequency domain (topic 3).
+
+```example Triangle from two rectangles
+:::given
+$x(t) = 1$ for $|t| < 1$. Convolving $x$ with itself gives a triangle of height 2 at $t = 0$ falling to 0 at $t = \pm2$ (the overlap of two width-2 boxes is $2 - |t|$).
+:::find
+The transform of the triangle.
+:::step $X(\omega) = \dfrac{2\sin\omega}{\omega}$; convolution → product
+$X(\omega)\cdot X(\omega)$
+:::step Square
+$\ans{\dfrac{4\sin^2\omega}{\omega^2}}$
+:::answer
+Triangle ↔ $\dfrac{4\sin^2\omega}{\omega^2}$. Check: at $\omega = 0$ it is 4, and the triangle''s area is $\tfrac12\times4\times2 = 4$ ✓. It is never negative: a sinc squared.
+```
+
+```example Scaled pulses convolved (GATE 2014)
+:::given
+$x(t) = 1$ for $|t| < 1$, $X(\omega) = \dfrac{2\sin\omega}{\omega}$; $y(t) = x(2t) * x(t/2)$.
+:::find
+$Y(\omega)$.
+:::step $x(2t)$: $a = 2$, so $\dfrac12X(\omega/2) = \dfrac12\cdot\dfrac{2\sin(\omega/2)}{\omega/2}$
+$\dfrac{2\sin(\omega/2)}{\omega}$
+:::step $x(t/2)$: $a = \tfrac12$, so $2X(2\omega) = 2\cdot\dfrac{2\sin2\omega}{2\omega}$
+$\dfrac{2\sin2\omega}{\omega}$
+:::step Convolution → product: $\dfrac{2\sin(\omega/2)}{\omega}\times\dfrac{2\sin2\omega}{\omega}$
+$\ans{\dfrac{4}{\omega^2}\sin\dfrac\omega2\sin2\omega}$
+:::answer
+$Y(\omega) = \dfrac{4}{\omega^2}\sin\left(\dfrac\omega2\right)\sin(2\omega)$. Check: $x(2t)$ has area 1 and $x(t/2)$ has area 4, so $Y(0)$ should be $1\times4 = 4$; and $\dfrac{4}{\omega^2}\cdot\dfrac{\omega}{2}\cdot2\omega = 4$ ✓.
+```
+
+**Integration, as a bonus.** The running integral $\displaystyle\int_{-\infty}^{t}x(\tau)d\tau$ is the convolution $x * u$, because $u(t - \tau)$ is 1 exactly for $\tau < t$. So its transform is $X(\omega)\left[\pi\delta(\omega) + \dfrac{1}{j\omega}\right] = \dfrac{X(\omega)}{j\omega} + \pi X(0)\delta(\omega)$ (an impulse only picks the value at $\omega = 0$). Integration is the opposite of differentiation: it divides by $j\omega$ and so **weakens** high frequencies.
+
+## 11. Multiplication becomes convolution
+
+The mirror image of property 10. Transform a product $x_1(t)x_2(t)$, and write $x_1$ by its synthesis formula (with $u$ as the frequency variable):
+
+$$\int x_1x_2e^{-j\omega t}dt = \int\left[\frac{1}{2\pi}\int X_1(u)e^{jut}du\right]x_2(t)e^{-j\omega t}dt$$
+
+Swap the order:
+
+$$= \frac{1}{2\pi}\int X_1(u)\left[\int x_2(t)e^{-j(\omega - u)t}dt\right]du = \frac{1}{2\pi}\int X_1(u)X_2(\omega - u)du$$
+
+The last integral is the convolution of the two spectra.
+
+```formula
+**Multiplication:** $\;x_1(t)\,x_2(t) \leftrightarrow \dfrac{1}{2\pi}X_1(\omega) * X_2(\omega)$
+```
+
+Modulation is a special case. With $x_2 = \cos\omega_0t$, $X_2 = \pi[\delta(\omega - \omega_0) + \delta(\omega + \omega_0)]$. Convolving with an impulse just shifts a copy, so the result is $\dfrac{1}{2\pi}\cdot\pi[X_1(\omega - \omega_0) + X_1(\omega + \omega_0)]$, exactly the modulation rule ✓.
+
+**A useful fact.** If $x(t)$ has no frequencies above $W$, then $x^2(t)$ has spectrum $\dfrac{1}{2\pi}X * X$. Two spectra each of half-width $W$ convolve into one of half-width $2W$. So **squaring a signal doubles its highest frequency**. (This matters for the sampling rate in chapter 6.)
+
+## 12. Duality (from topic 1)
+
+We derived it in topic 1 by swapping the names $t$ and $\omega$ in the inverse formula: if $x(t) \leftrightarrow X(\omega)$ then $X(t) \leftrightarrow 2\pi x(-\omega)$. It is a property too: every pair gives a second pair for free.
+
+```example A pair from duality
+:::given
+$e^{-|t|} \leftrightarrow \dfrac{2}{1 + \omega^2}$.
+:::find
+The transform of $\dfrac{2}{1 + t^2}$.
+:::step Here $X(t) = \dfrac{2}{1 + t^2}$, so its transform is $2\pi x(-\omega)$ with $x(t) = e^{-|t|}$
+$2\pi e^{-|-\omega|}$
+:::step $|-\omega| = |\omega|$
+$\ans{2\pi e^{-|\omega|}}$
+:::answer
+$\dfrac{2}{1 + t^2} \leftrightarrow 2\pi e^{-|\omega|}$. Check: area under $\dfrac{2}{1 + t^2}$ is $2\pi$ (using $\int\dfrac{dt}{1 + t^2} = \pi$), and the spectrum at $\omega = 0$ is $2\pi$ ✓.
+```
+
+## 13. The two area rules
+
+Put $\omega = 0$ in the analysis formula, and $t = 0$ in the synthesis formula:
+
+```formula
+$$X(0) = \int_{-\infty}^{\infty}x(t)\,dt, \qquad x(0) = \frac{1}{2\pi}\int_{-\infty}^{\infty}X(\omega)\,d\omega$$
+(If $x$ jumps at $t = 0$, the inverse gives the **average** of the values on the two sides.)
+```
+
+These two lines answer many questions without doing any transform at all.
+
+```example Area under the spectrum
+:::given
+$x(t) = 1$ for $-3 < t < 1$, 0 elsewhere.
+:::find
+$\displaystyle\int_{-\infty}^{\infty}X(\omega)\,d\omega$.
+:::step Area rule: $\int X\,d\omega = 2\pi x(0)$; $t = 0$ lies inside the pulse
+$x(0) = 1$
+:::step Multiply
+$2\pi\times1 = 2\pi$
+:::answer
+$2\pi \approx 6.28$. No need to find $X(\omega)$ at all.
+```
+
+```example h(0) from a product of trig terms (GATE type)
+:::given
+$H(\omega) = \dfrac{2\cos\omega\,\sin2\omega}{\omega}$.
+:::find
+$h(0)$.
+:::step Product to sum: $2\sin A\cos B = \sin(A + B) + \sin(A - B)$, $A = 2\omega$, $B = \omega$
+$2\sin2\omega\cos\omega = \sin3\omega + \sin\omega$
+:::step So
+$H = \dfrac{\sin3\omega}{\omega} + \dfrac{\sin\omega}{\omega}$
+:::step Pulse rule (topic 1): height $A$ on $|t| < c$ ↔ $\dfrac{2A\sin c\omega}{\omega}$; here $2A = 1$
+$A = \tfrac12$, on $|t| < 3$ and on $|t| < 1$
+:::step $h(t)$ is the sum of the two pulses; at $t = 0$ both are on
+$h(0) = \tfrac12 + \tfrac12$
+:::answer
+$h(0) = 1$. Second way: each term has area $\pi$ (a standard integral, $\int\frac{\sin c\omega}{\omega}d\omega = \pi$), so $h(0) = \dfrac{\pi + \pi}{2\pi} = 1$ ✓.
+```
+
+**Largest value of $|X(\omega)|$.** If $x(t) \ge 0$ everywhere, then $|X(\omega)| = \left|\int x\,e^{-j\omega t}dt\right| \le \int x\,|e^{-j\omega t}|dt = \int x\,dt = X(0)$, because a sum of arrows pointing different ways is never longer than all of them laid end to end. So for a signal that is never negative, **the maximum of $|X|$ is at $\omega = 0$ and equals the area**. Example: $x(t) = 1 - t$ for $0 \le t \le 1$ (a ramp down) has area $\tfrac12$, so $|X|_{max} = 0.5$.
+
+## 14. Parseval''s (Rayleigh''s) energy theorem
+
+The **energy** of a signal is $E = \displaystyle\int|x(t)|^2dt$ (in joules if $x$ is a voltage across 1 Ω). Can we count the same energy from the spectrum? Write $|x|^2 = x\,x^*$, and write $x^*$ using the conjugate of the synthesis formula, $x^*(t) = \dfrac{1}{2\pi}\displaystyle\int X^*(\omega)e^{-j\omega t}d\omega$:
+
+$$E = \int x(t)\left[\frac{1}{2\pi}\int X^*(\omega)e^{-j\omega t}d\omega\right]dt$$
+
+Swap the order. The inner $t$-integral is then just $X(\omega)$:
+
+$$E = \frac{1}{2\pi}\int X^*(\omega)\left[\int x(t)e^{-j\omega t}dt\right]d\omega = \frac{1}{2\pi}\int X^*(\omega)X(\omega)\,d\omega = \frac{1}{2\pi}\int|X(\omega)|^2d\omega$$
+
+```formula
+**Parseval / Rayleigh energy theorem:**
+$$E = \int_{-\infty}^{\infty}|x(t)|^2dt = \frac{1}{2\pi}\int_{-\infty}^{\infty}|X(\omega)|^2d\omega = \int_{-\infty}^{\infty}|X(f)|^2df$$
+$|X(\omega)|^2/2\pi$ is the **energy spectral density**: the energy per unit of frequency.
+```
+
+It is like counting the money in a bank by adding up each customer''s balance, or by adding up each branch''s total: same money, two ways. (For periodic signals the same idea, with power and the series coefficients, was Parseval''s theorem in chapter 3.)
+
+![The same energy counted in time and in frequency; the band |ω| < a holds half of it](fig:ss4-parseval)
+
+```example Energy of e^(−at)u(t), both ways
+:::given
+$x(t) = e^{-at}u(t)$, $X = \dfrac{1}{a + j\omega}$.
+:::find
+$E$ in time and in frequency; and the share of energy below $\omega = a$.
+:::step Time: $\displaystyle\int_0^\infty e^{-2at}dt$
+$\dfrac{1}{2a}$
+:::step Frequency: $|X|^2 = \dfrac{1}{a^2 + \omega^2}$ and $\displaystyle\int_{-\infty}^{\infty}\frac{d\omega}{a^2 + \omega^2} = \frac1a\left[\tan^{-1}\frac\omega a\right]_{-\infty}^{\infty}$
+$\dfrac1a\left(\dfrac\pi2 + \dfrac\pi2\right) = \dfrac{\pi}{a}$
+:::step Divide by $2\pi$
+$E = \dfrac{\pi}{a}\cdot\dfrac{1}{2\pi} = \dfrac{1}{2a}$ ✓
+:::step Band $|\omega| < a$: $\dfrac1a[\tan^{-1}(1) - \tan^{-1}(-1)]$
+$\dfrac1a\cdot\dfrac{\pi}{2}$
+:::step Divide by $2\pi$
+$\dfrac{1}{4a}$
+:::answer
+$E = \dfrac{1}{2a}$ both ways, and the band below $\omega = a$ holds $\dfrac{1}{4a}$, which is **half** the energy.
+```
+
+```example Energy that is easy only in frequency
+:::given
+$x(t) = \dfrac{\sin Wt}{\pi t}$ with $W = 100\pi$ rad/s.
+:::find
+Its energy.
+:::step Spectrum: a box of height 1 for $|\omega| < W$, so $|X|^2$ is the same box; its area
+$2W = 200\pi$
+:::step Divide by $2\pi$
+$E = \dfrac{200\pi}{2\pi} = 100$
+:::answer
+$E = W/\pi = 100$. The time integral of $\dfrac{\sin^2Wt}{\pi^2t^2}$ is hard; in frequency it is one multiplication.
+```
+
+## All the properties together, for revision
+
+Every row was derived above.
 
 ```formula
 | Property | $x(t)$ | $X(\omega)$ |
@@ -8819,160 +10073,911 @@ As with Laplace, we use properties instead of integrating every time.
 | **Modulation** | $x(t)\cos\omega_0t$ | $\tfrac12[X(\omega - \omega_0) + X(\omega + \omega_0)]$ |
 | **Time scaling** | $x(at)$ | $\dfrac{1}{\vert a\vert }X\left(\dfrac\omega a\right)$ |
 | Time reversal | $x(-t)$ | $X(-\omega)$ |
+| Conjugation | $x^*(t)$ | $X^*(-\omega)$ |
 | Differentiation | $\dfrac{dx}{dt}$ | $j\omega X(\omega)$ |
+| Integration | $\int_{-\infty}^{t}x\,d\tau$ | $\dfrac{X(\omega)}{j\omega} + \pi X(0)\delta(\omega)$ |
 | Multiply by $t$ | $t\,x(t)$ | $j\dfrac{dX}{d\omega}$ |
 | **Convolution** | $x_1 * x_2$ | $X_1X_2$ |
 | Multiplication | $x_1x_2$ | $\dfrac{1}{2\pi}X_1 * X_2$ |
-| Parseval | $\int\vert x\vert ^2dt$ | $\dfrac{1}{2\pi}\int\vert X\vert ^2d\omega$ |
+| Duality | $X(t)$ | $2\pi x(-\omega)$ |
+| Areas | $X(0) = \int x\,dt$ | $x(0) = \dfrac{1}{2\pi}\int X\,d\omega$ |
+| Parseval (Rayleigh) | $\int\vert x\vert ^2dt$ | $\dfrac{1}{2\pi}\int\vert X\vert ^2d\omega$ |
 ```
-
-## Symmetry of the spectrum
-
-```formula
-| $x(t)$ | $X(\omega)$ |
-|---|---|
-| real | $X(-\omega) = X^*(\omega)$: $\vert X\vert $ even, phase odd |
-| real and **even** | **real and even** |
-| real and **odd** | **imaginary and odd** |
-```
-
-```example Odd real pulse pair
-:::given
-$f(t) = +\tfrac12$ for $0 < t < T/2$, $-\tfrac12$ for $-T/2 < t < 0$.
-:::find
-Nature of $F(\omega)$.
-:::step Real, and $f(-t) = -f(t)$
-real and odd
-:::answer
-$F(\omega)$ is **imaginary and odd**.
-```
-
-## Time scaling
-
-```example Scaled pulses convolved
-:::given
-$x(t)$ = rect of height 1 on $|t| < 1$, $X(\omega) = \dfrac{2\sin\omega}{\omega}$. Find the transform of $y = x(2t) * x(t/2)$.
-:::find
-$Y(\omega)$.
-:::step $x(2t)$: $\frac12X(\omega/2) = \frac12\cdot\dfrac{2\sin(\omega/2)}{\omega/2}$
-$\dfrac{2\sin(\omega/2)}{\omega}$
-:::step $x(t/2)$: $2X(2\omega) = 2\cdot\dfrac{2\sin2\omega}{2\omega}$
-$\dfrac{2\sin2\omega}{\omega}$
-:::step Convolution → product
-$\dfrac{4}{\omega^2}\sin\dfrac\omega2\sin2\omega$
-:::answer
-$Y(\omega) = \dfrac{4}{\omega^2}\sin\left(\dfrac\omega2\right)\sin(2\omega)$.
-```
-
-## Modulation: shifting a spectrum
-
-Multiplying a signal by $\cos\omega_0t$ copies its spectrum to $+\omega_0$ and $-\omega_0$ (each at half height).
-
-```example Highest frequency after modulation
-:::given
-A signal band-limited to 5 kHz is multiplied by $\cos(2000\pi t)$ (1 kHz).
-:::find
-Maximum frequency in the product.
-:::step Spectrum moves by ±1 kHz
-band now from 0 to $5 + 1$ kHz
-:::answer
-6 kHz.
-```
-
-## Derivatives in frequency
-
-$t\,x(t) \leftrightarrow j\,dX/d\omega$. So $\dfrac{dX}{d\omega}(0) = -j\int t\,x(t)\,dt$: for an **even** $x(t)$, $\int t\,x(t)\,dt = 0$, hence the slope of $X(\omega)$ at $\omega = 0$ is **zero**.
 
 ## How the exam asks it
 
+GATE likes three kinds of question here: a property applied in one line (delay, scaling, modulation), a symmetry question (real/imaginary, even/odd), and an "area" or "slope at zero" question that needs no transform at all.
+
 ```remember
 - Delay → phase factor $e^{-j\omega t_0}$; magnitude unchanged.
-- $x(at) \leftrightarrow \frac1{|a|}X(\omega/a)$: compress in time → expand in frequency.
-- Modulation by $\cos\omega_0t$ → spectrum copies at $\pm\omega_0$.
-- Real even ↔ real even; real odd ↔ imaginary odd.
-- Convolution ↔ product.
+- $x(at) \leftrightarrow \frac1{|a|}X(\omega/a)$: compress in time → expand in frequency (and lower it).
+- Modulation by $\cos\omega_0t$ → half-height copies at $\pm\omega_0$; highest frequency becomes $\omega_0$ + the signal''s highest.
+- Real signal: $|X|$ even, phase odd. Real even ↔ real even; real odd ↔ imaginary odd.
+- Convolution ↔ product; product ↔ convolution ÷ $2\pi$. Squaring doubles the bandwidth.
+- $d/dt \leftrightarrow j\omega$; $t\,x(t) \leftrightarrow j\,dX/d\omega$; slope of $X$ at $\omega = 0$ is zero for an even $x$.
+- $X(0)$ = area of $x$; $x(0)$ = area of $X$ ÷ $2\pi$. For $x \ge 0$, $|X|$ is largest at $\omega = 0$.
+- Energy: $\int|x|^2dt = \frac{1}{2\pi}\int|X|^2d\omega$.
 ```
 
 ```watchout
-- Don''t forget $\frac{1}{|a|}$ in scaling.
+- Don''t forget $\frac{1}{|a|}$ in scaling, and use $|a|$, not $a$, when $a$ is negative.
+- Delay changes the **phase only**; it never changes $|X|$.
+- The modulated copies are at **half** height, and there are **two** of them.
+- In the multiplication property the $\frac{1}{2\pi}$ is needed (ω form); in the convolution property it is not.
+- "Odd in time" gives **imaginary and odd**, not "real and odd".
 ```
 
 **Typical GATE-style question:** If x(t) has Fourier transform X(f), then x(t − t₀) has transform (A) X(f − t₀) (B) X(f)e^{−j2πft₀} (C) X(f)e^{j2πft₀} (D) X(f)/t₀. Answer: (B)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg4-filters'), 1, 'Frequency response, filters, distortionless transmission', '## Frequency response
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg4-properties') AND cs.slug = 'main'), 'ss4-time-shift', '<svg xmlns="http://www.w3.org/2000/svg" width="720" viewBox="0 0 720 218">
+<line x1="40.0" y1="139.9" x2="230.5" y2="139.9" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="232.5,139.9 226.5,136.9 226.5,142.9" fill="currentColor"/>
+<line x1="103.0" y1="158.0" x2="103.0" y2="38.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="103.0,36.0 100.0,42.0 106.0,42.0" fill="currentColor"/>
+<text x="238.5" y="139.9" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<line x1="148.4" y1="136.9" x2="148.4" y2="142.9" stroke="currentColor" stroke-width="1.2"/>
+<text x="148.4" y="152.9" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">t0</text>
+<polyline points="40.0,139.7 40.6,139.7 41.2,139.7 41.8,139.7 42.4,139.7 42.9,139.6 43.5,139.6 44.1,139.6 44.7,139.5 45.3,139.5 45.9,139.5 46.5,139.4 47.1,139.4 47.6,139.3 48.2,139.2 48.8,139.2 49.4,139.1 50.0,139.0 50.6,138.9 51.2,138.8 51.8,138.7 52.4,138.6 52.9,138.5 53.5,138.4 54.1,138.2 54.7,138.1 55.3,137.9 55.9,137.7 56.5,137.5 57.1,137.3 57.6,137.1 58.2,136.9 58.8,136.6 59.4,136.3 60.0,136.0 60.6,135.7 61.2,135.4 61.8,135.0 62.4,134.6 62.9,134.2 63.5,133.8 64.1,133.3 64.7,132.9 65.3,132.3 65.9,131.8 66.5,131.2 67.1,130.6 67.7,130.0 68.2,129.3 68.8,128.6 69.4,127.9 70.0,127.2 70.6,126.4 71.2,125.5 71.8,124.7 72.4,123.8 72.9,122.9 73.5,121.9 74.1,120.9 74.7,119.9 75.3,118.8 75.9,117.7 76.5,116.6 77.1,115.4 77.7,114.2 78.2,113.0 78.8,111.7 79.4,110.5 80.0,109.2 80.6,107.9 81.2,106.5 81.8,105.2 82.4,103.8 82.9,102.4 83.5,101.0 84.1,99.6 84.7,98.2 85.3,96.8 85.9,95.4 86.5,94.0 87.1,92.5 87.7,91.2 88.2,89.8 88.8,88.4 89.4,87.1 90.0,85.8 90.6,84.5 91.2,83.2 91.8,82.0 92.4,80.8 92.9,79.6 93.5,78.5 94.1,77.5 94.7,76.5 95.3,75.5 95.9,74.7 96.5,73.8 97.1,73.0 97.7,72.3 98.2,71.7 98.8,71.1 99.4,70.6 100.0,70.2 100.6,69.9 101.2,69.6 101.8,69.4 102.4,69.3 103.0,69.2 103.5,69.2 104.1,69.3 104.7,69.5 105.3,69.8 105.9,70.1 106.5,70.5 107.1,71.0 107.7,71.5 108.2,72.2 108.8,72.8 109.4,73.6 110.0,74.4 110.6,75.3 111.2,76.2 111.8,77.2 112.4,78.2 113.0,79.3 113.5,80.5 114.1,81.6 114.7,82.9 115.3,84.1 115.9,85.4 116.5,86.7 117.1,88.0 117.7,89.4 118.2,90.8 118.8,92.2 119.4,93.6 120.0,95.0 120.6,96.4 121.2,97.8 121.8,99.2 122.4,100.6 123.0,102.0 123.5,103.4 124.1,104.8 124.7,106.1 125.3,107.5 125.9,108.8 126.5,110.1 127.1,111.4 127.7,112.6 128.2,113.9 128.8,115.1 129.4,116.2 130.0,117.4 130.6,118.5 131.2,119.6 131.8,120.6 132.4,121.6 133.0,122.6 133.5,123.5 134.1,124.4 134.7,125.3 135.3,126.1 135.9,126.9 136.5,127.7 137.1,128.4 137.7,129.1 138.3,129.8 138.8,130.5 139.4,131.1 140.0,131.6 140.6,132.2 141.2,132.7 141.8,133.2 142.4,133.7 143.0,134.1 143.5,134.5 144.1,134.9 144.7,135.3 145.3,135.6 145.9,135.9 146.5,136.2 147.1,136.5 147.7,136.8 148.3,137.0 148.8,137.3 149.4,137.5 150.0,137.7 150.6,137.9 151.2,138.0 151.8,138.2 152.4,138.3 153.0,138.5 153.5,138.6 154.1,138.7 154.7,138.8 155.3,138.9 155.9,139.0 156.5,139.1 157.1,139.2 157.7,139.2 158.3,139.3 158.8,139.3 159.4,139.4 160.0,139.4 160.6,139.5 161.2,139.5 161.8,139.6 162.4,139.6 163.0,139.6 163.6,139.6 164.1,139.7 164.7,139.7 165.3,139.7 165.9,139.7 166.5,139.7 167.1,139.8 167.7,139.8 168.3,139.8 168.8,139.8 169.4,139.8 170.0,139.8 170.6,139.8 171.2,139.8 171.8,139.8 172.4,139.8 173.0,139.8 173.6,139.8 174.1,139.8 174.7,139.8 175.3,139.8 175.9,139.8 176.5,139.9 177.1,139.9 177.7,139.9 178.3,139.9 178.8,139.9 179.4,139.9 180.0,139.9 180.6,139.9 181.2,139.9 181.8,139.9 182.4,139.9 183.0,139.9 183.6,139.9 184.1,139.9 184.7,139.9 185.3,139.9 185.9,139.9 186.5,139.9 187.1,139.9 187.7,139.9 188.3,139.9 188.8,139.9 189.4,139.9 190.0,139.9 190.6,139.9 191.2,139.9 191.8,139.9 192.4,139.9 193.0,139.9 193.6,139.9 194.1,139.9 194.7,139.9 195.3,139.9 195.9,139.9 196.5,139.9 197.1,139.9 197.7,139.9 198.3,139.9 198.8,139.9 199.4,139.9 200.0,139.9 200.6,139.9 201.2,139.9 201.8,139.9 202.4,139.9 203.0,139.9 203.6,139.9 204.1,139.9 204.7,139.9 205.3,139.9 205.9,139.9 206.5,139.9 207.1,139.9 207.7,139.9 208.3,139.9 208.9,139.9 209.4,139.9 210.0,139.9 210.6,139.9 211.2,139.9 211.8,139.9 212.4,139.9 213.0,139.9 213.6,139.9 214.1,139.9 214.7,139.9 215.3,139.9 215.9,139.9 216.5,139.9" fill="none" stroke="#2f6bff" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<polyline points="40.0,139.9 40.6,139.9 41.2,139.9 41.8,139.9 42.4,139.9 42.9,139.9 43.5,139.9 44.1,139.9 44.7,139.9 45.3,139.9 45.9,139.9 46.5,139.9 47.1,139.9 47.6,139.9 48.2,139.9 48.8,139.9 49.4,139.9 50.0,139.9 50.6,139.9 51.2,139.9 51.8,139.9 52.4,139.9 52.9,139.9 53.5,139.9 54.1,139.9 54.7,139.9 55.3,139.9 55.9,139.9 56.5,139.9 57.1,139.9 57.6,139.9 58.2,139.9 58.8,139.9 59.4,139.9 60.0,139.9 60.6,139.9 61.2,139.9 61.8,139.9 62.4,139.9 62.9,139.9 63.5,139.9 64.1,139.9 64.7,139.9 65.3,139.9 65.9,139.9 66.5,139.9 67.1,139.9 67.7,139.9 68.2,139.9 68.8,139.9 69.4,139.9 70.0,139.9 70.6,139.9 71.2,139.9 71.8,139.9 72.4,139.9 72.9,139.9 73.5,139.9 74.1,139.9 74.7,139.9 75.3,139.9 75.9,139.8 76.5,139.8 77.1,139.8 77.7,139.8 78.2,139.8 78.8,139.8 79.4,139.8 80.0,139.8 80.6,139.8 81.2,139.8 81.8,139.8 82.4,139.8 82.9,139.8 83.5,139.8 84.1,139.8 84.7,139.7 85.3,139.7 85.9,139.7 86.5,139.7 87.1,139.7 87.7,139.7 88.2,139.6 88.8,139.6 89.4,139.6 90.0,139.5 90.6,139.5 91.2,139.5 91.8,139.4 92.4,139.4 92.9,139.3 93.5,139.2 94.1,139.2 94.7,139.1 95.3,139.0 95.9,138.9 96.5,138.9 97.1,138.8 97.7,138.6 98.2,138.5 98.8,138.4 99.4,138.2 100.0,138.1 100.6,137.9 101.2,137.8 101.8,137.6 102.4,137.4 103.0,137.1 103.5,136.9 104.1,136.6 104.7,136.4 105.3,136.1 105.9,135.8 106.5,135.4 107.1,135.1 107.7,134.7 108.2,134.3 108.8,133.9 109.4,133.4 110.0,132.9 110.6,132.4 111.2,131.9 111.8,131.3 112.4,130.7 113.0,130.1 113.5,129.4 114.1,128.8 114.7,128.0 115.3,127.3 115.9,126.5 116.5,125.7 117.1,124.8 117.7,123.9 118.2,123.0 118.8,122.0 119.4,121.0 120.0,120.0 120.6,118.9 121.2,117.9 121.8,116.7 122.4,115.6 123.0,114.4 123.5,113.2 124.1,111.9 124.7,110.7 125.3,109.4 125.9,108.1 126.5,106.7 127.1,105.4 127.7,104.0 128.2,102.6 128.8,101.2 129.4,99.8 130.0,98.4 130.6,97.0 131.2,95.6 131.8,94.2 132.4,92.7 133.0,91.4 133.5,90.0 134.1,88.6 134.7,87.3 135.3,85.9 135.9,84.6 136.5,83.4 137.1,82.2 137.7,81.0 138.3,79.8 138.8,78.7 139.4,77.6 140.0,76.6 140.6,75.7 141.2,74.8 141.8,73.9 142.4,73.2 143.0,72.4 143.5,71.8 144.1,71.2 144.7,70.7 145.3,70.3 145.9,69.9 146.5,69.6 147.1,69.4 147.7,69.3 148.3,69.2 148.8,69.2 149.4,69.3 150.0,69.5 150.6,69.7 151.2,70.0 151.8,70.4 152.4,70.9 153.0,71.5 153.5,72.1 154.1,72.7 154.7,73.5 155.3,74.3 155.9,75.2 156.5,76.1 157.1,77.1 157.7,78.1 158.3,79.2 158.8,80.3 159.4,81.5 160.0,82.7 160.6,83.9 161.2,85.2 161.8,86.5 162.4,87.8 163.0,89.2 163.6,90.6 164.1,92.0 164.7,93.4 165.3,94.8 165.9,96.2 166.5,97.6 167.1,99.0 167.7,100.4 168.3,101.8 168.8,103.2 169.4,104.6 170.0,105.9 170.6,107.3 171.2,108.6 171.8,109.9 172.4,111.2 173.0,112.5 173.6,113.7 174.1,114.9 174.7,116.1 175.3,117.2 175.9,118.3 176.5,119.4 177.1,120.5 177.7,121.5 178.3,122.4 178.8,123.4 179.4,124.3 180.0,125.2 180.6,126.0 181.2,126.8 181.8,127.6 182.4,128.3 183.0,129.1 183.6,129.7 184.1,130.4 184.7,131.0 185.3,131.6 185.9,132.1 186.5,132.6 187.1,133.1 187.7,133.6 188.3,134.0 188.8,134.5 189.4,134.9 190.0,135.2 190.6,135.6 191.2,135.9 191.8,136.2 192.4,136.5 193.0,136.7 193.6,137.0 194.1,137.2 194.7,137.4 195.3,137.6 195.9,137.8 196.5,138.0 197.1,138.2 197.7,138.3 198.3,138.4 198.8,138.6 199.4,138.7 200.0,138.8 200.6,138.9 201.2,139.0 201.8,139.1 202.4,139.1 203.0,139.2 203.6,139.3 204.1,139.3 204.7,139.4 205.3,139.4 205.9,139.5 206.5,139.5 207.1,139.6 207.7,139.6 208.3,139.6 208.9,139.6 209.4,139.7 210.0,139.7 210.6,139.7 211.2,139.7 211.8,139.7 212.4,139.8 213.0,139.8 213.6,139.8 214.1,139.8 214.7,139.8 215.3,139.8 215.9,139.8 216.5,139.8" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="125.0" y="18.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">x(t) (dashed) and x(t − t0)</text>
+<line x1="305.0" y1="139.9" x2="455.5" y2="139.9" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="457.5,139.9 451.5,136.9 451.5,142.9" fill="currentColor"/>
+<line x1="373.2" y1="158.0" x2="373.2" y2="38.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="373.2,36.0 370.2,42.0 376.2,42.0" fill="currentColor"/>
+<text x="463.5" y="139.9" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">ω</text>
+<polyline points="305.0,138.6 305.5,138.5 305.9,138.4 306.4,138.4 306.8,138.3 307.3,138.2 307.7,138.1 308.2,138.0 308.6,137.9 309.1,137.8 309.6,137.7 310.0,137.6 310.5,137.5 310.9,137.4 311.4,137.2 311.8,137.1 312.3,137.0 312.7,136.8 313.2,136.7 313.6,136.5 314.1,136.4 314.6,136.2 315.0,136.0 315.5,135.8 315.9,135.7 316.4,135.5 316.8,135.3 317.3,135.1 317.7,134.9 318.2,134.6 318.6,134.4 319.1,134.2 319.6,133.9 320.0,133.7 320.5,133.4 320.9,133.1 321.4,132.9 321.8,132.6 322.3,132.3 322.7,132.0 323.2,131.6 323.7,131.3 324.1,131.0 324.6,130.6 325.0,130.3 325.5,129.9 325.9,129.5 326.4,129.1 326.8,128.8 327.3,128.3 327.8,127.9 328.2,127.5 328.7,127.1 329.1,126.6 329.6,126.1 330.0,125.7 330.5,125.2 330.9,124.7 331.4,124.2 331.8,123.7 332.3,123.1 332.8,122.6 333.2,122.0 333.7,121.5 334.1,120.9 334.6,120.3 335.0,119.7 335.5,119.1 335.9,118.5 336.4,117.9 336.9,117.2 337.3,116.6 337.8,115.9 338.2,115.2 338.7,114.6 339.1,113.9 339.6,113.2 340.0,112.5 340.5,111.7 340.9,111.0 341.4,110.3 341.9,109.6 342.3,108.8 342.8,108.1 343.2,107.3 343.7,106.5 344.1,105.7 344.6,105.0 345.0,104.2 345.5,103.4 345.9,102.6 346.4,101.8 346.9,101.0 347.3,100.2 347.8,99.4 348.2,98.6 348.7,97.8 349.1,97.0 349.6,96.2 350.0,95.4 350.5,94.6 351.0,93.8 351.4,92.9 351.9,92.2 352.3,91.4 352.8,90.6 353.2,89.8 353.7,89.0 354.1,88.2 354.6,87.5 355.1,86.7 355.5,85.9 356.0,85.2 356.4,84.5 356.9,83.7 357.3,83.0 357.8,82.3 358.2,81.6 358.7,81.0 359.1,80.3 359.6,79.6 360.1,79.0 360.5,78.4 361.0,77.8 361.4,77.2 361.9,76.6 362.3,76.1 362.8,75.5 363.2,75.0 363.7,74.5 364.1,74.1 364.6,73.6 365.1,73.2 365.5,72.7 366.0,72.3 366.4,72.0 366.9,71.6 367.3,71.3 367.8,71.0 368.2,70.7 368.7,70.4 369.2,70.2 369.6,70.0 370.1,69.8 370.5,69.7 371.0,69.5 371.4,69.4 371.9,69.3 372.3,69.3 372.8,69.2 373.2,69.2 373.7,69.2 374.2,69.3 374.6,69.3 375.1,69.4 375.5,69.5 376.0,69.7 376.4,69.8 376.9,70.0 377.3,70.2 377.8,70.4 378.3,70.7 378.7,71.0 379.2,71.3 379.6,71.6 380.1,72.0 380.5,72.3 381.0,72.7 381.4,73.2 381.9,73.6 382.4,74.1 382.8,74.5 383.3,75.0 383.7,75.5 384.2,76.1 384.6,76.6 385.1,77.2 385.5,77.8 386.0,78.4 386.4,79.0 386.9,79.6 387.4,80.3 387.8,81.0 388.3,81.6 388.7,82.3 389.2,83.0 389.6,83.7 390.1,84.5 390.5,85.2 391.0,85.9 391.4,86.7 391.9,87.5 392.4,88.2 392.8,89.0 393.3,89.8 393.7,90.6 394.2,91.4 394.6,92.2 395.1,92.9 395.5,93.8 396.0,94.6 396.5,95.4 396.9,96.2 397.4,97.0 397.8,97.8 398.3,98.6 398.7,99.4 399.2,100.2 399.6,101.0 400.1,101.8 400.6,102.6 401.0,103.4 401.5,104.2 401.9,105.0 402.4,105.7 402.8,106.5 403.3,107.3 403.7,108.1 404.2,108.8 404.6,109.6 405.1,110.3 405.6,111.0 406.0,111.7 406.5,112.5 406.9,113.2 407.4,113.9 407.8,114.6 408.3,115.2 408.7,115.9 409.2,116.6 409.6,117.2 410.1,117.9 410.6,118.5 411.0,119.1 411.5,119.7 411.9,120.3 412.4,120.9 412.8,121.5 413.3,122.0 413.7,122.6 414.2,123.1 414.7,123.7 415.1,124.2 415.6,124.7 416.0,125.2 416.5,125.7 416.9,126.1 417.4,126.6 417.8,127.1 418.3,127.5 418.8,127.9 419.2,128.3 419.7,128.8 420.1,129.1 420.6,129.5 421.0,129.9 421.5,130.3 421.9,130.6 422.4,131.0 422.8,131.3 423.3,131.6 423.8,132.0 424.2,132.3 424.7,132.6 425.1,132.9 425.6,133.1 426.0,133.4 426.5,133.7 426.9,133.9 427.4,134.2 427.9,134.4 428.3,134.6 428.8,134.9 429.2,135.1 429.7,135.3 430.1,135.5 430.6,135.7 431.0,135.8 431.5,136.0 431.9,136.2 432.4,136.4 432.9,136.5 433.3,136.7 433.8,136.8 434.2,137.0 434.7,137.1 435.1,137.2 435.6,137.4 436.0,137.5 436.5,137.6 436.9,137.7 437.4,137.8 437.9,137.9 438.3,138.0 438.8,138.1 439.2,138.2 439.7,138.3 440.1,138.4 440.6,138.4 441.0,138.5 441.5,138.6" fill="none" stroke="#8e4ec6" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="370.0" y="18.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">|X(ω)|: the same for both</text>
+<line x1="530.0" y1="101.0" x2="690.5" y2="101.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="692.5,101.0 686.5,98.0 686.5,104.0" fill="currentColor"/>
+<line x1="603.2" y1="158.0" x2="603.2" y2="38.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="603.2,36.0 600.2,42.0 606.2,42.0" fill="currentColor"/>
+<text x="698.5" y="101.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">ω</text>
+<polyline points="530.0,101.0 676.5,101.0" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<polyline points="530.0,55.6 676.5,146.4" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="643.9" y="109.7" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">slope −t0</text>
+<text x="600.0" y="18.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">phase: 0 (blue) and −ωt0 (red)</text>
+<text x="355.0" y="205.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A delay leaves the magnitude alone; it only adds a phase that falls in a straight line.</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg4-properties') AND cs.slug = 'main'), 'ss4-symmetry', '<svg xmlns="http://www.w3.org/2000/svg" width="720" viewBox="0 0 720 350">
+<line x1="40.0" y1="117.4" x2="280.5" y2="117.4" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="282.5,117.4 276.5,114.4 276.5,120.4" fill="currentColor"/>
+<line x1="153.2" y1="138.0" x2="153.2" y2="38.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="153.2,36.0 150.2,42.0 156.2,42.0" fill="currentColor"/>
+<text x="288.5" y="117.4" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<polyline points="40.0,116.3 40.8,116.3 41.5,116.3 42.3,116.3 43.0,116.2 43.8,116.2 44.5,116.2 45.3,116.1 46.0,116.1 46.8,116.1 47.5,116.0 48.3,116.0 49.1,116.0 49.8,115.9 50.6,115.9 51.3,115.8 52.1,115.8 52.8,115.8 53.6,115.7 54.3,115.7 55.1,115.6 55.9,115.6 56.6,115.5 57.4,115.5 58.1,115.4 58.9,115.4 59.6,115.3 60.4,115.3 61.1,115.2 61.9,115.2 62.6,115.1 63.4,115.0 64.2,115.0 64.9,114.9 65.7,114.8 66.4,114.8 67.2,114.7 67.9,114.6 68.7,114.6 69.4,114.5 70.2,114.4 71.0,114.3 71.7,114.2 72.5,114.2 73.2,114.1 74.0,114.0 74.7,113.9 75.5,113.8 76.2,113.7 77.0,113.6 77.8,113.5 78.5,113.4 79.3,113.3 80.0,113.2 80.8,113.1 81.5,112.9 82.3,112.8 83.0,112.7 83.8,112.6 84.5,112.5 85.3,112.3 86.1,112.2 86.8,112.0 87.6,111.9 88.3,111.8 89.1,111.6 89.8,111.4 90.6,111.3 91.3,111.1 92.1,111.0 92.8,110.8 93.6,110.6 94.4,110.4 95.1,110.2 95.9,110.0 96.6,109.8 97.4,109.6 98.1,109.4 98.9,109.2 99.6,109.0 100.4,108.8 101.2,108.5 101.9,108.3 102.7,108.1 103.4,107.8 104.2,107.6 104.9,107.3 105.7,107.0 106.4,106.7 107.2,106.4 108.0,106.2 108.7,105.9 109.5,105.5 110.2,105.2 111.0,104.9 111.7,104.6 112.5,104.2 113.2,103.9 114.0,103.5 114.7,103.1 115.5,102.7 116.3,102.3 117.0,101.9 117.8,101.5 118.5,101.1 119.3,100.6 120.0,100.2 120.8,99.7 121.5,99.3 122.3,98.8 123.0,98.3 123.8,97.7 124.6,97.2 125.3,96.7 126.1,96.1 126.8,95.5 127.6,94.9 128.3,94.3 129.1,93.7 129.8,93.1 130.6,92.4 131.4,91.8 132.1,91.1 132.9,90.3 133.6,89.6 134.4,88.9 135.1,88.1 135.9,87.3 136.6,86.5 137.4,85.7 138.2,84.8 138.9,83.9 139.7,83.0 140.4,82.1 141.2,81.1 141.9,80.2 142.7,79.2 143.4,78.1 144.2,77.1 144.9,76.0 145.7,74.9 146.5,73.7 147.2,72.5 148.0,71.3 148.7,70.1 149.5,68.8 150.2,67.5 151.0,66.1 151.7,64.8 152.5,63.3 153.2,61.9 154.0,63.3 154.8,64.8 155.5,66.1 156.3,67.5 157.0,68.8 157.8,70.1 158.5,71.3 159.3,72.5 160.0,73.7 160.8,74.9 161.6,76.0 162.3,77.1 163.1,78.1 163.8,79.2 164.6,80.2 165.3,81.1 166.1,82.1 166.8,83.0 167.6,83.9 168.3,84.8 169.1,85.7 169.9,86.5 170.6,87.3 171.4,88.1 172.1,88.9 172.9,89.6 173.6,90.3 174.4,91.1 175.1,91.8 175.9,92.4 176.7,93.1 177.4,93.7 178.2,94.3 178.9,94.9 179.7,95.5 180.4,96.1 181.2,96.7 181.9,97.2 182.7,97.7 183.4,98.3 184.2,98.8 185.0,99.3 185.7,99.7 186.5,100.2 187.2,100.6 188.0,101.1 188.7,101.5 189.5,101.9 190.2,102.3 191.0,102.7 191.8,103.1 192.5,103.5 193.3,103.9 194.0,104.2 194.8,104.6 195.5,104.9 196.3,105.2 197.0,105.5 197.8,105.9 198.5,106.2 199.3,106.4 200.1,106.7 200.8,107.0 201.6,107.3 202.3,107.6 203.1,107.8 203.8,108.1 204.6,108.3 205.3,108.5 206.1,108.8 206.9,109.0 207.6,109.2 208.4,109.4 209.1,109.6 209.9,109.8 210.6,110.0 211.4,110.2 212.1,110.4 212.9,110.6 213.7,110.8 214.4,111.0 215.2,111.1 215.9,111.3 216.7,111.4 217.4,111.6 218.2,111.8 218.9,111.9 219.7,112.0 220.4,112.2 221.2,112.3 222.0,112.5 222.7,112.6 223.5,112.7 224.2,112.8 225.0,112.9 225.7,113.1 226.5,113.2 227.2,113.3 228.0,113.4 228.8,113.5 229.5,113.6 230.3,113.7 231.0,113.8 231.8,113.9 232.5,114.0 233.3,114.1 234.0,114.2 234.8,114.2 235.5,114.3 236.3,114.4 237.1,114.5 237.8,114.6 238.6,114.6 239.3,114.7 240.1,114.8 240.8,114.8 241.6,114.9 242.3,115.0 243.1,115.0 243.8,115.1 244.6,115.2 245.4,115.2 246.1,115.3 246.9,115.3 247.6,115.4 248.4,115.4 249.1,115.5 249.9,115.5 250.6,115.6 251.4,115.6 252.2,115.7 252.9,115.7 253.7,115.8 254.4,115.8 255.2,115.8 255.9,115.9 256.7,115.9 257.4,116.0 258.2,116.0 258.9,116.0 259.7,116.1 260.5,116.1 261.2,116.1 262.0,116.2 262.7,116.2 263.5,116.2 264.2,116.3 265.0,116.3 265.7,116.3 266.5,116.3" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="150.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">real and even: e^(−|t|)</text>
+<line x1="380.0" y1="124.1" x2="680.5" y2="124.1" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="682.5,124.1 676.5,121.1 676.5,127.1" fill="currentColor"/>
+<line x1="523.2" y1="138.0" x2="523.2" y2="38.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="523.2,36.0 520.2,42.0 526.2,42.0" fill="currentColor"/>
+<text x="688.5" y="124.1" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">ω</text>
+<polyline points="380.0,121.5 381.0,121.5 381.9,121.5 382.9,121.4 383.8,121.4 384.8,121.4 385.7,121.3 386.7,121.3 387.6,121.3 388.6,121.2 389.6,121.2 390.5,121.1 391.5,121.1 392.4,121.0 393.4,121.0 394.3,121.0 395.3,120.9 396.2,120.9 397.2,120.8 398.1,120.8 399.1,120.7 400.1,120.7 401.0,120.6 402.0,120.6 402.9,120.5 403.9,120.5 404.8,120.4 405.8,120.4 406.7,120.3 407.7,120.2 408.6,120.2 409.6,120.1 410.6,120.1 411.5,120.0 412.5,119.9 413.4,119.9 414.4,119.8 415.3,119.7 416.3,119.6 417.2,119.6 418.2,119.5 419.2,119.4 420.1,119.3 421.1,119.3 422.0,119.2 423.0,119.1 423.9,119.0 424.9,118.9 425.8,118.8 426.8,118.7 427.8,118.6 428.7,118.5 429.7,118.4 430.6,118.3 431.6,118.2 432.5,118.1 433.5,118.0 434.4,117.8 435.4,117.7 436.3,117.6 437.3,117.5 438.3,117.3 439.2,117.2 440.2,117.0 441.1,116.9 442.1,116.7 443.0,116.6 444.0,116.4 444.9,116.3 445.9,116.1 446.9,115.9 447.8,115.7 448.8,115.6 449.7,115.4 450.7,115.2 451.6,115.0 452.6,114.7 453.5,114.5 454.5,114.3 455.4,114.1 456.4,113.8 457.4,113.6 458.3,113.3 459.3,113.0 460.2,112.7 461.2,112.5 462.1,112.2 463.1,111.8 464.0,111.5 465.0,111.2 465.9,110.8 466.9,110.5 467.9,110.1 468.8,109.7 469.8,109.3 470.7,108.9 471.7,108.5 472.6,108.0 473.6,107.6 474.5,107.1 475.5,106.6 476.5,106.0 477.4,105.5 478.4,104.9 479.3,104.3 480.3,103.7 481.2,103.1 482.2,102.4 483.1,101.7 484.1,101.0 485.1,100.3 486.0,99.5 487.0,98.7 487.9,97.8 488.9,97.0 489.8,96.1 490.8,95.1 491.7,94.1 492.7,93.1 493.6,92.1 494.6,91.0 495.6,89.9 496.5,88.7 497.5,87.5 498.4,86.3 499.4,85.0 500.3,83.7 501.3,82.4 502.2,81.1 503.2,79.7 504.1,78.3 505.1,76.9 506.1,75.4 507.0,74.0 508.0,72.6 508.9,71.2 509.9,69.8 510.8,68.4 511.8,67.0 512.7,65.8 513.7,64.5 514.7,63.4 515.6,62.3 516.6,61.3 517.5,60.5 518.5,59.7 519.4,59.1 520.4,58.6 521.3,58.2 522.3,58.0 523.2,57.9 524.2,58.0 525.2,58.2 526.1,58.6 527.1,59.1 528.0,59.7 529.0,60.5 529.9,61.3 530.9,62.3 531.8,63.4 532.8,64.5 533.8,65.8 534.7,67.0 535.7,68.4 536.6,69.8 537.6,71.2 538.5,72.6 539.5,74.0 540.4,75.4 541.4,76.9 542.4,78.3 543.3,79.7 544.3,81.1 545.2,82.4 546.2,83.7 547.1,85.0 548.1,86.3 549.0,87.5 550.0,88.7 550.9,89.9 551.9,91.0 552.9,92.1 553.8,93.1 554.8,94.1 555.7,95.1 556.7,96.1 557.6,97.0 558.6,97.8 559.5,98.7 560.5,99.5 561.5,100.3 562.4,101.0 563.4,101.7 564.3,102.4 565.3,103.1 566.2,103.7 567.2,104.3 568.1,104.9 569.1,105.5 570.0,106.0 571.0,106.6 572.0,107.1 572.9,107.6 573.9,108.0 574.8,108.5 575.8,108.9 576.7,109.3 577.7,109.7 578.6,110.1 579.6,110.5 580.5,110.8 581.5,111.2 582.5,111.5 583.4,111.8 584.4,112.2 585.3,112.5 586.3,112.7 587.2,113.0 588.2,113.3 589.1,113.6 590.1,113.8 591.1,114.1 592.0,114.3 593.0,114.5 593.9,114.7 594.9,115.0 595.8,115.2 596.8,115.4 597.7,115.6 598.7,115.7 599.6,115.9 600.6,116.1 601.6,116.3 602.5,116.4 603.5,116.6 604.4,116.7 605.4,116.9 606.3,117.0 607.3,117.2 608.2,117.3 609.2,117.5 610.2,117.6 611.1,117.7 612.1,117.8 613.0,118.0 614.0,118.1 614.9,118.2 615.9,118.3 616.8,118.4 617.8,118.5 618.8,118.6 619.7,118.7 620.7,118.8 621.6,118.9 622.6,119.0 623.5,119.1 624.5,119.2 625.4,119.3 626.4,119.3 627.3,119.4 628.3,119.5 629.3,119.6 630.2,119.6 631.2,119.7 632.1,119.8 633.1,119.9 634.0,119.9 635.0,120.0 635.9,120.1 636.9,120.1 637.9,120.2 638.8,120.2 639.8,120.3 640.7,120.4 641.7,120.4 642.6,120.5 643.6,120.5 644.5,120.6 645.5,120.6 646.4,120.7 647.4,120.7 648.4,120.8 649.3,120.8 650.3,120.9 651.2,120.9 652.2,121.0 653.1,121.0 654.1,121.0 655.0,121.1 656.0,121.1 657.0,121.2 657.9,121.2 658.9,121.3 659.8,121.3 660.8,121.3 661.7,121.4 662.7,121.4 663.6,121.4 664.6,121.5 665.5,121.5 666.5,121.5" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="520.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">spectrum real and even: 2/(1 + ω²)</text>
+<text x="320.0" y="95.0" font-size="18" text-anchor="middle" dominant-baseline="middle" fill="currentColor">↔</text>
+<line x1="40.0" y1="266.0" x2="280.5" y2="266.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="282.5,266.0 276.5,263.0 276.5,269.0" fill="currentColor"/>
+<line x1="153.2" y1="313.0" x2="153.2" y2="213.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="153.2,211.0 150.2,217.0 156.2,217.0" fill="currentColor"/>
+<text x="288.5" y="266.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<line x1="191.0" y1="263.0" x2="191.0" y2="269.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="191.0" y="279.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">T/2</text>
+<line x1="115.5" y1="263.0" x2="115.5" y2="269.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="115.5" y="279.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−T/2</text>
+<line x1="150.2" y1="239.1" x2="156.2" y2="239.1" stroke="currentColor" stroke-width="1.2"/>
+<text x="147.2" y="230.1" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">½</text>
+<polyline points="40.0,266.0 115.5,266.0 115.5,292.9 153.2,292.9 153.2,239.1 191.0,239.1 191.0,266.0 266.5,266.0" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="134.4" y="304.9" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">−½</text>
+<text x="150.0" y="193.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">real and odd: ±½ pulse pair</text>
+<line x1="380.0" y1="266.0" x2="680.5" y2="266.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="682.5,266.0 676.5,263.0 676.5,269.0" fill="currentColor"/>
+<line x1="523.2" y1="313.0" x2="523.2" y2="213.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="523.2,211.0 520.2,217.0 526.2,217.0" fill="currentColor"/>
+<text x="688.5" y="266.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">ω</text>
+<polyline points="380.0,265.4 380.6,265.3 381.1,265.2 381.7,265.1 382.3,265.0 382.9,264.9 383.4,264.7 384.0,264.6 384.6,264.5 385.2,264.3 385.7,264.1 386.3,264.0 386.9,263.8 387.4,263.6 388.0,263.4 388.6,263.3 389.2,263.1 389.7,262.9 390.3,262.7 390.9,262.5 391.5,262.3 392.0,262.1 392.6,261.9 393.2,261.7 393.8,261.5 394.3,261.2 394.9,261.0 395.5,260.8 396.0,260.6 396.6,260.4 397.2,260.2 397.8,260.0 398.3,259.8 398.9,259.6 399.5,259.4 400.1,259.2 400.6,259.0 401.2,258.9 401.8,258.7 402.3,258.5 402.9,258.4 403.5,258.2 404.1,258.0 404.6,257.9 405.2,257.8 405.8,257.6 406.4,257.5 406.9,257.4 407.5,257.3 408.1,257.2 408.6,257.1 409.2,257.0 409.8,257.0 410.4,256.9 410.9,256.9 411.5,256.8 412.1,256.8 412.7,256.8 413.2,256.8 413.8,256.8 414.4,256.8 415.0,256.8 415.5,256.8 416.1,256.9 416.7,256.9 417.2,257.0 417.8,257.1 418.4,257.2 419.0,257.3 419.5,257.4 420.1,257.5 420.7,257.6 421.3,257.8 421.8,257.9 422.4,258.1 423.0,258.2 423.5,258.4 424.1,258.6 424.7,258.8 425.3,258.9 425.8,259.1 426.4,259.3 427.0,259.6 427.6,259.8 428.1,260.0 428.7,260.2 429.3,260.4 429.9,260.7 430.4,260.9 431.0,261.1 431.6,261.4 432.1,261.6 432.7,261.8 433.3,262.1 433.9,262.3 434.4,262.5 435.0,262.8 435.6,263.0 436.2,263.2 436.7,263.4 437.3,263.7 437.9,263.9 438.4,264.1 439.0,264.3 439.6,264.5 440.2,264.6 440.7,264.8 441.3,265.0 441.9,265.1 442.5,265.3 443.0,265.4 443.6,265.5 444.2,265.6 444.7,265.7 445.3,265.8 445.9,265.9 446.5,265.9 447.0,266.0 447.6,266.0 448.2,266.0 448.8,266.0 449.3,266.0 449.9,265.9 450.5,265.9 451.1,265.8 451.6,265.7 452.2,265.6 452.8,265.5 453.3,265.3 453.9,265.2 454.5,265.0 455.1,264.8 455.6,264.6 456.2,264.4 456.8,264.1 457.4,263.8 457.9,263.6 458.5,263.2 459.1,262.9 459.6,262.6 460.2,262.2 460.8,261.9 461.4,261.5 461.9,261.1 462.5,260.6 463.1,260.2 463.7,259.8 464.2,259.3 464.8,258.8 465.4,258.3 465.9,257.8 466.5,257.3 467.1,256.8 467.7,256.2 468.2,255.7 468.8,255.1 469.4,254.6 470.0,254.0 470.5,253.4 471.1,252.8 471.7,252.2 472.3,251.6 472.8,251.0 473.4,250.4 474.0,249.8 474.5,249.2 475.1,248.6 475.7,248.0 476.3,247.4 476.8,246.8 477.4,246.2 478.0,245.6 478.6,245.1 479.1,244.5 479.7,243.9 480.3,243.3 480.8,242.8 481.4,242.3 482.0,241.7 482.6,241.2 483.1,240.7 483.7,240.2 484.3,239.8 484.9,239.3 485.4,238.9 486.0,238.4 486.6,238.0 487.2,237.7 487.7,237.3 488.3,237.0 488.9,236.6 489.4,236.4 490.0,236.1 490.6,235.8 491.2,235.6 491.7,235.4 492.3,235.3 492.9,235.1 493.5,235.0 494.0,234.9 494.6,234.9 495.2,234.8 495.7,234.8 496.3,234.9 496.9,234.9 497.5,235.0 498.0,235.2 498.6,235.3 499.2,235.5 499.8,235.7 500.3,235.9 500.9,236.2 501.5,236.5 502.0,236.9 502.6,237.2 503.2,237.6 503.8,238.0 504.3,238.5 504.9,239.0 505.5,239.5 506.1,240.0 506.6,240.6 507.2,241.2 507.8,241.8 508.4,242.5 508.9,243.2 509.5,243.9 510.1,244.6 510.6,245.3 511.2,246.1 511.8,246.9 512.4,247.7 512.9,248.6 513.5,249.4 514.1,250.3 514.7,251.2 515.2,252.1 515.8,253.0 516.4,254.0 516.9,254.9 517.5,255.9 518.1,256.9 518.7,257.8 519.2,258.8 519.8,259.9 520.4,260.9 521.0,261.9 521.5,262.9 522.1,263.9 522.7,265.0 523.2,266.0 523.8,267.0 524.4,268.1 525.0,269.1 525.5,270.1 526.1,271.1 526.7,272.1 527.3,273.2 527.8,274.2 528.4,275.1 529.0,276.1 529.6,277.1 530.1,278.0 530.7,279.0 531.3,279.9 531.8,280.8 532.4,281.7 533.0,282.6 533.6,283.4 534.1,284.3 534.7,285.1 535.3,285.9 535.9,286.7 536.4,287.4 537.0,288.1 537.6,288.8 538.1,289.5 538.7,290.2 539.3,290.8 539.9,291.4 540.4,292.0 541.0,292.5 541.6,293.0 542.2,293.5 542.7,294.0 543.3,294.4 543.9,294.8 544.5,295.1 545.0,295.5 545.6,295.8 546.2,296.1 546.7,296.3 547.3,296.5 547.9,296.7 548.5,296.8 549.0,297.0 549.6,297.1 550.2,297.1 550.8,297.2 551.3,297.2 551.9,297.1 552.5,297.1 553.0,297.0 553.6,296.9 554.2,296.7 554.8,296.6 555.3,296.4 555.9,296.2 556.5,295.9 557.1,295.6 557.6,295.4 558.2,295.0 558.8,294.7 559.3,294.3 559.9,294.0 560.5,293.6 561.1,293.1 561.6,292.7 562.2,292.2 562.8,291.8 563.4,291.3 563.9,290.8 564.5,290.3 565.1,289.7 565.7,289.2 566.2,288.7 566.8,288.1 567.4,287.5 567.9,286.9 568.5,286.4 569.1,285.8 569.7,285.2 570.2,284.6 570.8,284.0 571.4,283.4 572.0,282.8 572.5,282.2 573.1,281.6 573.7,281.0 574.2,280.4 574.8,279.8 575.4,279.2 576.0,278.6 576.5,278.0 577.1,277.4 577.7,276.9 578.3,276.3 578.8,275.8 579.4,275.2 580.0,274.7 580.5,274.2 581.1,273.7 581.7,273.2 582.3,272.7 582.8,272.2 583.4,271.8 584.0,271.4 584.6,270.9 585.1,270.5 585.7,270.1 586.3,269.8 586.9,269.4 587.4,269.1 588.0,268.8 588.6,268.4 589.1,268.2 589.7,267.9 590.3,267.6 590.9,267.4 591.4,267.2 592.0,267.0 592.6,266.8 593.2,266.7 593.7,266.5 594.3,266.4 594.9,266.3 595.4,266.2 596.0,266.1 596.6,266.1 597.2,266.0 597.7,266.0 598.3,266.0 598.9,266.0 599.5,266.0 600.0,266.1 600.6,266.1 601.2,266.2 601.8,266.3 602.3,266.4 602.9,266.5 603.5,266.6 604.0,266.7 604.6,266.9 605.2,267.0 605.8,267.2 606.3,267.4 606.9,267.5 607.5,267.7 608.1,267.9 608.6,268.1 609.2,268.3 609.8,268.6 610.3,268.8 610.9,269.0 611.5,269.2 612.1,269.5 612.6,269.7 613.2,269.9 613.8,270.2 614.4,270.4 614.9,270.6 615.5,270.9 616.1,271.1 616.6,271.3 617.2,271.6 617.8,271.8 618.4,272.0 618.9,272.2 619.5,272.4 620.1,272.7 620.7,272.9 621.2,273.1 621.8,273.2 622.4,273.4 623.0,273.6 623.5,273.8 624.1,273.9 624.7,274.1 625.2,274.2 625.8,274.4 626.4,274.5 627.0,274.6 627.5,274.7 628.1,274.8 628.7,274.9 629.3,275.0 629.8,275.1 630.4,275.1 631.0,275.2 631.5,275.2 632.1,275.2 632.7,275.2 633.3,275.2 633.8,275.2 634.4,275.2 635.0,275.2 635.6,275.1 636.1,275.1 636.7,275.0 637.3,275.0 637.9,274.9 638.4,274.8 639.0,274.7 639.6,274.6 640.1,274.5 640.7,274.4 641.3,274.2 641.9,274.1 642.4,274.0 643.0,273.8 643.6,273.6 644.2,273.5 644.7,273.3 645.3,273.1 645.9,273.0 646.4,272.8 647.0,272.6 647.6,272.4 648.2,272.2 648.7,272.0 649.3,271.8 649.9,271.6 650.5,271.4 651.0,271.2 651.6,271.0 652.2,270.8 652.7,270.5 653.3,270.3 653.9,270.1 654.5,269.9 655.0,269.7 655.6,269.5 656.2,269.3 656.8,269.1 657.3,268.9 657.9,268.7 658.5,268.6 659.1,268.4 659.6,268.2 660.2,268.0 660.8,267.9 661.3,267.7 661.9,267.5 662.5,267.4 663.1,267.3 663.6,267.1 664.2,267.0 664.8,266.9 665.4,266.8 665.9,266.7 666.5,266.6" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="520.0" y="193.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">real part 0; imaginary part (drawn) is odd</text>
+<text x="320.0" y="270.0" font-size="18" text-anchor="middle" dominant-baseline="middle" fill="currentColor">↔</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg4-properties') AND cs.slug = 'main'), 'ss4-scaling', '<svg xmlns="http://www.w3.org/2000/svg" width="720" viewBox="0 0 720 228">
+<line x1="40.0" y1="148.5" x2="250.5" y2="148.5" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="252.5,148.5 246.5,145.5 246.5,151.5" fill="currentColor"/>
+<line x1="138.2" y1="168.0" x2="138.2" y2="38.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="138.2,36.0 135.2,42.0 141.2,42.0" fill="currentColor"/>
+<text x="258.5" y="148.5" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<line x1="187.4" y1="145.5" x2="187.4" y2="151.5" stroke="currentColor" stroke-width="1.2"/>
+<text x="187.4" y="161.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="89.1" y1="145.5" x2="89.1" y2="151.5" stroke="currentColor" stroke-width="1.2"/>
+<text x="89.1" y="161.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−1</text>
+<line x1="162.8" y1="145.5" x2="162.8" y2="151.5" stroke="currentColor" stroke-width="1.2"/>
+<text x="162.8" y="161.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">½</text>
+<line x1="135.2" y1="71.2" x2="141.2" y2="71.2" stroke="currentColor" stroke-width="1.2"/>
+<text x="132.2" y="62.2" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<polyline points="40.0,148.5 89.1,148.5 89.1,71.2 187.4,71.2 187.4,148.5 236.5,148.5" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="40.0,147.0 113.7,147.0 113.7,75.1 162.8,75.1 162.8,147.0 236.5,147.0" fill="none" stroke="#e5484d" stroke-width="2.0" stroke-linejoin="round"/>
+<text x="135.0" y="18.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">x(t) (blue) and x(2t) (red)</text>
+<line x1="340.0" y1="140.0" x2="690.5" y2="140.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="692.5,140.0 686.5,137.0 686.5,143.0" fill="currentColor"/>
+<line x1="508.2" y1="168.0" x2="508.2" y2="38.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="508.2,36.0 505.2,42.0 511.2,42.0" fill="currentColor"/>
+<text x="698.5" y="140.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">ω</text>
+<line x1="546.0" y1="137.0" x2="546.0" y2="143.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="546.0" y="129.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">π</text>
+<line x1="583.8" y1="137.0" x2="583.8" y2="143.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="583.8" y="129.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2π</text>
+<line x1="505.2" y1="60.0" x2="511.2" y2="60.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="502.2" y="51.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="505.2" y1="100.0" x2="511.2" y2="100.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="502.2" y="91.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<polyline points="340.0,134.3 340.7,134.4 341.3,134.4 342.0,134.5 342.7,134.6 343.4,134.7 344.0,134.8 344.7,134.9 345.4,135.1 346.1,135.2 346.7,135.4 347.4,135.6 348.1,135.9 348.7,136.1 349.4,136.3 350.1,136.6 350.8,136.9 351.4,137.2 352.1,137.5 352.8,137.8 353.5,138.1 354.1,138.4 354.8,138.7 355.5,139.1 356.2,139.4 356.8,139.8 357.5,140.1 358.2,140.5 358.8,140.9 359.5,141.2 360.2,141.6 360.9,141.9 361.5,142.3 362.2,142.7 362.9,143.0 363.6,143.3 364.2,143.7 364.9,144.0 365.6,144.3 366.2,144.6 366.9,144.9 367.6,145.2 368.3,145.5 368.9,145.7 369.6,145.9 370.3,146.2 371.0,146.4 371.6,146.6 372.3,146.7 373.0,146.9 373.6,147.0 374.3,147.1 375.0,147.2 375.7,147.2 376.3,147.3 377.0,147.3 377.7,147.3 378.4,147.3 379.0,147.2 379.7,147.1 380.4,147.0 381.1,146.9 381.7,146.8 382.4,146.6 383.1,146.4 383.7,146.2 384.4,146.0 385.1,145.7 385.8,145.4 386.4,145.2 387.1,144.8 387.8,144.5 388.5,144.1 389.1,143.8 389.8,143.4 390.5,143.0 391.1,142.6 391.8,142.1 392.5,141.7 393.2,141.3 393.8,140.8 394.5,140.3 395.2,139.9 395.9,139.4 396.5,138.9 397.2,138.4 397.9,137.9 398.6,137.4 399.2,137.0 399.9,136.5 400.6,136.0 401.2,135.5 401.9,135.1 402.6,134.6 403.3,134.2 403.9,133.8 404.6,133.3 405.3,132.9 406.0,132.6 406.6,132.2 407.3,131.9 408.0,131.5 408.6,131.2 409.3,131.0 410.0,130.7 410.7,130.5 411.3,130.3 412.0,130.1 412.7,130.0 413.4,129.9 414.0,129.8 414.7,129.7 415.4,129.7 416.0,129.7 416.7,129.8 417.4,129.9 418.1,130.0 418.7,130.1 419.4,130.3 420.1,130.5 420.8,130.8 421.4,131.1 422.1,131.4 422.8,131.7 423.5,132.1 424.1,132.5 424.8,132.9 425.5,133.4 426.1,133.9 426.8,134.4 427.5,135.0 428.2,135.5 428.8,136.1 429.5,136.8 430.2,137.4 430.9,138.1 431.5,138.7 432.2,139.4 432.9,140.1 433.5,140.9 434.2,141.6 434.9,142.3 435.6,143.1 436.2,143.8 436.9,144.6 437.6,145.3 438.3,146.1 438.9,146.8 439.6,147.6 440.3,148.3 440.9,149.0 441.6,149.7 442.3,150.4 443.0,151.1 443.6,151.7 444.3,152.3 445.0,152.9 445.7,153.5 446.3,154.1 447.0,154.6 447.7,155.0 448.4,155.5 449.0,155.9 449.7,156.2 450.4,156.5 451.0,156.8 451.7,157.0 452.4,157.2 453.1,157.3 453.7,157.4 454.4,157.4 455.1,157.3 455.8,157.2 456.4,157.1 457.1,156.9 457.8,156.6 458.4,156.3 459.1,155.9 459.8,155.4 460.5,154.9 461.1,154.3 461.8,153.7 462.5,153.0 463.2,152.2 463.8,151.4 464.5,150.5 465.2,149.6 465.9,148.5 466.5,147.5 467.2,146.3 467.9,145.2 468.5,143.9 469.2,142.6 469.9,141.3 470.6,139.9 471.2,138.4 471.9,136.9 472.6,135.3 473.3,133.7 473.9,132.1 474.6,130.4 475.3,128.7 475.9,127.0 476.6,125.2 477.3,123.4 478.0,121.5 478.6,119.6 479.3,117.8 480.0,115.8 480.7,113.9 481.3,112.0 482.0,110.0 482.7,108.1 483.3,106.1 484.0,104.2 484.7,102.2 485.4,100.3 486.0,98.4 486.7,96.4 487.4,94.5 488.1,92.7 488.7,90.8 489.4,89.0 490.1,87.2 490.8,85.4 491.4,83.7 492.1,82.0 492.8,80.4 493.4,78.8 494.1,77.2 494.8,75.7 495.5,74.3 496.1,72.9 496.8,71.5 497.5,70.3 498.2,69.1 498.8,67.9 499.5,66.9 500.2,65.9 500.8,65.0 501.5,64.1 502.2,63.3 502.9,62.6 503.5,62.0 504.2,61.5 504.9,61.0 505.6,60.7 506.2,60.4 506.9,60.2 507.6,60.0 508.2,60.0 508.9,60.0 509.6,60.2 510.3,60.4 510.9,60.7 511.6,61.0 512.3,61.5 513.0,62.0 513.6,62.6 514.3,63.3 515.0,64.1 515.7,65.0 516.3,65.9 517.0,66.9 517.7,67.9 518.3,69.1 519.0,70.3 519.7,71.5 520.4,72.9 521.0,74.3 521.7,75.7 522.4,77.2 523.1,78.8 523.7,80.4 524.4,82.0 525.1,83.7 525.7,85.4 526.4,87.2 527.1,89.0 527.8,90.8 528.4,92.7 529.1,94.5 529.8,96.4 530.5,98.4 531.1,100.3 531.8,102.2 532.5,104.2 533.2,106.1 533.8,108.1 534.5,110.0 535.2,112.0 535.8,113.9 536.5,115.8 537.2,117.8 537.9,119.6 538.5,121.5 539.2,123.4 539.9,125.2 540.6,127.0 541.2,128.7 541.9,130.4 542.6,132.1 543.2,133.7 543.9,135.3 544.6,136.9 545.3,138.4 545.9,139.9 546.6,141.3 547.3,142.6 548.0,143.9 548.6,145.2 549.3,146.3 550.0,147.5 550.6,148.5 551.3,149.6 552.0,150.5 552.7,151.4 553.3,152.2 554.0,153.0 554.7,153.7 555.4,154.3 556.0,154.9 556.7,155.4 557.4,155.9 558.1,156.3 558.7,156.6 559.4,156.9 560.1,157.1 560.7,157.2 561.4,157.3 562.1,157.4 562.8,157.4 563.4,157.3 564.1,157.2 564.8,157.0 565.5,156.8 566.1,156.5 566.8,156.2 567.5,155.9 568.1,155.5 568.8,155.0 569.5,154.6 570.2,154.1 570.8,153.5 571.5,152.9 572.2,152.3 572.9,151.7 573.5,151.1 574.2,150.4 574.9,149.7 575.5,149.0 576.2,148.3 576.9,147.6 577.6,146.8 578.2,146.1 578.9,145.3 579.6,144.6 580.3,143.8 580.9,143.1 581.6,142.3 582.3,141.6 583.0,140.9 583.6,140.1 584.3,139.4 585.0,138.7 585.6,138.1 586.3,137.4 587.0,136.8 587.7,136.1 588.3,135.5 589.0,135.0 589.7,134.4 590.4,133.9 591.0,133.4 591.7,132.9 592.4,132.5 593.0,132.1 593.7,131.7 594.4,131.4 595.1,131.1 595.7,130.8 596.4,130.5 597.1,130.3 597.8,130.1 598.4,130.0 599.1,129.9 599.8,129.8 600.5,129.7 601.1,129.7 601.8,129.7 602.5,129.8 603.1,129.9 603.8,130.0 604.5,130.1 605.2,130.3 605.8,130.5 606.5,130.7 607.2,131.0 607.9,131.2 608.5,131.5 609.2,131.9 609.9,132.2 610.5,132.6 611.2,132.9 611.9,133.3 612.6,133.8 613.2,134.2 613.9,134.6 614.6,135.1 615.3,135.5 615.9,136.0 616.6,136.5 617.3,137.0 617.9,137.4 618.6,137.9 619.3,138.4 620.0,138.9 620.6,139.4 621.3,139.9 622.0,140.3 622.7,140.8 623.3,141.3 624.0,141.7 624.7,142.1 625.4,142.6 626.0,143.0 626.7,143.4 627.4,143.8 628.0,144.1 628.7,144.5 629.4,144.8 630.1,145.2 630.7,145.4 631.4,145.7 632.1,146.0 632.8,146.2 633.4,146.4 634.1,146.6 634.8,146.8 635.4,146.9 636.1,147.0 636.8,147.1 637.5,147.2 638.1,147.3 638.8,147.3 639.5,147.3 640.2,147.3 640.8,147.2 641.5,147.2 642.2,147.1 642.9,147.0 643.5,146.9 644.2,146.7 644.9,146.6 645.5,146.4 646.2,146.2 646.9,145.9 647.6,145.7 648.2,145.5 648.9,145.2 649.6,144.9 650.3,144.6 650.9,144.3 651.6,144.0 652.3,143.7 652.9,143.3 653.6,143.0 654.3,142.7 655.0,142.3 655.6,141.9 656.3,141.6 657.0,141.2 657.7,140.9 658.3,140.5 659.0,140.1 659.7,139.8 660.3,139.4 661.0,139.1 661.7,138.7 662.4,138.4 663.0,138.1 663.7,137.8 664.4,137.5 665.1,137.2 665.7,136.9 666.4,136.6 667.1,136.3 667.8,136.1 668.4,135.9 669.1,135.6 669.8,135.4 670.4,135.2 671.1,135.1 671.8,134.9 672.5,134.8 673.1,134.7 673.8,134.6 674.5,134.5 675.2,134.4 675.8,134.4 676.5,134.3" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="340.0,136.2 340.7,136.4 341.3,136.5 342.0,136.6 342.7,136.7 343.4,136.8 344.0,136.9 344.7,137.1 345.4,137.2 346.1,137.3 346.7,137.5 347.4,137.6 348.1,137.8 348.7,137.9 349.4,138.1 350.1,138.2 350.8,138.4 351.4,138.5 352.1,138.7 352.8,138.9 353.5,139.0 354.1,139.2 354.8,139.4 355.5,139.5 356.2,139.7 356.8,139.9 357.5,140.1 358.2,140.3 358.8,140.4 359.5,140.6 360.2,140.8 360.9,141.0 361.5,141.2 362.2,141.4 362.9,141.5 363.6,141.7 364.2,141.9 364.9,142.1 365.6,142.3 366.2,142.5 366.9,142.7 367.6,142.9 368.3,143.0 368.9,143.2 369.6,143.4 370.3,143.6 371.0,143.8 371.6,144.0 372.3,144.2 373.0,144.3 373.6,144.5 374.3,144.7 375.0,144.9 375.7,145.0 376.3,145.2 377.0,145.4 377.7,145.5 378.4,145.7 379.0,145.9 379.7,146.0 380.4,146.2 381.1,146.3 381.7,146.5 382.4,146.6 383.1,146.8 383.7,146.9 384.4,147.0 385.1,147.2 385.8,147.3 386.4,147.4 387.1,147.5 387.8,147.6 388.5,147.7 389.1,147.8 389.8,147.9 390.5,148.0 391.1,148.1 391.8,148.2 392.5,148.3 393.2,148.3 393.8,148.4 394.5,148.5 395.2,148.5 395.9,148.5 396.5,148.6 397.2,148.6 397.9,148.6 398.6,148.7 399.2,148.7 399.9,148.7 400.6,148.7 401.2,148.7 401.9,148.7 402.6,148.6 403.3,148.6 403.9,148.6 404.6,148.5 405.3,148.5 406.0,148.4 406.6,148.4 407.3,148.3 408.0,148.2 408.6,148.1 409.3,148.0 410.0,147.9 410.7,147.8 411.3,147.7 412.0,147.6 412.7,147.5 413.4,147.3 414.0,147.2 414.7,147.0 415.4,146.8 416.0,146.7 416.7,146.5 417.4,146.3 418.1,146.1 418.7,145.9 419.4,145.7 420.1,145.5 420.8,145.3 421.4,145.0 422.1,144.8 422.8,144.5 423.5,144.3 424.1,144.0 424.8,143.7 425.5,143.5 426.1,143.2 426.8,142.9 427.5,142.6 428.2,142.3 428.8,142.0 429.5,141.6 430.2,141.3 430.9,141.0 431.5,140.6 432.2,140.3 432.9,139.9 433.5,139.6 434.2,139.2 434.9,138.8 435.6,138.4 436.2,138.1 436.9,137.7 437.6,137.3 438.3,136.9 438.9,136.5 439.6,136.1 440.3,135.6 440.9,135.2 441.6,134.8 442.3,134.4 443.0,133.9 443.6,133.5 444.3,133.0 445.0,132.6 445.7,132.1 446.3,131.7 447.0,131.2 447.7,130.8 448.4,130.3 449.0,129.8 449.7,129.4 450.4,128.9 451.0,128.4 451.7,127.9 452.4,127.4 453.1,127.0 453.7,126.5 454.4,126.0 455.1,125.5 455.8,125.0 456.4,124.5 457.1,124.0 457.8,123.6 458.4,123.1 459.1,122.6 459.8,122.1 460.5,121.6 461.1,121.1 461.8,120.6 462.5,120.1 463.2,119.7 463.8,119.2 464.5,118.7 465.2,118.2 465.9,117.7 466.5,117.3 467.2,116.8 467.9,116.3 468.5,115.9 469.2,115.4 469.9,114.9 470.6,114.5 471.2,114.0 471.9,113.6 472.6,113.1 473.3,112.7 473.9,112.3 474.6,111.8 475.3,111.4 475.9,111.0 476.6,110.6 477.3,110.2 478.0,109.8 478.6,109.4 479.3,109.0 480.0,108.6 480.7,108.2 481.3,107.9 482.0,107.5 482.7,107.1 483.3,106.8 484.0,106.4 484.7,106.1 485.4,105.8 486.0,105.5 486.7,105.1 487.4,104.8 488.1,104.5 488.7,104.3 489.4,104.0 490.1,103.7 490.8,103.4 491.4,103.2 492.1,102.9 492.8,102.7 493.4,102.5 494.1,102.3 494.8,102.1 495.5,101.9 496.1,101.7 496.8,101.5 497.5,101.3 498.2,101.2 498.8,101.0 499.5,100.9 500.2,100.7 500.8,100.6 501.5,100.5 502.2,100.4 502.9,100.3 503.5,100.3 504.2,100.2 504.9,100.1 505.6,100.1 506.2,100.0 506.9,100.0 507.6,100.0 508.2,100.0 508.9,100.0 509.6,100.0 510.3,100.0 510.9,100.1 511.6,100.1 512.3,100.2 513.0,100.3 513.6,100.3 514.3,100.4 515.0,100.5 515.7,100.6 516.3,100.7 517.0,100.9 517.7,101.0 518.3,101.2 519.0,101.3 519.7,101.5 520.4,101.7 521.0,101.9 521.7,102.1 522.4,102.3 523.1,102.5 523.7,102.7 524.4,102.9 525.1,103.2 525.7,103.4 526.4,103.7 527.1,104.0 527.8,104.3 528.4,104.5 529.1,104.8 529.8,105.1 530.5,105.5 531.1,105.8 531.8,106.1 532.5,106.4 533.2,106.8 533.8,107.1 534.5,107.5 535.2,107.9 535.8,108.2 536.5,108.6 537.2,109.0 537.9,109.4 538.5,109.8 539.2,110.2 539.9,110.6 540.6,111.0 541.2,111.4 541.9,111.8 542.6,112.3 543.2,112.7 543.9,113.1 544.6,113.6 545.3,114.0 545.9,114.5 546.6,114.9 547.3,115.4 548.0,115.9 548.6,116.3 549.3,116.8 550.0,117.3 550.6,117.7 551.3,118.2 552.0,118.7 552.7,119.2 553.3,119.7 554.0,120.1 554.7,120.6 555.4,121.1 556.0,121.6 556.7,122.1 557.4,122.6 558.1,123.1 558.7,123.6 559.4,124.0 560.1,124.5 560.7,125.0 561.4,125.5 562.1,126.0 562.8,126.5 563.4,127.0 564.1,127.4 564.8,127.9 565.5,128.4 566.1,128.9 566.8,129.4 567.5,129.8 568.1,130.3 568.8,130.8 569.5,131.2 570.2,131.7 570.8,132.1 571.5,132.6 572.2,133.0 572.9,133.5 573.5,133.9 574.2,134.4 574.9,134.8 575.5,135.2 576.2,135.6 576.9,136.1 577.6,136.5 578.2,136.9 578.9,137.3 579.6,137.7 580.3,138.1 580.9,138.4 581.6,138.8 582.3,139.2 583.0,139.6 583.6,139.9 584.3,140.3 585.0,140.6 585.6,141.0 586.3,141.3 587.0,141.6 587.7,142.0 588.3,142.3 589.0,142.6 589.7,142.9 590.4,143.2 591.0,143.5 591.7,143.7 592.4,144.0 593.0,144.3 593.7,144.5 594.4,144.8 595.1,145.0 595.7,145.3 596.4,145.5 597.1,145.7 597.8,145.9 598.4,146.1 599.1,146.3 599.8,146.5 600.5,146.7 601.1,146.8 601.8,147.0 602.5,147.2 603.1,147.3 603.8,147.5 604.5,147.6 605.2,147.7 605.8,147.8 606.5,147.9 607.2,148.0 607.9,148.1 608.5,148.2 609.2,148.3 609.9,148.4 610.5,148.4 611.2,148.5 611.9,148.5 612.6,148.6 613.2,148.6 613.9,148.6 614.6,148.7 615.3,148.7 615.9,148.7 616.6,148.7 617.3,148.7 617.9,148.7 618.6,148.6 619.3,148.6 620.0,148.6 620.6,148.5 621.3,148.5 622.0,148.5 622.7,148.4 623.3,148.3 624.0,148.3 624.7,148.2 625.4,148.1 626.0,148.0 626.7,147.9 627.4,147.8 628.0,147.7 628.7,147.6 629.4,147.5 630.1,147.4 630.7,147.3 631.4,147.2 632.1,147.0 632.8,146.9 633.4,146.8 634.1,146.6 634.8,146.5 635.4,146.3 636.1,146.2 636.8,146.0 637.5,145.9 638.1,145.7 638.8,145.5 639.5,145.4 640.2,145.2 640.8,145.0 641.5,144.9 642.2,144.7 642.9,144.5 643.5,144.3 644.2,144.2 644.9,144.0 645.5,143.8 646.2,143.6 646.9,143.4 647.6,143.2 648.2,143.0 648.9,142.9 649.6,142.7 650.3,142.5 650.9,142.3 651.6,142.1 652.3,141.9 652.9,141.7 653.6,141.5 654.3,141.4 655.0,141.2 655.6,141.0 656.3,140.8 657.0,140.6 657.7,140.4 658.3,140.3 659.0,140.1 659.7,139.9 660.3,139.7 661.0,139.5 661.7,139.4 662.4,139.2 663.0,139.0 663.7,138.9 664.4,138.7 665.1,138.5 665.7,138.4 666.4,138.2 667.1,138.1 667.8,137.9 668.4,137.8 669.1,137.6 669.8,137.5 670.4,137.3 671.1,137.2 671.8,137.1 672.5,136.9 673.1,136.8 673.8,136.7 674.5,136.6 675.2,136.5 675.8,136.4 676.5,136.2" fill="none" stroke="#e5484d" stroke-width="2.0" stroke-linejoin="round"/>
+<text x="505.0" y="18.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2 sin ω/ω (blue) and ½X(ω/2) = 2 sin(ω/2)/ω (red)</text>
+<text x="355.0" y="215.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Half the duration → twice the bandwidth (first zero moves from π to 2π) and half the height.</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg4-properties') AND cs.slug = 'main'), 'ss4-modulation', '<svg xmlns="http://www.w3.org/2000/svg" width="710" viewBox="0 0 710 208">
+<line x1="40.0" y1="96.0" x2="310.5" y2="96.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="312.5,96.0 306.5,93.0 306.5,99.0" fill="currentColor"/>
+<line x1="168.2" y1="148.0" x2="168.2" y2="38.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="168.2,36.0 165.2,42.0 171.2,42.0" fill="currentColor"/>
+<text x="318.5" y="96.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<polyline points="40.0,96.0 40.3,96.0 40.6,96.0 41.0,96.0 41.3,96.0 41.6,96.0 41.9,96.1 42.2,96.1 42.6,96.1 42.9,96.1 43.2,96.1 43.5,96.1 43.8,96.1 44.2,96.1 44.5,96.1 44.8,96.1 45.1,96.1 45.5,96.1 45.8,96.1 46.1,96.1 46.4,96.1 46.7,96.1 47.1,96.1 47.4,96.1 47.7,96.1 48.0,96.1 48.3,96.1 48.7,96.1 49.0,96.1 49.3,96.1 49.6,96.1 49.9,96.0 50.3,96.0 50.6,96.0 50.9,96.0 51.2,96.0 51.5,96.0 51.9,95.9 52.2,95.9 52.5,95.9 52.8,95.9 53.1,95.9 53.5,95.8 53.8,95.8 54.1,95.8 54.4,95.8 54.7,95.8 55.1,95.8 55.4,95.7 55.7,95.7 56.0,95.7 56.4,95.7 56.7,95.7 57.0,95.7 57.3,95.7 57.6,95.7 58.0,95.7 58.3,95.7 58.6,95.7 58.9,95.7 59.2,95.8 59.6,95.8 59.9,95.8 60.2,95.8 60.5,95.8 60.8,95.9 61.2,95.9 61.5,95.9 61.8,96.0 62.1,96.0 62.4,96.1 62.8,96.1 63.1,96.2 63.4,96.2 63.7,96.2 64.0,96.3 64.4,96.3 64.7,96.4 65.0,96.4 65.3,96.5 65.7,96.5 66.0,96.6 66.3,96.6 66.6,96.6 66.9,96.6 67.3,96.7 67.6,96.7 67.9,96.7 68.2,96.7 68.5,96.7 68.9,96.7 69.2,96.7 69.5,96.7 69.8,96.6 70.1,96.6 70.5,96.6 70.8,96.5 71.1,96.5 71.4,96.4 71.7,96.3 72.1,96.3 72.4,96.2 72.7,96.1 73.0,96.0 73.3,95.9 73.7,95.8 74.0,95.7 74.3,95.6 74.6,95.5 74.9,95.4 75.3,95.3 75.6,95.2 75.9,95.1 76.2,95.0 76.6,94.9 76.9,94.9 77.2,94.8 77.5,94.7 77.8,94.6 78.2,94.6 78.5,94.5 78.8,94.5 79.1,94.5 79.4,94.5 79.8,94.5 80.1,94.5 80.4,94.5 80.7,94.6 81.0,94.6 81.4,94.7 81.7,94.8 82.0,94.9 82.3,95.0 82.6,95.1 83.0,95.3 83.3,95.4 83.6,95.6 83.9,95.8 84.2,96.0 84.6,96.2 84.9,96.4 85.2,96.6 85.5,96.8 85.8,97.0 86.2,97.2 86.5,97.4 86.8,97.6 87.1,97.8 87.5,98.0 87.8,98.2 88.1,98.3 88.4,98.5 88.7,98.6 89.1,98.7 89.4,98.8 89.7,98.9 90.0,99.0 90.3,99.0 90.7,99.0 91.0,99.0 91.3,99.0 91.6,98.9 91.9,98.8 92.3,98.7 92.6,98.5 92.9,98.3 93.2,98.1 93.5,97.9 93.9,97.6 94.2,97.4 94.5,97.1 94.8,96.7 95.1,96.4 95.5,96.0 95.8,95.7 96.1,95.3 96.4,94.9 96.8,94.5 97.1,94.1 97.4,93.8 97.7,93.4 98.0,93.0 98.4,92.7 98.7,92.3 99.0,92.0 99.3,91.7 99.6,91.4 100.0,91.2 100.3,91.0 100.6,90.8 100.9,90.7 101.2,90.6 101.6,90.6 101.9,90.6 102.2,90.6 102.5,90.7 102.8,90.9 103.2,91.1 103.5,91.3 103.8,91.6 104.1,91.9 104.4,92.3 104.8,92.7 105.1,93.2 105.4,93.7 105.7,94.2 106.0,94.8 106.4,95.4 106.7,96.0 107.0,96.6 107.3,97.3 107.7,97.9 108.0,98.6 108.3,99.2 108.6,99.9 108.9,100.5 109.3,101.1 109.6,101.7 109.9,102.3 110.2,102.8 110.5,103.2 110.9,103.7 111.2,104.0 111.5,104.3 111.8,104.6 112.1,104.8 112.5,104.9 112.8,104.9 113.1,104.9 113.4,104.8 113.7,104.6 114.1,104.3 114.4,104.0 114.7,103.6 115.0,103.1 115.3,102.5 115.7,101.9 116.0,101.2 116.3,100.4 116.6,99.6 117.0,98.8 117.3,97.8 117.6,96.9 117.9,95.9 118.2,94.9 118.6,93.9 118.9,92.9 119.2,91.9 119.5,90.9 119.8,89.9 120.2,88.9 120.5,88.0 120.8,87.1 121.1,86.3 121.4,85.5 121.8,84.9 122.1,84.2 122.4,83.7 122.7,83.3 123.0,83.0 123.4,82.7 123.7,82.6 124.0,82.6 124.3,82.7 124.6,82.9 125.0,83.2 125.3,83.6 125.6,84.2 125.9,84.9 126.2,85.6 126.6,86.5 126.9,87.4 127.2,88.5 127.5,89.6 127.9,90.8 128.2,92.1 128.5,93.5 128.8,94.8 129.1,96.2 129.5,97.7 129.8,99.1 130.1,100.6 130.4,102.0 130.7,103.4 131.1,104.8 131.4,106.1 131.7,107.4 132.0,108.6 132.3,109.7 132.7,110.7 133.0,111.6 133.3,112.4 133.6,113.1 133.9,113.6 134.3,114.1 134.6,114.3 134.9,114.4 135.2,114.4 135.5,114.2 135.9,113.8 136.2,113.3 136.5,112.7 136.8,111.9 137.1,110.9 137.5,109.9 137.8,108.7 138.1,107.3 138.4,105.9 138.8,104.3 139.1,102.7 139.4,101.0 139.7,99.2 140.0,97.4 140.4,95.5 140.7,93.6 141.0,91.7 141.3,89.8 141.6,88.0 142.0,86.2 142.3,84.4 142.6,82.7 142.9,81.2 143.2,79.7 143.6,78.3 143.9,77.1 144.2,76.0 144.5,75.0 144.8,74.3 145.2,73.6 145.5,73.2 145.8,73.0 146.1,72.9 146.4,73.0 146.8,73.3 147.1,73.9 147.4,74.5 147.7,75.4 148.1,76.5 148.4,77.7 148.7,79.1 149.0,80.6 149.3,82.3 149.7,84.1 150.0,86.1 150.3,88.1 150.6,90.2 150.9,92.3 151.3,94.6 151.6,96.8 151.9,99.1 152.2,101.3 152.5,103.5 152.9,105.7 153.2,107.8 153.5,109.9 153.8,111.8 154.1,113.6 154.5,115.3 154.8,116.8 155.1,118.2 155.4,119.4 155.7,120.4 156.1,121.2 156.4,121.8 156.7,122.3 157.0,122.4 157.3,122.4 157.7,122.2 158.0,121.7 158.3,121.1 158.6,120.2 159.0,119.1 159.3,117.9 159.6,116.4 159.9,114.8 160.2,113.0 160.6,111.1 160.9,109.0 161.2,106.8 161.5,104.5 161.8,102.2 162.2,99.8 162.5,97.3 162.8,94.9 163.1,92.4 163.4,90.0 163.8,87.6 164.1,85.3 164.4,83.0 164.7,80.9 165.0,78.9 165.4,77.0 165.7,75.2 166.0,73.7 166.3,72.3 166.6,71.1 167.0,70.1 167.3,69.3 167.6,68.8 167.9,68.4 168.2,68.3 168.6,68.4 168.9,68.8 169.2,69.3 169.5,70.1 169.9,71.1 170.2,72.3 170.5,73.7 170.8,75.2 171.1,77.0 171.5,78.9 171.8,80.9 172.1,83.0 172.4,85.3 172.7,87.6 173.1,90.0 173.4,92.4 173.7,94.9 174.0,97.3 174.3,99.8 174.7,102.2 175.0,104.5 175.3,106.8 175.6,109.0 175.9,111.1 176.3,113.0 176.6,114.8 176.9,116.4 177.2,117.9 177.5,119.1 177.9,120.2 178.2,121.1 178.5,121.7 178.8,122.2 179.2,122.4 179.5,122.4 179.8,122.3 180.1,121.8 180.4,121.2 180.8,120.4 181.1,119.4 181.4,118.2 181.7,116.8 182.0,115.3 182.4,113.6 182.7,111.8 183.0,109.9 183.3,107.8 183.6,105.7 184.0,103.5 184.3,101.3 184.6,99.1 184.9,96.8 185.2,94.6 185.6,92.3 185.9,90.2 186.2,88.1 186.5,86.1 186.8,84.1 187.2,82.3 187.5,80.6 187.8,79.1 188.1,77.7 188.4,76.5 188.8,75.4 189.1,74.5 189.4,73.9 189.7,73.3 190.1,73.0 190.4,72.9 190.7,73.0 191.0,73.2 191.3,73.6 191.7,74.3 192.0,75.0 192.3,76.0 192.6,77.1 192.9,78.3 193.3,79.7 193.6,81.2 193.9,82.7 194.2,84.4 194.5,86.2 194.9,88.0 195.2,89.8 195.5,91.7 195.8,93.6 196.1,95.5 196.5,97.4 196.8,99.2 197.1,101.0 197.4,102.7 197.7,104.3 198.1,105.9 198.4,107.3 198.7,108.7 199.0,109.9 199.4,110.9 199.7,111.9 200.0,112.7 200.3,113.3 200.6,113.8 201.0,114.2 201.3,114.4 201.6,114.4 201.9,114.3 202.2,114.1 202.6,113.6 202.9,113.1 203.2,112.4 203.5,111.6 203.8,110.7 204.2,109.7 204.5,108.6 204.8,107.4 205.1,106.1 205.4,104.8 205.8,103.4 206.1,102.0 206.4,100.6 206.7,99.1 207.0,97.7 207.4,96.2 207.7,94.8 208.0,93.5 208.3,92.1 208.6,90.8 209.0,89.6 209.3,88.5 209.6,87.4 209.9,86.5 210.3,85.6 210.6,84.9 210.9,84.2 211.2,83.6 211.5,83.2 211.9,82.9 212.2,82.7 212.5,82.6 212.8,82.6 213.1,82.7 213.5,83.0 213.8,83.3 214.1,83.7 214.4,84.2 214.7,84.9 215.1,85.5 215.4,86.3 215.7,87.1 216.0,88.0 216.3,88.9 216.7,89.9 217.0,90.9 217.3,91.9 217.6,92.9 217.9,93.9 218.3,94.9 218.6,95.9 218.9,96.9 219.2,97.8 219.6,98.8 219.9,99.6 220.2,100.4 220.5,101.2 220.8,101.9 221.2,102.5 221.5,103.1 221.8,103.6 222.1,104.0 222.4,104.3 222.8,104.6 223.1,104.8 223.4,104.9 223.7,104.9 224.0,104.9 224.4,104.8 224.7,104.6 225.0,104.3 225.3,104.0 225.6,103.7 226.0,103.2 226.3,102.8 226.6,102.3 226.9,101.7 227.2,101.1 227.6,100.5 227.9,99.9 228.2,99.2 228.5,98.6 228.8,97.9 229.2,97.3 229.5,96.6 229.8,96.0 230.1,95.4 230.5,94.8 230.8,94.2 231.1,93.7 231.4,93.2 231.7,92.7 232.1,92.3 232.4,91.9 232.7,91.6 233.0,91.3 233.3,91.1 233.7,90.9 234.0,90.7 234.3,90.6 234.6,90.6 234.9,90.6 235.3,90.6 235.6,90.7 235.9,90.8 236.2,91.0 236.5,91.2 236.9,91.4 237.2,91.7 237.5,92.0 237.8,92.3 238.1,92.7 238.5,93.0 238.8,93.4 239.1,93.8 239.4,94.1 239.7,94.5 240.1,94.9 240.4,95.3 240.7,95.7 241.0,96.0 241.4,96.4 241.7,96.7 242.0,97.1 242.3,97.4 242.6,97.6 243.0,97.9 243.3,98.1 243.6,98.3 243.9,98.5 244.2,98.7 244.6,98.8 244.9,98.9 245.2,99.0 245.5,99.0 245.8,99.0 246.2,99.0 246.5,99.0 246.8,98.9 247.1,98.8 247.4,98.7 247.8,98.6 248.1,98.5 248.4,98.3 248.7,98.2 249.0,98.0 249.4,97.8 249.7,97.6 250.0,97.4 250.3,97.2 250.7,97.0 251.0,96.8 251.3,96.6 251.6,96.4 251.9,96.2 252.3,96.0 252.6,95.8 252.9,95.6 253.2,95.4 253.5,95.3 253.9,95.1 254.2,95.0 254.5,94.9 254.8,94.8 255.1,94.7 255.5,94.6 255.8,94.6 256.1,94.5 256.4,94.5 256.7,94.5 257.1,94.5 257.4,94.5 257.7,94.5 258.0,94.5 258.3,94.6 258.7,94.6 259.0,94.7 259.3,94.8 259.6,94.9 259.9,94.9 260.3,95.0 260.6,95.1 260.9,95.2 261.2,95.3 261.6,95.4 261.9,95.5 262.2,95.6 262.5,95.7 262.8,95.8 263.2,95.9 263.5,96.0 263.8,96.1 264.1,96.2 264.4,96.3 264.8,96.3 265.1,96.4 265.4,96.5 265.7,96.5 266.0,96.6 266.4,96.6 266.7,96.6 267.0,96.7 267.3,96.7 267.6,96.7 268.0,96.7 268.3,96.7 268.6,96.7 268.9,96.7 269.2,96.7 269.6,96.6 269.9,96.6 270.2,96.6 270.5,96.6 270.9,96.5 271.2,96.5 271.5,96.4 271.8,96.4 272.1,96.3 272.5,96.3 272.8,96.2 273.1,96.2 273.4,96.2 273.7,96.1 274.1,96.1 274.4,96.0 274.7,96.0 275.0,95.9 275.3,95.9 275.7,95.9 276.0,95.8 276.3,95.8 276.6,95.8 276.9,95.8 277.3,95.8 277.6,95.7 277.9,95.7 278.2,95.7 278.5,95.7 278.9,95.7 279.2,95.7 279.5,95.7 279.8,95.7 280.1,95.7 280.5,95.7 280.8,95.7 281.1,95.7 281.4,95.8 281.8,95.8 282.1,95.8 282.4,95.8 282.7,95.8 283.0,95.8 283.4,95.9 283.7,95.9 284.0,95.9 284.3,95.9 284.6,95.9 285.0,96.0 285.3,96.0 285.6,96.0 285.9,96.0 286.2,96.0 286.6,96.0 286.9,96.1 287.2,96.1 287.5,96.1 287.8,96.1 288.2,96.1 288.5,96.1 288.8,96.1 289.1,96.1 289.4,96.1 289.8,96.1 290.1,96.1 290.4,96.1 290.7,96.1 291.0,96.1 291.4,96.1 291.7,96.1 292.0,96.1 292.3,96.1 292.7,96.1 293.0,96.1 293.3,96.1 293.6,96.1 293.9,96.1 294.3,96.1 294.6,96.1 294.9,96.0 295.2,96.0 295.5,96.0 295.9,96.0 296.2,96.0 296.5,96.0" fill="none" stroke="#e5484d" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="40.0,95.9 40.9,95.9 41.7,95.9 42.6,95.9 43.4,95.9 44.3,95.9 45.1,95.9 46.0,95.9 46.8,95.9 47.7,95.9 48.6,95.9 49.4,95.8 50.3,95.8 51.1,95.8 52.0,95.8 52.8,95.8 53.7,95.8 54.5,95.8 55.4,95.7 56.2,95.7 57.1,95.7 58.0,95.7 58.8,95.6 59.7,95.6 60.5,95.6 61.4,95.6 62.2,95.5 63.1,95.5 63.9,95.5 64.8,95.4 65.7,95.4 66.5,95.4 67.4,95.3 68.2,95.3 69.1,95.2 69.9,95.2 70.8,95.1 71.6,95.1 72.5,95.0 73.3,95.0 74.2,94.9 75.1,94.8 75.9,94.8 76.8,94.7 77.6,94.6 78.5,94.5 79.3,94.5 80.2,94.4 81.0,94.3 81.9,94.2 82.8,94.1 83.6,94.0 84.5,93.9 85.3,93.7 86.2,93.6 87.0,93.5 87.9,93.4 88.7,93.2 89.6,93.1 90.4,93.0 91.3,92.8 92.2,92.7 93.0,92.5 93.9,92.3 94.7,92.1 95.6,92.0 96.4,91.8 97.3,91.6 98.1,91.4 99.0,91.2 99.8,91.0 100.7,90.8 101.6,90.5 102.4,90.3 103.3,90.1 104.1,89.8 105.0,89.6 105.8,89.3 106.7,89.0 107.5,88.8 108.4,88.5 109.3,88.2 110.1,87.9 111.0,87.6 111.8,87.3 112.7,87.0 113.5,86.7 114.4,86.4 115.2,86.1 116.1,85.7 117.0,85.4 117.8,85.1 118.7,84.7 119.5,84.4 120.4,84.0 121.2,83.6 122.1,83.3 122.9,82.9 123.8,82.5 124.6,82.2 125.5,81.8 126.4,81.4 127.2,81.0 128.1,80.6 128.9,80.2 129.8,79.9 130.6,79.5 131.5,79.1 132.3,78.7 133.2,78.3 134.1,77.9 134.9,77.5 135.8,77.2 136.6,76.8 137.5,76.4 138.3,76.0 139.2,75.7 140.0,75.3 140.9,74.9 141.7,74.6 142.6,74.2 143.5,73.9 144.3,73.5 145.2,73.2 146.0,72.9 146.9,72.6 147.7,72.3 148.6,72.0 149.4,71.7 150.3,71.4 151.2,71.1 152.0,70.8 152.9,70.6 153.7,70.4 154.6,70.1 155.4,69.9 156.3,69.7 157.1,69.5 158.0,69.4 158.8,69.2 159.7,69.0 160.6,68.9 161.4,68.8 162.3,68.7 163.1,68.6 164.0,68.5 164.8,68.4 165.7,68.4 166.5,68.3 167.4,68.3 168.2,68.3 169.1,68.3 170.0,68.3 170.8,68.4 171.7,68.4 172.5,68.5 173.4,68.6 174.2,68.7 175.1,68.8 175.9,68.9 176.8,69.0 177.7,69.2 178.5,69.4 179.4,69.5 180.2,69.7 181.1,69.9 181.9,70.1 182.8,70.4 183.6,70.6 184.5,70.8 185.3,71.1 186.2,71.4 187.1,71.7 187.9,72.0 188.8,72.3 189.6,72.6 190.5,72.9 191.3,73.2 192.2,73.5 193.0,73.9 193.9,74.2 194.8,74.6 195.6,74.9 196.5,75.3 197.3,75.7 198.2,76.0 199.0,76.4 199.9,76.8 200.7,77.2 201.6,77.5 202.4,77.9 203.3,78.3 204.2,78.7 205.0,79.1 205.9,79.5 206.7,79.9 207.6,80.2 208.4,80.6 209.3,81.0 210.1,81.4 211.0,81.8 211.9,82.2 212.7,82.5 213.6,82.9 214.4,83.3 215.3,83.6 216.1,84.0 217.0,84.4 217.8,84.7 218.7,85.1 219.6,85.4 220.4,85.7 221.3,86.1 222.1,86.4 223.0,86.7 223.8,87.0 224.7,87.3 225.5,87.6 226.4,87.9 227.2,88.2 228.1,88.5 229.0,88.8 229.8,89.0 230.7,89.3 231.5,89.6 232.4,89.8 233.2,90.1 234.1,90.3 234.9,90.5 235.8,90.8 236.6,91.0 237.5,91.2 238.4,91.4 239.2,91.6 240.1,91.8 240.9,92.0 241.8,92.1 242.6,92.3 243.5,92.5 244.3,92.7 245.2,92.8 246.1,93.0 246.9,93.1 247.8,93.2 248.6,93.4 249.5,93.5 250.3,93.6 251.2,93.7 252.0,93.9 252.9,94.0 253.8,94.1 254.6,94.2 255.5,94.3 256.3,94.4 257.2,94.5 258.0,94.5 258.9,94.6 259.7,94.7 260.6,94.8 261.4,94.8 262.3,94.9 263.2,95.0 264.0,95.0 264.9,95.1 265.7,95.1 266.6,95.2 267.4,95.2 268.3,95.3 269.1,95.3 270.0,95.4 270.9,95.4 271.7,95.4 272.6,95.5 273.4,95.5 274.3,95.5 275.1,95.6 276.0,95.6 276.8,95.6 277.7,95.6 278.5,95.7 279.4,95.7 280.3,95.7 281.1,95.7 282.0,95.8 282.8,95.8 283.7,95.8 284.5,95.8 285.4,95.8 286.2,95.8 287.1,95.8 287.9,95.9 288.8,95.9 289.7,95.9 290.5,95.9 291.4,95.9 292.2,95.9 293.1,95.9 293.9,95.9 294.8,95.9 295.6,95.9 296.5,95.9" fill="none" stroke="#2f6bff" stroke-width="2.0" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<polyline points="40.0,96.1 40.9,96.1 41.7,96.1 42.6,96.1 43.4,96.1 44.3,96.1 45.1,96.1 46.0,96.1 46.8,96.1 47.7,96.1 48.6,96.1 49.4,96.2 50.3,96.2 51.1,96.2 52.0,96.2 52.8,96.2 53.7,96.2 54.5,96.2 55.4,96.3 56.2,96.3 57.1,96.3 58.0,96.3 58.8,96.4 59.7,96.4 60.5,96.4 61.4,96.4 62.2,96.5 63.1,96.5 63.9,96.5 64.8,96.6 65.7,96.6 66.5,96.6 67.4,96.7 68.2,96.7 69.1,96.8 69.9,96.8 70.8,96.9 71.6,96.9 72.5,97.0 73.3,97.0 74.2,97.1 75.1,97.2 75.9,97.2 76.8,97.3 77.6,97.4 78.5,97.5 79.3,97.5 80.2,97.6 81.0,97.7 81.9,97.8 82.8,97.9 83.6,98.0 84.5,98.1 85.3,98.3 86.2,98.4 87.0,98.5 87.9,98.6 88.7,98.8 89.6,98.9 90.4,99.0 91.3,99.2 92.2,99.3 93.0,99.5 93.9,99.7 94.7,99.9 95.6,100.0 96.4,100.2 97.3,100.4 98.1,100.6 99.0,100.8 99.8,101.0 100.7,101.2 101.6,101.5 102.4,101.7 103.3,101.9 104.1,102.2 105.0,102.4 105.8,102.7 106.7,103.0 107.5,103.2 108.4,103.5 109.3,103.8 110.1,104.1 111.0,104.4 111.8,104.7 112.7,105.0 113.5,105.3 114.4,105.6 115.2,105.9 116.1,106.3 117.0,106.6 117.8,106.9 118.7,107.3 119.5,107.6 120.4,108.0 121.2,108.4 122.1,108.7 122.9,109.1 123.8,109.5 124.6,109.8 125.5,110.2 126.4,110.6 127.2,111.0 128.1,111.4 128.9,111.8 129.8,112.1 130.6,112.5 131.5,112.9 132.3,113.3 133.2,113.7 134.1,114.1 134.9,114.5 135.8,114.8 136.6,115.2 137.5,115.6 138.3,116.0 139.2,116.3 140.0,116.7 140.9,117.1 141.7,117.4 142.6,117.8 143.5,118.1 144.3,118.5 145.2,118.8 146.0,119.1 146.9,119.4 147.7,119.7 148.6,120.0 149.4,120.3 150.3,120.6 151.2,120.9 152.0,121.2 152.9,121.4 153.7,121.6 154.6,121.9 155.4,122.1 156.3,122.3 157.1,122.5 158.0,122.6 158.8,122.8 159.7,123.0 160.6,123.1 161.4,123.2 162.3,123.3 163.1,123.4 164.0,123.5 164.8,123.6 165.7,123.6 166.5,123.7 167.4,123.7 168.2,123.7 169.1,123.7 170.0,123.7 170.8,123.6 171.7,123.6 172.5,123.5 173.4,123.4 174.2,123.3 175.1,123.2 175.9,123.1 176.8,123.0 177.7,122.8 178.5,122.6 179.4,122.5 180.2,122.3 181.1,122.1 181.9,121.9 182.8,121.6 183.6,121.4 184.5,121.2 185.3,120.9 186.2,120.6 187.1,120.3 187.9,120.0 188.8,119.7 189.6,119.4 190.5,119.1 191.3,118.8 192.2,118.5 193.0,118.1 193.9,117.8 194.8,117.4 195.6,117.1 196.5,116.7 197.3,116.3 198.2,116.0 199.0,115.6 199.9,115.2 200.7,114.8 201.6,114.5 202.4,114.1 203.3,113.7 204.2,113.3 205.0,112.9 205.9,112.5 206.7,112.1 207.6,111.8 208.4,111.4 209.3,111.0 210.1,110.6 211.0,110.2 211.9,109.8 212.7,109.5 213.6,109.1 214.4,108.7 215.3,108.4 216.1,108.0 217.0,107.6 217.8,107.3 218.7,106.9 219.6,106.6 220.4,106.3 221.3,105.9 222.1,105.6 223.0,105.3 223.8,105.0 224.7,104.7 225.5,104.4 226.4,104.1 227.2,103.8 228.1,103.5 229.0,103.2 229.8,103.0 230.7,102.7 231.5,102.4 232.4,102.2 233.2,101.9 234.1,101.7 234.9,101.5 235.8,101.2 236.6,101.0 237.5,100.8 238.4,100.6 239.2,100.4 240.1,100.2 240.9,100.0 241.8,99.9 242.6,99.7 243.5,99.5 244.3,99.3 245.2,99.2 246.1,99.0 246.9,98.9 247.8,98.8 248.6,98.6 249.5,98.5 250.3,98.4 251.2,98.3 252.0,98.1 252.9,98.0 253.8,97.9 254.6,97.8 255.5,97.7 256.3,97.6 257.2,97.5 258.0,97.5 258.9,97.4 259.7,97.3 260.6,97.2 261.4,97.2 262.3,97.1 263.2,97.0 264.0,97.0 264.9,96.9 265.7,96.9 266.6,96.8 267.4,96.8 268.3,96.7 269.1,96.7 270.0,96.6 270.9,96.6 271.7,96.6 272.6,96.5 273.4,96.5 274.3,96.5 275.1,96.4 276.0,96.4 276.8,96.4 277.7,96.4 278.5,96.3 279.4,96.3 280.3,96.3 281.1,96.3 282.0,96.2 282.8,96.2 283.7,96.2 284.5,96.2 285.4,96.2 286.2,96.2 287.1,96.2 287.9,96.1 288.8,96.1 289.7,96.1 290.5,96.1 291.4,96.1 292.2,96.1 293.1,96.1 293.9,96.1 294.8,96.1 295.6,96.1 296.5,96.1" fill="none" stroke="#2f6bff" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<text x="165.0" y="18.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">x(t) (dashed envelope) times cos ω0t</text>
+<line x1="400.0" y1="133.7" x2="680.5" y2="133.7" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="682.5,133.7 676.5,130.7 676.5,136.7" fill="currentColor"/>
+<line x1="533.2" y1="148.0" x2="533.2" y2="38.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="533.2,36.0 530.2,42.0 536.2,42.0" fill="currentColor"/>
+<text x="688.5" y="133.7" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">ω</text>
+<line x1="613.2" y1="130.7" x2="613.2" y2="136.7" stroke="currentColor" stroke-width="1.2"/>
+<text x="613.2" y="146.7" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">ω0</text>
+<line x1="453.3" y1="130.7" x2="453.3" y2="136.7" stroke="currentColor" stroke-width="1.2"/>
+<text x="453.3" y="146.7" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−ω0</text>
+<polygon points="506.6,133.7 533.2,65.1 559.9,133.7" stroke="#2f6bff" stroke-width="1.4" fill="#2f6bff" fill-opacity="0.12"/>
+<polygon points="586.5,133.7 613.2,99.4 639.9,133.7" stroke="#e5484d" stroke-width="2.0" fill="#e5484d" fill-opacity="0.15"/>
+<polygon points="426.6,133.7 453.3,99.4 479.9,133.7" stroke="#e5484d" stroke-width="2.0" fill="#e5484d" fill-opacity="0.15"/>
+<text x="533.2" y="55.1" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">X(ω)</text>
+<text x="613.2" y="87.4" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">½X(ω − ω0)</text>
+<text x="453.3" y="87.4" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">½X(ω + ω0)</text>
+<text x="530.0" y="18.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">spectrum: two half-height copies at ±ω0</text>
+<text x="350.0" y="195.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Highest frequency after modulation = ω0 + (highest frequency of x).</text>
+</svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg4-properties') AND cs.slug = 'main'), 'ss4-parseval', '<svg xmlns="http://www.w3.org/2000/svg" width="720" viewBox="0 0 720 218">
+<line x1="40.0" y1="142.6" x2="260.5" y2="142.6" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="262.5,142.6 256.5,139.6 256.5,145.6" fill="currentColor"/>
+<line x1="81.3" y1="158.0" x2="81.3" y2="38.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="81.3,36.0 78.3,42.0 84.3,42.0" fill="currentColor"/>
+<text x="268.5" y="142.6" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<line x1="78.3" y1="66.9" x2="84.3" y2="66.9" stroke="currentColor" stroke-width="1.2"/>
+<text x="75.3" y="57.9" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<polygon points="81.3,142.6 81.3,66.9 81.9,68.9 82.4,70.9 83.0,72.7 83.5,74.6 84.1,76.4 84.6,78.1 85.2,79.8 85.7,81.5 86.3,83.1 86.8,84.7 87.4,86.2 87.9,87.7 88.5,89.1 89.0,90.5 89.6,91.9 90.1,93.2 90.7,94.5 91.2,95.8 91.8,97.0 92.3,98.2 92.9,99.4 93.4,100.5 94.0,101.6 94.5,102.7 95.1,103.8 95.6,104.8 96.2,105.8 96.7,106.8 97.3,107.7 97.8,108.6 98.4,109.5 98.9,110.4 99.5,111.2 100.0,112.1 100.6,112.9 101.1,113.7 101.7,114.4 102.2,115.2 102.8,115.9 103.3,116.6 103.9,117.3 104.4,117.9 105.0,118.6 105.5,119.2 106.1,119.8 106.6,120.4 107.2,121.0 107.7,121.6 108.3,122.1 108.8,122.7 109.4,123.2 109.9,123.7 110.5,124.2 111.0,124.7 111.6,125.2 112.1,125.6 112.7,126.1 113.2,126.5 113.8,126.9 114.3,127.4 114.9,127.8 115.4,128.2 116.0,128.5 116.5,128.9 117.1,129.3 117.6,129.6 118.2,130.0 118.7,130.3 119.3,130.6 119.8,130.9 120.4,131.2 120.9,131.5 121.5,131.8 122.0,132.1 122.6,132.4 123.2,132.7 123.7,132.9 124.3,133.2 124.8,133.4 125.4,133.7 125.9,133.9 126.5,134.1 127.0,134.4 127.6,134.6 128.1,134.8 128.7,135.0 129.2,135.2 129.8,135.4 130.3,135.6 130.9,135.8 131.4,136.0 132.0,136.1 132.5,136.3 133.1,136.5 133.6,136.6 134.2,136.8 134.7,136.9 135.3,137.1 135.8,137.2 136.4,137.4 136.9,137.5 137.5,137.7 138.0,137.8 138.6,137.9 139.1,138.0 139.7,138.2 140.2,138.3 140.8,138.4 141.3,138.5 141.9,138.6 142.4,138.7 143.0,138.8 143.5,138.9 144.1,139.0 144.6,139.1 145.2,139.2 145.7,139.3 146.3,139.4 146.8,139.5 147.4,139.6 147.9,139.6 148.5,139.7 149.0,139.8 149.6,139.9 150.1,139.9 150.7,140.0 151.2,140.1 151.8,140.1 152.3,140.2 152.9,140.3 153.4,140.3 154.0,140.4 154.5,140.5 155.1,140.5 155.6,140.6 156.2,140.6 156.7,140.7 157.3,140.7 157.8,140.8 158.4,140.8 158.9,140.9 159.5,140.9 160.0,141.0 160.6,141.0 161.1,141.1 161.7,141.1 162.2,141.1 162.8,141.2 163.3,141.2 163.9,141.3 164.5,141.3 165.0,141.3 165.6,141.4 166.1,141.4 166.7,141.4 167.2,141.5 167.8,141.5 168.3,141.5 168.9,141.6 169.4,141.6 170.0,141.6 170.5,141.6 171.1,141.7 171.6,141.7 172.2,141.7 172.7,141.7 173.3,141.8 173.8,141.8 174.4,141.8 174.9,141.8 175.5,141.9 176.0,141.9 176.6,141.9 177.1,141.9 177.7,141.9 178.2,141.9 178.8,142.0 179.3,142.0 179.9,142.0 180.4,142.0 181.0,142.0 181.5,142.1 182.1,142.1 182.6,142.1 183.2,142.1 183.7,142.1 184.3,142.1 184.8,142.1 185.4,142.2 185.9,142.2 186.5,142.2 187.0,142.2 187.6,142.2 188.1,142.2 188.7,142.2 189.2,142.2 189.8,142.2 190.3,142.3 190.9,142.3 191.4,142.3 192.0,142.3 192.5,142.3 193.1,142.3 193.6,142.3 194.2,142.3 194.7,142.3 195.3,142.3 195.8,142.3 196.4,142.4 196.9,142.4 197.5,142.4 198.0,142.4 198.6,142.4 199.1,142.4 199.7,142.4 200.2,142.4 200.8,142.4 201.3,142.4 201.9,142.4 202.4,142.4 203.0,142.4 203.5,142.4 204.1,142.4 204.6,142.5 205.2,142.5 205.8,142.5 206.3,142.5 206.9,142.5 207.4,142.5 208.0,142.5 208.5,142.5 209.1,142.5 209.6,142.5 210.2,142.5 210.7,142.5 211.3,142.5 211.8,142.5 212.4,142.5 212.9,142.5 213.5,142.5 214.0,142.5 214.6,142.5 215.1,142.5 215.7,142.5 216.2,142.5 216.8,142.5 217.3,142.5 217.9,142.5 218.4,142.5 219.0,142.5 219.5,142.5 220.1,142.6 220.6,142.6 221.2,142.6 221.7,142.6 222.3,142.6 222.8,142.6 223.4,142.6 223.9,142.6 224.5,142.6 225.0,142.6 225.6,142.6 226.1,142.6 226.7,142.6 227.2,142.6 227.8,142.6 228.3,142.6 228.9,142.6 229.4,142.6 230.0,142.6 230.5,142.6 231.1,142.6 231.6,142.6 232.2,142.6 232.7,142.6 233.3,142.6 233.8,142.6 234.4,142.6 234.9,142.6 235.5,142.6 236.0,142.6 236.6,142.6 237.1,142.6 237.7,142.6 238.2,142.6 238.8,142.6 239.3,142.6 239.9,142.6 240.4,142.6 241.0,142.6 241.5,142.6 242.1,142.6 242.6,142.6 243.2,142.6 243.7,142.6 244.3,142.6 244.8,142.6 245.4,142.6 245.9,142.6 246.5,142.6 246.5,142.6" stroke="#2f6bff" stroke-width="1.0" fill="#2f6bff" fill-opacity="0.18"/>
+<polyline points="81.3,66.9 81.9,68.9 82.4,70.9 83.0,72.7 83.5,74.6 84.1,76.4 84.6,78.1 85.2,79.8 85.7,81.5 86.3,83.1 86.8,84.7 87.4,86.2 87.9,87.7 88.5,89.1 89.0,90.5 89.6,91.9 90.1,93.2 90.7,94.5 91.2,95.8 91.8,97.0 92.3,98.2 92.9,99.4 93.4,100.5 94.0,101.6 94.5,102.7 95.1,103.8 95.6,104.8 96.2,105.8 96.7,106.8 97.3,107.7 97.8,108.6 98.4,109.5 98.9,110.4 99.5,111.2 100.0,112.1 100.6,112.9 101.1,113.7 101.7,114.4 102.2,115.2 102.8,115.9 103.3,116.6 103.9,117.3 104.4,117.9 105.0,118.6 105.5,119.2 106.1,119.8 106.6,120.4 107.2,121.0 107.7,121.6 108.3,122.1 108.8,122.7 109.4,123.2 109.9,123.7 110.5,124.2 111.0,124.7 111.6,125.2 112.1,125.6 112.7,126.1 113.2,126.5 113.8,126.9 114.3,127.4 114.9,127.8 115.4,128.2 116.0,128.5 116.5,128.9 117.1,129.3 117.6,129.6 118.2,130.0 118.7,130.3 119.3,130.6 119.8,130.9 120.4,131.2 120.9,131.5 121.5,131.8 122.0,132.1 122.6,132.4 123.2,132.7 123.7,132.9 124.3,133.2 124.8,133.4 125.4,133.7 125.9,133.9 126.5,134.1 127.0,134.4 127.6,134.6 128.1,134.8 128.7,135.0 129.2,135.2 129.8,135.4 130.3,135.6 130.9,135.8 131.4,136.0 132.0,136.1 132.5,136.3 133.1,136.5 133.6,136.6 134.2,136.8 134.7,136.9 135.3,137.1 135.8,137.2 136.4,137.4 136.9,137.5 137.5,137.7 138.0,137.8 138.6,137.9 139.1,138.0 139.7,138.2 140.2,138.3 140.8,138.4 141.3,138.5 141.9,138.6 142.4,138.7 143.0,138.8 143.5,138.9 144.1,139.0 144.6,139.1 145.2,139.2 145.7,139.3 146.3,139.4 146.8,139.5 147.4,139.6 147.9,139.6 148.5,139.7 149.0,139.8 149.6,139.9 150.1,139.9 150.7,140.0 151.2,140.1 151.8,140.1 152.3,140.2 152.9,140.3 153.4,140.3 154.0,140.4 154.5,140.5 155.1,140.5 155.6,140.6 156.2,140.6 156.7,140.7 157.3,140.7 157.8,140.8 158.4,140.8 158.9,140.9 159.5,140.9 160.0,141.0 160.6,141.0 161.1,141.1 161.7,141.1 162.2,141.1 162.8,141.2 163.3,141.2 163.9,141.3 164.5,141.3 165.0,141.3 165.6,141.4 166.1,141.4 166.7,141.4 167.2,141.5 167.8,141.5 168.3,141.5 168.9,141.6 169.4,141.6 170.0,141.6 170.5,141.6 171.1,141.7 171.6,141.7 172.2,141.7 172.7,141.7 173.3,141.8 173.8,141.8 174.4,141.8 174.9,141.8 175.5,141.9 176.0,141.9 176.6,141.9 177.1,141.9 177.7,141.9 178.2,141.9 178.8,142.0 179.3,142.0 179.9,142.0 180.4,142.0 181.0,142.0 181.5,142.1 182.1,142.1 182.6,142.1 183.2,142.1 183.7,142.1 184.3,142.1 184.8,142.1 185.4,142.2 185.9,142.2 186.5,142.2 187.0,142.2 187.6,142.2 188.1,142.2 188.7,142.2 189.2,142.2 189.8,142.2 190.3,142.3 190.9,142.3 191.4,142.3 192.0,142.3 192.5,142.3 193.1,142.3 193.6,142.3 194.2,142.3 194.7,142.3 195.3,142.3 195.8,142.3 196.4,142.4 196.9,142.4 197.5,142.4 198.0,142.4 198.6,142.4 199.1,142.4 199.7,142.4 200.2,142.4 200.8,142.4 201.3,142.4 201.9,142.4 202.4,142.4 203.0,142.4 203.5,142.4 204.1,142.4 204.6,142.5 205.2,142.5 205.8,142.5 206.3,142.5 206.9,142.5 207.4,142.5 208.0,142.5 208.5,142.5 209.1,142.5 209.6,142.5 210.2,142.5 210.7,142.5 211.3,142.5 211.8,142.5 212.4,142.5 212.9,142.5 213.5,142.5 214.0,142.5 214.6,142.5 215.1,142.5 215.7,142.5 216.2,142.5 216.8,142.5 217.3,142.5 217.9,142.5 218.4,142.5 219.0,142.5 219.5,142.5 220.1,142.6 220.6,142.6 221.2,142.6 221.7,142.6 222.3,142.6 222.8,142.6 223.4,142.6 223.9,142.6 224.5,142.6 225.0,142.6 225.6,142.6 226.1,142.6 226.7,142.6 227.2,142.6 227.8,142.6 228.3,142.6 228.9,142.6 229.4,142.6 230.0,142.6 230.5,142.6 231.1,142.6 231.6,142.6 232.2,142.6 232.7,142.6 233.3,142.6 233.8,142.6 234.4,142.6 234.9,142.6 235.5,142.6 236.0,142.6 236.6,142.6 237.1,142.6 237.7,142.6 238.2,142.6 238.8,142.6 239.3,142.6 239.9,142.6 240.4,142.6 241.0,142.6 241.5,142.6 242.1,142.6 242.6,142.6 243.2,142.6 243.7,142.6 244.3,142.6 244.8,142.6 245.4,142.6 245.9,142.6 246.5,142.6" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="140.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">|x(t)|² = e^(−2t): area = 1/2</text>
+<line x1="350.0" y1="142.6" x2="690.5" y2="142.6" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="692.5,142.6 686.5,139.6 686.5,145.6" fill="currentColor"/>
+<line x1="513.2" y1="158.0" x2="513.2" y2="38.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="513.2,36.0 510.2,42.0 516.2,42.0" fill="currentColor"/>
+<text x="698.5" y="142.6" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">ω</text>
+<line x1="540.5" y1="139.6" x2="540.5" y2="145.6" stroke="currentColor" stroke-width="1.2"/>
+<text x="540.5" y="155.6" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">a</text>
+<line x1="486.0" y1="139.6" x2="486.0" y2="145.6" stroke="currentColor" stroke-width="1.2"/>
+<text x="486.0" y="155.6" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−a</text>
+<line x1="510.2" y1="66.9" x2="516.2" y2="66.9" stroke="currentColor" stroke-width="1.2"/>
+<text x="507.2" y="57.9" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<polygon points="486.0,142.6 486.0,104.8 486.2,104.5 486.4,104.3 486.6,104.0 486.8,103.8 486.9,103.5 487.1,103.2 487.3,103.0 487.5,102.7 487.7,102.4 487.9,102.2 488.0,101.9 488.2,101.6 488.4,101.4 488.6,101.1 488.8,100.8 488.9,100.5 489.1,100.3 489.3,100.0 489.5,99.7 489.7,99.4 489.9,99.1 490.0,98.8 490.2,98.5 490.4,98.3 490.6,98.0 490.8,97.7 490.9,97.4 491.1,97.1 491.3,96.8 491.5,96.5 491.7,96.2 491.8,95.9 492.0,95.6 492.2,95.3 492.4,95.0 492.6,94.6 492.8,94.3 492.9,94.0 493.1,93.7 493.3,93.4 493.5,93.1 493.7,92.8 493.8,92.5 494.0,92.1 494.2,91.8 494.4,91.5 494.6,91.2 494.7,90.9 494.9,90.5 495.1,90.2 495.3,89.9 495.5,89.6 495.7,89.3 495.8,88.9 496.0,88.6 496.2,88.3 496.4,88.0 496.6,87.6 496.7,87.3 496.9,87.0 497.1,86.6 497.3,86.3 497.5,86.0 497.7,85.7 497.8,85.3 498.0,85.0 498.2,84.7 498.4,84.3 498.6,84.0 498.7,83.7 498.9,83.4 499.1,83.0 499.3,82.7 499.5,82.4 499.6,82.1 499.8,81.7 500.0,81.4 500.2,81.1 500.4,80.8 500.6,80.5 500.7,80.2 500.9,79.8 501.1,79.5 501.3,79.2 501.5,78.9 501.6,78.6 501.8,78.3 502.0,78.0 502.2,77.7 502.4,77.4 502.5,77.1 502.7,76.8 502.9,76.5 503.1,76.2 503.3,75.9 503.5,75.6 503.6,75.3 503.8,75.1 504.0,74.8 504.2,74.5 504.4,74.2 504.5,74.0 504.7,73.7 504.9,73.4 505.1,73.2 505.3,72.9 505.5,72.7 505.6,72.4 505.8,72.2 506.0,72.0 506.2,71.7 506.4,71.5 506.5,71.3 506.7,71.1 506.9,70.8 507.1,70.6 507.3,70.4 507.4,70.2 507.6,70.0 507.8,69.8 508.0,69.7 508.2,69.5 508.4,69.3 508.5,69.1 508.7,69.0 508.9,68.8 509.1,68.7 509.3,68.5 509.4,68.4 509.6,68.3 509.8,68.1 510.0,68.0 510.2,67.9 510.3,67.8 510.5,67.7 510.7,67.6 510.9,67.5 511.1,67.4 511.3,67.3 511.4,67.3 511.6,67.2 511.8,67.1 512.0,67.1 512.2,67.0 512.3,67.0 512.5,67.0 512.7,67.0 512.9,66.9 513.1,66.9 513.2,66.9 513.4,66.9 513.6,66.9 513.8,67.0 514.0,67.0 514.2,67.0 514.3,67.0 514.5,67.1 514.7,67.1 514.9,67.2 515.1,67.3 515.2,67.3 515.4,67.4 515.6,67.5 515.8,67.6 516.0,67.7 516.2,67.8 516.3,67.9 516.5,68.0 516.7,68.1 516.9,68.3 517.1,68.4 517.2,68.5 517.4,68.7 517.6,68.8 517.8,69.0 518.0,69.1 518.1,69.3 518.3,69.5 518.5,69.7 518.7,69.8 518.9,70.0 519.1,70.2 519.2,70.4 519.4,70.6 519.6,70.8 519.8,71.1 520.0,71.3 520.1,71.5 520.3,71.7 520.5,72.0 520.7,72.2 520.9,72.4 521.0,72.7 521.2,72.9 521.4,73.2 521.6,73.4 521.8,73.7 522.0,74.0 522.1,74.2 522.3,74.5 522.5,74.8 522.7,75.1 522.9,75.3 523.0,75.6 523.2,75.9 523.4,76.2 523.6,76.5 523.8,76.8 524.0,77.1 524.1,77.4 524.3,77.7 524.5,78.0 524.7,78.3 524.9,78.6 525.0,78.9 525.2,79.2 525.4,79.5 525.6,79.8 525.8,80.2 525.9,80.5 526.1,80.8 526.3,81.1 526.5,81.4 526.7,81.7 526.9,82.1 527.0,82.4 527.2,82.7 527.4,83.0 527.6,83.4 527.8,83.7 527.9,84.0 528.1,84.3 528.3,84.7 528.5,85.0 528.7,85.3 528.8,85.7 529.0,86.0 529.2,86.3 529.4,86.6 529.6,87.0 529.8,87.3 529.9,87.6 530.1,88.0 530.3,88.3 530.5,88.6 530.7,88.9 530.8,89.3 531.0,89.6 531.2,89.9 531.4,90.2 531.6,90.5 531.8,90.9 531.9,91.2 532.1,91.5 532.3,91.8 532.5,92.1 532.7,92.5 532.8,92.8 533.0,93.1 533.2,93.4 533.4,93.7 533.6,94.0 533.7,94.3 533.9,94.6 534.1,95.0 534.3,95.3 534.5,95.6 534.7,95.9 534.8,96.2 535.0,96.5 535.2,96.8 535.4,97.1 535.6,97.4 535.7,97.7 535.9,98.0 536.1,98.3 536.3,98.5 536.5,98.8 536.6,99.1 536.8,99.4 537.0,99.7 537.2,100.0 537.4,100.3 537.6,100.5 537.7,100.8 537.9,101.1 538.1,101.4 538.3,101.6 538.5,101.9 538.6,102.2 538.8,102.4 539.0,102.7 539.2,103.0 539.4,103.2 539.6,103.5 539.7,103.8 539.9,104.0 540.1,104.3 540.3,104.5 540.5,104.8 540.5,142.6" stroke="#e5484d" stroke-width="1.0" fill="#e5484d" fill-opacity="0.25"/>
+<polyline points="350.0,140.6 351.1,140.6 352.2,140.5 353.3,140.5 354.4,140.5 355.4,140.5 356.5,140.4 357.6,140.4 358.7,140.4 359.8,140.3 360.9,140.3 362.0,140.3 363.1,140.2 364.1,140.2 365.2,140.2 366.3,140.1 367.4,140.1 368.5,140.1 369.6,140.0 370.7,140.0 371.8,139.9 372.9,139.9 373.9,139.9 375.0,139.8 376.1,139.8 377.2,139.7 378.3,139.7 379.4,139.6 380.5,139.6 381.6,139.5 382.6,139.5 383.7,139.4 384.8,139.4 385.9,139.3 387.0,139.3 388.1,139.2 389.2,139.2 390.3,139.1 391.4,139.0 392.4,139.0 393.5,138.9 394.6,138.9 395.7,138.8 396.8,138.7 397.9,138.7 399.0,138.6 400.1,138.5 401.2,138.4 402.2,138.4 403.3,138.3 404.4,138.2 405.5,138.1 406.6,138.0 407.7,137.9 408.8,137.8 409.9,137.7 410.9,137.6 412.0,137.5 413.1,137.4 414.2,137.3 415.3,137.2 416.4,137.1 417.5,137.0 418.6,136.9 419.7,136.7 420.7,136.6 421.8,136.5 422.9,136.3 424.0,136.2 425.1,136.1 426.2,135.9 427.3,135.8 428.4,135.6 429.4,135.4 430.5,135.3 431.6,135.1 432.7,134.9 433.8,134.7 434.9,134.5 436.0,134.3 437.1,134.1 438.2,133.9 439.2,133.6 440.3,133.4 441.4,133.1 442.5,132.9 443.6,132.6 444.7,132.3 445.8,132.1 446.9,131.8 447.9,131.4 449.0,131.1 450.1,130.8 451.2,130.4 452.3,130.1 453.4,129.7 454.5,129.3 455.6,128.9 456.7,128.4 457.7,128.0 458.8,127.5 459.9,127.0 461.0,126.5 462.1,125.9 463.2,125.4 464.3,124.8 465.4,124.2 466.5,123.5 467.5,122.8 468.6,122.1 469.7,121.4 470.8,120.6 471.9,119.8 473.0,118.9 474.1,118.0 475.2,117.1 476.2,116.1 477.3,115.0 478.4,113.9 479.5,112.8 480.6,111.6 481.7,110.4 482.8,109.1 483.9,107.7 485.0,106.3 486.0,104.8 487.1,103.2 488.2,101.6 489.3,100.0 490.4,98.3 491.5,96.5 492.6,94.6 493.7,92.8 494.7,90.9 495.8,88.9 496.9,87.0 498.0,85.0 499.1,83.0 500.2,81.1 501.3,79.2 502.4,77.4 503.5,75.6 504.5,74.0 505.6,72.4 506.7,71.1 507.8,69.8 508.9,68.8 510.0,68.0 511.1,67.4 512.2,67.0 513.2,66.9 514.3,67.0 515.4,67.4 516.5,68.0 517.6,68.8 518.7,69.8 519.8,71.1 520.9,72.4 522.0,74.0 523.0,75.6 524.1,77.4 525.2,79.2 526.3,81.1 527.4,83.0 528.5,85.0 529.6,87.0 530.7,88.9 531.8,90.9 532.8,92.8 533.9,94.6 535.0,96.5 536.1,98.3 537.2,100.0 538.3,101.6 539.4,103.2 540.5,104.8 541.5,106.3 542.6,107.7 543.7,109.1 544.8,110.4 545.9,111.6 547.0,112.8 548.1,113.9 549.2,115.0 550.3,116.1 551.3,117.1 552.4,118.0 553.5,118.9 554.6,119.8 555.7,120.6 556.8,121.4 557.9,122.1 559.0,122.8 560.0,123.5 561.1,124.2 562.2,124.8 563.3,125.4 564.4,125.9 565.5,126.5 566.6,127.0 567.7,127.5 568.8,128.0 569.8,128.4 570.9,128.9 572.0,129.3 573.1,129.7 574.2,130.1 575.3,130.4 576.4,130.8 577.5,131.1 578.5,131.4 579.6,131.8 580.7,132.1 581.8,132.3 582.9,132.6 584.0,132.9 585.1,133.1 586.2,133.4 587.3,133.6 588.3,133.9 589.4,134.1 590.5,134.3 591.6,134.5 592.7,134.7 593.8,134.9 594.9,135.1 596.0,135.3 597.1,135.4 598.1,135.6 599.2,135.8 600.3,135.9 601.4,136.1 602.5,136.2 603.6,136.3 604.7,136.5 605.8,136.6 606.8,136.7 607.9,136.9 609.0,137.0 610.1,137.1 611.2,137.2 612.3,137.3 613.4,137.4 614.5,137.5 615.6,137.6 616.6,137.7 617.7,137.8 618.8,137.9 619.9,138.0 621.0,138.1 622.1,138.2 623.2,138.3 624.3,138.4 625.3,138.4 626.4,138.5 627.5,138.6 628.6,138.7 629.7,138.7 630.8,138.8 631.9,138.9 633.0,138.9 634.1,139.0 635.1,139.0 636.2,139.1 637.3,139.2 638.4,139.2 639.5,139.3 640.6,139.3 641.7,139.4 642.8,139.4 643.9,139.5 644.9,139.5 646.0,139.6 647.1,139.6 648.2,139.7 649.3,139.7 650.4,139.8 651.5,139.8 652.6,139.9 653.6,139.9 654.7,139.9 655.8,140.0 656.9,140.0 658.0,140.1 659.1,140.1 660.2,140.1 661.3,140.2 662.4,140.2 663.4,140.2 664.5,140.3 665.6,140.3 666.7,140.3 667.8,140.4 668.9,140.4 670.0,140.4 671.1,140.5 672.1,140.5 673.2,140.5 674.3,140.5 675.4,140.6 676.5,140.6" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="510.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">|X(ω)|² = 1/(1 + ω²)  (a = 1)</text>
+<text x="584.0" y="85.9" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">shaded band |ω| &lt; a</text>
+<text x="584.0" y="97.2" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">holds half the energy</text>
+<text x="355.0" y="205.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Same energy counted two ways: area in time = (1/2π) × area in frequency = 1/2.</text>
+</svg>
+', 5) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg4-filters'), 1, 'Frequency response, filters, distortionless transmission', '## A system as a row of volume knobs
 
-For a stable LTI system with impulse response $h(t)$:
+A music system has a graphic equaliser: a row of sliders, one for bass, one for the middle, one for treble. Push the bass slider up and every low note comes out louder; pull the treble down and the hiss goes quiet. The equaliser treats **each frequency on its own**, with its own gain.
+
+Every LTI system (linear, time-invariant, chapter 2) behaves exactly like such an equaliser, with one slider for **every** frequency. The list of all those slider settings is the system''s **frequency response**. In this lesson we derive it from convolution, learn to read its magnitude and phase, meet the ideal filters, learn to tell a filter''s type from its transfer function, and find the condition for a system to pass a signal **without distortion**.
 
 ```definition
-**Frequency response** $H(\omega) = \mathcal F\{h(t)\} = H(s)\big|_{s = j\omega}$.
-For an input $A\cos(\omega t + \theta)$ the steady-state output is $A|H(\omega)|\cos(\omega t + \theta + \angle H(\omega))$.
+- **$h(t)$**: the impulse response of an LTI system (its output when the input is $\delta(t)$). The output for any input is the convolution $y(t) = \displaystyle\int h(\tau)x(t - \tau)d\tau$.
+- **Stable** (BIBO): every bounded input gives a bounded output. For an LTI system this means $\displaystyle\int|h(t)|dt < \infty$.
+- **$H(j\omega)$**: the Fourier transform of $h(t)$, the **frequency response**. Some books write $H(\omega)$; same thing.
+- **$H(s)$**: the transfer function (Laplace transform of $h$). For a stable system, $H(j\omega) = H(s)\big|_{s = j\omega}$.
 ```
 
-So $|H(\omega)|$ scales each frequency and $\angle H(\omega)$ shifts it. And for any input: $Y(\omega) = H(\omega)X(\omega)$.
+## Step 1: what a system does to $e^{j\omega t}$
 
-## Telling a filter''s type from $H(s)$
+Feed the complex exponential $x(t) = e^{j\omega t}$ into the system. Then $x(t - \tau) = e^{j\omega(t - \tau)} = e^{j\omega t}e^{-j\omega\tau}$. Put it into the convolution:
 
-Look at $|H|$ at $\omega = 0$ (put $s = 0$) and at $\omega \to \infty$ (keep the highest powers):
+$$y(t) = \int h(\tau)e^{j\omega t}e^{-j\omega\tau}d\tau$$
+
+The factor $e^{j\omega t}$ does not depend on $\tau$, so it comes out of the integral:
+
+$$y(t) = e^{j\omega t}\int h(\tau)e^{-j\omega\tau}d\tau = H(j\omega)\,e^{j\omega t}$$
+
+The integral left over is exactly the Fourier transform of $h$. So the output is **the same exponential, multiplied by one complex number $H(j\omega)$**. The system cannot change the frequency. It can only change the size (by $|H|$) and the angle (by $\angle H$). A signal that comes out of a system as a scaled copy of itself is called an **eigenfunction** of the system; $e^{j\omega t}$ is one for every LTI system.
+
+![e^(jωt) comes out multiplied by H(jω); a cosine comes out with its size times |H| and its phase shifted by the angle of H](fig:ss4-eigen)
+
+## Step 2: what it does to a real cosine
+
+A real input is a cosine, $A\cos(\omega t + \theta)$, where $A$ is the peak value and $\theta$ the starting angle. Euler splits it into two exponentials:
+
+$$A\cos(\omega t + \theta) = \frac{A}{2}e^{j\theta}e^{j\omega t} + \frac{A}{2}e^{-j\theta}e^{-j\omega t}$$
+
+By Step 1 (and linearity), each comes out multiplied by $H$ at its own frequency, $+\omega$ and $-\omega$:
+
+$$y(t) = \frac{A}{2}e^{j\theta}H(j\omega)e^{j\omega t} + \frac{A}{2}e^{-j\theta}H(-j\omega)e^{-j\omega t}$$
+
+For a real $h(t)$, topic 2 showed that $H(-j\omega) = H^*(j\omega)$. Write $H(j\omega) = |H|e^{j\phi}$, where $\phi = \angle H(j\omega)$. Then $H(-j\omega) = |H|e^{-j\phi}$, and
+
+$$y(t) = \frac{A|H|}{2}\left[e^{j(\omega t + \theta + \phi)} + e^{-j(\omega t + \theta + \phi)}\right] = A|H|\cos(\omega t + \theta + \phi)$$
+
+```definition
+**Frequency response** $H(j\omega) = \mathcal F\{h(t)\} = H(s)\big|_{s = j\omega}$ (stable system).
+For an input $A\cos(\omega t + \theta)$ the steady-state output is
+$$A\,|H(j\omega)|\cos\big(\omega t + \theta + \angle H(j\omega)\big)$$
+Same frequency; amplitude multiplied by $|H|$ (the **gain**); phase shifted by $\angle H$.
+```
+
+**Why "stable"?** For an unstable system $\int|h|dt$ is infinite, the integral for $H(j\omega)$ does not settle, and the system''s own response grows instead of dying away. Then there is no steady sine to talk about. In Laplace terms: the $j\omega$ axis must lie inside the ROC, which for a causal system means all poles in the left half of the $s$-plane.
+
+## Step 3: any input at all
+
+Any signal is a sum (an integral) of exponentials $e^{j\omega t}$, with amounts $X(\omega)$. Each one is multiplied by $H(j\omega)$ on the way through. So the output spectrum is the input spectrum multiplied, frequency by frequency, by $H$. The convolution property of topic 2 says the same thing:
 
 ```formula
-| $H(s)$ for second order, denominator $s^2 + bs + c$ | DC | High frequency | Type |
-|---|---|---|---|
-| numerator constant | finite | 0 | **low-pass** |
-| numerator $s^2$ | 0 | finite | high-pass |
-| numerator $s$ | 0 | 0 | band-pass |
-| numerator $s^2 + \omega_0^2$ | finite | finite, zero at $\omega_0$ | **notch** (band-stop) |
-| numerator = denominator with $s \to -s$ | 1 | 1 | all-pass |
+$$y = x * h \quad\Longleftrightarrow\quad Y(j\omega) = H(j\omega)\,X(j\omega)$$
+$$|Y| = |H|\,|X| \;\text{(gains multiply)}, \qquad \angle Y = \angle H + \angle X \;\text{(phases add)}$$
 ```
 
-```example Which filter?
+For a real $h$, $|H|$ is even and $\angle H$ is odd, so we normally draw both only for $\omega \ge 0$.
+
+## Reading magnitude and phase: the RC low-pass
+
+The simplest real filter is a resistor $R$ in series and a capacitor $C$ across the output. Treat it as a voltage divider of impedances. The capacitor''s impedance is $\dfrac{1}{j\omega C}$:
+
+$$H(j\omega) = \frac{1/(j\omega C)}{R + 1/(j\omega C)}$$
+
+Multiply top and bottom by $j\omega C$:
+
+$$H(j\omega) = \frac{1}{1 + j\omega RC}$$
+
+Call $\omega_c = \dfrac{1}{RC}$ (the **cut-off** frequency, rad/s). Then
+
+```formula
+$$H(j\omega) = \frac{1}{1 + j\omega/\omega_c}, \qquad |H| = \frac{1}{\sqrt{1 + (\omega/\omega_c)^2}}, \qquad \angle H = -\tan^{-1}\frac{\omega}{\omega_c}$$
+At $\omega = \omega_c$: $|H| = \dfrac{1}{\sqrt2} = 0.707$ ($-3$ dB, half power) and $\angle H = -45^\circ$.
+```
+
+Reason it out at the two ends. At DC ($\omega = 0$) the capacitor is an open circuit, so all of the input appears at the output: gain 1. At very high frequency the capacitor is nearly a short circuit, so the output is pulled to zero. Low frequencies pass, high ones are blocked: a **low-pass** filter. (The decibel gain is $20\log_{10}|H|$, and $20\log_{10}0.707 = -3$ dB. Since power goes with $|H|^2 = \tfrac12$, $\omega_c$ is also called the **half-power frequency**.)
+
+![RC low-pass circuit, its magnitude and its phase against ω/ωc](fig:ss4-rc-response)
+
+```example One tone through an RC filter
+:::given
+$R = 1$ kΩ, $C = 1$ µF; input $x(t) = 10\cos(1000t)$ V.
+:::find
+The steady-state output.
+:::step $RC = 1000\times10^{-6}$
+$0.001$ s, so $\omega_c = 1000$ rad/s
+:::step $\omega/\omega_c = 1000/1000$
+$1$
+:::step $|H| = 1/\sqrt{1 + 1}$
+$0.707$
+:::step $\angle H = -\tan^{-1}1$
+$-45^\circ$
+:::step Output amplitude $= 10\times0.707$
+$7.07$ V
+:::answer
+$y(t) = 7.07\cos(1000t - 45^\circ)$ V. Same frequency, smaller and later, exactly as the frequency-response rule says.
+```
+
+```example Smoothing a ripple
+:::given
+The same filter ($\omega_c = 1000$ rad/s); input $x(t) = 5 + 5\cos(10\,000\,t)$ V (a DC level with a ripple on it).
+:::find
+The output.
+:::step DC part: $|H(0)| = 1$, phase 0
+$5$ V passes unchanged
+:::step Ripple: $\omega/\omega_c = 10\,000/1000$
+$10$
+:::step $|H| = 1/\sqrt{1 + 100} = 1/\sqrt{101}$
+$1/10.05 = 0.0995$
+:::step $5\times0.0995$
+$0.497$ V
+:::step $\angle H = -\tan^{-1}10$
+$-84.3^\circ$
+:::answer
+$y(t) = 5 + 0.497\cos(10\,000t - 84.3^\circ)$ V. The DC is kept and the ripple is cut about 10 times: this is how a smoothing filter works.
+```
+
+## Ideal filters
+
+A **filter** passes some frequencies (the **passband**) and blocks others (the **stopband**). The boundary is the **cut-off** frequency. An **ideal** filter does this perfectly: gain exactly 1 in the passband, exactly 0 in the stopband, and a vertical wall between them, like a sieve with perfect holes.
+
+```definition
+**Ideal filters** (magnitude; in the passband they may also have a linear phase $e^{-j\omega t_d}$, a pure delay):
+- **Low-pass (LPF):** $|H| = 1$ for $|\omega| < \omega_c$, 0 beyond.
+- **High-pass (HPF):** $|H| = 0$ for $|\omega| < \omega_c$, 1 beyond.
+- **Band-pass (BPF):** $|H| = 1$ for $\omega_1 < |\omega| < \omega_2$, 0 elsewhere. Bandwidth $= \omega_2 - \omega_1$.
+- **Band-stop (BSF), or notch when the band is narrow:** $|H| = 0$ for $\omega_1 < |\omega| < \omega_2$, 1 elsewhere.
+```
+
+![The four ideal filters: low-pass, high-pass, band-pass and band-stop](fig:ss4-ideal-filters)
+
+Each one can be built from the ideal low-pass. A high-pass is "everything minus low-pass": $H_{HP} = 1 - H_{LP}$. A band-pass is a low-pass shifted up to $\pm\omega_0$ by modulation (topic 2). A band-stop is $1 - H_{BP}$.
+
+```example Impulse response of an ideal LPF (GATE 2023)
+:::given
+An ideal low-pass filter with gain 1 for $|\omega| \le 200\pi$ rad/s and 0 outside.
+:::find
+$h(0)$.
+:::step Box spectrum of half-width $W = 200\pi$ ↔ (topic 1)
+$h(t) = \dfrac{\sin(200\pi t)}{\pi t}$
+:::step At $t = 0$: $h(0) = W/\pi$ (area of box ÷ $2\pi$)
+$\dfrac{200\pi}{\pi}$
+:::answer
+$h(0) = 200$. Check: the box has area $2\times200\pi = 400\pi$, and $400\pi/2\pi = 200$ ✓.
+```
+
+```example Which tones get through a band-pass?
+:::given
+A filter has $h(t) = \dfrac{2\sin(10\pi t)}{\pi t}\cos(40\pi t)$. Input: $x(t) = \sin(10\pi t) + \sin(36\pi t) + \cos(44\pi t) + \cos(70\pi t)$.
+:::find
+The output.
+:::step $\dfrac{\sin(10\pi t)}{\pi t}$ ↔ box of height 1 for
+$|\omega| < 10\pi$
+:::step Times $2\cos(40\pi t)$: modulation gives $2\times\tfrac12$ = height-1 boxes centred at $\pm40\pi$
+passband $30\pi < |\omega| < 50\pi$ (15 to 25 Hz)
+:::step Input frequencies: $10\pi, 36\pi, 44\pi, 70\pi$ rad/s, that is
+$5,\ 18,\ 22,\ 35$ Hz
+:::step Inside 15 to 25 Hz
+$18$ Hz and $22$ Hz
+:::answer
+$y(t) = \sin(36\pi t) + \cos(44\pi t)$. The 5 Hz and 35 Hz tones are blocked completely; the two inside pass with gain 1 and no phase shift ($H$ is real and positive there).
+```
+
+## Why ideal filters cannot be built
+
+Look at the impulse response of the ideal LPF: $h(t) = \dfrac{\sin\omega_ct}{\pi t}$ (topic 1). It is **not zero for $t < 0$**. It has ripples stretching back to $t = -\infty$.
+
+![The ideal LPF''s impulse response sin(Wt)/(πt) is non-zero before t = 0: the filter is non-causal](fig:ss4-ideal-lpf-h)
+
+Think about what that means. $h(t)$ is the output when an impulse hits the input **at $t = 0$**. A non-zero $h(t)$ at $t = -1$ s means the output starts moving **one second before** the impulse arrives. No real circuit can know the future. A system whose output depends on future inputs is **non-causal** (chapter 2: causal means $h(t) = 0$ for $t < 0$).
+
+Could we fix it by delaying $h(t)$ by some time $t_d$? That moves most of the sinc to the right, but its ripples go on forever, so some part is always left before $t = 0$. We can only **cut off** the far tails, and then the response is no longer ideal.
+
+The same is true of the other three. $h_{HP} = \delta(t) - \dfrac{\sin\omega_ct}{\pi t}$, and the band-pass $h$ is a sinc times a cosine: all have the sinc''s tails before $t = 0$.
+
+**The deeper reason** is the time-width/bandwidth rule of topic 1. A perfectly vertical wall in frequency is "infinitely sharp", so in time it needs something infinitely long, spreading in both directions. (A theorem called the Paley–Wiener criterion makes this exact: a causal filter''s gain cannot be exactly zero over a whole band of frequencies. This is beyond GATE; the sinc picture is the idea.)
+
+So real filters only **approximate** the ideal ones. They have a passband that is nearly flat, a stopband that is nearly zero, and a sloping **transition band** in between. **Butterworth** filters have the flattest possible passband; **Chebyshev** filters allow a small ripple in the passband to get a steeper fall.
+
+```remember
+- Ideal LPF, HPF, BPF, BSF are all **non-causal** (their $h(t)$ contains a sinc, non-zero for $t < 0$), so they cannot be built in real time.
+- Sharp in frequency ↔ long (two-sided) in time.
+- Practical filters (Butterworth, Chebyshev) approximate them with a transition band.
+```
+
+## Telling a filter''s type from $H(s)$: check the two ends
+
+In the exam you are given an $H(s)$ and asked what kind of filter it is. There is no need to plot anything. Just ask two questions:
+
+1. **What is the gain at DC?** Put $s = 0$ (that is, $\omega = 0$).
+2. **What is the gain at very high frequency?** As $\omega \to \infty$, only the **highest power** of $s$ in the top and in the bottom matters, because it grows fastest. Keep those two terms and see whether the ratio goes to 0, a constant, or infinity.
+
+Low-pass: finite at DC, zero at ∞. High-pass: zero at DC, finite at ∞. Band-pass: zero at **both** ends (so it must rise and fall somewhere in between). Band-stop: finite at both ends with a dip in between.
+
+**First order.** $\dfrac{K}{s + a}$: DC gain $K/a$; at ∞, $K/s \to 0$: **low-pass**. $\dfrac{Ks}{s + a}$: DC 0; at ∞, $Ks/s = K$: **high-pass**.
+
+**Second order**, with bottom $D(s) = s^2 + bs + c$ ($b, c > 0$). Try each top $N(s)$:
+
+- **$N = K$.** DC: $K/c$. ∞: $K/s^2 \to 0$. **Low-pass.**
+- **$N = Ks^2$.** DC: 0. ∞: $Ks^2/s^2 = K$. **High-pass.**
+- **$N = Ks$.** DC: 0. ∞: $K/s \to 0$. Both ends zero: **band-pass**. Where is the peak? At $\omega = \sqrt c$ the two real parts of the bottom cancel ($c - \omega^2 = 0$), leaving $H = \dfrac{jK\sqrt c}{jb\sqrt c} = \dfrac{K}{b}$, the largest value.
+- **$N = K(s^2 + \omega_0^2)$.** DC: $K\omega_0^2/c$. ∞: $K$. Both finite. But at $s = j\omega_0$ the top is $-\omega_0^2 + \omega_0^2 = 0$: the gain is **zero at exactly $\omega_0$**. **Notch (band-stop).**
+- **$N = s^2 - bs + c$** (the bottom with $s \to -s$). At $s = j\omega$: top $= (c - \omega^2) - jb\omega$, bottom $= (c - \omega^2) + jb\omega$. These are **conjugates**, so they have the same size at every $\omega$: $|H| = 1$ everywhere. **All-pass**: it changes only the phase.
+
+![Magnitude of H(s) = N(s)/(s² + s + 1) for five different numerators](fig:ss4-filter-shapes)
+
+```formula
+| $H(s)$, bottom $s^2 + bs + c$ | DC ($s = 0$) | High frequency | Type |
+|---|---|---|---|
+| top constant | finite | 0 | **low-pass** |
+| top $s^2$ | 0 | finite | high-pass |
+| top $s$ | 0 | 0 | band-pass (peak $K/b$ at $\omega = \sqrt c$) |
+| top $s^2 + \omega_0^2$ | finite | finite, zero at $\omega_0$ | **notch** (band-stop) |
+| top = bottom with $s \to -s$ | 1 | 1 | all-pass |
+First order: $\dfrac{K}{s + a}$ low-pass; $\dfrac{Ks}{s + a}$ high-pass; $\dfrac{s - a}{s + a}$ all-pass. A pure $\dfrac{1}{s}$ is an integrator (gain $1/\omega$, falling: low-pass in shape); $s$ is a differentiator (rising: high-pass in shape).
+```
+
+Two quick rules fall out of the test:
+- **Top of lower degree than bottom** → gain 0 at ∞ → it can **never** be high-pass or band-stop.
+- **Top has a factor $s$** (no constant term) → gain 0 at DC → it can **never** be low-pass or band-stop.
+
+```example Which filter? (GATE 2019)
 :::given
 $H(s) = \dfrac{a_1s^2 + b_1s + c_1}{a_2s^2 + b_2s + c_2}$ with $a_1 = b_1 = 0$, others positive.
 :::find
 Type.
-:::step $H = \dfrac{c_1}{a_2s^2 + b_2s + c_2}$: check both ends
-at $s = 0$: $c_1/c_2$; at $s \to \infty$: 0
+:::step With $a_1 = b_1 = 0$
+$H = \dfrac{c_1}{a_2s^2 + b_2s + c_2}$
+:::step At $s = 0$
+$c_1/c_2$ (finite)
+:::step At $s \to \infty$: keep top $c_1$, bottom $a_2s^2$
+$\dfrac{c_1}{a_2s^2} \to 0$
 :::answer
-Low-pass.
+**Low-pass.** (Numerator $s^2$ would make it high-pass; $s$ alone band-pass.)
 ```
 
-```remember
-A first-order $H(s) = \dfrac{K}{s + a}$ is low-pass; $\dfrac{Ks}{s + a}$ is high-pass. A pure $\dfrac1s$ is an integrator (also low-pass in shape).
+```example What it cannot be (GATE 2022)
+:::given
+$H(s) = \dfrac{As + B}{s^2 + Cs + D}$, $A, B, C, D > 0$.
+:::find
+Which role is impossible: low-pass, high-pass, band-pass or integrator?
+:::step At $s \to \infty$: keep $As$ on top and $s^2$ below
+$\dfrac{A}{s} \to 0$: high frequencies are always blocked
+:::step A high-pass must pass high frequencies
+**impossible**
+:::step The rest: if $B$ dominates, $H \approx \dfrac{B}{s^2 + Cs + D}$
+low-pass possible
+:::step If $B$ is tiny, $H \approx \dfrac{As}{s^2 + Cs + D}$
+band-pass possible
+:::step Well above the poles, $H \approx \dfrac{As}{s^2} = \dfrac{A}{s}$
+acts as an integrator over that range
+:::answer
+It **cannot be a high-pass filter**. Trap: thinking "integrator" is impossible because $H$ is not exactly $1/s$; over a range of frequencies it behaves as $A/s$.
+```
+
+```example A notch
+:::given
+$H(s) = \dfrac{s^2 + 4}{s^2 + 2s + 4}$.
+:::find
+Type, and the frequency it blocks.
+:::step $s = 0$: $4/4$
+$1$
+:::step $s \to \infty$: $s^2/s^2$
+$1$
+:::step Top zero when $s^2 = -4$, $s = j2$
+gain 0 at $\omega = 2$ rad/s
+:::answer
+A **notch** filter at 2 rad/s: gain 1 at both ends, zero at $\omega = 2$.
 ```
 
 ## Distortionless transmission
 
-A system passes a signal **without distortion** if the output is only a scaled and delayed copy: $y(t) = Kx(t - t_d)$.
+A good amplifier, cable or telephone line should deliver the signal with its **shape** unchanged. It may make it bigger or smaller, and it may make it arrive later (a cable can''t be instant), but nothing else. Write that wish down:
+
+$$y(t) = K\,x(t - t_d)$$
+
+where $K$ is a constant gain and $t_d$ a constant delay (s). Take the Fourier transform of both sides. By the time-shift rule,
+
+$$Y(j\omega) = K\,e^{-j\omega t_d}X(j\omega)$$
+
+So the system must have $H = Y/X$:
 
 ```formula
-$$H(\omega) = Ke^{-j\omega t_d} \quad\Rightarrow\quad |H(\omega)| = K\ \text{(constant)}, \quad \angle H(\omega) = -\omega t_d\ \text{(linear phase)}$$
-**Group delay** $\tau_g = -\dfrac{d\angle H}{d\omega} = t_d$ (the same for all frequencies).
+**Distortionless system:**
+$$H(j\omega) = K\,e^{-j\omega t_d} \quad\Rightarrow\quad |H(j\omega)| = K\ \text{(constant)}, \qquad \angle H(j\omega) = -\omega t_d\ \text{(linear phase, through the origin)}$$
+Its impulse response is $h(t) = K\,\delta(t - t_d)$: a scaled, delayed impulse.
 ```
+
+**Why both conditions are needed.** The input is a mix of many sines. Its shape depends on two things: the **sizes** of the sines compared with each other, and their **timing** compared with each other.
+
+- If $|H|$ is not the same at all frequencies, some sines are boosted more than others. The mix changes. This is **amplitude distortion**.
+- A phase shift $\phi$ at frequency $\omega$ means a time shift of $-\phi/\omega$ seconds. For every sine to arrive **the same time** $t_d$ late, we need $-\phi/\omega = t_d$ for all $\omega$, that is $\phi = -\omega t_d$: a straight line through the origin. Any other phase makes some sines arrive earlier than others; they slide against each other and the shape changes. This is **phase (delay) distortion**.
+
+![A two-tone signal through linear phase keeps its shape; through a constant −90° phase it does not](fig:ss4-distortion)
+
+The bottom picture is a trap worth seeing. A **constant** phase of $-90^\circ$ looks "the same for all frequencies", but it is **not** the same time delay: for $\cos t$ it is a delay of $(\pi/2)/1 = 1.57$ s, while for $\cos3t$ it is only $(\pi/2)/3 = 0.52$ s. The parts slip apart and the shape is spoilt. Only a phase **proportional to $\omega$** gives one common delay.
+
+In practice the conditions need to hold only **over the band where the signal has frequencies**. Outside that band nothing is there to distort. (Also, an extra phase of $180^\circ$ only flips the sign, which is still a scaled copy with negative $K$.)
 
 ```remember
+- Distortionless: $|H|$ constant **and** phase $= -\omega t_d$ (linear in $\omega$), over the signal''s band.
 - Non-constant magnitude → **amplitude distortion**; non-linear phase → **phase (delay) distortion**.
-- Linear phase means every frequency is delayed by the same time.
-- A moving average over $T$ has linear phase $-\omega T/2$ (delay $T/2$), so it smooths without phase distortion.
+- Linear phase means every frequency is delayed by the **same time**. A constant (non-zero) phase is **not** distortionless.
 ```
 
-## Ideal filters are not realisable
+```example Reading off gain and delay
+:::given
+$H(j\omega) = 4e^{-j0.005\omega}$ for $|\omega| < 1000$ rad/s. The input $x(t)$ has no frequencies above 800 rad/s.
+:::find
+The output.
+:::step Magnitude
+$K = 4$, constant over the signal''s band
+:::step Phase $= -0.005\omega$: slope
+$t_d = 0.005$ s $= 5$ ms
+:::answer
+$y(t) = 4\,x(t - 0.005)$: four times larger, 5 ms later, no distortion. (A signal with frequencies above 1000 rad/s would lose them and be distorted.)
+```
 
-The ideal low-pass filter ($H = 1$ for $|\omega| < W$, 0 elsewhere) has impulse response $\dfrac{\sin Wt}{\pi t}$, which starts before $t = 0$: it is **non-causal**. Real filters (Butterworth, Chebyshev) only approximate it.
+## Phase delay and group delay
+
+When the phase is not a straight line, how late does the signal arrive? There are two answers, and they mean different things.
+
+Take two tones very close in frequency, $\omega_1$ and $\omega_2$, with average $\omega_m$ and difference $\Delta\omega$. Added together they **beat**, like two guitar strings slightly out of tune: a fast wave inside a slow, swelling **envelope**. By the identity $\cos A + \cos B = 2\cos\dfrac{A - B}{2}\cos\dfrac{A + B}{2}$:
+
+$$\cos\omega_1t + \cos\omega_2t = \underbrace{2\cos\frac{\Delta\omega\,t}{2}}_{\text{slow envelope}}\;\underbrace{\cos\omega_mt}_{\text{fast carrier}}$$
+
+Pass this through a system with gain about 1 and phases $\phi_1$, $\phi_2$ at the two tones. Each tone keeps its frequency and gets its own phase, and the same identity gives
+
+$$y(t) = 2\cos\left(\frac{\Delta\omega}{2}\left[t + \frac{\phi_2 - \phi_1}{\Delta\omega}\right]\right)\cos\left(\omega_m\left[t + \frac{\phi_m}{\omega_m}\right]\right)$$
+
+where $\phi_m = (\phi_1 + \phi_2)/2$. Compare with the input:
+
+- The **envelope** is delayed by $-\dfrac{\phi_2 - \phi_1}{\Delta\omega}$. As the two tones come together, this becomes $-\dfrac{d\phi}{d\omega}$: the **group delay**.
+- The **carrier** is delayed by $-\dfrac{\phi_m}{\omega_m}$: the **phase delay**.
+
+The envelope is what carries the information (the shape of a pulse, the speech riding on a radio carrier). So the group delay is the delay of the message.
+
+```formula
+**Phase delay** $\;\tau_p(\omega) = -\dfrac{\angle H(j\omega)}{\omega}$ $\qquad$ **Group delay** $\;\tau_g(\omega) = -\dfrac{d\,\angle H(j\omega)}{d\omega}$
+For linear phase $\angle H = -\omega t_d$: $\;\tau_p = \tau_g = t_d$, the same for all frequencies.
+A group delay that changes with $\omega$ means phase distortion.
+```
+
+```example Group delay of the RC filter
+:::given
+$H = \dfrac{1}{1 + j\omega RC}$ with $RC = 1$ ms, so $\angle H = -\tan^{-1}(\omega RC)$.
+:::find
+$\tau_g$ at $\omega = 0$, 1000 and 3000 rad/s.
+:::step Derivative of $\tan^{-1}u$ is $\dfrac{1}{1 + u^2}$; with $u = \omega RC$ (chain rule, factor $RC$)
+$\tau_g = \dfrac{RC}{1 + (\omega RC)^2}$
+:::step $\omega = 0$
+$1$ ms
+:::step $\omega = 1000$: $\omega RC = 1$, so $\dfrac{1}{1 + 1}$ ms
+$0.5$ ms
+:::step $\omega = 3000$: $\omega RC = 3$, so $\dfrac{1}{1 + 9}$ ms
+$0.1$ ms
+:::answer
+The delay changes with frequency (1 → 0.5 → 0.1 ms), so the RC filter causes phase distortion, as well as amplitude distortion. Well below $\omega_c$ the delay is nearly constant at $RC$: there it is almost distortionless.
+```
+
+```example An all-pass is not distortionless
+:::given
+$H(s) = \dfrac{s - 1}{s + 1}$.
+:::find
+$|H(j\omega)|$ and the group delay at $\omega = 0$ and $\omega = 1$.
+:::step $|j\omega - 1| = \sqrt{1 + \omega^2} = |j\omega + 1|$
+$|H| = 1$ at every frequency
+:::step Phase: top $-1 + j\omega$ has angle $180^\circ - \tan^{-1}\omega$; bottom has $\tan^{-1}\omega$
+$\angle H = \pi - 2\tan^{-1}\omega$
+:::step Differentiate and change sign
+$\tau_g = \dfrac{2}{1 + \omega^2}$
+:::step $\omega = 0$; $\omega = 1$
+$2$ s; $1$ s
+:::answer
+Flat magnitude, but the group delay changes (2 s → 1 s), so an all-pass still causes **phase distortion**. A flat $|H|$ alone is not enough.
+```
+
+**Linear phase from a symmetric impulse response.** A moving-average filter averages the input over the last $T$ seconds: $h(t) = \dfrac1T$ for $0 < t < T$. This is a pulse of width $T$ centred at $T/2$. By topic 1 (pulse) and topic 2 (time shift):
+
+$$H(j\omega) = e^{-j\omega T/2}\,\frac{\sin(\omega T/2)}{\omega T/2}$$
+
+The second factor is **real**, so the phase is just $-\omega T/2$ (wherever that real factor is positive, which includes the whole main lobe $|\omega| < 2\pi/T$; where it turns negative the phase only jumps by $180^\circ$, a sign flip). Linear phase, delay $T/2$: the moving average **smooths without phase distortion**. But its magnitude falls with frequency, so it does cause amplitude distortion; that is what smoothing is. The same reasoning works for **any** $h(t)$ that is symmetric about its middle: such a filter always has linear phase.
 
 ## How the exam asks it
 
+Expect: the output of a system for a given sinusoid; filter type from $H(s)$ (or which type it cannot be); why ideal filters are not realisable; the conditions for distortionless transmission; and simple group-delay or $h(0)$ calculations for ideal filters.
+
 ```remember
-- $H(\omega) = H(s)|_{s=j\omega}$; output amplitude × $|H|$, phase + $\angle H$.
-- Filter type from DC and high-frequency gain.
-- Distortionless: constant $|H|$, linear phase $-\omega t_d$.
-- Ideal filters are non-causal.
+- Input $e^{j\omega t}$ → output $H(j\omega)e^{j\omega t}$; input $A\cos(\omega t + \theta)$ → output $A|H|\cos(\omega t + \theta + \angle H)$. Same frequency.
+- $H(j\omega) = H(s)|_{s=j\omega}$ for a stable system; $Y = HX$.
+- RC low-pass: $\dfrac{1}{1 + j\omega RC}$, $\omega_c = 1/RC$, $|H| = 0.707$ ($-3$ dB) and $-45^\circ$ at $\omega_c$.
+- Filter type: check gain at $s = 0$ and as $s \to \infty$. LPF: finite/0. HPF: 0/finite. BPF: 0/0. Notch: finite/finite with a zero at $\omega_0$. All-pass: $|H| = 1$.
+- Top of lower degree than bottom → can''t be high-pass; top with factor $s$ → can''t be low-pass.
+- Ideal filters are non-causal ($h$ is a sinc, non-zero for $t < 0$).
+- Distortionless: $H = Ke^{-j\omega t_d}$: constant $|H|$, linear phase $-\omega t_d$; $h(t) = K\delta(t - t_d)$.
+- Group delay $\tau_g = -d\angle H/d\omega$ (delay of the envelope); constant $\tau_g$ ↔ no phase distortion.
+- Ideal LPF of cut-off $W$: $h(0) = W/\pi$.
 ```
 
 ```watchout
 - A band-pass has gain zero at **both** ends; a notch has gain at both ends and zero in the middle.
+- A **constant** phase shift (other than 0 or 180°) is **not** distortionless; the phase must be **proportional to ω**.
+- An all-pass filter has flat $|H|$ but still distorts the phase.
+- $H(s) \to H(j\omega)$ is valid only for a **stable** system.
+- A pure integrator $1/s$ has infinite gain at DC; do not call it a band-pass.
 ```
 
 **Typical GATE-style question:** For distortionless transmission, a system''s phase response must be (A) zero (B) constant (C) a linear function of frequency (D) proportional to the square of frequency. Answer: (C)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg4-filters') AND cs.slug = 'main'), 'ss4-eigen', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 185">
+<rect x="250.0" y="20.0" width="160.0" height="60.0" rx="6" stroke="#8e4ec6" stroke-width="1.6" fill="#8e4ec6" fill-opacity="0.15"/>
+<text x="330.0" y="42.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">LTI system</text>
+<text x="330.0" y="58.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">h(t)  ↔  H(jω)</text>
+<line x1="150.0" y1="50.0" x2="239.0" y2="50.0" stroke="#2f6bff" stroke-width="2.0"/><polygon points="248.0,50.0 239.0,54.0 239.0,46.0" fill="#2f6bff"/>
+<line x1="412.0" y1="50.0" x2="501.0" y2="50.0" stroke="#e5484d" stroke-width="2.0"/><polygon points="510.0,50.0 501.0,54.0 501.0,46.0" fill="#e5484d"/>
+<text x="80.0" y="50.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">e^(jωt)</text>
+<text x="590.0" y="50.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">H(jω) e^(jωt)</text>
+<rect x="250.0" y="110.0" width="160.0" height="60.0" rx="6" stroke="#8e4ec6" stroke-width="1.6" fill="#8e4ec6" fill-opacity="0.15"/>
+<text x="330.0" y="132.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">same system</text>
+<text x="330.0" y="148.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(real h)</text>
+<line x1="150.0" y1="140.0" x2="239.0" y2="140.0" stroke="#2f6bff" stroke-width="2.0"/><polygon points="248.0,140.0 239.0,144.1 239.0,135.9" fill="#2f6bff"/>
+<line x1="412.0" y1="140.0" x2="501.0" y2="140.0" stroke="#e5484d" stroke-width="2.0"/><polygon points="510.0,140.0 501.0,144.1 501.0,135.9" fill="#e5484d"/>
+<text x="80.0" y="140.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">A cos(ωt + θ)</text>
+<text x="590.0" y="132.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">A|H| cos(ωt + θ + φ)</text>
+<text x="590.0" y="152.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">same ω; size × |H|; phase + φ</text>
+<text x="590.0" y="167.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">(φ = angle of H(jω))</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg4-filters') AND cs.slug = 'main'), 'ss4-rc-response', '<svg xmlns="http://www.w3.org/2000/svg" width="740" viewBox="0 0 740 215">
+<circle cx="30.0" cy="95.0" r="14.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="30.0" y="95.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor">~</text>
+<line x1="30.0" y1="81.0" x2="30.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/><line x1="30.0" y1="50.0" x2="55.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="55.0,50.0 59.2,56.0 63.3,44.0 67.5,56.0 71.7,44.0 75.8,56.0 80.0,44.0 84.2,56.0 88.3,44.0 92.5,56.0 96.7,44.0 100.8,56.0 105.0,50.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="105.0" y1="50.0" x2="140.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/><line x1="140.0" y1="50.0" x2="140.0" y2="88.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="128.0" y1="88.0" x2="152.0" y2="88.0" stroke="currentColor" stroke-width="2"/><line x1="128.0" y1="98.0" x2="152.0" y2="98.0" stroke="currentColor" stroke-width="2"/>
+<line x1="140.0" y1="98.0" x2="140.0" y2="140.0" stroke="currentColor" stroke-width="1.6"/><line x1="30.0" y1="109.0" x2="30.0" y2="140.0" stroke="currentColor" stroke-width="1.6"/><line x1="30.0" y1="140.0" x2="175.0" y2="140.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="140.0" y1="50.0" x2="175.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="175.0" cy="50.0" r="3.5" fill="currentColor"/><circle cx="175.0" cy="140.0" r="3.5" fill="currentColor"/>
+<text x="80.0" y="33.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">R</text>
+<text x="160.0" y="93.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">C</text>
+<text x="30.0" y="160.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">x(t)</text>
+<text x="175.0" y="160.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">y(t)</text>
+<text x="100.0" y="185.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">H = 1/(1 + jωRC)</text>
+<line x1="240.0" y1="164.0" x2="408.0" y2="164.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="410.0,164.0 404.0,161.0 404.0,167.0" fill="currentColor"/>
+<line x1="240.0" y1="168.0" x2="240.0" y2="38.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="240.0,36.0 237.0,42.0 243.0,42.0" fill="currentColor"/>
+<text x="416.0" y="164.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">ω/ωc</text>
+<text x="233.0" y="175.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="270.8" y1="161.0" x2="270.8" y2="167.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="270.8" y="177.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="301.6" y1="161.0" x2="301.6" y2="167.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="301.6" y="177.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="332.4" y1="161.0" x2="332.4" y2="167.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="332.4" y="177.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3</text>
+<line x1="363.2" y1="161.0" x2="363.2" y2="167.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="363.2" y="177.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4</text>
+<line x1="237.0" y1="63.1" x2="243.0" y2="63.1" stroke="currentColor" stroke-width="1.2"/>
+<text x="234.0" y="63.1" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="237.0" y1="92.7" x2="243.0" y2="92.7" stroke="currentColor" stroke-width="1.2"/>
+<text x="234.0" y="92.7" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">0.707</text>
+<polyline points="240.0,63.1 240.5,63.1 241.0,63.2 241.5,63.3 242.1,63.4 242.6,63.5 243.1,63.6 243.6,63.8 244.1,64.0 244.6,64.2 245.1,64.5 245.6,64.8 246.2,65.1 246.7,65.4 247.2,65.8 247.7,66.1 248.2,66.5 248.7,67.0 249.2,67.4 249.8,67.8 250.3,68.3 250.8,68.8 251.3,69.3 251.8,69.8 252.3,70.3 252.8,70.9 253.3,71.4 253.9,72.0 254.4,72.6 254.9,73.2 255.4,73.8 255.9,74.4 256.4,75.0 256.9,75.6 257.5,76.2 258.0,76.9 258.5,77.5 259.0,78.1 259.5,78.8 260.0,79.4 260.5,80.1 261.0,80.7 261.6,81.4 262.1,82.0 262.6,82.7 263.1,83.3 263.6,83.9 264.1,84.6 264.6,85.2 265.2,85.9 265.7,86.5 266.2,87.1 266.7,87.8 267.2,88.4 267.7,89.0 268.2,89.6 268.7,90.3 269.3,90.9 269.8,91.5 270.3,92.1 270.8,92.7 271.3,93.3 271.8,93.9 272.3,94.4 272.9,95.0 273.4,95.6 273.9,96.1 274.4,96.7 274.9,97.3 275.4,97.8 275.9,98.4 276.4,98.9 277.0,99.4 277.5,100.0 278.0,100.5 278.5,101.0 279.0,101.5 279.5,102.0 280.0,102.5 280.6,103.0 281.1,103.5 281.6,104.0 282.1,104.4 282.6,104.9 283.1,105.4 283.6,105.8 284.1,106.3 284.7,106.7 285.2,107.2 285.7,107.6 286.2,108.0 286.7,108.5 287.2,108.9 287.7,109.3 288.3,109.7 288.8,110.1 289.3,110.5 289.8,110.9 290.3,111.3 290.8,111.7 291.3,112.1 291.8,112.5 292.4,112.9 292.9,113.2 293.4,113.6 293.9,114.0 294.4,114.3 294.9,114.7 295.4,115.0 296.0,115.4 296.5,115.7 297.0,116.0 297.5,116.4 298.0,116.7 298.5,117.0 299.0,117.3 299.5,117.7 300.1,118.0 300.6,118.3 301.1,118.6 301.6,118.9 302.1,119.2 302.6,119.5 303.1,119.8 303.7,120.1 304.2,120.4 304.7,120.6 305.2,120.9 305.7,121.2 306.2,121.5 306.7,121.7 307.2,122.0 307.8,122.3 308.3,122.5 308.8,122.8 309.3,123.0 309.8,123.3 310.3,123.5 310.8,123.8 311.4,124.0 311.9,124.3 312.4,124.5 312.9,124.7 313.4,125.0 313.9,125.2 314.4,125.4 314.9,125.7 315.5,125.9 316.0,126.1 316.5,126.3 317.0,126.5 317.5,126.8 318.0,127.0 318.5,127.2 319.1,127.4 319.6,127.6 320.1,127.8 320.6,128.0 321.1,128.2 321.6,128.4 322.1,128.6 322.6,128.8 323.2,129.0 323.7,129.2 324.2,129.3 324.7,129.5 325.2,129.7 325.7,129.9 326.2,130.1 326.8,130.3 327.3,130.4 327.8,130.6 328.3,130.8 328.8,130.9 329.3,131.1 329.8,131.3 330.3,131.5 330.9,131.6 331.4,131.8 331.9,131.9 332.4,132.1 332.9,132.3 333.4,132.4 333.9,132.6 334.5,132.7 335.0,132.9 335.5,133.0 336.0,133.2 336.5,133.3 337.0,133.5 337.5,133.6 338.0,133.8 338.6,133.9 339.1,134.1 339.6,134.2 340.1,134.3 340.6,134.5 341.1,134.6 341.6,134.7 342.2,134.9 342.7,135.0 343.2,135.1 343.7,135.3 344.2,135.4 344.7,135.5 345.2,135.7 345.7,135.8 346.3,135.9 346.8,136.0 347.3,136.2 347.8,136.3 348.3,136.4 348.8,136.5 349.3,136.7 349.9,136.8 350.4,136.9 350.9,137.0 351.4,137.1 351.9,137.2 352.4,137.3 352.9,137.5 353.4,137.6 354.0,137.7 354.5,137.8 355.0,137.9 355.5,138.0 356.0,138.1 356.5,138.2 357.0,138.3 357.6,138.4 358.1,138.5 358.6,138.6 359.1,138.7 359.6,138.8 360.1,138.9 360.6,139.0 361.1,139.1 361.7,139.2 362.2,139.3 362.7,139.4 363.2,139.5 363.7,139.6 364.2,139.7 364.7,139.8 365.3,139.9 365.8,140.0 366.3,140.1 366.8,140.2 367.3,140.3 367.8,140.4 368.3,140.5 368.8,140.5 369.4,140.6 369.9,140.7 370.4,140.8 370.9,140.9 371.4,141.0 371.9,141.1 372.4,141.2 373.0,141.2 373.5,141.3 374.0,141.4 374.5,141.5 375.0,141.6 375.5,141.6 376.0,141.7 376.5,141.8 377.1,141.9 377.6,142.0 378.1,142.0 378.6,142.1 379.1,142.2 379.6,142.3 380.1,142.3 380.7,142.4 381.2,142.5 381.7,142.6 382.2,142.6 382.7,142.7 383.2,142.8 383.7,142.9 384.2,142.9 384.8,143.0 385.3,143.1 385.8,143.1 386.3,143.2 386.8,143.3 387.3,143.4 387.8,143.4 388.4,143.5 388.9,143.6 389.4,143.6 389.9,143.7 390.4,143.8 390.9,143.8 391.4,143.9 391.9,144.0 392.5,144.0 393.0,144.1 393.5,144.2 394.0,144.2" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="270.8" y1="164.0" x2="270.8" y2="92.7" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="240.0" y1="92.7" x2="270.8" y2="92.7" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 3"/>
+<circle cx="270.8" cy="92.7" r="3.5" fill="#e5484d"/>
+<text x="325.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">magnitude |H|</text>
+<line x1="510.0" y1="56.6" x2="678.0" y2="56.6" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="680.0,56.6 674.0,53.6 674.0,59.6" fill="currentColor"/>
+<line x1="510.0" y1="168.0" x2="510.0" y2="38.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="510.0,36.0 507.0,42.0 513.0,42.0" fill="currentColor"/>
+<text x="686.0" y="56.6" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">ω/ωc</text>
+<text x="503.0" y="67.6" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="540.8" y1="53.6" x2="540.8" y2="59.6" stroke="currentColor" stroke-width="1.2"/>
+<text x="540.8" y="69.6" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="571.6" y1="53.6" x2="571.6" y2="59.6" stroke="currentColor" stroke-width="1.2"/>
+<text x="571.6" y="69.6" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="602.4" y1="53.6" x2="602.4" y2="59.6" stroke="currentColor" stroke-width="1.2"/>
+<text x="602.4" y="69.6" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3</text>
+<line x1="633.2" y1="53.6" x2="633.2" y2="59.6" stroke="currentColor" stroke-width="1.2"/>
+<text x="633.2" y="69.6" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4</text>
+<line x1="507.0" y1="104.9" x2="513.0" y2="104.9" stroke="currentColor" stroke-width="1.2"/>
+<text x="504.0" y="104.9" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">−45°</text>
+<line x1="507.0" y1="153.3" x2="513.0" y2="153.3" stroke="currentColor" stroke-width="1.2"/>
+<text x="504.0" y="153.3" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">−90°</text>
+<polyline points="510.0,56.6 510.5,57.6 511.0,58.6 511.5,59.7 512.1,60.7 512.6,61.7 513.1,62.7 513.6,63.7 514.1,64.7 514.6,65.8 515.1,66.8 515.6,67.8 516.2,68.7 516.7,69.7 517.2,70.7 517.7,71.7 518.2,72.6 518.7,73.6 519.2,74.5 519.8,75.5 520.3,76.4 520.8,77.3 521.3,78.2 521.8,79.1 522.3,80.0 522.8,80.9 523.3,81.8 523.9,82.6 524.4,83.5 524.9,84.3 525.4,85.1 525.9,85.9 526.4,86.7 526.9,87.5 527.5,88.3 528.0,89.1 528.5,89.8 529.0,90.6 529.5,91.3 530.0,92.1 530.5,92.8 531.0,93.5 531.6,94.2 532.1,94.9 532.6,95.5 533.1,96.2 533.6,96.8 534.1,97.5 534.6,98.1 535.2,98.7 535.7,99.3 536.2,99.9 536.7,100.5 537.2,101.1 537.7,101.7 538.2,102.3 538.7,102.8 539.3,103.3 539.8,103.9 540.3,104.4 540.8,104.9 541.3,105.4 541.8,105.9 542.3,106.4 542.9,106.9 543.4,107.4 543.9,107.9 544.4,108.3 544.9,108.8 545.4,109.2 545.9,109.7 546.4,110.1 547.0,110.5 547.5,110.9 548.0,111.3 548.5,111.7 549.0,112.1 549.5,112.5 550.0,112.9 550.6,113.3 551.1,113.7 551.6,114.0 552.1,114.4 552.6,114.7 553.1,115.1 553.6,115.4 554.1,115.8 554.7,116.1 555.2,116.4 555.7,116.8 556.2,117.1 556.7,117.4 557.2,117.7 557.7,118.0 558.3,118.3 558.8,118.6 559.3,118.9 559.8,119.2 560.3,119.5 560.8,119.7 561.3,120.0 561.8,120.3 562.4,120.5 562.9,120.8 563.4,121.1 563.9,121.3 564.4,121.6 564.9,121.8 565.4,122.1 566.0,122.3 566.5,122.5 567.0,122.8 567.5,123.0 568.0,123.2 568.5,123.4 569.0,123.7 569.5,123.9 570.1,124.1 570.6,124.3 571.1,124.5 571.6,124.7 572.1,124.9 572.6,125.1 573.1,125.3 573.7,125.5 574.2,125.7 574.7,125.9 575.2,126.1 575.7,126.3 576.2,126.5 576.7,126.6 577.2,126.8 577.8,127.0 578.3,127.2 578.8,127.4 579.3,127.5 579.8,127.7 580.3,127.9 580.8,128.0 581.4,128.2 581.9,128.3 582.4,128.5 582.9,128.7 583.4,128.8 583.9,129.0 584.4,129.1 584.9,129.3 585.5,129.4 586.0,129.6 586.5,129.7 587.0,129.8 587.5,130.0 588.0,130.1 588.5,130.3 589.1,130.4 589.6,130.5 590.1,130.7 590.6,130.8 591.1,130.9 591.6,131.1 592.1,131.2 592.6,131.3 593.2,131.4 593.7,131.6 594.2,131.7 594.7,131.8 595.2,131.9 595.7,132.0 596.2,132.1 596.8,132.3 597.3,132.4 597.8,132.5 598.3,132.6 598.8,132.7 599.3,132.8 599.8,132.9 600.3,133.0 600.9,133.1 601.4,133.3 601.9,133.4 602.4,133.5 602.9,133.6 603.4,133.7 603.9,133.8 604.5,133.9 605.0,134.0 605.5,134.1 606.0,134.2 606.5,134.2 607.0,134.3 607.5,134.4 608.0,134.5 608.6,134.6 609.1,134.7 609.6,134.8 610.1,134.9 610.6,135.0 611.1,135.1 611.6,135.2 612.2,135.2 612.7,135.3 613.2,135.4 613.7,135.5 614.2,135.6 614.7,135.7 615.2,135.7 615.7,135.8 616.3,135.9 616.8,136.0 617.3,136.1 617.8,136.1 618.3,136.2 618.8,136.3 619.3,136.4 619.9,136.4 620.4,136.5 620.9,136.6 621.4,136.7 621.9,136.7 622.4,136.8 622.9,136.9 623.4,136.9 624.0,137.0 624.5,137.1 625.0,137.2 625.5,137.2 626.0,137.3 626.5,137.4 627.0,137.4 627.6,137.5 628.1,137.6 628.6,137.6 629.1,137.7 629.6,137.7 630.1,137.8 630.6,137.9 631.1,137.9 631.7,138.0 632.2,138.1 632.7,138.1 633.2,138.2 633.7,138.2 634.2,138.3 634.7,138.4 635.3,138.4 635.8,138.5 636.3,138.5 636.8,138.6 637.3,138.7 637.8,138.7 638.3,138.8 638.8,138.8 639.4,138.9 639.9,138.9 640.4,139.0 640.9,139.0 641.4,139.1 641.9,139.1 642.4,139.2 643.0,139.3 643.5,139.3 644.0,139.4 644.5,139.4 645.0,139.5 645.5,139.5 646.0,139.6 646.5,139.6 647.1,139.7 647.6,139.7 648.1,139.8 648.6,139.8 649.1,139.9 649.6,139.9 650.1,139.9 650.7,140.0 651.2,140.0 651.7,140.1 652.2,140.1 652.7,140.2 653.2,140.2 653.7,140.3 654.2,140.3 654.8,140.4 655.3,140.4 655.8,140.4 656.3,140.5 656.8,140.5 657.3,140.6 657.8,140.6 658.4,140.7 658.9,140.7 659.4,140.7 659.9,140.8 660.4,140.8 660.9,140.9 661.4,140.9 661.9,141.0 662.5,141.0 663.0,141.0 663.5,141.1 664.0,141.1" fill="none" stroke="#8e4ec6" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="510.0" y1="153.3" x2="664.0" y2="153.3" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="540.8" y1="56.6" x2="540.8" y2="104.9" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 3"/>
+<circle cx="540.8" cy="104.9" r="3.5" fill="#8e4ec6"/>
+<text x="595.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">phase of H</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg4-filters') AND cs.slug = 'main'), 'ss4-ideal-filters', '<svg xmlns="http://www.w3.org/2000/svg" width="710" viewBox="0 0 710 358">
+<line x1="40.0" y1="123.4" x2="320.5" y2="123.4" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="322.5,123.4 316.5,120.4 316.5,126.4" fill="currentColor"/>
+<line x1="173.2" y1="136.0" x2="173.2" y2="36.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="173.2,34.0 170.2,40.0 176.2,40.0" fill="currentColor"/>
+<text x="328.5" y="123.4" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">ω</text>
+<line x1="213.2" y1="120.4" x2="213.2" y2="126.4" stroke="currentColor" stroke-width="1.2"/>
+<text x="213.2" y="136.4" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">ωc</text>
+<line x1="133.3" y1="120.4" x2="133.3" y2="126.4" stroke="currentColor" stroke-width="1.2"/>
+<text x="133.3" y="136.4" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−ωc</text>
+<line x1="170.2" y1="66.1" x2="176.2" y2="66.1" stroke="currentColor" stroke-width="1.2"/>
+<text x="167.2" y="57.1" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<polygon points="133.3,123.4 133.3,66.1 213.2,66.1 213.2,123.4" stroke="#2f6bff" stroke-width="2.2" fill="#2f6bff" fill-opacity="0.2"/>
+<text x="170.0" y="20.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">ideal low-pass (LPF)</text>
+<line x1="395.0" y1="123.4" x2="675.5" y2="123.4" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="677.5,123.4 671.5,120.4 671.5,126.4" fill="currentColor"/>
+<line x1="528.2" y1="136.0" x2="528.2" y2="36.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="528.2,34.0 525.2,40.0 531.2,40.0" fill="currentColor"/>
+<text x="683.5" y="123.4" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">ω</text>
+<line x1="568.2" y1="120.4" x2="568.2" y2="126.4" stroke="currentColor" stroke-width="1.2"/>
+<text x="568.2" y="136.4" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">ωc</text>
+<line x1="488.3" y1="120.4" x2="488.3" y2="126.4" stroke="currentColor" stroke-width="1.2"/>
+<text x="488.3" y="136.4" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−ωc</text>
+<line x1="525.2" y1="66.1" x2="531.2" y2="66.1" stroke="currentColor" stroke-width="1.2"/>
+<text x="522.2" y="57.1" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<polygon points="395.0,123.4 395.0,66.1 488.3,66.1 488.3,123.4" stroke="#e5484d" stroke-width="2.2" fill="#e5484d" fill-opacity="0.2"/>
+<polygon points="568.2,123.4 568.2,66.1 661.5,66.1 661.5,123.4" stroke="#e5484d" stroke-width="2.2" fill="#e5484d" fill-opacity="0.2"/>
+<text x="525.0" y="20.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">ideal high-pass (HPF)</text>
+<line x1="40.0" y1="283.4" x2="320.5" y2="283.4" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="322.5,283.4 316.5,280.4 316.5,286.4" fill="currentColor"/>
+<line x1="173.2" y1="296.0" x2="173.2" y2="196.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="173.2,194.0 170.2,200.0 176.2,200.0" fill="currentColor"/>
+<text x="328.5" y="283.4" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">ω</text>
+<line x1="221.2" y1="280.4" x2="221.2" y2="286.4" stroke="currentColor" stroke-width="1.2"/>
+<text x="221.2" y="296.4" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">ω1</text>
+<line x1="266.5" y1="280.4" x2="266.5" y2="286.4" stroke="currentColor" stroke-width="1.2"/>
+<text x="266.5" y="296.4" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">ω2</text>
+<line x1="125.3" y1="280.4" x2="125.3" y2="286.4" stroke="currentColor" stroke-width="1.2"/>
+<text x="125.3" y="296.4" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−ω1</text>
+<line x1="80.0" y1="280.4" x2="80.0" y2="286.4" stroke="currentColor" stroke-width="1.2"/>
+<text x="80.0" y="296.4" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−ω2</text>
+<line x1="170.2" y1="226.1" x2="176.2" y2="226.1" stroke="currentColor" stroke-width="1.2"/>
+<text x="167.2" y="217.1" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<polygon points="80.0,283.4 80.0,226.1 125.3,226.1 125.3,283.4" stroke="#1f9d55" stroke-width="2.2" fill="#1f9d55" fill-opacity="0.2"/>
+<polygon points="221.2,283.4 221.2,226.1 266.5,226.1 266.5,283.4" stroke="#1f9d55" stroke-width="2.2" fill="#1f9d55" fill-opacity="0.2"/>
+<text x="170.0" y="180.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">ideal band-pass (BPF)</text>
+<line x1="395.0" y1="283.4" x2="675.5" y2="283.4" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="677.5,283.4 671.5,280.4 671.5,286.4" fill="currentColor"/>
+<line x1="528.2" y1="296.0" x2="528.2" y2="196.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="528.2,194.0 525.2,200.0 531.2,200.0" fill="currentColor"/>
+<text x="683.5" y="283.4" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">ω</text>
+<line x1="576.2" y1="280.4" x2="576.2" y2="286.4" stroke="currentColor" stroke-width="1.2"/>
+<text x="576.2" y="296.4" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">ω1</text>
+<line x1="621.5" y1="280.4" x2="621.5" y2="286.4" stroke="currentColor" stroke-width="1.2"/>
+<text x="621.5" y="296.4" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">ω2</text>
+<line x1="480.3" y1="280.4" x2="480.3" y2="286.4" stroke="currentColor" stroke-width="1.2"/>
+<text x="480.3" y="296.4" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−ω1</text>
+<line x1="435.0" y1="280.4" x2="435.0" y2="286.4" stroke="currentColor" stroke-width="1.2"/>
+<text x="435.0" y="296.4" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−ω2</text>
+<line x1="525.2" y1="226.1" x2="531.2" y2="226.1" stroke="currentColor" stroke-width="1.2"/>
+<text x="522.2" y="217.1" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<polygon points="395.0,283.4 395.0,226.1 435.0,226.1 435.0,283.4" stroke="#d9822b" stroke-width="2.2" fill="#d9822b" fill-opacity="0.2"/>
+<polygon points="480.3,283.4 480.3,226.1 576.2,226.1 576.2,283.4" stroke="#d9822b" stroke-width="2.2" fill="#d9822b" fill-opacity="0.2"/>
+<polygon points="621.5,283.4 621.5,226.1 661.5,226.1 661.5,283.4" stroke="#d9822b" stroke-width="2.2" fill="#d9822b" fill-opacity="0.2"/>
+<text x="525.0" y="180.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="600">ideal band-stop (BSF)</text>
+<text x="355.0" y="345.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">|H| = 1 in the passband (shaded), 0 in the stopband, with vertical walls at the cut-offs.</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg4-filters') AND cs.slug = 'main'), 'ss4-ideal-lpf-h', '<svg xmlns="http://www.w3.org/2000/svg" width="720" viewBox="0 0 720 225">
+<line x1="40.0" y1="151.6" x2="680.5" y2="151.6" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="682.5,151.6 676.5,148.6 676.5,154.6" fill="currentColor"/>
+<line x1="353.2" y1="188.0" x2="353.2" y2="38.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="353.2,36.0 350.2,42.0 356.2,42.0" fill="currentColor"/>
+<text x="688.5" y="151.6" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<line x1="414.8" y1="148.6" x2="414.8" y2="154.6" stroke="currentColor" stroke-width="1.2"/>
+<text x="414.8" y="181.6" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">π/W</text>
+<line x1="291.7" y1="148.6" x2="291.7" y2="154.6" stroke="currentColor" stroke-width="1.2"/>
+<text x="291.7" y="181.6" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−π/W</text>
+<line x1="476.3" y1="148.6" x2="476.3" y2="154.6" stroke="currentColor" stroke-width="1.2"/>
+<text x="476.3" y="181.6" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2π/W</text>
+<line x1="350.2" y1="69.2" x2="356.2" y2="69.2" stroke="currentColor" stroke-width="1.2"/>
+<text x="347.2" y="60.2" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">W/π</text>
+<polygon points="40.0,151.6 40.0,153.1 40.8,152.9 41.6,152.7 42.3,152.5 43.1,152.3 43.9,152.1 44.7,151.9 45.5,151.7 46.3,151.5 47.0,151.3 47.8,151.0 48.6,150.8 49.4,150.6 50.2,150.4 51.0,150.2 51.7,150.0 52.5,149.8 53.3,149.6 54.1,149.4 54.9,149.2 55.7,149.0 56.4,148.8 57.2,148.6 58.0,148.4 58.8,148.2 59.6,148.0 60.4,147.9 61.1,147.7 61.9,147.5 62.7,147.4 63.5,147.2 64.3,147.1 65.1,146.9 65.8,146.8 66.6,146.7 67.4,146.6 68.2,146.5 69.0,146.4 69.8,146.3 70.5,146.2 71.3,146.1 72.1,146.0 72.9,146.0 73.7,145.9 74.5,145.9 75.2,145.8 76.0,145.8 76.8,145.8 77.6,145.8 78.4,145.8 79.2,145.8 79.9,145.8 80.7,145.8 81.5,145.9 82.3,145.9 83.1,146.0 83.9,146.0 84.6,146.1 85.4,146.2 86.2,146.3 87.0,146.4 87.8,146.5 88.6,146.6 89.3,146.8 90.1,146.9 90.9,147.1 91.7,147.2 92.5,147.4 93.3,147.6 94.0,147.7 94.8,147.9 95.6,148.1 96.4,148.3 97.2,148.5 98.0,148.7 98.7,149.0 99.5,149.2 100.3,149.4 101.1,149.6 101.9,149.9 102.6,150.1 103.4,150.4 104.2,150.6 105.0,150.9 105.8,151.1 106.6,151.4 107.3,151.7 108.1,151.9 108.9,152.2 109.7,152.5 110.5,152.7 111.3,153.0 112.0,153.3 112.8,153.5 113.6,153.8 114.4,154.0 115.2,154.3 116.0,154.6 116.7,154.8 117.5,155.1 118.3,155.3 119.1,155.5 119.9,155.8 120.7,156.0 121.4,156.2 122.2,156.5 123.0,156.7 123.8,156.9 124.6,157.1 125.4,157.3 126.1,157.5 126.9,157.6 127.7,157.8 128.5,158.0 129.3,158.1 130.1,158.3 130.8,158.4 131.6,158.5 132.4,158.6 133.2,158.7 134.0,158.8 134.8,158.9 135.5,159.0 136.3,159.0 137.1,159.1 137.9,159.1 138.7,159.1 139.5,159.1 140.2,159.1 141.0,159.1 141.8,159.1 142.6,159.1 143.4,159.0 144.2,159.0 144.9,158.9 145.7,158.8 146.5,158.7 147.3,158.6 148.1,158.5 148.9,158.3 149.6,158.2 150.4,158.0 151.2,157.9 152.0,157.7 152.8,157.5 153.6,157.3 154.3,157.1 155.1,156.8 155.9,156.6 156.7,156.4 157.5,156.1 158.3,155.8 159.0,155.6 159.8,155.3 160.6,155.0 161.4,154.7 162.2,154.4 163.0,154.1 163.7,153.8 164.5,153.4 165.3,153.1 166.1,152.8 166.9,152.4 167.6,152.1 168.4,151.8 169.2,151.4 170.0,151.0 170.8,150.7 171.6,150.3 172.3,150.0 173.1,149.6 173.9,149.3 174.7,148.9 175.5,148.5 176.3,148.2 177.0,147.8 177.8,147.5 178.6,147.1 179.4,146.8 180.2,146.5 181.0,146.1 181.7,145.8 182.5,145.5 183.3,145.2 184.1,144.9 184.9,144.6 185.7,144.3 186.4,144.0 187.2,143.7 188.0,143.5 188.8,143.2 189.6,143.0 190.4,142.8 191.1,142.6 191.9,142.3 192.7,142.2 193.5,142.0 194.3,141.8 195.1,141.7 195.8,141.5 196.6,141.4 197.4,141.3 198.2,141.2 199.0,141.2 199.8,141.1 200.5,141.1 201.3,141.0 202.1,141.0 202.9,141.0 203.7,141.1 204.5,141.1 205.2,141.2 206.0,141.3 206.8,141.4 207.6,141.5 208.4,141.6 209.2,141.8 209.9,141.9 210.7,142.1 211.5,142.3 212.3,142.5 213.1,142.8 213.9,143.0 214.6,143.3 215.4,143.6 216.2,143.9 217.0,144.2 217.8,144.5 218.6,144.9 219.3,145.2 220.1,145.6 220.9,146.0 221.7,146.4 222.5,146.8 223.3,147.3 224.0,147.7 224.8,148.2 225.6,148.7 226.4,149.1 227.2,149.6 227.9,150.1 228.7,150.6 229.5,151.1 230.3,151.7 231.1,152.2 231.9,152.7 232.6,153.3 233.4,153.8 234.2,154.4 235.0,154.9 235.8,155.5 236.6,156.0 237.3,156.6 238.1,157.1 238.9,157.7 239.7,158.2 240.5,158.8 241.3,159.3 242.0,159.9 242.8,160.4 243.6,160.9 244.4,161.4 245.2,161.9 246.0,162.4 246.7,162.9 247.5,163.4 248.3,163.9 249.1,164.3 249.9,164.8 250.7,165.2 251.4,165.6 252.2,166.0 253.0,166.4 253.8,166.8 254.6,167.1 255.4,167.4 256.1,167.7 256.9,168.0 257.7,168.3 258.5,168.5 259.3,168.7 260.1,168.9 260.8,169.1 261.6,169.2 262.4,169.3 263.2,169.4 264.0,169.5 264.8,169.5 265.5,169.5 266.3,169.5 267.1,169.5 267.9,169.4 268.7,169.3 269.5,169.1 270.2,168.9 271.0,168.7 271.8,168.5 272.6,168.2 273.4,167.9 274.2,167.6 274.9,167.2 275.7,166.8 276.5,166.4 277.3,165.9 278.1,165.4 278.9,164.9 279.6,164.3 280.4,163.7 281.2,163.1 282.0,162.4 282.8,161.8 283.6,161.0 284.3,160.3 285.1,159.5 285.9,158.7 286.7,157.8 287.5,156.9 288.3,156.0 289.0,155.1 289.8,154.1 290.6,153.1 291.4,152.1 292.2,151.0 292.9,150.0 293.7,148.9 294.5,147.7 295.3,146.6 296.1,145.4 296.9,144.2 297.6,143.0 298.4,141.8 299.2,140.5 300.0,139.2 300.8,137.9 301.6,136.6 302.3,135.3 303.1,133.9 303.9,132.6 304.7,131.2 305.5,129.8 306.3,128.4 307.0,127.0 307.8,125.6 308.6,124.2 309.4,122.7 310.2,121.3 311.0,119.9 311.7,118.4 312.5,117.0 313.3,115.6 314.1,114.1 314.9,112.7 315.7,111.3 316.4,109.8 317.2,108.4 318.0,107.0 318.8,105.6 319.6,104.2 320.4,102.8 321.1,101.5 321.9,100.1 322.7,98.8 323.5,97.4 324.3,96.1 325.1,94.8 325.8,93.6 326.6,92.3 327.4,91.1 328.2,89.9 329.0,88.7 329.8,87.6 330.5,86.4 331.3,85.4 332.1,84.3 332.9,83.2 333.7,82.2 334.5,81.3 335.2,80.3 336.0,79.4 336.8,78.5 337.6,77.7 338.4,76.9 339.2,76.1 339.9,75.4 340.7,74.7 341.5,74.0 342.3,73.4 343.1,72.8 343.9,72.3 344.6,71.8 345.4,71.3 346.2,70.9 347.0,70.6 347.8,70.2 348.6,70.0 349.3,69.7 350.1,69.5 350.9,69.4 351.7,69.2 352.5,69.2 353.2,69.2 353.2,151.6" stroke="#e5484d" stroke-width="0.8" fill="#e5484d" fill-opacity="0.18"/>
+<polyline points="40.0,153.1 40.8,152.9 41.6,152.7 42.3,152.5 43.1,152.3 43.9,152.1 44.7,151.9 45.5,151.7 46.3,151.5 47.0,151.3 47.8,151.0 48.6,150.8 49.4,150.6 50.2,150.4 51.0,150.2 51.7,150.0 52.5,149.8 53.3,149.6 54.1,149.4 54.9,149.2 55.7,149.0 56.4,148.8 57.2,148.6 58.0,148.4 58.8,148.2 59.6,148.0 60.4,147.9 61.1,147.7 61.9,147.5 62.7,147.4 63.5,147.2 64.3,147.1 65.1,146.9 65.8,146.8 66.6,146.7 67.4,146.6 68.2,146.5 69.0,146.4 69.8,146.3 70.5,146.2 71.3,146.1 72.1,146.0 72.9,146.0 73.7,145.9 74.5,145.9 75.2,145.8 76.0,145.8 76.8,145.8 77.6,145.8 78.4,145.8 79.2,145.8 79.9,145.8 80.7,145.8 81.5,145.9 82.3,145.9 83.1,146.0 83.9,146.0 84.6,146.1 85.4,146.2 86.2,146.3 87.0,146.4 87.8,146.5 88.6,146.6 89.3,146.8 90.1,146.9 90.9,147.1 91.7,147.2 92.5,147.4 93.3,147.6 94.0,147.7 94.8,147.9 95.6,148.1 96.4,148.3 97.2,148.5 98.0,148.7 98.7,149.0 99.5,149.2 100.3,149.4 101.1,149.6 101.9,149.9 102.6,150.1 103.4,150.4 104.2,150.6 105.0,150.9 105.8,151.1 106.6,151.4 107.3,151.7 108.1,151.9 108.9,152.2 109.7,152.5 110.5,152.7 111.3,153.0 112.0,153.3 112.8,153.5 113.6,153.8 114.4,154.0 115.2,154.3 116.0,154.6 116.7,154.8 117.5,155.1 118.3,155.3 119.1,155.5 119.9,155.8 120.7,156.0 121.4,156.2 122.2,156.5 123.0,156.7 123.8,156.9 124.6,157.1 125.4,157.3 126.1,157.5 126.9,157.6 127.7,157.8 128.5,158.0 129.3,158.1 130.1,158.3 130.8,158.4 131.6,158.5 132.4,158.6 133.2,158.7 134.0,158.8 134.8,158.9 135.5,159.0 136.3,159.0 137.1,159.1 137.9,159.1 138.7,159.1 139.5,159.1 140.2,159.1 141.0,159.1 141.8,159.1 142.6,159.1 143.4,159.0 144.2,159.0 144.9,158.9 145.7,158.8 146.5,158.7 147.3,158.6 148.1,158.5 148.9,158.3 149.6,158.2 150.4,158.0 151.2,157.9 152.0,157.7 152.8,157.5 153.6,157.3 154.3,157.1 155.1,156.8 155.9,156.6 156.7,156.4 157.5,156.1 158.3,155.8 159.0,155.6 159.8,155.3 160.6,155.0 161.4,154.7 162.2,154.4 163.0,154.1 163.7,153.8 164.5,153.4 165.3,153.1 166.1,152.8 166.9,152.4 167.6,152.1 168.4,151.8 169.2,151.4 170.0,151.0 170.8,150.7 171.6,150.3 172.3,150.0 173.1,149.6 173.9,149.3 174.7,148.9 175.5,148.5 176.3,148.2 177.0,147.8 177.8,147.5 178.6,147.1 179.4,146.8 180.2,146.5 181.0,146.1 181.7,145.8 182.5,145.5 183.3,145.2 184.1,144.9 184.9,144.6 185.7,144.3 186.4,144.0 187.2,143.7 188.0,143.5 188.8,143.2 189.6,143.0 190.4,142.8 191.1,142.6 191.9,142.3 192.7,142.2 193.5,142.0 194.3,141.8 195.1,141.7 195.8,141.5 196.6,141.4 197.4,141.3 198.2,141.2 199.0,141.2 199.8,141.1 200.5,141.1 201.3,141.0 202.1,141.0 202.9,141.0 203.7,141.1 204.5,141.1 205.2,141.2 206.0,141.3 206.8,141.4 207.6,141.5 208.4,141.6 209.2,141.8 209.9,141.9 210.7,142.1 211.5,142.3 212.3,142.5 213.1,142.8 213.9,143.0 214.6,143.3 215.4,143.6 216.2,143.9 217.0,144.2 217.8,144.5 218.6,144.9 219.3,145.2 220.1,145.6 220.9,146.0 221.7,146.4 222.5,146.8 223.3,147.3 224.0,147.7 224.8,148.2 225.6,148.7 226.4,149.1 227.2,149.6 227.9,150.1 228.7,150.6 229.5,151.1 230.3,151.7 231.1,152.2 231.9,152.7 232.6,153.3 233.4,153.8 234.2,154.4 235.0,154.9 235.8,155.5 236.6,156.0 237.3,156.6 238.1,157.1 238.9,157.7 239.7,158.2 240.5,158.8 241.3,159.3 242.0,159.9 242.8,160.4 243.6,160.9 244.4,161.4 245.2,161.9 246.0,162.4 246.7,162.9 247.5,163.4 248.3,163.9 249.1,164.3 249.9,164.8 250.7,165.2 251.4,165.6 252.2,166.0 253.0,166.4 253.8,166.8 254.6,167.1 255.4,167.4 256.1,167.7 256.9,168.0 257.7,168.3 258.5,168.5 259.3,168.7 260.1,168.9 260.8,169.1 261.6,169.2 262.4,169.3 263.2,169.4 264.0,169.5 264.8,169.5 265.5,169.5 266.3,169.5 267.1,169.5 267.9,169.4 268.7,169.3 269.5,169.1 270.2,168.9 271.0,168.7 271.8,168.5 272.6,168.2 273.4,167.9 274.2,167.6 274.9,167.2 275.7,166.8 276.5,166.4 277.3,165.9 278.1,165.4 278.9,164.9 279.6,164.3 280.4,163.7 281.2,163.1 282.0,162.4 282.8,161.8 283.6,161.0 284.3,160.3 285.1,159.5 285.9,158.7 286.7,157.8 287.5,156.9 288.3,156.0 289.0,155.1 289.8,154.1 290.6,153.1 291.4,152.1 292.2,151.0 292.9,150.0 293.7,148.9 294.5,147.7 295.3,146.6 296.1,145.4 296.9,144.2 297.6,143.0 298.4,141.8 299.2,140.5 300.0,139.2 300.8,137.9 301.6,136.6 302.3,135.3 303.1,133.9 303.9,132.6 304.7,131.2 305.5,129.8 306.3,128.4 307.0,127.0 307.8,125.6 308.6,124.2 309.4,122.7 310.2,121.3 311.0,119.9 311.7,118.4 312.5,117.0 313.3,115.6 314.1,114.1 314.9,112.7 315.7,111.3 316.4,109.8 317.2,108.4 318.0,107.0 318.8,105.6 319.6,104.2 320.4,102.8 321.1,101.5 321.9,100.1 322.7,98.8 323.5,97.4 324.3,96.1 325.1,94.8 325.8,93.6 326.6,92.3 327.4,91.1 328.2,89.9 329.0,88.7 329.8,87.6 330.5,86.4 331.3,85.4 332.1,84.3 332.9,83.2 333.7,82.2 334.5,81.3 335.2,80.3 336.0,79.4 336.8,78.5 337.6,77.7 338.4,76.9 339.2,76.1 339.9,75.4 340.7,74.7 341.5,74.0 342.3,73.4 343.1,72.8 343.9,72.3 344.6,71.8 345.4,71.3 346.2,70.9 347.0,70.6 347.8,70.2 348.6,70.0 349.3,69.7 350.1,69.5 350.9,69.4 351.7,69.2 352.5,69.2 353.2,69.2 354.0,69.2 354.8,69.2 355.6,69.4 356.4,69.5 357.2,69.7 357.9,70.0 358.7,70.2 359.5,70.6 360.3,70.9 361.1,71.3 361.9,71.8 362.6,72.3 363.4,72.8 364.2,73.4 365.0,74.0 365.8,74.7 366.6,75.4 367.3,76.1 368.1,76.9 368.9,77.7 369.7,78.5 370.5,79.4 371.3,80.3 372.0,81.3 372.8,82.2 373.6,83.2 374.4,84.3 375.2,85.4 376.0,86.4 376.7,87.6 377.5,88.7 378.3,89.9 379.1,91.1 379.9,92.3 380.7,93.6 381.4,94.8 382.2,96.1 383.0,97.4 383.8,98.8 384.6,100.1 385.4,101.5 386.1,102.8 386.9,104.2 387.7,105.6 388.5,107.0 389.3,108.4 390.1,109.8 390.8,111.3 391.6,112.7 392.4,114.1 393.2,115.6 394.0,117.0 394.8,118.4 395.5,119.9 396.3,121.3 397.1,122.7 397.9,124.2 398.7,125.6 399.5,127.0 400.2,128.4 401.0,129.8 401.8,131.2 402.6,132.6 403.4,133.9 404.2,135.3 404.9,136.6 405.7,137.9 406.5,139.2 407.3,140.5 408.1,141.8 408.9,143.0 409.6,144.2 410.4,145.4 411.2,146.6 412.0,147.7 412.8,148.9 413.6,150.0 414.3,151.0 415.1,152.1 415.9,153.1 416.7,154.1 417.5,155.1 418.2,156.0 419.0,156.9 419.8,157.8 420.6,158.7 421.4,159.5 422.2,160.3 422.9,161.0 423.7,161.8 424.5,162.4 425.3,163.1 426.1,163.7 426.9,164.3 427.6,164.9 428.4,165.4 429.2,165.9 430.0,166.4 430.8,166.8 431.6,167.2 432.3,167.6 433.1,167.9 433.9,168.2 434.7,168.5 435.5,168.7 436.3,168.9 437.0,169.1 437.8,169.3 438.6,169.4 439.4,169.5 440.2,169.5 441.0,169.5 441.7,169.5 442.5,169.5 443.3,169.4 444.1,169.3 444.9,169.2 445.7,169.1 446.4,168.9 447.2,168.7 448.0,168.5 448.8,168.3 449.6,168.0 450.4,167.7 451.1,167.4 451.9,167.1 452.7,166.8 453.5,166.4 454.3,166.0 455.1,165.6 455.8,165.2 456.6,164.8 457.4,164.3 458.2,163.9 459.0,163.4 459.8,162.9 460.5,162.4 461.3,161.9 462.1,161.4 462.9,160.9 463.7,160.4 464.5,159.9 465.2,159.3 466.0,158.8 466.8,158.2 467.6,157.7 468.4,157.1 469.2,156.6 469.9,156.0 470.7,155.5 471.5,154.9 472.3,154.4 473.1,153.8 473.9,153.3 474.6,152.7 475.4,152.2 476.2,151.7 477.0,151.1 477.8,150.6 478.5,150.1 479.3,149.6 480.1,149.1 480.9,148.7 481.7,148.2 482.5,147.7 483.2,147.3 484.0,146.8 484.8,146.4 485.6,146.0 486.4,145.6 487.2,145.2 487.9,144.9 488.7,144.5 489.5,144.2 490.3,143.9 491.1,143.6 491.9,143.3 492.6,143.0 493.4,142.8 494.2,142.5 495.0,142.3 495.8,142.1 496.6,141.9 497.3,141.8 498.1,141.6 498.9,141.5 499.7,141.4 500.5,141.3 501.3,141.2 502.0,141.1 502.8,141.1 503.6,141.0 504.4,141.0 505.2,141.0 506.0,141.1 506.7,141.1 507.5,141.2 508.3,141.2 509.1,141.3 509.9,141.4 510.7,141.5 511.4,141.7 512.2,141.8 513.0,142.0 513.8,142.2 514.6,142.3 515.4,142.6 516.1,142.8 516.9,143.0 517.7,143.2 518.5,143.5 519.3,143.7 520.1,144.0 520.8,144.3 521.6,144.6 522.4,144.9 523.2,145.2 524.0,145.5 524.8,145.8 525.5,146.1 526.3,146.5 527.1,146.8 527.9,147.1 528.7,147.5 529.5,147.8 530.2,148.2 531.0,148.5 531.8,148.9 532.6,149.3 533.4,149.6 534.2,150.0 534.9,150.3 535.7,150.7 536.5,151.0 537.3,151.4 538.1,151.8 538.9,152.1 539.6,152.4 540.4,152.8 541.2,153.1 542.0,153.4 542.8,153.8 543.5,154.1 544.3,154.4 545.1,154.7 545.9,155.0 546.7,155.3 547.5,155.6 548.2,155.8 549.0,156.1 549.8,156.4 550.6,156.6 551.4,156.8 552.2,157.1 552.9,157.3 553.7,157.5 554.5,157.7 555.3,157.9 556.1,158.0 556.9,158.2 557.6,158.3 558.4,158.5 559.2,158.6 560.0,158.7 560.8,158.8 561.6,158.9 562.3,159.0 563.1,159.0 563.9,159.1 564.7,159.1 565.5,159.1 566.3,159.1 567.0,159.1 567.8,159.1 568.6,159.1 569.4,159.1 570.2,159.0 571.0,159.0 571.7,158.9 572.5,158.8 573.3,158.7 574.1,158.6 574.9,158.5 575.7,158.4 576.4,158.3 577.2,158.1 578.0,158.0 578.8,157.8 579.6,157.6 580.4,157.5 581.1,157.3 581.9,157.1 582.7,156.9 583.5,156.7 584.3,156.5 585.1,156.2 585.8,156.0 586.6,155.8 587.4,155.5 588.2,155.3 589.0,155.1 589.8,154.8 590.5,154.6 591.3,154.3 592.1,154.0 592.9,153.8 593.7,153.5 594.5,153.3 595.2,153.0 596.0,152.7 596.8,152.5 597.6,152.2 598.4,151.9 599.2,151.7 599.9,151.4 600.7,151.1 601.5,150.9 602.3,150.6 603.1,150.4 603.9,150.1 604.6,149.9 605.4,149.6 606.2,149.4 607.0,149.2 607.8,149.0 608.5,148.7 609.3,148.5 610.1,148.3 610.9,148.1 611.7,147.9 612.5,147.7 613.2,147.6 614.0,147.4 614.8,147.2 615.6,147.1 616.4,146.9 617.2,146.8 617.9,146.6 618.7,146.5 619.5,146.4 620.3,146.3 621.1,146.2 621.9,146.1 622.6,146.0 623.4,146.0 624.2,145.9 625.0,145.9 625.8,145.8 626.6,145.8 627.3,145.8 628.1,145.8 628.9,145.8 629.7,145.8 630.5,145.8 631.3,145.8 632.0,145.9 632.8,145.9 633.6,146.0 634.4,146.0 635.2,146.1 636.0,146.2 636.7,146.3 637.5,146.4 638.3,146.5 639.1,146.6 639.9,146.7 640.7,146.8 641.4,146.9 642.2,147.1 643.0,147.2 643.8,147.4 644.6,147.5 645.4,147.7 646.1,147.9 646.9,148.0 647.7,148.2 648.5,148.4 649.3,148.6 650.1,148.8 650.8,149.0 651.6,149.2 652.4,149.4 653.2,149.6 654.0,149.8 654.8,150.0 655.5,150.2 656.3,150.4 657.1,150.6 657.9,150.8 658.7,151.0 659.5,151.3 660.2,151.5 661.0,151.7 661.8,151.9 662.6,152.1 663.4,152.3 664.2,152.5 664.9,152.7 665.7,152.9 666.5,153.1" fill="none" stroke="#8e4ec6" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="173.1" y="80.4" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">h(t) ≠ 0 for t &lt; 0:</text>
+<text x="173.1" y="93.3" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">the output starts before the impulse arrives</text>
+<text x="529.5" y="80.4" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">h(t) = sin(Wt)/(πt)</text>
+<text x="529.5" y="93.3" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">ripples go on forever on both sides</text>
+<line x1="413.2" y1="63.5" x2="366.2" y2="63.5" stroke="#2f6bff" stroke-width="1.6"/><polygon points="357.2,63.5 366.2,59.5 366.2,67.6" fill="#2f6bff"/>
+<text x="419.2" y="63.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">impulse applied at t = 0</text>
+</svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg4-filters') AND cs.slug = 'main'), 'ss4-filter-shapes', '<svg xmlns="http://www.w3.org/2000/svg" width="720" viewBox="0 0 720 345">
+<line x1="40.0" y1="134.0" x2="205.5" y2="134.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="207.5,134.0 201.5,131.0 201.5,137.0" fill="currentColor"/>
+<line x1="40.0" y1="138.0" x2="40.0" y2="48.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="40.0,46.0 37.0,52.0 43.0,52.0" fill="currentColor"/>
+<text x="213.5" y="134.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">ω</text>
+<text x="33.0" y="145.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="77.9" y1="131.0" x2="77.9" y2="137.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="77.9" y="147.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="115.8" y1="131.0" x2="115.8" y2="137.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="115.8" y="147.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="153.6" y1="131.0" x2="153.6" y2="137.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="153.6" y="147.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3</text>
+<line x1="37.0" y1="79.7" x2="43.0" y2="79.7" stroke="currentColor" stroke-width="1.2"/>
+<text x="34.0" y="79.7" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<polyline points="40.0,79.7 40.4,79.7 40.8,79.7 41.1,79.7 41.5,79.7 41.9,79.6 42.3,79.6 42.7,79.6 43.0,79.5 43.4,79.5 43.8,79.4 44.2,79.4 44.5,79.3 44.9,79.3 45.3,79.2 45.7,79.1 46.1,79.0 46.4,78.9 46.8,78.8 47.2,78.7 47.6,78.6 48.0,78.5 48.3,78.4 48.7,78.3 49.1,78.2 49.5,78.1 49.8,77.9 50.2,77.8 50.6,77.6 51.0,77.5 51.4,77.3 51.7,77.2 52.1,77.0 52.5,76.9 52.9,76.7 53.3,76.5 53.6,76.4 54.0,76.2 54.4,76.0 54.8,75.8 55.1,75.7 55.5,75.5 55.9,75.3 56.3,75.1 56.7,74.9 57.0,74.7 57.4,74.5 57.8,74.3 58.2,74.1 58.6,74.0 58.9,73.8 59.3,73.6 59.7,73.4 60.1,73.2 60.5,73.1 60.8,72.9 61.2,72.7 61.6,72.6 62.0,72.4 62.3,72.3 62.7,72.1 63.1,72.0 63.5,71.9 63.9,71.8 64.2,71.7 64.6,71.6 65.0,71.5 65.4,71.4 65.8,71.4 66.1,71.3 66.5,71.3 66.9,71.3 67.3,71.3 67.6,71.4 68.0,71.4 68.4,71.5 68.8,71.6 69.2,71.7 69.5,71.8 69.9,72.0 70.3,72.1 70.7,72.3 71.1,72.5 71.4,72.8 71.8,73.0 72.2,73.3 72.6,73.6 73.0,73.9 73.3,74.2 73.7,74.6 74.1,75.0 74.5,75.4 74.8,75.8 75.2,76.2 75.6,76.7 76.0,77.2 76.4,77.6 76.7,78.1 77.1,78.7 77.5,79.2 77.9,79.7 78.3,80.3 78.6,80.8 79.0,81.4 79.4,82.0 79.8,82.5 80.1,83.1 80.5,83.7 80.9,84.3 81.3,84.9 81.7,85.5 82.0,86.1 82.4,86.7 82.8,87.3 83.2,87.9 83.6,88.5 83.9,89.2 84.3,89.7 84.7,90.3 85.1,90.9 85.4,91.5 85.8,92.1 86.2,92.7 86.6,93.3 87.0,93.8 87.3,94.4 87.7,95.0 88.1,95.5 88.5,96.0 88.9,96.6 89.2,97.1 89.6,97.6 90.0,98.2 90.4,98.7 90.8,99.2 91.1,99.7 91.5,100.1 91.9,100.6 92.3,101.1 92.6,101.6 93.0,102.0 93.4,102.5 93.8,102.9 94.2,103.3 94.5,103.8 94.9,104.2 95.3,104.6 95.7,105.0 96.1,105.4 96.4,105.8 96.8,106.2 97.2,106.6 97.6,107.0 97.9,107.3 98.3,107.7 98.7,108.0 99.1,108.4 99.5,108.7 99.8,109.1 100.2,109.4 100.6,109.7 101.0,110.0 101.4,110.3 101.7,110.6 102.1,110.9 102.5,111.2 102.9,111.5 103.3,111.8 103.6,112.1 104.0,112.4 104.4,112.6 104.8,112.9 105.1,113.2 105.5,113.4 105.9,113.7 106.3,113.9 106.7,114.2 107.0,114.4 107.4,114.6 107.8,114.9 108.2,115.1 108.6,115.3 108.9,115.6 109.3,115.8 109.7,116.0 110.1,116.2 110.4,116.4 110.8,116.6 111.2,116.8 111.6,117.0 112.0,117.2 112.3,117.4 112.7,117.6 113.1,117.7 113.5,117.9 113.9,118.1 114.2,118.3 114.6,118.4 115.0,118.6 115.4,118.8 115.8,118.9 116.1,119.1 116.5,119.3 116.9,119.4 117.3,119.6 117.6,119.7 118.0,119.9 118.4,120.0 118.8,120.2 119.2,120.3 119.5,120.4 119.9,120.6 120.3,120.7 120.7,120.9 121.1,121.0 121.4,121.1 121.8,121.2 122.2,121.4 122.6,121.5 122.9,121.6 123.3,121.7 123.7,121.9 124.1,122.0 124.5,122.1 124.8,122.2 125.2,122.3 125.6,122.4 126.0,122.5 126.4,122.6 126.7,122.7 127.1,122.8 127.5,123.0 127.9,123.1 128.2,123.2 128.6,123.3 129.0,123.3 129.4,123.4 129.8,123.5 130.1,123.6 130.5,123.7 130.9,123.8 131.3,123.9 131.7,124.0 132.0,124.1 132.4,124.2 132.8,124.3 133.2,124.3 133.6,124.4 133.9,124.5 134.3,124.6 134.7,124.7 135.1,124.7 135.4,124.8 135.8,124.9 136.2,125.0 136.6,125.0 137.0,125.1 137.3,125.2 137.7,125.3 138.1,125.3 138.5,125.4 138.9,125.5 139.2,125.5 139.6,125.6 140.0,125.7 140.4,125.7 140.7,125.8 141.1,125.9 141.5,125.9 141.9,126.0 142.3,126.1 142.6,126.1 143.0,126.2 143.4,126.3 143.8,126.3 144.2,126.4 144.5,126.4 144.9,126.5 145.3,126.5 145.7,126.6 146.1,126.7 146.4,126.7 146.8,126.8 147.2,126.8 147.6,126.9 147.9,126.9 148.3,127.0 148.7,127.0 149.1,127.1 149.5,127.1 149.8,127.2 150.2,127.2 150.6,127.3 151.0,127.3 151.4,127.4 151.7,127.4 152.1,127.5 152.5,127.5 152.9,127.6 153.2,127.6 153.6,127.6 154.0,127.7 154.4,127.7 154.8,127.8 155.1,127.8 155.5,127.9 155.9,127.9 156.3,127.9 156.7,128.0 157.0,128.0 157.4,128.1 157.8,128.1 158.2,128.1 158.5,128.2 158.9,128.2 159.3,128.3 159.7,128.3 160.1,128.3 160.4,128.4 160.8,128.4 161.2,128.4 161.6,128.5 162.0,128.5 162.3,128.6 162.7,128.6 163.1,128.6 163.5,128.7 163.9,128.7 164.2,128.7 164.6,128.8 165.0,128.8 165.4,128.8 165.7,128.9 166.1,128.9 166.5,128.9 166.9,129.0 167.3,129.0 167.6,129.0 168.0,129.0 168.4,129.1 168.8,129.1 169.2,129.1 169.5,129.2 169.9,129.2 170.3,129.2 170.7,129.3 171.0,129.3 171.4,129.3 171.8,129.3 172.2,129.4 172.6,129.4 172.9,129.4 173.3,129.4 173.7,129.5 174.1,129.5 174.5,129.5 174.8,129.6 175.2,129.6 175.6,129.6 176.0,129.6 176.3,129.7 176.7,129.7 177.1,129.7 177.5,129.7 177.9,129.8 178.2,129.8 178.6,129.8 179.0,129.8 179.4,129.8 179.8,129.9 180.1,129.9 180.5,129.9 180.9,129.9 181.3,130.0 181.7,130.0 182.0,130.0 182.4,130.0 182.8,130.0 183.2,130.1 183.5,130.1 183.9,130.1 184.3,130.1 184.7,130.2 185.1,130.2 185.4,130.2 185.8,130.2 186.2,130.2 186.6,130.3 187.0,130.3 187.3,130.3 187.7,130.3 188.1,130.3 188.5,130.4 188.8,130.4 189.2,130.4 189.6,130.4 190.0,130.4 190.4,130.4 190.7,130.5 191.1,130.5 191.5,130.5" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="112.0" y="22.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">N(s) = 1</text>
+<text x="112.0" y="37.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">low-pass</text>
+<line x1="280.0" y1="134.0" x2="445.5" y2="134.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="447.5,134.0 441.5,131.0 441.5,137.0" fill="currentColor"/>
+<line x1="280.0" y1="138.0" x2="280.0" y2="48.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="280.0,46.0 277.0,52.0 283.0,52.0" fill="currentColor"/>
+<text x="453.5" y="134.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">ω</text>
+<text x="273.0" y="145.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="317.9" y1="131.0" x2="317.9" y2="137.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="317.9" y="147.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="355.8" y1="131.0" x2="355.8" y2="137.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="355.8" y="147.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="393.6" y1="131.0" x2="393.6" y2="137.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="393.6" y="147.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3</text>
+<line x1="277.0" y1="79.7" x2="283.0" y2="79.7" stroke="currentColor" stroke-width="1.2"/>
+<text x="274.0" y="79.7" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<polyline points="280.0,134.0 280.4,134.0 280.8,134.0 281.1,134.0 281.5,133.9 281.9,133.9 282.3,133.8 282.7,133.7 283.0,133.7 283.4,133.6 283.8,133.5 284.2,133.3 284.5,133.2 284.9,133.1 285.3,132.9 285.7,132.8 286.1,132.6 286.4,132.4 286.8,132.2 287.2,132.0 287.6,131.8 288.0,131.6 288.3,131.3 288.7,131.1 289.1,130.8 289.5,130.5 289.8,130.2 290.2,129.9 290.6,129.6 291.0,129.2 291.4,128.9 291.7,128.5 292.1,128.2 292.5,127.8 292.9,127.4 293.3,127.0 293.6,126.5 294.0,126.1 294.4,125.6 294.8,125.2 295.1,124.7 295.5,124.2 295.9,123.6 296.3,123.1 296.7,122.6 297.0,122.0 297.4,121.4 297.8,120.8 298.2,120.2 298.6,119.6 298.9,118.9 299.3,118.3 299.7,117.6 300.1,116.9 300.5,116.2 300.8,115.5 301.2,114.8 301.6,114.0 302.0,113.3 302.3,112.5 302.7,111.7 303.1,110.9 303.5,110.1 303.9,109.3 304.2,108.5 304.6,107.6 305.0,106.8 305.4,105.9 305.8,105.0 306.1,104.2 306.5,103.3 306.9,102.4 307.3,101.5 307.6,100.6 308.0,99.7 308.4,98.8 308.8,97.9 309.2,97.0 309.5,96.2 309.9,95.3 310.3,94.4 310.7,93.5 311.1,92.7 311.4,91.8 311.8,91.0 312.2,90.1 312.6,89.3 313.0,88.5 313.3,87.7 313.7,87.0 314.1,86.2 314.5,85.5 314.8,84.7 315.2,84.0 315.6,83.4 316.0,82.7 316.4,82.1 316.7,81.4 317.1,80.8 317.5,80.3 317.9,79.7 318.3,79.2 318.6,78.7 319.0,78.2 319.4,77.7 319.8,77.3 320.1,76.8 320.5,76.4 320.9,76.1 321.3,75.7 321.7,75.3 322.0,75.0 322.4,74.7 322.8,74.4 323.2,74.1 323.6,73.9 323.9,73.7 324.3,73.4 324.7,73.2 325.1,73.0 325.4,72.8 325.8,72.7 326.2,72.5 326.6,72.4 327.0,72.2 327.3,72.1 327.7,72.0 328.1,71.9 328.5,71.8 328.9,71.7 329.2,71.7 329.6,71.6 330.0,71.5 330.4,71.5 330.8,71.5 331.1,71.4 331.5,71.4 331.9,71.4 332.3,71.3 332.6,71.3 333.0,71.3 333.4,71.3 333.8,71.3 334.2,71.3 334.5,71.3 334.9,71.3 335.3,71.4 335.7,71.4 336.1,71.4 336.4,71.4 336.8,71.4 337.2,71.5 337.6,71.5 337.9,71.5 338.3,71.6 338.7,71.6 339.1,71.6 339.5,71.7 339.8,71.7 340.2,71.8 340.6,71.8 341.0,71.9 341.4,71.9 341.7,71.9 342.1,72.0 342.5,72.0 342.9,72.1 343.3,72.1 343.6,72.2 344.0,72.2 344.4,72.3 344.8,72.3 345.1,72.4 345.5,72.4 345.9,72.5 346.3,72.5 346.7,72.6 347.0,72.6 347.4,72.7 347.8,72.7 348.2,72.8 348.6,72.8 348.9,72.9 349.3,72.9 349.7,73.0 350.1,73.0 350.4,73.1 350.8,73.1 351.2,73.2 351.6,73.2 352.0,73.3 352.3,73.3 352.7,73.4 353.1,73.4 353.5,73.5 353.9,73.5 354.2,73.6 354.6,73.6 355.0,73.7 355.4,73.7 355.8,73.8 356.1,73.8 356.5,73.9 356.9,73.9 357.3,74.0 357.6,74.0 358.0,74.0 358.4,74.1 358.8,74.1 359.2,74.2 359.5,74.2 359.9,74.3 360.3,74.3 360.7,74.3 361.1,74.4 361.4,74.4 361.8,74.5 362.2,74.5 362.6,74.6 362.9,74.6 363.3,74.6 363.7,74.7 364.1,74.7 364.5,74.7 364.8,74.8 365.2,74.8 365.6,74.9 366.0,74.9 366.4,74.9 366.7,75.0 367.1,75.0 367.5,75.0 367.9,75.1 368.2,75.1 368.6,75.1 369.0,75.2 369.4,75.2 369.8,75.2 370.1,75.3 370.5,75.3 370.9,75.3 371.3,75.4 371.7,75.4 372.0,75.4 372.4,75.5 372.8,75.5 373.2,75.5 373.6,75.6 373.9,75.6 374.3,75.6 374.7,75.7 375.1,75.7 375.4,75.7 375.8,75.7 376.2,75.8 376.6,75.8 377.0,75.8 377.3,75.9 377.7,75.9 378.1,75.9 378.5,75.9 378.9,76.0 379.2,76.0 379.6,76.0 380.0,76.0 380.4,76.1 380.7,76.1 381.1,76.1 381.5,76.1 381.9,76.2 382.3,76.2 382.6,76.2 383.0,76.2 383.4,76.3 383.8,76.3 384.2,76.3 384.5,76.3 384.9,76.3 385.3,76.4 385.7,76.4 386.1,76.4 386.4,76.4 386.8,76.5 387.2,76.5 387.6,76.5 387.9,76.5 388.3,76.5 388.7,76.6 389.1,76.6 389.5,76.6 389.8,76.6 390.2,76.6 390.6,76.7 391.0,76.7 391.4,76.7 391.7,76.7 392.1,76.7 392.5,76.8 392.9,76.8 393.2,76.8 393.6,76.8 394.0,76.8 394.4,76.9 394.8,76.9 395.1,76.9 395.5,76.9 395.9,76.9 396.3,76.9 396.7,77.0 397.0,77.0 397.4,77.0 397.8,77.0 398.2,77.0 398.5,77.0 398.9,77.1 399.3,77.1 399.7,77.1 400.1,77.1 400.4,77.1 400.8,77.1 401.2,77.2 401.6,77.2 402.0,77.2 402.3,77.2 402.7,77.2 403.1,77.2 403.5,77.2 403.9,77.3 404.2,77.3 404.6,77.3 405.0,77.3 405.4,77.3 405.7,77.3 406.1,77.3 406.5,77.4 406.9,77.4 407.3,77.4 407.6,77.4 408.0,77.4 408.4,77.4 408.8,77.4 409.2,77.4 409.5,77.5 409.9,77.5 410.3,77.5 410.7,77.5 411.0,77.5 411.4,77.5 411.8,77.5 412.2,77.5 412.6,77.6 412.9,77.6 413.3,77.6 413.7,77.6 414.1,77.6 414.5,77.6 414.8,77.6 415.2,77.6 415.6,77.6 416.0,77.7 416.4,77.7 416.7,77.7 417.1,77.7 417.5,77.7 417.9,77.7 418.2,77.7 418.6,77.7 419.0,77.7 419.4,77.8 419.8,77.8 420.1,77.8 420.5,77.8 420.9,77.8 421.3,77.8 421.7,77.8 422.0,77.8 422.4,77.8 422.8,77.8 423.2,77.9 423.5,77.9 423.9,77.9 424.3,77.9 424.7,77.9 425.1,77.9 425.4,77.9 425.8,77.9 426.2,77.9 426.6,77.9 427.0,77.9 427.3,78.0 427.7,78.0 428.1,78.0 428.5,78.0 428.8,78.0 429.2,78.0 429.6,78.0 430.0,78.0 430.4,78.0 430.7,78.0 431.1,78.0 431.5,78.1" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="352.0" y="22.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">N(s) = s²</text>
+<text x="352.0" y="37.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">high-pass</text>
+<line x1="520.0" y1="134.0" x2="685.5" y2="134.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="687.5,134.0 681.5,131.0 681.5,137.0" fill="currentColor"/>
+<line x1="520.0" y1="138.0" x2="520.0" y2="48.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="520.0,46.0 517.0,52.0 523.0,52.0" fill="currentColor"/>
+<text x="693.5" y="134.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">ω</text>
+<text x="513.0" y="145.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="557.9" y1="131.0" x2="557.9" y2="137.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="557.9" y="147.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="595.8" y1="131.0" x2="595.8" y2="137.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="595.8" y="147.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="633.6" y1="131.0" x2="633.6" y2="137.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="633.6" y="147.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3</text>
+<line x1="517.0" y1="79.7" x2="523.0" y2="79.7" stroke="currentColor" stroke-width="1.2"/>
+<text x="514.0" y="79.7" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<polyline points="520.0,134.0 520.4,133.5 520.8,132.9 521.1,132.4 521.5,131.8 521.9,131.3 522.3,130.7 522.7,130.2 523.0,129.6 523.4,129.1 523.8,128.5 524.2,128.0 524.5,127.4 524.9,126.9 525.3,126.3 525.7,125.8 526.1,125.2 526.4,124.6 526.8,124.1 527.2,123.5 527.6,122.9 528.0,122.4 528.3,121.8 528.7,121.2 529.1,120.6 529.5,120.0 529.8,119.4 530.2,118.8 530.6,118.2 531.0,117.6 531.4,117.0 531.7,116.4 532.1,115.8 532.5,115.1 532.9,114.5 533.3,113.9 533.6,113.3 534.0,112.6 534.4,112.0 534.8,111.3 535.1,110.7 535.5,110.0 535.9,109.3 536.3,108.7 536.7,108.0 537.0,107.3 537.4,106.6 537.8,106.0 538.2,105.3 538.6,104.6 538.9,103.9 539.3,103.2 539.7,102.5 540.1,101.8 540.5,101.1 540.8,100.4 541.2,99.7 541.6,99.0 542.0,98.3 542.3,97.6 542.7,96.9 543.1,96.2 543.5,95.5 543.9,94.8 544.2,94.1 544.6,93.4 545.0,92.7 545.4,92.1 545.8,91.4 546.1,90.8 546.5,90.1 546.9,89.5 547.3,88.9 547.6,88.3 548.0,87.7 548.4,87.1 548.8,86.6 549.2,86.0 549.5,85.5 549.9,85.0 550.3,84.5 550.7,84.0 551.1,83.6 551.4,83.2 551.8,82.8 552.2,82.4 552.6,82.0 553.0,81.7 553.3,81.4 553.7,81.1 554.1,80.9 554.5,80.7 554.8,80.5 555.2,80.3 555.6,80.1 556.0,80.0 556.4,79.9 556.7,79.8 557.1,79.8 557.5,79.7 557.9,79.7 558.3,79.7 558.6,79.8 559.0,79.8 559.4,79.9 559.8,80.0 560.1,80.1 560.5,80.2 560.9,80.3 561.3,80.5 561.7,80.7 562.0,80.9 562.4,81.1 562.8,81.3 563.2,81.5 563.6,81.7 563.9,82.0 564.3,82.2 564.7,82.5 565.1,82.8 565.5,83.0 565.8,83.3 566.2,83.6 566.6,83.9 567.0,84.2 567.3,84.5 567.7,84.8 568.1,85.1 568.5,85.4 568.9,85.7 569.2,86.0 569.6,86.4 570.0,86.7 570.4,87.0 570.8,87.3 571.1,87.6 571.5,88.0 571.9,88.3 572.3,88.6 572.6,88.9 573.0,89.2 573.4,89.5 573.8,89.9 574.2,90.2 574.5,90.5 574.9,90.8 575.3,91.1 575.7,91.4 576.1,91.7 576.4,92.0 576.8,92.3 577.2,92.6 577.6,92.9 577.9,93.2 578.3,93.5 578.7,93.7 579.1,94.0 579.5,94.3 579.8,94.6 580.2,94.9 580.6,95.1 581.0,95.4 581.4,95.7 581.7,95.9 582.1,96.2 582.5,96.4 582.9,96.7 583.3,97.0 583.6,97.2 584.0,97.5 584.4,97.7 584.8,97.9 585.1,98.2 585.5,98.4 585.9,98.6 586.3,98.9 586.7,99.1 587.0,99.3 587.4,99.6 587.8,99.8 588.2,100.0 588.6,100.2 588.9,100.4 589.3,100.6 589.7,100.8 590.1,101.1 590.4,101.3 590.8,101.5 591.2,101.7 591.6,101.9 592.0,102.1 592.3,102.2 592.7,102.4 593.1,102.6 593.5,102.8 593.9,103.0 594.2,103.2 594.6,103.4 595.0,103.5 595.4,103.7 595.8,103.9 596.1,104.1 596.5,104.2 596.9,104.4 597.3,104.6 597.6,104.7 598.0,104.9 598.4,105.1 598.8,105.2 599.2,105.4 599.5,105.5 599.9,105.7 600.3,105.8 600.7,106.0 601.1,106.1 601.4,106.3 601.8,106.4 602.2,106.6 602.6,106.7 602.9,106.9 603.3,107.0 603.7,107.2 604.1,107.3 604.5,107.4 604.8,107.6 605.2,107.7 605.6,107.8 606.0,108.0 606.4,108.1 606.7,108.2 607.1,108.3 607.5,108.5 607.9,108.6 608.2,108.7 608.6,108.8 609.0,109.0 609.4,109.1 609.8,109.2 610.1,109.3 610.5,109.4 610.9,109.6 611.3,109.7 611.7,109.8 612.0,109.9 612.4,110.0 612.8,110.1 613.2,110.2 613.6,110.3 613.9,110.4 614.3,110.6 614.7,110.7 615.1,110.8 615.4,110.9 615.8,111.0 616.2,111.1 616.6,111.2 617.0,111.3 617.3,111.4 617.7,111.5 618.1,111.6 618.5,111.7 618.9,111.8 619.2,111.9 619.6,112.0 620.0,112.0 620.4,112.1 620.7,112.2 621.1,112.3 621.5,112.4 621.9,112.5 622.3,112.6 622.6,112.7 623.0,112.8 623.4,112.8 623.8,112.9 624.2,113.0 624.5,113.1 624.9,113.2 625.3,113.3 625.7,113.4 626.0,113.4 626.4,113.5 626.8,113.6 627.2,113.7 627.6,113.8 627.9,113.8 628.3,113.9 628.7,114.0 629.1,114.1 629.5,114.1 629.8,114.2 630.2,114.3 630.6,114.4 631.0,114.4 631.4,114.5 631.7,114.6 632.1,114.7 632.5,114.7 632.9,114.8 633.2,114.9 633.6,114.9 634.0,115.0 634.4,115.1 634.8,115.1 635.1,115.2 635.5,115.3 635.9,115.3 636.3,115.4 636.7,115.5 637.0,115.5 637.4,115.6 637.8,115.7 638.2,115.7 638.5,115.8 638.9,115.9 639.3,115.9 639.7,116.0 640.1,116.1 640.4,116.1 640.8,116.2 641.2,116.2 641.6,116.3 642.0,116.4 642.3,116.4 642.7,116.5 643.1,116.5 643.5,116.6 643.9,116.6 644.2,116.7 644.6,116.8 645.0,116.8 645.4,116.9 645.7,116.9 646.1,117.0 646.5,117.0 646.9,117.1 647.3,117.1 647.6,117.2 648.0,117.3 648.4,117.3 648.8,117.4 649.2,117.4 649.5,117.5 649.9,117.5 650.3,117.6 650.7,117.6 651.0,117.7 651.4,117.7 651.8,117.8 652.2,117.8 652.6,117.9 652.9,117.9 653.3,118.0 653.7,118.0 654.1,118.1 654.5,118.1 654.8,118.2 655.2,118.2 655.6,118.3 656.0,118.3 656.4,118.4 656.7,118.4 657.1,118.4 657.5,118.5 657.9,118.5 658.2,118.6 658.6,118.6 659.0,118.7 659.4,118.7 659.8,118.8 660.1,118.8 660.5,118.8 660.9,118.9 661.3,118.9 661.7,119.0 662.0,119.0 662.4,119.1 662.8,119.1 663.2,119.1 663.5,119.2 663.9,119.2 664.3,119.3 664.7,119.3 665.1,119.4 665.4,119.4 665.8,119.4 666.2,119.5 666.6,119.5 667.0,119.6 667.3,119.6 667.7,119.6 668.1,119.7 668.5,119.7 668.8,119.7 669.2,119.8 669.6,119.8 670.0,119.9 670.4,119.9 670.7,119.9 671.1,120.0 671.5,120.0" fill="none" stroke="#1f9d55" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="592.0" y="22.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">N(s) = s</text>
+<text x="592.0" y="37.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">band-pass</text>
+<line x1="40.0" y1="304.0" x2="205.5" y2="304.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="207.5,304.0 201.5,301.0 201.5,307.0" fill="currentColor"/>
+<line x1="40.0" y1="308.0" x2="40.0" y2="218.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="40.0,216.0 37.0,222.0 43.0,222.0" fill="currentColor"/>
+<text x="213.5" y="304.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">ω</text>
+<text x="33.0" y="315.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="77.9" y1="301.0" x2="77.9" y2="307.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="77.9" y="317.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="115.8" y1="301.0" x2="115.8" y2="307.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="115.8" y="317.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="153.6" y1="301.0" x2="153.6" y2="307.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="153.6" y="317.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3</text>
+<line x1="37.0" y1="249.7" x2="43.0" y2="249.7" stroke="currentColor" stroke-width="1.2"/>
+<text x="34.0" y="249.7" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<polyline points="40.0,249.7 40.4,249.7 40.8,249.7 41.1,249.7 41.5,249.8 41.9,249.8 42.3,249.8 42.7,249.8 43.0,249.9 43.4,249.9 43.8,250.0 44.2,250.0 44.5,250.1 44.9,250.2 45.3,250.3 45.7,250.3 46.1,250.4 46.4,250.5 46.8,250.6 47.2,250.7 47.6,250.9 48.0,251.0 48.3,251.1 48.7,251.2 49.1,251.4 49.5,251.5 49.8,251.7 50.2,251.9 50.6,252.1 51.0,252.2 51.4,252.4 51.7,252.7 52.1,252.9 52.5,253.1 52.9,253.3 53.3,253.6 53.6,253.8 54.0,254.1 54.4,254.4 54.8,254.7 55.1,255.0 55.5,255.3 55.9,255.6 56.3,256.0 56.7,256.3 57.0,256.7 57.4,257.1 57.8,257.5 58.2,257.9 58.6,258.4 58.9,258.8 59.3,259.3 59.7,259.8 60.1,260.3 60.5,260.8 60.8,261.4 61.2,261.9 61.6,262.5 62.0,263.1 62.3,263.8 62.7,264.4 63.1,265.1 63.5,265.8 63.9,266.5 64.2,267.2 64.6,267.9 65.0,268.7 65.4,269.5 65.8,270.3 66.1,271.2 66.5,272.0 66.9,272.9 67.3,273.8 67.6,274.7 68.0,275.7 68.4,276.6 68.8,277.6 69.2,278.6 69.5,279.6 69.9,280.7 70.3,281.7 70.7,282.8 71.1,283.9 71.4,284.9 71.8,286.0 72.2,287.2 72.6,288.3 73.0,289.4 73.3,290.5 73.7,291.7 74.1,292.8 74.5,293.9 74.8,295.1 75.2,296.2 75.6,297.3 76.0,298.5 76.4,299.6 76.7,300.7 77.1,301.8 77.5,302.9 77.9,304.0 78.3,302.9 78.6,301.9 79.0,300.8 79.4,299.8 79.8,298.7 80.1,297.7 80.5,296.7 80.9,295.7 81.3,294.8 81.7,293.8 82.0,292.9 82.4,292.0 82.8,291.1 83.2,290.2 83.6,289.3 83.9,288.5 84.3,287.7 84.7,286.9 85.1,286.1 85.4,285.3 85.8,284.6 86.2,283.8 86.6,283.1 87.0,282.4 87.3,281.7 87.7,281.1 88.1,280.4 88.5,279.8 88.9,279.2 89.2,278.5 89.6,278.0 90.0,277.4 90.4,276.8 90.8,276.3 91.1,275.8 91.5,275.2 91.9,274.7 92.3,274.2 92.6,273.8 93.0,273.3 93.4,272.8 93.8,272.4 94.2,272.0 94.5,271.6 94.9,271.1 95.3,270.7 95.7,270.4 96.1,270.0 96.4,269.6 96.8,269.2 97.2,268.9 97.6,268.6 97.9,268.2 98.3,267.9 98.7,267.6 99.1,267.3 99.5,267.0 99.8,266.7 100.2,266.4 100.6,266.1 101.0,265.8 101.4,265.6 101.7,265.3 102.1,265.0 102.5,264.8 102.9,264.6 103.3,264.3 103.6,264.1 104.0,263.9 104.4,263.6 104.8,263.4 105.1,263.2 105.5,263.0 105.9,262.8 106.3,262.6 106.7,262.4 107.0,262.2 107.4,262.0 107.8,261.9 108.2,261.7 108.6,261.5 108.9,261.3 109.3,261.2 109.7,261.0 110.1,260.9 110.4,260.7 110.8,260.5 111.2,260.4 111.6,260.3 112.0,260.1 112.3,260.0 112.7,259.8 113.1,259.7 113.5,259.6 113.9,259.4 114.2,259.3 114.6,259.2 115.0,259.1 115.4,258.9 115.8,258.8 116.1,258.7 116.5,258.6 116.9,258.5 117.3,258.4 117.6,258.3 118.0,258.2 118.4,258.1 118.8,258.0 119.2,257.9 119.5,257.8 119.9,257.7 120.3,257.6 120.7,257.5 121.1,257.4 121.4,257.3 121.8,257.2 122.2,257.1 122.6,257.1 122.9,257.0 123.3,256.9 123.7,256.8 124.1,256.7 124.5,256.7 124.8,256.6 125.2,256.5 125.6,256.4 126.0,256.4 126.4,256.3 126.7,256.2 127.1,256.2 127.5,256.1 127.9,256.0 128.2,256.0 128.6,255.9 129.0,255.8 129.4,255.8 129.8,255.7 130.1,255.6 130.5,255.6 130.9,255.5 131.3,255.5 131.7,255.4 132.0,255.4 132.4,255.3 132.8,255.2 133.2,255.2 133.6,255.1 133.9,255.1 134.3,255.0 134.7,255.0 135.1,254.9 135.4,254.9 135.8,254.8 136.2,254.8 136.6,254.7 137.0,254.7 137.3,254.7 137.7,254.6 138.1,254.6 138.5,254.5 138.9,254.5 139.2,254.4 139.6,254.4 140.0,254.4 140.4,254.3 140.7,254.3 141.1,254.2 141.5,254.2 141.9,254.2 142.3,254.1 142.6,254.1 143.0,254.0 143.4,254.0 143.8,254.0 144.2,253.9 144.5,253.9 144.9,253.9 145.3,253.8 145.7,253.8 146.1,253.8 146.4,253.7 146.8,253.7 147.2,253.7 147.6,253.6 147.9,253.6 148.3,253.6 148.7,253.5 149.1,253.5 149.5,253.5 149.8,253.4 150.2,253.4 150.6,253.4 151.0,253.4 151.4,253.3 151.7,253.3 152.1,253.3 152.5,253.3 152.9,253.2 153.2,253.2 153.6,253.2 154.0,253.1 154.4,253.1 154.8,253.1 155.1,253.1 155.5,253.0 155.9,253.0 156.3,253.0 156.7,253.0 157.0,252.9 157.4,252.9 157.8,252.9 158.2,252.9 158.5,252.9 158.9,252.8 159.3,252.8 159.7,252.8 160.1,252.8 160.4,252.7 160.8,252.7 161.2,252.7 161.6,252.7 162.0,252.7 162.3,252.6 162.7,252.6 163.1,252.6 163.5,252.6 163.9,252.6 164.2,252.5 164.6,252.5 165.0,252.5 165.4,252.5 165.7,252.5 166.1,252.4 166.5,252.4 166.9,252.4 167.3,252.4 167.6,252.4 168.0,252.4 168.4,252.3 168.8,252.3 169.2,252.3 169.5,252.3 169.9,252.3 170.3,252.3 170.7,252.2 171.0,252.2 171.4,252.2 171.8,252.2 172.2,252.2 172.6,252.2 172.9,252.1 173.3,252.1 173.7,252.1 174.1,252.1 174.5,252.1 174.8,252.1 175.2,252.1 175.6,252.0 176.0,252.0 176.3,252.0 176.7,252.0 177.1,252.0 177.5,252.0 177.9,252.0 178.2,251.9 178.6,251.9 179.0,251.9 179.4,251.9 179.8,251.9 180.1,251.9 180.5,251.9 180.9,251.9 181.3,251.8 181.7,251.8 182.0,251.8 182.4,251.8 182.8,251.8 183.2,251.8 183.5,251.8 183.9,251.8 184.3,251.8 184.7,251.7 185.1,251.7 185.4,251.7 185.8,251.7 186.2,251.7 186.6,251.7 187.0,251.7 187.3,251.7 187.7,251.7 188.1,251.6 188.5,251.6 188.8,251.6 189.2,251.6 189.6,251.6 190.0,251.6 190.4,251.6 190.7,251.6 191.1,251.6 191.5,251.5" fill="none" stroke="#d9822b" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="112.0" y="192.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="600">N(s) = s² + 1</text>
+<text x="112.0" y="207.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">notch (band-stop)</text>
+<line x1="280.0" y1="304.0" x2="445.5" y2="304.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="447.5,304.0 441.5,301.0 441.5,307.0" fill="currentColor"/>
+<line x1="280.0" y1="308.0" x2="280.0" y2="218.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="280.0,216.0 277.0,222.0 283.0,222.0" fill="currentColor"/>
+<text x="453.5" y="304.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">ω</text>
+<text x="273.0" y="315.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="317.9" y1="301.0" x2="317.9" y2="307.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="317.9" y="317.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="355.8" y1="301.0" x2="355.8" y2="307.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="355.8" y="317.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="393.6" y1="301.0" x2="393.6" y2="307.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="393.6" y="317.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3</text>
+<line x1="277.0" y1="249.7" x2="283.0" y2="249.7" stroke="currentColor" stroke-width="1.2"/>
+<text x="274.0" y="249.7" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<polyline points="280.0,249.7 280.4,249.7 280.8,249.7 281.1,249.7 281.5,249.7 281.9,249.7 282.3,249.7 282.7,249.7 283.0,249.7 283.4,249.7 283.8,249.7 284.2,249.7 284.5,249.7 284.9,249.7 285.3,249.7 285.7,249.7 286.1,249.7 286.4,249.7 286.8,249.7 287.2,249.7 287.6,249.7 288.0,249.7 288.3,249.7 288.7,249.7 289.1,249.7 289.5,249.7 289.8,249.7 290.2,249.7 290.6,249.7 291.0,249.7 291.4,249.7 291.7,249.7 292.1,249.7 292.5,249.7 292.9,249.7 293.3,249.7 293.6,249.7 294.0,249.7 294.4,249.7 294.8,249.7 295.1,249.7 295.5,249.7 295.9,249.7 296.3,249.7 296.7,249.7 297.0,249.7 297.4,249.7 297.8,249.7 298.2,249.7 298.6,249.7 298.9,249.7 299.3,249.7 299.7,249.7 300.1,249.7 300.5,249.7 300.8,249.7 301.2,249.7 301.6,249.7 302.0,249.7 302.3,249.7 302.7,249.7 303.1,249.7 303.5,249.7 303.9,249.7 304.2,249.7 304.6,249.7 305.0,249.7 305.4,249.7 305.8,249.7 306.1,249.7 306.5,249.7 306.9,249.7 307.3,249.7 307.6,249.7 308.0,249.7 308.4,249.7 308.8,249.7 309.2,249.7 309.5,249.7 309.9,249.7 310.3,249.7 310.7,249.7 311.1,249.7 311.4,249.7 311.8,249.7 312.2,249.7 312.6,249.7 313.0,249.7 313.3,249.7 313.7,249.7 314.1,249.7 314.5,249.7 314.8,249.7 315.2,249.7 315.6,249.7 316.0,249.7 316.4,249.7 316.7,249.7 317.1,249.7 317.5,249.7 317.9,249.7 318.3,249.7 318.6,249.7 319.0,249.7 319.4,249.7 319.8,249.7 320.1,249.7 320.5,249.7 320.9,249.7 321.3,249.7 321.7,249.7 322.0,249.7 322.4,249.7 322.8,249.7 323.2,249.7 323.6,249.7 323.9,249.7 324.3,249.7 324.7,249.7 325.1,249.7 325.4,249.7 325.8,249.7 326.2,249.7 326.6,249.7 327.0,249.7 327.3,249.7 327.7,249.7 328.1,249.7 328.5,249.7 328.9,249.7 329.2,249.7 329.6,249.7 330.0,249.7 330.4,249.7 330.8,249.7 331.1,249.7 331.5,249.7 331.9,249.7 332.3,249.7 332.6,249.7 333.0,249.7 333.4,249.7 333.8,249.7 334.2,249.7 334.5,249.7 334.9,249.7 335.3,249.7 335.7,249.7 336.1,249.7 336.4,249.7 336.8,249.7 337.2,249.7 337.6,249.7 337.9,249.7 338.3,249.7 338.7,249.7 339.1,249.7 339.5,249.7 339.8,249.7 340.2,249.7 340.6,249.7 341.0,249.7 341.4,249.7 341.7,249.7 342.1,249.7 342.5,249.7 342.9,249.7 343.3,249.7 343.6,249.7 344.0,249.7 344.4,249.7 344.8,249.7 345.1,249.7 345.5,249.7 345.9,249.7 346.3,249.7 346.7,249.7 347.0,249.7 347.4,249.7 347.8,249.7 348.2,249.7 348.6,249.7 348.9,249.7 349.3,249.7 349.7,249.7 350.1,249.7 350.4,249.7 350.8,249.7 351.2,249.7 351.6,249.7 352.0,249.7 352.3,249.7 352.7,249.7 353.1,249.7 353.5,249.7 353.9,249.7 354.2,249.7 354.6,249.7 355.0,249.7 355.4,249.7 355.8,249.7 356.1,249.7 356.5,249.7 356.9,249.7 357.3,249.7 357.6,249.7 358.0,249.7 358.4,249.7 358.8,249.7 359.2,249.7 359.5,249.7 359.9,249.7 360.3,249.7 360.7,249.7 361.1,249.7 361.4,249.7 361.8,249.7 362.2,249.7 362.6,249.7 362.9,249.7 363.3,249.7 363.7,249.7 364.1,249.7 364.5,249.7 364.8,249.7 365.2,249.7 365.6,249.7 366.0,249.7 366.4,249.7 366.7,249.7 367.1,249.7 367.5,249.7 367.9,249.7 368.2,249.7 368.6,249.7 369.0,249.7 369.4,249.7 369.8,249.7 370.1,249.7 370.5,249.7 370.9,249.7 371.3,249.7 371.7,249.7 372.0,249.7 372.4,249.7 372.8,249.7 373.2,249.7 373.6,249.7 373.9,249.7 374.3,249.7 374.7,249.7 375.1,249.7 375.4,249.7 375.8,249.7 376.2,249.7 376.6,249.7 377.0,249.7 377.3,249.7 377.7,249.7 378.1,249.7 378.5,249.7 378.9,249.7 379.2,249.7 379.6,249.7 380.0,249.7 380.4,249.7 380.7,249.7 381.1,249.7 381.5,249.7 381.9,249.7 382.3,249.7 382.6,249.7 383.0,249.7 383.4,249.7 383.8,249.7 384.2,249.7 384.5,249.7 384.9,249.7 385.3,249.7 385.7,249.7 386.1,249.7 386.4,249.7 386.8,249.7 387.2,249.7 387.6,249.7 387.9,249.7 388.3,249.7 388.7,249.7 389.1,249.7 389.5,249.7 389.8,249.7 390.2,249.7 390.6,249.7 391.0,249.7 391.4,249.7 391.7,249.7 392.1,249.7 392.5,249.7 392.9,249.7 393.2,249.7 393.6,249.7 394.0,249.7 394.4,249.7 394.8,249.7 395.1,249.7 395.5,249.7 395.9,249.7 396.3,249.7 396.7,249.7 397.0,249.7 397.4,249.7 397.8,249.7 398.2,249.7 398.5,249.7 398.9,249.7 399.3,249.7 399.7,249.7 400.1,249.7 400.4,249.7 400.8,249.7 401.2,249.7 401.6,249.7 402.0,249.7 402.3,249.7 402.7,249.7 403.1,249.7 403.5,249.7 403.9,249.7 404.2,249.7 404.6,249.7 405.0,249.7 405.4,249.7 405.7,249.7 406.1,249.7 406.5,249.7 406.9,249.7 407.3,249.7 407.6,249.7 408.0,249.7 408.4,249.7 408.8,249.7 409.2,249.7 409.5,249.7 409.9,249.7 410.3,249.7 410.7,249.7 411.0,249.7 411.4,249.7 411.8,249.7 412.2,249.7 412.6,249.7 412.9,249.7 413.3,249.7 413.7,249.7 414.1,249.7 414.5,249.7 414.8,249.7 415.2,249.7 415.6,249.7 416.0,249.7 416.4,249.7 416.7,249.7 417.1,249.7 417.5,249.7 417.9,249.7 418.2,249.7 418.6,249.7 419.0,249.7 419.4,249.7 419.8,249.7 420.1,249.7 420.5,249.7 420.9,249.7 421.3,249.7 421.7,249.7 422.0,249.7 422.4,249.7 422.8,249.7 423.2,249.7 423.5,249.7 423.9,249.7 424.3,249.7 424.7,249.7 425.1,249.7 425.4,249.7 425.8,249.7 426.2,249.7 426.6,249.7 427.0,249.7 427.3,249.7 427.7,249.7 428.1,249.7 428.5,249.7 428.8,249.7 429.2,249.7 429.6,249.7 430.0,249.7 430.4,249.7 430.7,249.7 431.1,249.7 431.5,249.7" fill="none" stroke="#8e4ec6" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="352.0" y="192.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="600">N(s) = s² − s + 1</text>
+<text x="352.0" y="207.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">all-pass</text>
+<text x="600.0" y="255.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Denominator in every case:</text>
+<text x="600.0" y="272.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">D(s) = s² + s + 1</text>
+<text x="600.0" y="292.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Read |H| at ω = 0</text>
+<text x="600.0" y="308.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">and as ω → ∞.</text>
+</svg>
+', 5) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg4-filters') AND cs.slug = 'main'), 'ss4-distortion', '<svg xmlns="http://www.w3.org/2000/svg" width="720" viewBox="0 0 720 365">
+<line x1="40.0" y1="71.0" x2="680.5" y2="71.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="682.5,71.0 676.5,68.0 676.5,74.0" fill="currentColor"/>
+<line x1="84.8" y1="103.0" x2="84.8" y2="33.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="84.8,31.0 81.8,37.0 87.8,37.0" fill="currentColor"/>
+<text x="688.5" y="71.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<polyline points="40.0,67.1 41.0,66.6 42.1,66.2 43.1,65.7 44.2,65.2 45.2,64.6 46.3,64.1 47.3,63.5 48.4,62.9 49.4,62.3 50.4,61.7 51.5,61.1 52.5,60.4 53.6,59.8 54.6,59.1 55.7,58.4 56.7,57.8 57.8,57.1 58.8,56.4 59.8,55.8 60.9,55.1 61.9,54.5 63.0,53.8 64.0,53.2 65.1,52.6 66.1,52.0 67.1,51.4 68.2,50.8 69.2,50.3 70.3,49.8 71.3,49.3 72.4,48.8 73.4,48.4 74.5,48.0 75.5,47.7 76.5,47.3 77.6,47.1 78.6,46.8 79.7,46.6 80.7,46.4 81.8,46.3 82.8,46.2 83.9,46.1 84.9,46.1 85.9,46.1 87.0,46.2 88.0,46.3 89.1,46.5 90.1,46.6 91.2,46.9 92.2,47.1 93.3,47.4 94.3,47.8 95.3,48.1 96.4,48.5 97.4,49.0 98.5,49.4 99.5,49.9 100.6,50.4 101.6,51.0 102.6,51.6 103.7,52.1 104.7,52.7 105.8,53.4 106.8,54.0 107.9,54.6 108.9,55.3 110.0,56.0 111.0,56.6 112.0,57.3 113.1,58.0 114.1,58.6 115.2,59.3 116.2,60.0 117.3,60.6 118.3,61.3 119.4,61.9 120.4,62.5 121.4,63.1 122.5,63.7 123.5,64.2 124.6,64.8 125.6,65.3 126.7,65.8 127.7,66.3 128.8,66.8 129.8,67.2 130.8,67.6 131.9,68.0 132.9,68.3 134.0,68.7 135.0,69.0 136.1,69.3 137.1,69.5 138.2,69.8 139.2,70.0 140.2,70.1 141.3,70.3 142.3,70.5 143.4,70.6 144.4,70.7 145.5,70.8 146.5,70.8 147.5,70.9 148.6,70.9 149.6,71.0 150.7,71.0 151.7,71.0 152.8,71.0 153.8,71.0 154.9,71.0 155.9,71.0 156.9,71.0 158.0,71.0 159.0,71.0 160.1,71.0 161.1,71.1 162.2,71.1 163.2,71.1 164.3,71.2 165.3,71.3 166.3,71.4 167.4,71.5 168.4,71.6 169.5,71.8 170.5,72.0 171.6,72.2 172.6,72.4 173.7,72.6 174.7,72.9 175.7,73.2 176.8,73.5 177.8,73.9 178.9,74.3 179.9,74.7 181.0,75.1 182.0,75.5 183.1,76.0 184.1,76.5 185.1,77.0 186.2,77.6 187.2,78.1 188.3,78.7 189.3,79.3 190.4,79.9 191.4,80.5 192.4,81.2 193.5,81.8 194.5,82.5 195.6,83.1 196.6,83.8 197.7,84.5 198.7,85.1 199.8,85.8 200.8,86.5 201.8,87.1 202.9,87.8 203.9,88.4 205.0,89.0 206.0,89.7 207.1,90.2 208.1,90.8 209.2,91.4 210.2,91.9 211.2,92.4 212.3,92.9 213.3,93.3 214.4,93.7 215.4,94.1 216.5,94.5 217.5,94.8 218.6,95.0 219.6,95.3 220.6,95.5 221.7,95.6 222.7,95.8 223.8,95.8 224.8,95.9 225.9,95.9 226.9,95.8 227.9,95.8 229.0,95.6 230.0,95.5 231.1,95.3 232.1,95.0 233.2,94.8 234.2,94.5 235.3,94.1 236.3,93.7 237.3,93.3 238.4,92.9 239.4,92.4 240.5,91.9 241.5,91.4 242.6,90.8 243.6,90.2 244.7,89.6 245.7,89.0 246.7,88.4 247.8,87.8 248.8,87.1 249.9,86.5 250.9,85.8 252.0,85.1 253.0,84.5 254.1,83.8 255.1,83.1 256.1,82.5 257.2,81.8 258.2,81.2 259.3,80.5 260.3,79.9 261.4,79.3 262.4,78.7 263.5,78.1 264.5,77.6 265.5,77.0 266.6,76.5 267.6,76.0 268.7,75.5 269.7,75.1 270.8,74.7 271.8,74.3 272.8,73.9 273.9,73.5 274.9,73.2 276.0,72.9 277.0,72.6 278.1,72.4 279.1,72.2 280.2,72.0 281.2,71.8 282.2,71.6 283.3,71.5 284.3,71.4 285.4,71.3 286.4,71.2 287.5,71.1 288.5,71.1 289.6,71.1 290.6,71.0 291.6,71.0 292.7,71.0 293.7,71.0 294.8,71.0 295.8,71.0 296.9,71.0 297.9,71.0 299.0,71.0 300.0,71.0 301.0,71.0 302.1,70.9 303.1,70.9 304.2,70.8 305.2,70.8 306.3,70.7 307.3,70.6 308.4,70.5 309.4,70.3 310.4,70.1 311.5,70.0 312.5,69.8 313.6,69.5 314.6,69.3 315.7,69.0 316.7,68.7 317.7,68.3 318.8,68.0 319.8,67.6 320.9,67.2 321.9,66.8 323.0,66.3 324.0,65.8 325.1,65.3 326.1,64.8 327.1,64.2 328.2,63.7 329.2,63.1 330.3,62.5 331.3,61.9 332.4,61.2 333.4,60.6 334.5,60.0 335.5,59.3 336.5,58.6 337.6,58.0 338.6,57.3 339.7,56.6 340.7,56.0 341.8,55.3 342.8,54.6 343.9,54.0 344.9,53.4 345.9,52.7 347.0,52.1 348.0,51.5 349.1,51.0 350.1,50.4 351.2,49.9 352.2,49.4 353.2,49.0 354.3,48.5 355.3,48.1 356.4,47.8 357.4,47.4 358.5,47.1 359.5,46.9 360.6,46.6 361.6,46.5 362.6,46.3 363.7,46.2 364.7,46.1 365.8,46.1 366.8,46.1 367.9,46.2 368.9,46.3 370.0,46.4 371.0,46.6 372.0,46.8 373.1,47.1 374.1,47.3 375.2,47.7 376.2,48.0 377.3,48.4 378.3,48.8 379.4,49.3 380.4,49.8 381.4,50.3 382.5,50.8 383.5,51.4 384.6,52.0 385.6,52.6 386.7,53.2 387.7,53.8 388.8,54.5 389.8,55.1 390.8,55.8 391.9,56.4 392.9,57.1 394.0,57.8 395.0,58.4 396.1,59.1 397.1,59.8 398.1,60.4 399.2,61.1 400.2,61.7 401.3,62.3 402.3,62.9 403.4,63.5 404.4,64.1 405.5,64.6 406.5,65.2 407.5,65.7 408.6,66.2 409.6,66.6 410.7,67.1 411.7,67.5 412.8,67.9 413.8,68.2 414.9,68.6 415.9,68.9 416.9,69.2 418.0,69.5 419.0,69.7 420.1,69.9 421.1,70.1 422.2,70.3 423.2,70.4 424.3,70.5 425.3,70.6 426.3,70.7 427.4,70.8 428.4,70.9 429.5,70.9 430.5,70.9 431.6,71.0 432.6,71.0 433.7,71.0 434.7,71.0 435.7,71.0 436.8,71.0 437.8,71.0 438.9,71.0 439.9,71.0 441.0,71.0 442.0,71.1 443.0,71.1 444.1,71.1 445.1,71.2 446.2,71.3 447.2,71.4 448.3,71.5 449.3,71.6 450.4,71.7 451.4,71.9 452.4,72.1 453.5,72.3 454.5,72.6 455.6,72.8 456.6,73.1 457.7,73.4 458.7,73.8 459.8,74.2 460.8,74.5 461.8,75.0 462.9,75.4 463.9,75.9 465.0,76.4 466.0,76.9 467.1,77.4 468.1,78.0 469.2,78.5 470.2,79.1 471.2,79.7 472.3,80.3 473.3,81.0 474.4,81.6 475.4,82.3 476.5,82.9 477.5,83.6 478.6,84.3 479.6,85.0 480.6,85.6 481.7,86.3 482.7,86.9 483.8,87.6 484.8,88.2 485.9,88.9 486.9,89.5 487.9,90.1 489.0,90.7 490.0,91.2 491.1,91.7 492.1,92.3 493.2,92.7 494.2,93.2 495.3,93.6 496.3,94.0 497.3,94.4 498.4,94.7 499.4,95.0 500.5,95.2 501.5,95.4 502.6,95.6 503.6,95.7 504.7,95.8 505.7,95.9 506.7,95.9 507.8,95.9 508.8,95.8 509.9,95.7 510.9,95.5 512.0,95.3 513.0,95.1 514.1,94.8 515.1,94.5 516.1,94.2 517.2,93.8 518.2,93.4 519.3,93.0 520.3,92.5 521.4,92.0 522.4,91.5 523.4,91.0 524.5,90.4 525.5,89.8 526.6,89.2 527.6,88.6 528.7,88.0 529.7,87.3 530.8,86.7 531.8,86.0 532.8,85.3 533.9,84.7 534.9,84.0 536.0,83.3 537.0,82.6 538.1,82.0 539.1,81.3 540.2,80.7 541.2,80.1 542.2,79.5 543.3,78.9 544.3,78.3 545.4,77.7 546.4,77.2 547.5,76.6 548.5,76.1 549.6,75.7 550.6,75.2 551.6,74.8 552.7,74.4 553.7,74.0 554.8,73.6 555.8,73.3 556.9,73.0 557.9,72.7 559.0,72.5 560.0,72.2 561.0,72.0 562.1,71.8 563.1,71.7 564.2,71.5 565.2,71.4 566.3,71.3 567.3,71.2 568.3,71.2 569.4,71.1 570.4,71.1 571.5,71.0 572.5,71.0 573.6,71.0 574.6,71.0 575.7,71.0 576.7,71.0 577.7,71.0 578.8,71.0 579.8,71.0 580.9,71.0 581.9,71.0 583.0,70.9 584.0,70.9 585.1,70.8 586.1,70.8 587.1,70.7 588.2,70.6 589.2,70.5 590.3,70.4 591.3,70.2 592.4,70.0 593.4,69.8 594.5,69.6 595.5,69.3 596.5,69.1 597.6,68.8 598.6,68.4 599.7,68.1 600.7,67.7 601.8,67.3 602.8,66.9 603.9,66.4 604.9,66.0 605.9,65.5 607.0,64.9 608.0,64.4 609.1,63.8 610.1,63.3 611.2,62.7 612.2,62.0 613.2,61.4 614.3,60.8 615.3,60.1 616.4,59.5 617.4,58.8 618.5,58.1 619.5,57.5 620.6,56.8 621.6,56.1 622.6,55.5 623.7,54.8 624.7,54.2 625.8,53.5 626.8,52.9 627.9,52.3 628.9,51.7 630.0,51.1 631.0,50.6 632.0,50.1 633.1,49.6 634.1,49.1 635.2,48.7 636.2,48.2 637.3,47.9 638.3,47.5 639.4,47.2 640.4,46.9 641.4,46.7 642.5,46.5 643.5,46.3 644.6,46.2 645.6,46.2 646.7,46.1 647.7,46.1 648.7,46.2 649.8,46.2 650.8,46.4 651.9,46.5 652.9,46.7 654.0,47.0 655.0,47.3 656.1,47.6 657.1,47.9 658.1,48.3 659.2,48.7 660.2,49.2 661.3,49.6 662.3,50.2 663.4,50.7 664.4,51.2 665.5,51.8 666.5,52.4" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="360.0" y="19.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">input x(t) = cos t + (1/3) cos 3t</text>
+<line x1="40.0" y1="186.0" x2="680.5" y2="186.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="682.5,186.0 676.5,183.0 676.5,189.0" fill="currentColor"/>
+<line x1="84.8" y1="218.0" x2="84.8" y2="148.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="84.8,146.0 81.8,152.0 87.8,152.0" fill="currentColor"/>
+<text x="688.5" y="186.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<polyline points="40.0,182.1 42.1,181.2 44.2,180.2 46.3,179.1 48.4,177.9 50.4,176.7 52.5,175.4 54.6,174.1 56.7,172.8 58.8,171.4 60.9,170.1 63.0,168.8 65.1,167.6 67.1,166.4 69.2,165.3 71.3,164.3 73.4,163.4 75.5,162.7 77.6,162.1 79.7,161.6 81.8,161.3 83.9,161.1 85.9,161.1 88.0,161.3 90.1,161.6 92.2,162.1 94.3,162.8 96.4,163.5 98.5,164.4 100.6,165.4 102.6,166.6 104.7,167.7 106.8,169.0 108.9,170.3 111.0,171.6 113.1,173.0 115.2,174.3 117.3,175.6 119.4,176.9 121.4,178.1 123.5,179.2 125.6,180.3 127.7,181.3 129.8,182.2 131.9,183.0 134.0,183.7 136.1,184.3 138.2,184.8 140.2,185.1 142.3,185.5 144.4,185.7 146.5,185.8 148.6,185.9 150.7,186.0 152.8,186.0 154.9,186.0 156.9,186.0 159.0,186.0 161.1,186.1 163.2,186.1 165.3,186.3 167.4,186.5 169.5,186.8 171.6,187.2 173.7,187.6 175.7,188.2 177.8,188.9 179.9,189.7 182.0,190.5 184.1,191.5 186.2,192.6 188.3,193.7 190.4,194.9 192.4,196.2 194.5,197.5 196.6,198.8 198.7,200.1 200.8,201.5 202.9,202.8 205.0,204.0 207.1,205.2 209.2,206.4 211.2,207.4 213.3,208.3 215.4,209.1 217.5,209.8 219.6,210.3 221.7,210.6 223.8,210.8 225.9,210.9 227.9,210.8 230.0,210.5 232.1,210.0 234.2,209.5 236.3,208.7 238.4,207.9 240.5,206.9 242.6,205.8 244.7,204.6 246.7,203.4 248.8,202.1 250.9,200.8 253.0,199.5 255.1,198.1 257.2,196.8 259.3,195.5 261.4,194.3 263.5,193.1 265.5,192.0 267.6,191.0 269.7,190.1 271.8,189.3 273.9,188.5 276.0,187.9 278.1,187.4 280.2,187.0 282.2,186.6 284.3,186.4 286.4,186.2 288.5,186.1 290.6,186.0 292.7,186.0 294.8,186.0 296.9,186.0 299.0,186.0 301.0,186.0 303.1,185.9 305.2,185.8 307.3,185.6 309.4,185.3 311.5,185.0 313.6,184.5 315.7,184.0 317.7,183.3 319.8,182.6 321.9,181.8 324.0,180.8 326.1,179.8 328.2,178.7 330.3,177.5 332.4,176.2 334.5,175.0 336.5,173.6 338.6,172.3 340.7,171.0 342.8,169.6 344.9,168.4 347.0,167.1 349.1,166.0 351.2,164.9 353.2,164.0 355.3,163.1 357.4,162.4 359.5,161.9 361.6,161.5 363.7,161.2 365.8,161.1 367.9,161.2 370.0,161.4 372.0,161.8 374.1,162.3 376.2,163.0 378.3,163.8 380.4,164.8 382.5,165.8 384.6,167.0 386.7,168.2 388.8,169.5 390.8,170.8 392.9,172.1 395.0,173.4 397.1,174.8 399.2,176.1 401.3,177.3 403.4,178.5 405.5,179.6 407.5,180.7 409.6,181.6 411.7,182.5 413.8,183.2 415.9,183.9 418.0,184.5 420.1,184.9 422.2,185.3 424.3,185.5 426.3,185.7 428.4,185.9 430.5,185.9 432.6,186.0 434.7,186.0 436.8,186.0 438.9,186.0 441.0,186.0 443.0,186.1 445.1,186.2 447.2,186.4 449.3,186.6 451.4,186.9 453.5,187.3 455.6,187.8 457.7,188.4 459.8,189.2 461.8,190.0 463.9,190.9 466.0,191.9 468.1,193.0 470.2,194.1 472.3,195.3 474.4,196.6 476.5,197.9 478.6,199.3 480.6,200.6 482.7,201.9 484.8,203.2 486.9,204.5 489.0,205.7 491.1,206.7 493.2,207.7 495.3,208.6 497.3,209.4 499.4,210.0 501.5,210.4 503.6,210.7 505.7,210.9 507.8,210.9 509.9,210.7 512.0,210.3 514.1,209.8 516.1,209.2 518.2,208.4 520.3,207.5 522.4,206.5 524.5,205.4 526.6,204.2 528.7,203.0 530.8,201.7 532.8,200.3 534.9,199.0 537.0,197.6 539.1,196.3 541.2,195.1 543.3,193.9 545.4,192.7 547.5,191.6 549.6,190.7 551.6,189.8 553.7,189.0 555.8,188.3 557.9,187.7 560.0,187.2 562.1,186.8 564.2,186.5 566.3,186.3 568.3,186.2 570.4,186.1 572.5,186.0 574.6,186.0 576.7,186.0 578.8,186.0 580.9,186.0 583.0,185.9 585.1,185.8 587.1,185.7 589.2,185.5 591.3,185.2 593.4,184.8 595.5,184.3 597.6,183.8 599.7,183.1 601.8,182.3 603.9,181.4 605.9,180.5 608.0,179.4 610.1,178.3 612.2,177.0 614.3,175.8 616.4,174.5 618.5,173.1 620.6,171.8 622.6,170.5 624.7,169.2 626.8,167.9 628.9,166.7 631.0,165.6 633.1,164.6 635.2,163.7 637.3,162.9 639.4,162.2 641.4,161.7 643.5,161.3 645.6,161.2 647.7,161.1 649.8,161.2 651.9,161.5 654.0,162.0 656.1,162.6 658.1,163.3 660.2,164.2 662.3,165.2 664.4,166.2 666.5,167.4" fill="none" stroke="#8a8f98" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<polyline points="40.0,186.3 41.0,186.2 42.1,186.1 43.1,186.1 44.2,186.1 45.2,186.0 46.3,186.0 47.3,186.0 48.4,186.0 49.4,186.0 50.4,186.0 51.5,186.0 52.5,186.0 53.6,186.0 54.6,186.0 55.7,186.0 56.7,185.9 57.8,185.9 58.8,185.8 59.8,185.8 60.9,185.7 61.9,185.6 63.0,185.5 64.0,185.3 65.1,185.1 66.1,185.0 67.1,184.8 68.2,184.5 69.2,184.3 70.3,184.0 71.3,183.7 72.4,183.3 73.4,183.0 74.5,182.6 75.5,182.2 76.5,181.8 77.6,181.3 78.6,180.8 79.7,180.3 80.7,179.8 81.8,179.2 82.8,178.7 83.9,178.1 84.9,177.5 85.9,176.9 87.0,176.3 88.0,175.6 89.1,175.0 90.1,174.3 91.2,173.6 92.2,173.0 93.3,172.3 94.3,171.6 95.3,171.0 96.4,170.3 97.4,169.6 98.5,169.0 99.5,168.4 100.6,167.7 101.6,167.1 102.6,166.6 103.7,166.0 104.7,165.4 105.8,164.9 106.8,164.4 107.9,164.0 108.9,163.5 110.0,163.1 111.0,162.8 112.0,162.4 113.1,162.1 114.1,161.9 115.2,161.6 116.2,161.5 117.3,161.3 118.3,161.2 119.4,161.1 120.4,161.1 121.4,161.1 122.5,161.2 123.5,161.3 124.6,161.4 125.6,161.6 126.7,161.8 127.7,162.1 128.8,162.3 129.8,162.7 130.8,163.0 131.9,163.4 132.9,163.8 134.0,164.3 135.0,164.8 136.1,165.3 137.1,165.8 138.2,166.4 139.2,167.0 140.2,167.6 141.3,168.2 142.3,168.8 143.4,169.5 144.4,170.1 145.5,170.8 146.5,171.4 147.5,172.1 148.6,172.8 149.6,173.4 150.7,174.1 151.7,174.8 152.8,175.4 153.8,176.1 154.9,176.7 155.9,177.3 156.9,177.9 158.0,178.5 159.0,179.1 160.1,179.6 161.1,180.2 162.2,180.7 163.2,181.2 164.3,181.6 165.3,182.1 166.3,182.5 167.4,182.9 168.4,183.2 169.5,183.6 170.5,183.9 171.6,184.2 172.6,184.5 173.7,184.7 174.7,184.9 175.7,185.1 176.8,185.3 177.8,185.4 178.9,185.5 179.9,185.6 181.0,185.7 182.0,185.8 183.1,185.9 184.1,185.9 185.1,185.9 186.2,186.0 187.2,186.0 188.3,186.0 189.3,186.0 190.4,186.0 191.4,186.0 192.4,186.0 193.5,186.0 194.5,186.0 195.6,186.0 196.6,186.1 197.7,186.1 198.7,186.1 199.8,186.2 200.8,186.3 201.8,186.4 202.9,186.5 203.9,186.6 205.0,186.7 206.0,186.9 207.1,187.1 208.1,187.3 209.2,187.6 210.2,187.8 211.2,188.1 212.3,188.4 213.3,188.8 214.4,189.1 215.4,189.5 216.5,190.0 217.5,190.4 218.6,190.9 219.6,191.4 220.6,191.9 221.7,192.4 222.7,193.0 223.8,193.5 224.8,194.1 225.9,194.7 226.9,195.3 227.9,196.0 229.0,196.6 230.0,197.3 231.1,197.9 232.1,198.6 233.2,199.3 234.2,199.9 235.3,200.6 236.3,201.3 237.3,201.9 238.4,202.6 239.4,203.2 240.5,203.9 241.5,204.5 242.6,205.1 243.6,205.7 244.7,206.2 245.7,206.7 246.7,207.3 247.8,207.7 248.8,208.2 249.9,208.6 250.9,209.0 252.0,209.4 253.0,209.7 254.1,210.0 255.1,210.2 256.1,210.4 257.2,210.6 258.2,210.7 259.3,210.8 260.3,210.9 261.4,210.9 262.4,210.9 263.5,210.8 264.5,210.7 265.5,210.5 266.6,210.3 267.6,210.1 268.7,209.8 269.7,209.5 270.8,209.2 271.8,208.8 272.8,208.4 273.9,208.0 274.9,207.5 276.0,207.0 277.0,206.5 278.1,206.0 279.1,205.4 280.2,204.8 281.2,204.2 282.2,203.6 283.3,203.0 284.3,202.3 285.4,201.7 286.4,201.0 287.5,200.3 288.5,199.7 289.6,199.0 290.6,198.3 291.6,197.7 292.7,197.0 293.7,196.3 294.8,195.7 295.8,195.1 296.9,194.5 297.9,193.9 299.0,193.3 300.0,192.7 301.0,192.2 302.1,191.6 303.1,191.1 304.2,190.7 305.2,190.2 306.3,189.8 307.3,189.4 308.4,189.0 309.4,188.6 310.4,188.3 311.5,188.0 312.5,187.7 313.6,187.5 314.6,187.2 315.7,187.0 316.7,186.8 317.7,186.7 318.8,186.5 319.8,186.4 320.9,186.3 321.9,186.2 323.0,186.2 324.0,186.1 325.1,186.1 326.1,186.0 327.1,186.0 328.2,186.0 329.2,186.0 330.3,186.0 331.3,186.0 332.4,186.0 333.4,186.0 334.5,186.0 335.5,186.0 336.5,186.0 337.6,185.9 338.6,185.9 339.7,185.8 340.7,185.8 341.8,185.7 342.8,185.6 343.9,185.5 344.9,185.4 345.9,185.2 347.0,185.0 348.0,184.8 349.1,184.6 350.1,184.3 351.2,184.1 352.2,183.8 353.2,183.4 354.3,183.1 355.3,182.7 356.4,182.3 357.4,181.9 358.5,181.4 359.5,181.0 360.6,180.5 361.6,179.9 362.6,179.4 363.7,178.8 364.7,178.3 365.8,177.7 366.8,177.1 367.9,176.4 368.9,175.8 370.0,175.1 371.0,174.5 372.0,173.8 373.1,173.2 374.1,172.5 375.2,171.8 376.2,171.1 377.3,170.5 378.3,169.8 379.4,169.2 380.4,168.5 381.4,167.9 382.5,167.3 383.5,166.7 384.6,166.1 385.6,165.6 386.7,165.1 387.7,164.6 388.8,164.1 389.8,163.7 390.8,163.2 391.9,162.9 392.9,162.5 394.0,162.2 395.0,161.9 396.1,161.7 397.1,161.5 398.1,161.3 399.2,161.2 400.2,161.2 401.3,161.1 402.3,161.1 403.4,161.2 404.4,161.2 405.5,161.4 406.5,161.5 407.5,161.7 408.6,162.0 409.6,162.3 410.7,162.6 411.7,162.9 412.8,163.3 413.8,163.7 414.9,164.2 415.9,164.6 416.9,165.1 418.0,165.7 419.0,166.2 420.1,166.8 421.1,167.4 422.2,168.0 423.2,168.6 424.3,169.3 425.3,169.9 426.3,170.6 427.4,171.2 428.4,171.9 429.5,172.6 430.5,173.3 431.6,173.9 432.6,174.6 433.7,175.2 434.7,175.9 435.7,176.5 436.8,177.1 437.8,177.8 438.9,178.4 439.9,178.9 441.0,179.5 442.0,180.0 443.0,180.5 444.1,181.0 445.1,181.5 446.2,182.0 447.2,182.4 448.3,182.8 449.3,183.1 450.4,183.5 451.4,183.8 452.4,184.1 453.5,184.4 454.5,184.6 455.6,184.8 456.6,185.0 457.7,185.2 458.7,185.4 459.8,185.5 460.8,185.6 461.8,185.7 462.9,185.8 463.9,185.9 465.0,185.9 466.0,185.9 467.1,186.0 468.1,186.0 469.2,186.0 470.2,186.0 471.2,186.0 472.3,186.0 473.3,186.0 474.4,186.0 475.4,186.0 476.5,186.0 477.5,186.0 478.6,186.1 479.6,186.1 480.6,186.2 481.7,186.2 482.7,186.3 483.8,186.4 484.8,186.6 485.9,186.7 486.9,186.9 487.9,187.1 489.0,187.3 490.0,187.5 491.1,187.8 492.1,188.0 493.2,188.3 494.2,188.7 495.3,189.0 496.3,189.4 497.3,189.8 498.4,190.3 499.4,190.7 500.5,191.2 501.5,191.7 502.6,192.2 503.6,192.8 504.7,193.4 505.7,194.0 506.7,194.6 507.8,195.2 508.8,195.8 509.9,196.4 510.9,197.1 512.0,197.8 513.0,198.4 514.1,199.1 515.1,199.8 516.1,200.4 517.2,201.1 518.2,201.8 519.3,202.4 520.3,203.1 521.4,203.7 522.4,204.3 523.4,204.9 524.5,205.5 525.5,206.1 526.6,206.6 527.6,207.1 528.7,207.6 529.7,208.1 530.8,208.5 531.8,208.9 532.8,209.3 533.9,209.6 534.9,209.9 536.0,210.2 537.0,210.4 538.1,210.6 539.1,210.7 540.2,210.8 541.2,210.9 542.2,210.9 543.3,210.9 544.3,210.8 545.4,210.7 546.4,210.6 547.5,210.4 548.5,210.2 549.6,209.9 550.6,209.6 551.6,209.3 552.7,208.9 553.7,208.5 554.8,208.1 555.8,207.7 556.9,207.2 557.9,206.7 559.0,206.1 560.0,205.6 561.0,205.0 562.1,204.4 563.1,203.8 564.2,203.1 565.2,202.5 566.3,201.8 567.3,201.2 568.3,200.5 569.4,199.8 570.4,199.2 571.5,198.5 572.5,197.8 573.6,197.2 574.6,196.5 575.7,195.9 576.7,195.2 577.7,194.6 578.8,194.0 579.8,193.4 580.9,192.9 581.9,192.3 583.0,191.8 584.0,191.3 585.1,190.8 586.1,190.3 587.1,189.9 588.2,189.5 589.2,189.1 590.3,188.7 591.3,188.4 592.4,188.1 593.4,187.8 594.5,187.5 595.5,187.3 596.5,187.1 597.6,186.9 598.6,186.7 599.7,186.6 600.7,186.4 601.8,186.3 602.8,186.3 603.9,186.2 604.9,186.1 605.9,186.1 607.0,186.0 608.0,186.0 609.1,186.0 610.1,186.0 611.2,186.0 612.2,186.0 613.2,186.0 614.3,186.0 615.3,186.0 616.4,186.0 617.4,186.0 618.5,185.9 619.5,185.9 620.6,185.9 621.6,185.8 622.6,185.7 623.7,185.6 624.7,185.5 625.8,185.4 626.8,185.2 627.9,185.1 628.9,184.9 630.0,184.7 631.0,184.4 632.0,184.1 633.1,183.9 634.1,183.5 635.2,183.2 636.2,182.8 637.3,182.4 638.3,182.0 639.4,181.6 640.4,181.1 641.4,180.6 642.5,180.1 643.5,179.6 644.6,179.0 645.6,178.4 646.7,177.8 647.7,177.2 648.7,176.6 649.8,176.0 650.8,175.3 651.9,174.7 652.9,174.0 654.0,173.3 655.0,172.7 656.1,172.0 657.1,171.3 658.1,170.7 659.2,170.0 660.2,169.4 661.3,168.7 662.3,168.1 663.4,167.5 664.4,166.9 665.5,166.3 666.5,165.7" fill="none" stroke="#1f9d55" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="360.0" y="134.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">linear phase (every part delayed by the same td): same shape, shifted</text>
+<line x1="40.0" y1="301.0" x2="680.5" y2="301.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="682.5,301.0 676.5,298.0 676.5,304.0" fill="currentColor"/>
+<line x1="84.8" y1="333.0" x2="84.8" y2="263.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="84.8,261.0 81.8,267.0 87.8,267.0" fill="currentColor"/>
+<text x="688.5" y="301.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<polyline points="40.0,297.1 42.1,296.2 44.2,295.2 46.3,294.1 48.4,292.9 50.4,291.7 52.5,290.4 54.6,289.1 56.7,287.8 58.8,286.4 60.9,285.1 63.0,283.8 65.1,282.6 67.1,281.4 69.2,280.3 71.3,279.3 73.4,278.4 75.5,277.7 77.6,277.1 79.7,276.6 81.8,276.3 83.9,276.1 85.9,276.1 88.0,276.3 90.1,276.6 92.2,277.1 94.3,277.8 96.4,278.5 98.5,279.4 100.6,280.4 102.6,281.6 104.7,282.7 106.8,284.0 108.9,285.3 111.0,286.6 113.1,288.0 115.2,289.3 117.3,290.6 119.4,291.9 121.4,293.1 123.5,294.2 125.6,295.3 127.7,296.3 129.8,297.2 131.9,298.0 134.0,298.7 136.1,299.3 138.2,299.8 140.2,300.1 142.3,300.5 144.4,300.7 146.5,300.8 148.6,300.9 150.7,301.0 152.8,301.0 154.9,301.0 156.9,301.0 159.0,301.0 161.1,301.1 163.2,301.1 165.3,301.3 167.4,301.5 169.5,301.8 171.6,302.2 173.7,302.6 175.7,303.2 177.8,303.9 179.9,304.7 182.0,305.5 184.1,306.5 186.2,307.6 188.3,308.7 190.4,309.9 192.4,311.2 194.5,312.5 196.6,313.8 198.7,315.1 200.8,316.5 202.9,317.8 205.0,319.0 207.1,320.2 209.2,321.4 211.2,322.4 213.3,323.3 215.4,324.1 217.5,324.8 219.6,325.3 221.7,325.6 223.8,325.8 225.9,325.9 227.9,325.8 230.0,325.5 232.1,325.0 234.2,324.5 236.3,323.7 238.4,322.9 240.5,321.9 242.6,320.8 244.7,319.6 246.7,318.4 248.8,317.1 250.9,315.8 253.0,314.5 255.1,313.1 257.2,311.8 259.3,310.5 261.4,309.3 263.5,308.1 265.5,307.0 267.6,306.0 269.7,305.1 271.8,304.3 273.9,303.5 276.0,302.9 278.1,302.4 280.2,302.0 282.2,301.6 284.3,301.4 286.4,301.2 288.5,301.1 290.6,301.0 292.7,301.0 294.8,301.0 296.9,301.0 299.0,301.0 301.0,301.0 303.1,300.9 305.2,300.8 307.3,300.6 309.4,300.3 311.5,300.0 313.6,299.5 315.7,299.0 317.7,298.3 319.8,297.6 321.9,296.8 324.0,295.8 326.1,294.8 328.2,293.7 330.3,292.5 332.4,291.2 334.5,290.0 336.5,288.6 338.6,287.3 340.7,286.0 342.8,284.6 344.9,283.4 347.0,282.1 349.1,281.0 351.2,279.9 353.2,279.0 355.3,278.1 357.4,277.4 359.5,276.9 361.6,276.5 363.7,276.2 365.8,276.1 367.9,276.2 370.0,276.4 372.0,276.8 374.1,277.3 376.2,278.0 378.3,278.8 380.4,279.8 382.5,280.8 384.6,282.0 386.7,283.2 388.8,284.5 390.8,285.8 392.9,287.1 395.0,288.4 397.1,289.8 399.2,291.1 401.3,292.3 403.4,293.5 405.5,294.6 407.5,295.7 409.6,296.6 411.7,297.5 413.8,298.2 415.9,298.9 418.0,299.5 420.1,299.9 422.2,300.3 424.3,300.5 426.3,300.7 428.4,300.9 430.5,300.9 432.6,301.0 434.7,301.0 436.8,301.0 438.9,301.0 441.0,301.0 443.0,301.1 445.1,301.2 447.2,301.4 449.3,301.6 451.4,301.9 453.5,302.3 455.6,302.8 457.7,303.4 459.8,304.2 461.8,305.0 463.9,305.9 466.0,306.9 468.1,308.0 470.2,309.1 472.3,310.3 474.4,311.6 476.5,312.9 478.6,314.3 480.6,315.6 482.7,316.9 484.8,318.2 486.9,319.5 489.0,320.7 491.1,321.7 493.2,322.7 495.3,323.6 497.3,324.4 499.4,325.0 501.5,325.4 503.6,325.7 505.7,325.9 507.8,325.9 509.9,325.7 512.0,325.3 514.1,324.8 516.1,324.2 518.2,323.4 520.3,322.5 522.4,321.5 524.5,320.4 526.6,319.2 528.7,318.0 530.8,316.7 532.8,315.3 534.9,314.0 537.0,312.6 539.1,311.3 541.2,310.1 543.3,308.9 545.4,307.7 547.5,306.6 549.6,305.7 551.6,304.8 553.7,304.0 555.8,303.3 557.9,302.7 560.0,302.2 562.1,301.8 564.2,301.5 566.3,301.3 568.3,301.2 570.4,301.1 572.5,301.0 574.6,301.0 576.7,301.0 578.8,301.0 580.9,301.0 583.0,300.9 585.1,300.8 587.1,300.7 589.2,300.5 591.3,300.2 593.4,299.8 595.5,299.3 597.6,298.8 599.7,298.1 601.8,297.3 603.9,296.4 605.9,295.5 608.0,294.4 610.1,293.3 612.2,292.0 614.3,290.8 616.4,289.5 618.5,288.1 620.6,286.8 622.6,285.5 624.7,284.2 626.8,282.9 628.9,281.7 631.0,280.6 633.1,279.6 635.2,278.7 637.3,277.9 639.4,277.2 641.4,276.7 643.5,276.3 645.6,276.2 647.7,276.1 649.8,276.2 651.9,276.5 654.0,277.0 656.1,277.6 658.1,278.3 660.2,279.2 662.3,280.2 664.4,281.2 666.5,282.4" fill="none" stroke="#8a8f98" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<polyline points="40.0,317.6 41.0,317.8 42.1,317.9 43.1,318.1 44.2,318.2 45.2,318.4 46.3,318.5 47.3,318.5 48.4,318.6 49.4,318.6 50.4,318.6 51.5,318.6 52.5,318.5 53.6,318.4 54.6,318.2 55.7,318.1 56.7,317.9 57.8,317.6 58.8,317.4 59.8,317.1 60.9,316.7 61.9,316.3 63.0,315.9 64.0,315.5 65.1,315.0 66.1,314.5 67.1,313.9 68.2,313.3 69.2,312.7 70.3,312.1 71.3,311.4 72.4,310.7 73.4,310.0 74.5,309.2 75.5,308.4 76.5,307.7 77.6,306.8 78.6,306.0 79.7,305.2 80.7,304.3 81.8,303.5 82.8,302.6 83.9,301.7 84.9,300.9 85.9,300.0 87.0,299.1 88.0,298.3 89.1,297.4 90.1,296.6 91.2,295.7 92.2,294.9 93.3,294.1 94.3,293.3 95.3,292.6 96.4,291.8 97.4,291.1 98.5,290.4 99.5,289.7 100.6,289.1 101.6,288.5 102.6,287.9 103.7,287.4 104.7,286.9 105.8,286.4 106.8,286.0 107.9,285.6 108.9,285.2 110.0,284.9 111.0,284.6 112.0,284.3 113.1,284.1 114.1,283.9 115.2,283.7 116.2,283.6 117.3,283.5 118.3,283.4 119.4,283.4 120.4,283.4 121.4,283.4 122.5,283.5 123.5,283.6 124.6,283.7 125.6,283.8 126.7,283.9 127.7,284.1 128.8,284.3 129.8,284.5 130.8,284.7 131.9,284.9 132.9,285.1 134.0,285.3 135.0,285.6 136.1,285.8 137.1,286.1 138.2,286.3 139.2,286.5 140.2,286.7 141.3,287.0 142.3,287.2 143.4,287.4 144.4,287.6 145.5,287.7 146.5,287.9 147.5,288.0 148.6,288.2 149.6,288.3 150.7,288.4 151.7,288.5 152.8,288.5 153.8,288.5 154.9,288.6 155.9,288.5 156.9,288.5 158.0,288.5 159.0,288.4 160.1,288.3 161.1,288.2 162.2,288.1 163.2,288.0 164.3,287.8 165.3,287.6 166.3,287.4 167.4,287.2 168.4,287.0 169.5,286.8 170.5,286.6 171.6,286.4 172.6,286.1 173.7,285.9 174.7,285.7 175.7,285.4 176.8,285.2 177.8,285.0 178.9,284.8 179.9,284.5 181.0,284.3 182.0,284.2 183.1,284.0 184.1,283.8 185.1,283.7 186.2,283.6 187.2,283.5 188.3,283.4 189.3,283.4 190.4,283.4 191.4,283.4 192.4,283.5 193.5,283.6 194.5,283.7 195.6,283.8 196.6,284.0 197.7,284.2 198.7,284.5 199.8,284.7 200.8,285.1 201.8,285.4 202.9,285.8 203.9,286.2 205.0,286.7 206.0,287.2 207.1,287.7 208.1,288.3 209.2,288.9 210.2,289.5 211.2,290.2 212.3,290.9 213.3,291.6 214.4,292.3 215.4,293.1 216.5,293.8 217.5,294.6 218.6,295.4 219.6,296.3 220.6,297.1 221.7,298.0 222.7,298.8 223.8,299.7 224.8,300.6 225.9,301.4 226.9,302.3 227.9,303.2 229.0,304.0 230.0,304.9 231.1,305.7 232.1,306.6 233.2,307.4 234.2,308.2 235.3,308.9 236.3,309.7 237.3,310.4 238.4,311.1 239.4,311.8 240.5,312.5 241.5,313.1 242.6,313.7 243.6,314.3 244.7,314.8 245.7,315.3 246.7,315.8 247.8,316.2 248.8,316.6 249.9,316.9 250.9,317.3 252.0,317.5 253.0,317.8 254.1,318.0 255.1,318.2 256.1,318.3 257.2,318.4 258.2,318.5 259.3,318.6 260.3,318.6 261.4,318.6 262.4,318.6 263.5,318.5 264.5,318.4 265.5,318.3 266.6,318.2 267.6,318.0 268.7,317.8 269.7,317.7 270.8,317.5 271.8,317.2 272.8,317.0 273.9,316.8 274.9,316.6 276.0,316.3 277.0,316.1 278.1,315.9 279.1,315.6 280.2,315.4 281.2,315.2 282.2,315.0 283.3,314.7 284.3,314.6 285.4,314.4 286.4,314.2 287.5,314.0 288.5,313.9 289.6,313.8 290.6,313.7 291.6,313.6 292.7,313.5 293.7,313.5 294.8,313.5 295.8,313.4 296.9,313.5 297.9,313.5 299.0,313.5 300.0,313.6 301.0,313.7 302.1,313.8 303.1,314.0 304.2,314.1 305.2,314.3 306.3,314.4 307.3,314.6 308.4,314.8 309.4,315.0 310.4,315.3 311.5,315.5 312.5,315.7 313.6,315.9 314.6,316.2 315.7,316.4 316.7,316.7 317.7,316.9 318.8,317.1 319.8,317.3 320.9,317.5 321.9,317.7 323.0,317.9 324.0,318.1 325.1,318.2 326.1,318.3 327.1,318.4 328.2,318.5 329.2,318.6 330.3,318.6 331.3,318.6 332.4,318.6 333.4,318.5 334.5,318.4 335.5,318.3 336.5,318.1 337.6,317.9 338.6,317.7 339.7,317.4 340.7,317.1 341.8,316.8 342.8,316.4 343.9,316.0 344.9,315.6 345.9,315.1 347.0,314.6 348.0,314.1 349.1,313.5 350.1,312.9 351.2,312.2 352.2,311.6 353.2,310.9 354.3,310.2 355.3,309.4 356.4,308.7 357.4,307.9 358.5,307.1 359.5,306.3 360.6,305.4 361.6,304.6 362.6,303.7 363.7,302.9 364.7,302.0 365.8,301.1 366.8,300.2 367.9,299.4 368.9,298.5 370.0,297.7 371.0,296.8 372.0,296.0 373.1,295.1 374.1,294.3 375.2,293.5 376.2,292.8 377.3,292.0 378.3,291.3 379.4,290.6 380.4,289.9 381.4,289.3 382.5,288.7 383.5,288.1 384.6,287.5 385.6,287.0 386.7,286.5 387.7,286.1 388.8,285.7 389.8,285.3 390.8,284.9 391.9,284.6 392.9,284.4 394.0,284.1 395.0,283.9 396.1,283.8 397.1,283.6 398.1,283.5 399.2,283.4 400.2,283.4 401.3,283.4 402.3,283.4 403.4,283.5 404.4,283.5 405.5,283.6 406.5,283.8 407.5,283.9 408.6,284.1 409.6,284.2 410.7,284.4 411.7,284.6 412.8,284.8 413.8,285.1 414.9,285.3 415.9,285.5 416.9,285.8 418.0,286.0 419.0,286.2 420.1,286.5 421.1,286.7 422.2,286.9 423.2,287.1 424.3,287.3 425.3,287.5 426.3,287.7 427.4,287.9 428.4,288.0 429.5,288.1 430.5,288.3 431.6,288.4 432.6,288.4 433.7,288.5 434.7,288.5 435.7,288.6 436.8,288.6 437.8,288.5 438.9,288.5 439.9,288.4 441.0,288.3 442.0,288.2 443.0,288.1 444.1,288.0 445.1,287.8 446.2,287.7 447.2,287.5 448.3,287.3 449.3,287.1 450.4,286.9 451.4,286.7 452.4,286.4 453.5,286.2 454.5,286.0 455.6,285.7 456.6,285.5 457.7,285.3 458.7,285.0 459.8,284.8 460.8,284.6 461.8,284.4 462.9,284.2 463.9,284.0 465.0,283.9 466.0,283.7 467.1,283.6 468.1,283.5 469.2,283.5 470.2,283.4 471.2,283.4 472.3,283.4 473.3,283.5 474.4,283.5 475.4,283.6 476.5,283.8 477.5,283.9 478.6,284.1 479.6,284.4 480.6,284.7 481.7,285.0 482.7,285.3 483.8,285.7 484.8,286.1 485.9,286.6 486.9,287.1 487.9,287.6 489.0,288.1 490.0,288.7 491.1,289.3 492.1,290.0 493.2,290.7 494.2,291.4 495.3,292.1 496.3,292.8 497.3,293.6 498.4,294.4 499.4,295.2 500.5,296.0 501.5,296.9 502.6,297.7 503.6,298.6 504.7,299.5 505.7,300.3 506.7,301.2 507.8,302.1 508.8,302.9 509.9,303.8 510.9,304.6 512.0,305.5 513.0,306.3 514.1,307.1 515.1,307.9 516.1,308.7 517.2,309.5 518.2,310.2 519.3,311.0 520.3,311.6 521.4,312.3 522.4,312.9 523.4,313.5 524.5,314.1 525.5,314.7 526.6,315.2 527.6,315.6 528.7,316.1 529.7,316.5 530.8,316.8 531.8,317.2 532.8,317.5 533.9,317.7 534.9,318.0 536.0,318.1 537.0,318.3 538.1,318.4 539.1,318.5 540.2,318.6 541.2,318.6 542.2,318.6 543.3,318.6 544.3,318.5 545.4,318.4 546.4,318.3 547.5,318.2 548.5,318.1 549.6,317.9 550.6,317.7 551.6,317.5 552.7,317.3 553.7,317.1 554.8,316.9 555.8,316.6 556.9,316.4 557.9,316.2 559.0,315.9 560.0,315.7 561.0,315.5 562.1,315.2 563.1,315.0 564.2,314.8 565.2,314.6 566.3,314.4 567.3,314.2 568.3,314.1 569.4,313.9 570.4,313.8 571.5,313.7 572.5,313.6 573.6,313.5 574.6,313.5 575.7,313.5 576.7,313.4 577.7,313.5 578.8,313.5 579.8,313.5 580.9,313.6 581.9,313.7 583.0,313.8 584.0,313.9 585.1,314.1 586.1,314.2 587.1,314.4 588.2,314.6 589.2,314.8 590.3,315.0 591.3,315.2 592.4,315.4 593.4,315.6 594.5,315.9 595.5,316.1 596.5,316.4 597.6,316.6 598.6,316.8 599.7,317.0 600.7,317.3 601.8,317.5 602.8,317.7 603.9,317.9 604.9,318.0 605.9,318.2 607.0,318.3 608.0,318.4 609.1,318.5 610.1,318.6 611.2,318.6 612.2,318.6 613.2,318.6 614.3,318.5 615.3,318.4 616.4,318.3 617.4,318.2 618.5,318.0 619.5,317.8 620.6,317.5 621.6,317.2 622.6,316.9 623.7,316.5 624.7,316.2 625.8,315.7 626.8,315.3 627.9,314.8 628.9,314.2 630.0,313.7 631.0,313.1 632.0,312.4 633.1,311.8 634.1,311.1 635.2,310.4 636.2,309.6 637.3,308.9 638.3,308.1 639.4,307.3 640.4,306.5 641.4,305.7 642.5,304.8 643.5,304.0 644.6,303.1 645.6,302.2 646.7,301.4 647.7,300.5 648.7,299.6 649.8,298.8 650.8,297.9 651.9,297.0 652.9,296.2 654.0,295.4 655.0,294.6 656.1,293.8 657.1,293.0 658.1,292.2 659.2,291.5 660.2,290.8 661.3,290.1 662.3,289.5 663.4,288.8 664.4,288.2 665.5,287.7 666.5,287.2" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="360.0" y="249.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">constant phase −90° (each part shifted by a different time): shape changed</text>
+</svg>
+', 6) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sg5-definition'), 1, 'Laplace transform: definition and standard pairs', '## Why another transform?
 
 Many signals in electrical engineering (a step switched on, a growing exponential, the current in an RLC circuit after closing a switch) start at some instant and then change in complicated ways. The equations that describe them are **differential equations**. The **Laplace transform** turns such a signal into a function of a new variable $s$, in which
