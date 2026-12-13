@@ -10798,7 +10798,7 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps13-generator'), 1, 'Short circuit of a generator and the DC offset', '## Why we must know the fault current
 
-When a short circuit happens, current rises to 10 to 20 times its normal value within a fraction of a cycle. Breakers must be strong enough to interrupt it, bus bars strong enough to survive its forces, and relays set to see it. All of that needs one number for each point of the grid: **how big is the fault current?** This topic shows what that current looks like on a generator, and why it is largest in the first few cycles.
+When a short circuit happens, current rises to 10 to 20 times its normal value within a fraction of a cycle. Breakers must be strong enough to interrupt it, bus bars strong enough to survive its forces, and relays set to see it. All of that needs one number for each point of the grid: **how big is the fault current?** This topic shows why the current is so big, what it looks like in the first cycles, and why a generator gives its largest current right at the start.
 
 ## What a fault is
 
@@ -10806,7 +10806,11 @@ When a short circuit happens, current rises to 10 to 20 times its normal value w
 A **fault** is any abnormal condition that makes current leave its normal path, usually a **short circuit**: a conductor touches another conductor or the earth (a tree branch, a broken insulator, lightning flashover, a bird).
 ```
 
-Fault currents are many times the normal current. They overheat conductors, create huge mechanical forces in windings and busbars, cause dips in voltage for everyone nearby, and can make generators fall out of step. We calculate them for two reasons:
+**Why is the current so large?** In normal running, the load sits in the current''s path and its impedance (about 1 pu at full load) is what limits the current. A fault is a short cut that goes **around** the load. All that is left to hold the current back is the small reactance of the generator, transformers and lines, typically 0.05 to 0.3 pu. With 1 pu of voltage pushing through 0.2 pu, the current is 5 pu.
+
+![A fault bypasses the load, leaving only the small source and line reactance to limit the current](fig:c-ps13-bypass)
+
+Fault currents overheat conductors, create huge mechanical forces in windings and busbars (force grows with current squared, so 10× current gives 100× force), cause voltage dips for everyone nearby, and can make generators fall out of step. We calculate them for two reasons:
 1. to choose **circuit breakers** that can break the current (breaking capacity);
 2. to set **relays** that detect the fault (Round 3).
 
@@ -10819,18 +10823,29 @@ Fault currents are many times the normal current. They overheat conductors, crea
 | Three phase (with or without ground) | LLL / LLLG | ~5 % | most severe in general |
 ```
 
-A **three-phase fault** is the only **symmetrical (balanced)** fault: all three phases stay balanced, so we can solve it **per phase**, like a normal balanced circuit. The other three are **unsymmetrical** and need symmetrical components (next chapter).
+Why is LG the most common? Most faults on overhead lines are a flashover from one conductor to a tower or a tree, which involves only one phase and earth. For all three phases to touch together needs something bigger, like a fallen tower or a crew forgetting to remove earthing clamps.
+
+A **three-phase fault** is the only **symmetrical (balanced)** fault: all three phases are short-circuited in the same way, so the currents stay equal in size and 120° apart. We can then solve it **per phase**, like a normal balanced circuit. The other three are **unsymmetrical** and need symmetrical components (next chapter).
 
 ## A short circuit on an RL circuit: the DC offset
 
-Before looking at a generator, look at the simplest case. A sinusoidal source $v = V_m\sin(\omega t + \alpha)$ is suddenly connected (at $t = 0$) to a series $R$–$L$ circuit (this is how a line looks when a fault closes on it).
+Before looking at a generator, look at the simplest case. A sinusoidal source $v = V_m\sin(\omega t + \alpha)$ is suddenly connected (at $t = 0$) to a series $R$–$L$ circuit. That is how a line looks to the source when a fault closes on it. $\alpha$ says where on the voltage wave the fault happens.
+
+**The rule that decides everything: an inductor''s current cannot jump.** Just before the fault the current in this circuit is zero, so just after it must also be zero.
+
+But the steady AC current the circuit wants is $\dfrac{V_m}{Z}\sin(\omega t + \alpha - \theta)$, lagging the voltage by the impedance angle $\theta$. At $t = 0$ that would be $\dfrac{V_m}{Z}\sin(\alpha - \theta)$, which is usually not zero. To keep the total at zero, the circuit adds a **DC current** equal and opposite to that value. A DC current in an R–L loop dies away with time constant $L/R$.
 
 ```formula
 $$i(t) = \underbrace{\frac{V_m}{Z}\sin(\omega t + \alpha - \theta)}_{\text{steady-state AC}} \;-\; \underbrace{\frac{V_m}{Z}\sin(\alpha - \theta)\,e^{-Rt/L}}_{\text{DC offset (decays)}}$$
 $Z = \sqrt{R^2 + \omega^2L^2}$, $\theta = \tan^{-1}(\omega L/R)$, $\alpha$ = point on the voltage wave where the fault occurs.
 ```
 
-Why the DC part: an inductor''s current cannot jump. At $t = 0$ the current is 0, but the AC part would want to start at $\frac{V_m}{Z}\sin(\alpha - \theta)$. The DC term is exactly the opposite of that, so the total starts at zero; it then decays with time constant $L/R$.
+![Whether a DC offset appears depends on where on the wave the fault happens](fig:c-ps13-dcterm)
+
+- If the fault happens just when the steady current would be passing through zero ($\alpha = \theta$), no correction is needed: **no DC offset**.
+- If it happens when the steady current would be at its peak ($\alpha - \theta = \pm90^\circ$), the correction is a whole peak: **maximum DC offset**. Half a cycle later the AC part reaches its peak on the other side and the DC part has hardly decayed, so the two add. The first peak approaches **twice** the AC peak.
+
+For a nearly pure inductance $\theta \approx 90^\circ$, so maximum offset happens at $\alpha \approx 0$: a fault at a **voltage zero** is the worst case. (A pure inductance''s current peaks when its voltage is zero.)
 
 ```remember
 - **No DC offset** when $\alpha = \theta$ (the fault occurs at the instant the steady current would pass through zero).
@@ -10838,11 +10853,12 @@ Why the DC part: an inductor''s current cannot jump. At $t = 0$ the current is 0
 - Circuit breakers must be rated for this asymmetric first peak (**making capacity** ≈ 2.55 × rms symmetrical breaking current).
 ```
 
+**Where 2.55 comes from.** The first peak comes about half a cycle after the fault. In that half cycle a DC offset in a typical high-voltage circuit ($X/R \approx 15$) decays to $e^{-\pi R/X} \approx 0.8$ of its start. So the first peak is about $1 + 0.8 = 1.8$ times the AC peak. The AC peak is $\sqrt2$ times the rms, so the first peak $\approx 1.8\times\sqrt2 = 2.55$ times the rms symmetrical current.
+
 ```example Angle for zero or maximum DC offset
-:::given
-$R = 3.77\ \Omega$, $L = 10$ mH, $v = 150\sin(377t + \alpha)$.
-:::find
-$\alpha$ for zero DC offset and for maximum DC offset.
+A fault closes $\given{v = 150\sin(377t + \alpha)}$ onto $\given{R = 3.77\ \Omega}$ in series with $\given{L = 10\ \text{mH}}$. Find $\alpha$ for zero DC offset and for maximum DC offset.
+:::given $R = 3.77\ \Omega$, $L = 10$ mH, $\omega = 377$ rad/s
+:::find $\alpha$ for zero and maximum offset
 :::step $\omega L = 377\times0.01$
 $3.77\ \Omega$
 :::step $\theta = \tan^{-1}(3.77/3.77)$
@@ -10851,43 +10867,76 @@ $45^\circ$
 $45^\circ$
 :::step Maximum offset: $\alpha - \theta = -90^\circ$ (or $+90^\circ$)
 $\alpha = -45^\circ$ (or $135^\circ$)
-:::answer
-No DC offset at $\alpha = 45^\circ$; maximum offset at $\alpha = -45^\circ$ (equivalently $135^\circ$).
+:::answer $\ans{\alpha = 45^\circ}$ for no offset; $\alpha = -45^\circ$ (equivalently $135^\circ$) for maximum offset
 ```
 
 ![Short circuit at a voltage zero: the current has a decaying DC offset](fig:c-ps13-offset)
 
 ## Short circuit at the terminals of an unloaded generator
 
-When a generator''s terminals are suddenly shorted, the armature current does not settle at once. Look at the AC envelope of the current (ignoring the DC offset): it starts very high and falls in **two stages** to a steady value.
+When a generator''s terminals are suddenly shorted, the AC part of the armature current does not settle at once. Look at its envelope (ignoring the DC offset): it starts very high and falls in **two stages** to a steady value.
 
-Why: the sudden armature current tries to change the flux in the rotor. The **damper (amortisseur) windings** and the **field winding** on the rotor oppose this change (Lenz''s law), keeping the flux trapped for a while. While they oppose, the machine behaves as if it had a **small** reactance.
+**Why: trapped flux.** The big armature current tries to push flux back against the rotor''s own flux. But the rotor carries closed circuits: the **damper (amortisseur) bars** in the pole faces and the **field winding**. By Lenz''s law, any change of flux through a closed circuit drives a current that opposes the change. So these circuits fight back and keep the flux trapped.
+
+In circuit terms, each rotor circuit is an **extra path in parallel** with the magnetising reactance $X_{ad}$. Parallel paths make a small total, like opening extra lanes on a road. So at first the machine looks like a **small** reactance, and the current is large. The damper currents die out first (they have low inductance and some resistance, so a few cycles); then the field''s extra current dies out (up to a second or so). Each time a path drops out, the reactance grows.
+
+![Equivalent circuits for the three stages: rotor circuits in parallel with the magnetising path drop out one by one](fig:c-ps13-stages)
 
 ```definition
-- **Subtransient reactance $X_d''''$** — the first few cycles, while the damper windings oppose (smallest; gives the largest current).
-- **Transient reactance $X_d''$** — next, while only the field winding opposes (lasts up to a second or so).
-- **Synchronous reactance $X_d$** — steady state, after all rotor currents have died (largest).
+- **Subtransient reactance $X_d''''$**: the first few cycles, while the damper windings and the field both oppose (smallest; gives the largest current).
+- **Transient reactance $X_d''$**: next, while only the field winding opposes (lasts up to a second or so).
+- **Synchronous reactance $X_d$**: steady state, after all extra rotor currents have died (largest).
 $$X_d'''' < X_d'' < X_d$$
 ```
 
 ```formula
+With leakage $X_l$, magnetising $X_{ad}$, field $X_f$ and damper $X_{kd}$:
+$$X_d = X_l + X_{ad},\qquad X_d'' = X_l + \frac{1}{\frac{1}{X_{ad}} + \frac{1}{X_f}},\qquad X_d'''' = X_l + \frac{1}{\frac{1}{X_{ad}} + \frac{1}{X_f} + \frac{1}{X_{kd}}}$$
 $$I'''' = \frac{E}{X_d''''}, \qquad I'' = \frac{E}{X_d''}, \qquad I_{ss} = \frac{E}{X_d}$$
 Typical values (pu): $X_d'''' \approx 0.1$–0.25, $X_d'' \approx 0.2$–0.35, $X_d \approx 1$–2.
 ```
 
+```example Building the three reactances
+A machine has $\given{X_l = 0.1}$, $\given{X_{ad} = 1.0}$, $\given{X_f = 0.15}$ and $\given{X_{kd} = 0.05}$ pu. Find $X_d$, $X_d''$ and $X_d''''$, and the three currents after a terminal short at 1 pu.
+:::given $X_l = 0.1$, $X_{ad} = 1.0$, $X_f = 0.15$, $X_{kd} = 0.05$ pu
+:::find $X_d$, $X_d''$, $X_d''''$ and $I''''$, $I''$, $I_{ss}$
+:::step $X_d = 0.1 + 1.0$
+$1.1$ pu
+:::step $X_d'' = 0.1 + \dfrac{1\times0.15}{1 + 0.15}$
+$0.1 + 0.130 = 0.230$ pu
+:::step $X_d'''' = 0.1 + \dfrac{1}{1 + 6.67 + 20}$
+$0.1 + 0.036 = 0.136$ pu
+:::step Currents $1/0.136,\ 1/0.230,\ 1/1.1$
+$7.35,\ 4.35,\ 0.91$ pu
+:::answer $\ans{X_d'''' = 0.136,\ X_d'' = 0.230,\ X_d = 1.1\ \text{pu}}$: the current starts about 8 times its final value
+```
+
+Notice that the final steady fault current (0.91 pu) is **less than full-load current**. A generator''s own short-circuit current settles very low because $X_d$ is so large. That is why relays and breakers are set from the first cycles, not the steady state.
+
 ```example Initial vs final fault current
-:::given
-50 MVA alternator, $X_s = 1.0$ pu, $X_d'''' = 0.2$ pu; unloaded at rated voltage; 3-phase short at the terminals.
-:::find
-Ratio of initial symmetrical (rms) fault current to final steady-state fault current.
+A 50 MVA alternator with $\given{X_s = 1.0\ \text{pu}}$ and $\given{X_d'''' = 0.2\ \text{pu}}$ runs unloaded at rated voltage when a 3-phase short occurs at its terminals. Find the ratio of the initial symmetrical (rms) fault current to the final steady-state fault current.
+:::given $E = 1$ pu, $X_d'''' = 0.2$, $X_d = 1.0$ pu
+:::find $I''''/I_{ss}$
 :::step Initial: $I'''' = 1/0.2$
 $5$ pu
 :::step Final: $I_{ss} = 1/1.0$
 $1$ pu
 :::step Ratio
 $5/1 = 5$
-:::answer
-5. (The generator size does not matter: both are on the same base.)
+:::answer $\ans{5}$ (the generator size does not matter: both are on the same base)
+```
+
+```example Breaking and making current in amperes
+The same $\given{50\ \text{MVA}}$, $\given{11\ \text{kV}}$ alternator ($X_d'''' = 0.2$ pu) is shorted at its terminals. Find the initial rms symmetrical current in kA and the peak current a breaker must be able to close on.
+:::given 50 MVA, 11 kV, $X_d'''' = 0.2$ pu
+:::find $I''''$ in kA and the making current
+:::step $I_{base} = \dfrac{50\times10^6}{\sqrt3\times11\times10^3}$
+$2624$ A
+:::step $I'''' = 5\times2624$
+$13.1$ kA rms
+:::step Making current $\approx 2.55\times13.1$
+$33.5$ kA peak
+:::answer $\ans{I'''' \approx 13.1\ \text{kA rms; making} \approx 33.5\ \text{kA peak}}$
 ```
 
 ```remember
@@ -10902,7 +10951,8 @@ $5/1 = 5$
 ```remember
 - 3-phase fault: rare but usually the most severe; the only balanced fault, solved per phase.
 - RL short circuit: AC part + decaying DC part; no DC offset at $\alpha = \theta$; maximum at $\alpha - \theta = \pm90^\circ$; peak up to 2×.
-- Generator: $X_d'''' < X_d'' < X_d$; current falls from $E/X_d''''$ to $E/X_d$.
+- Making current ≈ $1.8\times\sqrt2 = 2.55$ × rms symmetrical breaking current.
+- Generator: $X_d'''' < X_d'' < X_d$ because rotor circuits act as parallel paths that die away; current falls from $E/X_d''''$ to $E/X_d$.
 ```
 
 ```watchout
@@ -10912,6 +10962,50 @@ $5/1 = 5$
 
 **Typical GATE-style question:** *"The reactance that decides the current in the first few cycles of a generator short circuit is…"* **The subtransient reactance $X''''_d$.**
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps13-generator') AND cs.slug = 'main'), 'c-ps13-bypass', '<svg xmlns="http://www.w3.org/2000/svg" width="540" viewBox="0 0 540 275">
+<circle cx="60.0" cy="140.0" r="18.0" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M 51.0 140.0 q 4.5 -8 9 0 t 9 0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<line x1="60.0" y1="122.0" x2="60.0" y2="80.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="60.0" y1="158.0" x2="60.0" y2="200.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="60.0" y1="80.0" x2="130.0" y2="80.0" stroke="currentColor" stroke-width="1.6"/>
+<path d="M 130.0 80.0 a 12.5 12.5 0 0 1 25.0 0 a 12.5 12.5 0 0 1 25.0 0 a 12.5 12.5 0 0 1 25.0 0 a 12.5 12.5 0 0 1 25.0 0 " stroke="currentColor" stroke-width="1.6" fill="none"/>
+<line x1="230.0" y1="80.0" x2="420.0" y2="80.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="180.0" y="52.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">source + line: j0.2 pu</text>
+<rect x="400.0" y="110.0" width="40.0" height="60.0" rx="0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<line x1="420.0" y1="80.0" x2="420.0" y2="110.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="420.0" y1="170.0" x2="420.0" y2="200.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="450.0" y="144.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">load ≈ 1 pu</text>
+<line x1="60.0" y1="200.0" x2="420.0" y2="200.0" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="310.0,80.0 300.0,136.0 318.0,144.0 310.0,200.0" fill="none" stroke="#e5484d" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="318.0" y="140.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">fault</text>
+<text x="36.0" y="144.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">E = 1</text>
+<text x="270.0" y="245.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">normal: the load is in the path, so the current is about 1 pu</text>
+<text x="270.0" y="260.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">fault: the load is bypassed, only j0.2 is left: current = 1 / 0.2 = 5 pu</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps13-generator') AND cs.slug = 'main'), 'c-ps13-dcterm', '<svg xmlns="http://www.w3.org/2000/svg" width="540" viewBox="0 0 540 500">
+<text x="516.0" y="168.1" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<line x1="60.0" y1="164.1" x2="510.0" y2="164.1" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="512.0,164.1 506.0,161.1 506.0,167.1" fill="currentColor"/>
+<line x1="60.0" y1="215.0" x2="60.0" y2="67.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="60.0,65.0 57.0,71.0 63.0,71.0" fill="currentColor"/>
+<text x="66.0" y="67.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">i (pu of AC peak)</text>
+<polyline points="60.0,164.1 61.5,161.4 62.9,158.8 64.4,156.1 65.9,153.5 67.3,151.0 68.8,148.5 70.3,146.0 71.7,143.7 73.2,141.4 74.7,139.2 76.1,137.0 77.6,135.0 79.1,133.2 80.5,131.4 82.0,129.8 83.5,128.3 84.9,126.9 86.4,125.7 87.9,124.6 89.3,123.7 90.8,123.0 92.3,122.4 93.7,122.0 95.2,121.8 96.7,121.7 98.1,121.8 99.6,122.0 101.1,122.4 102.5,123.0 104.0,123.7 105.5,124.6 106.9,125.7 108.4,126.9 109.9,128.3 111.3,129.8 112.8,131.4 114.3,133.2 115.7,135.0 117.2,137.0 118.7,139.2 120.1,141.4 121.6,143.7 123.1,146.0 124.5,148.5 126.0,151.0 127.5,153.5 128.9,156.1 130.4,158.8 131.9,161.4 133.3,164.1 134.8,166.8 136.3,169.4 137.7,172.0 139.2,174.6 140.7,177.2 142.1,179.7 143.6,182.2 145.1,184.5 146.5,186.8 148.0,189.0 149.5,191.1 150.9,193.1 152.4,195.0 153.9,196.8 155.3,198.4 156.8,199.9 158.3,201.3 159.7,202.5 161.2,203.5 162.7,204.4 164.1,205.2 165.6,205.8 167.1,206.2 168.5,206.4 170.0,206.5 171.5,206.4 172.9,206.2 174.4,205.8 175.9,205.2 177.3,204.4 178.8,203.5 180.3,202.5 181.7,201.3 183.2,199.9 184.7,198.4 186.1,196.8 187.6,195.0 189.1,193.1 190.5,191.1 192.0,189.0 193.5,186.8 194.9,184.5 196.4,182.2 197.9,179.7 199.3,177.2 200.8,174.6 202.3,172.0 203.7,169.4 205.2,166.8 206.7,164.1 208.1,161.4 209.6,158.8 211.1,156.1 212.5,153.5 214.0,151.0 215.5,148.5 216.9,146.0 218.4,143.7 219.9,141.4 221.3,139.2 222.8,137.0 224.3,135.0 225.7,133.2 227.2,131.4 228.7,129.8 230.1,128.3 231.6,126.9 233.1,125.7 234.5,124.6 236.0,123.7 237.5,123.0 238.9,122.4 240.4,122.0 241.9,121.8 243.3,121.7 244.8,121.8 246.3,122.0 247.7,122.4 249.2,123.0 250.7,123.7 252.1,124.6 253.6,125.7 255.1,126.9 256.5,128.3 258.0,129.8 259.5,131.4 260.9,133.2 262.4,135.0 263.9,137.0 265.3,139.2 266.8,141.4 268.3,143.7 269.7,146.0 271.2,148.5 272.7,151.0 274.1,153.5 275.6,156.1 277.1,158.8 278.5,161.4 280.0,164.1 281.5,166.8 282.9,169.4 284.4,172.0 285.9,174.6 287.3,177.2 288.8,179.7 290.3,182.2 291.7,184.5 293.2,186.8 294.7,189.0 296.1,191.1 297.6,193.1 299.1,195.0 300.5,196.8 302.0,198.4 303.5,199.9 304.9,201.3 306.4,202.5 307.9,203.5 309.3,204.4 310.8,205.2 312.3,205.8 313.7,206.2 315.2,206.4 316.7,206.5 318.1,206.4 319.6,206.2 321.1,205.8 322.5,205.2 324.0,204.4 325.5,203.5 326.9,202.5 328.4,201.3 329.9,199.9 331.3,198.4 332.8,196.8 334.3,195.0 335.7,193.1 337.2,191.1 338.7,189.0 340.1,186.8 341.6,184.5 343.1,182.2 344.5,179.7 346.0,177.2 347.5,174.6 348.9,172.0 350.4,169.4 351.9,166.8 353.3,164.1 354.8,161.4 356.3,158.8 357.7,156.1 359.2,153.5 360.7,151.0 362.1,148.5 363.6,146.0 365.1,143.7 366.5,141.4 368.0,139.2 369.5,137.0 370.9,135.0 372.4,133.2 373.9,131.4 375.3,129.8 376.8,128.3 378.3,126.9 379.7,125.7 381.2,124.6 382.7,123.7 384.1,123.0 385.6,122.4 387.1,122.0 388.5,121.8 390.0,121.7 391.5,121.8 392.9,122.0 394.4,122.4 395.9,123.0 397.3,123.7 398.8,124.6 400.3,125.7 401.7,126.9 403.2,128.3 404.7,129.8 406.1,131.4 407.6,133.2 409.1,135.0 410.5,137.0 412.0,139.2 413.5,141.4 414.9,143.7 416.4,146.0 417.9,148.5 419.3,151.0 420.8,153.5 422.3,156.1 423.7,158.8 425.2,161.4 426.7,164.1 428.1,166.8 429.6,169.4 431.1,172.0 432.5,174.6 434.0,177.2 435.5,179.7 436.9,182.2 438.4,184.5 439.9,186.8 441.3,189.0 442.8,191.1 444.3,193.1 445.7,195.0 447.2,196.8 448.7,198.4 450.1,199.9 451.6,201.3 453.1,202.5 454.5,203.5 456.0,204.4 457.5,205.2 458.9,205.8 460.4,206.2 461.9,206.4 463.3,206.5 464.8,206.4 466.3,206.2 467.7,205.8 469.2,205.2 470.7,204.4 472.1,203.5 473.6,202.5 475.1,201.3 476.5,199.9 478.0,198.4 479.5,196.8 480.9,195.0 482.4,193.1 483.9,191.1 485.3,189.0 486.8,186.8 488.3,184.5 489.7,182.2 491.2,179.7 492.7,177.2 494.1,174.6 495.6,172.0 497.1,169.4 498.5,166.8 500.0,164.1" fill="none" stroke="#1f9d55" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="270.0" y="41.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">fault when the steady current would be passing through zero: no offset</text>
+<text x="516.0" y="383.1" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<line x1="60.0" y1="379.1" x2="510.0" y2="379.1" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="512.0,379.1 506.0,376.1 506.0,382.1" fill="currentColor"/>
+<line x1="60.0" y1="430.0" x2="60.0" y2="282.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="60.0,280.0 57.0,286.0 63.0,286.0" fill="currentColor"/>
+<text x="66.0" y="282.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">i (pu of AC peak)</text>
+<polyline points="60.0,421.5 61.5,421.4 62.9,421.2 64.4,420.8 65.9,420.2 67.3,419.4 68.8,418.5 70.3,417.5 71.7,416.3 73.2,414.9 74.7,413.4 76.1,411.8 77.6,410.0 79.1,408.1 80.5,406.1 82.0,404.0 83.5,401.8 84.9,399.5 86.4,397.2 87.9,394.7 89.3,392.2 90.8,389.6 92.3,387.0 93.7,384.4 95.2,381.8 96.7,379.1 98.1,376.4 99.6,373.8 101.1,371.1 102.5,368.5 104.0,366.0 105.5,363.5 106.9,361.0 108.4,358.7 109.9,356.4 111.3,354.2 112.8,352.0 114.3,350.0 115.7,348.2 117.2,346.4 118.7,344.8 120.1,343.3 121.6,341.9 123.1,340.7 124.5,339.6 126.0,338.7 127.5,338.0 128.9,337.4 130.4,337.0 131.9,336.8 133.3,336.7 134.8,336.8 136.3,337.0 137.7,337.4 139.2,338.0 140.7,338.7 142.1,339.6 143.6,340.7 145.1,341.9 146.5,343.3 148.0,344.8 149.5,346.4 150.9,348.2 152.4,350.0 153.9,352.0 155.3,354.2 156.8,356.4 158.3,358.7 159.7,361.0 161.2,363.5 162.7,366.0 164.1,368.5 165.6,371.1 167.1,373.8 168.5,376.4 170.0,379.1 171.5,381.8 172.9,384.4 174.4,387.0 175.9,389.6 177.3,392.2 178.8,394.7 180.3,397.2 181.7,399.5 183.2,401.8 184.7,404.0 186.1,406.1 187.6,408.1 189.1,410.0 190.5,411.8 192.0,413.4 193.5,414.9 194.9,416.3 196.4,417.5 197.9,418.5 199.3,419.4 200.8,420.2 202.3,420.8 203.7,421.2 205.2,421.4 206.7,421.5 208.1,421.4 209.6,421.2 211.1,420.8 212.5,420.2 214.0,419.4 215.5,418.5 216.9,417.5 218.4,416.3 219.9,414.9 221.3,413.4 222.8,411.8 224.3,410.0 225.7,408.1 227.2,406.1 228.7,404.0 230.1,401.8 231.6,399.5 233.1,397.2 234.5,394.7 236.0,392.2 237.5,389.6 238.9,387.0 240.4,384.4 241.9,381.8 243.3,379.1 244.8,376.4 246.3,373.8 247.7,371.1 249.2,368.5 250.7,366.0 252.1,363.5 253.6,361.0 255.1,358.7 256.5,356.4 258.0,354.2 259.5,352.0 260.9,350.0 262.4,348.2 263.9,346.4 265.3,344.8 266.8,343.3 268.3,341.9 269.7,340.7 271.2,339.6 272.7,338.7 274.1,338.0 275.6,337.4 277.1,337.0 278.5,336.8 280.0,336.7 281.5,336.8 282.9,337.0 284.4,337.4 285.9,338.0 287.3,338.7 288.8,339.6 290.3,340.7 291.7,341.9 293.2,343.3 294.7,344.8 296.1,346.4 297.6,348.2 299.1,350.0 300.5,352.0 302.0,354.2 303.5,356.4 304.9,358.7 306.4,361.0 307.9,363.5 309.3,366.0 310.8,368.5 312.3,371.1 313.7,373.8 315.2,376.4 316.7,379.1 318.1,381.8 319.6,384.4 321.1,387.0 322.5,389.6 324.0,392.2 325.5,394.7 326.9,397.2 328.4,399.5 329.9,401.8 331.3,404.0 332.8,406.1 334.3,408.1 335.7,410.0 337.2,411.8 338.7,413.4 340.1,414.9 341.6,416.3 343.1,417.5 344.5,418.5 346.0,419.4 347.5,420.2 348.9,420.8 350.4,421.2 351.9,421.4 353.3,421.5 354.8,421.4 356.3,421.2 357.7,420.8 359.2,420.2 360.7,419.4 362.1,418.5 363.6,417.5 365.1,416.3 366.5,414.9 368.0,413.4 369.5,411.8 370.9,410.0 372.4,408.1 373.9,406.1 375.3,404.0 376.8,401.8 378.3,399.5 379.7,397.2 381.2,394.7 382.7,392.2 384.1,389.6 385.6,387.0 387.1,384.4 388.5,381.8 390.0,379.1 391.5,376.4 392.9,373.8 394.4,371.1 395.9,368.5 397.3,366.0 398.8,363.5 400.3,361.0 401.7,358.7 403.2,356.4 404.7,354.2 406.1,352.0 407.6,350.0 409.1,348.2 410.5,346.4 412.0,344.8 413.5,343.3 414.9,341.9 416.4,340.7 417.9,339.6 419.3,338.7 420.8,338.0 422.3,337.4 423.7,337.0 425.2,336.8 426.7,336.7 428.1,336.8 429.6,337.0 431.1,337.4 432.5,338.0 434.0,338.7 435.5,339.6 436.9,340.7 438.4,341.9 439.9,343.3 441.3,344.8 442.8,346.4 444.3,348.2 445.7,350.0 447.2,352.0 448.7,354.2 450.1,356.4 451.6,358.7 453.1,361.0 454.5,363.5 456.0,366.0 457.5,368.5 458.9,371.1 460.4,373.8 461.9,376.4 463.3,379.1 464.8,381.8 466.3,384.4 467.7,387.0 469.2,389.6 470.7,392.2 472.1,394.7 473.6,397.2 475.1,399.5 476.5,401.8 478.0,404.0 479.5,406.1 480.9,408.1 482.4,410.0 483.9,411.8 485.3,413.4 486.8,414.9 488.3,416.3 489.7,417.5 491.2,418.5 492.7,419.4 494.1,420.2 495.6,420.8 497.1,421.2 498.5,421.4 500.0,421.5" fill="none" stroke="#8a8f98" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<polyline points="60.0,336.7 63.7,337.4 67.3,338.1 71.0,338.7 74.7,339.4 78.3,340.1 82.0,340.7 85.7,341.3 89.3,342.0 93.0,342.6 96.7,343.2 100.3,343.8 104.0,344.4 107.7,344.9 111.3,345.5 115.0,346.1 118.7,346.6 122.3,347.1 126.0,347.7 129.7,348.2 133.3,348.7 137.0,349.2 140.7,349.7 144.3,350.2 148.0,350.7 151.7,351.1 155.3,351.6 159.0,352.0 162.7,352.5 166.3,352.9 170.0,353.4 173.7,353.8 177.3,354.2 181.0,354.6 184.7,355.0 188.3,355.4 192.0,355.8 195.7,356.2 199.3,356.6 203.0,356.9 206.7,357.3 210.3,357.7 214.0,358.0 217.7,358.4 221.3,358.7 225.0,359.1 228.7,359.4 232.3,359.7 236.0,360.0 239.7,360.3 243.3,360.7 247.0,361.0 250.7,361.3 254.3,361.6 258.0,361.8 261.7,362.1 265.3,362.4 269.0,362.7 272.7,363.0 276.3,363.2 280.0,363.5 283.7,363.7 287.3,364.0 291.0,364.2 294.7,364.5 298.3,364.7 302.0,365.0 305.7,365.2 309.3,365.4 313.0,365.7 316.7,365.9 320.3,366.1 324.0,366.3 327.7,366.5 331.3,366.7 335.0,366.9 338.7,367.1 342.3,367.3 346.0,367.5 349.7,367.7 353.3,367.9 357.0,368.1 360.7,368.3 364.3,368.5 368.0,368.6 371.7,368.8 375.3,369.0 379.0,369.1 382.7,369.3 386.3,369.5 390.0,369.6 393.7,369.8 397.3,369.9 401.0,370.1 404.7,370.2 408.3,370.4 412.0,370.5 415.7,370.7 419.3,370.8 423.0,370.9 426.7,371.1 430.3,371.2 434.0,371.3 437.7,371.5 441.3,371.6 445.0,371.7 448.7,371.8 452.3,372.0 456.0,372.1 459.7,372.2 463.3,372.3 467.0,372.4 470.7,372.5 474.3,372.6 478.0,372.7 481.7,372.9 485.3,373.0 489.0,373.1 492.7,373.2 496.3,373.3 500.0,373.3" fill="none" stroke="#d9822b" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<polyline points="60.0,379.1 61.5,379.3 62.9,379.3 64.4,379.2 65.9,378.9 67.3,378.4 68.8,377.8 70.3,377.0 71.7,376.0 73.2,375.0 74.7,373.7 76.1,372.4 77.6,370.9 79.1,369.2 80.5,367.5 82.0,365.6 83.5,363.7 84.9,361.7 86.4,359.5 87.9,357.3 89.3,355.1 90.8,352.8 92.3,350.4 93.7,348.0 95.2,345.6 96.7,343.2 98.1,340.8 99.6,338.3 101.1,335.9 102.5,333.6 104.0,331.2 105.5,329.0 106.9,326.8 108.4,324.6 109.9,322.5 111.3,320.6 112.8,318.7 114.3,316.9 115.7,315.2 117.2,313.7 118.7,312.3 120.1,311.0 121.6,309.9 123.1,308.9 124.5,308.0 126.0,307.3 127.5,306.8 128.9,306.4 130.4,306.2 131.9,306.1 133.3,306.3 134.8,306.6 136.3,307.0 137.7,307.6 139.2,308.4 140.7,309.3 142.1,310.4 143.6,311.7 145.1,313.1 146.5,314.6 148.0,316.3 149.5,318.2 150.9,320.1 152.4,322.2 153.9,324.4 155.3,326.6 156.8,329.0 158.3,331.5 159.7,334.1 161.2,336.7 162.7,339.4 164.1,342.1 165.6,344.9 167.1,347.7 168.5,350.5 170.0,353.4 171.5,356.2 172.9,359.0 174.4,361.8 175.9,364.6 177.3,367.3 178.8,370.0 180.3,372.6 181.7,375.1 183.2,377.6 184.7,380.0 186.1,382.2 187.6,384.4 189.1,386.4 190.5,388.3 192.0,390.1 193.5,391.8 194.9,393.3 196.4,394.7 197.9,395.9 199.3,396.9 200.8,397.8 202.3,398.5 203.7,399.1 205.2,399.5 206.7,399.7 208.1,399.8 209.6,399.7 211.1,399.4 212.5,399.0 214.0,398.4 215.5,397.6 216.9,396.7 218.4,395.6 219.9,394.4 221.3,393.0 222.8,391.5 224.3,389.9 225.7,388.2 227.2,386.3 228.7,384.3 230.1,382.2 231.6,380.1 233.1,377.8 234.5,375.5 236.0,373.1 237.5,370.7 238.9,368.2 240.4,365.7 241.9,363.2 243.3,360.7 244.8,358.1 246.3,355.6 247.7,353.1 249.2,350.6 250.7,348.1 252.1,345.8 253.6,343.4 255.1,341.2 256.5,339.0 258.0,336.9 259.5,334.9 260.9,333.0 262.4,331.3 263.9,329.6 265.3,328.1 266.8,326.7 268.3,325.5 269.7,324.4 271.2,323.4 272.7,322.6 274.1,322.0 275.6,321.5 277.1,321.2 278.5,321.0 280.0,321.1 281.5,321.2 282.9,321.6 284.4,322.1 285.9,322.8 287.3,323.6 288.8,324.7 290.3,325.8 291.7,327.1 293.2,328.6 294.7,330.2 296.1,331.9 297.6,333.8 299.1,335.7 300.5,337.8 302.0,340.0 303.5,342.3 304.9,344.7 306.4,347.2 307.9,349.7 309.3,352.3 310.8,355.0 312.3,357.7 313.7,360.4 315.2,363.1 316.7,365.9 318.1,368.6 319.6,371.4 321.1,374.1 322.5,376.8 324.0,379.4 325.5,382.0 326.9,384.5 328.4,387.0 329.9,389.4 331.3,391.7 332.8,393.9 334.3,395.9 335.7,397.9 337.2,399.7 338.7,401.5 340.1,403.0 341.6,404.5 343.1,405.8 344.5,406.9 346.0,407.9 347.5,408.7 348.9,409.4 350.4,409.8 351.9,410.2 353.3,410.3 354.8,410.3 356.3,410.1 357.7,409.8 359.2,409.3 360.7,408.6 362.1,407.8 363.6,406.8 365.1,405.7 366.5,404.4 368.0,403.0 369.5,401.4 370.9,399.7 372.4,397.9 373.9,395.9 375.3,393.9 376.8,391.8 378.3,389.5 379.7,387.2 381.2,384.9 382.7,382.4 384.1,379.9 385.6,377.4 387.1,374.8 388.5,372.2 390.0,369.6 391.5,367.0 392.9,364.4 394.4,361.9 395.9,359.3 397.3,356.8 398.8,354.4 400.3,352.0 401.7,349.7 403.2,347.4 404.7,345.3 406.1,343.3 407.6,341.3 409.1,339.5 410.5,337.8 412.0,336.2 413.5,334.8 414.9,333.5 416.4,332.3 417.9,331.3 419.3,330.5 420.8,329.8 422.3,329.2 423.7,328.9 425.2,328.7 426.7,328.7 428.1,328.8 429.6,329.1 431.1,329.6 432.5,330.2 434.0,331.0 435.5,331.9 436.9,333.1 438.4,334.3 439.9,335.7 441.3,337.3 442.8,339.0 444.3,340.8 445.7,342.7 447.2,344.7 448.7,346.9 450.1,349.2 451.6,351.5 453.1,353.9 454.5,356.4 456.0,359.0 457.5,361.6 458.9,364.2 460.4,366.9 461.9,369.6 463.3,372.3 464.8,375.0 466.3,377.7 467.7,380.4 469.2,383.0 470.7,385.6 472.1,388.2 473.6,390.7 475.1,393.1 476.5,395.4 478.0,397.7 479.5,399.8 480.9,401.9 482.4,403.8 483.9,405.6 485.3,407.3 486.8,408.8 488.3,410.2 489.7,411.5 491.2,412.6 492.7,413.5 494.1,414.3 495.6,414.9 497.1,415.4 498.5,415.7 500.0,415.8" fill="none" stroke="#e5484d" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="141.3" y="304.1" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">≈ 1.7</text>
+<text x="270.0" y="256.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">fault at a voltage zero (pure inductance): full offset</text>
+<text x="270.0" y="470.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">grey dashed: the steady AC part; orange dashed: the DC part, which dies away</text>
+<text x="270.0" y="485.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">the current starts at zero either way: an inductor''s current cannot jump</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps13-generator') AND cs.slug = 'main'), 'c-ps13-offset', '<svg xmlns="http://www.w3.org/2000/svg" width="670" viewBox="0 0 670 290">
 <line x1="50.0" y1="166.3" x2="600.5" y2="166.3" stroke="currentColor" stroke-width="1.2"/>
 <polygon points="602.5,166.3 596.5,163.3 596.5,169.3" fill="currentColor"/>
@@ -10927,7 +11021,78 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="286.7" y="61.8" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">peak can reach almost twice the symmetrical peak</text>
 <text x="365.6" y="243.9" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">dashed: symmetrical part and the decaying DC part</text>
 </svg>
-', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps13-generator') AND cs.slug = 'main'), 'c-ps13-stages', '<svg xmlns="http://www.w3.org/2000/svg" width="640" viewBox="0 0 640 305">
+<text x="115.0" y="40.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">Xd'''': first cycles</text>
+<circle cx="25.0" cy="75.0" r="4" fill="currentColor"/>
+<line x1="25.0" y1="75.0" x2="40.0" y2="75.0" stroke="currentColor" stroke-width="1.6"/>
+<path d="M 40.0 75.0 a 6.7 6.7 0 0 1 13.3 0 a 6.7 6.7 0 0 1 13.3 0 a 6.7 6.7 0 0 1 13.3 0 " stroke="currentColor" stroke-width="1.6" fill="none"/>
+<line x1="80.0" y1="75.0" x2="190.0" y2="75.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="60.0" y="62.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">Xl 0.1</text>
+<line x1="110.0" y1="75.0" x2="110.0" y2="100.0" stroke="currentColor" stroke-width="1.6"/>
+<path d="M 110.0 100.0 a 8.3 8.3 0 0 1 0 16.7 a 8.3 8.3 0 0 1 0 16.7 a 8.3 8.3 0 0 1 0 16.7 " stroke="currentColor" stroke-width="1.6" fill="none"/>
+<line x1="110.0" y1="150.0" x2="110.0" y2="180.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="110.0" y="194.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Xad</text>
+<text x="110.0" y="206.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1.0</text>
+<line x1="150.0" y1="75.0" x2="150.0" y2="100.0" stroke="currentColor" stroke-width="1.6"/>
+<path d="M 150.0 100.0 a 8.3 8.3 0 0 1 0 16.7 a 8.3 8.3 0 0 1 0 16.7 a 8.3 8.3 0 0 1 0 16.7 " stroke="currentColor" stroke-width="1.6" fill="none"/>
+<line x1="150.0" y1="150.0" x2="150.0" y2="180.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="150.0" y="194.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Xf</text>
+<text x="150.0" y="206.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0.15</text>
+<line x1="190.0" y1="75.0" x2="190.0" y2="100.0" stroke="currentColor" stroke-width="1.6"/>
+<path d="M 190.0 100.0 a 8.3 8.3 0 0 1 0 16.7 a 8.3 8.3 0 0 1 0 16.7 a 8.3 8.3 0 0 1 0 16.7 " stroke="currentColor" stroke-width="1.6" fill="none"/>
+<line x1="190.0" y1="150.0" x2="190.0" y2="180.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="190.0" y="194.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Xkd</text>
+<text x="190.0" y="206.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0.05</text>
+<line x1="110.0" y1="180.0" x2="190.0" y2="180.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="115.0" y="236.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">0.1 + 1/(1 + 6.67 + 20) = 0.136</text>
+<text x="325.0" y="40.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">Xd'': next second or so</text>
+<circle cx="235.0" cy="75.0" r="4" fill="currentColor"/>
+<line x1="235.0" y1="75.0" x2="250.0" y2="75.0" stroke="currentColor" stroke-width="1.6"/>
+<path d="M 250.0 75.0 a 6.7 6.7 0 0 1 13.3 0 a 6.7 6.7 0 0 1 13.3 0 a 6.7 6.7 0 0 1 13.3 0 " stroke="currentColor" stroke-width="1.6" fill="none"/>
+<line x1="290.0" y1="75.0" x2="400.0" y2="75.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="270.0" y="62.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">Xl 0.1</text>
+<line x1="320.0" y1="75.0" x2="320.0" y2="100.0" stroke="currentColor" stroke-width="1.6"/>
+<path d="M 320.0 100.0 a 8.3 8.3 0 0 1 0 16.7 a 8.3 8.3 0 0 1 0 16.7 a 8.3 8.3 0 0 1 0 16.7 " stroke="currentColor" stroke-width="1.6" fill="none"/>
+<line x1="320.0" y1="150.0" x2="320.0" y2="180.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="320.0" y="194.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Xad</text>
+<text x="320.0" y="206.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1.0</text>
+<line x1="360.0" y1="75.0" x2="360.0" y2="100.0" stroke="currentColor" stroke-width="1.6"/>
+<path d="M 360.0 100.0 a 8.3 8.3 0 0 1 0 16.7 a 8.3 8.3 0 0 1 0 16.7 a 8.3 8.3 0 0 1 0 16.7 " stroke="currentColor" stroke-width="1.6" fill="none"/>
+<line x1="360.0" y1="150.0" x2="360.0" y2="180.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="360.0" y="194.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Xf</text>
+<text x="360.0" y="206.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0.15</text>
+<line x1="400.0" y1="75.0" x2="400.0" y2="100.0" stroke="#8a8f98" stroke-width="1.2" stroke-dasharray="3 3"/>
+<line x1="400.0" y1="150.0" x2="400.0" y2="180.0" stroke="#8a8f98" stroke-width="1.2" stroke-dasharray="3 3"/>
+<text x="400.0" y="130.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">off</text>
+<text x="400.0" y="194.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">Xkd</text>
+<line x1="320.0" y1="180.0" x2="400.0" y2="180.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="325.0" y="236.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">0.1 + (1 × 0.15)/1.15 = 0.230</text>
+<text x="535.0" y="40.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">Xd: steady state</text>
+<circle cx="445.0" cy="75.0" r="4" fill="currentColor"/>
+<line x1="445.0" y1="75.0" x2="460.0" y2="75.0" stroke="currentColor" stroke-width="1.6"/>
+<path d="M 460.0 75.0 a 6.7 6.7 0 0 1 13.3 0 a 6.7 6.7 0 0 1 13.3 0 a 6.7 6.7 0 0 1 13.3 0 " stroke="currentColor" stroke-width="1.6" fill="none"/>
+<line x1="500.0" y1="75.0" x2="610.0" y2="75.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="480.0" y="62.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">Xl 0.1</text>
+<line x1="530.0" y1="75.0" x2="530.0" y2="100.0" stroke="currentColor" stroke-width="1.6"/>
+<path d="M 530.0 100.0 a 8.3 8.3 0 0 1 0 16.7 a 8.3 8.3 0 0 1 0 16.7 a 8.3 8.3 0 0 1 0 16.7 " stroke="currentColor" stroke-width="1.6" fill="none"/>
+<line x1="530.0" y1="150.0" x2="530.0" y2="180.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="530.0" y="194.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Xad</text>
+<text x="530.0" y="206.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1.0</text>
+<line x1="570.0" y1="75.0" x2="570.0" y2="100.0" stroke="#8a8f98" stroke-width="1.2" stroke-dasharray="3 3"/>
+<line x1="570.0" y1="150.0" x2="570.0" y2="180.0" stroke="#8a8f98" stroke-width="1.2" stroke-dasharray="3 3"/>
+<text x="570.0" y="130.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">off</text>
+<text x="570.0" y="194.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">Xf</text>
+<line x1="610.0" y1="75.0" x2="610.0" y2="100.0" stroke="#8a8f98" stroke-width="1.2" stroke-dasharray="3 3"/>
+<line x1="610.0" y1="150.0" x2="610.0" y2="180.0" stroke="#8a8f98" stroke-width="1.2" stroke-dasharray="3 3"/>
+<text x="610.0" y="130.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">off</text>
+<text x="610.0" y="194.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">Xkd</text>
+<line x1="530.0" y1="180.0" x2="610.0" y2="180.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="535.0" y="236.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">0.1 + 1.0 = 1.1</text>
+<text x="320.0" y="272.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">damper (kd) and field (f) circuits fight any change of flux, so at first they act like extra paths in parallel;</text>
+<text x="320.0" y="287.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">parallel paths make the total small. As their currents die away, the paths drop out and X grows.</text>
+</svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps13-generator') AND cs.slug = 'main'), 'c-ps13-envelope', '<svg xmlns="http://www.w3.org/2000/svg" width="710" viewBox="0 0 710 310">
 <line x1="50.0" y1="148.3" x2="640.5" y2="148.3" stroke="currentColor" stroke-width="1.2"/>
 <polygon points="642.5,148.3 636.5,145.3 636.5,151.3" fill="currentColor"/>
@@ -10942,17 +11107,44 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="218.7" y="85.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">transient: X′d</text>
 <text x="443.7" y="113.4" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">steady state: Xd</text>
 </svg>
-', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+', 5) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps13-fault-mva'), 1, 'Symmetrical fault calculation and fault MVA', '## The method in one line
 
-For a three-phase fault, draw the **positive-sequence (normal per-phase) reactance diagram** in per unit, take the prefault voltage at the fault point as **1 pu** (if no load data are given), reduce the network to one Thevenin reactance $X_{th}$ seen from the fault, and:
+For a three-phase fault, draw the **positive-sequence (normal per-phase) reactance diagram** in per unit, take the prefault voltage at the fault point as **1 pu** (if no load data are given), reduce the network to one Thevenin reactance $X_{th}$ seen from the fault, and divide.
 
 ```formula
 $$I_f = \frac{V_{pre}}{X_{th} + X_f} \ \text{(pu)}, \qquad I_f\text{ (A)} = I_f\text{ (pu)}\times I_{base}, \qquad I_{base} = \frac{\text{MVA}_{base}}{\sqrt3\,\text{kV}_{base}}\ \text{kA}$$
 $X_f$ = fault impedance (0 for a bolted fault).
 ```
 
-(Per-unit basics — base MVA, base kV, change of base — are in the Per-unit chapter. Here we use only: $X_{pu,new} = X_{pu,old}\times\dfrac{\text{MVA}_{new}}{\text{MVA}_{old}}\times\left(\dfrac{\text{kV}_{old}}{\text{kV}_{new}}\right)^2$.)
+(Per-unit basics, such as base MVA, base kV and change of base, are in the Per-unit chapter. Here we use only: $X_{pu,new} = X_{pu,old}\times\dfrac{\text{MVA}_{new}}{\text{MVA}_{old}}\times\left(\dfrac{\text{kV}_{old}}{\text{kV}_{new}}\right)^2$.)
+
+## Why this works
+
+**Why Thevenin?** The whole network, seen from the two points where the fault touches (the faulted phase and the neutral), is just a voltage source behind one impedance. That is Thevenin''s theorem. The source is whatever voltage was at that point before the fault ($V_{pre}$), and the impedance is what you see looking in with all sources shorted ($X_{th}$). Closing the fault is then closing a switch across these two: $I_f = V_{pre}/(X_{th} + X_f)$.
+
+**Why may we take 1 pu and ignore the load?** Before the fault, bus voltages are within a few percent of 1 pu. The load current is about 1 pu, while the fault current is 5 to 20 pu, so leaving the load out changes the answer by only a few percent. Exam questions say "neglect prefault current" for exactly this reason.
+
+**Why use per unit?** A fault path usually crosses transformers. In per unit the transformer''s turns ratio disappears (Per-unit chapter), so a generator, a transformer and a line simply add in series, whatever their voltages.
+
+![A radial chain reduced to one Thevenin reactance](fig:c-ps13-chain)
+
+```example Fault at the end of a line
+A $\given{100\ \text{MVA}}$, 11 kV generator ($X'''' = 0.2$ pu) feeds an 11/132 kV transformer ($\given{0.1\ \text{pu}}$) and a 132 kV line ($\given{0.2\ \text{pu}}$), all on 100 MVA. A bolted 3-phase fault occurs at the far end of the line. Find the fault current in the line and in the generator.
+:::given $X'''' = 0.2$, $X_T = 0.1$, $X_L = 0.2$ pu on 100 MVA; 11 kV and 132 kV
+:::find fault current in amperes on both sides
+:::step $X_{th} = 0.2 + 0.1 + 0.2$
+$0.5$ pu
+:::step $I_f = 1/0.5$
+$2$ pu (the same pu number on both sides of the transformer)
+:::step Line side: $I_{base} = \dfrac{100\times10^6}{\sqrt3\times132\times10^3}$
+$437.4$ A, so $I_f = 875$ A
+:::step Generator side: $I_{base} = \dfrac{100\times10^6}{\sqrt3\times11\times10^3}$
+$5249$ A, so $I_f = 10.5$ kA
+:::answer $\ans{875\ \text{A in the line},\ 10.5\ \text{kA in the generator}}$; fault MVA $= 100/0.5 = 200$ MVA
+```
+
+The pu number is the same on both sides; only the base current changes, in the turns ratio 132/11 = 12.
 
 ## Fault level (short-circuit MVA)
 
@@ -10961,56 +11153,77 @@ $X_f$ = fault impedance (0 for a bolted fault).
 $$\text{SC MVA} = \frac{\text{MVA}_{base}}{X_{th,pu}}$$
 ```
 
-It is the "strength" of the system at that point: high fault level = stiff bus (voltage hardly dips with load), but also big fault currents and costly breakers.
+**Where that comes from.** Put $V_{L,pre} = 1\times V_{base}$ and $I_f = I_{base}/X_{th}$:
+$$\sqrt3\,V_{base}\,\frac{I_{base}}{X_{th}} = \frac{\sqrt3\,V_{base}I_{base}}{X_{th}} = \frac{\text{MVA}_{base}}{X_{th}}$$
+
+It is the "strength" of the system at that point. A high fault level means a **stiff** bus: its voltage hardly dips when load changes, because the source behind it has little impedance. But it also means big fault currents and costly breakers. So fault level is a trade-off, not something to make as large as possible.
+
+When sources are in **parallel** their reactances combine in parallel, so $1/X_{th}$ adds. Since SC MVA $\propto 1/X_{th}$, **the fault MVAs of parallel sources simply add**.
 
 ```example Five alternators in parallel
-:::given
-Five alternators, each 5 MVA, 13.2 kV, reactance 25 % on its own base, all on one busbar.
-:::find
-Short-circuit MVA at the busbar.
+Five alternators, each $\given{5\ \text{MVA}}$, 13.2 kV, reactance $\given{25\ \%}$ on its own base, are on one busbar. Find the short-circuit MVA at the busbar.
+:::given 5 machines, 5 MVA each, $X = 0.25$ pu on own base
+:::find SC MVA at the bus
 :::step SC MVA of one machine $= 5/0.25$
 $20$ MVA
 :::step In parallel, fault MVAs add
 $5\times20 = 100$ MVA
-:::answer
-100 MVA. Check by per unit on a common 25 MVA base: each machine is $0.25\times\dfrac{25}{5} = 1.25$ pu; five in parallel give $1.25/5 = 0.25$ pu; $25/0.25 = 100$ MVA ✓.
+:::step Check on a common 25 MVA base: each machine $0.25\times\dfrac{25}{5}$
+$1.25$ pu; five in parallel $1.25/5 = 0.25$ pu; $25/0.25 = 100$ MVA
+:::answer $\ans{100\ \text{MVA}}$
 ```
 
 ```example Fault current in kA
-:::given
-A 33 kV bus has a Thevenin reactance of 0.2 pu on a 100 MVA base.
-:::find
-3-phase fault current.
+A 33 kV bus has a Thevenin reactance of $\given{0.2\ \text{pu}}$ on a $\given{100\ \text{MVA}}$ base. Find the 3-phase fault current.
+:::given $X_{th} = 0.2$ pu, 100 MVA, 33 kV
+:::find $I_f$ in kA
 :::step $I_f = 1/0.2$
 $5$ pu
 :::step $I_{base} = 100/(\sqrt3\times33)$
 $1.75$ kA
 :::step Multiply
 $5\times1.75 = 8.75$ kA
-:::answer
-8.75 kA (fault MVA $= 100/0.2 = 500$ MVA ✓: $\sqrt3\times33\times8.75 = 500$).
+:::answer $\ans{8.75\ \text{kA}}$ (check: fault MVA $= 100/0.2 = 500$ MVA, and $\sqrt3\times33\times8.75 = 500$)
 ```
 
 ## Current-limiting reactors
 
-If the fault level of a bus is too high for the available breakers, a **reactor** (an air-cored inductor) is put in series to add reactance.
+If the fault level of a bus is too high for the available breakers, a **reactor** (an air-cored inductor) is put in series to add reactance. More $X_{th}$ means less $I_f$.
+
+![Feeder reactors keep a fault on one feeder from pulling the whole bus down](fig:c-ps13-reactor)
 
 ```remember
-- **Generator reactors** — in series with each generator.
-- **Feeder reactors** — in series with each outgoing feeder; a fault on one feeder hardly disturbs the bus.
-- **Bus-bar reactors** — between bus sections (ring or tie-bar system); the best compromise: little loss in normal operation, good limiting in faults.
+- **Generator reactors**: in series with each generator.
+- **Feeder reactors**: in series with each outgoing feeder; a fault on one feeder hardly disturbs the bus.
+- **Bus-bar reactors**: between bus sections (ring or tie-bar system); the best compromise: little loss in normal operation, good limiting in faults.
 - Reactors are air-cored so that their reactance stays constant even at huge fault currents (iron would saturate).
+```
+
+**Why a feeder reactor protects the bus.** During a feeder fault the fault current flows through the reactor, and the reactor takes a large share of the voltage. Whatever voltage the reactor takes is voltage the bus keeps. In normal running the current is small, so the reactor''s drop is small too.
+
+```example Sizing a feeder reactor
+The 33 kV bus above has a fault level of $\given{500\ \text{MVA}}$ ($X_{th} = 0.2$ pu on 100 MVA). The feeder breakers are rated $\given{250\ \text{MVA}}$. Find the feeder reactor needed, in pu and in ohms, and the bus voltage during a feeder fault just past the reactor.
+:::given $X_{th} = 0.2$ pu on 100 MVA, 33 kV; breakers 250 MVA
+:::find reactor $X$ and the bus voltage during the fault
+:::step Total reactance for 250 MVA: $100/250$
+$0.4$ pu
+:::step Reactor $= 0.4 - 0.2$
+$0.2$ pu
+:::step $Z_{base} = 33^2/100$
+$10.89\ \Omega$, so reactor $= 0.2\times10.89 = 2.18\ \Omega$
+:::step Fault current $1/0.4$; bus voltage = drop across the reactor $= 0.2\times2.5$
+$0.5$ pu
+:::answer $\ans{0.2\ \text{pu} = 2.18\ \Omega}$; the bus holds 0.5 pu instead of falling to zero
 ```
 
 ## Using the "fault current at another bus"
 
-Because the network is linear, the voltage at any bus during a fault is $1 - (\text{drop})$, and the drop is proportional to the fault current.
+Because the network is linear, the voltage at any bus during a fault is $1 - (\text{drop})$, and the drop is proportional to the fault current. The constant of proportion is a **transfer impedance**, and it is the same whichever way round you measure it (reciprocity).
 
 ```example Voltage at A for a fault at B
-:::given
-3-phase fault current is 10 pu for a fault at bus A and 8 pu for a fault at bus B. When the fault is at A, the voltage at B is 0.8 pu.
-:::find
-Voltage at A when the fault is at B.
+The 3-phase fault current is $\given{10\ \text{pu}}$ for a fault at bus A and $\given{8\ \text{pu}}$ for a fault at bus B. When the fault is at A, the voltage at B is $\given{0.8\ \text{pu}}$. Find the voltage at A when the fault is at B.
+:::given $I_{fA} = 10$, $I_{fB} = 8$ pu; $V_B = 0.8$ pu for a fault at A
+:::find $V_A$ for a fault at B
 :::step Fault at A: drop at B $= 1 - 0.8 = 0.2 = Z_{BA}\times10$
 $Z_{BA} = 0.02$ pu
 :::step Reciprocity: $Z_{AB} = Z_{BA}$
@@ -11019,15 +11232,14 @@ $0.02$
 $0.16$
 :::step $V_A = 1 - 0.16$
 $0.84$ pu
-:::answer
-0.84 pu. (This is the bus-impedance idea of the next topic.)
+:::answer $\ans{V_A = 0.84\ \text{pu}}$ (this is the bus-impedance idea of the next topic)
 ```
 
 ## How the exam asks it
 
 ```remember
-- $I_f = V_{pre}/X_{th}$; take $V_{pre} = 1$ pu if not given.
-- $I_{base} = \text{MVA}/(\sqrt3\,\text{kV})$ kA.
+- $I_f = V_{pre}/X_{th}$; take $V_{pre} = 1$ pu if not given (load current is small next to fault current).
+- $I_{base} = \text{MVA}/(\sqrt3\,\text{kV})$ kA; the pu fault current is the same on both sides of a transformer.
 - SC MVA $= \text{MVA}_{base}/X_{th,pu}$; machines in parallel add fault MVA.
 - Reactors (air-cored) limit fault current: generator, feeder, bus-bar types.
 ```
@@ -11039,19 +11251,87 @@ $0.84$ pu
 
 **Typical GATE-style question:** *"The fault level at a bus is 500 MVA on a 100 MVA base. The Thevenin reactance there is…"* $100/500 =$ **0.2 pu**.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps13-fault-mva') AND cs.slug = 'main'), 'c-ps13-chain', '<svg xmlns="http://www.w3.org/2000/svg" width="520" viewBox="0 0 520 255">
+<circle cx="60.0" cy="130.0" r="18.0" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M 51.0 130.0 q 4.5 -8 9 0 t 9 0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<line x1="60.0" y1="112.0" x2="60.0" y2="80.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="60.0" y1="148.0" x2="60.0" y2="190.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="60.0" y1="190.0" x2="60.0" y2="196.0" stroke="currentColor" stroke-width="1.6"/><line x1="50.0" y1="196.0" x2="70.0" y2="196.0" stroke="currentColor" stroke-width="1.6"/><line x1="54.0" y1="200.0" x2="66.0" y2="200.0" stroke="currentColor" stroke-width="1.6"/><line x1="58.0" y1="204.0" x2="62.0" y2="204.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="60.0" y1="80.0" x2="100.0" y2="80.0" stroke="currentColor" stroke-width="1.6"/>
+<path d="M 100.0 80.0 a 8.8 8.8 0 0 1 17.5 0 a 8.8 8.8 0 0 1 17.5 0 a 8.8 8.8 0 0 1 17.5 0 a 8.8 8.8 0 0 1 17.5 0 " stroke="#e5484d" stroke-width="1.6" fill="none"/>
+<text x="135.0" y="64.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">generator X'''' 0.2</text>
+<line x1="170.0" y1="80.0" x2="210.0" y2="80.0" stroke="currentColor" stroke-width="1.6"/>
+<path d="M 210.0 80.0 a 8.8 8.8 0 0 1 17.5 0 a 8.8 8.8 0 0 1 17.5 0 a 8.8 8.8 0 0 1 17.5 0 a 8.8 8.8 0 0 1 17.5 0 " stroke="#d9822b" stroke-width="1.6" fill="none"/>
+<text x="245.0" y="64.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">transformer 0.1</text>
+<line x1="280.0" y1="80.0" x2="320.0" y2="80.0" stroke="currentColor" stroke-width="1.6"/>
+<path d="M 320.0 80.0 a 8.8 8.8 0 0 1 17.5 0 a 8.8 8.8 0 0 1 17.5 0 a 8.8 8.8 0 0 1 17.5 0 a 8.8 8.8 0 0 1 17.5 0 " stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<text x="355.0" y="64.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">line 0.2</text>
+<line x1="390.0" y1="80.0" x2="430.0" y2="80.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="430.0" cy="80.0" r="4" fill="currentColor"/>
+<text x="430.0" y="64.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">F</text>
+<polyline points="430.0,80.0 420.0,121.0 438.0,129.0 430.0,170.0" fill="none" stroke="#e5484d" stroke-width="2.6" stroke-linejoin="round"/>
+<line x1="430.0" y1="170.0" x2="430.0" y2="176.0" stroke="currentColor" stroke-width="1.6"/><line x1="420.0" y1="176.0" x2="440.0" y2="176.0" stroke="currentColor" stroke-width="1.6"/><line x1="424.0" y1="180.0" x2="436.0" y2="180.0" stroke="currentColor" stroke-width="1.6"/><line x1="428.0" y1="184.0" x2="432.0" y2="184.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="36.0" y="134.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">E = 1</text>
+<text x="250.0" y="225.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">all on 100 MVA. Seen from F with the source shorted: Xth = 0.2 + 0.1 + 0.2 = 0.5 pu</text>
+<text x="250.0" y="240.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">If = 1 / 0.5 = 2 pu; fault MVA = 100 / 0.5 = 200 MVA</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps13-fault-mva') AND cs.slug = 'main'), 'c-ps13-reactor', '<svg xmlns="http://www.w3.org/2000/svg" width="540" viewBox="0 0 540 285">
+<line x1="60.0" y1="90.0" x2="500.0" y2="90.0" stroke="currentColor" stroke-width="4"/>
+<text x="510.0" y="94.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="bold">bus</text>
+<circle cx="130.0" cy="40.0" r="16.0" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M 121.0 40.0 q 4.5 -8 9 0 t 9 0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<line x1="130.0" y1="56.0" x2="130.0" y2="90.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="230.0" cy="40.0" r="16.0" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M 221.0 40.0 q 4.5 -8 9 0 t 9 0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<line x1="230.0" y1="56.0" x2="230.0" y2="90.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="320.0" y1="90.0" x2="320.0" y2="110.0" stroke="currentColor" stroke-width="1.6"/>
+<path d="M 320.0 110.0 a 6.2 6.2 0 0 1 0 12.5 a 6.2 6.2 0 0 1 0 12.5 a 6.2 6.2 0 0 1 0 12.5 a 6.2 6.2 0 0 1 0 12.5 " stroke="#d9822b" stroke-width="1.6" fill="none"/>
+<line x1="320.0" y1="160.0" x2="320.0" y2="220.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="320.0" y="238.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">feeder 1</text>
+<line x1="400.0" y1="90.0" x2="400.0" y2="110.0" stroke="currentColor" stroke-width="1.6"/>
+<path d="M 400.0 110.0 a 6.2 6.2 0 0 1 0 12.5 a 6.2 6.2 0 0 1 0 12.5 a 6.2 6.2 0 0 1 0 12.5 a 6.2 6.2 0 0 1 0 12.5 " stroke="#d9822b" stroke-width="1.6" fill="none"/>
+<line x1="400.0" y1="160.0" x2="400.0" y2="220.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="400.0" y="238.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">feeder 2</text>
+<line x1="480.0" y1="90.0" x2="480.0" y2="110.0" stroke="currentColor" stroke-width="1.6"/>
+<path d="M 480.0 110.0 a 6.2 6.2 0 0 1 0 12.5 a 6.2 6.2 0 0 1 0 12.5 a 6.2 6.2 0 0 1 0 12.5 a 6.2 6.2 0 0 1 0 12.5 " stroke="#d9822b" stroke-width="1.6" fill="none"/>
+<line x1="480.0" y1="160.0" x2="480.0" y2="220.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="480.0" y="238.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">feeder 3</text>
+<text x="330.0" y="140.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#d9822b">reactor</text>
+<polyline points="400.0,175.0 390.0,193.5 408.0,201.5 400.0,220.0" fill="none" stroke="#e5484d" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="388.0" y="200.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#e5484d" font-weight="bold">fault</text>
+<text x="200.0" y="155.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">the reactor takes most of the voltage</text>
+<text x="200.0" y="170.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">during the fault, so the bus stays up</text>
+<text x="200.0" y="185.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">and feeders 1 and 3 hardly notice</text>
+<text x="270.0" y="272.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">air-cored coils: no iron to saturate, so X stays the same at 20 times normal current</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps13-zbus'), 1, 'Fault calculation with the bus impedance matrix', '## Why use the bus impedance matrix
 
-In a large network, reducing the circuit to a Thevenin reactance for every possible fault bus is slow. The **bus impedance matrix** $Z_{bus}$ (the inverse of $Y_{bus}$, see Load flow) already contains the answer for every bus:
+In a large network, reducing the circuit to a Thevenin reactance for every possible fault bus is slow: 500 buses would mean 500 separate reductions. The **bus impedance matrix** $Z_{bus}$ (the inverse of $Y_{bus}$, see Load flow) already holds the answer for every bus at once. Build it once, and every fault study becomes one division.
+
+## What the entries mean
+
+$Z_{bus}$ links the currents injected into the buses to the bus voltages: $V = Z_{bus}I$, with all generator sources shorted. Read one column at a time.
+
+- Inject **1 pu of current into bus $k$** and nothing anywhere else. Then the voltage at bus $k$ is $Z_{kk}\times1$. A voltage produced at a point by 1 A pushed into that same point is exactly the impedance seen looking in from there, which is the **Thevenin impedance** of bus $k$.
+- With the same injection at $k$, the voltage at another bus $i$ is $Z_{ik}\times1$. So $Z_{ik}$ says how strongly a current at bus $k$ is felt at bus $i$: the **transfer impedance**.
 
 ```definition
 - The **diagonal** element $Z_{kk}$ is the **Thevenin impedance** seen from bus $k$ (all sources shorted).
 - The **off-diagonal** element $Z_{ik}$ is the **transfer impedance**: the voltage at bus $i$ per unit current injected at bus $k$.
-- $Z_{bus}$ is **symmetric** ($Z_{ik} = Z_{ki}$) for a normal network.
+- $Z_{bus}$ is **symmetric** ($Z_{ik} = Z_{ki}$) for a normal network (reciprocity).
 ```
 
-## The formulas
+Unlike $Y_{bus}$, which is mostly zeros, $Z_{bus}$ is **full**: a current injected anywhere changes the voltage everywhere, a little.
 
-Assume all prefault voltages are 1 pu (no load). A fault at bus $k$ through impedance $Z_f$:
+## The formulas, from superposition
+
+Assume all prefault voltages are 1 pu (no load). A fault at bus $k$ draws a current $I_f$ **out** of bus $k$. Superposition splits the faulted network into two simpler pictures:
+
+1. the network before the fault: every bus at 1 pu;
+2. the network with all sources shorted and only $I_f$ drawn out of bus $k$. Drawing a current out is injecting $-I_f$, so the voltage changes by $\Delta V_i = -Z_{ik}I_f$.
+
+![A fault equals the prefault state plus a current drawn out of the faulted bus](fig:c-ps13-superpose)
+
+Add the two: $V_i = 1 - Z_{ik}I_f$. At the faulted bus itself $V_k = 1 - Z_{kk}I_f$. But the fault impedance also says $V_k = Z_fI_f$. Set the two equal and solve for $I_f$.
 
 ```formula
 $$I_f = \frac{1}{Z_{kk} + Z_f}$$
@@ -11059,42 +11339,45 @@ $$V_i = 1 - Z_{ik}I_f = 1 - \frac{Z_{ik}}{Z_{kk} + Z_f} \qquad\text{(voltage at 
 $$V_k = \frac{Z_f}{Z_{kk} + Z_f} \qquad\text{(at the faulted bus itself)}$$
 ```
 
-Why: the fault draws a current $I_f$ out of bus $k$. By superposition, the change in voltage at bus $i$ is $-Z_{ik}I_f$, added to the prefault 1 pu.
+So a fault at bus $k$ needs only **column $k$** of $Z_{bus}$: the diagonal gives the current, and the rest of the column gives every other bus voltage.
 
 ```example Fault through an impedance
-:::given
-$Z_{bus}$ (pu, all $j$): row 1: 0.059, 0.061, 0.038; row 2: 0.061, 0.093, 0.066; row 3: 0.038, 0.066, 0.110. Fault at bus 2 through $j0.007$ pu.
-:::find
-Fault current and voltage at bus 1.
+A 3-bus network has $Z_{bus}$ (pu, all $j$) with rows $\given{(0.059,\ 0.061,\ 0.038)}$, $\given{(0.061,\ 0.093,\ 0.066)}$ and $\given{(0.038,\ 0.066,\ 0.110)}$. A fault occurs at bus 2 through $\given{j0.007\ \text{pu}}$. Find the fault current and the voltages at buses 1, 2 and 3.
+:::given column 2 of $Z_{bus}$: $j0.061$, $j0.093$, $j0.066$; $Z_f = j0.007$
+:::find $I_f$, $V_1$, $V_2$, $V_3$
 :::step $Z_{22} + Z_f = j0.093 + j0.007$
 $j0.100$
 :::step $I_f = 1/j0.1$
 $-j10$ pu (10 pu)
 :::step Drop at bus 1: $Z_{12}I_f = j0.061\times(-j10)$
-$0.61$
-:::step $V_1 = 1 - 0.61$
-$0.39$ pu
-:::answer
-$I_f = 10$ pu, $V_1 = 0.39$ pu. (Bus 2 itself: $0.007/0.1 = 0.07$ pu.)
+$0.61$, so $V_1 = 1 - 0.61 = 0.39$ pu
+:::step Drop at bus 3: $Z_{32}I_f = j0.066\times(-j10)$
+$0.66$, so $V_3 = 0.34$ pu
+:::step Bus 2: $V_2 = Z_f/(Z_{22} + Z_f) = 0.007/0.1$
+$0.07$ pu
+:::answer $\ans{I_f = 10\ \text{pu};\ V_1 = 0.39,\ V_2 = 0.07,\ V_3 = 0.34\ \text{pu}}$
 ```
 
+The bus nearest the fault in the electrical sense (largest transfer impedance to bus 2) drops the most. Here that is bus 3, with $Z_{32} = 0.066$.
+
 ```example Which bus is the strongest?
-:::given
-The same $Z_{bus}$.
-:::find
-Which bus has the highest fault level?
-:::step Fault MVA $\propto 1/Z_{kk}$; diagonals
-0.059, 0.093, 0.110
-:::answer
-Bus 1 (smallest $Z_{kk}$), fault current $1/0.059 \approx 17$ pu.
+Using the same $Z_{bus}$, find which bus has the highest fault level and its bolted fault current.
+:::given diagonals $Z_{11} = 0.059$, $Z_{22} = 0.093$, $Z_{33} = 0.110$ pu
+:::find the strongest bus
+:::step Fault current $= 1/Z_{kk}$, so the smallest diagonal wins
+$Z_{11} = 0.059$
+:::step $I_f = 1/0.059$
+$\approx 17$ pu
+:::answer $\ans{\text{bus 1, about 17 pu}}$
 ```
 
 ## How the exam asks it
 
 ```remember
 - $Z_{kk}$ = Thevenin impedance of bus $k$; $Z_{ik}$ = transfer impedance.
-- $I_f = 1/(Z_{kk} + Z_f)$; $V_i = 1 - Z_{ik}I_f$.
+- $I_f = 1/(Z_{kk} + Z_f)$; $V_i = 1 - Z_{ik}I_f$; both come from superposition.
 - Smallest $Z_{kk}$ = highest fault level.
+- Only column $k$ of $Z_{bus}$ is needed for a fault at bus $k$.
 ```
 
 ```watchout
@@ -11104,6 +11387,22 @@ Bus 1 (smallest $Z_{kk}$), fault current $1/0.059 \approx 17$ pu.
 
 **Typical GATE-style question:** *"For a 3-phase solid fault at bus k, the fault current in pu is…"* $1/Z_{kk}$ (prefault voltage 1 pu).
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps13-zbus') AND cs.slug = 'main'), 'c-ps13-superpose', '<svg xmlns="http://www.w3.org/2000/svg" width="540" viewBox="0 0 540 285">
+<rect x="80.0" y="60.0" width="180.0" height="160.0" rx="8" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.08"/>
+<text x="170.0" y="130.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">network with</text>
+<text x="170.0" y="145.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">all sources shorted</text>
+<circle cx="260.0" cy="90.0" r="5" fill="currentColor"/>
+<circle cx="260.0" cy="140.0" r="5" fill="currentColor"/>
+<circle cx="260.0" cy="190.0" r="5" fill="currentColor"/>
+<line x1="262.0" y1="140.0" x2="341.0" y2="140.0" stroke="#e5484d" stroke-width="2.6"/><polygon points="350.0,140.0 341.0,144.1 341.0,135.9" fill="#e5484d"/>
+<text x="306.0" y="130.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">If out</text>
+<text x="268.0" y="82.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">bus 1: ΔV₁ = −Z₁₂·If</text>
+<text x="358.0" y="144.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">bus 2: ΔV₂ = −Z₂₂·If</text>
+<text x="268.0" y="206.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">bus 3: ΔV₃ = −Z₃₂·If</text>
+<text x="270.0" y="255.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">during the fault = before the fault (every bus at 1 pu) + this change</text>
+<text x="270.0" y="270.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">so each bus voltage is 1 − Z(i, k)·If: only column k of Zbus is needed</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps14-components'), 1, 'Symmetrical components', '## The problem with unbalanced systems
 
 In a balanced system we solve one phase and know the other two (same size, 120° apart). An LG, LL or LLG fault makes the three phases **unbalanced**, so the per-phase trick fails. **Fortescue''s theorem (1918)** rescues us.

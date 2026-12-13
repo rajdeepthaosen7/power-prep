@@ -103,3 +103,135 @@ if __name__ == "__main__":
     for k in keys:
         FIGS[k]()
         print("wrote", k)
+
+
+# ---------------------------------------------------------------------------
+# Figures for the full rewrite (shared figkit helpers)
+# ---------------------------------------------------------------------------
+from figkit import (BLUE, CC, GRAY, GREEN, ORANGE, PURPLE, RED, TEAL, axes, cline, coil_h, coil_v,  # noqa: E402,F811
+                    curve, dot, ground, lines, note, path, poly, rbox, source, tbox)
+from figkit import vec as fvec  # noqa: E402
+
+save = write
+
+
+def bolt(x, y1, y2, color=RED):
+    m = (y1 + y2) / 2
+    return poly([(x, y1), (x - 10, m - 4), (x + 8, m + 4), (x, y2)], color, 2.6)
+
+
+# A fault is a short cut past the load
+g = []
+g.append(source(60, 140))
+g.append(cline(60, 122, 60, 80)); g.append(cline(60, 158, 60, 200))
+g.append(cline(60, 80, 130, 80)); g.append(coil_h(130, 230, 80)); g.append(cline(230, 80, 420, 80))
+g.append(note(180, 52, "source + line: j0.2 pu", 12, color=BLUE, weight="bold"))
+g.append(rbox(400, 110, 440, 170, CC)); g.append(cline(420, 80, 420, 110)); g.append(cline(420, 170, 420, 200))
+g.append(note(450, 144, "load ≈ 1 pu", 12, color=GREEN, anchor="start", weight="bold"))
+g.append(cline(60, 200, 420, 200))
+g.append(bolt(310, 80, 200))
+g.append(note(318, 140, "fault", 13, color=RED, anchor="start", weight="bold"))
+g.append(note(36, 144, "E = 1", 12, anchor="end"))
+g.append(lines(270, 245, ["normal: the load is in the path, so the current is about 1 pu",
+                          "fault: the load is bypassed, only j0.2 is left: current = 1 / 0.2 = 5 pu"], 12, color=PURPLE))
+save("c-ps13-bypass", svg(540, 275, *g))
+
+# Whether a DC offset appears depends on the instant of the fault
+g = []
+tau = 1.5
+for k, (oy, title, off, col) in enumerate(((75, "fault when the steady current would be passing through zero: no offset", 0.0, GREEN),
+                                            (290, "fault at a voltage zero (pure inductance): full offset", 1.0, RED))):
+    X, Y, P = axes(60, oy, 440, 140, 0, 3, -1.2, 2.1, "", "i (pu of AC peak)")
+    g.append(note(X(3) + 16, Y(0) + 4, "t", 12, anchor="start", italic=True))
+    g += P
+    if off:
+        g.append(poly(curve(lambda t: -math.cos(2 * math.pi * t), 0, 3, X, Y, 300), GRAY, 1.4, dash="5 4"))
+        g.append(poly(curve(lambda t: math.exp(-t / tau), 0, 3, X, Y), ORANGE, 1.8, dash="6 4"))
+        g.append(poly(curve(lambda t: -math.cos(2 * math.pi * t) + math.exp(-t / tau), 0, 3, X, Y, 300), col, 2.4))
+        g.append(note(X(0.5) + 8, Y(1.72) - 2, "≈ 1.7", 12, color=RED, anchor="start", weight="bold"))
+    else:
+        g.append(poly(curve(lambda t: math.sin(2 * math.pi * t), 0, 3, X, Y, 300), col, 2.4))
+    g.append(note(270, oy - 34, title, 12, color=col, weight="bold"))
+g.append(lines(270, 470, ["grey dashed: the steady AC part; orange dashed: the DC part, which dies away",
+                          "the current starts at zero either way: an inductor's current cannot jump"], 12, color=PURPLE))
+save("c-ps13-dcterm", svg(540, 500, *g))
+
+# Why the reactance grows in three stages: rotor circuits in parallel with the magnetising path
+g = []
+panels = (("Xd'': first cycles", ("Xad 1.0", "Xf 0.15", "Xkd 0.05"), 3, "0.1 + 1/(1 + 6.67 + 20) = 0.136", RED),
+          ("Xd': next second or so", ("Xad 1.0", "Xf 0.15", "Xkd"), 2, "0.1 + (1 × 0.15)/1.15 = 0.230", ORANGE),
+          ("Xd: steady state", ("Xad 1.0", "Xf", "Xkd"), 1, "0.1 + 1.0 = 1.1", BLUE))
+for i, (title, labs, live, res, col) in enumerate(panels):
+    ox = 20 + 210 * i
+    g.append(note(ox + 95, 40, title, 13, color=col, weight="bold"))
+    g.append(dot(ox + 5, 75, 4))
+    g.append(cline(ox + 5, 75, ox + 20, 75)); g.append(coil_h(ox + 20, ox + 60, 75, 3)); g.append(cline(ox + 60, 75, ox + 170, 75))
+    g.append(note(ox + 40, 62, "Xl 0.1", 11, color=GRAY))
+    for j, lab in enumerate(labs):
+        x = ox + 90 + 40 * j
+        on = j < live
+        c = CC if on else GRAY
+        if on:
+            g.append(cline(x, 75, x, 100, c)); g.append(coil_v(x, 100, 150, 3, c)); g.append(cline(x, 150, x, 180, c))
+        else:
+            g.append(cline(x, 75, x, 100, c, 1.2, "3 3")); g.append(cline(x, 150, x, 180, c, 1.2, "3 3"))
+            g.append(note(x, 130, "off", 10, color=GRAY))
+        g.append(lines(x, 194, lab.split(" "), 10, color=c, gap=12))
+    g.append(cline(ox + 90, 180, ox + 170, 180))
+    g.append(note(ox + 95, 236, res, 11, color=col, weight="bold"))
+g.append(lines(320, 272, ["damper (kd) and field (f) circuits fight any change of flux, so at first they act like extra paths in parallel;",
+                          "parallel paths make the total small. As their currents die away, the paths drop out and X grows."],
+               12, color=PURPLE))
+save("c-ps13-stages", svg(640, 305, *g))
+
+# A radial chain reduced to one Thevenin reactance
+g = []
+g.append(source(60, 130))
+g.append(cline(60, 112, 60, 80)); g.append(cline(60, 148, 60, 190)); g.append(ground(60, 190))
+g.append(cline(60, 80, 100, 80))
+x = 100
+for lab, col in (("generator X'' 0.2", RED), ("transformer 0.1", ORANGE), ("line 0.2", BLUE)):
+    g.append(coil_h(x, x + 70, 80, 4, col))
+    g.append(note(x + 35, 64, lab, 11, color=col, weight="bold"))
+    g.append(cline(x + 70, 80, x + 110, 80))
+    x += 110
+g.append(dot(430, 80, 4))
+g.append(note(430, 64, "F", 13, weight="bold"))
+g.append(bolt(430, 80, 170))
+g.append(ground(430, 170))
+g.append(note(36, 134, "E = 1", 12, anchor="end"))
+g.append(lines(250, 225, ["all on 100 MVA. Seen from F with the source shorted: Xth = 0.2 + 0.1 + 0.2 = 0.5 pu",
+                          "If = 1 / 0.5 = 2 pu; fault MVA = 100 / 0.5 = 200 MVA"], 12, color=PURPLE))
+save("c-ps13-chain", svg(520, 255, *g))
+
+# Feeder reactors keep a feeder fault from pulling the whole bus down
+g = []
+g.append(cline(60, 90, 500, 90, CC, 4))
+g.append(note(510, 94, "bus", 12, anchor="start", weight="bold"))
+for xg in (130, 230):
+    g.append(source(xg, 40, 16)); g.append(cline(xg, 56, xg, 90))
+for k, xf in enumerate((320, 400, 480)):
+    g.append(cline(xf, 90, xf, 110)); g.append(coil_v(xf, 110, 160, 4, ORANGE)); g.append(cline(xf, 160, xf, 220))
+    g.append(note(xf, 238, f"feeder {k + 1}", 11))
+g.append(note(330, 140, "reactor", 11, color=ORANGE, anchor="start"))
+g.append(bolt(400, 175, 220))
+g.append(note(388, 200, "fault", 12, color=RED, weight="bold", anchor="end"))
+g.append(lines(200, 155, ["the reactor takes most of the voltage", "during the fault, so the bus stays up", "and feeders 1 and 3 hardly notice"],
+               12, color=PURPLE))
+g.append(note(270, 272, "air-cored coils: no iron to saturate, so X stays the same at 20 times normal current", 12, color=GRAY))
+save("c-ps13-reactor", svg(540, 285, *g))
+
+# Z-bus superposition: a fault is the same as pulling a current out of bus k
+g = []
+g.append(rbox(80, 60, 260, 220, CC, fill=GRAY, op=0.08, r=8))
+g.append(lines(170, 130, ["network with", "all sources shorted"], 12, color=GRAY))
+for y, lab in ((90, "bus 1"), (140, "bus 2 (faulted)"), (190, "bus 3")):
+    g.append(dot(260, y, 5))
+g.append(fvec(262, 140, 350, 140, RED, 2.6))
+g.append(note(306, 130, "If out", 12, color=RED, weight="bold"))
+g.append(note(268, 82, "bus 1: ΔV₁ = −Z₁₂·If", 12, color=BLUE, anchor="start", weight="bold"))
+g.append(note(358, 144, "bus 2: ΔV₂ = −Z₂₂·If", 12, color=RED, anchor="start", weight="bold"))
+g.append(note(268, 206, "bus 3: ΔV₃ = −Z₃₂·If", 12, color=BLUE, anchor="start", weight="bold"))
+g.append(lines(270, 255, ["during the fault = before the fault (every bus at 1 pu) + this change",
+                          "so each bus voltage is 1 − Z(i, k)·If: only column k of Zbus is needed"], 12, color=PURPLE))
+save("c-ps13-superpose", svg(540, 285, *g))
