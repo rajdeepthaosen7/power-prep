@@ -9,6 +9,44 @@ Look at a daily load curve. Some part of the load is present **all 24 hours**; a
 
 Different kinds of plants are used for the two parts. The choice depends on **cost** and **how quickly a plant can start and change its output**.
 
+## Why two kinds of plant? The cost reasoning
+
+Every plant has two kinds of cost:
+
+- a **fixed** yearly cost for each kW built (interest on the money borrowed, depreciation, staff): paid whether the plant runs or not;
+- a **running** cost for each kWh made (mainly fuel): paid only while it runs.
+
+So for 1 kW of a plant that runs $h$ hours in a year:
+
+```formula
+$$\text{yearly cost of 1 kW} = \underbrace{a}_{\text{fixed, ₹/kW per year}} + \underbrace{b\,h}_{\text{running, ₹/kWh} \times \text{hours}}$$
+A straight line against hours: it starts at $a$ and rises with slope $b$.
+```
+
+Now compare two plants. A coal plant costs a lot to build (big $a$) but its fuel is cheap (small $b$). A gas turbine is cheap to build (small $a$) but its fuel is costly (big $b$). Draw both lines:
+
+![Yearly cost of 1 kW against hours run: the lines cross; below the crossing gas is cheaper, above it coal is cheaper](fig:c-ps1-screening)
+
+- For a load that is needed only a few hours a year, the gas line is lower: **cheap to build wins**, because you hardly pay for fuel anyway.
+- For a load needed most of the year, the coal line is lower: **cheap to run wins**, because the fuel bill keeps adding up hour after hour.
+
+It is the same choice you make between hiring a taxi and buying a car. For a trip once a month, hire (low fixed cost, high cost per km). For driving every day, buy (high fixed cost, low cost per km).
+
+These lines are called **screening curves**. The crossing point tells the number of hours above which the "base" plant becomes the cheaper one. Read this against the load duration curve: the strip of load that is needed for more hours than the crossing should come from the base plant; the strip needed for fewer hours, from the peak plant.
+
+```example Where gas and coal cross
+:::given
+Coal plant: fixed ₹6000 per kW per year, fuel ₹0.5 per kWh. Gas turbine: fixed ₹2000 per kW per year, fuel ₹1.8 per kWh.
+:::find
+The yearly running hours above which coal is cheaper.
+:::step Write each yearly cost of 1 kW
+coal = 6000 + 0.5h; gas = 2000 + 1.8h
+:::step Set them equal
+6000 + 0.5h = 2000 + 1.8h → 4000 = 1.3h
+:::answer
+$h \approx$ **3100 hours** a year. Load needed for more than about 3100 hours a year (about 8.5 hours a day) is cheaper from coal; peaks needed for less than that are cheaper from the gas turbine.
+```
+
 ## What a base load plant needs
 
 A base load plant runs **all the time, at nearly full load**. So:
@@ -17,41 +55,59 @@ A base load plant runs **all the time, at nearly full load**. So:
 - a **high capital cost is acceptable**, because it is spread over many units (high load factor);
 - it need **not** start quickly or follow load changes.
 
-**Base load plants:** **nuclear**, large **coal (steam)** plants, **run-of-river hydro** (no storage, so the water must be used as it comes), combined-cycle gas plants.
+**Base load plants:** **nuclear**, large **coal (steam)** plants, **run-of-river hydro** (no storage, so the water must be used as it comes, or it simply flows away), combined-cycle gas plants.
 
 ## What a peak load plant needs
 
 A peak load plant runs only a few hours a day. So:
 
-- it must **start quickly** and **change its output fast**;
+- it must **start quickly** and **change its output fast**, because the peak comes in quickly (everyone switches on lights at dusk);
 - its **capital cost must be low**, because it produces few units (low load factor);
 - a high running cost is acceptable, because it runs only a few hours.
 
 **Peak load plants:** **gas turbine**, **diesel**, **pumped storage**, **storage (reservoir) hydro**, run-of-river hydro **with pondage** (for part of the peak).
 
-> **Remember:** base load → low running cost, high capital cost OK, slow start OK. Peak load → quick start, low capital cost, high running cost OK.
+```remember
+Base load → low running cost, high capital cost OK, slow start OK. Peak load → quick start, low capital cost, high running cost OK.
+```
 
 ## Plants that do not fit neatly
 
 - **Wind farms and solar plants** run whenever the wind blows or the sun shines; nobody can schedule them. They are **neither base load nor peak load** plants by choice; they are **variable (intermittent)** sources. A list of "base load plants" never includes wind farms.
-- **Storage hydro** can do both: in the rainy season (plenty of water) it may run as base load; in the dry season it saves water for the peaks.
+- **Storage hydro** can do both: in the rainy season (plenty of water) it may run as base load, since unused water would spill over the dam; in the dry season it saves water for the peaks.
 - **Diesel** plants are base load only in a small isolated system with nothing else.
 
 ## Worked examples
 
-**Example 1.** Which of these are base load plants: (i) nuclear, (ii) run-of-river, (iii) pumped storage, (iv) diesel?
-Nuclear and run-of-river are base load. Pumped storage and diesel are peak load. Answer: (i) and (ii).
+```example Picking the base load plants
+:::given
+(i) nuclear, (ii) run-of-river, (iii) pumped storage, (iv) diesel.
+:::find
+Which are base load plants?
+:::step Ask of each: is it cheap to run and does it like to run all the time?
+Nuclear: lowest running cost, slow to change, yes. Run-of-river: water cannot be stored, use it as it comes, yes. Pumped storage: buys night power to sell at the peak, no. Diesel: costly fuel, no.
+:::answer
+**(i) and (ii).**
+```
 
-**Example 2.** Which plant is most suitable for supplying peak loads: nuclear, steam, hydro, gas turbine?
-All four can follow load in some way, but the classic peak plant is the **gas turbine**: lowest capital cost and starts in minutes. (Storage hydro is also good, but among the plants in such a list, gas turbine is the textbook answer.)
+```example The classic peak plant
+:::given
+Nuclear, steam, hydro, gas turbine.
+:::find
+The plant most suitable for supplying peak loads.
+:::step Look for low capital cost and a quick start
+Nuclear and steam start slowly. Hydro starts fast but costs a lot to build. The gas turbine is cheapest to build and starts in minutes.
+:::answer
+The **gas turbine** is the textbook answer. (Storage hydro is also good, but among these, gas turbine fits best.)
+```
 
 ## Reserves
 
-To keep the supply going if a unit trips, extra capacity is kept ready:
+A large unit can trip at any moment. When it does, the lost power must be replaced within seconds, or the frequency falls (the missing energy is drawn from the spinning rotors, which slow down). So extra capacity is kept ready, in three levels of readiness:
 
-- **Spinning reserve:** generators already running and synchronised but not fully loaded; they can take extra load at once.
+- **Spinning reserve:** generators already running and synchronised but not fully loaded; they can take extra load **at once** (seconds), because their steam or water is already flowing.
 - **Hot reserve:** units kept hot (boilers warm) but not running; they can be started fairly quickly.
-- **Cold reserve:** units available but shut down; they need hours to start.
+- **Cold reserve:** units available but shut down; they need hours to start (the boiler must be warmed slowly).
 
 ## Summary of this topic
 
@@ -62,6 +118,8 @@ To keep the supply going if a unit trips, extra capacity is kept ready:
 | Capital cost | can be high | must be low |
 | Starting | slow is OK | must be quick |
 | Examples | nuclear, coal, run-of-river, combined cycle | gas turbine, diesel, pumped storage, storage hydro |
+
+- Yearly cost of 1 kW = fixed + running × hours: a straight line. Where the lines of two plants cross is the number of hours that separates "base" from "peak".
 
 ## How the exam asks it
 

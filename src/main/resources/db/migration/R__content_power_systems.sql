@@ -148,7 +148,7 @@ UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT
 -- notes
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps1-power-system-structure'), 1, 'The power system and the grid', '## What is a power system?
 
-A **power system** is the whole network that makes electrical energy and brings it to our homes, shops and factories. It has three main parts:
+A **power system** is the whole network that makes electrical energy and brings it to our homes, shops and factories. Think of it like the water supply of a town: a big source (the dam), big pipes across the country, and small pipes to every house. It has three main parts:
 
 1. **Generation:** power stations turn some natural energy (coal, falling water, uranium, sunlight, wind) into electrical energy.
 2. **Transmission:** high-voltage lines carry this energy over long distances, from the power stations to the load areas.
@@ -158,35 +158,91 @@ A **power system** is the whole network that makes electrical energy and brings 
 
 So the **main function of a power system** is to **convert energy** from a natural form into electrical form and **transmit (deliver) it to the consumers**, with the **highest possible efficiency**, at a steady voltage and frequency, at low cost and without interruption.
 
-> **Remember:** generating stations + transmission system + distribution network = the three main parts of a power system. A question listing these three wants "all three".
+```remember
+Generating stations + transmission system + distribution network = the three main parts of a power system. A question listing these three wants "all three".
+```
 
 In Assam, these three jobs are even done by three separate companies: **APGCL** generates, **AEGCL** transmits (the grid company) and **APDCL** distributes. These are exactly the three companies of your exam.
 
 ## Why do we transmit at high voltage?
 
-The power carried by a three-phase line is
+Let us not just learn "high voltage is better". Let us see **why**, step by step.
+
+**Step 1: the power we must send is fixed.** A town needs, say, 100 MW. The line must carry that power whatever voltage we choose. For a three-phase line
 
 $$P = \sqrt3\,V_L I_L\cos\phi$$
 
-For the same power $P$ (and the same power factor), the current is
+**Step 2: so the current depends on the voltage.** Keep $P$ and $\cos\phi$ fixed and solve for the current:
 
-$$I \propto \frac{1}{V}$$
+$$I_L = \frac{P}{\sqrt3\,V_L\cos\phi} \quad\Rightarrow\quad I \propto \frac{1}{V}$$
 
-The loss in the line is $I^2R$, so
+Double the voltage and the same power needs only half the current. It is like carrying 100 litres of water: you can make 100 trips with a 1-litre mug, or 10 trips with a 10-litre bucket. "Voltage" is the size of the bucket; "current" is the number of trips.
 
-$$\text{line loss} \propto I^2 \propto \frac{1}{V^2}$$
+**Step 3: the loss depends on the square of the current.** The wire has resistance $R$, and the heat lost in it is $I^2R$ (per phase, $3I^2R$ for three phases). Put in step 2:
 
-This is the whole reason for high-voltage transmission.
+$$\text{line loss} = 3I^2R \propto \frac{1}{V^2}$$
 
-- Double the voltage → current becomes half → loss becomes **one quarter**.
-- For the same loss, the conductor can be much thinner: the conductor volume needed is also $\propto 1/V^2$.
-- Less current also means less voltage drop, so better voltage regulation.
+```formula
+For the same power, power factor and conductor:
+$$I \propto \frac{1}{V}, \qquad \text{line loss} \propto \frac{1}{V^2}$$
+```
 
-The price we pay: more insulation, taller towers and costly transformers and switchgear. So a very high voltage is worth it only for long lines and large power.
+### Why the conductor also gets lighter
 
-**Example 1.** A line carries 100 MW at 220 kV with a loss of 4 MW. The same power is now sent at 440 kV on the same line. Loss = $4 \times (220/440)^2 = 4\times\tfrac14 = 1$ MW.
+Now turn the question round. Suppose we allow a fixed loss (say 2 % of the power). How thick must the wire be?
 
-**Example 2.** If the voltage is raised by 10 %, the loss falls to $1/1.1^2 \approx 1/1.21 \approx 0.83$ of the old value (about 17 % less).
+- Resistance of one wire: $R = \dfrac{\rho l}{A}$ (longer wire → more resistance; thicker wire → less).
+- Loss $= 3I^2\dfrac{\rho l}{A}$. Keep the loss and the length fixed: $A \propto I^2$.
+- But $I \propto 1/V$, so $A \propto \dfrac{1}{V^2}$.
+
+The volume (and so the weight and cost) of copper or aluminium is $A \times l$, so for a fixed length:
+
+```formula
+For the same power, the same loss and the same length:
+$$\text{conductor area (and volume)} \propto \frac{1}{V^2}$$
+```
+
+Double the voltage and you need only **one quarter** of the metal. That is a huge saving on a 300 km line.
+
+### The other gains, and the price we pay
+
+- Less current also means a smaller voltage drop $IZ$, so the voltage at the far end stays nearer its proper value (better regulation).
+- The price: more insulation (bigger insulator strings), taller towers (more clearance from the ground), costlier transformers and circuit breakers.
+
+So a very high voltage is worth it only when the line is **long** and the **power is large**. A rough thumb rule (Still''s formula, used for a first guess) says the economical voltage rises with both length and power.
+
+```example Loss when the voltage is doubled
+:::given
+A line carries 100 MW at 220 kV with a loss of 4 MW. The same power is now sent at 440 kV on the same line.
+:::find
+The new loss.
+:::step Current halves, loss goes as current squared
+loss ∝ 1/V², so new loss = 4 × (220/440)² = 4 × (1/2)²
+:::answer
+New loss = 4 × 1/4 = **1 MW**.
+```
+
+```example A 10 % rise in voltage
+:::given
+The voltage of a line is raised by 10 %; the power sent is the same.
+:::find
+By how much does the loss fall?
+:::step Use loss ∝ 1/V²
+new loss / old loss = 1 / 1.1² = 1 / 1.21 ≈ 0.83
+:::answer
+The loss falls to about 0.83 of its old value, about **17 % less**. A small rise in voltage gives a bigger fall in loss, because of the square.
+```
+
+```example Conductor needed at double voltage
+:::given
+A line is to be rebuilt to carry the same power, with the same loss and length, at twice the voltage.
+:::find
+The conductor area needed, as a fraction of the old one.
+:::step Area ∝ 1/V²
+new area / old area = (1/2)² = 1/4
+:::answer
+**One quarter** of the old area (and of the old weight of metal).
+```
 
 ## Voltage levels used in India
 
@@ -200,24 +256,34 @@ The price we pay: more insulation, taller towers and costly transformers and swi
 
 The frequency is **50 Hz** all over India.
 
+**Why is the generator voltage so low (only 11 to 25 kV)?** The voltage of an alternator is made inside its slots. Higher voltage needs thicker insulation in the slots, which leaves less room for copper and makes the machine bigger and costlier. So the alternator makes a "comfortable" voltage, and a **step-up transformer** (which is cheap to insulate, because it sits in oil) raises it for transmission.
+
+**Why come down in steps?** Each consumer needs a safe, low voltage, but a 400 kV line cannot go into a town street. So the voltage is lowered stage by stage: big lines to a city, smaller lines to an area, then a street, then a house. Each step is a **substation**.
+
 A **substation** changes the voltage from one level to another (step-up at the power station, step-down near the loads) and also holds the switchgear and protection.
 
 ## The grid: why we interconnect
 
 In the early days every city had its own power station. Today the power stations and loads of a whole region (even the whole country) are joined by transmission lines into one **interconnected system** called the **grid**. India''s five regional grids were joined step by step; since the end of 2013 the whole country runs as **one national grid at one frequency** ("One Nation, One Grid, One Frequency").
 
-**Advantages of a large interconnected grid:**
+The biggest gain is easy to see in a picture. Offices use most power at noon, homes in the evening. Each area alone needs a plant big enough for its own peak. Joined together, the two peaks do not come at the same time, so the combined peak is much less than the sum of the two peaks.
 
-1. **Less reserve capacity is needed.** Each station keeps some spare capacity for breakdowns. In a grid, the stations share their reserves, so the total spare capacity can be smaller.
-2. **Diversity of loads.** Peak demands of different areas come at different times. So the maximum demand of the whole grid is less than the sum of the separate maximum demands. A **smaller total installed capacity can meet the same demand** (or the same installed capacity can meet a **higher** demand).
-3. **Economy (cheapest plants run most).** The most efficient, lowest-cost plants can be run at full load all the time and their energy sent wherever needed.
+![Two areas peak at different times, so the whole area''s peak is less than the sum of the separate peaks](fig:c-ps1-diversity)
+
+**Advantages of a large interconnected grid** (each with its reason):
+
+1. **Less reserve capacity is needed.** Each station must keep spare capacity in case its biggest machine breaks down. Alone, every station keeps its own spare. Joined, they can lean on each other, just as neighbours share one spare ladder instead of each buying one. So the total spare capacity can be smaller.
+2. **Diversity of loads.** As the picture shows, peak demands of different areas come at different times. So the maximum demand of the whole grid is less than the sum of the separate maximum demands. A **smaller total installed capacity can meet the same demand** (or the same installed capacity can meet a **higher** demand).
+3. **Economy (cheapest plants run most).** The most efficient, lowest-cost plants can be run at full load all the time and their energy sent wherever needed. Costly plants run only for the peak.
 4. **Better co-ordination of hydro, thermal, nuclear and renewable plants.** For example, hydro power in the rainy season can be used to save coal; surplus solar at noon can be sent to other regions. This also saves (conserves) energy.
-5. **Better frequency control.** A large system has huge rotating mass (inertia). A sudden change of load in one place changes the frequency only a little, and many generators share the correction (load frequency control works better).
-6. **Higher reliability.** If one plant or line fails, power comes through other routes.
+5. **Better frequency control.** The frequency falls when the load is more than the generation, because the missing energy is taken from the spinning rotors, which slow down. A large grid has a huge total rotating mass (inertia), like a heavy flywheel. A sudden load change in one place then changes the frequency only a little, and many generators share the correction.
+6. **Higher reliability.** If one plant or line fails, power comes through other routes, like traffic taking another road when one is closed.
 
-**Disadvantages:** a big fault can spread across the system (cascade tripping, blackouts like July 2012 in North India); fault currents (fault levels) become higher, so circuit breakers must be stronger; operation needs central co-ordination (load despatch centres).
+**Disadvantages:** a big fault can spread across the system (cascade tripping, blackouts like July 2012 in North India); fault currents (fault levels) become higher, because every machine in the grid feeds into a fault, so circuit breakers must be stronger; operation needs central co-ordination (load despatch centres).
 
-> **Trap:** "Same total installed capacity can meet **lower** demands" is the wrong way round. Interconnection lets the same capacity meet **higher** demand. Read such statements slowly.
+```watchout
+"Same total installed capacity can meet **lower** demands" is the wrong way round. Interconnection lets the same capacity meet **higher** demand. Read such statements slowly.
+```
 
 ## Reliability, reserve and quality: three words that get mixed up
 
@@ -225,14 +291,26 @@ In the early days every city had its own power station. Today the power stations
 - **Reserve generating capacity:** the spare generating capacity kept above the maximum demand. It is one of the *means* of reliability, not the name of the ability itself.
 - **Power quality:** how "clean" the supply is at any instant: steady voltage, steady 50 Hz, a pure sine wave (no harmonics), no flicker.
 
-**Example 3.** "The ability to serve all demands without failure over long periods, due to interconnection and line redundancy, is called …" → **reliability**.
+A simple way to keep them apart: reliability asks "**is** the power there?"; quality asks "**how good** is it while it is there?"; reserve is one of the tools used to keep it there.
+
+```example Naming the ability
+:::given
+"The ability to serve all demands without failure over long periods, due to interconnection and line redundancy, is called …"
+:::find
+The correct word.
+:::step It is about supply without failure over a long time
+That is the definition of reliability, not reserve (a tool) and not quality (how clean the supply is).
+:::answer
+**Reliability.**
+```
 
 ## Summary of this topic
 
 - Power system = generation + transmission + distribution.
 - Main function: convert energy to electrical form and transmit it to consumers with maximum efficiency.
-- Line loss $\propto 1/V^2$ for the same power: that is why we transmit at high voltage.
-- Grid advantages: less reserve, diversity (less installed capacity for the same demand), economy, hydro-thermal-nuclear-renewable co-ordination, better frequency control, reliability.
+- For the same power: $I \propto 1/V$, so line loss $\propto 1/V^2$, and for the same loss the conductor volume $\propto 1/V^2$.
+- Generators make 11 to 25 kV (slot insulation limits it); transformers step it up and down.
+- Grid advantages: less reserve, diversity (less installed capacity for the same demand), economy, hydro-thermal-nuclear-renewable co-ordination, better frequency control, reliability. Drawback: higher fault levels, faults can spread.
 - Reliability = supply without failure over long periods.
 
 ## How the exam asks it
@@ -274,22 +352,53 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="225.0" y="311.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">distribution</text>
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps1-power-system-structure') AND cs.slug = 'main'), 'c-ps1-diversity', '<svg xmlns="http://www.w3.org/2000/svg" width="380" viewBox="0 0 380 330">
+<line x1="50.0" y1="230.0" x2="360.0" y2="230.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="362.0,230.0 356.0,227.0 356.0,233.0" fill="currentColor"/>
+<line x1="50.0" y1="230.0" x2="50.0" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="50.0,20.0 47.0,26.0 53.0,26.0" fill="currentColor"/>
+<text x="360.0" y="260.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">hour</text>
+<text x="56.0" y="22.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">load (MW)</text>
+<polyline points="50.0,210.0 75.0,210.0 75.0,210.0 100.0,210.0 100.0,210.0 125.0,210.0 125.0,190.0 150.0,190.0 150.0,130.0 175.0,130.0 175.0,110.0 200.0,110.0 200.0,110.0 225.0,110.0 225.0,120.0 250.0,120.0 250.0,150.0 275.0,150.0 275.0,190.0 300.0,190.0 300.0,200.0 325.0,200.0 325.0,210.0 350.0,210.0" fill="none" stroke="#2f6bff" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="50.0,190.0 75.0,190.0 75.0,200.0 100.0,200.0 100.0,200.0 125.0,200.0 125.0,180.0 150.0,180.0 150.0,170.0 175.0,170.0 175.0,180.0 200.0,180.0 200.0,180.0 225.0,180.0 225.0,180.0 250.0,180.0 250.0,160.0 275.0,160.0 275.0,110.0 300.0,110.0 300.0,120.0 325.0,120.0 325.0,170.0 350.0,170.0" fill="none" stroke="#d9822b" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="50.0,170.0 75.0,170.0 75.0,180.0 100.0,180.0 100.0,180.0 125.0,180.0 125.0,140.0 150.0,140.0 150.0,70.0 175.0,70.0 175.0,60.0 200.0,60.0 200.0,60.0 225.0,60.0 225.0,70.0 250.0,70.0 250.0,80.0 275.0,80.0 275.0,70.0 300.0,70.0 300.0,90.0 325.0,90.0 325.0,150.0 350.0,150.0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="50.0" y1="60.0" x2="350.0" y2="60.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="44.0" y="110.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">60</text>
+<text x="44.0" y="60.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">85</text>
+<text x="125.0" y="243.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">6</text>
+<text x="200.0" y="243.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">12</text>
+<text x="275.0" y="243.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">18</text>
+<text x="350.0" y="243.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">24</text>
+<text x="200.0" y="48.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">whole area: peak 85, not 60 + 60 = 120</text>
+<line x1="40.0" y1="285.0" x2="60.0" y2="285.0" stroke="#2f6bff" stroke-width="2.4"/>
+<text x="64.0" y="285.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">offices (peak 60 at noon)</text>
+<line x1="40.0" y1="302.0" x2="60.0" y2="302.0" stroke="#d9822b" stroke-width="2.4"/>
+<text x="64.0" y="302.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">homes (peak 60 at 6-8 pm)</text>
+<line x1="40.0" y1="319.0" x2="60.0" y2="319.0" stroke="currentColor" stroke-width="2.4"/>
+<text x="64.0" y="319.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">whole area (offices + homes)</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps1-load-curves-factors'), 1, 'Load curves and load factors', '## Why loads matter to a power station
 
-Electrical energy cannot be stored in large amounts. So a power station must produce, **at every moment**, exactly what the consumers are using. But the consumers'' demand keeps changing: low at night, high in the evening. The size of the plant is fixed by the **highest** demand, while the money earned comes from the **energy** sold. The "load factors" in this topic measure how well a plant is used. They decide the cost of each unit of electricity.
+Electrical energy cannot be stored in large amounts. So a power station must produce, **at every moment**, exactly what the consumers are using. But the consumers'' demand keeps changing: low at night, high in the evening.
+
+Here is the problem in one line: the **size** (and so the cost) of the plant is fixed by the **highest** demand, but the **money earned** comes from the **energy** sold. A plant built for 100 MW that runs at 100 MW only for one hour a day and at 30 MW the rest of the time earns little for its size. It is like a restaurant with 100 seats that is full only at dinner time: the rent is paid for 100 seats all day.
+
+The "factors" in this topic simply measure **how well the plant is used**. They decide the cost of each unit of electricity.
 
 ## The words we need
 
 **Connected load:** the sum of the ratings (in kW) of all the equipment connected by a consumer. A house with ten 60 W lamps, a 1 kW heater and a 2 kW geyser has a connected load of $0.6 + 1 + 2 = 3.6$ kW.
 
-**Maximum demand (MD):** the greatest load actually drawn at any time during a given period (day, month, year). All the equipment is never ON together, so the maximum demand is **less than** the connected load.
+**Maximum demand (MD):** the greatest load actually drawn at any time during a given period (day, month, year). Nobody switches on every lamp, the heater and the geyser all at once, so the maximum demand is **less than** the connected load.
 
-**Average load:** the steady load that would give the same energy in the same time:
+**Average load:** the steady load that would give the same energy in the same time. If the load went up and down all day but gave 2400 kWh, a steady 100 kW for 24 hours would give the same 2400 kWh. So the average load is 100 kW.
 
+```formula
 $$\text{Average load} = \frac{\text{energy (kWh) in a period}}{\text{hours in the period}}$$
-
 - Daily average load = units in the day ÷ 24
 - Annual average load = units in the year ÷ 8760 (= 365 × 24)
+```
 
 ## The load curve and the load duration curve
 
@@ -304,108 +413,206 @@ From the load curve we read:
 - the **average load** = area ÷ 24,
 - the hours of peak load, which decide the plants needed (see *Base load and peak load plants*).
 
-A **load duration curve** is made from the same data by arranging the loads in **decreasing order**, the largest first. The time axis now shows "for how many hours the load was at least this much". The area under it is still the same energy.
+**Why is energy the area?** Energy = power × time. In a thin slice of time $\Delta t$ the load is nearly steady at $P$, so the energy in that slice is $P\,\Delta t$: a thin rectangle of height $P$ and width $\Delta t$. Adding all the thin rectangles gives the area under the curve. In the same way, the **average load** is the height of a rectangle 24 hours wide with the **same area**: flatten the hills into the valleys and the level you get is the average (the dashed line).
+
+A **load duration curve** is made from the same data by arranging the loads in **decreasing order**, the largest first. The time axis now shows "for how many hours the load was at least this much". It is the same set of rectangles, only re-arranged, so the area under it is still the same energy.
 
 ![Load duration curve: the same loads arranged from largest to smallest](fig:c-ps1-load-duration)
 
-The load duration curve is useful for choosing how much base-load and peak-load capacity to install.
+The load duration curve is useful for choosing plants. Read it sideways: the bottom strip (25 MW here) is needed for all 24 hours, so a plant that likes to run all the time should supply it; the top strip is needed for only a few hours, so a plant that is cheap to build should supply it.
 
-## The factors (learn the definitions exactly)
+## The factors, one by one, with the reason behind each
+
+The picture below shows all four quantities for one station as bars. Every factor is just the ratio of two of these bars.
+
+![Connected load, plant capacity, maximum demand and average load as bars; each factor is a ratio of two bars](fig:c-ps1-factors)
 
 ### 1. Demand factor
 
+```formula
 $$\text{Demand factor} = \frac{\text{maximum demand}}{\text{connected load}} \qquad (\le 1)$$
+```
 
-**Example 1.** A factory has a connected load of 400 kW and a maximum demand of 300 kW. Demand factor $= 300/400 = 0.75$.
+**Why ≤ 1?** The maximum demand can at most equal the connected load (if everything were ON together). In practice it is less. A low demand factor tells the supplier: "this consumer has a lot of equipment but never uses it all together", so the supply can be planned for less.
+
+```example Demand factor of a factory
+:::given
+Connected load = 400 kW; maximum demand = 300 kW.
+:::find
+Demand factor.
+:::step MD ÷ connected load
+300 / 400
+:::answer
+Demand factor = **0.75**.
+```
 
 ### 2. Load factor (the most important one)
 
+```formula
 $$\text{Load factor} = \frac{\text{average load}}{\text{maximum demand}} \qquad (\le 1)$$
-
-Multiplying top and bottom by the hours $T$:
-
+Multiply top and bottom by the hours $T$:
 $$\text{Load factor} = \frac{\text{energy in } T}{\text{maximum demand}\times T}$$
-
 So **annual load factor** $= \dfrac{\text{units generated per year}}{\text{MD}\times 8760}$.
+```
 
-A load factor of 1 means the load is flat (always at its maximum). A low load factor means a sharp peak with long idle hours.
+**What it means:** the bottom line, MD × T, is the energy we **could** have sent if the load had stayed at its peak all the time. The top line is the energy we **actually** sent. So the load factor says "what fraction of the peak-sized supply was really used".
 
-**Example 2.** A consumer takes 300 kW for 8 hours and 100 kW for the other 16 hours of the day.
-Energy $= 300\times8 + 100\times16 = 2400 + 1600 = 4000$ kWh. Average $= 4000/24 = 166.7$ kW. Load factor $= 166.7/300 = 0.556$.
+**Why ≤ 1?** The average of a set of values can never be more than the largest of them. It equals 1 only when the load is flat (always at its maximum). A low load factor means a sharp peak with long idle hours, exactly the restaurant that is full only at dinner.
 
-**Without a calculator:** load factor $= \dfrac{4000}{300\times24} = \dfrac{4000}{7200} = \dfrac{5}{9} \approx 0.56$.
+```example Load factor from two levels
+:::given
+A consumer takes 300 kW for 8 hours and 100 kW for the other 16 hours of the day.
+:::find
+Daily load factor.
+:::step Energy = sum of power × time
+300 × 8 + 100 × 16 = 2400 + 1600 = 4000 kWh
+:::step Average load = energy ÷ 24
+4000 / 24 = 166.7 kW
+:::step Load factor = average ÷ maximum
+166.7 / 300 = 0.556
+:::answer
+Load factor ≈ **0.56**. Without a calculator: 4000 / (300 × 24) = 4000 / 7200 = 5/9 ≈ 0.56.
+```
 
-**Example 3 (time-weighted shortcut).** Load = 2 units for half the day and 1 unit for the other half. Average = 1.5 units, maximum = 2 units, load factor = 0.75. When the load stays at each level for **equal times**, the average is just the plain average of the levels.
+```example Equal times at each level (a shortcut)
+:::given
+Load = 2 units for half the day and 1 unit for the other half.
+:::find
+Load factor.
+:::step Equal times, so the average is the plain average of the levels
+average = (2 + 1) / 2 = 1.5 units; maximum = 2 units
+:::answer
+Load factor = 1.5 / 2 = **0.75**. This shortcut works only when the load stays at each level for **equal** times.
+```
 
-> **Trap:** the load factor uses **kW (real power)**. A power factor given in the question (for example "1000 kW at 0.8 lag") does **not** enter the load factor. It is a distractor.
+```watchout
+The load factor uses **kW (real power)**. A power factor given in the question (for example "1000 kW at 0.8 lag") does **not** enter the load factor. It is a distractor.
+```
 
 ### 3. Diversity factor
 
-The maximum demands of different consumers do not occur at the same time. So
+The maximum demands of different consumers do not occur at the same time (the offices and homes picture in *What is a power system?*). So
 
+```formula
 $$\text{Diversity factor} = \frac{\text{sum of the individual maximum demands}}{\text{maximum demand of the whole group (station)}} \qquad (\ge 1)$$
+```
 
-**Example 4.** Three consumers have maximum demands of 50, 40 and 30 kW. The maximum demand of the three together (at the feeder) is 80 kW. Diversity factor $= (50+40+30)/80 = 120/80 = 1.5$.
+**Why ≥ 1?** The group''s load at any moment is the sum of everyone''s load at that moment. At the group''s peak moment, each consumer is drawing **at most** their own peak, and usually less (someone has already finished, someone has not started). So the group peak is at most the sum of the separate peaks. It equals the sum only if everyone peaks at exactly the same moment, giving a diversity factor of exactly 1.
+
+```example Diversity of three consumers
+:::given
+Three consumers have maximum demands of 50, 40 and 30 kW. The maximum demand of the three together (at the feeder) is 80 kW.
+:::find
+Diversity factor.
+:::step Sum of individual MDs ÷ group MD
+(50 + 40 + 30) / 80 = 120 / 80
+:::answer
+Diversity factor = **1.5**.
+```
 
 A higher diversity factor means the station needs a **smaller** capacity to serve the same consumers. Domestic lighting loads (all peak at night) have low diversity; a mix of domestic, commercial, industrial and agricultural loads has high diversity.
 
 ### 4. Plant capacity factor
 
-$$\text{Plant capacity factor} = \frac{\text{average load}}{\text{rated capacity of the plant}} = \frac{\text{actual energy produced}}{\text{maximum possible energy (capacity}\times\text{hours)}}$$
+```formula
+$$\text{Plant capacity factor} = \frac{\text{average load}}{\text{rated capacity of the plant}} = \frac{\text{actual energy produced}}{\text{capacity}\times\text{hours}}$$
+```
 
-Since the capacity is at least the maximum demand, the capacity factor is **less than or equal to** the load factor. They are equal only if the plant capacity equals the maximum demand (no reserve).
+**Why is it ≤ the load factor?** Both have the same top line (average load). The load factor divides by the maximum demand; the capacity factor divides by the plant capacity. A plant is always built at least as big as the maximum demand (it must meet the peak), and usually bigger (it keeps a reserve). Dividing by a bigger number gives a smaller result. They are equal only if the plant capacity equals the maximum demand (no reserve at all).
 
 ### 5. Utilisation factor
 
-$$\text{Utilisation factor} = \frac{\text{maximum demand}}{\text{rated capacity}}$$
+```formula
+$$\text{Utilisation factor} = \frac{\text{maximum demand}}{\text{rated capacity}} \qquad (\le 1)$$
+```
 
-and so: **capacity factor = load factor × utilisation factor.**
+It tells how much of the plant''s size was ever needed, even at the peak.
+
+### Why capacity factor = load factor × utilisation factor
+
+Write the capacity factor and slip the maximum demand in, on top and below (multiplying by MD/MD changes nothing):
+
+$$\frac{\text{average}}{\text{capacity}} = \frac{\text{average}}{\text{MD}}\times\frac{\text{MD}}{\text{capacity}}$$
+
+The first fraction is the load factor, the second is the utilisation factor.
+
+```formula
+$$\text{capacity factor} = \text{load factor} \times \text{utilisation factor}$$
+```
 
 ### 6. Reserve capacity
 
+```formula
 $$\text{Reserve capacity} = \text{plant capacity} - \text{maximum demand}$$
+```
+
+This is the spare kept for breakdowns, repairs and growth of load.
 
 ### 7. Plant use factor
 
+```formula
 $$\text{Plant use factor} = \frac{\text{actual energy produced}}{\text{capacity}\times\text{hours the plant actually ran}}$$
+```
 
-It is like the capacity factor, but only the running hours count.
+It is like the capacity factor, but only the running hours count. A peak plant that runs 1000 hours a year at full load has a tiny capacity factor (1000/8760) but a use factor of 1: when it runs, it runs well.
 
-**Example 5 (all factors together).** A station of 125 MW capacity has a maximum demand of 100 MW and produces 438 000 MWh in a year.
+```example All factors together
+:::given
+A station of 125 MW capacity has a maximum demand of 100 MW and produces 438 000 MWh in a year.
+:::find
+Average load, load factor, capacity factor, utilisation factor and reserve.
+:::step Average load = yearly energy ÷ 8760
+438 000 / 8760 = 50 MW
+:::step Load factor = average ÷ MD
+50 / 100 = 0.5
+:::step Capacity factor = average ÷ capacity
+50 / 125 = 0.4
+:::step Utilisation factor = MD ÷ capacity
+100 / 125 = 0.8; check 0.5 × 0.8 = 0.4 ✓
+:::step Reserve = capacity − MD
+125 − 100 = 25 MW
+:::answer
+Average 50 MW, load factor **0.5**, capacity factor **0.4**, utilisation **0.8**, reserve **25 MW**. Tip: 8760 = 365 × 24 and 438 000 = 50 × 8760. Many exam numbers are built this way, so try dividing by 8760 in your head first.
+```
 
-- Average load $= 438\,000/8760 = 50$ MW.
-- Load factor $= 50/100 = 0.5$.
-- Capacity factor $= 50/125 = 0.4$.
-- Utilisation factor $= 100/125 = 0.8$; check: $0.5\times0.8 = 0.4$ ✓.
-- Reserve capacity $= 125 - 100 = 25$ MW.
-
-**Without a calculator:** remember $8760 = 365\times24$ and $438\,000 = 50\times8760$. Many exam numbers are built this way, so try dividing by 8760 in your head first.
-
-**Example 6.** A station supplies four feeders with maximum demands 10, 8, 6 and 6 MW. The diversity factor is 1.5 and the annual load factor is 0.6. Find the station''s maximum demand and its annual energy.
-
-Station MD $= (10+8+6+6)/1.5 = 30/1.5 = 20$ MW. Energy $= 20\times0.6\times8760 = 12\times8760 = 105\,120$ MWh.
+```example From feeders to the station
+:::given
+A station supplies four feeders with maximum demands 10, 8, 6 and 6 MW. The diversity factor is 1.5 and the annual load factor is 0.6.
+:::find
+The station''s maximum demand and its annual energy.
+:::step Station MD = sum of MDs ÷ diversity factor
+(10 + 8 + 6 + 6) / 1.5 = 30 / 1.5 = 20 MW
+:::step Energy = MD × load factor × 8760
+20 × 0.6 × 8760 = 12 × 8760
+:::answer
+Station MD = **20 MW**; energy = **105 120 MWh** a year.
+```
 
 ## Why high load factor and high diversity mean cheap power
 
 The cost of a station has two parts (see *Cost of generation and tariffs*):
 
-- a **fixed** part (interest, depreciation) that depends on the **size** of the plant (its kW capacity), and
+- a **fixed** part (interest, depreciation) that depends on the **size** of the plant (its kW capacity), paid every year whether it runs or not, and
 - a **running** part (fuel) that depends on the **energy** (kWh).
 
-- A **high load factor** means more kWh are produced from the same plant, so the fixed cost is spread over more units: the cost per unit falls.
-- A **high diversity factor** means a smaller maximum demand for the same consumers, so a smaller (cheaper) plant is enough: again the cost per unit falls.
+Now follow the money:
 
-> **Remember:** for cheap energy, **both** the load factor and the diversity factor should be **high**.
+- A **high load factor** means more kWh are produced from the same plant. The fixed cost is the same, but it is shared by more units, so the cost per unit falls. (The restaurant that is full all day can charge less per meal.)
+- A **high diversity factor** means a smaller maximum demand for the same consumers, so a smaller (cheaper) plant is enough. The fixed cost itself falls, and again the cost per unit falls.
+
+```remember
+For cheap energy, **both** the load factor and the diversity factor should be **high**.
+```
 
 ## Summary of this topic
 
-| Factor | Formula | Range |
-|---|---|---|
-| Demand factor | MD ÷ connected load | ≤ 1 |
-| Load factor | average load ÷ MD | ≤ 1 |
-| Diversity factor | Σ individual MDs ÷ MD of group | ≥ 1 |
-| Capacity factor | average load ÷ plant capacity | ≤ load factor |
-| Utilisation factor | MD ÷ plant capacity | ≤ 1 |
+| Factor | Formula | Range | Why |
+|---|---|---|---|
+| Demand factor | MD ÷ connected load | ≤ 1 | never all ON together |
+| Load factor | average load ÷ MD | ≤ 1 | average ≤ largest value |
+| Diversity factor | Σ individual MDs ÷ MD of group | ≥ 1 | peaks come at different times |
+| Capacity factor | average load ÷ plant capacity | ≤ load factor | capacity ≥ MD |
+| Utilisation factor | MD ÷ plant capacity | ≤ 1 | plant built for at least the peak |
 
 - Energy = area under the load curve; average load = energy ÷ hours.
 - Capacity factor = load factor × utilisation factor.
@@ -476,9 +683,33 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="128.3" y="35.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">area = energy of the day</text>
 </svg>
 ', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps1-load-curves-factors') AND cs.slug = 'main'), 'c-ps1-factors', '<svg xmlns="http://www.w3.org/2000/svg" width="380" viewBox="0 0 380 345">
+<rect x="30.0" y="35.0" width="55.0" height="195.0" rx="0" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.25"/>
+<text x="57.0" y="25.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">150 MW</text>
+<text x="57.0" y="244.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">connected</text>
+<text x="57.0" y="258.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">load</text>
+<rect x="115.0" y="74.0" width="55.0" height="156.0" rx="0" stroke="#8e4ec6" stroke-width="1.6" fill="#8e4ec6" fill-opacity="0.25"/>
+<text x="142.0" y="64.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">120 MW</text>
+<text x="142.0" y="244.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">plant</text>
+<text x="142.0" y="258.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">capacity</text>
+<rect x="200.0" y="113.0" width="55.0" height="117.0" rx="0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.25"/>
+<text x="227.0" y="103.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">90 MW</text>
+<text x="227.0" y="244.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">maximum</text>
+<text x="227.0" y="258.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">demand</text>
+<rect x="285.0" y="159.8" width="55.0" height="70.2" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.25"/>
+<text x="312.0" y="149.8" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">54 MW</text>
+<text x="312.0" y="244.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">average</text>
+<text x="312.0" y="258.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">load</text>
+<line x1="20.0" y1="230.0" x2="360.0" y2="230.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="190.0" y="290.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">demand factor = 90 / 150 = 0.6</text>
+<text x="190.0" y="305.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">load factor = 54 / 90 = 0.6</text>
+<text x="190.0" y="320.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">plant capacity factor = 54 / 120 = 0.45</text>
+<text x="190.0" y="335.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">utilisation factor = 90 / 120 = 0.75</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps1-thermal-plants'), 1, 'Steam (thermal) power plants', '## The idea in one line
 
-A steam (thermal) power station burns coal to boil water, and the high-pressure steam spins a **turbine**, which drives the **alternator**. Most of India''s electricity still comes from coal plants, so this is the plant you must know best.
+A steam (thermal) power station burns coal to boil water, and the high-pressure steam spins a **turbine**, which drives the **alternator**. It is a giant pressure cooker whose whistle, instead of blowing off, pushes on the blades of a wheel. Most of India''s electricity still comes from coal plants, so this is the plant you must know best.
 
 ![Steam power plant: the water–steam loop, and the path of the flue gas](fig:c-ps1-thermal)
 
@@ -486,23 +717,43 @@ A steam (thermal) power station burns coal to boil water, and the high-pressure 
 
 The working fluid (water/steam) goes round a **closed loop**:
 
-1. **Feed pump:** pumps water from the condenser into the boiler at **high pressure**. *The pressure of the whole cycle is developed by the feed pump.* Pumping water (a liquid) needs very little work compared with what the turbine gives.
+1. **Feed pump:** pumps water from the condenser into the boiler at **high pressure**. *The pressure of the whole cycle is developed by the feed pump.*
 2. **Boiler:** heats the high-pressure water until it becomes steam (at constant pressure).
 3. **Superheater:** heats the steam further, **above its saturation temperature**, so it is completely dry.
 4. **Turbine:** the steam expands from high pressure to a very low pressure and its heat energy becomes mechanical work.
 5. **Condenser:** the exhaust steam is cooled by cooling water and turns back to water. This water goes back to the feed pump. The loop is complete.
 
-> **Remember the jobs:** pump → raises **pressure**; boiler → makes **steam**; superheater → raises **temperature** of steam; turbine → gives **work**; condenser → turns steam back to **water** at low pressure.
+```remember
+Pump → raises **pressure**; boiler → makes **steam**; superheater → raises **temperature** of steam; turbine → gives **work**; condenser → turns steam back to **water** at low pressure.
+```
+
+### Why pump water, and not steam?
+
+Why not just compress the exhaust steam and send it back to the boiler? Because squeezing a gas takes a great deal of work, while pushing a liquid takes very little. One kilogram of steam at the condenser fills a room-sized volume; one kilogram of water fills a one-litre bottle. Work to raise pressure is (volume) × (pressure rise), so pumping the tiny volume of water costs perhaps 1 % of what the turbine gives. That is the whole trick of the steam cycle: **expand a big volume (steam) to get work, then shrink it back to a small volume (water) by cooling, which costs no work, and pump the small volume**.
+
+### Why does the condenser throw away so much heat?
+
+To turn steam back into water we must take away its **latent heat** (about 2300 kJ for every kg). This heat cannot be avoided: without condensing, we would have to compress steam, which, as we just saw, would eat up the turbine''s work. And the condenser is cold (about 40 °C), so this heat is at too low a temperature to do useful work. It goes into the cooling water and then into the air at the cooling tower.
+
+That is why **the biggest loss in a steam plant is in the condenser**, about half of all the heat in the coal.
+
+![Where 100 units of coal heat go in a steam power station](fig:c-ps1-heat-flow)
+
+### Why does a vacuum in the condenser give more work?
+
+Water boils at 100 °C at normal air pressure, but at a lower temperature when the pressure is lower (that is why food cooks slowly in the hills). Cooling water at about 30 °C can condense steam at about 40 °C, and at 40 °C the steam pressure is only about **0.07 bar**, a strong vacuum.
+
+The turbine''s work comes from the steam falling from the boiler pressure to the exhaust pressure. Just as water falling from a greater height gives more energy, steam that can expand down to 0.07 bar instead of 1 bar gives noticeably more work from the same steam. So the condenser does two jobs: it **lowers the back pressure** (more work) and it **recovers the pure water** for re-use.
 
 ## The main parts and what each one does
 
 ### Coal handling and the furnace
 
-Coal is crushed and ground to fine powder (**pulverised**) in mills and blown into the furnace with air. Pulverised coal burns quickly and completely, like a gas.
+Coal is crushed and ground to fine powder (**pulverised**) in mills and blown into the furnace with air. A fine powder has a huge surface area touching the air, so it burns quickly and completely, like a gas. (A log burns slowly; sawdust blown into a flame burns in a flash.)
 
 ### Boiler
 
-Modern big stations use **water-tube boilers** (water inside the tubes, hot gases outside); they can work at very high pressure. In **fire-tube boilers** the hot gases go inside the tubes; they are small and low-pressure.
+Modern big stations use **water-tube boilers** (water inside the tubes, hot gases outside). A thin tube can hold very high pressure safely, just as a narrow pipe is harder to burst than a big drum, so water-tube boilers work at very high pressure. In **fire-tube boilers** the hot gases go inside the tubes and the water is in a big shell; they are small and low-pressure.
 
 **Requirements of a good boiler (exam list):**
 
@@ -516,24 +767,24 @@ Modern big stations use **water-tube boilers** (water inside the tubes, hot gase
 
 Raises the steam temperature above saturation. Superheated (dry) steam:
 
-- gives more work per kg of steam (higher efficiency);
-- does not condense inside the turbine too early, so the blades are not eroded by water drops.
+- gives more work per kg of steam. The reason is the same as for any heat engine: heat taken in at a **higher temperature** can be turned into work more completely (the best possible efficiency is $1 - T_{\text{cold}}/T_{\text{hot}}$, with temperatures in kelvin);
+- does not condense inside the turbine too early, so the blades are not eroded by water drops, which hit the fast-moving blades like sand-blasting.
 
 In **modern high-pressure utility boilers**, the latent heat of water becomes small at high pressure, so a large part of the heat goes into superheating. **More than 40 % of the total heat absorbed in making steam is taken up in the superheaters.**
 
-A **reheater** heats the steam again after it has passed the high-pressure part of the turbine. This also improves efficiency and keeps the steam dry.
+A **reheater** heats the steam again after it has passed the high-pressure part of the turbine. This also improves efficiency and keeps the steam dry in the last stages.
 
 ### Economiser
 
-The hot **flue gases** (the gases left after burning) still carry a lot of heat. The economiser uses them to **heat the feed water** before it enters the boiler. *The feed water coming to the economiser is heated by the flue gases.* This saves fuel ("economy").
+The hot **flue gases** (the gases left after burning) still carry a lot of heat. The economiser uses them to **heat the feed water** before it enters the boiler. *The feed water coming to the economiser is heated by the flue gases.* Heat that would have gone up the chimney is caught and put back, so less coal is burnt: hence the name "economy".
 
 ### Air preheater
 
-After the economiser, the flue gases heat the **air** going into the furnace. Hot air helps the coal burn better.
+After the economiser, the flue gases heat the **air** going into the furnace. Cold air would first have to be warmed up by the flame itself, cooling the flame; hot air lets the coal burn better and saves more fuel.
 
 ### Electrostatic precipitator (ESP)
 
-Indian coal has a lot of ash. Fine ash ("fly ash") is carried by the flue gases. Before the gases go up the chimney, the ESP gives the dust particles an electric charge and collects them on charged plates. *The electrostatic precipitator collects the dust (ash) particles from the flue gases.*
+Indian coal has a lot of ash. Fine ash ("fly ash") is carried by the flue gases. Before the gases go up the chimney, the ESP gives the dust particles an electric charge and collects them on plates of the opposite charge, the way a rubbed balloon picks up bits of paper. *The electrostatic precipitator collects the dust (ash) particles from the flue gases.*
 
 ### Draught system and chimney
 
@@ -541,37 +792,68 @@ Fans move the air and gases: the **forced draught (FD) fan** pushes air into the
 
 ### Condenser and cooling tower
 
-The condenser keeps a **vacuum** at the turbine exhaust. Low back pressure lets the steam expand further, so the turbine gives more work. It also recovers the pure water for re-use. The cooling water that takes heat from the condenser is cooled in a **cooling tower** (or taken from a river).
+The condenser keeps a **vacuum** at the turbine exhaust (see above). The cooling water that takes heat from the condenser is cooled in a **cooling tower** (or taken from a river).
 
 ### Ash handling, water treatment
 
-Bottom ash and fly ash are removed and disposed of. Feed water is treated to remove salts, which would form scale in the boiler tubes.
+Bottom ash and fly ash are removed and disposed of. Feed water is treated to remove salts, which would form scale in the boiler tubes. Scale is a poor conductor of heat, so the tube metal gets too hot and may burst.
 
 ## Efficiency, heat rate and coal consumption
 
 - **Thermal efficiency** (heat → mechanical work at the turbine shaft): about 30–40 %. Most of the heat is lost in the condenser.
 - **Electrical (generator) efficiency:** about 95–98 %.
-- **Overall efficiency** = thermal efficiency × electrical efficiency.
+- **Overall efficiency** = thermal efficiency × electrical efficiency (energy passes through both stages one after the other, so the fractions multiply).
 
-Useful conversions:
+### Where does 860 come from?
 
-$$1\ \text{kWh} = 3600\ \text{kJ} = 860\ \text{kcal}$$
+$$1\ \text{kWh} = 1000\ \text{W}\times3600\ \text{s} = 3\,600\,000\ \text{J} = 3600\ \text{kJ}$$
 
-**Coal needed per hour:**
+One kilocalorie is the heat that warms 1 kg of water by 1 °C, which is 4.186 kJ. So
 
+```formula
+$$1\ \text{kWh} = 3600\ \text{kJ} = \frac{3600}{4.186}\ \text{kcal} \approx 860\ \text{kcal}$$
+```
+
+### Coal needed per hour
+
+In one hour a station of $P$ kW sends out $P$ kWh. That is $860P$ kcal of electrical energy. With overall efficiency $\eta$, the coal must supply $860P/\eta$ kcal of heat. Each kg of coal gives CV kcal (its calorific value). So:
+
+```formula
 $$\text{coal (kg/h)} = \frac{P\ (\text{kW})\times 860}{\eta_{\text{overall}}\times\text{calorific value (kcal/kg)}}$$
+**Heat rate** = heat input per kWh $= 860/\eta$ kcal/kWh (or $3600/\eta$ kJ/kWh). A lower heat rate means a better plant.
+```
 
-because in one hour the station gives $P$ kWh of electrical energy, which needs $P\times860/\eta$ kcal of heat from the coal.
+```example Coal burnt per hour
+:::given
+A 50 MW station has an overall efficiency of 25 % and burns coal of calorific value 5000 kcal/kg.
+:::find
+Coal burnt per hour, and the heat rate.
+:::step Heat needed per hour
+50 000 kW × 860 / 0.25 = 43 000 000 / 0.25 = 172 000 000 kcal/h
+:::step Divide by the heat in each kg of coal
+172 000 000 / 5000 = 34 400 kg/h
+:::step Heat rate = 860 / η
+860 / 0.25 = 3440 kcal/kWh
+:::answer
+About **34.4 tonnes of coal per hour**; heat rate **3440 kcal/kWh**. Without a calculator: 860/0.25 = 3440 and 50 000/5000 = 10, so 3440 × 10 = 34 400 kg.
+```
 
-**Example 1.** A 50 MW station has an overall efficiency of 25 % and burns coal of calorific value 5000 kcal/kg. Coal per hour $= \dfrac{50\,000\times860}{0.25\times5000} = \dfrac{43\,000\,000}{1250} = 34\,400$ kg = 34.4 tonnes.
-
-**Without a calculator:** $860/0.25 = 3440$; $50\,000/5000 = 10$; so $3440\times10 = 34\,400$ kg.
-
-**Heat rate** = heat input per kWh $= 860/\eta$ kcal/kWh. A lower heat rate means a better plant. At 25 % efficiency the heat rate is 3440 kcal/kWh.
+```example Overall efficiency of a station
+:::given
+Boiler efficiency 85 %, turbine (thermal) efficiency 42 %, generator efficiency 97 %.
+:::find
+Overall efficiency.
+:::step The stages are in a chain, so multiply
+0.85 × 0.42 × 0.97 = 0.357 × 0.97 ≈ 0.346
+:::answer
+Overall efficiency ≈ **35 %**.
+```
 
 ## Supercritical plants
 
-Above the **critical point of water** (about 221 bar and 374 °C) water turns to steam **without boiling**: there is no separate water and steam. A **supercritical** boiler works above this pressure. It needs no steam drum (it is a "once-through" boiler).
+Above the **critical point of water** (about 221 bar and 374 °C) water turns to steam **without boiling**: there is no separate water and steam, no bubbles, it just gets thinner and thinner as it heats. A **supercritical** boiler works above this pressure. Since there is nothing to separate, it needs no steam drum (it is a "once-through" boiler).
+
+**Why is it more efficient?** In an ordinary boiler a big part of the heat goes in at the boiling temperature (about 300 °C at normal boiler pressure). In a supercritical boiler the steam reaches 540–600 °C and more of the heat goes in at high temperature. Heat taken in at a higher average temperature turns into work more completely ($1 - T_{\text{cold}}/T_{\text{hot}}$ again).
 
 Advantages:
 
@@ -579,13 +861,20 @@ Advantages:
 - so **less CO₂, SOx and NOx per kWh** and less ash;
 - coal burns more completely; exam lists also add that low-grade coal can be used.
 
-> **Trap:** emissions are **reduced**, never "completely eliminated". An option saying NOx is completely eliminated is false.
+```watchout
+Emissions are **reduced**, never "completely eliminated". An option saying NOx is completely eliminated is false.
+```
 
 India''s new coal units are mostly supercritical (660 MW and 800 MW units) and ultra-supercritical.
 
 ## Choosing the site (in short)
 
-Near the **coal supply** (pit-head plants) or a good rail link; plenty of **water** for the condenser; land for ash disposal; away from towns (pollution) but not too far from the load.
+Each point has a plain reason:
+
+- Near the **coal supply** (pit-head plants) or a good rail link: a 500 MW plant burns about 7000 tonnes of coal a day, so carrying coal far is costly.
+- Plenty of **water** for the condenser: half the coal''s heat goes into the cooling water.
+- Land for **ash disposal**: Indian coal can be 30–40 % ash.
+- Away from towns (pollution) but not too far from the load (transmission cost).
 
 ## Advantages and disadvantages
 
@@ -596,14 +885,15 @@ Near the **coal supply** (pit-head plants) or a good rail link; plenty of **wate
 | Large unit sizes (500–800 MW) | Low efficiency (35–40 %) |
 | Less space than hydro | Takes hours to start from cold: not good for sudden peaks |
 
-Because a big coal unit is slow to start and cheap to run at full load, it is best used as a **base load** plant.
+**Why slow to start?** A boiler holds hundreds of tonnes of thick steel and water. Heating them too fast would crack the thick metal, because the hot inside would expand before the cool outside. So it is warmed slowly, over hours. Because a big coal unit is slow to start and cheap to run at full load, it is best used as a **base load** plant.
 
 ## Summary of this topic
 
 - Feed pump builds the pressure; boiler makes steam; superheater raises its temperature; turbine gives work; condenser turns it back to water (keeps vacuum).
+- Biggest loss: the condenser (latent heat at low temperature). We pump water, not steam, because pumping a liquid costs almost nothing.
 - Economiser: flue gas heats feed water. Air preheater: flue gas heats air. ESP: removes dust (fly ash) from flue gas.
-- Coal per hour $= P\times860/(\eta\times\text{CV})$; overall η = thermal η × generator η.
-- Supercritical: above 221 bar, once-through, higher efficiency, lower emissions (not zero).
+- 1 kWh = 3600 kJ = 860 kcal. Coal per hour $= P\times860/(\eta\times\text{CV})$; overall η = product of the stage efficiencies.
+- Supercritical: above 221 bar, once-through, higher efficiency (heat taken in at higher temperature), lower emissions (not zero).
 
 ## How the exam asks it
 
@@ -661,9 +951,26 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="190.0" y="362.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(ESP) → chimney</text>
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps1-thermal-plants') AND cs.slug = 'main'), 'c-ps1-heat-flow', '<svg xmlns="http://www.w3.org/2000/svg" width="380" viewBox="0 0 380 230">
+<rect x="20.0" y="60.0" width="176.8" height="50.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.35"/>
+<text x="108.4" y="85.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">52</text>
+<rect x="196.8" y="60.0" width="34.0" height="50.0" rx="0" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.35"/>
+<text x="213.8" y="85.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">10</text>
+<rect x="230.8" y="60.0" width="10.2" height="50.0" rx="0" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.35"/>
+<rect x="241.0" y="60.0" width="119.0" height="50.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.35"/>
+<text x="300.5" y="85.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">35</text>
+<text x="190.0" y="30.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">100 units of heat from the coal</text>
+<line x1="20.0" y1="45.0" x2="351.0" y2="45.0" stroke="currentColor" stroke-width="1.2"/><polygon points="360.0,45.0 351.0,49.0 351.0,41.0" fill="currentColor"/>
+<text x="20.0" y="135.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">52: warm cooling water (the latent heat</text>
+<text x="20.0" y="152.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">     given up when steam turns back to water)</text>
+<text x="20.0" y="169.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">10: hot flue gas up the chimney, ash, radiation</text>
+<text x="20.0" y="186.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">3: friction, pumps and other plant use</text>
+<text x="20.0" y="203.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">35: electrical energy sent out</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps1-hydro-plants'), 1, 'Hydroelectric power plants', '## The idea in one line
 
-Water stored at a height has **potential energy**. In a hydroelectric (hydel) plant the water falls through a pipe, spins a **water turbine**, and the turbine drives the alternator. No fuel is burnt.
+Water stored at a height has **potential energy**. In a hydroelectric (hydel) plant the water falls through a pipe, spins a **water turbine**, and the turbine drives the alternator. No fuel is burnt: the sun lifts the water for free (it evaporates the sea and drops it as rain on the hills), and we collect the energy on its way back down.
 
 ![Hydro plant: the path of water from the reservoir to the tail race](fig:c-ps1-hydro)
 
@@ -671,42 +978,85 @@ Water stored at a height has **potential energy**. In a hydroelectric (hydel) pl
 
 Let $Q$ = flow of water (discharge) in m³/s and $H$ = head (the height through which the water falls) in m.
 
-Each second, a mass $\rho Q$ kg of water falls through $H$ metres, so the power given by the water is
+![Side view of a hydro plant: the head H is the height from the reservoir level to the tail race level](fig:c-ps1-penstock)
 
+**Building the formula.** Lifting a mass $m$ through a height $H$ stores energy $mgH$. When it falls back it gives this energy out. Now count one second:
+
+1. In one second, a volume $Q$ m³ of water passes through the turbine.
+2. Its mass is $\rho Q$ kg (water: $\rho = 1000$ kg/m³, so 1 m³ = 1000 kg).
+3. This mass falls through $H$ metres, so the energy given in one second is $\rho Q \cdot g \cdot H$ joules.
+4. Energy per second is power.
+
+```formula
 $$P = \rho\,g\,Q\,H \ \text{watts}$$
-
 With $\rho = 1000$ kg/m³ and $g = 9.81$ m/s²:
-
-$$P = 9.81\,Q\,H \ \text{kW} \qquad\text{and the electrical output is}\qquad P_e = 9.81\,Q\,H\,\eta \ \text{kW}$$
-
+$$P = 9.81\,Q\,H \ \text{kW}, \qquad P_e = 9.81\,Q\,H\,\eta \ \text{kW}$$
 where $\eta$ is the overall efficiency (turbine × generator, about 0.8–0.9).
+```
 
-> **Remember:** the output of a hydro plant depends on **head, discharge and efficiency**. Not on the dam type or the catchment directly.
+(The "1000" of $\rho$ turns watts into kilowatts, which is why the kW formula has just 9.81.)
 
-**Example 1.** $Q = 100$ m³/s, $H = 50$ m, $\eta = 0.8$.
-$P_e = 9.81\times100\times50\times0.8 = 39\,240$ kW $\approx 39$ MW.
+```remember
+The output of a hydro plant depends on **head, discharge and efficiency**. Not on the dam type or the catchment directly.
+```
 
-**Without a calculator:** take $g \approx 10$: $10\times100\times50\times0.8 = 40\,000$ kW, then take off 2 % (because 9.81 is about 2 % less than 10): about 39 000 kW.
+```example Output of a plant
+:::given
+$Q = 100$ m³/s, $H = 50$ m, $\eta = 0.8$.
+:::find
+Electrical output.
+:::step P = 9.81 Q H η
+9.81 × 100 × 50 × 0.8 = 9.81 × 4000
+:::answer
+$P_e = 39\,240$ kW ≈ **39 MW**. Without a calculator: take g ≈ 10 to get 40 000 kW, then take off 2 % (9.81 is about 2 % less than 10): about 39 000 kW.
+```
 
-**Example 2.** How much water per second does a 100 MW plant need with a 200 m head and 90 % efficiency?
-$Q = \dfrac{100\,000}{9.81\times200\times0.9} \approx \dfrac{100\,000}{1766} \approx 57$ m³/s.
+```example Water needed for 100 MW
+:::given
+Output 100 MW, head 200 m, efficiency 90 %.
+:::find
+Discharge $Q$.
+:::step Turn the formula round
+Q = P / (9.81 H η) = 100 000 / (9.81 × 200 × 0.9)
+:::step Bottom line
+9.81 × 180 ≈ 1766
+:::answer
+$Q \approx 100\,000 / 1766 \approx$ **57 m³/s**.
+```
 
-> **Trap:** questions sometimes give extra data such as the **area of the reservoir** or the catchment. The *power* needs only $Q$ and $H$ (and $\eta$). The reservoir area matters for how long the water lasts (energy stored), not for the power.
+```watchout
+Questions sometimes give extra data such as the **area of the reservoir** or the catchment. The *power* needs only $Q$ and $H$ (and $\eta$). The reservoir area matters for how long the water lasts (energy stored), not for the power.
+```
 
 ## The parts of a hydro plant
 
 - **Catchment area:** the whole area whose rain flows into the river at the dam.
-- **Reservoir and dam:** store water and create the head. A **spillway** lets extra flood water pass safely.
-- **Intake / head works:** with gates and trash racks (screens to stop debris).
+- **Reservoir and dam:** store water and create the head. A **spillway** lets extra flood water pass safely over or around the dam, so the dam is never over-topped.
+- **Intake / head works:** with gates and trash racks (screens to stop logs and debris from reaching the turbine).
 - **Penstock:** the large pipe that brings water from the reservoir (or the forebay) down to the turbine.
-- **Surge tank:** an open tank on the pipeline just before the penstock. When the load suddenly falls and the turbine gates close, the moving water would give a big pressure rise (**water hammer**) that can burst the penstock. The surge tank takes this rising water. When the load suddenly rises, it supplies extra water at once.
+- **Surge tank:** an open, tall tank on the pipeline just before the penstock (explained below).
 - **Turbine and alternator** in the power house.
-- **Draft tube:** a widening pipe from the outlet of a reaction turbine down to the tail race. It lets the turbine be placed above the tail race level without losing head, and recovers some kinetic energy of the leaving water.
+- **Draft tube:** a widening pipe from the outlet of a reaction turbine down to the tail race (explained below).
 - **Tail race:** the channel that takes the used water back to the river.
+
+### Why the surge tank? (water hammer)
+
+A long pipe full of water is like a long, heavy train moving at speed. Suppose the load suddenly falls and the turbine gates close quickly. The water column must stop. Stopping a huge moving mass in a short time needs a huge force (force = change of momentum ÷ time). That force appears as a sudden, very high **pressure rise** at the gate end of the pipe: the bang you hear when a tap is shut quickly at home, but on the scale of thousands of tonnes. This is **water hammer**, and it can burst the penstock.
+
+The surge tank gives the moving water somewhere to go. When the gates close, the water simply rises up the open tank and slows down gently, like a train running up a slope instead of hitting a wall. When the load suddenly rises and the turbine wants more water at once, the tank supplies it from its own store while the long column speeds up.
+
+### Why the draft tube?
+
+The water leaving a reaction turbine still moves fast, and that kinetic energy would be wasted. The draft tube **widens** downward. A wider pipe means slower water (the same flow through a bigger area), and slowing the water turns its kinetic energy back into pressure, which creates a **suction** just below the runner. Two gains:
+
+1. Some of the leaving kinetic energy is recovered.
+2. The turbine can be placed a few metres **above** the tail race (dry and easy to reach) **without losing that height** of head, because the suction "pulls" the water down the last few metres.
 
 ## Types of hydro plants
 
 ### By the head
+
+![Which turbine suits which head, with the specific speed of each](fig:c-ps1-turbine-heads)
 
 | Head | Typical range | Turbine |
 |---|---|---|
@@ -716,14 +1066,16 @@ $Q = \dfrac{100\,000}{9.81\times200\times0.9} \approx \dfrac{100\,000}{1766} \ap
 
 (Books give slightly different limits. What matters is the order: Kaplan for low head, Francis for medium, Pelton for high.)
 
+**Why does a low head need a big flow?** From $P = 9.81QH\eta$, to get the same power from a small $H$ you must pass a large $Q$. So low-head plants are big, wide river plants; high-head plants in the mountains use a thin stream falling a long way.
+
 ### By the storage of water
 
 1. **Run-of-river plant without pondage:** uses the river flow as it comes; no storage. Output depends on the day''s flow. When the river is low, output falls. Useful as **base load** in the season of good flow.
 2. **Run-of-river plant with pondage:** a small **pond** behind a weir stores water for a few hours or days. Water saved during low-load hours is used during peak hours. **Pondage increases the firm capacity** of the plant, and the plant can take part of the peak load.
 3. **Storage (reservoir) plant:** a big reservoir stores water from the rainy season for the whole year. Output can be controlled, so these plants are excellent for following load and for **peaks**.
-4. **Pumped storage plant:** has an upper and a lower reservoir. During off-peak hours (cheap surplus power at night or solar noon) the machines **pump** water up; during **peak** hours the water runs back down to generate. It is a giant battery and a typical **peak load** plant.
+4. **Pumped storage plant:** has an upper and a lower reservoir. During off-peak hours (cheap surplus power at night or solar noon) the machines **pump** water up; during **peak** hours the water runs back down to generate. It is a giant battery and a typical **peak load** plant. It loses about a quarter of the energy in the round trip, but it buys cheap night power and sells costly peak power, so it pays.
 
-**Firm capacity** = the power that the plant can supply **at all times**, even in the driest period. It is fixed by the minimum river flow. Pondage or storage raises it.
+**Firm capacity** = the power that the plant can supply **at all times**, even in the driest period. It is fixed by the minimum river flow. Pondage or storage raises it, because water saved from the good hours can top up the bad hours.
 
 ## Water turbines
 
@@ -732,23 +1084,41 @@ $Q = \dfrac{100\,000}{9.81\times200\times0.9} \approx \dfrac{100\,000}{1766} \ap
 - **Impulse turbine (Pelton wheel):** all the head is turned into a high-speed **jet** of water in a nozzle. The jet strikes buckets on the wheel in open air at **atmospheric pressure**. The runner is not full of water. Used for **high head, low flow**.
 - **Reaction turbine (Francis, Kaplan):** the runner is **completely filled with (embedded in) water** inside a closed casing. The water pressure drops as it passes through the runner, and this **pressure drop** (plus the change of velocity) drives the runner. A draft tube is used. Used for **medium and low heads, large flows**.
 
-> **Trap:** "reaction turbines are used for high head and low flow" is **false**. High head–low flow is Pelton (impulse). Reaction turbines (Francis, Kaplan) suit lower heads and larger flows.
+**Why Pelton for high head?** A falling body gains speed $v = \sqrt{2gH}$. At 400 m head the jet leaves the nozzle at about $\sqrt{2\times9.81\times400} \approx 89$ m/s. A thin, very fast jet hitting cups is a simple, efficient way to use it. At a low head the jet would be slow, and to get any power you would need a huge flow, far too much for a few nozzles; you would rather let the water flow through the whole runner, which is what a reaction turbine does.
+
+```watchout
+"Reaction turbines are used for high head and low flow" is **false**. High head–low flow is Pelton (impulse). Reaction turbines (Francis, Kaplan) suit lower heads and larger flows.
+```
 
 ### Kaplan turbine
 
-An axial-flow reaction turbine (like a ship''s propeller) with a **high degree of reaction** and **adjustable runner blades**. The blade angle changes with the load, so it keeps a good efficiency when the head and flow vary. It is the right choice for **low and varying heads** with large flows.
+An axial-flow reaction turbine (like a ship''s propeller) with a **high degree of reaction** and **adjustable runner blades**. The blade angle changes with the load, so it keeps a good efficiency when the head and flow vary: like changing gear on a bicycle when the road changes. It is the right choice for **low and varying heads** with large flows.
 
 ### Francis turbine
 
 A mixed-flow (radial-to-axial) reaction turbine for **medium heads**. The most widely used turbine in the world.
 
-### Specific speed
+### Specific speed: where the formula comes from
 
-The **specific speed** $N_s$ of a turbine is the speed of a geometrically similar turbine that would give 1 metric horsepower (or 1 kW) under 1 m head. It tells us the turbine type:
+Engineers want one number that says "what shape of turbine suits this job", whatever its size. That number is the specific speed. We can build it from two simple facts about turbines of the same shape (geometrically similar) but different sizes $D$:
 
+1. **Speed.** The water''s speed is set by the head: $v \propto \sqrt{H}$ (from $v = \sqrt{2gH}$). For the same shape, the blade tip must move at a fixed fraction of this speed. Tip speed $= \pi D N/60$, so $DN \propto \sqrt H$, giving
+$$N \propto \frac{\sqrt H}{D}$$
+2. **Power.** Flow = area × speed, so $Q \propto D^2\sqrt H$. Power $\propto QH$, so
+$$P \propto D^2 H^{3/2}$$
+
+Now remove the size $D$. From fact 2, $D \propto \dfrac{\sqrt P}{H^{3/4}}$. Put this in fact 1:
+
+$$N \propto \sqrt H\cdot\frac{H^{3/4}}{\sqrt P} = \frac{H^{5/4}}{\sqrt P} \quad\Rightarrow\quad \frac{N\sqrt P}{H^{5/4}} = \text{constant for one shape}$$
+
+That constant is the specific speed. It does not depend on the size, only on the **shape**, so it tells the turbine type.
+
+```formula
 $$N_s = \frac{N\sqrt{P}}{H^{5/4}}$$
+$N$ in rpm, $P$ the output (metric hp or kW), $H$ the head in metres. ($5/4 = 1.25$.)
+```
 
-where $N$ is in rpm, $P$ is the output and $H$ the head in metres. ($5/4 = 1.25$.)
+The **specific speed** is the speed of a geometrically similar turbine that would give 1 metric horsepower (or 1 kW) under 1 m head (put $P = 1$, $H = 1$ in the formula and $N_s = N$).
 
 | Turbine | Specific speed (metric units, approx.) |
 |---|---|
@@ -756,9 +1126,20 @@ where $N$ is in rpm, $P$ is the output and $H$ the head in metres. ($5/4 = 1.25$
 | Francis | about 60–300 |
 | Kaplan | about 300–1000 |
 
-Low head → high specific speed (Kaplan); high head → low specific speed (Pelton).
+Low head → high specific speed (Kaplan); high head → low specific speed (Pelton). You can see this in the formula: $H$ is in the denominator, so a big head gives a small $N_s$.
 
-**How to remember the power of $H$:** a bigger head gives a smaller $N_s$, so $H$ is in the **denominator**; its power is **5/4** (not 2.25, not 3/2).
+```example Choosing the turbine
+:::given
+A turbine runs at 300 rpm, gives 1000 kW under a head of 16 m.
+:::find
+Its specific speed and type.
+:::step Head to the power 5/4
+$16^{5/4} = (16^{1/4})^5 = 2^5 = 32$
+:::step Put in the formula
+N_s = 300 × √1000 / 32 ≈ 300 × 31.6 / 32 ≈ 296
+:::answer
+$N_s \approx$ **296**: at the top of the Francis range and close to Kaplan. With only 16 m of head, a **Kaplan** (or a fast Francis) suits it.
+```
 
 ## Advantages and disadvantages of hydro plants
 
@@ -769,15 +1150,16 @@ Low head → high specific speed (Kaplan); high head → low specific speed (Pel
 | Long life, simple, reliable | Usually far from the load: long lines needed |
 | No smoke; also gives irrigation and flood control | Long construction time; land under water |
 
+**Why does hydro start so fast?** There is nothing to heat. Open the gates and the water turns the wheel. A coal unit must warm hundreds of tonnes of steel slowly; a hydro unit can go from standstill to full load in a few minutes. That makes hydro the best plant for sudden peaks and for frequency control.
+
 In Assam, for example, APGCL runs the Karbi Langpi hydro project in Karbi Anglong.
 
 ## Summary of this topic
 
-- $P = 9.81\,Q\,H\,\eta$ kW: output depends on head, discharge and efficiency.
-- Surge tank: protects penstock from water hammer. Draft tube: on reaction turbines, recovers head and kinetic energy.
-- Pelton (impulse, high head); Francis (reaction, medium head); Kaplan (reaction, low varying head, adjustable blades).
-- Reaction turbine: runner fully immersed, driven by pressure drop. Impulse: free jet at atmospheric pressure.
-- $N_s = N\sqrt P / H^{5/4}$.
+- $P = \rho gQH$ comes from $mgH$ per second: $P = 9.81\,Q\,H\,\eta$ kW. Output depends on head, discharge and efficiency.
+- Surge tank: gives the moving water column somewhere to go, so a sudden gate closing does not burst the penstock (water hammer). Draft tube: widening outlet of a reaction turbine; recovers kinetic energy and lets the turbine sit above the tail race.
+- Pelton (impulse, high head, fast jet $\sqrt{2gH}$); Francis (reaction, medium head); Kaplan (reaction, low varying head, adjustable blades).
+- $N_s = N\sqrt P / H^{5/4}$, from $N \propto \sqrt H/D$ and $P \propto D^2H^{3/2}$.
 - Pondage increases firm capacity. Pumped storage = peak load plant.
 
 ## How the exam asks it
@@ -816,17 +1198,95 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="190.0" y="334.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">H = head: height of the water level above the turbine</text>
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps1-hydro-plants') AND cs.slug = 'main'), 'c-ps1-penstock', '<svg xmlns="http://www.w3.org/2000/svg" width="390" viewBox="0 0 390 310">
+<polygon points="10.0,60.0 120.0,60.0 120.0,220.0 10.0,220.0" stroke="#2f6bff" stroke-width="0" fill="#2f6bff" fill-opacity="0.18"/>
+<line x1="10.0" y1="60.0" x2="120.0" y2="60.0" stroke="#2f6bff" stroke-width="2"/>
+<polygon points="120.0,40.0 140.0,40.0 160.0,220.0 120.0,220.0" stroke="currentColor" stroke-width="1.4" fill="#8a8f98" fill-opacity="0.35"/>
+<text x="60.0" y="50.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">reservoir</text>
+<text x="142.0" y="30.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">dam</text>
+<polyline points="140.0,175.0 210.0,175.0 300.0,245.0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="140.0,190.0 205.0,190.0 292.0,257.0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<rect x="196.0" y="95.0" width="20.0" height="80.0" rx="0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<line x1="196.0" y1="120.0" x2="216.0" y2="120.0" stroke="#2f6bff" stroke-width="2"/>
+<text x="242.0" y="100.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">surge tank</text>
+<rect x="292.0" y="228.0" width="60.0" height="44.0" rx="0" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.15"/>
+<circle cx="318.0" cy="252.0" r="10.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="322.0" y="220.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">turbine</text>
+<polygon points="352.0,262.0 380.0,262.0 380.0,285.0 292.0,285.0 292.0,272.0 352.0,272.0" stroke="#2f6bff" stroke-width="0" fill="#2f6bff" fill-opacity="0.18"/>
+<line x1="352.0" y1="262.0" x2="380.0" y2="262.0" stroke="#2f6bff" stroke-width="2"/>
+<text x="366.0" y="296.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">tail race</text>
+<line x1="30.0" y1="60.0" x2="30.0" y2="262.0" stroke="#e5484d" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="30.0" y1="262.0" x2="352.0" y2="262.0" stroke="#e5484d" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="40.0" y1="160.0" x2="40.0" y2="71.0" stroke="#e5484d" stroke-width="1.6"/><polygon points="40.0,62.0 44.0,71.0 36.0,71.0" fill="#e5484d"/>
+<line x1="40.0" y1="160.0" x2="40.0" y2="251.0" stroke="#e5484d" stroke-width="1.6"/><polygon points="40.0,260.0 36.0,251.0 44.0,251.0" fill="#e5484d"/>
+<text x="52.0" y="160.0" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">H</text>
+<text x="190.0" y="238.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">penstock</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps1-hydro-plants') AND cs.slug = 'main'), 'c-ps1-turbine-heads', '<svg xmlns="http://www.w3.org/2000/svg" width="380" viewBox="0 0 380 200">
+<line x1="30.0" y1="150.0" x2="358.0" y2="150.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="30.0" y1="146.0" x2="30.0" y2="154.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="30.0" y="167.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="136.7" y1="146.0" x2="136.7" y2="154.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="136.7" y="167.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">10</text>
+<line x1="187.6" y1="146.0" x2="187.6" y2="154.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="187.6" y="167.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">30</text>
+<line x1="243.3" y1="146.0" x2="243.3" y2="154.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="243.3" y="167.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">100</text>
+<line x1="294.2" y1="146.0" x2="294.2" y2="154.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="294.2" y="167.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">300</text>
+<line x1="350.0" y1="146.0" x2="350.0" y2="154.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="350.0" y="167.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1000</text>
+<text x="190.0" y="188.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">head H (metres, log scale)</text>
+<rect x="62.1" y="40.0" width="125.4" height="26.0" rx="4" stroke="#0f9d9a" stroke-width="1.6" fill="#0f9d9a" fill-opacity="0.25"/>
+<text x="124.8" y="53.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">Kaplan</text>
+<text x="191.6" y="53.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">Ns 300-1000</text>
+<rect x="187.6" y="75.0" width="106.7" height="26.0" rx="4" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.25"/>
+<text x="240.9" y="88.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">Francis</text>
+<text x="298.2" y="88.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">Ns 60-300</text>
+<rect x="294.2" y="110.0" width="55.8" height="26.0" rx="4" stroke="#8e4ec6" stroke-width="1.6" fill="#8e4ec6" fill-opacity="0.25"/>
+<text x="322.1" y="123.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">Pelton</text>
+<text x="290.2" y="123.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">Ns 10-35</text>
+<text x="190.0" y="15.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">low head, big flow  →  high head, small flow</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps1-nuclear-gas-diesel'), 1, 'Nuclear, gas turbine and diesel plants', '## Nuclear power plants
 
 ### Where the energy comes from: fission
 
-When a slow neutron hits a nucleus of **uranium-235**, the nucleus splits (**fission**) into two smaller nuclei. A little mass disappears and appears as a huge amount of heat ($E = mc^2$). Each fission also throws out **2 or 3 new neutrons**. These can split more U-235 nuclei, which give more neutrons, and so on: a **chain reaction**.
+When a slow neutron hits a nucleus of **uranium-235**, the nucleus splits (**fission**) into two smaller nuclei. If you weigh the pieces, they come to a little **less** than the uranium and neutron you started with. That "missing" mass has become a huge amount of heat, by Einstein''s $E = mc^2$.
+
+**How huge?** $c = 3\times10^8$ m/s, so $c^2 = 9\times10^{16}$. Losing just **one gram** of mass ($10^{-3}$ kg) gives $9\times10^{13}$ J, about 25 million kWh. A coal fire also loses mass when it burns, but so little that we never notice; in fission the lost fraction is about a million times bigger.
 
 One kilogram of U-235 gives about as much heat as roughly 2–3 million kilograms of coal. That is why a nuclear station needs very little fuel.
 
-In a reactor the chain reaction must stay **steady**: on average exactly one neutron from each fission should cause the next fission. The parts of the reactor are designed for this.
+### The chain reaction
+
+Each fission also throws out **2 or 3 new neutrons**. These can split more U-235 nuclei, which give more neutrons, and so on: a **chain reaction**, like one rumour told to three people, each of whom tells three more.
+
+![One neutron splits a U-235 nucleus and frees 2 or 3 new neutrons, each of which can split another nucleus](fig:c-ps1-chain)
+
+Engineers describe this with one number, the **multiplication factor $k$**: the number of neutrons in one "generation" divided by the number in the generation before.
+
+```definition
+- $k < 1$ (subcritical): the reaction dies out.
+- $k = 1$ (critical): each fission causes exactly one more fission; the heat output is **steady**. This is how a reactor runs.
+- $k > 1$ (supercritical): the reaction grows; the power rises (used for a short time when raising the power).
+```
+
+Out of the 2–3 neutrons born in each fission, some escape from the core, some are absorbed by other materials, and exactly one (on average) must go on to cause the next fission. The parts of the reactor are designed to keep this balance.
+
+### Why the neutrons must be slowed down
+
+The neutrons are born very fast (about 20 000 km/s). A fast neutron rushes past a U-235 nucleus without being caught, like a cricket ball flung so fast past a fielder that he cannot hold it. A **slow** ("thermal") neutron lingers near the nucleus and is far more likely to be captured and cause fission. So most reactors **slow the neutrons down** with a **moderator**.
+
+**What makes a good moderator?** A neutron slows down by bouncing off nuclei. Think of snooker: when the white ball hits another ball **of the same weight** head-on, the white ball stops dead and gives all its speed away. If it hits a heavy steel ball, it just bounces back with nearly its full speed. So the best moderators have **light** nuclei (close to the neutron''s mass): hydrogen in water, deuterium in heavy water, carbon in graphite, beryllium.
+
+**Why can India''s reactors use natural uranium?** Natural uranium has only about 0.7 % U-235; the rest is U-238, which does not fission with slow neutrons. With so little U-235, there are only just enough neutrons to keep $k = 1$, so we cannot afford to lose any. Ordinary water is a good moderator, but its hydrogen also **absorbs** quite a few neutrons. Heavy water (D₂O) slows neutrons nearly as well but absorbs **very few**. So with a heavy-water moderator, natural uranium can keep the chain going; with ordinary water, the uranium must first be **enriched** (more U-235 put in), which is costly.
 
 ### Parts of a nuclear reactor
+
+![A pressurised water reactor: fuel and moderator in the core, control rods from above, the primary loop to the steam generator](fig:c-ps1-reactor)
 
 | Part | Job | Materials |
 |---|---|---|
@@ -837,18 +1297,22 @@ In a reactor the chain reaction must stay **steady**: on average exactly one neu
 | **Reflector** | Sends escaping neutrons back into the core | Beryllium, graphite |
 | **Shielding** | Protects people from radiation | Thick concrete, lead, steel |
 
-> **Remember:** the moderator **slows** neutrons; the control rods **absorb** them. Pushing the rods deeper absorbs more neutrons and slows the reaction; pulling them out speeds it up.
+```remember
+The moderator **slows** neutrons; the control rods **absorb** them. Pushing the rods deeper absorbs more neutrons, lowers $k$ and slows the reaction; pulling them out raises $k$ and speeds it up.
+```
 
-> **Trap:** heavy water and beryllium are **moderators** (beryllium also a reflector), not control materials. Thorium is a **fuel** (fertile). Boron and cadmium are the control materials.
+```watchout
+Heavy water and beryllium are **moderators** (beryllium also a reflector), not control materials. Thorium is a **fuel** (fertile). Boron and cadmium are the control materials: they "swallow" neutrons greedily.
+```
 
-The heat from the coolant makes steam in a **heat exchanger (steam generator)**, and from there the plant is like a steam station: turbine, alternator, condenser.
+The heat from the coolant makes steam in a **heat exchanger (steam generator)**, and from there the plant is like a steam station: turbine, alternator, condenser. The water that passes through the core is kept in its own closed loop, so the radioactive water never reaches the turbine (in a PWR).
 
 ### Types of reactors (in short)
 
-- **PWR (pressurised water reactor):** ordinary water as moderator and coolant, kept under high pressure so it does not boil; enriched uranium.
-- **BWR (boiling water reactor):** water boils in the core itself and the steam goes straight to the turbine.
+- **PWR (pressurised water reactor):** ordinary water as moderator and coolant, kept under high pressure (about 155 bar) so it does not boil even at about 320 °C; enriched uranium. A pressure cooker works the same way: higher pressure, higher boiling point.
+- **BWR (boiling water reactor):** water boils in the core itself and the steam goes straight to the turbine. Simpler, but the turbine becomes slightly radioactive.
 - **PHWR (pressurised heavy water reactor):** **natural uranium** with **heavy water** as moderator and coolant. Most Indian reactors are PHWRs (the first stage of India''s three-stage nuclear programme).
-- **FBR (fast breeder reactor):** **no moderator** (it uses fast neutrons), liquid **sodium** coolant. It "breeds" new fuel (Pu-239 from U-238) while working.
+- **FBR (fast breeder reactor):** **no moderator** (it uses fast neutrons), liquid **sodium** coolant (water would slow the neutrons, so it cannot be used). It "breeds" new fuel (Pu-239 from U-238) while working: the U-238 that is useless in other reactors catches fast neutrons and turns into plutonium.
 
 ### Advantages and disadvantages
 
@@ -859,32 +1323,66 @@ The heat from the coolant makes steam in a **heat exchanger (steam generator)**,
 | Large output from a small site | Cannot change its output quickly; needs a steady load |
 | Can be built far from coal mines | Needs skilled staff; must be away from towns |
 
-A nuclear plant has very high fixed cost and very low running cost, and it should run steadily: it is a **base load** plant.
+A nuclear plant has very high fixed cost and very low running cost, and it should run steadily: it is a **base load** plant. (Why run it all the time? If you have paid a fortune for a machine whose running cost is almost nothing, every hour it stands idle wastes money.)
 
 Note: uranium is a mineral that will run out, so nuclear energy is **not** a renewable source (even though it is low-carbon).
 
 ## Gas turbine power plants
 
-A gas turbine works on the **Brayton (Joule) cycle**:
+A gas turbine works on the **Brayton (Joule) cycle**. A jet engine of an aeroplane is the same machine.
+
+![Gas turbine on one shaft, and the combined cycle that uses its hot exhaust](fig:c-ps1-gas-turbine)
 
 1. A **compressor** compresses air.
 2. In the **combustion chamber**, fuel (natural gas or oil) burns in this air.
 3. The very hot, high-pressure gases expand through the **turbine**, which drives both the compressor and the alternator.
 4. The exhaust leaves at about 500–600 °C.
 
+**Why is a simple gas turbine not very efficient?** Two reasons, both visible in the figure:
+
+1. The compressor must squeeze **air**, a gas. As we saw for the steam plant, compressing a gas takes a lot of work: about **two-thirds** of the turbine''s work goes straight back into the compressor. Only the remaining third is left for the alternator.
+2. The exhaust leaves at 500–600 °C, carrying a lot of heat out into the air.
+
 Features:
 
-- **Starts very quickly** (a few minutes) and takes load fast.
+- **Starts very quickly** (a few minutes) and takes load fast: there is no big boiler to warm.
 - Small, light, **low capital cost**, little water needed.
 - **High fuel cost** (gas/oil) and low efficiency in simple (open) cycle, about 25–35 %.
 
 So the open-cycle gas turbine is the classic **peak load** plant.
 
-**Combined cycle:** the hot exhaust of the gas turbine is used in a waste-heat boiler (HRSG) to make steam for a steam turbine. The overall efficiency rises to about 50–60 %. A combined-cycle plant can be used for base or intermediate load.
+### Combined cycle, and why its efficiency adds up
+
+The hot exhaust of the gas turbine goes to a waste-heat boiler (**HRSG**, heat recovery steam generator) to make steam for a steam turbine. Let us see what that does to the efficiency.
+
+Take 100 units of fuel heat:
+
+1. The gas turbine turns $\eta_1$ of it into work: $100\eta_1$.
+2. The rest, $100(1 - \eta_1)$, leaves as hot exhaust (assume it all reaches the HRSG).
+3. The steam cycle turns $\eta_2$ of **that** into work: $100(1-\eta_1)\eta_2$.
+
+```formula
+$$\eta_{\text{combined}} = \eta_1 + \eta_2(1 - \eta_1)$$
+```
+
+```example Combined-cycle efficiency
+:::given
+Gas turbine efficiency 35 %; the steam cycle turns 30 % of the exhaust heat into work.
+:::find
+Overall efficiency of the combined cycle.
+:::step Work from the gas turbine
+0.35 of the fuel heat
+:::step Heat left in the exhaust, then work from the steam cycle
+(1 − 0.35) × 0.30 = 0.65 × 0.30 = 0.195
+:::answer
+η = 0.35 + 0.195 = **0.545, about 55 %**. Two modest machines in series beat either one alone, because the second one feeds on what the first threw away.
+```
+
+A combined-cycle plant can be used for base or intermediate load.
 
 ## Diesel power plants
 
-A diesel engine drives an alternator.
+A diesel engine drives an alternator. In a diesel engine, air is squeezed so hard in the cylinder that it gets hot enough to light the fuel sprayed into it: no spark plug is needed (compression ignition).
 
 - **Quick start** (a minute or two), simple, small and easy to install anywhere.
 - **Fuel (diesel oil) is costly**, and the capacity is small (a few MW).
@@ -900,11 +1398,14 @@ A diesel engine drives an alternator.
 | Gas turbine | Low | High | Minutes | Peak load |
 | Diesel | Low | Highest | Minutes | Standby / peak (small) |
 
+Read the table as one rule: **high capital + low running cost → run it all the time (base)**; **low capital + high running cost → run it only when needed (peak)**. The next topic shows why this is the cheapest way.
+
 ## Summary of this topic
 
-- Fission of U-235 by slow neutrons; chain reaction.
-- Moderator slows neutrons (heavy water, graphite, water); control rods absorb neutrons (boron, cadmium); coolant carries heat (water, CO₂, sodium).
-- India: PHWR (natural uranium + heavy water); FBR has no moderator.
+- Fission of U-235 by slow neutrons; lost mass becomes heat ($E = mc^2$); chain reaction kept steady at $k = 1$.
+- Moderator slows neutrons (light nuclei: heavy water, graphite, water); control rods absorb neutrons (boron, cadmium); coolant carries heat (water, CO₂, sodium).
+- Heavy water absorbs few neutrons, so natural uranium works: India''s PHWRs. FBR has no moderator and sodium coolant.
+- Gas turbine: two-thirds of its work drives the compressor and the exhaust is hot, so 25–35 % alone; combined cycle $\eta = \eta_1 + \eta_2(1-\eta_1)$, about 50–60 %.
 - Nuclear = base load; gas turbine and diesel = peak load / standby.
 
 ## How the exam asks it
@@ -918,6 +1419,108 @@ A diesel engine drives an alternator.
 
 **Typical GATE-style question:** *"Control rods in a nuclear reactor are made of…"* **Cadmium or boron** (they absorb neutrons).
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps1-nuclear-gas-diesel') AND cs.slug = 'main'), 'c-ps1-chain', '<svg xmlns="http://www.w3.org/2000/svg" width="390" viewBox="0 0 390 232">
+<circle cx="20.0" cy="110.0" r="4.0" stroke="currentColor" stroke-width="1" fill="#8a8f98" fill-opacity="0.9"/>
+<line x1="26.0" y1="110.0" x2="43.0" y2="110.0" stroke="currentColor" stroke-width="1.4"/><polygon points="52.0,110.0 43.0,114.0 43.0,106.0" fill="currentColor"/>
+<circle cx="70.0" cy="110.0" r="16.0" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.3"/><text x="70.0" y="110.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">U</text>
+<circle cx="130.0" cy="70.0" r="11.0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.25"/>
+<circle cx="130.0" cy="150.0" r="11.0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.25"/>
+<line x1="84.0" y1="102.0" x2="119.0" y2="76.0" stroke="#8a8f98" stroke-width="1"/>
+<line x1="84.0" y1="118.0" x2="119.0" y2="144.0" stroke="#8a8f98" stroke-width="1"/>
+<line x1="88.0" y1="110.0" x2="156.2" y2="63.9" stroke="currentColor" stroke-width="1.2"/><polygon points="162.0,60.0 158.0,66.5 154.4,61.3" fill="currentColor"/>
+<circle cx="170.0" cy="60.0" r="4.0" stroke="currentColor" stroke-width="1" fill="#8a8f98" fill-opacity="0.9"/>
+<line x1="88.0" y1="110.0" x2="160.0" y2="110.0" stroke="currentColor" stroke-width="1.2"/><polygon points="167.0,110.0 160.0,113.2 160.0,106.8" fill="currentColor"/>
+<circle cx="175.0" cy="110.0" r="4.0" stroke="currentColor" stroke-width="1" fill="#8a8f98" fill-opacity="0.9"/>
+<line x1="88.0" y1="110.0" x2="156.2" y2="156.1" stroke="currentColor" stroke-width="1.2"/><polygon points="162.0,160.0 154.4,158.7 158.0,153.5" fill="currentColor"/>
+<circle cx="170.0" cy="160.0" r="4.0" stroke="currentColor" stroke-width="1" fill="#8a8f98" fill-opacity="0.9"/>
+<line x1="176.0" y1="60.0" x2="203.0" y2="60.0" stroke="currentColor" stroke-width="1.2"/><polygon points="210.0,60.0 203.0,63.1 203.0,56.9" fill="currentColor"/>
+<circle cx="228.0" cy="60.0" r="14.0" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.3"/><text x="228.0" y="60.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">U</text>
+<line x1="242.0" y1="60.0" x2="262.7" y2="48.8" stroke="#8a8f98" stroke-width="1"/><polygon points="268.0,46.0 264.0,51.2 261.4,46.5" fill="#8a8f98"/>
+<line x1="242.0" y1="60.0" x2="262.0" y2="60.0" stroke="#8a8f98" stroke-width="1"/><polygon points="268.0,60.0 262.0,62.7 262.0,57.3" fill="#8a8f98"/>
+<line x1="242.0" y1="60.0" x2="262.7" y2="71.2" stroke="#8a8f98" stroke-width="1"/><polygon points="268.0,74.0 261.4,73.5 264.0,68.8" fill="#8a8f98"/>
+<line x1="181.0" y1="110.0" x2="208.0" y2="110.0" stroke="currentColor" stroke-width="1.2"/><polygon points="215.0,110.0 208.0,113.2 208.0,106.8" fill="currentColor"/>
+<circle cx="233.0" cy="110.0" r="14.0" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.3"/><text x="233.0" y="110.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">U</text>
+<line x1="247.0" y1="110.0" x2="267.7" y2="98.8" stroke="#8a8f98" stroke-width="1"/><polygon points="273.0,96.0 269.0,101.2 266.4,96.5" fill="#8a8f98"/>
+<line x1="247.0" y1="110.0" x2="267.0" y2="110.0" stroke="#8a8f98" stroke-width="1"/><polygon points="273.0,110.0 267.0,112.7 267.0,107.3" fill="#8a8f98"/>
+<line x1="247.0" y1="110.0" x2="267.7" y2="121.2" stroke="#8a8f98" stroke-width="1"/><polygon points="273.0,124.0 266.4,123.5 269.0,118.8" fill="#8a8f98"/>
+<line x1="176.0" y1="160.0" x2="203.0" y2="160.0" stroke="currentColor" stroke-width="1.2"/><polygon points="210.0,160.0 203.0,163.2 203.0,156.8" fill="currentColor"/>
+<circle cx="228.0" cy="160.0" r="14.0" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.3"/><text x="228.0" y="160.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">U</text>
+<line x1="242.0" y1="160.0" x2="262.7" y2="148.8" stroke="#8a8f98" stroke-width="1"/><polygon points="268.0,146.0 264.0,151.2 261.4,146.5" fill="#8a8f98"/>
+<line x1="242.0" y1="160.0" x2="262.0" y2="160.0" stroke="#8a8f98" stroke-width="1"/><polygon points="268.0,160.0 262.0,162.7 262.0,157.3" fill="#8a8f98"/>
+<line x1="242.0" y1="160.0" x2="262.7" y2="171.2" stroke="#8a8f98" stroke-width="1"/><polygon points="268.0,174.0 261.4,173.5 264.0,168.8" fill="#8a8f98"/>
+<text x="70.0" y="140.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">U-235</text>
+<text x="130.0" y="40.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">two lighter</text>
+<text x="130.0" y="52.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">nuclei + heat</text>
+<text x="195.0" y="200.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">1 neutron → 2-3 neutrons → 4-9 ...</text>
+<text x="195.0" y="218.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">k = 1 keeps the rate steady (control rods do this)</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps1-nuclear-gas-diesel') AND cs.slug = 'main'), 'c-ps1-reactor', '<svg xmlns="http://www.w3.org/2000/svg" width="392" viewBox="0 0 392 258">
+<rect x="20.0" y="60.0" width="100.0" height="170.0" rx="14" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<rect x="39.0" y="130.0" width="6.0" height="85.0" rx="0" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.6"/>
+<rect x="59.0" y="130.0" width="6.0" height="85.0" rx="0" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.6"/>
+<rect x="79.0" y="130.0" width="6.0" height="85.0" rx="0" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.6"/>
+<rect x="99.0" y="130.0" width="6.0" height="85.0" rx="0" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.6"/>
+<rect x="50.0" y="30.0" width="4.0" height="140.0" rx="0" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.9"/>
+<rect x="70.0" y="30.0" width="4.0" height="140.0" rx="0" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.9"/>
+<rect x="90.0" y="30.0" width="4.0" height="140.0" rx="0" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.9"/>
+<text x="20.0" y="18.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">control rods (absorb neutrons)</text>
+<text x="70.0" y="245.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">fuel + moderator (water)</text>
+<rect x="205.0" y="60.0" width="70.0" height="140.0" rx="8" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="240.0" y="50.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">steam generator</text>
+<path d="M 212 190 L 212 80 L 226 80 L 226 180 L 240 180 L 240 80 L 254 80 L 254 180 L 268 180 L 268 80" stroke="#e5484d" stroke-width="1.6" fill="none"/>
+<line x1="120.0" y1="80.0" x2="201.0" y2="80.0" stroke="#e5484d" stroke-width="2"/><polygon points="210.0,80.0 201.0,84.0 201.0,76.0" fill="#e5484d"/>
+<line x1="210.0" y1="190.0" x2="131.0" y2="190.0" stroke="#2f6bff" stroke-width="2"/><polygon points="122.0,190.0 131.0,185.9 131.0,194.1" fill="#2f6bff"/>
+<text x="163.0" y="70.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">hot water</text>
+<text x="163.0" y="202.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">back</text>
+<text x="163.0" y="104.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">primary loop,</text>
+<text x="163.0" y="117.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">high pressure,</text>
+<text x="163.0" y="130.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">does not boil</text>
+<line x1="275.0" y1="100.0" x2="303.0" y2="100.0" stroke="currentColor" stroke-width="2"/><polygon points="312.0,100.0 303.0,104.0 303.0,96.0" fill="currentColor"/>
+<text x="293.0" y="90.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">steam</text>
+<rect x="312.0" y="85.0" width="70.0" height="40.0" rx="6" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="347.0" y="105.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">turbine</text>
+<line x1="312.0" y1="160.0" x2="286.0" y2="160.0" stroke="#2f6bff" stroke-width="2"/><polygon points="277.0,160.0 286.0,155.9 286.0,164.1" fill="#2f6bff"/>
+<text x="345.0" y="162.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">from</text>
+<text x="345.0" y="175.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">condenser</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps1-nuclear-gas-diesel') AND cs.slug = 'main'), 'c-ps1-gas-turbine', '<svg xmlns="http://www.w3.org/2000/svg" width="390" viewBox="0 0 390 272">
+<rect x="10.0" y="20.0" width="80.0" height="44.0" rx="6" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="50.0" y="42.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">compressor</text>
+<rect x="110.0" y="20.0" width="80.0" height="44.0" rx="6" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.15"/>
+<text x="150.0" y="34.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">combustion</text>
+<text x="150.0" y="49.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">chamber</text>
+<rect x="210.0" y="20.0" width="80.0" height="44.0" rx="6" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="250.0" y="34.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">gas</text>
+<text x="250.0" y="49.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">turbine</text>
+<rect x="310.0" y="20.0" width="70.0" height="44.0" rx="6" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="345.0" y="42.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">G1</text>
+<line x1="90.0" y1="42.0" x2="101.0" y2="42.0" stroke="currentColor" stroke-width="2.0"/><polygon points="110.0,42.0 101.0,46.0 101.0,38.0" fill="currentColor"/>
+<line x1="190.0" y1="42.0" x2="201.0" y2="42.0" stroke="currentColor" stroke-width="2.0"/><polygon points="210.0,42.0 201.0,46.0 201.0,38.0" fill="currentColor"/>
+<line x1="290.0" y1="42.0" x2="310.0" y2="42.0" stroke="currentColor" stroke-width="3"/>
+<text x="50.0" y="82.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">air in</text>
+<text x="150.0" y="80.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">fuel (gas) in</text>
+<path d="M 50 92 L 50 100 L 230 100 L 230 64" stroke="#8a8f98" stroke-width="3" fill="none"/>
+<text x="140.0" y="116.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">shared shaft: about 2/3 of the turbine''s</text>
+<text x="140.0" y="130.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">work goes to turn the compressor</text>
+<line x1="272.0" y1="64.0" x2="272.0" y2="141.0" stroke="#e5484d" stroke-width="2"/><polygon points="272.0,150.0 267.9,141.0 276.1,141.0" fill="#e5484d"/>
+<text x="280.0" y="100.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">exhaust</text>
+<text x="280.0" y="114.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">500-600 °C</text>
+<rect x="180.0" y="150.0" width="140.0" height="44.0" rx="6" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.15"/>
+<text x="250.0" y="164.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">heat recovery</text>
+<text x="250.0" y="179.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">steam generator</text>
+<line x1="250.0" y1="194.0" x2="250.0" y2="211.0" stroke="currentColor" stroke-width="2"/><polygon points="250.0,220.0 245.9,211.0 254.1,211.0" fill="currentColor"/>
+<text x="258.0" y="207.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">steam</text>
+<rect x="180.0" y="220.0" width="140.0" height="40.0" rx="6" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="250.0" y="240.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">steam turbine → G2</text>
+<text x="85.0" y="175.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">simple gas turbine:</text>
+<text x="85.0" y="190.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">about 30-35 %</text>
+<text x="85.0" y="205.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor"></text>
+<text x="85.0" y="220.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">combined cycle:</text>
+<text x="85.0" y="235.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">about 50-60 %</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps1-base-peak-plants'), 1, 'Base load and peak load plants', '## Splitting the load curve
 
 Look at a daily load curve. Some part of the load is present **all 24 hours**; above it, some load comes only for a few hours.
@@ -929,6 +1532,44 @@ Look at a daily load curve. Some part of the load is present **all 24 hours**; a
 
 Different kinds of plants are used for the two parts. The choice depends on **cost** and **how quickly a plant can start and change its output**.
 
+## Why two kinds of plant? The cost reasoning
+
+Every plant has two kinds of cost:
+
+- a **fixed** yearly cost for each kW built (interest on the money borrowed, depreciation, staff): paid whether the plant runs or not;
+- a **running** cost for each kWh made (mainly fuel): paid only while it runs.
+
+So for 1 kW of a plant that runs $h$ hours in a year:
+
+```formula
+$$\text{yearly cost of 1 kW} = \underbrace{a}_{\text{fixed, ₹/kW per year}} + \underbrace{b\,h}_{\text{running, ₹/kWh} \times \text{hours}}$$
+A straight line against hours: it starts at $a$ and rises with slope $b$.
+```
+
+Now compare two plants. A coal plant costs a lot to build (big $a$) but its fuel is cheap (small $b$). A gas turbine is cheap to build (small $a$) but its fuel is costly (big $b$). Draw both lines:
+
+![Yearly cost of 1 kW against hours run: the lines cross; below the crossing gas is cheaper, above it coal is cheaper](fig:c-ps1-screening)
+
+- For a load that is needed only a few hours a year, the gas line is lower: **cheap to build wins**, because you hardly pay for fuel anyway.
+- For a load needed most of the year, the coal line is lower: **cheap to run wins**, because the fuel bill keeps adding up hour after hour.
+
+It is the same choice you make between hiring a taxi and buying a car. For a trip once a month, hire (low fixed cost, high cost per km). For driving every day, buy (high fixed cost, low cost per km).
+
+These lines are called **screening curves**. The crossing point tells the number of hours above which the "base" plant becomes the cheaper one. Read this against the load duration curve: the strip of load that is needed for more hours than the crossing should come from the base plant; the strip needed for fewer hours, from the peak plant.
+
+```example Where gas and coal cross
+:::given
+Coal plant: fixed ₹6000 per kW per year, fuel ₹0.5 per kWh. Gas turbine: fixed ₹2000 per kW per year, fuel ₹1.8 per kWh.
+:::find
+The yearly running hours above which coal is cheaper.
+:::step Write each yearly cost of 1 kW
+coal = 6000 + 0.5h; gas = 2000 + 1.8h
+:::step Set them equal
+6000 + 0.5h = 2000 + 1.8h → 4000 = 1.3h
+:::answer
+$h \approx$ **3100 hours** a year. Load needed for more than about 3100 hours a year (about 8.5 hours a day) is cheaper from coal; peaks needed for less than that are cheaper from the gas turbine.
+```
+
 ## What a base load plant needs
 
 A base load plant runs **all the time, at nearly full load**. So:
@@ -937,41 +1578,59 @@ A base load plant runs **all the time, at nearly full load**. So:
 - a **high capital cost is acceptable**, because it is spread over many units (high load factor);
 - it need **not** start quickly or follow load changes.
 
-**Base load plants:** **nuclear**, large **coal (steam)** plants, **run-of-river hydro** (no storage, so the water must be used as it comes), combined-cycle gas plants.
+**Base load plants:** **nuclear**, large **coal (steam)** plants, **run-of-river hydro** (no storage, so the water must be used as it comes, or it simply flows away), combined-cycle gas plants.
 
 ## What a peak load plant needs
 
 A peak load plant runs only a few hours a day. So:
 
-- it must **start quickly** and **change its output fast**;
+- it must **start quickly** and **change its output fast**, because the peak comes in quickly (everyone switches on lights at dusk);
 - its **capital cost must be low**, because it produces few units (low load factor);
 - a high running cost is acceptable, because it runs only a few hours.
 
 **Peak load plants:** **gas turbine**, **diesel**, **pumped storage**, **storage (reservoir) hydro**, run-of-river hydro **with pondage** (for part of the peak).
 
-> **Remember:** base load → low running cost, high capital cost OK, slow start OK. Peak load → quick start, low capital cost, high running cost OK.
+```remember
+Base load → low running cost, high capital cost OK, slow start OK. Peak load → quick start, low capital cost, high running cost OK.
+```
 
 ## Plants that do not fit neatly
 
 - **Wind farms and solar plants** run whenever the wind blows or the sun shines; nobody can schedule them. They are **neither base load nor peak load** plants by choice; they are **variable (intermittent)** sources. A list of "base load plants" never includes wind farms.
-- **Storage hydro** can do both: in the rainy season (plenty of water) it may run as base load; in the dry season it saves water for the peaks.
+- **Storage hydro** can do both: in the rainy season (plenty of water) it may run as base load, since unused water would spill over the dam; in the dry season it saves water for the peaks.
 - **Diesel** plants are base load only in a small isolated system with nothing else.
 
 ## Worked examples
 
-**Example 1.** Which of these are base load plants: (i) nuclear, (ii) run-of-river, (iii) pumped storage, (iv) diesel?
-Nuclear and run-of-river are base load. Pumped storage and diesel are peak load. Answer: (i) and (ii).
+```example Picking the base load plants
+:::given
+(i) nuclear, (ii) run-of-river, (iii) pumped storage, (iv) diesel.
+:::find
+Which are base load plants?
+:::step Ask of each: is it cheap to run and does it like to run all the time?
+Nuclear: lowest running cost, slow to change, yes. Run-of-river: water cannot be stored, use it as it comes, yes. Pumped storage: buys night power to sell at the peak, no. Diesel: costly fuel, no.
+:::answer
+**(i) and (ii).**
+```
 
-**Example 2.** Which plant is most suitable for supplying peak loads: nuclear, steam, hydro, gas turbine?
-All four can follow load in some way, but the classic peak plant is the **gas turbine**: lowest capital cost and starts in minutes. (Storage hydro is also good, but among the plants in such a list, gas turbine is the textbook answer.)
+```example The classic peak plant
+:::given
+Nuclear, steam, hydro, gas turbine.
+:::find
+The plant most suitable for supplying peak loads.
+:::step Look for low capital cost and a quick start
+Nuclear and steam start slowly. Hydro starts fast but costs a lot to build. The gas turbine is cheapest to build and starts in minutes.
+:::answer
+The **gas turbine** is the textbook answer. (Storage hydro is also good, but among these, gas turbine fits best.)
+```
 
 ## Reserves
 
-To keep the supply going if a unit trips, extra capacity is kept ready:
+A large unit can trip at any moment. When it does, the lost power must be replaced within seconds, or the frequency falls (the missing energy is drawn from the spinning rotors, which slow down). So extra capacity is kept ready, in three levels of readiness:
 
-- **Spinning reserve:** generators already running and synchronised but not fully loaded; they can take extra load at once.
+- **Spinning reserve:** generators already running and synchronised but not fully loaded; they can take extra load **at once** (seconds), because their steam or water is already flowing.
 - **Hot reserve:** units kept hot (boilers warm) but not running; they can be started fairly quickly.
-- **Cold reserve:** units available but shut down; they need hours to start.
+- **Cold reserve:** units available but shut down; they need hours to start (the boiler must be warmed slowly).
 
 ## Summary of this topic
 
@@ -982,6 +1641,8 @@ To keep the supply going if a unit trips, extra capacity is kept ready:
 | Capital cost | can be high | must be low |
 | Starting | slow is OK | must be quick |
 | Examples | nuclear, coal, run-of-river, combined cycle | gas turbine, diesel, pumped storage, storage hydro |
+
+- Yearly cost of 1 kW = fixed + running × hours: a straight line. Where the lines of two plants cross is the number of hours that separates "base" from "peak".
 
 ## How the exam asks it
 
@@ -1019,39 +1680,67 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="171.1" y="47.2" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">peak load</text>
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps1-base-peak-plants') AND cs.slug = 'main'), 'c-ps1-screening', '<svg xmlns="http://www.w3.org/2000/svg" width="380" viewBox="0 0 380 250">
+<line x1="55.0" y1="200.0" x2="350.0" y2="200.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="352.0,200.0 346.0,197.0 346.0,203.0" fill="currentColor"/>
+<line x1="55.0" y1="200.0" x2="55.0" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="55.0,20.0 52.0,26.0 58.0,26.0" fill="currentColor"/>
+<text x="350.0" y="230.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">hours run in a year</text>
+<text x="61.0" y="22.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">yearly cost of 1 kW (₹)</text>
+<polyline points="55.0,143.3 340.0,102.0" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="55.0,181.1 340.0,32.2" fill="none" stroke="#d9822b" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="155.1" y1="200.0" x2="155.1" y2="128.8" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 3"/>
+<circle cx="155.1" cy="128.8" r="4" fill="#e5484d"/>
+<text x="155.1" y="213.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">about 3100 h</text>
+<text x="256.7" y="61.7" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#d9822b" font-weight="bold">gas</text>
+<text x="256.7" y="130.1" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">coal</text>
+<text x="103.8" y="58.3" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">run less than this:</text>
+<text x="103.8" y="69.7" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">gas is cheaper</text>
+<text x="289.2" y="162.2" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">run more: coal</text>
+<text x="289.2" y="173.6" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">is cheaper</text>
+<text x="51.0" y="143.3" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">6000</text>
+<text x="51.0" y="181.1" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">2000</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps1-renewables'), 1, 'Solar, wind and other renewables', '## Renewable and non-renewable sources
 
-A source is **renewable** if nature refills it as fast as we use it: **solar, wind, hydro, geothermal, tidal, wave, biomass**.
+A source is **renewable** if nature refills it as fast as we use it: **solar, wind, hydro, geothermal, tidal, wave, biomass**. Most of these are the sun''s energy in disguise: the sun heats the air (wind), lifts the water (hydro) and grows the plants (biomass).
 
 A source is **non-renewable** if there is a fixed stock in the earth that will run out: **coal, oil, natural gas** and **nuclear fuel** (uranium, thorium).
 
-> **Trap:** nuclear is *clean* (no CO₂ while running) but it is **not renewable**. Geothermal (heat from inside the earth) **is** renewable.
+```watchout
+Nuclear is *clean* (no CO₂ while running) but it is **not renewable**. Geothermal (heat from inside the earth) **is** renewable.
+```
 
 ## Solar photovoltaic (PV) power
 
 ### How a solar cell works
 
-A solar cell is a large **p-n junction** (diode) of silicon. When light (photons) falls on it, each photon with enough energy frees an electron and leaves a hole. The electric field of the junction pushes the electrons to the n side and the holes to the p side. If an external load is connected, a current flows. This **light-generated current** $I_L$ is proportional to the light falling on the cell.
+A solar cell is a large **p-n junction** (diode) of silicon. When light (photons) falls on it, each photon with enough energy frees an electron and leaves a hole. The junction has a built-in electric field, like a slope at the boundary. Freed electrons roll down the slope to the n side and holes to the p side. If an external load is connected, the electrons go round the outside circuit to get back: a current flows. This **light-generated current** $I_L$ is proportional to the light falling on the cell, because each photon frees (at most) one electron: twice the light, twice the freed electrons.
 
 ### The equivalent circuit
 
 ![Equivalent circuit of a PV cell: light-generated current source, diode, shunt resistance and series resistance](fig:c-ps1-pv-circuit)
 
+Each part of the circuit stands for something real in the cell:
+
 - **Current source $I_L$:** the light-generated (photo) current.
-- **Diode:** the p-n junction itself. Part of $I_L$ flows back through the diode: $I_D = I_0\left(e^{V/V_T}-1\right)$.
+- **Diode:** the p-n junction itself. The cell''s own voltage pushes the junction forward, so part of $I_L$ leaks back through it: $I_D = I_0\left(e^{V/V_T}-1\right)$.
 - **$I_0$, the reverse saturation current,** is produced by heat (thermally generated carriers). It flows even when there is no light at all, so it is called the **dark current**.
 - **Shunt resistance $R_{sh}$:** leakage paths across the junction (edges, defects).
 - **Series resistance $R_s$:** resistance of the silicon, contacts and wires.
 
-The output current is
+Kirchhoff''s current law at the top node: the light current splits three ways, into the diode, into $R_{sh}$, and out to the load.
 
+```formula
 $$I = I_L - I_D - I_{sh}$$
+```
 
 **For more power** we want:
 
 - $I_L$ **as large as possible** (more light, better cell);
-- $R_s$ **as small as possible** (less voltage lost inside the cell);
-- $R_{sh}$ **as large as possible** (less current leaking back inside the cell).
+- $R_s$ **as small as possible**: the whole output current flows through $R_s$, so any resistance there wastes $I^2R_s$ and drops voltage before it reaches the terminals;
+- $R_{sh}$ **as large as possible**: $R_{sh}$ is a leak sitting right across the cell; a small $R_{sh}$ lets current go round inside the cell instead of out to the load. A large $R_{sh}$ is a well-sealed leak.
 
 An ideal cell has $R_s = 0$ and $R_{sh} = \infty$.
 
@@ -1059,73 +1748,132 @@ An ideal cell has $R_s = 0$ and $R_{sh} = \infty$.
 
 ![I-V curve of a solar cell, with the maximum power point](fig:c-ps1-pv-iv)
 
-- **Short-circuit current $I_{sc}$:** current with the output shorted ($V = 0$). Almost equal to $I_L$.
-- **Open-circuit voltage $V_{oc}$:** voltage with no load ($I = 0$). About **0.5–0.6 V** for one silicon cell.
-- **Maximum power point (MPP):** the point $(V_{mp}, I_{mp})$ where $V\times I$ is largest. Inverters use **MPPT** (maximum power point tracking) to keep the panel there.
+- **Short-circuit current $I_{sc}$:** current with the output shorted ($V = 0$). With no voltage, the diode takes nothing, so almost all of $I_L$ comes out: $I_{sc} \approx I_L$.
+- **Open-circuit voltage $V_{oc}$:** voltage with no load ($I = 0$). All of $I_L$ now goes back through the diode, and the voltage rises until the diode takes it all. A silicon diode conducts strongly at about 0.6 V, so $V_{oc}$ is about **0.5–0.6 V** for one silicon cell.
+- **Maximum power point (MPP):** the point $(V_{mp}, I_{mp})$ where $V\times I$ is largest: the biggest rectangle that fits under the curve. At the short-circuit end the voltage is zero and at the open-circuit end the current is zero, so the power is zero at both ends and largest at the "knee" in between. Inverters use **MPPT** (maximum power point tracking) to keep the panel there.
 
+**Why the output falls when the cell gets hot:** heat makes more thermal carriers, so the dark current $I_0$ rises steeply. A bigger diode leak means the voltage at which the diode swallows all of $I_L$ is lower: $V_{oc}$ falls (roughly 2 mV per °C per cell). The current hardly changes, so the power falls. Panels give more on a cold, sunny day than on a hot one.
+
+```formula
 **Fill factor:**
-
 $$FF = \frac{V_{mp}\,I_{mp}}{V_{oc}\,I_{sc}} \qquad\Rightarrow\qquad P_{max} = FF\times V_{oc}\times I_{sc}$$
+```
 
-It shows how "square" the I-V curve is. Good silicon cells have $FF \approx 0.7$–$0.85$.
+The bottom line $V_{oc}I_{sc}$ is the area of the rectangle drawn to the two ends of the curve, a power the cell can never reach. The top line is the largest rectangle that really fits under the curve. So the fill factor shows how "square" the I-V curve is. Good silicon cells have $FF \approx 0.7$–$0.85$. A big $R_s$ or a small $R_{sh}$ rounds off the knee and lowers it.
 
 **Efficiency** $= P_{max}/(\text{irradiance}\times\text{area})$; commercial panels are about 18–22 %.
 
 ### Cells in series and parallel
 
-- Cells in **series** add their **voltages** (same current).
-- Cells in **parallel** add their **currents** (same voltage).
+- Cells in **series** add their **voltages** (same current), like batteries placed end to end in a torch.
+- Cells in **parallel** add their **currents** (same voltage), like more taps filling one tank.
 
-A **module** (panel) is usually 36, 60 or 72 cells in series; many modules make an **array**.
+One cell gives only about 0.5 V, far too little to be useful. So a **module** (panel) is usually 36, 60 or 72 cells in series; many modules make an **array**.
 
-**Example 1.** A module has 36 cells in series. Each cell: $V_{oc} = 0.6$ V, $I_{sc} = 5$ A. Fill factor = 0.75.
-Module $V_{oc} = 36\times0.6 = 21.6$ V, $I_{sc} = 5$ A (series cells carry the same current).
-$P_{max} = 0.75\times21.6\times5 = 81$ W.
-If $V_{mp} = 0.8\,V_{oc}$, then $I_{mp} = \dfrac{FF\,I_{sc}}{V_{mp}/V_{oc}} = \dfrac{0.75\times5}{0.8} = 4.69$ A.
-
-**Without a calculator:** $I_{mp} = I_{sc}\times\dfrac{FF}{V_{mp}/V_{oc}}$. The number of cells cancels out, so you never need the module voltage to find $I_{mp}$. Here $0.75/0.8 = 15/16 = 0.9375$, and $5\times0.9375 = 4.69$.
+```example A 36-cell module
+:::given
+36 cells in series. Each cell: $V_{oc} = 0.6$ V, $I_{sc} = 5$ A. Fill factor = 0.75. $V_{mp} = 0.8\,V_{oc}$.
+:::find
+Module $V_{oc}$, $I_{sc}$, maximum power and $I_{mp}$.
+:::step Series cells add voltage, keep current
+V_oc = 36 × 0.6 = 21.6 V; I_sc = 5 A
+:::step Maximum power
+P_max = FF × V_oc × I_sc = 0.75 × 21.6 × 5 = 81 W
+:::step Current at the maximum power point
+I_mp = P_max / V_mp = FF × I_sc / (V_mp/V_oc) = 0.75 × 5 / 0.8
+:::answer
+$V_{oc} = 21.6$ V, $I_{sc} = 5$ A, $P_{max} =$ **81 W**, $I_{mp} = 4.69$ A. Note that the number of cells cancels out of $I_{mp}$: $0.75/0.8 = 15/16$, and $5 \times 15/16 = 4.69$.
+```
 
 ## Wind power
 
 ### Power in the wind
 
-Air of density $\rho$ moving at speed $V$ through an area $A$ carries kinetic energy at the rate
+Air of density $\rho$ moving at speed $V$ through an area $A$ carries kinetic energy. Count one second:
 
+1. The air that passes in one second fills a cylinder of cross-section $A$ and length $V$ (it moves $V$ metres in that second). Its volume is $AV$ and its mass is $\rho A V$.
+2. Each kilogram carries kinetic energy $\tfrac12V^2$.
+3. So the energy per second (power) is $\rho AV\times\tfrac12V^2$.
+
+```formula
 $$P = \tfrac12\,\rho\,A\,V^3$$
-
-(mass flow $\rho A V$ per second, each kilogram carrying $\tfrac12V^2$). With $A = \pi D^2/4$ for a rotor of diameter $D$:
-
+With $A = \pi D^2/4$ for a rotor of diameter $D$:
 - $P \propto V^3$: **double the wind speed → 8 times the power**;
 - $P \propto D^2$: double the rotor diameter → 4 times the power.
+```
 
-**Example 2.** Air density 1.2 kg/m³, swept area 100 m², wind speed 10 m/s.
-Power in the wind $= 0.5\times1.2\times100\times1000 = 60\,000$ W = 60 kW. If the turbine''s power coefficient is 0.4, it gives 24 kW.
+The cube is the key fact: one $V$ comes from "more air arrives each second", and $V^2$ from "each kilogram carries more energy". That is why wind farms are placed with such care: a site with 20 % more wind speed gives $1.2^3 \approx 1.7$ times the energy.
 
-**Example 3.** Wind speed rises by 10 %. Power rises by the factor $1.1^3 = 1.331$, about 33 %.
+```example Power from a small turbine
+:::given
+Air density 1.2 kg/m³, swept area 100 m², wind speed 10 m/s, power coefficient of the turbine 0.4.
+:::find
+Power in the wind and power from the turbine.
+:::step P = ½ρAV³
+0.5 × 1.2 × 100 × 10³ = 0.5 × 1.2 × 100 × 1000 = 60 000 W
+:::step Turbine takes Cp of it
+0.4 × 60 kW
+:::answer
+Power in the wind = 60 kW; turbine output = **24 kW**.
+```
 
-### Betz limit
+```example 10 % more wind
+:::given
+Wind speed rises by 10 %.
+:::find
+Change in power.
+:::step Power ∝ V³
+1.1³ = 1.331
+:::answer
+Power rises by about **33 %**.
+```
 
-A turbine cannot take all the energy (the air must keep moving to leave). The maximum fraction any turbine can extract is
+### The Betz limit, and why it is 16/27
 
+Why can a turbine not take all the energy? If it did, the air behind it would stop dead. Stopped air would pile up and block the new air coming in, so no more air could pass, and the power would be zero. If the turbine takes nothing, the air passes untouched and again the power is zero. The best lies in between: slow the air **some**, but keep it moving.
+
+Let the turbine slow the wind by a fraction $a$ at the rotor, so the air passes through the rotor at $V(1-a)$. A standard result of fluid flow says the slowing happens half before and half after the rotor, so far behind the turbine the air moves at $V(1-2a)$.
+
+1. **Mass of air per second through the rotor:** $\rho A V(1-a)$.
+2. **Kinetic energy each kilogram loses:** $\tfrac12V^2 - \tfrac12V^2(1-2a)^2 = \tfrac12V^2\left[1-(1-2a)^2\right] = \tfrac12V^2\cdot4a(1-a)$.
+3. **Power taken:** multiply the two:
+$$P = \rho A V(1-a)\times\tfrac12V^2\cdot4a(1-a) = \tfrac12\rho AV^3\times4a(1-a)^2$$
+
+So the fraction taken, the **power coefficient**, is $C_p = 4a(1-a)^2$.
+
+![Power coefficient against the slowing-down factor a: largest, 16/27, at a = 1/3](fig:c-ps1-betz)
+
+**Find the best $a$:** the slope of $a(1-a)^2$ is $(1-a)^2 - 2a(1-a) = (1-a)(1-3a)$. It is zero at $a = 1/3$. Then
+
+$$C_p = 4\cdot\frac13\cdot\left(\frac23\right)^2 = \frac43\cdot\frac49 = \frac{16}{27}$$
+
+```formula
 $$C_{p,\max} = \frac{16}{27} \approx 0.593 \quad (\text{Betz limit, } 59.3\,\%)$$
+```
 
-Real turbines reach about 0.4–0.5.
+Real turbines reach about 0.4–0.5, because of friction, the wake behind the blades and the gaps between them.
 
 ### Tip speed ratio
 
+```formula
 $$\lambda = \frac{\text{speed of the blade tip}}{\text{wind speed}} = \frac{\omega R}{V}$$
+```
 
-The **tip speed (tip speed ratio) is the single most important design parameter** of a wind turbine: the power coefficient $C_p$ depends on it, and each rotor design gives its best $C_p$ at one particular tip speed ratio. Modern three-blade turbines work best at $\lambda \approx 6$–$8$; the controller changes the rotor speed to keep near this value.
+The **tip speed (tip speed ratio) is the single most important design parameter** of a wind turbine: the power coefficient $C_p$ depends on it, and each rotor design gives its best $C_p$ at one particular tip speed ratio.
+
+**Why is there a best speed?** If the rotor turns too slowly, much of the wind slips through the gaps between the blades untouched. If it turns too fast, the spinning blades look to the wind like a solid disc, and the air spills around the rotor instead of through it. In between, the blades meet just the right amount of air. Modern three-blade turbines work best at $\lambda \approx 6$–$8$; the controller changes the rotor speed to keep near this value.
 
 ### Lift type and drag type turbines
 
-- **Lift type** (modern horizontal-axis propeller turbines, Darrieus): blades work like aircraft wings. **High speed, low torque**, high efficiency: used for electricity.
-- **Drag type** (Savonius, cup anemometer, old multi-blade water-pumping windmills): the wind simply pushes the blades. The blades can never move faster than the wind, so they have **low speed and high (starting) torque**: good for water pumping.
+- **Lift type** (modern horizontal-axis propeller turbines, Darrieus): blades work like aircraft wings. The wind flowing past the curved blade pushes it **sideways**, so the blade can move much **faster than the wind** (tips at 6–8 times the wind speed). **High speed, low torque**, high efficiency: used for electricity.
+- **Drag type** (Savonius, cup anemometer, old multi-blade water-pumping windmills): the wind simply pushes the blades, like a hand pushing a door. A blade being pushed can never move faster than the wind pushing it (it would run away from the push). So they have **low speed and high (starting) torque**: good for water pumping, poor for generators, which want speed.
 
 ### Speeds on the power curve
 
-- **Cut-in speed:** the turbine starts producing power (about 3–4 m/s).
-- **Rated speed:** the turbine reaches its rated power.
+![Power curve of a wind turbine: nothing below cut-in, rising as the cube up to rated, held flat, then stopped at cut-out](fig:c-ps1-wind-curve)
+
+- **Cut-in speed:** the turbine starts producing power (about 3–4 m/s). Below this, the wind has too little power (remember $V^3$) to beat friction.
+- **Rated speed:** the turbine reaches its rated power. Above this, the blades are turned (pitched) to spill the extra wind, so the generator is not overloaded.
 - **Cut-out (furling) speed:** the turbine is stopped to save it from damage (about 25 m/s).
 
 ## Other renewable sources (one-liners)
@@ -1144,12 +1892,14 @@ The **tip speed (tip speed ratio) is the single most important design parameter*
 | Solar | mostly (day/night known; clouds vary) | medium |
 | **Wind** | **hard to predict**; may stop for days | **least reliable** |
 
+Wind is the least reliable for a double reason: it is hard to forecast, and because power goes as $V^3$, a small error in the forecast wind speed becomes a big error in power.
+
 ## Summary of this topic
 
 - Nuclear is not renewable; geothermal is.
-- PV cell: $I_L$ source, diode, $R_{sh}$, $R_s$. More power: $I_L$ max, $R_s$ small, $R_{sh}$ large. Dark current = reverse saturation current (flows without light).
+- PV cell: $I_L$ source, diode, $R_{sh}$, $R_s$. More power: $I_L$ max, $R_s$ small (whole current flows in it), $R_{sh}$ large (it is a leak). Dark current = reverse saturation current (flows without light). Heat raises $I_0$ and lowers $V_{oc}$.
 - $FF = V_{mp}I_{mp}/(V_{oc}I_{sc})$; series cells add voltage, parallel add current.
-- Wind: $P = \tfrac12\rho AV^3$; Betz limit 59.3 %; tip speed ratio is the key design parameter; drag type = low speed, high torque.
+- Wind: $P = \tfrac12\rho AV^3$ (mass $\rho AV$ per second × $\tfrac12V^2$ each). $C_p = 4a(1-a)^2$, best at $a = 1/3$: Betz limit 16/27 = 59.3 %. Tip speed ratio is the key design parameter; drag type = low speed, high torque.
 - Wind is the least reliable (least predictable) renewable source.
 
 ## How the exam asks it
@@ -1186,9 +1936,50 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="218.4" y="49.3" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">MPP</text>
 </svg>
 ', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps1-renewables') AND cs.slug = 'main'), 'c-ps1-betz', '<svg xmlns="http://www.w3.org/2000/svg" width="380" viewBox="0 0 380 242">
+<line x1="45.0" y1="190.0" x2="345.0" y2="190.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="347.0,190.0 341.0,187.0 341.0,193.0" fill="currentColor"/>
+<line x1="45.0" y1="190.0" x2="45.0" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="45.0,20.0 42.0,26.0 48.0,26.0" fill="currentColor"/>
+<text x="345.0" y="220.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">a</text>
+<text x="51.0" y="22.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">Cp</text>
+<polyline points="45.0,190.0 47.4,182.5 49.8,175.3 52.2,168.3 54.7,161.5 57.1,155.0 59.5,148.7 61.9,142.7 64.3,136.9 66.8,131.3 69.2,126.0 71.6,120.9 74.0,115.9 76.4,111.3 78.8,106.8 81.2,102.5 83.7,98.4 86.1,94.6 88.5,90.9 90.9,87.5 93.3,84.2 95.8,81.1 98.2,78.2 100.6,75.5 103.0,73.0 105.4,70.6 107.8,68.4 110.2,66.4 112.7,64.6 115.1,62.9 117.5,61.4 119.9,60.1 122.3,58.9 124.8,57.8 127.2,57.0 129.6,56.2 132.0,55.6 134.4,55.1 136.8,54.8 139.2,54.6 141.7,54.6 144.1,54.6 146.5,54.8 148.9,55.1 151.3,55.5 153.8,56.1 156.2,56.7 158.6,57.5 161.0,58.3 163.4,59.3 165.8,60.4 168.2,61.5 170.7,62.8 173.1,64.1 175.5,65.5 177.9,67.1 180.3,68.6 182.8,70.3 185.2,72.0 187.6,73.8 190.0,75.7 192.4,77.7 194.8,79.6 197.2,81.7 199.7,83.8 202.1,86.0 204.5,88.2 206.9,90.4 209.3,92.7 211.8,95.0 214.2,97.4 216.6,99.8 219.0,102.2 221.4,104.7 223.8,107.2 226.2,109.6 228.7,112.2 231.1,114.7 233.5,117.2 235.9,119.7 238.3,122.3 240.8,124.8 243.2,127.4 245.6,129.9 248.0,132.4 250.4,134.9 252.8,137.4 255.2,139.9 257.7,142.3 260.1,144.7 262.5,147.1 264.9,149.5 267.3,151.8 269.8,154.1 272.2,156.4 274.6,158.6 277.0,160.7 279.4,162.9 281.8,164.9 284.2,166.9 286.7,168.8 289.1,170.7 291.5,172.5 293.9,174.3 296.3,175.9 298.8,177.5 301.2,179.0 303.6,180.4 306.0,181.8 308.4,183.0 310.8,184.2 313.2,185.2 315.7,186.2 318.1,187.1 320.5,187.8 322.9,188.5 325.3,189.0 327.8,189.4 330.2,189.8 332.6,189.9 335.0,190.0" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="141.7" y1="190.0" x2="141.7" y2="54.6" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="45.0" y1="54.6" x2="141.7" y2="54.6" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 3"/>
+<circle cx="141.7" cy="54.6" r="4" fill="#e5484d"/>
+<text x="40.0" y="54.6" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">16/27</text>
+<text x="141.7" y="203.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1/3</text>
+<text x="335.0" y="203.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<text x="151.7" y="42.6" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">best at a = 1/3</text>
+<text x="224.8" y="75.7" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">Cp = 4a(1 − a)²</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps1-renewables') AND cs.slug = 'main'), 'c-ps1-wind-curve', '<svg xmlns="http://www.w3.org/2000/svg" width="390" viewBox="0 0 390 252">
+<line x1="45.0" y1="200.0" x2="355.0" y2="200.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="357.0,200.0 351.0,197.0 351.0,203.0" fill="currentColor"/>
+<line x1="45.0" y1="200.0" x2="45.0" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="45.0,20.0 42.0,26.0 48.0,26.0" fill="currentColor"/>
+<text x="355.0" y="230.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">wind speed (m/s)</text>
+<text x="51.0" y="22.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">power</text>
+<polyline points="45.0,200.0 80.0,200.0 80.0,200.0 82.1,199.3 84.2,198.5 86.4,197.6 88.5,196.7 90.6,195.6 92.8,194.5 94.9,193.2 97.0,191.8 99.1,190.3 101.2,188.6 103.4,186.9 105.5,185.0 107.6,183.0 109.8,180.8 111.9,178.5 114.0,176.0 116.1,173.4 118.2,170.6 120.4,167.6 122.5,164.5 124.6,161.2 126.8,157.7 128.9,154.0 131.0,150.1 133.1,146.1 135.2,141.8 137.4,137.3 139.5,132.7 141.6,127.8 143.8,122.6 145.9,117.3 148.0,111.7 150.1,105.9 152.2,99.9 154.4,93.6 156.5,87.1 158.6,80.3 160.8,73.2 162.9,65.9 165.0,58.3 295.0,58.3 295.0,200.0 345.0,200.0" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="80.0" y1="200.0" x2="80.0" y2="47.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="80.0" y="213.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3.5</text>
+<text x="80.0" y="38.5" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">cut-in</text>
+<line x1="165.0" y1="200.0" x2="165.0" y2="47.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="165.0" y="213.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">12</text>
+<text x="165.0" y="38.5" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">rated</text>
+<line x1="295.0" y1="200.0" x2="295.0" y2="47.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="295.0" y="213.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">25</text>
+<text x="295.0" y="38.5" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">cut-out</text>
+<text x="40.0" y="58.3" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">rated</text>
+<text x="53.0" y="112.2" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">P rises as V³</text>
+<text x="230.0" y="79.6" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">held at rated</text>
+<text x="230.0" y="93.8" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(blades pitched)</text>
+</svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps1-economics-tariffs'), 1, 'Cost of generation and tariffs', '## Why the cost of each unit is not fixed
 
-A power station costs a lot of money to build, and that money has to be paid back every year whether the plant runs or not. On top of that, fuel is burnt only when energy is produced. So the cost of one unit (kWh) depends on **how much the plant is used**. This topic shows how.
+A power station costs a lot of money to build, and that money has to be paid back every year whether the plant runs or not. On top of that, fuel is burnt only when energy is produced. So the cost of one unit (kWh) depends on **how much the plant is used**. A taxi has the same problem: the loan on the car is paid every month even on days it sits in the garage, while petrol is spent only on the trips. The more trips, the cheaper each trip. This topic shows the same thing for a power station.
 
 ## The costs of a power station
 
@@ -1196,7 +1987,7 @@ A power station costs a lot of money to build, and that money has to be paid bac
 
 Money spent once to build the station: land, buildings, machines, lines. Every year we must pay:
 
-- **interest** on the capital,
+- **interest** on the capital (the money was borrowed, or could have earned interest elsewhere),
 - **depreciation** (the fall in value of the plant as it wears out; money kept aside to replace it),
 - taxes and insurance.
 
@@ -1210,45 +2001,97 @@ Costs that depend on the **maximum demand** (the size of plant and network that 
 
 Costs that depend on the **energy (kWh) generated**: fuel, lubricating oil, cooling water, wages of operating staff, repairs from wear.
 
-> **Remember:** **fixed + semi-fixed costs are independent of the energy generated; together they are called the standing charges (standing costs).** Running costs depend on the kWh produced.
+```remember
+**Fixed + semi-fixed costs are independent of the energy generated; together they are called the standing charges (standing costs).** Running costs depend on the kWh produced.
+```
 
-So the annual cost can be written in the **three-part form**
+So the annual cost can be written in the **three-part form**:
 
+```formula
 $$\text{Annual cost} = a + b\times(\text{kW of maximum demand}) + c\times(\text{kWh generated})$$
+$a$ = fixed sum, $b$ = cost per kW of plant kept ready, $c$ = running cost per kWh.
+```
 
 ## Cost per unit and the load factor
 
-Let the fixed annual cost be $F$ (₹/year), the maximum demand $P_m$ (kW) and the running cost $c$ (₹/kWh). The energy in a year is
+Let the fixed annual cost be $F$ (₹/year), the maximum demand $P_m$ (kW) and the running cost $c$ (₹/kWh).
 
+1. **Energy in a year.** From the definition of load factor (average load = LF × MD), the energy is
 $$E = P_m\times LF\times8760\ \text{kWh}$$
+2. **Share the fixed cost over these units.** Each unit carries $F/E$ of the fixed cost.
+3. **Add the fuel cost of that unit,** $c$.
 
+```formula
 $$\text{cost per kWh} = \frac{F}{P_m\times LF\times8760} + c$$
+The first term (fixed cost per unit) is **inversely proportional to the load factor**; the second term does not depend on it.
+```
 
-The first term (fixed cost per unit) is **inversely proportional to the load factor**.
+![Cost per kWh against load factor: the fixed part falls as 1/LF, the running part stays the same](fig:c-ps1-cost-lf)
 
-**Example 1.** A station has maximum demand 100 MW, fixed cost ₹87.6 crore per year and running cost ₹3 per kWh.
-Fixed cost per unit $= \dfrac{87.6\times10^7}{100\,000\times8760\times LF} = \dfrac{1}{LF}$ ₹.
+The curve flattens out at high load factor: going from 0.2 to 0.4 halves the fixed part per unit and saves a lot; going from 0.8 to 1.0 saves much less, because the fixed part per unit is already small.
 
-- At LF = 0.5: total = 2 + 3 = ₹5 per kWh.
-- At LF = 0.8: total = 1.25 + 3 = ₹4.25 per kWh.
-
-The higher load factor saves 75 paise on every unit.
-
-**Without a calculator:** $100\,000\ \text{kW}\times8760\ \text{h} = 87.6\times10^7$ kWh, so the numbers were chosen to cancel. In the exam, write the energy as $P_m\times8760\times LF$ and look for such cancellations before multiplying.
+```example Cost per unit at two load factors
+:::given
+Maximum demand 100 MW, fixed cost ₹87.6 crore per year, running cost ₹3 per kWh.
+:::find
+Cost per kWh at load factor 0.5 and at 0.8.
+:::step Units a year at load factor LF
+100 000 kW × 8760 h × LF = 87.6 × 10⁷ × LF kWh
+:::step Fixed cost per unit
+87.6 × 10⁷ / (87.6 × 10⁷ × LF) = 1/LF rupees
+:::step At LF = 0.5 and LF = 0.8
+1/0.5 + 3 = 2 + 3 = 5; 1/0.8 + 3 = 1.25 + 3 = 4.25
+:::answer
+**₹5 per kWh** at LF 0.5 and **₹4.25 per kWh** at LF 0.8: the higher load factor saves 75 paise on every unit. Tip: in the exam, write the energy as $P_m \times 8760 \times LF$ and look for such cancellations before multiplying.
+```
 
 So, as said in *Load curves and load factors*: **high load factor and high diversity factor both give cheaper energy.**
 
 ## Depreciation
 
-The plant loses value every year. Two common ways to set money aside:
+The plant loses value every year as it wears out. Money must be set aside so that a new plant can be bought when this one is worn out. Two common ways:
 
-- **Straight-line method:** the same amount every year.
+### Straight-line method
 
+The same amount every year, with no interest counted. The total loss in value is (first cost − salvage value), spread equally over the life.
+
+```formula
 $$\text{Annual depreciation} = \frac{\text{first cost} - \text{salvage value}}{\text{useful life (years)}}$$
+```
 
-- **Sinking fund method:** a fixed amount is put aside every year and earns compound interest, so that at the end of the life the fund equals (first cost − salvage value). The yearly amount is smaller than in the straight-line method because interest helps.
+### Sinking fund method, and where its formula comes from
 
-**Example 2.** A plant costs ₹50 crore, will last 25 years and will be sold for ₹5 crore as scrap. Straight-line depreciation $= (50-5)/25 = 1.8$ crore per year.
+A fixed amount $A$ is put in a bank every year, and it earns compound interest at rate $r$. At the end of $n$ years the fund must equal $(P - S)$, the first cost minus the salvage value.
+
+- The deposit made at the end of year 1 earns interest for $n-1$ years and grows to $A(1+r)^{n-1}$.
+- The deposit of year 2 grows to $A(1+r)^{n-2}$, and so on.
+- The last deposit earns nothing: it is just $A$.
+
+Add them up (a geometric series):
+
+$$A\left[1 + (1+r) + \dots + (1+r)^{n-1}\right] = A\,\frac{(1+r)^n - 1}{r} = P - S$$
+
+```formula
+**Sinking fund:**
+$$A = (P - S)\,\frac{r}{(1+r)^n - 1}$$
+```
+
+The yearly amount is **smaller** than in the straight-line method, because the interest does part of the saving for you.
+
+```example Straight line and sinking fund
+:::given
+A plant costs ₹50 crore, will last 25 years and will be sold for ₹5 crore as scrap. Interest 10 % a year.
+:::find
+Yearly depreciation by both methods.
+:::step Straight line
+(50 − 5) / 25 = 45 / 25 = 1.8 crore a year
+:::step Sinking fund: growth factor
+$(1.1)^{25} \approx 10.83$, so $(1.1)^{25} - 1 \approx 9.83$
+:::step Sinking fund: yearly deposit
+A = 45 × 0.1 / 9.83 ≈ 0.46 crore a year
+:::answer
+Straight line: **₹1.8 crore** a year. Sinking fund: about **₹0.46 crore** a year, because 25 years of compound interest make up the rest.
+```
 
 ## Tariffs: how consumers are charged
 
@@ -1259,29 +2102,53 @@ A **tariff** is the rate (method) by which consumers pay for electricity. A good
 - **encourage a high load factor** (use more off-peak) and a **high power factor**;
 - be simple to understand.
 
+The best tariffs simply copy the **shape of the cost**: the supplier has a cost for the **plant kept ready** (set by your maximum demand) and a cost for the **fuel burnt** (set by your kWh). A tariff that charges for both sends each consumer the true bill for what they cause.
+
 ### Types of tariff
 
-1. **Simple tariff:** one fixed rate per kWh for all units. Easy, but does not reflect the fixed cost.
+1. **Simple tariff:** one fixed rate per kWh for all units. Easy, but does not reflect the fixed cost: a consumer with a huge peak and few units pays too little for the plant kept ready for him.
 2. **Flat-rate tariff:** different fixed rates per kWh for different types of consumers (e.g. lighting load and power load).
 3. **Block-rate tariff:** the first block of units at one rate, the next block at another rate, and so on. (Indian domestic tariffs use rising blocks to save energy; for industry, falling blocks once encouraged more use.)
-4. **Two-part tariff:** a charge on the **maximum demand (₹ per kW)** + a charge on the **energy (₹ per kWh)**. The first part recovers the fixed cost, the second the running cost. Industrial consumers pay this way.
+4. **Two-part tariff:** a charge on the **maximum demand (₹ per kW)** + a charge on the **energy (₹ per kWh)**. The first part recovers the fixed cost, the second the running cost. It matches the two kinds of cost exactly. Industrial consumers pay this way.
 5. **Maximum demand tariff:** like two-part, with the maximum demand actually measured by a maximum-demand meter.
 6. **Power factor tariff:** penalises low power factor: the demand is charged in **kVA** instead of kW, or there is a sliding scale (discount above a target pf, extra charge below it).
-7. **Three-part tariff:** fixed charge (₹ per month) + ₹ per kW of MD + ₹ per kWh.
-8. **Time-of-day (ToD) tariff:** higher rate in peak hours, lower rate in off-peak hours. It shifts load away from the peak and improves the load factor.
+7. **Three-part tariff:** fixed charge (₹ per month) + ₹ per kW of MD + ₹ per kWh. This is the three-part annual cost turned into a bill.
+8. **Time-of-day (ToD) tariff:** higher rate in peak hours, lower rate in off-peak hours. Running a washing machine at 2 pm instead of 7 pm becomes cheaper for the consumer, and it moves load out of the evening peak, so the supplier''s maximum demand falls and the load factor improves.
 
-**Example 3 (two-part tariff).** Tariff: ₹200 per kW of maximum demand per month + ₹5 per kWh. A consumer has MD 10 kW and uses 1500 kWh in the month.
-Bill $= 200\times10 + 5\times1500 = 2000 + 7500 = ₹9500$.
-Average cost per unit $= 9500/1500 = ₹6.33$. If the same 1500 kWh were used with an MD of only 5 kW (higher load factor), the bill would be 1000 + 7500 = ₹8500.
+**Why charge in kVA?** The current drawn is set by the kVA, not the kW ($I = \text{kVA}/(\sqrt3 V)$). Generators, transformers and cables must be sized for that current. A consumer with a poor power factor draws more current for the same kW, so the supplier must keep bigger equipment ready for him. Charging per kVA makes him pay for it, and makes it worth his while to fit capacitors.
 
-**Example 4 (why kVA charging pushes up power factor).** A load takes 80 kW. At pf 0.8 its demand is 100 kVA; at pf 1.0 it is 80 kVA. With a kVA demand charge, improving the pf to 1 cuts this part of the bill by 20 %.
+```example A two-part tariff bill
+:::given
+Tariff: ₹200 per kW of maximum demand per month + ₹5 per kWh. A consumer has MD 10 kW and uses 1500 kWh in the month.
+:::find
+The bill and the average cost per unit; and the bill if the same units are used with an MD of only 5 kW.
+:::step Demand part + energy part
+200 × 10 + 5 × 1500 = 2000 + 7500 = 9500
+:::step Average cost per unit
+9500 / 1500 ≈ 6.33
+:::step Same units, smaller peak
+200 × 5 + 5 × 1500 = 1000 + 7500 = 8500
+:::answer
+Bill **₹9500** (about ₹6.33 a unit). Spreading the same use more evenly (higher load factor, MD 5 kW) cuts it to **₹8500**.
+```
+
+```example Why kVA charging pushes up the power factor
+:::given
+A load takes 80 kW. The demand charge is per kVA.
+:::find
+The kVA demand at pf 0.8 and at pf 1.0.
+:::step kVA = kW / pf
+80 / 0.8 = 100 kVA; 80 / 1.0 = 80 kVA
+:::answer
+Raising the pf from 0.8 to 1 cuts the demand part of the bill by **20 %**.
+```
 
 ## Summary of this topic
 
 - Fixed (interest, depreciation, taxes) and semi-fixed costs are independent of energy: **standing charges**. Running costs (fuel) depend on energy.
-- Cost per kWh = fixed cost ÷ ($P_m\times LF\times8760$) + running cost: falls as the load factor rises.
-- Straight-line depreciation = (cost − salvage) ÷ life.
-- Tariffs: simple, flat, block, **two-part (₹/kW + ₹/kWh)**, maximum demand, power factor (kVA), three-part, time-of-day.
+- Cost per kWh = fixed cost ÷ ($P_m\times LF\times8760$) + running cost: falls as 1/LF as the load factor rises.
+- Straight-line depreciation = (cost − salvage) ÷ life. Sinking fund $A = (P-S)\,r/[(1+r)^n-1]$: smaller, because interest helps.
+- Tariffs: simple, flat, block, **two-part (₹/kW + ₹/kWh)**, maximum demand, power factor (kVA), three-part, time-of-day. The best tariffs copy the shape of the supplier''s cost.
 
 ## How the exam asks it
 
@@ -1293,13 +2160,31 @@ Average cost per unit $= 9500/1500 = ₹6.33$. If the same 1500 kWh were used wi
 
 **Typical GATE-style question:** *"A two-part tariff charges consumers on…"* **Maximum demand (kW) and energy used (kWh).**
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps1-economics-tariffs') AND cs.slug = 'main'), 'c-ps1-cost-lf', '<svg xmlns="http://www.w3.org/2000/svg" width="380" viewBox="0 0 380 252">
+<line x1="50.0" y1="200.0" x2="350.0" y2="200.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="352.0,200.0 346.0,197.0 346.0,203.0" fill="currentColor"/>
+<line x1="50.0" y1="200.0" x2="50.0" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="50.0,20.0 47.0,26.0 53.0,26.0" fill="currentColor"/>
+<text x="350.0" y="230.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">load factor</text>
+<text x="56.0" y="22.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">cost per kWh</text>
+<polyline points="93.5,30.0 95.6,36.1 97.6,41.7 99.7,46.9 101.7,51.6 103.8,56.0 105.8,60.0 107.9,63.8 109.9,67.3 112.0,70.6 114.0,73.6 116.1,76.5 118.1,79.2 120.2,81.7 122.3,84.1 124.3,86.4 126.4,88.5 128.4,90.6 130.5,92.5 132.5,94.3 134.6,96.1 136.6,97.7 138.7,99.3 140.7,100.8 142.8,102.2 144.9,103.6 146.9,105.0 149.0,106.2 151.0,107.4 153.1,108.6 155.1,109.7 157.2,110.8 159.2,111.8 161.3,112.8 163.3,113.8 165.4,114.7 167.4,115.6 169.5,116.5 171.6,117.3 173.6,118.1 175.7,118.9 177.7,119.7 179.8,120.4 181.8,121.1 183.9,121.8 185.9,122.5 188.0,123.1 190.0,123.8 192.1,124.4 194.2,125.0 196.2,125.5 198.3,126.1 200.3,126.6 202.4,127.2 204.4,127.7 206.5,128.2 208.5,128.7 210.6,129.2 212.6,129.6 214.7,130.1 216.8,130.5 218.8,131.0 220.9,131.4 222.9,131.8 225.0,132.2 227.0,132.6 229.1,133.0 231.1,133.3 233.2,133.7 235.2,134.1 237.3,134.4 239.3,134.8 241.4,135.1 243.5,135.4 245.5,135.7 247.6,136.1 249.6,136.4 251.7,136.7 253.7,137.0 255.8,137.3 257.8,137.5 259.9,137.8 261.9,138.1 264.0,138.4 266.1,138.6 268.1,138.9 270.2,139.1 272.2,139.4 274.3,139.6 276.3,139.9 278.4,140.1 280.4,140.3 282.5,140.6 284.5,140.8 286.6,141.0 288.6,141.2 290.7,141.4 292.8,141.6 294.8,141.8 296.9,142.0 298.9,142.2 301.0,142.4 303.0,142.6 305.1,142.8 307.1,143.0 309.2,143.2 311.2,143.4 313.3,143.5 315.4,143.7 317.4,143.9 319.5,144.0 321.5,144.2 323.6,144.4 325.6,144.5 327.7,144.7 329.7,144.9 331.8,145.0 333.8,145.2 335.9,145.3 337.9,145.5 340.0,145.6" fill="none" stroke="#e5484d" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="50.0" y1="166.0" x2="340.0" y2="166.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="209.5" y="178.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">running (fuel) cost per kWh stays the same</text>
+<text x="171.8" y="89.5" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">fixed cost spread over</text>
+<text x="171.8" y="103.1" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">more kWh: falls as 1/LF</text>
+<text x="122.5" y="213.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0.25</text>
+<text x="195.0" y="213.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0.5</text>
+<text x="340.0" y="213.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps1-chapter-summary'), 1, 'Chapter 1 at a glance', '## The whole chapter on one page
 
 ### Formulas
 
 | What | Formula |
 |---|---|
-| Line loss for the same power | $\propto 1/V^2$ |
+| Line loss for the same power | $\propto 1/V^2$ (because $I \propto 1/V$ and loss $= I^2R$) |
+| Conductor volume for the same power and loss | $\propto 1/V^2$ |
 | Average load | energy ÷ hours (year = 8760 h) |
 | Demand factor | MD ÷ connected load (≤ 1) |
 | Load factor | average load ÷ MD (≤ 1) |
@@ -1309,12 +2194,15 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 | Reserve capacity | capacity − MD |
 | Coal per hour | $P(\text{kW})\times860\,/\,(\eta_{overall}\times CV)$ kg |
 | Overall efficiency | thermal η × generator η |
+| Combined cycle | $\eta_1 + \eta_2(1-\eta_1)$ |
 | Hydro power | $9.81\,Q\,H\,\eta$ kW |
 | Specific speed | $N\sqrt P/H^{5/4}$ |
-| Wind power | $\tfrac12\rho AV^3$; Betz limit 16/27 = 59.3 % |
+| Wind power | $\tfrac12\rho AV^3$; $C_p = 4a(1-a)^2$, Betz limit 16/27 = 59.3 % at $a = 1/3$ |
 | Fill factor | $V_{mp}I_{mp}/(V_{oc}I_{sc})$ |
 | Cost per kWh | $F/(P_m\times LF\times8760) + c$ |
 | Straight-line depreciation | (cost − salvage) ÷ life |
+| Sinking fund deposit | $(P-S)\,r/[(1+r)^n-1]$ |
+| Gas or coal? (screening) | yearly cost of 1 kW = fixed + running × hours; the lines cross at the dividing hours |
 
 ### One-line facts that are asked again and again
 

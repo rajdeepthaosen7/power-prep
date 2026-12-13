@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" viewBox="0 0 380 252">
+<line x1="50.0" y1="200.0" x2="350.0" y2="200.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="352.0,200.0 346.0,197.0 346.0,203.0" fill="currentColor"/>
+<line x1="50.0" y1="200.0" x2="50.0" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="50.0,20.0 47.0,26.0 53.0,26.0" fill="currentColor"/>
+<text x="350.0" y="230.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">load factor</text>
+<text x="56.0" y="22.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">cost per kWh</text>
+<polyline points="93.5,30.0 95.6,36.1 97.6,41.7 99.7,46.9 101.7,51.6 103.8,56.0 105.8,60.0 107.9,63.8 109.9,67.3 112.0,70.6 114.0,73.6 116.1,76.5 118.1,79.2 120.2,81.7 122.3,84.1 124.3,86.4 126.4,88.5 128.4,90.6 130.5,92.5 132.5,94.3 134.6,96.1 136.6,97.7 138.7,99.3 140.7,100.8 142.8,102.2 144.9,103.6 146.9,105.0 149.0,106.2 151.0,107.4 153.1,108.6 155.1,109.7 157.2,110.8 159.2,111.8 161.3,112.8 163.3,113.8 165.4,114.7 167.4,115.6 169.5,116.5 171.6,117.3 173.6,118.1 175.7,118.9 177.7,119.7 179.8,120.4 181.8,121.1 183.9,121.8 185.9,122.5 188.0,123.1 190.0,123.8 192.1,124.4 194.2,125.0 196.2,125.5 198.3,126.1 200.3,126.6 202.4,127.2 204.4,127.7 206.5,128.2 208.5,128.7 210.6,129.2 212.6,129.6 214.7,130.1 216.8,130.5 218.8,131.0 220.9,131.4 222.9,131.8 225.0,132.2 227.0,132.6 229.1,133.0 231.1,133.3 233.2,133.7 235.2,134.1 237.3,134.4 239.3,134.8 241.4,135.1 243.5,135.4 245.5,135.7 247.6,136.1 249.6,136.4 251.7,136.7 253.7,137.0 255.8,137.3 257.8,137.5 259.9,137.8 261.9,138.1 264.0,138.4 266.1,138.6 268.1,138.9 270.2,139.1 272.2,139.4 274.3,139.6 276.3,139.9 278.4,140.1 280.4,140.3 282.5,140.6 284.5,140.8 286.6,141.0 288.6,141.2 290.7,141.4 292.8,141.6 294.8,141.8 296.9,142.0 298.9,142.2 301.0,142.4 303.0,142.6 305.1,142.8 307.1,143.0 309.2,143.2 311.2,143.4 313.3,143.5 315.4,143.7 317.4,143.9 319.5,144.0 321.5,144.2 323.6,144.4 325.6,144.5 327.7,144.7 329.7,144.9 331.8,145.0 333.8,145.2 335.9,145.3 337.9,145.5 340.0,145.6" fill="none" stroke="#e5484d" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="50.0" y1="166.0" x2="340.0" y2="166.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="209.5" y="178.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">running (fuel) cost per kWh stays the same</text>
+<text x="171.8" y="89.5" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">fixed cost spread over</text>
+<text x="171.8" y="103.1" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">more kWh: falls as 1/LF</text>
+<text x="122.5" y="213.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0.25</text>
+<text x="195.0" y="213.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0.5</text>
+<text x="340.0" y="213.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+</svg>

@@ -1,6 +1,6 @@
 ## Why the cost of each unit is not fixed
 
-A power station costs a lot of money to build, and that money has to be paid back every year whether the plant runs or not. On top of that, fuel is burnt only when energy is produced. So the cost of one unit (kWh) depends on **how much the plant is used**. This topic shows how.
+A power station costs a lot of money to build, and that money has to be paid back every year whether the plant runs or not. On top of that, fuel is burnt only when energy is produced. So the cost of one unit (kWh) depends on **how much the plant is used**. A taxi has the same problem: the loan on the car is paid every month even on days it sits in the garage, while petrol is spent only on the trips. The more trips, the cheaper each trip. This topic shows the same thing for a power station.
 
 ## The costs of a power station
 
@@ -8,7 +8,7 @@ A power station costs a lot of money to build, and that money has to be paid bac
 
 Money spent once to build the station: land, buildings, machines, lines. Every year we must pay:
 
-- **interest** on the capital,
+- **interest** on the capital (the money was borrowed, or could have earned interest elsewhere),
 - **depreciation** (the fall in value of the plant as it wears out; money kept aside to replace it),
 - taxes and insurance.
 
@@ -22,45 +22,97 @@ Costs that depend on the **maximum demand** (the size of plant and network that 
 
 Costs that depend on the **energy (kWh) generated**: fuel, lubricating oil, cooling water, wages of operating staff, repairs from wear.
 
-> **Remember:** **fixed + semi-fixed costs are independent of the energy generated; together they are called the standing charges (standing costs).** Running costs depend on the kWh produced.
+```remember
+**Fixed + semi-fixed costs are independent of the energy generated; together they are called the standing charges (standing costs).** Running costs depend on the kWh produced.
+```
 
-So the annual cost can be written in the **three-part form**
+So the annual cost can be written in the **three-part form**:
 
+```formula
 $$\text{Annual cost} = a + b\times(\text{kW of maximum demand}) + c\times(\text{kWh generated})$$
+$a$ = fixed sum, $b$ = cost per kW of plant kept ready, $c$ = running cost per kWh.
+```
 
 ## Cost per unit and the load factor
 
-Let the fixed annual cost be $F$ (₹/year), the maximum demand $P_m$ (kW) and the running cost $c$ (₹/kWh). The energy in a year is
+Let the fixed annual cost be $F$ (₹/year), the maximum demand $P_m$ (kW) and the running cost $c$ (₹/kWh).
 
+1. **Energy in a year.** From the definition of load factor (average load = LF × MD), the energy is
 $$E = P_m\times LF\times8760\ \text{kWh}$$
+2. **Share the fixed cost over these units.** Each unit carries $F/E$ of the fixed cost.
+3. **Add the fuel cost of that unit,** $c$.
 
+```formula
 $$\text{cost per kWh} = \frac{F}{P_m\times LF\times8760} + c$$
+The first term (fixed cost per unit) is **inversely proportional to the load factor**; the second term does not depend on it.
+```
 
-The first term (fixed cost per unit) is **inversely proportional to the load factor**.
+![Cost per kWh against load factor: the fixed part falls as 1/LF, the running part stays the same](fig:c-ps1-cost-lf)
 
-**Example 1.** A station has maximum demand 100 MW, fixed cost ₹87.6 crore per year and running cost ₹3 per kWh.
-Fixed cost per unit $= \dfrac{87.6\times10^7}{100\,000\times8760\times LF} = \dfrac{1}{LF}$ ₹.
+The curve flattens out at high load factor: going from 0.2 to 0.4 halves the fixed part per unit and saves a lot; going from 0.8 to 1.0 saves much less, because the fixed part per unit is already small.
 
-- At LF = 0.5: total = 2 + 3 = ₹5 per kWh.
-- At LF = 0.8: total = 1.25 + 3 = ₹4.25 per kWh.
-
-The higher load factor saves 75 paise on every unit.
-
-**Without a calculator:** $100\,000\ \text{kW}\times8760\ \text{h} = 87.6\times10^7$ kWh, so the numbers were chosen to cancel. In the exam, write the energy as $P_m\times8760\times LF$ and look for such cancellations before multiplying.
+```example Cost per unit at two load factors
+:::given
+Maximum demand 100 MW, fixed cost ₹87.6 crore per year, running cost ₹3 per kWh.
+:::find
+Cost per kWh at load factor 0.5 and at 0.8.
+:::step Units a year at load factor LF
+100 000 kW × 8760 h × LF = 87.6 × 10⁷ × LF kWh
+:::step Fixed cost per unit
+87.6 × 10⁷ / (87.6 × 10⁷ × LF) = 1/LF rupees
+:::step At LF = 0.5 and LF = 0.8
+1/0.5 + 3 = 2 + 3 = 5; 1/0.8 + 3 = 1.25 + 3 = 4.25
+:::answer
+**₹5 per kWh** at LF 0.5 and **₹4.25 per kWh** at LF 0.8: the higher load factor saves 75 paise on every unit. Tip: in the exam, write the energy as $P_m \times 8760 \times LF$ and look for such cancellations before multiplying.
+```
 
 So, as said in *Load curves and load factors*: **high load factor and high diversity factor both give cheaper energy.**
 
 ## Depreciation
 
-The plant loses value every year. Two common ways to set money aside:
+The plant loses value every year as it wears out. Money must be set aside so that a new plant can be bought when this one is worn out. Two common ways:
 
-- **Straight-line method:** the same amount every year.
+### Straight-line method
 
+The same amount every year, with no interest counted. The total loss in value is (first cost − salvage value), spread equally over the life.
+
+```formula
 $$\text{Annual depreciation} = \frac{\text{first cost} - \text{salvage value}}{\text{useful life (years)}}$$
+```
 
-- **Sinking fund method:** a fixed amount is put aside every year and earns compound interest, so that at the end of the life the fund equals (first cost − salvage value). The yearly amount is smaller than in the straight-line method because interest helps.
+### Sinking fund method, and where its formula comes from
 
-**Example 2.** A plant costs ₹50 crore, will last 25 years and will be sold for ₹5 crore as scrap. Straight-line depreciation $= (50-5)/25 = 1.8$ crore per year.
+A fixed amount $A$ is put in a bank every year, and it earns compound interest at rate $r$. At the end of $n$ years the fund must equal $(P - S)$, the first cost minus the salvage value.
+
+- The deposit made at the end of year 1 earns interest for $n-1$ years and grows to $A(1+r)^{n-1}$.
+- The deposit of year 2 grows to $A(1+r)^{n-2}$, and so on.
+- The last deposit earns nothing: it is just $A$.
+
+Add them up (a geometric series):
+
+$$A\left[1 + (1+r) + \dots + (1+r)^{n-1}\right] = A\,\frac{(1+r)^n - 1}{r} = P - S$$
+
+```formula
+**Sinking fund:**
+$$A = (P - S)\,\frac{r}{(1+r)^n - 1}$$
+```
+
+The yearly amount is **smaller** than in the straight-line method, because the interest does part of the saving for you.
+
+```example Straight line and sinking fund
+:::given
+A plant costs ₹50 crore, will last 25 years and will be sold for ₹5 crore as scrap. Interest 10 % a year.
+:::find
+Yearly depreciation by both methods.
+:::step Straight line
+(50 − 5) / 25 = 45 / 25 = 1.8 crore a year
+:::step Sinking fund: growth factor
+$(1.1)^{25} \approx 10.83$, so $(1.1)^{25} - 1 \approx 9.83$
+:::step Sinking fund: yearly deposit
+A = 45 × 0.1 / 9.83 ≈ 0.46 crore a year
+:::answer
+Straight line: **₹1.8 crore** a year. Sinking fund: about **₹0.46 crore** a year, because 25 years of compound interest make up the rest.
+```
 
 ## Tariffs: how consumers are charged
 
@@ -71,29 +123,53 @@ A **tariff** is the rate (method) by which consumers pay for electricity. A good
 - **encourage a high load factor** (use more off-peak) and a **high power factor**;
 - be simple to understand.
 
+The best tariffs simply copy the **shape of the cost**: the supplier has a cost for the **plant kept ready** (set by your maximum demand) and a cost for the **fuel burnt** (set by your kWh). A tariff that charges for both sends each consumer the true bill for what they cause.
+
 ### Types of tariff
 
-1. **Simple tariff:** one fixed rate per kWh for all units. Easy, but does not reflect the fixed cost.
+1. **Simple tariff:** one fixed rate per kWh for all units. Easy, but does not reflect the fixed cost: a consumer with a huge peak and few units pays too little for the plant kept ready for him.
 2. **Flat-rate tariff:** different fixed rates per kWh for different types of consumers (e.g. lighting load and power load).
 3. **Block-rate tariff:** the first block of units at one rate, the next block at another rate, and so on. (Indian domestic tariffs use rising blocks to save energy; for industry, falling blocks once encouraged more use.)
-4. **Two-part tariff:** a charge on the **maximum demand (₹ per kW)** + a charge on the **energy (₹ per kWh)**. The first part recovers the fixed cost, the second the running cost. Industrial consumers pay this way.
+4. **Two-part tariff:** a charge on the **maximum demand (₹ per kW)** + a charge on the **energy (₹ per kWh)**. The first part recovers the fixed cost, the second the running cost. It matches the two kinds of cost exactly. Industrial consumers pay this way.
 5. **Maximum demand tariff:** like two-part, with the maximum demand actually measured by a maximum-demand meter.
 6. **Power factor tariff:** penalises low power factor: the demand is charged in **kVA** instead of kW, or there is a sliding scale (discount above a target pf, extra charge below it).
-7. **Three-part tariff:** fixed charge (₹ per month) + ₹ per kW of MD + ₹ per kWh.
-8. **Time-of-day (ToD) tariff:** higher rate in peak hours, lower rate in off-peak hours. It shifts load away from the peak and improves the load factor.
+7. **Three-part tariff:** fixed charge (₹ per month) + ₹ per kW of MD + ₹ per kWh. This is the three-part annual cost turned into a bill.
+8. **Time-of-day (ToD) tariff:** higher rate in peak hours, lower rate in off-peak hours. Running a washing machine at 2 pm instead of 7 pm becomes cheaper for the consumer, and it moves load out of the evening peak, so the supplier's maximum demand falls and the load factor improves.
 
-**Example 3 (two-part tariff).** Tariff: ₹200 per kW of maximum demand per month + ₹5 per kWh. A consumer has MD 10 kW and uses 1500 kWh in the month.
-Bill $= 200\times10 + 5\times1500 = 2000 + 7500 = ₹9500$.
-Average cost per unit $= 9500/1500 = ₹6.33$. If the same 1500 kWh were used with an MD of only 5 kW (higher load factor), the bill would be 1000 + 7500 = ₹8500.
+**Why charge in kVA?** The current drawn is set by the kVA, not the kW ($I = \text{kVA}/(\sqrt3 V)$). Generators, transformers and cables must be sized for that current. A consumer with a poor power factor draws more current for the same kW, so the supplier must keep bigger equipment ready for him. Charging per kVA makes him pay for it, and makes it worth his while to fit capacitors.
 
-**Example 4 (why kVA charging pushes up power factor).** A load takes 80 kW. At pf 0.8 its demand is 100 kVA; at pf 1.0 it is 80 kVA. With a kVA demand charge, improving the pf to 1 cuts this part of the bill by 20 %.
+```example A two-part tariff bill
+:::given
+Tariff: ₹200 per kW of maximum demand per month + ₹5 per kWh. A consumer has MD 10 kW and uses 1500 kWh in the month.
+:::find
+The bill and the average cost per unit; and the bill if the same units are used with an MD of only 5 kW.
+:::step Demand part + energy part
+200 × 10 + 5 × 1500 = 2000 + 7500 = 9500
+:::step Average cost per unit
+9500 / 1500 ≈ 6.33
+:::step Same units, smaller peak
+200 × 5 + 5 × 1500 = 1000 + 7500 = 8500
+:::answer
+Bill **₹9500** (about ₹6.33 a unit). Spreading the same use more evenly (higher load factor, MD 5 kW) cuts it to **₹8500**.
+```
+
+```example Why kVA charging pushes up the power factor
+:::given
+A load takes 80 kW. The demand charge is per kVA.
+:::find
+The kVA demand at pf 0.8 and at pf 1.0.
+:::step kVA = kW / pf
+80 / 0.8 = 100 kVA; 80 / 1.0 = 80 kVA
+:::answer
+Raising the pf from 0.8 to 1 cuts the demand part of the bill by **20 %**.
+```
 
 ## Summary of this topic
 
 - Fixed (interest, depreciation, taxes) and semi-fixed costs are independent of energy: **standing charges**. Running costs (fuel) depend on energy.
-- Cost per kWh = fixed cost ÷ ($P_m\times LF\times8760$) + running cost: falls as the load factor rises.
-- Straight-line depreciation = (cost − salvage) ÷ life.
-- Tariffs: simple, flat, block, **two-part (₹/kW + ₹/kWh)**, maximum demand, power factor (kVA), three-part, time-of-day.
+- Cost per kWh = fixed cost ÷ ($P_m\times LF\times8760$) + running cost: falls as 1/LF as the load factor rises.
+- Straight-line depreciation = (cost − salvage) ÷ life. Sinking fund $A = (P-S)\,r/[(1+r)^n-1]$: smaller, because interest helps.
+- Tariffs: simple, flat, block, **two-part (₹/kW + ₹/kWh)**, maximum demand, power factor (kVA), three-part, time-of-day. The best tariffs copy the shape of the supplier's cost.
 
 ## How the exam asks it
 
