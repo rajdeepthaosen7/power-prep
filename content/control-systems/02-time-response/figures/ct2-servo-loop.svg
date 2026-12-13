@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" viewBox="0 0 720 175">
+<circle cx="100.0" cy="70.0" r="11" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="83.0" y="61.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="109.0" y="89.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<rect x="167.0" y="53.0" width="56.0" height="34" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="195.0" y="71.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">K</text>
+<rect x="290.0" y="53.0" width="110.0" height="34" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="345.0" y="71.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">1/(Js + B)</text>
+<rect x="485.0" y="53.0" width="50.0" height="34" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="510.0" y="71.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">1/s</text>
+<polyline points="30.0,70.0 89.0,70.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="89.0,70.0 82.6,72.9 82.6,67.1" fill="currentColor"/>
+<text x="20.0" y="38.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">θr (wanted angle)</text>
+<polyline points="111.0,70.0 167.0,70.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="167.0,70.0 160.6,72.9 160.6,67.1" fill="currentColor"/>
+<polyline points="223.0,70.0 290.0,70.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="290.0,70.0 283.6,72.9 283.6,67.1" fill="currentColor"/>
+<text x="255.0" y="55.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">torque</text>
+<polyline points="400.0,70.0 485.0,70.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="485.0,70.0 478.6,72.9 478.6,67.1" fill="currentColor"/>
+<text x="437.0" y="55.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">speed ω</text>
+<polyline points="535.0,70.0 640.0,70.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="640.0,70.0 633.6,72.9 633.6,67.1" fill="currentColor"/>
+<text x="660.0" y="55.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">θ (angle)</text>
+<circle cx="590.0" cy="70.0" r="2.8" fill="currentColor"/>
+<polyline points="590.0,70.0 590.0,125.0 100.0,125.0 100.0,81.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="100.0,81.0 102.9,87.4 97.1,87.4" fill="currentColor"/>
+<text x="345.0" y="140.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">a potentiometer measures the angle and feeds it back</text>
+<text x="195.0" y="102.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">amplifier</text>
+<text x="345.0" y="102.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">motor + load</text>
+<text x="510.0" y="102.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">speed → angle</text>
+</svg>

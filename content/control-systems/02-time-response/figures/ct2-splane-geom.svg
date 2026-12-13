@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="670" viewBox="0 0 670 378">
+<line x1="412.0" y1="190.0" x2="646.0" y2="190.0" stroke="currentColor" stroke-width="1.1"/>
+<polygon points="648.0,190.0 642.0,187.0 642.0,193.0" fill="currentColor"/>
+<line x1="610.0" y1="358.0" x2="610.0" y2="16.0" stroke="currentColor" stroke-width="1.1"/>
+<polygon points="610.0,14.0 607.0,20.0 613.0,20.0" fill="currentColor"/>
+<text x="650.0" y="181.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">σ</text>
+<text x="616.0" y="16.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">jω</text>
+<path d="M 610.0 40.0 A 150 150 0 0 0 610.0 340.0" stroke="#2f6bff" stroke-width="1.6" fill="none" stroke-dasharray="6 4"/>
+<line x1="610.0" y1="190.0" x2="493.0" y2="34.0" stroke="#e5484d" stroke-width="1.8"/>
+<line x1="520.0" y1="16.0" x2="520.0" y2="364.0" stroke="#1f9d55" stroke-width="1.6" stroke-dasharray="6 4"/>
+<line x1="418.0" y1="70.0" x2="610.0" y2="70.0" stroke="#8e4ec6" stroke-width="1.6" stroke-dasharray="6 4"/>
+<line x1="514.0" y1="64.0" x2="526.0" y2="76.0" stroke="currentColor" stroke-width="2.6"/><line x1="514.0" y1="76.0" x2="526.0" y2="64.0" stroke="currentColor" stroke-width="2.6"/>
+<line x1="514.0" y1="304.0" x2="526.0" y2="316.0" stroke="currentColor" stroke-width="2.6"/><line x1="514.0" y1="316.0" x2="526.0" y2="304.0" stroke="currentColor" stroke-width="2.6"/>
+<text x="510.0" y="324.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">−ζωn − jωd</text>
+<text x="510.0" y="46.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">−ζωn + jωd</text>
+<line x1="520.0" y1="204.0" x2="603.0" y2="204.0" stroke="#1f9d55" stroke-width="1.4"/><polygon points="610.0,204.0 603.0,207.2 603.0,200.8" fill="#1f9d55"/><line x1="610.0" y1="204.0" x2="527.0" y2="204.0" stroke="#1f9d55" stroke-width="1.4"/><polygon points="520.0,204.0 527.0,200.8 527.0,207.2" fill="#1f9d55"/>
+<text x="565.0" y="217.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">ζωn = 3</text>
+<line x1="624.0" y1="190.0" x2="624.0" y2="77.0" stroke="#8e4ec6" stroke-width="1.4"/><polygon points="624.0,70.0 627.1,77.0 620.9,77.0" fill="#8e4ec6"/><line x1="624.0" y1="70.0" x2="624.0" y2="183.0" stroke="#8e4ec6" stroke-width="1.4"/><polygon points="624.0,190.0 620.9,183.0 627.1,183.0" fill="#8e4ec6"/>
+<text x="630.0" y="130.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">ωd = 4</text>
+<text x="461.1" y="130.6" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">radius ωn = 5</text>
+<polyline points="576.0,190.0 576.0,188.4 576.1,186.9 576.3,185.3 576.6,183.7 576.9,182.2 577.3,180.7 577.8,179.2 578.3,177.7 578.9,176.2 579.6,174.8 580.3,173.4 581.1,172.0 582.0,170.7 582.9,169.4 583.9,168.2 584.9,167.0 586.0,165.9 587.2,164.8 588.4,163.8 589.6,162.8" fill="none" stroke="#e5484d" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="560.0" y="176.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">θ</text>
+<line x1="20.0" y1="30.0" x2="46.0" y2="30.0" stroke="#2f6bff" stroke-width="2.4" stroke-dasharray="6 4"/>
+<text x="54.0" y="30.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">circle: same ωn</text>
+<line x1="20.0" y1="50.0" x2="46.0" y2="50.0" stroke="#e5484d" stroke-width="2.4"/>
+<text x="54.0" y="50.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">ray: same ζ = cos θ (same overshoot)</text>
+<line x1="20.0" y1="70.0" x2="46.0" y2="70.0" stroke="#1f9d55" stroke-width="2.4" stroke-dasharray="6 4"/>
+<text x="54.0" y="70.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">vertical line: same ζωn (same settling time)</text>
+<line x1="20.0" y1="90.0" x2="46.0" y2="90.0" stroke="#8e4ec6" stroke-width="2.4" stroke-dasharray="6 4"/>
+<text x="54.0" y="90.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">horizontal line: same ωd (same peak time)</text>
+<text x="20.0" y="362.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">Example pole −3 ± j4: ωn = 5, ζ = 3/5 = 0.6, θ = 53.1°</text>
+</svg>
