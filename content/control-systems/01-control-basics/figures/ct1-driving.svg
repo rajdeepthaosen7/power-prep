@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 270">
+<text x="340.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Driving a car is a feedback loop</text>
+<circle cx="150.0" cy="110.0" r="11.0" stroke="currentColor" stroke-width="1.5" fill="none"/>
+<text x="133.0" y="101.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="159.0" y="129.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<polyline points="20.0,110.0 139.0,110.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="139.0,110.0 131.7,113.3 131.7,106.7" fill="currentColor"/>
+<text x="70.0" y="72.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">centre of the</text>
+<text x="70.0" y="87.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">lane (reference)</text>
+<rect x="185.0" y="93.0" width="130.0" height="34.0" rx="0" stroke="#d9822b" stroke-width="1.5" fill="#d9822b" fill-opacity="0.12"/><text x="250.0" y="111.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">brain (controller)</text>
+<rect x="355.0" y="93.0" width="130.0" height="34.0" rx="0" stroke="#e5484d" stroke-width="1.5" fill="#e5484d" fill-opacity="0.12"/><text x="420.0" y="111.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">hands + steering</text>
+<rect x="515.0" y="93.0" width="90.0" height="34.0" rx="0" stroke="#2f6bff" stroke-width="1.5" fill="#2f6bff" fill-opacity="0.12"/><text x="560.0" y="111.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">car (plant)</text>
+<polyline points="161.0,110.0 185.0,110.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="185.0,110.0 177.7,113.3 177.7,106.7" fill="currentColor"/>
+<text x="172.0" y="84.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">error</text>
+<polyline points="315.0,110.0 355.0,110.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="355.0,110.0 347.7,113.3 347.7,106.7" fill="currentColor"/>
+<polyline points="485.0,110.0 515.0,110.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="515.0,110.0 507.7,113.3 507.7,106.7" fill="currentColor"/>
+<polyline points="605.0,110.0 665.0,110.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="665.0,110.0 657.7,113.3 657.7,106.7" fill="currentColor"/>
+<text x="650.0" y="80.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">position</text>
+<text x="650.0" y="95.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">on road</text>
+<circle cx="630.0" cy="110.0" r="3" fill="currentColor"/>
+<rect x="330.0" y="163.0" width="120.0" height="34.0" rx="0" stroke="#1f9d55" stroke-width="1.5" fill="#1f9d55" fill-opacity="0.12"/><text x="390.0" y="181.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">eyes (sensor)</text>
+<polyline points="630.0,110.0 630.0,180.0 450.0,180.0" fill="none" stroke="#1f9d55" stroke-width="1.6" stroke-linejoin="round"/><polygon points="450.0,180.0 457.3,176.7 457.3,183.3" fill="#1f9d55"/>
+<polyline points="330.0,180.0 150.0,180.0 150.0,121.0" fill="none" stroke="#1f9d55" stroke-width="1.6" stroke-linejoin="round"/><polygon points="150.0,121.0 153.3,128.3 146.7,128.3" fill="#1f9d55"/>
+<text x="390.0" y="210.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">feedback: you keep looking at where the car actually is</text>
+<text x="420.0" y="240.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Close your eyes and the loop is broken: you steer from memory (open loop),</text>
+<text x="420.0" y="255.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">so a small slope in the road or a gust of wind pushes you off the lane.</text>
+</svg>

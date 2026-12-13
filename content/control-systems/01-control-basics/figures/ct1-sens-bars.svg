@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 230">
+<text x="345.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Amplifier gain 200 ± 20 % with feedback H = 0.045</text>
+<line x1="120.0" y1="175.0" x2="620.0" y2="175.0" stroke="currentColor" stroke-width="1.2"/>
+<line x1="170.0" y1="171.0" x2="170.0" y2="179.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="170.0" y="192.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−20 %</text>
+<line x1="270.0" y1="171.0" x2="270.0" y2="179.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="270.0" y="192.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−10 %</text>
+<line x1="370.0" y1="171.0" x2="370.0" y2="179.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="370.0" y="192.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0 %</text>
+<line x1="470.0" y1="171.0" x2="470.0" y2="179.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="470.0" y="192.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+10 %</text>
+<line x1="570.0" y1="171.0" x2="570.0" y2="179.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="570.0" y="192.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+20 %</text>
+<line x1="370.0" y1="45.0" x2="370.0" y2="175.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="170.0" y="60.0" width="400.0" height="30.0" rx="3" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.25"/>
+<text x="15.0" y="75.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">open loop</text>
+<text x="370.0" y="104.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">gain 160 to 240: the full ±20 %</text>
+<rect x="345.6" y="125.0" width="41.3" height="30.0" rx="3" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.35"/>
+<text x="15.0" y="140.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">closed loop</text>
+<text x="394.9" y="140.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">19.5 to 20.3: about −2.4 % to +1.7 %</text>
+<text x="345.0" y="215.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Gain fell 10 times (200 → 20); the spread fell about 10 times too: S = 1/(1 + GH) = 1/10</text>
+</svg>

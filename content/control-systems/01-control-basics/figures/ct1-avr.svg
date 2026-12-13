@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 245">
+<text x="345.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Automatic voltage regulator (AVR) of an alternator</text>
+<circle cx="140.0" cy="100.0" r="11.0" stroke="currentColor" stroke-width="1.5" fill="none"/>
+<text x="123.0" y="91.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="149.0" y="119.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<polyline points="20.0,100.0 129.0,100.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="129.0,100.0 121.7,103.3 121.7,96.7" fill="currentColor"/>
+<text x="62.0" y="66.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">set point</text>
+<text x="62.0" y="81.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">11 kV</text>
+<rect x="185.0" y="83.0" width="120.0" height="34.0" rx="0" stroke="#d9822b" stroke-width="1.5" fill="#d9822b" fill-opacity="0.12"/><text x="245.0" y="101.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">AVR amplifier</text>
+<rect x="350.0" y="83.0" width="90.0" height="34.0" rx="0" stroke="#e5484d" stroke-width="1.5" fill="#e5484d" fill-opacity="0.12"/><text x="395.0" y="101.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">exciter</text>
+<rect x="485.0" y="83.0" width="100.0" height="34.0" rx="0" stroke="#2f6bff" stroke-width="1.5" fill="#2f6bff" fill-opacity="0.12"/><text x="535.0" y="101.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">alternator</text>
+<polyline points="151.0,100.0 185.0,100.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="185.0,100.0 177.7,103.3 177.7,96.7" fill="currentColor"/>
+<text x="162.0" y="76.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">error</text>
+<polyline points="305.0,100.0 350.0,100.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="350.0,100.0 342.7,103.3 342.7,96.7" fill="currentColor"/>
+<polyline points="440.0,100.0 485.0,100.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="485.0,100.0 477.7,103.3 477.7,96.7" fill="currentColor"/>
+<text x="463.0" y="86.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">field I</text>
+<polyline points="585.0,100.0 675.0,100.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="675.0,100.0 667.7,103.3 667.7,96.7" fill="currentColor"/>
+<text x="650.0" y="70.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">terminal</text>
+<text x="650.0" y="85.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">voltage</text>
+<polyline points="535.0,40.0 535.0,83.0" fill="none" stroke="#e5484d" stroke-width="1.6" stroke-linejoin="round"/><polygon points="535.0,83.0 531.7,75.7 538.3,75.7" fill="#e5484d"/>
+<text x="545.0" y="36.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">load change (disturbance)</text>
+<circle cx="620.0" cy="100.0" r="3" fill="currentColor"/>
+<rect x="265.0" y="158.0" width="230.0" height="34.0" rx="0" stroke="#1f9d55" stroke-width="1.5" fill="#1f9d55" fill-opacity="0.12"/><text x="380.0" y="176.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">PT + rectifier (measures voltage)</text>
+<polyline points="620.0,100.0 620.0,175.0 495.0,175.0" fill="none" stroke="#1f9d55" stroke-width="1.6" stroke-linejoin="round"/><polygon points="495.0,175.0 502.3,171.7 502.3,178.3" fill="#1f9d55"/>
+<polyline points="265.0,175.0 140.0,175.0 140.0,111.0" fill="none" stroke="#1f9d55" stroke-width="1.6" stroke-linejoin="round"/><polygon points="140.0,111.0 143.3,118.3 136.7,118.3" fill="#1f9d55"/>
+<text x="345.0" y="215.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Load rises → terminal voltage dips → error grows → more field current → voltage climbs back.</text>
+<text x="345.0" y="230.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Nobody turns a knob: the loop corrects itself. A regulator holds a constant set point.</text>
+</svg>

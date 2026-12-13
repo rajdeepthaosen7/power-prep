@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" viewBox="0 0 520 185">
+<text x="30.0" y="86.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">R</text>
+<line x1="20.0" y1="100.0" x2="80.0" y2="100.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="80.0" cy="100.0" r="3.5" fill="currentColor"/>
+<circle cx="140.0" cy="100.0" r="11.0" stroke="currentColor" stroke-width="1.5" fill="none"/>
+<text x="123.0" y="91.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="149.0" y="119.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<rect x="215.0" y="83.0" width="50.0" height="34.0" rx="0" stroke="#2f6bff" stroke-width="1.5" fill="#2f6bff" fill-opacity="0.12"/><text x="240.0" y="101.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">1/s</text>
+<circle cx="350.0" cy="100.0" r="11.0" stroke="currentColor" stroke-width="1.5" fill="none"/>
+<text x="333.0" y="91.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="359.0" y="82.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<rect x="240.0" y="23.0" width="40.0" height="34.0" rx="0" stroke="#d9822b" stroke-width="1.5" fill="#d9822b" fill-opacity="0.12"/><text x="260.0" y="41.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">2</text>
+<polyline points="80.0,100.0 129.0,100.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="129.0,100.0 121.7,103.3 121.7,96.7" fill="currentColor"/>
+<polyline points="151.0,100.0 215.0,100.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="215.0,100.0 207.7,103.3 207.7,96.7" fill="currentColor"/>
+<polyline points="265.0,100.0 339.0,100.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="339.0,100.0 331.7,103.3 331.7,96.7" fill="currentColor"/>
+<polyline points="361.0,100.0 480.0,100.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="480.0,100.0 472.7,103.3 472.7,96.7" fill="currentColor"/>
+<polyline points="80.0,100.0 80.0,40.0 240.0,40.0" fill="none" stroke="#d9822b" stroke-width="1.6" stroke-linejoin="round"/><polygon points="240.0,40.0 232.7,43.3 232.7,36.7" fill="#d9822b"/>
+<polyline points="280.0,40.0 350.0,40.0 350.0,89.0" fill="none" stroke="#d9822b" stroke-width="1.6" stroke-linejoin="round"/><polygon points="350.0,89.0 346.7,81.7 353.3,81.7" fill="#d9822b"/>
+<circle cx="430.0" cy="100.0" r="3.5" fill="currentColor"/>
+<polyline points="430.0,100.0 430.0,150.0 140.0,150.0 140.0,111.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="140.0,111.0 143.3,118.3 136.7,118.3" fill="currentColor"/>
+<text x="472.0" y="86.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">C</text>
+<text x="185.0" y="88.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">E = R − C</text>
+<text x="300.0" y="86.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">E/s</text>
+<text x="305.0" y="28.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#d9822b">2R (feed-forward)</text>
+<text x="255.0" y="172.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">one equation per summing point: E = R − C, and C = E/s + 2R</text>
+</svg>

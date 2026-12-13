@@ -89,62 +89,283 @@ UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT
 -- notes
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'ct1-control-basics'), 1, 'Control systems: open loop and closed loop', '## What a control system does
 
-A **control system** makes some quantity follow the value we want, automatically. A geyser thermostat keeps the water at 60 °C; an automatic voltage regulator (AVR) keeps an alternator''s terminal voltage at 11 kV; a governor keeps a turbine''s speed at 3000 rpm while the load changes. This subject is about how such systems behave and how to design them so they are fast, accurate and stable.
+Every day you control things without thinking. You turn the shower knob until the water feels right. You press the accelerator a little more when the car slows on a slope. You hold a glass of tea level while walking. In each case there is **something you want** (warm water, 60 km/h, a level glass), and you keep adjusting until you get it.
+
+A **control system** does the same job **automatically**. It makes some quantity follow the value we want, without a person turning knobs all day.
+
+- A **geyser thermostat** keeps the water at about 60 °C.
+- An **automatic voltage regulator (AVR)** keeps an alternator''s terminal voltage at 11 kV while the load goes up and down.
+- A **speed governor** keeps a turbine at 3000 rpm when the grid load changes.
+- A **radar antenna** turns to keep pointing at a moving aeroplane.
+
+This subject is about how such systems behave, and how to design them so that they are **fast**, **accurate** and **stable** (they settle down instead of swinging wildly).
+
+## The parts and their names
+
+Before we can talk about any control system, we need names for its parts. Let us take the geyser and name each piece.
+
+![A geyser: the water is the plant, the heater is the actuator, the sensor bulb measures the temperature, and the thermostat compares it with the 60 °C knob and switches the heater; the plot shows the temperature rising and then staying between 58 and 62 °C](fig:ct1-geyser)
+
+- The thing we want to control is the **water** in the tank. That is the **plant**.
+- The quantity we care about is the **water temperature**. That is the **output**, or **controlled variable**. We write it $c(t)$: "c" for controlled, "(t)" because it changes with time.
+- The knob set at 60 °C tells the system what we want. That is the **reference input**, or **set point**, written $r(t)$.
+- The **sensor bulb** in the water measures the temperature. It is the **feedback element** (sensor).
+- The **thermostat** compares the measured temperature with the knob setting and decides: heater ON or OFF. It is the **controller**.
+- The **heater** is what actually changes the plant. It is the **actuator**.
+- Someone opening the hot tap and letting cold water in is an unwanted push on the output. That is a **disturbance**.
 
 ```definition
-- **Plant** (process): the thing being controlled, for example a motor, a boiler, a generator.
-- **Controlled variable** (output, $c(t)$): the quantity we want to control (speed, voltage, temperature).
-- **Reference input** ($r(t)$): the value we want the output to have (the set point).
-- **Controller**: the part that decides what to do to the plant, for example an amplifier, a relay, a PID circuit.
-- **Disturbance**: an unwanted input that pushes the output away (a load change, a gust of wind).
+- **Plant** (process): the thing being controlled, for example a motor, a boiler, a generator, the water in a geyser.
+- **Controlled variable** (output) $c(t)$: the quantity we want to control (speed, voltage, temperature, position).
+- **Reference input** (set point) $r(t)$: the value we want the output to have.
+- **Error** $e(t) = r(t) - c(t)$: what we want minus what we have. The error is the signal that drives (actuates) the controller in a closed-loop system.
+- **Controller**: the part that decides what to do to the plant (an amplifier, a relay, a thermostat, a PID circuit).
+- **Actuator**: the part that applies the decision to the plant (heater, motor, valve, exciter).
+- **Feedback element** (sensor): measures the output and sends it back for comparison.
+- **Disturbance**: an unwanted input that pushes the output away (a load change, a gust of wind, cold water entering).
 ```
 
-## Open-loop and closed-loop systems
+Look at the plot in the figure. The water starts at 25 °C. The heater stays ON and the temperature rises. Near 62 °C the thermostat switches OFF; the water cools slowly; at 58 °C it switches ON again. So the temperature stays in a narrow band around 60 °C **all by itself**. That is control.
+
+## Open loop and closed loop
+
+There are two ways to run any machine.
+
+**Way 1: decide once and hope.** A toaster on a timer heats the bread for 2 minutes. It never looks at the bread. If the bread is thicker or frozen, it comes out pale; if it is thin, it burns. The toaster does not know and does not care. This is an **open-loop** system.
+
+**Way 2: keep checking and correcting.** A good cook watches the bread and takes it out when it is golden. The cook measures the result (by eye), compares it with what is wanted, and acts on the difference. This is a **closed-loop** or **feedback** system.
+
+![Open-loop system: input goes to the controller and plant, and the output is never checked. Closed-loop system: the output is measured and subtracted from the reference at a summing point to make the error that drives the controller](fig:ct1-open-closed)
+
+The circle in the closed loop is a **summing point**. Its "+" input is the reference $r$, its "−" input is the measured output $c$, so what comes out is $r - c$, the error. Notice the word **loop**: the signal goes from the output back to the input and round again. Open loop means the loop is cut.
 
 ```definition
-**Open-loop system:** the control action does **not** depend on the output. The controller acts on the plant according to the input alone and never checks the result.
+**Open-loop system:** the control action does **not** depend on the output. The controller acts according to the input alone and never checks the result.
 
-**Examples:** an electric toaster run on a timer, a washing machine on a fixed programme, a traffic signal on fixed timing, an electric fan on a regulator setting.
+Examples: an electric toaster on a timer, a washing machine on a fixed programme, a traffic signal on fixed timing, an electric fan on a regulator setting, an immersion rod without a thermostat.
 
-**Closed-loop (feedback) system:** the output is measured and **fed back**; the controller acts on the **error** $e(t) = r(t) - c(t)$, the difference between what we want and what we have.
+**Closed-loop (feedback) system:** the output is measured and **fed back**; the controller acts on the **error** $e(t) = r(t) - c(t)$.
 
-**Examples:** a thermostat-controlled heater, an AVR, a speed governor, a person driving a car while watching the road.
+Examples: a thermostat-controlled geyser or room heater, an AVR, a turbine speed governor, a person driving a car while watching the road, a traffic signal that uses vehicle sensors.
 ```
 
-![Open-loop system (input → controller → plant → output) and closed-loop system (the output is measured and subtracted from the reference at a summing point to make the error)](fig:ct1-open-closed)
+**A quick test to classify any system:** ask "if the output goes wrong, will the system notice by itself?" If yes, there is feedback (closed loop). If no, it is open loop. The fan regulator sets a voltage, but if the fan slows because of dust, nothing notices, so it is open loop.
+
+### Driving a car: a loop with a human in it
+
+Driving is the best everyday picture of feedback. You want the car in the **centre of the lane** (reference). Your **eyes** see where the car actually is (sensor). Your **brain** works out how far off you are (error) and decides how much to turn (controller). Your **hands and the steering** turn the wheels (actuator). The **car** moves (plant).
+
+![Driving as a feedback loop: lane centre as reference, brain as controller, hands and steering as actuator, car as plant, eyes as sensor in the feedback path](fig:ct1-driving)
+
+Close your eyes and the loop is cut. You can still steer "from memory" for a second or two, but any small slope in the road or gust of wind pushes the car off the lane, and you do not correct it. That is exactly the weakness of an open-loop system.
+
+### The AVR: a loop inside a power station
+
+An alternator''s terminal voltage falls when the load current rises (more current, more internal drop). The AVR stops this.
+
+![AVR block diagram: set point 11 kV compared with the measured terminal voltage; the error drives the AVR amplifier, the exciter and the alternator; the load change enters the alternator as a disturbance; a PT and rectifier measure the voltage and feed it back](fig:ct1-avr)
+
+Follow the loop in words: load rises → terminal voltage dips → measured voltage is now below 11 kV → error becomes positive → AVR amplifier raises the exciter output → more field current → more flux → the terminal voltage climbs back to 11 kV. No operator touches anything.
+
+```example Worked example 1: open loop or closed loop?
+Classify each, with the reason: (a) a geyser whose heater runs for a fixed 20 minutes; (b) a water tank with a float valve that shuts the inlet when the tank is full; (c) a ceiling fan on a step regulator; (d) a turbine speed governor.
+:::given
+Four systems.
+:::find
+Open or closed loop, and why.
+:::step (a) Does the timer look at the water temperature?
+No. It switches off after 20 minutes whatever the temperature.
+open loop
+:::step (b) The float rises with the water level (it senses the output) and closes the valve when the level is high.
+The output acts back on the input valve.
+closed loop
+:::step (c) The regulator sets a voltage. If the fan slows (dust, low supply), does anything notice?
+No.
+open loop
+:::step (d) The governor measures the shaft speed and opens or closes the steam valve to correct it.
+closed loop
+:::answer
+(a) open, (b) closed, (c) open, (d) closed.
+Sense check: the float valve has no electronics, yet it is closed loop. Feedback means "the output affects the action", not "it has a computer".
+```
+
+## How feedback fights a disturbance
+
+The real reason we pay for feedback is **disturbances**. Picture a motor running at the speed we want. Suddenly a heavier load is put on its shaft.
+
+![Two plots of output against time. Open loop: after the load is added the output falls and stays low. Closed loop: the output dips a little and the loop pulls it back close to the wanted value](fig:ct1-disturb-ol-cl)
+
+- **Open loop:** the controller does not know the load came on. It keeps giving the same input. The speed falls and **stays** low.
+- **Closed loop:** the speed falls a little, so the error $r - c$ becomes positive. The controller sees the error and pushes harder. The speed comes back almost to the wanted value.
+
+Let us put numbers on this. We use only plain multiplication: no calculus yet.
+
+```example Worked example 2: a load disturbance, open loop vs closed loop
+A plant gives output $c = 10u - d$, where $u$ is the plant input and $d$ is a disturbance (load). We want $c = 10$.
+Open loop: we set $u = 1$ and leave it.
+Closed loop: a controller of gain $K = 50$ makes $u = K(r - c)$, with the reference $r$ chosen so that $c = 10$ when $d = 0$.
+Find $c$ in each case when a load $d = 2$ comes on.
+:::given
+$c = 10u - d$; open loop $u = 1$; closed loop $u = 50(r - c)$; $d = 2$.
+:::find
+$c$ with the load, both ways.
+:::step Open loop, no load
+$c = 10\times1 - 0 = 10$
+:::step Open loop, load $d = 2$
+$c = 10\times1 - 2 = 8$
+:::step Open loop: change in output
+$10 \to 8$, a fall of 20 %
+:::step Closed loop: put $u = 50(r - c)$ into $c = 10u - d$
+$c = 10\times50(r - c) - d$
+$c = 500r - 500c - d$
+:::step Bring the $c$ terms together
+$c + 500c = 500r - d$
+$501c = 500r - d$
+:::step No load: choose $r$ so that $c = 10$
+$501\times10 = 500r$
+$r = 5010/500 = 10.02$
+:::step With the load $d = 2$
+$501c = 500\times10.02 - 2 = 5010 - 2 = 5008$
+$c = 5008/501 = 9.996$
+:::answer
+Open loop: 10 → 8 (20 % fall). Closed loop: 10 → 9.996 (0.04 % fall).
+Sense check: in the closed loop the disturbance was divided by 501, which is $1 + 10\times50$, "one plus the loop gain". You will meet this $1 + GH$ again and again in this chapter.
+```
+
+The same numbers show the second big benefit: **insensitivity to changes in the plant**. Suppose the plant ages and its gain falls from 10 to 9.
+
+```example Worked example 3: the plant gain drifts
+Same system as Worked example 2, no load. The plant gain falls from 10 to 9 ($c = 9u$). Find the new output both ways.
+:::given
+Plant $c = 9u$; open loop $u = 1$; closed loop $u = 50(r - c)$ with $r = 10.02$.
+:::find
+New $c$, and the per cent change.
+:::step Open loop
+$c = 9\times1 = 9$, a fall of 10 %
+:::step Closed loop: $c = 9\times50(r - c)$
+$c = 450r - 450c$
+$451c = 450r$
+:::step Put $r = 10.02$
+$451c = 450\times10.02 = 4509$
+$c = 4509/451 = 9.998$
+:::answer
+Open loop: 10 % change. Closed loop: 0.02 % change.
+Sense check: the closed loop cares about the plant gain only weakly, because the loop keeps correcting until the error is tiny. This is "reduced sensitivity" (topic 6 makes it exact).
+```
+
+## Open loop vs closed loop: the table, with the reason for every row
+
+Do not learn this table as words. Each row follows from one idea: **the closed loop watches its own output and acts on the error.**
 
 ```remember
-| | Open loop | Closed loop |
-|---|---|---|
-| Uses the output? | No | Yes (feedback) |
-| Accuracy | Depends on calibration; drifts | High; corrects itself |
-| Effect of disturbances and parameter changes | Not corrected | Reduced |
-| Stability | No stability problem from feedback | Can become unstable (oscillate) if badly designed |
-| Cost and complexity | Simple, cheap | More parts (sensor, comparison) |
-| Bandwidth (speed) | Lower | Higher |
+| | Open loop | Closed loop | Reason |
+|---|---|---|---|
+| Uses the output? | No | Yes (feedback) | by definition |
+| Accuracy | Depends on calibration; drifts with time | High; corrects itself | the loop keeps acting until the error is small, whatever the calibration |
+| Effect of disturbances | Not corrected | Greatly reduced (divided by $1 + GH$) | a disturbance changes the output, the error sees it, the controller fights it (Worked example 2) |
+| Effect of parameter changes (ageing, temperature) | Passed straight to the output | Reduced by $1 + GH$ | same reason (Worked example 3) |
+| Stability | No stability problem from feedback | Can become unstable (oscillate) if badly designed | the correction arrives late or too strong and overshoots, again and again |
+| Overall gain | Full plant gain | Reduced (divided by $1 + GH$) | part of the input is cancelled by the fed-back output |
+| Bandwidth (speed) | Lower | Higher (faster response) | the loop pushes the system''s pole further left (topic 6) |
+| Cost and complexity | Simple, cheap | More parts (sensor, comparison) | you must measure the output |
 ```
 
-The price of feedback is the risk of **instability**: if the system over-corrects, the output can swing more and more. Much of this subject (Routh, root locus, Bode, Nyquist) is about avoiding that.
+## The price of feedback: instability
+
+Feedback is not free. Think of a hotel shower where the hot water takes 5 seconds to arrive. The water is cold, so you turn the knob a lot towards hot. Nothing happens for 5 seconds, so you turn it more. Then scalding water arrives, so you turn it hard towards cold... and again you overshoot. Your corrections are **too big and too late**, and the temperature swings more and more.
+
+![Two shower temperature curves: calm small corrections settle at the comfortable value; big late corrections make swings that grow with time](fig:ct1-overcorrect)
+
+That growing swing is **instability**. An open-loop system cannot do this to itself (if the plant is stable, it stays stable), because there is no loop round which a correction can chase itself. A closed-loop system can. Much of this subject (Routh test, root locus, Bode and Nyquist plots) is about **using feedback without becoming unstable**.
+
+```watchout
+- A closed-loop system is **not** "always stable". Feedback can make a stable plant unstable (and can also make an unstable plant stable). This is the main disadvantage of closed loop.
+- Feedback does **not** reduce bandwidth: it increases it. It does **not** increase sensitivity: it reduces it.
+- A system with a human in the loop (driving, a cook watching toast) is closed loop. A system with a timer is open loop, however clever the timer.
+```
 
 ## Servomechanisms and regulators
 
+Closed-loop systems come in two flavours, depending on what the reference does.
+
+![Left: a regulator holds a fixed set point and only small dips from load changes appear. Right: a servo''s target keeps moving and the output follows close behind](fig:ct1-servo-regulator)
+
 ```definition
-- **Servomechanism:** a feedback system whose output is a **mechanical position** (or its derivative, speed) that must follow a changing reference. Examples: a radar antenna tracking a plane, a robot arm.
-- **Regulator:** a feedback system that keeps the output at a **constant** reference despite disturbances. Examples: AVR, speed governor, voltage stabiliser.
+- **Regulator:** a feedback system that keeps the output at a **constant** reference despite disturbances. The main job is fighting disturbances. Examples: AVR, speed governor, voltage stabiliser, geyser thermostat.
+- **Servomechanism (servo):** a feedback system whose output is a **mechanical position** (or its derivative, speed) that must **follow a changing reference**. The main job is tracking. Examples: a radar antenna tracking a plane, a robot arm, a gun turret, the rudder of a ship following the wheel.
 ```
 
-## Linear and time-invariant control systems
+Memory hook: a **regul**ator keeps things **regul**ar (constant); a **serv**o **serv**es a moving master.
 
-Almost all of this subject treats systems that are **linear** (superposition holds) and **time-invariant** (constant coefficients). For them we can use the Laplace transform and the **transfer function** (Topics 2 and 3). A real system is usually made linear by studying small changes around a working point.
+## Linear time-invariant systems
+
+To use the neat mathematics of this subject (Laplace transform, transfer function), the system must have two properties.
+
+1. **Linear:** double the input, the output doubles; apply two inputs together, the output is the sum of the two separate outputs (this is **superposition**). A resistor is linear ($v = Ri$). A diode is not.
+2. **Time-invariant:** the system behaves the same today as tomorrow. Its coefficients (mass, resistance, gain) do not change with time. A rocket burning fuel (its mass falling) is time-varying.
+
+Real systems are rarely perfectly linear. A motor saturates, a valve has limits. We make them linear by studying **small changes around a working point**: for a small wobble, almost any smooth curve looks like a straight line. This is called **linearisation**.
+
+```definition
+**LTI system** (linear, time-invariant): superposition holds and the coefficients are constant. Only for LTI systems can we define a **transfer function** (topic 3). Topics 2 to 6 assume LTI throughout.
+```
 
 ## How the exam asks it
 
-- Open loop: no feedback; simple but not self-correcting. Closed loop: acts on the error $r - c$; accurate, less sensitive, faster, but may become unstable.
-- Plant, controller, reference, output, error, disturbance.
-- Servomechanism: output follows a moving reference (position/speed). Regulator: output held constant.
+```remember
+- Open loop: no feedback; simple and cheap, but not self-correcting. Examples: toaster, washing machine on a programme, fixed-time traffic light, fan regulator.
+- Closed loop: acts on the error $e = r - c$; accurate, less sensitive to parameter changes, rejects disturbances, faster (more bandwidth), but may become **unstable**. Examples: thermostat, AVR, governor, float valve, human driver.
+- Parts: plant, controller, actuator, sensor (feedback element), reference, output, error, disturbance. The **error** actuates the controller.
+- Regulator: constant set point, fights disturbances. Servomechanism: output (position or speed) follows a moving reference.
+- Transfer-function methods need a linear, time-invariant system.
+```
 
-**Typical GATE-style question:** Which is an advantage of a closed-loop system over an open-loop one? (A) cheaper (B) always stable (C) less sensitive to parameter changes (D) needs no sensor. Answer: (C).
+**Typical GATE-style question:** Which is an advantage of a closed-loop system over an open-loop one? (A) cheaper (B) always stable (C) less sensitive to parameter changes (D) needs no sensor. Answer: (C). Reason: the loop corrects any change in the plant, dividing its effect by $1 + GH$; (B) is the classic trap, since feedback can cause instability.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'ct1-control-basics') AND cs.slug = 'main'), 'ct1-geyser', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 310">
+<text x="170.0" y="20.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">A geyser with a thermostat</text>
+<text x="540.0" y="20.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Water temperature over time</text>
+<rect x="40.0" y="60.0" width="170.0" height="200.0" rx="10" stroke="currentColor" stroke-width="2" fill="none"/>
+<rect x="42.0" y="95.0" width="166.0" height="163.0" rx="8" stroke="#2f6bff" stroke-width="0.1" fill="#2f6bff" fill-opacity="0.15"/>
+<text x="100.0" y="112.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">water (the plant)</text>
+<polyline points="60.0,235.0 71.0,228.0 82.0,242.0 93.0,228.0 104.0,242.0 115.0,228.0 126.0,242.0 137.0,228.0 148.0,242.0 159.0,228.0 170.0,242.0 181.0,228.0 190.0,235.0" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="125.0" y="252.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">heater (actuator)</text>
+<line x1="60.0" y1="235.0" x2="60.0" y2="285.0" stroke="#e5484d" stroke-width="1.6"/>
+<line x1="190.0" y1="235.0" x2="190.0" y2="275.0" stroke="#e5484d" stroke-width="1.6"/>
+<line x1="170.0" y1="40.0" x2="170.0" y2="165.0" stroke="#1f9d55" stroke-width="3"/>
+<circle cx="170.0" cy="170.0" r="6.0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.6"/>
+<text x="165.0" y="185.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#1f9d55">sensor bulb</text>
+<text x="165.0" y="198.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#1f9d55">(measures temp.)</text>
+<rect x="255.0" y="40.0" width="90.0" height="52.0" rx="6" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.15"/>
+<text x="300.0" y="58.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">thermostat</text>
+<text x="300.0" y="73.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(controller)</text>
+<line x1="170.0" y1="40.0" x2="170.0" y2="30.0" stroke="#1f9d55" stroke-width="1.6"/>
+<polyline points="170.0,30.0 300.0,30.0 300.0,40.0" fill="none" stroke="#1f9d55" stroke-width="1.6" stroke-linejoin="round"/><polygon points="300.0,40.0 296.7,32.7 303.3,32.7" fill="#1f9d55"/>
+<text x="258.0" y="118.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">knob set</text>
+<text x="258.0" y="131.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">at 60 °C</text>
+<text x="258.0" y="144.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">(reference)</text>
+<line x1="300.0" y1="92.0" x2="300.0" y2="285.0" stroke="#d9822b" stroke-width="1.6"/>
+<line x1="60.0" y1="285.0" x2="300.0" y2="285.0" stroke="#d9822b" stroke-width="1.6"/>
+<text x="240.0" y="298.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">switch: ON if colder than 60 °C, OFF if hotter</text>
+<line x1="190.0" y1="275.0" x2="250.0" y2="275.0" stroke="#e5484d" stroke-width="1.6"/>
+<text x="250.0" y="262.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">230 V</text>
+<line x1="400.0" y1="250.0" x2="660.0" y2="250.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="662.0,250.0 656.0,247.0 656.0,253.0" fill="currentColor"/>
+<line x1="400.0" y1="250.0" x2="400.0" y2="52.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="400.0,50.0 397.0,56.0 403.0,56.0" fill="currentColor"/>
+<text x="660.0" y="280.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">time</text>
+<text x="406.0" y="52.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">temperature (°C)</text>
+<text x="394.0" y="231.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">25</text>
+<text x="394.0" y="98.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">60</text>
+<line x1="400.0" y1="90.4" x2="650.0" y2="90.4" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="400.0" y1="105.6" x2="650.0" y2="105.6" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 3"/>
+<polyline points="400.0,231.0 401.0,227.2 402.0,223.5 403.0,219.9 404.0,216.4 405.0,213.0 406.0,209.7 407.0,206.4 408.0,203.2 409.0,200.1 410.0,197.1 411.0,194.2 412.0,191.3 413.0,188.5 414.0,185.8 415.0,183.1 416.0,180.5 417.0,178.0 418.0,175.5 419.0,173.1 420.0,170.7 421.0,168.4 422.0,166.2 423.0,164.0 424.0,161.9 425.0,159.8 426.0,157.8 427.0,155.8 428.0,153.9 429.0,152.0 430.0,150.2 431.0,148.4 432.0,146.7 433.0,145.0 434.0,143.3 435.0,141.7 436.0,140.1 437.0,138.6 438.0,137.1 439.0,135.6 440.0,134.2 441.0,132.8 442.0,131.4 443.0,130.1 444.0,128.8 445.0,127.6 446.0,126.3 447.0,125.1 448.0,124.0 449.0,122.8 450.0,121.7 451.0,120.6 452.0,119.6 453.0,118.5 454.0,117.5 455.0,116.6 456.0,115.6 457.0,114.7 458.0,113.8 459.0,112.9 460.0,112.0 461.0,111.2 462.0,110.3 463.0,109.5 464.0,108.8 465.0,108.0 466.0,107.2 467.0,106.5 468.0,105.8 469.0,105.1 470.0,104.4 471.0,103.8 472.0,103.1 473.0,102.5 474.0,101.9 475.0,101.3 476.0,100.7 477.0,100.2 478.0,99.6 479.0,99.1 480.0,98.6 481.0,98.0 482.0,97.5 483.0,97.1 484.0,96.6 485.0,96.1 486.0,95.7 487.0,95.2 488.0,94.8 489.0,94.4 490.0,94.0 491.0,93.6 492.0,93.2 493.0,92.8 494.0,92.4 495.0,92.1 496.0,91.7 497.0,91.4 498.0,91.0 499.0,90.7 500.0,90.4 527.5,105.6 542.5,90.4 570.0,105.6 585.0,90.4 612.5,105.6 627.5,90.4" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="430.0" y="128.4" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">heater ON</text>
+<text x="650.0" y="71.4" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">it stays near 60 °C</text>
+<text x="650.0" y="81.7" font-size="10" text-anchor="start" dominant-baseline="middle" fill="currentColor">62</text>
+<text x="650.0" y="111.3" font-size="10" text-anchor="start" dominant-baseline="middle" fill="currentColor">58</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'ct1-control-basics') AND cs.slug = 'main'), 'ct1-open-closed', '<svg xmlns="http://www.w3.org/2000/svg" width="620" viewBox="0 0 620 230">
 <text x="20.0" y="18.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">Open loop</text>
 <rect x="170.0" y="43.0" width="100.0" height="34" fill="none" stroke="currentColor" stroke-width="1.4"/>
@@ -183,51 +404,284 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <polygon points="120.0,176.0 122.9,182.4 117.1,182.4" fill="currentColor"/>
 <text x="320.0" y="222.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">feedback (measured output)</text>
 </svg>
-', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'ct1-control-basics') AND cs.slug = 'main'), 'ct1-driving', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 270">
+<text x="340.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Driving a car is a feedback loop</text>
+<circle cx="150.0" cy="110.0" r="11.0" stroke="currentColor" stroke-width="1.5" fill="none"/>
+<text x="133.0" y="101.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="159.0" y="129.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<polyline points="20.0,110.0 139.0,110.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="139.0,110.0 131.7,113.3 131.7,106.7" fill="currentColor"/>
+<text x="70.0" y="72.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">centre of the</text>
+<text x="70.0" y="87.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">lane (reference)</text>
+<rect x="185.0" y="93.0" width="130.0" height="34.0" rx="0" stroke="#d9822b" stroke-width="1.5" fill="#d9822b" fill-opacity="0.12"/><text x="250.0" y="111.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">brain (controller)</text>
+<rect x="355.0" y="93.0" width="130.0" height="34.0" rx="0" stroke="#e5484d" stroke-width="1.5" fill="#e5484d" fill-opacity="0.12"/><text x="420.0" y="111.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">hands + steering</text>
+<rect x="515.0" y="93.0" width="90.0" height="34.0" rx="0" stroke="#2f6bff" stroke-width="1.5" fill="#2f6bff" fill-opacity="0.12"/><text x="560.0" y="111.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">car (plant)</text>
+<polyline points="161.0,110.0 185.0,110.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="185.0,110.0 177.7,113.3 177.7,106.7" fill="currentColor"/>
+<text x="172.0" y="84.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">error</text>
+<polyline points="315.0,110.0 355.0,110.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="355.0,110.0 347.7,113.3 347.7,106.7" fill="currentColor"/>
+<polyline points="485.0,110.0 515.0,110.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="515.0,110.0 507.7,113.3 507.7,106.7" fill="currentColor"/>
+<polyline points="605.0,110.0 665.0,110.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="665.0,110.0 657.7,113.3 657.7,106.7" fill="currentColor"/>
+<text x="650.0" y="80.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">position</text>
+<text x="650.0" y="95.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">on road</text>
+<circle cx="630.0" cy="110.0" r="3" fill="currentColor"/>
+<rect x="330.0" y="163.0" width="120.0" height="34.0" rx="0" stroke="#1f9d55" stroke-width="1.5" fill="#1f9d55" fill-opacity="0.12"/><text x="390.0" y="181.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">eyes (sensor)</text>
+<polyline points="630.0,110.0 630.0,180.0 450.0,180.0" fill="none" stroke="#1f9d55" stroke-width="1.6" stroke-linejoin="round"/><polygon points="450.0,180.0 457.3,176.7 457.3,183.3" fill="#1f9d55"/>
+<polyline points="330.0,180.0 150.0,180.0 150.0,121.0" fill="none" stroke="#1f9d55" stroke-width="1.6" stroke-linejoin="round"/><polygon points="150.0,121.0 153.3,128.3 146.7,128.3" fill="#1f9d55"/>
+<text x="390.0" y="210.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">feedback: you keep looking at where the car actually is</text>
+<text x="420.0" y="240.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Close your eyes and the loop is broken: you steer from memory (open loop),</text>
+<text x="420.0" y="255.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">so a small slope in the road or a gust of wind pushes you off the lane.</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'ct1-control-basics') AND cs.slug = 'main'), 'ct1-avr', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 245">
+<text x="345.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Automatic voltage regulator (AVR) of an alternator</text>
+<circle cx="140.0" cy="100.0" r="11.0" stroke="currentColor" stroke-width="1.5" fill="none"/>
+<text x="123.0" y="91.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="149.0" y="119.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<polyline points="20.0,100.0 129.0,100.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="129.0,100.0 121.7,103.3 121.7,96.7" fill="currentColor"/>
+<text x="62.0" y="66.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">set point</text>
+<text x="62.0" y="81.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">11 kV</text>
+<rect x="185.0" y="83.0" width="120.0" height="34.0" rx="0" stroke="#d9822b" stroke-width="1.5" fill="#d9822b" fill-opacity="0.12"/><text x="245.0" y="101.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">AVR amplifier</text>
+<rect x="350.0" y="83.0" width="90.0" height="34.0" rx="0" stroke="#e5484d" stroke-width="1.5" fill="#e5484d" fill-opacity="0.12"/><text x="395.0" y="101.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">exciter</text>
+<rect x="485.0" y="83.0" width="100.0" height="34.0" rx="0" stroke="#2f6bff" stroke-width="1.5" fill="#2f6bff" fill-opacity="0.12"/><text x="535.0" y="101.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">alternator</text>
+<polyline points="151.0,100.0 185.0,100.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="185.0,100.0 177.7,103.3 177.7,96.7" fill="currentColor"/>
+<text x="162.0" y="76.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">error</text>
+<polyline points="305.0,100.0 350.0,100.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="350.0,100.0 342.7,103.3 342.7,96.7" fill="currentColor"/>
+<polyline points="440.0,100.0 485.0,100.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="485.0,100.0 477.7,103.3 477.7,96.7" fill="currentColor"/>
+<text x="463.0" y="86.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">field I</text>
+<polyline points="585.0,100.0 675.0,100.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="675.0,100.0 667.7,103.3 667.7,96.7" fill="currentColor"/>
+<text x="650.0" y="70.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">terminal</text>
+<text x="650.0" y="85.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">voltage</text>
+<polyline points="535.0,40.0 535.0,83.0" fill="none" stroke="#e5484d" stroke-width="1.6" stroke-linejoin="round"/><polygon points="535.0,83.0 531.7,75.7 538.3,75.7" fill="#e5484d"/>
+<text x="545.0" y="36.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">load change (disturbance)</text>
+<circle cx="620.0" cy="100.0" r="3" fill="currentColor"/>
+<rect x="265.0" y="158.0" width="230.0" height="34.0" rx="0" stroke="#1f9d55" stroke-width="1.5" fill="#1f9d55" fill-opacity="0.12"/><text x="380.0" y="176.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">PT + rectifier (measures voltage)</text>
+<polyline points="620.0,100.0 620.0,175.0 495.0,175.0" fill="none" stroke="#1f9d55" stroke-width="1.6" stroke-linejoin="round"/><polygon points="495.0,175.0 502.3,171.7 502.3,178.3" fill="#1f9d55"/>
+<polyline points="265.0,175.0 140.0,175.0 140.0,111.0" fill="none" stroke="#1f9d55" stroke-width="1.6" stroke-linejoin="round"/><polygon points="140.0,111.0 143.3,118.3 136.7,118.3" fill="#1f9d55"/>
+<text x="345.0" y="215.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Load rises → terminal voltage dips → error grows → more field current → voltage climbs back.</text>
+<text x="345.0" y="230.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Nobody turns a knob: the loop corrects itself. A regulator holds a constant set point.</text>
+</svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'ct1-control-basics') AND cs.slug = 'main'), 'ct1-disturb-ol-cl', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 230">
+<text x="170.0" y="20.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Open loop: no correction</text>
+<line x1="50.0" y1="195.0" x2="320.0" y2="195.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="322.0,195.0 316.0,192.0 316.0,198.0" fill="currentColor"/>
+<line x1="50.0" y1="195.0" x2="50.0" y2="37.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="50.0,35.0 47.0,41.0 53.0,41.0" fill="currentColor"/>
+<text x="320.0" y="225.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">time</text>
+<text x="56.0" y="37.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">output</text>
+<line x1="50.0" y1="75.0" x2="310.0" y2="75.0" stroke="#8e4ec6" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="55.2" y="65.4" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">wanted value</text>
+<polyline points="50.0,75.0 50.9,75.0 51.7,75.0 52.6,75.0 53.5,75.0 54.3,75.0 55.2,75.0 56.1,75.0 56.9,75.0 57.8,75.0 58.7,75.0 59.5,75.0 60.4,75.0 61.3,75.0 62.1,75.0 63.0,75.0 63.9,75.0 64.7,75.0 65.6,75.0 66.5,75.0 67.3,75.0 68.2,75.0 69.1,75.0 69.9,75.0 70.8,75.0 71.7,75.0 72.5,75.0 73.4,75.0 74.3,75.0 75.1,75.0 76.0,75.0 76.9,75.0 77.7,75.0 78.6,75.0 79.5,75.0 80.3,75.0 81.2,75.0 82.1,75.0 82.9,75.0 83.8,75.0 84.7,75.0 85.5,75.0 86.4,75.0 87.3,75.0 88.1,75.0 89.0,75.0 89.9,75.0 90.7,75.0 91.6,75.0 92.5,75.0 93.3,75.0 94.2,75.0 95.1,75.0 95.9,75.0 96.8,75.0 97.7,75.0 98.5,75.0 99.4,75.0 100.3,75.0 101.1,75.0 102.0,75.0 102.9,75.0 103.7,75.0 104.6,75.0 105.5,75.0 106.3,75.0 107.2,75.0 108.1,75.0 108.9,75.0 109.8,75.0 110.7,75.0 111.5,75.0 112.4,75.0 113.3,75.0 114.1,75.0 115.0,75.0 115.9,75.0 116.7,75.0 117.6,75.0 118.5,75.0 119.3,75.0 120.2,75.0 121.1,75.0 121.9,75.0 122.8,75.0 123.7,75.0 124.5,75.0 125.4,75.0 126.3,75.0 127.1,75.0 128.0,75.0 128.9,76.9 129.7,78.7 130.6,80.4 131.5,82.0 132.3,83.5 133.2,84.9 134.1,86.2 134.9,87.4 135.8,88.5 136.7,89.6 137.5,90.6 138.4,91.5 139.3,92.4 140.1,93.2 141.0,94.0 141.9,94.7 142.7,95.3 143.6,96.0 144.5,96.5 145.3,97.1 146.2,97.6 147.1,98.1 147.9,98.5 148.8,98.9 149.7,99.3 150.5,99.7 151.4,100.0 152.3,100.4 153.1,100.7 154.0,100.9 154.9,101.2 155.7,101.4 156.6,101.7 157.5,101.9 158.3,102.1 159.2,102.3 160.1,102.5 160.9,102.6 161.8,102.8 162.7,102.9 163.5,103.0 164.4,103.2 165.3,103.3 166.1,103.4 167.0,103.5 167.9,103.6 168.7,103.7 169.6,103.8 170.5,103.9 171.3,103.9 172.2,104.0 173.1,104.1 173.9,104.1 174.8,104.2 175.7,104.2 176.5,104.3 177.4,104.3 178.3,104.4 179.1,104.4 180.0,104.5 180.9,104.5 181.7,104.5 182.6,104.6 183.5,104.6 184.3,104.6 185.2,104.6 186.1,104.7 186.9,104.7 187.8,104.7 188.7,104.7 189.5,104.7 190.4,104.8 191.3,104.8 192.1,104.8 193.0,104.8 193.9,104.8 194.7,104.8 195.6,104.8 196.5,104.8 197.3,104.9 198.2,104.9 199.1,104.9 199.9,104.9 200.8,104.9 201.7,104.9 202.5,104.9 203.4,104.9 204.3,104.9 205.1,104.9 206.0,104.9 206.9,104.9 207.7,104.9 208.6,104.9 209.5,104.9 210.3,104.9 211.2,105.0 212.1,105.0 212.9,105.0 213.8,105.0 214.7,105.0 215.5,105.0 216.4,105.0 217.3,105.0 218.1,105.0 219.0,105.0 219.9,105.0 220.7,105.0 221.6,105.0 222.5,105.0 223.3,105.0 224.2,105.0 225.1,105.0 225.9,105.0 226.8,105.0 227.7,105.0 228.5,105.0 229.4,105.0 230.3,105.0 231.1,105.0 232.0,105.0 232.9,105.0 233.7,105.0 234.6,105.0 235.5,105.0 236.3,105.0 237.2,105.0 238.1,105.0 238.9,105.0 239.8,105.0 240.7,105.0 241.5,105.0 242.4,105.0 243.3,105.0 244.1,105.0 245.0,105.0 245.9,105.0 246.7,105.0 247.6,105.0 248.5,105.0 249.3,105.0 250.2,105.0 251.1,105.0 251.9,105.0 252.8,105.0 253.7,105.0 254.5,105.0 255.4,105.0 256.3,105.0 257.1,105.0 258.0,105.0 258.9,105.0 259.7,105.0 260.6,105.0 261.5,105.0 262.3,105.0 263.2,105.0 264.1,105.0 264.9,105.0 265.8,105.0 266.7,105.0 267.5,105.0 268.4,105.0 269.3,105.0 270.1,105.0 271.0,105.0 271.9,105.0 272.7,105.0 273.6,105.0 274.5,105.0 275.3,105.0 276.2,105.0 277.1,105.0 277.9,105.0 278.8,105.0 279.7,105.0 280.5,105.0 281.4,105.0 282.3,105.0 283.1,105.0 284.0,105.0 284.9,105.0 285.7,105.0 286.6,105.0 287.5,105.0 288.3,105.0 289.2,105.0 290.1,105.0 290.9,105.0 291.8,105.0 292.7,105.0 293.5,105.0 294.4,105.0 295.3,105.0 296.1,105.0 297.0,105.0 297.9,105.0 298.7,105.0 299.6,105.0 300.5,105.0 301.3,105.0 302.2,105.0 303.1,105.0 303.9,105.0 304.8,105.0 305.7,105.0 306.5,105.0 307.4,105.0 308.3,105.0 309.1,105.0 310.0,105.0" fill="none" stroke="#e5484d" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="128.0" y1="153.0" x2="128.0" y2="129.6" stroke="#d9822b" stroke-width="1.8"/><polygon points="128.0,120.6 132.1,129.6 124.0,129.6" fill="#d9822b"/>
+<text x="128.0" y="163.8" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">load is added here</text>
+<text x="219.0" y="115.8" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">falls and stays low</text>
+<text x="510.0" y="20.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Closed loop: corrected</text>
+<line x1="390.0" y1="195.0" x2="660.0" y2="195.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="662.0,195.0 656.0,192.0 656.0,198.0" fill="currentColor"/>
+<line x1="390.0" y1="195.0" x2="390.0" y2="37.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="390.0,35.0 387.0,41.0 393.0,41.0" fill="currentColor"/>
+<text x="660.0" y="225.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">time</text>
+<text x="396.0" y="37.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">output</text>
+<line x1="390.0" y1="75.0" x2="650.0" y2="75.0" stroke="#8e4ec6" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="395.2" y="65.4" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">wanted value</text>
+<polyline points="390.0,75.0 390.9,75.0 391.7,75.0 392.6,75.0 393.5,75.0 394.3,75.0 395.2,75.0 396.1,75.0 396.9,75.0 397.8,75.0 398.7,75.0 399.5,75.0 400.4,75.0 401.3,75.0 402.1,75.0 403.0,75.0 403.9,75.0 404.7,75.0 405.6,75.0 406.5,75.0 407.3,75.0 408.2,75.0 409.1,75.0 409.9,75.0 410.8,75.0 411.7,75.0 412.5,75.0 413.4,75.0 414.3,75.0 415.1,75.0 416.0,75.0 416.9,75.0 417.7,75.0 418.6,75.0 419.5,75.0 420.3,75.0 421.2,75.0 422.1,75.0 422.9,75.0 423.8,75.0 424.7,75.0 425.5,75.0 426.4,75.0 427.3,75.0 428.1,75.0 429.0,75.0 429.9,75.0 430.7,75.0 431.6,75.0 432.5,75.0 433.3,75.0 434.2,75.0 435.1,75.0 435.9,75.0 436.8,75.0 437.7,75.0 438.5,75.0 439.4,75.0 440.3,75.0 441.1,75.0 442.0,75.0 442.9,75.0 443.7,75.0 444.6,75.0 445.5,75.0 446.3,75.0 447.2,75.0 448.1,75.0 448.9,75.0 449.8,75.0 450.7,75.0 451.5,75.0 452.4,75.0 453.3,75.0 454.1,75.0 455.0,75.0 455.9,75.0 456.7,75.0 457.6,75.0 458.5,75.0 459.3,75.0 460.2,75.0 461.1,75.0 461.9,75.0 462.8,75.0 463.7,75.0 464.5,75.0 465.4,75.0 466.3,75.0 467.1,75.0 468.0,75.0 468.9,77.7 469.7,80.0 470.6,82.0 471.5,83.6 472.3,84.9 473.2,86.0 474.1,86.9 474.9,87.5 475.8,88.1 476.7,88.5 477.5,88.8 478.4,89.0 479.3,89.1 480.1,89.1 481.0,89.1 481.9,89.0 482.7,88.9 483.6,88.8 484.5,88.6 485.3,88.4 486.2,88.2 487.1,87.9 487.9,87.7 488.8,87.4 489.7,87.2 490.5,86.9 491.4,86.6 492.3,86.4 493.1,86.1 494.0,85.8 494.9,85.6 495.7,85.3 496.6,85.1 497.5,84.8 498.3,84.6 499.2,84.3 500.1,84.1 500.9,83.9 501.8,83.7 502.7,83.4 503.5,83.2 504.4,83.0 505.3,82.8 506.1,82.6 507.0,82.5 507.9,82.3 508.7,82.1 509.6,81.9 510.5,81.8 511.3,81.6 512.2,81.5 513.1,81.3 513.9,81.2 514.8,81.0 515.7,80.9 516.5,80.8 517.4,80.7 518.3,80.5 519.1,80.4 520.0,80.3 520.9,80.2 521.7,80.1 522.6,80.0 523.5,79.9 524.3,79.8 525.2,79.7 526.1,79.6 526.9,79.6 527.8,79.5 528.7,79.4 529.5,79.3 530.4,79.3 531.3,79.2 532.1,79.1 533.0,79.1 533.9,79.0 534.7,78.9 535.6,78.9 536.5,78.8 537.3,78.8 538.2,78.7 539.1,78.7 539.9,78.6 540.8,78.6 541.7,78.5 542.5,78.5 543.4,78.5 544.3,78.4 545.1,78.4 546.0,78.4 546.9,78.3 547.7,78.3 548.6,78.2 549.5,78.2 550.3,78.2 551.2,78.2 552.1,78.1 552.9,78.1 553.8,78.1 554.7,78.1 555.5,78.0 556.4,78.0 557.3,78.0 558.1,78.0 559.0,77.9 559.9,77.9 560.7,77.9 561.6,77.9 562.5,77.9 563.3,77.8 564.2,77.8 565.1,77.8 565.9,77.8 566.8,77.8 567.7,77.8 568.5,77.8 569.4,77.7 570.3,77.7 571.1,77.7 572.0,77.7 572.9,77.7 573.7,77.7 574.6,77.7 575.5,77.7 576.3,77.7 577.2,77.6 578.1,77.6 578.9,77.6 579.8,77.6 580.7,77.6 581.5,77.6 582.4,77.6 583.3,77.6 584.1,77.6 585.0,77.6 585.9,77.6 586.7,77.6 587.6,77.6 588.5,77.6 589.3,77.5 590.2,77.5 591.1,77.5 591.9,77.5 592.8,77.5 593.7,77.5 594.5,77.5 595.4,77.5 596.3,77.5 597.1,77.5 598.0,77.5 598.9,77.5 599.7,77.5 600.6,77.5 601.5,77.5 602.3,77.5 603.2,77.5 604.1,77.5 604.9,77.5 605.8,77.5 606.7,77.5 607.5,77.5 608.4,77.5 609.3,77.5 610.1,77.5 611.0,77.5 611.9,77.5 612.7,77.5 613.6,77.5 614.5,77.4 615.3,77.4 616.2,77.4 617.1,77.4 617.9,77.4 618.8,77.4 619.7,77.4 620.5,77.4 621.4,77.4 622.3,77.4 623.1,77.4 624.0,77.4 624.9,77.4 625.7,77.4 626.6,77.4 627.5,77.4 628.3,77.4 629.2,77.4 630.1,77.4 630.9,77.4 631.8,77.4 632.7,77.4 633.5,77.4 634.4,77.4 635.3,77.4 636.1,77.4 637.0,77.4 637.9,77.4 638.7,77.4 639.6,77.4 640.5,77.4 641.3,77.4 642.2,77.4 643.1,77.4 643.9,77.4 644.8,77.4 645.7,77.4 646.5,77.4 647.4,77.4 648.3,77.4 649.1,77.4 650.0,77.4" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="468.0" y1="153.0" x2="468.0" y2="129.6" stroke="#d9822b" stroke-width="1.8"/><polygon points="468.0,120.6 472.1,129.6 463.9,129.6" fill="#d9822b"/>
+<text x="468.0" y="163.8" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">load is added here</text>
+<text x="559.0" y="96.6" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">dips a little, then the loop pulls it back</text>
+</svg>
+', 5) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'ct1-control-basics') AND cs.slug = 'main'), 'ct1-overcorrect', '<svg xmlns="http://www.w3.org/2000/svg" width="720" viewBox="0 0 720 262">
+<text x="345.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">The price of feedback: over-correction can make the output swing</text>
+<line x1="50.0" y1="200.0" x2="620.0" y2="200.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="622.0,200.0 616.0,197.0 616.0,203.0" fill="currentColor"/>
+<line x1="50.0" y1="230.0" x2="50.0" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="50.0,30.0 47.0,36.0 53.0,36.0" fill="currentColor"/>
+<text x="620.0" y="230.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">time</text>
+<text x="56.0" y="32.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">shower temperature</text>
+<line x1="50.0" y1="133.3" x2="610.0" y2="133.3" stroke="#8e4ec6" stroke-width="1.3" stroke-dasharray="5 4"/>
+<text x="632.0" y="133.3" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">comfortable</text>
+<polyline points="50.0,200.0 51.9,199.6 53.7,198.9 55.6,198.0 57.5,197.0 59.3,195.7 61.2,194.3 63.1,192.8 64.9,191.2 66.8,189.4 68.7,187.6 70.5,185.6 72.4,183.6 74.3,181.6 76.1,179.5 78.0,177.3 79.9,175.2 81.7,173.0 83.6,170.9 85.5,168.7 87.3,166.6 89.2,164.4 91.1,162.3 92.9,160.3 94.8,158.2 96.7,156.3 98.5,154.3 100.4,152.4 102.3,150.6 104.1,148.9 106.0,147.2 107.9,145.5 109.7,144.0 111.6,142.5 113.5,141.0 115.3,139.7 117.2,138.4 119.1,137.2 120.9,136.0 122.8,134.9 124.7,133.9 126.5,133.0 128.4,132.1 130.3,131.3 132.1,130.5 134.0,129.8 135.9,129.2 137.7,128.7 139.6,128.1 141.5,127.7 143.3,127.3 145.2,127.0 147.1,126.7 148.9,126.4 150.8,126.2 152.7,126.0 154.5,125.9 156.4,125.8 158.3,125.8 160.1,125.7 162.0,125.7 163.9,125.8 165.7,125.9 167.6,125.9 169.5,126.1 171.3,126.2 173.2,126.3 175.1,126.5 176.9,126.7 178.8,126.9 180.7,127.1 182.5,127.3 184.4,127.5 186.3,127.8 188.1,128.0 190.0,128.2 191.9,128.5 193.7,128.7 195.6,129.0 197.5,129.2 199.3,129.5 201.2,129.7 203.1,129.9 204.9,130.2 206.8,130.4 208.7,130.6 210.5,130.9 212.4,131.1 214.3,131.3 216.1,131.5 218.0,131.7 219.9,131.9 221.7,132.1 223.6,132.2 225.5,132.4 227.3,132.6 229.2,132.7 231.1,132.8 232.9,133.0 234.8,133.1 236.7,133.2 238.5,133.3 240.4,133.4 242.3,133.5 244.1,133.6 246.0,133.7 247.9,133.8 249.7,133.8 251.6,133.9 253.5,134.0 255.3,134.0 257.2,134.0 259.1,134.1 260.9,134.1 262.8,134.1 264.7,134.2 266.5,134.2 268.4,134.2 270.3,134.2 272.1,134.2 274.0,134.2 275.9,134.2 277.7,134.2 279.6,134.2 281.5,134.2 283.3,134.2 285.2,134.1 287.1,134.1 288.9,134.1 290.8,134.1 292.7,134.1 294.5,134.0 296.4,134.0 298.3,134.0 300.1,134.0 302.0,133.9 303.9,133.9 305.7,133.9 307.6,133.8 309.5,133.8 311.3,133.8 313.2,133.8 315.1,133.7 316.9,133.7 318.8,133.7 320.7,133.7 322.5,133.6 324.4,133.6 326.3,133.6 328.1,133.6 330.0,133.5 331.9,133.5 333.7,133.5 335.6,133.5 337.5,133.4 339.3,133.4 341.2,133.4 343.1,133.4 344.9,133.4 346.8,133.4 348.7,133.4 350.5,133.3 352.4,133.3 354.3,133.3 356.1,133.3 358.0,133.3 359.9,133.3 361.7,133.3 363.6,133.3 365.5,133.3 367.3,133.3 369.2,133.3 371.1,133.3 372.9,133.2 374.8,133.2 376.7,133.2 378.5,133.2 380.4,133.2 382.3,133.2 384.1,133.2 386.0,133.2 387.9,133.2 389.7,133.2 391.6,133.2 393.5,133.2 395.3,133.2 397.2,133.2 399.1,133.2 400.9,133.2 402.8,133.2 404.7,133.3 406.5,133.3 408.4,133.3 410.3,133.3 412.1,133.3 414.0,133.3 415.9,133.3 417.7,133.3 419.6,133.3 421.5,133.3 423.3,133.3 425.2,133.3 427.1,133.3 428.9,133.3 430.8,133.3 432.7,133.3 434.5,133.3 436.4,133.3 438.3,133.3 440.1,133.3 442.0,133.3 443.9,133.3 445.7,133.3 447.6,133.3 449.5,133.3 451.3,133.3 453.2,133.3 455.1,133.3 456.9,133.3 458.8,133.3 460.7,133.3 462.5,133.3 464.4,133.3 466.3,133.3 468.1,133.3 470.0,133.3 471.9,133.3 473.7,133.3 475.6,133.3 477.5,133.3 479.3,133.3 481.2,133.3 483.1,133.3 484.9,133.3 486.8,133.3 488.7,133.3 490.5,133.3 492.4,133.3 494.3,133.3 496.1,133.3 498.0,133.3 499.9,133.3 501.7,133.3 503.6,133.3 505.5,133.3 507.3,133.3 509.2,133.3 511.1,133.3 512.9,133.3 514.8,133.3 516.7,133.3 518.5,133.3 520.4,133.3 522.3,133.3 524.1,133.3 526.0,133.3 527.9,133.3 529.7,133.3 531.6,133.3 533.5,133.3 535.3,133.3 537.2,133.3 539.1,133.3 540.9,133.3 542.8,133.3 544.7,133.3 546.5,133.3 548.4,133.3 550.3,133.3 552.1,133.3 554.0,133.3 555.9,133.3 557.7,133.3 559.6,133.3 561.5,133.3 563.3,133.3 565.2,133.3 567.1,133.3 568.9,133.3 570.8,133.3 572.7,133.3 574.5,133.3 576.4,133.3 578.3,133.3 580.1,133.3 582.0,133.3 583.9,133.3 585.7,133.3 587.6,133.3 589.5,133.3 591.3,133.3 593.2,133.3 595.1,133.3 596.9,133.3 598.8,133.3 600.7,133.3 602.5,133.3 604.4,133.3 606.3,133.3 608.1,133.3 610.0,133.3" fill="none" stroke="#1f9d55" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="50.0,200.0 51.4,199.0 52.8,197.9 54.2,196.8 55.6,195.6 57.0,194.4 58.4,193.2 59.8,191.9 61.2,190.6 62.6,189.2 64.0,187.8 65.4,186.4 66.8,184.9 68.2,183.4 69.6,181.8 71.0,180.2 72.4,178.6 73.8,176.9 75.2,175.2 76.6,173.4 78.0,171.6 79.4,169.8 80.8,168.0 82.2,166.1 83.6,164.2 85.0,162.3 86.4,160.4 87.8,158.4 89.2,156.4 90.6,154.5 92.0,152.5 93.4,150.5 94.8,148.5 96.2,146.5 97.6,144.5 99.0,142.6 100.4,140.6 101.8,138.7 103.2,136.7 104.6,134.8 106.0,132.9 107.4,131.1 108.8,129.3 110.2,127.5 111.6,125.7 113.0,124.0 114.4,122.3 115.8,120.7 117.2,119.2 118.6,117.7 120.0,116.2 121.4,114.8 122.8,113.5 124.2,112.2 125.6,111.0 127.0,109.9 128.4,108.8 129.8,107.8 131.2,106.9 132.6,106.1 134.0,105.3 135.4,104.6 136.8,104.1 138.2,103.6 139.6,103.1 141.0,102.8 142.4,102.6 143.8,102.4 145.2,102.3 146.6,102.3 148.0,102.4 149.4,102.6 150.8,102.9 152.2,103.3 153.6,103.7 155.0,104.3 156.4,104.9 157.8,105.6 159.2,106.4 160.6,107.2 162.0,108.1 163.4,109.2 164.8,110.2 166.2,111.4 167.6,112.6 169.0,113.9 170.4,115.2 171.8,116.6 173.2,118.1 174.6,119.6 176.0,121.2 177.4,122.8 178.8,124.4 180.2,126.1 181.6,127.8 183.0,129.6 184.4,131.3 185.8,133.1 187.2,134.9 188.6,136.8 190.0,138.6 191.4,140.4 192.8,142.3 194.2,144.1 195.6,145.9 197.0,147.7 198.4,149.5 199.8,151.3 201.2,153.0 202.6,154.7 204.0,156.4 205.4,158.0 206.8,159.6 208.2,161.2 209.6,162.6 211.0,164.1 212.4,165.4 213.8,166.8 215.2,168.0 216.6,169.2 218.0,170.3 219.4,171.3 220.8,172.2 222.2,173.1 223.6,173.9 225.0,174.6 226.4,175.2 227.8,175.7 229.2,176.1 230.6,176.4 232.0,176.7 233.4,176.8 234.8,176.8 236.2,176.8 237.6,176.6 239.0,176.3 240.4,176.0 241.8,175.5 243.2,175.0 244.6,174.3 246.0,173.6 247.4,172.7 248.8,171.8 250.2,170.7 251.6,169.6 253.0,168.4 254.4,167.1 255.8,165.7 257.2,164.3 258.6,162.7 260.0,161.1 261.4,159.4 262.8,157.7 264.2,155.8 265.6,154.0 267.0,152.0 268.4,150.0 269.8,148.0 271.2,145.9 272.6,143.8 274.0,141.6 275.4,139.4 276.8,137.2 278.2,135.0 279.6,132.8 281.0,130.5 282.4,128.2 283.8,126.0 285.2,123.7 286.6,121.5 288.0,119.3 289.4,117.0 290.8,114.9 292.2,112.7 293.6,110.6 295.0,108.5 296.4,106.5 297.8,104.5 299.2,102.6 300.6,100.8 302.0,99.0 303.4,97.3 304.8,95.6 306.2,94.1 307.6,92.6 309.0,91.2 310.4,89.9 311.8,88.7 313.2,87.6 314.6,86.6 316.0,85.7 317.4,84.9 318.8,84.2 320.2,83.6 321.6,83.1 323.0,82.8 324.4,82.5 325.8,82.4 327.2,82.4 328.6,82.5 330.0,82.7 331.4,83.1 332.8,83.6 334.2,84.1 335.6,84.8 337.0,85.7 338.4,86.6 339.8,87.7 341.2,88.8 342.6,90.1 344.0,91.5 345.4,92.9 346.8,94.5 348.2,96.2 349.6,98.0 351.0,99.9 352.4,101.8 353.8,103.9 355.2,106.0 356.6,108.2 358.0,110.5 359.4,112.8 360.8,115.2 362.2,117.6 363.6,120.1 365.0,122.7 366.4,125.3 367.8,127.9 369.2,130.5 370.6,133.2 372.0,135.8 373.4,138.5 374.8,141.2 376.2,143.9 377.6,146.6 379.0,149.2 380.4,151.9 381.8,154.5 383.2,157.1 384.6,159.6 386.0,162.1 387.4,164.5 388.8,166.9 390.2,169.2 391.6,171.4 393.0,173.6 394.4,175.7 395.8,177.7 397.2,179.6 398.6,181.4 400.0,183.1 401.4,184.7 402.8,186.2 404.2,187.5 405.6,188.8 407.0,189.9 408.4,190.9 409.8,191.8 411.2,192.6 412.6,193.2 414.0,193.7 415.4,194.0 416.8,194.2 418.2,194.3 419.6,194.2 421.0,194.0 422.4,193.6 423.8,193.1 425.2,192.5 426.6,191.7 428.0,190.8 429.4,189.7 430.8,188.5 432.2,187.2 433.6,185.7 435.0,184.1 436.4,182.4 437.8,180.6 439.2,178.6 440.6,176.5 442.0,174.4 443.4,172.1 444.8,169.7 446.2,167.2 447.6,164.6 449.0,161.9 450.4,159.2 451.8,156.3 453.2,153.5 454.6,150.5 456.0,147.5 457.4,144.4 458.8,141.3 460.2,138.2 461.6,135.0 463.0,131.8 464.4,128.6 465.8,125.4 467.2,122.2 468.6,119.0 470.0,115.8 471.4,112.7 472.8,109.5 474.2,106.4 475.6,103.4 477.0,100.4 478.4,97.5 479.8,94.6 481.2,91.8 482.6,89.1 484.0,86.5 485.4,83.9 486.8,81.5 488.2,79.2 489.6,77.0 491.0,74.9 492.4,72.9 493.8,71.1 495.2,69.4 496.6,67.8 498.0,66.4 499.4,65.2 500.8,64.0 502.2,63.1 503.6,62.3 505.0,61.6 506.4,61.1 507.8,60.8 509.2,60.6 510.6,60.7 512.0,60.8 513.4,61.2 514.8,61.7 516.2,62.4 517.6,63.3 519.0,64.3 520.4,65.5 521.8,66.8 523.2,68.3 524.6,70.0 526.0,71.8 527.4,73.8 528.8,76.0 530.2,78.2 531.6,80.6 533.0,83.2 534.4,85.9 535.8,88.7 537.2,91.6 538.6,94.6 540.0,97.8 541.4,101.0 542.8,104.4 544.2,107.8 545.6,111.3 547.0,114.8 548.4,118.5 549.8,122.1 551.2,125.9 552.6,129.6 554.0,133.4 555.4,137.2 556.8,141.1 558.2,144.9 559.6,148.7 561.0,152.5 562.4,156.3 563.8,160.1 565.2,163.8 566.6,167.4 568.0,171.0 569.4,174.6 570.8,178.0 572.2,181.4 573.6,184.7 575.0,187.9 576.4,190.9 577.8,193.9 579.2,196.7 580.6,199.4 582.0,202.0 583.4,204.4 584.8,206.6 586.2,208.7 587.6,210.7 589.0,212.4 590.4,214.0 591.8,215.5 593.2,216.7 594.6,217.7 596.0,218.6 597.4,219.3 598.8,219.7 600.2,220.0 601.6,220.1 603.0,220.0 604.4,219.6 605.8,219.1 607.2,218.4 608.6,217.4 610.0,216.3" fill="none" stroke="#e5484d" stroke-width="2" stroke-linejoin="round"/>
+<text x="204.0" y="158.7" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">calm, small turns: settles</text>
+<text x="414.0" y="46.7" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">big, late turns: swings grow (unstable)</text>
+</svg>
+', 6) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'ct1-control-basics') AND cs.slug = 'main'), 'ct1-servo-regulator', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 240">
+<text x="170.0" y="20.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Regulator: hold a fixed value</text>
+<line x1="40.0" y1="195.0" x2="310.0" y2="195.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="312.0,195.0 306.0,192.0 306.0,198.0" fill="currentColor"/>
+<line x1="40.0" y1="195.0" x2="40.0" y2="37.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="40.0,35.0 37.0,41.0 43.0,41.0" fill="currentColor"/>
+<text x="310.0" y="225.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">time</text>
+<text x="46.0" y="37.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">voltage</text>
+<line x1="40.0" y1="79.6" x2="300.0" y2="79.6" stroke="#8e4ec6" stroke-width="1.4" stroke-dasharray="5 4"/>
+<polyline points="40.0,79.6 40.9,79.6 41.7,79.6 42.6,79.6 43.5,79.6 44.3,79.6 45.2,79.6 46.1,79.6 46.9,79.6 47.8,79.6 48.7,79.6 49.5,79.6 50.4,79.6 51.3,79.6 52.1,79.6 53.0,79.6 53.9,79.6 54.7,79.6 55.6,79.6 56.5,79.6 57.3,79.6 58.2,79.6 59.1,79.6 59.9,79.6 60.8,79.6 61.7,79.6 62.5,79.6 63.4,79.6 64.3,79.6 65.1,79.6 66.0,79.6 66.9,79.6 67.7,79.6 68.6,79.6 69.5,79.6 70.3,79.6 71.2,79.6 72.1,79.6 72.9,79.6 73.8,79.6 74.7,79.6 75.5,79.6 76.4,79.6 77.3,79.6 78.1,79.6 79.0,79.6 79.9,79.6 80.7,79.6 81.6,79.6 82.5,79.6 83.3,79.6 84.2,79.6 85.1,79.6 85.9,79.6 86.8,79.6 87.7,79.6 88.5,79.6 89.4,79.6 90.3,79.6 91.1,79.6 92.0,79.6 92.9,79.6 93.7,79.6 94.6,79.6 95.5,79.6 96.3,79.6 97.2,79.6 98.1,79.6 98.9,79.6 99.8,79.6 100.7,79.6 101.5,79.6 102.4,79.6 103.3,79.6 104.1,79.6 105.0,79.6 105.9,82.9 106.7,85.2 107.6,86.7 108.5,87.8 109.3,88.4 110.2,88.7 111.1,88.9 111.9,88.8 112.8,88.7 113.7,88.5 114.5,88.2 115.4,87.9 116.3,87.6 117.1,87.2 118.0,86.9 118.9,86.5 119.7,86.2 120.6,85.9 121.5,85.6 122.3,85.2 123.2,85.0 124.1,84.7 124.9,84.4 125.8,84.2 126.7,83.9 127.5,83.7 128.4,83.5 129.3,83.3 130.1,83.1 131.0,82.9 131.9,82.7 132.7,82.5 133.6,82.4 134.5,82.2 135.3,82.1 136.2,82.0 137.1,81.8 137.9,81.7 138.8,81.6 139.7,81.5 140.5,81.4 141.4,81.3 142.3,81.2 143.1,81.1 144.0,81.0 144.9,81.0 145.7,80.9 146.6,80.8 147.5,80.8 148.3,80.7 149.2,80.6 150.1,80.6 150.9,80.5 151.8,80.5 152.7,80.4 153.5,80.4 154.4,80.3 155.3,80.3 156.1,80.3 157.0,80.2 157.9,80.2 158.7,80.2 159.6,80.1 160.5,80.1 161.3,80.1 162.2,80.1 163.1,80.0 163.9,80.0 164.8,80.0 165.7,80.0 166.5,80.0 167.4,79.9 168.3,79.9 169.1,79.9 170.0,79.9 170.9,79.9 171.7,79.9 172.6,79.8 173.5,79.8 174.3,79.8 175.2,79.8 176.1,79.8 176.9,79.8 177.8,79.8 178.7,79.8 179.5,79.8 180.4,79.8 181.3,79.7 182.1,79.7 183.0,79.7 183.9,79.7 184.7,79.7 185.6,79.7 186.5,79.7 187.3,79.7 188.2,79.7 189.1,79.7 189.9,79.7 190.8,79.7 191.7,79.7 192.5,79.7 193.4,79.7 194.3,79.7 195.1,79.7 196.0,79.7 196.9,79.7 197.7,79.7 198.6,79.7 199.5,79.7 200.3,79.7 201.2,79.7 202.1,79.6 202.9,79.6 203.8,79.6 204.7,79.6 205.5,79.6 206.4,79.6 207.3,79.6 208.1,79.6 209.0,79.6 209.9,82.9 210.7,85.2 211.6,86.8 212.5,87.8 213.3,88.4 214.2,88.8 215.1,88.9 215.9,88.9 216.8,88.7 217.7,88.5 218.5,88.2 219.4,87.9 220.3,87.6 221.1,87.2 222.0,86.9 222.9,86.5 223.7,86.2 224.6,85.9 225.5,85.6 226.3,85.3 227.2,85.0 228.1,84.7 228.9,84.4 229.8,84.2 230.7,83.9 231.5,83.7 232.4,83.5 233.3,83.3 234.1,83.1 235.0,82.9 235.9,82.7 236.7,82.5 237.6,82.4 238.5,82.2 239.3,82.1 240.2,82.0 241.1,81.8 241.9,81.7 242.8,81.6 243.7,81.5 244.5,81.4 245.4,81.3 246.3,81.2 247.1,81.1 248.0,81.0 248.9,81.0 249.7,80.9 250.6,80.8 251.5,80.8 252.3,80.7 253.2,80.6 254.1,80.6 254.9,80.5 255.8,80.5 256.7,80.4 257.5,80.4 258.4,80.3 259.3,80.3 260.1,80.3 261.0,80.2 261.9,80.2 262.7,80.2 263.6,80.1 264.5,80.1 265.3,80.1 266.2,80.1 267.1,80.0 267.9,80.0 268.8,80.0 269.7,80.0 270.5,80.0 271.4,79.9 272.3,79.9 273.1,79.9 274.0,79.9 274.9,79.9 275.7,79.9 276.6,79.8 277.5,79.8 278.3,79.8 279.2,79.8 280.1,79.8 280.9,79.8 281.8,79.8 282.7,79.8 283.5,79.8 284.4,79.8 285.3,79.7 286.1,79.7 287.0,79.7 287.9,79.7 288.7,79.7 289.6,79.7 290.5,79.7 291.3,79.7 292.2,79.7 293.1,79.7 293.9,79.7 294.8,79.7 295.7,79.7 296.5,79.7 297.4,79.7 298.3,79.7 299.1,79.7 300.0,79.7" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="170.0" y="58.8" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">set point never changes</text>
+<text x="170.0" y="123.5" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">load changes cause small dips</text>
+<text x="520.0" y="20.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Servo: follow a moving target</text>
+<line x1="390.0" y1="195.0" x2="660.0" y2="195.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="662.0,195.0 656.0,192.0 656.0,198.0" fill="currentColor"/>
+<line x1="390.0" y1="195.0" x2="390.0" y2="37.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="390.0,35.0 387.0,41.0 393.0,41.0" fill="currentColor"/>
+<text x="660.0" y="225.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">time</text>
+<text x="396.0" y="37.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">angle</text>
+<polyline points="390.0,179.9 391.3,179.2 392.6,178.5 393.9,177.7 395.2,176.8 396.5,175.9 397.8,174.9 399.1,173.9 400.4,172.8 401.7,171.7 403.0,170.5 404.3,169.3 405.6,168.1 406.9,166.7 408.2,165.4 409.5,164.0 410.8,162.5 412.1,161.1 413.4,159.6 414.7,158.0 416.0,156.4 417.3,154.8 418.6,153.2 419.9,151.5 421.2,149.8 422.5,148.1 423.8,146.4 425.1,144.6 426.4,142.9 427.7,141.1 429.0,139.3 430.3,137.5 431.6,135.7 432.9,133.9 434.2,132.1 435.5,130.2 436.8,128.4 438.1,126.6 439.4,124.8 440.7,123.0 442.0,121.2 443.3,119.4 444.6,117.7 445.9,115.9 447.2,114.2 448.5,112.5 449.8,110.8 451.1,109.2 452.4,107.6 453.7,106.0 455.0,104.4 456.3,102.9 457.6,101.4 458.9,99.9 460.2,98.5 461.5,97.1 462.8,95.8 464.1,94.5 465.4,93.2 466.7,92.0 468.0,90.9 469.3,89.8 470.6,88.7 471.9,87.7 473.2,86.8 474.5,85.9 475.8,85.0 477.1,84.3 478.4,83.5 479.7,82.9 481.0,82.3 482.3,81.7 483.6,81.2 484.9,80.8 486.2,80.5 487.5,80.2 488.8,79.9 490.1,79.8 491.4,79.7 492.7,79.6 494.0,79.6 495.3,79.7 496.6,79.9 497.9,80.1 499.2,80.4 500.5,80.7 501.8,81.1 503.1,81.6 504.4,82.1 505.7,82.7 507.0,83.3 508.3,84.0 509.6,84.8 510.9,85.6 512.2,86.5 513.5,87.4 514.8,88.4 516.1,89.4 517.4,90.5 518.7,91.6 520.0,92.8 521.3,94.1 522.6,95.3 523.9,96.7 525.2,98.0 526.5,99.4 527.8,100.9 529.1,102.4 530.4,103.9 531.7,105.4 533.0,107.0 534.3,108.6 535.6,110.3 536.9,112.0 538.2,113.7 539.5,115.4 540.8,117.1 542.1,118.9 543.4,120.6 544.7,122.4 546.0,124.2 547.3,126.0 548.6,127.8 549.9,129.6 551.2,131.5 552.5,133.3 553.8,135.1 555.1,136.9 556.4,138.7 557.7,140.5 559.0,142.3 560.3,144.1 561.6,145.8 562.9,147.5 564.2,149.3 565.5,151.0 566.8,152.6 568.1,154.3 569.4,155.9 570.7,157.5 572.0,159.0 573.3,160.6 574.6,162.1 575.9,163.5 577.2,164.9 578.5,166.3 579.8,167.6 581.1,168.9 582.4,170.1 583.7,171.3 585.0,172.5 586.3,173.6 587.6,174.6 588.9,175.6 590.2,176.5 591.5,177.4 592.8,178.2 594.1,179.0 595.4,179.7 596.7,180.4 598.0,180.9 599.3,181.5 600.6,181.9 601.9,182.3 603.2,182.7 604.5,183.0 605.8,183.2 607.1,183.3 608.4,183.4 609.7,183.5 611.0,183.4 612.3,183.3 613.6,183.2 614.9,182.9 616.2,182.6 617.5,182.3 618.8,181.9 620.1,181.4 621.4,180.9 622.7,180.3 624.0,179.6 625.3,178.9 626.6,178.1 627.9,177.3 629.2,176.4 630.5,175.5 631.8,174.5 633.1,173.4 634.4,172.3 635.7,171.2 637.0,170.0 638.3,168.7 639.6,167.4 640.9,166.1 642.2,164.7 643.5,163.3 644.8,161.8 646.1,160.3 647.4,158.8 648.7,157.3 650.0,155.7" fill="none" stroke="#8e4ec6" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<polyline points="390.0,195.0 391.3,192.8 392.6,190.7 393.9,188.5 395.2,186.4 396.5,184.2 397.8,182.1 399.1,179.9 400.4,179.2 401.7,178.5 403.0,177.7 404.3,176.8 405.6,175.9 406.9,174.9 408.2,173.9 409.5,172.8 410.8,171.7 412.1,170.5 413.4,169.3 414.7,168.1 416.0,166.7 417.3,165.4 418.6,164.0 419.9,162.5 421.2,161.1 422.5,159.6 423.8,158.0 425.1,156.4 426.4,154.8 427.7,153.2 429.0,151.5 430.3,149.8 431.6,148.1 432.9,146.4 434.2,144.6 435.5,142.9 436.8,141.1 438.1,139.3 439.4,137.5 440.7,135.7 442.0,133.9 443.3,132.1 444.6,130.2 445.9,128.4 447.2,126.6 448.5,124.8 449.8,123.0 451.1,121.2 452.4,119.4 453.7,117.7 455.0,115.9 456.3,114.2 457.6,112.5 458.9,110.8 460.2,109.2 461.5,107.6 462.8,106.0 464.1,104.4 465.4,102.9 466.7,101.4 468.0,99.9 469.3,98.5 470.6,97.1 471.9,95.8 473.2,94.5 474.5,93.2 475.8,92.0 477.1,90.9 478.4,89.8 479.7,88.7 481.0,87.7 482.3,86.8 483.6,85.9 484.9,85.0 486.2,84.3 487.5,83.5 488.8,82.9 490.1,82.3 491.4,81.7 492.7,81.2 494.0,80.8 495.3,80.5 496.6,80.2 497.9,79.9 499.2,79.8 500.5,79.7 501.8,79.6 503.1,79.6 504.4,79.7 505.7,79.9 507.0,80.1 508.3,80.4 509.6,80.7 510.9,81.1 512.2,81.6 513.5,82.1 514.8,82.7 516.1,83.3 517.4,84.0 518.7,84.8 520.0,85.6 521.3,86.5 522.6,87.4 523.9,88.4 525.2,89.4 526.5,90.5 527.8,91.6 529.1,92.8 530.4,94.1 531.7,95.3 533.0,96.7 534.3,98.0 535.6,99.4 536.9,100.9 538.2,102.4 539.5,103.9 540.8,105.4 542.1,107.0 543.4,108.6 544.7,110.3 546.0,112.0 547.3,113.7 548.6,115.4 549.9,117.1 551.2,118.9 552.5,120.6 553.8,122.4 555.1,124.2 556.4,126.0 557.7,127.8 559.0,129.6 560.3,131.5 561.6,133.3 562.9,135.1 564.2,136.9 565.5,138.7 566.8,140.5 568.1,142.3 569.4,144.1 570.7,145.8 572.0,147.5 573.3,149.3 574.6,151.0 575.9,152.6 577.2,154.3 578.5,155.9 579.8,157.5 581.1,159.0 582.4,160.6 583.7,162.1 585.0,163.5 586.3,164.9 587.6,166.3 588.9,167.6 590.2,168.9 591.5,170.1 592.8,171.3 594.1,172.5 595.4,173.6 596.7,174.6 598.0,175.6 599.3,176.5 600.6,177.4 601.9,178.2 603.2,179.0 604.5,179.7 605.8,180.4 607.1,180.9 608.4,181.5 609.7,181.9 611.0,182.3 612.3,182.7 613.6,183.0 614.9,183.2 616.2,183.3 617.5,183.4 618.8,183.5 620.1,183.4 621.4,183.3 622.7,183.2 624.0,182.9 625.3,182.6 626.6,182.3 627.9,181.9 629.2,181.4 630.5,180.9 631.8,180.3 633.1,179.6 634.4,178.9 635.7,178.1 637.0,177.3 638.3,176.4 639.6,175.5 640.9,174.5 642.2,173.4 643.5,172.3 644.8,171.2 646.1,170.0 647.4,168.7 648.7,167.4 650.0,166.1" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="520.0" y="54.2" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">target keeps moving (dashed)</text>
+<text x="397.8" y="73.8" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">output (solid) follows close behind</text>
+</svg>
+', 7) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'ct1-laplace-toolkit'), 1, 'Laplace transform: the toolkit for control', '## Why control engineers use the Laplace transform
 
-A control system is described by **differential equations**: a motor''s speed obeys $J\frac{d\omega}{dt} + B\omega = T$, a circuit''s current obeys $L\frac{di}{dt} + Ri = v$. Solving such equations every time is slow. The **Laplace transform** turns differentiation into multiplication by $s$, so a differential equation becomes an **algebraic** equation that we can rearrange like ordinary fractions. This topic gives only the toolkit this chapter needs; the full theory is in Signals & Systems.
+A control system is described by **differential equations**. A motor''s speed $\omega$ obeys $J\frac{d\omega}{dt} + B\omega = T$; a coil''s current obeys $L\frac{di}{dt} + Ri = v$. Solving such equations again and again, for every input and every loop, is slow and full of chances to slip.
+
+Remember how **logarithms** helped in school: they turn a hard job (multiplying big numbers) into an easy job (adding their logs). You do the easy job and then convert back. The **Laplace transform** does the same trick for calculus:
+
+- it turns **differentiation** ($\frac{d}{dt}$) into **multiplication by $s$**,
+- it turns **integration** ($\int dt$) into **division by $s$**.
+
+So a differential equation becomes an **algebraic** equation, which we can rearrange like ordinary fractions. This topic builds only the toolkit this chapter needs, and it derives every piece. (The full theory, with regions of convergence, is in Signals & Systems.)
+
+## The definition, and what it really does
 
 ```definition
 The **Laplace transform** of a signal $f(t)$ that starts at $t = 0$ is
 $$F(s) = \mathcal{L}\{f(t)\} = \int_0^{\infty} f(t)\,e^{-st}\,dt$$
-$s$ is a complex variable, $s = \sigma + j\omega$, measured in "per second" (s⁻¹). Capital letters are used for transforms: $f(t) \leftrightarrow F(s)$, $c(t) \leftrightarrow C(s)$.
+- $t$ is time in seconds; $f(t)$ is zero for $t < 0$ (the signal "switches on" at $t = 0$).
+- $s$ is a complex number, $s = \sigma + j\omega$, with unit "per second" (s⁻¹), so that $st$ has no unit. Example: $s = 2$ s⁻¹.
+- Capital letters are used for transforms: $f(t) \leftrightarrow F(s)$, $c(t) \leftrightarrow C(s)$.
 ```
 
-## Standard pairs
+What does this integral **do**? It multiplies the signal by a **weight** $e^{-st}$ and adds up (integrates) the result over all time. Take $s$ as a plain positive number for a moment.
+
+![Left: the weight e^(−st) starts at 1 and fades; a bigger s fades faster. Right: a step multiplied by e^(−t); the shaded area under the product is 1/s](fig:ct1-laplace-weight)
+
+- The weight starts at 1 at $t = 0$ and fades away. A big $s$ fades fast, so $F(s)$ at big $s$ "looks" only at the early part of the signal. A small $s$ fades slowly, so $F(s)$ at small $s$ "looks" at the whole long-term behaviour.
+- $F(s)$ is the **area** under $f(t)\,e^{-st}$. Each value of $s$ gives one number, so $F$ is a function of $s$.
+
+Keep this picture. It will explain the initial and final value theorems at the end, with no magic.
+
+## Deriving the standard pairs
+
+Nothing in the table below needs to be memorised blind. Each line comes from the integral in two or three lines.
+
+### Unit step: $u(t) \to \dfrac1s$
+
+The **unit step** $u(t)$ is 0 before $t = 0$ and 1 after (a switch closed at $t = 0$). Put $f = 1$:
+
+$$\int_0^\infty 1\cdot e^{-st}\,dt = \left[\frac{e^{-st}}{-s}\right]_0^\infty = 0 - \frac{1}{-s} = \frac1s$$
+
+At $t = \infty$, $e^{-st} \to 0$ (we take the real part of $s$ positive, so the weight really fades). That is the shaded area in the figure: for $s = 1$ the area is exactly 1.
+
+### Exponential: $e^{-at} \to \dfrac{1}{s + a}$
+
+$$\int_0^\infty e^{-at}e^{-st}\,dt = \int_0^\infty e^{-(s+a)t}\,dt = \frac{1}{s + a}$$
+
+It is just the step calculation with $s$ replaced by $s + a$. Note the sign: a **decaying** exponential $e^{-2t}$ gives $\frac{1}{s+2}$; a **growing** one $e^{+2t}$ gives $\frac{1}{s-2}$.
+
+### Unit impulse: $\delta(t) \to 1$
+
+The **unit impulse** $\delta(t)$ is a pulse so tall and so thin that only its **area (= 1)** matters; it sits at $t = 0$. Over that tiny instant the weight $e^{-s\cdot0} = 1$, so the area of (pulse × weight) is $1 \times 1 = 1$.
+
+### Unit ramp: $t \to \dfrac{1}{s^2}$
+
+Here we need **integration by parts**, $\int u\,dv = uv - \int v\,du$. Take $u = t$ (so $du = dt$) and $dv = e^{-st}dt$ (so $v = -e^{-st}/s$):
+
+$$\int_0^\infty t\,e^{-st}dt = \left[-\frac{t\,e^{-st}}{s}\right]_0^\infty + \frac1s\int_0^\infty e^{-st}dt = 0 + \frac1s\cdot\frac1s = \frac{1}{s^2}$$
+
+(The bracket is zero at both ends: at $t = 0$ because of the factor $t$, at $t = \infty$ because $e^{-st}$ dies faster than $t$ grows.) Repeating the same step gives the pattern $\dfrac{t^n}{n!} \to \dfrac{1}{s^{n+1}}$: every extra power of $t$ brings one more $\frac1s$. For example $\dfrac{t^2}{2} \to \dfrac{1}{s^3}$, the **unit parabola**.
+
+### Sine and cosine, through Euler''s formula
+
+**Euler''s formula** links the exponential to sine and cosine: $e^{j\omega t} = \cos\omega t + j\sin\omega t$. Adding and subtracting it with $e^{-j\omega t} = \cos\omega t - j\sin\omega t$ gives
+
+$$\cos\omega t = \frac{e^{j\omega t} + e^{-j\omega t}}{2}, \qquad \sin\omega t = \frac{e^{j\omega t} - e^{-j\omega t}}{2j}$$
+
+Now use the exponential pair with $a = -j\omega$ and $a = +j\omega$:
+
+$$\mathcal{L}\{e^{j\omega t}\} = \frac{1}{s - j\omega}, \qquad \mathcal{L}\{e^{-j\omega t}\} = \frac{1}{s + j\omega}$$
+
+Put them over a common denominator, $(s - j\omega)(s + j\omega) = s^2 + \omega^2$:
+
+$$\mathcal{L}\{\cos\omega t\} = \frac12\cdot\frac{(s + j\omega) + (s - j\omega)}{s^2 + \omega^2} = \frac12\cdot\frac{2s}{s^2 + \omega^2} = \frac{s}{s^2 + \omega^2}$$
+
+$$\mathcal{L}\{\sin\omega t\} = \frac{1}{2j}\cdot\frac{(s + j\omega) - (s - j\omega)}{s^2 + \omega^2} = \frac{1}{2j}\cdot\frac{2j\omega}{s^2 + \omega^2} = \frac{\omega}{s^2 + \omega^2}$$
+
+**Sense check that you have not swapped them:** near $t = 0$, $\sin\omega t \approx \omega t$, a ramp of slope $\omega$, whose transform is $\omega/s^2$. For large $s$ (which looks only at the early part), $\frac{\omega}{s^2 + \omega^2} \approx \frac{\omega}{s^2}$ ✓. And $\cos\omega t$ starts at 1, like a step: $\frac{s}{s^2 + \omega^2} \approx \frac{1}{s}$ for large $s$ ✓.
 
 ```formula
-| $f(t)$ (for $t \ge 0$) | $F(s)$ |
-|---|---|
-| unit impulse $\delta(t)$ | $1$ |
-| unit step $u(t)$ (or 1) | $\dfrac{1}{s}$ |
-| unit ramp $t$ | $\dfrac{1}{s^2}$ |
-| $\dfrac{t^n}{n!}$ | $\dfrac{1}{s^{n+1}}$ |
-| $e^{-at}$ | $\dfrac{1}{s + a}$ |
-| $t\,e^{-at}$ | $\dfrac{1}{(s + a)^2}$ |
-| $\sin\omega t$ | $\dfrac{\omega}{s^2 + \omega^2}$ |
-| $\cos\omega t$ | $\dfrac{s}{s^2 + \omega^2}$ |
-| $e^{-at}\sin\omega t$ | $\dfrac{\omega}{(s + a)^2 + \omega^2}$ |
-| $e^{-at}\cos\omega t$ | $\dfrac{s + a}{(s + a)^2 + \omega^2}$ |
+| $f(t)$ (for $t \ge 0$) | $F(s)$ | where it came from |
+|---|---|---|
+| unit impulse $\delta(t)$ | $1$ | area 1 × weight 1 |
+| unit step $u(t)$ (or 1) | $\dfrac{1}{s}$ | the basic integral |
+| unit ramp $t$ | $\dfrac{1}{s^2}$ | integration by parts |
+| $\dfrac{t^n}{n!}$ | $\dfrac{1}{s^{n+1}}$ | one more $\frac1s$ per power of $t$ |
+| $e^{-at}$ | $\dfrac{1}{s + a}$ | step with $s \to s + a$ |
+| $t\,e^{-at}$ | $\dfrac{1}{(s + a)^2}$ | ramp with $s \to s + a$ (shift rule below) |
+| $\sin\omega t$ | $\dfrac{\omega}{s^2 + \omega^2}$ | Euler |
+| $\cos\omega t$ | $\dfrac{s}{s^2 + \omega^2}$ | Euler |
+| $e^{-at}\sin\omega t$ | $\dfrac{\omega}{(s + a)^2 + \omega^2}$ | sine with $s \to s + a$ |
+| $e^{-at}\cos\omega t$ | $\dfrac{s + a}{(s + a)^2 + \omega^2}$ | cosine with $s \to s + a$ |
 ```
 
-**Pattern:** multiplying by $e^{-at}$ in time replaces $s$ by $s + a$ (compare the sine and the damped sine).
+## The properties, each with its reason
 
-## Properties we need
+### 1. Linearity
+
+The integral of a sum is the sum of the integrals, and a constant comes outside: $\mathcal{L}\{af + bg\} = aF(s) + bG(s)$. So $3 + 5e^{-2t} \to \frac3s + \frac{5}{s + 2}$.
+
+### 2. Derivative: $\dfrac{df}{dt} \to sF(s) - f(0)$
+
+This is the heart of the whole method, so let us derive it. Integrate by parts with $u = e^{-st}$ and $dv = f''(t)\,dt$ (so $v = f$):
+
+$$\int_0^\infty f''(t)\,e^{-st}dt = \Big[f(t)\,e^{-st}\Big]_0^\infty - \int_0^\infty f(t)\,(-s)e^{-st}dt = \big(0 - f(0)\big) + sF(s)$$
+
+So differentiating in time = multiplying by $s$ (and subtracting the starting value). When the system starts **at rest** ($f(0) = 0$), it is simply $sF(s)$. Doing it twice gives $s^2F(s) - sf(0) - f''(0)$, which is $s^2F(s)$ from rest.
+
+### 3. Integral: $\displaystyle\int_0^t f\,d\tau \to \frac{F(s)}{s}$, so $\frac1s$ is an integrator
+
+Call the running integral $g(t) = \int_0^t f\,d\tau$. Then $g'' = f$, and $g(0) = 0$ (nothing has been added up yet). Apply the derivative rule to $g$: $F(s) = sG(s) - 0$. So $G(s) = F(s)/s$.
+
+![A constant input of 1 into a block 1/s; the output is a ramp whose height at any time equals the area of the input so far](fig:ct1-integrator)
+
+This is why a block marked $\frac1s$ in a diagram is called an **integrator**: its output is the **running total** of its input. Feed it a constant (a step, $\frac1s$) and out comes a steadily rising ramp ($\frac{1}{s^2}$), just as a tank filled at a steady rate has a steadily rising level. Two integrators in a row turn a step into a parabola ($\frac{1}{s^3}$).
+
+### 4. Shift in $s$: $e^{-at}f(t) \to F(s + a)$
+
+$$\int_0^\infty e^{-at}f(t)\,e^{-st}dt = \int_0^\infty f(t)\,e^{-(s + a)t}dt = F(s + a)$$
+
+Multiplying by $e^{-at}$ just joins the weight; the integral is the old one with $s + a$ in place of $s$. In pictures, $e^{-at}$ squeezes the signal inside a shrinking envelope:
+
+![A damped sine e^(−0.4t) sin 3t swinging inside the dashed envelope ±e^(−0.4t)](fig:ct1-damped-sine)
+
+That is how every "damped" line of the table was made: write the undamped pair, then replace **every** $s$ by $s + a$. In $\frac{s}{s^2 + \omega^2}$ the top $s$ changes too, giving $\frac{s + a}{(s + a)^2 + \omega^2}$.
+
+### 5. Delay: $f(t - T)\,u(t - T) \to e^{-sT}F(s)$
+
+A **delayed** signal is the same shape, switched on $T$ seconds later (water reaching a tap at the far end of a pipe; the hot water in the shower story of topic 1).
+
+![A signal f(t) and its copy delayed by T: the dashed copy is zero until T and then has the same shape](fig:ct1-delay)
+
+Substitute $\tau = t - T$ (so $t = \tau + T$) in the integral; the delayed copy is zero for $t < T$, so the integral starts at $\tau = 0$:
+
+$$\int_T^\infty f(t - T)\,e^{-st}dt = \int_0^\infty f(\tau)\,e^{-s(\tau + T)}d\tau = e^{-sT}\int_0^\infty f(\tau)\,e^{-s\tau}d\tau = e^{-sT}F(s)$$
+
+So a delay of $T$ seconds = multiply by $e^{-sT}$. A pure delay block is written $e^{-sT}$.
 
 ```remember
 1. **Linearity:** $\mathcal{L}\{a f + b g\} = aF(s) + bG(s)$.
-2. **Derivative:** $\mathcal{L}\left\{\dfrac{df}{dt}\right\} = sF(s) - f(0)$; with zero initial value simply $sF(s)$. A second derivative gives $s^2F(s)$ (zero initial conditions).
+2. **Derivative:** $\mathcal{L}\left\{\dfrac{df}{dt}\right\} = sF(s) - f(0)$; from rest simply $sF(s)$. Second derivative from rest: $s^2F(s)$.
 3. **Integral:** $\mathcal{L}\left\{\int_0^t f\,d\tau\right\} = \dfrac{F(s)}{s}$. So $\dfrac{1}{s}$ in a block diagram is an **integrator**.
-4. **Delay:** $\mathcal{L}\{f(t - T)u(t - T)\} = e^{-sT}F(s)$.
-5. **Final value theorem:** $\displaystyle f(\infty) = \lim_{s \to 0} sF(s)$, valid only if $f(t)$ settles to a final value (all poles of $sF(s)$ in the left half of the s-plane).
-6. **Initial value theorem:** $\displaystyle f(0^+) = \lim_{s \to \infty} sF(s)$.
+4. **Shift in $s$:** $\mathcal{L}\{e^{-at}f(t)\} = F(s + a)$.
+5. **Delay:** $\mathcal{L}\{f(t - T)u(t - T)\} = e^{-sT}F(s)$.
 ```
 
 ```example Worked example 1: a differential equation becomes algebra
 A system obeys $\dfrac{dy}{dt} + 3y = 6x$, starting from rest. Write the equation in the s-domain and find $Y(s)$ when $x$ is a unit step.
-:::given $y'' + 3y = 6x$, zero initial value, $x = u(t)$
-:::find $Y(s)$
+:::given
+$y'' + 3y = 6x$, zero initial value, $x = u(t)$.
+:::find
+$Y(s)$, and the final value of $y$.
 :::step Transform each term (derivative → multiply by $s$). $\fx{\mathcal{L}\{y''\} = sY}$
 $sY(s) + 3Y(s) = 6X(s)$
 :::step Take $Y$ out as a common factor.
@@ -235,249 +689,1157 @@ $(s + 3)Y(s) = 6X(s)$
 $Y(s) = \dfrac{6}{s + 3}X(s)$
 :::step Unit step: $X(s) = 1/s$.
 $Y(s) = \dfrac{6}{s(s + 3)}$
-:::step Final value check. $\fx{y(\infty) = \lim_{s\to0} sY(s)}$
-$s \times \dfrac{6}{s(s + 3)} = \dfrac{6}{s + 3} \to \dfrac{6}{3} = 2$
-:::answer $\ans{Y(s) = \dfrac{6}{s(s + 3)}}$, and $y$ settles at 2.
-**Sense check:** in steady state $y'' = 0$, so $3y = 6 \times 1$ gives $y = 2$. ✓
+:::step Final value (theorem derived below). $\fx{y(\infty) = \lim_{s\to0} sY(s)}$
+$sY(s) = s\times\dfrac{6}{s(s + 3)} = \dfrac{6}{s + 3}$
+$s \to 0$: $\dfrac{6}{3} = 2$
+:::answer
+$\ans{Y(s) = \dfrac{6}{s(s + 3)}}$, and $y$ settles at 2.
+**Sense check:** in steady state $y$ stops changing, so $y'' = 0$, and $3y = 6\times1$ gives $y = 2$ ✓.
 ```
 
 ```example Worked example 2: transform of a damped signal
 Find the Laplace transform of $f(t) = e^{-2t}(\sin 5t + \cos 5t)$ and its value at $s = 0$.
-:::given $a = 2$, $\omega = 5$
-:::find $F(s)$ and $F(0)$
+:::given
+$a = 2$, $\omega = 5$.
+:::find
+$F(s)$ and $F(0)$.
 :::step Damped sine. $\fx{\frac{\omega}{(s + a)^2 + \omega^2}}$
 $\dfrac{5}{(s + 2)^2 + 25}$
 :::step Damped cosine. $\fx{\frac{s + a}{(s + a)^2 + \omega^2}}$
 $\dfrac{s + 2}{(s + 2)^2 + 25}$
-:::step Add.
+:::step Add (linearity): the tops add over the same bottom.
+$5 + s + 2 = s + 7$
 $F(s) = \dfrac{s + 7}{(s + 2)^2 + 25}$
-:::step Put $s = 0$.
-$F(0) = \dfrac{7}{4 + 25} = \dfrac{7}{29} \approx 0.241$
-:::answer $\ans{F(s) = \dfrac{s + 7}{(s + 2)^2 + 25},\ F(0) \approx 0.24}$
-If $f(t)$ is the **impulse response** of a system, $F(0)$ is its **DC gain** (Topic 3).
+:::step Put $s = 0$: bottom
+$(0 + 2)^2 + 25 = 4 + 25 = 29$
+:::step Top
+$0 + 7 = 7$
+$F(0) = \dfrac{7}{29} \approx 0.241$
+:::answer
+$\ans{F(s) = \dfrac{s + 7}{(s + 2)^2 + 25},\ F(0) \approx 0.24}$
+$F(0) = \int_0^\infty f(t)\,dt$ (the weight is 1 when $s = 0$): the total area under $f$. If $f$ is the **impulse response** of a system, this area is its **DC gain** (topic 3).
+```
+
+```example Worked example 3: a pulse built from two steps
+A switch applies 1 V at $t = 0$ and removes it at $t = 2$ s. Find the transform of this pulse.
+:::given
+$f(t) = 1$ for $0 \le t < 2$, zero otherwise.
+:::find
+$F(s)$.
+:::step Write the pulse as a step minus a delayed step.
+$f(t) = u(t) - u(t - 2)$
+:::step Transform the step.
+$\dfrac1s$
+:::step Transform the delayed step. $\fx{\text{delay } T \to e^{-sT}}$
+$e^{-2s}\cdot\dfrac1s$
+:::step Subtract.
+$F(s) = \dfrac{1 - e^{-2s}}{s}$
+:::answer
+$\ans{F(s) = \dfrac{1 - e^{-2s}}{s}}$
+Sense check: at $s \to 0$, $1 - e^{-2s} \approx 2s$, so $F \to 2$: the area of a 1 V, 2 s pulse is 2 ✓.
+```
+
+## Going back from $F(s)$ to $f(t)$: partial fractions
+
+To read a time answer off an $F(s)$, split it into pieces that are in the table. For $\frac{2}{s(s + 2)}$, write
+
+$$\frac{2}{s(s + 2)} = \frac{A}{s} + \frac{B}{s + 2}$$
+
+**Cover-up trick, with the reason:** multiply both sides by $s$, giving $\frac{2}{s + 2} = A + \frac{Bs}{s + 2}$, then put $s = 0$: the $B$ term vanishes and $A = \frac22 = 1$. In the same way multiply by $(s + 2)$ and put $s = -2$: $B = \frac{2}{-2} = -1$. So
+
+$$\frac{2}{s(s + 2)} = \frac1s - \frac{1}{s + 2} \quad\Rightarrow\quad f(t) = 1 - e^{-2t}$$
+
+You can see the final value 1 and the speed ($e^{-2t}$) straight away. We will use this often.
+
+## Initial and final value theorems: the reasoning
+
+Often we only want to know **where a signal ends up** (the steady-state output) or **where it starts**. The weight picture gives both without finding $f(t)$.
+
+**Final value.** Go back to the derivative rule, written as an integral:
+
+$$\int_0^\infty f''(t)\,e^{-st}dt = sF(s) - f(0)$$
+
+Now let $s \to 0$. The weight $e^{-st}$ becomes 1 everywhere (it stops fading), so the left side becomes $\int_0^\infty f''(t)\,dt$, the **total change** of $f$ from start to end, which is $f(\infty) - f(0)$. So
+
+$$f(\infty) - f(0) = \lim_{s\to0} sF(s) - f(0) \quad\Rightarrow\quad f(\infty) = \lim_{s \to 0} sF(s)$$
+
+**Initial value.** Now let $s \to \infty$. The weight fades almost at once, so it only sees an instant near $t = 0^+$ (just after zero), where $f''$ is finite; the left side goes to 0. So $0 = \lim_{s\to\infty}sF(s) - f(0^+)$, which gives $f(0^+) = \lim_{s \to \infty} sF(s)$.
+
+### When the final value theorem lies
+
+The step "let $s \to 0$ inside the integral" is honest **only if $f(t)$ really settles** to a final value. If it does not, the formula still produces a number, and that number is rubbish.
+
+![Three cases. 2/(s(s+2)) settles at 1 and the FVT gives 1, correct. 1/(s−1) grows without limit but the FVT gives 0, wrong. 2/(s²+4) swings for ever but the FVT gives 0, wrong](fig:ct1-fvt-fail)
+
+- $F(s) = \frac{1}{s - 1}$ is $e^{t}$, which grows for ever. Yet $sF(s) = \frac{s}{s - 1} \to 0$ as $s \to 0$. The theorem says "0". Wrong.
+- $F(s) = \frac{2}{s^2 + 4}$ is $\sin 2t$, which never settles. The theorem again says "0". Wrong.
+
+The poles tell you in advance (a **pole** is a value of $s$ that makes $F$ infinite; topic 3). $e^{t}$ has a pole at $s = +1$, in the right half; $\sin 2t$ has poles at $\pm j2$, on the imaginary axis. A signal settles only when every pole of $sF(s)$ has a **negative real part**. (A single pole of $F$ at $s = 0$ is allowed, because the extra $s$ cancels it: that pole is just the constant final value.)
+
+```formula
+**Final value theorem:** $\displaystyle f(\infty) = \lim_{s \to 0} sF(s)$, valid **only if** all poles of $sF(s)$ are in the left half of the s-plane.
+
+**Initial value theorem:** $\displaystyle f(0^+) = \lim_{s \to \infty} sF(s)$, valid when $F(s)$ is a proper fraction (degree of the top less than degree of the bottom).
+```
+
+```example Worked example 4: initial and final values
+For $F(s) = \dfrac{10}{s(s + 5)}$ find $f(0^+)$ and $f(\infty)$. Then do the same for $G(s) = \dfrac{4s + 1}{s^2 + 2s + 5}$.
+:::given
+$F(s) = \dfrac{10}{s(s + 5)}$, $G(s) = \dfrac{4s + 1}{s^2 + 2s + 5}$.
+:::find
+Initial and final values.
+:::step $sF(s)$
+$s\times\dfrac{10}{s(s + 5)} = \dfrac{10}{s + 5}$
+:::step Final value: pole of $sF$ at $-5$ (left half), so the theorem holds. Put $s = 0$.
+$\dfrac{10}{5} = 2$
+:::step Initial value: $s \to \infty$
+$\dfrac{10}{s + 5} \to 0$
+:::step $sG(s)$
+$\dfrac{4s^2 + s}{s^2 + 2s + 5}$
+:::step Initial value: for very large $s$ only the highest powers matter.
+$\dfrac{4s^2}{s^2} = 4$
+:::answer
+$f(0^+) = 0$, $\ans{f(\infty) = 2}$; $\ans{g(0^+) = 4}$.
+Sense check: $F = \frac{10}{s(s+5)} = \frac2s - \frac{2}{s+5}$, so $f = 2 - 2e^{-5t}$: starts at 0, ends at 2 ✓.
+```
+
+```example Worked example 5: the final value trap
+Find the final value of $f(t)$ if $F(s) = \dfrac{5}{s(s - 2)}$.
+:::given
+$F(s) = \dfrac{5}{s(s - 2)}$
+:::find
+$f(\infty)$, if it exists.
+:::step Blind use of the theorem
+$sF = \dfrac{5}{s - 2} \to \dfrac{5}{-2} = -2.5$
+:::step Check the poles of $sF(s)$ first
+pole at $s = +2$: right half
+:::step Partial fractions to see the truth: cover-up at $s = 0$ and $s = 2$
+$A = \dfrac{5}{0 - 2} = -2.5$, $B = \dfrac{5}{2} = 2.5$
+$f(t) = -2.5 + 2.5e^{2t}$
+:::answer
+$f(t)$ grows without limit; there is **no** final value. The answer "−2.5" is wrong.
+Lesson: check the poles **before** using the final value theorem.
 ```
 
 ## How the exam asks it
 
-- Laplace turns $d/dt$ into $s$ and $\int dt$ into $1/s$ (zero initial conditions).
-- Pairs: $\delta \to 1$, $u \to 1/s$, $t \to 1/s^2$, $e^{-at} \to 1/(s + a)$, $\sin\omega t \to \omega/(s^2 + \omega^2)$, $\cos\omega t \to s/(s^2 + \omega^2)$; $e^{-at}$ shifts $s$ to $s + a$.
-- Final value $= \lim_{s\to0} sF(s)$ (only if the signal settles).
+```remember
+- Laplace turns $\frac{d}{dt}$ into $s$ and $\int dt$ into $\frac1s$ (from rest). That is why $\frac1s$ is an integrator.
+- Pairs: $\delta \to 1$, $u \to \frac1s$, $t \to \frac{1}{s^2}$, $e^{-at} \to \frac{1}{s + a}$, $\sin\omega t \to \frac{\omega}{s^2 + \omega^2}$, $\cos\omega t \to \frac{s}{s^2 + \omega^2}$.
+- $e^{-at}$ times a signal: replace every $s$ by $s + a$. Delay $T$: multiply by $e^{-sT}$.
+- Final value $= \lim_{s\to0} sF(s)$ only if the signal settles (poles of $sF$ in the left half). Initial value $= \lim_{s\to\infty} sF(s)$.
+- $F(0)$ = total area under $f(t)$.
+```
 
-**Typical GATE-style question:** The final value of $f(t)$ whose transform is $F(s) = 5/(s(s+2))$ is (A) 0 (B) 2.5 (C) 5 (D) infinite. Answer: (B), $\lim sF(s) = 5/2$.
+```watchout
+- $\sin\omega t$ has $\omega$ on top; $\cos\omega t$ has $s$ on top. Check with "sine starts at 0, cosine starts at 1".
+- $e^{+at}$ gives $\frac{1}{s - a}$ (pole in the right half), not $\frac{1}{s + a}$.
+- In the damped pairs, change **every** $s$, including the $s$ on top of the cosine.
+- The final value theorem gives a number even for a growing or oscillating signal. Check the poles first.
+```
+
+**Typical GATE-style question:** The final value of $f(t)$ whose transform is $F(s) = \frac{5}{s(s+2)}$ is (A) 0 (B) 2.5 (C) 5 (D) infinite. Answer: (B). $sF(s) = \frac{5}{s + 2}$ has its only pole at $-2$, so the theorem applies, and $\frac{5}{2} = 2.5$.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'ct1-transfer-function'), 1, 'Transfer function, poles, zeros, order and type', '## The transfer function
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'ct1-laplace-toolkit') AND cs.slug = 'main'), 'ct1-laplace-weight', '<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 262">
+<text x="170.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">The weight e^(−st) for three values of s</text>
+<text x="530.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Step × weight: the area is F(s)</text>
+<line x1="40.0" y1="205.0" x2="310.0" y2="205.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="312.0,205.0 306.0,202.0 306.0,208.0" fill="currentColor"/>
+<line x1="40.0" y1="205.0" x2="40.0" y2="37.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="40.0,35.0 37.0,41.0 43.0,41.0" fill="currentColor"/>
+<text x="46.0" y="37.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">e^(−st)</text>
+<text x="318.0" y="205.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<polyline points="40.0,65.9 42.2,68.7 44.3,71.5 46.5,74.3 48.7,77.0 50.8,79.6 53.0,82.2 55.2,84.7 57.3,87.2 59.5,89.7 61.7,92.0 63.8,94.4 66.0,96.6 68.2,98.9 70.3,101.1 72.5,103.2 74.7,105.3 76.8,107.4 79.0,109.4 81.2,111.3 83.3,113.3 85.5,115.2 87.7,117.0 89.8,118.8 92.0,120.6 94.2,122.4 96.3,124.1 98.5,125.7 100.7,127.4 102.8,129.0 105.0,130.5 107.2,132.1 109.3,133.6 111.5,135.0 113.7,136.5 115.8,137.9 118.0,139.3 120.2,140.6 122.3,142.0 124.5,143.3 126.7,144.5 128.8,145.8 131.0,147.0 133.2,148.2 135.3,149.4 137.5,150.5 139.7,151.6 141.8,152.7 144.0,153.8 146.2,154.9 148.3,155.9 150.5,156.9 152.7,157.9 154.8,158.9 157.0,159.8 159.2,160.8 161.3,161.7 163.5,162.6 165.7,163.4 167.8,164.3 170.0,165.1 172.2,166.0 174.3,166.8 176.5,167.6 178.7,168.3 180.8,169.1 183.0,169.8 185.2,170.5 187.3,171.3 189.5,172.0 191.7,172.6 193.8,173.3 196.0,174.0 198.2,174.6 200.3,175.2 202.5,175.8 204.7,176.4 206.8,177.0 209.0,177.6 211.2,178.2 213.3,178.7 215.5,179.3 217.7,179.8 219.8,180.3 222.0,180.8 224.2,181.3 226.3,181.8 228.5,182.3 230.7,182.8 232.8,183.2 235.0,183.7 237.2,184.1 239.3,184.5 241.5,185.0 243.7,185.4 245.8,185.8 248.0,186.2 250.2,186.6 252.3,186.9 254.5,187.3 256.7,187.7 258.8,188.0 261.0,188.4 263.2,188.7 265.3,189.1 267.5,189.4 269.7,189.7 271.8,190.0 274.0,190.3 276.2,190.6 278.3,190.9 280.5,191.2 282.7,191.5 284.8,191.8 287.0,192.1 289.2,192.3 291.3,192.6 293.5,192.8 295.7,193.1 297.8,193.3 300.0,193.6" fill="none" stroke="#1f9d55" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="164.8" y1="63.1" x2="185.6" y2="63.1" stroke="#1f9d55" stroke-width="2.2"/>
+<text x="190.8" y="63.1" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">s = 0.5 (slow fade)</text>
+<polyline points="40.0,65.9 42.2,71.5 44.3,77.0 46.5,82.2 48.7,87.2 50.8,92.0 53.0,96.6 55.2,101.1 57.3,105.3 59.5,109.4 61.7,113.3 63.8,117.0 66.0,120.6 68.2,124.1 70.3,127.4 72.5,130.5 74.7,133.6 76.8,136.5 79.0,139.3 81.2,142.0 83.3,144.5 85.5,147.0 87.7,149.4 89.8,151.6 92.0,153.8 94.2,155.9 96.3,157.9 98.5,159.8 100.7,161.7 102.8,163.4 105.0,165.1 107.2,166.8 109.3,168.3 111.5,169.8 113.7,171.3 115.8,172.6 118.0,174.0 120.2,175.2 122.3,176.4 124.5,177.6 126.7,178.7 128.8,179.8 131.0,180.8 133.2,181.8 135.3,182.8 137.5,183.7 139.7,184.5 141.8,185.4 144.0,186.2 146.2,186.9 148.3,187.7 150.5,188.4 152.7,189.1 154.8,189.7 157.0,190.3 159.2,190.9 161.3,191.5 163.5,192.1 165.7,192.6 167.8,193.1 170.0,193.6 172.2,194.0 174.3,194.5 176.5,194.9 178.7,195.3 180.8,195.7 183.0,196.1 185.2,196.5 187.3,196.8 189.5,197.2 191.7,197.5 193.8,197.8 196.0,198.1 198.2,198.4 200.3,198.6 202.5,198.9 204.7,199.1 206.8,199.4 209.0,199.6 211.2,199.8 213.3,200.0 215.5,200.2 217.7,200.4 219.8,200.6 222.0,200.8 224.2,201.0 226.3,201.1 228.5,201.3 230.7,201.4 232.8,201.6 235.0,201.7 237.2,201.9 239.3,202.0 241.5,202.1 243.7,202.2 245.8,202.3 248.0,202.5 250.2,202.6 252.3,202.7 254.5,202.8 256.7,202.8 258.8,202.9 261.0,203.0 263.2,203.1 265.3,203.2 267.5,203.2 269.7,203.3 271.8,203.4 274.0,203.5 276.2,203.5 278.3,203.6 280.5,203.6 282.7,203.7 284.8,203.7 287.0,203.8 289.2,203.8 291.3,203.9 293.5,203.9 295.7,204.0 297.8,204.0 300.0,204.1" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="164.8" y1="81.2" x2="185.6" y2="81.2" stroke="#2f6bff" stroke-width="2.2"/>
+<text x="190.8" y="81.2" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">s = 1</text>
+<polyline points="40.0,65.9 42.2,82.2 44.3,96.6 46.5,109.4 48.7,120.6 50.8,130.5 53.0,139.3 55.2,147.0 57.3,153.8 59.5,159.8 61.7,165.1 63.8,169.8 66.0,174.0 68.2,177.6 70.3,180.8 72.5,183.7 74.7,186.2 76.8,188.4 79.0,190.3 81.2,192.1 83.3,193.6 85.5,194.9 87.7,196.1 89.8,197.2 92.0,198.1 94.2,198.9 96.3,199.6 98.5,200.2 100.7,200.8 102.8,201.3 105.0,201.7 107.2,202.1 109.3,202.5 111.5,202.8 113.7,203.0 115.8,203.2 118.0,203.5 120.2,203.6 122.3,203.8 124.5,203.9 126.7,204.1 128.8,204.2 131.0,204.3 133.2,204.4 135.3,204.4 137.5,204.5 139.7,204.6 141.8,204.6 144.0,204.7 146.2,204.7 148.3,204.7 150.5,204.8 152.7,204.8 154.8,204.8 157.0,204.8 159.2,204.9 161.3,204.9 163.5,204.9 165.7,204.9 167.8,204.9 170.0,204.9 172.2,204.9 174.3,204.9 176.5,204.9 178.7,205.0 180.8,205.0 183.0,205.0 185.2,205.0 187.3,205.0 189.5,205.0 191.7,205.0 193.8,205.0 196.0,205.0 198.2,205.0 200.3,205.0 202.5,205.0 204.7,205.0 206.8,205.0 209.0,205.0 211.2,205.0 213.3,205.0 215.5,205.0 217.7,205.0 219.8,205.0 222.0,205.0 224.2,205.0 226.3,205.0 228.5,205.0 230.7,205.0 232.8,205.0 235.0,205.0 237.2,205.0 239.3,205.0 241.5,205.0 243.7,205.0 245.8,205.0 248.0,205.0 250.2,205.0 252.3,205.0 254.5,205.0 256.7,205.0 258.8,205.0 261.0,205.0 263.2,205.0 265.3,205.0 267.5,205.0 269.7,205.0 271.8,205.0 274.0,205.0 276.2,205.0 278.3,205.0 280.5,205.0 282.7,205.0 284.8,205.0 287.0,205.0 289.2,205.0 291.3,205.0 293.5,205.0 295.7,205.0 297.8,205.0 300.0,205.0" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="164.8" y1="99.3" x2="185.6" y2="99.3" stroke="#e5484d" stroke-width="2.2"/>
+<text x="190.8" y="99.3" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">s = 3 (fast fade)</text>
+<text x="34.0" y="65.9" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<text x="170.0" y="232.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Every weight starts at 1 and fades.</text>
+<text x="170.0" y="247.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Bigger s fades faster: it looks only at the early part.</text>
+<line x1="400.0" y1="205.0" x2="670.0" y2="205.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="672.0,205.0 666.0,202.0 666.0,208.0" fill="currentColor"/>
+<line x1="400.0" y1="205.0" x2="400.0" y2="37.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="400.0,35.0 397.0,41.0 403.0,41.0" fill="currentColor"/>
+<text x="678.0" y="205.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<polyline points="400.0,77.0 660.0,77.0" fill="none" stroke="#8a8f98" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<text x="660.0" y="64.2" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">f(t) = 1 (a step)</text>
+<polygon points="400.0,205.0 400.0,77.0 402.2,82.2 404.3,87.2 406.5,92.0 408.7,96.7 410.8,101.1 413.0,105.3 415.2,109.4 417.3,113.3 419.5,117.0 421.7,120.6 423.8,124.1 426.0,127.4 428.2,130.5 430.3,133.6 432.5,136.5 434.7,139.3 436.8,142.0 439.0,144.5 441.2,147.0 443.3,149.4 445.5,151.6 447.7,153.8 449.8,155.9 452.0,157.9 454.2,159.8 456.3,161.7 458.5,163.4 460.7,165.1 462.8,166.8 465.0,168.3 467.2,169.8 469.3,171.3 471.5,172.6 473.7,174.0 475.8,175.2 478.0,176.4 480.2,177.6 482.3,178.7 484.5,179.8 486.7,180.8 488.8,181.8 491.0,182.8 493.2,183.7 495.3,184.5 497.5,185.4 499.7,186.2 501.8,186.9 504.0,187.7 506.2,188.4 508.3,189.1 510.5,189.7 512.7,190.3 514.8,190.9 517.0,191.5 519.2,192.1 521.3,192.6 523.5,193.1 525.7,193.6 527.8,194.0 530.0,194.5 532.2,194.9 534.3,195.3 536.5,195.7 538.7,196.1 540.8,196.5 543.0,196.8 545.2,197.2 547.3,197.5 549.5,197.8 551.7,198.1 553.8,198.4 556.0,198.6 558.2,198.9 560.3,199.1 562.5,199.4 564.7,199.6 566.8,199.8 569.0,200.0 571.2,200.2 573.3,200.4 575.5,200.6 577.7,200.8 579.8,201.0 582.0,201.1 584.2,201.3 586.3,201.4 588.5,201.6 590.7,201.7 592.8,201.9 595.0,202.0 597.2,202.1 599.3,202.2 601.5,202.3 603.7,202.5 605.8,202.6 608.0,202.7 610.2,202.8 612.3,202.8 614.5,202.9 616.7,203.0 618.8,203.1 621.0,203.2 623.2,203.2 625.3,203.3 627.5,203.4 629.7,203.5 631.8,203.5 634.0,203.6 636.2,203.6 638.3,203.7 640.5,203.7 642.7,203.8 644.8,203.8 647.0,203.9 649.2,203.9 651.3,204.0 653.5,204.0 655.7,204.1 657.8,204.1 660.0,204.1 660.0,205.0" stroke="#2f6bff" stroke-width="0.1" fill="#2f6bff" fill-opacity="0.2"/>
+<polyline points="400.0,77.0 402.2,82.2 404.3,87.2 406.5,92.0 408.7,96.7 410.8,101.1 413.0,105.3 415.2,109.4 417.3,113.3 419.5,117.0 421.7,120.6 423.8,124.1 426.0,127.4 428.2,130.5 430.3,133.6 432.5,136.5 434.7,139.3 436.8,142.0 439.0,144.5 441.2,147.0 443.3,149.4 445.5,151.6 447.7,153.8 449.8,155.9 452.0,157.9 454.2,159.8 456.3,161.7 458.5,163.4 460.7,165.1 462.8,166.8 465.0,168.3 467.2,169.8 469.3,171.3 471.5,172.6 473.7,174.0 475.8,175.2 478.0,176.4 480.2,177.6 482.3,178.7 484.5,179.8 486.7,180.8 488.8,181.8 491.0,182.8 493.2,183.7 495.3,184.5 497.5,185.4 499.7,186.2 501.8,186.9 504.0,187.7 506.2,188.4 508.3,189.1 510.5,189.7 512.7,190.3 514.8,190.9 517.0,191.5 519.2,192.1 521.3,192.6 523.5,193.1 525.7,193.6 527.8,194.0 530.0,194.5 532.2,194.9 534.3,195.3 536.5,195.7 538.7,196.1 540.8,196.5 543.0,196.8 545.2,197.2 547.3,197.5 549.5,197.8 551.7,198.1 553.8,198.4 556.0,198.6 558.2,198.9 560.3,199.1 562.5,199.4 564.7,199.6 566.8,199.8 569.0,200.0 571.2,200.2 573.3,200.4 575.5,200.6 577.7,200.8 579.8,201.0 582.0,201.1 584.2,201.3 586.3,201.4 588.5,201.6 590.7,201.7 592.8,201.9 595.0,202.0 597.2,202.1 599.3,202.2 601.5,202.3 603.7,202.5 605.8,202.6 608.0,202.7 610.2,202.8 612.3,202.8 614.5,202.9 616.7,203.0 618.8,203.1 621.0,203.2 623.2,203.2 625.3,203.3 627.5,203.4 629.7,203.5 631.8,203.5 634.0,203.6 636.2,203.6 638.3,203.7 640.5,203.7 642.7,203.8 644.8,203.8 647.0,203.9 649.2,203.9 651.3,204.0 653.5,204.0 655.7,204.1 657.8,204.1 660.0,204.1" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="483.2" y="134.6" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">1 × e^(−st), here s = 1</text>
+<text x="428.6" y="182.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">area = 1/s</text>
+<text x="394.0" y="77.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<text x="530.0" y="232.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Laplace transform = area under f(t) × e^(−st).</text>
+<text x="530.0" y="247.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">For a step that area is 1/s.</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'ct1-laplace-toolkit') AND cs.slug = 'main'), 'ct1-integrator', '<svg xmlns="http://www.w3.org/2000/svg" width="720" viewBox="0 0 720 265">
+<text x="350.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">1/s is an integrator: it keeps adding up what comes in</text>
+<line x1="40.0" y1="200.0" x2="275.0" y2="200.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="277.0,200.0 271.0,197.0 271.0,203.0" fill="currentColor"/>
+<line x1="40.0" y1="200.0" x2="40.0" y2="42.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="40.0,40.0 37.0,46.0 43.0,46.0" fill="currentColor"/>
+<text x="46.0" y="42.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">input x(t)</text>
+<text x="283.0" y="200.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<polygon points="40.0,200.0 40.0,84.6 180.6,84.6 180.6,200.0" stroke="#d9822b" stroke-width="0.1" fill="#d9822b" fill-opacity="0.2"/>
+<polyline points="40.0,84.6 265.0,84.6" fill="none" stroke="#d9822b" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="110.3" y="142.3" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">area so far</text>
+<text x="180.6" y="213.8" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="34.0" y="84.6" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<rect x="320.0" y="108.0" width="60.0" height="34.0" rx="0" stroke="#8e4ec6" stroke-width="1.5" fill="#8e4ec6" fill-opacity="0.12"/><text x="350.0" y="126.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">1/s</text>
+<polyline points="318.0,125.0 320.0,125.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="320.0,125.0 312.7,128.3 312.7,121.7" fill="currentColor"/>
+<polyline points="380.0,125.0 395.0,125.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="395.0,125.0 387.7,128.3 387.7,121.7" fill="currentColor"/>
+<text x="350.0" y="165.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">output =</text>
+<text x="350.0" y="180.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">running total</text>
+<text x="350.0" y="195.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">of the input</text>
+<line x1="430.0" y1="200.0" x2="680.0" y2="200.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="682.0,200.0 676.0,197.0 676.0,203.0" fill="currentColor"/>
+<line x1="430.0" y1="200.0" x2="430.0" y2="42.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="430.0,40.0 427.0,46.0 433.0,46.0" fill="currentColor"/>
+<text x="436.0" y="42.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">output y(t)</text>
+<text x="688.0" y="200.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<polyline points="430.0,200.0 432.0,198.9 434.0,197.7 436.0,196.6 438.0,195.5 440.0,194.3 442.0,193.2 444.0,192.0 446.0,190.9 448.0,189.8 450.0,188.6 452.0,187.5 454.0,186.4 456.0,185.2 458.0,184.1 460.0,183.0 462.0,181.8 464.0,180.7 466.0,179.5 468.0,178.4 470.0,177.3 472.0,176.1 474.0,175.0 476.0,173.9 478.0,172.7 480.0,171.6 482.0,170.5 484.0,169.3 486.0,168.2 488.0,167.0 490.0,165.9 492.0,164.8 494.0,163.6 496.0,162.5 498.0,161.4 500.0,160.2 502.0,159.1 504.0,158.0 506.0,156.8 508.0,155.7 510.0,154.5 512.0,153.4 514.0,152.3 516.0,151.1 518.0,150.0 520.0,148.9 522.0,147.7 524.0,146.6 526.0,145.5 528.0,144.3 530.0,143.2 532.0,142.0 534.0,140.9 536.0,139.8 538.0,138.6 540.0,137.5 542.0,136.4 544.0,135.2 546.0,134.1 548.0,133.0 550.0,131.8 552.0,130.7 554.0,129.5 556.0,128.4 558.0,127.3 560.0,126.1 562.0,125.0 564.0,123.9 566.0,122.7 568.0,121.6 570.0,120.5 572.0,119.3 574.0,118.2 576.0,117.0 578.0,115.9 580.0,114.8 582.0,113.6 584.0,112.5 586.0,111.4 588.0,110.2 590.0,109.1 592.0,108.0 594.0,106.8 596.0,105.7 598.0,104.5 600.0,103.4 602.0,102.3 604.0,101.1 606.0,100.0 608.0,98.9 610.0,97.7 612.0,96.6 614.0,95.5 616.0,94.3 618.0,93.2 620.0,92.0 622.0,90.9 624.0,89.8 626.0,88.6 628.0,87.5 630.0,86.4 632.0,85.2 634.0,84.1 636.0,83.0 638.0,81.8 640.0,80.7 642.0,79.5 644.0,78.4 646.0,77.3 648.0,76.1 650.0,75.0 652.0,73.9 654.0,72.7 656.0,71.6 658.0,70.5 660.0,69.3 662.0,68.2 664.0,67.0 666.0,65.9 668.0,64.8 670.0,63.6" fill="none" stroke="#8e4ec6" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="580.0" cy="114.8" r="4" fill="#8e4ec6"/>
+<text x="588.0" y="122.8" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">height = area so far</text>
+<text x="508.0" y="111.4" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">a ramp</text>
+<text x="350.0" y="232.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A constant input (step, 1/s) comes out as a ramp (1/s²). A tank filled at a steady rate</text>
+<text x="350.0" y="247.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">behaves the same way: the level is the running total of the flow.</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'ct1-laplace-toolkit') AND cs.slug = 'main'), 'ct1-damped-sine', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 245">
+<text x="340.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">A damped sine: e^(−at) sin ωt  (here a = 0.4, ω = 3)</text>
+<line x1="50.0" y1="125.0" x2="620.0" y2="125.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="622.0,125.0 616.0,122.0 616.0,128.0" fill="currentColor"/>
+<line x1="50.0" y1="210.0" x2="50.0" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="50.0,30.0 47.0,36.0 53.0,36.0" fill="currentColor"/>
+<text x="628.0" y="125.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<polyline points="50.0,47.7 54.7,50.3 59.3,52.7 64.0,55.1 68.7,57.4 73.3,59.6 78.0,61.7 82.7,63.8 87.3,65.8 92.0,67.8 96.7,69.6 101.3,71.4 106.0,73.2 110.7,74.9 115.3,76.5 120.0,78.1 124.7,79.7 129.3,81.2 134.0,82.6 138.7,84.0 143.3,85.3 148.0,86.6 152.7,87.9 157.3,89.1 162.0,90.3 166.7,91.4 171.3,92.5 176.0,93.6 180.7,94.6 185.3,95.6 190.0,96.6 194.7,97.5 199.3,98.4 204.0,99.3 208.7,100.1 213.3,100.9 218.0,101.7 222.7,102.5 227.3,103.2 232.0,103.9 236.7,104.6 241.3,105.3 246.0,105.9 250.7,106.6 255.3,107.2 260.0,107.8 264.7,108.3 269.3,108.9 274.0,109.4 278.7,109.9 283.3,110.4 288.0,110.9 292.7,111.3 297.3,111.8 302.0,112.2 306.7,112.6 311.3,113.1 316.0,113.4 320.7,113.8 325.3,114.2 330.0,114.5 334.7,114.9 339.3,115.2 344.0,115.5 348.7,115.8 353.3,116.1 358.0,116.4 362.7,116.7 367.3,117.0 372.0,117.3 376.7,117.5 381.3,117.8 386.0,118.0 390.7,118.2 395.3,118.4 400.0,118.7 404.7,118.9 409.3,119.1 414.0,119.3 418.7,119.4 423.3,119.6 428.0,119.8 432.7,120.0 437.3,120.1 442.0,120.3 446.7,120.5 451.3,120.6 456.0,120.7 460.7,120.9 465.3,121.0 470.0,121.2 474.7,121.3 479.3,121.4 484.0,121.5 488.7,121.6 493.3,121.7 498.0,121.9 502.7,122.0 507.3,122.1 512.0,122.1 516.7,122.2 521.3,122.3 526.0,122.4 530.7,122.5 535.3,122.6 540.0,122.7 544.7,122.7 549.3,122.8 554.0,122.9 558.7,123.0 563.3,123.0 568.0,123.1 572.7,123.2 577.3,123.2 582.0,123.3 586.7,123.3 591.3,123.4 596.0,123.4 600.7,123.5 605.3,123.5 610.0,123.6" fill="none" stroke="#e5484d" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<polyline points="50.0,202.3 54.7,199.7 59.3,197.3 64.0,194.9 68.7,192.6 73.3,190.4 78.0,188.3 82.7,186.2 87.3,184.2 92.0,182.2 96.7,180.4 101.3,178.6 106.0,176.8 110.7,175.1 115.3,173.5 120.0,171.9 124.7,170.3 129.3,168.8 134.0,167.4 138.7,166.0 143.3,164.7 148.0,163.4 152.7,162.1 157.3,160.9 162.0,159.7 166.7,158.6 171.3,157.5 176.0,156.4 180.7,155.4 185.3,154.4 190.0,153.4 194.7,152.5 199.3,151.6 204.0,150.7 208.7,149.9 213.3,149.1 218.0,148.3 222.7,147.5 227.3,146.8 232.0,146.1 236.7,145.4 241.3,144.7 246.0,144.1 250.7,143.4 255.3,142.8 260.0,142.2 264.7,141.7 269.3,141.1 274.0,140.6 278.7,140.1 283.3,139.6 288.0,139.1 292.7,138.7 297.3,138.2 302.0,137.8 306.7,137.4 311.3,136.9 316.0,136.6 320.7,136.2 325.3,135.8 330.0,135.5 334.7,135.1 339.3,134.8 344.0,134.5 348.7,134.2 353.3,133.9 358.0,133.6 362.7,133.3 367.3,133.0 372.0,132.7 376.7,132.5 381.3,132.2 386.0,132.0 390.7,131.8 395.3,131.6 400.0,131.3 404.7,131.1 409.3,130.9 414.0,130.7 418.7,130.6 423.3,130.4 428.0,130.2 432.7,130.0 437.3,129.9 442.0,129.7 446.7,129.5 451.3,129.4 456.0,129.3 460.7,129.1 465.3,129.0 470.0,128.8 474.7,128.7 479.3,128.6 484.0,128.5 488.7,128.4 493.3,128.3 498.0,128.1 502.7,128.0 507.3,127.9 512.0,127.9 516.7,127.8 521.3,127.7 526.0,127.6 530.7,127.5 535.3,127.4 540.0,127.3 544.7,127.3 549.3,127.2 554.0,127.1 558.7,127.0 563.3,127.0 568.0,126.9 572.7,126.8 577.3,126.8 582.0,126.7 586.7,126.7 591.3,126.6 596.0,126.6 600.7,126.5 605.3,126.5 610.0,126.4" fill="none" stroke="#e5484d" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<polyline points="50.0,125.0 51.4,119.3 52.8,113.7 54.2,108.3 55.6,103.1 57.0,98.1 58.4,93.3 59.8,88.9 61.2,84.7 62.6,80.9 64.0,77.3 65.4,74.2 66.8,71.3 68.2,68.8 69.6,66.7 71.0,65.0 72.4,63.6 73.8,62.6 75.2,62.0 76.6,61.8 78.0,61.9 79.4,62.4 80.8,63.2 82.2,64.3 83.6,65.8 85.0,67.6 86.4,69.7 87.8,72.0 89.2,74.6 90.6,77.4 92.0,80.5 93.4,83.7 94.8,87.1 96.2,90.7 97.6,94.3 99.0,98.1 100.4,102.0 101.8,105.9 103.2,109.8 104.6,113.8 106.0,117.7 107.4,121.6 108.8,125.4 110.2,129.2 111.6,132.9 113.0,136.4 114.4,139.8 115.8,143.1 117.2,146.2 118.6,149.1 120.0,151.8 121.4,154.3 122.8,156.6 124.2,158.7 125.6,160.5 127.0,162.1 128.4,163.5 129.8,164.6 131.2,165.5 132.6,166.1 134.0,166.5 135.4,166.6 136.8,166.5 138.2,166.2 139.6,165.6 141.0,164.8 142.4,163.8 143.8,162.6 145.2,161.2 146.6,159.7 148.0,158.0 149.4,156.1 150.8,154.1 152.2,151.9 153.6,149.7 155.0,147.3 156.4,144.9 157.8,142.4 159.2,139.9 160.6,137.3 162.0,134.7 163.4,132.1 164.8,129.5 166.2,127.0 167.6,124.4 169.0,122.0 170.4,119.6 171.8,117.2 173.2,115.0 174.6,112.9 176.0,110.9 177.4,109.0 178.8,107.2 180.2,105.6 181.6,104.1 183.0,102.7 184.4,101.5 185.8,100.5 187.2,99.6 188.6,98.9 190.0,98.3 191.4,97.9 192.8,97.7 194.2,97.6 195.6,97.7 197.0,98.0 198.4,98.4 199.8,98.9 201.2,99.5 202.6,100.3 204.0,101.3 205.4,102.3 206.8,103.5 208.2,104.7 209.6,106.0 211.0,107.5 212.4,108.9 213.8,110.5 215.2,112.1 216.6,113.7 218.0,115.4 219.4,117.1 220.8,118.8 222.2,120.5 223.6,122.2 225.0,123.9 226.4,125.6 227.8,127.2 229.2,128.7 230.6,130.3 232.0,131.7 233.4,133.1 234.8,134.4 236.2,135.7 237.6,136.8 239.0,137.9 240.4,138.9 241.8,139.8 243.2,140.5 244.6,141.2 246.0,141.8 247.4,142.2 248.8,142.6 250.2,142.8 251.6,143.0 253.0,143.0 254.4,142.9 255.8,142.8 257.2,142.5 258.6,142.1 260.0,141.7 261.4,141.2 262.8,140.5 264.2,139.8 265.6,139.1 267.0,138.3 268.4,137.4 269.8,136.4 271.2,135.5 272.6,134.4 274.0,133.4 275.4,132.3 276.8,131.2 278.2,130.1 279.6,128.9 281.0,127.8 282.4,126.7 283.8,125.6 285.2,124.5 286.6,123.5 288.0,122.4 289.4,121.4 290.8,120.5 292.2,119.6 293.6,118.7 295.0,117.9 296.4,117.1 297.8,116.4 299.2,115.8 300.6,115.2 302.0,114.7 303.4,114.3 304.8,113.9 306.2,113.6 307.6,113.4 309.0,113.3 310.4,113.2 311.8,113.2 313.2,113.2 314.6,113.3 316.0,113.5 317.4,113.8 318.8,114.1 320.2,114.4 321.6,114.8 323.0,115.3 324.4,115.8 325.8,116.3 327.2,116.9 328.6,117.5 330.0,118.2 331.4,118.9 332.8,119.6 334.2,120.3 335.6,121.0 337.0,121.7 338.4,122.5 339.8,123.2 341.2,124.0 342.6,124.7 344.0,125.4 345.4,126.1 346.8,126.8 348.2,127.4 349.6,128.0 351.0,128.6 352.4,129.2 353.8,129.7 355.2,130.2 356.6,130.7 358.0,131.1 359.4,131.5 360.8,131.8 362.2,132.1 363.6,132.3 365.0,132.5 366.4,132.6 367.8,132.7 369.2,132.8 370.6,132.8 372.0,132.7 373.4,132.7 374.8,132.5 376.2,132.4 377.6,132.2 379.0,131.9 380.4,131.7 381.8,131.4 383.2,131.0 384.6,130.7 386.0,130.3 387.4,129.9 388.8,129.4 390.2,129.0 391.6,128.5 393.0,128.0 394.4,127.6 395.8,127.1 397.2,126.6 398.6,126.1 400.0,125.6 401.4,125.2 402.8,124.7 404.2,124.2 405.6,123.8 407.0,123.4 408.4,122.9 409.8,122.6 411.2,122.2 412.6,121.8 414.0,121.5 415.4,121.2 416.8,121.0 418.2,120.7 419.6,120.5 421.0,120.3 422.4,120.2 423.8,120.1 425.2,120.0 426.6,119.9 428.0,119.9 429.4,119.9 430.8,119.9 432.2,120.0 433.6,120.1 435.0,120.2 436.4,120.3 437.8,120.5 439.2,120.6 440.6,120.8 442.0,121.1 443.4,121.3 444.8,121.6 446.2,121.8 447.6,122.1 449.0,122.4 450.4,122.7 451.8,123.0 453.2,123.3 454.6,123.7 456.0,124.0 457.4,124.3 458.8,124.6 460.2,124.9 461.6,125.2 463.0,125.5 464.4,125.8 465.8,126.1 467.2,126.4 468.6,126.6 470.0,126.9 471.4,127.1 472.8,127.3 474.2,127.5 475.6,127.7 477.0,127.8 478.4,128.0 479.8,128.1 481.2,128.2 482.6,128.3 484.0,128.3 485.4,128.4 486.8,128.4 488.2,128.4 489.6,128.3 491.0,128.3 492.4,128.2 493.8,128.2 495.2,128.1 496.6,128.0 498.0,127.9 499.4,127.7 500.8,127.6 502.2,127.4 503.6,127.2 505.0,127.1 506.4,126.9 507.8,126.7 509.2,126.5 510.6,126.3 512.0,126.1 513.4,125.9 514.8,125.6 516.2,125.4 517.6,125.2 519.0,125.0 520.4,124.8 521.8,124.6 523.2,124.4 524.6,124.2 526.0,124.1 527.4,123.9 528.8,123.8 530.2,123.6 531.6,123.5 533.0,123.3 534.4,123.2 535.8,123.1 537.2,123.0 538.6,123.0 540.0,122.9 541.4,122.9 542.8,122.8 544.2,122.8 545.6,122.8 547.0,122.8 548.4,122.8 549.8,122.8 551.2,122.9 552.6,122.9 554.0,123.0 555.4,123.1 556.8,123.1 558.2,123.2 559.6,123.3 561.0,123.4 562.4,123.5 563.8,123.7 565.2,123.8 566.6,123.9 568.0,124.0 569.4,124.2 570.8,124.3 572.2,124.5 573.6,124.6 575.0,124.7 576.4,124.9 577.8,125.0 579.2,125.1 580.6,125.3 582.0,125.4 583.4,125.5 584.8,125.6 586.2,125.7 587.6,125.8 589.0,125.9 590.4,126.0 591.8,126.1 593.2,126.2 594.6,126.2 596.0,126.3 597.4,126.3 598.8,126.4 600.2,126.4 601.6,126.4 603.0,126.5 604.4,126.5 605.8,126.5 607.2,126.4 608.6,126.4 610.0,126.4" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="206.8" y="86.4" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">envelope ± e^(−at)</text>
+<text x="358.0" y="167.5" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">the sine swings inside the shrinking envelope</text>
+<text x="340.0" y="228.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">sin ωt ↔ ω/(s² + ω²).   Multiply by e^(−at) ↔ replace s by s + a:   ω/((s + a)² + ω²).</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'ct1-laplace-toolkit') AND cs.slug = 'main'), 'ct1-delay', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 235">
+<text x="340.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">A signal and its copy delayed by T</text>
+<line x1="50.0" y1="195.0" x2="620.0" y2="195.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="622.0,195.0 616.0,192.0 616.0,198.0" fill="currentColor"/>
+<line x1="50.0" y1="195.0" x2="50.0" y2="37.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="50.0,35.0 47.0,41.0 53.0,41.0" fill="currentColor"/>
+<text x="628.0" y="195.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<polyline points="50.0,195.0 51.9,190.8 53.7,186.7 55.6,182.6 57.5,178.6 59.3,174.7 61.2,170.9 63.1,167.1 64.9,163.4 66.8,159.8 68.7,156.2 70.5,152.8 72.4,149.4 74.3,146.2 76.1,143.0 78.0,140.0 79.9,137.0 81.7,134.2 83.6,131.5 85.5,128.9 87.3,126.4 89.2,124.0 91.1,121.8 92.9,119.7 94.8,117.7 96.7,115.9 98.5,114.2 100.4,112.6 102.3,111.2 104.1,109.8 106.0,108.6 107.9,107.6 109.7,106.7 111.6,105.9 113.5,105.2 115.3,104.6 117.2,104.2 119.1,103.8 120.9,103.6 122.8,103.5 124.7,103.5 126.5,103.6 128.4,103.8 130.3,104.1 132.1,104.5 134.0,104.9 135.9,105.5 137.7,106.0 139.6,106.7 141.5,107.4 143.3,108.2 145.2,109.0 147.1,109.8 148.9,110.7 150.8,111.6 152.7,112.5 154.5,113.5 156.4,114.4 158.3,115.4 160.1,116.3 162.0,117.2 163.9,118.1 165.7,119.0 167.6,119.9 169.5,120.7 171.3,121.5 173.2,122.3 175.1,123.0 176.9,123.7 178.8,124.3 180.7,124.8 182.5,125.3 184.4,125.7 186.3,126.1 188.1,126.4 190.0,126.6 191.9,126.7 193.7,126.8 195.6,126.8 197.5,126.7 199.3,126.5 201.2,126.3 203.1,126.0 204.9,125.6 206.8,125.1 208.7,124.5 210.5,123.9 212.4,123.2 214.3,122.4 216.1,121.6 218.0,120.7 219.9,119.7 221.7,118.7 223.6,117.6 225.5,116.5 227.3,115.3 229.2,114.1 231.1,112.8 232.9,111.5 234.8,110.1 236.7,108.8 238.5,107.4 240.4,106.0 242.3,104.6 244.1,103.1 246.0,101.7 247.9,100.3 249.7,98.8 251.6,97.4 253.5,96.0 255.3,94.7 257.2,93.3 259.1,92.0 260.9,90.7 262.8,89.5 264.7,88.3 266.5,87.2 268.4,86.1 270.3,85.0 272.1,84.1 274.0,83.2 275.9,82.3 277.7,81.5 279.6,80.8 281.5,80.2 283.3,79.7 285.2,79.2 287.1,78.8 288.9,78.5 290.8,78.3 292.7,78.2 294.5,78.1 296.4,78.2 298.3,78.3 300.1,78.5 302.0,78.8 303.9,79.2 305.7,79.6 307.6,80.1 309.5,80.7 311.3,81.4 313.2,82.2 315.1,83.0 316.9,83.9 318.8,84.9 320.7,85.9 322.5,86.9 324.4,88.1 326.3,89.2 328.1,90.5 330.0,91.7 331.9,93.0 333.7,94.3 335.6,95.7 337.5,97.0 339.3,98.4 341.2,99.8 343.1,101.2 344.9,102.6 346.8,104.0 348.7,105.4 350.5,106.8 352.4,108.1 354.3,109.5 356.1,110.8 358.0,112.0 359.9,113.3 361.7,114.4 363.6,115.6 365.5,116.7 367.3,117.7 369.2,118.7 371.1,119.6 372.9,120.4 374.8,121.2 376.7,121.9 378.5,122.5 380.4,123.1 382.3,123.6 384.1,123.9 386.0,124.3 387.9,124.5 389.7,124.6 391.6,124.7 393.5,124.7 395.3,124.6 397.2,124.4 399.1,124.1 400.9,123.8 402.8,123.3 404.7,122.8 406.5,122.2 408.4,121.6 410.3,120.8 412.1,120.0 414.0,119.1 415.9,118.2 417.7,117.2 419.6,116.1 421.5,115.0 423.3,113.8 425.2,112.6 427.1,111.4 428.9,110.1 430.8,108.8 432.7,107.4 434.5,106.1 436.4,104.7 438.3,103.3 440.1,101.9 442.0,100.5 443.9,99.1 445.7,97.7 447.6,96.3 449.5,94.9 451.3,93.6 453.2,92.3 455.1,91.0 456.9,89.7 458.8,88.5 460.7,87.4 462.5,86.3 464.4,85.2 466.3,84.2 468.1,83.3 470.0,82.4 471.9,81.6 473.7,80.9 475.6,80.2 477.5,79.6 479.3,79.1 481.2,78.7 483.1,78.4 484.9,78.1 486.8,77.9 488.7,77.8 490.5,77.8 492.4,77.9 494.3,78.1 496.1,78.3 498.0,78.6 499.9,79.0 501.7,79.5 503.6,80.1 505.5,80.7 507.3,81.4 509.2,82.2 511.1,83.1 512.9,84.0 514.8,85.0 516.7,86.0 518.5,87.1 520.4,88.3 522.3,89.4 524.1,90.7 526.0,92.0 527.9,93.3 529.7,94.6 531.6,96.0 533.5,97.3 535.3,98.7 537.2,100.1 539.1,101.5 540.9,102.9 542.8,104.3 544.7,105.7 546.5,107.1 548.4,108.4 550.3,109.8 552.1,111.1 554.0,112.3 555.9,113.5 557.7,114.7 559.6,115.8 561.5,116.9 563.3,117.9 565.2,118.9 567.1,119.8 568.9,120.6 570.8,121.4 572.7,122.1 574.5,122.7 576.4,123.2 578.3,123.6 580.1,124.0 582.0,124.3 583.9,124.5 585.7,124.6 587.6,124.7 589.5,124.6 591.3,124.5 593.2,124.3 595.1,124.0 596.9,123.6 598.8,123.2 600.7,122.6 602.5,122.0 604.4,121.3 606.3,120.6 608.1,119.7 610.0,118.9" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="50.0,195.0 51.9,195.0 53.7,195.0 55.6,195.0 57.5,195.0 59.3,195.0 61.2,195.0 63.1,195.0 64.9,195.0 66.8,195.0 68.7,195.0 70.5,195.0 72.4,195.0 74.3,195.0 76.1,195.0 78.0,195.0 79.9,195.0 81.7,195.0 83.6,195.0 85.5,195.0 87.3,195.0 89.2,195.0 91.1,195.0 92.9,195.0 94.8,195.0 96.7,195.0 98.5,195.0 100.4,195.0 102.3,195.0 104.1,195.0 106.0,195.0 107.9,195.0 109.7,195.0 111.6,195.0 113.5,195.0 115.3,195.0 117.2,195.0 119.1,195.0 120.9,195.0 122.8,195.0 124.7,195.0 126.5,195.0 128.4,195.0 130.3,195.0 132.1,195.0 134.0,195.0 135.9,195.0 137.7,195.0 139.6,195.0 141.5,195.0 143.3,195.0 145.2,195.0 147.1,195.0 148.9,195.0 150.8,195.0 152.7,195.0 154.5,195.0 156.4,195.0 158.3,195.0 160.1,195.0 162.0,195.0 163.9,195.0 165.7,195.0 167.6,195.0 169.5,195.0 171.3,195.0 173.2,195.0 175.1,195.0 176.9,195.0 178.8,195.0 180.7,195.0 182.5,195.0 184.4,195.0 186.3,195.0 188.1,195.0 190.0,195.0 191.9,195.0 193.7,195.0 195.6,195.0 197.5,195.0 199.3,195.0 201.2,195.0 203.1,195.0 204.9,195.0 206.8,192.2 208.7,188.1 210.5,184.0 212.4,180.0 214.3,176.0 216.1,172.1 218.0,168.3 219.9,164.6 221.7,161.0 223.6,157.4 225.5,153.9 227.3,150.5 229.2,147.3 231.1,144.1 232.9,141.0 234.8,138.0 236.7,135.1 238.5,132.4 240.4,129.7 242.3,127.2 244.1,124.8 246.0,122.5 247.9,120.4 249.7,118.4 251.6,116.5 253.5,114.7 255.3,113.1 257.2,111.6 259.1,110.3 260.9,109.0 262.8,107.9 264.7,107.0 266.5,106.1 268.4,105.4 270.3,104.8 272.1,104.3 274.0,103.9 275.9,103.7 277.7,103.6 279.6,103.5 281.5,103.6 283.3,103.8 285.2,104.0 287.1,104.3 288.9,104.8 290.8,105.3 292.7,105.8 294.5,106.5 296.4,107.2 298.3,107.9 300.1,108.7 302.0,109.5 303.9,110.4 305.7,111.3 307.6,112.2 309.5,113.1 311.3,114.1 313.2,115.0 315.1,116.0 316.9,116.9 318.8,117.8 320.7,118.7 322.5,119.6 324.4,120.5 326.3,121.3 328.1,122.0 330.0,122.8 331.9,123.4 333.7,124.1 335.6,124.6 337.5,125.2 339.3,125.6 341.2,126.0 343.1,126.3 344.9,126.5 346.8,126.7 348.7,126.8 350.5,126.8 352.4,126.7 354.3,126.6 356.1,126.4 358.0,126.1 359.9,125.7 361.7,125.2 363.6,124.7 365.5,124.1 367.3,123.4 369.2,122.7 371.1,121.9 372.9,121.0 374.8,120.0 376.7,119.0 378.5,118.0 380.4,116.9 382.3,115.7 384.1,114.5 386.0,113.2 387.9,111.9 389.7,110.6 391.6,109.2 393.5,107.8 395.3,106.4 397.2,105.0 399.1,103.6 400.9,102.2 402.8,100.7 404.7,99.3 406.5,97.9 408.4,96.5 410.3,95.1 412.1,93.8 414.0,92.4 415.9,91.1 417.7,89.9 419.6,88.7 421.5,87.5 423.3,86.4 425.2,85.4 427.1,84.4 428.9,83.5 430.8,82.6 432.7,81.8 434.5,81.1 436.4,80.4 438.3,79.9 440.1,79.4 442.0,79.0 443.9,78.6 445.7,78.4 447.6,78.2 449.5,78.1 451.3,78.2 453.2,78.2 455.1,78.4 456.9,78.7 458.8,79.0 460.7,79.4 462.5,80.0 464.4,80.5 466.3,81.2 468.1,81.9 470.0,82.7 471.9,83.6 473.7,84.5 475.6,85.5 477.5,86.6 479.3,87.7 481.2,88.8 483.1,90.0 484.9,91.3 486.8,92.6 488.7,93.9 490.5,95.2 492.4,96.6 494.3,98.0 496.1,99.4 498.0,100.8 499.9,102.2 501.7,103.6 503.6,104.9 505.5,106.3 507.3,107.7 509.2,109.0 511.1,110.3 512.9,111.6 514.8,112.8 516.7,114.0 518.5,115.2 520.4,116.3 522.3,117.4 524.1,118.3 526.0,119.3 527.9,120.1 529.7,120.9 531.6,121.7 533.5,122.3 535.3,122.9 537.2,123.4 539.1,123.8 540.9,124.2 542.8,124.4 544.7,124.6 546.5,124.7 548.4,124.7 550.3,124.6 552.1,124.5 554.0,124.2 555.9,123.9 557.7,123.5 559.6,123.0 561.5,122.4 563.3,121.8 565.2,121.1 567.1,120.3 568.9,119.4 570.8,118.5 572.7,117.5 574.5,116.5 576.4,115.4 578.3,114.2 580.1,113.0 582.0,111.8 583.9,110.5 585.7,109.2 587.6,107.9 589.5,106.5 591.3,105.1 593.2,103.7 595.1,102.3 596.9,100.9 598.8,99.5 600.7,98.1 602.5,96.7 604.4,95.4 606.3,94.0 608.1,92.7 610.0,91.4" fill="none" stroke="#d9822b" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="7 4"/>
+<text x="124.7" y="85.3" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-style="italic">f(t)</text>
+<text x="298.9" y="54.4" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#d9822b">f(t − T) u(t − T): same shape, starts T later</text>
+<line x1="50.0" y1="180.9" x2="196.6" y2="180.9" stroke="#1f9d55" stroke-width="1.6"/><polygon points="205.6,180.9 196.6,185.0 196.6,176.9" fill="#1f9d55"/>
+<line x1="205.6" y1="180.9" x2="59.0" y2="180.9" stroke="#1f9d55" stroke-width="1.6"/><polygon points="50.0,180.9 59.0,176.9 59.0,185.0" fill="#1f9d55"/>
+<text x="127.8" y="169.7" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">delay T</text>
+<text x="340.0" y="220.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">The transform of the delayed copy is e^(−sT) × F(s): the same F(s), times a delay factor.</text>
+</svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'ct1-laplace-toolkit') AND cs.slug = 'main'), 'ct1-fvt-fail', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 262">
+<text x="345.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">When the final value theorem can be trusted</text>
+<text x="120.0" y="40.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">F(s) = 2/(s(s + 2))</text>
+<line x1="30.0" y1="180.0" x2="220.0" y2="180.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="222.0,180.0 216.0,177.0 216.0,183.0" fill="currentColor"/>
+<line x1="30.0" y1="180.0" x2="30.0" y2="52.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="30.0,50.0 27.0,56.0 33.0,56.0" fill="currentColor"/>
+<text x="228.0" y="180.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<polyline points="30.0,180.0 30.9,176.6 31.8,173.4 32.7,170.3 33.6,167.3 34.5,164.5 35.4,161.7 36.3,159.1 37.2,156.5 38.1,154.1 39.0,151.7 39.9,149.5 40.8,147.3 41.7,145.2 42.6,143.2 43.5,141.3 44.4,139.5 45.3,137.7 46.2,136.0 47.1,134.4 48.0,132.8 48.9,131.3 49.8,129.8 50.7,128.4 51.6,127.1 52.5,125.8 53.4,124.6 54.3,123.4 55.2,122.3 56.1,121.2 57.0,120.1 57.9,119.1 58.8,118.1 59.7,117.2 60.6,116.3 61.5,115.4 62.4,114.6 63.3,113.8 64.2,113.0 65.1,112.3 66.0,111.6 66.9,110.9 67.8,110.3 68.7,109.6 69.6,109.0 70.5,108.5 71.4,107.9 72.3,107.4 73.2,106.9 74.1,106.4 75.0,105.9 75.9,105.4 76.8,105.0 77.7,104.6 78.6,104.2 79.5,103.8 80.4,103.4 81.3,103.1 82.2,102.7 83.1,102.4 84.0,102.1 84.9,101.8 85.8,101.5 86.7,101.2 87.6,100.9 88.5,100.7 89.4,100.4 90.3,100.2 91.2,99.9 92.1,99.7 93.0,99.5 93.9,99.3 94.8,99.1 95.7,98.9 96.6,98.7 97.5,98.6 98.4,98.4 99.3,98.2 100.2,98.1 101.1,97.9 102.0,97.8 102.9,97.6 103.8,97.5 104.7,97.4 105.6,97.3 106.5,97.1 107.4,97.0 108.3,96.9 109.2,96.8 110.1,96.7 111.0,96.6 111.9,96.5 112.8,96.4 113.7,96.4 114.6,96.3 115.5,96.2 116.4,96.1 117.3,96.1 118.2,96.0 119.1,95.9 120.0,95.9 120.9,95.8 121.8,95.7 122.7,95.7 123.6,95.6 124.5,95.6 125.4,95.5 126.3,95.5 127.2,95.4 128.1,95.4 129.0,95.3 129.9,95.3 130.8,95.3 131.7,95.2 132.6,95.2 133.5,95.1 134.4,95.1 135.3,95.1 136.2,95.0 137.1,95.0 138.0,95.0 138.9,95.0 139.8,94.9 140.7,94.9 141.6,94.9 142.5,94.9 143.4,94.8 144.3,94.8 145.2,94.8 146.1,94.8 147.0,94.8 147.9,94.7 148.8,94.7 149.7,94.7 150.6,94.7 151.5,94.7 152.4,94.7 153.3,94.6 154.2,94.6 155.1,94.6 156.0,94.6 156.9,94.6 157.8,94.6 158.7,94.6 159.6,94.6 160.5,94.5 161.4,94.5 162.3,94.5 163.2,94.5 164.1,94.5 165.0,94.5 165.9,94.5 166.8,94.5 167.7,94.5 168.6,94.5 169.5,94.5 170.4,94.5 171.3,94.4 172.2,94.4 173.1,94.4 174.0,94.4 174.9,94.4 175.8,94.4 176.7,94.4 177.6,94.4 178.5,94.4 179.4,94.4 180.3,94.4 181.2,94.4 182.1,94.4 183.0,94.4 183.9,94.4 184.8,94.4 185.7,94.4 186.6,94.4 187.5,94.4 188.4,94.4 189.3,94.4 190.2,94.4 191.1,94.4 192.0,94.3 192.9,94.3 193.8,94.3 194.7,94.3 195.6,94.3 196.5,94.3 197.4,94.3 198.3,94.3 199.2,94.3 200.1,94.3 201.0,94.3 201.9,94.3 202.8,94.3 203.7,94.3 204.6,94.3 205.5,94.3 206.4,94.3 207.3,94.3 208.2,94.3 209.1,94.3 210.0,94.3" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="120.0" y="205.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">settles at 1</text>
+<text x="120.0" y="222.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">FVT: 1  ✓ correct</text>
+<text x="348.0" y="40.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">F(s) = 1/(s − 1)</text>
+<line x1="258.0" y1="180.0" x2="448.0" y2="180.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="450.0,180.0 444.0,177.0 444.0,183.0" fill="currentColor"/>
+<line x1="258.0" y1="180.0" x2="258.0" y2="52.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="258.0,50.0 255.0,56.0 261.0,56.0" fill="currentColor"/>
+<text x="456.0" y="180.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<polyline points="258.0,160.0 258.9,159.8 259.8,159.6 260.7,159.5 261.6,159.3 262.5,159.1 263.4,158.9 264.3,158.7 265.2,158.5 266.1,158.3 267.0,158.1 267.9,157.9 268.8,157.7 269.7,157.5 270.6,157.3 271.5,157.1 272.4,156.9 273.3,156.7 274.2,156.5 275.1,156.3 276.0,156.1 276.9,155.8 277.8,155.6 278.7,155.4 279.6,155.2 280.5,155.0 281.4,154.7 282.3,154.5 283.2,154.3 284.1,154.0 285.0,153.8 285.9,153.6 286.8,153.3 287.7,153.1 288.6,152.8 289.5,152.6 290.4,152.3 291.3,152.1 292.2,151.8 293.1,151.6 294.0,151.3 294.9,151.1 295.8,150.8 296.7,150.5 297.6,150.3 298.5,150.0 299.4,149.7 300.3,149.5 301.2,149.2 302.1,148.9 303.0,148.6 303.9,148.4 304.8,148.1 305.7,147.8 306.6,147.5 307.5,147.2 308.4,146.9 309.3,146.6 310.2,146.3 311.1,146.0 312.0,145.7 312.9,145.4 313.8,145.1 314.7,144.7 315.6,144.4 316.5,144.1 317.4,143.8 318.3,143.4 319.2,143.1 320.1,142.8 321.0,142.4 321.9,142.1 322.8,141.8 323.7,141.4 324.6,141.1 325.5,140.7 326.4,140.4 327.3,140.0 328.2,139.6 329.1,139.3 330.0,138.9 330.9,138.5 331.8,138.2 332.7,137.8 333.6,137.4 334.5,137.0 335.4,136.6 336.3,136.2 337.2,135.8 338.1,135.4 339.0,135.0 339.9,134.6 340.8,134.2 341.7,133.8 342.6,133.4 343.5,133.0 344.4,132.5 345.3,132.1 346.2,131.7 347.1,131.2 348.0,130.8 348.9,130.4 349.8,129.9 350.7,129.5 351.6,129.0 352.5,128.5 353.4,128.1 354.3,127.6 355.2,127.1 356.1,126.7 357.0,126.2 357.9,125.7 358.8,125.2 359.7,124.7 360.6,124.2 361.5,123.7 362.4,123.2 363.3,122.7 364.2,122.2 365.1,121.6 366.0,121.1 366.9,120.6 367.8,120.0 368.7,119.5 369.6,118.9 370.5,118.4 371.4,117.8 372.3,117.3 373.2,116.7 374.1,116.1 375.0,115.6 375.9,115.0 376.8,114.4 377.7,113.8 378.6,113.2 379.5,112.6 380.4,112.0 381.3,111.4 382.2,110.7 383.1,110.1 384.0,109.5 384.9,108.9 385.8,108.2 386.7,107.6 387.6,106.9 388.5,106.2 389.4,105.6 390.3,104.9 391.2,104.2 392.1,103.5 393.0,102.9 393.9,102.2 394.8,101.5 395.7,100.7 396.6,100.0 397.5,99.3 398.4,98.6 399.3,97.8 400.2,97.1 401.1,96.3 402.0,95.6 402.9,94.8 403.8,94.1 404.7,93.3 405.6,92.5 406.5,91.7 407.4,90.9 408.3,90.1 409.2,89.3 410.1,88.5 411.0,87.6 411.9,86.8 412.8,86.0 413.7,85.1 414.6,84.3 415.5,83.4 416.4,82.5 417.3,81.6 418.2,80.7 419.1,79.8 420.0,78.9 420.9,78.0 421.8,77.1 422.7,76.2 423.6,75.2 424.5,74.3 425.4,73.3 426.3,72.4 427.2,71.4 428.1,70.4 429.0,69.4 429.9,68.4 430.8,67.4 431.7,66.4 432.6,65.4 433.5,64.3 434.4,63.3 435.3,62.2 436.2,61.2 437.1,60.1 438.0,59.0" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="348.0" y="205.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">grows without limit</text>
+<text x="348.0" y="222.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">FVT: 0  ✗ wrong</text>
+<text x="576.0" y="40.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">F(s) = 2/(s² + 4)</text>
+<line x1="486.0" y1="120.0" x2="676.0" y2="120.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="678.0,120.0 672.0,117.0 672.0,123.0" fill="currentColor"/>
+<line x1="486.0" y1="180.0" x2="486.0" y2="52.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="486.0,50.0 483.0,56.0 489.0,56.0" fill="currentColor"/>
+<text x="684.0" y="120.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<polyline points="486.0,120.0 486.9,118.0 487.8,116.0 488.7,114.0 489.6,112.0 490.5,110.1 491.4,108.1 492.3,106.2 493.2,104.3 494.1,102.4 495.0,100.5 495.9,98.7 496.8,96.9 497.7,95.2 498.6,93.4 499.5,91.8 500.4,90.1 501.3,88.6 502.2,87.0 503.1,85.6 504.0,84.1 504.9,82.8 505.8,81.5 506.7,80.2 507.6,79.0 508.5,77.9 509.4,76.9 510.3,75.9 511.2,75.0 512.1,74.2 513.0,73.4 513.9,72.7 514.8,72.1 515.7,71.6 516.6,71.1 517.5,70.7 518.4,70.4 519.3,70.2 520.2,70.1 521.1,70.0 522.0,70.0 522.9,70.1 523.8,70.3 524.7,70.6 525.6,70.9 526.5,71.3 527.4,71.8 528.3,72.4 529.2,73.0 530.1,73.7 531.0,74.5 531.9,75.4 532.8,76.3 533.7,77.4 534.6,78.4 535.5,79.6 536.4,80.8 537.3,82.1 538.2,83.4 539.1,84.8 540.0,86.2 540.9,87.7 541.8,89.3 542.7,90.9 543.6,92.5 544.5,94.2 545.4,96.0 546.3,97.7 547.2,99.5 548.1,101.4 549.0,103.3 549.9,105.1 550.8,107.1 551.7,109.0 552.6,111.0 553.5,112.9 554.4,114.9 555.3,116.9 556.2,118.9 557.1,120.9 558.0,122.9 558.9,124.9 559.8,126.9 560.7,128.9 561.6,130.8 562.5,132.8 563.4,134.7 564.3,136.6 565.2,138.5 566.1,140.3 567.0,142.1 567.9,143.9 568.8,145.6 569.7,147.3 570.6,149.0 571.5,150.6 572.4,152.1 573.3,153.7 574.2,155.1 575.1,156.5 576.0,157.8 576.9,159.1 577.8,160.3 578.7,161.5 579.6,162.6 580.5,163.6 581.4,164.5 582.3,165.4 583.2,166.2 584.1,166.9 585.0,167.6 585.9,168.2 586.8,168.7 587.7,169.1 588.6,169.4 589.5,169.7 590.4,169.9 591.3,170.0 592.2,170.0 593.1,169.9 594.0,169.8 594.9,169.6 595.8,169.3 596.7,168.9 597.6,168.5 598.5,167.9 599.4,167.3 600.3,166.7 601.2,165.9 602.1,165.1 603.0,164.2 603.9,163.2 604.8,162.2 605.7,161.1 606.6,159.9 607.5,158.6 608.4,157.3 609.3,156.0 610.2,154.6 611.1,153.1 612.0,151.6 612.9,150.0 613.8,148.4 614.7,146.7 615.6,145.0 616.5,143.2 617.4,141.4 618.3,139.6 619.2,137.8 620.1,135.9 621.0,134.0 621.9,132.0 622.8,130.1 623.7,128.1 624.6,126.1 625.5,124.2 626.4,122.2 627.3,120.2 628.2,118.2 629.1,116.2 630.0,114.2 630.9,112.2 631.8,110.2 632.7,108.3 633.6,106.3 634.5,104.4 635.4,102.5 636.3,100.7 637.2,98.8 638.1,97.1 639.0,95.3 639.9,93.6 640.8,91.9 641.7,90.3 642.6,88.7 643.5,87.2 644.4,85.7 645.3,84.2 646.2,82.9 647.1,81.6 648.0,80.3 648.9,79.1 649.8,78.0 650.7,77.0 651.6,76.0 652.5,75.1 653.4,74.2 654.3,73.5 655.2,72.8 656.1,72.1 657.0,71.6 657.9,71.1 658.8,70.8 659.7,70.4 660.6,70.2 661.5,70.1 662.4,70.0 663.3,70.0 664.2,70.1 665.1,70.3 666.0,70.5" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="576.0" y="205.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">swings for ever</text>
+<text x="576.0" y="222.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">FVT: 0  ✗ wrong</text>
+<text x="345.0" y="248.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">The theorem only reports a final value. It cannot tell you that there is none: check the poles first.</text>
+</svg>
+', 5) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'ct1-transfer-function'), 1, 'Transfer function, poles, zeros, order and type', '## From a differential equation to one fraction
+
+In topic 2 the equation $\frac{dy}{dt} + 3y = 6x$ became, from rest, $(s + 3)Y(s) = 6X(s)$, so
+
+$$Y(s) = \frac{6}{s + 3}\,X(s)$$
+
+Look at what happened. The output transform is the input transform **multiplied by a fraction**, $\frac{6}{s+3}$, and that fraction contains only the system''s own numbers (the 3 and the 6). It does not care whether $x$ is a step, a ramp or a sine. This fraction is the **personality of the system**, and it has a name.
+
+Think of a cooking recipe that says "double whatever you put in, then let it settle with a time constant of $\frac13$ second". The recipe is the same whatever ingredient you bring. The transfer function is that recipe, written in $s$.
 
 ```definition
-The **transfer function** $G(s)$ of a linear time-invariant system is the ratio of the Laplace transform of the **output** to the Laplace transform of the **input**, with **all initial conditions zero**:
+The **transfer function** $G(s)$ of a linear time-invariant (LTI) system is the ratio of the Laplace transform of the **output** to the Laplace transform of the **input**, with **all initial conditions zero**:
 $$\fx{G(s) = \frac{C(s)}{R(s)}\Bigg|_{\text{zero initial conditions}}}$$
 It depends only on the system, not on the input. Knowing $G(s)$, the output for any input is $C(s) = G(s)\,R(s)$.
 ```
 
-**Impulse response link:** if the input is $\delta(t)$, then $R(s) = 1$ and $C(s) = G(s)$. So the transfer function is the Laplace transform of the **impulse response** $g(t)$.
+**Why "zero initial conditions"?** If a capacitor is already charged, or a spring already stretched, at $t = 0$, the output has an extra part caused by that stored energy, not by the input. The derivative rule would bring in extra terms like $f(0)$. The ratio $C/R$ would then depend on how the system was left last time, and would no longer be a property of the system alone. So we define $G(s)$ for a system starting at rest.
+
+**Why only LTI?** The algebra $C = G\cdot R$ uses linearity (the transform of a sum is the sum) and constant coefficients (so the $s$-polynomials do not change with time). For a non-linear or time-varying system there is no single fraction that works for every input.
+
+## The impulse response is the transfer function in disguise
+
+Suppose the input is a unit impulse $\delta(t)$, a sharp kick of area 1 (a hammer tap on a bell). Its transform is $R(s) = 1$. Then
+
+$$C(s) = G(s)\times 1 = G(s)$$
+
+So the output after a unit kick, the **impulse response** $g(t)$, has transform exactly $G(s)$. The transfer function is the Laplace transform of the impulse response. Tap the bell once and listen: the sound you hear is the bell''s whole personality.
 
 ```example Worked example 1: transfer function from a differential equation
 Find $\dfrac{Y(s)}{U(s)}$ for $\dfrac{d^2y}{dt^2} + 4\dfrac{dy}{dt} + 3y = \dfrac{du}{dt} + 5u$.
-:::given the differential equation, zero initial conditions
-:::find $G(s) = Y(s)/U(s)$
-:::step Transform each side. $\fx{d/dt \to s}$
-left: $s^2Y + 4sY + 3Y = (s^2 + 4s + 3)Y(s)$
-right: $sU + 5U = (s + 5)U(s)$
-:::step Divide.
+:::given
+The differential equation, zero initial conditions.
+:::find
+$G(s) = Y(s)/U(s)$.
+:::step Left side: $\fx{d/dt \to s,\ d^2/dt^2 \to s^2}$
+$s^2Y + 4sY + 3Y$
+$= (s^2 + 4s + 3)Y(s)$
+:::step Right side
+$sU + 5U = (s + 5)U(s)$
+:::step Divide output by input
 $G(s) = \dfrac{s + 5}{s^2 + 4s + 3}$
-:::answer $\ans{G(s) = \dfrac{s + 5}{s^2 + 4s + 3} = \dfrac{s + 5}{(s + 1)(s + 3)}}$
+:::step Factorise the bottom: two numbers with product 3 and sum 4 are 1 and 3
+$s^2 + 4s + 3 = (s + 1)(s + 3)$
+:::answer
+$\ans{G(s) = \dfrac{s + 5}{(s + 1)(s + 3)}}$
+Sense check: the **input** side of the equation becomes the **top**, the **output** side becomes the **bottom**.
 ```
+
+## Getting $G(s)$ from a step response
+
+Often we know how a system answers a **step** (switch on and watch). Since $R(s) = \frac1s$ for a unit step,
+
+$$G(s) = \frac{C(s)}{1/s} = s\,C(s)$$
 
 ```example Worked example 2: transfer function from a step response
 A system at rest gives $y(t) = 1 - e^{-2t}$ for a unit step input. Find $G(s)$.
-:::given $r(t) = u(t)$, $y(t) = 1 - e^{-2t}$
-:::find $G(s) = Y(s)/R(s)$
-:::step Transform the output.
-$Y(s) = \dfrac1s - \dfrac{1}{s + 2} = \dfrac{(s + 2) - s}{s(s + 2)} = \dfrac{2}{s(s + 2)}$
-:::step Divide by $R(s) = 1/s$ (multiply by $s$).
-$G(s) = \dfrac{2}{s(s + 2)} \times s = \dfrac{2}{s + 2}$
-:::answer $\ans{G(s) = \dfrac{2}{s + 2}}$
-**Trap:** the transfer function is **not** the transform of the step response; divide by $1/s$ first.
+:::given
+$r(t) = u(t)$, $y(t) = 1 - e^{-2t}$.
+:::find
+$G(s) = Y(s)/R(s)$.
+:::step Transform the output term by term
+$Y(s) = \dfrac1s - \dfrac{1}{s + 2}$
+:::step Common denominator
+$Y(s) = \dfrac{(s + 2) - s}{s(s + 2)} = \dfrac{2}{s(s + 2)}$
+:::step Divide by $R(s) = 1/s$, which means multiply by $s$
+$G(s) = s\times\dfrac{2}{s(s + 2)} = \dfrac{2}{s + 2}$
+:::answer
+$\ans{G(s) = \dfrac{2}{s + 2}}$
+**Trap:** the transfer function is **not** the transform of the step response; that would be $\frac{2}{s(s+2)}$. Divide by $\frac1s$ first.
 ```
 
-## Poles, zeros, order and type
+```example Worked example 3: a step response that rises and falls
+A system at rest answers a unit step with $y(t) = 2t\,e^{-2t}$. Find $G(s)$.
+:::given
+$y(t) = 2t\,e^{-2t}$ for a unit step.
+:::find
+$G(s)$.
+:::step Pair $t\,e^{-at} \to \dfrac{1}{(s + a)^2}$ with $a = 2$
+$Y(s) = \dfrac{2}{(s + 2)^2}$
+:::step Multiply by $s$
+$G(s) = \dfrac{2s}{(s + 2)^2}$
+:::answer
+$\ans{G(s) = \dfrac{2s}{(s + 2)^2}}$
+Sense check: the output goes back to 0 although the input stays at 1. That needs DC gain $G(0) = 0$, and indeed the top has a factor $s$ ✓.
+```
 
-Write $G(s)$ as a ratio of polynomials and factorise:
+## Poles and zeros
+
+Factorise the top and the bottom of $G(s)$:
+
 $$G(s) = \frac{K(s - z_1)(s - z_2)\cdots}{s^N(s - p_1)(s - p_2)\cdots}$$
 
+Here $K$ is a constant gain, the $z$''s are the roots of the top, the $p$''s (and the $N$ zeros at the origin) are the roots of the bottom.
+
 ```definition
-- **Zeros:** values of $s$ that make $G(s) = 0$ (roots of the numerator): $z_1, z_2, \dots$
-- **Poles:** values of $s$ that make $G(s)$ infinite (roots of the denominator), including the $N$ poles at $s = 0$.
-- **Characteristic equation:** denominator = 0. Its roots are the poles; they decide the natural behaviour (how the system responds by itself).
+- **Zeros:** values of $s$ that make $G(s) = 0$ (roots of the numerator): $z_1, z_2, \dots$ Drawn as **○** on the s-plane.
+- **Poles:** values of $s$ that make $G(s)$ infinite (roots of the denominator), including the $N$ poles at $s = 0$. Drawn as **×**.
+- **Characteristic equation:** denominator = 0. Its roots are the poles; they decide the **natural** behaviour (how the system moves by itself).
 - **Order:** the **highest power of $s$ in the denominator** = the total number of poles.
-- **Type** (of an open-loop transfer function $G(s)H(s)$): the number of poles **at the origin**, $N$ (number of pure integrators). Type decides steady-state error (Chapter 2).
+- **Type** (of an open-loop transfer function $G(s)H(s)$): the number of poles **at the origin**, $N$ (the number of pure integrators $\frac1s$). Type decides the steady-state error (Chapter 2).
 ```
 
-```example Worked example 3: poles, zeros, order, type
-For $G(s)H(s) = \dfrac{10(s + 2)}{s^2(s + 5)(s^2 + 2s + 2)}$ find the zeros, poles, order and type.
-:::given $G(s)H(s)$
-:::find zeros, poles, order, type
-:::step Zero: numerator $= 0$.
+The **s-plane** is a flat map of all values of $s = \sigma + j\omega$: the real part $\sigma$ across, the imaginary part $\omega$ up. A **pole-zero map** marks the poles and zeros on it.
+
+![Pole-zero map: a double pole at 0, a pole at −5, poles at −1 ± j drawn as crosses, and a zero at −2 drawn as a circle](fig:ct1-pz-map)
+
+```example Worked example 4: poles, zeros, order, type
+For $G(s)H(s) = \dfrac{10(s + 2)}{s^2(s + 5)(s^2 + 2s + 2)}$ find the zeros, poles, order and type. (This is the map above.)
+:::given
+$G(s)H(s)$.
+:::find
+Zeros, poles, order, type.
+:::step Zero: numerator $= 0$
 $s + 2 = 0 \Rightarrow s = -2$
-:::step Poles: $s^2 = 0$ gives two at $s = 0$; $s + 5 = 0$ gives $-5$.
-$s^2 + 2s + 2 = 0$: $s = \dfrac{-2 \pm \sqrt{4 - 8}}{2} = -1 \pm j1$
-:::step Order: count the poles.
+:::step Poles from $s^2$ and $(s + 5)$
+two at $s = 0$; one at $s = -5$
+:::step Poles from $s^2 + 2s + 2 = 0$ (quadratic formula)
+$s = \dfrac{-2 \pm \sqrt{4 - 8}}{2} = \dfrac{-2 \pm j2}{2} = -1 \pm j1$
+:::step Order: count all poles
 $2 + 1 + 2 = 5$
-:::step Type: poles at the origin.
+:::step Type: poles at the origin
 2
-:::answer $\ans{\text{zero } -2;\ \text{poles } 0, 0, -5, -1 \pm j;\ \text{order } 5;\ \text{type } 2}$
+:::answer
+$\ans{\text{zero } -2;\ \text{poles } 0, 0, -5, -1 \pm j;\ \text{order } 5;\ \text{type } 2}$
 ```
 
-## Where the poles lie: stability at a glance
+**Order has a physical meaning:** it equals the number of independent energy stores. An RC circuit (one capacitor) is first order; an RLC circuit or a spring-mass-damper (two stores) is second order.
 
-Each pole $p$ gives a term $e^{pt}$ in the natural response. If $p = -a$ (real, negative) the term $e^{-at}$ dies away; if $p = +a$ it grows. Complex poles $-a \pm j\omega$ give $e^{-at}\sin\omega t$, a dying oscillation when $a > 0$.
+## Why the poles decide the shape of the response
+
+Take any output $C(s) = G(s)R(s)$ and split it by partial fractions (topic 2). Each pole $p$ gives one piece:
+
+$$\frac{A}{s - p} \ \longrightarrow\ A\,e^{pt}$$
+
+So **each pole puts a term $e^{pt}$ into the response.** Everything follows from that one line:
+
+- **Real negative pole**, $p = -a$: the term $e^{-at}$ dies away. The farther left, the faster it dies (time constant $\frac1a$).
+- **Pole at the origin**, $p = 0$: $e^{0} = 1$, a constant that never dies.
+- **Real positive pole**, $p = +a$: $e^{at}$ grows for ever.
+- **Complex pair**, $p = -a \pm j\omega$: the two terms combine (Euler) into $e^{-at}\sin(\omega t + \phi)$, a swing inside an envelope $e^{-at}$. It dies if $a > 0$, stays steady if $a = 0$ (poles on the $j\omega$ axis), grows if $a < 0$.
+
+![The s-plane with pole positions and the small response each gives: far left real gives fast decay, near the origin slow decay, at the origin a constant, right half real growth; complex poles in the left half give a decaying swing, on the jω axis a steady swing, in the right half a growing swing](fig:ct1-pole-map)
+
+And the **zeros**? They only change the sizes $A$ of the pieces (how much of each shape is mixed in). They do not create new shapes. That is why stability depends on the poles alone.
 
 ```remember
 - All poles in the **left half** of the s-plane (negative real parts): **stable**; the natural response dies away.
 - Any pole in the **right half**: **unstable**; the response grows.
-- Simple poles **on the $j\omega$ axis** (e.g. $\pm j2$) and none in the right half: **marginally stable**; a steady oscillation that neither grows nor dies. Repeated poles on the axis: unstable.
-
-**Quick test on the characteristic polynomial** $a_ns^n + \dots + a_1s + a_0$: for stability **every coefficient must be present and of the same sign**. A missing power of $s$ or a sign change means "not stable" at once. (If all are present and positive, use the Routh test of Chapter 3 to be sure, except for first and second order, where it is enough.)
+- Simple (non-repeated) poles **on the $j\omega$ axis** (for example $\pm j2$, or one pole at 0) and none in the right half: **marginally stable**; a steady oscillation (or constant) that neither grows nor dies. **Repeated** poles on the axis: unstable (they give $t\sin\omega t$ or $t$, which grow).
+- Farther left = faster decay; farther from the real axis = faster oscillation.
 ```
 
-```example Worked example 4: poles of a differential equation
+```example Worked example 5: poles of a differential equation
 Find the poles of $\dfrac{d^2y}{dt^2} + 9y = 4r(t)$ and say what the response looks like.
-:::given $y'''' + 9y = 4r$
-:::find the poles
-:::step Characteristic equation (left side, $d/dt \to s$).
+:::given
+$y'''' + 9y = 4r$.
+:::find
+The poles and the type of response.
+:::step Characteristic equation (left side, $d/dt \to s$)
 $s^2 + 9 = 0$
-:::step Solve.
-$s^2 = -9 \Rightarrow s = \pm j3$
-:::answer $\ans{s = \pm j3}$: marginally stable, a steady oscillation at 3 rad/s.
-**Quick test:** the $s^1$ term is missing, so it cannot be (asymptotically) stable. ✓
+:::step Solve
+$s^2 = -9$
+$s = \pm\sqrt{-9} = \pm j3$
+:::answer
+$\ans{s = \pm j3}$: on the $j\omega$ axis, so marginally stable, a steady oscillation at 3 rad/s (no damping term $\frac{dy}{dt}$, so nothing removes energy).
+```
+
+```example Worked example 6: closed-loop poles
+A unity negative feedback system has open-loop $G(s) = \dfrac{8}{s(s + 6)}$. The closed loop is $\dfrac{G}{1 + G}$ (topic 4). Find the closed-loop poles.
+:::given
+$G(s) = \dfrac{8}{s(s + 6)}$, unity feedback.
+:::find
+Roots of $1 + G(s) = 0$.
+:::step Write $1 + G = 0$ over one denominator
+$\dfrac{s(s + 6) + 8}{s(s + 6)} = 0$
+:::step The top must be zero
+$s^2 + 6s + 8 = 0$
+:::step Two numbers with product 8 and sum 6: 2 and 4
+$(s + 2)(s + 4) = 0$
+:::answer
+$\ans{s = -2,\ -4}$: both left half, stable.
+Notice: the open-loop poles were $0$ and $-6$. Feedback **moved** them. Closing a loop changes the poles, and that is the whole game of control design.
+```
+
+### A quick stability test on the coefficients
+
+Suppose all poles are in the left half. Then the characteristic polynomial is a product of factors like $(s + a)$ and $(s^2 + bs + c)$ with $a$, $b$, $c$ **all positive**. Multiply out any number of such factors: you only ever add and multiply positive numbers, so **every coefficient comes out positive, and no power of $s$ is missing**. Turn that round:
+
+```formula
+**Necessary condition for stability:** in $a_ns^n + \dots + a_1s + a_0$, every coefficient must be **present and of the same sign**. A missing power of $s$ or a sign change means "not stable" at once.
+
+For **first and second order** this is also enough. For third order and above it is **not enough**: use the Routh test (Chapter 3).
+```
+
+```example Worked example 7: all coefficients positive, still unstable
+Is $s^3 + s^2 + 2s + 8 = 0$ stable?
+:::given
+All coefficients present and positive.
+:::find
+Whether it is really stable.
+:::step Try $s = -2$
+$(-8) + 4 + (-4) + 8 = 0$, so $(s + 2)$ is a factor
+:::step Divide out $(s + 2)$
+$s^3 + s^2 + 2s + 8 = (s + 2)(s^2 - s + 4)$
+:::step Roots of $s^2 - s + 4 = 0$
+$s = \dfrac{1 \pm \sqrt{1 - 16}}{2} = 0.5 \pm j1.94$
+:::answer
+Two poles at $+0.5 \pm j1.94$, in the right half: **unstable**, although every coefficient is positive.
+Sense check: the factor $s^2 - s + 4$ has a minus sign; it only "hid" when multiplied by $(s + 2)$.
+```
+
+## DC gain: why it is $G(0)$
+
+Put a **constant** input into a stable system (a steady 6 V, a fixed throttle) and wait. What does the output settle to?
+
+**Reason 1 (from the equation).** Once everything has settled, nothing changes any more, so every $\frac{d}{dt}$ is zero. Since $\frac{d}{dt} \leftrightarrow s$, "all derivatives zero" is the same as putting $s = 0$. The equation shrinks to $a_0y = b_0u$, and $\frac{y}{u} = \frac{b_0}{a_0} = G(0)$.
+
+**Reason 2 (final value theorem).** A step of height $A$ has $R = \frac{A}{s}$. Then $c(\infty) = \lim_{s\to0} s\cdot G(s)\frac{A}{s} = A\,G(0)$.
+
+![A constant 6 V input and the output settling at 1 V, because G(0) = 1/6](fig:ct1-dc-gain)
+
+```formula
+**DC gain** (steady-state gain for a constant input) $= G(0)$, the transfer function at $s = 0$ (valid when the system is stable, so that it settles).
+
+Example: $G(s) = \dfrac{s + 2}{(s + 1)(s + 3)(s + 4)}$: $G(0) = \dfrac{2}{1 \times 3 \times 4} = \dfrac{1}{6}$. A 6 V step in gives 1 V out in steady state.
+```
+
+```example Worked example 8: DC gain
+Find the DC gain of $G(s) = \dfrac{5(s + 2)}{s^2 + 4s + 8}$ and the settled output for a 3 V step.
+:::given
+$G(s) = \dfrac{5(s + 2)}{s^2 + 4s + 8}$, step height 3 V.
+:::find
+$G(0)$ and $c(\infty)$.
+:::step Check it settles: $s^2 + 4s + 8$ is second order with all coefficients positive
+stable
+:::step Top at $s = 0$
+$5\times(0 + 2) = 10$
+:::step Bottom at $s = 0$
+$0 + 0 + 8 = 8$
+:::step DC gain
+$G(0) = 10/8 = 1.25$
+:::step Settled output
+$3\times1.25 = 3.75$ V
+:::answer
+$\ans{G(0) = 1.25,\ c(\infty) = 3.75\ \text{V}}$
 ```
 
 ## Minimum-phase and non-minimum-phase systems
+
+Compare a zero at $-1$ with a zero at $+1$. Write the factors as $(1 + s)$ and $(1 - s)$, so that both equal 1 at $s = 0$ (same DC gain; $(1 - s)$ is just $-(s - 1)$). On the $j\omega$ axis:
+
+$$1 + j\omega \quad\text{and}\quad 1 - j\omega$$
+
+Both have the **same size**, $\sqrt{1 + \omega^2}$. But their **angles** are opposite: $1 + j\omega$ has angle $+\tan^{-1}\omega$ (a **lead**), while $1 - j\omega$ has angle $-\tan^{-1}\omega$ (a **lag**).
+
+![Left: the vectors from a zero at −1 and from a zero at +1 to the point jω have equal length but different angles. Right: phase of 1 + s rises to +90°, phase of 1 − s falls to −90°](fig:ct1-min-phase)
+
+So two systems can have **exactly the same magnitude** at every frequency, yet the one with the right-half zero has more phase lag at every frequency. Among all systems with a given magnitude curve, the one with no right-half poles or zeros has the **least** phase lag. Hence the name **minimum phase**.
 
 ```definition
 - **Minimum-phase** transfer function: **no poles and no zeros in the right half** of the s-plane.
 - **Non-minimum-phase:** at least one zero (or pole) in the right half. Example: $\dfrac{s - 1}{(s + 2)(s + 3)}$ is stable (poles $-2$, $-3$) but non-minimum-phase (zero at $+1$).
 - For the same magnitude response, the minimum-phase system has the **least phase lag**; the non-minimum-phase one always has more. Its step response often starts in the **wrong direction** first.
-- An **all-pass** system has poles and zeros as mirror images about the $j\omega$ axis (e.g. pole $-2$, zero $+2$); its magnitude is the same at all frequencies.
+- An **all-pass** system has poles and zeros as mirror images about the $j\omega$ axis (for example pole $-2$, zero $+2$): $\dfrac{2 - s}{2 + s}$ has magnitude 1 at every frequency and only adds lag. Any non-minimum-phase system = a minimum-phase one × an all-pass one.
 ```
 
-## DC gain
+### The wrong-way start
 
-```formula
-**DC gain** (steady-state gain for a constant input) $= G(0)$, the transfer function at $s = 0$ (when $G(0)$ is finite and the system is stable).
+Take two systems with the same poles ($-2$, $-3$) and the same DC gain 1: $\frac{6(1 + s)}{(s + 2)(s + 3)}$ and $\frac{6(1 - s)}{(s + 2)(s + 3)}$.
 
-Example: $G(s) = \dfrac{s + 2}{(s + 1)(s + 3)(s + 4)}$: $G(0) = \dfrac{2}{1 \times 3 \times 4} = \dfrac{1}{6}$. A 6 V step in gives 1 V out in steady state.
+![Step responses: the system with the zero at −1 rises at once to above 1 and settles; the system with the zero at +1 first dips below zero, then rises to 1](fig:ct1-nmp-step)
+
+The second one first moves the **wrong way**, then turns round. You see this when reversing a car: the front of the car first swings the opposite way. A boiler drum does it too: let in more cold feed water and the level first **falls** for a moment, because the cold water collapses steam bubbles ("shrink"), before it rises. A controller that reacts to the first wrong-way move will be fooled, which is why such systems are hard to control.
+
+```example Worked example 9: which way does the step response start?
+For $G(s) = \dfrac{6(1 - s)}{(s + 2)(s + 3)}$ and a unit step input, find the starting value and starting slope of $y(t)$.
+:::given
+$Y(s) = G(s)\cdot\dfrac1s$.
+:::find
+$y(0^+)$ and $y''(0^+)$.
+:::step Starting value (initial value theorem) $\fx{y(0^+) = \lim_{s\to\infty} sY}$
+$sY = G(s) = \dfrac{6(1 - s)}{(s + 2)(s + 3)} \to \dfrac{-6s}{s^2} \to 0$
+:::step The slope $y''$ has transform $sY - y(0) = sY = G(s)$. Its initial value:
+$\lim_{s\to\infty} s\,G(s) = \lim \dfrac{6s(1 - s)}{(s + 2)(s + 3)}$
+:::step For large $s$ keep the highest powers
+$\dfrac{-6s^2}{s^2} = -6$
+:::step Final value $G(0)$
+$\dfrac{6\times1}{2\times3} = 1$
+:::answer
+Starts at 0 with slope $\ans{-6}$ (downwards), but ends at $+1$: it starts the wrong way.
+With $(1 + s)$ on top the slope would be $+6$: the right-half zero flips the start.
 ```
 
 ## How the exam asks it
 
-- $G(s) = C(s)/R(s)$ with zero initial conditions = Laplace transform of the impulse response.
-- From a step response: $G(s) = s \times Y(s)$.
-- Zeros: numerator roots. Poles: denominator roots. Order: total poles. Type: poles at the origin.
-- Stable if all poles are in the left half; quick test: all coefficients present and of one sign.
-- Minimum phase: no right-half poles or zeros. DC gain $= G(0)$.
+```remember
+- $G(s) = C(s)/R(s)$ with zero initial conditions, for LTI systems only = Laplace transform of the impulse response.
+- From a step response: $G(s) = s\,Y(s)$.
+- Zeros (○): numerator roots. Poles (×): denominator roots. Order: total poles. Type: poles at the origin.
+- Each pole $p$ adds $e^{pt}$: left half dies, right half grows, $j\omega$ axis swings steadily. Zeros only change the amounts.
+- Stable if all poles are in the left half. Quick (necessary) test: all coefficients present and of one sign; enough only up to second order.
+- DC gain $= G(0)$ (constant input: all $\frac{d}{dt} = 0$, i.e. $s = 0$).
+- Minimum phase: no right-half poles or zeros; least phase lag for a given magnitude. A right-half zero makes the step response start the wrong way.
+```
 
-**Typical GATE-style question:** $G(s) = (s+3)/(s(s+1)(s+5))$ has order and type (A) 3, 1 (B) 3, 0 (C) 2, 1 (D) 1, 3. Answer: (A).
+```watchout
+- The transform of the **step response** is not $G(s)$: multiply it by $s$.
+- A zero at the origin (factor $s$ on top) gives DC gain 0, not "infinite".
+- A stable system can still be non-minimum-phase ($\frac{s-1}{(s+2)(s+3)}$): stability looks at poles, minimum phase looks at poles **and** zeros.
+- Positive coefficients do not prove stability beyond second order.
+```
+
+**Typical GATE-style question:** $G(s) = \frac{s+3}{s(s+1)(s+5)}$ has order and type (A) 3, 1 (B) 3, 0 (C) 2, 1 (D) 1, 3. Answer: (A). Three poles in all ($0$, $-1$, $-5$), one of them at the origin.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'ct1-transfer-function') AND cs.slug = 'main'), 'ct1-pz-map', '<svg xmlns="http://www.w3.org/2000/svg" width="600" viewBox="0 0 600 265">
+<text x="300.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Pole-zero map of 10(s + 2) / [s²(s + 5)(s² + 2s + 2)]</text>
+<line x1="70.0" y1="150.0" x2="560.0" y2="150.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="562.0,150.0 555.6,152.9 555.6,147.1" fill="currentColor"/>
+<line x1="420.0" y1="255.0" x2="420.0" y2="45.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="420.0,43.0 422.9,49.4 417.1,49.4" fill="currentColor"/>
+<text x="558.0" y="166.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">σ (real)</text>
+<text x="428.0" y="49.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">jω (imaginary)</text>
+<line x1="90.0" y1="147.0" x2="90.0" y2="153.0" stroke="currentColor" stroke-width="1"/>
+<text x="90.0" y="165.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">-6</text>
+<line x1="145.0" y1="147.0" x2="145.0" y2="153.0" stroke="currentColor" stroke-width="1"/>
+<text x="145.0" y="165.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">-5</text>
+<line x1="200.0" y1="147.0" x2="200.0" y2="153.0" stroke="currentColor" stroke-width="1"/>
+<text x="200.0" y="165.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">-4</text>
+<line x1="255.0" y1="147.0" x2="255.0" y2="153.0" stroke="currentColor" stroke-width="1"/>
+<text x="255.0" y="165.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">-3</text>
+<line x1="310.0" y1="147.0" x2="310.0" y2="153.0" stroke="currentColor" stroke-width="1"/>
+<text x="310.0" y="165.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">-2</text>
+<line x1="365.0" y1="147.0" x2="365.0" y2="153.0" stroke="currentColor" stroke-width="1"/>
+<text x="365.0" y="165.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">-1</text>
+<line x1="475.0" y1="147.0" x2="475.0" y2="153.0" stroke="currentColor" stroke-width="1"/>
+<text x="475.0" y="165.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="417.0" y1="205.0" x2="423.0" y2="205.0" stroke="currentColor" stroke-width="1"/>
+<text x="412.0" y="205.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">−j</text>
+<line x1="417.0" y1="95.0" x2="423.0" y2="95.0" stroke="currentColor" stroke-width="1"/>
+<text x="412.0" y="95.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">j</text>
+<line x1="414.0" y1="144.0" x2="426.0" y2="156.0" stroke="#e5484d" stroke-width="2.2"/><line x1="414.0" y1="156.0" x2="426.0" y2="144.0" stroke="#e5484d" stroke-width="2.2"/>
+<text x="432.0" y="132.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">double pole at 0</text>
+<line x1="139.0" y1="144.0" x2="151.0" y2="156.0" stroke="#e5484d" stroke-width="2.2"/><line x1="139.0" y1="156.0" x2="151.0" y2="144.0" stroke="#e5484d" stroke-width="2.2"/>
+<text x="145.0" y="132.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">pole −5</text>
+<line x1="359.0" y1="89.0" x2="371.0" y2="101.0" stroke="#e5484d" stroke-width="2.2"/><line x1="359.0" y1="101.0" x2="371.0" y2="89.0" stroke="#e5484d" stroke-width="2.2"/>
+<line x1="359.0" y1="199.0" x2="371.0" y2="211.0" stroke="#e5484d" stroke-width="2.2"/><line x1="359.0" y1="211.0" x2="371.0" y2="199.0" stroke="#e5484d" stroke-width="2.2"/>
+<text x="377.0" y="81.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">−1 + j</text>
+<text x="377.0" y="219.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">−1 − j</text>
+<circle cx="310.0" cy="150.0" r="6.0" stroke="#2f6bff" stroke-width="2.2" fill="none"/>
+<text x="310.0" y="132.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">zero −2</text>
+<rect x="450.0" y="200.0" width="135.0" height="50.0" rx="6" stroke="#8a8f98" stroke-width="1" fill="none"/>
+<line x1="462.0" y1="209.0" x2="474.0" y2="221.0" stroke="#e5484d" stroke-width="2.2"/><line x1="462.0" y1="221.0" x2="474.0" y2="209.0" stroke="#e5484d" stroke-width="2.2"/>
+<text x="482.0" y="215.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">pole: G infinite</text>
+<circle cx="468.0" cy="237.0" r="6.0" stroke="#2f6bff" stroke-width="2.2" fill="none"/>
+<text x="482.0" y="237.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">zero: G = 0</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'ct1-transfer-function') AND cs.slug = 'main'), 'ct1-pole-map', '<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 425">
+<text x="350.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Where a pole sits decides what its part of the response looks like</text>
+<line x1="40.0" y1="215.0" x2="660.0" y2="215.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="662.0,215.0 655.6,217.9 655.6,212.1" fill="currentColor"/>
+<line x1="350.0" y1="395.0" x2="350.0" y2="40.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="350.0,38.0 352.9,44.4 347.1,44.4" fill="currentColor"/>
+<text x="342.0" y="46.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">jω</text>
+<text x="656.0" y="202.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">σ</text>
+<polygon points="350.0,40.0 350.0,395.0 660.0,395.0 660.0,40.0" stroke="#e5484d" stroke-width="0.1" fill="#e5484d" fill-opacity="0.05"/>
+<polygon points="40.0,40.0 40.0,395.0 350.0,395.0 350.0,40.0" stroke="#1f9d55" stroke-width="0.1" fill="#1f9d55" fill-opacity="0.05"/>
+<text x="195.0" y="56.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">left half: dies away (stable)</text>
+<text x="505.0" y="56.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">right half: grows (unstable)</text>
+<line x1="114.0" y1="209.0" x2="126.0" y2="221.0" stroke="#1f9d55" stroke-width="2.2"/><line x1="114.0" y1="221.0" x2="126.0" y2="209.0" stroke="#1f9d55" stroke-width="2.2"/>
+<rect x="40.0" y="225.0" width="78.0" height="46.0" rx="4" stroke="#8a8f98" stroke-width="1" fill="none"/>
+<line x1="46.0" y1="262.2" x2="112.0" y2="262.2" stroke="#8a8f98" stroke-width="1"/>
+<polyline points="46.0,233.8 46.5,236.2 47.1,238.4 47.6,240.4 48.2,242.2 48.8,243.9 49.3,245.4 49.9,246.8 50.4,248.1 51.0,249.3 51.5,250.4 52.0,251.3 52.6,252.3 53.1,253.1 53.7,253.8 54.2,254.5 54.8,255.2 55.4,255.8 55.9,256.3 56.5,256.8 57.0,257.2 57.5,257.7 58.1,258.0 58.6,258.4 59.2,258.7 59.8,259.0 60.3,259.3 60.9,259.5 61.4,259.7 62.0,259.9 62.5,260.1 63.0,260.3 63.6,260.4 64.2,260.6 64.7,260.7 65.2,260.8 65.8,261.0 66.3,261.1 66.9,261.1 67.5,261.2 68.0,261.3 68.5,261.4 69.1,261.4 69.7,261.5 70.2,261.6 70.8,261.6 71.3,261.7 71.8,261.7 72.4,261.7 73.0,261.8 73.5,261.8 74.0,261.8 74.6,261.9 75.2,261.9 75.7,261.9 76.2,261.9 76.8,262.0 77.3,262.0 77.9,262.0 78.5,262.0 79.0,262.0 79.5,262.0 80.1,262.0 80.7,262.1 81.2,262.1 81.8,262.1 82.3,262.1 82.8,262.1 83.4,262.1 84.0,262.1 84.5,262.1 85.0,262.1 85.6,262.1 86.2,262.1 86.7,262.1 87.2,262.1 87.8,262.1 88.3,262.1 88.9,262.1 89.5,262.1 90.0,262.1 90.5,262.1 91.1,262.1 91.7,262.1 92.2,262.1 92.8,262.1 93.3,262.2 93.8,262.2 94.4,262.2 94.9,262.2 95.5,262.2 96.1,262.2 96.6,262.2 97.2,262.2 97.7,262.2 98.2,262.2 98.8,262.2 99.3,262.2 99.9,262.2 100.5,262.2 101.0,262.2 101.5,262.2 102.1,262.2 102.7,262.2 103.2,262.2 103.8,262.2 104.3,262.2 104.8,262.2 105.4,262.2 106.0,262.2 106.5,262.2 107.0,262.2 107.6,262.2 108.2,262.2 108.7,262.2 109.2,262.2 109.8,262.2 110.3,262.2 110.9,262.2 111.4,262.2 112.0,262.2" fill="none" stroke="#1f9d55" stroke-width="2" stroke-linejoin="round"/>
+<text x="79.0" y="282.0" font-size="10.5" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">far left: fast decay</text>
+<line x1="270.4" y1="209.0" x2="282.4" y2="221.0" stroke="#1f9d55" stroke-width="2.2"/><line x1="270.4" y1="221.0" x2="282.4" y2="209.0" stroke="#1f9d55" stroke-width="2.2"/>
+<rect x="150.0" y="225.0" width="78.0" height="46.0" rx="4" stroke="#8a8f98" stroke-width="1" fill="none"/>
+<line x1="156.0" y1="262.2" x2="222.0" y2="262.2" stroke="#8a8f98" stroke-width="1"/>
+<polyline points="156.0,233.8 156.6,234.5 157.1,235.1 157.7,235.7 158.2,236.4 158.8,237.0 159.3,237.5 159.8,238.1 160.4,238.7 160.9,239.2 161.5,239.7 162.1,240.2 162.6,240.8 163.2,241.2 163.7,241.7 164.2,242.2 164.8,242.7 165.3,243.1 165.9,243.6 166.4,244.0 167.0,244.4 167.6,244.8 168.1,245.2 168.7,245.6 169.2,246.0 169.8,246.4 170.3,246.7 170.8,247.1 171.4,247.4 171.9,247.8 172.5,248.1 173.1,248.4 173.6,248.7 174.2,249.0 174.7,249.4 175.2,249.6 175.8,249.9 176.3,250.2 176.9,250.5 177.4,250.8 178.0,251.0 178.6,251.3 179.1,251.5 179.7,251.8 180.2,252.0 180.8,252.3 181.3,252.5 181.8,252.7 182.4,252.9 182.9,253.1 183.5,253.3 184.1,253.5 184.6,253.7 185.2,253.9 185.7,254.1 186.2,254.3 186.8,254.5 187.3,254.7 187.9,254.8 188.4,255.0 189.0,255.2 189.6,255.3 190.1,255.5 190.7,255.7 191.2,255.8 191.8,255.9 192.3,256.1 192.8,256.2 193.4,256.4 193.9,256.5 194.5,256.6 195.1,256.8 195.6,256.9 196.2,257.0 196.7,257.1 197.2,257.2 197.8,257.4 198.3,257.5 198.9,257.6 199.4,257.7 200.0,257.8 200.6,257.9 201.1,258.0 201.7,258.1 202.2,258.2 202.8,258.3 203.3,258.4 203.8,258.4 204.4,258.5 204.9,258.6 205.5,258.7 206.1,258.8 206.6,258.9 207.2,258.9 207.7,259.0 208.2,259.1 208.8,259.2 209.3,259.2 209.9,259.3 210.4,259.4 211.0,259.4 211.6,259.5 212.1,259.5 212.7,259.6 213.2,259.7 213.8,259.7 214.3,259.8 214.8,259.8 215.4,259.9 215.9,259.9 216.5,260.0 217.1,260.0 217.6,260.1 218.2,260.1 218.7,260.2 219.2,260.2 219.8,260.3 220.3,260.3 220.9,260.4 221.4,260.4 222.0,260.4" fill="none" stroke="#1f9d55" stroke-width="2" stroke-linejoin="round"/>
+<text x="189.0" y="282.0" font-size="10.5" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">near: slow decay</text>
+<line x1="344.0" y1="209.0" x2="356.0" y2="221.0" stroke="#d9822b" stroke-width="2.2"/><line x1="344.0" y1="221.0" x2="356.0" y2="209.0" stroke="#d9822b" stroke-width="2.2"/>
+<rect x="360.0" y="225.0" width="78.0" height="46.0" rx="4" stroke="#8a8f98" stroke-width="1" fill="none"/>
+<line x1="366.0" y1="262.2" x2="432.0" y2="262.2" stroke="#8a8f98" stroke-width="1"/>
+<polyline points="366.0,239.5 366.6,239.5 367.1,239.5 367.6,239.5 368.2,239.5 368.8,239.5 369.3,239.5 369.9,239.5 370.4,239.5 370.9,239.5 371.5,239.5 372.1,239.5 372.6,239.5 373.1,239.5 373.7,239.5 374.2,239.5 374.8,239.5 375.4,239.5 375.9,239.5 376.4,239.5 377.0,239.5 377.6,239.5 378.1,239.5 378.6,239.5 379.2,239.5 379.8,239.5 380.3,239.5 380.9,239.5 381.4,239.5 381.9,239.5 382.5,239.5 383.1,239.5 383.6,239.5 384.1,239.5 384.7,239.5 385.2,239.5 385.8,239.5 386.4,239.5 386.9,239.5 387.4,239.5 388.0,239.5 388.6,239.5 389.1,239.5 389.6,239.5 390.2,239.5 390.8,239.5 391.3,239.5 391.9,239.5 392.4,239.5 392.9,239.5 393.5,239.5 394.1,239.5 394.6,239.5 395.1,239.5 395.7,239.5 396.2,239.5 396.8,239.5 397.4,239.5 397.9,239.5 398.4,239.5 399.0,239.5 399.6,239.5 400.1,239.5 400.6,239.5 401.2,239.5 401.8,239.5 402.3,239.5 402.9,239.5 403.4,239.5 403.9,239.5 404.5,239.5 405.1,239.5 405.6,239.5 406.1,239.5 406.7,239.5 407.2,239.5 407.8,239.5 408.4,239.5 408.9,239.5 409.4,239.5 410.0,239.5 410.6,239.5 411.1,239.5 411.6,239.5 412.2,239.5 412.8,239.5 413.3,239.5 413.9,239.5 414.4,239.5 414.9,239.5 415.5,239.5 416.1,239.5 416.6,239.5 417.1,239.5 417.7,239.5 418.2,239.5 418.8,239.5 419.4,239.5 419.9,239.5 420.4,239.5 421.0,239.5 421.6,239.5 422.1,239.5 422.6,239.5 423.2,239.5 423.8,239.5 424.3,239.5 424.9,239.5 425.4,239.5 425.9,239.5 426.5,239.5 427.1,239.5 427.6,239.5 428.1,239.5 428.7,239.5 429.2,239.5 429.8,239.5 430.4,239.5 430.9,239.5 431.4,239.5 432.0,239.5" fill="none" stroke="#d9822b" stroke-width="2" stroke-linejoin="round"/>
+<text x="399.0" y="282.0" font-size="10.5" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">at 0: constant</text>
+<line x1="463.6" y1="209.0" x2="475.6" y2="221.0" stroke="#e5484d" stroke-width="2.2"/><line x1="463.6" y1="221.0" x2="475.6" y2="209.0" stroke="#e5484d" stroke-width="2.2"/>
+<rect x="540.0" y="225.0" width="78.0" height="46.0" rx="4" stroke="#8a8f98" stroke-width="1" fill="none"/>
+<line x1="546.0" y1="262.2" x2="612.0" y2="262.2" stroke="#8a8f98" stroke-width="1"/>
+<polyline points="546.0,260.8 546.5,260.7 547.1,260.7 547.6,260.6 548.2,260.6 548.8,260.6 549.3,260.5 549.9,260.5 550.4,260.4 551.0,260.4 551.5,260.4 552.0,260.3 552.6,260.3 553.1,260.2 553.7,260.2 554.2,260.1 554.8,260.1 555.4,260.0 555.9,260.0 556.5,259.9 557.0,259.8 557.5,259.8 558.1,259.7 558.6,259.7 559.2,259.6 559.8,259.5 560.3,259.5 560.9,259.4 561.4,259.3 562.0,259.3 562.5,259.2 563.0,259.1 563.6,259.0 564.1,259.0 564.7,258.9 565.2,258.8 565.8,258.7 566.4,258.6 566.9,258.5 567.5,258.4 568.0,258.3 568.5,258.3 569.1,258.2 569.6,258.1 570.2,257.9 570.8,257.8 571.3,257.7 571.9,257.6 572.4,257.5 573.0,257.4 573.5,257.3 574.0,257.2 574.6,257.0 575.1,256.9 575.7,256.8 576.2,256.6 576.8,256.5 577.4,256.3 577.9,256.2 578.5,256.1 579.0,255.9 579.5,255.7 580.1,255.6 580.6,255.4 581.2,255.2 581.8,255.1 582.3,254.9 582.9,254.7 583.4,254.5 584.0,254.3 584.5,254.1 585.0,253.9 585.6,253.7 586.1,253.5 586.7,253.3 587.2,253.1 587.8,252.8 588.4,252.6 588.9,252.4 589.5,252.1 590.0,251.9 590.5,251.6 591.1,251.3 591.6,251.1 592.2,250.8 592.8,250.5 593.3,250.2 593.9,249.9 594.4,249.6 595.0,249.3 595.5,249.0 596.0,248.6 596.6,248.3 597.1,248.0 597.7,247.6 598.2,247.2 598.8,246.9 599.4,246.5 599.9,246.1 600.5,245.7 601.0,245.3 601.5,244.8 602.1,244.4 602.6,244.0 603.2,243.5 603.8,243.0 604.3,242.6 604.9,242.1 605.4,241.6 606.0,241.0 606.5,240.5 607.0,240.0 607.6,239.4 608.1,238.8 608.7,238.3 609.2,237.7 609.8,237.0 610.4,236.4 610.9,235.8 611.5,235.1 612.0,234.4" fill="none" stroke="#e5484d" stroke-width="2" stroke-linejoin="round"/>
+<text x="579.0" y="282.0" font-size="10.5" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">right: grows</text>
+<line x1="224.4" y1="301.0" x2="236.4" y2="313.0" stroke="#1f9d55" stroke-width="2.2"/><line x1="224.4" y1="313.0" x2="236.4" y2="301.0" stroke="#1f9d55" stroke-width="2.2"/>
+<line x1="224.4" y1="117.0" x2="236.4" y2="129.0" stroke="#1f9d55" stroke-width="2.2"/><line x1="224.4" y1="129.0" x2="236.4" y2="117.0" stroke="#1f9d55" stroke-width="2.2"/>
+<rect x="80.0" y="80.0" width="78.0" height="46.0" rx="4" stroke="#8a8f98" stroke-width="1" fill="none"/>
+<line x1="86.0" y1="103.0" x2="152.0" y2="103.0" stroke="#8a8f98" stroke-width="1"/>
+<polyline points="86.0,87.5 86.5,88.0 87.1,88.6 87.7,89.3 88.2,90.3 88.8,91.4 89.3,92.5 89.8,93.8 90.4,95.2 91.0,96.6 91.5,98.0 92.0,99.5 92.6,100.9 93.2,102.4 93.7,103.7 94.2,105.0 94.8,106.3 95.3,107.4 95.9,108.4 96.5,109.3 97.0,110.1 97.5,110.8 98.1,111.3 98.7,111.7 99.2,111.9 99.8,112.0 100.3,112.0 100.8,111.9 101.4,111.7 102.0,111.3 102.5,110.8 103.0,110.3 103.6,109.7 104.2,109.0 104.7,108.2 105.2,107.5 105.8,106.6 106.3,105.8 106.9,105.0 107.5,104.1 108.0,103.3 108.5,102.5 109.1,101.8 109.7,101.1 110.2,100.4 110.8,99.8 111.3,99.3 111.8,98.9 112.4,98.5 113.0,98.2 113.5,98.0 114.0,97.8 114.6,97.8 115.2,97.8 115.7,97.9 116.2,98.0 116.8,98.2 117.3,98.5 117.9,98.8 118.5,99.2 119.0,99.6 119.5,100.0 120.1,100.5 120.7,100.9 121.2,101.4 121.8,101.9 122.3,102.4 122.8,102.9 123.4,103.3 124.0,103.7 124.5,104.1 125.0,104.5 125.6,104.8 126.2,105.1 126.7,105.4 127.2,105.6 127.8,105.8 128.3,105.9 128.9,106.0 129.4,106.0 130.0,106.0 130.6,106.0 131.1,105.9 131.7,105.7 132.2,105.6 132.8,105.4 133.3,105.2 133.8,105.0 134.4,104.7 134.9,104.4 135.5,104.2 136.1,103.9 136.6,103.6 137.2,103.3 137.7,103.1 138.2,102.8 138.8,102.6 139.3,102.3 139.9,102.1 140.4,101.9 141.0,101.8 141.6,101.6 142.1,101.5 142.7,101.4 143.2,101.3 143.8,101.3 144.3,101.3 144.8,101.3 145.4,101.3 145.9,101.3 146.5,101.4 147.1,101.5 147.6,101.6 148.2,101.7 148.7,101.9 149.2,102.0 149.8,102.2 150.3,102.3 150.9,102.5 151.4,102.7 152.0,102.8" fill="none" stroke="#1f9d55" stroke-width="2" stroke-linejoin="round"/>
+<text x="119.0" y="137.0" font-size="10.5" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">decaying swing</text>
+<line x1="344.0" y1="328.6" x2="356.0" y2="340.6" stroke="#d9822b" stroke-width="2.2"/><line x1="344.0" y1="340.6" x2="356.0" y2="328.6" stroke="#d9822b" stroke-width="2.2"/>
+<line x1="344.0" y1="89.4" x2="356.0" y2="101.4" stroke="#d9822b" stroke-width="2.2"/><line x1="344.0" y1="101.4" x2="356.0" y2="89.4" stroke="#d9822b" stroke-width="2.2"/>
+<rect x="385.0" y="80.0" width="78.0" height="46.0" rx="4" stroke="#8a8f98" stroke-width="1" fill="none"/>
+<line x1="391.0" y1="103.0" x2="457.0" y2="103.0" stroke="#8a8f98" stroke-width="1"/>
+<polyline points="391.0,87.5 391.6,87.7 392.1,88.0 392.6,88.5 393.2,89.2 393.8,90.1 394.3,91.2 394.9,92.4 395.4,93.8 395.9,95.3 396.5,96.9 397.1,98.6 397.6,100.4 398.1,102.2 398.7,104.0 399.2,105.8 399.8,107.5 400.4,109.2 400.9,110.8 401.4,112.3 402.0,113.7 402.6,114.9 403.1,116.0 403.6,116.9 404.2,117.6 404.8,118.1 405.3,118.4 405.9,118.5 406.4,118.3 406.9,118.0 407.5,117.5 408.1,116.7 408.6,115.8 409.1,114.7 409.7,113.5 410.2,112.1 410.8,110.6 411.4,109.0 411.9,107.3 412.4,105.5 413.0,103.7 413.6,101.9 414.1,100.1 414.6,98.4 415.2,96.7 415.8,95.1 416.3,93.6 416.9,92.2 417.4,91.0 417.9,90.0 418.5,89.1 419.1,88.4 419.6,87.9 420.1,87.6 420.7,87.5 421.2,87.7 421.8,88.0 422.4,88.6 422.9,89.3 423.4,90.2 424.0,91.3 424.6,92.6 425.1,94.0 425.6,95.5 426.2,97.2 426.8,98.9 427.3,100.6 427.9,102.4 428.4,104.2 428.9,106.0 429.5,107.8 430.1,109.4 430.6,111.0 431.1,112.5 431.7,113.9 432.2,115.1 432.8,116.1 433.4,117.0 433.9,117.6 434.4,118.1 435.0,118.4 435.6,118.4 436.1,118.3 436.6,117.9 437.2,117.4 437.8,116.6 438.3,115.7 438.9,114.6 439.4,113.3 439.9,111.9 440.5,110.3 441.1,108.7 441.6,107.0 442.1,105.2 442.7,103.4 443.2,101.6 443.8,99.9 444.4,98.1 444.9,96.4 445.4,94.9 446.0,93.4 446.6,92.0 447.1,90.9 447.6,89.8 448.2,89.0 448.8,88.3 449.3,87.9 449.9,87.6 450.4,87.6 450.9,87.7 451.5,88.1 452.1,88.7 452.6,89.4 453.1,90.4 453.7,91.5 454.2,92.8 454.8,94.2 455.4,95.8 455.9,97.4 456.4,99.1 457.0,100.9" fill="none" stroke="#d9822b" stroke-width="2" stroke-linejoin="round"/>
+<text x="424.0" y="137.0" font-size="10.5" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">on jω axis: steady swing</text>
+<line x1="463.6" y1="301.0" x2="475.6" y2="313.0" stroke="#e5484d" stroke-width="2.2"/><line x1="463.6" y1="313.0" x2="475.6" y2="301.0" stroke="#e5484d" stroke-width="2.2"/>
+<line x1="463.6" y1="117.0" x2="475.6" y2="129.0" stroke="#e5484d" stroke-width="2.2"/><line x1="463.6" y1="129.0" x2="475.6" y2="117.0" stroke="#e5484d" stroke-width="2.2"/>
+<rect x="545.0" y="80.0" width="78.0" height="46.0" rx="4" stroke="#8a8f98" stroke-width="1" fill="none"/>
+<line x1="551.0" y1="103.0" x2="617.0" y2="103.0" stroke="#8a8f98" stroke-width="1"/>
+<polyline points="551.0,101.1 551.5,101.1 552.1,101.1 552.6,101.2 553.2,101.2 553.8,101.3 554.3,101.4 554.9,101.6 555.4,101.7 556.0,101.9 556.5,102.1 557.0,102.4 557.6,102.6 558.1,102.9 558.7,103.1 559.2,103.4 559.8,103.7 560.4,104.0 560.9,104.3 561.5,104.6 562.0,104.8 562.5,105.1 563.1,105.3 563.6,105.5 564.2,105.7 564.8,105.8 565.3,105.9 565.9,106.0 566.4,106.0 567.0,106.0 567.5,105.9 568.0,105.8 568.6,105.7 569.1,105.5 569.7,105.3 570.2,105.0 570.8,104.7 571.4,104.4 571.9,104.0 572.5,103.6 573.0,103.2 573.5,102.7 574.1,102.3 574.6,101.8 575.2,101.4 575.8,100.9 576.3,100.5 576.9,100.1 577.4,99.7 578.0,99.3 578.5,99.0 579.0,98.7 579.6,98.5 580.1,98.3 580.7,98.2 581.2,98.2 581.8,98.2 582.4,98.3 582.9,98.5 583.5,98.7 584.0,99.0 584.5,99.4 585.1,99.8 585.6,100.3 586.2,100.9 586.8,101.5 587.3,102.1 587.9,102.8 588.4,103.5 589.0,104.2 589.5,104.9 590.0,105.7 590.6,106.4 591.1,107.1 591.7,107.8 592.2,108.4 592.8,108.9 593.4,109.5 593.9,109.9 594.5,110.2 595.0,110.5 595.5,110.7 596.1,110.7 596.6,110.7 597.2,110.5 597.8,110.2 598.3,109.9 598.9,109.4 599.4,108.8 600.0,108.1 600.5,107.3 601.0,106.4 601.6,105.4 602.1,104.4 602.7,103.3 603.2,102.1 603.8,101.0 604.4,99.8 604.9,98.6 605.5,97.5 606.0,96.4 606.5,95.3 607.1,94.3 607.6,93.4 608.2,92.6 608.8,91.9 609.3,91.4 609.9,91.0 610.4,90.7 611.0,90.6 611.5,90.7 612.0,91.0 612.6,91.4 613.1,92.1 613.7,92.9 614.2,93.8 614.8,95.0 615.4,96.3 615.9,97.7 616.5,99.3 617.0,100.9" fill="none" stroke="#e5484d" stroke-width="2" stroke-linejoin="round"/>
+<text x="584.0" y="137.0" font-size="10.5" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">growing swing</text>
+<text x="442.0" y="109.0" font-size="1" text-anchor="middle" dominant-baseline="middle" fill="currentColor"></text>
+<text x="350.0" y="412.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Farther left = faster decay. Farther from the real axis = faster swing. Mirror-image (conjugate) pairs give one oscillation.</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'ct1-transfer-function') AND cs.slug = 'main'), 'ct1-dc-gain', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 270">
+<text x="345.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">DC gain: a constant input gives a constant output G(0) times as big</text>
+<line x1="60.0" y1="215.0" x2="590.0" y2="215.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="592.0,215.0 586.0,212.0 586.0,218.0" fill="currentColor"/>
+<line x1="60.0" y1="215.0" x2="60.0" y2="37.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="60.0,35.0 57.0,41.0 63.0,41.0" fill="currentColor"/>
+<text x="598.0" y="215.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<polyline points="60.0,215.0 60.0,69.3 580.0,69.3" fill="none" stroke="#d9822b" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<text x="320.0" y="59.6" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">input: a constant 6 V (a step of height 6)</text>
+<polyline points="60.0,215.0 62.6,215.0 65.2,214.8 67.8,214.6 70.4,214.4 73.0,214.1 75.6,213.7 78.2,213.3 80.8,212.9 83.4,212.5 86.0,212.0 88.6,211.5 91.2,211.0 93.8,210.5 96.4,210.0 99.0,209.5 101.6,209.0 104.2,208.5 106.8,208.0 109.4,207.5 112.0,207.0 114.6,206.6 117.2,206.1 119.8,205.6 122.4,205.2 125.0,204.7 127.6,204.3 130.2,203.8 132.8,203.4 135.4,203.0 138.0,202.6 140.6,202.2 143.2,201.8 145.8,201.5 148.4,201.1 151.0,200.8 153.6,200.4 156.2,200.1 158.8,199.8 161.4,199.5 164.0,199.2 166.6,198.9 169.2,198.6 171.8,198.3 174.4,198.1 177.0,197.8 179.6,197.6 182.2,197.3 184.8,197.1 187.4,196.9 190.0,196.7 192.6,196.5 195.2,196.3 197.8,196.1 200.4,195.9 203.0,195.7 205.6,195.5 208.2,195.4 210.8,195.2 213.4,195.0 216.0,194.9 218.6,194.8 221.2,194.6 223.8,194.5 226.4,194.3 229.0,194.2 231.6,194.1 234.2,194.0 236.8,193.9 239.4,193.7 242.0,193.6 244.6,193.5 247.2,193.4 249.8,193.3 252.4,193.2 255.0,193.2 257.6,193.1 260.2,193.0 262.8,192.9 265.4,192.8 268.0,192.8 270.6,192.7 273.2,192.6 275.8,192.5 278.4,192.5 281.0,192.4 283.6,192.4 286.2,192.3 288.8,192.2 291.4,192.2 294.0,192.1 296.6,192.1 299.2,192.0 301.8,192.0 304.4,191.9 307.0,191.9 309.6,191.9 312.2,191.8 314.8,191.8 317.4,191.7 320.0,191.7 322.6,191.7 325.2,191.6 327.8,191.6 330.4,191.6 333.0,191.5 335.6,191.5 338.2,191.5 340.8,191.5 343.4,191.4 346.0,191.4 348.6,191.4 351.2,191.4 353.8,191.3 356.4,191.3 359.0,191.3 361.6,191.3 364.2,191.3 366.8,191.2 369.4,191.2 372.0,191.2 374.6,191.2 377.2,191.2 379.8,191.1 382.4,191.1 385.0,191.1 387.6,191.1 390.2,191.1 392.8,191.1 395.4,191.1 398.0,191.1 400.6,191.0 403.2,191.0 405.8,191.0 408.4,191.0 411.0,191.0 413.6,191.0 416.2,191.0 418.8,191.0 421.4,191.0 424.0,191.0 426.6,190.9 429.2,190.9 431.8,190.9 434.4,190.9 437.0,190.9 439.6,190.9 442.2,190.9 444.8,190.9 447.4,190.9 450.0,190.9 452.6,190.9 455.2,190.9 457.8,190.9 460.4,190.9 463.0,190.9 465.6,190.8 468.2,190.8 470.8,190.8 473.4,190.8 476.0,190.8 478.6,190.8 481.2,190.8 483.8,190.8 486.4,190.8 489.0,190.8 491.6,190.8 494.2,190.8 496.8,190.8 499.4,190.8 502.0,190.8 504.6,190.8 507.2,190.8 509.8,190.8 512.4,190.8 515.0,190.8 517.6,190.8 520.2,190.8 522.8,190.8 525.4,190.8 528.0,190.8 530.6,190.8 533.2,190.8 535.8,190.8 538.4,190.8 541.0,190.8 543.6,190.8 546.2,190.8 548.8,190.8 551.4,190.8 554.0,190.8 556.6,190.8 559.2,190.8 561.8,190.7 564.4,190.7 567.0,190.7 569.6,190.7 572.2,190.7 574.8,190.7 577.4,190.7 580.0,190.7" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="432.7" y="176.1" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">output settles at 6 × G(0) = 6 × 1/6 = 1 V</text>
+<text x="54.0" y="69.3" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">6</text>
+<text x="54.0" y="190.7" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<text x="345.0" y="240.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Once everything has settled nothing changes, so every d/dt is 0, and d/dt ↔ s.</text>
+<text x="345.0" y="255.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Putting s = 0 in G(s) gives the settled output per unit of constant input.</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'ct1-transfer-function') AND cs.slug = 'main'), 'ct1-min-phase', '<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 290">
+<text x="170.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Angle of the factor at s = jω</text>
+<text x="520.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Phase of (1 + s) and of (1 − s)</text>
+<line x1="40.0" y1="215.0" x2="300.0" y2="215.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="302.0,215.0 295.6,217.9 295.6,212.1" fill="currentColor"/>
+<line x1="170.0" y1="240.0" x2="170.0" y2="40.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="170.0,38.0 172.9,44.4 167.1,44.4" fill="currentColor"/>
+<text x="296.0" y="229.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">σ</text>
+<text x="178.0" y="46.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">jω</text>
+<circle cx="170.0" cy="75.0" r="4" fill="currentColor"/>
+<text x="178.0" y="71.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">s = jω</text>
+<circle cx="100.0" cy="215.0" r="6.0" stroke="#2f6bff" stroke-width="2.2" fill="none"/>
+<text x="100.0" y="233.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">−1</text>
+<circle cx="240.0" cy="215.0" r="6.0" stroke="#e5484d" stroke-width="2.2" fill="none"/>
+<text x="240.0" y="233.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">+1</text>
+<line x1="100.0" y1="215.0" x2="163.0" y2="87.1" stroke="#2f6bff" stroke-width="2"/><polygon points="167.0,79.0 166.7,88.9 159.4,85.3" fill="#2f6bff"/>
+<line x1="240.0" y1="215.0" x2="177.0" y2="87.1" stroke="#e5484d" stroke-width="2"/><polygon points="173.0,79.0 180.6,85.3 173.3,88.9" fill="#e5484d"/>
+<path d="M 130 215 A 30 30 0 0 0 113.4 188.2" stroke="#2f6bff" stroke-width="1.4" fill="none"/>
+<text x="140.0" y="203.0" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">small angle</text>
+<path d="M 266 215 A 26 26 0 0 0 228.4 191.7" stroke="#e5484d" stroke-width="1.4" fill="none"/>
+<text x="270.0" y="185.0" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#e5484d">big angle</text>
+<text x="170.0" y="262.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Same length (same magnitude),</text>
+<text x="170.0" y="277.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">very different angle.</text>
+<line x1="390.0" y1="140.0" x2="660.0" y2="140.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="662.0,140.0 656.0,137.0 656.0,143.0" fill="currentColor"/>
+<line x1="390.0" y1="230.0" x2="390.0" y2="42.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="390.0,40.0 387.0,46.0 393.0,46.0" fill="currentColor"/>
+<text x="396.0" y="42.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">phase (°)</text>
+<text x="668.0" y="140.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">ω</text>
+<text x="384.0" y="54.7" font-size="10.5" text-anchor="end" dominant-baseline="middle" fill="currentColor">+90</text>
+<line x1="390.0" y1="54.7" x2="650.0" y2="54.7" stroke="#8a8f98" stroke-width="0.8" stroke-dasharray="3 3"/>
+<text x="384.0" y="97.4" font-size="10.5" text-anchor="end" dominant-baseline="middle" fill="currentColor">+45</text>
+<line x1="390.0" y1="97.4" x2="650.0" y2="97.4" stroke="#8a8f98" stroke-width="0.8" stroke-dasharray="3 3"/>
+<text x="384.0" y="182.6" font-size="10.5" text-anchor="end" dominant-baseline="middle" fill="currentColor">−45</text>
+<line x1="390.0" y1="182.6" x2="650.0" y2="182.6" stroke="#8a8f98" stroke-width="0.8" stroke-dasharray="3 3"/>
+<text x="384.0" y="225.3" font-size="10.5" text-anchor="end" dominant-baseline="middle" fill="currentColor">−90</text>
+<line x1="390.0" y1="225.3" x2="650.0" y2="225.3" stroke="#8a8f98" stroke-width="0.8" stroke-dasharray="3 3"/>
+<polyline points="390.0,140.0 392.2,137.3 394.3,134.6 396.5,131.9 398.7,129.3 400.8,126.7 403.0,124.2 405.2,121.7 407.3,119.3 409.5,117.0 411.7,114.8 413.8,112.7 416.0,110.7 418.2,108.7 420.3,106.8 422.5,105.1 424.7,103.4 426.8,101.8 429.0,100.2 431.2,98.8 433.3,97.4 435.5,96.0 437.7,94.8 439.8,93.6 442.0,92.4 444.2,91.4 446.3,90.3 448.5,89.3 450.7,88.4 452.8,87.5 455.0,86.7 457.2,85.8 459.3,85.1 461.5,84.3 463.7,83.6 465.8,82.9 468.0,82.3 470.2,81.6 472.3,81.0 474.5,80.5 476.7,79.9 478.8,79.4 481.0,78.9 483.2,78.4 485.3,77.9 487.5,77.4 489.7,77.0 491.8,76.6 494.0,76.2 496.2,75.8 498.3,75.4 500.5,75.0 502.7,74.7 504.8,74.3 507.0,74.0 509.2,73.7 511.3,73.4 513.5,73.1 515.7,72.8 517.8,72.5 520.0,72.2 522.2,71.9 524.3,71.7 526.5,71.4 528.7,71.2 530.8,70.9 533.0,70.7 535.2,70.5 537.3,70.3 539.5,70.1 541.7,69.8 543.8,69.6 546.0,69.4 548.2,69.3 550.3,69.1 552.5,68.9 554.7,68.7 556.8,68.5 559.0,68.4 561.2,68.2 563.3,68.0 565.5,67.9 567.7,67.7 569.8,67.6 572.0,67.4 574.2,67.3 576.3,67.1 578.5,67.0 580.7,66.9 582.8,66.7 585.0,66.6 587.2,66.5 589.3,66.4 591.5,66.2 593.7,66.1 595.8,66.0 598.0,65.9 600.2,65.8 602.3,65.7 604.5,65.6 606.7,65.5 608.8,65.3 611.0,65.2 613.2,65.1 615.3,65.0 617.5,65.0 619.7,64.9 621.8,64.8 624.0,64.7 626.2,64.6 628.3,64.5 630.5,64.4 632.7,64.3 634.8,64.2 637.0,64.2 639.2,64.1 641.3,64.0 643.5,63.9 645.7,63.9 647.8,63.8 650.0,63.7" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="390.0,140.0 392.2,142.7 394.3,145.4 396.5,148.1 398.7,150.7 400.8,153.3 403.0,155.8 405.2,158.3 407.3,160.7 409.5,163.0 411.7,165.2 413.8,167.3 416.0,169.3 418.2,171.3 420.3,173.2 422.5,174.9 424.7,176.6 426.8,178.2 429.0,179.8 431.2,181.2 433.3,182.6 435.5,184.0 437.7,185.2 439.8,186.4 442.0,187.6 444.2,188.6 446.3,189.7 448.5,190.7 450.7,191.6 452.8,192.5 455.0,193.3 457.2,194.2 459.3,194.9 461.5,195.7 463.7,196.4 465.8,197.1 468.0,197.7 470.2,198.4 472.3,199.0 474.5,199.5 476.7,200.1 478.8,200.6 481.0,201.1 483.2,201.6 485.3,202.1 487.5,202.6 489.7,203.0 491.8,203.4 494.0,203.8 496.2,204.2 498.3,204.6 500.5,205.0 502.7,205.3 504.8,205.7 507.0,206.0 509.2,206.3 511.3,206.6 513.5,206.9 515.7,207.2 517.8,207.5 520.0,207.8 522.2,208.1 524.3,208.3 526.5,208.6 528.7,208.8 530.8,209.1 533.0,209.3 535.2,209.5 537.3,209.7 539.5,209.9 541.7,210.2 543.8,210.4 546.0,210.6 548.2,210.7 550.3,210.9 552.5,211.1 554.7,211.3 556.8,211.5 559.0,211.6 561.2,211.8 563.3,212.0 565.5,212.1 567.7,212.3 569.8,212.4 572.0,212.6 574.2,212.7 576.3,212.9 578.5,213.0 580.7,213.1 582.8,213.3 585.0,213.4 587.2,213.5 589.3,213.6 591.5,213.8 593.7,213.9 595.8,214.0 598.0,214.1 600.2,214.2 602.3,214.3 604.5,214.4 606.7,214.5 608.8,214.7 611.0,214.8 613.2,214.9 615.3,215.0 617.5,215.0 619.7,215.1 621.8,215.2 624.0,215.3 626.2,215.4 628.3,215.5 630.5,215.6 632.7,215.7 634.8,215.8 637.0,215.8 639.2,215.9 641.3,216.0 643.5,216.1 645.7,216.1 647.8,216.2 650.0,216.3" fill="none" stroke="#e5484d" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="528.7" y="83.2" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">1 + s: lead, up to +90°</text>
+<text x="528.7" y="196.8" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">1 − s: lag, down to −90°</text>
+<text x="520.0" y="262.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Equal magnitude √(1 + ω²) for both;</text>
+<text x="520.0" y="277.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">the right-half zero adds lag.</text>
+</svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'ct1-transfer-function') AND cs.slug = 'main'), 'ct1-nmp-step', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 295">
+<text x="345.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Unit-step responses: zero at −1 vs zero at +1 (same poles −2, −3; DC gain 1)</text>
+<line x1="60.0" y1="176.4" x2="610.0" y2="176.4" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="612.0,176.4 606.0,173.4 606.0,179.4" fill="currentColor"/>
+<line x1="60.0" y1="240.0" x2="60.0" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="60.0,30.0 57.0,36.0 63.0,36.0" fill="currentColor"/>
+<text x="66.0" y="32.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">output</text>
+<text x="618.0" y="176.4" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<line x1="60.0" y1="85.5" x2="600.0" y2="85.5" stroke="#8a8f98" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="54.0" y="85.5" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<polyline points="60.0,176.4 61.8,169.3 63.6,162.6 65.4,156.2 67.2,150.2 69.0,144.5 70.8,139.1 72.6,134.0 74.4,129.2 76.2,124.6 78.0,120.3 79.8,116.3 81.6,112.4 83.4,108.8 85.2,105.4 87.0,102.2 88.8,99.2 90.6,96.4 92.4,93.7 94.2,91.2 96.0,88.9 97.8,86.7 99.6,84.6 101.4,82.7 103.2,80.9 105.0,79.2 106.8,77.6 108.6,76.2 110.4,74.8 112.2,73.6 114.0,72.4 115.8,71.4 117.6,70.4 119.4,69.5 121.2,68.6 123.0,67.9 124.8,67.2 126.6,66.6 128.4,66.0 130.2,65.5 132.0,65.0 133.8,64.6 135.6,64.2 137.4,63.9 139.2,63.7 141.0,63.4 142.8,63.2 144.6,63.1 146.4,62.9 148.2,62.8 150.0,62.8 151.8,62.7 153.6,62.7 155.4,62.7 157.2,62.8 159.0,62.8 160.8,62.9 162.6,63.0 164.4,63.1 166.2,63.2 168.0,63.4 169.8,63.5 171.6,63.7 173.4,63.9 175.2,64.1 177.0,64.3 178.8,64.5 180.6,64.7 182.4,64.9 184.2,65.2 186.0,65.4 187.8,65.6 189.6,65.9 191.4,66.1 193.2,66.4 195.0,66.6 196.8,66.9 198.6,67.2 200.4,67.4 202.2,67.7 204.0,68.0 205.8,68.2 207.6,68.5 209.4,68.8 211.2,69.1 213.0,69.3 214.8,69.6 216.6,69.9 218.4,70.1 220.2,70.4 222.0,70.6 223.8,70.9 225.6,71.2 227.4,71.4 229.2,71.7 231.0,71.9 232.8,72.2 234.6,72.4 236.4,72.7 238.2,72.9 240.0,73.2 241.8,73.4 243.6,73.6 245.4,73.9 247.2,74.1 249.0,74.3 250.8,74.5 252.6,74.8 254.4,75.0 256.2,75.2 258.0,75.4 259.8,75.6 261.6,75.8 263.4,76.0 265.2,76.2 267.0,76.4 268.8,76.6 270.6,76.8 272.4,77.0 274.2,77.2 276.0,77.3 277.8,77.5 279.6,77.7 281.4,77.8 283.2,78.0 285.0,78.2 286.8,78.3 288.6,78.5 290.4,78.6 292.2,78.8 294.0,78.9 295.8,79.1 297.6,79.2 299.4,79.4 301.2,79.5 303.0,79.6 304.8,79.8 306.6,79.9 308.4,80.0 310.2,80.2 312.0,80.3 313.8,80.4 315.6,80.5 317.4,80.6 319.2,80.7 321.0,80.8 322.8,81.0 324.6,81.1 326.4,81.2 328.2,81.3 330.0,81.4 331.8,81.5 333.6,81.6 335.4,81.6 337.2,81.7 339.0,81.8 340.8,81.9 342.6,82.0 344.4,82.1 346.2,82.2 348.0,82.2 349.8,82.3 351.6,82.4 353.4,82.5 355.2,82.5 357.0,82.6 358.8,82.7 360.6,82.7 362.4,82.8 364.2,82.9 366.0,82.9 367.8,83.0 369.6,83.1 371.4,83.1 373.2,83.2 375.0,83.2 376.8,83.3 378.6,83.3 380.4,83.4 382.2,83.4 384.0,83.5 385.8,83.5 387.6,83.6 389.4,83.6 391.2,83.7 393.0,83.7 394.8,83.8 396.6,83.8 398.4,83.8 400.2,83.9 402.0,83.9 403.8,84.0 405.6,84.0 407.4,84.0 409.2,84.1 411.0,84.1 412.8,84.1 414.6,84.2 416.4,84.2 418.2,84.2 420.0,84.3 421.8,84.3 423.6,84.3 425.4,84.3 427.2,84.4 429.0,84.4 430.8,84.4 432.6,84.5 434.4,84.5 436.2,84.5 438.0,84.5 439.8,84.6 441.6,84.6 443.4,84.6 445.2,84.6 447.0,84.6 448.8,84.7 450.6,84.7 452.4,84.7 454.2,84.7 456.0,84.7 457.8,84.8 459.6,84.8 461.4,84.8 463.2,84.8 465.0,84.8 466.8,84.8 468.6,84.9 470.4,84.9 472.2,84.9 474.0,84.9 475.8,84.9 477.6,84.9 479.4,84.9 481.2,85.0 483.0,85.0 484.8,85.0 486.6,85.0 488.4,85.0 490.2,85.0 492.0,85.0 493.8,85.0 495.6,85.0 497.4,85.1 499.2,85.1 501.0,85.1 502.8,85.1 504.6,85.1 506.4,85.1 508.2,85.1 510.0,85.1 511.8,85.1 513.6,85.1 515.4,85.1 517.2,85.2 519.0,85.2 520.8,85.2 522.6,85.2 524.4,85.2 526.2,85.2 528.0,85.2 529.8,85.2 531.6,85.2 533.4,85.2 535.2,85.2 537.0,85.2 538.8,85.2 540.6,85.2 542.4,85.2 544.2,85.3 546.0,85.3 547.8,85.3 549.6,85.3 551.4,85.3 553.2,85.3 555.0,85.3 556.8,85.3 558.6,85.3 560.4,85.3 562.2,85.3 564.0,85.3 565.8,85.3 567.6,85.3 569.4,85.3 571.2,85.3 573.0,85.3 574.8,85.3 576.6,85.3 578.4,85.3 580.2,85.3 582.0,85.3 583.8,85.3 585.6,85.3 587.4,85.3 589.2,85.4 591.0,85.4 592.8,85.4 594.6,85.4 596.4,85.4 598.2,85.4 600.0,85.4" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="60.0,176.4 61.8,183.4 63.6,189.8 65.4,195.7 67.2,201.1 69.0,206.1 70.8,210.6 72.6,214.7 74.4,218.3 76.2,221.7 78.0,224.6 79.8,227.2 81.6,229.6 83.4,231.6 85.2,233.3 87.0,234.8 88.8,236.0 90.6,237.0 92.4,237.7 94.2,238.3 96.0,238.7 97.8,238.8 99.6,238.8 101.4,238.7 103.2,238.4 105.0,238.0 106.8,237.4 108.6,236.7 110.4,235.9 112.2,235.0 114.0,234.0 115.8,233.0 117.6,231.8 119.4,230.5 121.2,229.2 123.0,227.9 124.8,226.4 126.6,224.9 128.4,223.4 130.2,221.8 132.0,220.2 133.8,218.5 135.6,216.9 137.4,215.2 139.2,213.4 141.0,211.7 142.8,209.9 144.6,208.1 146.4,206.3 148.2,204.5 150.0,202.7 151.8,200.9 153.6,199.1 155.4,197.2 157.2,195.4 159.0,193.6 160.8,191.8 162.6,190.0 164.4,188.2 166.2,186.4 168.0,184.7 169.8,182.9 171.6,181.2 173.4,179.4 175.2,177.7 177.0,176.0 178.8,174.3 180.6,172.7 182.4,171.0 184.2,169.4 186.0,167.8 187.8,166.2 189.6,164.6 191.4,163.0 193.2,161.5 195.0,160.0 196.8,158.5 198.6,157.0 200.4,155.6 202.2,154.1 204.0,152.7 205.8,151.3 207.6,150.0 209.4,148.6 211.2,147.3 213.0,146.0 214.8,144.7 216.6,143.5 218.4,142.2 220.2,141.0 222.0,139.8 223.8,138.6 225.6,137.5 227.4,136.3 229.2,135.2 231.0,134.1 232.8,133.1 234.6,132.0 236.4,131.0 238.2,130.0 240.0,129.0 241.8,128.0 243.6,127.1 245.4,126.1 247.2,125.2 249.0,124.3 250.8,123.4 252.6,122.6 254.4,121.7 256.2,120.9 258.0,120.1 259.8,119.3 261.6,118.5 263.4,117.7 265.2,117.0 267.0,116.3 268.8,115.5 270.6,114.8 272.4,114.1 274.2,113.5 276.0,112.8 277.8,112.2 279.6,111.5 281.4,110.9 283.2,110.3 285.0,109.7 286.8,109.2 288.6,108.6 290.4,108.1 292.2,107.5 294.0,107.0 295.8,106.5 297.6,106.0 299.4,105.5 301.2,105.0 303.0,104.5 304.8,104.1 306.6,103.6 308.4,103.2 310.2,102.7 312.0,102.3 313.8,101.9 315.6,101.5 317.4,101.1 319.2,100.7 321.0,100.4 322.8,100.0 324.6,99.7 326.4,99.3 328.2,99.0 330.0,98.6 331.8,98.3 333.6,98.0 335.4,97.7 337.2,97.4 339.0,97.1 340.8,96.8 342.6,96.5 344.4,96.3 346.2,96.0 348.0,95.7 349.8,95.5 351.6,95.2 353.4,95.0 355.2,94.7 357.0,94.5 358.8,94.3 360.6,94.1 362.4,93.8 364.2,93.6 366.0,93.4 367.8,93.2 369.6,93.0 371.4,92.9 373.2,92.7 375.0,92.5 376.8,92.3 378.6,92.1 380.4,92.0 382.2,91.8 384.0,91.6 385.8,91.5 387.6,91.3 389.4,91.2 391.2,91.0 393.0,90.9 394.8,90.8 396.6,90.6 398.4,90.5 400.2,90.4 402.0,90.2 403.8,90.1 405.6,90.0 407.4,89.9 409.2,89.8 411.0,89.7 412.8,89.6 414.6,89.5 416.4,89.4 418.2,89.3 420.0,89.2 421.8,89.1 423.6,89.0 425.4,88.9 427.2,88.8 429.0,88.7 430.8,88.6 432.6,88.5 434.4,88.5 436.2,88.4 438.0,88.3 439.8,88.2 441.6,88.2 443.4,88.1 445.2,88.0 447.0,88.0 448.8,87.9 450.6,87.8 452.4,87.8 454.2,87.7 456.0,87.7 457.8,87.6 459.6,87.6 461.4,87.5 463.2,87.4 465.0,87.4 466.8,87.3 468.6,87.3 470.4,87.2 472.2,87.2 474.0,87.2 475.8,87.1 477.6,87.1 479.4,87.0 481.2,87.0 483.0,86.9 484.8,86.9 486.6,86.9 488.4,86.8 490.2,86.8 492.0,86.8 493.8,86.7 495.6,86.7 497.4,86.7 499.2,86.6 501.0,86.6 502.8,86.6 504.6,86.5 506.4,86.5 508.2,86.5 510.0,86.5 511.8,86.4 513.6,86.4 515.4,86.4 517.2,86.4 519.0,86.3 520.8,86.3 522.6,86.3 524.4,86.3 526.2,86.3 528.0,86.2 529.8,86.2 531.6,86.2 533.4,86.2 535.2,86.2 537.0,86.1 538.8,86.1 540.6,86.1 542.4,86.1 544.2,86.1 546.0,86.1 547.8,86.0 549.6,86.0 551.4,86.0 553.2,86.0 555.0,86.0 556.8,86.0 558.6,86.0 560.4,85.9 562.2,85.9 564.0,85.9 565.8,85.9 567.6,85.9 569.4,85.9 571.2,85.9 573.0,85.9 574.8,85.8 576.6,85.8 578.4,85.8 580.2,85.8 582.0,85.8 583.8,85.8 585.6,85.8 587.4,85.8 589.2,85.8 591.0,85.8 592.8,85.8 594.6,85.7 596.4,85.7 598.2,85.7 600.0,85.7" fill="none" stroke="#e5484d" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="161.2" y="56.4" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">6(1 + s)/((s + 2)(s + 3)): rises at once</text>
+<text x="188.2" y="217.3" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">6(1 − s)/((s + 2)(s + 3)): first goes the WRONG way</text>
+<circle cx="98.8" cy="238.9" r="4" fill="#e5484d"/>
+<text x="345.0" y="270.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Everyday picture: reversing a car into a parking slot, the front first swings the other way;</text>
+<text x="345.0" y="285.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">a boiler drum level first falls (shrink) when more cold feed water is let in.</text>
+</svg>
+', 5) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'ct1-block-diagrams'), 1, 'Block diagram reduction', '## Pictures of systems
 
-A **block diagram** shows a system as boxes joined by arrows. Each box holds a transfer function; the signal coming out of a box is the signal going in multiplied by that transfer function. Large systems are drawn this way, and then **reduced** step by step to a single box, $C(s)/R(s)$.
+A real control system has many parts: an amplifier, a motor, a gear box, a sensor. Each part has its own transfer function (topic 3). We want **one** transfer function for the whole system, $C(s)/R(s)$, from the reference $R$ to the output $C$.
+
+A **block diagram** is the map that shows how the parts are connected. Each part is a box; arrows show which signal goes where. Then we **reduce** the map, step by step, until only one box is left. It is like simplifying a resistor network: series and parallel parts are combined until one equivalent resistance remains.
+
+## The four parts of every block diagram
+
+![The four parts: a block (output = G times input), an arrow carrying a signal one way, a summing point (output A − B for signs + and −), and a take-off point that copies a signal](fig:ct1-bd-parts)
 
 ```definition
-Four parts make up every block diagram:
-- **Block:** a box with $G(s)$ inside: output $= G(s) \times$ input.
-- **Arrow (signal line):** carries a signal in the direction of the arrow.
+- **Block:** a box with a transfer function $G(s)$ inside. Output $= G(s)\times$ input. (This works because $C(s) = G(s)R(s)$ in the s-domain, topic 3.)
+- **Arrow (signal line):** carries a signal in the direction of the arrow only. A signal never flows backwards along an arrow.
 - **Summing point** (a circle): adds or subtracts its inputs, each with the sign written next to it. Output $= \pm$ input 1 $\pm$ input 2.
-- **Take-off point** (a dot on a line): the same signal is sent along two or more lines. Taking a signal off does not change it.
+- **Take-off point** (a dot on a line): the same signal is sent along two or more lines. Taking a signal off does **not** change it or weaken it (it is information, not water).
 ```
+
+The last point matters. A take-off point is not like a pipe junction, where the flow splits in two. It is like a photocopy: both lines carry the **full** signal. This is because a signal here is a measurement or a voltage read by a high-impedance input, which takes almost no power.
 
 ## The three basic rules
 
-```formula
-**1. Blocks in series (cascade):** $G_1$ then $G_2$ → one block $G_1G_2$.
+### Rule 1: blocks in series multiply
 
-**2. Blocks in parallel** (same input, outputs added): → $G_1 \pm G_2$.
+Signal $X$ enters $G_1$; out comes $G_1X$. That enters $G_2$; out comes $G_2(G_1X)$.
 
-**3. Feedback loop:** forward block $G$, feedback block $H$, input $R$, output $C$:
-$$\fx{\frac{C(s)}{R(s)} = \frac{G(s)}{1 + G(s)H(s)}} \quad \text{(negative feedback)} \qquad \frac{C}{R} = \frac{G}{1 - GH} \quad \text{(positive feedback)}$$
-$G(s)H(s)$ is the **loop gain** (open-loop transfer function). With $H = 1$ (**unity feedback**): $\dfrac{C}{R} = \dfrac{G}{1 + G}$.
-```
+$$\text{output} = G_2G_1X \quad\Rightarrow\quad \text{one block } G_1G_2$$
+
+(Order does not matter for single-input blocks, since $G_1G_2 = G_2G_1$.)
+
+### Rule 2: blocks in parallel add
+
+The same $X$ enters $G_1$ and $G_2$ (a take-off point copies it). Their outputs $G_1X$ and $G_2X$ meet at a summing point with signs $+$ and $\pm$:
+
+$$\text{output} = G_1X \pm G_2X = (G_1 \pm G_2)X \quad\Rightarrow\quad \text{one block } G_1 \pm G_2$$
+
+### Rule 3: a feedback loop gives $\dfrac{G}{1 + GH}$
+
+![The three basic rules: series blocks become G1G2, parallel blocks become G1 ± G2, a feedback loop becomes G/(1 + GH)](fig:ct1-series-parallel-loop)
+
+The loop is the heart of the subject, so we derive it carefully. Name the signals in the standard loop:
 
 ![A single feedback loop: R(s) enters a summing point (+), the error E(s) passes through G(s) to give C(s), and C(s) is fed back through H(s) to the summing point (−)](fig:ct1-feedback-loop)
 
-**Where the loop formula comes from** (derive it once, then use it):
+- $R$: reference input; $C$: output.
+- $E$: the signal leaving the summing point, called the **error** (or actuating signal).
+- $G$: the **forward-path** transfer function (controller and plant together).
+- $H$: the **feedback-path** transfer function (the sensor). The fed-back signal is $B = HC$.
 
 ```example Worked example 1: deriving the feedback formula
 Show that a negative feedback loop gives $C/R = G/(1 + GH)$, and find the error $E/R$.
-:::given forward block $G$, feedback block $H$, summing point $E = R - HC$
-:::find $C/R$ and $E/R$
-:::step Output of the forward block.
+:::given
+Forward block $G$, feedback block $H$, summing point $E = R - HC$.
+:::find
+$C/R$ and $E/R$.
+:::step Output of the forward block
 $C = G\,E$
-:::step Error from the summing point.
+:::step Error from the summing point
 $E = R - H\,C$
-:::step Put $E$ into the first line.
-$C = G(R - HC) = GR - GHC$
-:::step Collect the $C$ terms.
+:::step Put $E$ into the first line
+$C = G(R - HC)$
+$C = GR - GHC$
+:::step Collect the $C$ terms on the left
 $C + GHC = GR$
 $C(1 + GH) = GR$
 $\dfrac{C}{R} = \dfrac{G}{1 + GH}$
-:::step Error: $E = C/G$.
-$\dfrac{E}{R} = \dfrac{1}{G} \times \dfrac{G}{1 + GH} = \dfrac{1}{1 + GH}$
-:::answer $\ans{\dfrac{C}{R} = \dfrac{G}{1 + GH},\quad \dfrac{E}{R} = \dfrac{1}{1 + GH}}$
-**Memory aid:** "forward over one plus loop".
+:::step Error: from $C = GE$, $E = C/G$
+$\dfrac{E}{R} = \dfrac{1}{G}\times\dfrac{G}{1 + GH} = \dfrac{1}{1 + GH}$
+:::answer
+$\ans{\dfrac{C}{R} = \dfrac{G}{1 + GH},\quad \dfrac{E}{R} = \dfrac{1}{1 + GH}}$
+**Memory aid:** "forward over one plus loop". With positive feedback the summing point adds, $E = R + HC$, and the same steps give $\frac{G}{1 - GH}$.
+```
+
+```formula
+**1. Series (cascade):** $G_1$ then $G_2$ → one block $G_1G_2$.
+
+**2. Parallel** (same input, outputs added): → $G_1 \pm G_2$.
+
+**3. Feedback loop:** forward block $G$, feedback block $H$:
+$$\fx{\frac{C(s)}{R(s)} = \frac{G(s)}{1 + G(s)H(s)}} \quad \text{(negative feedback)} \qquad \frac{C}{R} = \frac{G}{1 - GH} \quad \text{(positive feedback)}$$
+$G(s)H(s)$ is the **loop gain** (also called the open-loop transfer function). With $H = 1$ (**unity feedback**): $\dfrac{C}{R} = \dfrac{G}{1 + G}$. Error: $\dfrac{E}{R} = \dfrac{1}{1 + GH}$.
+```
+
+**Why is $GH$ called the "open-loop" transfer function?** Cut the loop just before the summing point and send a signal round once: it goes through $G$ and then $H$, and comes back multiplied by $GH$. It is the gain "once round the opened loop". The denominator $1 + GH$ is where all the action of feedback lives.
+
+```example Worked example 2: a loop with numbers
+A forward path $G(s) = \dfrac{10}{s + 1}$ has negative feedback $H = 0.5$. Find the closed-loop transfer function and its DC gain.
+:::given
+$G = \dfrac{10}{s + 1}$, $H = 0.5$.
+:::find
+$C/R$ and its value at $s = 0$.
+:::step Loop gain
+$GH = \dfrac{10}{s + 1}\times0.5 = \dfrac{5}{s + 1}$
+:::step $1 + GH$ over one denominator
+$1 + \dfrac{5}{s + 1} = \dfrac{s + 1 + 5}{s + 1} = \dfrac{s + 6}{s + 1}$
+:::step Divide $G$ by it: the $(s + 1)$ cancels
+$\dfrac{10}{s + 1}\times\dfrac{s + 1}{s + 6} = \dfrac{10}{s + 6}$
+:::step DC gain: $s = 0$
+$\dfrac{10}{6} = 1.67$
+:::answer
+$\ans{\dfrac{C}{R} = \dfrac{10}{s + 6}}$, DC gain $\ans{1.67}$.
+Shortcut for the DC gain: $\dfrac{G(0)}{1 + G(0)H} = \dfrac{10}{1 + 5} = 1.67$ ✓. Notice the pole moved from $-1$ to $-6$: the closed loop is 6 times faster (topic 6).
 ```
 
 ## Moving summing points and take-off points
 
-When loops overlap, we first move a summing point or a take-off point so that the loops separate. The rule is always: **the signals at every output must stay the same.**
+Sometimes two loops **overlap**: one loop''s take-off point sits inside another loop. Then no basic rule applies directly. We first **move** a summing point or a take-off point past a block so that the loops come apart.
+
+There is only **one rule** behind every move, and you can check every case with it:
+
+> **The signals at every output must stay the same.** If moving a point changes some signal, put a block in the side line that changes it back.
+
+Let us do all four moves this way. In each picture, $X$ is the main input, $Z$ the main output, $Y$ a side input and $B$ a side output.
+
+**Move 1: summing point from after $G$ to before $G$.**
+
+![Before: X through G, then Y added, giving Z. After: Y passes through 1/G and is added before G](fig:ct1-move-sum-back)
+
+Before: $Z = GX \pm Y$. If we simply moved the circle in front of $G$, the side input would now also pass through $G$, giving $GX \pm GY$: wrong. So we put $\frac1G$ in the side line: $Z = G\left(X \pm \frac{Y}{G}\right) = GX \pm Y$ ✓.
+
+**Move 2: summing point from before $G$ to after $G$.**
+
+![Before: Y added to X, then both through G. After: X through G and Y through its own copy of G, then added](fig:ct1-move-sum-fwd)
+
+Before: $Z = G(X \pm Y) = GX \pm GY$. After moving, $Y$ no longer passes through $G$, so it must get its own $G$: $Z = GX \pm GY$ ✓.
+
+**Move 3: take-off point from after $G$ to before $G$.**
+
+![Before: the side output B is taken after G, so B = GX. After: B is taken before G and passed through its own G](fig:ct1-move-take-back)
+
+Before: $B = GX$. Taken before $G$, the line would carry only $X$. Put $G$ in it: $B = GX$ ✓.
+
+**Move 4: take-off point from before $G$ to after $G$.**
+
+![Before: B is taken before G, so B = X. After: B is taken after G and passed through 1/G](fig:ct1-move-take-fwd)
+
+Before: $B = X$. Taken after $G$, the line would carry $GX$. Put $\frac1G$ in it: $B = \frac{GX}{G} = X$ ✓.
 
 ```remember
-| Move | What to add |
-|---|---|
-| Summing point from **after** a block $G$ to **before** it | put $\dfrac{1}{G}$ in the other input line |
-| Summing point from **before** $G$ to **after** it | put $G$ in the other input line |
-| Take-off point from **after** $G$ to **before** it | put $G$ in the taken-off line |
-| Take-off point from **before** $G$ to **after** it | put $\dfrac{1}{G}$ in the taken-off line |
+| Move | What to add | Check |
+|---|---|---|
+| Summing point from **after** a block $G$ to **before** it | $\dfrac{1}{G}$ in the side input | $G(X \pm Y/G) = GX \pm Y$ |
+| Summing point from **before** $G$ to **after** it | $G$ in the side input | $GX \pm GY = G(X \pm Y)$ |
+| Take-off point from **after** $G$ to **before** it | $G$ in the taken-off line | $G\cdot X = GX$ |
+| Take-off point from **before** $G$ to **after** it | $\dfrac{1}{G}$ in the taken-off line | $GX\cdot\frac1G = X$ |
 
 Two summing points next to each other can be swapped or merged into one. Do not move a summing point past a take-off point (or the reverse) without care: the signals change.
 ```
 
-**Usual order of work:** (1) combine blocks in series, (2) combine blocks in parallel, (3) close the inner (minor) loops with $G/(1 \pm GH)$, (4) move summing and take-off points to separate overlapping loops, then repeat.
+**Two more facts, with reasons.**
+- **Two summing points side by side can be swapped or merged.** $(X + Y) - W$ is the same as $(X - W) + Y$: the order of adding does not matter.
+- **A summing point and a take-off point cannot simply swap.** If a take-off point sits just **after** a summing point, it copies $X + Y$. Move it to **before** the summing point and it copies only $X$. The signal changed, so the move needs a correction (an extra summing point), and usually it is better to avoid it.
 
-```example Worked example 2: an inner loop inside an outer loop
+## The usual order of work
+
+```formula
+**Block diagram reduction order:**
+1. combine blocks in **series**;
+2. combine blocks in **parallel**;
+3. close the **inner (minor) loops** with $\dfrac{G}{1 \pm GH}$;
+4. **move** summing and take-off points to separate overlapping loops;
+then repeat until one block is left.
+```
+
+Why this order? Steps 1 to 3 never change any signal, so they are always safe and they make the diagram smaller. Step 4 adds blocks like $\frac{1}{G}$, so we leave it until it is needed.
+
+```example Worked example 3: an inner loop inside an outer loop
 In the diagram, $R$ goes through a summing point (+), block $G_1$, a second summing point (+), block $G_2$, block $G_3$ to $C$. $C$ is fed back through $H_2$ to the second summing point (−). The signal between $G_2$ and $G_3$ is fed back through $H_1$ to the first summing point (−). Find $C/R$.
-:::given forward $G_1G_2G_3$; loop through $H_2$: $G_2G_3H_2$; loop through $H_1$: $G_1G_2H_1$
-:::find $C/R$
-:::step The loops overlap ($G_2$ is in both), so move the $H_1$ take-off point from before $G_3$ to after it: add $1/G_3$.
-feedback path 1 becomes $\dfrac{H_1}{G_3}$ taken from $C$
+:::given
+Forward $G_1G_2G_3$; loop through $H_2$: $G_2G_3H_2$; loop through $H_1$: $G_1G_2H_1$.
+:::find
+$C/R$.
+:::step The loops overlap ($G_2$ is in both), so move the $H_1$ take-off point from before $G_3$ to after it (Move 4: add $1/G_3$).
+feedback path 1 becomes $\dfrac{H_1}{G_3}$, taken from $C$
 :::step Close the inner loop ($G_2G_3$ with $H_2$).
 $\dfrac{G_2G_3}{1 + G_2G_3H_2}$
-:::step Outer loop: forward $G_1 \times$ that, feedback $H_1/G_3$.
-loop gain $= G_1 \times \dfrac{G_2G_3}{1 + G_2G_3H_2} \times \dfrac{H_1}{G_3} = \dfrac{G_1G_2H_1}{1 + G_2G_3H_2}$
-:::step Feedback formula.
+:::step Series with $G_1$.
+$\dfrac{G_1G_2G_3}{1 + G_2G_3H_2}$
+:::step Loop gain of the outer loop: forward × feedback $H_1/G_3$
+$\dfrac{G_1G_2G_3}{1 + G_2G_3H_2}\times\dfrac{H_1}{G_3} = \dfrac{G_1G_2H_1}{1 + G_2G_3H_2}$
+:::step Feedback formula: forward over (1 + loop gain)
 $\dfrac{C}{R} = \dfrac{G_1G_2G_3/(1 + G_2G_3H_2)}{1 + G_1G_2H_1/(1 + G_2G_3H_2)}$
-multiply top and bottom by $(1 + G_2G_3H_2)$:
+:::step Multiply top and bottom by $(1 + G_2G_3H_2)$
 $\dfrac{C}{R} = \dfrac{G_1G_2G_3}{1 + G_2G_3H_2 + G_1G_2H_1}$
-:::answer $\ans{\dfrac{C}{R} = \dfrac{G_1G_2G_3}{1 + G_1G_2H_1 + G_2G_3H_2}}$
+:::answer
+$\ans{\dfrac{C}{R} = \dfrac{G_1G_2G_3}{1 + G_1G_2H_1 + G_2G_3H_2}}$
 **Pattern to recognise:** forward product over (1 + sum of the loop gains) when every loop touches every other loop and the forward path. Mason''s formula (next topic) gives this in one line.
 ```
 
-![The diagram of Worked example 2: R(s) → summing point → G1 → summing point → G2 → G3 → C(s); H2 from C(s) back to the second summing point; H1 from between G2 and G3 back to the first summing point](fig:ct1-two-loops)
+The diagram, and the same reduction drawn step by step:
 
-## Several inputs
+![The diagram of Worked example 3: R(s) → summing point → G1 → summing point → G2 → G3 → C(s); H2 from C(s) back to the second summing point; H1 from between G2 and G3 back to the first summing point](fig:ct1-two-loops)
 
-With two inputs (a reference $R$ and a disturbance $D$), use **superposition**: find $C$ due to $R$ with $D = 0$, then $C$ due to $D$ with $R = 0$, and add. For a loop with $G_1$ before the point where $D$ enters and $G_2$ after it (unity feedback):
+![Reduction in four steps: the H1 take-off point is moved after G3 and becomes H1/G3; the inner loop becomes G2G3/(1 + G2G3H2); the series blocks multiply; the last loop closes to G1G2G3/(1 + G2G3H2 + G1G2H1)](fig:ct1-reduce-steps)
+
+**Check of the answer by a quick limit:** if $H_1 = 0$ (no outer feedback), we should get $G_1$ in series with the inner loop: $\frac{G_1G_2G_3}{1 + G_2G_3H_2}$. Put $H_1 = 0$ in the answer: the same ✓.
+
+## When the diagram is tangled: write one equation per summing point
+
+Moving points is not the only way. You can always name the output of every summing point and write one equation for each. Then solve the little set of equations, as in Worked example 1. This method never fails, and it is fast when there is a **feed-forward** path (a path that skips forward round a block).
+
+![R goes through a summing point (minus C) and 1/s to a second summing point; R also goes through gain 2 straight to the second summing point; the output C is fed back to the first summing point](fig:ct1-feedforward-ex)
+
+```example Worked example 4: a feed-forward path
+Find $C/R$ for the diagram above.
+:::given
+First summing point: $E = R - C$. Second summing point: $C = \dfrac{E}{s} + 2R$.
+:::find
+$C/R$.
+:::step Put $E$ into the second equation
+$C = \dfrac{R - C}{s} + 2R$
+:::step Multiply every term by $s$
+$sC = R - C + 2sR$
+:::step Bring the $C$ terms together
+$sC + C = R + 2sR$
+$C(s + 1) = R(1 + 2s)$
+:::answer
+$\ans{\dfrac{C}{R} = \dfrac{2s + 1}{s + 1}}$
+Sense checks: DC gain $= \frac11 = 1$ (the integrator inside the loop forces $C = R$ in steady state). At very high frequency $\frac{2s}{s} = 2$: only the feed-forward gain 2 gets through, since $\frac1s$ has died out ✓.
+```
+
+```example Worked example 5: a loop inside a loop, with numbers
+An inner loop has forward $\dfrac1s$ and negative feedback 3. It is in series with a gain of 5, and the whole is closed with unity negative feedback. Find $C/R$.
+:::given
+Inner: $G = \dfrac1s$, $H = 3$. Series gain 5. Outer $H = 1$.
+:::find
+$C/R$.
+:::step Inner loop
+$\dfrac{1/s}{1 + 3/s} = \dfrac{1}{s + 3}$
+:::step Series with 5
+$\dfrac{5}{s + 3}$
+:::step Outer unity loop: $\dfrac{G}{1 + G}$
+$\dfrac{5/(s + 3)}{1 + 5/(s + 3)}$
+:::step Multiply top and bottom by $(s + 3)$
+$\dfrac{5}{s + 3 + 5} = \dfrac{5}{s + 8}$
+:::answer
+$\ans{\dfrac{C}{R} = \dfrac{5}{s + 8}}$. Close inner loops first; each loop just adds its loop gain into the denominator.
+```
+
+## Several inputs: superposition
+
+A real system has a reference $R$ and also disturbances $D$ (a load torque, a gust of wind, a load current). Because the system is linear, we use **superposition**: find $C$ due to $R$ alone (put $D = 0$), then $C$ due to $D$ alone (put $R = 0$), and add.
+
+![R enters a summing point, then G1; the disturbance D is added after G1; then G2 gives C, which is fed back with unity feedback](fig:ct1-disturbance-bd)
+
+**$C$ due to $R$** ($D = 0$): the forward path is $G_1G_2$, the loop gain is $G_1G_2$: $\dfrac{G_1G_2}{1 + G_1G_2}R$.
+
+**$C$ due to $D$** ($R = 0$): now the "input" is $D$. From $D$ to $C$ the forward path is only $G_2$. The loop is still the same loop (round $G_2$, the feedback, the $-$ sign and $G_1$), so the loop gain is still $G_1G_2$: $\dfrac{G_2}{1 + G_1G_2}D$.
+
+```formula
+For a loop with $G_1$ before the point where $D$ enters and $G_2$ after it (unity feedback):
 $$C = \frac{G_1G_2}{1 + G_1G_2}R + \frac{G_2}{1 + G_1G_2}D$$
-A large $G_1$ makes the disturbance term small: feedback rejects disturbances (Topic 6).
+Rule of thumb: each input sees "its own forward path over the same $1 + \text{loop gain}$".
+```
+
+```example Worked example 6: how much of a disturbance gets through
+$G_1 = 10$ (a controller), $G_2 = \dfrac{1}{s + 1}$ (a plant). A unit step disturbance $D$ enters between them. Find the steady change in $C$ with and without feedback.
+:::given
+$G_1 = 10$, $G_2 = \dfrac{1}{s + 1}$, $D$ = unit step.
+:::find
+Steady-state effect of $D$ on $C$.
+:::step Without feedback, $D$ passes through $G_2$ alone; its DC gain:
+$G_2(0) = 1$, so $C$ changes by 1
+:::step With feedback: DC value of $\dfrac{G_2}{1 + G_1G_2}$
+$\dfrac{1}{1 + 10\times1} = \dfrac{1}{11} = 0.091$
+:::answer
+Without feedback the disturbance moves the output by 1; with feedback only by $\ans{0.091}$.
+A larger $G_1$ (the part **before** the disturbance) shrinks it further: this is disturbance rejection (topic 6).
+```
 
 ## How the exam asks it
 
-- Series: multiply. Parallel: add. Loop: $\dfrac{G}{1 \pm GH}$ (+ for negative feedback). Error: $\dfrac{E}{R} = \dfrac{1}{1 + GH}$.
-- Moving a summing point past $G$ backwards adds $1/G$; moving a take-off point past $G$ backwards adds $G$ (and the reverse for forwards).
-- Order: series, parallel, inner loops, then move points.
-- Several inputs: superposition.
+```remember
+- Series: multiply. Parallel: add. Loop: $\dfrac{G}{1 \pm GH}$ (+ in the denominator for negative feedback). Error: $\dfrac{E}{R} = \dfrac{1}{1 + GH}$.
+- Moving a summing point back past $G$ adds $\frac1G$; forward adds $G$. Moving a take-off point back past $G$ adds $G$; forward adds $\frac1G$. Reason for all four: every output signal must stay the same.
+- Order of reduction: series, parallel, inner loops, then move points.
+- Tangled diagram: one equation per summing point.
+- Several inputs: superposition; each input sees its own forward path over the same $1 + \text{loop gain}$.
+```
 
-**Typical GATE-style question:** With $G = 10/(s+1)$ in the forward path and $H = 0.5$ in negative feedback, the closed-loop DC gain is (A) 10 (B) 1.67 (C) 2 (D) 0.5. Answer: (B), $10/(1+5)$.
+```watchout
+- Positive feedback gives $1 - GH$, not $1 + GH$.
+- Read the sign at the summing point; a "−" on the feedback input is what makes it negative feedback.
+- A take-off point copies the full signal; it does not split it in two.
+- Do not swap a summing point and a take-off point that are next to each other: the signals change.
+```
+
+**Typical GATE-style question:** With $G = \frac{10}{s+1}$ in the forward path and $H = 0.5$ in negative feedback, the closed-loop DC gain is (A) 10 (B) 1.67 (C) 2 (D) 0.5. Answer: (B), $\frac{10}{1+5}$ (Worked example 2).
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'ct1-block-diagrams') AND cs.slug = 'main'), 'ct1-bd-parts', '<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 155">
+<text x="85.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Block</text>
+<rect x="55.0" y="53.0" width="60.0" height="34.0" rx="0" stroke="#2f6bff" stroke-width="1.5" fill="#2f6bff" fill-opacity="0.12"/><text x="85.0" y="71.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">G(s)</text>
+<polyline points="25.0,70.0 55.0,70.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="55.0,70.0 47.7,73.3 47.7,66.7" fill="currentColor"/>
+<polyline points="115.0,70.0 148.0,70.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="148.0,70.0 140.7,73.3 140.7,66.7" fill="currentColor"/>
+<text x="28.0" y="56.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">X</text>
+<text x="142.0" y="56.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">GX</text>
+<text x="85.0" y="112.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">output = G × input</text>
+<text x="255.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Arrow (signal line)</text>
+<polyline points="195.0,70.0 315.0,70.0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><polygon points="315.0,70.0 307.7,73.3 307.7,66.7" fill="currentColor"/>
+<text x="255.0" y="56.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">X</text>
+<text x="255.0" y="112.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">carries X one way only</text>
+<text x="425.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Summing point</text>
+<circle cx="425.0" cy="70.0" r="11.0" stroke="#d9822b" stroke-width="1.5" fill="none"/>
+<text x="408.0" y="61.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="434.0" y="89.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<polyline points="365.0,70.0 414.0,70.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="414.0,70.0 406.7,73.3 406.7,66.7" fill="currentColor"/>
+<text x="372.0" y="56.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">A</text>
+<polyline points="425.0,110.0 425.0,81.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="425.0,81.0 428.3,88.3 421.7,88.3" fill="currentColor"/>
+<text x="437.0" y="112.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">B</text>
+<polyline points="436.0,70.0 492.0,70.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="492.0,70.0 484.7,73.3 484.7,66.7" fill="currentColor"/>
+<text x="478.0" y="56.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">A − B</text>
+<text x="425.0" y="140.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">adds or subtracts, by the signs</text>
+<text x="600.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Take-off point</text>
+<polyline points="540.0,70.0 665.0,70.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="665.0,70.0 657.7,73.3 657.7,66.7" fill="currentColor"/>
+<circle cx="590.0" cy="70.0" r="4" fill="#1f9d55"/>
+<polyline points="590.0,70.0 590.0,112.0" fill="none" stroke="#1f9d55" stroke-width="1.6" stroke-linejoin="round"/><polygon points="590.0,112.0 586.7,104.7 593.3,104.7" fill="#1f9d55"/>
+<text x="550.0" y="56.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">X</text>
+<text x="655.0" y="56.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">X</text>
+<text x="602.0" y="112.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">X</text>
+<text x="600.0" y="140.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">copies X; X is not used up</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'ct1-block-diagrams') AND cs.slug = 'main'), 'ct1-series-parallel-loop', '<svg xmlns="http://www.w3.org/2000/svg" width="660" viewBox="0 0 660 385">
+<text x="20.0" y="20.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="600">1. Series (cascade): multiply</text>
+<rect x="95.0" y="43.0" width="50.0" height="34.0" rx="0" stroke="#2f6bff" stroke-width="1.5" fill="#2f6bff" fill-opacity="0.12"/><text x="120.0" y="61.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">G₁</text>
+<rect x="195.0" y="43.0" width="50.0" height="34.0" rx="0" stroke="#2f6bff" stroke-width="1.5" fill="#2f6bff" fill-opacity="0.12"/><text x="220.0" y="61.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">G₂</text>
+<polyline points="40.0,60.0 95.0,60.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="95.0,60.0 87.7,63.3 87.7,56.7" fill="currentColor"/>
+<polyline points="145.0,60.0 195.0,60.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="195.0,60.0 187.7,63.3 187.7,56.7" fill="currentColor"/>
+<polyline points="245.0,60.0 300.0,60.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="300.0,60.0 292.7,63.3 292.7,56.7" fill="currentColor"/>
+<text x="48.0" y="46.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">X</text>
+<text x="170.0" y="46.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">G₁X</text>
+<text x="292.0" y="46.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">G₂G₁X</text>
+<text x="370.0" y="60.0" font-size="22" text-anchor="middle" dominant-baseline="middle" fill="currentColor">⇒</text>
+<rect x="480.0" y="43.0" width="80.0" height="34.0" rx="0" stroke="#8e4ec6" stroke-width="1.5" fill="#8e4ec6" fill-opacity="0.12"/><text x="520.0" y="61.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">G₁G₂</text>
+<polyline points="440.0,60.0 480.0,60.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="480.0,60.0 472.7,63.3 472.7,56.7" fill="currentColor"/>
+<polyline points="560.0,60.0 620.0,60.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="620.0,60.0 612.7,63.3 612.7,56.7" fill="currentColor"/>
+<text x="20.0" y="115.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="600">2. Parallel (same input, outputs added): add</text>
+<line x1="40.0" y1="190.0" x2="90.0" y2="190.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="90.0" cy="190.0" r="3.5" fill="currentColor"/>
+<rect x="145.0" y="138.0" width="50.0" height="34.0" rx="0" stroke="#2f6bff" stroke-width="1.5" fill="#2f6bff" fill-opacity="0.12"/><text x="170.0" y="156.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">G₁</text>
+<rect x="145.0" y="208.0" width="50.0" height="34.0" rx="0" stroke="#2f6bff" stroke-width="1.5" fill="#2f6bff" fill-opacity="0.12"/><text x="170.0" y="226.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">G₂</text>
+<polyline points="90.0,190.0 90.0,155.0 145.0,155.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="145.0,155.0 137.7,158.3 137.7,151.7" fill="currentColor"/>
+<polyline points="90.0,190.0 90.0,225.0 145.0,225.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="145.0,225.0 137.7,228.3 137.7,221.7" fill="currentColor"/>
+<circle cx="260.0" cy="190.0" r="11.0" stroke="currentColor" stroke-width="1.5" fill="none"/>
+<text x="269.0" y="172.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="269.0" y="209.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">±</text>
+<polyline points="195.0,155.0 260.0,155.0 260.0,179.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="260.0,179.0 256.7,171.7 263.3,171.7" fill="currentColor"/>
+<polyline points="195.0,225.0 260.0,225.0 260.0,201.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="260.0,201.0 263.3,208.3 256.7,208.3" fill="currentColor"/>
+<polyline points="271.0,190.0 310.0,190.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="310.0,190.0 302.7,193.3 302.7,186.7" fill="currentColor"/>
+<text x="48.0" y="176.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">X</text>
+<text x="370.0" y="190.0" font-size="22" text-anchor="middle" dominant-baseline="middle" fill="currentColor">⇒</text>
+<rect x="475.0" y="173.0" width="90.0" height="34.0" rx="0" stroke="#8e4ec6" stroke-width="1.5" fill="#8e4ec6" fill-opacity="0.12"/><text x="520.0" y="191.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">G₁ ± G₂</text>
+<polyline points="440.0,190.0 475.0,190.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="475.0,190.0 467.7,193.3 467.7,186.7" fill="currentColor"/>
+<polyline points="565.0,190.0 620.0,190.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="620.0,190.0 612.7,193.3 612.7,186.7" fill="currentColor"/>
+<text x="20.0" y="262.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="600">3. Feedback loop: forward over (1 + loop)</text>
+<circle cx="90.0" cy="310.0" r="11.0" stroke="currentColor" stroke-width="1.5" fill="none"/>
+<text x="73.0" y="301.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="99.0" y="329.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<rect x="155.0" y="293.0" width="50.0" height="34.0" rx="0" stroke="#2f6bff" stroke-width="1.5" fill="#2f6bff" fill-opacity="0.12"/><text x="180.0" y="311.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">G</text>
+<rect x="155.0" y="348.0" width="50.0" height="34.0" rx="0" stroke="#d9822b" stroke-width="1.5" fill="#d9822b" fill-opacity="0.12"/><text x="180.0" y="366.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">H</text>
+<polyline points="30.0,310.0 79.0,310.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="79.0,310.0 71.7,313.3 71.7,306.7" fill="currentColor"/>
+<polyline points="101.0,310.0 155.0,310.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="155.0,310.0 147.7,313.3 147.7,306.7" fill="currentColor"/>
+<polyline points="205.0,310.0 310.0,310.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="310.0,310.0 302.7,313.3 302.7,306.7" fill="currentColor"/>
+<circle cx="265.0" cy="310.0" r="3.5" fill="currentColor"/>
+<polyline points="265.0,310.0 265.0,365.0 205.0,365.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="205.0,365.0 212.3,361.7 212.3,368.3" fill="currentColor"/>
+<polyline points="155.0,365.0 90.0,365.0 90.0,321.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="90.0,321.0 93.3,328.3 86.7,328.3" fill="currentColor"/>
+<text x="36.0" y="296.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">R</text>
+<text x="300.0" y="296.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">C</text>
+<text x="370.0" y="310.0" font-size="22" text-anchor="middle" dominant-baseline="middle" fill="currentColor">⇒</text>
+<rect x="460.0" y="293.0" width="120.0" height="34.0" rx="0" stroke="#8e4ec6" stroke-width="1.5" fill="#8e4ec6" fill-opacity="0.12"/><text x="520.0" y="311.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">G / (1 + GH)</text>
+<polyline points="440.0,310.0 460.0,310.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="460.0,310.0 452.7,313.3 452.7,306.7" fill="currentColor"/>
+<polyline points="580.0,310.0 620.0,310.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="620.0,310.0 612.7,313.3 612.7,306.7" fill="currentColor"/>
+<text x="520.0" y="350.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(1 − GH for positive feedback)</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'ct1-block-diagrams') AND cs.slug = 'main'), 'ct1-feedback-loop', '<svg xmlns="http://www.w3.org/2000/svg" width="520" viewBox="0 0 520 160">
 <circle cx="120.0" cy="60.0" r="11" fill="none" stroke="currentColor" stroke-width="1.4"/>
 <text x="103.0" y="51.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
@@ -501,7 +1863,123 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <polyline points="220.0,125.0 120.0,125.0 120.0,71.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
 <polygon points="120.0,71.0 122.9,77.4 117.1,77.4" fill="currentColor"/>
 </svg>
-', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'ct1-block-diagrams') AND cs.slug = 'main'), 'ct1-move-sum-back', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 185">
+<text x="345.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Move a summing point BACK, from after G to before G: add 1/G in the side input</text>
+<text x="170.0" y="40.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="600">before</text>
+<text x="520.0" y="40.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="600">after</text>
+<line x1="345.0" y1="35.0" x2="345.0" y2="150.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="87.0" y="63.0" width="46.0" height="34.0" rx="0" stroke="#2f6bff" stroke-width="1.5" fill="#2f6bff" fill-opacity="0.12"/><text x="110.0" y="81.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">G</text>
+<circle cx="210.0" cy="80.0" r="11.0" stroke="currentColor" stroke-width="1.5" fill="none"/>
+<text x="193.0" y="71.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="219.0" y="99.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">±</text>
+<polyline points="30.0,80.0 87.0,80.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="87.0,80.0 79.7,83.3 79.7,76.7" fill="currentColor"/>
+<polyline points="133.0,80.0 199.0,80.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="199.0,80.0 191.7,83.3 191.7,76.7" fill="currentColor"/>
+<polyline points="221.0,80.0 300.0,80.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="300.0,80.0 292.7,83.3 292.7,76.7" fill="currentColor"/>
+<polyline points="210.0,130.0 210.0,91.0" fill="none" stroke="#d9822b" stroke-width="1.6" stroke-linejoin="round"/><polygon points="210.0,91.0 213.3,98.3 206.7,98.3" fill="#d9822b"/>
+<text x="34.0" y="67.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">X</text>
+<text x="222.0" y="130.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#d9822b" font-style="italic">Y</text>
+<text x="290.0" y="67.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">Z</text>
+<circle cx="440.0" cy="80.0" r="11.0" stroke="currentColor" stroke-width="1.5" fill="none"/>
+<text x="423.0" y="71.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="449.0" y="99.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">±</text>
+<rect x="517.0" y="63.0" width="46.0" height="34.0" rx="0" stroke="#2f6bff" stroke-width="1.5" fill="#2f6bff" fill-opacity="0.12"/><text x="540.0" y="81.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">G</text>
+<rect x="417.0" y="113.0" width="46.0" height="34.0" rx="0" stroke="#d9822b" stroke-width="1.5" fill="#d9822b" fill-opacity="0.12"/><text x="440.0" y="131.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">1/G</text>
+<polyline points="375.0,80.0 429.0,80.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="429.0,80.0 421.7,83.3 421.7,76.7" fill="currentColor"/>
+<polyline points="451.0,80.0 517.0,80.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="517.0,80.0 509.7,83.3 509.7,76.7" fill="currentColor"/>
+<polyline points="563.0,80.0 650.0,80.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="650.0,80.0 642.7,83.3 642.7,76.7" fill="currentColor"/>
+<polyline points="510.0,130.0 463.0,130.0" fill="none" stroke="#d9822b" stroke-width="1.6" stroke-linejoin="round"/><polygon points="463.0,130.0 470.3,126.7 470.3,133.3" fill="#d9822b"/>
+<polyline points="417.0,130.0 400.0,130.0 400.0,104.0 440.0,104.0 440.0,91.0" fill="none" stroke="#d9822b" stroke-width="1.6" stroke-linejoin="round"/><polygon points="440.0,91.0 443.3,98.3 436.7,98.3" fill="#d9822b"/>
+<text x="380.0" y="67.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">X</text>
+<text x="518.0" y="130.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#d9822b" font-style="italic">Y</text>
+<text x="640.0" y="67.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">Z</text>
+<text x="345.0" y="168.0" font-size="11.5" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">Before: Z = GX ± Y.     After: Z = G(X ± Y/G) = GX ± Y.     Same Z ✓</text>
+</svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'ct1-block-diagrams') AND cs.slug = 'main'), 'ct1-move-sum-fwd', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 185">
+<text x="345.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Move a summing point FORWARD, from before G to after G: add G in the side input</text>
+<text x="170.0" y="40.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="600">before</text>
+<text x="520.0" y="40.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="600">after</text>
+<line x1="345.0" y1="35.0" x2="345.0" y2="150.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 4"/>
+<circle cx="90.0" cy="80.0" r="11.0" stroke="currentColor" stroke-width="1.5" fill="none"/>
+<text x="73.0" y="71.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="99.0" y="99.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">±</text>
+<rect x="167.0" y="63.0" width="46.0" height="34.0" rx="0" stroke="#2f6bff" stroke-width="1.5" fill="#2f6bff" fill-opacity="0.12"/><text x="190.0" y="81.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">G</text>
+<polyline points="25.0,80.0 79.0,80.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="79.0,80.0 71.7,83.3 71.7,76.7" fill="currentColor"/>
+<polyline points="101.0,80.0 167.0,80.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="167.0,80.0 159.7,83.3 159.7,76.7" fill="currentColor"/>
+<polyline points="213.0,80.0 300.0,80.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="300.0,80.0 292.7,83.3 292.7,76.7" fill="currentColor"/>
+<polyline points="90.0,130.0 90.0,91.0" fill="none" stroke="#d9822b" stroke-width="1.6" stroke-linejoin="round"/><polygon points="90.0,91.0 93.3,98.3 86.7,98.3" fill="#d9822b"/>
+<text x="30.0" y="67.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">X</text>
+<text x="102.0" y="130.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#d9822b" font-style="italic">Y</text>
+<text x="290.0" y="67.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">Z</text>
+<rect x="437.0" y="63.0" width="46.0" height="34.0" rx="0" stroke="#2f6bff" stroke-width="1.5" fill="#2f6bff" fill-opacity="0.12"/><text x="460.0" y="81.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">G</text>
+<circle cx="560.0" cy="80.0" r="11.0" stroke="currentColor" stroke-width="1.5" fill="none"/>
+<text x="543.0" y="71.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="569.0" y="99.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">±</text>
+<rect x="467.0" y="113.0" width="46.0" height="34.0" rx="0" stroke="#d9822b" stroke-width="1.5" fill="#d9822b" fill-opacity="0.12"/><text x="490.0" y="131.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">G</text>
+<polyline points="380.0,80.0 437.0,80.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="437.0,80.0 429.7,83.3 429.7,76.7" fill="currentColor"/>
+<polyline points="483.0,80.0 549.0,80.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="549.0,80.0 541.7,83.3 541.7,76.7" fill="currentColor"/>
+<polyline points="571.0,80.0 650.0,80.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="650.0,80.0 642.7,83.3 642.7,76.7" fill="currentColor"/>
+<polyline points="420.0,130.0 467.0,130.0" fill="none" stroke="#d9822b" stroke-width="1.6" stroke-linejoin="round"/><polygon points="467.0,130.0 459.7,133.3 459.7,126.7" fill="#d9822b"/>
+<polyline points="513.0,130.0 560.0,130.0 560.0,91.0" fill="none" stroke="#d9822b" stroke-width="1.6" stroke-linejoin="round"/><polygon points="560.0,91.0 563.3,98.3 556.7,98.3" fill="#d9822b"/>
+<text x="384.0" y="67.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">X</text>
+<text x="416.0" y="130.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#d9822b" font-style="italic">Y</text>
+<text x="640.0" y="67.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">Z</text>
+<text x="345.0" y="168.0" font-size="11.5" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">Before: Z = G(X ± Y) = GX ± GY.     After: Z = GX ± GY.     Same Z ✓</text>
+</svg>
+', 5) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'ct1-block-diagrams') AND cs.slug = 'main'), 'ct1-move-take-back', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 185">
+<text x="345.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Move a take-off point BACK, from after G to before G: add G in the taken-off line</text>
+<text x="170.0" y="40.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="600">before</text>
+<text x="520.0" y="40.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="600">after</text>
+<line x1="345.0" y1="35.0" x2="345.0" y2="150.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="87.0" y="63.0" width="46.0" height="34.0" rx="0" stroke="#2f6bff" stroke-width="1.5" fill="#2f6bff" fill-opacity="0.12"/><text x="110.0" y="81.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">G</text>
+<polyline points="30.0,80.0 87.0,80.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="87.0,80.0 79.7,83.3 79.7,76.7" fill="currentColor"/>
+<polyline points="133.0,80.0 300.0,80.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="300.0,80.0 292.7,83.3 292.7,76.7" fill="currentColor"/>
+<circle cx="220.0" cy="80.0" r="4" fill="#1f9d55"/>
+<polyline points="220.0,80.0 220.0,130.0" fill="none" stroke="#1f9d55" stroke-width="1.6" stroke-linejoin="round"/><polygon points="220.0,130.0 216.7,122.7 223.3,122.7" fill="#1f9d55"/>
+<text x="34.0" y="67.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">X</text>
+<text x="290.0" y="67.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">Z</text>
+<text x="232.0" y="126.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-style="italic">B</text>
+<rect x="517.0" y="63.0" width="46.0" height="34.0" rx="0" stroke="#2f6bff" stroke-width="1.5" fill="#2f6bff" fill-opacity="0.12"/><text x="540.0" y="81.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">G</text>
+<rect x="517.0" y="113.0" width="46.0" height="34.0" rx="0" stroke="#1f9d55" stroke-width="1.5" fill="#1f9d55" fill-opacity="0.12"/><text x="540.0" y="131.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">G</text>
+<polyline points="380.0,80.0 517.0,80.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="517.0,80.0 509.7,83.3 509.7,76.7" fill="currentColor"/>
+<polyline points="563.0,80.0 650.0,80.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="650.0,80.0 642.7,83.3 642.7,76.7" fill="currentColor"/>
+<circle cx="450.0" cy="80.0" r="4" fill="#1f9d55"/>
+<polyline points="450.0,80.0 450.0,130.0 517.0,130.0" fill="none" stroke="#1f9d55" stroke-width="1.6" stroke-linejoin="round"/><polygon points="517.0,130.0 509.7,133.3 509.7,126.7" fill="#1f9d55"/>
+<polyline points="563.0,130.0 620.0,130.0" fill="none" stroke="#1f9d55" stroke-width="1.6" stroke-linejoin="round"/><polygon points="620.0,130.0 612.7,133.3 612.7,126.7" fill="#1f9d55"/>
+<text x="384.0" y="67.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">X</text>
+<text x="640.0" y="67.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">Z</text>
+<text x="630.0" y="130.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-style="italic">B</text>
+<text x="345.0" y="168.0" font-size="11.5" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">Before: B = Z = GX.     After: B = G × X = GX.     Same B, and Z is untouched ✓</text>
+</svg>
+', 6) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'ct1-block-diagrams') AND cs.slug = 'main'), 'ct1-move-take-fwd', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 185">
+<text x="345.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Move a take-off point FORWARD, from before G to after G: add 1/G in the taken-off line</text>
+<text x="170.0" y="40.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="600">before</text>
+<text x="520.0" y="40.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="600">after</text>
+<line x1="345.0" y1="35.0" x2="345.0" y2="150.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="167.0" y="63.0" width="46.0" height="34.0" rx="0" stroke="#2f6bff" stroke-width="1.5" fill="#2f6bff" fill-opacity="0.12"/><text x="190.0" y="81.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">G</text>
+<polyline points="30.0,80.0 167.0,80.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="167.0,80.0 159.7,83.3 159.7,76.7" fill="currentColor"/>
+<polyline points="213.0,80.0 300.0,80.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="300.0,80.0 292.7,83.3 292.7,76.7" fill="currentColor"/>
+<circle cx="100.0" cy="80.0" r="4" fill="#1f9d55"/>
+<polyline points="100.0,80.0 100.0,130.0" fill="none" stroke="#1f9d55" stroke-width="1.6" stroke-linejoin="round"/><polygon points="100.0,130.0 96.7,122.7 103.3,122.7" fill="#1f9d55"/>
+<text x="34.0" y="67.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">X</text>
+<text x="290.0" y="67.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">Z</text>
+<text x="112.0" y="126.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-style="italic">B</text>
+<rect x="437.0" y="63.0" width="46.0" height="34.0" rx="0" stroke="#2f6bff" stroke-width="1.5" fill="#2f6bff" fill-opacity="0.12"/><text x="460.0" y="81.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">G</text>
+<rect x="487.0" y="113.0" width="46.0" height="34.0" rx="0" stroke="#1f9d55" stroke-width="1.5" fill="#1f9d55" fill-opacity="0.12"/><text x="510.0" y="131.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">1/G</text>
+<polyline points="380.0,80.0 437.0,80.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="437.0,80.0 429.7,83.3 429.7,76.7" fill="currentColor"/>
+<polyline points="483.0,80.0 650.0,80.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="650.0,80.0 642.7,83.3 642.7,76.7" fill="currentColor"/>
+<circle cx="580.0" cy="80.0" r="4" fill="#1f9d55"/>
+<polyline points="580.0,80.0 580.0,130.0 533.0,130.0" fill="none" stroke="#1f9d55" stroke-width="1.6" stroke-linejoin="round"/><polygon points="533.0,130.0 540.3,126.7 540.3,133.3" fill="#1f9d55"/>
+<polyline points="487.0,130.0 440.0,130.0" fill="none" stroke="#1f9d55" stroke-width="1.6" stroke-linejoin="round"/><polygon points="440.0,130.0 447.3,126.7 447.3,133.3" fill="#1f9d55"/>
+<text x="384.0" y="67.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">X</text>
+<text x="640.0" y="67.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">Z</text>
+<text x="432.0" y="130.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#1f9d55" font-style="italic">B</text>
+<text x="345.0" y="168.0" font-size="11.5" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">Before: B = X.     After: B = (GX) × (1/G) = X.     Same B ✓</text>
+</svg>
+', 7) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'ct1-block-diagrams') AND cs.slug = 'main'), 'ct1-two-loops', '<svg xmlns="http://www.w3.org/2000/svg" width="640" viewBox="0 0 640 190">
 <circle cx="90.0" cy="90.0" r="11" fill="none" stroke="currentColor" stroke-width="1.4"/>
 <text x="73.0" y="81.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
@@ -544,22 +2022,175 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <polyline points="237.0,150.0 90.0,150.0 90.0,101.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
 <polygon points="90.0,101.0 92.9,107.4 87.1,107.4" fill="currentColor"/>
 </svg>
-', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+', 8) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'ct1-block-diagrams') AND cs.slug = 'main'), 'ct1-reduce-steps', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 505">
+<text x="15.0" y="18.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="600">Step 1: move the H₁ take-off point from before G₃ to after G₃ (add 1/G₃)</text>
+<circle cx="70.0" cy="100.0" r="11.0" stroke="currentColor" stroke-width="1.5" fill="none"/>
+<text x="53.0" y="91.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="79.0" y="119.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<rect x="128.0" y="83.0" width="44.0" height="34.0" rx="0" stroke="currentColor" stroke-width="1.5" fill="none"/><text x="150.0" y="101.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">G₁</text>
+<circle cx="230.0" cy="100.0" r="11.0" stroke="currentColor" stroke-width="1.5" fill="none"/>
+<text x="213.0" y="91.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="239.0" y="82.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<rect x="288.0" y="83.0" width="44.0" height="34.0" rx="0" stroke="currentColor" stroke-width="1.5" fill="none"/><text x="310.0" y="101.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">G₂</text>
+<rect x="378.0" y="83.0" width="44.0" height="34.0" rx="0" stroke="currentColor" stroke-width="1.5" fill="none"/><text x="400.0" y="101.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">G₃</text>
+<polyline points="20.0,100.0 59.0,100.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="59.0,100.0 51.7,103.3 51.7,96.7" fill="currentColor"/>
+<polyline points="81.0,100.0 128.0,100.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="128.0,100.0 120.7,103.3 120.7,96.7" fill="currentColor"/>
+<polyline points="172.0,100.0 219.0,100.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="219.0,100.0 211.7,103.3 211.7,96.7" fill="currentColor"/>
+<polyline points="241.0,100.0 288.0,100.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="288.0,100.0 280.7,103.3 280.7,96.7" fill="currentColor"/>
+<polyline points="332.0,100.0 378.0,100.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="378.0,100.0 370.7,103.3 370.7,96.7" fill="currentColor"/>
+<polyline points="422.0,100.0 560.0,100.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="560.0,100.0 552.7,103.3 552.7,96.7" fill="currentColor"/>
+<text x="26.0" y="87.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">R</text>
+<text x="552.0" y="87.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">C</text>
+<circle cx="470.0" cy="100.0" r="3.5" fill="currentColor"/>
+<rect x="318.0" y="41.0" width="44.0" height="34.0" rx="0" stroke="#d9822b" stroke-width="1.5" fill="#d9822b" fill-opacity="0.12"/><text x="340.0" y="59.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">H₂</text>
+<polyline points="470.0,100.0 470.0,58.0 362.0,58.0" fill="none" stroke="#d9822b" stroke-width="1.6" stroke-linejoin="round"/><polygon points="362.0,58.0 369.3,54.7 369.3,61.3" fill="#d9822b"/>
+<polyline points="318.0,58.0 230.0,58.0 230.0,89.0" fill="none" stroke="#d9822b" stroke-width="1.6" stroke-linejoin="round"/><polygon points="230.0,89.0 226.7,81.7 233.3,81.7" fill="#d9822b"/>
+<circle cx="510.0" cy="100.0" r="3.5" fill="currentColor"/>
+<rect x="258.0" y="128.0" width="64.0" height="34.0" rx="0" stroke="#1f9d55" stroke-width="1.5" fill="#1f9d55" fill-opacity="0.12"/><text x="290.0" y="146.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">H₁/G₃</text>
+<polyline points="510.0,100.0 510.0,145.0 322.0,145.0" fill="none" stroke="#1f9d55" stroke-width="1.6" stroke-linejoin="round"/><polygon points="322.0,145.0 329.3,141.7 329.3,148.3" fill="#1f9d55"/>
+<polyline points="258.0,145.0 70.0,145.0 70.0,111.0" fill="none" stroke="#1f9d55" stroke-width="1.6" stroke-linejoin="round"/><polygon points="70.0,111.0 73.3,118.3 66.7,118.3" fill="#1f9d55"/>
+<text x="605.0" y="130.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">now both loops</text>
+<text x="605.0" y="145.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">start at C</text>
+<text x="15.0" y="197.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="600">Step 2: close the inner loop (G₂G₃ with H₂)</text>
+<circle cx="70.0" cy="235.0" r="11.0" stroke="currentColor" stroke-width="1.5" fill="none"/>
+<text x="53.0" y="226.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="79.0" y="254.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<rect x="128.0" y="218.0" width="44.0" height="34.0" rx="0" stroke="currentColor" stroke-width="1.5" fill="none"/><text x="150.0" y="236.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">G₁</text>
+<rect x="240.0" y="218.0" width="180.0" height="34.0" rx="0" stroke="#8e4ec6" stroke-width="1.5" fill="#8e4ec6" fill-opacity="0.12"/><text x="330.0" y="236.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">G₂G₃ / (1 + G₂G₃H₂)</text>
+<polyline points="20.0,235.0 59.0,235.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="59.0,235.0 51.7,238.3 51.7,231.7" fill="currentColor"/>
+<polyline points="81.0,235.0 128.0,235.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="128.0,235.0 120.7,238.3 120.7,231.7" fill="currentColor"/>
+<polyline points="172.0,235.0 240.0,235.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="240.0,235.0 232.7,238.3 232.7,231.7" fill="currentColor"/>
+<polyline points="420.0,235.0 560.0,235.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="560.0,235.0 552.7,238.3 552.7,231.7" fill="currentColor"/>
+<text x="26.0" y="222.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">R</text>
+<text x="552.0" y="222.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">C</text>
+<circle cx="500.0" cy="235.0" r="3.5" fill="currentColor"/>
+<rect x="258.0" y="263.0" width="64.0" height="34.0" rx="0" stroke="#1f9d55" stroke-width="1.5" fill="#1f9d55" fill-opacity="0.12"/><text x="290.0" y="281.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">H₁/G₃</text>
+<polyline points="500.0,235.0 500.0,280.0 322.0,280.0" fill="none" stroke="#1f9d55" stroke-width="1.6" stroke-linejoin="round"/><polygon points="322.0,280.0 329.3,276.7 329.3,283.3" fill="#1f9d55"/>
+<polyline points="258.0,280.0 70.0,280.0 70.0,246.0" fill="none" stroke="#1f9d55" stroke-width="1.6" stroke-linejoin="round"/><polygon points="70.0,246.0 73.3,253.3 66.7,253.3" fill="#1f9d55"/>
+<text x="15.0" y="317.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="600">Step 3: series blocks multiply; one loop is left</text>
+<circle cx="70.0" cy="355.0" r="11.0" stroke="currentColor" stroke-width="1.5" fill="none"/>
+<text x="53.0" y="346.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="79.0" y="374.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<rect x="190.0" y="338.0" width="200.0" height="34.0" rx="0" stroke="#8e4ec6" stroke-width="1.5" fill="#8e4ec6" fill-opacity="0.12"/><text x="290.0" y="356.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">G₁G₂G₃ / (1 + G₂G₃H₂)</text>
+<polyline points="20.0,355.0 59.0,355.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="59.0,355.0 51.7,358.3 51.7,351.7" fill="currentColor"/>
+<polyline points="81.0,355.0 190.0,355.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="190.0,355.0 182.7,358.3 182.7,351.7" fill="currentColor"/>
+<polyline points="390.0,355.0 560.0,355.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="560.0,355.0 552.7,358.3 552.7,351.7" fill="currentColor"/>
+<text x="26.0" y="342.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">R</text>
+<text x="552.0" y="342.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">C</text>
+<circle cx="500.0" cy="355.0" r="3.5" fill="currentColor"/>
+<rect x="258.0" y="383.0" width="64.0" height="34.0" rx="0" stroke="#1f9d55" stroke-width="1.5" fill="#1f9d55" fill-opacity="0.12"/><text x="290.0" y="401.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">H₁/G₃</text>
+<polyline points="500.0,355.0 500.0,400.0 322.0,400.0" fill="none" stroke="#1f9d55" stroke-width="1.6" stroke-linejoin="round"/><polygon points="322.0,400.0 329.3,396.7 329.3,403.3" fill="#1f9d55"/>
+<polyline points="258.0,400.0 70.0,400.0 70.0,366.0" fill="none" stroke="#1f9d55" stroke-width="1.6" stroke-linejoin="round"/><polygon points="70.0,366.0 73.3,373.3 66.7,373.3" fill="#1f9d55"/>
+<text x="15.0" y="437.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="600">Step 4: close the last loop</text>
+<rect x="145.0" y="458.0" width="290.0" height="34.0" rx="0" stroke="#8e4ec6" stroke-width="1.5" fill="#8e4ec6" fill-opacity="0.12"/><text x="290.0" y="476.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">G₁G₂G₃ / (1 + G₂G₃H₂ + G₁G₂H₁)</text>
+<polyline points="80.0,475.0 145.0,475.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="145.0,475.0 137.7,478.3 137.7,471.7" fill="currentColor"/>
+<polyline points="435.0,475.0 520.0,475.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="520.0,475.0 512.7,478.3 512.7,471.7" fill="currentColor"/>
+<text x="86.0" y="462.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">R</text>
+<text x="512.0" y="462.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">C</text>
+</svg>
+', 9) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'ct1-block-diagrams') AND cs.slug = 'main'), 'ct1-feedforward-ex', '<svg xmlns="http://www.w3.org/2000/svg" width="520" viewBox="0 0 520 185">
+<text x="30.0" y="86.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">R</text>
+<line x1="20.0" y1="100.0" x2="80.0" y2="100.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="80.0" cy="100.0" r="3.5" fill="currentColor"/>
+<circle cx="140.0" cy="100.0" r="11.0" stroke="currentColor" stroke-width="1.5" fill="none"/>
+<text x="123.0" y="91.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="149.0" y="119.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<rect x="215.0" y="83.0" width="50.0" height="34.0" rx="0" stroke="#2f6bff" stroke-width="1.5" fill="#2f6bff" fill-opacity="0.12"/><text x="240.0" y="101.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">1/s</text>
+<circle cx="350.0" cy="100.0" r="11.0" stroke="currentColor" stroke-width="1.5" fill="none"/>
+<text x="333.0" y="91.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="359.0" y="82.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<rect x="240.0" y="23.0" width="40.0" height="34.0" rx="0" stroke="#d9822b" stroke-width="1.5" fill="#d9822b" fill-opacity="0.12"/><text x="260.0" y="41.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">2</text>
+<polyline points="80.0,100.0 129.0,100.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="129.0,100.0 121.7,103.3 121.7,96.7" fill="currentColor"/>
+<polyline points="151.0,100.0 215.0,100.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="215.0,100.0 207.7,103.3 207.7,96.7" fill="currentColor"/>
+<polyline points="265.0,100.0 339.0,100.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="339.0,100.0 331.7,103.3 331.7,96.7" fill="currentColor"/>
+<polyline points="361.0,100.0 480.0,100.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="480.0,100.0 472.7,103.3 472.7,96.7" fill="currentColor"/>
+<polyline points="80.0,100.0 80.0,40.0 240.0,40.0" fill="none" stroke="#d9822b" stroke-width="1.6" stroke-linejoin="round"/><polygon points="240.0,40.0 232.7,43.3 232.7,36.7" fill="#d9822b"/>
+<polyline points="280.0,40.0 350.0,40.0 350.0,89.0" fill="none" stroke="#d9822b" stroke-width="1.6" stroke-linejoin="round"/><polygon points="350.0,89.0 346.7,81.7 353.3,81.7" fill="#d9822b"/>
+<circle cx="430.0" cy="100.0" r="3.5" fill="currentColor"/>
+<polyline points="430.0,100.0 430.0,150.0 140.0,150.0 140.0,111.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="140.0,111.0 143.3,118.3 136.7,118.3" fill="currentColor"/>
+<text x="472.0" y="86.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">C</text>
+<text x="185.0" y="88.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">E = R − C</text>
+<text x="300.0" y="86.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">E/s</text>
+<text x="305.0" y="28.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#d9822b">2R (feed-forward)</text>
+<text x="255.0" y="172.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">one equation per summing point: E = R − C, and C = E/s + 2R</text>
+</svg>
+', 10) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'ct1-block-diagrams') AND cs.slug = 'main'), 'ct1-disturbance-bd', '<svg xmlns="http://www.w3.org/2000/svg" width="660" viewBox="0 0 660 200">
+<text x="330.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">A disturbance D entering between G₁ and G₂ (unity feedback)</text>
+<circle cx="90.0" cy="90.0" r="11.0" stroke="currentColor" stroke-width="1.5" fill="none"/>
+<text x="73.0" y="81.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="99.0" y="109.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<rect x="165.0" y="73.0" width="50.0" height="34.0" rx="0" stroke="#2f6bff" stroke-width="1.5" fill="#2f6bff" fill-opacity="0.12"/><text x="190.0" y="91.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">G₁</text>
+<circle cx="290.0" cy="90.0" r="11.0" stroke="#e5484d" stroke-width="1.5" fill="none"/>
+<text x="273.0" y="81.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="299.0" y="72.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<rect x="365.0" y="73.0" width="50.0" height="34.0" rx="0" stroke="#2f6bff" stroke-width="1.5" fill="#2f6bff" fill-opacity="0.12"/><text x="390.0" y="91.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">G₂</text>
+<polyline points="30.0,90.0 79.0,90.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="79.0,90.0 71.7,93.3 71.7,86.7" fill="currentColor"/>
+<polyline points="101.0,90.0 165.0,90.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="165.0,90.0 157.7,93.3 157.7,86.7" fill="currentColor"/>
+<polyline points="215.0,90.0 279.0,90.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="279.0,90.0 271.7,93.3 271.7,86.7" fill="currentColor"/>
+<polyline points="301.0,90.0 365.0,90.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="365.0,90.0 357.7,93.3 357.7,86.7" fill="currentColor"/>
+<polyline points="415.0,90.0 540.0,90.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="540.0,90.0 532.7,93.3 532.7,86.7" fill="currentColor"/>
+<polyline points="290.0,40.0 290.0,79.0" fill="none" stroke="#e5484d" stroke-width="1.6" stroke-linejoin="round"/><polygon points="290.0,79.0 286.7,71.7 293.3,71.7" fill="#e5484d"/>
+<text x="36.0" y="77.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">R</text>
+<text x="532.0" y="77.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">C</text>
+<text x="302.0" y="40.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">D (load torque, wind, load current)</text>
+<circle cx="480.0" cy="90.0" r="3.5" fill="currentColor"/>
+<polyline points="480.0,90.0 480.0,140.0 90.0,140.0 90.0,101.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="90.0,101.0 93.3,108.3 86.7,108.3" fill="currentColor"/>
+<text x="140.0" y="78.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">E</text>
+<text x="330.0" y="170.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">C = [G₁G₂/(1 + G₁G₂)] R + [G₂/(1 + G₁G₂)] D</text>
+<text x="330.0" y="185.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">a big G₁ (before the disturbance) shrinks the D term</text>
+</svg>
+', 11) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'ct1-signal-flow-graphs'), 1, 'Signal flow graphs and Mason''s gain formula', '## A lighter drawing: the signal flow graph
 
-A **signal flow graph** (SFG) carries the same information as a block diagram, drawn with dots and arrows only. Its great advantage is **Mason''s gain formula**, which gives the overall transfer function in one step, without redrawing.
+A block diagram has boxes, circles and dots. Drawing and redrawing it during a reduction takes time, and every move risks a mistake. In 1953 S. J. Mason suggested a lighter drawing, the **signal flow graph** (SFG), with only **dots and arrows**. It carries exactly the same information. Its great gift is **Mason''s gain formula**, which gives the overall transfer function in one step, with no redrawing at all.
+
+Think of a city map. A block diagram is a detailed map with every building drawn. A signal flow graph is the metro map: just stations (dots) and lines (arrows). For finding your way, the metro map is quicker.
+
+## Nodes and branches
+
+![Left: a block G between x1 and x2 becomes a branch of gain G from node x1 to node x2. Right: node x3 receives a·x1 and b·x2, so x3 = a x1 + b x2; its outgoing branch c does not change x3](fig:ct1-sfg-node-rule)
+
+Two rules run the whole graph:
+
+1. **A branch multiplies.** A branch of gain $G$ from node $x_1$ to node $x_2$ sends $G\,x_1$ to $x_2$. (Same as a block.)
+2. **A node adds what comes in.** The value of a node is the **sum of all signals arriving** at it. Branches **leaving** a node do not change it; they just carry copies onward. (So every node is a summing point and a take-off point at once.)
 
 ```definition
 - **Node** (a small circle): a signal (a variable). The signal at a node = **sum of all signals arriving** at it.
-- **Branch:** an arrow from one node to another, with a **gain (transmittance)** written on it. The signal arriving = gain × signal at the starting node.
+- **Branch:** an arrow from one node to another, with a **gain (transmittance)** written on it. The signal arriving = gain × signal at the starting node. Signals flow only in the arrow''s direction.
 - **Input node (source):** only outgoing branches. **Output node (sink):** only incoming branches (a unit branch is often added to make one).
 - **Path:** a chain of branches followed in the arrow direction, passing through no node twice.
 - **Forward path:** a path from the input node to the output node. **Forward path gain** $P_k$ = product of its branch gains.
-- **Loop:** a path that starts and ends at the same node, passing no other node twice. **Loop gain** $L$ = product of its branch gains.
+- **Loop:** a path that starts and ends at the same node, passing no other node twice. **Loop gain** $L$ = product of its branch gains. (A **self-loop** is a single branch from a node back to itself.)
 - **Non-touching loops:** loops that share **no node**.
 ```
 
-A block diagram turns into an SFG by making every signal (each summing point output and each take-off point) a node and every block a branch; a minus sign at a summing point goes into the branch gain (for example $-H$).
+## From a block diagram to a signal flow graph
+
+![A single-loop block diagram and its signal flow graph: nodes R, E, C and an output copy of C; branches 1, G, 1, and a feedback branch −H from C back to E](fig:ct1-bd-to-sfg)
+
+The recipe:
+
+1. Make a **node** for the input, for the output, for every summing-point output, and for every signal between blocks.
+2. Make every **block** a **branch** with the block''s gain.
+3. Put the **sign** of a summing-point input into the branch gain. The feedback $H$ entering with a "−" becomes a branch of gain $-H$.
+4. A take-off point needs nothing special: just draw several branches leaving the same node.
+5. If the output node has branches leaving it (feedback), add a **unit branch** to a fresh output node, so that the output is a pure sink.
+
+Check the single loop above with the node rule: node $E$ receives $1\cdot R$ and $-H\cdot C$, so $E = R - HC$; node $C$ receives $G\cdot E$, so $C = GE$. These are exactly the equations of the block diagram (topic 4, Worked example 1).
+
+## Paths and loops: learning to see them
+
+Let us draw the SFG of the two-loop block diagram of topic 4 (Worked example 3). Name the signals: $e_1$ leaves the first summing point, $e_2$ leaves the second, $x$ is between $G_2$ and $G_3$, $c$ is the output.
+
+![(a) The forward path R → e1 → e2 → x → c → C in blue, gain G1G2G3. (b) Loop L1 = −G2G3H2 in red and loop L2 = −G1G2H1 in green; the G2 branch belongs to both loops](fig:ct1-sfg-paths-loops)
+
+- **Forward path:** follow the arrows from $R$ to $C$ without visiting a node twice. Only one: $P_1 = 1\cdot G_1\cdot G_2\cdot G_3\cdot 1 = G_1G_2G_3$.
+- **Loops:** start at a node, follow arrows, come back. From $e_2$: $e_2 \to x \to c \to e_2$, gain $L_1 = G_2G_3(-H_2)$. From $e_1$: $e_1 \to e_2 \to x \to e_1$, gain $L_2 = G_1G_2(-H_1)$.
+- **Do they touch?** Both pass through $e_2$ and $x$. They **touch**.
 
 ## Mason''s gain formula
 
@@ -573,78 +2204,434 @@ $$\fx{T = \frac{C(s)}{R(s)} = \frac{1}{\Delta}\sum_k P_k\,\Delta_k}$$
 
 **Signs:** loop gains are put in **with their own signs**. A negative feedback loop has a negative loop gain (for example $-GH$), so $1 - (-GH) = 1 + GH$, the familiar denominator.
 
+The formula looks like a spell. It is not. Each part can be seen from things we already know.
+
+### Why "1 − (sum of loops)": one loop
+
+For a single loop with forward gain $G$ and branch $-H$, the loop gain is $L = -GH$, and topic 4 gave $T = \frac{G}{1 + GH} = \frac{G}{1 - L}$. So the denominator is "1 minus the loop gain". Signs are already inside $L$.
+
+### Why only the sum, when loops touch
+
+In topic 4, Worked example 3, the two **touching** loops gave
+
+$$T = \frac{G_1G_2G_3}{1 + G_1G_2H_1 + G_2G_3H_2} = \frac{P_1}{1 - (L_1 + L_2)}$$
+
+Just "1 minus the sum", no product term. Mason agrees: $\Delta = 1 - (L_1 + L_2)$ because there is **no pair of non-touching loops**, and $\Delta_1 = 1$ because both loops touch the forward path. Same answer, in one line instead of four redrawings.
+
+### Why a product term, when loops do not touch
+
+Now put two loops **one after the other**, sharing no node.
+
+![Two separate feedback loops in series and their signal flow graph: loop L1 = −G1H1 on the left and loop L2 = −G2H2 on the right; multiplying out (1 + G1H1)(1 + G2H2) produces the product term G1H1G2H2](fig:ct1-mason-cascade)
+
+Block-diagram reduction: each loop closes on its own, and the two results are in series, so they multiply:
+
+$$T = \frac{G_1}{1 + G_1H_1}\times\frac{G_2}{1 + G_2H_2} = \frac{G_1G_2}{(1 + G_1H_1)(1 + G_2H_2)} = \frac{G_1G_2}{1 + G_1H_1 + G_2H_2 + G_1H_1G_2H_2}$$
+
+With $L_1 = -G_1H_1$ and $L_2 = -G_2H_2$, the bottom is $1 - L_1 - L_2 + L_1L_2$. **That last term is the "pair of non-touching loops" term.** It appears because the two loops act **independently**: each divides the signal by its own $(1 - L)$, and independent divisions multiply. Two touching loops share a node, so they are not independent and give no product.
+
+Three loops that are all separate from each other would give $(1 - L_1)(1 - L_2)(1 - L_3)$, and multiplying out produces $-L_1L_2L_3$. That is where the "− triples" term, and the alternating signs, come from.
+
+### Why $\Delta_k$: a path that a loop cannot reach
+
+![Two forward paths: P1 = G1G2 (blue) passes through the loop L1 = −G2H1 (red) on nodes b and c; P2 = G3 (green) jumps from R straight to the output and touches no loop](fig:ct1-delta-k)
+
+Here the loop $L_1$ sits on path $P_1$ only. Path $P_2$ jumps over it. Common sense (and block-diagram reduction) says the answer is "the looped path, plus the jumping path":
+
+$$T = \frac{G_1G_2}{1 + G_2H_1} + G_3$$
+
+But Mason puts the **same** $\Delta = 1 + G_2H_1$ under everything. To stop that $\Delta$ from wrongly dividing $P_2$, the numerator gives $P_2$ the factor $\Delta_2 = 1 + G_2H_1$, which cancels it:
+
+$$T = \frac{G_1G_2\cdot1 + G_3(1 + G_2H_1)}{1 + G_2H_1} = \frac{G_1G_2}{1 + G_2H_1} + G_3 \ \checkmark$$
+
+So $\Delta_k$ = "the part of $\Delta$ made of loops that path $k$ never meets". It cancels their effect on that path.
+
+**Honest note:** the full proof writes one equation per node and solves them by Cramer''s rule (determinants); $\Delta$ is that determinant. It is beyond what GATE asks, so we stop at the reasons above.
+
+## Using Mason''s formula: the recipe
+
+1. List every **forward path** and its gain $P_k$. Look for parallel branches: each gives its own path.
+2. List every **loop** and its gain $L_i$ (with signs).
+3. Find all **pairs** (then triples) of loops that share **no node**; multiply their gains.
+4. Write $\Delta = 1 - \sum L_i + \sum L_iL_j - \dots$
+5. For each path, cross out the loops it touches and write $\Delta_k$ from the rest (often just 1).
+6. $T = \frac{\sum P_k\Delta_k}{\Delta}$. Check it with a limit (DC gain, or put one gain to zero).
+
 ```example Worked example 1: Mason''s formula for a simple loop
 Check Mason''s formula on a single negative feedback loop: $R \to$ node $E$ (gain 1), $E \to C$ (gain $G$), $C \to E$ (gain $-H$).
-:::given one forward path, one loop
-:::find $C/R$
-:::step Forward path $R \to E \to C$.
-$P_1 = 1 \times G = G$
-:::step Loop $E \to C \to E$.
-$L_1 = G \times (-H) = -GH$
-:::step Determinant (one loop, no pairs).
+:::given
+One forward path, one loop.
+:::find
+$C/R$.
+:::step Forward path $R \to E \to C$
+$P_1 = 1\times G = G$
+:::step Loop $E \to C \to E$
+$L_1 = G\times(-H) = -GH$
+:::step Determinant (one loop, no pairs)
 $\Delta = 1 - L_1 = 1 + GH$
-:::step The loop touches the forward path.
+:::step The loop touches the forward path
 $\Delta_1 = 1$
-:::step Mason.
-$T = \dfrac{P_1\Delta_1}{\Delta} = \dfrac{G}{1 + GH}$ ✓
-:::answer $\ans{T = \dfrac{G}{1 + GH}}$, the same as the block-diagram rule.
+:::step Mason
+$T = \dfrac{P_1\Delta_1}{\Delta} = \dfrac{G}{1 + GH}$
+:::answer
+$\ans{T = \dfrac{G}{1 + GH}}$, the same as the block-diagram rule ✓.
 ```
 
 ```example Worked example 2: two forward paths and four loops
 Nodes in a row: $U \to n_1$ (gain 1), $n_1 \to n_2$ (gain $\tfrac1s$), $n_2 \to n_3$ (gain $\tfrac1s$), $n_3 \to Y$ (gain 1). Extra branches: $n_2 \to n_3$ with gain 2 (a second, parallel branch), $n_3 \to n_2$ with gain $-3$, and $n_3 \to n_1$ with gain $-1$. Find $Y/U$.
-:::given branches as listed
-:::find $T = Y/U$
-:::step Forward paths ($n_2 \to n_3$ can use either branch).
-$P_1 = 1 \cdot \tfrac1s \cdot \tfrac1s \cdot 1 = \tfrac{1}{s^2}$
-$P_2 = 1 \cdot \tfrac1s \cdot 2 \cdot 1 = \tfrac{2}{s}$
-:::step Loops through $n_2 \to n_3 \to n_2$ (two, one for each $n_2 \to n_3$ branch).
-$L_1 = \tfrac1s \cdot (-3) = -\tfrac3s$
-$L_2 = 2 \cdot (-3) = -6$
-:::step Loops through $n_1 \to n_2 \to n_3 \to n_1$.
-$L_3 = \tfrac1s \cdot \tfrac1s \cdot (-1) = -\tfrac{1}{s^2}$
-$L_4 = \tfrac1s \cdot 2 \cdot (-1) = -\tfrac2s$
-:::step Every loop passes through $n_2 \to n_3$, so no two loops are non-touching.
-$\Delta = 1 - (L_1 + L_2 + L_3 + L_4) = 1 + \tfrac3s + 6 + \tfrac{1}{s^2} + \tfrac2s = 7 + \tfrac5s + \tfrac{1}{s^2}$
-:::step Both forward paths touch every loop.
+:::given
+Branches as listed (picture below).
+:::find
+$T = Y/U$.
+:::step Forward paths ($n_2 \to n_3$ can use either branch)
+$P_1 = 1\cdot\tfrac1s\cdot\tfrac1s\cdot1 = \tfrac{1}{s^2}$
+$P_2 = 1\cdot\tfrac1s\cdot2\cdot1 = \tfrac{2}{s}$
+:::step Loops through $n_2 \to n_3 \to n_2$ (two, one for each $n_2 \to n_3$ branch)
+$L_1 = \tfrac1s\cdot(-3) = -\tfrac3s$
+$L_2 = 2\cdot(-3) = -6$
+:::step Loops through $n_1 \to n_2 \to n_3 \to n_1$ (again two)
+$L_3 = \tfrac1s\cdot\tfrac1s\cdot(-1) = -\tfrac{1}{s^2}$
+$L_4 = \tfrac1s\cdot2\cdot(-1) = -\tfrac2s$
+:::step Every loop passes through $n_2$ and $n_3$, so no two loops are non-touching
+$\Delta = 1 - (L_1 + L_2 + L_3 + L_4)$
+$= 1 + \tfrac3s + 6 + \tfrac{1}{s^2} + \tfrac2s$
+$= 7 + \tfrac5s + \tfrac{1}{s^2}$
+:::step Both forward paths touch every loop
 $\Delta_1 = \Delta_2 = 1$
-:::step Mason, then multiply top and bottom by $s^2$.
-$T = \dfrac{\tfrac{1}{s^2} + \tfrac2s}{7 + \tfrac5s + \tfrac{1}{s^2}} = \dfrac{1 + 2s}{7s^2 + 5s + 1}$
-:::answer $\ans{\dfrac{Y}{U} = \dfrac{2s + 1}{7s^2 + 5s + 1}}$
-**Check:** at $s \to 0$ (DC), $T \to 1$; the outer loop has gain $-1$ around integrators, so in steady state $Y$ follows $U$. ✓
+:::step Mason
+$T = \dfrac{\tfrac{1}{s^2} + \tfrac2s}{7 + \tfrac5s + \tfrac{1}{s^2}}$
+:::step Multiply top and bottom by $s^2$
+$T = \dfrac{1 + 2s}{7s^2 + 5s + 1}$
+:::answer
+$\ans{\dfrac{Y}{U} = \dfrac{2s + 1}{7s^2 + 5s + 1}}$
+**Check:** at $s \to 0$ (DC), $T \to 1$; the outer loop of gain $-1$ around the integrators forces $Y$ to follow $U$ in steady state ✓.
 ```
 
 ![The signal flow graph of Worked example 2: U → n1 → n2 → n3 → Y with gains 1, 1/s, 1/s, 1; a parallel branch 2 from n2 to n3; feedback −3 from n3 to n2 and −1 from n3 to n1](fig:ct1-sfg-example)
 
 ```example Worked example 3: non-touching loops
 An SFG has one forward path $P_1 = G_1G_2G_3G_4$ and three loops: $L_1 = -G_1H_1$, $L_2 = -G_3H_3$ (these two share no node), and $L_3 = -G_2G_3H_2$ (it touches both). All loops touch the forward path. Find $T$.
-:::given $P_1$, $L_1$, $L_2$, $L_3$; $L_1$ and $L_2$ non-touching
-:::find $T$
-:::step Sum of loop gains.
+:::given
+$P_1$, $L_1$, $L_2$, $L_3$; $L_1$ and $L_2$ non-touching (picture below).
+:::find
+$T$.
+:::step Sum of loop gains
 $L_1 + L_2 + L_3 = -G_1H_1 - G_3H_3 - G_2G_3H_2$
-:::step Pairs of non-touching loops: only $L_1L_2$.
+:::step Pairs of non-touching loops: only $L_1L_2$
 $L_1L_2 = (-G_1H_1)(-G_3H_3) = G_1G_3H_1H_3$
-:::step Determinant.
+:::step Determinant: $1 - (\text{sum}) + (\text{pair})$
 $\Delta = 1 + G_1H_1 + G_3H_3 + G_2G_3H_2 + G_1G_3H_1H_3$
-:::step $\Delta_1 = 1$ (all loops touch the path).
+:::step All loops touch the path
+$\Delta_1 = 1$
 $T = \dfrac{G_1G_2G_3G_4}{\Delta}$
-:::answer $\ans{T = \dfrac{G_1G_2G_3G_4}{1 + G_1H_1 + G_3H_3 + G_2G_3H_2 + G_1G_3H_1H_3}}$
+:::answer
+$\ans{T = \dfrac{G_1G_2G_3G_4}{1 + G_1H_1 + G_3H_3 + G_2G_3H_2 + G_1G_3H_1H_3}}$
+Sense check: put $H_2 = 0$; the graph becomes two separate loops in series, and the answer becomes $\frac{G_1}{1 + G_1H_1}\cdot G_2\cdot\frac{G_3}{1 + G_3H_3}\cdot G_4$, which multiplies out to the same thing ✓.
+```
+
+![Signal flow graph with loop L1 = −G1H1 on nodes a, b, loop L2 = −G3H3 on nodes c, d, and loop L3 = −G2G3H2 on nodes b, c, d; L1 and L2 are non-touching, L3 touches both](fig:ct1-sfg-nontouching)
+
+```example Worked example 4: a path that bypasses a loop
+In the $\Delta_k$ picture above put $G_1 = 4$, $G_2 = \dfrac1s$, $H_1 = 2$, $G_3 = 1$. Find $T$ by Mason, then check by blocks.
+:::given
+$P_1 = G_1G_2 = \dfrac4s$, $P_2 = G_3 = 1$, one loop $L_1 = -G_2H_1 = -\dfrac2s$.
+:::find
+$T$.
+:::step Determinant
+$\Delta = 1 - L_1 = 1 + \dfrac2s$
+:::step Path 1 touches the loop
+$\Delta_1 = 1$
+:::step Path 2 does not touch the loop: keep it
+$\Delta_2 = 1 + \dfrac2s$
+:::step Numerator $P_1\Delta_1 + P_2\Delta_2$
+$\dfrac4s + 1 + \dfrac2s = 1 + \dfrac6s$
+:::step Divide, then multiply top and bottom by $s$
+$T = \dfrac{1 + 6/s}{1 + 2/s} = \dfrac{s + 6}{s + 2}$
+:::step Check by blocks: looped path plus jumping path
+$\dfrac{4/s}{1 + 2/s} + 1 = \dfrac{4}{s + 2} + 1 = \dfrac{4 + s + 2}{s + 2} = \dfrac{s + 6}{s + 2}$ ✓
+:::answer
+$\ans{T = \dfrac{s + 6}{s + 2}}$. Forgetting $\Delta_2$ would give $\frac{s + 4}{s + 2}$, a classic wrong option.
 ```
 
 ```watchout
 - Do not forget the **parallel** branches: each one makes its own forward paths and loops.
-- A pair of loops counts only if they share **no node at all**.
+- A pair of loops counts only if they share **no node at all**. Sharing even one node = touching.
 - $\Delta_k$ is 1 only when **every** loop touches path $k$; otherwise keep the loops that do not touch it.
+- Put each loop gain in **with its sign**; do not add an extra minus for "negative feedback".
 - A signal flow graph is used to find the **transfer function**. It does not by itself tell stability, controllability or observability.
 ```
 
 ## How the exam asks it
 
-- Node = signal (sum of incoming), branch = gain. Paths, loops, non-touching loops.
-- $T = \frac{1}{\Delta}\sum P_k\Delta_k$; $\Delta = 1 - \sum L + \sum(\text{pairs of non-touching}) - \dots$
+```remember
+- Node = signal (sum of incoming), branch = gain. Paths, loops, non-touching loops (no common node).
+- $T = \frac{1}{\Delta}\sum P_k\Delta_k$; $\Delta = 1 - \sum L + \sum(\text{pairs of non-touching}) - \sum(\text{triples}) + \dots$
+- Touching loops: sum only. Separate loops act independently, so their gains multiply: that gives the pair term.
+- $\Delta_k$: $\Delta$ of the loops that path $k$ does not touch; it cancels their effect on that path.
 - Loop gains carry their signs; negative feedback loops are negative.
+- Block diagram → SFG: summing-point outputs become nodes, blocks become branches, minus signs go into the gains.
+```
 
-**Typical GATE-style question:** A graph has one forward path of gain $G_1G_2$ and two touching loops $-G_1H_1$ and $-G_2H_2$. Mason''s formula gives (A) $G_1G_2/(1+G_1H_1+G_2H_2)$ (B) $G_1G_2/(1+G_1H_1+G_2H_2+G_1G_2H_1H_2)$ (C) $G_1G_2$ (D) $G_1G_2/(1-G_1H_1)$. Answer: (A), touching loops give no product term.
+**Typical GATE-style question:** A graph has one forward path of gain $G_1G_2$ and two touching loops $-G_1H_1$ and $-G_2H_2$. Mason''s formula gives (A) $\frac{G_1G_2}{1+G_1H_1+G_2H_2}$ (B) $\frac{G_1G_2}{1+G_1H_1+G_2H_2+G_1G_2H_1H_2}$ (C) $G_1G_2$ (D) $\frac{G_1G_2}{1-G_1H_1}$. Answer: (A). Touching loops give no product term; (B) would be right only if the loops did not touch.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'ct1-signal-flow-graphs') AND cs.slug = 'main'), 'ct1-sfg-node-rule', '<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 205">
+<text x="160.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Block → branch</text>
+<text x="510.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">A node adds what comes IN</text>
+<rect x="135.0" y="43.0" width="50.0" height="34.0" rx="0" stroke="#2f6bff" stroke-width="1.5" fill="#2f6bff" fill-opacity="0.12"/><text x="160.0" y="61.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">G</text>
+<polyline points="70.0,60.0 135.0,60.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="135.0,60.0 127.7,63.3 127.7,56.7" fill="currentColor"/>
+<polyline points="185.0,60.0 250.0,60.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="250.0,60.0 242.7,63.3 242.7,56.7" fill="currentColor"/>
+<text x="72.0" y="46.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">x₁</text>
+<text x="244.0" y="46.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">x₂</text>
+<text x="160.0" y="98.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">becomes</text>
+<path d="M 83.4 135.0 Q 160.0 135.0 236.6 135.0" fill="none" stroke="#2f6bff" stroke-width="1.6"/>
+<polygon points="164.0,135.0 155.8,138.7 155.8,131.3" fill="#2f6bff"/>
+<text x="160.0" y="121.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-style="italic">G</text>
+<circle cx="80.0" cy="135.0" r="3.4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="71.0" y="135.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">x₁</text>
+<circle cx="240.0" cy="135.0" r="3.4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="249.0" y="135.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">x₂</text>
+<text x="160.0" y="170.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">x₂ = G x₁</text>
+<path d="M 383.2 61.1 Q 450.0 85.0 516.8 108.9" fill="none" stroke="#d9822b" stroke-width="1.6"/>
+<polygon points="453.8,86.3 444.8,87.0 447.3,80.1" fill="#d9822b"/>
+<text x="440.0" y="72.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-style="italic">a</text>
+<path d="M 383.2 158.9 Q 450.0 135.0 516.8 111.1" fill="none" stroke="#d9822b" stroke-width="1.6"/>
+<polygon points="453.8,133.7 447.3,139.9 444.8,133.0" fill="#d9822b"/>
+<text x="440.0" y="150.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-style="italic">b</text>
+<path d="M 523.4 110.0 Q 585.0 110.0 646.6 110.0" fill="none" stroke="#8a8f98" stroke-width="1.6"/>
+<polygon points="589.0,110.0 580.8,113.7 580.8,106.3" fill="#8a8f98"/>
+<text x="585.0" y="96.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-style="italic">c</text>
+<circle cx="380.0" cy="60.0" r="3.4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="371.0" y="60.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">x₁</text>
+<circle cx="380.0" cy="160.0" r="3.4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="371.0" y="160.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">x₂</text>
+<circle cx="520.0" cy="110.0" r="3.4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="520.0" y="96.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">x₃</text>
+<circle cx="650.0" cy="110.0" r="3.4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="659.0" y="110.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">x₄</text>
+<text x="520.0" y="175.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="600">x₃ = a x₁ + b x₂</text>
+<text x="520.0" y="193.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(the outgoing branch c does not change x₃; x₄ = c x₃)</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'ct1-signal-flow-graphs') AND cs.slug = 'main'), 'ct1-bd-to-sfg', '<svg xmlns="http://www.w3.org/2000/svg" width="660" viewBox="0 0 660 285">
+<text x="330.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">From a block diagram to a signal flow graph</text>
+<circle cx="130.0" cy="70.0" r="11.0" stroke="#d9822b" stroke-width="1.5" fill="none"/>
+<text x="113.0" y="61.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="139.0" y="89.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<rect x="235.0" y="53.0" width="50.0" height="34.0" rx="0" stroke="#2f6bff" stroke-width="1.5" fill="#2f6bff" fill-opacity="0.12"/><text x="260.0" y="71.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">G</text>
+<rect x="235.0" y="103.0" width="50.0" height="34.0" rx="0" stroke="#1f9d55" stroke-width="1.5" fill="#1f9d55" fill-opacity="0.12"/><text x="260.0" y="121.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">H</text>
+<polyline points="50.0,70.0 119.0,70.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="119.0,70.0 111.7,73.3 111.7,66.7" fill="currentColor"/>
+<polyline points="141.0,70.0 235.0,70.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="235.0,70.0 227.7,73.3 227.7,66.7" fill="currentColor"/>
+<polyline points="285.0,70.0 440.0,70.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="440.0,70.0 432.7,73.3 432.7,66.7" fill="currentColor"/>
+<circle cx="380.0" cy="70.0" r="3.5" fill="currentColor"/>
+<polyline points="380.0,70.0 380.0,120.0 285.0,120.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="285.0,120.0 292.3,116.7 292.3,123.3" fill="currentColor"/>
+<polyline points="235.0,120.0 130.0,120.0 130.0,81.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="130.0,81.0 133.3,88.3 126.7,88.3" fill="currentColor"/>
+<text x="56.0" y="57.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">R</text>
+<text x="180.0" y="57.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-style="italic">E</text>
+<text x="432.0" y="57.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">C</text>
+<line x1="560.0" y1="60.0" x2="560.0" y2="118.0" stroke="#8a8f98" stroke-width="2.5"/><polygon points="560.0,130.0 554.6,118.0 565.4,118.0" fill="#8a8f98"/>
+<path d="M 63.4 225.0 Q 120.0 225.0 176.6 225.0" fill="none" stroke="currentColor" stroke-width="1.6"/>
+<polygon points="124.0,225.0 115.8,228.7 115.8,221.3" fill="currentColor"/>
+<text x="120.0" y="211.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">1</text>
+<path d="M 183.4 225.0 Q 260.0 225.0 336.6 225.0" fill="none" stroke="#2f6bff" stroke-width="1.6"/>
+<polygon points="264.0,225.0 255.8,228.7 255.8,221.3" fill="#2f6bff"/>
+<text x="260.0" y="211.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-style="italic">G</text>
+<path d="M 343.4 225.0 Q 390.0 225.0 436.6 225.0" fill="none" stroke="currentColor" stroke-width="1.6"/>
+<polygon points="394.0,225.0 385.8,228.7 385.8,221.3" fill="currentColor"/>
+<text x="390.0" y="211.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">1</text>
+<path d="M 336.6 225.0 Q 260.0 293.0 183.4 225.0" fill="none" stroke="#1f9d55" stroke-width="1.6"/>
+<polygon points="256.0,259.0 264.2,255.3 264.2,262.7" fill="#1f9d55"/>
+<text x="260.0" y="273.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-style="italic">−H</text>
+<circle cx="60.0" cy="225.0" r="3.4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="60.0" y="211.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">R</text>
+<circle cx="180.0" cy="225.0" r="3.4" fill="none" stroke="#d9822b" stroke-width="1.4"/>
+<text x="180.0" y="211.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">E</text>
+<circle cx="340.0" cy="225.0" r="3.4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="340.0" y="211.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">C</text>
+<circle cx="440.0" cy="225.0" r="3.4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="440.0" y="211.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">C</text>
+<text x="560.0" y="175.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">summing-point output → node</text>
+<text x="560.0" y="191.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">block → branch with its gain</text>
+<text x="560.0" y="207.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">the − sign goes into the gain: −H</text>
+<text x="560.0" y="223.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">extra unit branch makes C an</text>
+<text x="560.0" y="239.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">output node (only arrows in)</text>
+<line x1="470.0" y1="168.0" x2="470.0" y2="245.0" stroke="#8a8f98" stroke-width="1"/>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'ct1-signal-flow-graphs') AND cs.slug = 'main'), 'ct1-sfg-paths-loops', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 365">
+<text x="20.0" y="18.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="600">(a) The forward path: R → e₁ → e₂ → x → c → C, gain P₁ = G₁G₂G₃</text>
+<path d="M 53.4 95.0 Q 100.0 95.0 146.6 95.0" fill="none" stroke="#2f6bff" stroke-width="1.6"/>
+<polygon points="104.0,95.0 95.8,98.7 95.8,91.3" fill="#2f6bff"/>
+<text x="100.0" y="81.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-style="italic">1</text>
+<path d="M 153.4 95.0 Q 210.0 95.0 266.6 95.0" fill="none" stroke="#2f6bff" stroke-width="1.6"/>
+<polygon points="214.0,95.0 205.8,98.7 205.8,91.3" fill="#2f6bff"/>
+<text x="210.0" y="81.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-style="italic">G₁</text>
+<path d="M 273.4 95.0 Q 330.0 95.0 386.6 95.0" fill="none" stroke="#2f6bff" stroke-width="1.6"/>
+<polygon points="334.0,95.0 325.8,98.7 325.8,91.3" fill="#2f6bff"/>
+<text x="330.0" y="81.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-style="italic">G₂</text>
+<path d="M 393.4 95.0 Q 450.0 95.0 506.6 95.0" fill="none" stroke="#2f6bff" stroke-width="1.6"/>
+<polygon points="454.0,95.0 445.8,98.7 445.8,91.3" fill="#2f6bff"/>
+<text x="450.0" y="81.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-style="italic">G₃</text>
+<path d="M 513.4 95.0 Q 560.0 95.0 606.6 95.0" fill="none" stroke="#2f6bff" stroke-width="1.6"/>
+<polygon points="564.0,95.0 555.8,98.7 555.8,91.3" fill="#2f6bff"/>
+<text x="560.0" y="81.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-style="italic">1</text>
+<path d="M 506.6 95.0 Q 390.0 175.0 273.4 95.0" fill="none" stroke="#8a8f98" stroke-width="1.6"/>
+<polygon points="386.0,135.0 394.2,131.3 394.2,138.7" fill="#8a8f98"/>
+<text x="390.0" y="149.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-style="italic">−H₂</text>
+<path d="M 386.6 95.0 Q 270.0 15.0 153.4 95.0" fill="none" stroke="#8a8f98" stroke-width="1.6"/>
+<polygon points="266.0,55.0 274.2,51.3 274.2,58.7" fill="#8a8f98"/>
+<text x="270.0" y="41.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-style="italic">−H₁</text>
+<circle cx="50.0" cy="95.0" r="3.4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="41.0" y="95.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">R</text>
+<circle cx="150.0" cy="95.0" r="3.4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="150.0" y="81.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">e₁</text>
+<circle cx="270.0" cy="95.0" r="3.4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="270.0" y="81.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">e₂</text>
+<circle cx="390.0" cy="95.0" r="3.4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="390.0" y="81.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">x</text>
+<circle cx="510.0" cy="95.0" r="3.4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="510.0" y="81.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">c</text>
+<circle cx="610.0" cy="95.0" r="3.4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="619.0" y="95.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">C</text>
+<text x="20.0" y="205.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="600">(b) The two loops: L₁ = −G₂G₃H₂ (red), L₂ = −G₁G₂H₁ (green); they share e₂ and x, so they touch</text>
+<path d="M 53.4 285.0 Q 100.0 285.0 146.6 285.0" fill="none" stroke="#8a8f98" stroke-width="1.6"/>
+<polygon points="104.0,285.0 95.8,288.7 95.8,281.3" fill="#8a8f98"/>
+<text x="100.0" y="271.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-style="italic">1</text>
+<path d="M 153.4 285.0 Q 210.0 285.0 266.6 285.0" fill="none" stroke="#1f9d55" stroke-width="1.6"/>
+<polygon points="214.0,285.0 205.8,288.7 205.8,281.3" fill="#1f9d55"/>
+<text x="210.0" y="270.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-style="italic">G₁</text>
+<path d="M 273.4 285.0 Q 330.0 285.0 386.6 285.0" fill="none" stroke="#8e4ec6" stroke-width="1.6"/>
+<polygon points="334.0,285.0 325.8,288.7 325.8,281.3" fill="#8e4ec6"/>
+<text x="330.0" y="270.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-style="italic">G₂</text>
+<path d="M 393.4 285.0 Q 450.0 285.0 506.6 285.0" fill="none" stroke="#e5484d" stroke-width="1.6"/>
+<polygon points="454.0,285.0 445.8,288.7 445.8,281.3" fill="#e5484d"/>
+<text x="450.0" y="270.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">G₃</text>
+<path d="M 513.4 285.0 Q 560.0 285.0 606.6 285.0" fill="none" stroke="#8a8f98" stroke-width="1.6"/>
+<polygon points="564.0,285.0 555.8,288.7 555.8,281.3" fill="#8a8f98"/>
+<text x="560.0" y="271.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-style="italic">1</text>
+<path d="M 506.6 285.0 Q 390.0 365.0 273.4 285.0" fill="none" stroke="#e5484d" stroke-width="1.6"/>
+<polygon points="386.0,325.0 394.2,321.3 394.2,328.7" fill="#e5484d"/>
+<text x="390.0" y="339.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">−H₂</text>
+<path d="M 386.6 285.0 Q 270.0 205.0 153.4 285.0" fill="none" stroke="#1f9d55" stroke-width="1.6"/>
+<polygon points="266.0,245.0 274.2,241.3 274.2,248.7" fill="#1f9d55"/>
+<text x="270.0" y="231.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-style="italic">−H₁</text>
+<circle cx="50.0" cy="285.0" r="3.4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="41.0" y="285.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">R</text>
+<circle cx="150.0" cy="285.0" r="3.4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="150.0" y="271.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">e₁</text>
+<circle cx="270.0" cy="285.0" r="3.4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="270.0" y="271.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">e₂</text>
+<circle cx="390.0" cy="285.0" r="3.4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="390.0" y="271.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">x</text>
+<circle cx="510.0" cy="285.0" r="3.4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="510.0" y="271.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">c</text>
+<circle cx="610.0" cy="285.0" r="3.4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="619.0" y="285.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">C</text>
+<text x="330.0" y="352.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">the G₂ branch (purple) belongs to both loops</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'ct1-signal-flow-graphs') AND cs.slug = 'main'), 'ct1-mason-cascade', '<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 320">
+<text x="345.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Two separate loops in series: where the product term comes from</text>
+<circle cx="90.0" cy="70.0" r="11.0" stroke="currentColor" stroke-width="1.5" fill="none"/>
+<text x="73.0" y="61.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="99.0" y="89.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<rect x="140.0" y="53.0" width="40.0" height="34.0" rx="0" stroke="#2f6bff" stroke-width="1.5" fill="#2f6bff" fill-opacity="0.12"/><text x="160.0" y="71.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">G₁</text>
+<rect x="140.0" y="97.0" width="40.0" height="34.0" rx="0" stroke="#d9822b" stroke-width="1.5" fill="#d9822b" fill-opacity="0.12"/><text x="160.0" y="115.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">H₁</text>
+<polyline points="101.0,70.0 140.0,70.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="140.0,70.0 132.7,73.3 132.7,66.7" fill="currentColor"/>
+<circle cx="220.0" cy="70.0" r="3.2" fill="currentColor"/>
+<polyline points="220.0,70.0 220.0,114.0 180.0,114.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="180.0,114.0 187.3,110.7 187.3,117.3" fill="currentColor"/>
+<polyline points="140.0,114.0 90.0,114.0 90.0,81.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="90.0,81.0 93.3,88.3 86.7,88.3" fill="currentColor"/>
+<circle cx="330.0" cy="70.0" r="11.0" stroke="currentColor" stroke-width="1.5" fill="none"/>
+<text x="313.0" y="61.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="339.0" y="89.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<rect x="380.0" y="53.0" width="40.0" height="34.0" rx="0" stroke="#2f6bff" stroke-width="1.5" fill="#2f6bff" fill-opacity="0.12"/><text x="400.0" y="71.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">G₂</text>
+<rect x="380.0" y="97.0" width="40.0" height="34.0" rx="0" stroke="#d9822b" stroke-width="1.5" fill="#d9822b" fill-opacity="0.12"/><text x="400.0" y="115.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">H₂</text>
+<polyline points="341.0,70.0 380.0,70.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="380.0,70.0 372.7,73.3 372.7,66.7" fill="currentColor"/>
+<circle cx="460.0" cy="70.0" r="3.2" fill="currentColor"/>
+<polyline points="460.0,70.0 460.0,114.0 420.0,114.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="420.0,114.0 427.3,110.7 427.3,117.3" fill="currentColor"/>
+<polyline points="380.0,114.0 330.0,114.0 330.0,81.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="330.0,81.0 333.3,88.3 326.7,88.3" fill="currentColor"/>
+<polyline points="30.0,70.0 79.0,70.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="79.0,70.0 71.7,73.3 71.7,66.7" fill="currentColor"/>
+<polyline points="180.0,70.0 319.0,70.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="319.0,70.0 311.7,73.3 311.7,66.7" fill="currentColor"/>
+<polyline points="420.0,70.0 560.0,70.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polygon points="560.0,70.0 552.7,73.3 552.7,66.7" fill="currentColor"/>
+<text x="36.0" y="57.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">R</text>
+<text x="552.0" y="57.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">C</text>
+<text x="610.0" y="72.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">G₁/(1 + G₁H₁)</text>
+<text x="610.0" y="87.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">× G₂/(1 + G₂H₂)</text>
+<path d="M 43.4 205.0 Q 85.0 205.0 126.6 205.0" fill="none" stroke="#8a8f98" stroke-width="1.6"/>
+<polygon points="89.0,205.0 80.8,208.7 80.8,201.3" fill="#8a8f98"/>
+<text x="85.0" y="191.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-style="italic">1</text>
+<path d="M 133.4 205.0 Q 185.0 205.0 236.6 205.0" fill="none" stroke="#e5484d" stroke-width="1.6"/>
+<polygon points="189.0,205.0 180.8,208.7 180.8,201.3" fill="#e5484d"/>
+<text x="185.0" y="191.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">G₁</text>
+<path d="M 243.4 205.0 Q 290.0 205.0 336.6 205.0" fill="none" stroke="#8a8f98" stroke-width="1.6"/>
+<polygon points="294.0,205.0 285.8,208.7 285.8,201.3" fill="#8a8f98"/>
+<text x="290.0" y="191.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-style="italic">1</text>
+<path d="M 343.4 205.0 Q 395.0 205.0 446.6 205.0" fill="none" stroke="#1f9d55" stroke-width="1.6"/>
+<polygon points="399.0,205.0 390.8,208.7 390.8,201.3" fill="#1f9d55"/>
+<text x="395.0" y="191.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-style="italic">G₂</text>
+<path d="M 453.4 205.0 Q 500.0 205.0 546.6 205.0" fill="none" stroke="#8a8f98" stroke-width="1.6"/>
+<polygon points="504.0,205.0 495.8,208.7 495.8,201.3" fill="#8a8f98"/>
+<text x="500.0" y="191.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-style="italic">1</text>
+<path d="M 236.6 205.0 Q 185.0 137.0 133.4 205.0" fill="none" stroke="#e5484d" stroke-width="1.6"/>
+<polygon points="181.0,171.0 189.2,167.3 189.2,174.7" fill="#e5484d"/>
+<text x="185.0" y="157.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">−H₁</text>
+<path d="M 446.6 205.0 Q 395.0 137.0 343.4 205.0" fill="none" stroke="#1f9d55" stroke-width="1.6"/>
+<polygon points="391.0,171.0 399.2,167.3 399.2,174.7" fill="#1f9d55"/>
+<text x="395.0" y="157.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-style="italic">−H₂</text>
+<circle cx="40.0" cy="205.0" r="3.4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="31.0" y="205.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">R</text>
+<circle cx="130.0" cy="205.0" r="3.4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<circle cx="240.0" cy="205.0" r="3.4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<circle cx="340.0" cy="205.0" r="3.4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<circle cx="450.0" cy="205.0" r="3.4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<circle cx="550.0" cy="205.0" r="3.4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="559.0" y="205.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">C</text>
+<text x="185.0" y="238.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">L₁ = −G₁H₁</text>
+<text x="395.0" y="238.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">L₂ = −G₂H₂</text>
+<text x="345.0" y="290.0" font-size="11.5" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Multiply out (1 + G₁H₁)(1 + G₂H₂) = 1 + G₁H₁ + G₂H₂ + G₁H₁G₂H₂.</text>
+<text x="345.0" y="305.0" font-size="11.5" text-anchor="middle" dominant-baseline="middle" fill="currentColor">The last term, L₁ × L₂, is the ''pair of non-touching loops'' term of Mason''s Δ.</text>
+</svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'ct1-signal-flow-graphs') AND cs.slug = 'main'), 'ct1-delta-k', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 270">
+<text x="345.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Δₖ: keep only the loops that path k does NOT touch</text>
+<path d="M 53.4 150.0 Q 105.0 150.0 156.6 150.0" fill="none" stroke="#2f6bff" stroke-width="1.6"/>
+<polygon points="109.0,150.0 100.8,153.7 100.8,146.3" fill="#2f6bff"/>
+<text x="105.0" y="136.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-style="italic">1</text>
+<path d="M 163.4 150.0 Q 225.0 150.0 286.6 150.0" fill="none" stroke="#2f6bff" stroke-width="1.6"/>
+<polygon points="229.0,150.0 220.8,153.7 220.8,146.3" fill="#2f6bff"/>
+<text x="225.0" y="136.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-style="italic">G₁</text>
+<path d="M 293.4 150.0 Q 355.0 150.0 416.6 150.0" fill="none" stroke="#2f6bff" stroke-width="1.6"/>
+<polygon points="359.0,150.0 350.8,153.7 350.8,146.3" fill="#2f6bff"/>
+<text x="355.0" y="136.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-style="italic">G₂</text>
+<path d="M 423.4 150.0 Q 480.0 150.0 536.6 150.0" fill="none" stroke="#2f6bff" stroke-width="1.6"/>
+<polygon points="484.0,150.0 475.8,153.7 475.8,146.3" fill="#2f6bff"/>
+<text x="480.0" y="136.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-style="italic">1</text>
+<path d="M 543.4 150.0 Q 590.0 150.0 636.6 150.0" fill="none" stroke="currentColor" stroke-width="1.6"/>
+<polygon points="594.0,150.0 585.8,153.7 585.8,146.3" fill="currentColor"/>
+<text x="590.0" y="136.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">1</text>
+<path d="M 416.6 150.0 Q 355.0 82.0 293.4 150.0" fill="none" stroke="#e5484d" stroke-width="1.6"/>
+<polygon points="351.0,116.0 359.2,112.3 359.2,119.7" fill="#e5484d"/>
+<text x="355.0" y="102.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">−H₁</text>
+<path d="M 53.4 150.0 Q 295.0 10.0 536.6 150.0" fill="none" stroke="#1f9d55" stroke-width="1.6"/>
+<polygon points="299.0,80.0 290.8,83.7 290.8,76.3" fill="#1f9d55"/>
+<text x="295.0" y="66.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-style="italic">G₃</text>
+<circle cx="50.0" cy="150.0" r="3.4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="41.0" y="150.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">R</text>
+<circle cx="160.0" cy="150.0" r="3.4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="160.0" y="165.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">a</text>
+<circle cx="290.0" cy="150.0" r="3.4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="290.0" y="136.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">b</text>
+<circle cx="420.0" cy="150.0" r="3.4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="420.0" y="136.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">c</text>
+<circle cx="540.0" cy="150.0" r="3.4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<circle cx="640.0" cy="150.0" r="3.4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="649.0" y="150.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">C</text>
+<text x="300.0" y="55.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">path P₂ = G₃ (green): uses only the nodes R and the output</text>
+<text x="230.0" y="182.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">path P₁ = G₁G₂ (blue) passes b and c</text>
+<text x="355.0" y="207.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">loop L₁ = −G₂H₁ (red) on b, c</text>
+<text x="345.0" y="240.0" font-size="11.5" text-anchor="middle" dominant-baseline="middle" fill="currentColor">P₁ touches L₁, so Δ₁ = 1.   P₂ does not touch L₁, so Δ₂ = 1 − L₁ = 1 + G₂H₁.</text>
+<text x="345.0" y="255.0" font-size="11.5" text-anchor="middle" dominant-baseline="middle" fill="currentColor">T = [G₁G₂ + G₃(1 + G₂H₁)] / (1 + G₂H₁) = G₁G₂/(1 + G₂H₁) + G₃: the loop still acts on P₁, never on P₂.</text>
+</svg>
+', 5) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'ct1-signal-flow-graphs') AND cs.slug = 'main'), 'ct1-sfg-example', '<svg xmlns="http://www.w3.org/2000/svg" width="560" viewBox="0 0 560 190">
 <circle cx="40.0" cy="70.0" r="3.2" fill="none" stroke="currentColor" stroke-width="1.3"/>
 <text x="40.0" y="57.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">U(s)</text>
@@ -678,16 +2665,73 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="250.0" y="56.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">n₂</text>
 <text x="372.0" y="56.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">n₃</text>
 </svg>
-', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+', 6) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'ct1-signal-flow-graphs') AND cs.slug = 'main'), 'ct1-sfg-nontouching', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 292">
+<text x="345.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Non-touching loops share no node</text>
+<path d="M 43.4 120.0 Q 90.0 120.0 136.6 120.0" fill="none" stroke="#8a8f98" stroke-width="1.6"/>
+<polygon points="94.0,120.0 85.8,123.7 85.8,116.3" fill="#8a8f98"/>
+<text x="90.0" y="106.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-style="italic">1</text>
+<path d="M 143.4 120.0 Q 190.0 120.0 236.6 120.0" fill="none" stroke="#e5484d" stroke-width="1.6"/>
+<polygon points="194.0,120.0 185.8,123.7 185.8,116.3" fill="#e5484d"/>
+<text x="190.0" y="135.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">G₁</text>
+<path d="M 243.4 120.0 Q 290.0 120.0 336.6 120.0" fill="none" stroke="#8e4ec6" stroke-width="1.6"/>
+<polygon points="294.0,120.0 285.8,123.7 285.8,116.3" fill="#8e4ec6"/>
+<text x="290.0" y="135.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-style="italic">G₂</text>
+<path d="M 343.4 120.0 Q 390.0 120.0 436.6 120.0" fill="none" stroke="#1f9d55" stroke-width="1.6"/>
+<polygon points="394.0,120.0 385.8,123.7 385.8,116.3" fill="#1f9d55"/>
+<text x="390.0" y="135.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-style="italic">G₃</text>
+<path d="M 443.4 120.0 Q 490.0 120.0 536.6 120.0" fill="none" stroke="#8a8f98" stroke-width="1.6"/>
+<polygon points="494.0,120.0 485.8,123.7 485.8,116.3" fill="#8a8f98"/>
+<text x="490.0" y="135.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-style="italic">G₄</text>
+<path d="M 543.4 120.0 Q 590.0 120.0 636.6 120.0" fill="none" stroke="#8a8f98" stroke-width="1.6"/>
+<polygon points="594.0,120.0 585.8,123.7 585.8,116.3" fill="#8a8f98"/>
+<text x="590.0" y="106.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-style="italic">1</text>
+<path d="M 236.6 120.0 Q 190.0 48.0 143.4 120.0" fill="none" stroke="#e5484d" stroke-width="1.6"/>
+<polygon points="186.0,84.0 194.2,80.3 194.2,87.7" fill="#e5484d"/>
+<text x="190.0" y="70.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">−H₁</text>
+<path d="M 436.6 120.0 Q 390.0 48.0 343.4 120.0" fill="none" stroke="#1f9d55" stroke-width="1.6"/>
+<polygon points="386.0,84.0 394.2,80.3 394.2,87.7" fill="#1f9d55"/>
+<text x="390.0" y="70.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-style="italic">−H₃</text>
+<path d="M 436.6 120.0 Q 340.0 212.0 243.4 120.0" fill="none" stroke="#8e4ec6" stroke-width="1.6"/>
+<polygon points="336.0,166.0 344.2,162.3 344.2,169.7" fill="#8e4ec6"/>
+<text x="340.0" y="180.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-style="italic">−H₂</text>
+<circle cx="40.0" cy="120.0" r="3.4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="31.0" y="120.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">R</text>
+<circle cx="140.0" cy="120.0" r="3.4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="140.0" y="106.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">a</text>
+<circle cx="240.0" cy="120.0" r="3.4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="240.0" y="106.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">b</text>
+<circle cx="340.0" cy="120.0" r="3.4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="340.0" y="106.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">c</text>
+<circle cx="440.0" cy="120.0" r="3.4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="440.0" y="106.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">d</text>
+<circle cx="540.0" cy="120.0" r="3.4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="540.0" y="106.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">e</text>
+<circle cx="640.0" cy="120.0" r="3.4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="649.0" y="120.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">C</text>
+<text x="150.0" y="52.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">L₁ = −G₁H₁ (nodes a, b)</text>
+<text x="470.0" y="52.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">L₂ = −G₃H₃ (nodes c, d)</text>
+<text x="345.0" y="232.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">L₃ = −G₂G₃H₂ (nodes b, c, d): touches both</text>
+<text x="345.0" y="262.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">L₁ and L₂ have no node in common: they are NON-TOUCHING, so the pair L₁L₂ appears in Δ.</text>
+<text x="345.0" y="277.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">L₃ shares b with L₁ and c, d with L₂: no pair with L₃.</text>
+</svg>
+', 7) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'ct1-feedback-effects'), 1, 'Effects of feedback', '## What negative feedback buys, and what it costs
 
-Feeding back the output and acting on the error changes a system in five ways. These are favourite one-line questions.
+In topic 1 we saw feedback in action with plain numbers: a disturbance was divided by 501, a drift in the plant was divided by about 450. In topic 4 we derived the loop formula $T = \frac{G}{1 + GH}$. Now we put the two together and find out **exactly** what feedback does to a system, and why.
+
+Think of feedback as a bargain at a shop. You **pay with gain** (the overall gain falls by the factor $1 + GH$). In return you **buy** accuracy, steadiness against disturbances, and speed. The one danger is that, if you push the bargain too far, the system may start to swing (instability).
+
+Throughout this topic:
+- $G$ = forward-path transfer function (amplifier, controller, plant);
+- $H$ = feedback-path transfer function (sensor);
+- $GH$ = loop gain; $T = \frac{C}{R} = \frac{G}{1 + GH}$ = closed-loop transfer function.
 
 ```remember
 | Effect of negative feedback | Why |
 |---|---|
 | **Overall gain falls** from $G$ to $\dfrac{G}{1 + GH}$ | the fed-back signal opposes the input |
-| **Sensitivity to parameter changes falls** by the factor $1 + GH$ | see below |
+| **Sensitivity to parameter changes falls** by the factor $1 + GH$ | the loop corrects any change it can see (derived below) |
 | **Disturbances and noise inside the loop are reduced** by $1 + GH$ | the error drives the correction |
 | **Bandwidth increases** (faster response) | the loop pushes the poles further left |
 | **Stability can change**: it can make a stable system unstable or an unstable one stable | the closed-loop poles move with the gain |
@@ -695,13 +2739,63 @@ Feeding back the output and acting on the error changes a system in five ways. T
 Feedback does **not** reduce bandwidth, and does **not** increase sensitivity.
 ```
 
-## Sensitivity
+Let us earn every row of this table.
+
+## 1. The overall gain falls, and stops depending on $G$
+
+From $T = \frac{G}{1 + GH}$: the bottom is bigger than 1 (for positive $GH$), so $T < G$. Feedback costs gain.
+
+Now see what happens when the loop gain is **large**, $GH \gg 1$ (much bigger than 1). Then $1 + GH \approx GH$, and
+
+$$T \approx \frac{G}{GH} = \frac1H$$
+
+The overall gain depends **only on $H$**, not on $G$. This is the secret of every op-amp circuit. The op-amp''s own gain $G$ is huge (about $10^5$) but changes a lot with temperature and from chip to chip. Two resistors set $H$. The circuit gain is $\frac1H$, as steady as the resistors.
+
+```example Worked example 1: an op-amp amplifier
+An amplifier with $G = 100\,000$ has feedback $H = 0.01$ (set by two resistors). Find the overall gain, and the gain if $G$ falls to half.
+:::given
+$G = 100\,000$, $H = 0.01$; then $G = 50\,000$.
+:::find
+$T$ in both cases.
+:::step Loop gain
+$GH = 100\,000\times0.01 = 1000$
+:::step Overall gain
+$T = \dfrac{100\,000}{1 + 1000} = \dfrac{100\,000}{1001} = 99.90$
+:::step Half the forward gain: loop gain
+$50\,000\times0.01 = 500$
+:::step Overall gain
+$T = \dfrac{50\,000}{501} = 99.80$
+:::answer
+$G$ fell by 50 %, but $T$ only moved from 99.90 to 99.80, a 0.1 % change. Both are close to $\frac1H = 100$.
+```
+
+## 2. Sensitivity: how much a part''s change shows in the output
+
+A part of a system never stays exactly at its nominal value. A motor heats up, a transistor ages, a resistor has a ±5 % tolerance. We want a number that says how badly the **overall** transfer function suffers.
 
 ```definition
 The **sensitivity** of the overall transfer function $T$ to a parameter $K$ is the per-unit change of $T$ divided by the per-unit change of $K$:
 $$S_K^T = \frac{\Delta T/T}{\Delta K/K} = \frac{\partial T}{\partial K}\cdot\frac{K}{T}$$
-"If $K$ changes by 1 %, $T$ changes by $S$ %."
+"If $K$ changes by 1 %, $T$ changes by $S$ %." It has no unit. Small sensitivity is good.
 ```
+
+**Open loop.** $T = G$. A 10 % change in $G$ is a 10 % change in $T$. Formally, $\frac{\partial T}{\partial G} = 1$ and $\frac{G}{T} = 1$, so $S_G^T = 1$.
+
+**Closed loop, to the forward path $G$.** $T = \frac{G}{1 + GH}$. Differentiate with the quotient rule, $\frac{d}{dG}\left(\frac{u}{v}\right) = \frac{u''v - uv''}{v^2}$, with $u = G$ ($u'' = 1$) and $v = 1 + GH$ ($v'' = H$):
+
+$$\frac{\partial T}{\partial G} = \frac{1\cdot(1 + GH) - G\cdot H}{(1 + GH)^2} = \frac{1}{(1 + GH)^2}$$
+
+and $\frac{G}{T} = G\cdot\frac{1 + GH}{G} = 1 + GH$. Multiply:
+
+$$S_G^T = \frac{1}{(1 + GH)^2}\times(1 + GH) = \frac{1}{1 + GH}$$
+
+**Closed loop, to the feedback path $H$.** Now $u = G$ is a constant ($u'' = 0$) and $v = 1 + GH$ ($v'' = G$):
+
+$$\frac{\partial T}{\partial H} = \frac{0 - G\cdot G}{(1 + GH)^2} = \frac{-G^2}{(1 + GH)^2}, \qquad \frac{H}{T} = \frac{H(1 + GH)}{G}$$
+
+$$S_H^T = \frac{-G^2}{(1 + GH)^2}\times\frac{H(1 + GH)}{G} = \frac{-GH}{1 + GH}$$
+
+When $GH$ is large this is about $-1$. That matches section 1: $T \approx \frac1H$, so a 1 % rise in $H$ gives about a 1 % **fall** in $T$. The loop can correct a fault in $G$ because it **measures the output through $H$**; but if $H$ itself is wrong, the loop has no way of knowing. It faithfully obeys a wrong measurement. A wrong speedometer makes a careful driver drive at the wrong speed.
 
 ```formula
 - Open loop $T = G$: $S_G^T = 1$ (a 10 % change in $G$ gives a 10 % change in the output).
@@ -709,78 +2803,484 @@ $$S_K^T = \frac{\Delta T/T}{\Delta K/K} = \frac{\partial T}{\partial K}\cdot\fra
 - But to the feedback element: $S_H^T = \dfrac{-GH}{1 + GH} \approx -1$ when $GH$ is large. **The feedback element must be accurate**; a 1 % error in $H$ gives about a 1 % error in $T$.
 ```
 
-**Where $S_G^T$ comes from:** $\dfrac{\partial T}{\partial G} = \dfrac{(1 + GH) - GH}{(1 + GH)^2} = \dfrac{1}{(1 + GH)^2}$; times $\dfrac{G}{T} = 1 + GH$ gives $\dfrac{1}{1 + GH}$.
-
-```example Worked example 1: an amplifier with a loose tolerance
+```example Worked example 2: an amplifier with a loose tolerance
 An amplifier of gain $\given{200 \pm 20\%}$ is used with negative feedback of $\given{H = 0.045}$. Find the overall gain and its tolerance.
-:::given $G = 200$, change $\pm 20\%$; $H = 0.045$
-:::find $T$ and its tolerance
-:::step Loop gain.
-$GH = 200 \times 0.045 = 9$
+:::given
+$G = 200$, change $\pm 20\%$; $H = 0.045$.
+:::find
+$T$ and its tolerance.
+:::step Loop gain
+$GH = 200\times0.045 = 9$
 :::step Overall gain. $\fx{T = G/(1 + GH)}$
 $T = \dfrac{200}{1 + 9} = 20$
 :::step Sensitivity. $\fx{S = 1/(1 + GH)}$
 $S = \dfrac{1}{10} = 0.1$
-:::step Change in $T$.
-$0.1 \times 20\% = 2\%$
-:::answer $\ans{T = 20 \pm 2\%}$
-**Exact check** with $G = 240$: $T = 240/(1 + 10.8) = 20.34$, about $+1.7\%$. The sensitivity method gives a quick, slightly larger estimate. Gain fell 10 times, and so did the spread: that is the bargain feedback offers.
+:::step Change in $T$
+$0.1\times20\% = 2\%$
+:::answer
+$\ans{T = 20 \pm 2\%}$
+**Exact check** with $G = 240$: $GH = 10.8$, $T = 240/11.8 = 20.34$, about $+1.7\%$. With $G = 160$: $GH = 7.2$, $T = 160/8.2 = 19.51$, about $-2.4\%$. The sensitivity method gives the middle of these, quickly. Gain fell 10 times, and so did the spread: that is the bargain feedback offers.
 ```
 
-## Disturbance rejection
+![Bars of the gain spread: open loop −20 % to +20 %; closed loop about −2.4 % to +1.7 %](fig:ct1-sens-bars)
 
-If a disturbance $D$ enters between $G_1$ and $G_2$ in a unity-feedback loop, its effect on the output is
-$$C_D = \frac{G_2}{1 + G_1G_2}D$$
-instead of $G_2D$ without feedback. A large $G_1$ (high loop gain) makes the effect small. This is why an AVR holds the voltage almost constant when the load changes.
-
-## Bandwidth and speed
-
-```example Worked example 2: feedback speeds up a first-order system
-$G(s) = \dfrac{10}{s + 1}$ is put in a unity negative feedback loop. Compare the open-loop and closed-loop pole and DC gain.
-:::given $G = \dfrac{10}{s + 1}$, $H = 1$
-:::find closed-loop transfer function
-:::step Loop formula.
-$T = \dfrac{10/(s + 1)}{1 + 10/(s + 1)} = \dfrac{10}{s + 1 + 10} = \dfrac{10}{s + 11}$
-:::step Poles.
-open loop: $s = -1$ (time constant 1 s); closed loop: $s = -11$ (time constant $1/11$ s)
-:::step DC gains.
-open loop $G(0) = 10$; closed loop $T(0) = 10/11 \approx 0.91$
-:::answer $\ans{\text{pole moves from } -1 \text{ to } -11:\ 11 \text{ times faster; DC gain falls from 10 to } 0.91}$
-Bandwidth (= pole frequency here) rises from 1 to 11 rad/s: gain × bandwidth stays 10 × 1 ≈ 0.91 × 11.
+```example Worked example 3: which part needs the expensive component?
+A loop has $G = 50$ and $H = 0.18$. (a) Find $T$. (b) $G$ drifts down 20 %: how much does $T$ change? (c) $H$ drifts up 1 %: how much does $T$ change?
+:::given
+$G = 50$, $H = 0.18$.
+:::find
+$T$, and the effect of each drift.
+:::step Loop gain
+$GH = 50\times0.18 = 9$
+:::step (a) Overall gain
+$T = \dfrac{50}{1 + 9} = 5$
+:::step (b) $S_G^T = \dfrac{1}{1 + 9}$
+$0.1$
+:::step Change in $T$
+$0.1\times(-20\%) = -2\%$
+:::step (c) $S_H^T = \dfrac{-9}{1 + 9}$
+$-0.9$
+:::step Change in $T$
+$-0.9\times(+1\%) = -0.9\%$
+:::answer
+(a) $\ans{T = 5}$; (b) about $-2\%$; (c) about $-0.9\%$.
+A 20 % fault in $G$ hurts less than a 1 % fault in $H$ hurts per per cent. Spend money on the **sensor**, not on the amplifier.
 ```
+
+## 3. Disturbance rejection
+
+Take the loop with a disturbance $D$ entering between $G_1$ (controller) and $G_2$ (plant), unity feedback. Topic 4 found, by superposition,
+
+$$C = \frac{G_1G_2}{1 + G_1G_2}R + \frac{G_2}{1 + G_1G_2}D$$
+
+Without feedback, $D$ would reach the output as $G_2D$. With feedback, it is $\frac{G_2D}{1 + G_1G_2}$: **divided by $1 + G_1G_2$**. A big controller gain $G_1$ (the part **before** the point where $D$ enters) makes the upset small.
+
+![Output change after a unit step disturbance: about 1 with no feedback, 1/5 with loop gain 4, 1/20 with loop gain 19; the bigger the loop gain, the smaller and quicker the upset](fig:ct1-dist-reject)
+
+That is why an AVR holds the terminal voltage almost constant when the load changes, and a governor holds the speed when the grid demand changes.
+
+**But not every kind of noise is rejected.** Noise that enters at the **sensor** (in the feedback path) looks to the loop exactly like a change in the reference. The loop cannot tell them apart, so it "corrects" the output to follow the noise. This is the same lesson as $S_H^T \approx -1$: the loop is only as good as its measurement.
+
+```example Worked example 4: how much loop gain do we need?
+A plant $G_2 = \dfrac{1}{s + 1}$ suffers a step load disturbance. We want its steady effect on the output to be at most 5 % of what it would be without feedback. A controller $G_1 = K$ (a plain gain) is put before the plant, with unity feedback. Find the least $K$.
+:::given
+$G_2 = \dfrac{1}{s + 1}$, $G_1 = K$, unit step $D$.
+:::find
+Least $K$ for at most 5 % of the open-loop upset.
+:::step Without feedback: steady effect $= G_2(0)$
+$\dfrac{1}{0 + 1} = 1$
+:::step With feedback: steady effect $= \dfrac{G_2(0)}{1 + K\,G_2(0)}$
+$\dfrac{1}{1 + K}$
+:::step Require at most 5 % of 1
+$\dfrac{1}{1 + K} \le 0.05$
+:::step Turn it over
+$1 + K \ge 20$
+$K \ge 19$
+:::answer
+$\ans{K \ge 19}$. This is the bottom curve in the figure above.
+```
+
+## 4. Bandwidth increases: the response gets faster
+
+### The general result for a first-order system
+
+Take a forward path $G(s) = \frac{K}{s + a}$ (gain $K$, one pole at $-a$, time constant $\frac1a$) and close a unity negative feedback loop round it:
+
+$$T(s) = \frac{\frac{K}{s + a}}{1 + \frac{K}{s + a}}$$
+
+Multiply top and bottom by $(s + a)$:
+
+$$T(s) = \frac{K}{s + a + K}$$
+
+Read off three facts:
+- **The pole moves** from $-a$ to $-(a + K)$: farther left, so faster.
+- **The time constant** falls from $\frac1a$ to $\frac{1}{a + K}$.
+- **The DC gain** falls from $G(0) = \frac{K}{a}$ to $T(0) = \frac{K}{a + K}$.
+
+![Left: closing the loop moves the pole from −a to −(a + K). Right: step responses scaled to end at 1; the closed loop (time constant 0.09 s) rises 11 times faster than the open loop (1 s), for a = 1 and K = 10](fig:ct1-bw-pole)
+
+### Why a pole farther left means more bandwidth
+
+**Bandwidth** is the range of frequencies the system passes well: the frequency at which the gain has fallen to $\frac{1}{\sqrt2} = 0.707$ of its DC value (the "−3 dB point"). For a first-order system $\frac{K}{s + a}$, put $s = j\omega$:
+
+$$|G(j\omega)| = \frac{K}{\sqrt{a^2 + \omega^2}}$$
+
+At $\omega = 0$ this is $\frac{K}{a}$. At $\omega = a$ it is $\frac{K}{\sqrt{2a^2}} = \frac{K}{a\sqrt2}$, which is $0.707$ of the DC value. So **the bandwidth of a first-order system equals the distance of its pole from the origin**: $\omega_{BW} = a$.
+
+After closing the loop the pole is at $-(a + K)$, so the bandwidth becomes $a + K$. Bigger.
+
+![Gain divided by DC gain against frequency: the open loop 10/(s + 1) falls to 0.707 at 1 rad/s; the closed loop 10/(s + 11) at 11 rad/s](fig:ct1-bw-freq)
+
+**Speed and bandwidth are the same fact.** A system that can follow fast wiggles in its input (wide bandwidth) can also follow a sudden step quickly (small time constant). Here $\tau = \frac{1}{\omega_{BW}}$.
+
+**Gain × bandwidth stays the same.** Open loop: $\frac{K}{a}\times a = K$. Closed loop: $\frac{K}{a + K}\times(a + K) = K$. Feedback trades DC gain for bandwidth, one for one. (This is the "gain-bandwidth product" of op-amps.)
+
+```formula
+For $G = \dfrac{K}{s + a}$ with unity negative feedback:
+$$T = \frac{K}{s + a + K}: \quad \text{pole } -a \to -(a + K),\quad \tau = \frac{1}{a} \to \frac{1}{a + K},\quad \omega_{BW} = a \to a + K$$
+DC gain $\frac{K}{a} \to \frac{K}{a + K}$; gain × bandwidth $= K$ in both cases.
+```
+
+```example Worked example 5: feedback speeds up a first-order system
+$G(s) = \dfrac{10}{s + 1}$ is put in a unity negative feedback loop. Compare the open-loop and closed-loop pole, time constant, bandwidth and DC gain.
+:::given
+$G = \dfrac{10}{s + 1}$ ($K = 10$, $a = 1$), $H = 1$.
+:::find
+Closed-loop transfer function and its numbers.
+:::step Loop formula
+$T = \dfrac{10/(s + 1)}{1 + 10/(s + 1)}$
+:::step Multiply top and bottom by $(s + 1)$
+$T = \dfrac{10}{s + 1 + 10} = \dfrac{10}{s + 11}$
+:::step Poles and time constants
+open loop: $s = -1$, $\tau = 1$ s; closed loop: $s = -11$, $\tau = \tfrac{1}{11} = 0.091$ s
+:::step Bandwidths (= pole distance)
+1 rad/s → 11 rad/s
+:::step DC gains
+open loop $G(0) = 10$; closed loop $T(0) = \tfrac{10}{11} = 0.91$
+:::answer
+$\ans{\text{pole } -1 \to -11:\ 11 \text{ times faster; DC gain } 10 \to 0.91}$
+Check gain × bandwidth: $10\times1 = 10$ and $0.91\times11 = 10$ ✓.
+```
+
+## 5. Feedback changes stability, both ways
+
+Closing a loop moves the poles (Worked example 5 moved $-1$ to $-11$). Moving poles can push them **into** the right half, or pull them **out** of it.
+
+![Left: a stable plant K/(s + 1)³ in a unity loop settles for K = 2 but swings with growing amplitude for K = 12. Right: the unstable plant 1/(s − 1) runs away on its own, but with feedback gain 3 its pole moves to −2 and the output settles](fig:ct1-fb-stability)
+
+### A stable plant made unstable by too much gain
+
+$G = \frac{K}{(s + 1)^3}$ is stable on its own (three poles at $-1$). With unity feedback the characteristic equation is $1 + G = 0$:
+
+$$(s + 1)^3 + K = 0 \quad\Rightarrow\quad s^3 + 3s^2 + 3s + 1 + K = 0$$
+
+As $K$ grows the poles move. At the gain where a pair just reaches the $j\omega$ axis, $s = j\omega$ must satisfy the equation. Put $s = j\omega$ (using $j^2 = -1$, $j^3 = -j$):
+
+$$-j\omega^3 - 3\omega^2 + 3j\omega + 1 + K = 0$$
+
+Both the real part and the imaginary part must be zero:
+- imaginary: $-\omega^3 + 3\omega = 0$, so $\omega^2 = 3$;
+- real: $-3\omega^2 + 1 + K = 0$, so $-9 + 1 + K = 0$, giving $K = 8$.
+
+So the loop is stable for $K < 8$ and unstable for $K > 8$ (Chapter 3 gets the same answer by the Routh test). Each pass round the loop the correction arrives late (three lags of $\frac{1}{s+1}$ each) and, with a big gain, too strong: the shower story of topic 1.
+
+### An unstable plant made stable by feedback
+
+$G = \frac{1}{s - 1}$ has a pole at $+1$: left alone, its output grows like $e^t$ (an inverted pendulum, a balancing scooter). Put a gain $K$ in front and close a unity loop:
+
+$$T = \frac{\frac{K}{s - 1}}{1 + \frac{K}{s - 1}} = \frac{K}{s - 1 + K}$$
+
+The pole is at $s = 1 - K$. For $K > 1$ it is in the left half: **stable**. Your hand balancing a stick on your palm is exactly this: an unstable plant kept upright by feedback from your eyes.
+
+```example Worked example 6: stabilising an unstable plant
+For $G = \dfrac{1}{s - 1}$ with a gain $K = 3$ in front and unity negative feedback, find the closed-loop pole and the final output for a unit step.
+:::given
+$G = \dfrac{1}{s - 1}$, $K = 3$, $H = 1$.
+:::find
+Closed-loop pole and $c(\infty)$.
+:::step Closed loop
+$T = \dfrac{3}{s - 1 + 3} = \dfrac{3}{s + 2}$
+:::step Pole
+$s = -2$: left half, stable
+:::step Final value for a unit step: DC gain
+$T(0) = \dfrac{3}{2} = 1.5$
+:::answer
+Pole at $\ans{-2}$; output settles at $\ans{1.5}$. With $K = 0.5$ the pole would be at $+0.5$: still unstable. Enough gain is needed.
+```
+
+## The cost side of the bargain
+
+- **Gain is lost**, by the factor $1 + GH$. It must be made up with a bigger amplifier (cheap today).
+- **A sensor is needed**, and it must be accurate ($S_H^T \approx -1$) and quiet (its noise is not rejected).
+- **More parts, more cost** (topic 1).
+- **The risk of instability** (section 5).
 
 ## How the exam asks it
 
-- Negative feedback: lowers gain by $1 + GH$; lowers sensitivity ($S_G^T = \frac{1}{1 + GH}$); rejects disturbances; widens bandwidth; may change stability.
-- The feedback element itself must be accurate ($S_H^T \approx -1$).
+```remember
+- Negative feedback: lowers gain by $1 + GH$ ($T \approx \frac1H$ when $GH$ is large); lowers sensitivity ($S_G^T = \frac{1}{1 + GH}$); rejects disturbances inside the loop (divided by $1 + GH$); widens bandwidth ($a \to a + K$ for a first-order loop); may change stability either way.
 - Open-loop sensitivity is 1.
-
-**Typical GATE-style question:** For $T = G/(1+GH)$ with $GH = 99$, the sensitivity of $T$ to $G$ is (A) 1 (B) 0.1 (C) 0.01 (D) 99. Answer: (C), $S = 1/(1+GH)$.
-', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'ct1-analogous-systems'), 1, 'Mechanical systems and electrical analogies', '## One mathematics for many systems
-
-A spring-mass-damper, a series RLC circuit and a water tank obey differential equations of the same form. So an electrical circuit can stand in for a mechanical, hydraulic or thermal system: we can study it on paper (or build it in a lab) and the results carry over. Systems with equations of the same form are called **analogous**.
-
-## Mechanical elements
-
-```definition
-**Translational (straight-line) motion**, force $F$ (newton), displacement $x$ (metre), velocity $v = dx/dt$:
-- **Mass** $M$ (kg): $F = M\dfrac{d^2x}{dt^2} = M\dfrac{dv}{dt}$ (stores kinetic energy).
-- **Viscous damper** (dashpot), friction coefficient $B$ (N·s/m): $F = B\dfrac{dx}{dt} = Bv$ (wastes energy as heat).
-- **Spring**, stiffness $K$ (N/m): $F = Kx = K\int v\,dt$ (stores potential energy).
-
-**Rotational motion**, torque $T$ (N·m), angle $\theta$, speed $\omega$: moment of inertia $J$, rotational friction $B$, torsional stiffness $K$ play the same three roles.
+- The feedback element itself must be accurate: $S_H^T = \frac{-GH}{1 + GH} \approx -1$. Sensor noise is not rejected.
+- First-order loop $\frac{K}{s + a}$: closed-loop pole $-(a + K)$, time constant $\frac{1}{a + K}$, gain × bandwidth $= K$ constant.
 ```
 
-A mass on a spring with a damper, pushed by a force $F$:
-$$M\frac{d^2x}{dt^2} + B\frac{dx}{dt} + Kx = F \quad\Rightarrow\quad \frac{X(s)}{F(s)} = \frac{1}{Ms^2 + Bs + K}$$
+```watchout
+- "Negative feedback reduces bandwidth" is **false**: it increases it.
+- "Negative feedback increases sensitivity" is **false**: it reduces it (except to $H$).
+- A closed loop is not automatically stable: too much gain around a lagging plant makes it oscillate.
+- Sensitivity is a **ratio of per-unit changes**, not a ratio of the changes themselves.
+```
 
-## The two electrical analogies
+**Typical GATE-style question:** For $T = \frac{G}{1+GH}$ with $GH = 99$, the sensitivity of $T$ to $G$ is (A) 1 (B) 0.1 (C) 0.01 (D) 99. Answer: (C), $S = \frac{1}{1 + GH} = \frac{1}{100}$.
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'ct1-feedback-effects') AND cs.slug = 'main'), 'ct1-sens-bars', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 230">
+<text x="345.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Amplifier gain 200 ± 20 % with feedback H = 0.045</text>
+<line x1="120.0" y1="175.0" x2="620.0" y2="175.0" stroke="currentColor" stroke-width="1.2"/>
+<line x1="170.0" y1="171.0" x2="170.0" y2="179.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="170.0" y="192.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−20 %</text>
+<line x1="270.0" y1="171.0" x2="270.0" y2="179.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="270.0" y="192.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−10 %</text>
+<line x1="370.0" y1="171.0" x2="370.0" y2="179.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="370.0" y="192.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0 %</text>
+<line x1="470.0" y1="171.0" x2="470.0" y2="179.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="470.0" y="192.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+10 %</text>
+<line x1="570.0" y1="171.0" x2="570.0" y2="179.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="570.0" y="192.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+20 %</text>
+<line x1="370.0" y1="45.0" x2="370.0" y2="175.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="170.0" y="60.0" width="400.0" height="30.0" rx="3" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.25"/>
+<text x="15.0" y="75.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">open loop</text>
+<text x="370.0" y="104.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">gain 160 to 240: the full ±20 %</text>
+<rect x="345.6" y="125.0" width="41.3" height="30.0" rx="3" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.35"/>
+<text x="15.0" y="140.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">closed loop</text>
+<text x="394.9" y="140.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">19.5 to 20.3: about −2.4 % to +1.7 %</text>
+<text x="345.0" y="215.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Gain fell 10 times (200 → 20); the spread fell about 10 times too: S = 1/(1 + GH) = 1/10</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'ct1-feedback-effects') AND cs.slug = 'main'), 'ct1-dist-reject', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 250">
+<text x="345.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Output change caused by a unit step disturbance, D entering before G₂ = 1/(s + 1)</text>
+<line x1="60.0" y1="210.0" x2="610.0" y2="210.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="612.0,210.0 606.0,207.0 606.0,213.0" fill="currentColor"/>
+<line x1="60.0" y1="210.0" x2="60.0" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="60.0,30.0 57.0,36.0 63.0,36.0" fill="currentColor"/>
+<text x="66.0" y="32.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">change in output</text>
+<text x="618.0" y="210.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t (s)</text>
+<polyline points="60.0,210.0 61.8,207.4 63.6,204.9 65.4,202.5 67.2,200.0 69.0,197.6 70.8,195.3 72.6,193.0 74.4,190.7 76.2,188.5 78.0,186.3 79.8,184.1 81.6,182.0 83.4,179.9 85.2,177.8 87.0,175.8 88.8,173.8 90.6,171.9 92.4,169.9 94.2,168.1 96.0,166.2 97.8,164.4 99.6,162.6 101.4,160.8 103.2,159.0 105.0,157.3 106.8,155.7 108.6,154.0 110.4,152.4 112.2,150.8 114.0,149.2 115.8,147.6 117.6,146.1 119.4,144.6 121.2,143.1 123.0,141.7 124.8,140.3 126.6,138.9 128.4,137.5 130.2,136.1 132.0,134.8 133.8,133.5 135.6,132.2 137.4,130.9 139.2,129.7 141.0,128.5 142.8,127.3 144.6,126.1 146.4,124.9 148.2,123.7 150.0,122.6 151.8,121.5 153.6,120.4 155.4,119.3 157.2,118.3 159.0,117.2 160.8,116.2 162.6,115.2 164.4,114.2 166.2,113.3 168.0,112.3 169.8,111.4 171.6,110.4 173.4,109.5 175.2,108.6 177.0,107.8 178.8,106.9 180.6,106.0 182.4,105.2 184.2,104.4 186.0,103.6 187.8,102.8 189.6,102.0 191.4,101.2 193.2,100.5 195.0,99.7 196.8,99.0 198.6,98.3 200.4,97.6 202.2,96.9 204.0,96.2 205.8,95.5 207.6,94.9 209.4,94.2 211.2,93.6 213.0,92.9 214.8,92.3 216.6,91.7 218.4,91.1 220.2,90.5 222.0,89.9 223.8,89.4 225.6,88.8 227.4,88.3 229.2,87.7 231.0,87.2 232.8,86.7 234.6,86.1 236.4,85.6 238.2,85.1 240.0,84.6 241.8,84.2 243.6,83.7 245.4,83.2 247.2,82.8 249.0,82.3 250.8,81.9 252.6,81.4 254.4,81.0 256.2,80.6 258.0,80.2 259.8,79.8 261.6,79.4 263.4,79.0 265.2,78.6 267.0,78.2 268.8,77.8 270.6,77.4 272.4,77.1 274.2,76.7 276.0,76.4 277.8,76.0 279.6,75.7 281.4,75.3 283.2,75.0 285.0,74.7 286.8,74.4 288.6,74.1 290.4,73.8 292.2,73.5 294.0,73.2 295.8,72.9 297.6,72.6 299.4,72.3 301.2,72.0 303.0,71.7 304.8,71.5 306.6,71.2 308.4,70.9 310.2,70.7 312.0,70.4 313.8,70.2 315.6,69.9 317.4,69.7 319.2,69.5 321.0,69.2 322.8,69.0 324.6,68.8 326.4,68.6 328.2,68.4 330.0,68.1 331.8,67.9 333.6,67.7 335.4,67.5 337.2,67.3 339.0,67.1 340.8,66.9 342.6,66.7 344.4,66.6 346.2,66.4 348.0,66.2 349.8,66.0 351.6,65.8 353.4,65.7 355.2,65.5 357.0,65.3 358.8,65.2 360.6,65.0 362.4,64.9 364.2,64.7 366.0,64.5 367.8,64.4 369.6,64.2 371.4,64.1 373.2,64.0 375.0,63.8 376.8,63.7 378.6,63.5 380.4,63.4 382.2,63.3 384.0,63.1 385.8,63.0 387.6,62.9 389.4,62.8 391.2,62.7 393.0,62.5 394.8,62.4 396.6,62.3 398.4,62.2 400.2,62.1 402.0,62.0 403.8,61.9 405.6,61.8 407.4,61.7 409.2,61.5 411.0,61.4 412.8,61.3 414.6,61.3 416.4,61.2 418.2,61.1 420.0,61.0 421.8,60.9 423.6,60.8 425.4,60.7 427.2,60.6 429.0,60.5 430.8,60.4 432.6,60.4 434.4,60.3 436.2,60.2 438.0,60.1 439.8,60.0 441.6,60.0 443.4,59.9 445.2,59.8 447.0,59.7 448.8,59.7 450.6,59.6 452.4,59.5 454.2,59.5 456.0,59.4 457.8,59.3 459.6,59.3 461.4,59.2 463.2,59.2 465.0,59.1 466.8,59.0 468.6,59.0 470.4,58.9 472.2,58.9 474.0,58.8 475.8,58.7 477.6,58.7 479.4,58.6 481.2,58.6 483.0,58.5 484.8,58.5 486.6,58.4 488.4,58.4 490.2,58.3 492.0,58.3 493.8,58.2 495.6,58.2 497.4,58.1 499.2,58.1 501.0,58.1 502.8,58.0 504.6,58.0 506.4,57.9 508.2,57.9 510.0,57.9 511.8,57.8 513.6,57.8 515.4,57.7 517.2,57.7 519.0,57.7 520.8,57.6 522.6,57.6 524.4,57.6 526.2,57.5 528.0,57.5 529.8,57.4 531.6,57.4 533.4,57.4 535.2,57.4 537.0,57.3 538.8,57.3 540.6,57.3 542.4,57.2 544.2,57.2 546.0,57.2 547.8,57.1 549.6,57.1 551.4,57.1 553.2,57.1 555.0,57.0 556.8,57.0 558.6,57.0 560.4,57.0 562.2,56.9 564.0,56.9 565.8,56.9 567.6,56.9 569.4,56.8 571.2,56.8 573.0,56.8 574.8,56.8 576.6,56.7 578.4,56.7 580.2,56.7 582.0,56.7 583.8,56.7 585.6,56.6 587.4,56.6 589.2,56.6 591.0,56.6 592.8,56.6 594.6,56.5 596.4,56.5 598.2,56.5 600.0,56.5" fill="none" stroke="#e5484d" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="405.6" y="46.5" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">no feedback: change = 1</text>
+<polyline points="60.0,210.0 61.8,207.5 63.6,205.3 65.4,203.2 67.2,201.2 69.0,199.5 70.8,197.8 72.6,196.3 74.4,195.0 76.2,193.7 78.0,192.5 79.8,191.4 81.6,190.5 83.4,189.6 85.2,188.7 87.0,187.9 88.8,187.2 90.6,186.6 92.4,186.0 94.2,185.4 96.0,184.9 97.8,184.5 99.6,184.0 101.4,183.6 103.2,183.3 105.0,182.9 106.8,182.6 108.6,182.3 110.4,182.1 112.2,181.8 114.0,181.6 115.8,181.4 117.6,181.2 119.4,181.1 121.2,180.9 123.0,180.8 124.8,180.6 126.6,180.5 128.4,180.4 130.2,180.3 132.0,180.2 133.8,180.1 135.6,180.0 137.4,179.9 139.2,179.9 141.0,179.8 142.8,179.8 144.6,179.7 146.4,179.7 148.2,179.6 150.0,179.6 151.8,179.5 153.6,179.5 155.4,179.5 157.2,179.4 159.0,179.4 160.8,179.4 162.6,179.4 164.4,179.3 166.2,179.3 168.0,179.3 169.8,179.3 171.6,179.3 173.4,179.3 175.2,179.2 177.0,179.2 178.8,179.2 180.6,179.2 182.4,179.2 184.2,179.2 186.0,179.2 187.8,179.2 189.6,179.2 191.4,179.2 193.2,179.2 195.0,179.2 196.8,179.1 198.6,179.1 200.4,179.1 202.2,179.1 204.0,179.1 205.8,179.1 207.6,179.1 209.4,179.1 211.2,179.1 213.0,179.1 214.8,179.1 216.6,179.1 218.4,179.1 220.2,179.1 222.0,179.1 223.8,179.1 225.6,179.1 227.4,179.1 229.2,179.1 231.0,179.1 232.8,179.1 234.6,179.1 236.4,179.1 238.2,179.1 240.0,179.1 241.8,179.1 243.6,179.1 245.4,179.1 247.2,179.1 249.0,179.1 250.8,179.1 252.6,179.1 254.4,179.1 256.2,179.1 258.0,179.1 259.8,179.1 261.6,179.1 263.4,179.1 265.2,179.1 267.0,179.1 268.8,179.1 270.6,179.1 272.4,179.1 274.2,179.1 276.0,179.1 277.8,179.1 279.6,179.1 281.4,179.1 283.2,179.1 285.0,179.1 286.8,179.1 288.6,179.1 290.4,179.1 292.2,179.1 294.0,179.1 295.8,179.1 297.6,179.1 299.4,179.1 301.2,179.1 303.0,179.1 304.8,179.1 306.6,179.1 308.4,179.1 310.2,179.1 312.0,179.1 313.8,179.1 315.6,179.1 317.4,179.1 319.2,179.1 321.0,179.1 322.8,179.1 324.6,179.1 326.4,179.1 328.2,179.1 330.0,179.1 331.8,179.1 333.6,179.1 335.4,179.1 337.2,179.1 339.0,179.1 340.8,179.1 342.6,179.1 344.4,179.1 346.2,179.1 348.0,179.1 349.8,179.1 351.6,179.1 353.4,179.1 355.2,179.1 357.0,179.1 358.8,179.1 360.6,179.1 362.4,179.1 364.2,179.1 366.0,179.1 367.8,179.1 369.6,179.1 371.4,179.1 373.2,179.1 375.0,179.1 376.8,179.1 378.6,179.1 380.4,179.1 382.2,179.1 384.0,179.1 385.8,179.1 387.6,179.1 389.4,179.1 391.2,179.1 393.0,179.1 394.8,179.1 396.6,179.1 398.4,179.1 400.2,179.1 402.0,179.1 403.8,179.1 405.6,179.1 407.4,179.1 409.2,179.1 411.0,179.1 412.8,179.1 414.6,179.1 416.4,179.1 418.2,179.1 420.0,179.1 421.8,179.1 423.6,179.1 425.4,179.1 427.2,179.1 429.0,179.1 430.8,179.1 432.6,179.1 434.4,179.1 436.2,179.1 438.0,179.1 439.8,179.1 441.6,179.1 443.4,179.1 445.2,179.1 447.0,179.1 448.8,179.1 450.6,179.1 452.4,179.1 454.2,179.1 456.0,179.1 457.8,179.1 459.6,179.1 461.4,179.1 463.2,179.1 465.0,179.1 466.8,179.1 468.6,179.1 470.4,179.1 472.2,179.1 474.0,179.1 475.8,179.1 477.6,179.1 479.4,179.1 481.2,179.1 483.0,179.1 484.8,179.1 486.6,179.1 488.4,179.1 490.2,179.1 492.0,179.1 493.8,179.1 495.6,179.1 497.4,179.1 499.2,179.1 501.0,179.1 502.8,179.1 504.6,179.1 506.4,179.1 508.2,179.1 510.0,179.1 511.8,179.1 513.6,179.1 515.4,179.1 517.2,179.1 519.0,179.1 520.8,179.1 522.6,179.1 524.4,179.1 526.2,179.1 528.0,179.1 529.8,179.1 531.6,179.1 533.4,179.1 535.2,179.1 537.0,179.1 538.8,179.1 540.6,179.1 542.4,179.1 544.2,179.1 546.0,179.1 547.8,179.1 549.6,179.1 551.4,179.1 553.2,179.1 555.0,179.1 556.8,179.1 558.6,179.1 560.4,179.1 562.2,179.1 564.0,179.1 565.8,179.1 567.6,179.1 569.4,179.1 571.2,179.1 573.0,179.1 574.8,179.1 576.6,179.1 578.4,179.1 580.2,179.1 582.0,179.1 583.8,179.1 585.6,179.1 587.4,179.1 589.2,179.1 591.0,179.1 592.8,179.1 594.6,179.1 596.4,179.1 598.2,179.1 600.0,179.1" fill="none" stroke="#d9822b" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="405.6" y="169.1" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#d9822b">loop gain 4: change = 1/5</text>
+<polyline points="60.0,210.0 61.8,207.8 63.6,206.2 65.4,205.1 67.2,204.3 69.0,203.7 70.8,203.3 72.6,203.0 74.4,202.8 76.2,202.7 78.0,202.5 79.8,202.5 81.6,202.4 83.4,202.4 85.2,202.3 87.0,202.3 88.8,202.3 90.6,202.3 92.4,202.3 94.2,202.3 96.0,202.3 97.8,202.3 99.6,202.3 101.4,202.3 103.2,202.3 105.0,202.3 106.8,202.3 108.6,202.3 110.4,202.3 112.2,202.3 114.0,202.3 115.8,202.3 117.6,202.3 119.4,202.3 121.2,202.3 123.0,202.3 124.8,202.3 126.6,202.3 128.4,202.3 130.2,202.3 132.0,202.3 133.8,202.3 135.6,202.3 137.4,202.3 139.2,202.3 141.0,202.3 142.8,202.3 144.6,202.3 146.4,202.3 148.2,202.3 150.0,202.3 151.8,202.3 153.6,202.3 155.4,202.3 157.2,202.3 159.0,202.3 160.8,202.3 162.6,202.3 164.4,202.3 166.2,202.3 168.0,202.3 169.8,202.3 171.6,202.3 173.4,202.3 175.2,202.3 177.0,202.3 178.8,202.3 180.6,202.3 182.4,202.3 184.2,202.3 186.0,202.3 187.8,202.3 189.6,202.3 191.4,202.3 193.2,202.3 195.0,202.3 196.8,202.3 198.6,202.3 200.4,202.3 202.2,202.3 204.0,202.3 205.8,202.3 207.6,202.3 209.4,202.3 211.2,202.3 213.0,202.3 214.8,202.3 216.6,202.3 218.4,202.3 220.2,202.3 222.0,202.3 223.8,202.3 225.6,202.3 227.4,202.3 229.2,202.3 231.0,202.3 232.8,202.3 234.6,202.3 236.4,202.3 238.2,202.3 240.0,202.3 241.8,202.3 243.6,202.3 245.4,202.3 247.2,202.3 249.0,202.3 250.8,202.3 252.6,202.3 254.4,202.3 256.2,202.3 258.0,202.3 259.8,202.3 261.6,202.3 263.4,202.3 265.2,202.3 267.0,202.3 268.8,202.3 270.6,202.3 272.4,202.3 274.2,202.3 276.0,202.3 277.8,202.3 279.6,202.3 281.4,202.3 283.2,202.3 285.0,202.3 286.8,202.3 288.6,202.3 290.4,202.3 292.2,202.3 294.0,202.3 295.8,202.3 297.6,202.3 299.4,202.3 301.2,202.3 303.0,202.3 304.8,202.3 306.6,202.3 308.4,202.3 310.2,202.3 312.0,202.3 313.8,202.3 315.6,202.3 317.4,202.3 319.2,202.3 321.0,202.3 322.8,202.3 324.6,202.3 326.4,202.3 328.2,202.3 330.0,202.3 331.8,202.3 333.6,202.3 335.4,202.3 337.2,202.3 339.0,202.3 340.8,202.3 342.6,202.3 344.4,202.3 346.2,202.3 348.0,202.3 349.8,202.3 351.6,202.3 353.4,202.3 355.2,202.3 357.0,202.3 358.8,202.3 360.6,202.3 362.4,202.3 364.2,202.3 366.0,202.3 367.8,202.3 369.6,202.3 371.4,202.3 373.2,202.3 375.0,202.3 376.8,202.3 378.6,202.3 380.4,202.3 382.2,202.3 384.0,202.3 385.8,202.3 387.6,202.3 389.4,202.3 391.2,202.3 393.0,202.3 394.8,202.3 396.6,202.3 398.4,202.3 400.2,202.3 402.0,202.3 403.8,202.3 405.6,202.3 407.4,202.3 409.2,202.3 411.0,202.3 412.8,202.3 414.6,202.3 416.4,202.3 418.2,202.3 420.0,202.3 421.8,202.3 423.6,202.3 425.4,202.3 427.2,202.3 429.0,202.3 430.8,202.3 432.6,202.3 434.4,202.3 436.2,202.3 438.0,202.3 439.8,202.3 441.6,202.3 443.4,202.3 445.2,202.3 447.0,202.3 448.8,202.3 450.6,202.3 452.4,202.3 454.2,202.3 456.0,202.3 457.8,202.3 459.6,202.3 461.4,202.3 463.2,202.3 465.0,202.3 466.8,202.3 468.6,202.3 470.4,202.3 472.2,202.3 474.0,202.3 475.8,202.3 477.6,202.3 479.4,202.3 481.2,202.3 483.0,202.3 484.8,202.3 486.6,202.3 488.4,202.3 490.2,202.3 492.0,202.3 493.8,202.3 495.6,202.3 497.4,202.3 499.2,202.3 501.0,202.3 502.8,202.3 504.6,202.3 506.4,202.3 508.2,202.3 510.0,202.3 511.8,202.3 513.6,202.3 515.4,202.3 517.2,202.3 519.0,202.3 520.8,202.3 522.6,202.3 524.4,202.3 526.2,202.3 528.0,202.3 529.8,202.3 531.6,202.3 533.4,202.3 535.2,202.3 537.0,202.3 538.8,202.3 540.6,202.3 542.4,202.3 544.2,202.3 546.0,202.3 547.8,202.3 549.6,202.3 551.4,202.3 553.2,202.3 555.0,202.3 556.8,202.3 558.6,202.3 560.4,202.3 562.2,202.3 564.0,202.3 565.8,202.3 567.6,202.3 569.4,202.3 571.2,202.3 573.0,202.3 574.8,202.3 576.6,202.3 578.4,202.3 580.2,202.3 582.0,202.3 583.8,202.3 585.6,202.3 587.4,202.3 589.2,202.3 591.0,202.3 592.8,202.3 594.6,202.3 596.4,202.3 598.2,202.3 600.0,202.3" fill="none" stroke="#1f9d55" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="405.6" y="192.3" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">loop gain 19: change = 1/20</text>
+<text x="54.0" y="55.5" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<text x="345.0" y="235.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">C_D = G₂D/(1 + G₁G₂): the bigger the loop gain, the smaller (and quicker) the upset</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'ct1-feedback-effects') AND cs.slug = 'main'), 'ct1-bw-pole', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 235">
+<text x="165.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Feedback moves the pole left</text>
+<text x="520.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Step responses, each scaled to end at 1</text>
+<line x1="20.0" y1="120.0" x2="320.0" y2="120.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="322.0,120.0 315.6,122.9 315.6,117.1" fill="currentColor"/>
+<line x1="290.0" y1="200.0" x2="290.0" y2="40.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="290.0,38.0 292.9,44.4 287.1,44.4" fill="currentColor"/>
+<text x="316.0" y="134.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">σ</text>
+<text x="298.0" y="46.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">jω</text>
+<line x1="263.0" y1="114.0" x2="275.0" y2="126.0" stroke="#8a8f98" stroke-width="2.2"/><line x1="263.0" y1="126.0" x2="275.0" y2="114.0" stroke="#8a8f98" stroke-width="2.2"/>
+<text x="269.0" y="140.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">−a</text>
+<line x1="53.0" y1="114.0" x2="65.0" y2="126.0" stroke="#2f6bff" stroke-width="2.2"/><line x1="53.0" y1="126.0" x2="65.0" y2="114.0" stroke="#2f6bff" stroke-width="2.2"/>
+<text x="59.0" y="140.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">−(a + K)</text>
+<line x1="259.0" y1="102.0" x2="78.0" y2="102.0" stroke="#2f6bff" stroke-width="1.8"/><polygon points="69.0,102.0 78.0,98.0 78.0,106.0" fill="#2f6bff"/>
+<text x="164.0" y="88.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">closing the loop</text>
+<text x="165.0" y="175.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">open loop K/(s + a): pole at −a</text>
+<text x="165.0" y="190.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">closed loop K/(s + a + K): pole at −(a + K)</text>
+<line x1="390.0" y1="190.0" x2="650.0" y2="190.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="652.0,190.0 646.0,187.0 646.0,193.0" fill="currentColor"/>
+<line x1="390.0" y1="190.0" x2="390.0" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="390.0,30.0 387.0,36.0 393.0,36.0" fill="currentColor"/>
+<text x="658.0" y="190.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t (s)</text>
+<line x1="390.0" y1="59.6" x2="640.0" y2="59.6" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="384.0" y="59.6" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<polyline points="390.0,190.0 392.1,185.7 394.2,181.6 396.2,177.6 398.3,173.7 400.4,170.0 402.5,166.4 404.6,162.9 406.7,159.5 408.8,156.2 410.8,153.0 412.9,150.0 415.0,147.0 417.1,144.1 419.2,141.4 421.2,138.7 423.3,136.1 425.4,133.6 427.5,131.1 429.6,128.8 431.7,126.5 433.8,124.3 435.8,122.2 437.9,120.2 440.0,118.2 442.1,116.3 444.2,114.4 446.2,112.6 448.3,110.9 450.4,109.2 452.5,107.5 454.6,106.0 456.7,104.5 458.8,103.0 460.8,101.6 462.9,100.2 465.0,98.9 467.1,97.6 469.2,96.3 471.2,95.1 473.3,93.9 475.4,92.8 477.5,91.7 479.6,90.7 481.7,89.7 483.8,88.7 485.8,87.7 487.9,86.8 490.0,85.9 492.1,85.0 494.2,84.2 496.2,83.4 498.3,82.6 500.4,81.9 502.5,81.1 504.6,80.4 506.7,79.7 508.8,79.1 510.8,78.4 512.9,77.8 515.0,77.2 517.1,76.6 519.2,76.1 521.2,75.5 523.3,75.0 525.4,74.5 527.5,74.0 529.6,73.5 531.7,73.1 533.8,72.6 535.8,72.2 537.9,71.8 540.0,71.4 542.1,71.0 544.2,70.6 546.2,70.3 548.3,69.9 550.4,69.6 552.5,69.3 554.6,68.9 556.7,68.6 558.8,68.3 560.8,68.0 562.9,67.8 565.0,67.5 567.1,67.2 569.2,67.0 571.2,66.7 573.3,66.5 575.4,66.3 577.5,66.1 579.6,65.8 581.7,65.6 583.8,65.4 585.8,65.2 587.9,65.1 590.0,64.9 592.1,64.7 594.2,64.5 596.2,64.4 598.3,64.2 600.4,64.1 602.5,63.9 604.6,63.8 606.7,63.6 608.8,63.5 610.8,63.4 612.9,63.2 615.0,63.1 617.1,63.0 619.2,62.9 621.2,62.8 623.3,62.7 625.4,62.6 627.5,62.5 629.6,62.4 631.7,62.3 633.8,62.2 635.8,62.1 637.9,62.0 640.0,62.0" fill="none" stroke="#8a8f98" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="390.0,190.0 390.6,176.4 391.2,164.2 391.9,153.3 392.5,143.6 393.1,134.8 393.8,127.0 394.4,120.0 395.0,113.7 395.6,108.0 396.2,103.0 396.9,98.5 397.5,94.4 398.1,90.8 398.8,87.5 399.4,84.6 400.0,82.0 400.6,79.7 401.2,77.6 401.9,75.7 402.5,74.0 403.1,72.5 403.8,71.2 404.4,70.0 405.0,68.9 405.6,67.9 406.2,67.0 406.9,66.3 407.5,65.6 408.1,64.9 408.8,64.4 409.4,63.9 410.0,63.4 410.6,63.0 411.2,62.7 411.9,62.3 412.5,62.1 413.1,61.8 413.8,61.6 414.4,61.4 415.0,61.2 415.6,61.0 416.2,60.9 416.9,60.7 417.5,60.6 418.1,60.5 418.8,60.4 419.4,60.3 420.0,60.2 420.6,60.2 421.2,60.1 421.9,60.0 422.5,60.0 423.1,59.9 423.8,59.9 424.4,59.9 425.0,59.8 425.6,59.8 426.2,59.8 426.9,59.8 427.5,59.7 428.1,59.7 428.8,59.7 429.4,59.7 430.0,59.7 430.6,59.7 431.2,59.7 431.9,59.6 432.5,59.6 433.1,59.6 433.8,59.6 434.4,59.6 435.0,59.6 435.6,59.6 436.2,59.6 436.9,59.6 437.5,59.6 438.1,59.6 438.8,59.6 439.4,59.6 440.0,59.6 440.6,59.6 441.2,59.6 441.9,59.6 442.5,59.6 443.1,59.6 443.8,59.6 444.4,59.6 445.0,59.6 445.6,59.6 446.2,59.6 446.9,59.6 447.5,59.6 448.1,59.6 448.8,59.6 449.4,59.6 450.0,59.6 450.6,59.6 451.2,59.6 451.9,59.6 452.5,59.6 453.1,59.6 453.8,59.6 454.4,59.6 455.0,59.6 455.6,59.6 456.2,59.6 456.9,59.6 457.5,59.6 458.1,59.6 458.8,59.6 459.4,59.6 460.0,59.6 460.6,59.6 461.2,59.6 461.9,59.6 462.5,59.6 463.1,59.6 463.8,59.6 464.4,59.6 465.0,59.6 465.6,59.6 466.2,59.6 466.9,59.6 467.5,59.6 468.1,59.6 468.8,59.6 469.4,59.6 470.0,59.6 470.6,59.6 471.2,59.6 471.9,59.6 472.5,59.6 473.1,59.6 473.8,59.6 474.4,59.6 475.0,59.6 475.6,59.6 476.2,59.6 476.9,59.6 477.5,59.6 478.1,59.6 478.8,59.6 479.4,59.6 480.0,59.6 480.6,59.6 481.2,59.6 481.9,59.6 482.5,59.6 483.1,59.6 483.8,59.6 484.4,59.6 485.0,59.6 485.6,59.6 486.2,59.6 486.9,59.6 487.5,59.6 488.1,59.6 488.8,59.6 489.4,59.6 490.0,59.6 490.6,59.6 491.2,59.6 491.9,59.6 492.5,59.6 493.1,59.6 493.8,59.6 494.4,59.6 495.0,59.6 495.6,59.6 496.2,59.6 496.9,59.6 497.5,59.6 498.1,59.6 498.8,59.6 499.4,59.6 500.0,59.6 500.6,59.6 501.2,59.6 501.9,59.6 502.5,59.6 503.1,59.6 503.8,59.6 504.4,59.6 505.0,59.6 505.6,59.6 506.2,59.6 506.9,59.6 507.5,59.6 508.1,59.6 508.8,59.6 509.4,59.6 510.0,59.6 510.6,59.6 511.2,59.6 511.9,59.6 512.5,59.6 513.1,59.6 513.8,59.6 514.4,59.6 515.0,59.6 515.6,59.6 516.2,59.6 516.9,59.6 517.5,59.6 518.1,59.6 518.8,59.6 519.4,59.6 520.0,59.6 520.6,59.6 521.2,59.6 521.9,59.6 522.5,59.6 523.1,59.6 523.8,59.6 524.4,59.6 525.0,59.6 525.6,59.6 526.2,59.6 526.9,59.6 527.5,59.6 528.1,59.6 528.8,59.6 529.4,59.6 530.0,59.6 530.6,59.6 531.2,59.6 531.9,59.6 532.5,59.6 533.1,59.6 533.8,59.6 534.4,59.6 535.0,59.6 535.6,59.6 536.2,59.6 536.9,59.6 537.5,59.6 538.1,59.6 538.8,59.6 539.4,59.6 540.0,59.6 540.6,59.6 541.2,59.6 541.9,59.6 542.5,59.6 543.1,59.6 543.8,59.6 544.4,59.6 545.0,59.6 545.6,59.6 546.2,59.6 546.9,59.6 547.5,59.6 548.1,59.6 548.8,59.6 549.4,59.6 550.0,59.6 550.6,59.6 551.2,59.6 551.9,59.6 552.5,59.6 553.1,59.6 553.8,59.6 554.4,59.6 555.0,59.6 555.6,59.6 556.2,59.6 556.9,59.6 557.5,59.6 558.1,59.6 558.8,59.6 559.4,59.6 560.0,59.6 560.6,59.6 561.2,59.6 561.9,59.6 562.5,59.6 563.1,59.6 563.8,59.6 564.4,59.6 565.0,59.6 565.6,59.6 566.2,59.6 566.9,59.6 567.5,59.6 568.1,59.6 568.8,59.6 569.4,59.6 570.0,59.6 570.6,59.6 571.2,59.6 571.9,59.6 572.5,59.6 573.1,59.6 573.8,59.6 574.4,59.6 575.0,59.6 575.6,59.6 576.2,59.6 576.9,59.6 577.5,59.6 578.1,59.6 578.8,59.6 579.4,59.6 580.0,59.6 580.6,59.6 581.2,59.6 581.9,59.6 582.5,59.6 583.1,59.6 583.8,59.6 584.4,59.6 585.0,59.6 585.6,59.6 586.2,59.6 586.9,59.6 587.5,59.6 588.1,59.6 588.8,59.6 589.4,59.6 590.0,59.6 590.6,59.6 591.2,59.6 591.9,59.6 592.5,59.6 593.1,59.6 593.8,59.6 594.4,59.6 595.0,59.6 595.6,59.6 596.2,59.6 596.9,59.6 597.5,59.6 598.1,59.6 598.8,59.6 599.4,59.6 600.0,59.6 600.6,59.6 601.2,59.6 601.9,59.6 602.5,59.6 603.1,59.6 603.8,59.6 604.4,59.6 605.0,59.6 605.6,59.6 606.2,59.6 606.9,59.6 607.5,59.6 608.1,59.6 608.8,59.6 609.4,59.6 610.0,59.6 610.6,59.6 611.2,59.6 611.9,59.6 612.5,59.6 613.1,59.6 613.8,59.6 614.4,59.6 615.0,59.6 615.6,59.6 616.2,59.6 616.9,59.6 617.5,59.6 618.1,59.6 618.8,59.6 619.4,59.6 620.0,59.6 620.6,59.6 621.2,59.6 621.9,59.6 622.5,59.6 623.1,59.6 623.8,59.6 624.4,59.6 625.0,59.6 625.6,59.6 626.2,59.6 626.9,59.6 627.5,59.6 628.1,59.6 628.8,59.6 629.4,59.6 630.0,59.6 630.6,59.6 631.2,59.6 631.9,59.6 632.5,59.6 633.1,59.6 633.8,59.6 634.4,59.6 635.0,59.6 635.6,59.6 636.2,59.6 636.9,59.6 637.5,59.6 638.1,59.6 638.8,59.6 639.4,59.6 640.0,59.6" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="483.8" y="124.8" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">open loop: τ = 1/a = 1 s</text>
+<text x="411.9" y="49.1" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">closed loop: τ = 1/(a + K) = 0.09 s</text>
+<text x="520.0" y="222.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">a = 1, K = 10: the closed loop is 11 times faster</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'ct1-feedback-effects') AND cs.slug = 'main'), 'ct1-bw-freq', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 245">
+<text x="345.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Bandwidth: where the gain falls to 0.707 of its DC value</text>
+<line x1="60.0" y1="210.0" x2="610.0" y2="210.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="612.0,210.0 606.0,207.0 606.0,213.0" fill="currentColor"/>
+<line x1="60.0" y1="210.0" x2="60.0" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="60.0,30.0 57.0,36.0 63.0,36.0" fill="currentColor"/>
+<text x="66.0" y="32.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">gain ÷ DC gain</text>
+<text x="618.0" y="210.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">ω (rad/s)</text>
+<line x1="60.0" y1="100.7" x2="600.0" y2="100.7" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="54.0" y="100.7" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">0.707</text>
+<text x="54.0" y="55.5" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<polyline points="60.0,55.5 61.8,56.0 63.6,57.6 65.4,60.1 67.2,63.4 69.0,67.3 70.8,71.8 72.6,76.5 74.4,81.4 76.2,86.4 78.0,91.3 79.8,96.1 81.6,100.7 83.4,105.2 85.2,109.4 87.0,113.5 88.8,117.3 90.6,120.9 92.4,124.3 94.2,127.5 96.0,130.5 97.8,133.3 99.6,136.0 101.4,138.5 103.2,140.9 105.0,143.1 106.8,145.2 108.6,147.2 110.4,149.1 112.2,150.9 114.0,152.6 115.8,154.2 117.6,155.7 119.4,157.2 121.2,158.6 123.0,159.9 124.8,161.1 126.6,162.3 128.4,163.5 130.2,164.6 132.0,165.6 133.8,166.6 135.6,167.5 137.4,168.5 139.2,169.3 141.0,170.2 142.8,171.0 144.6,171.8 146.4,172.5 148.2,173.2 150.0,173.9 151.8,174.6 153.6,175.2 155.4,175.9 157.2,176.5 159.0,177.1 160.8,177.6 162.6,178.2 164.4,178.7 166.2,179.2 168.0,179.7 169.8,180.2 171.6,180.6 173.4,181.1 175.2,181.5 177.0,181.9 178.8,182.4 180.6,182.8 182.4,183.1 184.2,183.5 186.0,183.9 187.8,184.2 189.6,184.6 191.4,184.9 193.2,185.3 195.0,185.6 196.8,185.9 198.6,186.2 200.4,186.5 202.2,186.8 204.0,187.1 205.8,187.4 207.6,187.6 209.4,187.9 211.2,188.1 213.0,188.4 214.8,188.6 216.6,188.9 218.4,189.1 220.2,189.3 222.0,189.6 223.8,189.8 225.6,190.0 227.4,190.2 229.2,190.4 231.0,190.6 232.8,190.8 234.6,191.0 236.4,191.2 238.2,191.4 240.0,191.6 241.8,191.8 243.6,191.9 245.4,192.1 247.2,192.3 249.0,192.5 250.8,192.6 252.6,192.8 254.4,192.9 256.2,193.1 258.0,193.2 259.8,193.4 261.6,193.5 263.4,193.7 265.2,193.8 267.0,194.0 268.8,194.1 270.6,194.2 272.4,194.4 274.2,194.5 276.0,194.6 277.8,194.7 279.6,194.9 281.4,195.0 283.2,195.1 285.0,195.2 286.8,195.3 288.6,195.5 290.4,195.6 292.2,195.7 294.0,195.8 295.8,195.9 297.6,196.0 299.4,196.1 301.2,196.2 303.0,196.3 304.8,196.4 306.6,196.5 308.4,196.6 310.2,196.7 312.0,196.8 313.8,196.9 315.6,197.0 317.4,197.1 319.2,197.2 321.0,197.3 322.8,197.3 324.6,197.4 326.4,197.5 328.2,197.6 330.0,197.7 331.8,197.8 333.6,197.8 335.4,197.9 337.2,198.0 339.0,198.1 340.8,198.1 342.6,198.2 344.4,198.3 346.2,198.4 348.0,198.4 349.8,198.5 351.6,198.6 353.4,198.7 355.2,198.7 357.0,198.8 358.8,198.9 360.6,198.9 362.4,199.0 364.2,199.1 366.0,199.1 367.8,199.2 369.6,199.2 371.4,199.3 373.2,199.4 375.0,199.4 376.8,199.5 378.6,199.5 380.4,199.6 382.2,199.7 384.0,199.7 385.8,199.8 387.6,199.8 389.4,199.9 391.2,199.9 393.0,200.0 394.8,200.1 396.6,200.1 398.4,200.2 400.2,200.2 402.0,200.3 403.8,200.3 405.6,200.4 407.4,200.4 409.2,200.5 411.0,200.5 412.8,200.6 414.6,200.6 416.4,200.7 418.2,200.7 420.0,200.7 421.8,200.8 423.6,200.8 425.4,200.9 427.2,200.9 429.0,201.0 430.8,201.0 432.6,201.1 434.4,201.1 436.2,201.1 438.0,201.2 439.8,201.2 441.6,201.3 443.4,201.3 445.2,201.3 447.0,201.4 448.8,201.4 450.6,201.5 452.4,201.5 454.2,201.5 456.0,201.6 457.8,201.6 459.6,201.7 461.4,201.7 463.2,201.7 465.0,201.8 466.8,201.8 468.6,201.8 470.4,201.9 472.2,201.9 474.0,201.9 475.8,202.0 477.6,202.0 479.4,202.1 481.2,202.1 483.0,202.1 484.8,202.2 486.6,202.2 488.4,202.2 490.2,202.3 492.0,202.3 493.8,202.3 495.6,202.3 497.4,202.4 499.2,202.4 501.0,202.4 502.8,202.5 504.6,202.5 506.4,202.5 508.2,202.6 510.0,202.6 511.8,202.6 513.6,202.6 515.4,202.7 517.2,202.7 519.0,202.7 520.8,202.8 522.6,202.8 524.4,202.8 526.2,202.8 528.0,202.9 529.8,202.9 531.6,202.9 533.4,203.0 535.2,203.0 537.0,203.0 538.8,203.0 540.6,203.1 542.4,203.1 544.2,203.1 546.0,203.1 547.8,203.2 549.6,203.2 551.4,203.2 553.2,203.2 555.0,203.3 556.8,203.3 558.6,203.3 560.4,203.3 562.2,203.4 564.0,203.4 565.8,203.4 567.6,203.4 569.4,203.5 571.2,203.5 573.0,203.5 574.8,203.5 576.6,203.5 578.4,203.6 580.2,203.6 582.0,203.6 583.8,203.6 585.6,203.7 587.4,203.7 589.2,203.7 591.0,203.7 592.8,203.7 594.6,203.8 596.4,203.8 598.2,203.8 600.0,203.8" fill="none" stroke="#8a8f98" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="60.0,55.5 61.8,55.5 63.6,55.5 65.4,55.5 67.2,55.5 69.0,55.6 70.8,55.6 72.6,55.7 74.4,55.7 76.2,55.8 78.0,55.9 79.8,56.0 81.6,56.1 83.4,56.2 85.2,56.3 87.0,56.4 88.8,56.6 90.6,56.7 92.4,56.9 94.2,57.0 96.0,57.2 97.8,57.4 99.6,57.6 101.4,57.7 103.2,57.9 105.0,58.2 106.8,58.4 108.6,58.6 110.4,58.8 112.2,59.1 114.0,59.3 115.8,59.5 117.6,59.8 119.4,60.1 121.2,60.3 123.0,60.6 124.8,60.9 126.6,61.2 128.4,61.5 130.2,61.8 132.0,62.1 133.8,62.4 135.6,62.7 137.4,63.1 139.2,63.4 141.0,63.7 142.8,64.1 144.6,64.4 146.4,64.8 148.2,65.1 150.0,65.5 151.8,65.8 153.6,66.2 155.4,66.6 157.2,67.0 159.0,67.3 160.8,67.7 162.6,68.1 164.4,68.5 166.2,68.9 168.0,69.3 169.8,69.7 171.6,70.1 173.4,70.5 175.2,70.9 177.0,71.4 178.8,71.8 180.6,72.2 182.4,72.6 184.2,73.0 186.0,73.5 187.8,73.9 189.6,74.3 191.4,74.8 193.2,75.2 195.0,75.6 196.8,76.1 198.6,76.5 200.4,76.9 202.2,77.4 204.0,77.8 205.8,78.3 207.6,78.7 209.4,79.2 211.2,79.6 213.0,80.1 214.8,80.5 216.6,81.0 218.4,81.4 220.2,81.9 222.0,82.3 223.8,82.8 225.6,83.2 227.4,83.7 229.2,84.1 231.0,84.6 232.8,85.0 234.6,85.5 236.4,85.9 238.2,86.4 240.0,86.8 241.8,87.3 243.6,87.7 245.4,88.2 247.2,88.6 249.0,89.1 250.8,89.5 252.6,89.9 254.4,90.4 256.2,90.8 258.0,91.3 259.8,91.7 261.6,92.2 263.4,92.6 265.2,93.0 267.0,93.5 268.8,93.9 270.6,94.3 272.4,94.8 274.2,95.2 276.0,95.6 277.8,96.1 279.6,96.5 281.4,96.9 283.2,97.4 285.0,97.8 286.8,98.2 288.6,98.6 290.4,99.1 292.2,99.5 294.0,99.9 295.8,100.3 297.6,100.7 299.4,101.1 301.2,101.5 303.0,102.0 304.8,102.4 306.6,102.8 308.4,103.2 310.2,103.6 312.0,104.0 313.8,104.4 315.6,104.8 317.4,105.2 319.2,105.6 321.0,106.0 322.8,106.4 324.6,106.7 326.4,107.1 328.2,107.5 330.0,107.9 331.8,108.3 333.6,108.7 335.4,109.0 337.2,109.4 339.0,109.8 340.8,110.2 342.6,110.5 344.4,110.9 346.2,111.3 348.0,111.6 349.8,112.0 351.6,112.4 353.4,112.7 355.2,113.1 357.0,113.5 358.8,113.8 360.6,114.2 362.4,114.5 364.2,114.9 366.0,115.2 367.8,115.6 369.6,115.9 371.4,116.3 373.2,116.6 375.0,116.9 376.8,117.3 378.6,117.6 380.4,117.9 382.2,118.3 384.0,118.6 385.8,118.9 387.6,119.3 389.4,119.6 391.2,119.9 393.0,120.2 394.8,120.6 396.6,120.9 398.4,121.2 400.2,121.5 402.0,121.8 403.8,122.1 405.6,122.4 407.4,122.8 409.2,123.1 411.0,123.4 412.8,123.7 414.6,124.0 416.4,124.3 418.2,124.6 420.0,124.9 421.8,125.2 423.6,125.5 425.4,125.8 427.2,126.0 429.0,126.3 430.8,126.6 432.6,126.9 434.4,127.2 436.2,127.5 438.0,127.8 439.8,128.0 441.6,128.3 443.4,128.6 445.2,128.9 447.0,129.1 448.8,129.4 450.6,129.7 452.4,130.0 454.2,130.2 456.0,130.5 457.8,130.8 459.6,131.0 461.4,131.3 463.2,131.5 465.0,131.8 466.8,132.1 468.6,132.3 470.4,132.6 472.2,132.8 474.0,133.1 475.8,133.3 477.6,133.6 479.4,133.8 481.2,134.1 483.0,134.3 484.8,134.6 486.6,134.8 488.4,135.0 490.2,135.3 492.0,135.5 493.8,135.8 495.6,136.0 497.4,136.2 499.2,136.5 501.0,136.7 502.8,136.9 504.6,137.2 506.4,137.4 508.2,137.6 510.0,137.8 511.8,138.1 513.6,138.3 515.4,138.5 517.2,138.7 519.0,139.0 520.8,139.2 522.6,139.4 524.4,139.6 526.2,139.8 528.0,140.0 529.8,140.3 531.6,140.5 533.4,140.7 535.2,140.9 537.0,141.1 538.8,141.3 540.6,141.5 542.4,141.7 544.2,141.9 546.0,142.1 547.8,142.3 549.6,142.5 551.4,142.7 553.2,142.9 555.0,143.1 556.8,143.3 558.6,143.5 560.4,143.7 562.2,143.9 564.0,144.1 565.8,144.3 567.6,144.5 569.4,144.7 571.2,144.9 573.0,145.0 574.8,145.2 576.6,145.4 578.4,145.6 580.2,145.8 582.0,146.0 583.8,146.2 585.6,146.3 587.4,146.5 589.2,146.7 591.0,146.9 592.8,147.1 594.6,147.2 596.4,147.4 598.2,147.6 600.0,147.8" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="81.6" y1="100.7" x2="81.6" y2="210.0" stroke="#8a8f98" stroke-width="1.2" stroke-dasharray="3 3"/>
+<circle cx="81.6" cy="100.7" r="4" fill="#8a8f98"/>
+<text x="81.6" y="224.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">1</text>
+<line x1="297.6" y1="100.7" x2="297.6" y2="210.0" stroke="#2f6bff" stroke-width="1.2" stroke-dasharray="3 3"/>
+<circle cx="297.6" cy="100.7" r="4" fill="#2f6bff"/>
+<text x="297.6" y="224.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">11</text>
+<text x="146.4" y="148.2" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">open loop 10/(s + 1): bandwidth 1 rad/s</text>
+<text x="330.0" y="77.1" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">closed loop 10/(s + 11): bandwidth 11 rad/s</text>
+</svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'ct1-feedback-effects') AND cs.slug = 'main'), 'ct1-fb-stability', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 275">
+<text x="170.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Stable plant K/(s + 1)³, unity feedback</text>
+<text x="520.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Unstable plant 1/(s − 1)</text>
+<line x1="30.0" y1="150.2" x2="300.0" y2="150.2" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="302.0,150.2 296.0,147.2 296.0,153.2" fill="currentColor"/>
+<line x1="30.0" y1="215.0" x2="30.0" y2="37.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="30.0,35.0 27.0,41.0 33.0,41.0" fill="currentColor"/>
+<text x="308.0" y="150.2" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<polyline points="30.0,150.2 30.4,150.2 30.9,150.2 31.3,150.2 31.7,150.2 32.2,150.2 32.6,150.2 33.0,150.2 33.5,150.2 33.9,150.2 34.3,150.1 34.8,150.1 35.2,150.1 35.6,150.0 36.1,150.0 36.5,149.9 36.9,149.9 37.4,149.8 37.8,149.8 38.2,149.7 38.7,149.6 39.1,149.5 39.5,149.4 40.0,149.3 40.4,149.2 40.8,149.1 41.3,148.9 41.7,148.8 42.1,148.7 42.6,148.5 43.0,148.4 43.4,148.2 43.9,148.0 44.3,147.9 44.7,147.7 45.2,147.5 45.6,147.3 46.0,147.1 46.5,146.9 46.9,146.7 47.3,146.4 47.8,146.2 48.2,146.0 48.6,145.7 49.1,145.5 49.5,145.2 49.9,144.9 50.4,144.7 50.8,144.4 51.2,144.1 51.7,143.8 52.1,143.5 52.5,143.2 53.0,142.9 53.4,142.6 53.8,142.3 54.3,142.0 54.7,141.7 55.1,141.4 55.6,141.1 56.0,140.7 56.4,140.4 56.9,140.1 57.3,139.7 57.7,139.4 58.2,139.0 58.6,138.7 59.0,138.3 59.5,138.0 59.9,137.6 60.3,137.3 60.8,136.9 61.2,136.6 61.6,136.2 62.1,135.8 62.5,135.5 62.9,135.1 63.4,134.8 63.8,134.4 64.2,134.0 64.7,133.7 65.1,133.3 65.5,132.9 66.0,132.6 66.4,132.2 66.8,131.9 67.3,131.5 67.7,131.1 68.1,130.8 68.6,130.4 69.0,130.1 69.4,129.7 69.9,129.4 70.3,129.0 70.7,128.7 71.2,128.3 71.6,128.0 72.0,127.7 72.5,127.3 72.9,127.0 73.3,126.7 73.8,126.3 74.2,126.0 74.6,125.7 75.1,125.4 75.5,125.1 75.9,124.8 76.4,124.5 76.8,124.2 77.2,123.9 77.7,123.6 78.1,123.3 78.5,123.0 79.0,122.7 79.4,122.5 79.8,122.2 80.3,121.9 80.7,121.7 81.1,121.4 81.6,121.2 82.0,120.9 82.4,120.7 82.9,120.4 83.3,120.2 83.7,120.0 84.2,119.8 84.6,119.5 85.0,119.3 85.5,119.1 85.9,118.9 86.3,118.7 86.8,118.5 87.2,118.3 87.6,118.2 88.1,118.0 88.5,117.8 88.9,117.7 89.4,117.5 89.8,117.4 90.2,117.2 90.7,117.1 91.1,116.9 91.5,116.8 92.0,116.7 92.4,116.6 92.8,116.4 93.3,116.3 93.7,116.2 94.1,116.1 94.6,116.0 95.0,115.9 95.4,115.9 95.9,115.8 96.3,115.7 96.7,115.6 97.2,115.6 97.6,115.5 98.0,115.5 98.5,115.4 98.9,115.4 99.3,115.3 99.8,115.3 100.2,115.3 100.6,115.3 101.1,115.2 101.5,115.2 101.9,115.2 102.4,115.2 102.8,115.2 103.2,115.2 103.7,115.2 104.1,115.2 104.5,115.2 105.0,115.2 105.4,115.3 105.8,115.3 106.3,115.3 106.7,115.4 107.1,115.4 107.6,115.4 108.0,115.5 108.4,115.5 108.9,115.6 109.3,115.6 109.7,115.7 110.2,115.8 110.6,115.8 111.0,115.9 111.5,116.0 111.9,116.0 112.3,116.1 112.8,116.2 113.2,116.3 113.6,116.4 114.1,116.4 114.5,116.5 114.9,116.6 115.4,116.7 115.8,116.8 116.2,116.9 116.7,117.0 117.1,117.1 117.5,117.2 118.0,117.3 118.4,117.4 118.8,117.5 119.3,117.6 119.7,117.7 120.1,117.8 120.6,118.0 121.0,118.1 121.4,118.2 121.9,118.3 122.3,118.4 122.7,118.5 123.2,118.7 123.6,118.8 124.0,118.9 124.5,119.0 124.9,119.1 125.3,119.3 125.8,119.4 126.2,119.5 126.6,119.6 127.1,119.7 127.5,119.9 127.9,120.0 128.4,120.1 128.8,120.2 129.2,120.4 129.7,120.5 130.1,120.6 130.5,120.7 131.0,120.8 131.4,121.0 131.8,121.1 132.3,121.2 132.7,121.3 133.1,121.4 133.6,121.5 134.0,121.7 134.4,121.8 134.9,121.9 135.3,122.0 135.7,122.1 136.2,122.2 136.6,122.3 137.0,122.4 137.5,122.5 137.9,122.7 138.3,122.8 138.8,122.9 139.2,123.0 139.6,123.1 140.1,123.2 140.5,123.3 140.9,123.4 141.4,123.5 141.8,123.5 142.2,123.6 142.7,123.7 143.1,123.8 143.5,123.9 144.0,124.0 144.4,124.1 144.8,124.2 145.3,124.2 145.7,124.3 146.1,124.4 146.6,124.5 147.0,124.5 147.4,124.6 147.9,124.7 148.3,124.8 148.7,124.8 149.2,124.9 149.6,125.0 150.0,125.0 150.5,125.1 150.9,125.1 151.3,125.2 151.8,125.2 152.2,125.3 152.6,125.3 153.1,125.4 153.5,125.4 153.9,125.5 154.4,125.5 154.8,125.6 155.2,125.6 155.7,125.6 156.1,125.7 156.5,125.7 157.0,125.7 157.4,125.8 157.8,125.8 158.3,125.8 158.7,125.9 159.1,125.9 159.6,125.9 160.0,125.9 160.4,125.9 160.9,126.0 161.3,126.0 161.7,126.0 162.2,126.0 162.6,126.0 163.0,126.0 163.5,126.0 163.9,126.0 164.3,126.0 164.8,126.0 165.2,126.0 165.6,126.0 166.1,126.0 166.5,126.0 166.9,126.0 167.4,126.0 167.8,126.0 168.2,126.0 168.7,126.0 169.1,126.0 169.5,126.0 170.0,125.9 170.4,125.9 170.8,125.9 171.3,125.9 171.7,125.9 172.1,125.9 172.6,125.8 173.0,125.8 173.4,125.8 173.9,125.8 174.3,125.7 174.7,125.7 175.2,125.7 175.6,125.7 176.0,125.6 176.5,125.6 176.9,125.6 177.3,125.5 177.8,125.5 178.2,125.5 178.6,125.4 179.1,125.4 179.5,125.4 179.9,125.3 180.4,125.3 180.8,125.3 181.2,125.2 181.7,125.2 182.1,125.2 182.5,125.1 183.0,125.1 183.4,125.0 183.8,125.0 184.3,125.0 184.7,124.9 185.1,124.9 185.6,124.8 186.0,124.8 186.4,124.8 186.9,124.7 187.3,124.7 187.7,124.6 188.2,124.6 188.6,124.5 189.0,124.5 189.5,124.5 189.9,124.4 190.3,124.4 190.8,124.3 191.2,124.3 191.6,124.3 192.1,124.2 192.5,124.2 192.9,124.1 193.4,124.1 193.8,124.0 194.2,124.0 194.7,124.0 195.1,123.9 195.5,123.9 196.0,123.8 196.4,123.8 196.8,123.8 197.3,123.7 197.7,123.7 198.1,123.6 198.6,123.6 199.0,123.6 199.4,123.5 199.9,123.5 200.3,123.5 200.7,123.4 201.2,123.4 201.6,123.4 202.0,123.3 202.5,123.3 202.9,123.2 203.3,123.2 203.8,123.2 204.2,123.2 204.6,123.1 205.1,123.1 205.5,123.1 205.9,123.0 206.4,123.0 206.8,123.0 207.2,122.9 207.7,122.9 208.1,122.9 208.5,122.9 209.0,122.8 209.4,122.8 209.8,122.8 210.3,122.8 210.7,122.7 211.1,122.7 211.6,122.7 212.0,122.7 212.4,122.6 212.9,122.6 213.3,122.6 213.7,122.6 214.2,122.6 214.6,122.6 215.0,122.5 215.5,122.5 215.9,122.5 216.3,122.5 216.8,122.5 217.2,122.5 217.6,122.4 218.1,122.4 218.5,122.4 218.9,122.4 219.4,122.4 219.8,122.4 220.2,122.4 220.7,122.4 221.1,122.4 221.5,122.3 222.0,122.3 222.4,122.3 222.8,122.3 223.3,122.3 223.7,122.3 224.1,122.3 224.6,122.3 225.0,122.3 225.4,122.3 225.9,122.3 226.3,122.3 226.7,122.3 227.2,122.3 227.6,122.3 228.0,122.3 228.5,122.3 228.9,122.3 229.3,122.3 229.8,122.3 230.2,122.3 230.6,122.3 231.1,122.3 231.5,122.3 231.9,122.3 232.4,122.3 232.8,122.3 233.2,122.3 233.7,122.3 234.1,122.4 234.5,122.4 235.0,122.4 235.4,122.4 235.8,122.4 236.3,122.4 236.7,122.4 237.1,122.4 237.6,122.4 238.0,122.4 238.4,122.4 238.9,122.4 239.3,122.5 239.7,122.5 240.2,122.5 240.6,122.5 241.0,122.5 241.5,122.5 241.9,122.5 242.3,122.5 242.8,122.5 243.2,122.6 243.6,122.6 244.1,122.6 244.5,122.6 244.9,122.6 245.4,122.6 245.8,122.6 246.2,122.7 246.7,122.7 247.1,122.7 247.5,122.7 248.0,122.7 248.4,122.7 248.8,122.7 249.3,122.8 249.7,122.8 250.1,122.8 250.6,122.8 251.0,122.8 251.4,122.8 251.9,122.8 252.3,122.9 252.7,122.9 253.2,122.9 253.6,122.9 254.0,122.9 254.5,122.9 254.9,122.9 255.3,123.0 255.8,123.0 256.2,123.0 256.6,123.0 257.1,123.0 257.5,123.0 257.9,123.0 258.4,123.1 258.8,123.1 259.2,123.1 259.7,123.1 260.1,123.1 260.5,123.1 261.0,123.1 261.4,123.1 261.8,123.2 262.3,123.2 262.7,123.2 263.1,123.2 263.6,123.2 264.0,123.2 264.4,123.2 264.9,123.2 265.3,123.3 265.7,123.3 266.2,123.3 266.6,123.3 267.0,123.3 267.5,123.3 267.9,123.3 268.3,123.3 268.8,123.3 269.2,123.4 269.6,123.4 270.1,123.4 270.5,123.4 270.9,123.4 271.4,123.4 271.8,123.4 272.2,123.4 272.7,123.4 273.1,123.4 273.5,123.4 274.0,123.4 274.4,123.5 274.8,123.5 275.3,123.5 275.7,123.5 276.1,123.5 276.6,123.5 277.0,123.5 277.4,123.5 277.9,123.5 278.3,123.5 278.7,123.5 279.2,123.5 279.6,123.5 280.0,123.5 280.5,123.5 280.9,123.5 281.3,123.5 281.8,123.6 282.2,123.6 282.6,123.6 283.1,123.6 283.5,123.6 283.9,123.6 284.4,123.6 284.8,123.6 285.2,123.6 285.7,123.6 286.1,123.6 286.5,123.6 287.0,123.6 287.4,123.6 287.8,123.6 288.3,123.6 288.7,123.6 289.1,123.6 289.6,123.6 290.0,123.6" fill="none" stroke="#1f9d55" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="30.0,150.2 30.4,150.2 30.9,150.2 31.3,150.2 31.7,150.2 32.2,150.2 32.6,150.1 33.0,150.0 33.5,149.9 33.9,149.8 34.3,149.7 34.8,149.5 35.2,149.3 35.6,149.1 36.1,148.8 36.5,148.5 36.9,148.2 37.4,147.8 37.8,147.4 38.2,146.9 38.7,146.4 39.1,145.9 39.5,145.3 40.0,144.7 40.4,144.0 40.8,143.3 41.3,142.6 41.7,141.8 42.1,141.0 42.6,140.1 43.0,139.2 43.4,138.3 43.9,137.3 44.3,136.3 44.7,135.3 45.2,134.2 45.6,133.1 46.0,131.9 46.5,130.7 46.9,129.5 47.3,128.3 47.8,127.0 48.2,125.7 48.6,124.4 49.1,123.0 49.5,121.7 49.9,120.3 50.4,118.9 50.8,117.5 51.2,116.1 51.7,114.6 52.1,113.2 52.5,111.7 53.0,110.3 53.4,108.8 53.8,107.3 54.3,105.9 54.7,104.4 55.1,103.0 55.6,101.5 56.0,100.1 56.4,98.7 56.9,97.3 57.3,95.9 57.7,94.6 58.2,93.2 58.6,91.9 59.0,90.6 59.5,89.3 59.9,88.1 60.3,86.9 60.8,85.7 61.2,84.6 61.6,83.5 62.1,82.5 62.5,81.5 62.9,80.5 63.4,79.6 63.8,78.7 64.2,77.9 64.7,77.2 65.1,76.4 65.5,75.8 66.0,75.2 66.4,74.6 66.8,74.1 67.3,73.7 67.7,73.3 68.1,73.0 68.6,72.8 69.0,72.6 69.4,72.5 69.9,72.4 70.3,72.4 70.7,72.5 71.2,72.6 71.6,72.8 72.0,73.1 72.5,73.4 72.9,73.8 73.3,74.2 73.8,74.8 74.2,75.3 74.6,76.0 75.1,76.7 75.5,77.5 75.9,78.3 76.4,79.2 76.8,80.1 77.2,81.1 77.7,82.2 78.1,83.3 78.5,84.5 79.0,85.7 79.4,87.0 79.8,88.3 80.3,89.7 80.7,91.1 81.1,92.5 81.6,94.0 82.0,95.6 82.4,97.1 82.9,98.7 83.3,100.4 83.7,102.0 84.2,103.7 84.6,105.5 85.0,107.2 85.5,108.9 85.9,110.7 86.3,112.5 86.8,114.3 87.2,116.1 87.6,117.9 88.1,119.7 88.5,121.6 88.9,123.4 89.4,125.2 89.8,127.0 90.2,128.8 90.7,130.5 91.1,132.3 91.5,134.0 92.0,135.7 92.4,137.4 92.8,139.1 93.3,140.7 93.7,142.3 94.1,143.8 94.6,145.3 95.0,146.8 95.4,148.2 95.9,149.6 96.3,150.9 96.7,152.2 97.2,153.4 97.6,154.5 98.0,155.6 98.5,156.7 98.9,157.7 99.3,158.6 99.8,159.4 100.2,160.2 100.6,160.9 101.1,161.5 101.5,162.1 101.9,162.5 102.4,163.0 102.8,163.3 103.2,163.5 103.7,163.7 104.1,163.8 104.5,163.8 105.0,163.7 105.4,163.6 105.8,163.4 106.3,163.0 106.7,162.7 107.1,162.2 107.6,161.6 108.0,161.0 108.4,160.3 108.9,159.5 109.3,158.6 109.7,157.7 110.2,156.6 110.6,155.5 111.0,154.3 111.5,153.1 111.9,151.8 112.3,150.4 112.8,148.9 113.2,147.4 113.6,145.8 114.1,144.2 114.5,142.5 114.9,140.7 115.4,138.9 115.8,137.0 116.2,135.1 116.7,133.1 117.1,131.1 117.5,129.1 118.0,127.0 118.4,124.9 118.8,122.7 119.3,120.5 119.7,118.3 120.1,116.1 120.6,113.8 121.0,111.6 121.4,109.3 121.9,107.0 122.3,104.8 122.7,102.5 123.2,100.2 123.6,97.9 124.0,95.7 124.5,93.4 124.9,91.2 125.3,89.0 125.8,86.8 126.2,84.6 126.6,82.5 127.1,80.4 127.5,78.4 127.9,76.4 128.4,74.4 128.8,72.5 129.2,70.6 129.7,68.8 130.1,67.1 130.5,65.4 131.0,63.8 131.4,62.3 131.8,60.8 132.3,59.4 132.7,58.1 133.1,56.8 133.6,55.7 134.0,54.6 134.4,53.6 134.9,52.7 135.3,51.9 135.7,51.2 136.2,50.5 136.6,50.0 137.0,49.6 137.5,49.2 137.9,49.0 138.3,48.8 138.8,48.8 139.2,48.9 139.6,49.0 140.1,49.3 140.5,49.7 140.9,50.1 141.4,50.7 141.8,51.4 142.2,52.2 142.7,53.1 143.1,54.0 143.5,55.1 144.0,56.3 144.4,57.6 144.8,58.9 145.3,60.4 145.7,61.9 146.1,63.6 146.6,65.3 147.0,67.1 147.4,69.0 147.9,71.0 148.3,73.0 148.7,75.2 149.2,77.4 149.6,79.6 150.0,82.0 150.5,84.4 150.9,86.8 151.3,89.4 151.8,91.9 152.2,94.5 152.6,97.2 153.1,99.9 153.5,102.6 153.9,105.4 154.4,108.2 154.8,111.0 155.2,113.9 155.7,116.7 156.1,119.6 156.5,122.4 157.0,125.3 157.4,128.2 157.8,131.0 158.3,133.9 158.7,136.7 159.1,139.5 159.6,142.3 160.0,145.1 160.4,147.8 160.9,150.5 161.3,153.1 161.7,155.7 162.2,158.2 162.6,160.7 163.0,163.1 163.5,165.5 163.9,167.8 164.3,170.0 164.8,172.1 165.2,174.1 165.6,176.1 166.1,178.0 166.5,179.8 166.9,181.4 167.4,183.0 167.8,184.5 168.2,185.9 168.7,187.2 169.1,188.3 169.5,189.4 170.0,190.3 170.4,191.1 170.8,191.8 171.3,192.4 171.7,192.8 172.1,193.2 172.6,193.4 173.0,193.5 173.4,193.4 173.9,193.2 174.3,192.9 174.7,192.5 175.2,191.9 175.6,191.2 176.0,190.4 176.5,189.5 176.9,188.4 177.3,187.2 177.8,185.8 178.2,184.4 178.6,182.8 179.1,181.1 179.5,179.3 179.9,177.4 180.4,175.4 180.8,173.2 181.2,171.0 181.7,168.6 182.1,166.1 182.5,163.6 183.0,160.9 183.4,158.2 183.8,155.3 184.3,152.4 184.7,149.4 185.1,146.3 185.6,143.2 186.0,140.0 186.4,136.7 186.9,133.3 187.3,130.0 187.7,126.5 188.2,123.1 188.6,119.5 189.0,116.0 189.5,112.4 189.9,108.9 190.3,105.3 190.8,101.7 191.2,98.0 191.6,94.4 192.1,90.8 192.5,87.2 192.9,83.7 193.4,80.1 193.8,76.6 194.2,73.1 194.7,69.7 195.1,66.3 195.5,63.0 196.0,59.7 196.4,56.5 196.8,53.4 197.3,50.4 197.7,47.4" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="231.5" y="107.7" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">K = 2: settles</text>
+<text x="36.5" y="204.9" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">K = 12: swings grow</text>
+<text x="170.0" y="250.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Too much gain: the loop over-corrects.</text>
+<text x="170.0" y="265.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Here the limit is K = 8 (Chapter 3).</text>
+<line x1="390.0" y1="215.0" x2="650.0" y2="215.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="652.0,215.0 646.0,212.0 646.0,218.0" fill="currentColor"/>
+<line x1="390.0" y1="215.0" x2="390.0" y2="37.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="390.0,35.0 387.0,41.0 393.0,41.0" fill="currentColor"/>
+<text x="658.0" y="215.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<polyline points="390.0,215.0 391.1,214.4 392.2,213.8 393.4,213.3 394.5,212.7 395.6,212.1 396.7,211.4 397.8,210.8 398.9,210.2 400.1,209.5 401.2,208.9 402.3,208.2 403.4,207.6 404.5,206.9 405.6,206.2 406.8,205.5 407.9,204.8 409.0,204.1 410.1,203.4 411.2,202.7 412.4,201.9 413.5,201.2 414.6,200.4 415.7,199.6 416.8,198.9 417.9,198.1 419.1,197.3 420.2,196.5 421.3,195.6 422.4,194.8 423.5,193.9 424.6,193.1 425.8,192.2 426.9,191.3 428.0,190.4 429.1,189.5 430.2,188.6 431.4,187.7 432.5,186.7 433.6,185.8 434.7,184.8 435.8,183.8 436.9,182.9 438.1,181.8 439.2,180.8 440.3,179.8 441.4,178.7 442.5,177.7 443.6,176.6 444.8,175.5 445.9,174.4 447.0,173.3 448.1,172.1 449.2,171.0 450.4,169.8 451.5,168.6 452.6,167.4 453.7,166.2 454.8,165.0 455.9,163.7 457.1,162.5 458.2,161.2 459.3,159.9 460.4,158.6 461.5,157.2 462.6,155.9 463.8,154.5 464.9,153.1 466.0,151.7 467.1,150.3 468.2,148.8 469.4,147.4 470.5,145.9 471.6,144.4 472.7,142.8 473.8,141.3 474.9,139.7 476.1,138.1 477.2,136.5 478.3,134.9 479.4,133.2 480.5,131.6 481.6,129.9 482.8,128.1 483.9,126.4 485.0,124.6 486.1,122.8 487.2,121.0 488.4,119.2 489.5,117.3 490.6,115.4 491.7,113.5 492.8,111.5 493.9,109.6 495.1,107.6 496.2,105.5 497.3,103.5 498.4,101.4 499.5,99.3 500.6,97.2 501.8,95.0 502.9,92.8 504.0,90.6 505.1,88.3 506.2,86.0 507.4,83.7 508.5,81.4 509.6,79.0 510.7,76.6 511.8,74.1 512.9,71.7 514.1,69.2 515.2,66.6 516.3,64.0 517.4,61.4 518.5,58.8 519.6,56.1 520.8,53.4 521.9,50.6 523.0,47.8 524.1,45.0" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="531.7" y="53.5" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">open loop: e^t − 1 runs away</text>
+<polyline points="390.0,215.0 392.1,211.9 394.2,208.9 396.2,206.1 398.3,203.4 400.4,200.9 402.5,198.5 404.6,196.2 406.7,194.0 408.8,191.9 410.8,189.9 412.9,188.0 415.0,186.2 417.1,184.5 419.2,182.9 421.2,181.4 423.3,179.9 425.4,178.5 427.5,177.2 429.6,175.9 431.7,174.7 433.8,173.6 435.8,172.5 437.9,171.4 440.0,170.5 442.1,169.5 444.2,168.6 446.2,167.8 448.3,167.0 450.4,166.2 452.5,165.5 454.6,164.8 456.7,164.1 458.8,163.5 460.8,162.9 462.9,162.3 465.0,161.8 467.1,161.3 469.2,160.8 471.2,160.3 473.3,159.9 475.4,159.5 477.5,159.1 479.6,158.7 481.7,158.3 483.8,158.0 485.8,157.6 487.9,157.3 490.0,157.0 492.1,156.8 494.2,156.5 496.2,156.2 498.3,156.0 500.4,155.8 502.5,155.5 504.6,155.3 506.7,155.1 508.8,154.9 510.8,154.8 512.9,154.6 515.0,154.4 517.1,154.3 519.2,154.1 521.2,154.0 523.3,153.8 525.4,153.7 527.5,153.6 529.6,153.5 531.7,153.4 533.8,153.3 535.8,153.2 537.9,153.1 540.0,153.0 542.1,152.9 544.2,152.8 546.2,152.7 548.3,152.7 550.4,152.6 552.5,152.5 554.6,152.5 556.7,152.4 558.8,152.4 560.8,152.3 562.9,152.3 565.0,152.2 567.1,152.2 569.2,152.1 571.2,152.1 573.3,152.0 575.4,152.0 577.5,152.0 579.6,151.9 581.7,151.9 583.8,151.9 585.8,151.8 587.9,151.8 590.0,151.8 592.1,151.7 594.2,151.7 596.2,151.7 598.3,151.7 600.4,151.7 602.5,151.6 604.6,151.6 606.7,151.6 608.8,151.6 610.8,151.6 612.9,151.6 615.0,151.5 617.1,151.5 619.2,151.5 621.2,151.5 623.3,151.5 625.4,151.5 627.5,151.5 629.6,151.5 631.7,151.4 633.8,151.4 635.8,151.4 637.9,151.4 640.0,151.4" fill="none" stroke="#1f9d55" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="494.2" y="130.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">with feedback K = 3:</text>
+<text x="494.2" y="140.6" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">pole 1 − K = −2</text>
+<text x="520.0" y="250.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Feedback pulls the pole from +1</text>
+<text x="520.0" y="265.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">into the left half: now it is stable.</text>
+</svg>
+', 5) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'ct1-analogous-systems'), 1, 'Mechanical systems and electrical analogies', '## One mathematics for many systems
 
-Compare with a **series RLC** circuit driven by a voltage $v$ (charge $q$, current $i = dq/dt$):
-$$L\frac{d^2q}{dt^2} + R\frac{dq}{dt} + \frac{1}{C}q = v$$
-and a **parallel RLC** circuit driven by a current $i$ (node voltage $e$, flux linkage $\psi$ with $e = d\psi/dt$):
-$$C\frac{d^2\psi}{dt^2} + \frac{1}{R}\frac{d\psi}{dt} + \frac{1}{L}\psi = i$$
+Push a child on a swing, press down on a car''s bumper, or tune an old radio''s coil-and-capacitor circuit. Each one swings back and forth and slowly settles. That is no accident: all three obey a differential equation of **the same form**. Only the letters change.
+
+Systems whose equations have the same form are called **analogous**. This is useful: we can study a car suspension with a cheap circuit on a lab bench, and every result (poles, time constant, overshoot) carries over.
+
+We will do it the honest way. For each system we first draw it, then write its equation from its own law (Newton, KVL, KCL, or "what goes in must stay or go out"). Only then do we lay the equations side by side and read off the analogy table.
+
+## The three mechanical elements
+
+Push a box across a floor. Three things can resist you: the box''s own **mass** resists a change of speed (Newton''s law); an oil-filled **damper** drags harder the faster you move, like a spoon pulled through honey; a **spring** pulls back harder the further you stretch it (Hooke''s law).
+
+```definition
+**Translational (straight-line) motion.** Force $F$ in newton (N); displacement $x$ in metre (m), measured from rest; velocity $v = dx/dt$ in m/s.
+- **Mass** $M$ (kg): $F = M\dfrac{d^2x}{dt^2} = M\dfrac{dv}{dt}$. It **stores** kinetic energy $\tfrac12 Mv^2$.
+- **Viscous damper** (dashpot) with friction coefficient $B$ (N·s/m): $F = B\dfrac{dx}{dt} = Bv$. It **wastes** energy as heat.
+- **Spring** with stiffness $K$ (N/m): $F = Kx = K\displaystyle\int v\,dt$. It **stores** potential energy $\tfrac12 Kx^2$.
+
+**Rotational motion.** Torque $T$ (N·m), angle $\theta$ (rad), speed $\omega = d\theta/dt$ (rad/s). The **moment of inertia** $J$ (kg·m²), the **rotational friction** $B$ and the **torsional stiffness** $K$ play the same three roles: $T = J\dfrac{d^2\theta}{dt^2}$, $T = B\dfrac{d\theta}{dt}$, $T = K\theta$.
+```
+
+Keep the energy picture in mind: **two elements store energy, one wastes it**. The circuit (L and C store, R wastes) has the same pattern.
+
+## The spring–mass–damper, from Newton''s law
+
+![A mass M tied to a wall by a spring K and a damper B, pushed by a force F(t); on the right, the free-body diagram with F to the right and Kx and B dx/dt to the left](fig:ct1-smd)
+
+A mass $M$ sits on a smooth floor, tied to a wall by a spring $K$ and a damper $B$. A force $F(t)$ pushes it, and it moves $x$ from rest.
+
+**Step 1: forces on the mass** (right half of the picture). The push $F$ to the right. The spring, stretched by $x$, pulls back with $Kx$. The damper, moving at $dx/dt$, drags back with $B\,dx/dt$.
+
+**Step 2: Newton''s law**, net force = mass × acceleration:
+$$F - Kx - B\frac{dx}{dt} = M\frac{d^2x}{dt^2}\quad\Rightarrow\quad M\frac{d^2x}{dt^2} + B\frac{dx}{dt} + Kx = F$$
+
+**Step 3: Laplace transform** from rest (zero initial values; $\frac{d}{dt}$ becomes $s$, topic 2): $(Ms^2 + Bs + K)X(s) = F(s)$.
+
+```formula
+**Spring–mass–damper**
+$$M\frac{d^2x}{dt^2} + B\frac{dx}{dt} + Kx = F \quad\Longrightarrow\quad \frac{X(s)}{F(s)} = \frac{1}{Ms^2 + Bs + K}$$
+Second order: two energy stores (mass and spring) give $s^2$.
+```
+
+Two storing elements give two "memories" (where the mass is, and how fast it moves), so the system is second order. One store gives first order, as we will see in the tank.
+
+```example Worked example 1: how far does the mass settle?
+A mass $\given{M = 2}$ kg, damper $\given{B = 4}$ N·s/m and spring $\given{K = 8}$ N/m are at rest. A steady force of $\given{16}$ N is switched on at $t = 0$. Find the final displacement and the poles.
+:::given
+$M = 2$, $B = 4$, $K = 8$; $F(s) = 16/s$.
+:::find
+$\find{x(\infty)}$ and the poles.
+:::step Output transform
+$X(s) = \dfrac{16}{s(2s^2 + 4s + 8)}$
+:::step Final value theorem: multiply by $s$
+$sX(s) = \dfrac{16}{2s^2 + 4s + 8}$
+:::step Put $s = 0$
+$x(\infty) = \dfrac{16}{8} = 2$ m
+:::step Poles: divide $2s^2 + 4s + 8 = 0$ by 2
+$s^2 + 2s + 4 = 0$
+:::step Quadratic formula
+$s = \dfrac{-2 \pm \sqrt{4 - 16}}{2}$
+:::step
+$s = -1 \pm j\sqrt{3}$
+:::answer
+$\ans{x(\infty) = 2\ \text{m}}$; poles $\ans{-1 \pm j1.73}$ (left half-plane: it settles, with some swinging).
+**Sense check:** once the mass stops, only the spring holds back the push: $Kx = F$, so $x = 16/8 = 2$ m. The FVT was allowed because both poles are in the left half.
+```
+
+## The rotational twin
+
+![A disc of inertia J on a shaft, held by a torsional spring K from a wall and slowed by friction B, turned by a torque T through angle θ](fig:ct1-rotational)
+
+A motor turning a disc is the same story in a circle: torque for force, inertia for mass, angle for distance. Newton''s law for rotation (net torque = $J$ × angular acceleration) gives $T - K\theta - B\,d\theta/dt = J\,d^2\theta/dt^2$.
+
+```formula
+**Rotational system**
+$$J\frac{d^2\theta}{dt^2} + B\frac{d\theta}{dt} + K\theta = T \quad\Longrightarrow\quad \frac{\Theta(s)}{T(s)} = \frac{1}{Js^2 + Bs + K}$$
+Force ↔ torque, $x$ ↔ $\theta$, $v$ ↔ $\omega$, $M$ ↔ $J$, $B$ ↔ $B$, $K$ ↔ $K$.
+```
+
+A motor driving a load with no spring has $K = 0$: $\dfrac{\Theta}{T} = \dfrac{1}{s(Js + B)}$. The free $s$ is an integrator (topic 2): a steady torque makes the angle keep growing, while the speed settles at $\omega = T/B$.
+
+## Gear trains: the load as the motor feels it
+
+![A small gear with N₁ teeth on the motor shaft drives a big gear with N₂ teeth on the load shaft](fig:ct1-gear-train)
+
+A small motor usually drives a heavy load through gears, like a bicycle''s low gear. The motor gear has $N_1$ teeth (angle $\theta_1$, torque $T_1$); the load gear has $N_2$ teeth ($\theta_2$, $T_2$).
+
+**Teeth keep in step.** The same number of teeth pass the contact point on both gears, so $N_1\theta_1 = N_2\theta_2$. The big gear turns **less**.
+
+**Ideal gears lose no energy.** Work in = work out: $T_1\theta_1 = T_2\theta_2$, so $T_2/T_1 = \theta_1/\theta_2 = N_2/N_1$. The big gear gives **more** torque (that is why the low gear helps on a hill).
+
+**Refer the load to the motor.** Let the load have inertia $J_2$ and friction $B_2$, and write $n = N_1/N_2$. The load needs $T_2 = J_2\ddot\theta_2 + B_2\dot\theta_2$. With $\theta_2 = n\theta_1$ and $T_1 = nT_2$:
+$$T_1 = n\left(J_2\,n\ddot\theta_1 + B_2\,n\dot\theta_1\right) = n^2J_2\ddot\theta_1 + n^2B_2\dot\theta_1$$
+The $n$ enters **twice**: once because the load turns less, once because its torque is scaled down on the way back.
+
+```formula
+**Gear train** ($n = N_1/N_2$, motor side 1, load side 2)
+$$\frac{\theta_2}{\theta_1} = \frac{N_1}{N_2},\qquad \frac{T_2}{T_1} = \frac{N_2}{N_1},\qquad J_{eq} = J_1 + \left(\frac{N_1}{N_2}\right)^2 J_2,\qquad B_{eq} = B_1 + \left(\frac{N_1}{N_2}\right)^2 B_2$$
+Like referring an impedance through a transformer by the square of the turns ratio.
+```
+
+```example Worked example 2: a heavy load behind a 1:5 gearbox
+A motor of inertia $\given{J_1 = 0.01}$ kg·m² drives a load of $\given{J_2 = 1}$ kg·m² through gears with $\given{N_1 = 20}$ and $\given{N_2 = 100}$ teeth. Find the inertia seen by the motor.
+:::given
+$J_1 = 0.01$, $J_2 = 1$, $N_1 = 20$, $N_2 = 100$.
+:::find
+$\find{J_{eq}}$
+:::step Gear ratio
+$n = 20/100 = 0.2$
+:::step Square it
+$n^2 = 0.2\times0.2 = 0.04$
+:::step Reflected load. $\fx{n^2J_2}$
+$0.04\times1 = 0.04$
+:::step Add the motor''s own inertia
+$J_{eq} = 0.01 + 0.04 = 0.05$ kg·m²
+:::answer
+$\ans{J_{eq} = 0.05\ \text{kg·m}^2}$.
+**Sense check:** without gears the motor would feel 1.01 kg·m², about 20 times more. Gearing down makes a heavy load feel light, at the cost of turning it slowly.
+```
+
+## The series RLC circuit, from KVL
+
+![Left: a series loop of a voltage source v, resistor R, inductor L and capacitor C with one current i; right: a current source i feeding R, L and C in parallel across one node voltage e](fig:ct1-rlc-circuits)
+
+Left half of the picture: a voltage $v(t)$ drives one loop of $R$, $L$, $C$, with one current $i$. Let $q$ be the charge that has flowed, so $i = dq/dt$. **KVL**: source voltage = sum of drops. The drops are $Ri = R\,dq/dt$ (Ohm), $L\,di/dt = L\,d^2q/dt^2$ (the coil fights a change of current), and $q/C$ (the capacitor). So
+$$L\frac{d^2q}{dt^2} + R\frac{dq}{dt} + \frac{1}{C}q = v \quad\Longrightarrow\quad \frac{Q(s)}{V(s)} = \frac{1}{Ls^2 + Rs + 1/C}$$
+
+Set it beside $M\ddot x + B\dot x + Kx = F$ and match term by term:
+- $L$ sits where $M$ sits. Both resist a **change** of the flowing thing, and both store "moving" energy: $\tfrac12 Mv^2$, $\tfrac12 Li^2$.
+- $R$ sits where $B$ sits. Both waste energy as heat.
+- $1/C$ sits where $K$ sits. Both store "stretch" energy: $\tfrac12 Kx^2$, $\tfrac12 q^2/C$.
+- $v$ ↔ $F$, $q$ ↔ $x$, so $i$ ↔ velocity.
+
+This is the **force–voltage (F–V) analogy**. It comes from a loop equation, so it is also called the **loop** (mesh) analogy.
+
+## The parallel RLC circuit, from KCL
+
+Right half of the picture: a current $i(t)$ feeds $R$, $L$, $C$ side by side, all at the same voltage $e$. Let $\psi$ be the flux linkage, $e = d\psi/dt$. **KCL**: source current = sum of branch currents, $e/R = \frac1R d\psi/dt$, $C\,de/dt = C\,d^2\psi/dt^2$, and $\frac1L\int e\,dt = \psi/L$. So
+$$C\frac{d^2\psi}{dt^2} + \frac{1}{R}\frac{d\psi}{dt} + \frac{1}{L}\psi = i \quad\Longrightarrow\quad \frac{\Psi(s)}{I(s)} = \frac{1}{Cs^2 + s/R + 1/L}$$
+
+The same form again, now with $C$ ↔ $M$, $1/R$ ↔ $B$, $1/L$ ↔ $K$, current ↔ force, voltage ↔ velocity. This is the **force–current (F–I)** or **node** analogy.
+
+## The analogy table
+
+With all three equations derived, the table is just "which term sits in the same place".
 
 ```remember
 | Mechanical (translational) | Force–voltage analogy (series RLC) | Force–current analogy (parallel RLC) |
@@ -797,23 +3297,134 @@ In **both** analogies the **damper** is the resistive (energy-wasting) element: 
 **Force–voltage** is also called the **loop** (mesh) analogy; **force–current** the **node** analogy. In force–current, mechanical elements joined at the same velocity become elements in **parallel**.
 ```
 
-```example Worked example 1: writing the analogous circuit
-A mass $M = 2$ kg, damper $B = 4$ N·s/m and spring $K = 8$ N/m are acted on by a force $F$. Write the analogous series RLC values in the force–voltage analogy and check that both have the same characteristic equation.
-:::given $M = 2$, $B = 4$, $K = 8$
-:::find $L$, $R$, $C$
-:::step Mass → inductance.
-$L = 2$ H
-:::step Damper → resistance.
-$R = 4\ \Omega$
-:::step Spring → elastance $1/C$.
-$1/C = 8 \Rightarrow C = 0.125$ F
-:::step Characteristic equations.
-mechanical: $2s^2 + 4s + 8 = 0$
-electrical: $Ls^2 + Rs + 1/C = 2s^2 + 4s + 8 = 0$ ✓
-:::answer $\ans{L = 2\ \text{H},\ R = 4\ \Omega,\ C = 0.125\ \text{F}}$
+Why that last line? In F–I, velocity becomes voltage. Elements tied to the same moving point share one velocity, so they share one voltage, so they are in parallel. In F–V, velocity becomes current, so the same elements share one current and go **in series**.
+
+```watchout
+- In F–V the **spring** maps to $1/C$, not $C$: a stiff spring means a **small** capacitor.
+- In F–I the **damper** maps to $1/R$: a strong damper means a **small** resistor.
+- Same velocity → **series** in F–V, but **parallel** in F–I.
 ```
 
-## Liquid-level and thermal systems
+```example Worked example 3: the analogous circuits, both ways
+A mass $\given{M = 2}$ kg, damper $\given{B = 4}$ N·s/m and spring $\given{K = 8}$ N/m are acted on by a force $F$. Write the series RLC values (force–voltage) and the parallel RLC values (force–current), and check the characteristic equations.
+:::given
+$M = 2$, $B = 4$, $K = 8$
+:::find
+$\find{L,\ R,\ C}$ in each analogy.
+:::step F–V: mass → inductance, damper → resistance
+$L = 2$ H, $R = 4\ \Omega$
+:::step F–V: spring → elastance $1/C$
+$1/C = 8 \Rightarrow C = 0.125$ F
+:::step Check $Ls^2 + Rs + 1/C$ against $2s^2 + 4s + 8$
+$2s^2 + 4s + 8$ ✓
+:::step F–I: mass → capacitance
+$C = 2$ F
+:::step F–I: damper → conductance $1/R$
+$1/R = 4 \Rightarrow R = 0.25\ \Omega$
+:::step F–I: spring → $1/L$
+$1/L = 8 \Rightarrow L = 0.125$ H
+:::step Check $Cs^2 + s/R + 1/L$
+$2s^2 + 4s + 8$ ✓
+:::answer
+F–V: $\ans{L = 2\ \text{H},\ R = 4\ \Omega,\ C = 0.125\ \text{F}}$. F–I: $\ans{C = 2\ \text{F},\ R = 0.25\ \Omega,\ L = 0.125\ \text{H}}$.
+**Sense check:** the same equation means the same poles $-1 \pm j1.73$ as in Worked example 1, so both circuits swing and settle exactly like the mass.
+```
+
+## The liquid-level system: a tank with a valve
+
+![A tank of area A filled by an inflow q_in from the top and drained by an outflow q_out through a valve at the bottom; the water height is the head h](fig:ct1-tank)
+
+Think of a bathtub. Water flows in at $q_{in}$ (m³/s) and drains through a valve at $q_{out}$. The height of water above the outlet is the **head** $h$ (m).
+
+**The valve is a resistance.** A higher head pushes water out faster. Near a working point the extra flow is roughly proportional to the extra head (a real valve''s flow grows more like the square root of the head; a straight-line fit works for small changes). So we define $R = \Delta h/\Delta q$ (unit s/m²) and write $q_{out} = h/R$, just like $i = v/R$. A nearly closed valve has a big $R$.
+
+**The tank is a capacitance.** Pour in a volume $\Delta V$ and the level rises by $\Delta h$; a wide tank rises only a little. So $C = \Delta V/\Delta h$ (unit m²), which is simply the floor area $A$ for a straight-sided tank.
+
+**The law: mass balance.** Water cannot appear or vanish, so the stored volume $Ch$ grows at inflow − outflow:
+$$C\frac{dh}{dt} = q_{in} - \frac{h}{R}\quad\Rightarrow\quad C\frac{dh}{dt} + \frac{h}{R} = q_{in}$$
+Transform (zero initial change) and multiply by $R$: $(RCs + 1)H = RQ_{in}$.
+
+```formula
+**Tank with a valve**
+$$C\frac{dh}{dt} + \frac{h}{R} = q_{in} \quad\Longrightarrow\quad \frac{H(s)}{Q_{in}(s)} = \frac{R}{RCs + 1}$$
+First order, time constant $\tau = RC$, steady head $h = Rq_{in}$; outflow $\dfrac{Q_{out}}{Q_{in}} = \dfrac{1}{RCs + 1}$.
+```
+
+This is the equation of an RC circuit fed by a current source, $C\,dv/dt + v/R = i$. Tank = capacitor, valve = resistor, head = voltage, flow = current.
+
+```example Worked example 4: filling a tank
+A tank of floor area $\given{2}$ m² drains through a valve with $\given{R = 5}$ s/m². The inflow steps up by $\given{0.1}$ m³/s. Find the time constant, the final rise in level, and the rise after one time constant.
+:::given
+$C = 2$, $R = 5$, step $\Delta q_{in} = 0.1$.
+:::find
+$\find{\tau}$, $\find{h(\infty)}$, $\find{h(\tau)}$.
+:::step Time constant. $\fx{\tau = RC}$
+$\tau = 5\times2 = 10$ s
+:::step Final head. $\fx{h = Rq_{in}}$
+$h(\infty) = 5\times0.1 = 0.5$ m
+:::step First-order step response
+$h(t) = 0.5(1 - e^{-t/10})$
+:::step At $t = 10$ s
+$h = 0.5\times(1 - e^{-1}) = 0.5\times0.632$
+:::step
+$h = 0.316$ m
+:::answer
+$\ans{\tau = 10\ \text{s},\ h(\infty) = 0.5\ \text{m},\ h(10\ \text{s}) \approx 0.32\ \text{m}}$.
+**Sense check:** at the end the level stops changing, so outflow = inflow: $h/5 = 0.1$, $h = 0.5$ m. A wider tank would take longer but reach the same level.
+```
+
+## Two tanks in a row
+
+![Top: tank 1 fed by q drains through valve R₁ into tank 2, which drains through valve R₂; bottom: the electrical twin, a current source q feeding C₁ to ground, R₁ in series, C₂ to ground and R₂ to ground](fig:ct1-two-tank)
+
+Tank 1 is fed with $q$ and drains through a pipe $R_1$ into tank 2, which drains through $R_2$. The flow in the joining pipe depends on the **difference** of heads, $(h_1 - h_2)/R_1$: water runs from the higher level to the lower. **Mass balance on each tank:**
+$$C_1\frac{dh_1}{dt} = q - \frac{h_1 - h_2}{R_1},\qquad C_2\frac{dh_2}{dt} = \frac{h_1 - h_2}{R_1} - \frac{h_2}{R_2}$$
+
+These are exactly the KCL equations at the two top nodes of the circuit in the lower picture. **Each tank is a capacitor from its node to ground** (it stores). **Each pipe is a resistor** (it restricts): $R_1$ sits between the nodes because its flow depends on the head difference; $R_2$ goes to ground because it empties into open air.
+
+**Find $H_2/Q$.** From the second equation (transformed, times $R_1$): $H_1 = H_2\left(R_1C_2s + 1 + R_1/R_2\right)$, so the pipe flow is $(H_1 - H_2)/R_1 = H_2(C_2s + 1/R_2)$. Put both into the first equation, $Q = C_1sH_1 + (H_1 - H_2)/R_1$, and multiply by $R_2$:
+$$R_2Q = H_2\left[R_1R_2C_1C_2s^2 + (R_1C_1 + R_2C_2 + R_2C_1)s + 1\right]$$
+
+```formula
+**Two interacting tanks**
+$$\frac{H_2(s)}{Q(s)} = \frac{R_2}{R_1C_1R_2C_2\,s^2 + (R_1C_1 + R_2C_2 + R_2C_1)\,s + 1}$$
+The extra term $R_2C_1$ is tank 2 "pushing back" on tank 1 through the pipe (interaction). If tank 1 poured freely into tank 2, the answer would be the plain product $\dfrac{1}{R_1C_1s + 1}\cdot\dfrac{R_2}{R_2C_2s + 1}$.
+```
+
+```example Worked example 5: two equal tanks
+Two tanks with $\given{C_1 = C_2 = 1}$ m² and $\given{R_1 = R_2 = 1}$ s/m² are joined as in the picture. Find $H_2/Q$, its poles, and the final $h_2$ for a step inflow of $\given{0.2}$ m³/s.
+:::given
+$C_1 = C_2 = 1$, $R_1 = R_2 = 1$; $q = 0.2$ step.
+:::find
+$\find{H_2/Q}$, poles, $\find{h_2(\infty)}$.
+:::step $s^2$ term: $R_1C_1R_2C_2$
+$1\times1\times1\times1 = 1$
+:::step $s$ term: $R_1C_1 + R_2C_2 + R_2C_1$
+$1 + 1 + 1 = 3$
+:::step Transfer function
+$\dfrac{H_2}{Q} = \dfrac{1}{s^2 + 3s + 1}$
+:::step Poles
+$s = \dfrac{-3 \pm \sqrt{9 - 4}}{2} = \dfrac{-3 \pm 2.236}{2}$
+:::step
+$s = -0.38,\ -2.62$
+:::step Final value: $s = 0$ gives gain 1
+$h_2(\infty) = 1\times0.2 = 0.2$ m
+:::answer
+$\ans{H_2/Q = 1/(s^2 + 3s + 1)}$; poles $\ans{-0.38,\ -2.62}$ (both real); $\ans{h_2(\infty) = 0.2\ \text{m}}$.
+**Sense check:** in steady state all inflow leaves through $R_2$, so $h_2 = R_2q = 0.2$ m. Real poles mean the level rises smoothly with no overshoot.
+```
+
+That last point is general. A system made only of resistances and capacitances (tanks, pipes, ovens, walls) has **real poles** and never swings on its own. To swing, a system needs two **different kinds** of energy store that can pass energy back and forth, like mass and spring, or $L$ and $C$.
+
+## Thermal systems
+
+An oven, a room, or the geyser of topic 1 works the same way: heat flows from hot to cold as water flows from high to low.
+
+- **Thermal resistance** $R = \Delta\theta/q$ (K/W): the temperature difference needed to push 1 W through a wall. Good insulation = big $R$.
+- **Thermal capacitance** $C = mc$ (J/K): mass × specific heat, the heat needed to warm the body by 1 degree.
+- Temperature $\theta$ is the "potential"; heat flow $q$ (W) is the "flow".
+
+**Energy balance:** a body $\theta$ degrees above its surroundings gets $q_{in}$ from a heater and loses $\theta/R$ through its walls, so $C\,d\theta/dt = q_{in} - \theta/R$, giving $\dfrac{\Theta}{Q_{in}} = \dfrac{R}{RCs + 1}$, the same as the tank. A geyser holding 50 kg of water ($C = 50\times4200 = 210\,000$ J/K) with $R = 0.1$ K/W has $\tau = RC = 21\,000$ s, nearly 6 hours. That is why a switched-off geyser stays warm all evening.
 
 ```remember
 | System | "Resistance" | "Capacitance" | "Potential" | "Flow" |
@@ -823,60 +3434,342 @@ electrical: $Ls^2 + Rs + 1/C = 2s^2 + 4s + 8 = 0$ ✓
 | Electrical | resistor | capacitor | voltage | current |
 
 **Tanks store** (capacitance, drawn from the node to ground); **pipes and valves restrict flow** (resistance, drawn in series between nodes). Two tanks joined by a pipe become: source → (C₁ to ground) → R between the tanks → (C₂ to ground) → R of the outlet.
+
+A single tank or heated body is first order, $\dfrac{R}{RCs + 1}$ with time constant $RC$, exactly like an RC circuit.
 ```
 
-A single tank fed with $q_{in}$ and draining through a valve $R$: $C\dfrac{dh}{dt} + \dfrac{h}{R} = q_{in}$, so $\dfrac{H(s)}{Q_{in}(s)} = \dfrac{R}{RCs + 1}$, a first-order system with time constant $RC$, exactly like an RC circuit.
+```watchout
+- Liquid and thermal systems have **no inductance-like element** in the usual GATE models, so they do not oscillate.
+- A tank is a capacitor **to ground**, not in series. A pipe between tanks is a resistor **between the two nodes**.
+- Liquid resistance $R = \Delta h/\Delta q$ is a straight-line fit near a working point, not a fixed property of the valve.
+```
 
 ## How the exam asks it
 
 - $M \leftrightarrow L$ (F–V) or $C$ (F–I); damper $B \leftrightarrow R$ (F–V) or $1/R$ (F–I); spring $K \leftrightarrow 1/C$ (F–V) or $1/L$ (F–I).
-- Force ↔ voltage (loop) or current (node); velocity ↔ current or voltage.
-- Tank = capacitance, pipe/valve = resistance; a tank with a valve is a first-order system $\frac{R}{RCs + 1}$.
+- Force ↔ voltage (loop) or current (node); velocity ↔ current or voltage; displacement ↔ charge or flux linkage.
+- "Which electrical element is analogous to the viscous damper?" Resistance (conductance in F–I).
+- $X/F = 1/(Ms^2 + Bs + K)$; a steady force settles at $x = F/K$. Gear trains: load inertia seen by the motor is $(N_1/N_2)^2J_2$.
+- Tank = capacitance, pipe/valve = resistance; one tank is first order $\frac{R}{RCs + 1}$; two interacting tanks are second order with real poles.
 
-**Typical GATE-style question:** In the force–voltage analogy, mass corresponds to (A) capacitance (B) inductance (C) resistance (D) conductance. Answer: (B).
+**Typical GATE-style question:** In the force–voltage analogy, mass corresponds to (A) capacitance (B) inductance (C) resistance (D) conductance. Answer: (B), because the term $M\ddot x$ sits exactly where $L\ddot q$ sits in the series RLC equation.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'ct1-analogous-systems') AND cs.slug = 'main'), 'ct1-smd', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 230">
+<text x="180.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Spring–mass–damper</text>
+<text x="530.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Forces on the mass</text>
+<line x1="40.0" y1="50.0" x2="40.0" y2="190.0" stroke="currentColor" stroke-width="2.2"/>
+<line x1="40.0" y1="58.0" x2="32.0" y2="50.0" stroke="currentColor" stroke-width="1"/>
+<line x1="40.0" y1="68.0" x2="32.0" y2="60.0" stroke="currentColor" stroke-width="1"/>
+<line x1="40.0" y1="78.0" x2="32.0" y2="70.0" stroke="currentColor" stroke-width="1"/>
+<line x1="40.0" y1="88.0" x2="32.0" y2="80.0" stroke="currentColor" stroke-width="1"/>
+<line x1="40.0" y1="98.0" x2="32.0" y2="90.0" stroke="currentColor" stroke-width="1"/>
+<line x1="40.0" y1="108.0" x2="32.0" y2="100.0" stroke="currentColor" stroke-width="1"/>
+<line x1="40.0" y1="118.0" x2="32.0" y2="110.0" stroke="currentColor" stroke-width="1"/>
+<line x1="40.0" y1="128.0" x2="32.0" y2="120.0" stroke="currentColor" stroke-width="1"/>
+<line x1="40.0" y1="138.0" x2="32.0" y2="130.0" stroke="currentColor" stroke-width="1"/>
+<line x1="40.0" y1="148.0" x2="32.0" y2="140.0" stroke="currentColor" stroke-width="1"/>
+<line x1="40.0" y1="158.0" x2="32.0" y2="150.0" stroke="currentColor" stroke-width="1"/>
+<line x1="40.0" y1="168.0" x2="32.0" y2="160.0" stroke="currentColor" stroke-width="1"/>
+<line x1="40.0" y1="178.0" x2="32.0" y2="170.0" stroke="currentColor" stroke-width="1"/>
+<line x1="40.0" y1="188.0" x2="32.0" y2="180.0" stroke="currentColor" stroke-width="1"/>
+<polyline points="40.0,85.0 48.0,85.0 58.3,93.0 68.6,77.0 78.9,93.0 89.1,77.0 99.4,93.0 109.7,77.0 120.0,93.0 130.3,77.0 140.6,93.0 150.9,77.0 161.1,93.0 171.4,77.0 181.7,93.0 192.0,85.0 200.0,85.0" fill="none" stroke="#1f9d55" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="120.0" y="66.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">spring K</text>
+<line x1="40.0" y1="155.0" x2="114.0" y2="155.0" stroke="#d9822b" stroke-width="1.8"/>
+<line x1="102.0" y1="143.0" x2="134.0" y2="143.0" stroke="#d9822b" stroke-width="1.8"/>
+<line x1="102.0" y1="167.0" x2="134.0" y2="167.0" stroke="#d9822b" stroke-width="1.8"/>
+<line x1="102.0" y1="143.0" x2="102.0" y2="167.0" stroke="#d9822b" stroke-width="1.8"/>
+<line x1="114.0" y1="147.0" x2="114.0" y2="163.0" stroke="#d9822b" stroke-width="2.4"/>
+<line x1="114.0" y1="155.0" x2="200.0" y2="155.0" stroke="#d9822b" stroke-width="1.8"/>
+<text x="120.0" y="182.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">damper B</text>
+<rect x="200.0" y="60.0" width="70.0" height="120.0" rx="4" stroke="#2f6bff" stroke-width="2" fill="#2f6bff" fill-opacity="0.15"/>
+<text x="235.0" y="120.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-style="italic">M</text>
+<line x1="270.0" y1="120.0" x2="321.0" y2="120.0" stroke="#e5484d" stroke-width="2.4"/><polygon points="330.0,120.0 321.0,124.0 321.0,116.0" fill="#e5484d"/>
+<text x="338.0" y="120.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-style="italic">F(t)</text>
+<line x1="235.0" y1="58.0" x2="235.0" y2="40.0" stroke="currentColor" stroke-width="1"/>
+<line x1="235.0" y1="42.0" x2="281.0" y2="42.0" stroke="currentColor" stroke-width="1.4"/><polygon points="290.0,42.0 281.0,46.0 281.0,38.0" fill="currentColor"/>
+<text x="298.0" y="42.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">x (from rest)</text>
+<text x="170.0" y="215.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">floor is frictionless; all friction is in the damper</text>
+<rect x="495.0" y="75.0" width="70.0" height="90.0" rx="4" stroke="#2f6bff" stroke-width="2" fill="#2f6bff" fill-opacity="0.15"/>
+<text x="530.0" y="120.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-style="italic">M</text>
+<line x1="565.0" y1="120.0" x2="631.0" y2="120.0" stroke="#e5484d" stroke-width="2.4"/><polygon points="640.0,120.0 631.0,124.0 631.0,116.0" fill="#e5484d"/>
+<text x="645.0" y="120.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-style="italic">F</text>
+<line x1="495.0" y1="95.0" x2="429.0" y2="95.0" stroke="#1f9d55" stroke-width="2.2"/><polygon points="420.0,95.0 429.0,91.0 429.0,99.0" fill="#1f9d55"/>
+<text x="415.0" y="95.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#1f9d55" font-style="italic">Kx</text>
+<line x1="495.0" y1="145.0" x2="429.0" y2="145.0" stroke="#d9822b" stroke-width="2.2"/><polygon points="420.0,145.0 429.0,140.9 429.0,149.1" fill="#d9822b"/>
+<text x="415.0" y="145.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#d9822b" font-style="italic">B dx/dt</text>
+<text x="530.0" y="195.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">net force = F − Kx − B dx/dt = M d²x/dt²</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'ct1-analogous-systems') AND cs.slug = 'main'), 'ct1-rotational', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 250">
+<text x="345.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Rotational system: disc on a shaft</text>
+<line x1="60.0" y1="70.0" x2="60.0" y2="170.0" stroke="currentColor" stroke-width="2.2"/>
+<line x1="60.0" y1="78.0" x2="52.0" y2="70.0" stroke="currentColor" stroke-width="1"/>
+<line x1="60.0" y1="88.0" x2="52.0" y2="80.0" stroke="currentColor" stroke-width="1"/>
+<line x1="60.0" y1="98.0" x2="52.0" y2="90.0" stroke="currentColor" stroke-width="1"/>
+<line x1="60.0" y1="108.0" x2="52.0" y2="100.0" stroke="currentColor" stroke-width="1"/>
+<line x1="60.0" y1="118.0" x2="52.0" y2="110.0" stroke="currentColor" stroke-width="1"/>
+<line x1="60.0" y1="128.0" x2="52.0" y2="120.0" stroke="currentColor" stroke-width="1"/>
+<line x1="60.0" y1="138.0" x2="52.0" y2="130.0" stroke="currentColor" stroke-width="1"/>
+<line x1="60.0" y1="148.0" x2="52.0" y2="140.0" stroke="currentColor" stroke-width="1"/>
+<line x1="60.0" y1="158.0" x2="52.0" y2="150.0" stroke="currentColor" stroke-width="1"/>
+<line x1="60.0" y1="168.0" x2="52.0" y2="160.0" stroke="currentColor" stroke-width="1"/>
+<polyline points="60.0,120.0 68.0,120.0 80.8,130.0 93.7,110.0 106.5,130.0 119.3,110.0 132.2,130.0 145.0,110.0 157.8,130.0 170.7,110.0 183.5,130.0 196.3,110.0 209.2,130.0 222.0,120.0 230.0,120.0" fill="none" stroke="#1f9d55" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="145.0" y="95.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">torsional stiffness K</text>
+<line x1="230.0" y1="120.0" x2="520.0" y2="120.0" stroke="currentColor" stroke-width="3"/>
+<ellipse cx="380" cy="120" rx="22" ry="70" stroke="#2f6bff" stroke-width="2" fill="#2f6bff" fill-opacity="0.15"/>
+<text x="380.0" y="205.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">inertia J</text>
+<rect x="270.0" y="108.0" width="50.0" height="24.0" rx="3" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.3"/>
+<text x="295.0" y="150.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">friction B</text>
+<path d="M 470 85 A 20 35 0 1 1 470 155" stroke="#e5484d" stroke-width="2" fill="none"/>
+<polygon points="470.0,155.0 476.7,150.6 477.7,157.1" fill="#e5484d"/>
+<text x="500.0" y="70.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">torque T</text>
+<text x="530.0" y="120.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">θ, ω = dθ/dt</text>
+<text x="345.0" y="235.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">T = J d²θ/dt² + B dθ/dt + Kθ   (the same form as F = M d²x/dt² + B dx/dt + Kx)</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'ct1-analogous-systems') AND cs.slug = 'main'), 'ct1-gear-train', '<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 280">
+<text x="345.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">A gear train: small gear N₁ (motor side) drives big gear N₂ (load side)</text>
+<circle cx="250.0" cy="130.0" r="45.0" stroke="#2f6bff" stroke-width="2" fill="#2f6bff" fill-opacity="0.12"/>
+<circle cx="385.0" cy="130.0" r="90.0" stroke="#8e4ec6" stroke-width="2" fill="#8e4ec6" fill-opacity="0.12"/>
+<circle cx="250.0" cy="130.0" r="4" fill="currentColor"/>
+<circle cx="385.0" cy="130.0" r="4" fill="currentColor"/>
+<text x="250.0" y="152.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">N₁ teeth</text>
+<text x="385.0" y="170.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">N₂ teeth</text>
+<text x="250.0" y="70.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-style="italic">T₁, θ₁</text>
+<text x="470.0" y="52.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6" font-style="italic">T₂, θ₂</text>
+<rect x="40.0" y="110.0" width="110.0" height="40.0" rx="6" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.15"/>
+<text x="95.0" y="130.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">motor + J₁</text>
+<line x1="150.0" y1="130.0" x2="250.0" y2="130.0" stroke="currentColor" stroke-width="3"/>
+<rect x="540.0" y="110.0" width="120.0" height="40.0" rx="6" stroke="#8e4ec6" stroke-width="1.6" fill="#8e4ec6" fill-opacity="0.15"/>
+<text x="600.0" y="130.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">load J₂, B₂</text>
+<line x1="385.0" y1="130.0" x2="540.0" y2="130.0" stroke="currentColor" stroke-width="3"/>
+<text x="345.0" y="250.0" font-size="11.5" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Teeth meshing: the same arc passes both gears, so N₁θ₁ = N₂θ₂ (big gear turns less).</text>
+<text x="345.0" y="265.0" font-size="11.5" text-anchor="middle" dominant-baseline="middle" fill="currentColor">No energy is lost in ideal gears: T₁θ₁ = T₂θ₂, so T₂ = (N₂/N₁) T₁ (big gear gives more torque).</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'ct1-analogous-systems') AND cs.slug = 'main'), 'ct1-rlc-circuits', '<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 240">
+<text x="170.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Series RLC driven by a voltage v(t)</text>
+<text x="520.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Parallel RLC driven by a current i(t)</text>
+<circle cx="50.0" cy="130.0" r="18.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="50.0" y="124.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="50.0" y="138.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<text x="26.0" y="130.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">v</text>
+<line x1="50.0" y1="112.0" x2="50.0" y2="60.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="50.0" y1="60.0" x2="90.0" y2="60.0" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="90.0,60.0 95.0,66.0 100.0,54.0 105.0,66.0 110.0,54.0 115.0,66.0 120.0,54.0 125.0,66.0 130.0,54.0 135.0,66.0 140.0,54.0 145.0,66.0 150.0,60.0" fill="none" stroke="#d9822b" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="120.0" y="42.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-style="italic">R</text>
+<line x1="150.0" y1="60.0" x2="170.0" y2="60.0" stroke="currentColor" stroke-width="1.6"/>
+<path d="M 170.0 60.0 a 8.8 8.8 0 0 1 17.5 0 a 8.8 8.8 0 0 1 17.5 0 a 8.8 8.8 0 0 1 17.5 0 a 8.8 8.8 0 0 1 17.5 0 " stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<text x="205.0" y="38.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-style="italic">L</text>
+<line x1="240.0" y1="60.0" x2="290.0" y2="60.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="290.0" y1="60.0" x2="290.0" y2="125.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="278.0" y1="125.0" x2="302.0" y2="125.0" stroke="#1f9d55" stroke-width="2"/><line x1="278.0" y1="135.0" x2="302.0" y2="135.0" stroke="#1f9d55" stroke-width="2"/>
+<line x1="290.0" y1="135.0" x2="290.0" y2="200.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="308.0" y="130.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-style="italic">C</text>
+<line x1="290.0" y1="200.0" x2="50.0" y2="200.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="50.0" y1="200.0" x2="50.0" y2="148.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="70.0" y1="80.0" x2="111.0" y2="80.0" stroke="#e5484d" stroke-width="1.6"/><polygon points="120.0,80.0 111.0,84.0 111.0,76.0" fill="#e5484d"/>
+<text x="95.0" y="94.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">i = dq/dt</text>
+<text x="170.0" y="228.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">one loop, one current: KVL</text>
+<circle cx="390.0" cy="130.0" r="18.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<line x1="390.0" y1="142.0" x2="390.0" y2="127.0" stroke="currentColor" stroke-width="1.6"/><polygon points="390.0,118.0 394.1,127.0 385.9,127.0" fill="currentColor"/>
+<text x="366.0" y="130.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">i</text>
+<line x1="390.0" y1="112.0" x2="390.0" y2="60.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="390.0" y1="148.0" x2="390.0" y2="200.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="390.0" y1="60.0" x2="630.0" y2="60.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="390.0" y1="200.0" x2="630.0" y2="200.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="470.0" y1="60.0" x2="470.0" y2="100.0" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="470.0,100.0 476.0,105.0 464.0,110.0 476.0,115.0 464.0,120.0 476.0,125.0 464.0,130.0 476.0,135.0 464.0,140.0 476.0,145.0 464.0,150.0 476.0,155.0 470.0,160.0" fill="none" stroke="#d9822b" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="470.0" y1="160.0" x2="470.0" y2="200.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="484.0" y="130.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#d9822b" font-style="italic">R</text>
+<line x1="550.0" y1="60.0" x2="550.0" y2="95.0" stroke="currentColor" stroke-width="1.6"/>
+<path d="M 550.0 95.0 a 8.8 8.8 0 0 1 0 17.5 a 8.8 8.8 0 0 1 0 17.5 a 8.8 8.8 0 0 1 0 17.5 a 8.8 8.8 0 0 1 0 17.5 " stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<line x1="550.0" y1="165.0" x2="550.0" y2="200.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="572.0" y="130.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-style="italic">L</text>
+<line x1="630.0" y1="60.0" x2="630.0" y2="125.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="618.0" y1="125.0" x2="642.0" y2="125.0" stroke="#1f9d55" stroke-width="2"/><line x1="618.0" y1="135.0" x2="642.0" y2="135.0" stroke="#1f9d55" stroke-width="2"/>
+<line x1="630.0" y1="135.0" x2="630.0" y2="200.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="648.0" y="130.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-style="italic">C</text>
+<circle cx="470.0" cy="60.0" r="3" fill="currentColor"/>
+<circle cx="550.0" cy="60.0" r="3" fill="currentColor"/>
+<text x="510.0" y="46.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">node voltage e = dψ/dt</text>
+<text x="520.0" y="228.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">one node pair, one voltage: KCL</text>
+</svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'ct1-analogous-systems') AND cs.slug = 'main'), 'ct1-tank', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 285">
+<text x="345.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">A tank draining through a valve</text>
+<polyline points="180.0,50.0 180.0,220.0 380.0,220.0 380.0,50.0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<rect x="181.0" y="110.0" width="198.0" height="109.0" rx="0" stroke="#2f6bff" stroke-width="0.1" fill="#2f6bff" fill-opacity="0.18"/>
+<line x1="181.0" y1="110.0" x2="379.0" y2="110.0" stroke="#2f6bff" stroke-width="1.4"/>
+<polyline points="120.0,40.0 270.0,40.0 270.0,95.0" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/><polygon points="270.0,95.0 266.7,87.7 273.3,87.7" fill="#2f6bff"/>
+<text x="110.0" y="40.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">inflow q_in</text>
+<line x1="380.0" y1="205.0" x2="500.0" y2="205.0" stroke="currentColor" stroke-width="2"/>
+<line x1="380.0" y1="219.0" x2="500.0" y2="219.0" stroke="currentColor" stroke-width="2"/>
+<polygon points="430.0,204.0 450.0,220.0 450.0,204.0 430.0,220.0" stroke="#d9822b" stroke-width="1.4" fill="#d9822b" fill-opacity="0.4"/>
+<line x1="440.0" y1="212.0" x2="440.0" y2="196.0" stroke="#d9822b" stroke-width="1.6"/>
+<line x1="434.0" y1="196.0" x2="446.0" y2="196.0" stroke="#d9822b" stroke-width="2"/>
+<line x1="500.0" y1="212.0" x2="551.0" y2="212.0" stroke="#2f6bff" stroke-width="2.4"/><polygon points="560.0,212.0 551.0,216.1 551.0,207.9" fill="#2f6bff"/>
+<text x="566.0" y="212.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">q_out</text>
+<text x="440.0" y="240.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">valve: resistance R = h/q_out</text>
+<line x1="160.0" y1="219.0" x2="160.0" y2="121.0" stroke="#8e4ec6" stroke-width="1.6"/><polygon points="160.0,112.0 164.1,121.0 155.9,121.0" fill="#8e4ec6"/>
+<line x1="160.0" y1="112.0" x2="160.0" y2="210.0" stroke="#8e4ec6" stroke-width="1.6"/><polygon points="160.0,219.0 155.9,210.0 164.1,210.0" fill="#8e4ec6"/>
+<text x="150.0" y="165.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#8e4ec6">head h</text>
+<text x="280.0" y="160.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">area A = capacitance C</text>
+<text x="345.0" y="270.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Volume stored rises at (inflow − outflow):  A dh/dt = q_in − h/R</text>
+</svg>
+', 5) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'ct1-analogous-systems') AND cs.slug = 'main'), 'ct1-two-tank', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 380">
+<text x="345.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Two tanks in cascade and their electrical twin</text>
+<polyline points="110.0,50.0 110.0,190.0 250.0,190.0 250.0,50.0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<rect x="111.0" y="85.0" width="138.0" height="104.0" rx="0" stroke="#2f6bff" stroke-width="0.1" fill="#2f6bff" fill-opacity="0.18"/>
+<line x1="111.0" y1="85.0" x2="249.0" y2="85.0" stroke="#2f6bff" stroke-width="1.4"/>
+<polyline points="340.0,70.0 340.0,190.0 480.0,190.0 480.0,70.0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<rect x="341.0" y="120.0" width="138.0" height="69.0" rx="0" stroke="#2f6bff" stroke-width="0.1" fill="#2f6bff" fill-opacity="0.18"/>
+<line x1="341.0" y1="120.0" x2="479.0" y2="120.0" stroke="#2f6bff" stroke-width="1.4"/>
+<polyline points="60.0,38.0 180.0,38.0 180.0,75.0" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/><polygon points="180.0,75.0 176.7,67.7 183.3,67.7" fill="#2f6bff"/>
+<text x="55.0" y="38.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">q</text>
+<line x1="250.0" y1="176.0" x2="340.0" y2="176.0" stroke="currentColor" stroke-width="2"/>
+<line x1="250.0" y1="188.0" x2="340.0" y2="188.0" stroke="currentColor" stroke-width="2"/>
+<polygon points="285.0,174.0 305.0,190.0 305.0,174.0 285.0,190.0" stroke="#d9822b" stroke-width="1.4" fill="#d9822b" fill-opacity="0.4"/>
+<line x1="295.0" y1="182.0" x2="295.0" y2="166.0" stroke="#d9822b" stroke-width="1.6"/>
+<line x1="289.0" y1="166.0" x2="301.0" y2="166.0" stroke="#d9822b" stroke-width="2"/>
+<text x="295.0" y="205.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-style="italic">R₁</text>
+<line x1="480.0" y1="176.0" x2="560.0" y2="176.0" stroke="currentColor" stroke-width="2"/>
+<line x1="480.0" y1="188.0" x2="560.0" y2="188.0" stroke="currentColor" stroke-width="2"/>
+<polygon points="510.0,174.0 530.0,190.0 530.0,174.0 510.0,190.0" stroke="#d9822b" stroke-width="1.4" fill="#d9822b" fill-opacity="0.4"/>
+<line x1="520.0" y1="182.0" x2="520.0" y2="166.0" stroke="#d9822b" stroke-width="1.6"/>
+<line x1="514.0" y1="166.0" x2="526.0" y2="166.0" stroke="#d9822b" stroke-width="2"/>
+<text x="520.0" y="205.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-style="italic">R₂</text>
+<line x1="560.0" y1="182.0" x2="601.0" y2="182.0" stroke="#2f6bff" stroke-width="2.2"/><polygon points="610.0,182.0 601.0,186.1 601.0,177.9" fill="#2f6bff"/>
+<text x="180.0" y="140.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-style="italic">C₁ , h₁</text>
+<text x="410.0" y="155.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-style="italic">C₂ , h₂</text>
+<circle cx="90.0" cy="295.0" r="16.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<line x1="90.0" y1="305.0" x2="90.0" y2="293.0" stroke="currentColor" stroke-width="1.6"/><polygon points="90.0,284.0 94.0,293.0 86.0,293.0" fill="currentColor"/>
+<text x="66.0" y="295.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">q</text>
+<line x1="90.0" y1="279.0" x2="90.0" y2="250.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="90.0" y1="311.0" x2="90.0" y2="340.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="90.0" y1="250.0" x2="260.0" y2="250.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="90.0" y1="340.0" x2="560.0" y2="340.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="180.0" y1="250.0" x2="180.0" y2="290.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="168.0" y1="290.0" x2="192.0" y2="290.0" stroke="#2f6bff" stroke-width="2"/><line x1="168.0" y1="300.0" x2="192.0" y2="300.0" stroke="#2f6bff" stroke-width="2"/>
+<line x1="180.0" y1="300.0" x2="180.0" y2="340.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="198.0" y="295.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-style="italic">C₁</text>
+<circle cx="180.0" cy="250.0" r="3" fill="currentColor"/>
+<text x="180.0" y="236.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">h₁</text>
+<polyline points="260.0,250.0 265.8,256.0 271.7,244.0 277.5,256.0 283.3,244.0 289.2,256.0 295.0,244.0 300.8,256.0 306.7,244.0 312.5,256.0 318.3,244.0 324.2,256.0 330.0,250.0" fill="none" stroke="#d9822b" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="295.0" y="234.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-style="italic">R₁</text>
+<line x1="330.0" y1="250.0" x2="470.0" y2="250.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="410.0" y1="250.0" x2="410.0" y2="290.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="398.0" y1="290.0" x2="422.0" y2="290.0" stroke="#2f6bff" stroke-width="2"/><line x1="398.0" y1="300.0" x2="422.0" y2="300.0" stroke="#2f6bff" stroke-width="2"/>
+<line x1="410.0" y1="300.0" x2="410.0" y2="340.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="428.0" y="295.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-style="italic">C₂</text>
+<circle cx="410.0" cy="250.0" r="3" fill="currentColor"/>
+<text x="410.0" y="236.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">h₂</text>
+<line x1="470.0" y1="250.0" x2="520.0" y2="250.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="520.0" y1="250.0" x2="520.0" y2="265.0" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="520.0,265.0 526.0,270.0 514.0,275.0 526.0,280.0 514.0,285.0 526.0,290.0 514.0,295.0 526.0,300.0 514.0,305.0 526.0,310.0 514.0,315.0 526.0,320.0 520.0,325.0" fill="none" stroke="#d9822b" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="520.0" y1="325.0" x2="520.0" y2="340.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="536.0" y="295.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#d9822b" font-style="italic">R₂</text>
+<text x="345.0" y="365.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">tank = capacitor to ground (it stores);  pipe or valve = resistor (it restricts);  head = voltage;  flow = current</text>
+</svg>
+', 6) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'ct1-chapter-summary'), 1, 'Chapter 1 at a glance', '## The whole chapter on one page
+
+This page is for quick revision. Nothing new is taught here. Every line says, in brackets, the topic and section where it was derived, so if a line looks strange, go back and read the reasoning there.
+
+The chapter tells one story. A physical system obeys a law, which gives a differential equation (topic 7). The Laplace transform turns that equation into algebra (topic 2), and the result is one fraction, the transfer function (topic 3). Systems are joined by drawing blocks (topic 4) or signal flow graphs (topic 5), and the loop rule from those pictures explains everything feedback does (topic 6), including the numbers we first met in topic 1.
+
+![A map of the chapter: physical systems and the Laplace toolkit lead to the transfer function; transfer functions fill block diagrams and signal flow graphs, which give the same answer; the loop rule leads to the feedback effects, which explain the open versus closed loop story of topic 1](fig:ct1-chapter-map)
 
 ### Formulas
 
 ```formula
-- Laplace: $\delta \to 1$, $u \to \frac1s$, $t \to \frac{1}{s^2}$, $e^{-at} \to \frac{1}{s + a}$, $\sin\omega t \to \frac{\omega}{s^2 + \omega^2}$, $\cos\omega t \to \frac{s}{s^2 + \omega^2}$; $e^{-at}f(t) \to F(s + a)$; $\frac{d}{dt} \to s$, $\int dt \to \frac1s$.
-- Final value $= \lim_{s\to0} sF(s)$; initial value $= \lim_{s\to\infty} sF(s)$.
-- $G(s) = \frac{C(s)}{R(s)}$ (zero initial conditions) = transform of the impulse response; from a step response $G = s\,Y(s)$.
-- DC gain $= G(0)$.
-- Series $G_1G_2$; parallel $G_1 \pm G_2$; loop $\frac{G}{1 + GH}$ (negative), $\frac{G}{1 - GH}$ (positive); error $\frac{E}{R} = \frac{1}{1 + GH}$.
-- Mason: $T = \frac{1}{\Delta}\sum P_k\Delta_k$, $\Delta = 1 - \sum L + \sum L_iL_j - \dots$ (non-touching pairs).
-- Sensitivity: open loop 1; closed loop $S_G^T = \frac{1}{1 + GH}$; $S_H^T \approx -1$.
-- Mass–spring–damper: $\frac{X}{F} = \frac{1}{Ms^2 + Bs + K}$.
+- Laplace: $\delta \to 1$, $u \to \frac1s$, $t \to \frac{1}{s^2}$, $e^{-at} \to \frac{1}{s + a}$, $\sin\omega t \to \frac{\omega}{s^2 + \omega^2}$, $\cos\omega t \to \frac{s}{s^2 + \omega^2}$ (topic 2, "Deriving the standard pairs").
+- $e^{-at}f(t) \to F(s + a)$; $f(t - T)u(t - T) \to e^{-sT}F(s)$; $\frac{d}{dt} \to s$, $\int dt \to \frac1s$ (topic 2, "The properties, each with its reason").
+- Final value $= \lim_{s\to0} sF(s)$; initial value $= \lim_{s\to\infty} sF(s)$ (topic 2, "Initial and final value theorems").
+- $G(s) = \frac{C(s)}{R(s)}$ with zero initial conditions = transform of the impulse response; from a unit-step response $y(t)$, $G = s\,Y(s)$ (topic 3, first three sections).
+- DC gain $= G(0)$ (topic 3, "DC gain").
+- Series $G_1G_2$; parallel $G_1 \pm G_2$; loop $\frac{G}{1 + GH}$ (negative), $\frac{G}{1 - GH}$ (positive); error $\frac{E}{R} = \frac{1}{1 + GH}$ (topic 4, "The three basic rules").
+- Mason: $T = \frac{1}{\Delta}\sum P_k\Delta_k$, $\Delta = 1 - \sum L + \sum L_iL_j - \dots$ (non-touching pairs) (topic 5, "Mason''s gain formula").
+- Sensitivity: open loop 1; closed loop $S_G^T = \frac{1}{1 + GH}$; $S_H^T = \frac{-GH}{1 + GH} \approx -1$ (topic 6, section 2).
+- Bandwidth: $\frac{K}{s + a}$ in a unity loop has its pole moved from $-a$ to $-(a + K)$ (topic 6, section 4).
+- Mass–spring–damper: $\frac{X}{F} = \frac{1}{Ms^2 + Bs + K}$; tank with valve: $\frac{H}{Q} = \frac{R}{RCs + 1}$; gears: $J_{eq} = J_1 + (N_1/N_2)^2J_2$ (topic 7).
 ```
 
 ### One-line facts that are asked again and again
 
 ```remember
-- Transfer function: output/input transforms with **zero initial conditions**; it is a property of the system.
-- Order = number of poles (highest power of $s$ in the denominator); type = number of poles at the origin.
-- Stable: all poles in the left half plane. Any missing power or sign change in the characteristic polynomial: not stable.
-- Minimum phase: no poles or zeros in the right half plane; non-minimum phase has more phase lag for the same magnitude.
-- Signal flow graph is used to find the **transfer function** (by Mason''s formula).
-- Negative feedback reduces gain and sensitivity, rejects disturbances, **increases** bandwidth, and may affect stability.
-- Open-loop examples: toaster, washing machine on a timer, fixed-time traffic light. Closed-loop: thermostat, AVR, governor.
-- Servomechanism: output is a position/speed following a changing reference. Regulator: holds a constant output.
-- Resistance is analogous to the viscous damper (friction) in both analogies.
-- F–V: $M \to L$, $B \to R$, $K \to 1/C$. F–I: $M \to C$, $B \to 1/R$, $K \to 1/L$.
-- Tank → capacitance; valve/pipe → resistance.
-- Block reduction order: series, parallel, inner loops, then move summing/take-off points.
+- Transfer function: output/input transforms with **zero initial conditions**; it is a property of the system (topic 3).
+- Order = number of poles (highest power of $s$ in the denominator); type = number of poles at the origin (topic 3, "Poles and zeros").
+- Stable: all poles in the left half plane. Any missing power or sign change in the characteristic polynomial: not stable (topic 3, "Why the poles decide the shape of the response").
+- Minimum phase: no poles or zeros in the right half plane; non-minimum phase has more phase lag for the same magnitude, and its step response may start the wrong way (topic 3, last section).
+- Signal flow graph is used to find the **transfer function** (by Mason''s formula) (topic 5).
+- Negative feedback reduces gain and sensitivity, rejects disturbances, **increases** bandwidth, and may affect stability (topic 6, the table at the start).
+- Open-loop examples: toaster, washing machine on a timer, fixed-time traffic light. Closed-loop: thermostat, AVR, governor (topic 1, "Open loop and closed loop").
+- Servomechanism: output is a position/speed following a changing reference. Regulator: holds a constant output (topic 1, "Servomechanisms and regulators").
+- Resistance is analogous to the viscous damper (friction) in both analogies (topic 7, "The analogy table").
+- F–V: $M \to L$, $B \to R$, $K \to 1/C$. F–I: $M \to C$, $B \to 1/R$, $K \to 1/L$ (topic 7).
+- Tank → capacitance; valve/pipe → resistance (topic 7, "The liquid-level system").
+- Block reduction order: series, parallel, inner loops, then move summing/take-off points (topic 4, "The usual order of work").
 ```
 
 ### Traps
 
 ```watchout
-- Positive feedback gives $1 - GH$ in the denominator.
-- Count **parallel branches** of an SFG as separate paths and loops.
-- Non-touching means **no common node**.
-- The transfer function is not the transform of the step response: divide by $1/s$.
-- Final value theorem only when the output settles (no right-half or repeated $j\omega$ poles in $sF(s)$).
+- Positive feedback gives $1 - GH$ in the denominator (topic 4).
+- Count **parallel branches** of an SFG as separate paths and loops (topic 5).
+- Non-touching means **no common node** (topic 5).
+- The transfer function is not the transform of the step response: divide by $1/s$ (topic 3, "Getting G(s) from a step response").
+- Final value theorem only when the output settles (no right-half or repeated $j\omega$ poles in $sF(s)$) (topic 2, the worked example where the FVT fails).
+- When a summing or take-off point is moved, add a block so that the signal at every output stays the same (topic 4, "Moving summing points and take-off points").
+- Feedback can make a stable system unstable if the gain is too high, and can make an unstable one stable (topic 6, section 5).
 ```
+
+## How the exam asks it
+
+Most questions on this chapter are short: a Laplace pair, a final value, a loop reduction, a Mason count, a sensitivity or an analogy. Read the bracket after the matching line above and redo one worked example from that section before the exam.
+
+**Typical GATE-style question:** A unity-feedback loop has $G = \frac{10}{s + 1}$. Find the closed-loop pole. Answer: $T = \frac{10}{s + 11}$, so the pole is at $-11$ (topic 6, section 4: the pole moves from $-a$ to $-(a + K)$).
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'ct1-chapter-summary') AND cs.slug = 'main'), 'ct1-chapter-map', '<svg xmlns="http://www.w3.org/2000/svg" width="730" viewBox="0 0 730 520">
+<text x="360.0" y="20.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">How the ideas of this chapter connect</text>
+<rect x="250.0" y="40.0" width="220.0" height="60.0" rx="6" stroke="#2f6bff" stroke-width="1.8" fill="#2f6bff" fill-opacity="0.12"/>
+<text x="360.0" y="62.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">1 · Open and closed loop</text>
+<text x="360.0" y="84.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">feedback measures and corrects</text>
+<rect x="30.0" y="140.0" width="210.0" height="60.0" rx="6" stroke="#1f9d55" stroke-width="1.8" fill="#1f9d55" fill-opacity="0.12"/>
+<text x="135.0" y="162.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">7 · Physical systems</text>
+<text x="135.0" y="184.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Newton, KVL, KCL, mass balance</text>
+<rect x="480.0" y="140.0" width="210.0" height="60.0" rx="6" stroke="#8e4ec6" stroke-width="1.8" fill="#8e4ec6" fill-opacity="0.12"/>
+<text x="585.0" y="162.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="bold">2 · Laplace toolkit</text>
+<text x="585.0" y="184.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">d/dt becomes s; FVT, IVT</text>
+<rect x="250.0" y="240.0" width="220.0" height="60.0" rx="6" stroke="#e5484d" stroke-width="1.8" fill="#e5484d" fill-opacity="0.12"/>
+<text x="360.0" y="262.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">3 · Transfer function</text>
+<text x="360.0" y="284.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">G(s): poles, zeros, DC gain G(0)</text>
+<rect x="30.0" y="340.0" width="210.0" height="60.0" rx="6" stroke="#d9822b" stroke-width="1.8" fill="#d9822b" fill-opacity="0.12"/>
+<text x="135.0" y="362.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">4 · Block diagrams</text>
+<text x="135.0" y="384.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">series, parallel, loop rule</text>
+<rect x="480.0" y="340.0" width="210.0" height="60.0" rx="6" stroke="#0f9d9a" stroke-width="1.8" fill="#0f9d9a" fill-opacity="0.12"/>
+<text x="585.0" y="362.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#0f9d9a" font-weight="bold">5 · Signal flow graphs</text>
+<text x="585.0" y="384.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Mason''s gain formula</text>
+<rect x="250.0" y="440.0" width="220.0" height="60.0" rx="6" stroke="#2f6bff" stroke-width="1.8" fill="#2f6bff" fill-opacity="0.12"/>
+<text x="360.0" y="462.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">6 · Feedback effects</text>
+<text x="360.0" y="484.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">sensitivity, bandwidth, stability</text>
+<polyline points="135.0,200.0 135.0,222.0 250.0,262.0" fill="none" stroke="#8a8f98" stroke-width="1.6" stroke-linejoin="round"/><polygon points="250.0,262.0 242.0,262.7 244.2,256.5" fill="#8a8f98"/>
+<text x="128.0" y="240.0" font-size="10.5" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">differential equation</text>
+<polyline points="585.0,200.0 585.0,222.0 470.0,262.0" fill="none" stroke="#8a8f98" stroke-width="1.6" stroke-linejoin="round"/><polygon points="470.0,262.0 475.8,256.5 478.0,262.7" fill="#8a8f98"/>
+<text x="592.0" y="240.0" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">turns it into G(s)</text>
+<polyline points="262.0,300.0 200.0,340.0" fill="none" stroke="#8a8f98" stroke-width="1.6" stroke-linejoin="round"/><polygon points="200.0,340.0 204.4,333.3 207.9,338.8" fill="#8a8f98"/>
+<polyline points="458.0,300.0 520.0,340.0" fill="none" stroke="#8a8f98" stroke-width="1.6" stroke-linejoin="round"/><polygon points="520.0,340.0 512.1,338.8 515.6,333.3" fill="#8a8f98"/>
+<text x="360.0" y="324.0" font-size="10.5" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">each block or branch holds a G(s)</text>
+<polyline points="250.0,380.0 475.0,380.0" fill="none" stroke="#8a8f98" stroke-width="1.4" stroke-linejoin="round"/><polygon points="475.0,380.0 467.7,383.3 467.7,376.7" fill="#8a8f98"/>
+<polygon points="245.0,380.0 252.3,376.7 252.3,383.3" fill="#8a8f98"/>
+<text x="360.0" y="372.0" font-size="10.5" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">same answer</text>
+<polyline points="135.0,400.0 135.0,470.0 250.0,470.0" fill="none" stroke="#8a8f98" stroke-width="1.6" stroke-linejoin="round"/><polygon points="250.0,470.0 242.7,473.3 242.7,466.7" fill="#8a8f98"/>
+<text x="140.0" y="488.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-style="italic">T = G/(1 + GH)</text>
+<polyline points="470.0,70.0 712.0,70.0 712.0,470.0 470.0,470.0" fill="none" stroke="#2f6bff" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="5 4"/><polygon points="470.0,470.0 477.3,466.7 477.3,473.3" fill="#2f6bff"/>
+<text x="590.0" y="60.0" font-size="10.5" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">topic 6 explains topic 1''s numbers</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'control-systems') AND slug = 'ct2-poles-response'), 1, 'Test inputs, poles, order and type', '## What "time response" means
 
 When we give an input to a control system, the output does not jump to its new value at once. It moves in some way over time and then settles. The **time response** $c(t)$ is this output as a function of time. It has two parts:

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 290">
+<text x="170.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Angle of the factor at s = jω</text>
+<text x="520.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Phase of (1 + s) and of (1 − s)</text>
+<line x1="40.0" y1="215.0" x2="300.0" y2="215.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="302.0,215.0 295.6,217.9 295.6,212.1" fill="currentColor"/>
+<line x1="170.0" y1="240.0" x2="170.0" y2="40.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="170.0,38.0 172.9,44.4 167.1,44.4" fill="currentColor"/>
+<text x="296.0" y="229.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">σ</text>
+<text x="178.0" y="46.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">jω</text>
+<circle cx="170.0" cy="75.0" r="4" fill="currentColor"/>
+<text x="178.0" y="71.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">s = jω</text>
+<circle cx="100.0" cy="215.0" r="6.0" stroke="#2f6bff" stroke-width="2.2" fill="none"/>
+<text x="100.0" y="233.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">−1</text>
+<circle cx="240.0" cy="215.0" r="6.0" stroke="#e5484d" stroke-width="2.2" fill="none"/>
+<text x="240.0" y="233.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">+1</text>
+<line x1="100.0" y1="215.0" x2="163.0" y2="87.1" stroke="#2f6bff" stroke-width="2"/><polygon points="167.0,79.0 166.7,88.9 159.4,85.3" fill="#2f6bff"/>
+<line x1="240.0" y1="215.0" x2="177.0" y2="87.1" stroke="#e5484d" stroke-width="2"/><polygon points="173.0,79.0 180.6,85.3 173.3,88.9" fill="#e5484d"/>
+<path d="M 130 215 A 30 30 0 0 0 113.4 188.2" stroke="#2f6bff" stroke-width="1.4" fill="none"/>
+<text x="140.0" y="203.0" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">small angle</text>
+<path d="M 266 215 A 26 26 0 0 0 228.4 191.7" stroke="#e5484d" stroke-width="1.4" fill="none"/>
+<text x="270.0" y="185.0" font-size="10.5" text-anchor="start" dominant-baseline="middle" fill="#e5484d">big angle</text>
+<text x="170.0" y="262.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Same length (same magnitude),</text>
+<text x="170.0" y="277.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">very different angle.</text>
+<line x1="390.0" y1="140.0" x2="660.0" y2="140.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="662.0,140.0 656.0,137.0 656.0,143.0" fill="currentColor"/>
+<line x1="390.0" y1="230.0" x2="390.0" y2="42.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="390.0,40.0 387.0,46.0 393.0,46.0" fill="currentColor"/>
+<text x="396.0" y="42.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">phase (°)</text>
+<text x="668.0" y="140.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">ω</text>
+<text x="384.0" y="54.7" font-size="10.5" text-anchor="end" dominant-baseline="middle" fill="currentColor">+90</text>
+<line x1="390.0" y1="54.7" x2="650.0" y2="54.7" stroke="#8a8f98" stroke-width="0.8" stroke-dasharray="3 3"/>
+<text x="384.0" y="97.4" font-size="10.5" text-anchor="end" dominant-baseline="middle" fill="currentColor">+45</text>
+<line x1="390.0" y1="97.4" x2="650.0" y2="97.4" stroke="#8a8f98" stroke-width="0.8" stroke-dasharray="3 3"/>
+<text x="384.0" y="182.6" font-size="10.5" text-anchor="end" dominant-baseline="middle" fill="currentColor">−45</text>
+<line x1="390.0" y1="182.6" x2="650.0" y2="182.6" stroke="#8a8f98" stroke-width="0.8" stroke-dasharray="3 3"/>
+<text x="384.0" y="225.3" font-size="10.5" text-anchor="end" dominant-baseline="middle" fill="currentColor">−90</text>
+<line x1="390.0" y1="225.3" x2="650.0" y2="225.3" stroke="#8a8f98" stroke-width="0.8" stroke-dasharray="3 3"/>
+<polyline points="390.0,140.0 392.2,137.3 394.3,134.6 396.5,131.9 398.7,129.3 400.8,126.7 403.0,124.2 405.2,121.7 407.3,119.3 409.5,117.0 411.7,114.8 413.8,112.7 416.0,110.7 418.2,108.7 420.3,106.8 422.5,105.1 424.7,103.4 426.8,101.8 429.0,100.2 431.2,98.8 433.3,97.4 435.5,96.0 437.7,94.8 439.8,93.6 442.0,92.4 444.2,91.4 446.3,90.3 448.5,89.3 450.7,88.4 452.8,87.5 455.0,86.7 457.2,85.8 459.3,85.1 461.5,84.3 463.7,83.6 465.8,82.9 468.0,82.3 470.2,81.6 472.3,81.0 474.5,80.5 476.7,79.9 478.8,79.4 481.0,78.9 483.2,78.4 485.3,77.9 487.5,77.4 489.7,77.0 491.8,76.6 494.0,76.2 496.2,75.8 498.3,75.4 500.5,75.0 502.7,74.7 504.8,74.3 507.0,74.0 509.2,73.7 511.3,73.4 513.5,73.1 515.7,72.8 517.8,72.5 520.0,72.2 522.2,71.9 524.3,71.7 526.5,71.4 528.7,71.2 530.8,70.9 533.0,70.7 535.2,70.5 537.3,70.3 539.5,70.1 541.7,69.8 543.8,69.6 546.0,69.4 548.2,69.3 550.3,69.1 552.5,68.9 554.7,68.7 556.8,68.5 559.0,68.4 561.2,68.2 563.3,68.0 565.5,67.9 567.7,67.7 569.8,67.6 572.0,67.4 574.2,67.3 576.3,67.1 578.5,67.0 580.7,66.9 582.8,66.7 585.0,66.6 587.2,66.5 589.3,66.4 591.5,66.2 593.7,66.1 595.8,66.0 598.0,65.9 600.2,65.8 602.3,65.7 604.5,65.6 606.7,65.5 608.8,65.3 611.0,65.2 613.2,65.1 615.3,65.0 617.5,65.0 619.7,64.9 621.8,64.8 624.0,64.7 626.2,64.6 628.3,64.5 630.5,64.4 632.7,64.3 634.8,64.2 637.0,64.2 639.2,64.1 641.3,64.0 643.5,63.9 645.7,63.9 647.8,63.8 650.0,63.7" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="390.0,140.0 392.2,142.7 394.3,145.4 396.5,148.1 398.7,150.7 400.8,153.3 403.0,155.8 405.2,158.3 407.3,160.7 409.5,163.0 411.7,165.2 413.8,167.3 416.0,169.3 418.2,171.3 420.3,173.2 422.5,174.9 424.7,176.6 426.8,178.2 429.0,179.8 431.2,181.2 433.3,182.6 435.5,184.0 437.7,185.2 439.8,186.4 442.0,187.6 444.2,188.6 446.3,189.7 448.5,190.7 450.7,191.6 452.8,192.5 455.0,193.3 457.2,194.2 459.3,194.9 461.5,195.7 463.7,196.4 465.8,197.1 468.0,197.7 470.2,198.4 472.3,199.0 474.5,199.5 476.7,200.1 478.8,200.6 481.0,201.1 483.2,201.6 485.3,202.1 487.5,202.6 489.7,203.0 491.8,203.4 494.0,203.8 496.2,204.2 498.3,204.6 500.5,205.0 502.7,205.3 504.8,205.7 507.0,206.0 509.2,206.3 511.3,206.6 513.5,206.9 515.7,207.2 517.8,207.5 520.0,207.8 522.2,208.1 524.3,208.3 526.5,208.6 528.7,208.8 530.8,209.1 533.0,209.3 535.2,209.5 537.3,209.7 539.5,209.9 541.7,210.2 543.8,210.4 546.0,210.6 548.2,210.7 550.3,210.9 552.5,211.1 554.7,211.3 556.8,211.5 559.0,211.6 561.2,211.8 563.3,212.0 565.5,212.1 567.7,212.3 569.8,212.4 572.0,212.6 574.2,212.7 576.3,212.9 578.5,213.0 580.7,213.1 582.8,213.3 585.0,213.4 587.2,213.5 589.3,213.6 591.5,213.8 593.7,213.9 595.8,214.0 598.0,214.1 600.2,214.2 602.3,214.3 604.5,214.4 606.7,214.5 608.8,214.7 611.0,214.8 613.2,214.9 615.3,215.0 617.5,215.0 619.7,215.1 621.8,215.2 624.0,215.3 626.2,215.4 628.3,215.5 630.5,215.6 632.7,215.7 634.8,215.8 637.0,215.8 639.2,215.9 641.3,216.0 643.5,216.1 645.7,216.1 647.8,216.2 650.0,216.3" fill="none" stroke="#e5484d" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="528.7" y="83.2" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">1 + s: lead, up to +90°</text>
+<text x="528.7" y="196.8" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">1 − s: lag, down to −90°</text>
+<text x="520.0" y="262.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Equal magnitude √(1 + ω²) for both;</text>
+<text x="520.0" y="277.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">the right-half zero adds lag.</text>
+</svg>
