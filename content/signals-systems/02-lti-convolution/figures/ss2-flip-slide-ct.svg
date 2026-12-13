@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" viewBox="0 0 780 340">
+<line x1="20.0" y1="120.0" x2="148.0" y2="120.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="150.0,120.0 144.0,117.0 144.0,123.0" fill="currentColor"/>
+<line x1="67.2" y1="120.0" x2="67.2" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="67.2,30.0 64.2,36.0 70.2,36.0" fill="currentColor"/>
+<text x="154.0" y="120.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">τ</text>
+<polyline points="20.0,120.0 67.2,120.0 67.2,66.7 90.8,66.7 90.8,120.0 138.0,120.0" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="31.8,66.7 55.4,66.7" fill="none" stroke="#1f9d55" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="5 3"/>
+<line x1="31.8" y1="120.0" x2="31.8" y2="66.7" stroke="#1f9d55" stroke-width="2.0" stroke-dasharray="5 3"/>
+<line x1="55.4" y1="120.0" x2="55.4" y2="66.7" stroke="#1f9d55" stroke-width="2.0" stroke-dasharray="5 3"/>
+<line x1="67.2" y1="117.0" x2="67.2" y2="123.0" stroke="currentColor" stroke-width="1.2"/><text x="67.2" y="133.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="90.8" y1="117.0" x2="90.8" y2="123.0" stroke="currentColor" stroke-width="1.2"/><text x="90.8" y="133.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<text x="80.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">t = −0.5</text>
+<text x="80.0" y="150.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">overlap area = 0</text>
+<line x1="172.0" y1="120.0" x2="300.0" y2="120.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="302.0,120.0 296.0,117.0 296.0,123.0" fill="currentColor"/>
+<line x1="219.2" y1="120.0" x2="219.2" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="219.2,30.0 216.2,36.0 222.2,36.0" fill="currentColor"/>
+<text x="306.0" y="120.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">τ</text>
+<polyline points="172.0,120.0 219.2,120.0 219.2,66.7 242.8,66.7 242.8,120.0 290.0,120.0" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="207.4,66.7 231.0,66.7" fill="none" stroke="#1f9d55" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="5 3"/>
+<line x1="207.4" y1="120.0" x2="207.4" y2="66.7" stroke="#1f9d55" stroke-width="2.0" stroke-dasharray="5 3"/>
+<line x1="231.0" y1="120.0" x2="231.0" y2="66.7" stroke="#1f9d55" stroke-width="2.0" stroke-dasharray="5 3"/>
+<rect x="219.2" y="66.7" width="11.8" height="53.3" rx="0" stroke="#8e4ec6" stroke-width="0.6" fill="#8e4ec6" fill-opacity="0.35"/>
+<line x1="219.2" y1="117.0" x2="219.2" y2="123.0" stroke="currentColor" stroke-width="1.2"/><text x="219.2" y="133.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="242.8" y1="117.0" x2="242.8" y2="123.0" stroke="currentColor" stroke-width="1.2"/><text x="242.8" y="133.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<text x="232.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">t = 0.5</text>
+<text x="232.0" y="150.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">overlap area = 0.5</text>
+<line x1="324.0" y1="120.0" x2="452.0" y2="120.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="454.0,120.0 448.0,117.0 448.0,123.0" fill="currentColor"/>
+<line x1="371.2" y1="120.0" x2="371.2" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="371.2,30.0 368.2,36.0 374.2,36.0" fill="currentColor"/>
+<text x="458.0" y="120.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">τ</text>
+<polyline points="324.0,120.0 371.2,120.0 371.2,66.7 394.8,66.7 394.8,120.0 442.0,120.0" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="371.2,66.7 394.8,66.7" fill="none" stroke="#1f9d55" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="5 3"/>
+<line x1="371.2" y1="120.0" x2="371.2" y2="66.7" stroke="#1f9d55" stroke-width="2.0" stroke-dasharray="5 3"/>
+<line x1="394.8" y1="120.0" x2="394.8" y2="66.7" stroke="#1f9d55" stroke-width="2.0" stroke-dasharray="5 3"/>
+<rect x="371.2" y="66.7" width="23.6" height="53.3" rx="0" stroke="#8e4ec6" stroke-width="0.6" fill="#8e4ec6" fill-opacity="0.35"/>
+<line x1="371.2" y1="117.0" x2="371.2" y2="123.0" stroke="currentColor" stroke-width="1.2"/><text x="371.2" y="133.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="394.8" y1="117.0" x2="394.8" y2="123.0" stroke="currentColor" stroke-width="1.2"/><text x="394.8" y="133.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<text x="384.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">t = 1</text>
+<text x="384.0" y="150.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">overlap area = 1</text>
+<line x1="476.0" y1="120.0" x2="604.0" y2="120.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="606.0,120.0 600.0,117.0 600.0,123.0" fill="currentColor"/>
+<line x1="523.2" y1="120.0" x2="523.2" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="523.2,30.0 520.2,36.0 526.2,36.0" fill="currentColor"/>
+<text x="610.0" y="120.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">τ</text>
+<polyline points="476.0,120.0 523.2,120.0 523.2,66.7 546.8,66.7 546.8,120.0 594.0,120.0" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="535.0,66.7 558.6,66.7" fill="none" stroke="#1f9d55" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="5 3"/>
+<line x1="535.0" y1="120.0" x2="535.0" y2="66.7" stroke="#1f9d55" stroke-width="2.0" stroke-dasharray="5 3"/>
+<line x1="558.6" y1="120.0" x2="558.6" y2="66.7" stroke="#1f9d55" stroke-width="2.0" stroke-dasharray="5 3"/>
+<rect x="535.0" y="66.7" width="11.8" height="53.3" rx="0" stroke="#8e4ec6" stroke-width="0.6" fill="#8e4ec6" fill-opacity="0.35"/>
+<line x1="523.2" y1="117.0" x2="523.2" y2="123.0" stroke="currentColor" stroke-width="1.2"/><text x="523.2" y="133.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="546.8" y1="117.0" x2="546.8" y2="123.0" stroke="currentColor" stroke-width="1.2"/><text x="546.8" y="133.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<text x="536.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">t = 1.5</text>
+<text x="536.0" y="150.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">overlap area = 0.5</text>
+<line x1="628.0" y1="120.0" x2="756.0" y2="120.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="758.0,120.0 752.0,117.0 752.0,123.0" fill="currentColor"/>
+<line x1="675.2" y1="120.0" x2="675.2" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="675.2,30.0 672.2,36.0 678.2,36.0" fill="currentColor"/>
+<text x="762.0" y="120.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">τ</text>
+<polyline points="628.0,120.0 675.2,120.0 675.2,66.7 698.8,66.7 698.8,120.0 746.0,120.0" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="710.6,66.7 734.2,66.7" fill="none" stroke="#1f9d55" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="5 3"/>
+<line x1="710.6" y1="120.0" x2="710.6" y2="66.7" stroke="#1f9d55" stroke-width="2.0" stroke-dasharray="5 3"/>
+<line x1="734.2" y1="120.0" x2="734.2" y2="66.7" stroke="#1f9d55" stroke-width="2.0" stroke-dasharray="5 3"/>
+<line x1="675.2" y1="117.0" x2="675.2" y2="123.0" stroke="currentColor" stroke-width="1.2"/><text x="675.2" y="133.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="698.8" y1="117.0" x2="698.8" y2="123.0" stroke="currentColor" stroke-width="1.2"/><text x="698.8" y="133.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<text x="688.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">t = 2.5</text>
+<text x="688.0" y="150.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">overlap area = 0</text>
+<text x="20.0" y="178.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">blue: x(τ), a pulse on 0 to 1.   green dashed: h(t − τ), the flipped pulse, now on t − 1 to t.   purple: the overlap</text>
+<line x1="200.0" y1="305.0" x2="540.0" y2="305.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="542.0,305.0 536.0,302.0 536.0,308.0" fill="currentColor"/>
+<line x1="278.6" y1="305.0" x2="278.6" y2="202.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="278.6,200.0 275.6,206.0 281.6,206.0" fill="currentColor"/>
+<text x="546.0" y="305.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="285.6" y="202.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">y(t) = x(t) * h(t)</text>
+<text x="271.6" y="316.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<polyline points="200.0,305.0 278.6,305.0 357.1,229.0 435.7,305.0 530.0,305.0" fill="none" stroke="#e5484d" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="239.3" cy="305.0" r="4.2" fill="#8e4ec6"/>
+<circle cx="317.9" cy="267.0" r="4.2" fill="#8e4ec6"/>
+<circle cx="357.1" cy="229.0" r="4.2" fill="#8e4ec6"/>
+<circle cx="396.4" cy="267.0" r="4.2" fill="#8e4ec6"/>
+<circle cx="475.0" cy="305.0" r="4.2" fill="#8e4ec6"/>
+<line x1="357.1" y1="302.0" x2="357.1" y2="308.0" stroke="currentColor" stroke-width="1.2"/><text x="357.1" y="318.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="435.7" y1="302.0" x2="435.7" y2="308.0" stroke="currentColor" stroke-width="1.2"/><text x="435.7" y="318.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="275.6" y1="229.0" x2="281.6" y2="229.0" stroke="currentColor" stroke-width="1.2"/><text x="272.6" y="229.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<text x="565.0" y="245.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">each frame gives one point</text>
+<text x="565.0" y="262.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">of y(t): the triangle</text>
+<text x="565.0" y="279.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">first touch at t = 0 + 0,</text>
+<text x="565.0" y="296.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">last touch at t = 1 + 1</text>
+</svg>

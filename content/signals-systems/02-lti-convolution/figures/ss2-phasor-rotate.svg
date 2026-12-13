@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="650" viewBox="0 0 650 290">
+<line x1="40.0" y1="150.0" x2="305.0" y2="150.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="307.0,150.0 301.0,147.0 301.0,153.0" fill="currentColor"/>
+<line x1="170.0" y1="275.0" x2="170.0" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="170.0,20.0 167.0,26.0 173.0,26.0" fill="currentColor"/>
+<text x="310.0" y="164.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">real</text>
+<text x="178.0" y="22.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">imaginary</text>
+<circle cx="170.0" cy="150.0" r="105.0" stroke="#8a8f98" stroke-width="1.0" fill="none" stroke-dasharray="4 3"/>
+<line x1="170.0" y1="150.0" x2="218.0" y2="66.9" stroke="#2f6bff" stroke-width="2.6"/><polygon points="222.5,59.1 221.5,68.9 214.5,64.8" fill="#2f6bff"/>
+<line x1="170.0" y1="150.0" x2="233.0" y2="133.1" stroke="#e5484d" stroke-width="2.6"/><polygon points="241.7,130.8 234.1,137.0 232.0,129.2" fill="#e5484d"/>
+<text x="228.5" y="49.1" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">input e^(jωt)</text>
+<text x="249.7" y="120.8" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">output H·e^(jωt)</text>
+<polyline points="213.5,138.4 212.8,136.1 212.0,133.9 211.1,131.7 210.1,129.6 209.0,127.5 207.7,125.5 206.4,123.5 205.0,121.7 203.4,119.9 201.8,118.2 200.1,116.6 198.3,115.0 196.5,113.6 194.5,112.3 192.5,111.0" fill="none" stroke="#8e4ec6" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="228.0" y="112.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">45°</text>
+<polyline points="159.6,31.5 153.4,32.2 147.3,33.2 141.2,34.5 135.2,36.2 129.3,38.2 123.5,40.5 117.8,43.0 112.3,45.9 106.9,49.1 101.7,52.5 96.7,56.2 91.9,60.2 87.3,64.4 83.0,68.8 78.8,73.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+<line x1="87.3" y1="64.4" x2="83.6" y2="68.4" stroke="currentColor" stroke-width="1.4"/><polygon points="78.8,73.5 81.3,66.2 85.9,70.5" fill="currentColor"/>
+<text x="78.0" y="38.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">both spin at ω</text>
+<line x1="222.5" y1="59.1" x2="222.5" y2="150.0" stroke="#2f6bff" stroke-width="1.1" stroke-dasharray="4 3"/>
+<line x1="241.7" y1="130.8" x2="241.7" y2="150.0" stroke="#e5484d" stroke-width="1.1" stroke-dasharray="4 3"/>
+<circle cx="222.5" cy="150.0" r="3.5" fill="#2f6bff"/>
+<circle cx="241.7" cy="150.0" r="3.5" fill="#e5484d"/>
+<text x="345.0" y="50.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="bold">Multiplying by H(jω): size 0.707, angle −45°</text>
+<text x="345.0" y="74.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">• the arrow gets shorter (× 0.707)</text>
+<text x="345.0" y="92.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">• it is turned back by 45°</text>
+<text x="345.0" y="110.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">• it keeps spinning at the same ω</text>
+<text x="345.0" y="140.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">So e^(jωt) comes out as a scaled copy</text>
+<text x="345.0" y="156.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">of itself: an eigen-signal.</text>
+<text x="345.0" y="186.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">cos ωt is the arrow's shadow on the real</text>
+<text x="345.0" y="202.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">axis (dots). The turned arrow's shadow is</text>
+<text x="345.0" y="218.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">0.707 cos(ωt − 45°): shifted, not just scaled.</text>
+</svg>

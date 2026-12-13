@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" viewBox="0 0 720 250">
+<text x="20.0" y="22.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">Cascade (one after the other)</text>
+<polyline points="30.0,65.0 80.0,65.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="80.0,65.0 73.6,67.9 73.6,62.1" fill="currentColor"/>
+<text x="30.0" y="50.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">x(t)</text>
+<rect x="85.0" y="48.0" width="80.0" height="34" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="125.0" y="66.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">h₁(t)</text>
+<polyline points="165.0,65.0 205.0,65.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="205.0,65.0 198.6,67.9 198.6,62.1" fill="currentColor"/>
+<rect x="210.0" y="48.0" width="80.0" height="34" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="250.0" y="66.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">h₂(t)</text>
+<polyline points="290.0,65.0 330.0,65.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="330.0,65.0 323.6,67.9 323.6,62.1" fill="currentColor"/>
+<text x="320.0" y="50.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">y(t)</text>
+<text x="370.0" y="65.0" font-size="20" text-anchor="middle" dominant-baseline="middle" fill="currentColor">=</text>
+<polyline points="400.0,65.0 450.0,65.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="450.0,65.0 443.6,67.9 443.6,62.1" fill="currentColor"/>
+<rect x="455.0" y="48.0" width="130.0" height="34" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="520.0" y="66.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">h₁(t) * h₂(t)</text>
+<polyline points="585.0,65.0 640.0,65.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="640.0,65.0 633.6,67.9 633.6,62.1" fill="currentColor"/>
+<text x="520.0" y="98.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">transfer functions multiply: H₁(s)·H₂(s)</text>
+<text x="20.0" y="135.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">Parallel (side by side, outputs added)</text>
+<polyline points="30.0,195.0 90.0,195.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="30.0" y="180.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">x(t)</text>
+<circle cx="90.0" cy="195.0" r="2.8" fill="currentColor"/>
+<polyline points="90.0,195.0 90.0,165.0 135.0,165.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="135.0,165.0 128.6,167.9 128.6,162.1" fill="currentColor"/>
+<polyline points="90.0,195.0 90.0,225.0 135.0,225.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="135.0,225.0 128.6,227.9 128.6,222.1" fill="currentColor"/>
+<rect x="135.0" y="148.0" width="80.0" height="34" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="175.0" y="166.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">h₁(t)</text>
+<rect x="135.0" y="208.0" width="80.0" height="34" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="175.0" y="226.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">h₂(t)</text>
+<circle cx="270.0" cy="195.0" r="11" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="279.0" y="177.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="279.0" y="214.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<polyline points="215.0,165.0 270.0,165.0 270.0,184.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="270.0,184.0 267.1,177.6 272.9,177.6" fill="currentColor"/>
+<polyline points="215.0,225.0 270.0,225.0 270.0,206.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="270.0,206.0 272.9,212.4 267.1,212.4" fill="currentColor"/>
+<polyline points="281.0,195.0 330.0,195.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="330.0,195.0 323.6,197.9 323.6,192.1" fill="currentColor"/>
+<text x="320.0" y="180.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">y(t)</text>
+<text x="370.0" y="195.0" font-size="20" text-anchor="middle" dominant-baseline="middle" fill="currentColor">=</text>
+<polyline points="400.0,195.0 450.0,195.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="450.0,195.0 443.6,197.9 443.6,192.1" fill="currentColor"/>
+<rect x="455.0" y="178.0" width="130.0" height="34" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="520.0" y="196.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">h₁(t) + h₂(t)</text>
+<polyline points="585.0,195.0 640.0,195.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polygon points="640.0,195.0 633.6,197.9 633.6,192.1" fill="currentColor"/>
+<text x="520.0" y="228.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">transfer functions add: H₁(s) + H₂(s)</text>
+</svg>

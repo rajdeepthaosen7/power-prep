@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" viewBox="0 0 800 262">
+<line x1="20.0" y1="130.0" x2="250.0" y2="130.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="252.0,130.0 246.0,127.0 246.0,133.0" fill="currentColor"/>
+<line x1="130.0" y1="235.0" x2="130.0" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="130.0,20.0 127.0,26.0 133.0,26.0" fill="currentColor"/>
+<text x="256.0" y="144.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">Re z</text>
+<text x="138.0" y="22.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">Im z</text>
+<circle cx="130.0" cy="130.0" r="75.0" stroke="currentColor" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.1"/>
+<text x="78.0" y="222.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">|z| = 1</text>
+<line x1="169.0" y1="124.0" x2="181.0" y2="136.0" stroke="#1f9d55" stroke-width="2.4"/>
+<line x1="169.0" y1="136.0" x2="181.0" y2="124.0" stroke="#1f9d55" stroke-width="2.4"/>
+<text x="175.0" y="114.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">0.6</text>
+<line x1="199.0" y1="124.0" x2="211.0" y2="136.0" stroke="#d9822b" stroke-width="2.4"/>
+<line x1="199.0" y1="136.0" x2="211.0" y2="124.0" stroke="#d9822b" stroke-width="2.4"/>
+<text x="211.0" y="148.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">1</text>
+<line x1="221.5" y1="124.0" x2="233.5" y2="136.0" stroke="#e5484d" stroke-width="2.4"/>
+<line x1="221.5" y1="136.0" x2="233.5" y2="124.0" stroke="#e5484d" stroke-width="2.4"/>
+<text x="227.5" y="114.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">1.3</text>
+<text x="100.0" y="90.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">inside:</text>
+<text x="100.0" y="105.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">stable</text>
+<line x1="320.0" y1="70.0" x2="580.0" y2="70.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="582.0,70.0 576.0,67.0 576.0,73.0" fill="currentColor"/>
+<line x1="335.6" y1="70.0" x2="335.6" y2="12.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="335.6,10.0 332.6,16.0 338.6,16.0" fill="currentColor"/>
+<text x="586.0" y="70.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">n</text>
+<line x1="335.6" y1="70.0" x2="335.6" y2="31.5" stroke="#1f9d55" stroke-width="2.0"/><circle cx="335.6" cy="31.5" r="3.0" fill="#1f9d55"/>
+<line x1="366.9" y1="70.0" x2="366.9" y2="46.9" stroke="#1f9d55" stroke-width="2.0"/><circle cx="366.9" cy="46.9" r="3.0" fill="#1f9d55"/>
+<line x1="398.1" y1="70.0" x2="398.1" y2="56.2" stroke="#1f9d55" stroke-width="2.0"/><circle cx="398.1" cy="56.2" r="3.0" fill="#1f9d55"/>
+<line x1="429.4" y1="70.0" x2="429.4" y2="61.7" stroke="#1f9d55" stroke-width="2.0"/><circle cx="429.4" cy="61.7" r="3.0" fill="#1f9d55"/>
+<line x1="460.6" y1="70.0" x2="460.6" y2="65.0" stroke="#1f9d55" stroke-width="2.0"/><circle cx="460.6" cy="65.0" r="3.0" fill="#1f9d55"/>
+<line x1="491.9" y1="70.0" x2="491.9" y2="67.0" stroke="#1f9d55" stroke-width="2.0"/><circle cx="491.9" cy="67.0" r="3.0" fill="#1f9d55"/>
+<line x1="523.1" y1="70.0" x2="523.1" y2="68.2" stroke="#1f9d55" stroke-width="2.0"/><circle cx="523.1" cy="68.2" r="3.0" fill="#1f9d55"/>
+<line x1="554.4" y1="70.0" x2="554.4" y2="68.9" stroke="#1f9d55" stroke-width="2.0"/><circle cx="554.4" cy="68.9" r="3.0" fill="#1f9d55"/>
+<text x="600.0" y="50.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">p = 0.6: 0.6^n dies (stable)</text>
+<line x1="320.0" y1="150.0" x2="580.0" y2="150.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="582.0,150.0 576.0,147.0 576.0,153.0" fill="currentColor"/>
+<line x1="335.6" y1="150.0" x2="335.6" y2="92.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="335.6,90.0 332.6,96.0 338.6,96.0" fill="currentColor"/>
+<text x="586.0" y="150.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">n</text>
+<line x1="335.6" y1="150.0" x2="335.6" y2="111.5" stroke="#d9822b" stroke-width="2.0"/><circle cx="335.6" cy="111.5" r="3.0" fill="#d9822b"/>
+<line x1="366.9" y1="150.0" x2="366.9" y2="111.5" stroke="#d9822b" stroke-width="2.0"/><circle cx="366.9" cy="111.5" r="3.0" fill="#d9822b"/>
+<line x1="398.1" y1="150.0" x2="398.1" y2="111.5" stroke="#d9822b" stroke-width="2.0"/><circle cx="398.1" cy="111.5" r="3.0" fill="#d9822b"/>
+<line x1="429.4" y1="150.0" x2="429.4" y2="111.5" stroke="#d9822b" stroke-width="2.0"/><circle cx="429.4" cy="111.5" r="3.0" fill="#d9822b"/>
+<line x1="460.6" y1="150.0" x2="460.6" y2="111.5" stroke="#d9822b" stroke-width="2.0"/><circle cx="460.6" cy="111.5" r="3.0" fill="#d9822b"/>
+<line x1="491.9" y1="150.0" x2="491.9" y2="111.5" stroke="#d9822b" stroke-width="2.0"/><circle cx="491.9" cy="111.5" r="3.0" fill="#d9822b"/>
+<line x1="523.1" y1="150.0" x2="523.1" y2="111.5" stroke="#d9822b" stroke-width="2.0"/><circle cx="523.1" cy="111.5" r="3.0" fill="#d9822b"/>
+<line x1="554.4" y1="150.0" x2="554.4" y2="111.5" stroke="#d9822b" stroke-width="2.0"/><circle cx="554.4" cy="111.5" r="3.0" fill="#d9822b"/>
+<text x="600.0" y="130.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#d9822b">p = 1: 1^n stays (marginal)</text>
+<line x1="320.0" y1="230.0" x2="580.0" y2="230.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="582.0,230.0 576.0,227.0 576.0,233.0" fill="currentColor"/>
+<line x1="335.6" y1="230.0" x2="335.6" y2="172.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="335.6,170.0 332.6,176.0 338.6,176.0" fill="currentColor"/>
+<text x="586.0" y="230.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">n</text>
+<line x1="335.6" y1="230.0" x2="335.6" y2="222.3" stroke="#e5484d" stroke-width="2.0"/><circle cx="335.6" cy="222.3" r="3.0" fill="#e5484d"/>
+<line x1="366.9" y1="230.0" x2="366.9" y2="220.0" stroke="#e5484d" stroke-width="2.0"/><circle cx="366.9" cy="220.0" r="3.0" fill="#e5484d"/>
+<line x1="398.1" y1="230.0" x2="398.1" y2="217.0" stroke="#e5484d" stroke-width="2.0"/><circle cx="398.1" cy="217.0" r="3.0" fill="#e5484d"/>
+<line x1="429.4" y1="230.0" x2="429.4" y2="213.1" stroke="#e5484d" stroke-width="2.0"/><circle cx="429.4" cy="213.1" r="3.0" fill="#e5484d"/>
+<line x1="460.6" y1="230.0" x2="460.6" y2="208.0" stroke="#e5484d" stroke-width="2.0"/><circle cx="460.6" cy="208.0" r="3.0" fill="#e5484d"/>
+<line x1="491.9" y1="230.0" x2="491.9" y2="201.4" stroke="#e5484d" stroke-width="2.0"/><circle cx="491.9" cy="201.4" r="3.0" fill="#e5484d"/>
+<line x1="523.1" y1="230.0" x2="523.1" y2="192.9" stroke="#e5484d" stroke-width="2.0"/><circle cx="523.1" cy="192.9" r="3.0" fill="#e5484d"/>
+<line x1="554.4" y1="230.0" x2="554.4" y2="181.7" stroke="#e5484d" stroke-width="2.0"/><circle cx="554.4" cy="181.7" r="3.0" fill="#e5484d"/>
+<text x="600.0" y="210.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">p = 1.3: 1.3^n grows (unstable)</text>
+</svg>
