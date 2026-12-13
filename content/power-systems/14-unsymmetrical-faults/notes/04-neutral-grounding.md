@@ -4,15 +4,34 @@
 **Neutral grounding (earthing)** means connecting the neutral point of a star-connected system (generator or transformer) to earth, either directly or through an impedance.
 ```
 
+Why care where the neutral sits? Because the insulation of every phase is built for the voltage between that phase and **earth**. If the neutral is tied to earth, that voltage is fixed at $V_{ph}$. If the neutral is free, nothing holds it at earth potential, and the phase-to-earth voltages can move.
+
 ### What goes wrong in an ungrounded system
 
-1. **Overvoltage on healthy phases.** When one phase touches earth, that phase is at earth potential, so the other two phases rise to **line voltage** ($\sqrt3$ times normal) above earth. Insulation must be designed for this.
-2. **Arcing ground.** The earth-fault current is only the capacitive charging current. It can strike and go out repeatedly; each restrike builds up charge and voltage, producing transient overvoltages up to 5–6 times normal.
-3. Earth faults are hard to detect, and relays are hard to set.
+**1. Healthy phases rise to line voltage.** Suppose phase c touches earth. Phase c's terminal is now at earth potential. The three phase voltages still form the same triangle (the source does not change), so the whole triangle slides until its corner c sits on earth. Measured from earth, phase a is now at $V_a - V_c = V_{ac}$ and phase b at $V_{bc}$: both are **line voltages**, $\sqrt3V_{ph}$. The neutral itself has moved to $-V_c$, one full phase voltage away from earth.
 
-Grounding the neutral fixes the neutral at earth potential, so phase voltages stay at normal value, arcing grounds disappear, and an earth fault produces a clear fault current that relays can detect.
+![Ungrounded system: one phase to earth lifts the other two to line voltage](fig:c-ps14-ungrounded)
+
+```example Healthy-phase voltage, ungrounded
+An ungrounded $\given{11\ \text{kV}}$ system has an earth fault on one phase. Find the voltage to earth of the healthy phases.
+:::given 11 kV line voltage, neutral not grounded
+:::find voltage of healthy phases to earth
+:::step Normal phase-to-earth voltage $11/\sqrt3$
+$6.35$ kV
+:::step After the fault each healthy phase sits at line voltage
+$\sqrt3\times6.35 = 11$ kV
+:::answer $\ans{11\ \text{kV}}$, so the insulation of every phase must stand full line voltage, not 6.35 kV.
+```
+
+**2. Arcing ground.** With the neutral free, the only path for earth-fault current is the line's capacitance to earth. That current is small, so the arc at the fault goes out at a current zero. But the capacitances are left charged, the voltage across the gap builds up again, and the arc restrikes. Each strike-and-quench cycle can leave more charge behind, like pushing a swing in time with its motion, and transient overvoltages of 5 to 6 times normal can build up.
+
+**3. Earth faults are hard to see.** A small capacitive current gives relays little to measure, so the fault may sit on the system unnoticed until a second fault on another phase turns it into a line-to-line fault.
+
+Grounding the neutral fixes the neutral at earth potential. Phase voltages stay at normal value, arcing grounds disappear, and an earth fault produces a clear fault current that relays can detect.
 
 ## Methods of grounding
+
+The choice is a trade-off. A direct connection keeps voltages lowest (cheaper insulation) but makes earth-fault current largest. Putting an impedance in the neutral limits that current, and through note 03's formula the neutral impedance appears as $3Z_n$ in the zero-sequence path, so a modest $Z_n$ has a large effect.
 
 ```formula
 | Method | How | Fault current | Used for |
@@ -24,28 +43,34 @@ Grounding the neutral fixes the neutral at earth potential, so phase voltages st
 | **Grounding transformer** | zig-zag or Y-Δ transformer gives an artificial neutral | | systems with delta windings (no neutral) |
 ```
 
-### The Peterson coil
+Why solid at EHV? At 220 kV or 400 kV, insulation is the costliest part of the line. Solid grounding means insulators sized for $V_{ph}$, not $\sqrt3V_{ph}$, and the large fault current is cleared fast by relays and breakers anyway.
 
-When phase c touches earth in a system grounded through a reactor $L$, two currents flow in the fault: the **capacitive** current of the healthy phases (leading) and the **inductive** current of the reactor (lagging). Choose $L$ so they cancel:
+## The Peterson coil
+
+**The idea.** In an ungrounded system the earth-fault current is purely capacitive, and that is what keeps the arc restriking. Put an inductor in the neutral. On an earth fault, the inductor sees the neutral's shift of one phase voltage and passes a **lagging** current through the fault. The line capacitance passes a **leading** current through the same fault. Size the inductor so the two are equal and opposite, and the fault current is almost zero: the arc has nothing to feed on and goes out by itself.
+
+![Peterson coil: the coil's lagging current cancels the capacitive current at the fault](fig:c-ps14-peterson)
+
+**Where the 3 comes from.** With phase c earthed, each healthy phase sees line voltage across its capacitance to earth, so each charging current is $\sqrt3\,\omega CV_{ph}$. The two voltages $V_{ac}$ and $V_{bc}$ are 60° apart, so their currents add like two equal vectors 60° apart: the sum is $\sqrt3$ times one of them. Total:
+$$I_C = \sqrt3\times\sqrt3\,\omega CV_{ph} = 3\omega CV_{ph}$$
+The coil sees the neutral shift $V_{ph}$, so $I_L = V_{ph}/(\omega L)$. Set them equal:
 
 ```formula
 $$I_L = I_C \quad\Rightarrow\quad \frac{V_{ph}}{\omega L} = 3\omega CV_{ph} \quad\Rightarrow\quad L = \frac{1}{3\omega^2C}$$
-$C$ = capacitance of each line to earth.
+$C$ = capacitance of each line to earth. Equivalently, $X_L = \dfrac{1}{3\omega C} = \dfrac{X_C}{3}$.
 ```
 
 ```example Peterson coil inductance
-:::given
-50 Hz line, capacitance to earth 1 µF per phase.
-:::find
-Inductance of the Peterson coil.
+A $\given{50\ \text{Hz}}$ line has a capacitance to earth of $\given{1\ \mu\text{F}}$ per phase. Find the inductance of the Peterson coil.
+:::given $f = 50$ Hz, $C = 1\ \mu$F per phase
+:::find $L$
 :::step $\omega^2 = (314)^2$
 $98\,596$
 :::step $3\omega^2C = 3\times98\,596\times10^{-6}$
 $0.2958$
 :::step $L = 1/0.2958$
 $3.38$ H
-:::answer
-About 3.4 H. Then the fault current is almost zero and the arc puts itself out.
+:::answer $\ans{L \approx 3.4\ \text{H}}$. Then the fault current is almost zero and the arc puts itself out.
 ```
 
 ```remember
@@ -59,7 +84,7 @@ About 3.4 H. Then the fault current is almost zero and the arc puts itself out.
 ```remember
 - Ungrounded: healthy phases rise to line voltage; arcing grounds.
 - Solid: LV and EHV. Resistance: 3.3–11 kV. Resonant (Peterson coil): ~33 kV.
-- Peterson coil $L = 1/(3\omega^2C)$.
+- Peterson coil $L = 1/(3\omega^2C)$, from $I_C = 3\omega CV_{ph}$.
 ```
 
 ```watchout

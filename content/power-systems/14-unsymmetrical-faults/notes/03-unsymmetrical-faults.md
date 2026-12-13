@@ -4,22 +4,32 @@ At the fault point, write the conditions the fault forces on the phase voltages 
 
 Notation: $E$ = prefault voltage (1 pu if not given); $Z_1, Z_2, Z_0$ = Thevenin sequence impedances seen from the fault; $Z_f$ = fault impedance.
 
+Seen from the fault, each sequence network is a Thevenin circuit. Only the positive one has a source:
+$$V_1 = E - Z_1I_1, \qquad V_2 = -Z_2I_2, \qquad V_0 = -Z_0I_0$$
+Every fault below is solved with these three lines plus the fault's own conditions.
+
 ## Single line-to-ground (LG) fault on phase a
 
-Conditions: $V_a = Z_fI_a$; $I_b = I_c = 0$.
+**Conditions:** $I_b = I_c = 0$ and $V_a = Z_fI_a$.
 
-From $I_b = I_c = 0$: $I_0 = I_1 = I_2 = I_a/3$. The three networks are in **series**:
+**Step 1: currents.** Put $I_b = I_c = 0$ into the sequence formulas: $I_0 = \frac13I_a$, $I_1 = \frac13(I_a + 0 + 0) = \frac13I_a$, $I_2 = \frac13I_a$. All three are equal.
+
+**Step 2: voltages.** $V_a = V_0 + V_1 + V_2 = Z_f\cdot3I_1$. Substitute the three Thevenin lines:
+$$E - Z_1I_1 - Z_2I_1 - Z_0I_1 = 3Z_fI_1$$
+
+**Step 3: read it as a circuit.** The same current flows through $Z_1$, $Z_2$, $Z_0$ and $3Z_f$ one after another: the three networks are in **series**.
 
 ```formula
 $$I_1 = I_2 = I_0 = \frac{E}{Z_1 + Z_2 + Z_0 + 3Z_f}, \qquad I_f = I_a = 3I_1 = \frac{3E}{Z_1 + Z_2 + Z_0 + 3Z_f}$$
 (A grounding impedance $Z_n$ of a generator neutral adds $3Z_n$ inside $Z_0$.)
 ```
 
+![LG fault: the three sequence networks in series](fig:c-ps14-lg)
+
 ```example LG fault on a generator
-:::given
-Generator 125 MVA, 15.5 kV; $X_1 = 0.1$, $X_2 = 0.05$, $X_0 = 0.01$ pu; neutral grounded through $X_n = 0.01$ pu; unloaded at rated voltage.
-:::find
-LG fault current.
+A $\given{125\ \text{MVA}}$, $\given{15.5\ \text{kV}}$ generator has $\given{X_1 = 0.1}$, $\given{X_2 = 0.05}$, $\given{X_0 = 0.01}$ pu and its neutral is grounded through $\given{X_n = 0.01\ \text{pu}}$. It is unloaded at rated voltage. Find the LG fault current at its terminals.
+:::given $X_1 = 0.1$, $X_2 = 0.05$, $X_0 = 0.01$, $X_n = 0.01$ pu; 125 MVA, 15.5 kV
+:::find $I_f$ in kA
 :::step Zero-sequence path includes $3X_n$: $0.01 + 0.03$
 $0.04$
 :::step Total: $0.1 + 0.05 + 0.04$
@@ -30,81 +40,112 @@ $15.79$ pu
 $4.656$ kA
 :::step Multiply
 $15.79\times4.656 = 73.5$ kA
-:::answer
-About 73.5 kA.
+:::answer $\ans{I_f \approx 73.5\ \text{kA}}$
 ```
-
-![LG fault: the three sequence networks in series](fig:c-ps14-lg)
 
 ## Line-to-line (LL) fault between phases b and c
 
-Conditions: $I_a = 0$, $I_b = -I_c$, $V_b - V_c = Z_fI_b$. No path to ground → $I_0 = 0$. Positive and negative networks in **parallel opposition**:
+**Conditions:** $I_a = 0$, $I_b = -I_c$, and (bolted) $V_b = V_c$.
+
+**Step 1: currents.** There is no path to earth, so $I_0 = \frac13(0 + I_b - I_b) = 0$. Then $I_1 = \frac13(a - a^2)I_b$ and $I_2 = \frac13(a^2 - a)I_b$, so $I_2 = -I_1$.
+
+**Step 2: voltages.** $V_b = V_c$ means $a^2V_1 + aV_2 = aV_1 + a^2V_2$, which gives $V_1 = V_2$.
+
+**Step 3: read it as a circuit.** Positive and negative networks have the **same voltage** across them and opposite currents: they are in **parallel**, with the current going out of one and into the other. The zero network is not connected. From $E - Z_1I_1 = -Z_2I_2 = Z_2I_1$:
 
 ```formula
 $$I_1 = -I_2 = \frac{E}{Z_1 + Z_2 + Z_f}, \quad I_0 = 0, \qquad |I_f| = |I_b| = \sqrt3\,|I_1| = \frac{\sqrt3E}{|Z_1 + Z_2 + Z_f|}$$
 ```
 
+The $\sqrt3$ comes from $I_b = a^2I_1 + aI_2 = (a^2 - a)I_1$, and $a^2 - a = -j\sqrt3$.
+
 ## Double line-to-ground (LLG) fault, phases b and c to ground
 
-Conditions: $I_a = 0$, $V_b = V_c = 0$ (bolted). All three networks in **parallel**:
+**Conditions:** $I_a = 0$ and (bolted) $V_b = V_c = 0$.
+
+**Step 1: currents.** $I_a = I_0 + I_1 + I_2 = 0$.
+
+**Step 2: voltages.** With $V_b = V_c = 0$, the sequence formulas give $V_0 = V_1 = V_2 = \frac13V_a$. All three networks have the **same voltage**.
+
+**Step 3: read it as a circuit.** Same voltage and currents adding to zero: all three networks in **parallel**.
 
 ```formula
 $$I_1 = \frac{E}{Z_1 + \dfrac{Z_2Z_0}{Z_2 + Z_0}}, \quad I_2 = -I_1\frac{Z_0}{Z_2 + Z_0}, \quad I_0 = -I_1\frac{Z_2}{Z_2 + Z_0}$$
 $$I_1 + I_2 + I_0 = 0 \quad(\text{since } I_a = 0), \qquad \text{ground current } I_n = 3I_0$$
 ```
 
+The split of $I_1$ between $I_2$ and $I_0$ is the ordinary current-divider rule: the smaller impedance takes the bigger share.
+
+![How the sequence networks are joined for LL and LLG faults](fig:c-ps14-connect)
+
+```example LLG fault on a generator
+A solidly grounded generator has $\given{X_1 = X_2 = 0.2}$ and $\given{X_0 = 0.05}$ pu, with $\given{E = 1}$. Find the sequence currents and the ground current for a bolted LLG fault.
+:::given $X_1 = X_2 = 0.2$, $X_0 = 0.05$ pu
+:::find $I_1$, $I_2$, $I_0$ and $I_n$
+:::step $X_2 \parallel X_0 = \dfrac{0.2\times0.05}{0.25}$
+$0.04$
+:::step $I_1 = 1/(0.2 + 0.04)$
+$4.17$ pu
+:::step $I_2 = -4.17\times\dfrac{0.05}{0.25}$; $I_0 = -4.17\times\dfrac{0.2}{0.25}$
+$-0.83$ pu; $-3.33$ pu
+:::step Check: $4.17 - 0.83 - 3.33$
+$0$ ✓
+:::step Ground current $3I_0$
+$10$ pu
+:::answer $\ans{I_1 = 4.17,\ I_2 = -0.83,\ I_0 = -3.33\ \text{pu};\ I_n = 10\ \text{pu}}$ (each faulted phase carries about 6.6 pu)
+```
+
 ## Recognising the fault from sequence currents
 
 ```formula
-| Fault | Sequence currents |
-|---|---|
-| 3-phase (LLL) | only $I_1$; $I_2 = I_0 = 0$ |
-| LG | $I_1 = I_2 = I_0$ |
-| LL | $I_1 = -I_2$, $I_0 = 0$ |
-| LLG | all three present, $I_1 + I_2 + I_0 = 0$ |
+| Fault | Sequence currents | Networks |
+|---|---|---|
+| 3-phase (LLL) | only $I_1$; $I_2 = I_0 = 0$ | positive alone |
+| LG | $I_1 = I_2 = I_0$ | all three in series |
+| LL | $I_1 = -I_2$, $I_0 = 0$ | positive ∥ negative |
+| LLG | all three present, $I_1 + I_2 + I_0 = 0$ | all three in parallel |
 ```
 
 ```example Which fault?
-:::given
-$I_1 = j1.5$, $I_2 = -j0.5$, $I_0 = -j1$ pu.
-:::find
-Type of fault.
+A fault gives $\given{I_1 = j1.5}$, $\given{I_2 = -j0.5}$ and $\given{I_0 = -j1}$ pu. Find the type of fault.
+:::given $I_1 = j1.5$, $I_2 = -j0.5$, $I_0 = -j1$ pu
+:::find the fault type
 :::step Sum
 $j1.5 - j0.5 - j1 = 0$
 :::step All three non-zero
 not LG (unequal), not LL ($I_0 \ne 0$)
-:::answer
-LLG.
+:::answer $\ans{\text{LLG}}$
 ```
 
 ## Comparing fault currents at a generator terminal
 
 ```example 3-phase vs LG vs LL
-:::given
-Solidly grounded generator: $X_1 = X_2 = 0.2$, $X_0 = 0.05$ pu; $E = 1$.
-:::find
-The three fault currents.
+A solidly grounded generator has $\given{X_1 = X_2 = 0.2}$ and $\given{X_0 = 0.05}$ pu, with $\given{E = 1}$. Find the 3-phase, LG and LL fault currents at its terminals.
+:::given $X_1 = X_2 = 0.2$, $X_0 = 0.05$ pu
+:::find the three fault currents
 :::step 3-phase: $1/0.2$
 $5$ pu
 :::step LG: $3/(0.2 + 0.2 + 0.05)$
 $3/0.45 = 6.67$ pu
 :::step LL: $\sqrt3/(0.2 + 0.2)$
 $1.732/0.4 = 4.33$ pu
-:::answer
-LG (6.67) > 3-phase (5) > LL (4.33). At generator terminals, the **LG fault** gives the largest current because $X_0$ is small; that is why neutrals are grounded through a reactance or resistance.
+:::answer $\ans{\text{LG } 6.67 > \text{3-phase } 5 > \text{LL } 4.33\ \text{pu}}$
 ```
 
+**Why the LG fault wins at a generator.** Compare $3/(X_1 + X_2 + X_0)$ with $1/X_1$. With $X_1 = X_2$, the LG fault is bigger whenever $X_0 < X_1$, and a machine's $X_0$ is very small (its zero-sequence fields cancel). That is why generator neutrals are grounded through a reactance or resistance: it adds $3Z_n$ to $X_0$ and brings the LG current down. Out on a line it is the other way round, because a line's $Z_0$ is large.
+
 ```remember
-LL fault current $= \dfrac{\sqrt3}{2}\times$ 3-phase fault current when $Z_1 = Z_2$ (here $0.866\times5 = 4.33$ ✓).
+LL fault current $= \dfrac{\sqrt3}{2}\times$ 3-phase fault current when $Z_1 = Z_2$ (here $0.866\times5 = 4.33$ ✓), because $\sqrt3/(2Z_1)$ against $1/Z_1$.
 ```
 
 ## How the exam asks it
 
 ```remember
+- Each network from the fault: $V_1 = E - Z_1I_1$, $V_2 = -Z_2I_2$, $V_0 = -Z_0I_0$.
 - LG: networks in series, $I_f = 3E/(Z_1 + Z_2 + Z_0 + 3Z_f)$.
 - LL: positive ∥ negative, $I_0 = 0$, $I_f = \sqrt3E/(Z_1 + Z_2)$.
 - LLG: all three in parallel, $I_1 + I_2 + I_0 = 0$.
-- Generator terminal: LG > 3-phase > LL (solidly grounded).
+- Generator terminal: LG > 3-phase > LL (solidly grounded), because $X_0$ is small.
 ```
 
 ```watchout

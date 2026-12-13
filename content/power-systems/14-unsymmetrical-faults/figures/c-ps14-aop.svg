@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" viewBox="0 0 540 250">
+<line x1="130.0" y1="150.0" x2="201.0" y2="150.0" stroke="currentColor" stroke-width="2.4"/><polygon points="210.0,150.0 201.0,154.1 201.0,145.9" fill="currentColor"/>
+<text x="234.0" y="154.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">1</text>
+<line x1="130.0" y1="150.0" x2="94.5" y2="88.5" stroke="#e5484d" stroke-width="2.4"/><polygon points="90.0,80.7 98.0,86.5 91.0,90.5" fill="#e5484d"/>
+<text x="78.0" y="63.9" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">a: turned 120°</text>
+<line x1="130.0" y1="150.0" x2="94.5" y2="211.5" stroke="#2f6bff" stroke-width="2.4"/><polygon points="90.0,219.3 91.0,209.5 98.0,213.5" fill="#2f6bff"/>
+<text x="78.0" y="244.1" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">a²: turned 240°</text>
+<text x="150.0" y="30.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">multiplying by a turns a phasor 120° anticlockwise</text>
+<line x1="340.0" y1="205.0" x2="441.0" y2="205.0" stroke="currentColor" stroke-width="2.4"/><polygon points="450.0,205.0 441.0,209.1 441.0,200.9" fill="currentColor"/>
+<line x1="450.0" y1="205.0" x2="399.5" y2="117.5" stroke="#e5484d" stroke-width="2.4"/><polygon points="395.0,109.7 403.0,115.5 396.0,119.6" fill="#e5484d"/>
+<line x1="395.0" y1="109.7" x2="344.5" y2="197.2" stroke="#2f6bff" stroke-width="2.4"/><polygon points="340.0,205.0 341.0,195.2 348.0,199.2" fill="#2f6bff"/>
+<text x="395.0" y="223.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">1</text>
+<text x="440.5" y="157.4" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">a</text>
+<text x="349.5" y="157.4" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">a²</text>
+<text x="395.0" y="70.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">head to tail they close a triangle:</text>
+<text x="395.0" y="86.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="bold">1 + a + a² = 0</text>
+</svg>

@@ -11405,7 +11405,7 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps14-components'), 1, 'Symmetrical components', '## The problem with unbalanced systems
 
-In a balanced system we solve one phase and know the other two (same size, 120° apart). An LG, LL or LLG fault makes the three phases **unbalanced**, so the per-phase trick fails. **Fortescue''s theorem (1918)** rescues us.
+In a balanced system we solve one phase and know the other two (same size, 120° apart). An LG, LL or LLG fault makes the three phases **unbalanced**, so the per-phase trick fails. **Fortescue''s theorem (1918)** rescues us with an idea you already use in music: a messy sound can be split into a few pure notes. Here a messy (unbalanced) set of three phasors is split into three tidy (balanced) sets.
 
 ```definition
 **Fortescue''s theorem:** any set of three unbalanced phasors can be written as the sum of three **balanced** sets, called **symmetrical components**:
@@ -11418,6 +11418,12 @@ Each set is balanced, so each can be solved per phase. Solve the three, then add
 
 ![Positive, negative and zero sequence sets](fig:c-ps14-sequences)
 
+**Why exactly three sets?** Three phasors have three sizes and three angles: six numbers. Each sequence set is fixed by one phasor (its phase-a member): a size and an angle, two numbers. Three sets give six numbers. So three sets are always enough, and the split is always unique.
+
+Here is the idea on the simplest unbalanced load there is, 30 A in phase a and nothing in b and c:
+
+![A single-phase load current split into three balanced sets of 10 A each](fig:c-ps14-split)
+
 ## The operator $a$
 
 To rotate a phasor by 120° we use the operator
@@ -11427,9 +11433,19 @@ $$a = 1\angle120^\circ = -0.5 + j0.866, \qquad a^2 = 1\angle240^\circ = -0.5 - j
 $$1 + a + a^2 = 0$$
 ```
 
-The last line is the most useful: three equal phasors 120° apart add to zero.
+Multiplying by $a$ turns a phasor 120° anticlockwise without changing its size. $a^3$ is three such turns, a full circle, so $a^3 = 1$.
+
+The last line is the most useful. Place 1, $a$ and $a^2$ head to tail: three equal arrows, each turned 120° from the last, walk round an equilateral triangle and come back to the start. Their sum is zero.
+
+![The operator a, and why 1 + a + a² = 0](fig:c-ps14-aop)
 
 ## The transformation
+
+**Building phases from sequences.** Phase a is just the sum of the three phase-a members. Phase b''s positive member lags a''s by 120°, which is $a^2V_1$ (turning 240° forward is the same as 120° back). Phase b''s negative member leads by 120°: $aV_2$. The zero members are all equal: $V_0$.
+
+**Getting sequences back from phases.** Add the three phase voltages. The positive parts give $V_1(1 + a^2 + a) = 0$, the negative parts give $V_2(1 + a + a^2) = 0$, and only $3V_0$ is left. So $V_0$ is the average of the three phasors.
+
+To pick out $V_1$, first turn $V_b$ by $a$ and $V_c$ by $a^2$. This turns the positive members of b and c back into line with a''s ($a\cdot a^2 = a^3 = 1$), while the negative and zero members end up 120° apart and cancel. Add, and only $3V_1$ is left. For $V_2$ do the same with $a^2$ and $a$ swapped.
 
 ```formula
 Phase from sequence ($V_a$ as reference):
@@ -11442,36 +11458,51 @@ The same holds for currents.
 ```remember
 - The **zero-sequence** component is just the **average** of the three phasors: $V_0 = \frac13(V_a + V_b + V_c)$.
 - A **balanced** set has $V_0 = V_2 = 0$; only $V_1$.
-- In a **3-wire** system (no neutral, no earth path), $I_a + I_b + I_c = 0$, so $I_0 = 0$. Zero-sequence current needs a **neutral or earth return**; the neutral carries $I_n = 3I_0$.
-- Line-to-line voltages never contain a zero-sequence component (they always add to zero).
+- In a **3-wire** system (no neutral, no earth path), $I_a + I_b + I_c = 0$, so $I_0 = 0$. Zero-sequence current needs a **neutral or earth return**; the neutral carries $I_n = I_a + I_b + I_c = 3I_0$.
+- Line-to-line voltages never contain a zero-sequence component ($V_{ab} + V_{bc} + V_{ca} = 0$ always).
 ```
 
 ```example Sequence currents of a single-phase load
-:::given
-$I_a = 30\angle0^\circ$ A, $I_b = 0$, $I_c = 0$ (only phase a loaded, with a neutral).
-:::find
-$I_0$, $I_1$, $I_2$.
+A 4-wire supply has only phase a loaded: $\given{I_a = 30\angle0^\circ\ \text{A}}$, $\given{I_b = I_c = 0}$. Find the sequence currents and the neutral current.
+:::given $I_a = 30\angle0^\circ$ A, $I_b = I_c = 0$
+:::find $I_0$, $I_1$, $I_2$ and $I_n$
 :::step $I_0 = \frac13(30 + 0 + 0)$
 $10$ A
 :::step $I_1 = \frac13(30 + a\cdot0 + a^2\cdot0)$
 $10$ A
 :::step $I_2$ the same way
 $10$ A
-:::answer
-$I_0 = I_1 = I_2 = 10\angle0^\circ$ A. Equal sequence currents is the fingerprint of a **single line-to-ground** fault (topic 3). Neutral current $3I_0 = 30$ A ✓.
+:::step Neutral $= 3I_0$
+$30$ A (all of phase a''s current returns by the neutral)
+:::answer $\ans{I_0 = I_1 = I_2 = 10\angle0^\circ\ \text{A}}$
 ```
 
+Equal sequence currents is the fingerprint of a **single line-to-ground** fault (topic 3), which is exactly "current in one phase only".
+
+```example One phase lost
+A supply loses phase c: $\given{V_a = 1\angle0^\circ}$, $\given{V_b = 1\angle-120^\circ}$, $\given{V_c = 0}$ pu. Find its sequence components.
+:::given $V_a = 1$, $V_b = a^2$, $V_c = 0$ pu
+:::find $V_0$, $V_1$, $V_2$
+:::step $V_0 = \frac13(1 + a^2)$; and $1 + a^2 = -a$
+$\frac13\angle-60^\circ$ pu
+:::step $V_1 = \frac13(1 + a\cdot a^2)$
+$\frac13(1 + 1) = 0.667\angle0^\circ$ pu
+:::step $V_2 = \frac13(1 + a^2\cdot a^2) = \frac13(1 + a)$; and $1 + a = -a^2$
+$\frac13\angle60^\circ$ pu
+:::answer $\ans{V_1 = 0.667,\ V_2 = 0.333\angle60^\circ,\ V_0 = 0.333\angle-60^\circ\ \text{pu}}$
+```
+
+Check by adding back for phase a: $0.667 + 0.333\angle60^\circ + 0.333\angle-60^\circ = 0.667 + 0.333 = 1$ ✓. A motor fed from such a supply sees a large negative-sequence voltage, which drives a backward-turning field and overheats the rotor. That is why motors have negative-sequence (phase-loss) protection.
+
 ```example Zero sequence of a rotated balanced set
-:::given
-A balanced set of bus voltages is shifted in phase by a small angle $\Delta\theta$, magnitudes unchanged.
-:::find
-Zero-sequence component before and after.
-:::step Before: balanced → $V_a + V_b + V_c = 0$
+A balanced set of bus voltages is shifted in phase by a small angle $\Delta\theta$, magnitudes unchanged. Find the zero-sequence component before and after.
+:::given a balanced set, all three turned by the same $\Delta\theta$
+:::find $V_0$ before and after
+:::step Before: balanced, so $V_a + V_b + V_c = 0$
 $V_0 = 0$
 :::step After: still three equal phasors 120° apart (all turned by the same angle)
 $V_0 = 0$
-:::answer
-Zero both times: rotating a balanced set keeps it balanced. Only unequal magnitudes or unequal angle gaps create $V_0$ and $V_2$.
+:::answer $\ans{V_0 = 0}$ both times: only unequal sizes or unequal angle gaps create $V_0$ and $V_2$
 ```
 
 ## Power in terms of sequence components
@@ -11480,13 +11511,16 @@ Zero both times: rotating a balanced set keeps it balanced. Only unequal magnitu
 $$S = V_aI_a^* + V_bI_b^* + V_cI_c^* = 3\left(V_0I_0^* + V_1I_1^* + V_2I_2^*\right)$$
 ```
 
+Why the factor 3? Each sequence set is a balanced three-phase set of its own, and the power of a balanced set is 3 times one phase''s power. The cross terms (positive voltage with negative current, and so on) cancel because they involve $1 + a + a^2 = 0$.
+
 ## How the exam asks it
 
 ```remember
-- Unbalanced = positive + negative + zero sequence sets.
+- Unbalanced = positive + negative + zero sequence sets; six numbers in, six numbers out, so the split is unique.
 - $a = 1\angle120^\circ$, $1 + a + a^2 = 0$.
 - $V_0 = \frac13(V_a + V_b + V_c)$; balanced set → only positive sequence.
 - Zero-sequence current needs a neutral/earth path; $I_n = 3I_0$.
+- $S = 3(V_0I_0^* + V_1I_1^* + V_2I_2^*)$.
 ```
 
 ```watchout
@@ -11521,7 +11555,63 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="330.0" y="215.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">any unbalanced set = positive + negative + zero sequence sets</text>
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps14-components') AND cs.slug = 'main'), 'c-ps14-split', '<svg xmlns="http://www.w3.org/2000/svg" width="660" viewBox="0 0 660 275">
+<text x="90.0" y="40.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">the actual currents</text>
+<line x1="90.0" y1="150.0" x2="90.0" y2="69.0" stroke="#e5484d" stroke-width="3"/><polygon points="90.0,60.0 94.0,69.0 86.0,69.0" fill="#e5484d"/>
+<text x="98.0" y="80.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">Ia = 30</text>
+<text x="90.0" y="200.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">Ib = Ic = 0</text>
+<text x="250.0" y="40.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">positive (a-b-c)</text>
+<line x1="250.0" y1="150.0" x2="250.0" y2="129.0" stroke="#e5484d" stroke-width="2.4"/><polygon points="250.0,120.0 254.1,129.0 245.9,129.0" fill="#e5484d"/>
+<text x="250.0" y="107.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">a</text>
+<line x1="250.0" y1="150.0" x2="268.2" y2="160.5" stroke="#e5484d" stroke-width="2.4"/><polygon points="276.0,165.0 266.2,164.0 270.2,157.0" fill="#e5484d"/>
+<text x="290.3" y="177.2" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">b</text>
+<line x1="250.0" y1="150.0" x2="231.8" y2="160.5" stroke="#e5484d" stroke-width="2.4"/><polygon points="224.0,165.0 229.8,157.0 233.8,164.0" fill="#e5484d"/>
+<text x="209.7" y="177.2" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">c</text>
+<text x="250.0" y="200.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">each 10</text>
+<text x="410.0" y="40.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">negative (a-c-b)</text>
+<line x1="410.0" y1="150.0" x2="410.0" y2="129.0" stroke="#1f9d55" stroke-width="2.4"/><polygon points="410.0,120.0 414.1,129.0 405.9,129.0" fill="#1f9d55"/>
+<text x="410.0" y="107.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">a</text>
+<line x1="410.0" y1="150.0" x2="391.8" y2="160.5" stroke="#1f9d55" stroke-width="2.4"/><polygon points="384.0,165.0 389.8,157.0 393.8,164.0" fill="#1f9d55"/>
+<text x="369.7" y="177.2" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">b</text>
+<line x1="410.0" y1="150.0" x2="428.2" y2="160.5" stroke="#1f9d55" stroke-width="2.4"/><polygon points="436.0,165.0 426.2,164.0 430.2,157.0" fill="#1f9d55"/>
+<text x="450.3" y="177.2" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">c</text>
+<text x="410.0" y="200.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">each 10</text>
+<text x="570.0" y="40.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">zero (all in phase)</text>
+<line x1="556.0" y1="150.0" x2="556.0" y2="129.0" stroke="#2f6bff" stroke-width="2.4"/><polygon points="556.0,120.0 560.0,129.0 552.0,129.0" fill="#2f6bff"/>
+<text x="556.0" y="112.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">a</text>
+<line x1="570.0" y1="150.0" x2="570.0" y2="129.0" stroke="#2f6bff" stroke-width="2.4"/><polygon points="570.0,120.0 574.0,129.0 566.0,129.0" fill="#2f6bff"/>
+<text x="570.0" y="112.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">b</text>
+<line x1="584.0" y1="150.0" x2="584.0" y2="129.0" stroke="#2f6bff" stroke-width="2.4"/><polygon points="584.0,120.0 588.0,129.0 580.0,129.0" fill="#2f6bff"/>
+<text x="584.0" y="112.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">c</text>
+<text x="570.0" y="200.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">each 10</text>
+<text x="170.0" y="154.0" font-size="20" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="bold">=</text>
+<text x="330.0" y="154.0" font-size="20" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="bold">+</text>
+<text x="490.0" y="154.0" font-size="20" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="bold">+</text>
+<text x="330.0" y="245.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">phase a: 10 + 10 + 10 = 30 (all three point the same way)</text>
+<text x="330.0" y="260.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">phase b: 10 at −120°, 10 at +120°, 10 at 0° cancel to 0; phase c the same</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps14-components') AND cs.slug = 'main'), 'c-ps14-aop', '<svg xmlns="http://www.w3.org/2000/svg" width="540" viewBox="0 0 540 250">
+<line x1="130.0" y1="150.0" x2="201.0" y2="150.0" stroke="currentColor" stroke-width="2.4"/><polygon points="210.0,150.0 201.0,154.1 201.0,145.9" fill="currentColor"/>
+<text x="234.0" y="154.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">1</text>
+<line x1="130.0" y1="150.0" x2="94.5" y2="88.5" stroke="#e5484d" stroke-width="2.4"/><polygon points="90.0,80.7 98.0,86.5 91.0,90.5" fill="#e5484d"/>
+<text x="78.0" y="63.9" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">a: turned 120°</text>
+<line x1="130.0" y1="150.0" x2="94.5" y2="211.5" stroke="#2f6bff" stroke-width="2.4"/><polygon points="90.0,219.3 91.0,209.5 98.0,213.5" fill="#2f6bff"/>
+<text x="78.0" y="244.1" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">a²: turned 240°</text>
+<text x="150.0" y="30.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">multiplying by a turns a phasor 120° anticlockwise</text>
+<line x1="340.0" y1="205.0" x2="441.0" y2="205.0" stroke="currentColor" stroke-width="2.4"/><polygon points="450.0,205.0 441.0,209.1 441.0,200.9" fill="currentColor"/>
+<line x1="450.0" y1="205.0" x2="399.5" y2="117.5" stroke="#e5484d" stroke-width="2.4"/><polygon points="395.0,109.7 403.0,115.5 396.0,119.6" fill="#e5484d"/>
+<line x1="395.0" y1="109.7" x2="344.5" y2="197.2" stroke="#2f6bff" stroke-width="2.4"/><polygon points="340.0,205.0 341.0,195.2 348.0,199.2" fill="#2f6bff"/>
+<text x="395.0" y="223.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">1</text>
+<text x="440.5" y="157.4" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">a</text>
+<text x="349.5" y="157.4" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">a²</text>
+<text x="395.0" y="70.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">head to tail they close a triangle:</text>
+<text x="395.0" y="86.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="bold">1 + a + a² = 0</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps14-sequence-impedances'), 1, 'Sequence impedances and networks', '## Each sequence sees its own impedance
+
+Splitting currents into sequences is only useful if each sequence can be solved on its own. It can, because each piece of equipment answers each sequence in its own way. A line, for example, opposes zero-sequence current far more than positive-sequence current. So each element gets three impedances.
 
 ```definition
 - **Positive-sequence impedance $Z_1$**: the impedance an element shows when only positive-sequence currents flow (this is the normal per-phase impedance).
@@ -11529,15 +11619,19 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 - **Zero-sequence impedance $Z_0$**: impedance to zero-sequence currents (all three phases in phase, returning by neutral/earth).
 ```
 
-For a balanced (symmetrical) element the three sequences do not mix, so we can draw three separate per-phase circuits: the **positive, negative and zero sequence networks**.
+For a balanced (symmetrical) element the three sequences do not mix: positive-sequence current produces only positive-sequence voltage drop, and so on. So we can draw three separate per-phase circuits: the **positive, negative and zero sequence networks**.
 
 ## Transmission lines
 
-A transposed line has self-impedance $Z_s$ per phase and mutual impedance $Z_m$ between phases.
+A transposed line has self-impedance $Z_s$ per phase and mutual impedance $Z_m$ between each pair of phases. The voltage drop in phase a is its own current through $Z_s$, plus the push from the other two phases'' currents through $Z_m$:
+$$\Delta V_a = Z_sI_a + Z_m(I_b + I_c)$$
 
-- **Positive sequence:** the other two phase currents add up to $-I_a$, so the mutual effect subtracts: $Z_1 = Z_s - Z_m$.
-- **Negative sequence:** the same: $Z_2 = Z_s - Z_m$.
-- **Zero sequence:** all three currents are equal and in phase, so the mutual effects add: $Z_0 = Z_s + 2Z_m$.
+- **Positive (or negative) sequence:** the three currents add to zero, so $I_b + I_c = -I_a$. The neighbours'' field works **against** phase a''s own: $\Delta V_a = (Z_s - Z_m)I_a$.
+- **Zero sequence:** all three currents are equal and in phase, so $I_b + I_c = 2I_a$. The neighbours'' field **helps** phase a''s own: $\Delta V_a = (Z_s + 2Z_m)I_a$.
+
+![Why a line offers more impedance to zero-sequence current](fig:c-ps14-mutual)
+
+There is a second reason $Z_0$ is large: zero-sequence current has to come back through the earth or ground wires, a long, poor return path far from the conductors.
 
 ```formula
 $$Z_1 = Z_2 = Z_s - Z_m, \qquad Z_0 = Z_s + 2Z_m$$
@@ -11545,49 +11639,59 @@ $$Z_s = \frac{Z_0 + 2Z_1}{3}, \qquad Z_m = \frac{Z_0 - Z_1}{3}$$
 ```
 
 ```remember
-- Any **static** symmetrical element (line, cable, transformer): $Z_1 = Z_2$.
+- Any **static** symmetrical element (line, cable, transformer): $Z_1 = Z_2$, because the element cannot tell a-b-c order from a-c-b order.
 - For an overhead line $Z_0 \approx 2$ to 3.5 × $Z_1$ (zero-sequence current returns through earth and ground wires, with large mutual coupling).
 ```
 
 ```example Line from self and mutual reactance
-:::given
-Transposed line: $X_s = 0.4\ \Omega$/km, $X_m = 0.1\ \Omega$/km.
-:::find
-$X_1$ and $X_0$.
+A transposed line has $\given{X_s = 0.4\ \Omega/\text{km}}$ and $\given{X_m = 0.1\ \Omega/\text{km}}$. Find $X_1$ and $X_0$.
+:::given $X_s = 0.4$, $X_m = 0.1\ \Omega$/km
+:::find $X_1$ and $X_0$
 :::step $X_1 = 0.4 - 0.1$
 $0.3\ \Omega$/km
 :::step $X_0 = 0.4 + 2\times0.1$
 $0.6\ \Omega$/km
-:::answer
-$X_1 = 0.3$, $X_0 = 0.6\ \Omega$/km.
+:::answer $\ans{X_1 = 0.3,\ X_0 = 0.6\ \Omega/\text{km}}$
 ```
 
 ```example Back from sequence to phase values
-:::given
-$Z_1 = 15\ \Omega$, $Z_0 = 48\ \Omega$.
-:::find
-$Z_s$ and $Z_m$.
-:::step $Z_m = (48 - 15)/3$
+A line has $\given{Z_1 = 15\ \Omega}$ and $\given{Z_0 = 48\ \Omega}$. Find $Z_s$ and $Z_m$.
+:::given $Z_1 = 15$, $Z_0 = 48\ \Omega$
+:::find $Z_s$ and $Z_m$
+:::step $Z_0 - Z_1 = 3Z_m$, so $Z_m = (48 - 15)/3$
 $11\ \Omega$
 :::step $Z_s = Z_1 + Z_m = 15 + 11$
 $26\ \Omega$
-:::answer
-$Z_s = 26\ \Omega$, $Z_m = 11\ \Omega$.
+:::answer $\ans{Z_s = 26\ \Omega,\ Z_m = 11\ \Omega}$
 ```
 
 ## Synchronous machines
 
+A rotating machine is **not** a static element: it can tell the two phase orders apart, so $Z_1 \neq Z_2$.
+
+- **$Z_1$** is the usual reactance ($X_d''''$, $X_d''$ or $X_d$, depending on time; previous chapter).
+- **$Z_2$: a field running backwards.** Negative-sequence currents in the stator make a field that turns **opposite** to the rotor. Relative to the rotor it sweeps past at twice synchronous speed. The rotor''s damper and field circuits see a fast-changing flux all the time, so they always oppose it, just as in the first cycles of a short circuit. So the machine always shows a small, subtransient-like reactance: $X_2 \approx X_d''''$.
+- **$Z_0$: the fields cancel.** Zero-sequence currents are equal and in phase in three windings placed 120° apart in space. Their three magnetic fields in the air gap add to zero, just as $1 + a + a^2 = 0$. With no air-gap field, only the small leakage flux round the slots and end turns is left. So $X_0$ is the **smallest** of the three.
+
 ```remember
 - $Z_1$ = the usual reactance ($X_d''''$, $X_d''$ or $X_d$ depending on time).
-- $Z_2$: negative-sequence currents make a field rotating **backwards**, at twice synchronous speed relative to the rotor; the rotor circuits react strongly, so $X_2 \approx X_d''''$ (small), and $X_1 \ne X_2$ for a rotating machine.
-- $Z_0$: very small (only leakage), because the three zero-sequence mmfs cancel in the air gap.
-- Only the **positive-sequence** network contains the generator emf; negative and zero networks have no source.
-- If the neutral is grounded through $Z_n$, the zero-sequence network has $3Z_n$ in series (the neutral carries $3I_0$, so the drop per phase is $3I_0Z_n$).
+- $Z_2 \approx X_d''''$ (small), and $X_1 \ne X_2$ for a rotating machine.
+- $Z_0$: very small (only leakage), because the three zero-sequence fields cancel in the air gap.
+- Only the **positive-sequence** network contains the generator emf; negative and zero networks have no source (a generator is built to make a balanced a-b-c set and nothing else).
+- If the neutral is grounded through $Z_n$, the zero-sequence network has $3Z_n$ in series.
 ```
+
+**Why $3Z_n$?** The neutral carries the whole of $I_a + I_b + I_c = 3I_0$, so the drop across $Z_n$ is $3I_0Z_n$. That drop appears in series with every phase. The zero-sequence network is drawn for one phase carrying $I_0$, so to give the same drop it must contain $3Z_n$. Positive and negative currents add to zero in the neutral, so $Z_n$ does not appear in those networks at all.
 
 ## Transformers: zero-sequence connections
 
-For positive and negative sequence a transformer is just its leakage impedance. For **zero sequence**, it depends on the winding connections, because zero-sequence current can flow in a winding only if it has a path back:
+For positive and negative sequence a transformer is just its leakage impedance. For **zero sequence**, it depends on the winding connections. The rule comes from balancing ampere-turns: current can flow in one winding **only if a matching current can flow in the other winding** on the same core.
+
+- A **grounded star** gives zero-sequence current a path (out on the lines, back by the neutral).
+- An **ungrounded star** gives none: $I_a + I_b + I_c$ must be zero with no neutral.
+- A **delta** lets zero-sequence current **circulate round the delta** (it is three equal currents chasing each other round a loop), but none of it can leave into the lines, because each line current is the difference of two equal winding currents.
+
+![A grounded-star / delta transformer: zero-sequence current circulates inside the delta and none reaches the delta-side lines](fig:c-ps14-delta)
 
 ```formula
 | Connection (side P – side S) | Zero-sequence path |
@@ -11602,13 +11706,14 @@ For positive and negative sequence a transformer is just its leakage impedance. 
 ```remember
 - A **delta** winding traps zero-sequence current: it circulates inside the delta but cannot pass to the lines.
 - An **ungrounded star** blocks zero-sequence current completely.
+- This is why an earth fault on the delta side of a Yg–Δ transformer draws no zero-sequence current from the star side.
 ```
 
 ## How the exam asks it
 
 ```remember
 - Line: $Z_1 = Z_2 = Z_s - Z_m$, $Z_0 = Z_s + 2Z_m$; $Z_0 > Z_1$.
-- Machine: $Z_1 \ne Z_2$; $Z_0$ smallest; emf only in positive network; $3Z_n$ in zero network.
+- Machine: $Z_1 \ne Z_2$; $Z_2 \approx X_d''''$; $Z_0$ smallest; emf only in positive network; $3Z_n$ in zero network.
 - Transformer zero sequence depends on Y-grounded/Y/Δ connection.
 ```
 
@@ -11619,28 +11724,106 @@ For positive and negative sequence a transformer is just its leakage impedance. 
 
 **Typical GATE-style question:** *"For a transmission line, the relation between sequence impedances is…"* $Z_1 = Z_2 < Z_0$.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps14-sequence-impedances') AND cs.slug = 'main'), 'c-ps14-mutual', '<svg xmlns="http://www.w3.org/2000/svg" width="600" viewBox="0 0 600 268">
+<text x="150.0" y="40.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">positive sequence: X1 = Xs − Xm</text>
+<line x1="30.0" y1="75.0" x2="270.0" y2="75.0" stroke="currentColor" stroke-width="2"/>
+<text x="22.0" y="79.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">a</text>
+<line x1="30.0" y1="105.0" x2="270.0" y2="105.0" stroke="currentColor" stroke-width="2"/>
+<text x="22.0" y="109.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">b</text>
+<line x1="30.0" y1="135.0" x2="270.0" y2="135.0" stroke="currentColor" stroke-width="2"/>
+<text x="22.0" y="139.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">c</text>
+<line x1="110.0" y1="75.0" x2="181.0" y2="75.0" stroke="#e5484d" stroke-width="2.6"/><polygon points="190.0,75.0 181.0,79.0 181.0,71.0" fill="#e5484d"/>
+<line x1="190.0" y1="105.0" x2="159.0" y2="105.0" stroke="#8a8f98" stroke-width="2"/><polygon points="150.0,105.0 159.0,101.0 159.0,109.0" fill="#8a8f98"/>
+<line x1="190.0" y1="135.0" x2="159.0" y2="135.0" stroke="#8a8f98" stroke-width="2"/><polygon points="150.0,135.0 159.0,130.9 159.0,139.1" fill="#8a8f98"/>
+<text x="150.0" y="175.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">b and c together carry −Ia:</text>
+<text x="150.0" y="190.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">their field fights a''s own field</text>
+<text x="440.0" y="40.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">zero sequence: X0 = Xs + 2Xm</text>
+<line x1="320.0" y1="75.0" x2="560.0" y2="75.0" stroke="currentColor" stroke-width="2"/>
+<text x="312.0" y="79.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">a</text>
+<line x1="320.0" y1="105.0" x2="560.0" y2="105.0" stroke="currentColor" stroke-width="2"/>
+<text x="312.0" y="109.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">b</text>
+<line x1="320.0" y1="135.0" x2="560.0" y2="135.0" stroke="currentColor" stroke-width="2"/>
+<text x="312.0" y="139.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">c</text>
+<line x1="400.0" y1="75.0" x2="471.0" y2="75.0" stroke="#2f6bff" stroke-width="2.4"/><polygon points="480.0,75.0 471.0,79.0 471.0,71.0" fill="#2f6bff"/>
+<line x1="400.0" y1="105.0" x2="471.0" y2="105.0" stroke="#2f6bff" stroke-width="2.4"/><polygon points="480.0,105.0 471.0,109.0 471.0,101.0" fill="#2f6bff"/>
+<line x1="400.0" y1="135.0" x2="471.0" y2="135.0" stroke="#2f6bff" stroke-width="2.4"/><polygon points="480.0,135.0 471.0,139.1 471.0,130.9" fill="#2f6bff"/>
+<line x1="320.0" y1="160.0" x2="560.0" y2="160.0" stroke="#8a8f98" stroke-width="1.4" stroke-dasharray="5 4"/>
+<line x1="480.0" y1="160.0" x2="409.0" y2="160.0" stroke="#d9822b" stroke-width="2.4"/><polygon points="400.0,160.0 409.0,155.9 409.0,164.1" fill="#d9822b"/>
+<text x="560.0" y="178.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#d9822b">earth: 3I0 back</text>
+<text x="440.0" y="202.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">all three push the same way:</text>
+<text x="440.0" y="217.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">each sees two helping neighbours</text>
+<text x="300.0" y="252.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">so on a line Z1 = Z2 is smaller than Z0, which is typically 2 to 3.5 times Z1</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps14-sequence-impedances') AND cs.slug = 'main'), 'c-ps14-delta', '<svg xmlns="http://www.w3.org/2000/svg" width="540" viewBox="0 0 540 330">
+<line x1="130.0" y1="140.0" x2="130.0" y2="70.0" stroke="currentColor" stroke-width="2"/>
+<line x1="130.0" y1="140.0" x2="70.0" y2="180.0" stroke="currentColor" stroke-width="2"/>
+<line x1="130.0" y1="140.0" x2="190.0" y2="180.0" stroke="currentColor" stroke-width="2"/>
+<line x1="130.0" y1="140.0" x2="130.0" y2="205.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="130.0" y1="205.0" x2="130.0" y2="211.0" stroke="currentColor" stroke-width="1.6"/><line x1="120.0" y1="211.0" x2="140.0" y2="211.0" stroke="currentColor" stroke-width="1.6"/><line x1="124.0" y1="215.0" x2="136.0" y2="215.0" stroke="currentColor" stroke-width="1.6"/><line x1="128.0" y1="219.0" x2="132.0" y2="219.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="144.0" y1="175.0" x2="144.0" y2="196.0" stroke="#d9822b" stroke-width="2"/><polygon points="144.0,205.0 139.9,196.0 148.1,196.0" fill="#d9822b"/>
+<text x="150.0" y="196.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#d9822b">3I0 to earth</text>
+<line x1="130.0" y1="87.5" x2="130.0" y2="113.5" stroke="#2f6bff" stroke-width="2"/><polygon points="130.0,122.5 126.0,113.5 134.1,113.5" fill="#2f6bff"/>
+<line x1="85.0" y1="170.0" x2="107.5" y2="155.0" stroke="#2f6bff" stroke-width="2"/><polygon points="115.0,150.0 109.8,158.4 105.3,151.6" fill="#2f6bff"/>
+<line x1="175.0" y1="170.0" x2="152.5" y2="155.0" stroke="#2f6bff" stroke-width="2"/><polygon points="145.0,150.0 154.7,151.6 150.2,158.4" fill="#2f6bff"/>
+<text x="130.0" y="40.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">star, grounded (side P)</text>
+<polyline points="400.0,70.0 340.0,180.0 460.0,180.0 400.0,70.0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 386 150 A 18 18 0 1 1 414 150" stroke="#1f9d55" stroke-width="2" fill="none"/>
+<line x1="414.0" y1="150.0" x2="413.8" y2="150.6" stroke="#1f9d55" stroke-width="2"/><polygon points="411.0,157.0 410.9,149.3 416.7,151.8" fill="#1f9d55"/>
+<text x="400.0" y="202.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">I0 goes round inside the Δ</text>
+<line x1="400.0" y1="70.0" x2="400.0" y2="58.0" stroke="#8a8f98" stroke-width="1.6"/>
+<line x1="340.0" y1="180.0" x2="310.0" y2="195.0" stroke="#8a8f98" stroke-width="1.6"/>
+<line x1="460.0" y1="180.0" x2="490.0" y2="195.0" stroke="#8a8f98" stroke-width="1.6"/>
+<text x="400.0" y="40.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">delta (side S)</text>
+<text x="400.0" y="220.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">but none leaves into the lines</text>
+<line x1="240.0" y1="125.0" x2="300.0" y2="125.0" stroke="#8a8f98" stroke-width="1.2" stroke-dasharray="4 4"/>
+<text x="270.0" y="115.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">coupled</text>
+<circle cx="70.0" cy="265.0" r="4" fill="currentColor"/>
+<text x="62.0" y="269.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-weight="bold">P</text>
+<line x1="70.0" y1="265.0" x2="110.0" y2="265.0" stroke="currentColor" stroke-width="1.6"/>
+<path d="M 110.0 265.0 a 10.0 10.0 0 0 1 20.0 0 a 10.0 10.0 0 0 1 20.0 0 a 10.0 10.0 0 0 1 20.0 0 " stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<line x1="170.0" y1="265.0" x2="210.0" y2="265.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="210.0" y1="265.0" x2="210.0" y2="275.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="210.0" y1="275.0" x2="210.0" y2="281.0" stroke="currentColor" stroke-width="1.6"/><line x1="200.0" y1="281.0" x2="220.0" y2="281.0" stroke="currentColor" stroke-width="1.6"/><line x1="204.0" y1="285.0" x2="216.0" y2="285.0" stroke="currentColor" stroke-width="1.6"/><line x1="208.0" y1="289.0" x2="212.0" y2="289.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="140.0" y="247.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">Z0</text>
+<circle cx="340.0" cy="265.0" r="4" fill="currentColor"/>
+<text x="332.0" y="269.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-weight="bold">S</text>
+<text x="352.0" y="269.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">open: no path out</text>
+<text x="270.0" y="318.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">zero-sequence equivalent circuit</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps14-faults'), 1, 'Unsymmetrical faults: LG, LL, LLG', '## The idea
 
 At the fault point, write the conditions the fault forces on the phase voltages and currents, change them into sequence quantities, and see how the three sequence networks must be **connected** to satisfy them. Then the sequence currents come from one simple circuit.
 
 Notation: $E$ = prefault voltage (1 pu if not given); $Z_1, Z_2, Z_0$ = Thevenin sequence impedances seen from the fault; $Z_f$ = fault impedance.
 
+Seen from the fault, each sequence network is a Thevenin circuit. Only the positive one has a source:
+$$V_1 = E - Z_1I_1, \qquad V_2 = -Z_2I_2, \qquad V_0 = -Z_0I_0$$
+Every fault below is solved with these three lines plus the fault''s own conditions.
+
 ## Single line-to-ground (LG) fault on phase a
 
-Conditions: $V_a = Z_fI_a$; $I_b = I_c = 0$.
+**Conditions:** $I_b = I_c = 0$ and $V_a = Z_fI_a$.
 
-From $I_b = I_c = 0$: $I_0 = I_1 = I_2 = I_a/3$. The three networks are in **series**:
+**Step 1: currents.** Put $I_b = I_c = 0$ into the sequence formulas: $I_0 = \frac13I_a$, $I_1 = \frac13(I_a + 0 + 0) = \frac13I_a$, $I_2 = \frac13I_a$. All three are equal.
+
+**Step 2: voltages.** $V_a = V_0 + V_1 + V_2 = Z_f\cdot3I_1$. Substitute the three Thevenin lines:
+$$E - Z_1I_1 - Z_2I_1 - Z_0I_1 = 3Z_fI_1$$
+
+**Step 3: read it as a circuit.** The same current flows through $Z_1$, $Z_2$, $Z_0$ and $3Z_f$ one after another: the three networks are in **series**.
 
 ```formula
 $$I_1 = I_2 = I_0 = \frac{E}{Z_1 + Z_2 + Z_0 + 3Z_f}, \qquad I_f = I_a = 3I_1 = \frac{3E}{Z_1 + Z_2 + Z_0 + 3Z_f}$$
 (A grounding impedance $Z_n$ of a generator neutral adds $3Z_n$ inside $Z_0$.)
 ```
 
+![LG fault: the three sequence networks in series](fig:c-ps14-lg)
+
 ```example LG fault on a generator
-:::given
-Generator 125 MVA, 15.5 kV; $X_1 = 0.1$, $X_2 = 0.05$, $X_0 = 0.01$ pu; neutral grounded through $X_n = 0.01$ pu; unloaded at rated voltage.
-:::find
-LG fault current.
+A $\given{125\ \text{MVA}}$, $\given{15.5\ \text{kV}}$ generator has $\given{X_1 = 0.1}$, $\given{X_2 = 0.05}$, $\given{X_0 = 0.01}$ pu and its neutral is grounded through $\given{X_n = 0.01\ \text{pu}}$. It is unloaded at rated voltage. Find the LG fault current at its terminals.
+:::given $X_1 = 0.1$, $X_2 = 0.05$, $X_0 = 0.01$, $X_n = 0.01$ pu; 125 MVA, 15.5 kV
+:::find $I_f$ in kA
 :::step Zero-sequence path includes $3X_n$: $0.01 + 0.03$
 $0.04$
 :::step Total: $0.1 + 0.05 + 0.04$
@@ -11651,81 +11834,112 @@ $15.79$ pu
 $4.656$ kA
 :::step Multiply
 $15.79\times4.656 = 73.5$ kA
-:::answer
-About 73.5 kA.
+:::answer $\ans{I_f \approx 73.5\ \text{kA}}$
 ```
-
-![LG fault: the three sequence networks in series](fig:c-ps14-lg)
 
 ## Line-to-line (LL) fault between phases b and c
 
-Conditions: $I_a = 0$, $I_b = -I_c$, $V_b - V_c = Z_fI_b$. No path to ground → $I_0 = 0$. Positive and negative networks in **parallel opposition**:
+**Conditions:** $I_a = 0$, $I_b = -I_c$, and (bolted) $V_b = V_c$.
+
+**Step 1: currents.** There is no path to earth, so $I_0 = \frac13(0 + I_b - I_b) = 0$. Then $I_1 = \frac13(a - a^2)I_b$ and $I_2 = \frac13(a^2 - a)I_b$, so $I_2 = -I_1$.
+
+**Step 2: voltages.** $V_b = V_c$ means $a^2V_1 + aV_2 = aV_1 + a^2V_2$, which gives $V_1 = V_2$.
+
+**Step 3: read it as a circuit.** Positive and negative networks have the **same voltage** across them and opposite currents: they are in **parallel**, with the current going out of one and into the other. The zero network is not connected. From $E - Z_1I_1 = -Z_2I_2 = Z_2I_1$:
 
 ```formula
 $$I_1 = -I_2 = \frac{E}{Z_1 + Z_2 + Z_f}, \quad I_0 = 0, \qquad |I_f| = |I_b| = \sqrt3\,|I_1| = \frac{\sqrt3E}{|Z_1 + Z_2 + Z_f|}$$
 ```
 
+The $\sqrt3$ comes from $I_b = a^2I_1 + aI_2 = (a^2 - a)I_1$, and $a^2 - a = -j\sqrt3$.
+
 ## Double line-to-ground (LLG) fault, phases b and c to ground
 
-Conditions: $I_a = 0$, $V_b = V_c = 0$ (bolted). All three networks in **parallel**:
+**Conditions:** $I_a = 0$ and (bolted) $V_b = V_c = 0$.
+
+**Step 1: currents.** $I_a = I_0 + I_1 + I_2 = 0$.
+
+**Step 2: voltages.** With $V_b = V_c = 0$, the sequence formulas give $V_0 = V_1 = V_2 = \frac13V_a$. All three networks have the **same voltage**.
+
+**Step 3: read it as a circuit.** Same voltage and currents adding to zero: all three networks in **parallel**.
 
 ```formula
 $$I_1 = \frac{E}{Z_1 + \dfrac{Z_2Z_0}{Z_2 + Z_0}}, \quad I_2 = -I_1\frac{Z_0}{Z_2 + Z_0}, \quad I_0 = -I_1\frac{Z_2}{Z_2 + Z_0}$$
 $$I_1 + I_2 + I_0 = 0 \quad(\text{since } I_a = 0), \qquad \text{ground current } I_n = 3I_0$$
 ```
 
+The split of $I_1$ between $I_2$ and $I_0$ is the ordinary current-divider rule: the smaller impedance takes the bigger share.
+
+![How the sequence networks are joined for LL and LLG faults](fig:c-ps14-connect)
+
+```example LLG fault on a generator
+A solidly grounded generator has $\given{X_1 = X_2 = 0.2}$ and $\given{X_0 = 0.05}$ pu, with $\given{E = 1}$. Find the sequence currents and the ground current for a bolted LLG fault.
+:::given $X_1 = X_2 = 0.2$, $X_0 = 0.05$ pu
+:::find $I_1$, $I_2$, $I_0$ and $I_n$
+:::step $X_2 \parallel X_0 = \dfrac{0.2\times0.05}{0.25}$
+$0.04$
+:::step $I_1 = 1/(0.2 + 0.04)$
+$4.17$ pu
+:::step $I_2 = -4.17\times\dfrac{0.05}{0.25}$; $I_0 = -4.17\times\dfrac{0.2}{0.25}$
+$-0.83$ pu; $-3.33$ pu
+:::step Check: $4.17 - 0.83 - 3.33$
+$0$ ✓
+:::step Ground current $3I_0$
+$10$ pu
+:::answer $\ans{I_1 = 4.17,\ I_2 = -0.83,\ I_0 = -3.33\ \text{pu};\ I_n = 10\ \text{pu}}$ (each faulted phase carries about 6.6 pu)
+```
+
 ## Recognising the fault from sequence currents
 
 ```formula
-| Fault | Sequence currents |
-|---|---|
-| 3-phase (LLL) | only $I_1$; $I_2 = I_0 = 0$ |
-| LG | $I_1 = I_2 = I_0$ |
-| LL | $I_1 = -I_2$, $I_0 = 0$ |
-| LLG | all three present, $I_1 + I_2 + I_0 = 0$ |
+| Fault | Sequence currents | Networks |
+|---|---|---|
+| 3-phase (LLL) | only $I_1$; $I_2 = I_0 = 0$ | positive alone |
+| LG | $I_1 = I_2 = I_0$ | all three in series |
+| LL | $I_1 = -I_2$, $I_0 = 0$ | positive ∥ negative |
+| LLG | all three present, $I_1 + I_2 + I_0 = 0$ | all three in parallel |
 ```
 
 ```example Which fault?
-:::given
-$I_1 = j1.5$, $I_2 = -j0.5$, $I_0 = -j1$ pu.
-:::find
-Type of fault.
+A fault gives $\given{I_1 = j1.5}$, $\given{I_2 = -j0.5}$ and $\given{I_0 = -j1}$ pu. Find the type of fault.
+:::given $I_1 = j1.5$, $I_2 = -j0.5$, $I_0 = -j1$ pu
+:::find the fault type
 :::step Sum
 $j1.5 - j0.5 - j1 = 0$
 :::step All three non-zero
 not LG (unequal), not LL ($I_0 \ne 0$)
-:::answer
-LLG.
+:::answer $\ans{\text{LLG}}$
 ```
 
 ## Comparing fault currents at a generator terminal
 
 ```example 3-phase vs LG vs LL
-:::given
-Solidly grounded generator: $X_1 = X_2 = 0.2$, $X_0 = 0.05$ pu; $E = 1$.
-:::find
-The three fault currents.
+A solidly grounded generator has $\given{X_1 = X_2 = 0.2}$ and $\given{X_0 = 0.05}$ pu, with $\given{E = 1}$. Find the 3-phase, LG and LL fault currents at its terminals.
+:::given $X_1 = X_2 = 0.2$, $X_0 = 0.05$ pu
+:::find the three fault currents
 :::step 3-phase: $1/0.2$
 $5$ pu
 :::step LG: $3/(0.2 + 0.2 + 0.05)$
 $3/0.45 = 6.67$ pu
 :::step LL: $\sqrt3/(0.2 + 0.2)$
 $1.732/0.4 = 4.33$ pu
-:::answer
-LG (6.67) > 3-phase (5) > LL (4.33). At generator terminals, the **LG fault** gives the largest current because $X_0$ is small; that is why neutrals are grounded through a reactance or resistance.
+:::answer $\ans{\text{LG } 6.67 > \text{3-phase } 5 > \text{LL } 4.33\ \text{pu}}$
 ```
 
+**Why the LG fault wins at a generator.** Compare $3/(X_1 + X_2 + X_0)$ with $1/X_1$. With $X_1 = X_2$, the LG fault is bigger whenever $X_0 < X_1$, and a machine''s $X_0$ is very small (its zero-sequence fields cancel). That is why generator neutrals are grounded through a reactance or resistance: it adds $3Z_n$ to $X_0$ and brings the LG current down. Out on a line it is the other way round, because a line''s $Z_0$ is large.
+
 ```remember
-LL fault current $= \dfrac{\sqrt3}{2}\times$ 3-phase fault current when $Z_1 = Z_2$ (here $0.866\times5 = 4.33$ ✓).
+LL fault current $= \dfrac{\sqrt3}{2}\times$ 3-phase fault current when $Z_1 = Z_2$ (here $0.866\times5 = 4.33$ ✓), because $\sqrt3/(2Z_1)$ against $1/Z_1$.
 ```
 
 ## How the exam asks it
 
 ```remember
+- Each network from the fault: $V_1 = E - Z_1I_1$, $V_2 = -Z_2I_2$, $V_0 = -Z_0I_0$.
 - LG: networks in series, $I_f = 3E/(Z_1 + Z_2 + Z_0 + 3Z_f)$.
 - LL: positive ∥ negative, $I_0 = 0$, $I_f = \sqrt3E/(Z_1 + Z_2)$.
 - LLG: all three in parallel, $I_1 + I_2 + I_0 = 0$.
-- Generator terminal: LG > 3-phase > LL (solidly grounded).
+- Generator terminal: LG > 3-phase > LL (solidly grounded), because $X_0$ is small.
 ```
 
 ```watchout
@@ -11758,21 +11972,80 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="395.0" y="210.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">(one loop: positive → negative → zero → 3Zf)</text>
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps14-faults') AND cs.slug = 'main'), 'c-ps14-connect', '<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 255">
+<text x="150.0" y="20.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="bold">LL fault (b to c)</text>
+<rect x="40.0" y="70.0" width="110.0" height="100.0" rx="6" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.15"/>
+<text x="95.0" y="112.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">positive</text>
+<text x="95.0" y="127.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Z1, source E</text>
+<line x1="95.0" y1="50.0" x2="95.0" y2="70.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="95.0" y1="170.0" x2="95.0" y2="190.0" stroke="currentColor" stroke-width="1.6"/>
+<rect x="200.0" y="70.0" width="110.0" height="100.0" rx="6" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.15"/>
+<text x="255.0" y="112.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">negative</text>
+<text x="255.0" y="127.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Z2</text>
+<line x1="255.0" y1="50.0" x2="255.0" y2="70.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="255.0" y1="170.0" x2="255.0" y2="190.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="95.0" y1="50.0" x2="255.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="95.0" y1="190.0" x2="255.0" y2="190.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="130.0" y1="50.0" x2="211.0" y2="50.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="220.0,50.0 211.0,54.0 211.0,46.0" fill="#e5484d"/>
+<text x="175.0" y="42.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">I1 = −I2</text>
+<text x="150.0" y="222.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">zero network left out: no earth, I0 = 0</text>
+<text x="150.0" y="237.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">I1 = E / (Z1 + Z2)</text>
+<text x="500.0" y="20.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="bold">LLG fault (b and c to earth)</text>
+<rect x="330.0" y="70.0" width="110.0" height="100.0" rx="6" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.15"/>
+<text x="385.0" y="112.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">positive</text>
+<text x="385.0" y="127.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Z1, source E</text>
+<line x1="385.0" y1="50.0" x2="385.0" y2="70.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="385.0" y1="170.0" x2="385.0" y2="190.0" stroke="currentColor" stroke-width="1.6"/>
+<rect x="450.0" y="70.0" width="110.0" height="100.0" rx="6" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.15"/>
+<text x="505.0" y="112.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">negative</text>
+<text x="505.0" y="127.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Z2</text>
+<line x1="505.0" y1="50.0" x2="505.0" y2="70.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="505.0" y1="170.0" x2="505.0" y2="190.0" stroke="currentColor" stroke-width="1.6"/>
+<rect x="570.0" y="70.0" width="110.0" height="100.0" rx="6" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.15"/>
+<text x="625.0" y="112.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">zero</text>
+<text x="625.0" y="127.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Z0</text>
+<line x1="625.0" y1="50.0" x2="625.0" y2="70.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="625.0" y1="170.0" x2="625.0" y2="190.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="385.0" y1="50.0" x2="625.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="385.0" y1="190.0" x2="625.0" y2="190.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="500.0" y="222.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">all three in parallel: I1 + I2 + I0 = 0</text>
+<text x="500.0" y="237.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">I1 = E / (Z1 + Z2·Z0 / (Z2 + Z0))</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps14-grounding'), 1, 'Neutral grounding', '## Grounded and ungrounded systems
 
 ```definition
 **Neutral grounding (earthing)** means connecting the neutral point of a star-connected system (generator or transformer) to earth, either directly or through an impedance.
 ```
 
+Why care where the neutral sits? Because the insulation of every phase is built for the voltage between that phase and **earth**. If the neutral is tied to earth, that voltage is fixed at $V_{ph}$. If the neutral is free, nothing holds it at earth potential, and the phase-to-earth voltages can move.
+
 ### What goes wrong in an ungrounded system
 
-1. **Overvoltage on healthy phases.** When one phase touches earth, that phase is at earth potential, so the other two phases rise to **line voltage** ($\sqrt3$ times normal) above earth. Insulation must be designed for this.
-2. **Arcing ground.** The earth-fault current is only the capacitive charging current. It can strike and go out repeatedly; each restrike builds up charge and voltage, producing transient overvoltages up to 5–6 times normal.
-3. Earth faults are hard to detect, and relays are hard to set.
+**1. Healthy phases rise to line voltage.** Suppose phase c touches earth. Phase c''s terminal is now at earth potential. The three phase voltages still form the same triangle (the source does not change), so the whole triangle slides until its corner c sits on earth. Measured from earth, phase a is now at $V_a - V_c = V_{ac}$ and phase b at $V_{bc}$: both are **line voltages**, $\sqrt3V_{ph}$. The neutral itself has moved to $-V_c$, one full phase voltage away from earth.
 
-Grounding the neutral fixes the neutral at earth potential, so phase voltages stay at normal value, arcing grounds disappear, and an earth fault produces a clear fault current that relays can detect.
+![Ungrounded system: one phase to earth lifts the other two to line voltage](fig:c-ps14-ungrounded)
+
+```example Healthy-phase voltage, ungrounded
+An ungrounded $\given{11\ \text{kV}}$ system has an earth fault on one phase. Find the voltage to earth of the healthy phases.
+:::given 11 kV line voltage, neutral not grounded
+:::find voltage of healthy phases to earth
+:::step Normal phase-to-earth voltage $11/\sqrt3$
+$6.35$ kV
+:::step After the fault each healthy phase sits at line voltage
+$\sqrt3\times6.35 = 11$ kV
+:::answer $\ans{11\ \text{kV}}$, so the insulation of every phase must stand full line voltage, not 6.35 kV.
+```
+
+**2. Arcing ground.** With the neutral free, the only path for earth-fault current is the line''s capacitance to earth. That current is small, so the arc at the fault goes out at a current zero. But the capacitances are left charged, the voltage across the gap builds up again, and the arc restrikes. Each strike-and-quench cycle can leave more charge behind, like pushing a swing in time with its motion, and transient overvoltages of 5 to 6 times normal can build up.
+
+**3. Earth faults are hard to see.** A small capacitive current gives relays little to measure, so the fault may sit on the system unnoticed until a second fault on another phase turns it into a line-to-line fault.
+
+Grounding the neutral fixes the neutral at earth potential. Phase voltages stay at normal value, arcing grounds disappear, and an earth fault produces a clear fault current that relays can detect.
 
 ## Methods of grounding
+
+The choice is a trade-off. A direct connection keeps voltages lowest (cheaper insulation) but makes earth-fault current largest. Putting an impedance in the neutral limits that current, and through note 03''s formula the neutral impedance appears as $3Z_n$ in the zero-sequence path, so a modest $Z_n$ has a large effect.
 
 ```formula
 | Method | How | Fault current | Used for |
@@ -11784,28 +12057,34 @@ Grounding the neutral fixes the neutral at earth potential, so phase voltages st
 | **Grounding transformer** | zig-zag or Y-Δ transformer gives an artificial neutral | | systems with delta windings (no neutral) |
 ```
 
-### The Peterson coil
+Why solid at EHV? At 220 kV or 400 kV, insulation is the costliest part of the line. Solid grounding means insulators sized for $V_{ph}$, not $\sqrt3V_{ph}$, and the large fault current is cleared fast by relays and breakers anyway.
 
-When phase c touches earth in a system grounded through a reactor $L$, two currents flow in the fault: the **capacitive** current of the healthy phases (leading) and the **inductive** current of the reactor (lagging). Choose $L$ so they cancel:
+## The Peterson coil
+
+**The idea.** In an ungrounded system the earth-fault current is purely capacitive, and that is what keeps the arc restriking. Put an inductor in the neutral. On an earth fault, the inductor sees the neutral''s shift of one phase voltage and passes a **lagging** current through the fault. The line capacitance passes a **leading** current through the same fault. Size the inductor so the two are equal and opposite, and the fault current is almost zero: the arc has nothing to feed on and goes out by itself.
+
+![Peterson coil: the coil''s lagging current cancels the capacitive current at the fault](fig:c-ps14-peterson)
+
+**Where the 3 comes from.** With phase c earthed, each healthy phase sees line voltage across its capacitance to earth, so each charging current is $\sqrt3\,\omega CV_{ph}$. The two voltages $V_{ac}$ and $V_{bc}$ are 60° apart, so their currents add like two equal vectors 60° apart: the sum is $\sqrt3$ times one of them. Total:
+$$I_C = \sqrt3\times\sqrt3\,\omega CV_{ph} = 3\omega CV_{ph}$$
+The coil sees the neutral shift $V_{ph}$, so $I_L = V_{ph}/(\omega L)$. Set them equal:
 
 ```formula
 $$I_L = I_C \quad\Rightarrow\quad \frac{V_{ph}}{\omega L} = 3\omega CV_{ph} \quad\Rightarrow\quad L = \frac{1}{3\omega^2C}$$
-$C$ = capacitance of each line to earth.
+$C$ = capacitance of each line to earth. Equivalently, $X_L = \dfrac{1}{3\omega C} = \dfrac{X_C}{3}$.
 ```
 
 ```example Peterson coil inductance
-:::given
-50 Hz line, capacitance to earth 1 µF per phase.
-:::find
-Inductance of the Peterson coil.
+A $\given{50\ \text{Hz}}$ line has a capacitance to earth of $\given{1\ \mu\text{F}}$ per phase. Find the inductance of the Peterson coil.
+:::given $f = 50$ Hz, $C = 1\ \mu$F per phase
+:::find $L$
 :::step $\omega^2 = (314)^2$
 $98\,596$
 :::step $3\omega^2C = 3\times98\,596\times10^{-6}$
 $0.2958$
 :::step $L = 1/0.2958$
 $3.38$ H
-:::answer
-About 3.4 H. Then the fault current is almost zero and the arc puts itself out.
+:::answer $\ans{L \approx 3.4\ \text{H}}$. Then the fault current is almost zero and the arc puts itself out.
 ```
 
 ```remember
@@ -11819,7 +12098,7 @@ About 3.4 H. Then the fault current is almost zero and the arc puts itself out.
 ```remember
 - Ungrounded: healthy phases rise to line voltage; arcing grounds.
 - Solid: LV and EHV. Resistance: 3.3–11 kV. Resonant (Peterson coil): ~33 kV.
-- Peterson coil $L = 1/(3\omega^2C)$.
+- Peterson coil $L = 1/(3\omega^2C)$, from $I_C = 3\omega CV_{ph}$.
 ```
 
 ```watchout
@@ -11828,6 +12107,65 @@ About 3.4 H. Then the fault current is almost zero and the arc puts itself out.
 
 **Typical GATE-style question:** *"A Peterson coil is used to…"* **Cancel the capacitive earth-fault current (arc suppression).**
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps14-grounding') AND cs.slug = 'main'), 'c-ps14-ungrounded', '<svg xmlns="http://www.w3.org/2000/svg" width="560" viewBox="0 0 560 270">
+<line x1="160.0" y1="150.0" x2="160.0" y2="65.0" stroke="#8a8f98" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="160.0" y="57.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">a</text>
+<line x1="160.0" y1="150.0" x2="233.6" y2="192.5" stroke="#8a8f98" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="241.6" y="210.5" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="bold">b</text>
+<line x1="160.0" y1="150.0" x2="86.4" y2="192.5" stroke="#8a8f98" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="78.4" y="210.5" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-weight="bold">c</text>
+<circle cx="160.0" cy="150.0" r="4" fill="currentColor"/>
+<text x="168.0" y="146.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">N</text>
+<line x1="86.4" y1="192.5" x2="155.5" y2="72.8" stroke="#e5484d" stroke-width="2.6"/><polygon points="160.0,65.0 159.0,74.8 152.0,70.8" fill="#e5484d"/>
+<line x1="86.4" y1="192.5" x2="224.6" y2="192.5" stroke="#e5484d" stroke-width="2.6"/><polygon points="233.6,192.5 224.6,196.6 224.6,188.4" fill="#e5484d"/>
+<circle cx="86.4" cy="192.5" r="6" fill="#d9822b"/>
+<text x="76.4" y="228.5" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#d9822b">earth is now here</text>
+<text x="430.0" y="80.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">dashed: normal phase voltages, 1 pu</text>
+<text x="430.0" y="96.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">red: healthy phases to earth after</text>
+<text x="430.0" y="112.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">c touches earth: √3 = 1.73 pu</text>
+<text x="430.0" y="170.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">their charging currents are √3 times</text>
+<text x="430.0" y="186.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">normal and 60° apart, so together</text>
+<text x="430.0" y="202.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">they add to 3 times one normal one</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps14-grounding') AND cs.slug = 'main'), 'c-ps14-peterson', '<svg xmlns="http://www.w3.org/2000/svg" width="560" viewBox="0 0 560 320">
+<rect x="40.0" y="45.0" width="70.0" height="90.0" rx="6" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="75.0" y="82.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">star</text>
+<text x="75.0" y="96.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">winding</text>
+<line x1="110.0" y1="60.0" x2="500.0" y2="60.0" stroke="currentColor" stroke-width="2"/>
+<text x="508.0" y="64.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">a</text>
+<line x1="110.0" y1="90.0" x2="500.0" y2="90.0" stroke="currentColor" stroke-width="2"/>
+<text x="508.0" y="94.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">b</text>
+<line x1="110.0" y1="120.0" x2="500.0" y2="120.0" stroke="currentColor" stroke-width="2"/>
+<text x="508.0" y="124.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">c</text>
+<line x1="75.0" y1="135.0" x2="75.0" y2="160.0" stroke="currentColor" stroke-width="1.6"/>
+<path d="M 75.0 160.0 a 6.2 6.2 0 0 1 0 12.5 a 6.2 6.2 0 0 1 0 12.5 a 6.2 6.2 0 0 1 0 12.5 a 6.2 6.2 0 0 1 0 12.5 " stroke="#d9822b" stroke-width="1.6" fill="none"/>
+<line x1="75.0" y1="210.0" x2="75.0" y2="225.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="75.0" y1="225.0" x2="75.0" y2="231.0" stroke="currentColor" stroke-width="1.6"/><line x1="65.0" y1="231.0" x2="85.0" y2="231.0" stroke="currentColor" stroke-width="1.6"/><line x1="69.0" y1="235.0" x2="81.0" y2="235.0" stroke="currentColor" stroke-width="1.6"/><line x1="73.0" y1="239.0" x2="77.0" y2="239.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="90.0" y="190.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#d9822b" font-weight="bold">coil L</text>
+<circle cx="240.0" cy="60.0" r="3" fill="currentColor"/>
+<line x1="240.0" y1="60.0" x2="240.0" y2="200.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="228.0" y1="200.0" x2="252.0" y2="200.0" stroke="currentColor" stroke-width="2"/><line x1="228.0" y1="210.0" x2="252.0" y2="210.0" stroke="currentColor" stroke-width="2"/>
+<line x1="240.0" y1="210.0" x2="240.0" y2="225.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="240.0" y1="225.0" x2="240.0" y2="231.0" stroke="currentColor" stroke-width="1.6"/><line x1="230.0" y1="231.0" x2="250.0" y2="231.0" stroke="currentColor" stroke-width="1.6"/><line x1="234.0" y1="235.0" x2="246.0" y2="235.0" stroke="currentColor" stroke-width="1.6"/><line x1="238.0" y1="239.0" x2="242.0" y2="239.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="290.0" cy="90.0" r="3" fill="currentColor"/>
+<line x1="290.0" y1="90.0" x2="290.0" y2="200.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="278.0" y1="200.0" x2="302.0" y2="200.0" stroke="currentColor" stroke-width="2"/><line x1="278.0" y1="210.0" x2="302.0" y2="210.0" stroke="currentColor" stroke-width="2"/>
+<line x1="290.0" y1="210.0" x2="290.0" y2="225.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="290.0" y1="225.0" x2="290.0" y2="231.0" stroke="currentColor" stroke-width="1.6"/><line x1="280.0" y1="231.0" x2="300.0" y2="231.0" stroke="currentColor" stroke-width="1.6"/><line x1="284.0" y1="235.0" x2="296.0" y2="235.0" stroke="currentColor" stroke-width="1.6"/><line x1="288.0" y1="239.0" x2="292.0" y2="239.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="340.0" cy="120.0" r="3" fill="currentColor"/>
+<line x1="340.0" y1="120.0" x2="340.0" y2="200.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="328.0" y1="200.0" x2="352.0" y2="200.0" stroke="currentColor" stroke-width="2"/><line x1="328.0" y1="210.0" x2="352.0" y2="210.0" stroke="currentColor" stroke-width="2"/>
+<line x1="340.0" y1="210.0" x2="340.0" y2="225.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="340.0" y1="225.0" x2="340.0" y2="231.0" stroke="currentColor" stroke-width="1.6"/><line x1="330.0" y1="231.0" x2="350.0" y2="231.0" stroke="currentColor" stroke-width="1.6"/><line x1="334.0" y1="235.0" x2="346.0" y2="235.0" stroke="currentColor" stroke-width="1.6"/><line x1="338.0" y1="239.0" x2="342.0" y2="239.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="290.0" y="260.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">line capacitance to earth, C per phase</text>
+<polyline points="440.0,120.0 430.0,163.5 448.0,171.5 440.0,215.0" fill="none" stroke="#e5484d" stroke-width="2.6" stroke-linejoin="round"/>
+<line x1="440.0" y1="215.0" x2="440.0" y2="221.0" stroke="currentColor" stroke-width="1.6"/><line x1="430.0" y1="221.0" x2="450.0" y2="221.0" stroke="currentColor" stroke-width="1.6"/><line x1="434.0" y1="225.0" x2="446.0" y2="225.0" stroke="currentColor" stroke-width="1.6"/><line x1="438.0" y1="229.0" x2="442.0" y2="229.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="452.0" y="170.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">fault on c</text>
+<text x="270.0" y="290.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">in the fault: IC from the healthy phases (leading) + IL from the coil (lagging)</text>
+<text x="270.0" y="305.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">choose L so they are equal: the net current is near zero and the arc goes out by itself</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps15-basics'), 1, 'Protection basics, zones and relays', '## Why we need protection
 
 Faults (short circuits, earth faults, overloads) will happen on any power system. A fault current can be 10–20 times the normal current. If it is not removed quickly, it melts conductors, burns insulation, damages machines and can make generators lose synchronism.
