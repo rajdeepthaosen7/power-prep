@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" viewBox="0 0 680 228">
+<circle cx="75.0" cy="95.0" r="46.0" stroke="currentColor" stroke-width="2.0" fill="none"/>
+<line x1="75.0" y1="95.0" x2="117.5" y2="77.4" stroke="#8a8f98" stroke-width="0.8"/>
+<line x1="75.0" y1="95.0" x2="92.6" y2="52.5" stroke="#8a8f98" stroke-width="0.8"/>
+<line x1="75.0" y1="95.0" x2="57.4" y2="52.5" stroke="#8a8f98" stroke-width="0.8"/>
+<line x1="75.0" y1="95.0" x2="32.5" y2="77.4" stroke="#8a8f98" stroke-width="0.8"/>
+<line x1="75.0" y1="95.0" x2="32.5" y2="112.6" stroke="#8a8f98" stroke-width="0.8"/>
+<line x1="75.0" y1="95.0" x2="57.4" y2="137.5" stroke="#8a8f98" stroke-width="0.8"/>
+<line x1="75.0" y1="95.0" x2="92.6" y2="137.5" stroke="#8a8f98" stroke-width="0.8"/>
+<line x1="75.0" y1="95.0" x2="117.5" y2="112.6" stroke="#8a8f98" stroke-width="0.8"/>
+<line x1="75.0" y1="95.0" x2="75.0" y2="53.0" stroke="#e5484d" stroke-width="3.6"/>
+<circle cx="75.0" cy="95.0" r="4" fill="currentColor"/>
+<text x="75.0" y="157.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">frame 0</text>
+<text x="75.0" y="172.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">t = 0/24 s</text>
+<circle cx="207.0" cy="95.0" r="46.0" stroke="currentColor" stroke-width="2.0" fill="none"/>
+<line x1="207.0" y1="95.0" x2="249.5" y2="77.4" stroke="#8a8f98" stroke-width="0.8"/>
+<line x1="207.0" y1="95.0" x2="224.6" y2="52.5" stroke="#8a8f98" stroke-width="0.8"/>
+<line x1="207.0" y1="95.0" x2="189.4" y2="52.5" stroke="#8a8f98" stroke-width="0.8"/>
+<line x1="207.0" y1="95.0" x2="164.5" y2="77.4" stroke="#8a8f98" stroke-width="0.8"/>
+<line x1="207.0" y1="95.0" x2="164.5" y2="112.6" stroke="#8a8f98" stroke-width="0.8"/>
+<line x1="207.0" y1="95.0" x2="189.4" y2="137.5" stroke="#8a8f98" stroke-width="0.8"/>
+<line x1="207.0" y1="95.0" x2="224.6" y2="137.5" stroke="#8a8f98" stroke-width="0.8"/>
+<line x1="207.0" y1="95.0" x2="249.5" y2="112.6" stroke="#8a8f98" stroke-width="0.8"/>
+<line x1="207.0" y1="95.0" x2="207.0" y2="53.0" stroke="#e5484d" stroke-width="1.4" stroke-dasharray="4 3"/>
+<line x1="207.0" y1="95.0" x2="196.1" y2="54.4" stroke="#e5484d" stroke-width="3.6"/>
+<circle cx="207.0" cy="95.0" r="4" fill="currentColor"/>
+<text x="207.0" y="157.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">frame 1</text>
+<text x="207.0" y="172.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">t = 1/24 s</text>
+<circle cx="339.0" cy="95.0" r="46.0" stroke="currentColor" stroke-width="2.0" fill="none"/>
+<line x1="339.0" y1="95.0" x2="381.5" y2="77.4" stroke="#8a8f98" stroke-width="0.8"/>
+<line x1="339.0" y1="95.0" x2="356.6" y2="52.5" stroke="#8a8f98" stroke-width="0.8"/>
+<line x1="339.0" y1="95.0" x2="321.4" y2="52.5" stroke="#8a8f98" stroke-width="0.8"/>
+<line x1="339.0" y1="95.0" x2="296.5" y2="77.4" stroke="#8a8f98" stroke-width="0.8"/>
+<line x1="339.0" y1="95.0" x2="296.5" y2="112.6" stroke="#8a8f98" stroke-width="0.8"/>
+<line x1="339.0" y1="95.0" x2="321.4" y2="137.5" stroke="#8a8f98" stroke-width="0.8"/>
+<line x1="339.0" y1="95.0" x2="356.6" y2="137.5" stroke="#8a8f98" stroke-width="0.8"/>
+<line x1="339.0" y1="95.0" x2="381.5" y2="112.6" stroke="#8a8f98" stroke-width="0.8"/>
+<line x1="339.0" y1="95.0" x2="328.1" y2="54.4" stroke="#e5484d" stroke-width="1.4" stroke-dasharray="4 3"/>
+<line x1="339.0" y1="95.0" x2="318.0" y2="58.6" stroke="#e5484d" stroke-width="3.6"/>
+<circle cx="339.0" cy="95.0" r="4" fill="currentColor"/>
+<text x="339.0" y="157.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">frame 2</text>
+<text x="339.0" y="172.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">t = 2/24 s</text>
+<circle cx="471.0" cy="95.0" r="46.0" stroke="currentColor" stroke-width="2.0" fill="none"/>
+<line x1="471.0" y1="95.0" x2="513.5" y2="77.4" stroke="#8a8f98" stroke-width="0.8"/>
+<line x1="471.0" y1="95.0" x2="488.6" y2="52.5" stroke="#8a8f98" stroke-width="0.8"/>
+<line x1="471.0" y1="95.0" x2="453.4" y2="52.5" stroke="#8a8f98" stroke-width="0.8"/>
+<line x1="471.0" y1="95.0" x2="428.5" y2="77.4" stroke="#8a8f98" stroke-width="0.8"/>
+<line x1="471.0" y1="95.0" x2="428.5" y2="112.6" stroke="#8a8f98" stroke-width="0.8"/>
+<line x1="471.0" y1="95.0" x2="453.4" y2="137.5" stroke="#8a8f98" stroke-width="0.8"/>
+<line x1="471.0" y1="95.0" x2="488.6" y2="137.5" stroke="#8a8f98" stroke-width="0.8"/>
+<line x1="471.0" y1="95.0" x2="513.5" y2="112.6" stroke="#8a8f98" stroke-width="0.8"/>
+<line x1="471.0" y1="95.0" x2="450.0" y2="58.6" stroke="#e5484d" stroke-width="1.4" stroke-dasharray="4 3"/>
+<line x1="471.0" y1="95.0" x2="441.3" y2="65.3" stroke="#e5484d" stroke-width="3.6"/>
+<circle cx="471.0" cy="95.0" r="4" fill="currentColor"/>
+<text x="471.0" y="157.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">frame 3</text>
+<text x="471.0" y="172.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">t = 3/24 s</text>
+<circle cx="603.0" cy="95.0" r="46.0" stroke="currentColor" stroke-width="2.0" fill="none"/>
+<line x1="603.0" y1="95.0" x2="645.5" y2="77.4" stroke="#8a8f98" stroke-width="0.8"/>
+<line x1="603.0" y1="95.0" x2="620.6" y2="52.5" stroke="#8a8f98" stroke-width="0.8"/>
+<line x1="603.0" y1="95.0" x2="585.4" y2="52.5" stroke="#8a8f98" stroke-width="0.8"/>
+<line x1="603.0" y1="95.0" x2="560.5" y2="77.4" stroke="#8a8f98" stroke-width="0.8"/>
+<line x1="603.0" y1="95.0" x2="560.5" y2="112.6" stroke="#8a8f98" stroke-width="0.8"/>
+<line x1="603.0" y1="95.0" x2="585.4" y2="137.5" stroke="#8a8f98" stroke-width="0.8"/>
+<line x1="603.0" y1="95.0" x2="620.6" y2="137.5" stroke="#8a8f98" stroke-width="0.8"/>
+<line x1="603.0" y1="95.0" x2="645.5" y2="112.6" stroke="#8a8f98" stroke-width="0.8"/>
+<line x1="603.0" y1="95.0" x2="573.3" y2="65.3" stroke="#e5484d" stroke-width="1.4" stroke-dasharray="4 3"/>
+<line x1="603.0" y1="95.0" x2="566.6" y2="74.0" stroke="#e5484d" stroke-width="3.6"/>
+<circle cx="603.0" cy="95.0" r="4" fill="currentColor"/>
+<text x="603.0" y="157.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">frame 4</text>
+<text x="603.0" y="172.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">t = 4/24 s</text>
+<text x="340.0" y="18.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">true motion: 23/24 of a turn clockwise between frames</text>
+<text x="340.0" y="196.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">what the eye sees: the painted spoke (red) creeps back 1/24 of a turn (15°) each frame</text>
+<text x="340.0" y="214.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">23 turns/s filmed at 24 frames/s looks like 23 − 24 = −1 turn/s: slowly backwards</text>
+</svg>

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" viewBox="0 0 680 256">
+<line x1="40.0" y1="155.0" x2="320.0" y2="155.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="322.0,155.0 316.0,152.0 316.0,158.0" fill="currentColor"/>
+<line x1="67.0" y1="155.0" x2="67.0" y2="37.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="67.0,35.0 64.0,41.0 70.0,41.0" fill="currentColor"/>
+<text x="328.0" y="155.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">n</text>
+<line x1="67.0" y1="155.0" x2="67.0" y2="141.6" stroke="#2f6bff" stroke-width="1.6"/><circle cx="67.0" cy="141.6" r="3.4" fill="#2f6bff"/>
+<text x="77.0" y="129.6" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">1</text>
+<line x1="67.0" y1="152.0" x2="67.0" y2="158.0" stroke="currentColor" stroke-width="1.2"/><text x="67.0" y="169.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="112.0" y1="155.0" x2="112.0" y2="114.8" stroke="#2f6bff" stroke-width="1.6"/><circle cx="112.0" cy="114.8" r="3.4" fill="#2f6bff"/>
+<text x="112.0" y="102.8" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">3</text>
+<line x1="112.0" y1="152.0" x2="112.0" y2="158.0" stroke="currentColor" stroke-width="1.2"/><text x="112.0" y="169.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="157.0" y1="155.0" x2="157.0" y2="87.9" stroke="#2f6bff" stroke-width="1.6"/><circle cx="157.0" cy="87.9" r="3.4" fill="#2f6bff"/>
+<text x="157.0" y="75.9" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">5</text>
+<line x1="157.0" y1="152.0" x2="157.0" y2="158.0" stroke="currentColor" stroke-width="1.2"/><text x="157.0" y="169.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="202.0" y1="155.0" x2="202.0" y2="61.1" stroke="#2f6bff" stroke-width="1.6"/><circle cx="202.0" cy="61.1" r="3.4" fill="#2f6bff"/>
+<text x="202.0" y="49.1" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">7</text>
+<line x1="202.0" y1="152.0" x2="202.0" y2="158.0" stroke="currentColor" stroke-width="1.2"/><text x="202.0" y="169.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3</text>
+<line x1="247.0" y1="155.0" x2="247.0" y2="101.3" stroke="#e5484d" stroke-width="1.6"/><circle cx="247.0" cy="101.3" r="3.4" fill="#e5484d"/>
+<text x="247.0" y="89.3" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">4</text>
+<line x1="247.0" y1="152.0" x2="247.0" y2="158.0" stroke="currentColor" stroke-width="1.2"/><text x="247.0" y="169.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4</text>
+<rect x="46.8" y="47.7" width="175.5" height="111.3" rx="0" stroke="#8a8f98" stroke-width="1.0" fill="none" stroke-dasharray="5 4"/>
+<text x="222.2" y="38.7" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">room for N = 4 points</text>
+<text x="175.0" y="16.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">linear convolution: 5 terms</text>
+<path d="M 247.0 181.0 C 227.0 215.0 87.0 215.0 67.0 185.0" stroke="#e5484d" stroke-width="1.6" fill="none" stroke-dasharray="5 3"/>
+<polygon points="67.0,183.0 63.5,190.0 70.5,190.0" fill="currentColor"/>
+<text x="157.0" y="217.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">the 4 at n = 4 wraps round to n = 0</text>
+<line x1="400.0" y1="155.0" x2="630.0" y2="155.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="632.0,155.0 626.0,152.0 626.0,158.0" fill="currentColor"/>
+<line x1="426.4" y1="155.0" x2="426.4" y2="37.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="426.4,35.0 423.4,41.0 429.4,41.0" fill="currentColor"/>
+<text x="638.0" y="155.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">n</text>
+<line x1="426.4" y1="155.0" x2="426.4" y2="87.9" stroke="#8e4ec6" stroke-width="1.6"/><circle cx="426.4" cy="87.9" r="3.4" fill="#8e4ec6"/>
+<text x="436.4" y="75.9" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">5</text>
+<line x1="426.4" y1="152.0" x2="426.4" y2="158.0" stroke="currentColor" stroke-width="1.2"/><text x="426.4" y="169.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="470.4" y1="155.0" x2="470.4" y2="114.8" stroke="#8e4ec6" stroke-width="1.6"/><circle cx="470.4" cy="114.8" r="3.4" fill="#8e4ec6"/>
+<text x="470.4" y="102.8" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">3</text>
+<line x1="470.4" y1="152.0" x2="470.4" y2="158.0" stroke="currentColor" stroke-width="1.2"/><text x="470.4" y="169.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="514.4" y1="155.0" x2="514.4" y2="87.9" stroke="#8e4ec6" stroke-width="1.6"/><circle cx="514.4" cy="87.9" r="3.4" fill="#8e4ec6"/>
+<text x="514.4" y="75.9" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">5</text>
+<line x1="514.4" y1="152.0" x2="514.4" y2="158.0" stroke="currentColor" stroke-width="1.2"/><text x="514.4" y="169.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="558.4" y1="155.0" x2="558.4" y2="61.1" stroke="#8e4ec6" stroke-width="1.6"/><circle cx="558.4" cy="61.1" r="3.4" fill="#8e4ec6"/>
+<text x="558.4" y="49.1" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">7</text>
+<line x1="558.4" y1="152.0" x2="558.4" y2="158.0" stroke="currentColor" stroke-width="1.2"/><text x="558.4" y="169.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3</text>
+<text x="510.0" y="22.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="bold">4-point circular: {5, 3, 5, 7}</text>
+<text x="418.4" y="87.9" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#e5484d" font-weight="bold">1 + 4</text>
+<text x="340.0" y="242.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">x₁ = {1, 2, 3, 4}, x₂ = {1, 1, 0, 0}: the 5th term (4) lands on n = 0 and adds to the 1 there</text>
+</svg>
