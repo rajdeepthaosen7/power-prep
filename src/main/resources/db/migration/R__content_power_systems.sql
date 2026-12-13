@@ -12933,11 +12933,15 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 **Circuit breaker:** a switch that can **make and break** a circuit both in **normal** conditions and in **fault** conditions, by hand or automatically (on a trip signal from a relay).
 ```
 
-Inside it, there are two contacts. Normally they are closed. When the trip coil is energised, a spring or other mechanism pulls the moving contact away from the fixed one.
+Inside it, there are two contacts. Normally they are closed. When the trip coil is energised (chapter 15), a spring or other mechanism pulls the moving contact away from the fixed one.
+
+Pulling two contacts apart sounds easy. The hard part is that the current does not want to stop.
 
 ## The arc
 
-When the contacts start to separate under current, the current does not stop at once. The small contact area gets very hot, the medium between the contacts **ionises**, and current keeps flowing through this ionised gas. This conducting path is the **arc**.
+**Why the current keeps flowing.** As the contacts start to part, they touch over a smaller and smaller area. The whole current squeezes through that tiny spot, its resistance heats it white-hot, and metal and gas there begin to break into ions and free electrons. At the same time the gap is still tiny, so even a modest voltage across it gives a huge electric field, which pulls electrons straight out of the contact surface. The gap fills with charged particles and conducts. This glowing, conducting column of gas is the **arc**, and it runs at thousands of degrees.
+
+![Contacts parting: the arc carries the current across the gap](fig:c-ps16-contacts)
 
 The breaker must "kill" the arc. Two things decide whether the arc survives:
 
@@ -12948,15 +12952,21 @@ Arc is maintained by:
 The breaker must either make the arc resistance very high, or wait for a **current zero** and then make the gap strong enough before the voltage comes back.
 ```
 
+So every way of putting out an arc does one of these: removes the ions (cooling, blowing them away, letting them recombine) or stretches the gap so the voltage is too weak to drive current across it.
+
 ## Two methods of arc extinction
 
-**1. High resistance method:** the arc resistance is raised quickly (by cooling, lengthening and splitting the arc) until the current falls to a value that cannot maintain it. Energy is wasted in the arc. Used only in **low-power DC breakers and air-break breakers**.
+**1. High resistance method:** the arc resistance is raised quickly (by cooling, lengthening and splitting the arc) until the current falls to a value that cannot maintain it.
 
-**2. Low resistance (current zero) method:** used in all AC breakers. An AC current passes through **zero** twice every cycle. At a current zero the arc naturally goes out for a moment. The breaker must then **de-ionise** the gap fast, so that the returning voltage cannot restart the arc.
+Why only for DC and low power? A DC current never passes through zero by itself, so the breaker has to **force** it down. All the energy stored in the circuit''s inductance, $\frac12LI^2$, has to be burnt in the arc while it is being forced down, and that is a lot of heat. Used only in **low-power DC breakers and air-break breakers**.
 
-Two theories describe this race:
-- **Slepian''s (energy) theory:** a race between the rate at which the gap recovers its dielectric strength and the rate at which the restriking voltage rises.
+**2. Low resistance (current zero) method:** used in all AC breakers. An AC current passes through **zero** twice every cycle. At a current zero, no energy is being fed into the arc, so it naturally goes out for a moment. The breaker does not fight the current at all; it only has to stop the arc from **restarting**. It must **de-ionise** the gap fast, so that the returning voltage cannot restart the arc. AC is far kinder to a breaker, which is one reason AC switchgear is so much cheaper than HVDC switchgear (chapter 17).
+
+Two theories describe this:
+- **Slepian''s theory:** a race between the rate at which the gap recovers its dielectric strength and the rate at which the restriking voltage rises. If the strength always stays ahead, the arc stays out.
 - **Cassie''s / energy balance theory:** the arc goes out if the heat removed is more than the heat produced.
+
+![After a current zero, the gap''s strength and the returning voltage race each other](fig:c-ps16-race)
 
 ## Restriking voltage and recovery voltage
 
@@ -12966,40 +12976,91 @@ Two theories describe this race:
 - **Rate of rise of restriking voltage (RRRV):** the slope of the TRV, in kV/µs. The higher the RRRV, the harder the breaker''s job.
 ```
 
+**Where the TRV comes from.** Picture a breaker clearing a fault at its own terminals. The circuit is the source inductance $L$, plus a small stray capacitance $C$ across the contacts (bushings, windings, the breaker itself).
+
+1. A fault circuit is almost pure inductance, so the current lags the voltage by 90°. When the current passes through zero, the source voltage is at its **peak**, $V_m$.
+2. Just before current zero, the arc is a near short circuit, so the voltage across $C$ (and across the contacts) is almost zero.
+3. The arc goes out. Now $V_m$ drives current through $L$ into $C$. An $L$ and $C$ charged from a step voltage ring: $v_C = V_m(1 - \cos\omega_nt)$, with $\omega_n = 1/\sqrt{LC}$.
+4. This swings from 0 up to $2V_m$ and back. The "overshoot" happens because the current built up in $L$ keeps flowing after $v_C$ reaches $V_m$, just as a swing goes past its lowest point.
+
+![The circuit that rings after current zero, and the voltage across the contacts](fig:c-ps16-trvckt)
+
+From $v_C = V_m(1 - \cos\omega_nt)$, the slope is $V_m\omega_n\sin\omega_nt$. It is largest when $\sin\omega_nt = 1$:
+
 ```formula
 Natural frequency of the TRV:
 $$f_n = \frac{1}{2\pi\sqrt{LC}}$$
-Peak TRV (no damping) reaches about **twice** the peak system voltage.
-$$\text{RRRV (max)} = \frac{2V_m}{\pi\sqrt{LC}}\ \text{(approx.)} = 4f_nV_m$$
+Peak TRV (no damping) $= 2V_m$, reached at $t = \pi\sqrt{LC}$ (half a natural period).
+$$\text{RRRV}_{max} = \frac{V_m}{\sqrt{LC}} = 2\pi f_nV_m, \qquad \text{RRRV}_{average} = \frac{2V_m}{\pi\sqrt{LC}} = 4f_nV_m$$
 ```
 
+The average form is the peak ($2V_m$) divided by the time to reach it ($\pi\sqrt{LC}$). Notice that a **small $C$** makes $f_n$ large and the TRV very steep: the harder case for the breaker.
+
 ```example Natural frequency of restriking voltage
-:::given
-Inductance up to the breaker $L = 6$ mH, stray capacitance $C = 0.01$ µF.
-:::find
-Natural frequency of the restriking voltage.
+The inductance up to the breaker is $\given{L = 6\ \text{mH}}$ and the stray capacitance is $\given{C = 0.01\ \mu\text{F}}$. Find the natural frequency of the restriking voltage.
+:::given $L = 6$ mH, $C = 0.01\ \mu$F
+:::find $f_n$
 :::step Product $LC$
 $6\times10^{-3}\times0.01\times10^{-6} = 6\times10^{-11}$
 :::step $\sqrt{LC}$
 $7.75\times10^{-6}$ s
 :::step $f_n = 1/(2\pi\sqrt{LC})$
 $\dfrac{1}{2\pi\times7.75\times10^{-6}} = 20.5$ kHz
-:::answer
-**About 20.5 kHz.**
+:::answer $\ans{f_n \approx 20.5\ \text{kHz}}$
 ```
+
+```example Peak TRV and RRRV
+Use the same $\given{L = 6\ \text{mH}}$ and $\given{C = 0.01\ \mu\text{F}}$ on a $\given{132\ \text{kV}}$ system. Find the peak restriking voltage, the time to reach it, and the average and maximum RRRV.
+:::given $\sqrt{LC} = 7.75\ \mu$s, 132 kV line
+:::find peak TRV, time, RRRV
+:::step Peak phase voltage $V_m = 132\times\sqrt2/\sqrt3$
+$107.8$ kV
+:::step Peak TRV $= 2V_m$
+$215.6$ kV
+:::step Time to peak $= \pi\sqrt{LC}$
+$24.3\ \mu$s
+:::step Average RRRV $= 215.6/24.3$
+$8.87$ kV/µs
+:::step Maximum RRRV $= V_m/\sqrt{LC} = 107.8/7.75$
+$13.9$ kV/µs
+:::answer $\ans{215.6\ \text{kV in } 24.3\ \mu\text{s};\ \text{RRRV } 8.9\ \text{(average)},\ 13.9\ \text{kV}/\mu\text{s (max)}}$
+```
+
+**Resistance switching** tames the TRV: a resistor connected across the contacts damps the $LC$ ringing, so the voltage rises more slowly and overshoots less. With $R = \frac12\sqrt{L/C}$ the ringing is critically damped and the overshoot disappears. For the circuit above, $\sqrt{L/C} = \sqrt{6\times10^{-3}/10^{-8}} = 775\ \Omega$, so $R \approx 387\ \Omega$.
 
 ![Restriking voltage after the arc is interrupted at current zero](fig:c-ps16-restrike)
 
 ## Problem cases
 
-**Current chopping:** in breakers with very strong de-ionisation (air-blast, vacuum), a **small inductive current** (such as the no-load current of a transformer) may be forced to zero **before** its natural zero. The energy stored in the inductance, $\frac12Li^2$, then goes into the capacitance and gives a high overvoltage:
+**Current chopping:** in breakers with very strong de-ionisation (air-blast, vacuum), a **small inductive current** (such as the no-load current of a transformer) may be forced to zero **before** its natural zero. The current in an inductor cannot stop instantly. With the arc gone, the only place for that current to go is the stray capacitance. All the magnetic energy, $\frac12Li^2$, is poured into $C$:
+
+$$\tfrac12Li^2 = \tfrac12CV^2$$
 
 ```formula
 $$V = i\sqrt{\frac LC}$$
 Remedy: **resistance switching** (a resistor across the contacts) damps it.
 ```
 
-**Capacitive current breaking:** opening an unloaded line or a capacitor bank. After current zero, the capacitor stays charged at peak voltage while the supply side swings to the opposite peak: up to $2V_m$ across the contacts. If the gap breaks down (**restrike**), the voltage can build up further. Breakers with very fast dielectric recovery (vacuum, SF$_6$) avoid restrikes.
+Because $L$ (a transformer''s magnetising inductance) is large and $C$ is small, $\sqrt{L/C}$ is huge, and even a couple of amperes chopped can give a dangerous voltage.
+
+```example Overvoltage from current chopping
+A breaker chops a magnetising current of $\given{2\ \text{A}}$. The magnetising inductance is $\given{10\ \text{H}}$ and the stray capacitance $\given{0.01\ \mu\text{F}}$. Find the voltage across the contacts.
+:::given $i = 2$ A, $L = 10$ H, $C = 0.01\ \mu$F
+:::find $V$
+:::step $L/C = 10/10^{-8}$
+$10^9\ \Omega^2$
+:::step $\sqrt{L/C}$
+$31\,623\ \Omega$
+:::step $V = 2\times31\,623$
+$63.2$ kV
+:::answer $\ans{V \approx 63\ \text{kV}}$ from just 2 A
+```
+
+![Current chopping: the current is forced to zero early and the inductor''s energy rings into C](fig:c-ps16-chop)
+
+**Capacitive current breaking:** opening an unloaded line or a capacitor bank. Capacitor current leads the voltage by 90°, so at current zero the voltage is at its peak, and the capacitor is left charged at $+V_m$ with nowhere to discharge. Half a cycle later the supply side has swung to $-V_m$. The gap now holds $V_m - (-V_m) = 2V_m$. If the gap breaks down (**restrike**), the line voltage swings around the new supply value and can build up further, to $3V_m$ and more. Breakers with very fast dielectric recovery (vacuum, SF$_6$) avoid restrikes.
+
+![Breaking a capacitive current leaves 2Vm across the gap half a cycle later](fig:c-ps16-capacitive)
 
 ## Times in breaker operation
 
@@ -13010,18 +13071,93 @@ Remedy: **resistance switching** (a resistor across the contacts) damps it.
 - **Auto-reclosing:** most line faults are temporary (lightning, birds). The breaker opens and recloses automatically after a dead time.
 ```
 
+Why a dead time before reclosing? The fault arc on the line (not in the breaker) also needs time for its hot, ionised air to cool and drift away. Reclose too soon and the fault simply strikes again.
+
 ## How the exam asks it
 
 ```remember
 - AC arcs are put out at a **current zero**; the gap must then recover faster than the voltage rises.
 - RRRV $\approx$ peak restriking voltage ÷ time; natural frequency $f_n = 1/(2\pi\sqrt{LC})$.
 - Peak restriking voltage up to **2 ×** peak recovery voltage.
-- **Current chopping** (breaking small inductive currents early) causes overvoltage; cured with resistance switching.
+- **Current chopping** (breaking small inductive currents early) causes overvoltage $i\sqrt{L/C}$; cured with resistance switching.
 - High resistance method (DC breakers, low-voltage); low resistance / current zero method (AC high-voltage).
 ```
 
 **Typical GATE-style question:** *"In a circuit breaker, the arc is interrupted at…"* **A natural current zero.**
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps16-arc') AND cs.slug = 'main'), 'c-ps16-contacts', '<svg xmlns="http://www.w3.org/2000/svg" width="540" viewBox="0 0 540 240">
+<line x1="20.0" y1="120.0" x2="100.0" y2="120.0" stroke="currentColor" stroke-width="3"/>
+<rect x="100.0" y="95.0" width="100.0" height="50.0" rx="0" stroke="currentColor" stroke-width="2" fill="#8a8f98" fill-opacity="0.25"/>
+<rect x="320.0" y="95.0" width="100.0" height="50.0" rx="0" stroke="currentColor" stroke-width="2" fill="#8a8f98" fill-opacity="0.25"/>
+<line x1="420.0" y1="120.0" x2="520.0" y2="120.0" stroke="currentColor" stroke-width="3"/>
+<text x="150.0" y="85.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">fixed contact</text>
+<text x="370.0" y="85.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">moving contact</text>
+<line x1="430.0" y1="160.0" x2="491.0" y2="160.0" stroke="currentColor" stroke-width="2"/><polygon points="500.0,160.0 491.0,164.1 491.0,155.9" fill="currentColor"/>
+<text x="465.0" y="180.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">pulled apart</text>
+<polyline points="200.0,120.0 203.0,120.2 206.0,120.6 209.0,121.4 212.0,122.2 215.0,123.2 218.0,124.0 221.0,124.7 224.0,125.0 227.0,125.0 230.0,124.5 233.0,123.6 236.0,122.2 239.0,120.6 242.0,118.7 245.0,116.8 248.0,115.0 251.0,113.3 254.0,112.1 257.0,111.3 260.0,111.0 263.0,111.3 266.0,112.1 269.0,113.3 272.0,115.0 275.0,116.8 278.0,118.7 281.0,120.6 284.0,122.2 287.0,123.6 290.0,124.5 293.0,125.0 296.0,125.0 299.0,124.7 302.0,124.0 305.0,123.2 308.0,122.2 311.0,121.4 314.0,120.6 317.0,120.2 320.0,120.0" fill="none" stroke="#d9822b" stroke-width="5" stroke-linejoin="round"/>
+<polyline points="200.0,120.0 203.0,120.2 206.0,120.6 209.0,121.4 212.0,122.2 215.0,123.2 218.0,124.0 221.0,124.7 224.0,125.0 227.0,125.0 230.0,124.5 233.0,123.6 236.0,122.2 239.0,120.6 242.0,118.7 245.0,116.8 248.0,115.0 251.0,113.3 254.0,112.1 257.0,111.3 260.0,111.0 263.0,111.3 266.0,112.1 269.0,113.3 272.0,115.0 275.0,116.8 278.0,118.7 281.0,120.6 284.0,122.2 287.0,123.6 290.0,124.5 293.0,125.0 296.0,125.0 299.0,124.7 302.0,124.0 305.0,123.2 308.0,122.2 311.0,121.4 314.0,120.6 317.0,120.2 320.0,120.0" fill="none" stroke="#e5484d" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="220.0" y="100.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">+</text>
+<text x="250.0" y="142.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">−</text>
+<text x="275.0" y="98.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">+</text>
+<text x="300.0" y="140.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">−</text>
+<text x="238.0" y="128.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">−</text>
+<text x="288.0" y="112.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">+</text>
+<text x="260.0" y="72.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">arc</text>
+<text x="270.0" y="210.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">the hot gap is full of ions and electrons, so current keeps flowing through it</text>
+<text x="270.0" y="227.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">the breaker''s real job is to remove them and keep them away</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps16-arc') AND cs.slug = 'main'), 'c-ps16-race', '<svg xmlns="http://www.w3.org/2000/svg" width="780" viewBox="0 0 780 290">
+<line x1="70.0" y1="260.0" x2="597.0" y2="260.0" stroke="currentColor" stroke-width="1.4"/><polygon points="606.0,260.0 597.0,264.1 597.0,255.9" fill="currentColor"/>
+<line x1="70.0" y1="266.0" x2="70.0" y2="45.0" stroke="currentColor" stroke-width="1.4"/><polygon points="70.0,36.0 74.0,45.0 66.0,45.0" fill="currentColor"/>
+<text x="610.0" y="264.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">time after current zero</text>
+<text x="76.0" y="34.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">voltage</text>
+<polyline points="70.0,260.0 71.7,257.9 73.5,255.8 75.2,253.7 76.9,251.7 78.7,249.7 80.4,247.7 82.1,245.7 83.9,243.8 85.6,241.8 87.3,239.9 89.1,238.0 90.8,236.2 92.5,234.3 94.3,232.5 96.0,230.7 97.7,228.9 99.5,227.1 101.2,225.4 102.9,223.7 104.7,222.0 106.4,220.3 108.1,218.6 109.9,216.9 111.6,215.3 113.3,213.7 115.1,212.1 116.8,210.5 118.5,209.0 120.3,207.4 122.0,205.9 123.7,204.4 125.5,202.9 127.2,201.4 128.9,199.9 130.7,198.5 132.4,197.1 134.1,195.6 135.9,194.2 137.6,192.9 139.3,191.5 141.1,190.1 142.8,188.8 144.5,187.5 146.3,186.2 148.0,184.9 149.7,183.6 151.5,182.3 153.2,181.1 154.9,179.8 156.7,178.6 158.4,177.4 160.1,176.2 161.9,175.0 163.6,173.9 165.3,172.7 167.1,171.6 168.8,170.4 170.5,169.3 172.3,168.2 174.0,167.1 175.7,166.0 177.5,165.0 179.2,163.9 180.9,162.8 182.7,161.8 184.4,160.8 186.1,159.8 187.9,158.8 189.6,157.8 191.3,156.8 193.1,155.8 194.8,154.9 196.5,153.9 198.3,153.0 200.0,152.1 201.7,151.1 203.5,150.2 205.2,149.3 206.9,148.5 208.7,147.6 210.4,146.7 212.1,145.9 213.9,145.0 215.6,144.2 217.3,143.3 219.1,142.5 220.8,141.7 222.5,140.9 224.3,140.1 226.0,139.3 227.7,138.5 229.5,137.8 231.2,137.0 232.9,136.3 234.7,135.5 236.4,134.8 238.1,134.1 239.9,133.3 241.6,132.6 243.3,131.9 245.1,131.2 246.8,130.6 248.5,129.9 250.3,129.2 252.0,128.5 253.7,127.9 255.5,127.2 257.2,126.6 258.9,126.0 260.7,125.3 262.4,124.7 264.1,124.1 265.9,123.5 267.6,122.9 269.3,122.3 271.1,121.7 272.8,121.1 274.5,120.5 276.3,120.0 278.0,119.4 279.7,118.9 281.5,118.3 283.2,117.8 284.9,117.2 286.7,116.7 288.4,116.2 290.1,115.6 291.9,115.1 293.6,114.6 295.3,114.1 297.1,113.6 298.8,113.1 300.5,112.6 302.3,112.2 304.0,111.7 305.7,111.2 307.5,110.8 309.2,110.3 310.9,109.8 312.7,109.4 314.4,108.9 316.1,108.5 317.9,108.1 319.6,107.6 321.3,107.2 323.1,106.8 324.8,106.4 326.5,106.0 328.3,105.6 330.0,105.1 331.7,104.8 333.5,104.4 335.2,104.0 336.9,103.6 338.7,103.2 340.4,102.8 342.1,102.5 343.9,102.1 345.6,101.7 347.3,101.4 349.1,101.0 350.8,100.6 352.5,100.3 354.3,100.0 356.0,99.6 357.7,99.3 359.5,98.9 361.2,98.6 362.9,98.3 364.7,98.0 366.4,97.6 368.1,97.3 369.9,97.0 371.6,96.7 373.3,96.4 375.1,96.1 376.8,95.8 378.5,95.5 380.3,95.2 382.0,94.9 383.7,94.6 385.5,94.4 387.2,94.1 388.9,93.8 390.7,93.5 392.4,93.3 394.1,93.0 395.9,92.7 397.6,92.5 399.3,92.2 401.1,92.0 402.8,91.7 404.5,91.5 406.3,91.2 408.0,91.0 409.7,90.7 411.5,90.5 413.2,90.2 414.9,90.0 416.7,89.8 418.4,89.6 420.1,89.3 421.9,89.1 423.6,88.9 425.3,88.7 427.1,88.4 428.8,88.2 430.5,88.0 432.3,87.8 434.0,87.6 435.7,87.4 437.5,87.2 439.2,87.0 440.9,86.8 442.7,86.6 444.4,86.4 446.1,86.2 447.9,86.0 449.6,85.8 451.3,85.7 453.1,85.5 454.8,85.3 456.5,85.1 458.3,84.9 460.0,84.8 461.7,84.6 463.5,84.4 465.2,84.2 466.9,84.1 468.7,83.9 470.4,83.8 472.1,83.6 473.9,83.4 475.6,83.3 477.3,83.1 479.1,83.0 480.8,82.8 482.5,82.7 484.3,82.5 486.0,82.4 487.7,82.2 489.5,82.1 491.2,81.9 492.9,81.8 494.7,81.6 496.4,81.5 498.1,81.4 499.9,81.2 501.6,81.1 503.3,81.0 505.1,80.8 506.8,80.7 508.5,80.6 510.3,80.4 512.0,80.3 513.7,80.2 515.5,80.1 517.2,80.0 518.9,79.8 520.7,79.7 522.4,79.6 524.1,79.5 525.9,79.4 527.6,79.3 529.3,79.1 531.1,79.0 532.8,78.9 534.5,78.8 536.3,78.7 538.0,78.6 539.7,78.5 541.5,78.4 543.2,78.3 544.9,78.2 546.7,78.1 548.4,78.0 550.1,77.9 551.9,77.8 553.6,77.7 555.3,77.6 557.1,77.5 558.8,77.4 560.5,77.3 562.3,77.2 564.0,77.1 565.7,77.0 567.5,77.0 569.2,76.9 570.9,76.8 572.7,76.7 574.4,76.6 576.1,76.5 577.9,76.5 579.6,76.4 581.3,76.3 583.1,76.2 584.8,76.1 586.5,76.1 588.3,76.0 590.0,75.9" fill="none" stroke="#1f9d55" stroke-width="3" stroke-linejoin="round"/>
+<text x="564.0" y="67.1" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">strength of the gap</text>
+<polyline points="70.0,260.0 71.7,259.8 73.5,259.6 75.2,259.4 76.9,259.1 78.7,258.8 80.4,258.5 82.1,258.2 83.9,257.9 85.6,257.5 87.3,257.2 89.1,256.8 90.8,256.4 92.5,256.0 94.3,255.5 96.0,255.1 97.7,254.6 99.5,254.1 101.2,253.6 102.9,253.1 104.7,252.6 106.4,252.0 108.1,251.5 109.9,250.9 111.6,250.3 113.3,249.7 115.1,249.1 116.8,248.4 118.5,247.8 120.3,247.1 122.0,246.4 123.7,245.7 125.5,245.0 127.2,244.3 128.9,243.6 130.7,242.8 132.4,242.1 134.1,241.3 135.9,240.6 137.6,239.8 139.3,239.0 141.1,238.2 142.8,237.4 144.5,236.5 146.3,235.7 148.0,234.9 149.7,234.0 151.5,233.2 153.2,232.3 154.9,231.4 156.7,230.6 158.4,229.7 160.1,228.8 161.9,227.9 163.6,227.0 165.3,226.1 167.1,225.2 168.8,224.2 170.5,223.3 172.3,222.4 174.0,221.5 175.7,220.5 177.5,219.6 179.2,218.6 180.9,217.7 182.7,216.8 184.4,215.8 186.1,214.9 187.9,213.9 189.6,213.0 191.3,212.0 193.1,211.0 194.8,210.1 196.5,209.1 198.3,208.2 200.0,207.2 201.7,206.3 203.5,205.3 205.2,204.4 206.9,203.4 208.7,202.5 210.4,201.5 212.1,200.6 213.9,199.6 215.6,198.7 217.3,197.8 219.1,196.9 220.8,195.9 222.5,195.0 224.3,194.1 226.0,193.2 227.7,192.3 229.5,191.4 231.2,190.5 232.9,189.6 234.7,188.7 236.4,187.8 238.1,187.0 239.9,186.1 241.6,185.2 243.3,184.4 245.1,183.6 246.8,182.7 248.5,181.9 250.3,181.1 252.0,180.3 253.7,179.5 255.5,178.7 257.2,177.9 258.9,177.1 260.7,176.3 262.4,175.6 264.1,174.8 265.9,174.1 267.6,173.4 269.3,172.7 271.1,172.0 272.8,171.3 274.5,170.6 276.3,169.9 278.0,169.2 279.7,168.6 281.5,168.0 283.2,167.3 284.9,166.7 286.7,166.1 288.4,165.5 290.1,164.9 291.9,164.4 293.6,163.8 295.3,163.2 297.1,162.7 298.8,162.2 300.5,161.7 302.3,161.2 304.0,160.7 305.7,160.2 307.5,159.8 309.2,159.3 310.9,158.9 312.7,158.5 314.4,158.1 316.1,157.7 317.9,157.3 319.6,156.9 321.3,156.6 323.1,156.3 324.8,155.9 326.5,155.6 328.3,155.3 330.0,155.0 331.7,154.8 333.5,154.5 335.2,154.3 336.9,154.0 338.7,153.8 340.4,153.6 342.1,153.4 343.9,153.2 345.6,153.1 347.3,152.9 349.1,152.8 350.8,152.7 352.5,152.6 354.3,152.5 356.0,152.4 357.7,152.3 359.5,152.2 361.2,152.2 362.9,152.2 364.7,152.1 366.4,152.1 368.1,152.1 369.9,152.2 371.6,152.2 373.3,152.2 375.1,152.3 376.8,152.4 378.5,152.5 380.3,152.5 382.0,152.7 383.7,152.8 385.5,152.9 387.2,153.0 388.9,153.2 390.7,153.4 392.4,153.5 394.1,153.7 395.9,153.9 397.6,154.1 399.3,154.4 401.1,154.6 402.8,154.8 404.5,155.1 406.3,155.4 408.0,155.6 409.7,155.9 411.5,156.2 413.2,156.5 414.9,156.8 416.7,157.2 418.4,157.5 420.1,157.8 421.9,158.2 423.6,158.5 425.3,158.9 427.1,159.3 428.8,159.7 430.5,160.1 432.3,160.5 434.0,160.9 435.7,161.3 437.5,161.7 439.2,162.2 440.9,162.6 442.7,163.1 444.4,163.5 446.1,164.0 447.9,164.4 449.6,164.9 451.3,165.4 453.1,165.9 454.8,166.4 456.5,166.9 458.3,167.4 460.0,167.9 461.7,168.4 463.5,168.9 465.2,169.4 466.9,170.0 468.7,170.5 470.4,171.0 472.1,171.6 473.9,172.1 475.6,172.7 477.3,173.2 479.1,173.8 480.8,174.3 482.5,174.9 484.3,175.5 486.0,176.0 487.7,176.6 489.5,177.2 491.2,177.7 492.9,178.3 494.7,178.9 496.4,179.5 498.1,180.0 499.9,180.6 501.6,181.2 503.3,181.8 505.1,182.3 506.8,182.9 508.5,183.5 510.3,184.1 512.0,184.7 513.7,185.2 515.5,185.8 517.2,186.4 518.9,187.0 520.7,187.5 522.4,188.1 524.1,188.7 525.9,189.3 527.6,189.8 529.3,190.4 531.1,191.0 532.8,191.5 534.5,192.1 536.3,192.6 538.0,193.2 539.7,193.7 541.5,194.3 543.2,194.8 544.9,195.4 546.7,195.9 548.4,196.4 550.1,197.0 551.9,197.5 553.6,198.0 555.3,198.5 557.1,199.0 558.8,199.5 560.5,200.0 562.3,200.5 564.0,201.0 565.7,201.5 567.5,202.0 569.2,202.5 570.9,202.9 572.7,203.4 574.4,203.9 576.1,204.3 577.9,204.8 579.6,205.2 581.3,205.6 583.1,206.1 584.8,206.5 586.5,206.9 588.3,207.3 590.0,207.7" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="356.0" y="207.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">slow restriking voltage: arc stays out</text>
+<polyline points="70.0,260.0 70.2,260.0 70.4,260.0 70.5,260.0 70.7,260.0 70.9,260.0 71.1,260.0 71.3,260.0 71.5,259.9 71.6,259.9 71.8,259.9 72.0,259.9 72.2,259.9 72.4,259.8 72.5,259.8 72.7,259.8 72.9,259.8 73.1,259.7 73.3,259.7 73.5,259.7 73.6,259.6 73.8,259.6 74.0,259.6 74.2,259.5 74.4,259.5 74.5,259.4 74.7,259.4 74.9,259.3 75.1,259.3 75.3,259.2 75.5,259.2 75.6,259.1 75.8,259.1 76.0,259.0 76.2,258.9 76.4,258.9 76.6,258.8 76.7,258.7 76.9,258.7 77.1,258.6 77.3,258.5 77.5,258.5 77.6,258.4 77.8,258.3 78.0,258.2 78.2,258.1 78.4,258.1 78.6,258.0 78.7,257.9 78.9,257.8 79.1,257.7 79.3,257.6 79.5,257.5 79.6,257.4 79.8,257.3 80.0,257.2 80.2,257.1 80.4,257.0 80.6,256.9 80.7,256.8 80.9,256.7 81.1,256.6 81.3,256.5 81.5,256.4 81.6,256.2 81.8,256.1 82.0,256.0 82.2,255.9 82.4,255.8 82.6,255.6 82.7,255.5 82.9,255.4 83.1,255.3 83.3,255.1 83.5,255.0 83.7,254.9 83.8,254.7 84.0,254.6 84.2,254.4 84.4,254.3 84.6,254.2 84.7,254.0 84.9,253.9 85.1,253.7 85.3,253.6 85.5,253.4 85.7,253.3 85.8,253.1 86.0,252.9 86.2,252.8 86.4,252.6 86.6,252.5 86.7,252.3 86.9,252.1 87.1,252.0 87.3,251.8 87.5,251.6 87.7,251.4 87.8,251.3 88.0,251.1 88.2,250.9 88.4,250.7 88.6,250.6 88.7,250.4 88.9,250.2 89.1,250.0 89.3,249.8 89.5,249.6 89.7,249.4 89.8,249.2 90.0,249.0 90.2,248.8 90.4,248.7 90.6,248.5 90.7,248.3 90.9,248.0 91.1,247.8 91.3,247.6 91.5,247.4 91.7,247.2 91.8,247.0 92.0,246.8 92.2,246.6 92.4,246.4 92.6,246.2 92.8,245.9 92.9,245.7 93.1,245.5 93.3,245.3 93.5,245.0 93.7,244.8 93.8,244.6 94.0,244.4 94.2,244.1 94.4,243.9 94.6,243.7 94.8,243.4 94.9,243.2 95.1,243.0 95.3,242.7 95.5,242.5 95.7,242.2 95.8,242.0 96.0,241.7 96.2,241.5 96.4,241.2 96.6,241.0 96.8,240.7 96.9,240.5 97.1,240.2 97.3,240.0 97.5,239.7 97.7,239.5 97.8,239.2 98.0,238.9 98.2,238.7 98.4,238.4 98.6,238.1 98.8,237.9 98.9,237.6 99.1,237.3 99.3,237.1 99.5,236.8 99.7,236.5 99.8,236.2 100.0,235.9 100.2,235.7 100.4,235.4 100.6,235.1 100.8,234.8 100.9,234.5 101.1,234.3 101.3,234.0 101.5,233.7 101.7,233.4 101.8,233.1 102.0,232.8 102.2,232.5 102.4,232.2 102.6,231.9 102.8,231.6 102.9,231.3 103.1,231.0 103.3,230.7 103.5,230.4 103.7,230.1 103.9,229.8 104.0,229.5 104.2,229.2 104.4,228.9 104.6,228.6 104.8,228.3 104.9,227.9 105.1,227.6 105.3,227.3 105.5,227.0 105.7,226.7 105.9,226.4 106.0,226.0 106.2,225.7 106.4,225.4 106.6,225.1 106.8,224.7 106.9,224.4 107.1,224.1 107.3,223.8 107.5,223.4 107.7,223.1 107.9,222.8 108.0,222.4 108.2,222.1 108.4,221.8 108.6,221.4 108.8,221.1 108.9,220.7 109.1,220.4 109.3,220.1 109.5,219.7 109.7,219.4 109.9,219.0 110.0,218.7 110.2,218.3 110.4,218.0 110.6,217.7 110.8,217.3 111.0,217.0 111.1,216.6 111.3,216.2 111.5,215.9 111.7,215.5 111.9,215.2 112.0,214.8 112.2,214.5 112.4,214.1 112.6,213.8 112.8,213.4 113.0,213.0 113.1,212.7 113.3,212.3 113.5,211.9 113.7,211.6 113.9,211.2 114.0,210.8 114.2,210.5 114.4,210.1 114.6,209.7 114.8,209.4 115.0,209.0 115.1,208.6 115.3,208.3 115.5,207.9 115.7,207.5 115.9,207.1 116.0,206.8 116.2,206.4 116.4,206.0 116.6,205.6 116.8,205.2 117.0,204.9 117.1,204.5 117.3,204.1 117.5,203.7 117.7,203.3 117.9,202.9 118.0,202.6 118.2,202.2 118.4,201.8 118.6,201.4 118.8,201.0 119.0,200.6 119.1,200.2 119.3,199.9 119.5,199.5 119.7,199.1 119.9,198.7 120.1,198.3 120.2,197.9 120.4,197.5 120.6,197.1 120.8,196.7 121.0,196.3 121.1,195.9 121.3,195.5 121.5,195.1 121.7,194.7 121.9,194.3 122.1,193.9 122.2,193.5 122.4,193.1 122.6,192.7 122.8,192.3 123.0,191.9 123.1,191.5 123.3,191.1 123.5,190.7 123.7,190.3 123.9,189.9 124.1,189.5 124.2,189.1 124.4,188.7 124.6,188.3" fill="none" stroke="#e5484d" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="114.2" cy="210.5" r="6" fill="#e5484d"/>
+<text x="90.0" y="60.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">fast restriking voltage overtakes</text>
+<text x="90.0" y="76.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">the gap: arc strikes again</text>
+<line x1="130.0" y1="84.0" x2="117.2" y2="193.6" stroke="#e5484d" stroke-width="1.4"/><polygon points="116.2,202.5 113.2,193.1 121.3,194.1" fill="#e5484d"/>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps16-arc') AND cs.slug = 'main'), 'c-ps16-trvckt', '<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 240">
+<circle cx="50.0" cy="135.0" r="18.0" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M 41.0 135.0 q 4.5 -8 9 0 t 9 0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<line x1="50.0" y1="70.0" x2="50.0" y2="117.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="50.0" y1="153.0" x2="50.0" y2="200.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="50.0" y1="70.0" x2="100.0" y2="70.0" stroke="currentColor" stroke-width="1.6"/>
+<path d="M 100.0 70.0 a 10.0 10.0 0 0 1 20.0 0 a 10.0 10.0 0 0 1 20.0 0 a 10.0 10.0 0 0 1 20.0 0 a 10.0 10.0 0 0 1 20.0 0 " stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="140.0" y="52.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">L (source)</text>
+<line x1="180.0" y1="70.0" x2="260.0" y2="70.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="230.0" cy="70.0" r="4" fill="currentColor"/>
+<line x1="230.0" y1="70.0" x2="230.0" y2="128.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="218.0" y1="130.0" x2="242.0" y2="130.0" stroke="currentColor" stroke-width="2"/><line x1="218.0" y1="140.0" x2="242.0" y2="140.0" stroke="currentColor" stroke-width="2"/>
+<line x1="230.0" y1="142.0" x2="230.0" y2="200.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="212.0" y="140.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-weight="bold">C</text>
+<polyline points="260.0,70.0 290.0,54.0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="260.0" cy="70.0" r="3.5" fill="currentColor"/>
+<circle cx="300.0" cy="70.0" r="3.5" fill="currentColor"/>
+<text x="280.0" y="44.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">breaker</text>
+<line x1="300.0" y1="70.0" x2="340.0" y2="70.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="340.0" y1="70.0" x2="340.0" y2="110.0" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="340.0,110.0 330.0,126.0 348.0,134.0 340.0,150.0" fill="none" stroke="#e5484d" stroke-width="2.6" stroke-linejoin="round"/>
+<line x1="340.0" y1="150.0" x2="340.0" y2="200.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="50.0" y1="200.0" x2="340.0" y2="200.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="340.0" y="220.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">fault</text>
+<text x="50.0" y="220.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">e = Vm at current zero</text>
+<line x1="400.0" y1="200.0" x2="647.0" y2="200.0" stroke="currentColor" stroke-width="1.4"/><polygon points="656.0,200.0 647.0,204.1 647.0,195.9" fill="currentColor"/>
+<line x1="400.0" y1="206.0" x2="400.0" y2="55.0" stroke="currentColor" stroke-width="1.4"/><polygon points="400.0,46.0 404.1,55.0 395.9,55.0" fill="currentColor"/>
+<text x="660.0" y="204.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="406.0" y="44.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">v across contacts</text>
+<line x1="400.0" y1="136.4" x2="640.0" y2="136.4" stroke="#8a8f98" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="396.0" y="140.4" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">Vm</text>
+<text x="396.0" y="76.7" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">2Vm</text>
+<polyline points="400.0,200.0 400.8,200.0 401.6,199.9 402.4,199.7 403.2,199.5 404.0,199.2 404.8,198.9 405.6,198.5 406.4,198.0 407.2,197.5 408.0,196.9 408.8,196.2 409.6,195.5 410.4,194.8 411.2,193.9 412.0,193.1 412.8,192.1 413.6,191.1 414.4,190.1 415.2,189.0 416.0,187.8 416.8,186.6 417.6,185.4 418.4,184.1 419.2,182.8 420.0,181.4 420.8,179.9 421.6,178.4 422.4,176.9 423.2,175.4 424.0,173.8 424.8,172.1 425.6,170.5 426.4,168.8 427.2,167.0 428.0,165.3 428.8,163.5 429.6,161.6 430.4,159.8 431.2,157.9 432.0,156.0 432.8,154.1 433.6,152.2 434.4,150.2 435.2,148.3 436.0,146.3 436.8,144.3 437.6,142.4 438.4,140.4 439.2,138.4 440.0,136.4 440.8,134.4 441.6,132.4 442.4,130.4 443.2,128.4 444.0,126.4 444.8,124.4 445.6,122.5 446.4,120.5 447.2,118.6 448.0,116.7 448.8,114.8 449.6,112.9 450.4,111.1 451.2,109.3 452.0,107.5 452.8,105.7 453.6,104.0 454.4,102.3 455.2,100.6 456.0,99.0 456.8,97.4 457.6,95.8 458.4,94.3 459.2,92.8 460.0,91.4 460.8,90.0 461.6,88.6 462.4,87.3 463.2,86.1 464.0,84.9 464.8,83.7 465.6,82.6 466.4,81.6 467.2,80.6 468.0,79.7 468.8,78.8 469.6,78.0 470.4,77.2 471.2,76.5 472.0,75.8 472.8,75.3 473.6,74.7 474.4,74.3 475.2,73.9 476.0,73.5 476.8,73.2 477.6,73.0 478.4,72.9 479.2,72.8 480.0,72.7 480.8,72.8 481.6,72.9 482.4,73.0 483.2,73.2 484.0,73.5 484.8,73.9 485.6,74.3 486.4,74.7 487.2,75.3 488.0,75.8 488.8,76.5 489.6,77.2 490.4,78.0 491.2,78.8 492.0,79.7 492.8,80.6 493.6,81.6 494.4,82.6 495.2,83.7 496.0,84.9 496.8,86.1 497.6,87.3 498.4,88.6 499.2,90.0 500.0,91.4 500.8,92.8 501.6,94.3 502.4,95.8 503.2,97.4 504.0,99.0 504.8,100.6 505.6,102.3 506.4,104.0 507.2,105.7 508.0,107.5 508.8,109.3 509.6,111.1 510.4,112.9 511.2,114.8 512.0,116.7 512.8,118.6 513.6,120.5 514.4,122.5 515.2,124.4 516.0,126.4 516.8,128.4 517.6,130.4 518.4,132.4 519.2,134.4 520.0,136.4 520.8,138.4 521.6,140.4 522.4,142.4 523.2,144.3 524.0,146.3 524.8,148.3 525.6,150.2 526.4,152.2 527.2,154.1 528.0,156.0 528.8,157.9 529.6,159.8 530.4,161.6 531.2,163.5 532.0,165.3 532.8,167.0 533.6,168.8 534.4,170.5 535.2,172.1 536.0,173.8 536.8,175.4 537.6,176.9 538.4,178.4 539.2,179.9 540.0,181.4 540.8,182.8 541.6,184.1 542.4,185.4 543.2,186.6 544.0,187.8 544.8,189.0 545.6,190.1 546.4,191.1 547.2,192.1 548.0,193.1 548.8,193.9 549.6,194.8 550.4,195.5 551.2,196.2 552.0,196.9 552.8,197.5 553.6,198.0 554.4,198.5 555.2,198.9 556.0,199.2 556.8,199.5 557.6,199.7 558.4,199.9 559.2,200.0 560.0,200.0 560.8,200.0 561.6,199.9 562.4,199.7 563.2,199.5 564.0,199.2 564.8,198.9 565.6,198.5 566.4,198.0 567.2,197.5 568.0,196.9 568.8,196.2 569.6,195.5 570.4,194.8 571.2,193.9 572.0,193.1 572.8,192.1 573.6,191.1 574.4,190.1 575.2,189.0 576.0,187.8 576.8,186.6 577.6,185.4 578.4,184.1 579.2,182.8 580.0,181.4 580.8,179.9 581.6,178.4 582.4,176.9 583.2,175.4 584.0,173.8 584.8,172.1 585.6,170.5 586.4,168.8 587.2,167.0 588.0,165.3 588.8,163.5 589.6,161.6 590.4,159.8 591.2,157.9 592.0,156.0 592.8,154.1 593.6,152.2 594.4,150.2 595.2,148.3 596.0,146.3 596.8,144.3 597.6,142.4 598.4,140.4 599.2,138.4 600.0,136.4 600.8,134.4 601.6,132.4 602.4,130.4 603.2,128.4 604.0,126.4 604.8,124.4 605.6,122.5 606.4,120.5 607.2,118.6 608.0,116.7 608.8,114.8 609.6,112.9 610.4,111.1 611.2,109.3 612.0,107.5 612.8,105.7 613.6,104.0 614.4,102.3 615.2,100.6 616.0,99.0 616.8,97.4 617.6,95.8 618.4,94.3 619.2,92.8 620.0,91.4 620.8,90.0 621.6,88.6 622.4,87.3 623.2,86.1 624.0,84.9 624.8,83.7 625.6,82.6 626.4,81.6 627.2,80.6 628.0,79.7 628.8,78.8 629.6,78.0 630.4,77.2 631.2,76.5 632.0,75.8 632.8,75.3 633.6,74.7 634.4,74.3 635.2,73.9 636.0,73.5 636.8,73.2 637.6,73.0 638.4,72.9 639.2,72.8 640.0,72.7" fill="none" stroke="#e5484d" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="486.0" y="66.7" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">peak 2Vm</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps16-arc') AND cs.slug = 'main'), 'c-ps16-restrike', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 300">
 <line x1="50.0" y1="172.6" x2="620.5" y2="172.6" stroke="currentColor" stroke-width="1.2"/>
 <polygon points="622.5,172.6 616.5,169.6 616.5,175.6" fill="currentColor"/>
@@ -13038,25 +13174,54 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="305.4" y="32.1" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">restriking voltage: oscillates about the recovery voltage</text>
 <text x="305.4" y="53.1" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">its steepest rise is the RRRV (kV/µs)</text>
 </svg>
-', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps16-arc') AND cs.slug = 'main'), 'c-ps16-chop', '<svg xmlns="http://www.w3.org/2000/svg" width="680" viewBox="0 0 680 290">
+<line x1="60.0" y1="150.0" x2="627.0" y2="150.0" stroke="currentColor" stroke-width="1.4"/><polygon points="636.0,150.0 627.0,154.1 627.0,145.9" fill="currentColor"/>
+<line x1="60.0" y1="260.0" x2="60.0" y2="39.0" stroke="currentColor" stroke-width="1.4"/><polygon points="60.0,30.0 64.0,39.0 56.0,39.0" fill="currentColor"/>
+<text x="640.0" y="154.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<polyline points="60.0,150.0 60.7,149.7 61.5,149.4 62.2,149.0 63.0,148.7 63.7,148.4 64.5,148.1 65.2,147.7 66.0,147.4 66.7,147.1 67.5,146.8 68.2,146.5 69.0,146.1 69.7,145.8 70.5,145.5 71.2,145.2 71.9,144.9 72.7,144.5 73.4,144.2 74.2,143.9 74.9,143.6 75.7,143.3 76.4,142.9 77.2,142.6 77.9,142.3 78.7,142.0 79.4,141.7 80.2,141.4 80.9,141.1 81.7,140.7 82.4,140.4 83.1,140.1 83.9,139.8 84.6,139.5 85.4,139.2 86.1,138.9 86.9,138.6 87.6,138.3 88.4,137.9 89.1,137.6 89.9,137.3 90.6,137.0 91.4,136.7 92.1,136.4 92.9,136.1 93.6,135.8 94.3,135.5 95.1,135.2 95.8,134.9 96.6,134.6 97.3,134.3 98.1,134.0 98.8,133.8 99.6,133.5 100.3,133.2 101.1,132.9 101.8,132.6 102.6,132.3 103.3,132.0 104.1,131.7 104.8,131.5 105.5,131.2 106.3,130.9 107.0,130.6 107.8,130.3 108.5,130.1 109.3,129.8 110.0,129.5 110.8,129.2 111.5,129.0 112.3,128.7 113.0,128.4 113.8,128.2 114.5,127.9 115.3,127.6 116.0,127.4 116.7,127.1 117.5,126.9 118.2,126.6 119.0,126.3 119.7,126.1 120.5,125.8 121.2,125.6 122.0,125.3 122.7,125.1 123.5,124.8 124.2,124.6 125.0,124.4 125.7,124.1 126.5,123.9 127.2,123.6 127.9,123.4 128.7,123.2 129.4,122.9 130.2,122.7 130.9,122.5 131.7,122.3 132.4,122.0 133.2,121.8 133.9,121.6 134.7,121.4 135.4,121.2 136.2,121.0 136.9,120.8 137.7,120.5 138.4,120.3 139.1,120.1 139.9,119.9 140.6,119.7 141.4,119.5 142.1,119.3 142.9,119.1 143.6,118.9 144.4,118.8 145.1,118.6 145.9,118.4 146.6,118.2 147.4,118.0 148.1,117.8 148.9,117.7 149.6,117.5 150.3,117.3 151.1,117.2 151.8,117.0 152.6,116.8 153.3,116.7 154.1,116.5 154.8,116.3 155.6,116.2 156.3,116.0 157.1,115.9 157.8,115.7 158.6,115.6 159.3,115.4 160.1,115.3 160.8,115.2 161.5,115.0 162.3,114.9 163.0,114.8 163.8,114.6 164.5,114.5 165.3,114.4 166.0,114.3 166.8,114.1 167.5,114.0 168.3,113.9 169.0,113.8 169.8,113.7 170.5,113.6 171.3,113.5 172.0,113.4 172.7,113.3 173.5,113.2 174.2,113.1 175.0,113.0 175.7,112.9 176.5,112.8 177.2,112.7 178.0,112.7 178.7,112.6 179.5,112.5 180.2,112.4 181.0,112.4 181.7,112.3 182.5,112.2 183.2,112.2 183.9,112.1 184.7,112.1 185.4,112.0 186.2,112.0 186.9,111.9 187.7,111.9 188.4,111.8 189.2,111.8 189.9,111.7 190.7,111.7 191.4,111.7 192.2,111.6 192.9,111.6 193.7,111.6 194.4,111.6 195.1,111.6 195.9,111.5 196.6,111.5 197.4,111.5 198.1,111.5 198.9,111.5 199.6,111.5 200.4,111.5 201.1,111.5 201.9,111.5 202.6,111.5 203.4,111.5 204.1,111.5 204.9,111.6 205.6,111.6 206.3,111.6 207.1,111.6 207.8,111.6 208.6,111.7 209.3,111.7 210.1,111.7 210.8,111.8 211.6,111.8 212.3,111.9 213.1,111.9 213.8,112.0 214.6,112.0 215.3,112.1 216.1,112.1 216.8,112.2 217.5,112.2 218.3,112.3 219.0,112.4 219.8,112.4 220.5,112.5 221.3,112.6 222.0,112.7 222.8,112.7 223.5,112.8 224.3,112.9 225.0,113.0 225.8,113.1 226.5,113.2 227.3,113.3 228.0,113.4 228.7,113.5 229.5,113.6 230.2,113.7 231.0,113.8 231.7,113.9 232.5,114.0 233.2,114.1 234.0,114.3 234.7,114.4 235.5,114.5 236.2,114.6 237.0,114.8 237.7,114.9 238.5,115.0 239.2,115.2 239.9,115.3 240.7,115.4 241.4,115.6 242.2,115.7 242.9,115.9 243.7,116.0 244.4,116.2 245.2,116.3 245.9,116.5 246.7,116.7 247.4,116.8 248.2,117.0 248.9,117.2 249.7,117.3 250.4,117.5 251.1,117.7 251.9,117.8 252.6,118.0 253.4,118.2 254.1,118.4 254.9,118.6 255.6,118.8 256.4,118.9 257.1,119.1 257.9,119.3 258.6,119.5 259.4,119.7 260.1,119.9 260.9,120.1 261.6,120.3 262.3,120.5 263.1,120.8 263.8,121.0 264.6,121.2 265.3,121.4 266.1,121.6 266.8,121.8 267.6,122.0 268.3,122.3 269.1,122.5 269.8,122.7 270.6,122.9 271.3,123.2 272.1,123.4 272.8,123.6 273.5,123.9 274.3,124.1 275.0,124.4 275.8,124.6 276.5,124.8 277.3,125.1 278.0,125.3 278.8,125.6 279.5,125.8 280.3,126.1 281.0,126.3 281.8,126.6 282.5,126.9 283.3,127.1 284.0,127.4" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="284.0,127.4 284.2,127.4 284.4,127.5 284.6,127.6 284.7,127.6 284.9,127.7 285.1,127.8 285.3,127.8 285.5,127.9 285.7,128.0 285.9,128.0 286.1,128.1 286.2,128.2 286.4,128.2 286.6,128.3 286.8,128.4 287.0,128.4 287.2,128.5 287.4,128.6 287.5,128.6 287.7,128.7 287.9,128.8 288.1,128.8 288.3,128.9 288.5,129.0 288.7,129.0 288.9,129.1 289.0,129.2 289.2,129.2 289.4,129.3 289.6,129.4 289.8,129.4 290.0,129.5 290.2,129.6 290.3,129.6 290.5,129.7 290.7,129.8 290.9,129.8 291.1,129.9 291.3,130.0 291.5,130.1 291.7,130.1 291.8,130.2 292.0,130.3 292.2,130.3 292.4,130.4 292.6,130.5 292.8,130.5 293.0,130.6 293.1,130.7 293.3,130.8 293.5,130.8 293.7,130.9 293.9,131.0 294.1,131.0 294.3,131.1 294.5,131.2 294.6,131.2 294.8,131.3 295.0,131.4 295.2,131.5 295.4,131.5 295.6,131.6 295.8,131.7 295.9,131.7 296.1,131.8 296.3,131.9 296.5,131.9 296.7,132.0 296.9,132.1 297.1,132.2 297.3,132.2 297.4,132.3 297.6,132.4 297.8,132.4 298.0,132.5 298.2,132.6 298.4,132.7 298.6,132.7 298.7,132.8 298.9,132.9 299.1,133.0 299.3,133.0 299.5,133.1 299.7,133.2 299.9,133.2 300.1,133.3 300.2,133.4 300.4,133.5 300.6,133.5 300.8,133.6 301.0,133.7 301.2,133.8 301.4,133.8 301.5,133.9 301.7,134.0 301.9,134.0 302.1,134.1 302.3,134.2 302.5,134.3 302.7,134.3 302.9,134.4 303.0,134.5 303.2,134.6 303.4,134.6 303.6,134.7 303.8,134.8 304.0,134.9 304.2,134.9 304.3,135.0 304.5,135.1 304.7,135.2 304.9,135.2 305.1,135.3 305.3,135.4 305.5,135.5 305.7,135.5 305.8,135.6 306.0,135.7 306.2,135.8 306.4,135.8 306.6,135.9 306.8,136.0 307.0,136.1 307.1,136.1 307.3,136.2 307.5,136.3 307.7,136.4 307.9,136.4 308.1,136.5 308.3,136.6 308.5,136.7 308.6,136.7 308.8,136.8 309.0,136.9 309.2,137.0 309.4,137.0 309.6,137.1 309.8,137.2 309.9,137.3 310.1,137.3 310.3,137.4 310.5,137.5 310.7,137.6 310.9,137.6 311.1,137.7 311.3,137.8 311.4,137.9 311.6,137.9 311.8,138.0 312.0,138.1 312.2,138.2 312.4,138.3 312.6,138.3 312.7,138.4 312.9,138.5 313.1,138.6 313.3,138.6 313.5,138.7 313.7,138.8 313.9,138.9 314.1,138.9 314.2,139.0 314.4,139.1 314.6,139.2 314.8,139.3 315.0,139.3 315.2,139.4 315.4,139.5 315.5,139.6 315.7,139.6 315.9,139.7 316.1,139.8 316.3,139.9 316.5,140.0 316.7,140.0 316.9,140.1 317.0,140.2 317.2,140.3 317.4,140.3 317.6,140.4 317.8,140.5 318.0,140.6 318.2,140.7 318.3,140.7 318.5,140.8 318.7,140.9 318.9,141.0 319.1,141.1 319.3,141.1 319.5,141.2 319.7,141.3 319.8,141.4 320.0,141.4 320.2,141.5 320.4,141.6 320.6,141.7 320.8,141.8 321.0,141.8 321.1,141.9 321.3,142.0 321.5,142.1 321.7,142.2 321.9,142.2 322.1,142.3 322.3,142.4 322.5,142.5 322.6,142.5 322.8,142.6 323.0,142.7 323.2,142.8 323.4,142.9 323.6,142.9 323.8,143.0 323.9,143.1 324.1,143.2 324.3,143.3 324.5,143.3 324.7,143.4 324.9,143.5 325.1,143.6 325.3,143.7 325.4,143.7 325.6,143.8 325.8,143.9 326.0,144.0 326.2,144.1 326.4,144.1 326.6,144.2 326.7,144.3 326.9,144.4 327.1,144.5 327.3,144.5 327.5,144.6 327.7,144.7 327.9,144.8 328.1,144.9 328.2,144.9 328.4,145.0 328.6,145.1 328.8,145.2 329.0,145.3 329.2,145.3 329.4,145.4 329.5,145.5 329.7,145.6 329.9,145.7 330.1,145.7 330.3,145.8 330.5,145.9 330.7,146.0 330.9,146.1 331.0,146.1 331.2,146.2 331.4,146.3 331.6,146.4 331.8,146.5 332.0,146.5 332.2,146.6 332.3,146.7 332.5,146.8 332.7,146.9 332.9,146.9 333.1,147.0 333.3,147.1 333.5,147.2 333.7,147.3 333.8,147.3 334.0,147.4 334.2,147.5 334.4,147.6 334.6,147.7 334.8,147.7 335.0,147.8 335.1,147.9 335.3,148.0 335.5,148.1 335.7,148.1 335.9,148.2 336.1,148.3 336.3,148.4 336.5,148.5 336.6,148.5 336.8,148.6 337.0,148.7 337.2,148.8 337.4,148.9 337.6,149.0 337.8,149.0 337.9,149.1 338.1,149.2 338.3,149.3 338.5,149.4 338.7,149.4 338.9,149.5 339.1,149.6 339.3,149.7 339.4,149.8 339.6,149.8 339.8,149.9 340.0,150.0" fill="none" stroke="#2f6bff" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<line x1="284.0" y1="127.4" x2="284.0" y2="150.0" stroke="#2f6bff" stroke-width="2.4"/>
+<text x="284.0" y="93.5" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">current forced to zero early</text>
+<polyline points="284.0,150.0 284.6,142.8 285.1,135.7 285.7,128.8 286.2,122.1 286.8,115.7 287.4,109.6 287.9,103.7 288.5,98.2 289.0,93.0 289.6,88.2 290.2,83.8 290.7,79.7 291.3,76.1 291.8,72.9 292.4,70.1 293.0,67.8 293.5,65.9 294.1,64.5 294.6,63.5 295.2,62.9 295.8,62.8 296.3,63.1 296.9,63.8 297.4,64.9 298.0,66.4 298.6,68.4 299.1,70.6 299.7,73.3 300.2,76.2 300.8,79.5 301.4,83.1 301.9,86.9 302.5,91.0 303.0,95.3 303.6,99.8 304.2,104.5 304.7,109.3 305.3,114.3 305.8,119.3 306.4,124.4 307.0,129.5 307.5,134.7 308.1,139.8 308.6,144.9 309.2,150.0 309.8,155.0 310.3,159.8 310.9,164.6 311.4,169.1 312.0,173.6 312.6,177.8 313.1,181.8 313.7,185.6 314.2,189.2 314.8,192.5 315.4,195.5 315.9,198.3 316.5,200.8 317.0,203.0 317.6,204.9 318.2,206.5 318.7,207.8 319.3,208.8 319.8,209.5 320.4,209.9 321.0,210.0 321.5,209.8 322.1,209.3 322.6,208.5 323.2,207.4 323.8,206.1 324.3,204.5 324.9,202.7 325.4,200.7 326.0,198.4 326.6,196.0 327.1,193.3 327.7,190.5 328.2,187.6 328.8,184.5 329.4,181.3 329.9,178.0 330.5,174.6 331.0,171.1 331.6,167.6 332.2,164.1 332.7,160.5 333.3,157.0 333.8,153.5 334.4,150.0 335.0,146.6 335.5,143.2 336.1,140.0 336.6,136.8 337.2,133.8 337.8,130.9 338.3,128.1 338.9,125.5 339.4,123.1 340.0,120.8 340.6,118.7 341.1,116.8 341.7,115.1 342.2,113.6 342.8,112.3 343.4,111.2 343.9,110.3 344.5,109.6 345.0,109.1 345.6,108.9 346.2,108.8 346.7,108.9 347.3,109.3 347.8,109.8 348.4,110.5 349.0,111.4 349.5,112.5 350.1,113.8 350.6,115.2 351.2,116.7 351.8,118.4 352.3,120.2 352.9,122.1 353.4,124.2 354.0,126.3 354.6,128.5 355.1,130.8 355.7,133.1 356.2,135.5 356.8,137.9 357.4,140.3 357.9,142.8 358.5,145.2 359.0,147.6 359.6,150.0 360.2,152.3 360.7,154.6 361.3,156.9 361.8,159.0 362.4,161.1 363.0,163.1 363.5,165.0 364.1,166.8 364.6,168.5 365.2,170.1 365.8,171.5 366.3,172.8 366.9,174.0 367.4,175.0 368.0,175.9 368.6,176.7 369.1,177.3 369.7,177.8 370.2,178.1 370.8,178.3 371.4,178.3 371.9,178.2 372.5,178.0 373.0,177.6 373.6,177.1 374.2,176.5 374.7,175.8 375.3,174.9 375.8,173.9 376.4,172.9 377.0,171.7 377.5,170.5 378.1,169.2 378.6,167.8 379.2,166.3 379.8,164.8 380.3,163.2 380.9,161.6 381.4,160.0 382.0,158.3 382.6,156.6 383.1,155.0 383.7,153.3 384.2,151.6 384.8,150.0 385.4,148.4 385.9,146.8 386.5,145.3 387.0,143.8 387.6,142.4 388.2,141.0 388.7,139.7 389.3,138.4 389.8,137.3 390.4,136.2 391.0,135.2 391.5,134.3 392.1,133.5 392.6,132.8 393.2,132.2 393.8,131.7 394.3,131.2 394.9,130.9 395.4,130.7 396.0,130.6 396.6,130.5 397.1,130.6 397.7,130.8 398.2,131.0 398.8,131.4 399.4,131.8 399.9,132.3 400.5,132.9 401.0,133.5 401.6,134.3 402.2,135.1 402.7,135.9 403.3,136.8 403.8,137.8 404.4,138.8 405.0,139.8 405.5,140.9 406.1,142.0 406.6,143.1 407.2,144.3 407.8,145.4 408.3,146.6 408.9,147.7 409.4,148.9 410.0,150.0 410.6,151.1 411.1,152.2 411.7,153.2 412.2,154.3 412.8,155.3 413.4,156.2 413.9,157.1 414.5,157.9 415.0,158.7 415.6,159.5 416.2,160.2 416.7,160.8 417.3,161.3 417.8,161.8 418.4,162.2 419.0,162.6 419.5,162.9 420.1,163.1 420.6,163.3 421.2,163.4 421.8,163.4 422.3,163.3 422.9,163.2 423.4,163.0 424.0,162.8 424.6,162.5 425.1,162.2 425.7,161.8 426.2,161.3 426.8,160.8 427.4,160.3 427.9,159.7 428.5,159.0 429.0,158.4 429.6,157.7 430.2,157.0 430.7,156.2 431.3,155.5 431.8,154.7 432.4,153.9 433.0,153.1 433.5,152.3 434.1,151.6 434.6,150.8 435.2,150.0 435.8,149.2 436.3,148.5 436.9,147.8 437.4,147.1 438.0,146.4 438.6,145.7 439.1,145.1 439.7,144.5 440.2,144.0 440.8,143.5 441.4,143.0 441.9,142.6 442.5,142.2 443.0,141.9 443.6,141.6 444.2,141.3 444.7,141.1 445.3,141.0 445.8,140.9 446.4,140.8 447.0,140.8 447.5,140.8 448.1,140.9 448.6,141.0 449.2,141.2 449.8,141.4 450.3,141.6 450.9,141.9 451.4,142.2 452.0,142.6 452.6,142.9 453.1,143.4 453.7,143.8 454.2,144.2 454.8,144.7 455.4,145.2 455.9,145.7 456.5,146.2 457.0,146.8 457.6,147.3 458.2,147.8 458.7,148.4 459.3,148.9 459.8,149.5 460.4,150.0 461.0,150.5 461.5,151.0 462.1,151.5 462.6,152.0 463.2,152.5 463.8,152.9 464.3,153.4 464.9,153.8 465.4,154.1 466.0,154.5 466.6,154.8 467.1,155.1 467.7,155.4 468.2,155.6 468.8,155.8 469.4,156.0 469.9,156.1 470.5,156.2 471.0,156.3 471.6,156.3 472.2,156.3 472.7,156.3 473.3,156.2 473.8,156.2 474.4,156.1 475.0,155.9 475.5,155.7 476.1,155.6 476.6,155.3 477.2,155.1 477.8,154.8 478.3,154.6 478.9,154.3 479.4,154.0 480.0,153.6 480.6,153.3 481.1,152.9 481.7,152.6 482.2,152.2 482.8,151.9 483.4,151.5 483.9,151.1 484.5,150.7 485.0,150.4 485.6,150.0 486.2,149.6 486.7,149.3 487.3,148.9 487.8,148.6 488.4,148.3 489.0,148.0 489.5,147.7 490.1,147.4 490.6,147.2 491.2,146.9 491.8,146.7 492.3,146.5 492.9,146.3 493.4,146.2 494.0,146.0 494.6,145.9 495.1,145.8 495.7,145.7 496.2,145.7 496.8,145.7 497.4,145.7 497.9,145.7 498.5,145.7 499.0,145.8 499.6,145.8 500.2,145.9 500.7,146.0 501.3,146.2 501.8,146.3 502.4,146.5 503.0,146.7 503.5,146.9 504.1,147.1 504.6,147.3 505.2,147.5 505.8,147.7 506.3,148.0 506.9,148.2 507.4,148.5 508.0,148.7 508.6,149.0 509.1,149.2 509.7,149.5 510.2,149.7 510.8,150.0 511.4,150.2 511.9,150.5 512.5,150.7 513.0,151.0 513.6,151.2 514.2,151.4 514.7,151.6 515.3,151.8 515.8,151.9 516.4,152.1 517.0,152.3 517.5,152.4 518.1,152.5 518.6,152.6 519.2,152.7 519.8,152.8 520.3,152.9 520.9,152.9 521.4,153.0 522.0,153.0 522.6,153.0 523.1,153.0 523.7,153.0 524.2,152.9 524.8,152.9 525.4,152.8 525.9,152.7 526.5,152.6 527.0,152.5 527.6,152.4 528.2,152.3 528.7,152.2 529.3,152.0 529.8,151.9 530.4,151.7 531.0,151.6 531.5,151.4 532.1,151.2 532.6,151.1 533.2,150.9 533.8,150.7 534.3,150.5 534.9,150.3 535.4,150.2 536.0,150.0 536.6,149.8 537.1,149.7 537.7,149.5 538.2,149.3 538.8,149.2 539.4,149.0 539.9,148.9 540.5,148.8 541.0,148.7 541.6,148.5 542.2,148.4 542.7,148.3 543.3,148.3 543.8,148.2 544.4,148.1 545.0,148.1 545.5,148.0 546.1,148.0 546.6,148.0 547.2,148.0 547.8,147.9 548.3,148.0 548.9,148.0 549.4,148.0 550.0,148.0 550.6,148.1 551.1,148.1 551.7,148.2 552.2,148.3 552.8,148.3 553.4,148.4 553.9,148.5 554.5,148.6 555.0,148.7 555.6,148.8 556.2,148.9 556.7,149.0 557.3,149.2 557.8,149.3 558.4,149.4 559.0,149.5 559.5,149.6 560.1,149.8 560.6,149.9 561.2,150.0 561.8,150.1 562.3,150.2 562.9,150.3 563.4,150.5 564.0,150.6 564.6,150.7 565.1,150.7 565.7,150.8 566.2,150.9 566.8,151.0 567.4,151.1 567.9,151.1 568.5,151.2 569.0,151.2 569.6,151.3 570.2,151.3 570.7,151.4 571.3,151.4 571.8,151.4 572.4,151.4 573.0,151.4 573.5,151.4 574.1,151.4 574.6,151.4 575.2,151.4 575.8,151.3 576.3,151.3 576.9,151.2 577.4,151.2 578.0,151.1 578.6,151.1 579.1,151.0 579.7,151.0 580.2,150.9 580.8,150.8 581.4,150.7 581.9,150.7 582.5,150.6 583.0,150.5 583.6,150.4 584.2,150.3 584.7,150.2 585.3,150.2 585.8,150.1 586.4,150.0 587.0,149.9 587.5,149.8 588.1,149.8 588.6,149.7 589.2,149.6 589.8,149.6 590.3,149.5 590.9,149.4 591.4,149.4 592.0,149.3 592.6,149.3 593.1,149.2 593.7,149.2 594.2,149.1 594.8,149.1 595.4,149.1 595.9,149.1 596.5,149.0 597.0,149.0 597.6,149.0 598.2,149.0 598.7,149.0 599.3,149.0 599.8,149.1 600.4,149.1 601.0,149.1 601.5,149.1 602.1,149.1 602.6,149.2 603.2,149.2 603.8,149.3 604.3,149.3 604.9,149.3 605.4,149.4 606.0,149.4 606.6,149.5 607.1,149.5 607.7,149.6 608.2,149.7 608.8,149.7 609.4,149.8 609.9,149.8 610.5,149.9 611.0,149.9 611.6,150.0 612.2,150.1 612.7,150.1 613.3,150.2 613.8,150.2 614.4,150.3 615.0,150.3 615.5,150.4 616.1,150.4 616.6,150.4 617.2,150.5 617.8,150.5 618.3,150.5 618.9,150.6 619.4,150.6 620.0,150.6" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="323.2" y="36.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">voltage across the contacts: i·√(L/C)</text>
+<text x="116.0" y="190.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">small magnetising current</text>
+</svg>
+', 5) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps16-arc') AND cs.slug = 'main'), 'c-ps16-capacitive', '<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 260">
+<line x1="50.0" y1="150.0" x2="617.0" y2="150.0" stroke="currentColor" stroke-width="1.4"/><polygon points="626.0,150.0 617.0,154.1 617.0,145.9" fill="currentColor"/>
+<text x="630.0" y="154.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<line x1="178.0" y1="10.0" x2="178.0" y2="230.0" stroke="#8a8f98" stroke-width="1.2" stroke-dasharray="4 4"/>
+<text x="178.0" y="244.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">current zero: breaker opens</text>
+<polyline points="70.0,150.0 71.8,148.4 73.6,146.9 75.4,145.3 77.2,143.7 79.0,142.2 80.8,140.6 82.6,139.1 84.4,137.5 86.2,136.0 88.0,134.5 89.8,133.0 91.6,131.5 93.4,130.0 95.2,128.5 97.0,127.0 98.8,125.6 100.6,124.2 102.4,122.8 104.2,121.4 106.0,120.0 107.8,118.7 109.6,117.3 111.4,116.0 113.2,114.7 115.0,113.5 116.8,112.2 118.6,111.0 120.4,109.9 122.2,108.7 124.0,107.6 125.8,106.5 127.6,105.4 129.4,104.4 131.2,103.4 133.0,102.4 134.8,101.5 136.6,100.6 138.4,99.7 140.2,98.8 142.0,98.0 143.8,97.3 145.6,96.5 147.4,95.8 149.2,95.2 151.0,94.6 152.8,94.0 154.6,93.4 156.4,92.9 158.2,92.5 160.0,92.0 161.8,91.7 163.6,91.3 165.4,91.0 167.2,90.7 169.0,90.5 170.8,90.3 172.6,90.2 174.4,90.1 176.2,90.0 178.0,90.0 179.8,90.0 181.6,90.1 183.4,90.2 185.2,90.3 187.0,90.5 188.8,90.7 190.6,91.0 192.4,91.3 194.2,91.7 196.0,92.0 197.8,92.5 199.6,92.9 201.4,93.4 203.2,94.0 205.0,94.6 206.8,95.2 208.6,95.8 210.4,96.5 212.2,97.3 214.0,98.0 215.8,98.8 217.6,99.7 219.4,100.6 221.2,101.5 223.0,102.4 224.8,103.4 226.6,104.4 228.4,105.4 230.2,106.5 232.0,107.6 233.8,108.7 235.6,109.9 237.4,111.0 239.2,112.2 241.0,113.5 242.8,114.7 244.6,116.0 246.4,117.3 248.2,118.7 250.0,120.0 251.8,121.4 253.6,122.8 255.4,124.2 257.2,125.6 259.0,127.0 260.8,128.5 262.6,130.0 264.4,131.5 266.2,133.0 268.0,134.5 269.8,136.0 271.6,137.5 273.4,139.1 275.2,140.6 277.0,142.2 278.8,143.7 280.6,145.3 282.4,146.9 284.2,148.4 286.0,150.0 287.8,151.6 289.6,153.1 291.4,154.7 293.2,156.3 295.0,157.8 296.8,159.4 298.6,160.9 300.4,162.5 302.2,164.0 304.0,165.5 305.8,167.0 307.6,168.5 309.4,170.0 311.2,171.5 313.0,173.0 314.8,174.4 316.6,175.8 318.4,177.2 320.2,178.6 322.0,180.0 323.8,181.3 325.6,182.7 327.4,184.0 329.2,185.3 331.0,186.5 332.8,187.8 334.6,189.0 336.4,190.1 338.2,191.3 340.0,192.4 341.8,193.5 343.6,194.6 345.4,195.6 347.2,196.6 349.0,197.6 350.8,198.5 352.6,199.4 354.4,200.3 356.2,201.2 358.0,202.0 359.8,202.7 361.6,203.5 363.4,204.2 365.2,204.8 367.0,205.4 368.8,206.0 370.6,206.6 372.4,207.1 374.2,207.5 376.0,208.0 377.8,208.3 379.6,208.7 381.4,209.0 383.2,209.3 385.0,209.5 386.8,209.7 388.6,209.8 390.4,209.9 392.2,210.0 394.0,210.0 395.8,210.0 397.6,209.9 399.4,209.8 401.2,209.7 403.0,209.5 404.8,209.3 406.6,209.0 408.4,208.7 410.2,208.3 412.0,208.0 413.8,207.5 415.6,207.1 417.4,206.6 419.2,206.0 421.0,205.4 422.8,204.8 424.6,204.2 426.4,203.5 428.2,202.7 430.0,202.0 431.8,201.2 433.6,200.3 435.4,199.4 437.2,198.5 439.0,197.6 440.8,196.6 442.6,195.6 444.4,194.6 446.2,193.5 448.0,192.4 449.8,191.3 451.6,190.1 453.4,189.0 455.2,187.8 457.0,186.5 458.8,185.3 460.6,184.0 462.4,182.7 464.2,181.3 466.0,180.0 467.8,178.6 469.6,177.2 471.4,175.8 473.2,174.4 475.0,173.0 476.8,171.5 478.6,170.0 480.4,168.5 482.2,167.0 484.0,165.5 485.8,164.0 487.6,162.5 489.4,160.9 491.2,159.4 493.0,157.8 494.8,156.3 496.6,154.7 498.4,153.1 500.2,151.6 502.0,150.0 503.8,148.4 505.6,146.9 507.4,145.3 509.2,143.7 511.0,142.2 512.8,140.6 514.6,139.1 516.4,137.5 518.2,136.0 520.0,134.5 521.8,133.0 523.6,131.5 525.4,130.0 527.2,128.5 529.0,127.0 530.8,125.6 532.6,124.2 534.4,122.8 536.2,121.4 538.0,120.0 539.8,118.7 541.6,117.3 543.4,116.0 545.2,114.7 547.0,113.5 548.8,112.2 550.6,111.0 552.4,109.9 554.2,108.7 556.0,107.6 557.8,106.5 559.6,105.4 561.4,104.4 563.2,103.4 565.0,102.4 566.8,101.5 568.6,100.6 570.4,99.7 572.2,98.8 574.0,98.0 575.8,97.3 577.6,96.5 579.4,95.8 581.2,95.2 583.0,94.6 584.8,94.0 586.6,93.4 588.4,92.9 590.2,92.5 592.0,92.0 593.8,91.7 595.6,91.3 597.4,91.0 599.2,90.7 601.0,90.5 602.8,90.3 604.6,90.2 606.4,90.1 608.2,90.0 610.0,90.0" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="394.0" y="226.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">supply side swings to −Vm</text>
+<line x1="178.0" y1="90.0" x2="610.0" y2="90.0" stroke="#1f9d55" stroke-width="2.6"/>
+<text x="515.0" y="82.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">line (capacitor) stays charged at +Vm</text>
+<line x1="394.0" y1="210.0" x2="394.0" y2="99.0" stroke="#e5484d" stroke-width="2.4"/><polygon points="394.0,90.0 398.1,99.0 389.9,99.0" fill="#e5484d"/>
+<line x1="394.0" y1="90.0" x2="394.0" y2="201.0" stroke="#e5484d" stroke-width="2.4"/><polygon points="394.0,210.0 389.9,201.0 398.1,201.0" fill="#e5484d"/>
+<text x="402.0" y="120.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">2Vm across the gap</text>
+</svg>
+', 6) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps16-types'), 1, 'Types of breakers, fuses, isolators and arresters', '## Classification
 
-Circuit breakers are named after the **medium** in which the arc is put out.
+Circuit breakers are named after the **medium** in which the arc is put out. Note 01 showed what that medium has to do after a current zero: take heat out of the gap, remove or capture the charged particles, and then stand up to the restriking voltage. Each medium below does these jobs in its own way, and its strengths and weaknesses follow from that.
 
 ## 1. Oil circuit breakers (OCB)
 
-The contacts sit in transformer oil. The arc **decomposes the oil** and forms a gas bubble, mostly **hydrogen** (about 70 %). Hydrogen has high thermal conductivity, so it cools the arc; the gas pressure also pushes fresh oil into the gap.
+The contacts sit in transformer oil. The arc''s heat **decomposes the oil** and forms a gas bubble, mostly **hydrogen** (about 70 %). Hydrogen is the lightest gas, its molecules move fast, and so it carries heat away better than almost any other gas: it cools the arc. The gas pressure also pushes fresh, cool oil into the gap after current zero, and oil is a good insulator, so the gap regains strength quickly. In short, the arc makes its own extinguishing medium.
 
 - **Bulk oil** breakers: a big tank full of oil; the oil also insulates live parts from the earthed tank.
-- **Minimum oil** breakers: small arc chamber of oil, insulated from earth by porcelain; much less oil.
+- **Minimum oil** breakers: the oil only quenches the arc, inside a small chamber. Insulation from earth is done by porcelain instead, so far less oil is needed.
 
 ```watchout
 Drawbacks of oil: fire risk, oil gets carbonised and must be replaced, not suitable for frequent operation.
 ```
 
+The carbon comes from the same decomposition that makes the hydrogen, so every interruption leaves the oil a little dirtier and weaker.
+
 ## 2. Air-blast circuit breakers (ABCB)
 
-A blast of high-pressure air (20–30 bar) blows the arc out and sweeps away ionised gas. Fast, no fire risk, suitable for **frequent operation** and EHV. Drawbacks: needs a compressor plant, noisy, and prone to **current chopping**.
+A blast of high-pressure air (20–30 bar) blows the arc out and sweeps away ionised gas, replacing it with fresh air. Fast, no fire risk, suitable for **frequent operation** and EHV. Drawbacks: needs a compressor plant, noisy, and prone to **current chopping**. The chopping comes from its very strength: the blast de-ionises so hard that a small current is snuffed out before its natural zero (note 01).
 
 ## 3. SF$_6$ circuit breakers
 
@@ -13071,13 +13236,15 @@ Why SF$_6$ is excellent:
 - Used for 33 kV up to 765 kV and in **gas-insulated substations (GIS)**.
 ```
 
+**Why "electronegative" matters.** An arc is kept alive mostly by **free electrons**, because they are light and quick: they carry most of the current and knock new electrons out of gas molecules (an avalanche). An SF$_6$ molecule grabs a free electron and holds on to it. The electron is now part of a heavy ion that moves thousands of times more slowly and cannot start an avalanche. It is like a goalkeeper catching every ball in play: the game (the arc) stops. The same property gives SF$_6$ its high dielectric strength, because avalanches find it hard to start.
+
 ```watchout
 SF$_6$ liquefies at low temperature and high pressure (heaters may be needed), must be kept dry (moisture forms corrosive products), and is a strong greenhouse gas, so leaks must be avoided.
 ```
 
 ## 4. Vacuum circuit breakers (VCB)
 
-The contacts are in a sealed bottle at a very low pressure ($10^{-7}$ to $10^{-5}$ torr). There is almost no gas to ionise, so the arc is made only of **metal vapour** from the contacts. At current zero the vapour condenses within microseconds, and the gap regains its strength **very fast**.
+The contacts are in a sealed bottle at a very low pressure ($10^{-7}$ to $10^{-5}$ torr). There is almost no gas to ionise, so the arc is made only of **metal vapour** boiled off the contacts. At current zero, no more vapour is being made; the existing vapour spreads out and condenses on the contacts and a metal shield within microseconds, and the gap is a vacuum again. A vacuum gap is an excellent insulator, so it regains its strength **very fast**.
 
 ```remember
 - Best up to about **33 kV** (medium voltage).
@@ -13086,9 +13253,11 @@ The contacts are in a sealed bottle at a very low pressure ($10^{-7}$ to $10^{-5
 - Drawback: current chopping with small inductive currents → use surge suppressors.
 ```
 
+Why not above about 33 kV? A vacuum gap''s strength does not grow in proportion to its length, so very high voltages would need several bottles in series.
+
 ## 5. Air-break breakers and MCBs
 
-Used at low voltage. The arc is lengthened by **arc runners** and split in **arc chutes** (high resistance method).
+Used at low voltage. The arc is lengthened by **arc runners** and split in **arc chutes** (high resistance method). Every short arc needs a certain minimum voltage to keep burning (mostly dropped near its two ends). Split one arc into ten short arcs in series and the voltage needed goes up about ten times. Once the voltage needed is more than the supply can give, the arc dies.
 
 ## Low-voltage protective devices
 
@@ -13099,10 +13268,25 @@ Used at low voltage. The arc is lengthened by **arc runners** and split in **arc
 | **MCCB** (moulded case) | same as MCB, larger currents |
 | **ELCB / RCCB** | **earth leakage** only (imbalance between phase and neutral currents); does **not** trip on plain overcurrent |
 
+**How an MCB does two jobs.** A bimetal strip bends slowly as it heats ($I^2t$), so a modest overload trips it after seconds or minutes. A magnetic coil pulls the latch at once when the current is many times rated, so a short circuit trips it in milliseconds.
+
+**How an RCCB works.** The phase and neutral wires both pass through one small core. In health, the same current goes out on the phase and returns on the neutral, so their magnetic effects cancel. If some current leaks to earth (perhaps through a person), less comes back on the neutral, the core is magnetised, and the device trips. A heavy load does not upset the balance, which is why an RCCB does not trip on overcurrent.
+
 ```definition
 **Fuse:** a short piece of wire that melts when the current exceeds a safe value for a certain time. The material should have low melting point, low resistivity and should not oxidise: **silver**, tin–lead alloy, copper.
 - **Fusing factor** $= \dfrac{\text{minimum fusing current}}{\text{current rating}}$ (always more than 1).
 - HRC (high rupturing capacity) fuses can break very large fault currents.
+```
+
+Why low resistivity? A fuse that conducts well can be thin for a given rating, so there is less metal to vaporise and less arc when it blows. Silver is chosen because it does not oxidise, so its rating does not drift over the years.
+
+```example Fusing factor
+A fuse rated $\given{10\ \text{A}}$ melts only when the current reaches $\given{14\ \text{A}}$. Find its fusing factor.
+:::given rating 10 A, minimum fusing current 14 A
+:::find fusing factor
+:::step $14/10$
+$1.4$
+:::answer $\ans{1.4}$. It carries its rated current safely and blows on a 40 % overload.
 ```
 
 ## Isolators and earthing switches
@@ -13111,11 +13295,17 @@ Used at low voltage. The arc is lengthened by **arc runners** and split in **arc
 **Isolator (disconnector):** a switch that opens a circuit **only under no-load** condition. It has no arc-quenching ability. It is used to isolate equipment for maintenance after the breaker has opened.
 ```
 
+Why have both? The breaker can break current, but its contacts are hidden inside a chamber, and a worker cannot see that they are open. The isolator gives a visible air gap, so everyone can see the equipment is cut off. It has no arc control, so it must only open after the breaker has stopped the current.
+
 ```remember
 **Order of operation while opening:** open **circuit breaker** → open **isolator** → close **earthing switch**.
 **While closing:** open earthing switch → close isolator → close circuit breaker.
 Interlocks prevent opening an isolator while the breaker is closed.
 ```
+
+![Switching sequence: breaker first, then isolators, then earth](fig:c-ps16-sequence)
+
+The earthing switch comes last because a dead line can still hold charge (its capacitance) or pick up voltage from a nearby live line. Earthing it makes it safe to touch.
 
 ## Surge protection
 
@@ -13123,7 +13313,11 @@ Interlocks prevent opening an isolator while the breaker is closed.
 **Lightning (surge) arrester:** connected between line and earth at the terminals of transformers and substations. At normal voltage it is an open circuit; when a surge comes, its non-linear resistor (ZnO / SiC) conducts and **diverts the surge to earth**. So it is a **surge diverter**. It protects **terminal equipment against travelling surges**.
 ```
 
-- **Earth (ground) wire** above the line protects it against **direct lightning strokes**.
+The trick is the **non-linear** resistor. Zinc oxide has a very high resistance below a certain voltage and a very low one above it. So at normal voltage only a tiny current leaks through. When a surge arrives, the resistance collapses and thousands of amperes flow to earth, yet the voltage across the arrester (and across the transformer beside it) rises only a little. It behaves like a pressure-relief valve on a boiler.
+
+![Zinc oxide arrester: almost no current at normal voltage, huge current with little voltage rise on a surge](fig:c-ps16-arrester)
+
+- **Earth (ground) wire** above the line protects it against **direct lightning strokes**: the strike hits the earth wire first and is led to earth through the towers.
 - **Surge absorber** (e.g. Ferranti surge absorber) absorbs and dissipates surge energy, flattening the wave front.
 
 ## How the exam asks it
@@ -13137,9 +13331,66 @@ Interlocks prevent opening an isolator while the breaker is closed.
 
 **Typical GATE-style question:** *"For a 400 kV substation, the most suitable breaker is…"* **SF₆ circuit breaker.**
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps16-types') AND cs.slug = 'main'), 'c-ps16-sequence', '<svg xmlns="http://www.w3.org/2000/svg" width="640" viewBox="0 0 640 270">
+<line x1="40.0" y1="40.0" x2="40.0" y2="140.0" stroke="currentColor" stroke-width="5"/>
+<text x="40.0" y="30.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">bus</text>
+<line x1="40.0" y1="90.0" x2="110.0" y2="90.0" stroke="currentColor" stroke-width="2.2"/>
+<circle cx="110.0" cy="90.0" r="3.5" fill="currentColor"/>
+<polyline points="110.0,90.0 148.0,70.0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="150.0" cy="90.0" r="3.5" fill="currentColor"/>
+<text x="130.0" y="118.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">isolator</text>
+<line x1="150.0" y1="90.0" x2="230.0" y2="90.0" stroke="currentColor" stroke-width="2.2"/>
+<rect x="230.0" y="72.0" width="50.0" height="36.0" rx="0" stroke="currentColor" stroke-width="2" fill="#d9822b" fill-opacity="0.2"/>
+<text x="255.0" y="94.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">CB</text>
+<line x1="280.0" y1="90.0" x2="360.0" y2="90.0" stroke="currentColor" stroke-width="2.2"/>
+<circle cx="360.0" cy="90.0" r="3.5" fill="currentColor"/>
+<polyline points="360.0,90.0 398.0,70.0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="400.0" cy="90.0" r="3.5" fill="currentColor"/>
+<text x="380.0" y="118.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">isolator</text>
+<line x1="400.0" y1="90.0" x2="600.0" y2="90.0" stroke="currentColor" stroke-width="2.2"/>
+<text x="600.0" y="80.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">to line</text>
+<line x1="480.0" y1="90.0" x2="480.0" y2="110.0" stroke="currentColor" stroke-width="2"/>
+<circle cx="480.0" cy="110.0" r="3.5" fill="currentColor"/>
+<polyline points="480.0,110.0 500.0,142.0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="480.0" cy="150.0" r="3.5" fill="currentColor"/>
+<line x1="480.0" y1="150.0" x2="480.0" y2="156.0" stroke="currentColor" stroke-width="1.6"/><line x1="470.0" y1="156.0" x2="490.0" y2="156.0" stroke="currentColor" stroke-width="1.6"/><line x1="474.0" y1="160.0" x2="486.0" y2="160.0" stroke="currentColor" stroke-width="1.6"/><line x1="478.0" y1="164.0" x2="482.0" y2="164.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="510.0" y="136.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">earthing switch</text>
+<circle cx="255.0" cy="58.0" r="11.0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.2"/>
+<text x="255.0" y="62.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">1</text>
+<circle cx="130.0" cy="52.0" r="11.0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.2"/>
+<text x="130.0" y="56.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">2</text>
+<circle cx="380.0" cy="52.0" r="11.0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.2"/>
+<text x="380.0" y="56.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">2</text>
+<circle cx="520.0" cy="160.0" r="11.0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.2"/>
+<text x="520.0" y="164.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">3</text>
+<text x="320.0" y="210.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">To take the line out: 1 open the breaker (it can break current),</text>
+<text x="320.0" y="227.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2 then open the isolators (no current left), 3 then earth the dead line.</text>
+<text x="320.0" y="244.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">To put it back: the same steps in reverse.</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps16-types') AND cs.slug = 'main'), 'c-ps16-arrester', '<svg xmlns="http://www.w3.org/2000/svg" width="780" viewBox="0 0 780 290">
+<line x1="80.0" y1="250.0" x2="567.0" y2="250.0" stroke="currentColor" stroke-width="1.4"/><polygon points="576.0,250.0 567.0,254.1 567.0,245.9" fill="currentColor"/>
+<line x1="80.0" y1="256.0" x2="80.0" y2="45.0" stroke="currentColor" stroke-width="1.4"/><polygon points="80.0,36.0 84.0,45.0 76.0,45.0" fill="currentColor"/>
+<text x="580.0" y="254.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">current through arrester</text>
+<text x="86.0" y="34.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">voltage across it</text>
+<line x1="80.0" y1="140.0" x2="560.0" y2="140.0" stroke="#8a8f98" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="74.0" y="144.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">normal peak</text>
+<polyline points="80.0,250.0 80.8,137.8 81.6,134.8 82.4,132.9 83.2,131.5 84.0,130.4 84.8,129.5 85.6,128.8 86.4,128.1 87.2,127.5 88.0,126.9 88.8,126.4 89.6,126.0 90.4,125.6 91.2,125.2 92.0,124.8 92.8,124.4 93.6,124.1 94.4,123.8 95.2,123.5 96.0,123.2 96.8,123.0 97.6,122.7 98.4,122.5 99.2,122.2 100.0,122.0 100.8,121.8 101.6,121.6 102.4,121.4 103.2,121.2 104.0,121.0 104.8,120.8 105.6,120.6 106.4,120.4 107.2,120.3 108.0,120.1 108.8,119.9 109.6,119.8 110.4,119.6 111.2,119.5 112.0,119.3 112.8,119.2 113.6,119.0 114.4,118.9 115.2,118.8 116.0,118.6 116.8,118.5 117.6,118.4 118.4,118.3 119.2,118.1 120.0,118.0 120.8,117.9 121.6,117.8 122.4,117.7 123.2,117.6 124.0,117.5 124.8,117.3 125.6,117.2 126.4,117.1 127.2,117.0 128.0,116.9 128.8,116.8 129.6,116.7 130.4,116.6 131.2,116.5 132.0,116.4 132.8,116.4 133.6,116.3 134.4,116.2 135.2,116.1 136.0,116.0 136.8,115.9 137.6,115.8 138.4,115.7 139.2,115.7 140.0,115.6 140.8,115.5 141.6,115.4 142.4,115.3 143.2,115.3 144.0,115.2 144.8,115.1 145.6,115.0 146.4,115.0 147.2,114.9 148.0,114.8 148.8,114.7 149.6,114.7 150.4,114.6 151.2,114.5 152.0,114.5 152.8,114.4 153.6,114.3 154.4,114.3 155.2,114.2 156.0,114.1 156.8,114.1 157.6,114.0 158.4,113.9 159.2,113.9 160.0,113.8 160.8,113.7 161.6,113.7 162.4,113.6 163.2,113.6 164.0,113.5 164.8,113.4 165.6,113.4 166.4,113.3 167.2,113.3 168.0,113.2 168.8,113.2 169.6,113.1 170.4,113.0 171.2,113.0 172.0,112.9 172.8,112.9 173.6,112.8 174.4,112.8 175.2,112.7 176.0,112.7 176.8,112.6 177.6,112.6 178.4,112.5 179.2,112.5 180.0,112.4 180.8,112.4 181.6,112.3 182.4,112.3 183.2,112.2 184.0,112.2 184.8,112.1 185.6,112.1 186.4,112.0 187.2,112.0 188.0,111.9 188.8,111.9 189.6,111.8 190.4,111.8 191.2,111.7 192.0,111.7 192.8,111.6 193.6,111.6 194.4,111.5 195.2,111.5 196.0,111.5 196.8,111.4 197.6,111.4 198.4,111.3 199.2,111.3 200.0,111.2 200.8,111.2 201.6,111.2 202.4,111.1 203.2,111.1 204.0,111.0 204.8,111.0 205.6,110.9 206.4,110.9 207.2,110.9 208.0,110.8 208.8,110.8 209.6,110.7 210.4,110.7 211.2,110.7 212.0,110.6 212.8,110.6 213.6,110.5 214.4,110.5 215.2,110.5 216.0,110.4 216.8,110.4 217.6,110.4 218.4,110.3 219.2,110.3 220.0,110.2 220.8,110.2 221.6,110.2 222.4,110.1 223.2,110.1 224.0,110.1 224.8,110.0 225.6,110.0 226.4,109.9 227.2,109.9 228.0,109.9 228.8,109.8 229.6,109.8 230.4,109.8 231.2,109.7 232.0,109.7 232.8,109.7 233.6,109.6 234.4,109.6 235.2,109.6 236.0,109.5 236.8,109.5 237.6,109.5 238.4,109.4 239.2,109.4 240.0,109.4 240.8,109.3 241.6,109.3 242.4,109.3 243.2,109.2 244.0,109.2 244.8,109.2 245.6,109.1 246.4,109.1 247.2,109.1 248.0,109.0 248.8,109.0 249.6,109.0 250.4,108.9 251.2,108.9 252.0,108.9 252.8,108.9 253.6,108.8 254.4,108.8 255.2,108.8 256.0,108.7 256.8,108.7 257.6,108.7 258.4,108.6 259.2,108.6 260.0,108.6 260.8,108.6 261.6,108.5 262.4,108.5 263.2,108.5 264.0,108.4 264.8,108.4 265.6,108.4 266.4,108.3 267.2,108.3 268.0,108.3 268.8,108.3 269.6,108.2 270.4,108.2 271.2,108.2 272.0,108.2 272.8,108.1 273.6,108.1 274.4,108.1 275.2,108.0 276.0,108.0 276.8,108.0 277.6,108.0 278.4,107.9 279.2,107.9 280.0,107.9 280.8,107.9 281.6,107.8 282.4,107.8 283.2,107.8 284.0,107.7 284.8,107.7 285.6,107.7 286.4,107.7 287.2,107.6 288.0,107.6 288.8,107.6 289.6,107.6 290.4,107.5 291.2,107.5 292.0,107.5 292.8,107.5 293.6,107.4 294.4,107.4 295.2,107.4 296.0,107.4 296.8,107.3 297.6,107.3 298.4,107.3 299.2,107.3 300.0,107.2 300.8,107.2 301.6,107.2 302.4,107.2 303.2,107.1 304.0,107.1 304.8,107.1 305.6,107.1 306.4,107.0 307.2,107.0 308.0,107.0 308.8,107.0 309.6,106.9 310.4,106.9 311.2,106.9 312.0,106.9 312.8,106.9 313.6,106.8 314.4,106.8 315.2,106.8 316.0,106.8 316.8,106.7 317.6,106.7 318.4,106.7 319.2,106.7 320.0,106.6 320.8,106.6 321.6,106.6 322.4,106.6 323.2,106.6 324.0,106.5 324.8,106.5 325.6,106.5 326.4,106.5 327.2,106.4 328.0,106.4 328.8,106.4 329.6,106.4 330.4,106.4 331.2,106.3 332.0,106.3 332.8,106.3 333.6,106.3 334.4,106.2 335.2,106.2 336.0,106.2 336.8,106.2 337.6,106.2 338.4,106.1 339.2,106.1 340.0,106.1 340.8,106.1 341.6,106.1 342.4,106.0 343.2,106.0 344.0,106.0 344.8,106.0 345.6,106.0 346.4,105.9 347.2,105.9 348.0,105.9 348.8,105.9 349.6,105.8 350.4,105.8 351.2,105.8 352.0,105.8 352.8,105.8 353.6,105.7 354.4,105.7 355.2,105.7 356.0,105.7 356.8,105.7 357.6,105.6 358.4,105.6 359.2,105.6 360.0,105.6 360.8,105.6 361.6,105.5 362.4,105.5 363.2,105.5 364.0,105.5 364.8,105.5 365.6,105.5 366.4,105.4 367.2,105.4 368.0,105.4 368.8,105.4 369.6,105.4 370.4,105.3 371.2,105.3 372.0,105.3 372.8,105.3 373.6,105.3 374.4,105.2 375.2,105.2 376.0,105.2 376.8,105.2 377.6,105.2 378.4,105.1 379.2,105.1 380.0,105.1 380.8,105.1 381.6,105.1 382.4,105.1 383.2,105.0 384.0,105.0 384.8,105.0 385.6,105.0 386.4,105.0 387.2,104.9 388.0,104.9 388.8,104.9 389.6,104.9 390.4,104.9 391.2,104.9 392.0,104.8 392.8,104.8 393.6,104.8 394.4,104.8 395.2,104.8 396.0,104.7 396.8,104.7 397.6,104.7 398.4,104.7 399.2,104.7 400.0,104.7 400.8,104.6 401.6,104.6 402.4,104.6 403.2,104.6 404.0,104.6 404.8,104.6 405.6,104.5 406.4,104.5 407.2,104.5 408.0,104.5 408.8,104.5 409.6,104.5 410.4,104.4 411.2,104.4 412.0,104.4 412.8,104.4 413.6,104.4 414.4,104.4 415.2,104.3 416.0,104.3 416.8,104.3 417.6,104.3 418.4,104.3 419.2,104.3 420.0,104.2 420.8,104.2 421.6,104.2 422.4,104.2 423.2,104.2 424.0,104.2 424.8,104.1 425.6,104.1 426.4,104.1 427.2,104.1 428.0,104.1 428.8,104.1 429.6,104.0 430.4,104.0 431.2,104.0 432.0,104.0 432.8,104.0 433.6,104.0 434.4,103.9 435.2,103.9 436.0,103.9 436.8,103.9 437.6,103.9 438.4,103.9 439.2,103.9 440.0,103.8 440.8,103.8 441.6,103.8 442.4,103.8 443.2,103.8 444.0,103.8 444.8,103.7 445.6,103.7 446.4,103.7 447.2,103.7 448.0,103.7 448.8,103.7 449.6,103.7 450.4,103.6 451.2,103.6 452.0,103.6 452.8,103.6 453.6,103.6 454.4,103.6 455.2,103.5 456.0,103.5 456.8,103.5 457.6,103.5 458.4,103.5 459.2,103.5 460.0,103.5 460.8,103.4 461.6,103.4 462.4,103.4 463.2,103.4 464.0,103.4 464.8,103.4 465.6,103.4 466.4,103.3 467.2,103.3 468.0,103.3 468.8,103.3 469.6,103.3 470.4,103.3 471.2,103.3 472.0,103.2 472.8,103.2 473.6,103.2 474.4,103.2 475.2,103.2 476.0,103.2 476.8,103.1 477.6,103.1 478.4,103.1 479.2,103.1 480.0,103.1 480.8,103.1 481.6,103.1 482.4,103.1 483.2,103.0 484.0,103.0 484.8,103.0 485.6,103.0 486.4,103.0 487.2,103.0 488.0,103.0 488.8,102.9 489.6,102.9 490.4,102.9 491.2,102.9 492.0,102.9 492.8,102.9 493.6,102.9 494.4,102.8 495.2,102.8 496.0,102.8 496.8,102.8 497.6,102.8 498.4,102.8 499.2,102.8 500.0,102.7 500.8,102.7 501.6,102.7 502.4,102.7 503.2,102.7 504.0,102.7 504.8,102.7 505.6,102.7 506.4,102.6 507.2,102.6 508.0,102.6 508.8,102.6 509.6,102.6 510.4,102.6 511.2,102.6 512.0,102.5 512.8,102.5 513.6,102.5 514.4,102.5 515.2,102.5 516.0,102.5 516.8,102.5 517.6,102.5 518.4,102.4 519.2,102.4 520.0,102.4 520.8,102.4 521.6,102.4 522.4,102.4 523.2,102.4 524.0,102.3 524.8,102.3 525.6,102.3 526.4,102.3 527.2,102.3 528.0,102.3 528.8,102.3 529.6,102.3 530.4,102.2 531.2,102.2 532.0,102.2 532.8,102.2 533.6,102.2 534.4,102.2 535.2,102.2 536.0,102.2 536.8,102.1 537.6,102.1 538.4,102.1 539.2,102.1 540.0,102.1 540.8,102.1 541.6,102.1 542.4,102.1 543.2,102.0 544.0,102.0 544.8,102.0 545.6,102.0 546.4,102.0 547.2,102.0 548.0,102.0 548.8,102.0 549.6,101.9 550.4,101.9 551.2,101.9 552.0,101.9 552.8,101.9 553.6,101.9 554.4,101.9 555.2,101.9 556.0,101.8 556.8,101.8 557.6,101.8 558.4,101.8 559.2,101.8 560.0,101.8" fill="none" stroke="#8e4ec6" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="80.0,250.0 80.5,249.3 81.0,248.6 81.4,247.9 81.9,247.2 82.4,246.5 82.9,245.8 83.4,245.1 83.8,244.4 84.3,243.7 84.8,243.0 85.3,242.3 85.8,241.6 86.2,240.9 86.7,240.2 87.2,239.5 87.7,238.8 88.2,238.1 88.6,237.4 89.1,236.7 89.6,236.0 90.1,235.3 90.6,234.6 91.0,233.9 91.5,233.2 92.0,232.5 92.5,231.8 93.0,231.1 93.4,230.4 93.9,229.7 94.4,229.0 94.9,228.3 95.4,227.6 95.8,226.9 96.3,226.2 96.8,225.5 97.3,224.8 97.8,224.1 98.2,223.4 98.7,222.7 99.2,222.0 99.7,221.3 100.2,220.6 100.6,219.9 101.1,219.2 101.6,218.5 102.1,217.8 102.6,217.1 103.0,216.4 103.5,215.7 104.0,215.0 104.5,214.3 105.0,213.6 105.4,212.9 105.9,212.2 106.4,211.5 106.9,210.8 107.4,210.1 107.8,209.4 108.3,208.7 108.8,208.0 109.3,207.3 109.8,206.6 110.2,205.9 110.7,205.2 111.2,204.5 111.7,203.8 112.2,203.1 112.6,202.4 113.1,201.7 113.6,201.0 114.1,200.3 114.6,199.6 115.0,198.9 115.5,198.2 116.0,197.5 116.5,196.8 117.0,196.1 117.4,195.4 117.9,194.7 118.4,194.0 118.9,193.3 119.4,192.6 119.8,191.9 120.3,191.2 120.8,190.5 121.3,189.8 121.8,189.1 122.2,188.4 122.7,187.7 123.2,187.0 123.7,186.3 124.2,185.6 124.6,184.9 125.1,184.2 125.6,183.5 126.1,182.8 126.6,182.1 127.0,181.4 127.5,180.7 128.0,180.0 128.5,179.3 129.0,178.6 129.4,177.9 129.9,177.2 130.4,176.5 130.9,175.8 131.4,175.1 131.8,174.4 132.3,173.7 132.8,173.0 133.3,172.3 133.8,171.6 134.2,170.9 134.7,170.2 135.2,169.5 135.7,168.8 136.2,168.1 136.6,167.4 137.1,166.7 137.6,166.0 138.1,165.3 138.6,164.6 139.0,163.9 139.5,163.2 140.0,162.5 140.5,161.8 141.0,161.1 141.4,160.4 141.9,159.7 142.4,159.0 142.9,158.3 143.4,157.6 143.8,156.9 144.3,156.2 144.8,155.5 145.3,154.8 145.8,154.1 146.2,153.4 146.7,152.7 147.2,152.0 147.7,151.3 148.2,150.6 148.6,149.9 149.1,149.2 149.6,148.5 150.1,147.8 150.6,147.1 151.0,146.4 151.5,145.7 152.0,145.0 152.5,144.3 153.0,143.6 153.4,142.9 153.9,142.2 154.4,141.5 154.9,140.8 155.4,140.1 155.8,139.4 156.3,138.7 156.8,138.0 157.3,137.3 157.8,136.6 158.2,135.9 158.7,135.2 159.2,134.5 159.7,133.8 160.2,133.1 160.6,132.4 161.1,131.7 161.6,131.0 162.1,130.3 162.6,129.6 163.0,128.9 163.5,128.2 164.0,127.5 164.5,126.8 165.0,126.1 165.4,125.4 165.9,124.7 166.4,124.0 166.9,123.3 167.4,122.6 167.8,121.9 168.3,121.2 168.8,120.5 169.3,119.8 169.8,119.1 170.2,118.4 170.7,117.7 171.2,117.0 171.7,116.3 172.2,115.6 172.6,114.9 173.1,114.2 173.6,113.5 174.1,112.8 174.6,112.1 175.0,111.4 175.5,110.7 176.0,110.0 176.5,109.3 177.0,108.6 177.4,107.9 177.9,107.2 178.4,106.5 178.9,105.8 179.4,105.1 179.8,104.4 180.3,103.7 180.8,103.0 181.3,102.3 181.8,101.6 182.2,100.9 182.7,100.2 183.2,99.5 183.7,98.8 184.2,98.1 184.6,97.4 185.1,96.7 185.6,96.0 186.1,95.3 186.6,94.6 187.0,93.9 187.5,93.2 188.0,92.5 188.5,91.8 189.0,91.1 189.4,90.4 189.9,89.7 190.4,89.0 190.9,88.3 191.4,87.6 191.8,86.9 192.3,86.2 192.8,85.5 193.3,84.8 193.8,84.1 194.2,83.4 194.7,82.7 195.2,82.0 195.7,81.3 196.2,80.6 196.6,79.9 197.1,79.2 197.6,78.5 198.1,77.8 198.6,77.1 199.0,76.4 199.5,75.7 200.0,75.0 200.5,74.3 201.0,73.6 201.4,72.9 201.9,72.2 202.4,71.5 202.9,70.8 203.4,70.1 203.8,69.4 204.3,68.7 204.8,68.0 205.3,67.3 205.8,66.6 206.2,65.9 206.7,65.2 207.2,64.5 207.7,63.8 208.2,63.1 208.6,62.4 209.1,61.7 209.6,61.0 210.1,60.3 210.6,59.6 211.0,58.9 211.5,58.2 212.0,57.5 212.5,56.8 213.0,56.1 213.4,55.4 213.9,54.7 214.4,54.0 214.9,53.3 215.4,52.6 215.8,51.9 216.3,51.2 216.8,50.5 217.3,49.8 217.8,49.1 218.2,48.4 218.7,47.7 219.2,47.0 219.7,46.3 220.2,45.6 220.6,44.9 221.1,44.2 221.6,43.5 222.1,42.8 222.6,42.1 223.0,41.4 223.5,40.7 224.0,40.0" fill="none" stroke="#8a8f98" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<text x="234.0" y="80.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">ordinary resistor</text>
+<text x="556.0" y="44.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#8e4ec6" font-weight="bold">zinc oxide arrester</text>
+<text x="190.0" y="190.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">normal voltage:</text>
+<text x="190.0" y="205.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">only a tiny leakage current</text>
+<text x="344.0" y="176.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">surge: thousands of amperes flow,</text>
+<text x="344.0" y="191.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">but the voltage rises only a little</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps16-ratings'), 1, 'Breaker ratings', '## Ratings of a circuit breaker
 
-A breaker has to do three hard jobs during a fault: **break** the fault current, **make** (close onto) a fault, and **carry** the fault current for a short time without damage. Each has a rating.
+A breaker has to do three hard jobs during a fault: **break** the fault current, **make** (close onto) a fault, and **carry** the fault current for a short time without damage. Each job stresses the breaker in a different way, so each has its own rating:
+- breaking stresses the arc-quenching medium (note 01), and depends on the **rms** current being interrupted;
+- making stresses the contacts and frame mechanically, because magnetic forces between conductors grow with the **square of the instantaneous** current, so the **peak** matters;
+- carrying stresses everything thermally, and heat depends on $I^2t$.
 
 ## 1. Breaking capacity (breaking current)
 
@@ -13150,16 +13401,29 @@ $$\text{Breaking capacity} = \sqrt3\times V_{line}\times I_{break}\ \ \text{(3-p
 with $V$ in kV and $I$ in kA giving MVA.
 ```
 
-**Asymmetrical breaking current:** when the DC offset is still present at contact separation, the rms of the total current is larger.
+The $\sqrt3\,VI$ is the same three-phase power formula as for any load. The MVA figure is not power that flows anywhere; it is a convenient single number that combines "how much current" with "at what voltage", because a breaker that breaks 30 kA at 11 kV has a much easier job than one breaking 30 kA at 400 kV.
+
+**Asymmetrical breaking current:** chapter 13 showed that a fault current starts with a DC offset that decays over a few cycles. If the contacts part before it has died away, the breaker sees both parts. A DC part and an AC part add "at right angles" in an rms sense (the average of their product over a cycle is zero), so:
 
 ```formula
 $$I_{asym} = \sqrt{I_{ac}^2 + I_{dc}^2}$$
 Rough rule: asymmetrical breaking current ≈ 1.2–1.4 × symmetrical.
 ```
 
+```example Asymmetrical breaking current
+At contact separation the AC component is $\given{20\ \text{kA}}$ rms and the DC component is $\given{15\ \text{kA}}$. Find the asymmetrical breaking current.
+:::given $I_{ac} = 20$ kA, $I_{dc} = 15$ kA
+:::find $I_{asym}$
+:::step $\sqrt{20^2 + 15^2} = \sqrt{625}$
+$25$ kA
+:::answer $\ans{I_{asym} = 25\ \text{kA}}$, which is 1.25 times the symmetrical value
+```
+
 ## 2. Making capacity
 
 When a breaker closes onto an existing fault, the first peak of the current is the largest (full DC offset, doubling effect). The breaker must withstand the electromagnetic forces of this peak.
+
+**Where the 2.55 comes from.** The symmetrical current has rms value $I$, so its peak is $\sqrt2I$. With full DC offset, the first peak would be twice that, $2\sqrt2I$, if nothing decayed. But the DC part starts to decay before the first peak, about half a cycle later, so the factor is about 1.8 instead of 2:
 
 ```formula
 $$\text{Making current (peak)} = 2.55\times\text{symmetrical breaking current (rms)}$$
@@ -13176,15 +13440,16 @@ Making current is always quoted as a **peak** value; breaking current as an **rm
 
 The breaker must **carry** the fault current for a short time (1 s or 3 s) while other breakers clear the fault, without being damaged by heat. Written as the last figure of the rating, e.g. "3 s".
 
+Why would a breaker carry a fault without opening? Because of grading (chapter 15): a fault further down the line is cleared by the breaker nearest to it, and every breaker upstream sees the same fault current flowing through it while it waits. Heating goes as $I^2t$, so a breaker rated for a current $I$ for 3 s can stand about $\sqrt3I$ for 1 s.
+
 ## 4. Normal current rating
 
 The rms current the breaker can carry continuously without overheating, e.g. 1200 A.
 
 ```example Ratings from a nameplate
-:::given
-A 3-phase, 33 kV oil circuit breaker rated 1200 A, 2000 MVA, 3 s.
-:::find
-Rated normal current, symmetrical breaking current, making current, short-time rating.
+A 3-phase, $\given{33\ \text{kV}}$ oil circuit breaker is rated $\given{1200\ \text{A}}$, $\given{2000\ \text{MVA}}$, $\given{3\ \text{s}}$. Find the rated normal current, symmetrical breaking current, making current and short-time rating.
+:::given 33 kV, 1200 A, 2000 MVA, 3 s
+:::find the four ratings
 :::step Rated normal current (directly from the nameplate)
 $1200$ A
 :::step Symmetrical breaking current $= \text{MVA}/(\sqrt3V)$
@@ -13193,8 +13458,7 @@ $\dfrac{2000}{\sqrt3\times33} = \dfrac{2000}{57.16} = 35$ kA (rms)
 $2.55\times35 = 89.3$ kA (peak)
 :::step Short-time rating
 $35$ kA for $3$ s
-:::answer
-**Normal 1200 A; breaking 35 kA rms; making 89.3 kA peak; short time 35 kA for 3 s.**
+:::answer $\ans{\text{normal } 1200\ \text{A};\ \text{breaking } 35\ \text{kA rms};\ \text{making } 89.3\ \text{kA peak};\ 35\ \text{kA for } 3\ \text{s}}$
 ```
 
 ```watchout
@@ -13204,7 +13468,7 @@ $35$ kA for $3$ s
 
 ## Choosing breaker ratings from a fault study
 
-The fault MVA at a bus (from the short-circuit study) decides the breaking capacity needed:
+The fault MVA at a bus (from the short-circuit study of chapter 13) decides the breaking capacity needed. A breaker that is too small will fail to clear the fault, and may explode; one that is too large wastes money. The fault MVA comes from the Thevenin reactance at the bus: with 1 pu prefault voltage, fault current is $1/X_{th}$ pu, and in MVA that is base MVA $\div X_{th}$.
 
 ```formula
 $$\text{Fault MVA} = \frac{\text{Base MVA}}{X_{pu,\ th}}$$
@@ -13212,16 +13476,16 @@ The breaker at that bus must have breaking capacity **at least** this value.
 ```
 
 ```example Breaker for a bus
-:::given
-Base 100 MVA, Thevenin reactance at the bus $0.05$ pu, voltage 33 kV.
-:::find
-Breaking capacity and breaking current needed.
+The base is $\given{100\ \text{MVA}}$, the Thevenin reactance at the bus is $\given{0.05\ \text{pu}}$ and the voltage is $\given{33\ \text{kV}}$. Find the breaking capacity and breaking current needed.
+:::given base 100 MVA, $X_{th} = 0.05$ pu, 33 kV
+:::find breaking capacity and current
 :::step Fault MVA $= 100/0.05$
 $2000$ MVA
 :::step Breaking current $= 2000/(\sqrt3\times33)$
 $35$ kA
-:::answer
-Choose a breaker of at least **2000 MVA (35 kA)** breaking capacity.
+:::step Making current needed $= 2.55\times35$
+$89.3$ kA peak
+:::answer $\ans{\text{at least } 2000\ \text{MVA } (35\ \text{kA})}$, which the nameplate breaker above just meets
 ```
 
 ## How the exam asks it
@@ -13229,6 +13493,7 @@ Choose a breaker of at least **2000 MVA (35 kA)** breaking capacity.
 ```remember
 - Breaking capacity (MVA) $= \sqrt3 \times$ rated kV $\times$ breaking current (kA).
 - **Making current = 2.55 × symmetrical breaking current** (rms).
+- Asymmetrical current $= \sqrt{I_{ac}^2 + I_{dc}^2}$.
 - Short-time rating: current carried for 1 s (or 3 s) without damage.
 ```
 
