@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" viewBox="0 0 540 285">
+<line x1="60.0" y1="90.0" x2="500.0" y2="90.0" stroke="currentColor" stroke-width="4"/>
+<text x="510.0" y="94.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="bold">bus</text>
+<circle cx="130.0" cy="40.0" r="16.0" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M 121.0 40.0 q 4.5 -8 9 0 t 9 0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<line x1="130.0" y1="56.0" x2="130.0" y2="90.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="230.0" cy="40.0" r="16.0" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M 221.0 40.0 q 4.5 -8 9 0 t 9 0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<line x1="230.0" y1="56.0" x2="230.0" y2="90.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="320.0" y1="90.0" x2="320.0" y2="110.0" stroke="currentColor" stroke-width="1.6"/>
+<path d="M 320.0 110.0 a 6.2 6.2 0 0 1 0 12.5 a 6.2 6.2 0 0 1 0 12.5 a 6.2 6.2 0 0 1 0 12.5 a 6.2 6.2 0 0 1 0 12.5 " stroke="#d9822b" stroke-width="1.6" fill="none"/>
+<line x1="320.0" y1="160.0" x2="320.0" y2="220.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="320.0" y="238.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">feeder 1</text>
+<line x1="400.0" y1="90.0" x2="400.0" y2="110.0" stroke="currentColor" stroke-width="1.6"/>
+<path d="M 400.0 110.0 a 6.2 6.2 0 0 1 0 12.5 a 6.2 6.2 0 0 1 0 12.5 a 6.2 6.2 0 0 1 0 12.5 a 6.2 6.2 0 0 1 0 12.5 " stroke="#d9822b" stroke-width="1.6" fill="none"/>
+<line x1="400.0" y1="160.0" x2="400.0" y2="220.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="400.0" y="238.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">feeder 2</text>
+<line x1="480.0" y1="90.0" x2="480.0" y2="110.0" stroke="currentColor" stroke-width="1.6"/>
+<path d="M 480.0 110.0 a 6.2 6.2 0 0 1 0 12.5 a 6.2 6.2 0 0 1 0 12.5 a 6.2 6.2 0 0 1 0 12.5 a 6.2 6.2 0 0 1 0 12.5 " stroke="#d9822b" stroke-width="1.6" fill="none"/>
+<line x1="480.0" y1="160.0" x2="480.0" y2="220.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="480.0" y="238.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">feeder 3</text>
+<text x="330.0" y="140.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#d9822b">reactor</text>
+<polyline points="400.0,175.0 390.0,193.5 408.0,201.5 400.0,220.0" fill="none" stroke="#e5484d" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="388.0" y="200.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#e5484d" font-weight="bold">fault</text>
+<text x="200.0" y="155.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">the reactor takes most of the voltage</text>
+<text x="200.0" y="170.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">during the fault, so the bus stays up</text>
+<text x="200.0" y="185.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">and feeders 1 and 3 hardly notice</text>
+<text x="270.0" y="272.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">air-cored coils: no iron to saturate, so X stays the same at 20 times normal current</text>
+</svg>

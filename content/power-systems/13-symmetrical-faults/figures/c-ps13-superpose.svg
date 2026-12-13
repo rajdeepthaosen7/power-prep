@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" viewBox="0 0 540 285">
+<rect x="80.0" y="60.0" width="180.0" height="160.0" rx="8" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.08"/>
+<text x="170.0" y="130.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">network with</text>
+<text x="170.0" y="145.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">all sources shorted</text>
+<circle cx="260.0" cy="90.0" r="5" fill="currentColor"/>
+<circle cx="260.0" cy="140.0" r="5" fill="currentColor"/>
+<circle cx="260.0" cy="190.0" r="5" fill="currentColor"/>
+<line x1="262.0" y1="140.0" x2="341.0" y2="140.0" stroke="#e5484d" stroke-width="2.6"/><polygon points="350.0,140.0 341.0,144.1 341.0,135.9" fill="#e5484d"/>
+<text x="306.0" y="130.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">If out</text>
+<text x="268.0" y="82.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">bus 1: ΔV₁ = −Z₁₂·If</text>
+<text x="358.0" y="144.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">bus 2: ΔV₂ = −Z₂₂·If</text>
+<text x="268.0" y="206.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">bus 3: ΔV₃ = −Z₃₂·If</text>
+<text x="270.0" y="255.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">during the fault = before the fault (every bus at 1 pu) + this change</text>
+<text x="270.0" y="270.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">so each bus voltage is 1 − Z(i, k)·If: only column k of Zbus is needed</text>
+</svg>
