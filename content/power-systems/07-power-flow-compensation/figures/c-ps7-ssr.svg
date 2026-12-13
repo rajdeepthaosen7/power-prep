@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 250">
+<line x1="60.0" y1="195.0" x2="390.0" y2="195.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="392.0,195.0 386.0,192.0 386.0,198.0" fill="currentColor"/>
+<line x1="60.0" y1="195.0" x2="60.0" y2="27.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="60.0,25.0 57.0,31.0 63.0,31.0" fill="currentColor"/>
+<text x="390.0" y="225.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">degree of series compensation k</text>
+<text x="66.0" y="27.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">resonant frequency (Hz)</text>
+<polyline points="60.0,195.0 62.7,183.2 65.3,178.3 68.0,174.6 70.7,171.4 73.3,168.7 76.0,166.1 78.7,163.8 81.3,161.7 84.0,159.7 86.7,157.8 89.3,155.9 92.0,154.2 94.7,152.5 97.3,150.9 100.0,149.4 102.7,147.9 105.3,146.4 108.0,145.0 110.7,143.7 113.3,142.3 116.0,141.0 118.7,139.8 121.3,138.5 124.0,137.3 126.7,136.1 129.3,134.9 132.0,133.8 134.7,132.7 137.3,131.6 140.0,130.5 142.7,129.4 145.3,128.4 148.0,127.3 150.7,126.3 153.3,125.3 156.0,124.3 158.7,123.4 161.3,122.4 164.0,121.4 166.7,120.5 169.3,119.6 172.0,118.7 174.7,117.8 177.3,116.9 180.0,116.0 182.7,115.1 185.3,114.2 188.0,113.4 190.7,112.5 193.3,111.7 196.0,110.9 198.7,110.1 201.3,109.2 204.0,108.4 206.7,107.6 209.3,106.9 212.0,106.1 214.7,105.3 217.3,104.5 220.0,103.8 222.7,103.0 225.3,102.3 228.0,101.5 230.7,100.8 233.3,100.0 236.0,99.3 238.7,98.6 241.3,97.9 244.0,97.2 246.7,96.4 249.3,95.7 252.0,95.1 254.7,94.4 257.3,93.7 260.0,93.0 262.7,92.3 265.3,91.6 268.0,91.0 270.7,90.3 273.3,89.6 276.0,89.0 278.7,88.3 281.3,87.7 284.0,87.0 286.7,86.4 289.3,85.8 292.0,85.1 294.7,84.5 297.3,83.9 300.0,83.3 302.7,82.6 305.3,82.0 308.0,81.4 310.7,80.8 313.3,80.2 316.0,79.6 318.7,79.0 321.3,78.4 324.0,77.8 326.7,77.2 329.3,76.6 332.0,76.0 334.7,75.5 337.3,74.9 340.0,74.3 342.7,73.7 345.3,73.2 348.0,72.6 350.7,72.0 353.3,71.5 356.0,70.9 358.7,70.3 361.3,69.8 364.0,69.2 366.7,68.7 369.3,68.1 372.0,67.6 374.7,67.0 377.3,66.5 380.0,66.0" fill="none" stroke="#8e4ec6" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="60.0" y1="66.0" x2="380.0" y2="66.0" stroke="#8a8f98" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="66.4" y="81.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">50 Hz (synchronous)</text>
+<circle cx="220.0" cy="103.7" r="4.5" fill="#e5484d"/>
+<line x1="220.0" y1="103.7" x2="220.0" y2="195.0" stroke="#e5484d" stroke-width="1.1" stroke-dasharray="3 3"/>
+<text x="228.0" y="119.7" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">k = 0.5: 35.4 Hz</text>
+<text x="239.2" y="148.5" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">the rotor feels 50 − 35.4 = 14.6 Hz;</text>
+<text x="239.2" y="163.5" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">if a shaft mode sits there, it grows</text>
+<text x="156.0" y="86.6" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="600">f = 50 √k</text>
+</svg>

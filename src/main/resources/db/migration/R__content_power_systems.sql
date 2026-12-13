@@ -7869,17 +7869,58 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 ', 7) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps7-power-flow'), 1, 'Power flow and transfer limit', '## The two questions of every line
 
-When two parts of the grid are joined by a line, two things decide how power moves between them: the **angle** between their voltages and the **size** of their voltages. A line''s reactance is far larger than its resistance, so we can treat it as a pure reactance $X$. With that one simplification, a single pair of formulas tells us how much real power flows, which way the reactive power goes, and the most the line can ever carry. These formulas come back in load flow, stability and the synchronous machine, so they are worth learning well.
+When two parts of the grid are joined by a line, two things decide how power moves between them: the **angle** between their voltages and the **size** of their voltages. A line''s reactance is far larger than its resistance, so we can treat it as a pure reactance $X$. With that one simplification, a single pair of formulas tells us how much real power flows, which way the reactive power goes, and the most the line can ever carry. These formulas come back in load flow, stability and the synchronous machine, so here we build them from a phasor diagram you can draw in the exam hall.
 
-## Power flow over a line
+A good picture to hold: two pulleys joined by a springy shaft. The engine end runs slightly **ahead** of the load end, and the shaft is twisted by that angle. The twist is what carries the power across. A stiffer shaft (smaller $X$) carries the same power with less twist; twist it too far and it snaps. The angle $\delta$ between the two bus voltages plays the part of that twist.
 
-Take a short lossless line of reactance $X$ between a sending bus $V_S\angle\delta$ and a receiving bus $V_R\angle0$.
+## Power flow over a line, from the phasor diagram
+
+Take a short lossless line of reactance $X$ between a sending bus $V_S\angle\delta$ and a receiving bus $V_R\angle0$, carrying a current $I$ that lags $V_R$ by $\phi$. Kirchhoff''s voltage law says $V_S = V_R + jXI$. The drop $jXI$ is at **right angles** to $I$ (multiplying by $j$ turns a phasor through 90°).
+
+![Phasor diagram of a lossless line: the height of V_S goes with real power, the step along V_R goes with reactive power](fig:c-ps7-phasor)
+
+Read two lengths off this diagram.
+
+**The height of the $V_S$ tip above the $V_R$ line.** Seen from $V_S$, it is $V_S\sin\delta$. Seen from the $jXI$ side, it is the part of $XI$ that points straight up, which is $XI\cos\phi$ (because $jXI$ is turned 90° from $I$, and $I$ is $\phi$ below $V_R$). So $V_S\sin\delta = XI\cos\phi$. Multiply both sides by $V_R/X$, and note that $V_RI\cos\phi$ is the real power received:
+
+$$P = V_RI\cos\phi = \frac{V_SV_R}{X}\sin\delta$$
+
+**The step along the $V_R$ line.** Seen from $V_S$, it is $V_S\cos\delta - V_R$. From the $jXI$ side, it is $XI\sin\phi$. Multiply by $V_R/X$; $V_RI\sin\phi$ is the reactive power received:
+
+$$Q_R = V_RI\sin\phi = \frac{V_SV_R\cos\delta - V_R^2}{X}$$
 
 ```formula
-Real power (same at both ends, no loss): $$P = \frac{V_SV_R}{X}\sin\delta$$
+Real power (same at both ends, no loss): $$\fx{P = \frac{V_SV_R}{X}\sin\delta}$$
 Reactive power sent from the sending end: $$Q_S = \frac{V_S^2 - V_SV_R\cos\delta}{X}$$
 Reactive power received: $$Q_R = \frac{V_SV_R\cos\delta - V_R^2}{X}$$
 ```
+
+The difference $Q_S - Q_R = (V_S^2 - 2V_SV_R\cos\delta + V_R^2)/X$. The top is the cosine rule for the third side of the triangle, $|V_S - V_R|^2 = (XI)^2$, so $Q_S - Q_R = I^2X$: exactly the reactive power the line''s own inductance swallows. The two formulas are consistent with each other.
+
+## Why P follows the angle and Q follows the voltage
+
+In normal running $\delta$ is small (say under 30°) and the two voltages are within a few per cent of each other. Then $\sin\delta \approx \delta$ and $\cos\delta \approx 1$:
+
+$$P \approx \frac{V_SV_R}{X}\,\delta, \qquad Q_R \approx \frac{V_R(V_S - V_R)}{X}$$
+
+So real power depends almost only on the **angle**, and reactive power almost only on the **difference in voltage size**.
+
+```example Worked example 1: what an angle does, and what a voltage gap does
+Two buses are joined by $\given{X = 0.5\ \text{pu}}$. Case (a): both voltages are 1.0 pu and $V_S$ leads by $\given{10^\circ}$. Case (b): no angle, but $V_S = \given{1.05\ \text{pu}}$ and $V_R = 1.0$ pu. Find P and $Q_R$ in each case.
+:::given $X = 0.5$ pu
+:::find $P$ and $Q_R$ for both cases
+:::step (a) $\fx{P = V_SV_R\sin\delta / X}$
+$1 \times 1 \times \sin10^\circ \div 0.5 = 0.347$ pu
+:::step (a) $Q_R = (V_SV_R\cos\delta - V_R^2)/X$
+$(0.985 - 1) \div 0.5 = -0.030$ pu
+:::step (b) $\sin0^\circ = 0$
+$P = 0$
+:::step (b) $Q_R = (1.05 - 1) \div 0.5$
+$0.10$ pu
+:::answer $\ans{(a)\ P = 0.35,\ Q\ \text{only}\ 0.03;\ (b)\ P = 0,\ Q = 0.10\ \text{pu}}$
+```
+
+![A 10° angle moves a lot of real power and almost no reactive power; a 5 % voltage gap moves reactive power and no real power](fig:c-ps7-decouple)
 
 ```remember
 - **Real power** flows from the bus with the **leading angle** to the lagging one; it depends mainly on $\delta$.
@@ -7887,48 +7928,84 @@ Reactive power received: $$Q_R = \frac{V_SV_R\cos\delta - V_R^2}{X}$$
 - So: **P–δ** and **Q–V** are coupled (basis of decoupled load flow and of frequency/voltage control).
 ```
 
-```example Power between two buses
-:::given
-$V_1 = 100\angle30^\circ$ V, $V_2 = 100\angle0^\circ$ V, joined by $j5$ Ω.
-:::find
-Real and reactive power supplied by bus 1.
-:::step $P = \dfrac{100\times100}{5}\sin30^\circ$
-$2000\times0.5 = 1000$ W
-:::step $Q_1 = \dfrac{100^2 - 100\times100\cos30^\circ}{5}$
-$\dfrac{10000 - 8660}{5} = 268$ VAr
-:::answer
-**1000 W and 268 VAr** (sent by bus 1).
+This is why the grid controls them separately. Governors adjust the turbines'' push, which moves the rotor angles and so the real power (and frequency). Exciters, capacitors and reactors adjust voltage sizes, which moves the reactive power.
+
+```example Worked example 2: power between two buses
+Two buses $\given{V_1 = 100\angle30^\circ\ \text{V}}$ and $\given{V_2 = 100\angle0^\circ\ \text{V}}$ are joined by $\given{j5\ \Omega}$. Find the real and reactive power supplied by bus 1.
+:::given $V_1 = V_2 = 100$ V, $\delta = 30^\circ$, $X = 5$ Ω
+:::find $P$ and $Q_1$
+:::step $\fx{P = V_1V_2\sin\delta / X}$
+$2000 \times 0.5 = 1000$ W
+:::step $Q_1 = (V_1^2 - V_1V_2\cos\delta)/X$
+$(10000 - 8660) \div 5 = 268$ VAr
+:::answer $\ans{1000\ \text{W and}\ 268\ \text{VAr (sent by bus 1)}}$
 ```
+
+Both voltages are equal, yet bus 1 sends 268 VAr. With equal voltages, bus 2 also sends in 268 VAr from its side; together they feed the line''s own $I^2X$.
 
 ![Two buses joined by a reactance, and the power-angle curve](fig:c-ps7-two-bus)
 
 ## Maximum power transfer (steady-state stability limit)
 
+$\sin\delta$ can never exceed 1, and it reaches 1 at $\delta = 90^\circ$. So:
+
 ```formula
-$$P_{max} = \frac{V_SV_R}{X}\ \text{at}\ \delta = 90^\circ$$
+$$\fx{P_{max} = \frac{V_SV_R}{X}}\ \text{at}\ \delta = 90^\circ$$
 - $P_{max} \propto V^2$: halving the voltage cuts it to one quarter.
 - With line resistance, the receiving-end limit is **less** than $V_SV_R/X$: $P_{R,max} = \dfrac{V_SV_R}{|Z|} - \dfrac{V_R^2R}{|Z|^2}$.
 ```
 
-```example Effect of voltage
-:::given
-An 800 kV line can transfer at most P. It is run at 400 kV with the same reactance.
-:::find
-New maximum.
-:::step $P \propto V^2$: ratio $(400/800)^2$
+**Why 90° is a cliff edge.** Below 90°, if the load asks for a little more power, the angle opens a little and the line delivers it (the curve is still rising). Beyond 90°, opening the angle **lowers** the power, so the machines speed apart even more and lose step. That is why lines are run well below 90°, often at 30° or less, keeping a margin for disturbances. (The shaft picture: twist it past the point of strongest grip and it starts to slip.)
+
+**Where the resistance version comes from.** With $Z = R + jX = |Z|\angle\theta$, the received complex power works out to $S_R = \frac{V_SV_R}{|Z|}\angle(\theta - \delta) - \frac{V_R^2}{|Z|}\angle\theta$. Its real part, $\frac{V_SV_R}{|Z|}\cos(\theta - \delta) - \frac{V_R^2}{|Z|}\cos\theta$, is largest when $\delta = \theta$, giving $\frac{V_SV_R}{|Z|} - \frac{V_R^2}{|Z|}\cdot\frac{R}{|Z|}$. The second term is what the resistance burns, so the limit is lower, and it occurs a little before 90°.
+
+```example Worked example 3: effect of voltage
+An 800 kV line can transfer at most $\given{P}$. It is run at $\given{400\ \text{kV}}$ with the same reactance. Find the new maximum.
+:::given voltage halved, same $X$
+:::find new $P_{max}$
+:::step $P_{max} \propto V^2$: ratio $(400/800)^2$
 $0.25$
-:::answer
-**0.25P.**
+:::answer $\ans{0.25P}$
 ```
 
 ## Ways to raise power transfer
 
+Each of these is just a way to make $V_SV_R/X$ bigger.
+
+```example Worked example 4: what series compensation buys
+A $\given{400\ \text{kV}}$ line has $\given{X = 100\ \Omega}$ and carries $\given{800\ \text{MW}}$. Find the maximum power and the operating angle, before and after adding series capacitors that cancel $\given{40\ \%}$ of $X$.
+:::given $V_S = V_R = 400$ kV, $X = 100$ Ω, $P = 800$ MW
+:::find $P_{max}$ and $\delta$ both ways
+:::step $\fx{P_{max} = V^2/X}$ before
+$400^2 \div 100 = 1600$ MW
+:::step $\sin\delta = P / P_{max}$
+$800 \div 1600 = 0.5$, $\delta = 30^\circ$
+:::step After: $X = 100 - 40 = 60$ Ω
+$P_{max} = 400^2 \div 60 = 2667$ MW
+:::step New angle
+$\sin\delta = 800 \div 2667 = 0.3$, $\delta = 17.5^\circ$
+:::answer $\ans{P_{max}\ 1600 \to 2667\ \text{MW};\ \delta\ 30^\circ \to 17.5^\circ}$
+```
+
+![Series compensation lifts the whole power-angle curve: the same 800 MW needs a much smaller angle](fig:c-ps7-pmax-comp)
+
+The same 800 MW now flows with a much smaller twist, so there is more room before the 90° edge. That margin is what "better stability" means.
+
 ```remember
 - Raise the **voltage** (most effective, $\propto V^2$).
 - Reduce **X**: series capacitors, bundled conductors, parallel lines.
-- Hold voltages up with shunt compensation (SVC, STATCOM, synchronous condensers).
-- HVDC for very long distances.
+- Hold voltages up with shunt compensation (SVC, STATCOM, synchronous condensers), so that $V_S$ and $V_R$ stay near rated even at high load.
+- HVDC for very long distances (no angle limit at all).
 ```
+
+## The reason behind each result
+
+- **$P = V_SV_R\sin\delta/X$:** the height of the $V_S$ tip, read two ways, is $V_S\sin\delta = XI\cos\phi$.
+- **$Q_R = (V_SV_R\cos\delta - V_R^2)/X$:** the step along $V_R$ is $V_S\cos\delta - V_R = XI\sin\phi$.
+- **$Q_S - Q_R = I^2X$:** the line''s inductance absorbs reactive power.
+- **P follows δ, Q follows V:** small-angle forms $P \approx V^2\delta/X$, $Q \approx V\Delta V/X$.
+- **Limit at 90°:** $\sin\delta$ peaks there; beyond it more angle gives less power.
+- **$P_{max} \propto V^2/X$:** so raise V or cut X.
 
 ## How the exam asks it
 
@@ -7939,8 +8016,53 @@ $0.25$
 - Raise the limit: higher voltage, series capacitors, parallel lines, bundling.
 ```
 
+```watchout
+$\sin\delta$ needs the angle **between** the two voltages. If a question gives $V_1\angle40^\circ$ and $V_2\angle15^\circ$, use $\delta = 25^\circ$.
+```
+
 **Typical GATE-style question:** *"In a power system, real power flows from…"* **The bus with the leading voltage angle to the bus with the lagging angle**, whatever the voltage magnitudes.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps7-power-flow') AND cs.slug = 'main'), 'c-ps7-phasor', '<svg xmlns="http://www.w3.org/2000/svg" width="560" viewBox="0 0 560 270">
+<line x1="50.0" y1="190.0" x2="261.0" y2="190.0" stroke="#2f6bff" stroke-width="2.6"/><polygon points="270.0,190.0 261.0,194.1 261.0,185.9" fill="#2f6bff"/>
+<line x1="50.0" y1="190.0" x2="303.3" y2="103.2" stroke="#e5484d" stroke-width="2.6"/><polygon points="311.8,100.3 304.6,107.0 302.0,99.4" fill="#e5484d"/>
+<line x1="270.0" y1="190.0" x2="308.0" y2="108.4" stroke="#8e4ec6" stroke-width="2.4"/><polygon points="311.8,100.3 311.7,110.1 304.4,106.7" fill="#8e4ec6"/>
+<line x1="50.0" y1="190.0" x2="161.5" y2="242.0" stroke="#1f9d55" stroke-width="2.2"/><polygon points="169.6,245.8 159.8,245.7 163.2,238.3" fill="#1f9d55"/>
+<line x1="311.8" y1="100.3" x2="311.8" y2="190.0" stroke="#8a8f98" stroke-width="1.2" stroke-dasharray="4 3"/>
+<line x1="270.0" y1="190.0" x2="311.8" y2="190.0" stroke="#d9822b" stroke-width="3"/>
+<text x="240.0" y="208.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">V_R</text>
+<text x="201.8" y="98.3" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">V_S</text>
+<text x="268.9" y="145.1" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#8e4ec6" font-weight="600">jXI</text>
+<text x="175.6" y="261.8" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">I (lags by φ)</text>
+<path d="M 120.0 190.0 A 70 70 0 0 0 116.2 167.3" stroke="#e5484d" stroke-width="1.4" fill="none"/>
+<text x="130.0" y="180.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-style="italic">δ</text>
+<text x="321.8" y="137.1" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">height: V_S sin δ = X I cos φ</text>
+<text x="321.8" y="152.1" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">(goes with real power)</text>
+<text x="321.8" y="212.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#d9822b">step: V_S cos δ − V_R = X I sin φ</text>
+<text x="321.8" y="227.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#d9822b">(goes with reactive power)</text>
+<text x="260.0" y="30.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">jXI is at right angles to I</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps7-power-flow') AND cs.slug = 'main'), 'c-ps7-decouple', '<svg xmlns="http://www.w3.org/2000/svg" width="460" viewBox="0 0 460 275">
+<line x1="60.0" y1="210.0" x2="410.0" y2="210.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="412.0,210.0 406.0,207.0 406.0,213.0" fill="currentColor"/>
+<line x1="60.0" y1="210.0" x2="60.0" y2="52.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="60.0,50.0 57.0,56.0 63.0,56.0" fill="currentColor"/>
+<text x="66.0" y="52.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">per unit (X = 0.5 pu)</text>
+<rect x="90.9" y="79.9" width="46.4" height="130.1" rx="0" stroke="#2f6bff" stroke-width="0" fill="#2f6bff" fill-opacity="0.6"/>
+<text x="114.1" y="73.9" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">P 0.35</text>
+<rect x="152.7" y="198.8" width="46.4" height="11.2" rx="0" stroke="#e5484d" stroke-width="0" fill="#e5484d" fill-opacity="0.6"/>
+<text x="175.9" y="192.8" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">Q 0.03</text>
+<rect x="260.9" y="210.0" width="46.4" height="0.0" rx="0" stroke="#2f6bff" stroke-width="0" fill="#2f6bff" fill-opacity="0.6"/>
+<text x="284.1" y="204.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">P 0</text>
+<rect x="322.7" y="172.5" width="46.4" height="37.5" rx="0" stroke="#e5484d" stroke-width="0" fill="#e5484d" fill-opacity="0.6"/>
+<text x="345.9" y="166.5" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">Q 0.10</text>
+<text x="137.3" y="230.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">V_S 10° ahead,</text>
+<text x="137.3" y="245.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">both voltages 1.0</text>
+<text x="291.8" y="230.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">V_S 5 % higher,</text>
+<text x="291.8" y="245.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">no angle</text>
+<text x="230.0" y="20.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">the angle moves real power; the voltage gap moves reactive power</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps7-power-flow') AND cs.slug = 'main'), 'c-ps7-two-bus', '<svg xmlns="http://www.w3.org/2000/svg" width="830" viewBox="0 0 830 320">
 <line x1="60.0" y1="30.0" x2="60.0" y2="90.0" stroke="currentColor" stroke-width="4"/>
 <line x1="380.0" y1="30.0" x2="380.0" y2="90.0" stroke="currentColor" stroke-width="4"/>
@@ -7970,23 +8092,84 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="220.0" y="150.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">P depends mainly on δ;</text>
 <text x="220.0" y="170.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Q depends mainly on |V_S| − |V_R|</text>
 </svg>
-', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps7-power-flow') AND cs.slug = 'main'), 'c-ps7-pmax-comp', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 250">
+<line x1="60.0" y1="205.0" x2="400.0" y2="205.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="402.0,205.0 396.0,202.0 396.0,208.0" fill="currentColor"/>
+<line x1="60.0" y1="205.0" x2="60.0" y2="27.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="60.0,25.0 57.0,31.0 63.0,31.0" fill="currentColor"/>
+<text x="400.0" y="235.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">δ (degrees)</text>
+<text x="66.0" y="27.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">P (MW)</text>
+<polyline points="60.0,205.0 62.8,202.8 65.5,200.6 68.2,198.3 71.0,196.1 73.8,193.9 76.5,191.7 79.2,189.5 82.0,187.3 84.8,185.2 87.5,183.0 90.2,180.9 93.0,178.7 95.8,176.6 98.5,174.5 101.2,172.5 104.0,170.4 106.8,168.4 109.5,166.4 112.2,164.4 115.0,162.5 117.8,160.6 120.5,158.7 123.2,156.9 126.0,155.0 128.8,153.3 131.5,151.5 134.2,149.8 137.0,148.1 139.8,146.5 142.5,144.9 145.2,143.3 148.0,141.8 150.8,140.4 153.5,138.9 156.2,137.6 159.0,136.2 161.8,134.9 164.5,133.7 167.2,132.5 170.0,131.4 172.8,130.3 175.5,129.3 178.2,128.3 181.0,127.3 183.8,126.5 186.5,125.6 189.2,124.9 192.0,124.2 194.8,123.5 197.5,122.9 200.2,122.3 203.0,121.9 205.8,121.4 208.5,121.0 211.2,120.7 214.0,120.5 216.8,120.3 219.5,120.1 222.2,120.0 225.0,120.0 227.8,120.0 230.5,120.1 233.2,120.3 236.0,120.5 238.8,120.7 241.5,121.0 244.2,121.4 247.0,121.9 249.7,122.3 252.5,122.9 255.2,123.5 258.0,124.2 260.8,124.9 263.5,125.6 266.2,126.5 269.0,127.3 271.8,128.3 274.5,129.3 277.2,130.3 280.0,131.4 282.8,132.5 285.5,133.7 288.2,134.9 291.0,136.2 293.8,137.6 296.5,138.9 299.2,140.4 302.0,141.8 304.8,143.3 307.5,144.9 310.2,146.5 313.0,148.1 315.8,149.8 318.5,151.5 321.2,153.3 324.0,155.0 326.8,156.9 329.5,158.7 332.2,160.6 335.0,162.5 337.8,164.4 340.5,166.4 343.2,168.4 346.0,170.4 348.8,172.5 351.5,174.5 354.2,176.6 357.0,178.7 359.8,180.9 362.5,183.0 365.2,185.2 368.0,187.3 370.8,189.5 373.5,191.7 376.2,193.9 379.0,196.1 381.8,198.3 384.5,200.6 387.2,202.8 390.0,205.0" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="60.0,205.0 62.8,201.3 65.5,197.6 68.2,193.9 71.0,190.2 73.8,186.5 76.5,182.8 79.2,179.2 82.0,175.5 84.8,171.9 87.5,168.3 90.2,164.8 93.0,161.2 95.8,157.7 98.5,154.2 101.2,150.8 104.0,147.4 106.8,144.0 109.5,140.7 112.2,137.4 115.0,134.2 117.8,131.0 120.5,127.8 123.2,124.7 126.0,121.7 128.8,118.7 131.5,115.8 134.2,113.0 137.0,110.2 139.8,107.5 142.5,104.8 145.2,102.2 148.0,99.7 150.8,97.3 153.5,94.9 156.2,92.6 159.0,90.4 161.8,88.2 164.5,86.2 167.2,84.2 170.0,82.3 172.8,80.5 175.5,78.8 178.2,77.1 181.0,75.6 183.8,74.1 186.5,72.7 189.2,71.4 192.0,70.3 194.8,69.2 197.5,68.1 200.2,67.2 203.0,66.4 205.8,65.7 208.5,65.1 211.2,64.5 214.0,64.1 216.8,63.8 219.5,63.5 222.2,63.4 225.0,63.3 227.8,63.4 230.5,63.5 233.2,63.8 236.0,64.1 238.8,64.5 241.5,65.1 244.2,65.7 247.0,66.4 249.7,67.2 252.5,68.1 255.2,69.2 258.0,70.3 260.8,71.4 263.5,72.7 266.2,74.1 269.0,75.6 271.8,77.1 274.5,78.8 277.2,80.5 280.0,82.3 282.8,84.2 285.5,86.2 288.2,88.2 291.0,90.4 293.8,92.6 296.5,94.9 299.2,97.3 302.0,99.7 304.8,102.2 307.5,104.8 310.2,107.5 313.0,110.2 315.8,113.0 318.5,115.8 321.2,118.7 324.0,121.7 326.8,124.7 329.5,127.8 332.2,131.0 335.0,134.2 337.8,137.4 340.5,140.7 343.2,144.0 346.0,147.4 348.8,150.8 351.5,154.2 354.2,157.7 357.0,161.2 359.8,164.8 362.5,168.3 365.2,171.9 368.0,175.5 370.8,179.2 373.5,182.8 376.2,186.5 379.0,190.2 381.8,193.9 384.5,197.6 387.2,201.3 390.0,205.0" fill="none" stroke="#1f9d55" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="60.0" y1="162.5" x2="390.0" y2="162.5" stroke="#8a8f98" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="243.3" y="177.5" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">800 MW</text>
+<circle cx="115.0" cy="162.5" r="4" fill="#2f6bff"/>
+<line x1="115.0" y1="162.5" x2="115.0" y2="205.0" stroke="#2f6bff" stroke-width="1.1" stroke-dasharray="3 3"/>
+<circle cx="92.0" cy="162.5" r="4" fill="#1f9d55"/>
+<line x1="92.0" y1="162.5" x2="92.0" y2="205.0" stroke="#1f9d55" stroke-width="1.1" stroke-dasharray="3 3"/>
+<text x="119.0" y="220.0" font-size="10" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">30°</text>
+<text x="90.0" y="220.0" font-size="10" text-anchor="end" dominant-baseline="middle" fill="#1f9d55">17.5°</text>
+<text x="225.0" y="113.6" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">X = 100 Ω: max 1600 MW</text>
+<text x="225.0" y="55.3" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">40 % series compensation, X = 60 Ω: max 2667 MW</text>
+</svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps7-compensation'), 1, 'Reactive power compensation', '## Keeping the voltage in its lane
 
 A line is like a long hose that leaks a little (capacitance makes reactive power) and resists flow (inductance uses reactive power). At night, with little load, the line makes more reactive power than it uses and the far-end voltage creeps **up**. In the evening peak it uses more than it makes and the voltage **sags**. Compensation means adding equipment that takes in or gives out reactive power, so the voltage stays near its rated value at every load, and the line can carry more.
 
-## Why compensate?
+## Why compensate? The line''s own reactive balance
 
-A line both **produces** reactive power (its shunt capacitance) and **absorbs** it (series inductance, $I^2X$). At light load the capacitance wins and the voltage rises; at heavy load the inductance wins and the voltage sags. Compensation keeps voltages within limits and raises power transfer.
+A line both **produces** and **absorbs** reactive power, and the two behave differently:
+
+- Its shunt capacitance produces $V^2\omega C$. The voltage hardly changes with load, so this is roughly **fixed**, day and night.
+- Its series inductance absorbs $I^2X$. This grows with the **square of the load**.
+
+At one particular load the two are equal. That load is the **surge impedance loading** (SIL) from the line-performance chapter, and there the line needs no help at all: the voltage is flat along its length.
+
+![Line charging is fixed; the line''s own I²X grows as load squared; they balance at SIL](fig:c-ps7-q-balance)
+
+To see the size of this, take a 400 kV twin-bundle line 300 km long, with about 11 nF/km and 0.33 Ω/km (the line parameters chapter worked these out). Its charging is $V^2\omega C = (400\times10^3)^2 \times 314 \times 3.3\times10^{-6} \approx 166$ MVAr. At its SIL of about 520 MW the current is 750 A, and $3I^2X = 3 \times 750^2 \times 98\ \Omega \approx 166$ MVAr: the same number, as it should be. At night, with almost no load, those 166 MVAr have nowhere to go, so the far-end voltage rises (the Ferranti effect). At twice the SIL the line would absorb four times as much, 660 MVAr, and the voltage collapses unless someone supplies it.
+
+```remember
+- Below SIL: surplus reactive power, voltage **rises** → absorb it (**shunt reactor**).
+- Above SIL: shortage, voltage **sags** → supply it (**shunt capacitor**, synchronous condenser, SVC, STATCOM) or cut the line''s $X$ (**series capacitor**).
+```
+
+## Why reactive power moves the voltage
+
+The drop along a line (or a feeder, or a transformer) is the phasor $I(R + jX)$, but only its part **along** the receiving voltage changes the voltage''s size much.
+
+![The drop: IR lies along the current, IX at right angles to it; only their parts along V_R matter](fig:c-ps7-drop)
+
+$IR$ points along $I$, so its part along $V_R$ is $IR\cos\phi$. $IX$ points at right angles to $I$, so its part along $V_R$ is $IX\sin\phi$. For a three-phase circuit, writing $P$ and $Q$ for the total powers and $V$ for the line voltage:
+
+```formula
+$$\fx{\Delta V \approx IR\cos\phi + IX\sin\phi = \frac{RP + XQ}{V}}$$
+On a transmission line $X$ is several times $R$, so the $XQ$ term dominates: **cut the reactive power that flows and you cut the drop.**
+```
+
+```example Worked example 1: a capacitor holds up a feeder''s voltage
+An $\given{11\ \text{kV}}$ feeder has $\given{R = 1\ \Omega}$ and $\given{X = 2\ \Omega}$ per phase. It supplies $\given{3\ \text{MW}}$ and $\given{2\ \text{MVAr}}$. Find the voltage drop, then find it again with a $\given{1.5\ \text{MVAr}}$ capacitor at the load.
+:::given $R = 1$ Ω, $X = 2$ Ω, $V = 11$ kV, $P = 3$ MW, $Q = 2$ MVAr
+:::find $\Delta V$ without and with the capacitor
+:::step $\fx{\Delta V = (RP + XQ)/V}$, MW × Ω ÷ kV gives kV
+$(1 \times 3 + 2 \times 2) \div 11 = 0.636$ kV, that is 5.8 %
+:::step With the capacitor the feeder carries only $2 - 1.5 = 0.5$ MVAr
+$(3 + 2 \times 0.5) \div 11 = 0.364$ kV, that is 3.3 %
+:::answer $\ans{\text{drop falls from 5.8 \% to 3.3 \%}}$
+```
 
 ## Shunt compensation
 
 ```definition
 - **Shunt reactor:** absorbs reactive power. Used at **light load** to stop the receiving-end voltage rising (Ferranti effect) on long EHV lines and cables.
 - **Shunt capacitor:** supplies reactive power. Used at **heavy load** and at industrial loads to **improve power factor**, cut current and losses, and raise voltage.
-- **Synchronous condenser:** an unloaded synchronous motor; over-excited it supplies VARs, under-excited it absorbs them — smooth control both ways.
+- **Synchronous condenser:** an unloaded synchronous motor; over-excited it supplies VARs, under-excited it absorbs them, with smooth control both ways.
 - **SVC / STATCOM:** power-electronic, fast, continuously variable.
 ```
+
+A fixed reactor or capacitor is just a reactance connected across the bus, so its reactive power is $V^2$ divided by its reactance. A reactor''s reactance $2\pi fL$ grows with frequency; a capacitor''s $1/(2\pi fC)$ shrinks with it:
 
 ```formula
 Reactive power of fixed shunt elements:
@@ -7994,72 +8177,73 @@ Reactive power of fixed shunt elements:
 - Capacitor: $Q = V^2\omega C \propto V^2f$
 ```
 
-```example Shunt reactor at low voltage
-:::given
-50 MVAR, 400 kV shunt reactor at a bus whose voltage is 360 kV.
-:::find
-Reactive power absorbed.
+```example Worked example 2: shunt reactor at low voltage
+A $\given{50\ \text{MVAR}}$, $\given{400\ \text{kV}}$ shunt reactor is at a bus whose voltage is $\given{360\ \text{kV}}$. Find the reactive power it absorbs.
+:::given rated 50 MVAR at 400 kV; actual 360 kV
+:::find $Q$
 :::step $Q \propto V^2$: $(360/400)^2$
 $0.81$
 :::step $50\times0.81$
 $40.5$ MVAR
-:::answer
-**40.5 MVAR.**
+:::answer $\ans{40.5\ \text{MVAR}}$
 ```
 
-```example Reactor at off-nominal voltage and frequency
-:::given
-100 MVAR reactor at 98 % voltage and 96 % frequency.
-:::find
-Reactive power absorbed.
+```example Worked example 3: reactor at off-nominal voltage and frequency
+A $\given{100\ \text{MVAR}}$ reactor runs at $\given{98\ \%}$ voltage and $\given{96\ \%}$ frequency. Find the reactive power absorbed.
+:::given $V = 0.98$ pu, $f = 0.96$ pu
+:::find $Q$
 :::step $Q \propto V^2/f$: $0.98^2/0.96$
 $0.9604/0.96 = 1.0004$
 :::step $100\times1.0004$
 $100.04$ MVAR
-:::answer
-**100.04 MVAR.**
+:::answer $\ans{100.04\ \text{MVAR}}$
 ```
+
+**The weak point of a shunt capacitor.** Its output goes as $V^2$. When the voltage sags by 10 %, it gives $0.9^2 = 0.81$, that is 19 % less reactive power, just when the system needs more. A STATCOM, which behaves like a controlled current source, loses output only in proportion to $V$, so it holds up better in a deep sag.
+
+**The synchronous condenser** follows straight from the two-bus formula with $\delta = 0$ (it carries no real power). With internal voltage $E$, bus voltage $V$ and reactance $X_s$, it sends the bus $Q = V(E - V)/X_s$. Raise the field so that $E > V$ (over-excited) and it supplies reactive power; lower it so that $E < V$ (under-excited) and it absorbs. The field current is a smooth knob for both directions.
 
 ![Series capacitor, shunt reactor and shunt capacitor on a line](fig:c-ps7-compensation)
 
 ## Power factor correction
 
+A load needs a fixed real power $P$ to do its work. Its reactive power $Q = P\tan\phi$ does no useful work but still flows through every wire and transformer, and the current is $I \propto \sqrt{P^2 + Q^2}$. A capacitor at the load supplies part of $Q$ locally, so less of it has to come down the line. $P$ is untouched; only the reactive side of the power triangle shrinks.
+
 ```formula
 Capacitor needed to raise pf from $\cos\phi_1$ to $\cos\phi_2$ at constant real power $P$:
-$$Q_C = P(\tan\phi_1 - \tan\phi_2)$$
+$$\fx{Q_C = P(\tan\phi_1 - \tan\phi_2)}$$
+For the same $P$, the current goes as $1/\text{pf}$, so the line loss goes as $1/\text{pf}^2$.
 ```
 
-```example Capacitor for an induction motor
-:::given
-Motor draws 12 MW at 0.6 lagging; improve to 0.8 lagging.
-:::find
-Capacitor MVAR.
+![Power factor correction: P stays the same, the capacitor supplies part of Q](fig:c-ps7-pf)
+
+```example Worked example 4: capacitor for an induction motor
+A motor draws $\given{12\ \text{MW}}$ at $\given{0.6}$ lagging. Find the capacitor needed to improve the pf to $\given{0.8}$ lagging, and the effect on line loss.
+:::given $P = 12$ MW, $\cos\phi_1 = 0.6$, $\cos\phi_2 = 0.8$
+:::find $Q_C$ and the change in loss
 :::step $\tan\phi_1 = 0.8/0.6$
-$1.333$ → $Q_1 = 16$ MVAR
+$1.333$, so $Q_1 = 16$ MVAR
 :::step $\tan\phi_2 = 0.6/0.8$
-$0.75$ → $Q_2 = 9$ MVAR
-:::step $Q_C = 16 - 9$
-$7$ MVAR
-:::answer
-**7 MVAR.**
+$0.75$, so $Q_2 = 9$ MVAR
+:::step $Q_C = Q_1 - Q_2$
+$16 - 9 = 7$ MVAR
+:::step Loss goes as $1/\text{pf}^2$: $(0.6/0.8)^2$
+$0.5625$
+:::answer $\ans{7\ \text{MVAR; the line loss falls to about 56 \% of what it was}}$
 ```
 
-```example Capacitor goes out of service
-:::given
-4 MW load held at 0.97 lagging by a 2 MVAR capacitor.
-:::find
-Power factor if the capacitor trips.
+```example Worked example 5: capacitor goes out of service
+A $\given{4\ \text{MW}}$ load is held at $\given{0.97}$ lagging by a $\given{2\ \text{MVAR}}$ capacitor. Find the power factor if the capacitor trips.
+:::given $P = 4$ MW, pf 0.97 with the capacitor, $Q_C = 2$ MVAR
+:::find pf without the capacitor
 :::step Net Q at 0.97: $4\tan(\cos^{-1}0.97)$
 $4\times0.2506 = 1.0$ MVAR
 :::step Load''s own Q $= 1.0 + 2$
 $3$ MVAR
 :::step $\cos\phi = 4/\sqrt{16 + 9}$
 $0.80$
-:::answer
-**0.80 lagging.**
+:::answer $\ans{0.80\ \text{lagging}}$
 ```
-
-![Power factor correction: P stays the same, the capacitor supplies part of Q](fig:c-ps7-pf)
 
 ## Series compensation
 
@@ -8068,18 +8252,45 @@ $0.80$
 $$X_{eff} = X_L - X_C, \qquad \text{degree of compensation } k = \frac{X_C}{X_L}\ (\text{usually }25\text{–}70\%)$$
 ```
 
+Every benefit follows from putting $X_{eff}$ into the formulas you already have:
+
+- **Power and stability:** $P_{max} = V_SV_R/X_{eff}$. With $k = 0.4$, $X_{eff} = 0.6X_L$ and the limit rises by $1/0.6 = 1.67$ times (the power-flow topic worked this through: 1600 MW to 2667 MW).
+- **Voltage drop:** $\Delta V \approx I(R\cos\phi + (X_L - X_C)\sin\phi)$, so the drop shrinks. The capacitor''s own reactive output is $I^2X_C$: it **grows with the load by itself**, at once, with no control. That is why a series capacitor on a distribution feeder smooths the voltage **flicker** of a welding set or arc furnace.
+
+![A shunt capacitor gives less as the voltage sags; a series capacitor gives more as the load grows](fig:c-ps7-shunt-series)
+
+**Why a series capacitor does little at unity power factor in a distribution line.** At unity pf, $\sin\phi \approx 0$, so the $X$ term of the drop is already about zero, and cutting $X$ removes nothing. What is left is $IR\cos\phi$, and a capacitor cannot cancel resistance. Distribution feeders also have $R$ close to $X$, which makes it worse.
+
+**The risk: sub-synchronous resonance (SSR).** The series capacitor and the line inductance form an $LC$ circuit. Its natural frequency satisfies $X_C/X_L = (f_r/f)^2$, so:
+
+$$f_r = f\sqrt{k}$$
+
+For any $k$ below 1 this is **below** 50 Hz (hence "sub-synchronous"). With $k = 0.5$, $f_r = 50\sqrt{0.5} = 35.4$ Hz. A current at 35.4 Hz in the stator makes a torque on the rotor at the difference, $50 - 35.4 = 14.6$ Hz. If the long turbine-generator shaft happens to have a twisting mode near 14.6 Hz, the two feed each other and the oscillation grows until the shaft is damaged. Careful choice of $k$, damping filters or thyristor-controlled series capacitors (TCSC) avoid this.
+
+![The electrical resonance lies below 50 Hz; the rotor sees 50 Hz minus it](fig:c-ps7-ssr)
+
 ```remember
 Benefits:
 - **More power transfer** and better **steady-state and transient stability** ($P_{max} = V_SV_R/X_{eff}$). This is the preferred way to boost power on long EHV lines.
 - Less voltage drop; in **distribution** lines, a series capacitor reduces voltage drop and **flicker** caused by fluctuating loads (it acts instantly, in proportion to current).
 - Better load sharing between parallel lines.
-Problems: **sub-synchronous resonance** (SSR) with turbine-generator shafts; high voltage across the capacitor during faults (protected by MOV/spark gap).
+Problems: **sub-synchronous resonance** (SSR) at $f\sqrt{k}$ with turbine-generator shafts; high voltage across the capacitor during faults (protected by MOV/spark gap).
 ```
 
 ```watchout
 - Shunt capacitors improve **power factor**; series capacitors mainly improve **power transfer and voltage drop**.
 - A series capacitor does little for a load with near-unity power factor in a **distribution** line where R dominates.
 ```
+
+## The reason behind each result
+
+- **Voltage rises at light load:** line charging is fixed, $I^2X$ is small; the surplus has nowhere to go.
+- **Reactive power moves the voltage:** $\Delta V \approx (RP + XQ)/V$ and $X \gg R$ on lines.
+- **Reactor $\propto V^2/f$, capacitor $\propto V^2f$:** $Q = V^2/X$ and each reactance depends on $f$ its own way.
+- **Synchronous condenser both ways:** $Q = V(E - V)/X_s$; the field sets $E$.
+- **$Q_C = P(\tan\phi_1 - \tan\phi_2)$:** $P$ fixed, only the reactive side of the power triangle shrinks.
+- **Series capacitor raises the limit:** $P_{max} = V^2/X_{eff}$; its output $I^2X_C$ rises with load.
+- **SSR:** the series $LC$ circuit resonates at $f\sqrt{k}$, below 50 Hz.
 
 ## How the exam asks it
 
@@ -8089,10 +8300,48 @@ Problems: **sub-synchronous resonance** (SSR) with turbine-generator shafts; hig
 - Shunt capacitor $Q \propto V^2 f$; shunt reactor $Q \propto V^2/f$.
 - **Series capacitor**: raises power transfer and stability, cuts voltage drop and flicker; risk of **sub-synchronous resonance**.
 - Synchronous condenser: over-excited gives VAr, under-excited absorbs VAr.
+- Voltage drop $\approx (RP + XQ)/V$.
 ```
 
 **Typical GATE-style question:** *"Series capacitors on long EHV lines are used mainly to…"* **Increase power transfer capability (and improve stability).**
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps7-compensation') AND cs.slug = 'main'), 'c-ps7-q-balance', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 255">
+<line x1="60.0" y1="200.0" x2="390.0" y2="200.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="392.0,200.0 386.0,197.0 386.0,203.0" fill="currentColor"/>
+<line x1="60.0" y1="200.0" x2="60.0" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="60.0,30.0 57.0,36.0 63.0,36.0" fill="currentColor"/>
+<text x="390.0" y="230.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">load as a multiple of SIL</text>
+<text x="66.0" y="32.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">reactive power (share of line charging)</text>
+<line x1="60.0" y1="151.5" x2="380.0" y2="151.5" stroke="#1f9d55" stroke-width="2.4"/>
+<polyline points="60.0,200.0 62.7,200.0 65.3,200.0 68.0,199.9 70.7,199.8 73.3,199.7 76.0,199.6 78.7,199.5 81.3,199.3 84.0,199.1 86.7,198.9 89.3,198.7 92.0,198.4 94.7,198.2 97.3,197.9 100.0,197.5 102.7,197.2 105.3,196.8 108.0,196.5 110.7,196.1 113.3,195.6 116.0,195.2 118.7,194.7 121.3,194.2 124.0,193.7 126.7,193.2 129.3,192.6 132.0,192.0 134.7,191.4 137.3,190.8 140.0,190.2 142.7,189.5 145.3,188.8 148.0,188.1 150.7,187.4 153.3,186.6 156.0,185.9 158.7,185.1 161.3,184.2 164.0,183.4 166.7,182.5 169.3,181.7 172.0,180.8 174.7,179.8 177.3,178.9 180.0,177.9 182.7,176.9 185.3,175.9 188.0,174.9 190.7,173.8 193.3,172.7 196.0,171.6 198.7,170.5 201.3,169.4 204.0,168.2 206.7,167.0 209.3,165.8 212.0,164.6 214.7,163.3 217.3,162.0 220.0,160.7 222.7,159.4 225.3,158.1 228.0,156.7 230.7,155.3 233.3,153.9 236.0,152.5 238.7,151.0 241.3,149.6 244.0,148.1 246.7,146.5 249.3,145.0 252.0,143.4 254.7,141.9 257.3,140.3 260.0,138.6 262.7,137.0 265.3,135.3 268.0,133.6 270.7,131.9 273.3,130.2 276.0,128.4 278.7,126.6 281.3,124.8 284.0,123.0 286.7,121.2 289.3,119.3 292.0,117.4 294.7,115.5 297.3,113.6 300.0,111.6 302.7,109.7 305.3,107.7 308.0,105.6 310.7,103.6 313.3,101.5 316.0,99.5 318.7,97.4 321.3,95.2 324.0,93.1 326.7,90.9 329.3,88.7 332.0,86.5 334.7,84.3 337.3,82.0 340.0,79.7 342.7,77.4 345.3,75.1 348.0,72.8 350.7,70.4 353.3,68.0 356.0,65.6 358.7,63.2 361.3,60.7 364.0,58.2 366.7,55.7 369.3,53.2 372.0,50.7 374.7,48.1 377.3,45.5 380.0,42.9" fill="none" stroke="#e5484d" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="237.8" cy="151.5" r="4.5" fill="#8e4ec6"/>
+<text x="229.8" y="143.5" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#8e4ec6">SIL: balanced</text>
+<text x="68.9" y="167.5" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">made by C: V²ωC</text>
+<text x="348.0" y="54.5" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#e5484d">used by L: I²X</text>
+<text x="140.0" y="88.5" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">light load: surplus Q,</text>
+<text x="140.0" y="103.5" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">voltage rises:</text>
+<text x="140.0" y="118.5" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">shunt reactor</text>
+<text x="264.4" y="163.6" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">heavy load: shortage,</text>
+<text x="264.4" y="178.6" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">voltage sags:</text>
+<text x="264.4" y="193.6" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">shunt capacitor</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps7-compensation') AND cs.slug = 'main'), 'c-ps7-drop', '<svg xmlns="http://www.w3.org/2000/svg" width="520" viewBox="0 0 520 215">
+<line x1="40.0" y1="130.0" x2="281.0" y2="130.0" stroke="#2f6bff" stroke-width="2.6"/><polygon points="290.0,130.0 281.0,134.1 281.0,126.0" fill="#2f6bff"/>
+<line x1="290.0" y1="130.0" x2="309.9" y2="141.5" stroke="#d9822b" stroke-width="2.4"/><polygon points="316.0,145.0 308.3,144.2 311.5,138.8" fill="#d9822b"/>
+<line x1="316.0" y1="145.0" x2="349.0" y2="87.8" stroke="#8e4ec6" stroke-width="2.4"/><polygon points="353.5,80.0 352.5,89.9 345.5,85.8" fill="#8e4ec6"/>
+<line x1="40.0" y1="130.0" x2="344.6" y2="81.5" stroke="#e5484d" stroke-width="2.2"/><polygon points="353.5,80.0 345.2,85.5 344.0,77.5" fill="#e5484d"/>
+<line x1="353.5" y1="80.0" x2="353.5" y2="182.0" stroke="#8a8f98" stroke-width="1.1" stroke-dasharray="4 3"/>
+<line x1="290.0" y1="130.0" x2="290.0" y2="182.0" stroke="#8a8f98" stroke-width="1.1" stroke-dasharray="4 3"/>
+<line x1="290.0" y1="176.0" x2="346.5" y2="176.0" stroke="currentColor" stroke-width="1.6"/><polygon points="353.5,176.0 346.5,179.2 346.5,172.8" fill="currentColor"/>
+<text x="321.7" y="196.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">drop ≈ IR cos φ + IX sin φ</text>
+<text x="170.0" y="148.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">V_R</text>
+<text x="361.5" y="159.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#d9822b">IR (along I)</text>
+<text x="361.5" y="112.5" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">IX (at right angles to I)</text>
+<text x="212.4" y="92.5" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">V_S</text>
+<text x="250.0" y="24.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">only the part along V_R matters for the size of the drop</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps7-compensation') AND cs.slug = 'main'), 'c-ps7-compensation', '<svg xmlns="http://www.w3.org/2000/svg" width="620" viewBox="0 0 620 215">
 <line x1="20.0" y1="70.0" x2="120.0" y2="70.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
 <polyline points="120.0,70.0 131.0,76.0 142.0,64.0 153.0,76.0 164.0,64.0 175.0,76.0 186.0,64.0 197.0,76.0 208.0,64.0 219.0,76.0 230.0,70.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
@@ -8114,7 +8363,7 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <line x1="540.0" y1="125.0" x2="540.0" y2="170.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
 <text x="540.0" y="192.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">shunt capacitor (heavy load)</text>
 </svg>
-', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps7-compensation') AND cs.slug = 'main'), 'c-ps7-pf', '<svg xmlns="http://www.w3.org/2000/svg" width="640" viewBox="0 0 640 280">
 <line x1="60.0" y1="250.0" x2="219.0" y2="250.0" stroke="currentColor" stroke-width="2.4"/><polygon points="228.0,250.0 219.0,254.1 219.0,245.9" fill="currentColor"/>
 <text x="144.0" y="268.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">P = 12 MW (unchanged)</text>
@@ -8128,7 +8377,50 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="358.0" y="75.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">capacitor Qc = 16 − 9 = 7 MVAr</text>
 <text x="268.0" y="187.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">Q2 = 9 MVAr still from the supply</text>
 </svg>
-', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps7-compensation') AND cs.slug = 'main'), 'c-ps7-shunt-series', '<svg xmlns="http://www.w3.org/2000/svg" width="540" viewBox="0 0 540 250">
+<line x1="55.0" y1="185.0" x2="235.0" y2="185.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="237.0,185.0 231.0,182.0 231.0,188.0" fill="currentColor"/>
+<line x1="55.0" y1="185.0" x2="55.0" y2="47.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="55.0,45.0 52.0,51.0 58.0,51.0" fill="currentColor"/>
+<text x="235.0" y="215.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">bus voltage (pu)</text>
+<text x="61.0" y="47.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">Q (share of rated)</text>
+<polyline points="55.0,115.7 56.4,115.3 57.8,114.9 59.2,114.6 60.7,114.2 62.1,113.8 63.5,113.5 64.9,113.1 66.3,112.7 67.8,112.4 69.2,112.0 70.6,111.6 72.0,111.3 73.4,110.9 74.8,110.5 76.2,110.1 77.7,109.8 79.1,109.4 80.5,109.0 81.9,108.6 83.3,108.3 84.7,107.9 86.2,107.5 87.6,107.1 89.0,106.7 90.4,106.3 91.8,106.0 93.3,105.6 94.7,105.2 96.1,104.8 97.5,104.4 98.9,104.0 100.3,103.6 101.7,103.2 103.2,102.8 104.6,102.5 106.0,102.1 107.4,101.7 108.8,101.3 110.3,100.9 111.7,100.5 113.1,100.1 114.5,99.7 115.9,99.3 117.3,98.9 118.8,98.5 120.2,98.1 121.6,97.7 123.0,97.2 124.4,96.8 125.8,96.4 127.2,96.0 128.7,95.6 130.1,95.2 131.5,94.8 132.9,94.4 134.3,94.0 135.8,93.6 137.2,93.1 138.6,92.7 140.0,92.3 141.4,91.9 142.8,91.5 144.2,91.1 145.7,90.6 147.1,90.2 148.5,89.8 149.9,89.4 151.3,88.9 152.8,88.5 154.2,88.1 155.6,87.7 157.0,87.2 158.4,86.8 159.8,86.4 161.2,85.9 162.7,85.5 164.1,85.1 165.5,84.6 166.9,84.2 168.3,83.8 169.7,83.3 171.2,82.9 172.6,82.5 174.0,82.0 175.4,81.6 176.8,81.1 178.2,80.7 179.7,80.2 181.1,79.8 182.5,79.4 183.9,78.9 185.3,78.5 186.7,78.0 188.2,77.6 189.6,77.1 191.0,76.7 192.4,76.2 193.8,75.8 195.3,75.3 196.7,74.9 198.1,74.4 199.5,73.9 200.9,73.5 202.3,73.0 203.8,72.6 205.2,72.1 206.6,71.6 208.0,71.2 209.4,70.7 210.8,70.3 212.2,69.8 213.7,69.3 215.1,68.9 216.5,68.4 217.9,67.9 219.3,67.5 220.7,67.0 222.2,66.5 223.6,66.0 225.0,65.6" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="123.0" cy="97.2" r="4" fill="#e5484d"/>
+<text x="129.0" y="123.2" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">V down 10 %:</text>
+<text x="129.0" y="138.2" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">Q down 19 %</text>
+<text x="140.0" y="20.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">shunt capacitor: Q = V²/Xc</text>
+<line x1="320.0" y1="185.0" x2="500.0" y2="185.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="502.0,185.0 496.0,182.0 496.0,188.0" fill="currentColor"/>
+<line x1="320.0" y1="185.0" x2="320.0" y2="47.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="320.0,45.0 317.0,51.0 323.0,51.0" fill="currentColor"/>
+<text x="500.0" y="215.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">line current (pu)</text>
+<text x="326.0" y="47.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">Q (share of rated)</text>
+<polyline points="320.0,185.0 321.4,185.0 322.8,185.0 324.2,184.9 325.7,184.9 327.1,184.8 328.5,184.7 329.9,184.6 331.3,184.4 332.8,184.3 334.2,184.1 335.6,183.9 337.0,183.7 338.4,183.5 339.8,183.3 341.2,183.0 342.7,182.7 344.1,182.4 345.5,182.1 346.9,181.8 348.3,181.5 349.8,181.1 351.2,180.7 352.6,180.3 354.0,179.9 355.4,179.5 356.8,179.0 358.2,178.6 359.7,178.1 361.1,177.6 362.5,177.1 363.9,176.5 365.3,176.0 366.8,175.4 368.2,174.8 369.6,174.2 371.0,173.6 372.4,172.9 373.8,172.2 375.2,171.6 376.7,170.9 378.1,170.2 379.5,169.4 380.9,168.7 382.3,167.9 383.8,167.1 385.2,166.3 386.6,165.5 388.0,164.7 389.4,163.8 390.8,162.9 392.2,162.0 393.7,161.1 395.1,160.2 396.5,159.2 397.9,158.3 399.3,157.3 400.8,156.3 402.2,155.3 403.6,154.3 405.0,153.2 406.4,152.1 407.8,151.1 409.2,149.9 410.7,148.8 412.1,147.7 413.5,146.5 414.9,145.4 416.3,144.2 417.8,143.0 419.2,141.7 420.6,140.5 422.0,139.2 423.4,137.9 424.8,136.6 426.2,135.3 427.7,134.0 429.1,132.6 430.5,131.3 431.9,129.9 433.3,128.5 434.8,127.1 436.2,125.6 437.6,124.2 439.0,122.7 440.4,121.2 441.8,119.7 443.2,118.2 444.7,116.6 446.1,115.0 447.5,113.5 448.9,111.9 450.3,110.2 451.8,108.6 453.2,107.0 454.6,105.3 456.0,103.6 457.4,101.9 458.8,100.2 460.2,98.4 461.7,96.7 463.1,94.9 464.5,93.1 465.9,91.3 467.3,89.5 468.8,87.6 470.2,85.8 471.6,83.9 473.0,82.0 474.4,80.1 475.8,78.1 477.2,76.2 478.7,74.2 480.1,72.2 481.5,70.2 482.9,68.2 484.3,66.2 485.8,64.1 487.2,62.0 488.6,59.9 490.0,57.8" fill="none" stroke="#1f9d55" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="467.3" cy="89.5" r="4" fill="#1f9d55"/>
+<text x="445.3" y="83.5" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#1f9d55">more load,</text>
+<text x="445.3" y="98.5" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#1f9d55">more support</text>
+<text x="405.0" y="20.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">series capacitor: Q = I²Xc</text>
+</svg>
+', 5) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps7-compensation') AND cs.slug = 'main'), 'c-ps7-ssr', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 250">
+<line x1="60.0" y1="195.0" x2="390.0" y2="195.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="392.0,195.0 386.0,192.0 386.0,198.0" fill="currentColor"/>
+<line x1="60.0" y1="195.0" x2="60.0" y2="27.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="60.0,25.0 57.0,31.0 63.0,31.0" fill="currentColor"/>
+<text x="390.0" y="225.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">degree of series compensation k</text>
+<text x="66.0" y="27.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">resonant frequency (Hz)</text>
+<polyline points="60.0,195.0 62.7,183.2 65.3,178.3 68.0,174.6 70.7,171.4 73.3,168.7 76.0,166.1 78.7,163.8 81.3,161.7 84.0,159.7 86.7,157.8 89.3,155.9 92.0,154.2 94.7,152.5 97.3,150.9 100.0,149.4 102.7,147.9 105.3,146.4 108.0,145.0 110.7,143.7 113.3,142.3 116.0,141.0 118.7,139.8 121.3,138.5 124.0,137.3 126.7,136.1 129.3,134.9 132.0,133.8 134.7,132.7 137.3,131.6 140.0,130.5 142.7,129.4 145.3,128.4 148.0,127.3 150.7,126.3 153.3,125.3 156.0,124.3 158.7,123.4 161.3,122.4 164.0,121.4 166.7,120.5 169.3,119.6 172.0,118.7 174.7,117.8 177.3,116.9 180.0,116.0 182.7,115.1 185.3,114.2 188.0,113.4 190.7,112.5 193.3,111.7 196.0,110.9 198.7,110.1 201.3,109.2 204.0,108.4 206.7,107.6 209.3,106.9 212.0,106.1 214.7,105.3 217.3,104.5 220.0,103.8 222.7,103.0 225.3,102.3 228.0,101.5 230.7,100.8 233.3,100.0 236.0,99.3 238.7,98.6 241.3,97.9 244.0,97.2 246.7,96.4 249.3,95.7 252.0,95.1 254.7,94.4 257.3,93.7 260.0,93.0 262.7,92.3 265.3,91.6 268.0,91.0 270.7,90.3 273.3,89.6 276.0,89.0 278.7,88.3 281.3,87.7 284.0,87.0 286.7,86.4 289.3,85.8 292.0,85.1 294.7,84.5 297.3,83.9 300.0,83.3 302.7,82.6 305.3,82.0 308.0,81.4 310.7,80.8 313.3,80.2 316.0,79.6 318.7,79.0 321.3,78.4 324.0,77.8 326.7,77.2 329.3,76.6 332.0,76.0 334.7,75.5 337.3,74.9 340.0,74.3 342.7,73.7 345.3,73.2 348.0,72.6 350.7,72.0 353.3,71.5 356.0,70.9 358.7,70.3 361.3,69.8 364.0,69.2 366.7,68.7 369.3,68.1 372.0,67.6 374.7,67.0 377.3,66.5 380.0,66.0" fill="none" stroke="#8e4ec6" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="60.0" y1="66.0" x2="380.0" y2="66.0" stroke="#8a8f98" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="66.4" y="81.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">50 Hz (synchronous)</text>
+<circle cx="220.0" cy="103.7" r="4.5" fill="#e5484d"/>
+<line x1="220.0" y1="103.7" x2="220.0" y2="195.0" stroke="#e5484d" stroke-width="1.1" stroke-dasharray="3 3"/>
+<text x="228.0" y="119.7" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">k = 0.5: 35.4 Hz</text>
+<text x="239.2" y="148.5" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">the rotor feels 50 − 35.4 = 14.6 Hz;</text>
+<text x="239.2" y="163.5" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">if a shaft mode sits there, it grows</text>
+<text x="156.0" y="86.6" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="600">f = 50 √k</text>
+</svg>
+', 6) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-systems') AND slug = 'ps8-per-unit'), 1, 'Per-unit system', '## The idea in one line
 
 Instead of saying "the generator''s reactance is 0.6 Ω", say "its reactance is 0.25 of its natural size". That is all per unit means: every quantity is written as a fraction of a chosen **base**. It sounds like extra work, but it removes the most annoying job in power systems, which is carrying impedances through transformers. And it makes numbers easy to judge at a glance: a transformer with 0.08 pu impedance is normal, one with 8 pu is a typing mistake.

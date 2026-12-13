@@ -1,16 +1,57 @@
 ## The two questions of every line
 
-When two parts of the grid are joined by a line, two things decide how power moves between them: the **angle** between their voltages and the **size** of their voltages. A line's reactance is far larger than its resistance, so we can treat it as a pure reactance $X$. With that one simplification, a single pair of formulas tells us how much real power flows, which way the reactive power goes, and the most the line can ever carry. These formulas come back in load flow, stability and the synchronous machine, so they are worth learning well.
+When two parts of the grid are joined by a line, two things decide how power moves between them: the **angle** between their voltages and the **size** of their voltages. A line's reactance is far larger than its resistance, so we can treat it as a pure reactance $X$. With that one simplification, a single pair of formulas tells us how much real power flows, which way the reactive power goes, and the most the line can ever carry. These formulas come back in load flow, stability and the synchronous machine, so here we build them from a phasor diagram you can draw in the exam hall.
 
-## Power flow over a line
+A good picture to hold: two pulleys joined by a springy shaft. The engine end runs slightly **ahead** of the load end, and the shaft is twisted by that angle. The twist is what carries the power across. A stiffer shaft (smaller $X$) carries the same power with less twist; twist it too far and it snaps. The angle $\delta$ between the two bus voltages plays the part of that twist.
 
-Take a short lossless line of reactance $X$ between a sending bus $V_S\angle\delta$ and a receiving bus $V_R\angle0$.
+## Power flow over a line, from the phasor diagram
+
+Take a short lossless line of reactance $X$ between a sending bus $V_S\angle\delta$ and a receiving bus $V_R\angle0$, carrying a current $I$ that lags $V_R$ by $\phi$. Kirchhoff's voltage law says $V_S = V_R + jXI$. The drop $jXI$ is at **right angles** to $I$ (multiplying by $j$ turns a phasor through 90°).
+
+![Phasor diagram of a lossless line: the height of V_S goes with real power, the step along V_R goes with reactive power](fig:c-ps7-phasor)
+
+Read two lengths off this diagram.
+
+**The height of the $V_S$ tip above the $V_R$ line.** Seen from $V_S$, it is $V_S\sin\delta$. Seen from the $jXI$ side, it is the part of $XI$ that points straight up, which is $XI\cos\phi$ (because $jXI$ is turned 90° from $I$, and $I$ is $\phi$ below $V_R$). So $V_S\sin\delta = XI\cos\phi$. Multiply both sides by $V_R/X$, and note that $V_RI\cos\phi$ is the real power received:
+
+$$P = V_RI\cos\phi = \frac{V_SV_R}{X}\sin\delta$$
+
+**The step along the $V_R$ line.** Seen from $V_S$, it is $V_S\cos\delta - V_R$. From the $jXI$ side, it is $XI\sin\phi$. Multiply by $V_R/X$; $V_RI\sin\phi$ is the reactive power received:
+
+$$Q_R = V_RI\sin\phi = \frac{V_SV_R\cos\delta - V_R^2}{X}$$
 
 ```formula
-Real power (same at both ends, no loss): $$P = \frac{V_SV_R}{X}\sin\delta$$
+Real power (same at both ends, no loss): $$\fx{P = \frac{V_SV_R}{X}\sin\delta}$$
 Reactive power sent from the sending end: $$Q_S = \frac{V_S^2 - V_SV_R\cos\delta}{X}$$
 Reactive power received: $$Q_R = \frac{V_SV_R\cos\delta - V_R^2}{X}$$
 ```
+
+The difference $Q_S - Q_R = (V_S^2 - 2V_SV_R\cos\delta + V_R^2)/X$. The top is the cosine rule for the third side of the triangle, $|V_S - V_R|^2 = (XI)^2$, so $Q_S - Q_R = I^2X$: exactly the reactive power the line's own inductance swallows. The two formulas are consistent with each other.
+
+## Why P follows the angle and Q follows the voltage
+
+In normal running $\delta$ is small (say under 30°) and the two voltages are within a few per cent of each other. Then $\sin\delta \approx \delta$ and $\cos\delta \approx 1$:
+
+$$P \approx \frac{V_SV_R}{X}\,\delta, \qquad Q_R \approx \frac{V_R(V_S - V_R)}{X}$$
+
+So real power depends almost only on the **angle**, and reactive power almost only on the **difference in voltage size**.
+
+```example Worked example 1: what an angle does, and what a voltage gap does
+Two buses are joined by $\given{X = 0.5\ \text{pu}}$. Case (a): both voltages are 1.0 pu and $V_S$ leads by $\given{10^\circ}$. Case (b): no angle, but $V_S = \given{1.05\ \text{pu}}$ and $V_R = 1.0$ pu. Find P and $Q_R$ in each case.
+:::given $X = 0.5$ pu
+:::find $P$ and $Q_R$ for both cases
+:::step (a) $\fx{P = V_SV_R\sin\delta / X}$
+$1 \times 1 \times \sin10^\circ \div 0.5 = 0.347$ pu
+:::step (a) $Q_R = (V_SV_R\cos\delta - V_R^2)/X$
+$(0.985 - 1) \div 0.5 = -0.030$ pu
+:::step (b) $\sin0^\circ = 0$
+$P = 0$
+:::step (b) $Q_R = (1.05 - 1) \div 0.5$
+$0.10$ pu
+:::answer $\ans{(a)\ P = 0.35,\ Q\ \text{only}\ 0.03;\ (b)\ P = 0,\ Q = 0.10\ \text{pu}}$
+```
+
+![A 10° angle moves a lot of real power and almost no reactive power; a 5 % voltage gap moves reactive power and no real power](fig:c-ps7-decouple)
 
 ```remember
 - **Real power** flows from the bus with the **leading angle** to the lagging one; it depends mainly on $\delta$.
@@ -18,48 +59,84 @@ Reactive power received: $$Q_R = \frac{V_SV_R\cos\delta - V_R^2}{X}$$
 - So: **P–δ** and **Q–V** are coupled (basis of decoupled load flow and of frequency/voltage control).
 ```
 
-```example Power between two buses
-:::given
-$V_1 = 100\angle30^\circ$ V, $V_2 = 100\angle0^\circ$ V, joined by $j5$ Ω.
-:::find
-Real and reactive power supplied by bus 1.
-:::step $P = \dfrac{100\times100}{5}\sin30^\circ$
-$2000\times0.5 = 1000$ W
-:::step $Q_1 = \dfrac{100^2 - 100\times100\cos30^\circ}{5}$
-$\dfrac{10000 - 8660}{5} = 268$ VAr
-:::answer
-**1000 W and 268 VAr** (sent by bus 1).
+This is why the grid controls them separately. Governors adjust the turbines' push, which moves the rotor angles and so the real power (and frequency). Exciters, capacitors and reactors adjust voltage sizes, which moves the reactive power.
+
+```example Worked example 2: power between two buses
+Two buses $\given{V_1 = 100\angle30^\circ\ \text{V}}$ and $\given{V_2 = 100\angle0^\circ\ \text{V}}$ are joined by $\given{j5\ \Omega}$. Find the real and reactive power supplied by bus 1.
+:::given $V_1 = V_2 = 100$ V, $\delta = 30^\circ$, $X = 5$ Ω
+:::find $P$ and $Q_1$
+:::step $\fx{P = V_1V_2\sin\delta / X}$
+$2000 \times 0.5 = 1000$ W
+:::step $Q_1 = (V_1^2 - V_1V_2\cos\delta)/X$
+$(10000 - 8660) \div 5 = 268$ VAr
+:::answer $\ans{1000\ \text{W and}\ 268\ \text{VAr (sent by bus 1)}}$
 ```
+
+Both voltages are equal, yet bus 1 sends 268 VAr. With equal voltages, bus 2 also sends in 268 VAr from its side; together they feed the line's own $I^2X$.
 
 ![Two buses joined by a reactance, and the power-angle curve](fig:c-ps7-two-bus)
 
 ## Maximum power transfer (steady-state stability limit)
 
+$\sin\delta$ can never exceed 1, and it reaches 1 at $\delta = 90^\circ$. So:
+
 ```formula
-$$P_{max} = \frac{V_SV_R}{X}\ \text{at}\ \delta = 90^\circ$$
+$$\fx{P_{max} = \frac{V_SV_R}{X}}\ \text{at}\ \delta = 90^\circ$$
 - $P_{max} \propto V^2$: halving the voltage cuts it to one quarter.
 - With line resistance, the receiving-end limit is **less** than $V_SV_R/X$: $P_{R,max} = \dfrac{V_SV_R}{|Z|} - \dfrac{V_R^2R}{|Z|^2}$.
 ```
 
-```example Effect of voltage
-:::given
-An 800 kV line can transfer at most P. It is run at 400 kV with the same reactance.
-:::find
-New maximum.
-:::step $P \propto V^2$: ratio $(400/800)^2$
+**Why 90° is a cliff edge.** Below 90°, if the load asks for a little more power, the angle opens a little and the line delivers it (the curve is still rising). Beyond 90°, opening the angle **lowers** the power, so the machines speed apart even more and lose step. That is why lines are run well below 90°, often at 30° or less, keeping a margin for disturbances. (The shaft picture: twist it past the point of strongest grip and it starts to slip.)
+
+**Where the resistance version comes from.** With $Z = R + jX = |Z|\angle\theta$, the received complex power works out to $S_R = \frac{V_SV_R}{|Z|}\angle(\theta - \delta) - \frac{V_R^2}{|Z|}\angle\theta$. Its real part, $\frac{V_SV_R}{|Z|}\cos(\theta - \delta) - \frac{V_R^2}{|Z|}\cos\theta$, is largest when $\delta = \theta$, giving $\frac{V_SV_R}{|Z|} - \frac{V_R^2}{|Z|}\cdot\frac{R}{|Z|}$. The second term is what the resistance burns, so the limit is lower, and it occurs a little before 90°.
+
+```example Worked example 3: effect of voltage
+An 800 kV line can transfer at most $\given{P}$. It is run at $\given{400\ \text{kV}}$ with the same reactance. Find the new maximum.
+:::given voltage halved, same $X$
+:::find new $P_{max}$
+:::step $P_{max} \propto V^2$: ratio $(400/800)^2$
 $0.25$
-:::answer
-**0.25P.**
+:::answer $\ans{0.25P}$
 ```
 
 ## Ways to raise power transfer
 
+Each of these is just a way to make $V_SV_R/X$ bigger.
+
+```example Worked example 4: what series compensation buys
+A $\given{400\ \text{kV}}$ line has $\given{X = 100\ \Omega}$ and carries $\given{800\ \text{MW}}$. Find the maximum power and the operating angle, before and after adding series capacitors that cancel $\given{40\ \%}$ of $X$.
+:::given $V_S = V_R = 400$ kV, $X = 100$ Ω, $P = 800$ MW
+:::find $P_{max}$ and $\delta$ both ways
+:::step $\fx{P_{max} = V^2/X}$ before
+$400^2 \div 100 = 1600$ MW
+:::step $\sin\delta = P / P_{max}$
+$800 \div 1600 = 0.5$, $\delta = 30^\circ$
+:::step After: $X = 100 - 40 = 60$ Ω
+$P_{max} = 400^2 \div 60 = 2667$ MW
+:::step New angle
+$\sin\delta = 800 \div 2667 = 0.3$, $\delta = 17.5^\circ$
+:::answer $\ans{P_{max}\ 1600 \to 2667\ \text{MW};\ \delta\ 30^\circ \to 17.5^\circ}$
+```
+
+![Series compensation lifts the whole power-angle curve: the same 800 MW needs a much smaller angle](fig:c-ps7-pmax-comp)
+
+The same 800 MW now flows with a much smaller twist, so there is more room before the 90° edge. That margin is what "better stability" means.
+
 ```remember
 - Raise the **voltage** (most effective, $\propto V^2$).
 - Reduce **X**: series capacitors, bundled conductors, parallel lines.
-- Hold voltages up with shunt compensation (SVC, STATCOM, synchronous condensers).
-- HVDC for very long distances.
+- Hold voltages up with shunt compensation (SVC, STATCOM, synchronous condensers), so that $V_S$ and $V_R$ stay near rated even at high load.
+- HVDC for very long distances (no angle limit at all).
 ```
+
+## The reason behind each result
+
+- **$P = V_SV_R\sin\delta/X$:** the height of the $V_S$ tip, read two ways, is $V_S\sin\delta = XI\cos\phi$.
+- **$Q_R = (V_SV_R\cos\delta - V_R^2)/X$:** the step along $V_R$ is $V_S\cos\delta - V_R = XI\sin\phi$.
+- **$Q_S - Q_R = I^2X$:** the line's inductance absorbs reactive power.
+- **P follows δ, Q follows V:** small-angle forms $P \approx V^2\delta/X$, $Q \approx V\Delta V/X$.
+- **Limit at 90°:** $\sin\delta$ peaks there; beyond it more angle gives less power.
+- **$P_{max} \propto V^2/X$:** so raise V or cut X.
 
 ## How the exam asks it
 
@@ -68,6 +145,10 @@ $0.25$
 - P follows the **angle**; Q follows the **voltage magnitude** difference.
 - $P_{max} \propto V^2$ and $\propto 1/X$.
 - Raise the limit: higher voltage, series capacitors, parallel lines, bundling.
+```
+
+```watchout
+$\sin\delta$ needs the angle **between** the two voltages. If a question gives $V_1\angle40^\circ$ and $V_2\angle15^\circ$, use $\delta = 25^\circ$.
 ```
 
 **Typical GATE-style question:** *"In a power system, real power flows from…"* **The bus with the leading voltage angle to the bus with the lagging angle**, whatever the voltage magnitudes.

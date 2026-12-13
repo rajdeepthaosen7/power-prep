@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 255">
+<line x1="60.0" y1="200.0" x2="390.0" y2="200.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="392.0,200.0 386.0,197.0 386.0,203.0" fill="currentColor"/>
+<line x1="60.0" y1="200.0" x2="60.0" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="60.0,30.0 57.0,36.0 63.0,36.0" fill="currentColor"/>
+<text x="390.0" y="230.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">load as a multiple of SIL</text>
+<text x="66.0" y="32.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">reactive power (share of line charging)</text>
+<line x1="60.0" y1="151.5" x2="380.0" y2="151.5" stroke="#1f9d55" stroke-width="2.4"/>
+<polyline points="60.0,200.0 62.7,200.0 65.3,200.0 68.0,199.9 70.7,199.8 73.3,199.7 76.0,199.6 78.7,199.5 81.3,199.3 84.0,199.1 86.7,198.9 89.3,198.7 92.0,198.4 94.7,198.2 97.3,197.9 100.0,197.5 102.7,197.2 105.3,196.8 108.0,196.5 110.7,196.1 113.3,195.6 116.0,195.2 118.7,194.7 121.3,194.2 124.0,193.7 126.7,193.2 129.3,192.6 132.0,192.0 134.7,191.4 137.3,190.8 140.0,190.2 142.7,189.5 145.3,188.8 148.0,188.1 150.7,187.4 153.3,186.6 156.0,185.9 158.7,185.1 161.3,184.2 164.0,183.4 166.7,182.5 169.3,181.7 172.0,180.8 174.7,179.8 177.3,178.9 180.0,177.9 182.7,176.9 185.3,175.9 188.0,174.9 190.7,173.8 193.3,172.7 196.0,171.6 198.7,170.5 201.3,169.4 204.0,168.2 206.7,167.0 209.3,165.8 212.0,164.6 214.7,163.3 217.3,162.0 220.0,160.7 222.7,159.4 225.3,158.1 228.0,156.7 230.7,155.3 233.3,153.9 236.0,152.5 238.7,151.0 241.3,149.6 244.0,148.1 246.7,146.5 249.3,145.0 252.0,143.4 254.7,141.9 257.3,140.3 260.0,138.6 262.7,137.0 265.3,135.3 268.0,133.6 270.7,131.9 273.3,130.2 276.0,128.4 278.7,126.6 281.3,124.8 284.0,123.0 286.7,121.2 289.3,119.3 292.0,117.4 294.7,115.5 297.3,113.6 300.0,111.6 302.7,109.7 305.3,107.7 308.0,105.6 310.7,103.6 313.3,101.5 316.0,99.5 318.7,97.4 321.3,95.2 324.0,93.1 326.7,90.9 329.3,88.7 332.0,86.5 334.7,84.3 337.3,82.0 340.0,79.7 342.7,77.4 345.3,75.1 348.0,72.8 350.7,70.4 353.3,68.0 356.0,65.6 358.7,63.2 361.3,60.7 364.0,58.2 366.7,55.7 369.3,53.2 372.0,50.7 374.7,48.1 377.3,45.5 380.0,42.9" fill="none" stroke="#e5484d" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="237.8" cy="151.5" r="4.5" fill="#8e4ec6"/>
+<text x="229.8" y="143.5" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#8e4ec6">SIL: balanced</text>
+<text x="68.9" y="167.5" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">made by C: V²ωC</text>
+<text x="348.0" y="54.5" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#e5484d">used by L: I²X</text>
+<text x="140.0" y="88.5" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">light load: surplus Q,</text>
+<text x="140.0" y="103.5" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">voltage rises:</text>
+<text x="140.0" y="118.5" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">shunt reactor</text>
+<text x="264.4" y="163.6" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">heavy load: shortage,</text>
+<text x="264.4" y="178.6" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">voltage sags:</text>
+<text x="264.4" y="193.6" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">shunt capacitor</text>
+</svg>
