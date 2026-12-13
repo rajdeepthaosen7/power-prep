@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 232">
+<rect x="68.0" y="50.0" width="94.0" height="120.0" fill="#2f6bff" fill-opacity="0.18" stroke="none"/>
+<line x1="19.6" y1="110.0" x2="161.8" y2="110.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="163.8,110.0 157.8,107.0 157.8,113.0" fill="currentColor"/>
+<line x1="90.0" y1="167.2" x2="90.0" y2="44.8" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="90.0,42.8 87.0,48.8 93.0,48.8" fill="currentColor"/>
+<text x="167.8" y="110.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">σ</text>
+<text x="96.0" y="42.8" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">jω</text>
+<line x1="63.5" y1="105.5" x2="72.5" y2="114.5" stroke="currentColor" stroke-width="2.0"/><line x1="63.5" y1="114.5" x2="72.5" y2="105.5" stroke="currentColor" stroke-width="2.0"/>
+<text x="68.0" y="124.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−1</text>
+<line x1="41.5" y1="105.5" x2="50.5" y2="114.5" stroke="currentColor" stroke-width="2.0"/><line x1="41.5" y1="114.5" x2="50.5" y2="105.5" stroke="currentColor" stroke-width="2.0"/>
+<text x="46.0" y="124.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−2</text>
+<text x="90.0" y="30.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">right-sided</text>
+<text x="90.0" y="190.0" font-size="10.5" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">σ &gt; −1 (right of all poles)</text>
+<rect x="188.0" y="50.0" width="28.0" height="120.0" fill="#e5484d" fill-opacity="0.18" stroke="none"/>
+<line x1="189.6" y1="110.0" x2="331.8" y2="110.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="333.8,110.0 327.8,107.0 327.8,113.0" fill="currentColor"/>
+<line x1="260.0" y1="167.2" x2="260.0" y2="44.8" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="260.0,42.8 257.0,48.8 263.0,48.8" fill="currentColor"/>
+<text x="337.8" y="110.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">σ</text>
+<text x="266.0" y="42.8" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">jω</text>
+<line x1="233.5" y1="105.5" x2="242.5" y2="114.5" stroke="currentColor" stroke-width="2.0"/><line x1="233.5" y1="114.5" x2="242.5" y2="105.5" stroke="currentColor" stroke-width="2.0"/>
+<text x="238.0" y="124.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−1</text>
+<line x1="211.5" y1="105.5" x2="220.5" y2="114.5" stroke="currentColor" stroke-width="2.0"/><line x1="211.5" y1="114.5" x2="220.5" y2="105.5" stroke="currentColor" stroke-width="2.0"/>
+<text x="216.0" y="124.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−2</text>
+<text x="260.0" y="30.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">left-sided</text>
+<text x="260.0" y="190.0" font-size="10.5" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">σ &lt; −2 (left of all poles)</text>
+<rect x="408.0" y="50.0" width="66.0" height="120.0" fill="#8e4ec6" fill-opacity="0.18" stroke="none"/>
+<line x1="359.6" y1="110.0" x2="501.8" y2="110.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="503.8,110.0 497.8,107.0 497.8,113.0" fill="currentColor"/>
+<line x1="430.0" y1="167.2" x2="430.0" y2="44.8" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="430.0,42.8 427.0,48.8 433.0,48.8" fill="currentColor"/>
+<text x="507.8" y="110.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">σ</text>
+<text x="436.0" y="42.8" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">jω</text>
+<line x1="403.5" y1="105.5" x2="412.5" y2="114.5" stroke="currentColor" stroke-width="2.0"/><line x1="403.5" y1="114.5" x2="412.5" y2="105.5" stroke="currentColor" stroke-width="2.0"/>
+<text x="408.0" y="124.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−1</text>
+<line x1="469.5" y1="105.5" x2="478.5" y2="114.5" stroke="currentColor" stroke-width="2.0"/><line x1="469.5" y1="114.5" x2="478.5" y2="105.5" stroke="currentColor" stroke-width="2.0"/>
+<text x="474.0" y="124.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<text x="430.0" y="30.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="700">two-sided</text>
+<text x="430.0" y="190.0" font-size="10.5" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">−1 &lt; σ &lt; 2 (a strip)</text>
+<rect x="528.0" y="50.0" width="144.0" height="120.0" fill="#1f9d55" fill-opacity="0.18" stroke="none"/>
+<line x1="529.6" y1="110.0" x2="671.8" y2="110.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="673.8,110.0 667.8,107.0 667.8,113.0" fill="currentColor"/>
+<line x1="600.0" y1="167.2" x2="600.0" y2="44.8" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="600.0,42.8 597.0,48.8 603.0,48.8" fill="currentColor"/>
+<text x="677.8" y="110.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">σ</text>
+<text x="606.0" y="42.8" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">jω</text>
+<text x="600.0" y="30.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">finite duration</text>
+<text x="600.0" y="190.0" font-size="10.5" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">the whole plane</text>
+<text x="345.0" y="218.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">The ROC never contains a pole. Its edges are vertical lines through poles.</text>
+</svg>
