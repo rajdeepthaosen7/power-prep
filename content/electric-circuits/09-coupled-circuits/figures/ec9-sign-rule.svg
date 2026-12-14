@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" viewBox="0 0 640 250">
+<text x="150.0" y="20.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">(a) both currents enter dots: + M</text>
+<path d="M 110.0 80.0 a 10.0 10.0 0 0 1 0 20.0 a 10.0 10.0 0 0 1 0 20.0 a 10.0 10.0 0 0 1 0 20.0 a 10.0 10.0 0 0 1 0 20.0 " stroke="currentColor" stroke-width="1.6" fill="none"/>
+<path d="M 190.0 80.0 a 10.0 10.0 0 0 0 0 20.0 a 10.0 10.0 0 0 0 0 20.0 a 10.0 10.0 0 0 0 0 20.0 a 10.0 10.0 0 0 0 0 20.0 " stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="150.0" y="120.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">M</text>
+<polyline points="110.0,80.0 110.0,60.0 40.0,60.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="37.0" cy="60.0" r="3.5" stroke="currentColor" stroke-width="1.4" fill="none"/>
+<polyline points="110.0,160.0 110.0,180.0 40.0,180.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="37.0" cy="180.0" r="3.5" stroke="currentColor" stroke-width="1.4" fill="none"/>
+<polyline points="190.0,80.0 190.0,60.0 260.0,60.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="263.0" cy="60.0" r="3.5" stroke="currentColor" stroke-width="1.4" fill="none"/>
+<polyline points="190.0,160.0 190.0,180.0 260.0,180.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="263.0" cy="180.0" r="3.5" stroke="currentColor" stroke-width="1.4" fill="none"/>
+<circle cx="97.0" cy="83.0" r="4" fill="#8e4ec6"/>
+<circle cx="203.0" cy="83.0" r="4" fill="#8e4ec6"/>
+<text x="95.0" y="120.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">L1</text>
+<text x="205.0" y="120.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">L2</text>
+<line x1="52.0" y1="60.0" x2="78.0" y2="60.0" stroke="#e5484d" stroke-width="1.8"/><polygon points="86.0,60.0 78.0,63.6 78.0,56.4" fill="#e5484d"/>
+<text x="68.0" y="46.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">i1</text>
+<line x1="248.0" y1="60.0" x2="222.0" y2="60.0" stroke="#2f6bff" stroke-width="1.8"/><polygon points="214.0,60.0 222.0,56.4 222.0,63.6" fill="#2f6bff"/>
+<text x="232.0" y="46.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-style="italic">i2</text>
+<text x="22.0" y="72.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="22.0" y="168.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<text x="22.0" y="120.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">v1</text>
+<text x="280.0" y="72.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="280.0" y="168.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<text x="280.0" y="120.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">v2</text>
+<text x="150.0" y="212.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">v1 = L1 di1/dt + M di2/dt</text>
+<text x="150.0" y="232.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">v2 = L2 di2/dt + M di1/dt</text>
+<text x="480.0" y="20.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">(b) i2 enters the undotted end: − M</text>
+<path d="M 440.0 80.0 a 10.0 10.0 0 0 1 0 20.0 a 10.0 10.0 0 0 1 0 20.0 a 10.0 10.0 0 0 1 0 20.0 a 10.0 10.0 0 0 1 0 20.0 " stroke="currentColor" stroke-width="1.6" fill="none"/>
+<path d="M 520.0 80.0 a 10.0 10.0 0 0 0 0 20.0 a 10.0 10.0 0 0 0 0 20.0 a 10.0 10.0 0 0 0 0 20.0 a 10.0 10.0 0 0 0 0 20.0 " stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="480.0" y="120.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">M</text>
+<polyline points="440.0,80.0 440.0,60.0 370.0,60.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="367.0" cy="60.0" r="3.5" stroke="currentColor" stroke-width="1.4" fill="none"/>
+<polyline points="440.0,160.0 440.0,180.0 370.0,180.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="367.0" cy="180.0" r="3.5" stroke="currentColor" stroke-width="1.4" fill="none"/>
+<polyline points="520.0,80.0 520.0,60.0 590.0,60.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="593.0" cy="60.0" r="3.5" stroke="currentColor" stroke-width="1.4" fill="none"/>
+<polyline points="520.0,160.0 520.0,180.0 590.0,180.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="593.0" cy="180.0" r="3.5" stroke="currentColor" stroke-width="1.4" fill="none"/>
+<circle cx="427.0" cy="83.0" r="4" fill="#8e4ec6"/>
+<circle cx="533.0" cy="157.0" r="4" fill="#8e4ec6"/>
+<text x="425.0" y="120.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">L1</text>
+<text x="535.0" y="120.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">L2</text>
+<line x1="382.0" y1="60.0" x2="408.0" y2="60.0" stroke="#e5484d" stroke-width="1.8"/><polygon points="416.0,60.0 408.0,63.6 408.0,56.4" fill="#e5484d"/>
+<text x="398.0" y="46.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">i1</text>
+<line x1="578.0" y1="60.0" x2="552.0" y2="60.0" stroke="#2f6bff" stroke-width="1.8"/><polygon points="544.0,60.0 552.0,56.4 552.0,63.6" fill="#2f6bff"/>
+<text x="562.0" y="46.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-style="italic">i2</text>
+<text x="352.0" y="72.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="352.0" y="168.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<text x="352.0" y="120.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">v1</text>
+<text x="610.0" y="72.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="610.0" y="168.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<text x="610.0" y="120.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">v2</text>
+<text x="480.0" y="212.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">v1 = L1 di1/dt − M di2/dt</text>
+<text x="480.0" y="232.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">v2 = L2 di2/dt − M di1/dt</text>
+</svg>
