@@ -14,7 +14,7 @@
 <circle cx="150.0" cy="150.0" r="3.5" fill="currentColor"/>
 <text x="168.0" y="154.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">N</text>
 <text x="150.0" y="290.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Star (Y): one end of each winding joined</text>
-<text x="150.0" y="310.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">V_L = √3 V_ph,   I_L = I_ph</text>
+<text x="150.0" y="310.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">line V = √3 × phase V;  line I = phase I</text>
 <text x="150.0" y="328.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">gives a neutral; needs fewer turns (less insulation)</text>
 <polyline points="459.1,73.9 448.1,80.9 452.8,96.8 436.6,100.8 441.2,116.8 425.1,120.8 429.7,136.8 413.6,140.7 418.2,156.7 402.1,160.7 406.7,176.7 390.5,180.6 390.0,193.6" stroke="currentColor" fill="none" stroke-width="1.6"/>
 <line x1="470.0" y1="55.0" x2="459.1" y2="73.9" stroke="currentColor" fill="none" stroke-width="1.6"/>
@@ -32,6 +32,6 @@
 <circle cx="560.9" cy="212.5" r="3.0" fill="currentColor"/>
 <text x="580.0" y="223.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">C</text>
 <text x="470.0" y="290.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Delta (Δ): windings joined end to end in a loop</text>
-<text x="470.0" y="310.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">V_L = V_ph,   I_L = √3 I_ph</text>
+<text x="470.0" y="310.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">line V = phase V;  line I = √3 × phase I</text>
 <text x="470.0" y="328.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">no neutral; lets 3rd-harmonic current circulate</text>
 </svg>

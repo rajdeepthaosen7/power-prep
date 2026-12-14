@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" viewBox="0 0 740 285">
+<line x1="90.0" y1="50.0" x2="230.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="90.0" y1="230.0" x2="230.0" y2="230.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="230.0" y1="50.0" x2="290.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="230.0" y1="230.0" x2="290.0" y2="230.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="294.0" y="50.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">to load</text>
+<line x1="90.0" y1="50.0" x2="90.0" y2="68.0" stroke="currentColor" stroke-width="1.6"/>
+<rect x="78.0" y="68.0" width="24.0" height="40.0" rx="0" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.2"/>
+<text x="108.0" y="88.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">Z1</text>
+<line x1="90.0" y1="108.0" x2="90.0" y2="140.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="90.0" cy="162.0" r="22.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="90.0" y="150.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">+</text>
+<text x="90.0" y="175.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">−</text>
+<text x="118.0" y="162.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">E</text>
+<line x1="90.0" y1="184.0" x2="90.0" y2="230.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="230.0" y1="50.0" x2="230.0" y2="68.0" stroke="currentColor" stroke-width="1.6"/>
+<rect x="218.0" y="68.0" width="24.0" height="40.0" rx="0" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.2"/>
+<text x="248.0" y="88.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">Z2</text>
+<line x1="230.0" y1="108.0" x2="230.0" y2="140.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="230.0" cy="162.0" r="22.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="230.0" y="150.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">+</text>
+<text x="230.0" y="175.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">−</text>
+<text x="258.0" y="162.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">E</text>
+<line x1="230.0" y1="184.0" x2="230.0" y2="230.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="190.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">(a) Correct polarity</text>
+<text x="190.0" y="258.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">round the loop: E − E = 0</text>
+<text x="190.0" y="273.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">no current</text>
+<line x1="440.0" y1="50.0" x2="580.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="440.0" y1="230.0" x2="580.0" y2="230.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="580.0" y1="50.0" x2="640.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="580.0" y1="230.0" x2="640.0" y2="230.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="644.0" y="50.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">to load</text>
+<line x1="440.0" y1="50.0" x2="440.0" y2="68.0" stroke="currentColor" stroke-width="1.6"/>
+<rect x="428.0" y="68.0" width="24.0" height="40.0" rx="0" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.2"/>
+<text x="458.0" y="88.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">Z1</text>
+<line x1="440.0" y1="108.0" x2="440.0" y2="140.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="440.0" cy="162.0" r="22.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="440.0" y="150.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">+</text>
+<text x="440.0" y="175.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">−</text>
+<text x="468.0" y="162.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">E</text>
+<line x1="440.0" y1="184.0" x2="440.0" y2="230.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="580.0" y1="50.0" x2="580.0" y2="68.0" stroke="currentColor" stroke-width="1.6"/>
+<rect x="568.0" y="68.0" width="24.0" height="40.0" rx="0" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.2"/>
+<text x="598.0" y="88.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">Z2</text>
+<line x1="580.0" y1="108.0" x2="580.0" y2="140.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="580.0" cy="162.0" r="22.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="580.0" y="150.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">−</text>
+<text x="580.0" y="175.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">+</text>
+<text x="608.0" y="162.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">E</text>
+<line x1="580.0" y1="184.0" x2="580.0" y2="230.0" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="481.8,150.3 480.4,145.0 480.0,139.7 480.6,134.3 482.1,129.1 484.5,124.3 487.7,119.9 491.7,116.3 496.2,113.3 501.2,111.3 506.5,110.2 511.9,110.1 517.3,110.9 522.4,112.7 527.1,115.3 531.2,118.8 534.7,122.9 537.3,127.6 539.1,132.7 539.9,138.1 539.8,143.5 538.7,148.8 536.7,153.8 533.7,158.3 530.1,162.3 525.7,165.5 520.9,167.9 515.7,169.4 510.3,170.0 505.0,169.6 499.7,168.2" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="492.7" y1="165.2" x2="492.4" y2="165.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="499.7,168.2 491.0,168.3 493.8,161.7" fill="#e5484d"/>
+<text x="510.0" y="140.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic" font-weight="600">Ic</text>
+<text x="540.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">(b) One secondary reversed</text>
+<text x="540.0" y="258.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">round the loop: E + E = 2E</text>
+<text x="540.0" y="273.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">huge current (a dead short)</text>
+</svg>

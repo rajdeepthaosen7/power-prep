@@ -11278,27 +11278,80 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 ', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em4-connections'), 1, 'Three-phase connections and vector groups', '## Three phases, two ways to transform them
 
-Power is generated, sent and used in **three phases**. To step it up or down we have two choices:
+Power is generated, sent and used in **three phases**. A three-phase supply is simply three single-phase voltages of the same size, 120° apart: phase A, then B one-third of a cycle later, then C. To step all three up or down we have two choices:
 
 1. a **bank of three single-phase transformers**, one per phase; or
 2. one **three-phase transformer**: a single core with three limbs, one phase wound on each limb.
+
+How can one core do the job of three? Follow the picture below from left to right.
+
+![Three single-phase cores (a), their return limbs merged into one shared limb (b), and the three-limb core that is left when the shared limb is removed (c)](fig:em4-bank-vs-core)
+
+- **(a)** Each single-phase core has a wound limb and a **return limb**. The flux of phase A ($\Phi_A$, in webers) goes up the wound limb and comes back down the return limb. The same for B and C.
+- **(b)** Now push the three cores together so that their three return limbs become **one shared limb**. That shared limb would carry $\Phi_A + \Phi_B + \Phi_C$.
+- But the three fluxes are made by three balanced voltages, so they are three equal sine waves 120° apart. Three such waves **add to zero at every instant** (when one is at its positive peak, the other two are each at minus half). So the shared limb carries **no flux at all**. It does nothing, so we throw it away.
+- **(c)** What is left is three wound limbs joined by a top and a bottom yoke. Each limb''s flux returns through the **other two** limbs. This is the three-limb, core-type, three-phase transformer.
+
+It is like three friends who each walk to the shop and back. If at every moment one walks out exactly as the other two walk back, they never need a separate path home.
 
 ```remember
 - A **three-phase unit** is cheaper, lighter and smaller (about 15 % less iron) and has a little less loss. But if one phase fails, the **whole unit** must be taken out.
 - A **bank of three single-phase units** costs more, but one spare single-phase unit can replace any failed phase. It is used where transport is difficult or reliability matters most.
 - In a three-limb core-type three-phase transformer, the three fluxes add to zero at every instant (like balanced currents), so **no return limb** is needed.
+- The middle limb''s flux path is a little shorter than the outer limbs'' paths, so the middle phase draws slightly **less** magnetising current. This small unbalance at no load is normal.
 ```
 
 ## Star and delta: the two ways to join three windings
 
-Each side (HV and LV) can be connected in **star (Y)** or **delta (Δ)**. You met these in Circuits ("Three-phase circuits"). Here is the key point for transformers: **each winding sees only its phase values**. The turns ratio relates **phase** voltages; the line voltages then follow from how the windings are joined.
+Each side (HV and LV) has three windings, and they can be joined in **star (Y)** or **delta (Δ)**.
 
 ![Star and delta connections](fig:em4-star-delta)
 
+```definition
+- **Phase voltage** $V_{ph}$ and **phase current** $I_{ph}$: the voltage across **one winding** and the current **in one winding**.
+- **Line voltage** $V_L$ and **line current** $I_L$: the voltage **between two line wires** and the current **in one line wire**.
+- **Star (Y):** one end of each winding is joined at the **neutral** point N; the other ends go to the lines.
+- **Delta (Δ):** the windings are joined end to end in a closed triangle; the lines leave from the three corners.
+```
+
+Here is the key point for transformers: **each winding sees only its own phase values.** A winding does not know how its neighbours are connected. The turns ratio fixes the ratio of **phase** voltages; the line voltages follow from how the windings are joined. So we need the link between phase and line values, and we get it from phasors.
+
+### Star: line voltage, derived
+
+In a star, the line current flows straight into one winding, so $I_L = I_{ph}$ at once. The voltage takes a little more work.
+
+The line voltage between lines A and B is the voltage from A to N plus the voltage from N to B:
+$$V_{AB} = V_A - V_B = V_A + (-V_B)$$
+where $V_A$, $V_B$, $V_C$ are the phase (line-to-neutral) voltages, each of size $V$ (volts).
+
+![Phasor construction of a star line voltage (a) and of a delta line current (b)](fig:em4-star-delta-phasors)
+
+Draw it, panel (a):
+1. $V_A$ points up. $V_B$ is 120° behind it.
+2. Turn $V_B$ round to get $-V_B$. Reversing a phasor turns it through 180°, so $-V_B$ is only **60°** away from $V_A$.
+3. Add $V_A$ and $-V_B$ head to tail. Two equal phasors 60° apart make a sum that points exactly **between** them, 30° from each.
+4. The length of the sum: each of the two equal sides contributes $V\cos 30°$ along the middle direction, so
+$$|V_{AB}| = 2V\cos 30° = 2V \times \frac{\sqrt3}{2} = \sqrt3\,V$$
+
+So in a star the line voltage is $\sqrt3$ times the phase voltage, and it is **30° ahead** of the phase voltage of the first line named ($V_{AB}$ leads $V_A$).
+
+### Delta: line current, derived
+
+In a delta each winding sits directly between two lines, so $V_L = V_{ph}$ at once. Now the current needs the work. At corner A, the current $I_{AB}$ of winding AB leaves and the current $I_{CA}$ of winding CA arrives. Kirchhoff''s current law at that corner gives the line current
+$$I_A = I_{AB} - I_{CA}$$
+This is the same shape of sum as before (panel b): two equal phasors 60° apart, so $|I_A| = \sqrt3\,I_{ph}$, and $I_A$ is **30° behind** $I_{AB}$.
+
+### Power is the same both ways
+
+In either connection the total power is three times the power of one winding: $S = 3V_{ph}I_{ph}$.
+- Star: $V_{ph} = V_L/\sqrt3$ and $I_{ph} = I_L$, so $S = 3 \times \dfrac{V_L}{\sqrt3} \times I_L = \sqrt3\,V_LI_L$.
+- Delta: $V_{ph} = V_L$ and $I_{ph} = I_L/\sqrt3$, so $S = 3 \times V_L \times \dfrac{I_L}{\sqrt3} = \sqrt3\,V_LI_L$.
+
 ```formula
-- **Star:** $V_L = \sqrt3\,V_{ph}$, $I_L = I_{ph}$
-- **Delta:** $V_L = V_{ph}$, $I_L = \sqrt3\,I_{ph}$
-- Turns ratio $a = N_1/N_2 = V_{ph1}/V_{ph2}$
+- **Star:** $V_L = \sqrt3\,V_{ph}$ (line voltage 30° ahead), $I_L = I_{ph}$
+- **Delta:** $V_L = V_{ph}$, $I_L = \sqrt3\,I_{ph}$ (line current 30° behind)
+- Both: $S = 3V_{ph}I_{ph} = \sqrt3\,V_LI_L$
+- Turns ratio $a = N_1/N_2 = V_{ph1}/V_{ph2}$ (always **phase** voltages)
 ```
 
 Why choose one or the other?
@@ -11306,7 +11359,34 @@ Why choose one or the other?
 - **Star** puts only $V_L/\sqrt3$ across each winding, so fewer turns and **less insulation**. Good for **high voltage**. It also gives a **neutral** point, which can be earthed and can supply single-phase loads (four-wire supply).
 - **Delta** carries only $I_L/\sqrt3$ in each winding, so **thinner** conductors. Good for **large currents** (low voltage). It also provides a closed loop in which **third-harmonic** currents can circulate (see below).
 
+```example Worked example 1: what one winding sees
+A 3-phase transformer has an $\given{11\ \text{kV}}$ star-connected HV side and a $\given{415\ \text{V}}$ delta-connected LV side. At full load the HV line current is $\given{26\ \text{A}}$ and the LV line current is $\given{690\ \text{A}}$. Find the voltage across, and the current in, one HV winding and one LV winding.
+:::given HV: star, $V_L = 11$ kV, $I_L = 26$ A. LV: delta, $V_L = 415$ V, $I_L = 690$ A
+:::find $V_{ph}$ and $I_{ph}$ on each side
+:::step HV star: winding voltage. $\fx{V_{ph} = V_L/\sqrt3}$
+$11000 \div 1.732 = 6351$ V
+:::step HV star: winding current equals line current.
+$I_{ph} = 26$ A
+:::step LV delta: winding voltage equals line voltage.
+$V_{ph} = 415$ V
+:::step LV delta: winding current. $\fx{I_{ph} = I_L/\sqrt3}$
+$690 \div 1.732 = 398$ A
+:::step Check the power of one HV winding.
+$6351 \times 26 = 165{,}100$ VA
+:::step Check the power of one LV winding.
+$415 \times 398 = 165{,}200$ VA
+:::answer HV winding: $\ans{6.35\ \text{kV},\ 26\ \text{A}}$. LV winding: $\ans{415\ \text{V},\ 398\ \text{A}}$.
+Sense check: both windings on a limb handle the same VA (about 165 kVA each, so about 495 kVA in all), as they must.
+```
+
 ## The four basic connections
+
+Now combine the two sides. Let the per-phase turns ratio be $a = V_{ph1}/V_{ph2}$, where side 1 is HV and side 2 is LV. For each connection, write each line voltage in terms of its phase voltage and divide:
+
+- **Y–Y:** $\dfrac{V_{L1}}{V_{L2}} = \dfrac{\sqrt3\,V_{ph1}}{\sqrt3\,V_{ph2}} = a$
+- **Δ–Δ:** $\dfrac{V_{L1}}{V_{L2}} = \dfrac{V_{ph1}}{V_{ph2}} = a$
+- **Y–Δ:** $\dfrac{V_{L1}}{V_{L2}} = \dfrac{\sqrt3\,V_{ph1}}{V_{ph2}} = \sqrt3\,a$
+- **Δ–Y:** $\dfrac{V_{L1}}{V_{L2}} = \dfrac{V_{ph1}}{\sqrt3\,V_{ph2}} = \dfrac{a}{\sqrt3}$
 
 ```formula
 | Connection (HV–LV) | Line voltage ratio $V_{L1}/V_{L2}$ | Phase shift | Typical use |
@@ -11317,7 +11397,12 @@ Why choose one or the other?
 | Δ–Y | $a/\sqrt3$ | 30° | **step-up** at power stations; **distribution** (gives a neutral for 4-wire supply) |
 ```
 
-```example Worked example 1: line voltage of a Δ–Y bank
+Why these uses?
+- **Δ–Y step-up at a power station:** the HV side is star, so each winding has only $1/\sqrt3$ of the line voltage (less insulation where insulation is costly), and the star point can be earthed. The generator side is delta, which takes care of third harmonics.
+- **Y–Δ step-down at the receiving end:** the same idea turned round; star on the HV line side, delta on the LV side.
+- **Dyn11 distribution transformer:** delta on the 11 kV side, star with neutral on the 415 V side, so houses get 240 V between a line and neutral and factories get 415 V between lines.
+
+```example Worked example 2: line voltage of a Δ–Y bank
 Three single-phase transformers, each $\given{11\ \text{kV}/400\ \text{V}}$, are connected **Δ–Y**. The primary line voltage is $\given{11\ \text{kV}}$. Find the secondary line voltage.
 :::given each unit 11 kV / 400 V; HV in delta, LV in star; $V_{L1} = 11$ kV
 :::find $V_{L2}$
@@ -11330,19 +11415,47 @@ $1.732 \times 400 = 693$ V
 :::answer $\ans{V_{L2} \approx 693\ \text{V}}$ line to line (400 V line to neutral)
 ```
 
+```example Worked example 3: the turns ratio of a Y–Δ transformer
+A Y–Δ transformer steps $\given{33\ \text{kV}}$ (line) down to $\given{6.6\ \text{kV}}$ (line). Find the turns ratio of each phase.
+:::given HV star, $V_{L1} = 33$ kV; LV delta, $V_{L2} = 6.6$ kV
+:::find $a = N_1/N_2$
+:::step HV winding voltage (star). $\fx{V_{ph} = V_L/\sqrt3}$
+$33000 \div 1.732 = 19{,}053$ V
+:::step LV winding voltage (delta).
+$V_{ph2} = 6600$ V
+:::step Turns ratio = ratio of **winding** voltages.
+$19053 \div 6600 = 2.887$
+:::answer $\ans{a \approx 2.89}$, not $33/6.6 = 5$. Check: line ratio $= \sqrt3\,a = 1.732 \times 2.887 = 5$ ✓.
+```
+
+```example Worked example 4: ratio of winding currents in a Δ–Y transformer
+A Δ–Y transformer is rated $\given{66\ \text{kV}/11\ \text{kV}}$ (line voltages). Find the ratio of the current in a delta winding to the current in a star winding.
+:::given HV delta 66 kV; LV star 11 kV
+:::find $I_{ph,\Delta} : I_{ph,Y}$
+:::step Delta winding voltage.
+$66$ kV
+:::step Star winding voltage.
+$11 \div 1.732 = 6.351$ kV
+:::step Per-phase turns ratio.
+$66 \div 6.351 = 10.39$
+:::step One unit: the high-voltage winding carries the low current, in the inverse ratio.
+$I_{ph,\Delta} : I_{ph,Y} = 1 : 10.39$
+:::answer $\ans{1 : 6\sqrt3 \approx 1 : 10.4}$. (The **line** currents are in the ratio $1 : 6$; the extra $\sqrt3$ comes from the delta.)
+```
+
 ## Why some connections shift the phase by 30°
 
-Look at panel (a) of the next figure. In a star, the **line** voltage $V_{AB} = V_A - V_B$ is **30° away** from the **phase** voltage $V_A$.
-
-![The 30° shift and the clock notation](fig:em4-clock)
+One fact does all the work here: **two windings on the same limb link the same flux, so their voltages are exactly in phase** (or exactly opposite, if one is wound or joined the other way round). Phase shifts can only come from how the windings are **joined**, never from inside one limb.
 
 Now think of a Y–Δ transformer.
 
-- On the **star** side, the line voltage is the difference of two phase voltages, so it is 30° away from a winding''s voltage.
-- On the **delta** side, the line voltage **is** a winding''s (phase) voltage.
-- The voltages of two windings on the same limb are in phase (or opposite).
+- On the **star** side, the line voltage is the difference of two phase voltages. We just proved it is **30°** away from a winding''s voltage.
+- On the **delta** side, the line voltage **is** a winding''s voltage.
+- The LV winding''s voltage is in phase with the HV winding''s voltage on the same limb.
 
-So the two **line** voltages end up **30° apart**. In Y–Y and Δ–Δ both sides are built the same way, so there is no shift (0°, or 180° if one side''s connections are reversed).
+So the HV line voltage is 30° away from the HV winding voltage, which is in phase with the LV winding voltage, which **is** the LV line voltage. The two **line** voltages end up **30° apart**. Panel (a) of the next figure shows the 30° gap in a star.
+
+In Y–Y and Δ–Δ both sides are built the same way, so whatever happens on one side happens on the other: no shift (0°), or 180° if one side''s connections are all reversed.
 
 ```remember
 - **Y–Δ** and **Δ–Y** give a **30° shift** between HV and LV line voltages.
@@ -11352,7 +11465,16 @@ So the two **line** voltages end up **30° apart**. In Y–Y and Δ–Δ both si
 
 ## Vector groups and the clock notation
 
-The phase shift is written like the hands of a clock (panel b). The **HV line voltage** is the minute hand, fixed at **12**. The **LV line voltage** is the hour hand. Each hour is **30°**. Clockwise means **lagging** (phasors rotate anticlockwise, so a phasor further clockwise is behind).
+![The 30° shift and the clock notation](fig:em4-clock)
+
+The phase shift is written like the hands of a clock (panel b). The **HV voltage** is the minute hand, fixed at **12**. The **LV voltage** is the hour hand. A clock has 12 hours in 360°, so **each hour is 30°**.
+
+Why does "clockwise" mean "lagging"? Phasors rotate **anticlockwise** as time goes on. A phasor that sits further **clockwise** reaches each position **later**, so it is **behind**. So:
+- LV at **1 o''clock**: 30° clockwise of 12, so LV **lags** HV by 30°.
+- LV at **11 o''clock**: 30° anticlockwise of 12, so LV **leads** HV by 30°.
+- LV at **6 o''clock**: 180°.
+
+The standard compares the HV and LV **line-to-neutral** voltages ($V_A$ with $V_a$; on a delta side, use the centre of the triangle as a virtual neutral). Comparing the line voltages $V_{AB}$ and $V_{ab}$ gives the same answer, because star-to-line conversion turns both sets by the same 30°.
 
 ```definition
 **Vector group** (IS / IEC): a capital letter for the HV connection, a small letter for the LV connection, and the **clock number**. **n** or **N** means the neutral is brought out.
@@ -11362,23 +11484,106 @@ The phase shift is written like the hands of a clock (panel b). The **HV line vo
 - **Group IV (+30°, LV leads):** Yd11, Dy11, Yz11
 ```
 
+(The letter **z** is a **zigzag** winding: each LV phase is split into two halves on two different limbs. It also gives 0° or ±30°, and its star point copes well with unbalanced load.)
+
+Here are the six groups you meet most, each with the HV drawn at 12 and the LV drawn where its clock number puts it:
+
+![The six common vector groups: Yy0, Dd0, Yd1, Yd11, Dy1 and Dy11, with the LV phasor diagram turned to its clock position](fig:em4-vector-groups)
+
 ```remember
 - **Dyn11** is the standard **distribution transformer**: delta HV, star LV with neutral, LV leads HV by 30°.
 - Only transformers of the **same vector group** can be paralleled (groups III and IV can be paralleled with each other only after relabelling the phases).
 ```
 
+## Finding the clock number from a winding diagram
+
+Exams draw the windings and their connections and ask for the vector group. You do not need to remember any diagram. Use the "same limb, same phase" fact and draw.
+
+```formula
+**Method: winding diagram → clock number**
+1. Pair the windings: HV and LV windings on the **same limb** have voltages **in phase**, dotted (or same-numbered) end to dotted end.
+2. Draw the HV side as a phasor diagram with terminal A at 12 o''clock (a star as three spokes, a delta as a triangle with its corners at A, B, C).
+3. Draw each LV winding''s voltage **parallel** to its partner HV winding''s voltage.
+4. Join the LV arrows **exactly as the LV windings are joined** (a star from one common point; a delta head to tail round the triangle).
+5. Find where terminal a sits (from the real or virtual neutral) and read its clock position. Each 30° clockwise from 12 is one hour.
+```
+
+Let us do it for a delta–star transformer, one step per panel.
+
+![Building the phasor diagram of a delta–star transformer from its windings, giving Dy11](fig:em4-dy11-build)
+
+- **(a)** Limb 1 carries HV winding A1A2 and LV winding a1a2 (red). Limb 2 carries B1B2 and b1b2 (orange); limb 3, C1C2 and c1c2 (blue). Same colour, same limb, same phase.
+- **(b)** The HV delta: winding A1A2 is joined between lines A and B, with A1 at A. So its voltage is $V_{AB}$. Likewise B1B2 gives $V_{BC}$ and C1C2 gives $V_{CA}$. Draw the triangle with A at the top.
+- **(c)** The LV star: the ends a2, b2, c2 are joined to make the neutral, and a1, b1, c1 go out to the lines. Spoke "a" is the voltage of a1a2, so it is drawn **parallel to the red side**, $V_{AB}$. The red side points from B up to A: that is 30° anticlockwise of the 12 o''clock line. So "a" sits at **11 o''clock**.
+
+The LV leads the HV by 30°: this is **Dy11**. If instead winding A1A2 had been joined between lines A and **C**, spoke "a" would come out parallel to $V_{AC}$, at **1 o''clock**, giving **Dy1**.
+
+```example Worked example 5: reading a star–delta diagram
+The HV windings $A_1A_2$, $B_1B_2$, $C_1C_2$ are in star (ends $A_2$, $B_2$, $C_2$ joined; lines from $A_1$, $B_1$, $C_1$). The LV windings $a_1a_2$, $b_1b_2$, $c_1c_2$ sit on the same limbs as $A$, $B$, $C$ (ends numbered 1 have the same polarity). They are in delta with **$a_1$ joined to $b_2$, $b_1$ to $c_2$, $c_1$ to $a_2$**, and the LV lines leave from $a_1$, $b_1$, $c_1$. Find the vector group.
+:::given HV star; LV delta with $a_1$–$b_2$, $b_1$–$c_2$, $c_1$–$a_2$
+:::find clock number
+:::step Same limb, same phase: each LV winding voltage (from end 2 to end 1) is in phase with its HV phase voltage.
+$V_{a_1a_2} \parallel V_A, \quad V_{b_1b_2} \parallel V_B, \quad V_{c_1c_2} \parallel V_C$
+:::step Line a is terminal $a_1$, which is joined to $b_2$. Line b is terminal $b_1$. So between line a and line b lies winding $b_1b_2$, read from $b_2$ to $b_1$.
+$V_{ab} = V_{b_2} - V_{b_1} = -V_{b_1b_2}$
+:::step So the LV line voltage is along $-V_B$.
+$-V_B$ is $V_B$ turned by 180°
+:::step $V_B$ is 120° behind $V_A$, so $-V_B$ is 60° **ahead** of $V_A$.
+$-120° + 180° = +60°$
+:::step On the HV star, the line voltage $V_{AB}$ is 30° ahead of $V_A$.
+$V_{AB}$ at $+30°$
+:::step Compare $V_{ab}$ with $V_{AB}$.
+$60° - 30° = 30°$ ahead
+:::answer $\ans{\text{Yd11}}$: the LV leads the HV by 30°.
+Sense check: join the delta the other way round ($a_1$ to $c_2$, $b_1$ to $a_2$, $c_1$ to $b_2$) and $V_{ab}$ becomes $V_{a_1a_2}$, along $V_A$, which is 30° behind $V_{AB}$: Yd1.
+```
+
+### Negative sequence turns the other way
+
+So far the phases came in the order A, B, C (**positive sequence**: $V_B$ lags $V_A$ by 120°). Faults and unbalanced loads also create a **negative-sequence** set, in the order A, C, B: now $V_B$ **leads** $V_A$ by 120°.
+
+Repeat the star construction with $V_B$ 120° **ahead**. $-V_B$ is again 60° from $V_A$, but now on the **other** side, so $V_{AB} = V_A - V_B$ comes out 30° **behind** $V_A$. Everything else in the transformer (which windings share a limb) is unchanged. So:
+
+```remember
+A star–delta (or delta–star) transformer that shifts **positive-sequence** voltages by $+30°$ shifts **negative-sequence** voltages by $-30°$ (the same size, the other way). Zero-sequence (three in-step) currents cannot pass through it from the lines of one side to the lines of the other: on the delta side they can only circulate inside the delta (see the third-harmonic section). The shift is always 30°, never 60°.
+```
+
 ## The third-harmonic problem in star–star
 
-Topic "Transformer on no load" (Chapter 3) showed that the magnetising current is rich in the **3rd harmonic**. Here is the twist for three phases: the third harmonics of the three phases are **in phase** with each other. (Each phase is shifted by 120°; the third harmonic is shifted by $3 \times 120° = 360°$, i.e. not at all.) So they behave like a **zero-sequence** current.
+From "EMF equation of a transformer" (Chapter 1) and "Transformer on no load" (Chapter 3): to make a **sinusoidal** flux in a saturating iron core, the magnetising current must be **peaky**, and a peaky wave contains a strong **3rd harmonic** (a sine wave at 3 × 50 = 150 Hz).
 
-- In a **delta** winding, these in-phase currents simply **circulate** round the closed delta. The magnetising current gets its third harmonic, the flux stays sinusoidal, and all is well.
-- In a **Y–Y** transformer with an **isolated neutral**, they have **no path** (they would all have to flow into the neutral point at once). So the magnetising current cannot be peaky, and instead the **flux** becomes flat-topped, carrying a third harmonic. This induces a **third-harmonic voltage** in each phase: the phase voltages become **peaky** and the neutral point **oscillates**. It is worst in a **bank of single-phase units** and **shell-type** cores, where the third-harmonic flux has an easy iron path.
+Here is the twist for three phases. Write the third harmonic of each phase current:
+- phase A: $\sin 3\omega t$
+- phase B (120° later): $\sin 3(\omega t - 120°) = \sin(3\omega t - 360°) = \sin 3\omega t$
+- phase C (240° later): $\sin 3(\omega t - 240°) = \sin(3\omega t - 720°) = \sin 3\omega t$
+
+All three are the **same wave**. The third harmonics of the three phases are **in phase** with each other. They do not add to zero the way the fundamentals do; they behave like three identical currents pushed the same way at the same time (a **zero-sequence** current).
+
+![Fundamentals 120° apart but third harmonics in step, and where in-step currents can flow in a star with isolated neutral, a delta, and a star with earthed neutral](fig:em4-third-harmonic)
+
+Where can three in-step currents go?
+
+- **Delta winding (ii):** they simply **circulate** round the closed delta, like water going round a ring main. The magnetising current gets its third harmonic, the flux stays sinusoidal, and all is well.
+- **Star with earthed neutral (iii):** the three in-step currents return together through the neutral wire (three times the current of one phase).
+- **Star with isolated neutral (i):** at every instant all three try to flow **into** the neutral point together, and there is no way out. Kirchhoff''s current law at N forbids it. So **no third-harmonic current can flow**.
+
+### What goes wrong in a Y–Y transformer with isolated neutral
+
+Follow the chain of cause and effect:
+1. The magnetising current cannot have its third harmonic, so it stays nearly sinusoidal.
+2. A sinusoidal current in a saturating core gives a **flat-topped flux**, and a flat-topped flux contains a third harmonic of its own.
+3. A third-harmonic flux induces a **third-harmonic voltage** (150 Hz) in every winding. The **phase** voltages become **peaky**, and their peaks rise, stressing the insulation.
+4. The three third-harmonic phase voltages are in step, so they **cancel in the line voltages**: $V_{A3} - V_{B3} = 0$. The line voltages stay sinusoidal, but the neutral point swings up and down at 150 Hz against earth. This is the **oscillating neutral**.
+
+How bad it is depends on where the third-harmonic flux can go. Its three parts are in step, so they cannot return through the other limbs (all limbs push the same way).
+- In a **three-limb core-type** unit it must return through the **air, oil and tank**, a high-reluctance path. So the third-harmonic flux, and the voltage, stay small. (The stray flux does heat the tank a little.)
+- In a **bank of single-phase units**, a **shell-type** or a **five-limb** core, each phase has its own iron return path, so the third-harmonic flux is large and so is the voltage distortion.
 
 ```remember
 **Cures for the Y–Y problem:**
-1. Earth the **primary neutral** (gives the third-harmonic current a path through the supply neutral).
+1. Earth the **primary neutral** (gives the third-harmonic current a path through the supply neutral). Drawback: these 150 Hz currents in the neutral and earth can **interfere with nearby telephone lines**.
 2. Add a **tertiary (stabilising) winding** connected in **delta**: the third-harmonic current circulates in it.
-Delta on either side solves the problem by itself.
+Delta on either side solves the problem by itself. In a Y–Δ transformer the third-harmonic EMFs drive a current round the delta, and that current supplies the missing third-harmonic ampere-turns, so the flux stays nearly sinusoidal.
 ```
 
 ### Three-winding transformers and the tertiary
@@ -11386,27 +11591,69 @@ Delta on either side solves the problem by itself.
 A transformer with a **third** winding (the **tertiary**) is a three-winding transformer. The tertiary, usually in **delta**, is used:
 
 - to suppress third harmonics in a Y–Y transformer (**stabilising winding**);
-- to reduce the zero-sequence impedance, so that earth faults and unbalanced loads are handled better;
+- to reduce the zero-sequence impedance, so that earth faults and unbalanced loads are handled better (the in-step zero-sequence currents can circulate in the delta);
 - to supply a local auxiliary load or connect a synchronous condenser / capacitor bank at a third voltage;
 - to interconnect three systems at different voltages.
+
+A tertiary used only for stabilising is usually rated at about **one-third** of the main winding''s kVA: it must carry the circulating third-harmonic current and the current of an earth fault, but no main load.
+
+**The equivalent circuit.** With three windings, each pair has its own leakage. The neat way to model it is a **star** of three impedances, $Z_1$, $Z_2$, $Z_3$ (all referred to one side, or all in per unit on one base), one leg per winding.
+
+![A three-winding transformer and its star equivalent circuit](fig:em4-three-winding)
+
+We cannot measure $Z_1$, $Z_2$, $Z_3$ one at a time, but we can do three short-circuit tests, each between **two** windings with the third left open. With winding 3 open, no current flows in leg 3, so the test between 1 and 2 sees $Z_1$ and $Z_2$ in series:
+
+$$Z_{12} = Z_1 + Z_2,\qquad Z_{13} = Z_1 + Z_3,\qquad Z_{23} = Z_2 + Z_3$$
+
+Add the first two and subtract the third: $Z_{12} + Z_{13} - Z_{23} = 2Z_1$. The others follow the same way.
+
+```formula
+$$Z_1 = \tfrac12(Z_{12} + Z_{13} - Z_{23}),\quad Z_2 = \tfrac12(Z_{12} + Z_{23} - Z_{13}),\quad Z_3 = \tfrac12(Z_{13} + Z_{23} - Z_{12})$$
+All three test values must first be put on the **same base** (same side, or same kVA base in per unit).
+```
+
+```example Worked example 6: star impedances of a three-winding transformer
+Short-circuit tests on a three-winding transformer give, all on the same base, $\given{Z_{12} = 0.08}$, $\given{Z_{13} = 0.10}$ and $\given{Z_{23} = 0.06}$ pu. Find $Z_1$, $Z_2$, $Z_3$.
+:::given $Z_{12} = 0.08$, $Z_{13} = 0.10$, $Z_{23} = 0.06$ pu
+:::find $Z_1$, $Z_2$, $Z_3$
+:::step $\fx{Z_1 = \tfrac12(Z_{12} + Z_{13} - Z_{23})}$
+$0.08 + 0.10 - 0.06 = 0.12$
+$0.12 \div 2 = 0.06$ pu
+:::step $\fx{Z_2 = \tfrac12(Z_{12} + Z_{23} - Z_{13})}$
+$0.08 + 0.06 - 0.10 = 0.04$
+$0.04 \div 2 = 0.02$ pu
+:::step $\fx{Z_3 = \tfrac12(Z_{13} + Z_{23} - Z_{12})}$
+$0.10 + 0.06 - 0.08 = 0.08$
+$0.08 \div 2 = 0.04$ pu
+:::answer $\ans{Z_1 = 0.06,\ Z_2 = 0.02,\ Z_3 = 0.04\ \text{pu}}$. Check: $Z_1 + Z_2 = 0.08 = Z_{12}$ ✓. (In a real transformer one of the three can even come out slightly negative; that is normal for this model, not a mistake.)
+```
 
 ## Open-delta (V–V) connection
 
 ![Delta–delta and open delta](fig:em4-open-delta)
 
-If one unit of a Δ–Δ bank fails, take it out. The other two still form a closed path for the **line voltages** and can go on supplying a balanced three-phase load. This is the **open-delta** or **V–V** connection. But it cannot carry the full load.
+If one unit of a Δ–Δ bank fails, take it out. The other two still supply a **balanced** three-phase voltage. Why? Go round the triangle A → B → C → A: Kirchhoff''s voltage law says $V_{AB} + V_{BC} + V_{CA} = 0$, so
+$$V_{CA} = -(V_{AB} + V_{BC})$$
+The two remaining units fix $V_{AB}$ and $V_{BC}$, and the third line voltage is fixed by them automatically. Three balanced voltages come out, even though only two windings are left. This is the **open-delta** or **V–V** connection. But it cannot carry the full load.
 
-Why $1/\sqrt3$? In a full delta, each winding carries $I_L/\sqrt3$. In open delta, each of the two remaining windings carries the full **line** current $I_L$. With each winding limited to its rated current $I_{ph}$:
+**Why $1/\sqrt3$?** In a full delta, each winding carries only $I_L/\sqrt3$. In open delta, line A is connected **only** to unit AB, so all of line A''s current must flow through unit AB: each remaining unit carries the full **line** current $I_L$. With each winding limited to its rated current $I_{ph}$ and rated voltage $V$:
 
-- Δ–Δ: $S = \sqrt3\,V_LI_L = \sqrt3\,V(\sqrt3\,I_{ph}) = 3VI_{ph}$
-- V–V: $S = \sqrt3\,V_LI_L = \sqrt3\,VI_{ph}$
+- Δ–Δ: $I_L = \sqrt3\,I_{ph}$, so $S = \sqrt3\,V_LI_L = \sqrt3\,V(\sqrt3\,I_{ph}) = 3VI_{ph}$
+- V–V: $I_L = I_{ph}$, so $S = \sqrt3\,V_LI_L = \sqrt3\,VI_{ph}$
 
 ```formula
 $$\frac{\text{V–V capacity}}{\Delta\text{–}\Delta\ \text{capacity}} = \frac{\sqrt3}{3} = \frac{1}{\sqrt3} = 57.7\ \%$$
 $$\text{Utilisation of the two units} = \frac{\sqrt3\,VI}{2VI} = \frac{\sqrt3}{2} = 86.6\ \%$$
+Each unit of a V–V bank carries $\dfrac{S}{\sqrt3}$ of a total load $S$.
 ```
 
-```example Worked example 2: open-delta capacity
+**Why only 86.6 % of two units, not 100 %?** Look at the phasors. Even with a unity-power-factor load, each unit''s current is **30° away from its own voltage**.
+
+![In open delta each unit''s current is 30° from its voltage, so each unit works at a power factor of 0.866 even on a unity-pf load](fig:em4-vv-phasor)
+
+At unity pf, $I_A$ is in phase with the phase voltage $V_{AN}$, while unit AB has $V_{AB}$ across it, which is 30° ahead of $V_{AN}$ (the star result). So unit AB works at power factor $\cos 30° = 0.866$. Unit BC carries $-I_C$, which is 30° on the **other** side of $V_{BC}$. Each unit carries its full kVA but delivers only 86.6 % of it as real power. For a load at a lagging angle $\phi$, the two units work at $\cos(30° + \phi)$ and $\cos(30° - \phi)$: one gets worse, one gets better.
+
+```example Worked example 7: open-delta capacity
 A Δ–Δ bank of three $\given{100\ \text{kVA}}$ transformers loses one unit. How much load can the remaining V–V bank supply?
 :::given three units of 100 kVA; one removed
 :::find V–V capacity
@@ -11417,28 +11664,127 @@ $300 \div 1.732 = 173.2$ kVA
 :::answer $\ans{173.2\ \text{kVA}}$, not 200 kVA. (Equivalently $\sqrt3 \times 100 = 173.2$.)
 ```
 
+```example Worked example 8: load on each unit in open delta
+Three $\given{25\ \text{kVA}}$ single-phase units in Δ–Δ supply a $\given{30\ \text{kVA}}$, unity-pf load. One unit is removed. Find the kVA carried by each remaining unit and the power factor at which each works.
+:::given unit rating 25 kVA; load 30 kVA at unity pf; V–V
+:::find kVA and pf of each unit
+:::step Each unit carries the full line current at the line voltage. $\fx{S_{unit} = V_LI_L = S/\sqrt3}$
+$30 \div 1.732 = 17.32$ kVA
+:::step Is it within rating?
+$17.32 < 25$ ✓
+:::step Each unit''s current is 30° from its voltage at unity-pf load.
+$\cos 30° = 0.866$
+:::step Real power of each unit.
+$17.32 \times 0.866 = 15.0$ kW
+:::answer $\ans{17.32\ \text{kVA each, at pf 0.866}}$. Check: $15 + 15 = 30$ kW = the load ✓. The tempting answer $30/2 = 15$ kVA is wrong: the units also pass reactive kVA between them.
+```
+
+```remember
+An induction motor fed through an open-delta bank still gets **balanced** voltages, so it runs normally; it is not single-phased. But the bank can supply only 57.7 % of the old load (not 66.7 %, which would be "two out of three units").
+```
+
 ## Scott (T) connection: three phases to two
 
-Two single-phase transformers: a **main** transformer, centre-tapped on its primary, and a **teaser** transformer whose primary has $\frac{\sqrt3}{2}$ (86.6 %) of the main''s turns, connected from the centre tap to the third line. Their secondaries give **two voltages 90° apart**: a **two-phase** supply. Used for electric **furnaces** and **traction** (to load all three phases evenly from two single-phase loads).
+Some loads want **two-phase** power: two voltages of equal size, 90° apart (old two-phase motors, some electric **furnaces** and **traction** supplies). Two single-phase loads fed from just two of the three lines would load the three-phase system unevenly. The **Scott connection** turns three phases into two with only **two** transformers and loads all three lines evenly.
+
+![Scott connection: the main and teaser transformers joined in a T, and why their outputs are 90° apart](fig:em4-scott)
+
+- The **main** transformer''s primary ($N$ turns) is connected across lines B and C, and has a **centre tap** M.
+- The **teaser** transformer''s primary runs from line A to M.
+
+Look at the phasor triangle (b). The three line voltages make an equilateral triangle of side $V_L$. M is the midpoint of BC, and the line from M to A is the **height** of the triangle, which is **at right angles** to BC. Its length is
+$$V_{MA} = \sqrt{V_L^2 - \left(\tfrac{V_L}{2}\right)^2} = \sqrt{\tfrac34}\,V_L = \frac{\sqrt3}{2}\,V_L = 0.866\,V_L$$
+
+So the teaser primary gets 0.866 of the voltage, at 90° to the main primary''s voltage. To give it the **same volts per turn** as the main (so that equal secondaries give equal outputs), its primary needs $0.866\,N$ turns. The two secondaries, with equal turns, then give **two equal voltages 90° apart**.
+
+```remember
+**Scott connection:** 3-phase to 2-phase with two transformers. Main primary across two lines, centre-tapped; teaser primary from the third line to the centre tap with $\frac{\sqrt3}{2}$ = **86.6 %** of the main''s turns. Used for electric furnaces and traction.
+```
+
+## Two more cases the exam likes
+
+**One supply line fails on a Δ–Y transformer at no load.** Say line C is lost. Winding AB is still directly across the two healthy lines, so it gets its full voltage. Windings BC and CA are now **in series** with each other across the same two lines (through the dead terminal C). With magnetic symmetry they share that voltage **equally**, half each. So if the LV phases were 240 V each, they become **240 V, 120 V and 120 V**.
+
+**A three-limb core-type transformer used on a single-phase supply.** With a single-phase supply the fluxes of all limbs are in phase (or opposite), and at the yokes they must still add to zero. The best you can do is drive flux **up one limb and down another**, with the third limb carrying nothing useful. So only **two** of the three phase windings (in series, adding) can be used, each at its rated voltage and current. The new rating is two-thirds of the three-phase rating, at twice the phase voltage.
 
 ## How the exam asks it
 
 ```remember
 **One-liners that keep coming:**
+- Turns ratio = ratio of **phase** (winding) voltages. Star: $V_L = \sqrt3\,V_{ph}$; delta: $I_L = \sqrt3\,I_{ph}$.
+- Line voltage ratios: Y–Y and Δ–Δ: $a$; Y–Δ: $\sqrt3\,a$; Δ–Y: $a/\sqrt3$.
 - Y–Δ and Δ–Y give a **30° shift**; Y–Y and Δ–Δ give 0° or 180°.
 - **Δ–Y**: step-up at generating stations; **Dyn11** for distribution (neutral for 4-wire supply).
 - **Y–Δ**: step-down at the receiving end.
 - Clock notation: HV at 12; each hour = 30°; **Dy11** → LV leads by 30°; **Dy1** → LV lags by 30°.
-- Y–Y with isolated neutral → **third-harmonic** voltages; cure with a **delta tertiary** or an earthed neutral.
-- Open delta: **57.7 %** of Δ–Δ capacity; **86.6 %** utilisation.
+- Winding diagram: same limb = same phase; draw, then read the clock.
+- Negative sequence is shifted the **opposite** way to positive sequence.
+- Third harmonics of the three phases are **in phase** (zero sequence).
+- Y–Y with isolated neutral → **third-harmonic** phase voltages, oscillating neutral; cure with a **delta tertiary** or an earthed neutral.
+- Three-winding star impedances: $Z_1 = \frac12(Z_{12} + Z_{13} - Z_{23})$.
+- Open delta: **57.7 %** of Δ–Δ capacity; **86.6 %** utilisation; each unit carries $S/\sqrt3$.
 - **Scott connection**: 3-phase to 2-phase; teaser has **86.6 %** of the main''s turns.
 ```
 
 ```watchout
 - The turns ratio fixes **phase** voltages. Convert to line voltage only at the end.
 - Open-delta capacity is $1/\sqrt3$ of the full bank, **not** two-thirds.
+- Clockwise on the clock means **lagging**: Dy1 lags, Dy11 leads.
+- The third harmonics do **not** show up in the line voltages of a Y–Y transformer; they show up in the **phase** voltages.
 ```
+
+**Typical GATE-style question:** *"A Δ–Δ bank of three 50 kVA single-phase transformers loses one unit. The largest balanced load the remaining open-delta bank can carry is…"* Each unit now carries a full line current, so the bank gives $\sqrt3 \times 50 = 86.6$ kVA (57.7 % of 150 kVA), **not** 100 kVA.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em4-connections') AND cs.slug = 'main'), 'em4-bank-vs-core', '<svg xmlns="http://www.w3.org/2000/svg" width="900" viewBox="0 0 900 250">
+<rect x="25.0" y="60.0" width="78.0" height="130.0" rx="0" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.25"/>
+<rect x="43.0" y="82.0" width="42.0" height="86.0" rx="0" stroke="currentColor" stroke-width="1.2" fill="none"/>
+<rect x="21.0" y="92.0" width="26.0" height="66.0" rx="0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.35"/>
+<text x="34.0" y="125.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">A</text>
+<polyline points="34.0,72.0 94.0,72.0 94.0,178.0 34.0,178.0" fill="none" stroke="#e5484d" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="4 3"/>
+<text x="75.0" y="46.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">ΦA</text>
+<text x="94.0" y="200.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">return</text>
+<rect x="117.0" y="60.0" width="78.0" height="130.0" rx="0" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.25"/>
+<rect x="135.0" y="82.0" width="42.0" height="86.0" rx="0" stroke="currentColor" stroke-width="1.2" fill="none"/>
+<rect x="113.0" y="92.0" width="26.0" height="66.0" rx="0" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.35"/>
+<text x="126.0" y="125.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">B</text>
+<polyline points="126.0,72.0 186.0,72.0 186.0,178.0 126.0,178.0" fill="none" stroke="#d9822b" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="4 3"/>
+<text x="167.0" y="46.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-style="italic">ΦB</text>
+<text x="186.0" y="200.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">return</text>
+<rect x="209.0" y="60.0" width="78.0" height="130.0" rx="0" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.25"/>
+<rect x="227.0" y="82.0" width="42.0" height="86.0" rx="0" stroke="currentColor" stroke-width="1.2" fill="none"/>
+<rect x="205.0" y="92.0" width="26.0" height="66.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.35"/>
+<text x="218.0" y="125.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">C</text>
+<polyline points="218.0,72.0 278.0,72.0 278.0,178.0 218.0,178.0" fill="none" stroke="#2f6bff" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="4 3"/>
+<text x="259.0" y="46.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-style="italic">ΦC</text>
+<text x="278.0" y="200.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">return</text>
+<text x="155.0" y="222.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(a) Bank: three single-phase units,</text>
+<text x="155.0" y="237.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">each with its own return limb</text>
+<line x1="455.0" y1="128.0" x2="455.0" y2="50.0" stroke="#8a8f98" stroke-width="9"/>
+<circle cx="455.0" cy="50.0" r="22.0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.35"/>
+<text x="455.0" y="50.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">A</text>
+<line x1="455.0" y1="128.0" x2="387.5" y2="167.0" stroke="#8a8f98" stroke-width="9"/>
+<circle cx="387.5" cy="167.0" r="22.0" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.35"/>
+<text x="387.5" y="167.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">B</text>
+<line x1="455.0" y1="128.0" x2="522.5" y2="167.0" stroke="#8a8f98" stroke-width="9"/>
+<circle cx="522.5" cy="167.0" r="22.0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.35"/>
+<text x="522.5" y="167.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">C</text>
+<circle cx="455.0" cy="128.0" r="15.0" stroke="currentColor" stroke-width="1.6" fill="#ffffff" fill-opacity="0.0" stroke-dasharray="4 3"/>
+<text x="475.0" y="106.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">shared limb?</text>
+<text x="455.0" y="222.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(b) Seen from above: the shared limb would</text>
+<text x="455.0" y="237.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">carry ΦA + ΦB + ΦC = 0, so leave it out</text>
+<rect x="640.0" y="60.0" width="240.0" height="130.0" rx="0" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.25"/>
+<rect x="670.0" y="84.0" width="75.0" height="82.0" rx="0" stroke="currentColor" stroke-width="1.2" fill="none"/>
+<rect x="775.0" y="84.0" width="75.0" height="82.0" rx="0" stroke="currentColor" stroke-width="1.2" fill="none"/>
+<rect x="631.0" y="92.0" width="48.0" height="66.0" rx="0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.35"/>
+<text x="655.0" y="125.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">A</text>
+<rect x="736.0" y="92.0" width="48.0" height="66.0" rx="0" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.35"/>
+<text x="760.0" y="125.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">B</text>
+<rect x="841.0" y="92.0" width="48.0" height="66.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.35"/>
+<text x="865.0" y="125.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">C</text>
+<text x="760.0" y="222.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(c) Three-phase core: three limbs,</text>
+<text x="760.0" y="237.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">no return limb, about 15 % less iron</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em4-connections') AND cs.slug = 'main'), 'em4-star-delta', '<svg xmlns="http://www.w3.org/2000/svg" width="640" viewBox="0 0 640 340">
 <polyline points="150.0,132.9 156.0,125.1 144.0,117.3 156.0,109.5 144.0,101.7 156.0,94.0 144.0,86.2 156.0,78.4 144.0,70.6 156.0,62.8 150.0,55.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
 <line x1="150.0" y1="150.0" x2="150.0" y2="132.9" stroke="currentColor" fill="none" stroke-width="1.6"/>
@@ -11455,7 +11801,7 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <circle cx="150.0" cy="150.0" r="3.5" fill="currentColor"/>
 <text x="168.0" y="154.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">N</text>
 <text x="150.0" y="290.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Star (Y): one end of each winding joined</text>
-<text x="150.0" y="310.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">V_L = √3 V_ph,   I_L = I_ph</text>
+<text x="150.0" y="310.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">line V = √3 × phase V;  line I = phase I</text>
 <text x="150.0" y="328.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">gives a neutral; needs fewer turns (less insulation)</text>
 <polyline points="459.1,73.9 448.1,80.9 452.8,96.8 436.6,100.8 441.2,116.8 425.1,120.8 429.7,136.8 413.6,140.7 418.2,156.7 402.1,160.7 406.7,176.7 390.5,180.6 390.0,193.6" stroke="currentColor" fill="none" stroke-width="1.6"/>
 <line x1="470.0" y1="55.0" x2="459.1" y2="73.9" stroke="currentColor" fill="none" stroke-width="1.6"/>
@@ -11473,21 +11819,54 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <circle cx="560.9" cy="212.5" r="3.0" fill="currentColor"/>
 <text x="580.0" y="223.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">C</text>
 <text x="470.0" y="290.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Delta (Δ): windings joined end to end in a loop</text>
-<text x="470.0" y="310.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">V_L = V_ph,   I_L = √3 I_ph</text>
+<text x="470.0" y="310.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">line V = phase V;  line I = √3 × phase I</text>
 <text x="470.0" y="328.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">no neutral; lets 3rd-harmonic current circulate</text>
 </svg>
-', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em4-connections') AND cs.slug = 'main'), 'em4-star-delta-phasors', '<svg xmlns="http://www.w3.org/2000/svg" width="760" viewBox="0 0 760 335">
+<line x1="190.0" y1="205.0" x2="190.0" y2="124.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="190.0,115.0 194.1,124.0 185.9,124.0" fill="#e5484d"/>
+<text x="190.0" y="99.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">VA</text>
+<line x1="190.0" y1="205.0" x2="260.1" y2="245.5" stroke="#d9822b" stroke-width="2.2"/><polygon points="267.9,250.0 258.1,249.0 262.2,242.0" fill="#d9822b"/>
+<text x="281.8" y="258.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-style="italic">VB</text>
+<line x1="190.0" y1="205.0" x2="119.9" y2="245.5" stroke="#2f6bff" stroke-width="2.2"/><polygon points="112.1,250.0 117.8,242.0 121.9,249.0" fill="#2f6bff"/>
+<text x="98.2" y="258.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-style="italic">VC</text>
+<line x1="190.0" y1="115.0" x2="119.9" y2="74.5" stroke="#d9822b" stroke-width="2.0" stroke-dasharray="6 4"/><polygon points="112.1,70.0 121.9,71.0 117.8,78.0" fill="#d9822b"/>
+<text x="159.0" y="80.5" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-style="italic">−VB</text>
+<line x1="190.0" y1="205.0" x2="116.6" y2="77.8" stroke="#8e4ec6" stroke-width="2.8"/><polygon points="112.1,70.0 120.1,75.8 113.1,79.8" fill="#8e4ec6"/>
+<text x="78.1" y="74.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-style="italic" font-weight="600">VAB</text>
+<polyline points="190.0,163.0 189.3,163.0 188.5,163.0 187.8,163.1 187.1,163.1 186.3,163.2 185.6,163.2 184.9,163.3 184.2,163.4 183.4,163.5 182.7,163.6 182.0,163.8 181.3,163.9 180.6,164.1 179.8,164.2 179.1,164.4 178.4,164.6 177.7,164.8 177.0,165.1 176.3,165.3 175.6,165.5 174.9,165.8 174.3,166.1 173.6,166.3 172.9,166.6 172.3,166.9 171.6,167.3 170.9,167.6 170.3,167.9 169.6,168.3 169.0,168.6" fill="none" stroke="#8e4ec6" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="178.0" y="151.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">30°</text>
+<text x="190.0" y="285.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(a) Star: VAB = VA − VB = VA + (−VB)</text>
+<text x="190.0" y="300.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">two phasors 60° apart: |VAB| = 2V cos 30° = √3 V,</text>
+<text x="190.0" y="315.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">and VAB is 30° ahead of VA</text>
+<line x1="560.0" y1="205.0" x2="560.0" y2="124.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="560.0,115.0 564.0,124.0 556.0,124.0" fill="#e5484d"/>
+<text x="560.0" y="97.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">IAB</text>
+<line x1="560.0" y1="205.0" x2="630.1" y2="245.5" stroke="#d9822b" stroke-width="2.2"/><polygon points="637.9,250.0 628.1,249.0 632.2,242.0" fill="#d9822b"/>
+<text x="653.5" y="259.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-style="italic">IBC</text>
+<line x1="560.0" y1="205.0" x2="489.9" y2="245.5" stroke="#2f6bff" stroke-width="2.2"/><polygon points="482.1,250.0 487.8,242.0 491.9,249.0" fill="#2f6bff"/>
+<text x="466.5" y="259.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-style="italic">ICA</text>
+<line x1="560.0" y1="115.0" x2="630.1" y2="74.5" stroke="#2f6bff" stroke-width="2.0" stroke-dasharray="6 4"/><polygon points="637.9,70.0 632.2,78.0 628.1,71.0" fill="#2f6bff"/>
+<text x="593.0" y="78.5" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-style="italic">−ICA</text>
+<line x1="560.0" y1="205.0" x2="633.4" y2="77.8" stroke="#8e4ec6" stroke-width="2.8"/><polygon points="637.9,70.0 636.9,79.8 629.9,75.8" fill="#8e4ec6"/>
+<text x="659.9" y="74.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-style="italic" font-weight="600">IA</text>
+<polyline points="581.0,168.6 580.4,168.3 579.7,167.9 579.1,167.6 578.4,167.3 577.7,166.9 577.1,166.6 576.4,166.3 575.7,166.1 575.1,165.8 574.4,165.5 573.7,165.3 573.0,165.1 572.3,164.8 571.6,164.6 570.9,164.4 570.2,164.2 569.4,164.1 568.7,163.9 568.0,163.8 567.3,163.6 566.6,163.5 565.8,163.4 565.1,163.3 564.4,163.2 563.7,163.2 562.9,163.1 562.2,163.1 561.5,163.0 560.7,163.0 560.0,163.0" fill="none" stroke="#8e4ec6" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="574.0" y="149.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">30°</text>
+<text x="560.0" y="285.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(b) Delta: line current IA = IAB − ICA</text>
+<text x="560.0" y="300.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">two phasors 60° apart: |IA| = √3 × phase current,</text>
+<text x="560.0" y="315.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">and IA is 30° behind IAB</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em4-connections') AND cs.slug = 'main'), 'em4-clock', '<svg xmlns="http://www.w3.org/2000/svg" width="740" viewBox="0 0 740 320">
 <line x1="140.0" y1="160.0" x2="140.0" y2="79.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="140.0,70.0 144.1,79.0 135.9,79.0" fill="#e5484d"/>
-<text x="140.0" y="52.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">V_A</text>
+<text x="140.0" y="52.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">VA</text>
 <line x1="140.0" y1="160.0" x2="69.9" y2="200.5" stroke="#d9822b" stroke-width="2.2"/><polygon points="62.1,205.0 67.8,197.0 71.9,204.0" fill="#d9822b"/>
-<text x="46.5" y="214.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-style="italic">V_B</text>
+<text x="46.5" y="214.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-style="italic">VB</text>
 <line x1="140.0" y1="160.0" x2="210.1" y2="200.5" stroke="#2f6bff" stroke-width="2.2"/><polygon points="217.9,205.0 208.1,204.0 212.2,197.0" fill="#2f6bff"/>
-<text x="233.5" y="214.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-style="italic">V_C</text>
+<text x="233.5" y="214.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-style="italic">VC</text>
 <line x1="62.1" y1="205.0" x2="135.5" y2="77.8" stroke="#8e4ec6" stroke-width="2.6"/><polygon points="140.0,70.0 139.0,79.8 132.0,75.8" fill="#8e4ec6"/>
-<text x="73.0" y="131.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-style="italic">V_AB</text>
-<text x="140.0" y="290.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(a) In a star, the line voltage V_AB</text>
-<text x="140.0" y="307.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">is 30° away from the phase voltage V_A</text>
+<text x="73.0" y="131.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-style="italic">VAB</text>
+<text x="140.0" y="290.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(a) In a star, the line voltage VAB</text>
+<text x="140.0" y="307.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">is 30° away from the phase voltage VA</text>
 <circle cx="450.0" cy="160.0" r="100.0" stroke="currentColor" fill="none" stroke-width="1.4"/>
 <line x1="450.0" y1="60.0" x2="450.0" y2="68.0" stroke="currentColor" stroke-width="1.2"/>
 <text x="450.0" y="46.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">12</text>
@@ -11526,7 +11905,280 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="576.0" y="190.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">Dy11: LV at 11 o''clock</text>
 <text x="576.0" y="210.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">(leads HV by 30°)</text>
 </svg>
-', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em4-connections') AND cs.slug = 'main'), 'em4-vector-groups', '<svg xmlns="http://www.w3.org/2000/svg" width="800" viewBox="0 0 800 370">
+<rect x="15.0" y="15.0" width="248.0" height="162.0" rx="8" stroke="#8a8f98" stroke-width="1" fill="none"/>
+<text x="139.0" y="31.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">Yy0  (0°: in phase)</text>
+<line x1="81.0" y1="107.0" x2="81.0" y2="65.0" stroke="currentColor" stroke-width="2.0"/>
+<line x1="81.0" y1="107.0" x2="117.4" y2="128.0" stroke="currentColor" stroke-width="2.0"/>
+<line x1="81.0" y1="107.0" x2="44.6" y2="128.0" stroke="currentColor" stroke-width="2.0"/>
+<circle cx="81.0" cy="107.0" r="2.5" fill="currentColor"/>
+<text x="81.0" y="53.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">A</text>
+<text x="127.8" y="134.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">B</text>
+<text x="34.2" y="134.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">C</text>
+<line x1="199.0" y1="107.0" x2="199.0" y2="65.0" stroke="#2f6bff" stroke-width="2.0"/>
+<line x1="199.0" y1="107.0" x2="235.4" y2="128.0" stroke="#2f6bff" stroke-width="2.0"/>
+<line x1="199.0" y1="107.0" x2="162.6" y2="128.0" stroke="#2f6bff" stroke-width="2.0"/>
+<circle cx="199.0" cy="107.0" r="2.5" fill="#2f6bff"/>
+<text x="199.0" y="53.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">a</text>
+<text x="245.8" y="134.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">b</text>
+<text x="152.2" y="134.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">c</text>
+<text x="81.0" y="167.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">HV</text>
+<text x="199.0" y="167.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">LV: a at 12 o''clock</text>
+<rect x="277.0" y="15.0" width="248.0" height="162.0" rx="8" stroke="#8a8f98" stroke-width="1" fill="none"/>
+<text x="401.0" y="31.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">Dd0  (0°: in phase)</text>
+<polygon points="343.0,65.0 379.4,128.0 306.6,128.0" stroke="currentColor" stroke-width="2.0" fill="none"/>
+<circle cx="343.0" cy="107.0" r="2.2" fill="#8a8f98"/>
+<line x1="343.0" y1="107.0" x2="343.0" y2="65.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="343.0" y="53.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">A</text>
+<text x="389.8" y="134.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">B</text>
+<text x="296.2" y="134.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">C</text>
+<polygon points="461.0,65.0 497.4,128.0 424.6,128.0" stroke="#2f6bff" stroke-width="2.0" fill="none"/>
+<circle cx="461.0" cy="107.0" r="2.2" fill="#8a8f98"/>
+<line x1="461.0" y1="107.0" x2="461.0" y2="65.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="461.0" y="53.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">a</text>
+<text x="507.8" y="134.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">b</text>
+<text x="414.2" y="134.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">c</text>
+<text x="343.0" y="167.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">HV</text>
+<text x="461.0" y="167.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">LV: a at 12 o''clock</text>
+<rect x="539.0" y="15.0" width="248.0" height="162.0" rx="8" stroke="#8a8f98" stroke-width="1" fill="none"/>
+<text x="663.0" y="31.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">Yd1  (LV lags by 30°)</text>
+<line x1="605.0" y1="107.0" x2="605.0" y2="65.0" stroke="currentColor" stroke-width="2.0"/>
+<line x1="605.0" y1="107.0" x2="641.4" y2="128.0" stroke="currentColor" stroke-width="2.0"/>
+<line x1="605.0" y1="107.0" x2="568.6" y2="128.0" stroke="currentColor" stroke-width="2.0"/>
+<circle cx="605.0" cy="107.0" r="2.5" fill="currentColor"/>
+<text x="605.0" y="53.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">A</text>
+<text x="651.8" y="134.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">B</text>
+<text x="558.2" y="134.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">C</text>
+<polygon points="744.0,70.6 744.0,143.4 681.0,107.0" stroke="#e5484d" stroke-width="2.0" fill="none"/>
+<circle cx="723.0" cy="107.0" r="2.2" fill="#8a8f98"/>
+<line x1="723.0" y1="107.0" x2="744.0" y2="70.6" stroke="#8a8f98" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="750.0" y="60.2" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">a</text>
+<text x="750.0" y="153.8" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">b</text>
+<text x="669.0" y="107.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">c</text>
+<text x="605.0" y="167.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">HV</text>
+<text x="723.0" y="167.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">LV: a at 1 o''clock</text>
+<rect x="15.0" y="190.0" width="248.0" height="162.0" rx="8" stroke="#8a8f98" stroke-width="1" fill="none"/>
+<text x="139.0" y="206.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">Yd11  (LV leads by 30°)</text>
+<line x1="81.0" y1="282.0" x2="81.0" y2="240.0" stroke="currentColor" stroke-width="2.0"/>
+<line x1="81.0" y1="282.0" x2="117.4" y2="303.0" stroke="currentColor" stroke-width="2.0"/>
+<line x1="81.0" y1="282.0" x2="44.6" y2="303.0" stroke="currentColor" stroke-width="2.0"/>
+<circle cx="81.0" cy="282.0" r="2.5" fill="currentColor"/>
+<text x="81.0" y="228.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">A</text>
+<text x="127.8" y="309.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">B</text>
+<text x="34.2" y="309.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">C</text>
+<polygon points="178.0,245.6 241.0,282.0 178.0,318.4" stroke="#1f9d55" stroke-width="2.0" fill="none"/>
+<circle cx="199.0" cy="282.0" r="2.2" fill="#8a8f98"/>
+<line x1="199.0" y1="282.0" x2="178.0" y2="245.6" stroke="#8a8f98" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="172.0" y="235.2" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">a</text>
+<text x="253.0" y="282.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">b</text>
+<text x="172.0" y="328.8" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">c</text>
+<text x="81.0" y="342.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">HV</text>
+<text x="199.0" y="342.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">LV: a at 11 o''clock</text>
+<rect x="277.0" y="190.0" width="248.0" height="162.0" rx="8" stroke="#8a8f98" stroke-width="1" fill="none"/>
+<text x="401.0" y="206.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">Dy1  (LV lags by 30°)</text>
+<polygon points="343.0,240.0 379.4,303.0 306.6,303.0" stroke="currentColor" stroke-width="2.0" fill="none"/>
+<circle cx="343.0" cy="282.0" r="2.2" fill="#8a8f98"/>
+<line x1="343.0" y1="282.0" x2="343.0" y2="240.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="343.0" y="228.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">A</text>
+<text x="389.8" y="309.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">B</text>
+<text x="296.2" y="309.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">C</text>
+<line x1="461.0" y1="282.0" x2="482.0" y2="245.6" stroke="#e5484d" stroke-width="2.0"/>
+<line x1="461.0" y1="282.0" x2="482.0" y2="318.4" stroke="#e5484d" stroke-width="2.0"/>
+<line x1="461.0" y1="282.0" x2="419.0" y2="282.0" stroke="#e5484d" stroke-width="2.0"/>
+<circle cx="461.0" cy="282.0" r="2.5" fill="#e5484d"/>
+<text x="488.0" y="235.2" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">a</text>
+<text x="488.0" y="328.8" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">b</text>
+<text x="407.0" y="282.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">c</text>
+<text x="343.0" y="342.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">HV</text>
+<text x="461.0" y="342.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">LV: a at 1 o''clock</text>
+<rect x="539.0" y="190.0" width="248.0" height="162.0" rx="8" stroke="#8a8f98" stroke-width="1" fill="none"/>
+<text x="663.0" y="206.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">Dy11  (LV leads by 30°)</text>
+<polygon points="605.0,240.0 641.4,303.0 568.6,303.0" stroke="currentColor" stroke-width="2.0" fill="none"/>
+<circle cx="605.0" cy="282.0" r="2.2" fill="#8a8f98"/>
+<line x1="605.0" y1="282.0" x2="605.0" y2="240.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="605.0" y="228.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">A</text>
+<text x="651.8" y="309.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">B</text>
+<text x="558.2" y="309.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">C</text>
+<line x1="723.0" y1="282.0" x2="702.0" y2="245.6" stroke="#1f9d55" stroke-width="2.0"/>
+<line x1="723.0" y1="282.0" x2="765.0" y2="282.0" stroke="#1f9d55" stroke-width="2.0"/>
+<line x1="723.0" y1="282.0" x2="702.0" y2="318.4" stroke="#1f9d55" stroke-width="2.0"/>
+<circle cx="723.0" cy="282.0" r="2.5" fill="#1f9d55"/>
+<text x="696.0" y="235.2" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">a</text>
+<text x="777.0" y="282.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">b</text>
+<text x="696.0" y="328.8" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">c</text>
+<text x="605.0" y="342.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">HV</text>
+<text x="723.0" y="342.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">LV: a at 11 o''clock</text>
+</svg>
+', 5) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em4-connections') AND cs.slug = 'main'), 'em4-dy11-build', '<svg xmlns="http://www.w3.org/2000/svg" width="800" viewBox="0 0 800 320">
+<rect x="49.0" y="52.0" width="12.0" height="186.0" rx="0" stroke="#8a8f98" stroke-width="1" fill="#8a8f98" fill-opacity="0.3"/>
+<polyline points="55.0,62.0 44.0,69.0 66.0,76.0 44.0,83.0 66.0,90.0 44.0,97.0 66.0,104.0 44.0,111.0 66.0,118.0 44.0,125.0 55.0,132.0" fill="none" stroke="#e5484d" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="55.0,158.0 44.0,165.0 66.0,172.0 44.0,179.0 66.0,186.0 44.0,193.0 66.0,200.0 44.0,207.0 66.0,214.0 44.0,221.0 55.0,228.0" fill="none" stroke="#e5484d" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="38.0" cy="62.0" r="3.5" fill="#e5484d"/>
+<circle cx="38.0" cy="158.0" r="3.5" fill="#e5484d"/>
+<text x="71.0" y="64.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">A1</text>
+<text x="71.0" y="130.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">A2</text>
+<text x="71.0" y="160.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">a1</text>
+<text x="71.0" y="226.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">a2</text>
+<rect x="127.0" y="52.0" width="12.0" height="186.0" rx="0" stroke="#8a8f98" stroke-width="1" fill="#8a8f98" fill-opacity="0.3"/>
+<polyline points="133.0,62.0 122.0,69.0 144.0,76.0 122.0,83.0 144.0,90.0 122.0,97.0 144.0,104.0 122.0,111.0 144.0,118.0 122.0,125.0 133.0,132.0" fill="none" stroke="#d9822b" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="133.0,158.0 122.0,165.0 144.0,172.0 122.0,179.0 144.0,186.0 122.0,193.0 144.0,200.0 122.0,207.0 144.0,214.0 122.0,221.0 133.0,228.0" fill="none" stroke="#d9822b" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="116.0" cy="62.0" r="3.5" fill="#d9822b"/>
+<circle cx="116.0" cy="158.0" r="3.5" fill="#d9822b"/>
+<text x="149.0" y="64.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#d9822b">B1</text>
+<text x="149.0" y="130.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#d9822b">B2</text>
+<text x="149.0" y="160.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#d9822b">b1</text>
+<text x="149.0" y="226.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#d9822b">b2</text>
+<rect x="205.0" y="52.0" width="12.0" height="186.0" rx="0" stroke="#8a8f98" stroke-width="1" fill="#8a8f98" fill-opacity="0.3"/>
+<polyline points="211.0,62.0 200.0,69.0 222.0,76.0 200.0,83.0 222.0,90.0 200.0,97.0 222.0,104.0 200.0,111.0 222.0,118.0 200.0,125.0 211.0,132.0" fill="none" stroke="#2f6bff" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="211.0,158.0 200.0,165.0 222.0,172.0 200.0,179.0 222.0,186.0 200.0,193.0 222.0,200.0 200.0,207.0 222.0,214.0 200.0,221.0 211.0,228.0" fill="none" stroke="#2f6bff" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="194.0" cy="62.0" r="3.5" fill="#2f6bff"/>
+<circle cx="194.0" cy="158.0" r="3.5" fill="#2f6bff"/>
+<text x="227.0" y="64.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">C1</text>
+<text x="227.0" y="130.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">C2</text>
+<text x="227.0" y="160.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">c1</text>
+<text x="227.0" y="226.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">c2</text>
+<rect x="43.0" y="42.0" width="180.0" height="10.0" rx="0" stroke="#8a8f98" stroke-width="1" fill="#8a8f98" fill-opacity="0.3"/>
+<rect x="43.0" y="238.0" width="180.0" height="10.0" rx="0" stroke="#8a8f98" stroke-width="1" fill="#8a8f98" fill-opacity="0.3"/>
+<text x="30.0" y="97.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">HV</text>
+<text x="30.0" y="193.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">LV</text>
+<text x="135.0" y="272.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(a) One limb = one colour. HV and LV</text>
+<text x="135.0" y="287.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">on a limb: same flux, voltages in phase</text>
+<text x="135.0" y="302.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(dotted end to dotted end)</text>
+<line x1="471.2" y1="194.0" x2="399.5" y2="69.8" stroke="#e5484d" stroke-width="2.4"/><polygon points="395.0,62.0 403.0,67.8 396.0,71.8" fill="#e5484d"/>
+<line x1="318.8" y1="194.0" x2="462.2" y2="194.0" stroke="#d9822b" stroke-width="2.4"/><polygon points="471.2,194.0 462.2,198.1 462.2,189.9" fill="#d9822b"/>
+<line x1="395.0" y1="62.0" x2="323.3" y2="186.2" stroke="#2f6bff" stroke-width="2.4"/><polygon points="318.8,194.0 319.8,184.2 326.8,188.2" fill="#2f6bff"/>
+<text x="452.0" y="112.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">A1A2 = VAB</text>
+<text x="395.0" y="212.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">B1B2 = VBC</text>
+<text x="338.0" y="112.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">C1C2 = VCA</text>
+<text x="395.0" y="46.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">A</text>
+<text x="485.1" y="202.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">B</text>
+<text x="304.9" y="202.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">C</text>
+<line x1="395.0" y1="150.0" x2="395.0" y2="62.0" stroke="#8a8f98" stroke-width="1.2" stroke-dasharray="4 3"/>
+<circle cx="395.0" cy="150.0" r="3" fill="#8a8f98"/>
+<text x="401.0" y="164.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">N (virtual)</text>
+<text x="395.0" y="272.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(b) HV delta: draw each winding as a side</text>
+<text x="395.0" y="287.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">of the triangle (A at 12 o''clock)</text>
+<line x1="660.0" y1="150.0" x2="620.5" y2="81.6" stroke="#e5484d" stroke-width="2.4"/><polygon points="616.0,73.8 624.0,79.6 617.0,83.6" fill="#e5484d"/>
+<text x="609.0" y="61.7" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">a</text>
+<line x1="660.0" y1="150.0" x2="739.0" y2="150.0" stroke="#d9822b" stroke-width="2.4"/><polygon points="748.0,150.0 739.0,154.1 739.0,145.9" fill="#d9822b"/>
+<text x="762.0" y="150.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">b</text>
+<line x1="660.0" y1="150.0" x2="620.5" y2="218.4" stroke="#2f6bff" stroke-width="2.4"/><polygon points="616.0,226.2 617.0,216.4 624.0,220.4" fill="#2f6bff"/>
+<text x="609.0" y="238.3" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">c</text>
+<line x1="660.0" y1="150.0" x2="660.0" y2="62.0" stroke="#8a8f98" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="664.0" y="54.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">A (12)</text>
+<polyline points="660.0,100.0 659.1,100.0 658.3,100.0 657.4,100.1 656.5,100.1 655.6,100.2 654.8,100.3 653.9,100.4 653.0,100.5 652.2,100.6 651.3,100.8 650.5,100.9 649.6,101.1 648.8,101.3 647.9,101.5 647.1,101.7 646.2,101.9 645.4,102.2 644.5,102.4 643.7,102.7 642.9,103.0 642.1,103.3 641.3,103.6 640.5,104.0 639.7,104.3 638.9,104.7 638.1,105.1 637.3,105.4 636.5,105.9 635.8,106.3 635.0,106.7" fill="none" stroke="#1f9d55" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="672.0" y="86.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">30°</text>
+<text x="660.0" y="272.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(c) LV star: a parallel to VAB, b to VBC, c to VCA.</text>
+<text x="660.0" y="287.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">a sits at 11 o''clock: LV leads by 30°</text>
+<text x="660.0" y="302.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">so this is Dy11</text>
+</svg>
+', 6) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em4-connections') AND cs.slug = 'main'), 'em4-third-harmonic', '<svg xmlns="http://www.w3.org/2000/svg" width="920" viewBox="0 0 920 315">
+<line x1="55.0" y1="85.0" x2="315.0" y2="85.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="317.0,85.0 311.0,82.0 311.0,88.0" fill="currentColor"/>
+<line x1="55.0" y1="130.0" x2="55.0" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="55.0,30.0 52.0,36.0 58.0,36.0" fill="currentColor"/>
+<text x="315.0" y="115.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">ωt</text>
+<polyline points="55.0,85.0 56.4,83.7 57.8,82.4 59.2,81.1 60.6,79.8 61.9,78.5 63.3,77.2 64.7,75.9 66.1,74.7 67.5,73.4 68.9,72.2 70.3,71.0 71.7,69.7 73.1,68.6 74.4,67.4 75.8,66.2 77.2,65.1 78.6,64.0 80.0,63.0 81.4,61.9 82.8,60.9 84.2,59.9 85.6,59.0 86.9,58.0 88.3,57.1 89.7,56.3 91.1,55.4 92.5,54.7 93.9,53.9 95.3,53.2 96.7,52.5 98.1,51.9 99.4,51.3 100.8,50.7 102.2,50.2 103.6,49.8 105.0,49.3 106.4,49.0 107.8,48.6 109.2,48.3 110.6,48.1 111.9,47.9 113.3,47.7 114.7,47.6 116.1,47.5 117.5,47.5 118.9,47.5 120.3,47.6 121.7,47.7 123.1,47.9 124.4,48.1 125.8,48.3 127.2,48.6 128.6,49.0 130.0,49.3 131.4,49.8 132.8,50.2 134.2,50.7 135.6,51.3 136.9,51.9 138.3,52.5 139.7,53.2 141.1,53.9 142.5,54.7 143.9,55.4 145.3,56.3 146.7,57.1 148.1,58.0 149.4,59.0 150.8,59.9 152.2,60.9 153.6,61.9 155.0,63.0 156.4,64.0 157.8,65.1 159.2,66.2 160.6,67.4 161.9,68.6 163.3,69.7 164.7,71.0 166.1,72.2 167.5,73.4 168.9,74.7 170.3,75.9 171.7,77.2 173.1,78.5 174.4,79.8 175.8,81.1 177.2,82.4 178.6,83.7 180.0,85.0 181.4,86.3 182.8,87.6 184.2,88.9 185.6,90.2 186.9,91.5 188.3,92.8 189.7,94.1 191.1,95.3 192.5,96.6 193.9,97.8 195.3,99.0 196.7,100.3 198.1,101.4 199.4,102.6 200.8,103.8 202.2,104.9 203.6,106.0 205.0,107.0 206.4,108.1 207.8,109.1 209.2,110.1 210.6,111.0 211.9,112.0 213.3,112.9 214.7,113.7 216.1,114.6 217.5,115.3 218.9,116.1 220.3,116.8 221.7,117.5 223.1,118.1 224.4,118.7 225.8,119.3 227.2,119.8 228.6,120.2 230.0,120.7 231.4,121.0 232.8,121.4 234.2,121.7 235.6,121.9 236.9,122.1 238.3,122.3 239.7,122.4 241.1,122.5 242.5,122.5 243.9,122.5 245.3,122.4 246.7,122.3 248.1,122.1 249.4,121.9 250.8,121.7 252.2,121.4 253.6,121.0 255.0,120.7 256.4,120.2 257.8,119.8 259.2,119.3 260.6,118.7 261.9,118.1 263.3,117.5 264.7,116.8 266.1,116.1 267.5,115.3 268.9,114.6 270.3,113.7 271.7,112.9 273.1,112.0 274.4,111.0 275.8,110.1 277.2,109.1 278.6,108.1 280.0,107.0 281.4,106.0 282.8,104.9 284.2,103.8 285.6,102.6 286.9,101.4 288.3,100.3 289.7,99.0 291.1,97.8 292.5,96.6 293.9,95.3 295.3,94.1 296.7,92.8 298.1,91.5 299.4,90.2 300.8,88.9 302.2,87.6 303.6,86.3 305.0,85.0" fill="none" stroke="#e5484d" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="55.0,117.5 56.4,118.1 57.8,118.7 59.2,119.3 60.6,119.8 61.9,120.2 63.3,120.7 64.7,121.0 66.1,121.4 67.5,121.7 68.9,121.9 70.3,122.1 71.7,122.3 73.1,122.4 74.4,122.5 75.8,122.5 77.2,122.5 78.6,122.4 80.0,122.3 81.4,122.1 82.8,121.9 84.2,121.7 85.6,121.4 86.9,121.0 88.3,120.7 89.7,120.2 91.1,119.8 92.5,119.3 93.9,118.7 95.3,118.1 96.7,117.5 98.1,116.8 99.4,116.1 100.8,115.3 102.2,114.6 103.6,113.7 105.0,112.9 106.4,112.0 107.8,111.0 109.2,110.1 110.6,109.1 111.9,108.1 113.3,107.0 114.7,106.0 116.1,104.9 117.5,103.8 118.9,102.6 120.3,101.4 121.7,100.3 123.1,99.0 124.4,97.8 125.8,96.6 127.2,95.3 128.6,94.1 130.0,92.8 131.4,91.5 132.8,90.2 134.2,88.9 135.6,87.6 136.9,86.3 138.3,85.0 139.7,83.7 141.1,82.4 142.5,81.1 143.9,79.8 145.3,78.5 146.7,77.2 148.1,75.9 149.4,74.7 150.8,73.4 152.2,72.2 153.6,71.0 155.0,69.7 156.4,68.6 157.8,67.4 159.2,66.2 160.6,65.1 161.9,64.0 163.3,63.0 164.7,61.9 166.1,60.9 167.5,59.9 168.9,59.0 170.3,58.0 171.7,57.1 173.1,56.3 174.4,55.4 175.8,54.7 177.2,53.9 178.6,53.2 180.0,52.5 181.4,51.9 182.8,51.3 184.2,50.7 185.6,50.2 186.9,49.8 188.3,49.3 189.7,49.0 191.1,48.6 192.5,48.3 193.9,48.1 195.3,47.9 196.7,47.7 198.1,47.6 199.4,47.5 200.8,47.5 202.2,47.5 203.6,47.6 205.0,47.7 206.4,47.9 207.8,48.1 209.2,48.3 210.6,48.6 211.9,49.0 213.3,49.3 214.7,49.8 216.1,50.2 217.5,50.7 218.9,51.3 220.3,51.9 221.7,52.5 223.1,53.2 224.4,53.9 225.8,54.7 227.2,55.4 228.6,56.3 230.0,57.1 231.4,58.0 232.8,59.0 234.2,59.9 235.6,60.9 236.9,61.9 238.3,63.0 239.7,64.0 241.1,65.1 242.5,66.2 243.9,67.4 245.3,68.6 246.7,69.7 248.1,71.0 249.4,72.2 250.8,73.4 252.2,74.7 253.6,75.9 255.0,77.2 256.4,78.5 257.8,79.8 259.2,81.1 260.6,82.4 261.9,83.7 263.3,85.0 264.7,86.3 266.1,87.6 267.5,88.9 268.9,90.2 270.3,91.5 271.7,92.8 273.1,94.1 274.4,95.3 275.8,96.6 277.2,97.8 278.6,99.0 280.0,100.3 281.4,101.4 282.8,102.6 284.2,103.8 285.6,104.9 286.9,106.0 288.3,107.0 289.7,108.1 291.1,109.1 292.5,110.1 293.9,111.0 295.3,112.0 296.7,112.9 298.1,113.7 299.4,114.6 300.8,115.3 302.2,116.1 303.6,116.8 305.0,117.5" fill="none" stroke="#d9822b" stroke-width="2.0" stroke-linejoin="round" stroke-dasharray="7 4"/>
+<polyline points="55.0,52.5 56.4,53.2 57.8,53.9 59.2,54.7 60.6,55.4 61.9,56.3 63.3,57.1 64.7,58.0 66.1,59.0 67.5,59.9 68.9,60.9 70.3,61.9 71.7,63.0 73.1,64.0 74.4,65.1 75.8,66.2 77.2,67.4 78.6,68.6 80.0,69.7 81.4,71.0 82.8,72.2 84.2,73.4 85.6,74.7 86.9,75.9 88.3,77.2 89.7,78.5 91.1,79.8 92.5,81.1 93.9,82.4 95.3,83.7 96.7,85.0 98.1,86.3 99.4,87.6 100.8,88.9 102.2,90.2 103.6,91.5 105.0,92.8 106.4,94.1 107.8,95.3 109.2,96.6 110.6,97.8 111.9,99.0 113.3,100.3 114.7,101.4 116.1,102.6 117.5,103.8 118.9,104.9 120.3,106.0 121.7,107.0 123.1,108.1 124.4,109.1 125.8,110.1 127.2,111.0 128.6,112.0 130.0,112.9 131.4,113.7 132.8,114.6 134.2,115.3 135.6,116.1 136.9,116.8 138.3,117.5 139.7,118.1 141.1,118.7 142.5,119.3 143.9,119.8 145.3,120.2 146.7,120.7 148.1,121.0 149.4,121.4 150.8,121.7 152.2,121.9 153.6,122.1 155.0,122.3 156.4,122.4 157.8,122.5 159.2,122.5 160.6,122.5 161.9,122.4 163.3,122.3 164.7,122.1 166.1,121.9 167.5,121.7 168.9,121.4 170.3,121.0 171.7,120.7 173.1,120.2 174.4,119.8 175.8,119.3 177.2,118.7 178.6,118.1 180.0,117.5 181.4,116.8 182.8,116.1 184.2,115.3 185.6,114.6 186.9,113.7 188.3,112.9 189.7,112.0 191.1,111.0 192.5,110.1 193.9,109.1 195.3,108.1 196.7,107.0 198.1,106.0 199.4,104.9 200.8,103.8 202.2,102.6 203.6,101.4 205.0,100.3 206.4,99.0 207.8,97.8 209.2,96.6 210.6,95.3 211.9,94.1 213.3,92.8 214.7,91.5 216.1,90.2 217.5,88.9 218.9,87.6 220.3,86.3 221.7,85.0 223.1,83.7 224.4,82.4 225.8,81.1 227.2,79.8 228.6,78.5 230.0,77.2 231.4,75.9 232.8,74.7 234.2,73.4 235.6,72.2 236.9,71.0 238.3,69.7 239.7,68.6 241.1,67.4 242.5,66.2 243.9,65.1 245.3,64.0 246.7,63.0 248.1,61.9 249.4,60.9 250.8,59.9 252.2,59.0 253.6,58.0 255.0,57.1 256.4,56.3 257.8,55.4 259.2,54.7 260.6,53.9 261.9,53.2 263.3,52.5 264.7,51.9 266.1,51.3 267.5,50.7 268.9,50.2 270.3,49.8 271.7,49.3 273.1,49.0 274.4,48.6 275.8,48.3 277.2,48.1 278.6,47.9 280.0,47.7 281.4,47.6 282.8,47.5 284.2,47.5 285.6,47.5 286.9,47.6 288.3,47.7 289.7,47.9 291.1,48.1 292.5,48.3 293.9,48.6 295.3,49.0 296.7,49.3 298.1,49.8 299.4,50.2 300.8,50.7 302.2,51.3 303.6,51.9 305.0,52.5" fill="none" stroke="#2f6bff" stroke-width="2.0" stroke-linejoin="round" stroke-dasharray="2 3"/>
+<text x="180.0" y="30.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">fundamentals: 120° apart</text>
+<line x1="55.0" y1="230.0" x2="315.0" y2="230.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="317.0,230.0 311.0,227.0 311.0,233.0" fill="currentColor"/>
+<line x1="55.0" y1="275.0" x2="55.0" y2="177.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="55.0,175.0 52.0,181.0 58.0,181.0" fill="currentColor"/>
+<text x="315.0" y="260.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">ωt</text>
+<polyline points="55.0,230.0 56.4,226.1 57.8,222.2 59.2,218.4 60.6,214.7 61.9,211.2 63.3,208.0 64.7,204.9 66.1,202.1 67.5,199.7 68.9,197.5 70.3,195.7 71.7,194.3 73.1,193.3 74.4,192.7 75.8,192.5 77.2,192.7 78.6,193.3 80.0,194.3 81.4,195.7 82.8,197.5 84.2,199.7 85.6,202.1 86.9,204.9 88.3,208.0 89.7,211.2 91.1,214.7 92.5,218.4 93.9,222.2 95.3,226.1 96.7,230.0 98.1,233.9 99.4,237.8 100.8,241.6 102.2,245.3 103.6,248.8 105.0,252.0 106.4,255.1 107.8,257.9 109.2,260.3 110.6,262.5 111.9,264.3 113.3,265.7 114.7,266.7 116.1,267.3 117.5,267.5 118.9,267.3 120.3,266.7 121.7,265.7 123.1,264.3 124.4,262.5 125.8,260.3 127.2,257.9 128.6,255.1 130.0,252.0 131.4,248.8 132.8,245.3 134.2,241.6 135.6,237.8 136.9,233.9 138.3,230.0 139.7,226.1 141.1,222.2 142.5,218.4 143.9,214.7 145.3,211.2 146.7,208.0 148.1,204.9 149.4,202.1 150.8,199.7 152.2,197.5 153.6,195.7 155.0,194.3 156.4,193.3 157.8,192.7 159.2,192.5 160.6,192.7 161.9,193.3 163.3,194.3 164.7,195.7 166.1,197.5 167.5,199.7 168.9,202.1 170.3,204.9 171.7,208.0 173.1,211.2 174.4,214.7 175.8,218.4 177.2,222.2 178.6,226.1 180.0,230.0 181.4,233.9 182.8,237.8 184.2,241.6 185.6,245.3 186.9,248.7 188.3,252.0 189.7,255.1 191.1,257.9 192.5,260.3 193.9,262.5 195.3,264.3 196.7,265.7 198.1,266.7 199.4,267.3 200.8,267.5 202.2,267.3 203.6,266.7 205.0,265.7 206.4,264.3 207.8,262.5 209.2,260.3 210.6,257.9 211.9,255.1 213.3,252.0 214.7,248.8 216.1,245.3 217.5,241.6 218.9,237.8 220.3,233.9 221.7,230.0 223.1,226.1 224.4,222.2 225.8,218.4 227.2,214.7 228.6,211.3 230.0,208.0 231.4,204.9 232.8,202.1 234.2,199.7 235.6,197.5 236.9,195.7 238.3,194.3 239.7,193.3 241.1,192.7 242.5,192.5 243.9,192.7 245.3,193.3 246.7,194.3 248.1,195.7 249.4,197.5 250.8,199.7 252.2,202.1 253.6,204.9 255.0,208.0 256.4,211.2 257.8,214.7 259.2,218.4 260.6,222.2 261.9,226.1 263.3,230.0 264.7,233.9 266.1,237.8 267.5,241.6 268.9,245.3 270.3,248.7 271.7,252.0 273.1,255.1 274.4,257.9 275.8,260.3 277.2,262.5 278.6,264.3 280.0,265.7 281.4,266.7 282.8,267.3 284.2,267.5 285.6,267.3 286.9,266.7 288.3,265.7 289.7,264.3 291.1,262.5 292.5,260.3 293.9,257.9 295.3,255.1 296.7,252.0 298.1,248.8 299.4,245.3 300.8,241.6 302.2,237.8 303.6,233.9 305.0,230.0" fill="none" stroke="#e5484d" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="55.0,230.0 56.4,226.1 57.8,222.2 59.2,218.4 60.6,214.7 61.9,211.2 63.3,208.0 64.7,204.9 66.1,202.1 67.5,199.7 68.9,197.5 70.3,195.7 71.7,194.3 73.1,193.3 74.4,192.7 75.8,192.5 77.2,192.7 78.6,193.3 80.0,194.3 81.4,195.7 82.8,197.5 84.2,199.7 85.6,202.1 86.9,204.9 88.3,208.0 89.7,211.2 91.1,214.7 92.5,218.4 93.9,222.2 95.3,226.1 96.7,230.0 98.1,233.9 99.4,237.8 100.8,241.6 102.2,245.3 103.6,248.8 105.0,252.0 106.4,255.1 107.8,257.9 109.2,260.3 110.6,262.5 111.9,264.3 113.3,265.7 114.7,266.7 116.1,267.3 117.5,267.5 118.9,267.3 120.3,266.7 121.7,265.7 123.1,264.3 124.4,262.5 125.8,260.3 127.2,257.9 128.6,255.1 130.0,252.0 131.4,248.8 132.8,245.3 134.2,241.6 135.6,237.8 136.9,233.9 138.3,230.0 139.7,226.1 141.1,222.2 142.5,218.4 143.9,214.7 145.3,211.2 146.7,208.0 148.1,204.9 149.4,202.1 150.8,199.7 152.2,197.5 153.6,195.7 155.0,194.3 156.4,193.3 157.8,192.7 159.2,192.5 160.6,192.7 161.9,193.3 163.3,194.3 164.7,195.7 166.1,197.5 167.5,199.7 168.9,202.1 170.3,204.9 171.7,208.0 173.1,211.2 174.4,214.7 175.8,218.4 177.2,222.2 178.6,226.1 180.0,230.0 181.4,233.9 182.8,237.8 184.2,241.6 185.6,245.3 186.9,248.8 188.3,252.0 189.7,255.1 191.1,257.9 192.5,260.3 193.9,262.5 195.3,264.3 196.7,265.7 198.1,266.7 199.4,267.3 200.8,267.5 202.2,267.3 203.6,266.7 205.0,265.7 206.4,264.3 207.8,262.5 209.2,260.3 210.6,257.9 211.9,255.1 213.3,252.0 214.7,248.8 216.1,245.3 217.5,241.6 218.9,237.8 220.3,233.9 221.7,230.0 223.1,226.1 224.4,222.2 225.8,218.4 227.2,214.7 228.6,211.2 230.0,208.0 231.4,204.9 232.8,202.1 234.2,199.7 235.6,197.5 236.9,195.7 238.3,194.3 239.7,193.3 241.1,192.7 242.5,192.5 243.9,192.7 245.3,193.3 246.7,194.3 248.1,195.7 249.4,197.5 250.8,199.7 252.2,202.1 253.6,204.9 255.0,208.0 256.4,211.2 257.8,214.7 259.2,218.4 260.6,222.2 261.9,226.1 263.3,230.0 264.7,233.9 266.1,237.8 267.5,241.6 268.9,245.3 270.3,248.7 271.7,252.0 273.1,255.1 274.4,257.9 275.8,260.3 277.2,262.5 278.6,264.3 280.0,265.7 281.4,266.7 282.8,267.3 284.2,267.5 285.6,267.3 286.9,266.7 288.3,265.7 289.7,264.3 291.1,262.5 292.5,260.3 293.9,257.9 295.3,255.1 296.7,252.0 298.1,248.8 299.4,245.3 300.8,241.6 302.2,237.8 303.6,233.9 305.0,230.0" fill="none" stroke="#d9822b" stroke-width="2.0" stroke-linejoin="round" stroke-dasharray="7 4"/>
+<polyline points="55.0,230.0 56.4,226.1 57.8,222.2 59.2,218.4 60.6,214.7 61.9,211.2 63.3,208.0 64.7,204.9 66.1,202.1 67.5,199.7 68.9,197.5 70.3,195.7 71.7,194.3 73.1,193.3 74.4,192.7 75.8,192.5 77.2,192.7 78.6,193.3 80.0,194.3 81.4,195.7 82.8,197.5 84.2,199.7 85.6,202.1 86.9,204.9 88.3,208.0 89.7,211.3 91.1,214.7 92.5,218.4 93.9,222.2 95.3,226.1 96.7,230.0 98.1,233.9 99.4,237.8 100.8,241.6 102.2,245.3 103.6,248.8 105.0,252.0 106.4,255.1 107.8,257.9 109.2,260.3 110.6,262.5 111.9,264.3 113.3,265.7 114.7,266.7 116.1,267.3 117.5,267.5 118.9,267.3 120.3,266.7 121.7,265.7 123.1,264.3 124.4,262.5 125.8,260.3 127.2,257.9 128.6,255.1 130.0,252.0 131.4,248.8 132.8,245.3 134.2,241.6 135.6,237.8 136.9,233.9 138.3,230.0 139.7,226.1 141.1,222.2 142.5,218.4 143.9,214.7 145.3,211.2 146.7,208.0 148.1,204.9 149.4,202.1 150.8,199.7 152.2,197.5 153.6,195.7 155.0,194.3 156.4,193.3 157.8,192.7 159.2,192.5 160.6,192.7 161.9,193.3 163.3,194.3 164.7,195.7 166.1,197.5 167.5,199.7 168.9,202.1 170.3,204.9 171.7,208.0 173.1,211.2 174.4,214.7 175.8,218.4 177.2,222.2 178.6,226.1 180.0,230.0 181.4,233.9 182.8,237.8 184.2,241.6 185.6,245.3 186.9,248.8 188.3,252.0 189.7,255.1 191.1,257.9 192.5,260.3 193.9,262.5 195.3,264.3 196.7,265.7 198.1,266.7 199.4,267.3 200.8,267.5 202.2,267.3 203.6,266.7 205.0,265.7 206.4,264.3 207.8,262.5 209.2,260.3 210.6,257.9 211.9,255.1 213.3,252.0 214.7,248.8 216.1,245.3 217.5,241.6 218.9,237.8 220.3,233.9 221.7,230.0 223.1,226.1 224.4,222.2 225.8,218.4 227.2,214.7 228.6,211.2 230.0,208.0 231.4,204.9 232.8,202.1 234.2,199.7 235.6,197.5 236.9,195.7 238.3,194.3 239.7,193.3 241.1,192.7 242.5,192.5 243.9,192.7 245.3,193.3 246.7,194.3 248.1,195.7 249.4,197.5 250.8,199.7 252.2,202.1 253.6,204.9 255.0,208.0 256.4,211.2 257.8,214.7 259.2,218.4 260.6,222.2 261.9,226.1 263.3,230.0 264.7,233.9 266.1,237.8 267.5,241.6 268.9,245.3 270.3,248.8 271.7,252.0 273.1,255.1 274.4,257.9 275.8,260.3 277.2,262.5 278.6,264.3 280.0,265.7 281.4,266.7 282.8,267.3 284.2,267.5 285.6,267.3 286.9,266.7 288.3,265.7 289.7,264.3 291.1,262.5 292.5,260.3 293.9,257.9 295.3,255.1 296.7,252.0 298.1,248.8 299.4,245.3 300.8,241.6 302.2,237.8 303.6,233.9 305.0,230.0" fill="none" stroke="#2f6bff" stroke-width="2.0" stroke-linejoin="round" stroke-dasharray="2 3"/>
+<text x="180.0" y="175.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">3rd harmonics: all three in step</text>
+<text x="60.0" y="152.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">A</text>
+<text x="80.0" y="152.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#d9822b">B (dashed)</text>
+<text x="160.0" y="152.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">C (dotted)</text>
+<text x="180.0" y="300.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3 × 120° = 360°: the three 3rd harmonics coincide</text>
+<polyline points="450.0,90.0 444.0,95.8 456.0,101.5 444.0,107.2 456.0,113.0 444.0,118.8 456.0,124.5 444.0,130.2 450.0,136.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="450.0" y1="136.0" x2="450.0" y2="150.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="450.0" y1="78.0" x2="450.0" y2="97.0" stroke="#e5484d" stroke-width="2.0"/><polygon points="450.0,106.0 445.9,97.0 454.1,97.0" fill="#e5484d"/>
+<polyline points="398.0,180.0 406.0,182.3 405.0,169.1 416.0,176.6 415.0,163.3 425.9,170.8 424.9,157.6 435.9,165.1 437.9,157.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="437.9" y1="157.0" x2="450.0" y2="150.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="387.6" y1="186.0" x2="404.1" y2="176.5" stroke="#e5484d" stroke-width="2.0"/><polygon points="411.9,172.0 406.1,180.0 402.1,173.0" fill="#e5484d"/>
+<polyline points="502.0,180.0 500.0,171.9 489.0,179.4 490.0,166.2 479.0,173.7 480.1,160.4 469.1,167.9 470.1,154.7 462.1,157.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="462.1" y1="157.0" x2="450.0" y2="150.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="512.4" y1="186.0" x2="495.9" y2="176.5" stroke="#e5484d" stroke-width="2.0"/><polygon points="488.1,172.0 497.9,173.0 493.9,180.0" fill="#e5484d"/>
+<circle cx="450.0" cy="150.0" r="3.5" fill="currentColor"/>
+<text x="450.0" y="172.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">N</text>
+<text x="478.0" y="140.0" font-size="18" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">?</text>
+<text x="450.0" y="245.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(i) Star, neutral isolated:</text>
+<text x="450.0" y="260.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">all three push into N at once;</text>
+<text x="450.0" y="275.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">no way out, so no 3rd-harmonic</text>
+<text x="450.0" y="290.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">current can flow</text>
+<polyline points="648.6,98.8 647.4,108.8 661.8,109.7 655.4,122.6 669.8,123.6 663.4,136.5 677.8,137.4 671.4,150.4 685.8,151.3 679.4,164.2 688.6,168.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="640.0" y1="84.0" x2="648.6" y2="98.8" stroke="currentColor" stroke-width="1.6"/>
+<line x1="688.6" y1="168.2" x2="697.2" y2="183.0" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="680.0,183.0 672.0,177.0 664.0,189.0 656.0,177.0 648.0,189.0 640.0,177.0 632.0,189.0 624.0,177.0 616.0,189.0 608.0,177.0 600.0,183.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="697.2" y1="183.0" x2="680.0" y2="183.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="600.0" y1="183.0" x2="582.8" y2="183.0" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="591.4,168.2 600.6,164.2 594.2,151.3 608.6,150.4 602.2,137.4 616.6,136.5 610.2,123.6 624.6,122.6 618.2,109.7 632.6,108.8 631.4,98.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="582.8" y1="183.0" x2="591.4" y2="168.2" stroke="currentColor" stroke-width="1.6"/>
+<line x1="631.4" y1="98.8" x2="640.0" y2="84.0" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="629.0,136.9 632.4,135.4 635.9,134.4 639.6,134.0 643.3,134.3 646.9,135.1 650.3,136.6 653.4,138.6 656.2,141.1 658.5,144.0 660.2,147.3 661.4,150.8 661.9,154.5 661.9,158.2 661.2,161.8 659.9,165.3 658.1,168.5 655.7,171.4 652.9,173.8 649.8,175.7 646.3,177.1 642.7,177.8 639.0,178.0 635.3,177.5 631.8,176.4 628.5,174.7 625.5,172.5 622.9,169.8 620.8,166.8 619.3,163.4 618.3,159.8" fill="none" stroke="#1f9d55" stroke-width="2.0" stroke-linejoin="round"/>
+<line x1="620.3" y1="153.8" x2="620.9" y2="152.2" stroke="#1f9d55" stroke-width="2.0"/><polygon points="618.3,159.8 617.4,151.1 624.3,153.4" fill="#1f9d55"/>
+<text x="640.0" y="245.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(ii) Delta: the in-step currents</text>
+<text x="640.0" y="260.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">simply go round the closed loop</text>
+<text x="640.0" y="275.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(a circulating current)</text>
+<polyline points="830.0,80.0 824.0,85.8 836.0,91.5 824.0,97.2 836.0,103.0 824.0,108.8 836.0,114.5 824.0,120.2 830.0,126.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="830.0" y1="126.0" x2="830.0" y2="140.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="830.0" y1="68.0" x2="830.0" y2="87.0" stroke="#2f6bff" stroke-width="2.0"/><polygon points="830.0,96.0 826.0,87.0 834.0,87.0" fill="#2f6bff"/>
+<polyline points="778.0,170.0 786.0,172.3 785.0,159.1 796.0,166.6 795.0,153.3 805.9,160.8 804.9,147.6 815.9,155.1 817.9,147.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="817.9" y1="147.0" x2="830.0" y2="140.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="767.6" y1="176.0" x2="784.1" y2="166.5" stroke="#2f6bff" stroke-width="2.0"/><polygon points="791.9,162.0 786.1,170.0 782.1,163.0" fill="#2f6bff"/>
+<polyline points="882.0,170.0 880.0,161.9 869.0,169.4 870.0,156.2 859.0,163.7 860.1,150.4 849.1,157.9 850.1,144.7 842.1,147.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="842.1" y1="147.0" x2="830.0" y2="140.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="892.4" y1="176.0" x2="875.9" y2="166.5" stroke="#2f6bff" stroke-width="2.0"/><polygon points="868.1,162.0 877.9,163.0 873.9,170.0" fill="#2f6bff"/>
+<circle cx="830.0" cy="140.0" r="3.5" fill="currentColor"/>
+<line x1="830.0" y1="140.0" x2="830.0" y2="196.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="830.0" y1="196.0" x2="830.0" y2="202.0" stroke="currentColor" stroke-width="1.6"/><line x1="820.0" y1="202.0" x2="840.0" y2="202.0" stroke="currentColor" stroke-width="1.6"/><line x1="824.0" y1="206.0" x2="836.0" y2="206.0" stroke="currentColor" stroke-width="1.6"/><line x1="828.0" y1="210.0" x2="832.0" y2="210.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="820.0" y1="160.0" x2="820.0" y2="185.0" stroke="#2f6bff" stroke-width="2.0"/><polygon points="820.0,194.0 816.0,185.0 824.0,185.0" fill="#2f6bff"/>
+<text x="812.0" y="200.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">3 × I3</text>
+<text x="830.0" y="245.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(iii) Star, neutral earthed:</text>
+<text x="830.0" y="260.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">they return through the</text>
+<text x="830.0" y="275.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">neutral wire</text>
+</svg>
+', 7) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em4-connections') AND cs.slug = 'main'), 'em4-three-winding', '<svg xmlns="http://www.w3.org/2000/svg" width="760" viewBox="0 0 760 270">
+<rect x="60.0" y="40.0" width="16.0" height="180.0" rx="0" stroke="#8a8f98" stroke-width="1" fill="#8a8f98" fill-opacity="0.3"/>
+<rect x="46.0" y="48.0" width="44.0" height="52.0" rx="0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.3"/>
+<text x="100.0" y="74.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">1 primary</text>
+<rect x="46.0" y="110.0" width="44.0" height="50.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.3"/>
+<text x="100.0" y="135.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">2 secondary</text>
+<rect x="46.0" y="170.0" width="44.0" height="42.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.3"/>
+<text x="100.0" y="191.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">3 tertiary (Δ)</text>
+<text x="110.0" y="250.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(a) Three windings</text>
+<text x="110.0" y="265.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">on the same limb</text>
+<line x1="290.0" y1="60.0" x2="344.0" y2="76.5" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="344.0,76.5 349.2,85.4 360.4,74.2 363.6,89.8 374.8,78.6 378.0,94.2 389.2,83.0 392.4,98.6 403.6,87.4 406.8,103.0 416.0,98.5" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="416.0" y1="98.5" x2="470.0" y2="115.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="374.0" y="109.5" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic" font-weight="600">Z1</text>
+<circle cx="290.0" cy="60.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="280.0" y="60.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#e5484d">terminal 1</text>
+<line x1="650.0" y1="60.0" x2="596.0" y2="76.5" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="596.0,76.5 586.8,72.0 583.6,87.6 572.4,76.4 569.2,92.0 558.0,80.8 554.8,96.4 543.6,85.2 540.4,100.8 529.2,89.6 524.0,98.5" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="524.0" y1="98.5" x2="470.0" y2="115.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="566.0" y="109.5" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-style="italic" font-weight="600">Z2</text>
+<circle cx="650.0" cy="60.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="660.0" y="60.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">terminal 2</text>
+<line x1="470.0" y1="210.0" x2="470.0" y2="181.5" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="470.0,181.5 477.0,177.7 463.0,173.9 477.0,170.1 463.0,166.3 477.0,162.5 463.0,158.7 477.0,154.9 463.0,151.1 477.0,147.3 470.0,143.5" fill="none" stroke="#1f9d55" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="470.0" y1="143.5" x2="470.0" y2="115.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="494.0" y="162.5" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-style="italic" font-weight="600">Z3</text>
+<circle cx="470.0" cy="210.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="482.0" y="210.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">terminal 3</text>
+<circle cx="470.0" cy="115.0" r="3.5" fill="currentColor"/>
+<text x="470.0" y="250.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(b) Star equivalent: a test between terminals 1 and 2 (3 open) sees Z1 + Z2</text>
+</svg>
+', 8) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em4-connections') AND cs.slug = 'main'), 'em4-open-delta', '<svg xmlns="http://www.w3.org/2000/svg" width="640" viewBox="0 0 640 305">
 <polyline points="150.1,62.1 139.7,68.1 144.9,83.1 129.3,86.2 134.5,101.2 118.9,104.2 124.1,119.2 108.5,122.3 113.6,137.3 98.0,140.3 103.2,155.4 87.6,158.4 87.6,170.4" stroke="currentColor" fill="none" stroke-width="1.6"/>
 <line x1="160.0" y1="45.0" x2="150.1" y2="62.1" stroke="currentColor" fill="none" stroke-width="1.6"/>
@@ -11562,7 +12214,85 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="480.0" y="270.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(b) Open delta (V–V): 2 units</text>
 <text x="480.0" y="290.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">capacity √3 × S = 57.7 % of (a)</text>
 </svg>
-', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+', 9) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em4-connections') AND cs.slug = 'main'), 'em4-vv-phasor', '<svg xmlns="http://www.w3.org/2000/svg" width="760" viewBox="0 0 760 315">
+<polyline points="160.8,78.6 160.4,91.9 178.3,94.7 171.8,111.6 189.7,114.4 183.2,131.2 201.1,134.0 194.6,150.8 212.5,153.6 206.0,170.5 223.9,173.3 217.4,190.1 229.2,196.4" fill="none" stroke="#e5484d" stroke-width="1.8" stroke-linejoin="round"/>
+<line x1="150.0" y1="60.0" x2="160.8" y2="78.6" stroke="currentColor" stroke-width="1.6"/>
+<line x1="229.2" y1="196.4" x2="240.0" y2="215.0" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="215.0,215.0 204.2,208.0 193.3,222.0 182.5,208.0 171.7,222.0 160.8,208.0 150.0,222.0 139.2,208.0 128.3,222.0 117.5,208.0 106.7,222.0 95.8,208.0 85.0,215.0" fill="none" stroke="#d9822b" stroke-width="1.8" stroke-linejoin="round"/>
+<line x1="240.0" y1="215.0" x2="215.0" y2="215.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="85.0" y1="215.0" x2="60.0" y2="215.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="60.0" y1="215.0" x2="150.0" y2="60.0" stroke="#8a8f98" stroke-width="1.3" stroke-dasharray="5 4"/>
+<text x="78.0" y="130.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">no unit</text>
+<circle cx="150.0" cy="60.0" r="3.5" fill="currentColor"/>
+<line x1="150.0" y1="60.0" x2="150.0" y2="20.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="150.0" y="8.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">A</text>
+<circle cx="240.0" cy="215.0" r="3.5" fill="currentColor"/>
+<line x1="240.0" y1="215.0" x2="280.0" y2="231.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="292.0" y="235.8" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">B</text>
+<circle cx="60.0" cy="215.0" r="3.5" fill="currentColor"/>
+<line x1="60.0" y1="215.0" x2="20.0" y2="231.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="8.0" y="235.8" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">C</text>
+<line x1="150.0" y1="34.0" x2="150.0" y2="27.0" stroke="#8e4ec6" stroke-width="2.0"/><polygon points="150.0,18.0 154.1,27.0 145.9,27.0" fill="#8e4ec6"/>
+<text x="160.0" y="22.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">IA flows only in unit AB</text>
+<line x1="35.0" y1="231.0" x2="30.4" y2="232.8" stroke="#8e4ec6" stroke-width="2.0"/><polygon points="22.0,236.0 28.9,229.0 31.9,236.5" fill="#8e4ec6"/>
+<text x="16.0" y="252.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">IC only in unit BC</text>
+<text x="150.0" y="285.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(a) Each remaining unit carries</text>
+<text x="150.0" y="300.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">a full LINE current</text>
+<line x1="520.0" y1="160.0" x2="573.0" y2="160.0" stroke="#8a8f98" stroke-width="1.6" stroke-dasharray="6 4"/><polygon points="582.0,160.0 573.0,164.1 573.0,155.9" fill="#8a8f98"/>
+<text x="586.0" y="172.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8a8f98" font-style="italic">VAN</text>
+<line x1="520.0" y1="160.0" x2="607.5" y2="109.5" stroke="#e5484d" stroke-width="2.6"/><polygon points="615.3,105.0 609.5,113.0 605.4,106.0" fill="#e5484d"/>
+<text x="630.9" y="96.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">VAB</text>
+<line x1="520.0" y1="160.0" x2="586.0" y2="160.0" stroke="#8e4ec6" stroke-width="2.2"/><polygon points="595.0,160.0 586.0,164.1 586.0,155.9" fill="#8e4ec6"/>
+<text x="604.0" y="150.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-style="italic">IA</text>
+<polyline points="560.0,160.0 560.0,159.3 560.0,158.6 559.9,157.9 559.9,157.2 559.8,156.5 559.8,155.8 559.7,155.1 559.6,154.4 559.5,153.7 559.4,153.1 559.3,152.4 559.1,151.7 559.0,151.0 558.8,150.3 558.6,149.6 558.5,149.0 558.3,148.3 558.0,147.6 557.8,147.0 557.6,146.3 557.3,145.7 557.1,145.0 556.8,144.4 556.5,143.7 556.3,143.1 556.0,142.5 555.6,141.8 555.3,141.2 555.0,140.6 554.6,140.0" fill="none" stroke="#e5484d" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="570.0" y="146.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">30°</text>
+<line x1="520.0" y1="160.0" x2="520.0" y2="261.0" stroke="#d9822b" stroke-width="2.6"/><polygon points="520.0,270.0 516.0,261.0 524.0,261.0" fill="#d9822b"/>
+<text x="508.0" y="256.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#d9822b" font-style="italic">VBC</text>
+<line x1="520.0" y1="160.0" x2="553.0" y2="217.2" stroke="#8e4ec6" stroke-width="2.2"/><polygon points="557.5,225.0 549.5,219.2 556.5,215.1" fill="#8e4ec6"/>
+<text x="566.0" y="239.7" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-style="italic">−IC</text>
+<polyline points="520.0,206.0 520.8,206.0 521.6,206.0 522.4,205.9 523.2,205.9 524.0,205.8 524.8,205.7 525.6,205.7 526.4,205.6 527.2,205.4 528.0,205.3 528.8,205.2 529.6,205.0 530.3,204.8 531.1,204.6 531.9,204.4 532.7,204.2 533.4,204.0 534.2,203.7 535.0,203.5 535.7,203.2 536.5,202.9 537.2,202.7 538.0,202.3 538.7,202.0 539.4,201.7 540.2,201.3 540.9,201.0 541.6,200.6 542.3,200.2 543.0,199.8" fill="none" stroke="#d9822b" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="528.0" y="222.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#d9822b">30°</text>
+<line x1="520.0" y1="160.0" x2="432.5" y2="109.5" stroke="#8a8f98" stroke-width="1.4" stroke-dasharray="6 4"/><polygon points="424.7,105.0 434.6,106.0 430.5,113.0" fill="#8a8f98"/>
+<text x="405.7" y="94.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-style="italic">VCA (no unit)</text>
+<text x="560.0" y="285.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(b) Unity-pf load: each unit''s current is 30° away</text>
+<text x="560.0" y="300.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">from its own voltage, so each runs at pf 0.866</text>
+</svg>
+', 10) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em4-connections') AND cs.slug = 'main'), 'em4-scott', '<svg xmlns="http://www.w3.org/2000/svg" width="780" viewBox="0 0 780 315">
+<polyline points="80.0,220.0 90.0,227.0 100.0,213.0 110.0,227.0 120.0,213.0 130.0,227.0 140.0,213.0 150.0,227.0 160.0,213.0 170.0,227.0 180.0,213.0 190.0,227.0 200.0,213.0 210.0,227.0 220.0,213.0 230.0,227.0 240.0,213.0 250.0,227.0 260.0,220.0" fill="none" stroke="#8e4ec6" stroke-width="1.8" stroke-linejoin="round"/>
+<line x1="60.0" y1="220.0" x2="80.0" y2="220.0" stroke="#8e4ec6" stroke-width="1.6"/>
+<line x1="260.0" y1="220.0" x2="280.0" y2="220.0" stroke="#8e4ec6" stroke-width="1.6"/>
+<polyline points="170.0,80.0 163.0,90.8 177.0,101.7 163.0,112.5 177.0,123.3 163.0,134.2 177.0,145.0 163.0,155.8 177.0,166.7 163.0,177.5 177.0,188.3 163.0,199.2 170.0,210.0" fill="none" stroke="#0f9d9a" stroke-width="1.8" stroke-linejoin="round"/>
+<line x1="170.0" y1="60.0" x2="170.0" y2="80.0" stroke="#0f9d9a" stroke-width="1.6"/>
+<line x1="170.0" y1="210.0" x2="170.0" y2="220.0" stroke="#0f9d9a" stroke-width="1.6"/>
+<circle cx="170.0" cy="60.0" r="3.5" fill="currentColor"/>
+<text x="170.0" y="46.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">A</text>
+<circle cx="60.0" cy="220.0" r="3.5" fill="currentColor"/>
+<text x="46.0" y="236.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">B</text>
+<circle cx="280.0" cy="220.0" r="3.5" fill="currentColor"/>
+<text x="294.0" y="236.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">C</text>
+<circle cx="170.0" cy="220.0" r="3.5" fill="currentColor"/>
+<text x="182.0" y="236.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">M (centre tap)</text>
+<text x="184.0" y="120.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#0f9d9a">teaser primary</text>
+<text x="184.0" y="136.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#0f9d9a">0.866 N turns</text>
+<text x="170.0" y="252.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">main primary: N turns, tapped at the middle</text>
+<text x="170.0" y="285.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(a) Two single-phase units joined in a T.</text>
+<text x="170.0" y="300.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Each has a secondary of equal turns.</text>
+<polygon points="565.0,60.5 470.0,225.0 660.0,225.0" stroke="#8a8f98" stroke-width="1.2" fill="none"/>
+<line x1="470.0" y1="225.0" x2="651.0" y2="225.0" stroke="#8e4ec6" stroke-width="2.6"/><polygon points="660.0,225.0 651.0,229.1 651.0,220.9" fill="#8e4ec6"/>
+<line x1="565.0" y1="225.0" x2="565.0" y2="69.5" stroke="#0f9d9a" stroke-width="2.6"/><polygon points="565.0,60.5 569.0,69.5 561.0,69.5" fill="#0f9d9a"/>
+<text x="565.0" y="46.5" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">A</text>
+<text x="458.0" y="233.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">B</text>
+<text x="672.0" y="233.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">C</text>
+<text x="565.0" y="241.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">M</text>
+<rect x="565.0" y="213.0" width="12.0" height="12.0" rx="0" stroke="currentColor" stroke-width="1" fill="none"/>
+<text x="595.0" y="75.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#0f9d9a">VMA = 0.866 VL (teaser)</text>
+<text x="622.0" y="259.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">VBC = VL (main)</text>
+<text x="565.0" y="285.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(b) MA is at right angles to BC:</text>
+<text x="565.0" y="300.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">the two outputs are 90° apart (two-phase)</text>
+</svg>
+', 11) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em4-parallel'), 1, 'Parallel operation', '## Why run transformers in parallel?
 
 As a town grows, its substation needs more capacity. Instead of throwing away the old transformer and buying one big new one, we add a second transformer **in parallel**: both primaries on the same supply bus, both secondaries on the same load bus. Other reasons:
@@ -11571,6 +12301,12 @@ As a town grows, its substation needs more capacity. Instead of throwing away th
 - **Efficiency at light load:** at night one unit can be switched off, saving its iron loss.
 - **Spares:** a spare for a smaller unit is cheaper.
 - **Transport:** two medium units are easier to move than one giant one.
+
+To study two transformers in parallel we use the approximate equivalent circuit from Chapter 3 ("Leakage, referred values and the equivalent circuit"). Each transformer, seen from its secondary terminals, is an **ideal voltage source** $E$ (its open-circuit secondary voltage, in volts) in series with its **leakage impedance** $Z = R + jX$ (in ohms, referred to the secondary). The magnetising branch is ignored; it carries too little current to matter here.
+
+![Two transformers in parallel feeding a load](fig:em4-parallel)
+
+So two transformers in parallel are just **two sources with internal impedances, joined at both ends**. Everything in this lesson grows out of that one picture.
 
 ## Conditions for parallel operation
 
@@ -11587,6 +12323,33 @@ Think of two batteries connected face to face. If their voltages differ even sli
 5. **Same X/R ratio.** Then their currents are in phase, they add arithmetically, and the total copper loss is least.
 ```
 
+Now let us see **why** each condition is there, and how big the trouble is when it is broken. In this lesson a "**per-unit**" (pu) value means a fraction of the rated value: a 5 % impedance is 0.05 pu, which means full-load current drops 5 % of rated voltage across it (Chapter 3, "Per-unit (percentage) drops").
+
+### 1. Same polarity
+
+![Two secondaries in parallel with correct polarity (no loop current) and with one reversed (a dead short)](fig:em4-polarity-loop)
+
+Walk round the loop formed by the two secondaries (and their impedances), with no load connected.
+- **(a) Correct polarity:** going round the loop you go **up** through one source and **down** through the other. The two voltages cancel: $E - E = 0$. No current flows.
+- **(b) One reversed:** now you go up through both. The voltages **add**: $E + E = 2E$, and only the tiny leakage impedances $Z_1 + Z_2$ oppose it.
+
+How big is it? Take two transformers of 5 % impedance each. In per unit, $E = 1$:
+$$I_c = \frac{2E}{Z_1 + Z_2} = \frac{2}{0.05 + 0.05} = 20\ \text{pu}$$
+That is **20 times full-load current**, a dead short. This is why polarity is checked (a simple test with a voltmeter across the open switch) before the switch is ever closed.
+
+### 2. Same voltage ratio: the circulating current
+
+Now suppose the polarity is right but the ratios differ slightly, so the open-circuit secondary voltages are $E_1$ and $E_2$ (with $E_1 > E_2$). At no load, Kirchhoff''s voltage law round the loop gives
+$$E_1 - I_cZ_1 - I_cZ_2 - E_2 = 0$$
+so the loop (circulating) current is
+
+```formula
+$$I_c = \frac{E_1 - E_2}{Z_1 + Z_2}$$
+$E_1$, $E_2$: open-circuit secondary voltages (V); $Z_1$, $Z_2$: leakage impedances referred to the secondary (Ω). The same formula works in per unit.
+```
+
+This current flows **even with no load**. It heats both transformers (copper loss) and uses up part of their rating, leaving less for the real load.
+
 ```example Worked example 1: circulating current from unequal ratios
 Two transformers in parallel have open-circuit secondary voltages of $\given{440\ \text{V}}$ and $\given{430\ \text{V}}$. Their impedances (referred to the secondary) are $\given{0.05\ \Omega}$ and $\given{0.05\ \Omega}$. Find the circulating current at no load.
 :::given $E_1 = 440$ V, $E_2 = 430$ V, $Z_1 = Z_2 = 0.05\ \Omega$
@@ -11600,15 +12363,56 @@ $10 \div 0.1 = 100$ A
 :::answer $\ans{I_c = 100\ \text{A}}$, flowing with **no load at all**, just from a 2.3 % voltage mismatch.
 ```
 
-```formula
-$$I_c = \frac{E_1 - E_2}{Z_1 + Z_2}$$
+```example Worked example 2: the same idea in per unit
+Two equal transformers with impedances of $\given{4\ \%}$ and $\given{6\ \%}$ are paralleled. Their voltage ratios differ by $\given{1\ \%}$. What fraction of full-load current circulates at no load?
+:::given $E_1 - E_2 = 0.01$ pu, $Z_1 = 0.04$ pu, $Z_2 = 0.06$ pu
+:::find $I_c$ in pu
+:::step Loop impedance.
+$0.04 + 0.06 = 0.10$ pu
+:::step $\fx{I_c = (E_1 - E_2)/(Z_1 + Z_2)}$
+$0.01 \div 0.10 = 0.1$ pu
+:::answer $\ans{I_c = 10\ \%\ \text{of full-load current}}$. A 1 % ratio error costs 10 % of the rating. Rule of thumb: the percentage circulating current is the ratio error divided by the sum of the per-unit impedances.
 ```
+
+### 3. Same phase sequence and vector group
+
+In three-phase, even with equal voltage **sizes**, the two LV voltages may be at different **angles**. Suppose one transformer is Yd1 and the other Yd11. Their LV voltages are 60° apart.
+
+![Secondary voltages of a Yd1 and a Yd11 transformer are 60° apart; their difference is as large as each of them](fig:em4-group-mismatch)
+
+The voltage that drives the loop current is the **difference** $E_1 - E_2$. Two phasors of the same size $E$ with an angle $\theta$ between them form an isosceles triangle. Cut it down the middle: each half is a right-angled triangle with hypotenuse $E$ and angle $\theta/2$ at the top, so half the base is $E\sin(\theta/2)$. The whole base is
+
+```formula
+$$|E_1 - E_2| = 2E\sin\frac{\theta}{2}\qquad\qquad I_c = \frac{2E\sin(\theta/2)}{Z_1 + Z_2}$$
+$\theta$: angle between the two secondary voltages. $\theta = 30°$ gives 0.52 E; $\theta = 60°$ gives E; $\theta = 180°$ (wrong polarity) gives 2E.
+```
+
+```example Worked example 3: paralleling a Yd1 with a Yd11
+A Yd1 and a Yd11 transformer, each of $\given{6\ \%}$ impedance and the same rating and voltage ratio, are wrongly paralleled. Find the circulating current.
+:::given $\theta = 30° - (-30°) = 60°$; $Z_1 = Z_2 = 0.06$ pu; $E = 1$ pu
+:::find $I_c$ in pu
+:::step Driving voltage. $\fx{|E_1 - E_2| = 2E\sin(\theta/2)}$
+$2 \times 1 \times \sin 30° = 2 \times 0.5 = 1$ pu
+:::step Loop impedance.
+$0.06 + 0.06 = 0.12$ pu
+:::step $\fx{I_c = |E_1 - E_2|/(Z_1 + Z_2)}$
+$1 \div 0.12 = 8.33$ pu
+:::answer $\ans{I_c \approx 8.3 \times \text{full-load current}}$: a short circuit in all but name. The protection would trip at once.
+```
+
+The **phase sequence** must match for the same reason: if one transformer''s lines are connected A-B-C and the other''s A-C-B, two of the three phases are 120° apart, which gives an even larger difference. (Groups III and IV, the ±30° groups, can be paralleled only after relabelling the phases of one transformer so that their angles line up.)
 
 ## How the load is shared
 
-![Two transformers in parallel feeding a load](fig:em4-parallel)
+Now take two transformers that meet all the essential conditions: same ratio ($E_1 = E_2 = E$), same polarity, same group. How do they share a load?
 
-On the equivalent circuit, two transformers in parallel are simply **two impedances in parallel** feeding the load (assuming equal voltage ratios). Like any current divider, the current divides **inversely** as the impedances: the transformer with the **lower** impedance takes **more** load.
+### Equal voltage ratios: a current divider
+
+Both secondaries feed the same load bus, so both have the same terminal voltage $V$:
+$$E - I_1Z_1 = V = E - I_2Z_2$$
+So $I_1Z_1 = I_2Z_2$, which gives $\dfrac{I_1}{I_2} = \dfrac{Z_2}{Z_1}$. The current divides **inversely** as the impedances, just like current in two parallel resistors: the "easier" path takes more. With $I_1 + I_2 = I$ (the load current):
+$$I_1 = I\,\frac{Z_2}{Z_1 + Z_2},\qquad I_2 = I\,\frac{Z_1}{Z_1 + Z_2}$$
+Multiply each by the common voltage $V$ to turn currents into kVA. (These are phasor equations; when the two impedances have the same angle, the fraction is a plain number and the sizes work directly.)
 
 ```formula
 With impedances $Z_1$, $Z_2$ in ohms (referred to the same side) and total load $S$:
@@ -11616,45 +12420,160 @@ $$S_1 = S\,\frac{Z_2}{Z_1 + Z_2}\qquad S_2 = S\,\frac{Z_1}{Z_1 + Z_2}$$
 With **per-unit** impedances, each on its **own** rating, the load shares in proportion to $\dfrac{S_{rated}}{Z_{pu}}$.
 ```
 
-```example Worked example 2: load shared by two transformers (APSC-type)
-Two $\given{10\ \text{kV}/440\ \text{V}}$ single-phase transformers of $\given{600\ \text{kVA}}$ and $\given{350\ \text{kVA}}$ are in parallel and share a load of $\given{800\ \text{kVA}}$. Their reactances referred to the secondary are $\given{0.0198\ \Omega}$ and $\given{0.0304\ \Omega}$ (resistances negligible). Find the load on each.
-:::given $X_1 = 0.0198\ \Omega$, $X_2 = 0.0304\ \Omega$, $S = 800$ kVA
+### Why "equal per-unit impedance" means "share by rating"
+
+The last line of the box needs a reason. The ohmic impedance of a transformer is its per-unit impedance times its **base impedance**, and the base impedance is (rated voltage)² ÷ (rated VA):
+$$Z_{ohm} = Z_{pu} \times \frac{V^2}{S_{rated}}$$
+Both transformers have the same rated voltage $V$ (same ratio). Put this into $S_1/S_2 = Z_2/Z_1$:
+$$\frac{S_1}{S_2} = \frac{Z_{2,pu}V^2/S_{2,rated}}{Z_{1,pu}V^2/S_{1,rated}} = \frac{S_{1,rated}/Z_{1,pu}}{S_{2,rated}/Z_{2,pu}}$$
+
+If $Z_{1,pu} = Z_{2,pu}$, they cancel and $\dfrac{S_1}{S_2} = \dfrac{S_{1,rated}}{S_{2,rated}}$: each takes load **in proportion to its rating**, so both reach full load at the same moment. That is the ideal. A big transformer must therefore have a **smaller** ohmic impedance than a small one, in the inverse ratio of the ratings, but the **same** percentage impedance.
+
+```example Worked example 4: load shared by two transformers from their ohmic reactances
+Two $\given{11\ \text{kV}/400\ \text{V}}$ single-phase transformers of $\given{500\ \text{kVA}}$ and $\given{300\ \text{kVA}}$ are in parallel and share a load of $\given{600\ \text{kVA}}$. Their reactances referred to the secondary are $\given{0.020\ \Omega}$ and $\given{0.030\ \Omega}$ (resistances negligible). Find the load on each.
+:::given $X_1 = 0.020\ \Omega$, $X_2 = 0.030\ \Omega$, $S = 600$ kVA
 :::find $S_1$, $S_2$
 :::step Sum of reactances.
-$0.0198 + 0.0304 = 0.0502\ \Omega$
+$0.020 + 0.030 = 0.050\ \Omega$
 :::step Share of unit 1. $\fx{S_1 = S \times X_2/(X_1 + X_2)}$
-$0.0304 \div 0.0502 = 0.6056$
-$800 \times 0.6056 = 484.5$ kVA
+$0.030 \div 0.050 = 0.6$
+$600 \times 0.6 = 360$ kVA
 :::step Share of unit 2. $\fx{S_2 = S \times X_1/(X_1 + X_2)}$
-$0.0198 \div 0.0502 = 0.3944$
-$800 \times 0.3944 = 315.5$ kVA
-:::answer $\ans{S_1 \approx 484.5\ \text{kVA},\ S_2 \approx 315.5\ \text{kVA}}$. Neither is overloaded (ratings 600 and 350 kVA). Check: $484.5 + 315.5 = 800$ ✓
+$0.020 \div 0.050 = 0.4$
+$600 \times 0.4 = 240$ kVA
+:::step How loaded is each?
+$360 \div 500 = 72\ \%$; $\ 240 \div 300 = 80\ \%$
+:::answer $\ans{S_1 = 360\ \text{kVA},\ S_2 = 240\ \text{kVA}}$. Neither is overloaded. Check: $360 + 240 = 600$ ✓. Notice the **lower-reactance** unit takes more, and the two are not equally loaded (72 % and 80 %), so their per-unit impedances are not equal.
 ```
 
-```example Worked example 3: equal per-unit impedances
-A $\given{500\ \text{kVA}}$ and a $\given{250\ \text{kVA}}$ transformer, both with $\given{5\ \%}$ impedance and the same X/R ratio, share a $\given{600\ \text{kVA}}$ load. Find the load on each.
-:::given $S_{r1} = 500$ kVA, $S_{r2} = 250$ kVA, equal % impedance, $S = 600$ kVA
+```example Worked example 5: equal per-unit impedances
+A $\given{600\ \text{kVA}}$ and a $\given{300\ \text{kVA}}$ transformer, both with $\given{6\ \%}$ impedance and the same X/R ratio, share a $\given{720\ \text{kVA}}$ load. Find the load on each.
+:::given $S_{r1} = 600$ kVA, $S_{r2} = 300$ kVA, equal % impedance, $S = 720$ kVA
 :::find $S_1$, $S_2$
 :::step Equal pu impedance → load shares in the ratio of ratings.
-$500 : 250 = 2 : 1$
+$600 : 300 = 2 : 1$
 :::step $S_1$.
-$600 \times 2 \div 3 = 400$ kVA
+$720 \times 2 \div 3 = 480$ kVA
 :::step $S_2$.
-$600 \times 1 \div 3 = 200$ kVA
-:::answer $\ans{400\ \text{kVA and } 200\ \text{kVA}}$: both at 80 % of their rating. This is ideal sharing.
+$720 \times 1 \div 3 = 240$ kVA
+:::answer $\ans{480\ \text{kVA and } 240\ \text{kVA}}$: both at 80 % of their rating. This is ideal sharing.
 ```
 
-```example Worked example 4: unequal per-unit impedances
-Two $\given{500\ \text{kVA}}$ transformers have impedances of $\given{4\ \%}$ and $\given{6\ \%}$ (same X/R). They share a $\given{900\ \text{kVA}}$ load. Find the load on each. Is either overloaded?
+```example Worked example 6: unequal per-unit impedances
+Two $\given{500\ \text{kVA}}$ transformers have impedances of $\given{4\ \%}$ and $\given{6\ \%}$ (same X/R). They share a $\given{900\ \text{kVA}}$ load. Find the load on each. Is either overloaded? What is the most load the pair can carry without overloading either?
 :::given $S_r = 500$ kVA each, $Z_1 = 4\ \%$, $Z_2 = 6\ \%$, $S = 900$ kVA
-:::find $S_1$, $S_2$
+:::find $S_1$, $S_2$, largest load
 :::step Same rating, so shares go inversely as % impedance. Sum.
 $4 + 6 = 10$
 :::step $S_1$ (lower impedance takes more). $\fx{S_1 = S \times Z_2/(Z_1 + Z_2)}$
 $900 \times 6 \div 10 = 540$ kVA
 :::step $S_2$.
 $900 \times 4 \div 10 = 360$ kVA
-:::answer $\ans{S_1 = 540\ \text{kVA (overloaded by 8 \%)},\ S_2 = 360\ \text{kVA}}$. With unequal % impedances, the pair cannot deliver its combined 1000 kVA without overloading one unit.
+:::step Unit 1 reaches 500 kVA first. It always takes 6/10 of the total.
+$S_{max} \times 0.6 = 500$
+$S_{max} = 500 \div 0.6 = 833$ kVA
+:::answer $\ans{S_1 = 540\ \text{kVA (overloaded by 8 \%)},\ S_2 = 360\ \text{kVA}}$. The pair can carry only $\ans{833\ \text{kVA}}$, not their combined 1000 kVA, without overloading unit 1.
+```
+
+```example Worked example 7: different ratings and different impedances
+A $\given{1000\ \text{kVA}}$, $\given{5\ \%}$ transformer and a $\given{500\ \text{kVA}}$, $\given{4\ \%}$ transformer (same ratio, same X/R) share a $\given{1200\ \text{kVA}}$ load. Find the share of each and the largest load before one is overloaded.
+:::given unit 1: 1000 kVA, 0.05 pu; unit 2: 500 kVA, 0.04 pu (each on its own rating)
+:::find $S_1$, $S_2$, $S_{max}$
+:::step "Weight" of unit 1. $\fx{S_{rated}/Z_{pu}}$
+$1000 \div 0.05 = 20{,}000$
+:::step Weight of unit 2.
+$500 \div 0.04 = 12{,}500$
+:::step Total weight.
+$20000 + 12500 = 32{,}500$
+:::step $S_1$.
+$1200 \times 20000 \div 32500 = 738.5$ kVA
+:::step $S_2$.
+$1200 \times 12500 \div 32500 = 461.5$ kVA
+:::step Loading of each.
+$738.5 \div 1000 = 74\ \%$; $\ 461.5 \div 500 = 92\ \%$
+:::step Unit 2 (the more heavily loaded one) hits 500 kVA first. It always takes 12500/32500 of the total.
+$S_{max} = 500 \times 32500 \div 12500 = 1300$ kVA
+:::answer $\ans{S_1 \approx 738.5\ \text{kVA},\ S_2 \approx 461.5\ \text{kVA};\ S_{max} = 1300\ \text{kVA}}$ (out of 1500 kVA installed). Sense check: the smaller unit has the lower % impedance, so it is the one pushed harder.
+```
+
+### Why equal X/R matters too
+
+The divider formula is a **phasor** formula. If $Z_1$ and $Z_2$ have the same angle (the same X/R ratio), the fraction $Z_2/(Z_1 + Z_2)$ is a plain number, so $I_1$ and $I_2$ point the same way as the load current. They **add like ordinary numbers** (panel a below).
+
+If the X/R ratios differ, the fraction has an angle, and $I_1$ and $I_2$ point in **different** directions (panel b). Their phasor sum is still the load current $I$, but now $|I_1| + |I_2|$ is **more** than $|I|$. Both transformers carry more current than needed, waste more copper loss, and work at different power factors: part of the rating of each is used just to pass reactive power back and forth.
+
+![Currents of two parallel transformers in step (same X/R) and out of step (different X/R)](fig:em4-xr-phasor)
+
+```example Worked example 8: different X/R ratios
+Two $\given{500\ \text{kVA}}$ transformers of the same ratio have impedances $\given{Z_1 = (1 + j5)\ \%}$ and $\given{Z_2 = (2 + j4)\ \%}$. They share an $\given{800\ \text{kVA}}$ load at $\given{0.8}$ pf lagging. Find the kVA, kW and pf of each.
+:::given equal ratings, so the % values can be used directly; $S = 800\angle{-36.87°}$ kVA
+:::find $S_1$, $S_2$ and their power factors
+:::step Sum of impedances.
+$Z_1 + Z_2 = 3 + j9$
+:::step Size and angle of $Z_2$.
+$|Z_2| = \sqrt{2^2 + 4^2} = \sqrt{20} = 4.472$
+$\angle Z_2 = \tan^{-1}(4/2) = 63.43°$
+:::step Size and angle of $Z_1 + Z_2$.
+$\sqrt{3^2 + 9^2} = \sqrt{90} = 9.487$
+$\tan^{-1}(9/3) = 71.57°$
+:::step Fraction for unit 1. $\fx{Z_2/(Z_1 + Z_2)}$
+$4.472 \div 9.487 = 0.4714$
+$63.43° - 71.57° = -8.13°$
+:::step $S_1$ (multiply sizes, add angles).
+$800 \times 0.4714 = 377.1$ kVA
+$-36.87° - 8.13° = -45.0°$
+:::step Size and angle of $Z_1$.
+$|Z_1| = \sqrt{1^2 + 5^2} = \sqrt{26} = 5.099$
+$\angle Z_1 = \tan^{-1}5 = 78.69°$
+:::step Fraction for unit 2. $\fx{Z_1/(Z_1 + Z_2)}$
+$5.099 \div 9.487 = 0.5375$
+$78.69° - 71.57° = +7.12°$
+:::step $S_2$.
+$800 \times 0.5375 = 430.0$ kVA
+$-36.87° + 7.12° = -29.75°$
+:::step Real power of each.
+$P_1 = 377.1 \times \cos 45.0° = 377.1 \times 0.7071 = 266.7$ kW
+$P_2 = 430.0 \times \cos 29.75° = 430.0 \times 0.8682 = 373.3$ kW
+:::answer $\ans{S_1 = 377.1\ \text{kVA at pf 0.707},\ S_2 = 430.0\ \text{kVA at pf 0.868}}$.
+Check: $266.7 + 373.3 = 640$ kW $= 800 \times 0.8$ ✓. But $377.1 + 430.0 = 807.1$ kVA, more than the 800 kVA load: the mismatch in X/R wastes 7 kVA of capacity.
+```
+
+### Unequal voltage ratios under load
+
+Finally, what if the ratios are slightly unequal **and** there is a load? Write the terminal voltage $V$ both ways again, now with different source voltages:
+$$E_1 - I_1Z_1 = V = E_2 - I_2Z_2$$
+Subtract: $I_1Z_1 - I_2Z_2 = E_1 - E_2$. Put $I_2 = I - I_1$ and collect $I_1$:
+$$I_1(Z_1 + Z_2) = I\,Z_2 + (E_1 - E_2)$$
+
+![The current in each transformer is its share of the load current plus or minus the circulating current](fig:em4-share-superpose)
+
+```formula
+$$I_1 = I\,\frac{Z_2}{Z_1 + Z_2} + \frac{E_1 - E_2}{Z_1 + Z_2},\qquad I_2 = I\,\frac{Z_1}{Z_1 + Z_2} - \frac{E_1 - E_2}{Z_1 + Z_2}$$
+Each current = its **load share** (as if the ratios were equal) ± the **circulating current** $I_c$. All are phasors.
+```
+
+Read it slowly: the first part is the current divider we already know; the second part is exactly the no-load circulating current. The two effects simply **add**. The transformer with the **higher** open-circuit voltage gets the extra current, and can be overloaded while the other is lightly loaded.
+
+```example Worked example 9: unequal ratios with a load
+Two transformers in parallel each have $\given{Z = j0.5\ \Omega}$ (referred to the secondary). Their open-circuit voltages differ by $\given{E_1 - E_2 = 10\ \text{V}}$. They supply a load current of $\given{200\ \text{A}}$ at $\given{0.8}$ pf lagging. Find the current in each.
+:::given $Z_1 = Z_2 = j0.5\ \Omega$; $E_1 - E_2 = 10$ V; $I = 200\angle{-36.87°}$ A
+:::find $|I_1|$, $|I_2|$
+:::step Load current in parts ($\cos = 0.8$, $\sin = 0.6$).
+$200 \times 0.8 = 160$; $\ 200 \times 0.6 = 120$
+$I = 160 - j120$ A
+:::step Equal impedances, so each load share is half.
+$(160 - j120) \div 2 = 80 - j60$ A
+:::step Loop impedance.
+$j0.5 + j0.5 = j1.0\ \Omega$
+:::step Circulating current. $\fx{I_c = (E_1 - E_2)/(Z_1 + Z_2)}$
+$10 \div j1.0 = -j10$ A
+:::step $I_1$ = share + $I_c$.
+$80 - j60 - j10 = 80 - j70$
+$|I_1| = \sqrt{80^2 + 70^2} = \sqrt{11300} = 106.3$ A
+:::step $I_2$ = share − $I_c$.
+$80 - j60 + j10 = 80 - j50$
+$|I_2| = \sqrt{80^2 + 50^2} = \sqrt{8900} = 94.3$ A
+:::answer $\ans{|I_1| \approx 106.3\ \text{A},\ |I_2| \approx 94.3\ \text{A}}$. Without the 10 V mismatch each would carry 100 A. The circulating current is purely reactive here (the loop is a pure reactance), so it adds to the reactive part of one unit''s current and takes it from the other''s.
 ```
 
 ## How the exam asks it
@@ -11662,43 +12581,256 @@ $900 \times 4 \div 10 = 360$ kVA
 ```remember
 **One-liners that keep coming:**
 - Essential: **same polarity**, **same voltage ratio**, and for 3-phase **same phase sequence and vector group**.
-- Desirable: **equal % impedance** (load shared in ratio of kVA ratings) and **equal X/R**.
-- Unequal voltage ratios → **circulating current** even at no load.
+- Desirable: **equal % impedance** (load shared in ratio of kVA ratings) and **equal X/R** (currents in phase, least copper loss).
+- Unequal voltage ratios → **circulating current** $I_c = (E_1 - E_2)/(Z_1 + Z_2)$ even at no load.
+- Wrong polarity → $2E/(Z_1 + Z_2)$: a dead short (20 × full load with 5 % + 5 %).
+- Different groups: driving voltage $2E\sin(\theta/2)$; Yd1 with Yd11 gives 1 pu.
 - Load divides **inversely** as the impedances: the **lower-impedance** unit takes more load.
-- Wrong polarity → dead short.
+- In per unit on own ratings, load shares in proportion to $S_{rated}/Z_{pu}$.
+- With unequal ratios under load: each current = load share ± $I_c$.
 ```
 
 ```watchout
 - Divide load **inversely** as impedance: $S_1$ gets $Z_2$ in the numerator.
-- Per-unit impedances must be on each transformer''s **own** rating before using the "ratio of ratings" shortcut.
+- Per-unit impedances must be on each transformer''s **own** rating before using the "ratio of ratings" shortcut. Equal **ohmic** impedances would make a big and a small transformer share the load equally, overloading the small one.
+- Equal per-unit impedance alone gives the right sizes of share; equal X/R as well is needed for the currents to be in phase.
 ```
+
+**Typical GATE-style question:** *"Two identical-rating transformers with impedances of 3 % and 5 % (same X/R, same ratio) share a load in parallel. What fraction of the load does the 3 % unit carry?"* Load goes inversely as impedance: $\dfrac{5}{3 + 5} = \dfrac58 = 62.5\ \%$. The lower-impedance unit takes **more**, and it reaches full load first.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em4-parallel') AND cs.slug = 'main'), 'em4-parallel', '<svg width="298" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" viewBox="-61.599999999999994 -66.2 259.538 165.84000000000003"><path d="M 0.0,-0.0 L 18,-0 L 36,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 36.0,-0.0 L 36,-18 L 36,-36" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 36.0,-36.0 L 54,-36 L 57,-45 L 63,-27 L 69,-45 L 75,-27 L 81,-45 L 87,-27 L 90,-36 L 108,-36" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 108.0,-36.0 L 108,-18 L 108,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 36.0,-0.0 L 36,18 L 36,36" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 35.99999999999999,36.0 L 54,36 L 57,27 L 63,45 L 69,27 L 75,45 L 81,27 L 87,45 L 90,36 L 108,36" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 108.0,36.0 L 108,18 L 108,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 108.0,-0.0 L 126,-0 L 144,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 144.0,-0.0 L 144,18 L 153,21 L 135,27 L 153,33 L 135,39 L 153,45 L 135,51 L 144,54 L 144,72" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 143.99999999999997,72.0 L 144,86.4 L 135,86.4 L 153,86.4 M 137.7,90.72 L 150.3,90.72 M 142.2,95.04 L 145.8,95.04" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><text x="72.0" y="-61.6" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="72.0" dy="13">Z₁ (transformer 1)</tspan></text><text x="71.99999999999999" y="35.6" dominant-baseline="hanging" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="71.99999999999999" dy="13">Z₂ (transformer 2)</tspan></text><text x="156.6" y="23.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="156.6" dy="13">load S</tspan></text><circle cx="0" cy="-0" r="2.7" style="stroke:currentColor;fill:white;stroke-width:1.5;stroke-dasharray:-;" /><text x="-6.3" y="-26.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="-6.3" dy="13">common</tspan><tspan x="-6.3" dy="13">primary</tspan><tspan x="-6.3" dy="13">voltage</tspan></text><circle cx="36" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="108" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /></svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em4-parallel') AND cs.slug = 'main'), 'em4-polarity-loop', '<svg xmlns="http://www.w3.org/2000/svg" width="740" viewBox="0 0 740 285">
+<line x1="90.0" y1="50.0" x2="230.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="90.0" y1="230.0" x2="230.0" y2="230.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="230.0" y1="50.0" x2="290.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="230.0" y1="230.0" x2="290.0" y2="230.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="294.0" y="50.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">to load</text>
+<line x1="90.0" y1="50.0" x2="90.0" y2="68.0" stroke="currentColor" stroke-width="1.6"/>
+<rect x="78.0" y="68.0" width="24.0" height="40.0" rx="0" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.2"/>
+<text x="108.0" y="88.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">Z1</text>
+<line x1="90.0" y1="108.0" x2="90.0" y2="140.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="90.0" cy="162.0" r="22.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="90.0" y="150.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">+</text>
+<text x="90.0" y="175.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">−</text>
+<text x="118.0" y="162.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">E</text>
+<line x1="90.0" y1="184.0" x2="90.0" y2="230.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="230.0" y1="50.0" x2="230.0" y2="68.0" stroke="currentColor" stroke-width="1.6"/>
+<rect x="218.0" y="68.0" width="24.0" height="40.0" rx="0" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.2"/>
+<text x="248.0" y="88.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">Z2</text>
+<line x1="230.0" y1="108.0" x2="230.0" y2="140.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="230.0" cy="162.0" r="22.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="230.0" y="150.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">+</text>
+<text x="230.0" y="175.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">−</text>
+<text x="258.0" y="162.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">E</text>
+<line x1="230.0" y1="184.0" x2="230.0" y2="230.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="190.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">(a) Correct polarity</text>
+<text x="190.0" y="258.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">round the loop: E − E = 0</text>
+<text x="190.0" y="273.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">no current</text>
+<line x1="440.0" y1="50.0" x2="580.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="440.0" y1="230.0" x2="580.0" y2="230.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="580.0" y1="50.0" x2="640.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="580.0" y1="230.0" x2="640.0" y2="230.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="644.0" y="50.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">to load</text>
+<line x1="440.0" y1="50.0" x2="440.0" y2="68.0" stroke="currentColor" stroke-width="1.6"/>
+<rect x="428.0" y="68.0" width="24.0" height="40.0" rx="0" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.2"/>
+<text x="458.0" y="88.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">Z1</text>
+<line x1="440.0" y1="108.0" x2="440.0" y2="140.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="440.0" cy="162.0" r="22.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="440.0" y="150.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">+</text>
+<text x="440.0" y="175.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">−</text>
+<text x="468.0" y="162.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">E</text>
+<line x1="440.0" y1="184.0" x2="440.0" y2="230.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="580.0" y1="50.0" x2="580.0" y2="68.0" stroke="currentColor" stroke-width="1.6"/>
+<rect x="568.0" y="68.0" width="24.0" height="40.0" rx="0" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.2"/>
+<text x="598.0" y="88.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">Z2</text>
+<line x1="580.0" y1="108.0" x2="580.0" y2="140.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="580.0" cy="162.0" r="22.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="580.0" y="150.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">−</text>
+<text x="580.0" y="175.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">+</text>
+<text x="608.0" y="162.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">E</text>
+<line x1="580.0" y1="184.0" x2="580.0" y2="230.0" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="481.8,150.3 480.4,145.0 480.0,139.7 480.6,134.3 482.1,129.1 484.5,124.3 487.7,119.9 491.7,116.3 496.2,113.3 501.2,111.3 506.5,110.2 511.9,110.1 517.3,110.9 522.4,112.7 527.1,115.3 531.2,118.8 534.7,122.9 537.3,127.6 539.1,132.7 539.9,138.1 539.8,143.5 538.7,148.8 536.7,153.8 533.7,158.3 530.1,162.3 525.7,165.5 520.9,167.9 515.7,169.4 510.3,170.0 505.0,169.6 499.7,168.2" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="492.7" y1="165.2" x2="492.4" y2="165.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="499.7,168.2 491.0,168.3 493.8,161.7" fill="#e5484d"/>
+<text x="510.0" y="140.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic" font-weight="600">Ic</text>
+<text x="540.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">(b) One secondary reversed</text>
+<text x="540.0" y="258.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">round the loop: E + E = 2E</text>
+<text x="540.0" y="273.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">huge current (a dead short)</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em4-parallel') AND cs.slug = 'main'), 'em4-group-mismatch', '<svg xmlns="http://www.w3.org/2000/svg" width="800" viewBox="0 0 800 270">
+<line x1="170.0" y1="210.0" x2="170.0" y2="50.0" stroke="#8a8f98" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="170.0" y="42.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">HV at 12</text>
+<line x1="170.0" y1="210.0" x2="99.5" y2="87.9" stroke="#1f9d55" stroke-width="2.6"/><polygon points="95.0,80.1 103.0,85.9 96.0,89.9" fill="#1f9d55"/>
+<text x="85.0" y="70.1" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#1f9d55">E1 (Yd11)</text>
+<line x1="170.0" y1="210.0" x2="240.5" y2="87.9" stroke="#e5484d" stroke-width="2.6"/><polygon points="245.0,80.1 244.0,89.9 237.0,85.9" fill="#e5484d"/>
+<text x="255.0" y="70.1" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">E2 (Yd1)</text>
+<line x1="245.0" y1="80.1" x2="106.0" y2="80.1" stroke="#8e4ec6" stroke-width="2.6"/><polygon points="97.0,80.1 106.0,76.0 106.0,84.1" fill="#8e4ec6"/>
+<text x="170.0" y="66.1" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="600">E1 − E2</text>
+<polyline points="193.0,170.2 191.6,169.4 190.2,168.7 188.7,168.0 187.2,167.3 185.7,166.8 184.2,166.3 182.7,165.8 181.1,165.4 179.6,165.0 178.0,164.7 176.4,164.4 174.8,164.3 173.2,164.1 171.6,164.0 170.0,164.0 168.4,164.0 166.8,164.1 165.2,164.3 163.6,164.4 162.0,164.7 160.4,165.0 158.9,165.4 157.3,165.8 155.8,166.3 154.3,166.8 152.8,167.3 151.3,168.0 149.8,168.7 148.4,169.4 147.0,170.2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="170.0" y="150.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">60°</text>
+<text x="170.0" y="240.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">a triangle with two sides E and a 60° angle</text>
+<text x="170.0" y="256.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">is equilateral: |E1 − E2| = E = 1 pu</text>
+<text x="380.0" y="50.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="600">Size of the difference: |E1 − E2| = 2E sin(θ/2)</text>
+<text x="380.0" y="90.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="600">θ (shift between LVs)</text>
+<text x="570.0" y="90.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="600">|E1 − E2|</text>
+<text x="650.0" y="90.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="600">Ic with 5 % + 5 %</text>
+<text x="380.0" y="120.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">30° (Yy0 with Yd1)</text>
+<text x="570.0" y="120.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">0.52 pu</text>
+<text x="650.0" y="120.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">5.2 × full load</text>
+<text x="380.0" y="150.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">60° (Yd1 with Yd11)</text>
+<text x="570.0" y="150.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">1.00 pu</text>
+<text x="650.0" y="150.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">10 × full load</text>
+<text x="380.0" y="180.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">180° (Yy0 with Yy6)</text>
+<text x="570.0" y="180.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">2.00 pu</text>
+<text x="650.0" y="180.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">20 × full load</text>
+<line x1="380.0" y1="103.0" x2="780.0" y2="103.0" stroke="#8a8f98" stroke-width="1"/>
+<text x="380.0" y="222.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">Ic = |E1 − E2| / (Z1 + Z2), in per unit</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em4-parallel') AND cs.slug = 'main'), 'em4-xr-phasor', '<svg xmlns="http://www.w3.org/2000/svg" width="800" viewBox="0 0 800 305">
+<line x1="40.0" y1="70.0" x2="331.0" y2="70.0" stroke="currentColor" stroke-width="1.6"/><polygon points="340.0,70.0 331.0,74.0 331.0,66.0" fill="currentColor"/>
+<text x="346.0" y="70.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">V</text>
+<line x1="40.0" y1="70.0" x2="136.6" y2="142.8" stroke="#2f6bff" stroke-width="2.4"/><polygon points="143.8,148.2 134.2,146.1 139.1,139.6" fill="#2f6bff"/>
+<line x1="143.8" y1="148.2" x2="224.5" y2="209.0" stroke="#d9822b" stroke-width="2.4"/><polygon points="231.7,214.4 222.0,212.3 226.9,205.8" fill="#d9822b"/>
+<line x1="32.0" y1="82.0" x2="216.5" y2="221.0" stroke="#8e4ec6" stroke-width="2.0"/><polygon points="223.7,226.4 214.0,224.3 218.9,217.8" fill="#8e4ec6"/>
+<text x="97.9" y="97.1" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-style="italic">I1</text>
+<text x="199.7" y="173.3" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-style="italic">I2</text>
+<text x="119.8" y="154.2" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-style="italic">I</text>
+<text x="200.0" y="30.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(a) Same X/R: currents in step</text>
+<text x="200.0" y="270.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">|I| = |I1| + |I2|</text>
+<text x="200.0" y="285.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">no capacity wasted</text>
+<line x1="420.0" y1="70.0" x2="711.0" y2="70.0" stroke="currentColor" stroke-width="1.6"/><polygon points="720.0,70.0 711.0,74.0 711.0,66.0" fill="currentColor"/>
+<text x="726.0" y="70.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">V</text>
+<line x1="420.0" y1="70.0" x2="533.7" y2="111.4" stroke="#2f6bff" stroke-width="2.4"/><polygon points="542.2,114.5 532.3,115.2 535.1,107.6" fill="#2f6bff"/>
+<line x1="542.2" y1="114.5" x2="600.1" y2="197.2" stroke="#d9822b" stroke-width="2.4"/><polygon points="605.3,204.6 596.8,199.5 603.4,194.9" fill="#d9822b"/>
+<line x1="420.0" y1="70.0" x2="598.0" y2="199.3" stroke="#8e4ec6" stroke-width="2.0" stroke-dasharray="6 4"/><polygon points="605.3,204.6 595.6,202.6 600.4,196.0" fill="#8e4ec6"/>
+<text x="487.1" y="80.2" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-style="italic">I1</text>
+<text x="585.7" y="151.5" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-style="italic">I2</text>
+<text x="496.6" y="149.3" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-style="italic">I</text>
+<text x="580.0" y="30.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(b) Different X/R: currents apart</text>
+<text x="580.0" y="270.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">|I| &lt; |I1| + |I2|</text>
+<text x="580.0" y="285.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">more current, more copper loss</text>
+</svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em4-parallel') AND cs.slug = 'main'), 'em4-share-superpose', '<svg xmlns="http://www.w3.org/2000/svg" width="780" viewBox="0 0 780 270">
+<line x1="70.0" y1="50.0" x2="390.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="70.0" y1="250.0" x2="390.0" y2="250.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="70.0" y1="50.0" x2="70.0" y2="70.0" stroke="currentColor" stroke-width="1.6"/>
+<rect x="58.0" y="70.0" width="24.0" height="42.0" rx="0" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.2"/>
+<text x="52.0" y="91.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">Z1</text>
+<line x1="70.0" y1="112.0" x2="70.0" y2="150.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="70.0" cy="172.0" r="22.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="70.0" y="161.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">+</text>
+<text x="70.0" y="184.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">−</text>
+<text x="42.0" y="172.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">E1</text>
+<line x1="70.0" y1="194.0" x2="70.0" y2="250.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="230.0" y1="50.0" x2="230.0" y2="70.0" stroke="currentColor" stroke-width="1.6"/>
+<rect x="218.0" y="70.0" width="24.0" height="42.0" rx="0" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.2"/>
+<text x="212.0" y="91.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">Z2</text>
+<line x1="230.0" y1="112.0" x2="230.0" y2="150.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="230.0" cy="172.0" r="22.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="230.0" y="161.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">+</text>
+<text x="230.0" y="184.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">−</text>
+<text x="202.0" y="172.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">E2</text>
+<line x1="230.0" y1="194.0" x2="230.0" y2="250.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="390.0" y1="50.0" x2="390.0" y2="120.0" stroke="currentColor" stroke-width="1.6"/>
+<rect x="376.0" y="120.0" width="28.0" height="60.0" rx="0" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.2"/>
+<text x="410.0" y="150.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">load</text>
+<line x1="390.0" y1="180.0" x2="390.0" y2="250.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="404.0" y1="70.0" x2="404.0" y2="103.0" stroke="#8e4ec6" stroke-width="2.0"/><polygon points="404.0,112.0 399.9,103.0 408.1,103.0" fill="#8e4ec6"/>
+<text x="412.0" y="90.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6" font-style="italic">I</text>
+<line x1="100.0" y1="128.0" x2="100.0" y2="101.0" stroke="#2f6bff" stroke-width="2.0"/><polygon points="100.0,92.0 104.0,101.0 96.0,101.0" fill="#2f6bff"/>
+<line x1="260.0" y1="128.0" x2="260.0" y2="101.0" stroke="#2f6bff" stroke-width="2.0"/><polygon points="260.0,92.0 264.1,101.0 255.9,101.0" fill="#2f6bff"/>
+<text x="106.0" y="100.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">share</text>
+<text x="266.0" y="100.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">share</text>
+<polyline points="118.1,176.6 116.5,170.7 116.0,164.6 116.6,158.5 118.3,152.6 121.1,147.2 124.7,142.2 129.2,138.1 134.4,134.8 140.1,132.5 146.1,131.2 152.2,131.1 158.2,132.0 164.0,134.0 169.3,137.0 174.0,141.0 178.0,145.7 181.0,151.0 183.0,156.8 183.9,162.8 183.8,168.9 182.5,174.9 180.2,180.6 176.9,185.8 172.8,190.3 167.8,193.9 162.4,196.7 156.5,198.4 150.4,199.0 144.3,198.5 138.4,196.9" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="131.4" y1="193.9" x2="131.0" y2="193.8" stroke="#e5484d" stroke-width="2.2"/><polygon points="138.4,196.9 129.6,197.1 132.4,190.5" fill="#e5484d"/>
+<text x="150.0" y="165.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic" font-weight="600">Ic</text>
+<text x="470.0" y="70.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">Load share (blue): the load current I</text>
+<text x="470.0" y="88.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">divides like a current divider.</text>
+<text x="470.0" y="120.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">Circulating current (red), only if E1 ≠ E2:</text>
+<text x="470.0" y="138.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">Ic = (E1 − E2)/(Z1 + Z2), round the loop.</text>
+<text x="470.0" y="175.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6" font-weight="600">I1 = I Z2/(Z1+Z2) + Ic</text>
+<text x="470.0" y="197.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6" font-weight="600">I2 = I Z1/(Z1+Z2) − Ic</text>
+<text x="470.0" y="228.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">The unit with the higher open-circuit</text>
+<text x="470.0" y="244.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">voltage takes the extra current.</text>
+</svg>
+', 5) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em4-auto'), 1, 'Autotransformer', '## One winding instead of two
 
 In an ordinary (two-winding) transformer, all the power passes from primary to secondary **through the core**, by induction. Now suppose you only want to change 230 V to 200 V, a small change. Is it really necessary to build two full windings?
 
 No. Take **one** winding and put a **tap** on it. Feed the whole winding from the supply, and take the output from the tap. Part of the winding is now shared by both input and output. This is an **autotransformer**.
 
-![The autotransformer: one tapped winding](fig:em4-auto)
+![The autotransformer: one tapped winding (a), and how its output power splits into a conducted part and a transformed part (b)](fig:em4-auto)
 
 ```definition
 **Autotransformer:** a transformer with **one** winding, part of which is **common** to both primary and secondary. Primary and secondary are connected **electrically** as well as magnetically.
 - **Series part:** the part of the winding between input and output terminals.
 - **Common part:** the part shared by input and output.
+- **Ratio** $k = \dfrac{V_{low}}{V_{high}}$ (no unit, always less than 1). For example, 200 V from 250 V gives $k = 0.8$.
+```
+
+A bicycle gear is a good picture. A big gear change needs a big chain wheel; a small change needs only a small step. An autotransformer is built for the **step**, not for the whole voltage.
+
+## How the currents flow in the winding
+
+Take a step-down autotransformer (panel a). The whole winding has $N_1$ turns and the supply $V_1$ is across all of it. The tap is $N_2$ turns from the bottom, and the output $V_2$ is taken across those $N_2$ turns.
+
+**Voltages.** Every turn of the winding carries the same flux, so every turn has the same voltage (the same "volts per turn"). The output is across $N_2$ of the $N_1$ turns, so
+$$\frac{V_2}{V_1} = \frac{N_2}{N_1} = k$$
+exactly as in a two-winding transformer.
+
+**Currents.** The input current $I_1$ flows down through the series part. At the tap, the load takes its current $I_2$. Kirchhoff''s current law at the tap: what comes in ($I_1$ from above, plus whatever comes up through the common part) must equal what goes out ($I_2$ to the load). So the common part carries
+$$I_{common} = I_2 - I_1\quad\text{(flowing up, towards the tap)}$$
+
+**Ampere-turn balance.** As in any good transformer, the core needs almost no magnetising current, so the ampere-turns of the two parts must cancel. The series part has $(N_1 - N_2)$ turns carrying $I_1$; the common part has $N_2$ turns carrying $(I_2 - I_1)$ the other way:
+$$(N_1 - N_2)\,I_1 = N_2\,(I_2 - I_1)$$
+Multiply out: $N_1I_1 - N_2I_1 = N_2I_2 - N_2I_1$. The $N_2I_1$ terms cancel, leaving
+$$N_1I_1 = N_2I_2\qquad\Rightarrow\qquad \frac{I_1}{I_2} = \frac{N_2}{N_1} = k$$
+
+So the currents also behave exactly as in a two-winding transformer. The only new thing is the common part, which carries the **difference** of the two currents. When $k$ is close to 1, $I_1$ and $I_2$ are close, and that difference is **small**.
+
+```formula
+$$\frac{V_2}{V_1} = \frac{I_1}{I_2} = \frac{N_2}{N_1} = k$$
+Series part carries $I_1$; common part carries $I_2 - I_1 = I_2(1 - k)$.
+```
+
+```example Worked example 1: the currents in each part
+An autotransformer gives $\given{200\ \text{V}}$ from a $\given{250\ \text{V}}$ supply and feeds a $\given{2.5\ \text{kVA}}$ load. Find the current in the series part and in the common part.
+:::given $V_1 = 250$ V, $V_2 = 200$ V, $S = 2.5$ kVA (ideal)
+:::find $I_1$, $I_{common}$
+:::step Output current. $\fx{I_2 = S/V_2}$
+$2500 \div 200 = 12.5$ A
+:::step Input current. $\fx{I_1 = S/V_1}$
+$2500 \div 250 = 10$ A
+:::step Series part carries $I_1$.
+$10$ A
+:::step Common part carries the difference.
+$12.5 - 10 = 2.5$ A
+:::answer Series part $\ans{10\ \text{A}}$; common part only $\ans{2.5\ \text{A}}$. A two-winding transformer would need a full 12.5 A secondary.
 ```
 
 ## Where does the saving come from?
 
-Look at panel (a). In a step-down autotransformer the input current $I_1$ flows down the series part. At the tap, the output current $I_2$ leaves. In the common part, the input and output currents flow in **opposite** directions, so only their **difference** $I_2 - I_1$ flows there. For a ratio close to 1, $I_1$ and $I_2$ are close, so the common part carries a **small** current and can use **thin** wire.
+The amount of copper in a winding is its **length** times its **cross-section**. The length goes with the number of **turns**. The cross-section is chosen for the **current** it must carry (a fixed current density). So
 
-There is a neater way to see it (panel b). Of the output power $S$:
+$$\text{copper in a winding} \;\text{grows as}\; (\text{turns}) \times (\text{current})$$
 
-- a part $kS$ flows **straight through the copper** from input to output, by **conduction**;
-- only the rest, $(1 - k)S$, is **transformed** by induction through the core.
+![Copper of a two-winding transformer and of an autotransformer doing the same job, drawn as bars (length = turns, thickness = current)](fig:em4-auto-copper)
 
-Here $k = V_{low}/V_{high}$. The core and copper only have to handle the transformed part. When $k$ is close to 1, that part is tiny.
+**Two-winding transformer:** copper grows as $N_1I_1 + N_2I_2$. Since $N_2I_2 = N_1I_1$, this is $2N_1I_1$.
+
+**Autotransformer:** copper grows as
+$$(N_1 - N_2)I_1 + N_2(I_2 - I_1)$$
+Open the brackets: $N_1I_1 - N_2I_1 + N_2I_2 - N_2I_1 = N_1I_1 + N_2I_2 - 2N_2I_1$.
+Use $N_2I_2 = N_1I_1$ again: $= 2N_1I_1 - 2N_2I_1 = 2N_1I_1\left(1 - \dfrac{N_2}{N_1}\right) = 2N_1I_1(1 - k)$.
+
+Divide one by the other:
+$$\frac{\text{copper in auto}}{\text{copper in two-winding}} = \frac{2N_1I_1(1 - k)}{2N_1I_1} = 1 - k$$
+
+The figure shows it for 250 V to 200 V ($k = 0.8$): 2000 "turn-amperes" of copper become 400, which is $1 - 0.8 = 0.2$ of the original.
 
 ```formula
 $$k = \frac{V_{low}}{V_{high}}\quad(k < 1)$$
@@ -11706,7 +12838,9 @@ $$\text{Power transformed (inductively)} = (1 - k)\,S\qquad\text{Power conducted
 $$\frac{\text{Copper in autotransformer}}{\text{Copper in two-winding transformer}} = 1 - k\qquad\text{Saving} = k \times (\text{copper of two-winding})$$
 ```
 
-```example Worked example 1: copper saving
+(The power split in the middle line is derived in the next section.)
+
+```example Worked example 2: copper saving
 An autotransformer steps $\given{230\ \text{V}}$ down to $\given{200\ \text{V}}$. What fraction of copper does it save compared with a two-winding transformer?
 :::given $V_{high} = 230$ V, $V_{low} = 200$ V
 :::find copper saving
@@ -11721,11 +12855,45 @@ $0.87 = 87\ \%$
 The saving is **large when the ratio is close to 1** and small when the ratio is large. A 2:1 autotransformer saves 50 %; a 10:1 saves only 10 %. So autotransformers are used where the two voltages are **close**.
 ```
 
+### Power conducted and power transformed
+
+Where does the output power $S = V_2I_2$ come from? Look at it in two ways.
+
+**What the iron must handle.** Only the voltage across a part, times the current in that part, is real transformer work. The series part has $(V_1 - V_2)$ across it and carries $I_1$:
+$$S_{transformed} = (V_1 - V_2)\,I_1 = V_1I_1\left(1 - \frac{V_2}{V_1}\right) = S(1 - k)$$
+Check with the common part: it has $V_2$ across it and carries $(I_2 - I_1)$:
+$$V_2(I_2 - I_1) = V_2I_2\left(1 - \frac{I_1}{I_2}\right) = S(1 - k)$$
+Both parts give the same answer, as they must: one part hands this power to the other through the core.
+
+**What goes straight through.** The rest, $S - S(1 - k) = kS$, is never transformed at all. It is the input current $I_1$ walking straight through the copper into the load at the output voltage: $V_2I_1 = V_2 \times kI_2 = kS$. It is **conducted**, like water flowing straight through a pipe, not pumped.
+
+So the core and windings need only be built for $(1 - k)S$. When $k$ is close to 1, that is a small fraction of the output.
+
+```example Worked example 3: conducted and transformed power
+A $\given{500\ \text{V}}$ to $\given{400\ \text{V}}$ autotransformer supplies $\given{40\ \text{kVA}}$. How much power is transformed and how much is conducted?
+:::given $V_1 = 500$ V, $V_2 = 400$ V, $S = 40$ kVA
+:::find $S_{transformed}$, $S_{conducted}$
+:::step $\fx{k = V_{low}/V_{high}}$
+$400 \div 500 = 0.8$
+:::step Transformed. $\fx{(1 - k)S}$
+$0.2 \times 40 = 8$ kVA
+:::step Conducted. $\fx{kS}$
+$0.8 \times 40 = 32$ kVA
+:::step Check from the series part: $I_1 = 40000/500$, then $(V_1 - V_2)I_1$.
+$40000 \div 500 = 80$ A
+$100 \times 80 = 8000$ VA ✓
+:::answer $\ans{8\ \text{kVA transformed},\ 32\ \text{kVA conducted}}$. A two-winding transformer of only 8 kVA has enough iron and copper for this job.
+```
+
 ## A two-winding transformer reconnected as an autotransformer
 
 This is the most asked numerical. Take a two-winding transformer and join its two windings **in series** (additive polarity). Each winding must still carry no more than its **own rated current** and see no more than its **own rated voltage**.
 
-![A 15 kVA two-winding transformer reconnected as an autotransformer](fig:em4-auto-reconnect)
+![A 20 kVA, 1000/250 V two-winding transformer reconnected as a 1250/1000 V autotransformer](fig:em4-auto-reconnect)
+
+Why does the rating jump? The power **transformed** is the power of each winding at its rated voltage and current, which is exactly the old two-winding rating $S_{2w}$. From the last section, transformed power $= (1 - k) \times$ output. So
+$$S_{auto} = \frac{S_{2w}}{1 - k}$$
+For a ratio close to 1, $(1 - k)$ is small and the rating becomes many times larger. The extra power is the **conducted** part, which costs nothing extra in the windings.
 
 **The method:**
 
@@ -11734,41 +12902,100 @@ This is the most asked numerical. Take a two-winding transformer and join its tw
 3. The **series** winding carries the **line current** of the high-voltage side.
 4. Auto rating = (high-side voltage) × (series winding current).
 
-```example Worked example 2: 15 kVA, 1100/220 V as a 1.32/1.1 kV autotransformer (APSC-type)
-A $\given{15\ \text{kVA}}$, $\given{1100/220\ \text{V}}$ two-winding transformer is reconnected as a $\given{1.32\ \text{kV}/1.1\ \text{kV}}$ autotransformer. Find its kVA rating.
-:::given $S = 15$ kVA, windings 1100 V and 220 V
+```example Worked example 4: 20 kVA, 1000/250 V as a 1250/1000 V autotransformer
+A $\given{20\ \text{kVA}}$, $\given{1000/250\ \text{V}}$ two-winding transformer is reconnected as a $\given{1250\ \text{V}/1000\ \text{V}}$ autotransformer. Find its kVA rating.
+:::given $S = 20$ kVA, windings 1000 V and 250 V
 :::find auto rating
-:::step The 1100 V winding is across the 1.1 kV side (common). The 220 V winding is added in series.
-$1100 + 220 = 1320$ V ✓
-:::step Rated current of the 220 V winding. $\fx{I = S/V}$
-$15{,}000 \div 220 = 68.18$ A
-:::step The series winding carries the 1320 V side line current. $\fx{S_{auto} = V_{high} \times I_{series}}$
-$1320 \times 68.18 = 90{,}000$ VA
-:::answer $\ans{90\ \text{kVA}}$: **six times** the two-winding rating. Only 15 kVA is transformed; 75 kVA is conducted.
+:::step The 1000 V winding is across the 1000 V side (common). The 250 V winding is added in series.
+$1000 + 250 = 1250$ V ✓
+:::step Rated current of the 250 V winding. $\fx{I = S/V}$
+$20{,}000 \div 250 = 80$ A
+:::step The series winding carries the 1250 V side line current. $\fx{S_{auto} = V_{high} \times I_{series}}$
+$1250 \times 80 = 100{,}000$ VA
+:::step Check the common winding: the 1000 V side line current, minus 80 A, must not exceed its own rating.
+$100000 \div 1000 = 100$ A; $\ 100 - 80 = 20$ A
+$20000 \div 1000 = 20$ A rated ✓
+:::answer $\ans{100\ \text{kVA}}$: **five times** the two-winding rating. Only 20 kVA is transformed; 80 kVA is conducted. Check with $S_{2w}/(1 - k)$: $k = 1000/1250 = 0.8$, so $20/0.2 = 100$ ✓.
 ```
 
-```example Worked example 3: 2200 V up to 2420 V (APSC-type)
-A $\given{22\ \text{kVA}}$, $\given{2200/220\ \text{V}}$ transformer is connected as an autotransformer to give $\given{2420\ \text{V}}$ from a 2200 V supply. Find its maximum kVA.
-:::given $S = 22$ kVA, windings 2200 V and 220 V, output 2420 V
+```example Worked example 5: 2400 V up to 2640 V
+A $\given{12\ \text{kVA}}$, $\given{2400/240\ \text{V}}$ transformer is connected as an autotransformer to give $\given{2640\ \text{V}}$ from a 2400 V supply. Find its maximum kVA.
+:::given $S = 12$ kVA, windings 2400 V and 240 V, output 2640 V
 :::find auto rating
-:::step Series winding = 220 V winding. Its rated current.
-$22{,}000 \div 220 = 100$ A
-:::step Output (2420 V) line current = series winding current.
-$100$ A
+:::step Series winding = 240 V winding. Its rated current.
+$12{,}000 \div 240 = 50$ A
+:::step Output (2640 V) line current = series winding current.
+$50$ A
 :::step $\fx{S_{auto} = V_{out} \times I_{series}}$
-$2420 \times 100 = 242{,}000$ VA
-:::answer $\ans{242\ \text{kVA}}$ (eleven times the two-winding rating)
+$2640 \times 50 = 132{,}000$ VA
+:::answer $\ans{132\ \text{kVA}}$ (eleven times the two-winding rating, since $1 - k = 240/2640 = 1/11$)
 ```
 
 ```formula
 **Shortcut:** when the LV winding is the series winding,
 $$S_{auto} = S_{2w} \times \frac{V_{high}}{V_{series\ winding}}$$
-e.g. $15 \times 1320/220 = 90$ kVA; $22 \times 2420/220 = 242$ kVA.
+e.g. $20 \times 1250/250 = 100$ kVA; $12 \times 2640/240 = 132$ kVA.
 ```
 
 ```watchout
-If the **HV** winding is used as the series winding instead (e.g. 2200 V + 220 V with the 220 V winding common), the gain is small: $S = 22 \times 2420/2200 = 24.2$ kVA. Always check which winding carries the output line current.
+If the **HV** winding is used as the series winding instead (e.g. 2400 V + 240 V with the 240 V winding common), the gain is small: $S = 12 \times 2640/2400 = 13.2$ kVA. Always check which winding carries the output line current. For the **largest** rating, put the **low-voltage** winding in series.
 ```
+
+### Additive or subtractive: read the dots
+
+The two windings can be joined so that their voltages **add** or so that they **oppose**. The polarity dots decide which.
+
+![Additive connection (dots at the same end, voltages add) and subtractive connection (dots meeting at the joint, voltages subtract)](fig:em4-auto-four-ways)
+
+- **(a) Additive:** going along the winding from the outer terminal, you pass the series winding from its dotted end to its plain end and then the common winding the same way: both voltages point the same way, so the outer terminals see $V_{series} + V_{common}$.
+- **(b) Subtractive:** the two dots meet at the joint, so one winding is passed "backwards". The outer terminals see $V_{common} - V_{series}$.
+
+The rating rule stays the same in spirit: **the series winding carries the line current of the side whose line passes through it**, and that current is limited to the winding''s rating. In the subtractive case that line is the **outer** (lower-voltage) side.
+
+```example Worked example 6: a subtractive connection
+A $\given{5\ \text{kVA}}$, $\given{500/100\ \text{V}}$ transformer has its windings in series with the dots meeting at the joint. The input is across both windings and draws the rated current of the 100 V winding; the output is taken across the 500 V winding. Find the input voltage, the output current and the kVA.
+:::given windings 500 V and 100 V, subtractive; series winding = 100 V winding
+:::find $V_1$, $I_2$, kVA
+:::step Rated current of the 100 V winding (it carries the input line current).
+$5000 \div 100 = 50$ A
+:::step Subtractive: the outer terminals see the difference.
+$V_1 = 500 - 100 = 400$ V
+:::step Ideal: power in = power out. $\fx{I_2 = V_1I_1/V_2}$
+$400 \times 50 = 20{,}000$ VA
+$20000 \div 500 = 40$ A
+:::step Common (500 V) winding carries the difference.
+$50 - 40 = 10$ A
+$5000 \div 500 = 10$ A rated ✓
+:::answer $\ans{V_1 = 400\ \text{V},\ I_2 = 40\ \text{A},\ 20\ \text{kVA}}$. Had the dots been at the same end (additive), $V_1$ would be 600 V and the input $600 \times 50 = 30$ kVA.
+```
+
+## Higher efficiency, lower impedance
+
+**Efficiency.** When the reconnected autotransformer runs at its full auto rating, each winding carries its own rated current, so the **copper loss** is the same as the two-winding transformer''s full-load copper loss. The volts per turn are unchanged, so the flux and the **core loss** are the same too. Same losses, but several times the output: the efficiency must rise.
+
+```example Worked example 7: efficiency as an autotransformer
+The $\given{20\ \text{kVA}}$, $\given{1000/250\ \text{V}}$ transformer of example 4 has a full-load efficiency of $\given{97\ \%}$ at unity pf as a two-winding transformer. Find its efficiency at full load, unity pf, as the 100 kVA autotransformer.
+:::given two-winding: 20 kW out at $\eta = 0.97$; auto: 100 kW out, same losses
+:::find $\eta_{auto}$
+:::step Input as a two-winding transformer.
+$20 \div 0.97 = 20.619$ kW
+:::step Total losses.
+$20.619 - 20 = 0.619$ kW
+:::step Auto input (same losses).
+$100 + 0.619 = 100.619$ kW
+:::step $\fx{\eta = \text{output}/\text{input}}$
+$100 \div 100.619 = 0.9938$
+:::answer $\ans{\eta \approx 99.4\ \%}$. The losses are now spread over five times the output.
+```
+
+**Impedance.** In the short-circuit test of the two-winding transformer, a voltage of (say) 5 % of 250 V = 12.5 V on the 250 V side drives rated currents through both windings. As an autotransformer the **same** windings carry the **same** rated currents through the **same** leakage, so they need the same 12.5 V to do it, but now that is measured against the auto''s 1250 V: only 1 %. In general
+
+```formula
+$$Z_{pu,\,auto} = (1 - k)\,Z_{pu,\,2w}$$
+The per-unit impedance falls by the same factor $(1 - k)$ as the transformed power.
+```
+
+Low impedance is good for **regulation** (small voltage drops), but bad for **faults**: a 1 % impedance lets the short-circuit current rise to $1/0.01 = 100$ times full-load current.
 
 ## Disadvantages
 
@@ -11778,12 +13005,18 @@ If the **HV** winding is used as the series winding instead (e.g. 2200 V + 220 V
 - A fault or surge on the HV side passes straight to the LV side.
 ```
 
+Why the first point is so serious is clear from a picture.
+
+![A 2400 V to 240 V autotransformer, healthy (a) and with its common part broken (b): the output terminal rises to nearly the full input voltage](fig:em4-auto-danger)
+
+In the healthy autotransformer, the tap sits at 240 V above the bottom line. If the common part breaks, no current flows in the series part, so there is no voltage drop across it: the tap is joined straight through the winding to the top input terminal, and the "240 V" output now sits at **almost 2400 V**. A two-winding transformer cannot do this, because its secondary is not connected to the primary by any wire. Even when healthy, the LV terminals of an autotransformer are wired to the HV side, so any LV terminal can be at a high voltage to earth.
+
 ## Advantages and uses
 
 ```remember
 - Less copper, smaller core, **lower losses**, **higher efficiency**, **better regulation** (smaller drops), lower cost, for ratios near 1.
 - **Uses:**
-  - interconnecting grids of close voltages, e.g. **220 kV / 400 kV** (interconnecting transformers);
+  - interconnecting grids of close voltages, e.g. **220 kV / 400 kV** (interconnecting transformers, usually star-connected three-phase autotransformers with a delta tertiary);
   - **autotransformer starters** for induction and synchronous motors;
   - **variac** (continuously variable AC supply) in laboratories;
   - boosting the voltage at the end of a long feeder.
@@ -11794,9 +13027,12 @@ If the **HV** winding is used as the series winding instead (e.g. 2200 V + 220 V
 ```remember
 **One-liners that keep coming:**
 - Autotransformer: **one winding**, primary and secondary connected **electrically** and magnetically.
+- $V_2/V_1 = I_1/I_2 = k$; common part carries $I_2 - I_1$.
 - Power conducted $= kS$; transformed $= (1 - k)S$; copper saving $= k$.
 - Saving is greatest when the ratio is **close to 1**.
-- Two-winding reconnected as auto: rating $= V_{high} \times$ (series winding rated current).
+- Two-winding reconnected as auto: rating $= S_{2w}/(1 - k) = V_{high} \times$ (series winding rated current).
+- Additive vs subtractive is decided by the dots.
+- Same losses, more output → higher efficiency; $Z_{pu}$ falls by $(1 - k)$ → higher fault current.
 - Main drawback: **no isolation**.
 - Uses: grid interconnection (220/400 kV), motor starting, variac.
 ```
@@ -11804,7 +13040,10 @@ If the **HV** winding is used as the series winding instead (e.g. 2200 V + 220 V
 ```watchout
 - $k$ is always the **smaller** voltage over the **larger**.
 - The series winding''s current, not the common winding''s, sets the auto rating.
+- For the largest rating, the **low-voltage** winding goes in series.
 ```
+
+**Typical GATE-style question:** *"A 5 kVA, 200/50 V two-winding transformer is reconnected as an autotransformer for the largest possible rating. The new rating is…"* Put the 50 V winding in series: it carries $5000/50 = 100$ A on the 250 V side, so the rating is $250 \times 100 = $ **25 kVA** (check: $k = 200/250 = 0.8$, and $5/0.2 = 25$).
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em4-auto') AND cs.slug = 'main'), 'em4-auto', '<svg xmlns="http://www.w3.org/2000/svg" width="870" viewBox="0 0 870 305">
 <polyline points="240.0,50.0 231.0,59.2 249.0,68.3 231.0,77.5 249.0,86.7 231.0,95.8 249.0,105.0 231.0,114.2 249.0,123.3 231.0,132.5 249.0,141.7 231.0,150.8 240.0,160.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
@@ -11838,6 +13077,27 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="710.0" y="290.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(b) Why it is so much smaller</text>
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em4-auto') AND cs.slug = 'main'), 'em4-auto-copper', '<svg xmlns="http://www.w3.org/2000/svg" width="800" viewBox="0 0 800 245">
+<text x="190.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(a) Two-winding transformer</text>
+<rect x="30.0" y="50.0" width="200.0" height="16.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.4"/>
+<text x="240.0" y="58.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">primary: N1 turns × I1</text>
+<text x="240.0" y="74.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">100 × 10 = 1000</text>
+<rect x="30.0" y="110.0" width="160.0" height="20.0" rx="0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.4"/>
+<text x="200.0" y="120.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">secondary: N2 turns × I2</text>
+<text x="200.0" y="136.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">80 × 12.5 = 1000</text>
+<text x="190.0" y="175.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">copper grows as turns × current: total 2000</text>
+<text x="590.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(b) Autotransformer, same job</text>
+<rect x="430.0" y="50.0" width="40.0" height="16.0" rx="0" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.4"/>
+<text x="480.0" y="58.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#d9822b">series part: (N1 − N2) × I1</text>
+<text x="480.0" y="74.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#d9822b">20 × 10 = 200</text>
+<rect x="430.0" y="110.0" width="160.0" height="4.0" rx="0" stroke="#8e4ec6" stroke-width="1.6" fill="#8e4ec6" fill-opacity="0.4"/>
+<text x="600.0" y="112.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">common part: N2 × (I2 − I1)</text>
+<text x="600.0" y="128.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">80 × 2.5 = 200</text>
+<text x="590.0" y="175.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">total 400 = (1 − k) × 2000, with k = 0.8</text>
+<text x="400.0" y="212.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Bar length = turns, bar thickness = current, bar area = copper.</text>
+<text x="400.0" y="230.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Example: 200 V from 250 V (k = 0.8), 2.5 kVA output.</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em4-auto') AND cs.slug = 'main'), 'em4-auto-reconnect', '<svg xmlns="http://www.w3.org/2000/svg" width="600" viewBox="0 0 600 300">
 <polyline points="260.0,40.0 251.0,48.8 269.0,57.5 251.0,66.2 269.0,75.0 251.0,83.8 269.0,92.5 251.0,101.2 260.0,110.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
 <polyline points="260.0,110.0 251.0,117.0 269.0,124.0 251.0,131.0 269.0,138.0 251.0,145.0 269.0,152.0 251.0,159.0 269.0,166.0 251.0,173.0 269.0,180.0 251.0,187.0 269.0,194.0 251.0,201.0 269.0,208.0 251.0,215.0 269.0,222.0 251.0,229.0 269.0,236.0 251.0,243.0 260.0,250.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
@@ -11850,17 +13110,98 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <circle cx="430.0" cy="250.0" r="4.0" stroke="currentColor" fill="none" stroke-width="1.4"/>
 <circle cx="100.0" cy="110.0" r="4.0" stroke="currentColor" fill="none" stroke-width="1.4"/>
 <circle cx="100.0" cy="250.0" r="4.0" stroke="currentColor" fill="none" stroke-width="1.4"/>
-<text x="244.0" y="75.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#d9822b">220 V winding</text>
+<text x="244.0" y="75.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#d9822b">250 V winding</text>
 <text x="244.0" y="91.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#d9822b">(series)</text>
-<text x="278.0" y="180.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">1100 V winding</text>
+<text x="278.0" y="180.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">1000 V winding</text>
 <text x="278.0" y="196.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">(common)</text>
-<text x="86.0" y="180.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">1100 V in</text>
-<text x="444.0" y="145.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">1320 V out</text>
+<text x="86.0" y="180.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">1000 V in</text>
+<text x="444.0" y="145.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">1250 V out</text>
 <line x1="330.0" y1="28.0" x2="391.0" y2="28.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="400.0,28.0 391.0,32.0 391.0,23.9" fill="#e5484d"/>
-<text x="365.0" y="14.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">68.2 A (rated current of the 220 V winding)</text>
-<text x="270.0" y="285.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">1320 V × 68.2 A = 90 kVA from a 15 kVA two-winding transformer</text>
+<text x="365.0" y="14.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">80 A (rated current of the 250 V winding)</text>
+<text x="270.0" y="285.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">1250 V × 80 A = 100 kVA from a 20 kVA two-winding transformer</text>
 </svg>
-', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em4-auto') AND cs.slug = 'main'), 'em4-auto-four-ways', '<svg xmlns="http://www.w3.org/2000/svg" width="820" viewBox="0 0 820 290">
+<polyline points="170.0,50.0 161.0,58.1 179.0,66.2 161.0,74.4 179.0,82.5 161.0,90.6 179.0,98.8 161.0,106.9 170.0,115.0" fill="none" stroke="#d9822b" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="170.0,115.0 161.0,123.1 179.0,131.2 161.0,139.4 179.0,147.5 161.0,155.6 179.0,163.8 161.0,171.9 179.0,180.0 161.0,188.1 179.0,196.2 161.0,204.4 179.0,212.5 161.0,220.6 179.0,228.8 161.0,236.9 170.0,245.0" fill="none" stroke="#8e4ec6" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="170.0" cy="115.0" r="3.5" fill="currentColor"/>
+<circle cx="152.0" cy="54.0" r="3.5" fill="#d9822b"/>
+<circle cx="152.0" cy="121.0" r="3.5" fill="#8e4ec6"/>
+<text x="186.0" y="82.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#d9822b">series winding</text>
+<text x="186.0" y="180.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">common winding</text>
+<line x1="170.0" y1="50.0" x2="80.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="170.0" y1="245.0" x2="80.0" y2="245.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="76.0" cy="50.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<circle cx="76.0" cy="245.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<line x1="170.0" y1="115.0" x2="330.0" y2="115.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="170.0" y1="245.0" x2="330.0" y2="245.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="334.0" cy="115.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<circle cx="334.0" cy="245.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="72.0" y="139.5" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#1f9d55">outer</text>
+<text x="72.0" y="155.5" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#1f9d55">terminals</text>
+<text x="338.0" y="180.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">V(common)</text>
+<text x="210.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">(a) Additive: dots at the same end</text>
+<text x="210.0" y="272.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">across the outer terminals: V(series) + V(common)</text>
+<polyline points="560.0,50.0 551.0,58.1 569.0,66.2 551.0,74.4 569.0,82.5 551.0,90.6 569.0,98.8 551.0,106.9 560.0,115.0" fill="none" stroke="#d9822b" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="560.0,115.0 551.0,123.1 569.0,131.2 551.0,139.4 569.0,147.5 551.0,155.6 569.0,163.8 551.0,171.9 569.0,180.0 551.0,188.1 569.0,196.2 551.0,204.4 569.0,212.5 551.0,220.6 569.0,228.8 551.0,236.9 560.0,245.0" fill="none" stroke="#8e4ec6" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="560.0" cy="115.0" r="3.5" fill="currentColor"/>
+<circle cx="542.0" cy="109.0" r="3.5" fill="#d9822b"/>
+<circle cx="542.0" cy="121.0" r="3.5" fill="#8e4ec6"/>
+<text x="576.0" y="82.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#d9822b">series winding</text>
+<text x="576.0" y="180.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">common winding</text>
+<line x1="560.0" y1="50.0" x2="470.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="560.0" y1="245.0" x2="470.0" y2="245.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="466.0" cy="50.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<circle cx="466.0" cy="245.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<line x1="560.0" y1="115.0" x2="720.0" y2="115.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="560.0" y1="245.0" x2="720.0" y2="245.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="724.0" cy="115.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<circle cx="724.0" cy="245.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="462.0" y="139.5" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#e5484d">outer</text>
+<text x="462.0" y="155.5" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#e5484d">terminals</text>
+<text x="728.0" y="180.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">V(common)</text>
+<text x="600.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">(b) Subtractive: dots meet at the joint</text>
+<text x="600.0" y="272.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">across the outer terminals: V(common) − V(series)</text>
+</svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em4-auto') AND cs.slug = 'main'), 'em4-auto-danger', '<svg xmlns="http://www.w3.org/2000/svg" width="820" viewBox="0 0 820 275">
+<polyline points="160.0,50.0 151.0,59.7 169.0,69.4 151.0,79.1 169.0,88.8 151.0,98.4 169.0,108.1 151.0,117.8 169.0,127.5 151.0,137.2 169.0,146.9 151.0,156.6 169.0,166.2 151.0,175.9 169.0,185.6 151.0,195.3 160.0,205.0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="160.0,205.0 151.0,215.0 169.0,225.0 151.0,235.0 160.0,245.0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="160.0" cy="205.0" r="3.5" fill="currentColor"/>
+<line x1="160.0" y1="50.0" x2="80.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="160.0" y1="245.0" x2="80.0" y2="245.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="76.0" cy="50.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<circle cx="76.0" cy="245.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="72.0" y="147.5" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">2400 V in</text>
+<line x1="160.0" y1="205.0" x2="300.0" y2="205.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="160.0" y1="245.0" x2="300.0" y2="245.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="304.0" cy="205.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<circle cx="304.0" cy="245.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="310.0" y="225.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="600">240 V load</text>
+<text x="190.0" y="20.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">(a) Healthy: 240 V out</text>
+<polyline points="550.0,50.0 541.0,59.7 559.0,69.4 541.0,79.1 559.0,88.8 541.0,98.4 559.0,108.1 541.0,117.8 559.0,127.5 541.0,137.2 559.0,146.9 541.0,156.6 559.0,166.2 541.0,175.9 559.0,185.6 541.0,195.3 550.0,205.0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="550.0,205.0 541.0,213.5 550.0,222.0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="550.0,232.0 541.0,238.5 550.0,245.0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="568.0" y="227.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="700">break</text>
+<line x1="542.0" y1="221.0" x2="558.0" y2="233.0" stroke="#e5484d" stroke-width="2.4"/>
+<line x1="558.0" y1="221.0" x2="542.0" y2="233.0" stroke="#e5484d" stroke-width="2.4"/>
+<circle cx="550.0" cy="205.0" r="3.5" fill="currentColor"/>
+<line x1="550.0" y1="50.0" x2="470.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="550.0" y1="245.0" x2="470.0" y2="245.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="466.0" cy="50.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<circle cx="466.0" cy="245.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="462.0" y="147.5" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">2400 V in</text>
+<line x1="550.0" y1="205.0" x2="690.0" y2="205.0" stroke="#e5484d" stroke-width="2.0"/>
+<line x1="550.0" y1="245.0" x2="690.0" y2="245.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="694.0" cy="205.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<circle cx="694.0" cy="245.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="700.0" y="225.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="600">≈ 2400 V!</text>
+<text x="580.0" y="20.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">(b) Common part broken: about 2400 V out</text>
+<text x="570.0" y="120.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">no current, no drop:</text>
+<text x="570.0" y="136.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">the tap sits at the top</text>
+<text x="570.0" y="152.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">terminal''s potential</text>
+</svg>
+', 5) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em5-windings'), 1, 'AC windings, pitch and distribution factors', '## Why windings deserve their own topic
 
 Every AC machine you have studied, the alternator and the induction motor alike, has a distributed 3-phase winding in its stator slots. How those coils are laid out decides two things that matter a lot: **how much emf** you get from a given flux, and **how clean (sinusoidal)** that emf is. A badly laid-out winding gives a voltage full of harmonics, which heats equipment and interferes with telephone lines. This topic explains the two tricks every designer uses, **short pitching** and **distribution**, and how much emf each one costs.

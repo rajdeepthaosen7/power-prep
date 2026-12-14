@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" viewBox="0 0 800 305">
+<line x1="40.0" y1="70.0" x2="331.0" y2="70.0" stroke="currentColor" stroke-width="1.6"/><polygon points="340.0,70.0 331.0,74.0 331.0,66.0" fill="currentColor"/>
+<text x="346.0" y="70.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">V</text>
+<line x1="40.0" y1="70.0" x2="136.6" y2="142.8" stroke="#2f6bff" stroke-width="2.4"/><polygon points="143.8,148.2 134.2,146.1 139.1,139.6" fill="#2f6bff"/>
+<line x1="143.8" y1="148.2" x2="224.5" y2="209.0" stroke="#d9822b" stroke-width="2.4"/><polygon points="231.7,214.4 222.0,212.3 226.9,205.8" fill="#d9822b"/>
+<line x1="32.0" y1="82.0" x2="216.5" y2="221.0" stroke="#8e4ec6" stroke-width="2.0"/><polygon points="223.7,226.4 214.0,224.3 218.9,217.8" fill="#8e4ec6"/>
+<text x="97.9" y="97.1" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-style="italic">I1</text>
+<text x="199.7" y="173.3" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-style="italic">I2</text>
+<text x="119.8" y="154.2" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-style="italic">I</text>
+<text x="200.0" y="30.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(a) Same X/R: currents in step</text>
+<text x="200.0" y="270.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">|I| = |I1| + |I2|</text>
+<text x="200.0" y="285.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">no capacity wasted</text>
+<line x1="420.0" y1="70.0" x2="711.0" y2="70.0" stroke="currentColor" stroke-width="1.6"/><polygon points="720.0,70.0 711.0,74.0 711.0,66.0" fill="currentColor"/>
+<text x="726.0" y="70.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">V</text>
+<line x1="420.0" y1="70.0" x2="533.7" y2="111.4" stroke="#2f6bff" stroke-width="2.4"/><polygon points="542.2,114.5 532.3,115.2 535.1,107.6" fill="#2f6bff"/>
+<line x1="542.2" y1="114.5" x2="600.1" y2="197.2" stroke="#d9822b" stroke-width="2.4"/><polygon points="605.3,204.6 596.8,199.5 603.4,194.9" fill="#d9822b"/>
+<line x1="420.0" y1="70.0" x2="598.0" y2="199.3" stroke="#8e4ec6" stroke-width="2.0" stroke-dasharray="6 4"/><polygon points="605.3,204.6 595.6,202.6 600.4,196.0" fill="#8e4ec6"/>
+<text x="487.1" y="80.2" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-style="italic">I1</text>
+<text x="585.7" y="151.5" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-style="italic">I2</text>
+<text x="496.6" y="149.3" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-style="italic">I</text>
+<text x="580.0" y="30.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(b) Different X/R: currents apart</text>
+<text x="580.0" y="270.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">|I| &lt; |I1| + |I2|</text>
+<text x="580.0" y="285.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">more current, more copper loss</text>
+</svg>

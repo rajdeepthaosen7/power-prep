@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" viewBox="0 0 900 250">
+<rect x="25.0" y="60.0" width="78.0" height="130.0" rx="0" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.25"/>
+<rect x="43.0" y="82.0" width="42.0" height="86.0" rx="0" stroke="currentColor" stroke-width="1.2" fill="none"/>
+<rect x="21.0" y="92.0" width="26.0" height="66.0" rx="0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.35"/>
+<text x="34.0" y="125.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">A</text>
+<polyline points="34.0,72.0 94.0,72.0 94.0,178.0 34.0,178.0" fill="none" stroke="#e5484d" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="4 3"/>
+<text x="75.0" y="46.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">ΦA</text>
+<text x="94.0" y="200.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">return</text>
+<rect x="117.0" y="60.0" width="78.0" height="130.0" rx="0" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.25"/>
+<rect x="135.0" y="82.0" width="42.0" height="86.0" rx="0" stroke="currentColor" stroke-width="1.2" fill="none"/>
+<rect x="113.0" y="92.0" width="26.0" height="66.0" rx="0" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.35"/>
+<text x="126.0" y="125.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">B</text>
+<polyline points="126.0,72.0 186.0,72.0 186.0,178.0 126.0,178.0" fill="none" stroke="#d9822b" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="4 3"/>
+<text x="167.0" y="46.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-style="italic">ΦB</text>
+<text x="186.0" y="200.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">return</text>
+<rect x="209.0" y="60.0" width="78.0" height="130.0" rx="0" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.25"/>
+<rect x="227.0" y="82.0" width="42.0" height="86.0" rx="0" stroke="currentColor" stroke-width="1.2" fill="none"/>
+<rect x="205.0" y="92.0" width="26.0" height="66.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.35"/>
+<text x="218.0" y="125.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">C</text>
+<polyline points="218.0,72.0 278.0,72.0 278.0,178.0 218.0,178.0" fill="none" stroke="#2f6bff" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="4 3"/>
+<text x="259.0" y="46.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-style="italic">ΦC</text>
+<text x="278.0" y="200.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">return</text>
+<text x="155.0" y="222.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(a) Bank: three single-phase units,</text>
+<text x="155.0" y="237.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">each with its own return limb</text>
+<line x1="455.0" y1="128.0" x2="455.0" y2="50.0" stroke="#8a8f98" stroke-width="9"/>
+<circle cx="455.0" cy="50.0" r="22.0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.35"/>
+<text x="455.0" y="50.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">A</text>
+<line x1="455.0" y1="128.0" x2="387.5" y2="167.0" stroke="#8a8f98" stroke-width="9"/>
+<circle cx="387.5" cy="167.0" r="22.0" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.35"/>
+<text x="387.5" y="167.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">B</text>
+<line x1="455.0" y1="128.0" x2="522.5" y2="167.0" stroke="#8a8f98" stroke-width="9"/>
+<circle cx="522.5" cy="167.0" r="22.0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.35"/>
+<text x="522.5" y="167.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">C</text>
+<circle cx="455.0" cy="128.0" r="15.0" stroke="currentColor" stroke-width="1.6" fill="#ffffff" fill-opacity="0.0" stroke-dasharray="4 3"/>
+<text x="475.0" y="106.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">shared limb?</text>
+<text x="455.0" y="222.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(b) Seen from above: the shared limb would</text>
+<text x="455.0" y="237.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">carry ΦA + ΦB + ΦC = 0, so leave it out</text>
+<rect x="640.0" y="60.0" width="240.0" height="130.0" rx="0" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.25"/>
+<rect x="670.0" y="84.0" width="75.0" height="82.0" rx="0" stroke="currentColor" stroke-width="1.2" fill="none"/>
+<rect x="775.0" y="84.0" width="75.0" height="82.0" rx="0" stroke="currentColor" stroke-width="1.2" fill="none"/>
+<rect x="631.0" y="92.0" width="48.0" height="66.0" rx="0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.35"/>
+<text x="655.0" y="125.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">A</text>
+<rect x="736.0" y="92.0" width="48.0" height="66.0" rx="0" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.35"/>
+<text x="760.0" y="125.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">B</text>
+<rect x="841.0" y="92.0" width="48.0" height="66.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.35"/>
+<text x="865.0" y="125.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">C</text>
+<text x="760.0" y="222.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(c) Three-phase core: three limbs,</text>
+<text x="760.0" y="237.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">no return limb, about 15 % less iron</text>
+</svg>

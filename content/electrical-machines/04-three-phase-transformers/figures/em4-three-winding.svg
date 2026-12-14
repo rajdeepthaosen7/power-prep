@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" viewBox="0 0 760 270">
+<rect x="60.0" y="40.0" width="16.0" height="180.0" rx="0" stroke="#8a8f98" stroke-width="1" fill="#8a8f98" fill-opacity="0.3"/>
+<rect x="46.0" y="48.0" width="44.0" height="52.0" rx="0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.3"/>
+<text x="100.0" y="74.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">1 primary</text>
+<rect x="46.0" y="110.0" width="44.0" height="50.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.3"/>
+<text x="100.0" y="135.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">2 secondary</text>
+<rect x="46.0" y="170.0" width="44.0" height="42.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.3"/>
+<text x="100.0" y="191.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">3 tertiary (Δ)</text>
+<text x="110.0" y="250.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(a) Three windings</text>
+<text x="110.0" y="265.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">on the same limb</text>
+<line x1="290.0" y1="60.0" x2="344.0" y2="76.5" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="344.0,76.5 349.2,85.4 360.4,74.2 363.6,89.8 374.8,78.6 378.0,94.2 389.2,83.0 392.4,98.6 403.6,87.4 406.8,103.0 416.0,98.5" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="416.0" y1="98.5" x2="470.0" y2="115.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="374.0" y="109.5" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic" font-weight="600">Z1</text>
+<circle cx="290.0" cy="60.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="280.0" y="60.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#e5484d">terminal 1</text>
+<line x1="650.0" y1="60.0" x2="596.0" y2="76.5" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="596.0,76.5 586.8,72.0 583.6,87.6 572.4,76.4 569.2,92.0 558.0,80.8 554.8,96.4 543.6,85.2 540.4,100.8 529.2,89.6 524.0,98.5" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="524.0" y1="98.5" x2="470.0" y2="115.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="566.0" y="109.5" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-style="italic" font-weight="600">Z2</text>
+<circle cx="650.0" cy="60.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="660.0" y="60.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">terminal 2</text>
+<line x1="470.0" y1="210.0" x2="470.0" y2="181.5" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="470.0,181.5 477.0,177.7 463.0,173.9 477.0,170.1 463.0,166.3 477.0,162.5 463.0,158.7 477.0,154.9 463.0,151.1 477.0,147.3 470.0,143.5" fill="none" stroke="#1f9d55" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="470.0" y1="143.5" x2="470.0" y2="115.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="494.0" y="162.5" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-style="italic" font-weight="600">Z3</text>
+<circle cx="470.0" cy="210.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="482.0" y="210.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">terminal 3</text>
+<circle cx="470.0" cy="115.0" r="3.5" fill="currentColor"/>
+<text x="470.0" y="250.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(b) Star equivalent: a test between terminals 1 and 2 (3 open) sees Z1 + Z2</text>
+</svg>
