@@ -125,6 +125,7 @@ chapters:
     dir: 10-two-port
     topics:
       - {slug: ec10-parameters, name: "Two-port parameters", note: 01-two-port-parameters.md}
+      - {slug: ec10-conversions, name: "Conversions and interconnections", note: 02-conversions-interconnections.md}
     name: Two-port networks
     sort: 10
     description: z, y, h and ABCD parameters, conversions and interconnections.

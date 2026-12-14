@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" viewBox="0 0 760 256">
+<line x1="80.0" y1="70.0" x2="125.0" y2="70.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="125.0" y1="70.0" x2="173.0" y2="70.0" stroke="#e5484d" stroke-width="1.6"/><line x1="217.0" y1="70.0" x2="265.0" y2="70.0" stroke="#e5484d" stroke-width="1.6"/><rect x="173.0" y="62.0" width="44.0" height="16.0" rx="3" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.12"/><text x="195.0" y="53.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">Yc</text>
+<line x1="265.0" y1="70.0" x2="310.0" y2="70.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="125.0" y1="70.0" x2="125.0" y2="105.0" stroke="#e5484d" stroke-width="1.6"/><line x1="125.0" y1="145.0" x2="125.0" y2="180.0" stroke="#e5484d" stroke-width="1.6"/><rect x="117.0" y="105.0" width="16.0" height="40.0" rx="3" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.12"/><text x="138.0" y="125.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-style="italic">Ya</text>
+<line x1="265.0" y1="70.0" x2="265.0" y2="105.0" stroke="#8a8f98" stroke-width="1.6"/><line x1="265.0" y1="145.0" x2="265.0" y2="180.0" stroke="#8a8f98" stroke-width="1.6"/><rect x="257.0" y="105.0" width="16.0" height="40.0" rx="3" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.12"/><text x="278.0" y="125.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8a8f98" font-style="italic">Yb</text>
+<line x1="80.0" y1="180.0" x2="310.0" y2="180.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="125.0" cy="70.0" r="3.5" fill="currentColor"/>
+<circle cx="125.0" cy="180.0" r="3.5" fill="currentColor"/>
+<circle cx="265.0" cy="70.0" r="3.5" fill="currentColor"/>
+<circle cx="265.0" cy="180.0" r="3.5" fill="currentColor"/>
+<circle cx="76.0" cy="70.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<circle cx="76.0" cy="180.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<circle cx="314.0" cy="70.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<circle cx="314.0" cy="180.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="195.0" y="24.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">(a) port 2 SHORTED (V2 = 0), apply V1</text>
+<text x="67.6" y="88.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text><text x="67.6" y="162.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text><text x="62.0" y="125.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff" font-style="italic">V1</text>
+<line x1="314.0" y1="74.0" x2="314.0" y2="176.0" stroke="#1f9d55" stroke-width="3"/>
+<text x="322.0" y="125.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">short</text>
+<line x1="144.0" y1="86.0" x2="193.0" y2="86.0" stroke="#e5484d" stroke-width="1.6"/><polygon points="200.0,86.0 193.0,89.2 193.0,82.8" fill="#e5484d"/>
+<text x="172.0" y="100.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">Yc·V1</text>
+<line x1="350.0" y1="66.0" x2="329.0" y2="66.0" stroke="#2f6bff" stroke-width="1.6" stroke-dasharray="6 4"/><polygon points="322.0,66.0 329.0,62.9 329.0,69.2" fill="#2f6bff"/>
+<text x="354.0" y="54.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">I2 (counted inward)</text>
+<text x="277.0" y="166.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">V = 0</text>
+<text x="195.0" y="222.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Y11 = I1 / V1 = Ya + Yc</text>
+<text x="195.0" y="237.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Y21 = I2 / V1 = −Yc  (the current really comes OUT)</text>
+<line x1="440.0" y1="70.0" x2="485.0" y2="70.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="485.0" y1="70.0" x2="533.0" y2="70.0" stroke="#e5484d" stroke-width="1.6"/><line x1="577.0" y1="70.0" x2="625.0" y2="70.0" stroke="#e5484d" stroke-width="1.6"/><rect x="533.0" y="62.0" width="44.0" height="16.0" rx="3" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.12"/><text x="555.0" y="53.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">Yc</text>
+<line x1="625.0" y1="70.0" x2="670.0" y2="70.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="485.0" y1="70.0" x2="485.0" y2="105.0" stroke="#8a8f98" stroke-width="1.6"/><line x1="485.0" y1="145.0" x2="485.0" y2="180.0" stroke="#8a8f98" stroke-width="1.6"/><rect x="477.0" y="105.0" width="16.0" height="40.0" rx="3" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.12"/><text x="498.0" y="125.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8a8f98" font-style="italic">Ya</text>
+<line x1="625.0" y1="70.0" x2="625.0" y2="105.0" stroke="#e5484d" stroke-width="1.6"/><line x1="625.0" y1="145.0" x2="625.0" y2="180.0" stroke="#e5484d" stroke-width="1.6"/><rect x="617.0" y="105.0" width="16.0" height="40.0" rx="3" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.12"/><text x="638.0" y="125.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-style="italic">Yb</text>
+<line x1="440.0" y1="180.0" x2="670.0" y2="180.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="485.0" cy="70.0" r="3.5" fill="currentColor"/>
+<circle cx="485.0" cy="180.0" r="3.5" fill="currentColor"/>
+<circle cx="625.0" cy="70.0" r="3.5" fill="currentColor"/>
+<circle cx="625.0" cy="180.0" r="3.5" fill="currentColor"/>
+<circle cx="436.0" cy="70.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<circle cx="436.0" cy="180.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<circle cx="674.0" cy="70.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<circle cx="674.0" cy="180.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="555.0" y="24.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">(b) port 1 SHORTED (V1 = 0), apply V2</text>
+<text x="682.4" y="88.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text><text x="682.4" y="162.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text><text x="688.0" y="125.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-style="italic">V2</text>
+<line x1="436.0" y1="74.0" x2="436.0" y2="176.0" stroke="#1f9d55" stroke-width="3"/>
+<text x="428.0" y="125.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#1f9d55">short</text>
+<line x1="606.0" y1="86.0" x2="557.0" y2="86.0" stroke="#e5484d" stroke-width="1.6"/><polygon points="550.0,86.0 557.0,82.8 557.0,89.2" fill="#e5484d"/>
+<text x="578.0" y="100.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">Yc·V2</text>
+<text x="497.0" y="166.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">V = 0</text>
+<text x="555.0" y="222.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Y22 = I2 / V2 = Yb + Yc</text>
+<text x="555.0" y="237.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Y12 = I1 / V2 = −Yc</text>
+</svg>

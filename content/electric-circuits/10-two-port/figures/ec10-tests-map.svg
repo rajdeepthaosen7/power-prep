@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 412">
+<text x="250.0" y="20.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">test 1</text>
+<text x="560.0" y="20.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">test 2</text>
+<text x="40.0" y="65.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="bold">Z</text>
+<rect x="170.0" y="40.0" width="80.0" height="50.0" rx="5" stroke="currentColor" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.08"/>
+<line x1="136.0" y1="50.0" x2="170.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="136.0" y1="80.0" x2="170.0" y2="80.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="136.0" y1="50.0" x2="136.0" y2="54.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="136.0" y1="76.0" x2="136.0" y2="80.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="136.0" cy="65.0" r="11.0" stroke="#e5484d" stroke-width="1.6" fill="none"/>
+<text x="136.0" y="65.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">~</text>
+<line x1="284.0" y1="50.0" x2="250.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="284.0" y1="80.0" x2="250.0" y2="80.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="284.0" cy="50.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<circle cx="284.0" cy="80.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="292.0" y="65.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#d9822b">open</text>
+<text x="210.0" y="65.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">Z11, Z21</text>
+<rect x="480.0" y="40.0" width="80.0" height="50.0" rx="5" stroke="currentColor" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.08"/>
+<line x1="446.0" y1="50.0" x2="480.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="446.0" y1="80.0" x2="480.0" y2="80.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="446.0" cy="50.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<circle cx="446.0" cy="80.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="438.0" y="65.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#d9822b">open</text>
+<line x1="594.0" y1="50.0" x2="560.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="594.0" y1="80.0" x2="560.0" y2="80.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="594.0" y1="50.0" x2="594.0" y2="54.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="594.0" y1="76.0" x2="594.0" y2="80.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="594.0" cy="65.0" r="11.0" stroke="#e5484d" stroke-width="1.6" fill="none"/>
+<text x="594.0" y="65.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">~</text>
+<text x="520.0" y="65.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">Z12, Z22</text>
+<line x1="20.0" y1="110.0" x2="680.0" y2="110.0" stroke="#8a8f98" stroke-width="0.8" stroke-dasharray="3 4"/>
+<text x="40.0" y="150.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="bold">Y</text>
+<rect x="170.0" y="125.0" width="80.0" height="50.0" rx="5" stroke="currentColor" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.08"/>
+<line x1="136.0" y1="135.0" x2="170.0" y2="135.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="136.0" y1="165.0" x2="170.0" y2="165.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="136.0" y1="135.0" x2="136.0" y2="139.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="136.0" y1="161.0" x2="136.0" y2="165.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="136.0" cy="150.0" r="11.0" stroke="#e5484d" stroke-width="1.6" fill="none"/>
+<text x="136.0" y="150.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">~</text>
+<line x1="284.0" y1="135.0" x2="250.0" y2="135.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="284.0" y1="165.0" x2="250.0" y2="165.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="284.0" y1="135.0" x2="284.0" y2="165.0" stroke="#1f9d55" stroke-width="3"/>
+<text x="290.0" y="150.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">short</text>
+<text x="210.0" y="150.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">Y11, Y21</text>
+<rect x="480.0" y="125.0" width="80.0" height="50.0" rx="5" stroke="currentColor" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.08"/>
+<line x1="446.0" y1="135.0" x2="480.0" y2="135.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="446.0" y1="165.0" x2="480.0" y2="165.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="446.0" y1="135.0" x2="446.0" y2="165.0" stroke="#1f9d55" stroke-width="3"/>
+<text x="440.0" y="150.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#1f9d55">short</text>
+<line x1="594.0" y1="135.0" x2="560.0" y2="135.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="594.0" y1="165.0" x2="560.0" y2="165.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="594.0" y1="135.0" x2="594.0" y2="139.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="594.0" y1="161.0" x2="594.0" y2="165.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="594.0" cy="150.0" r="11.0" stroke="#e5484d" stroke-width="1.6" fill="none"/>
+<text x="594.0" y="150.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">~</text>
+<text x="520.0" y="150.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">Y12, Y22</text>
+<line x1="20.0" y1="195.0" x2="680.0" y2="195.0" stroke="#8a8f98" stroke-width="0.8" stroke-dasharray="3 4"/>
+<text x="40.0" y="235.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="bold">h</text>
+<rect x="170.0" y="210.0" width="80.0" height="50.0" rx="5" stroke="currentColor" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.08"/>
+<line x1="136.0" y1="220.0" x2="170.0" y2="220.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="136.0" y1="250.0" x2="170.0" y2="250.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="136.0" y1="220.0" x2="136.0" y2="224.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="136.0" y1="246.0" x2="136.0" y2="250.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="136.0" cy="235.0" r="11.0" stroke="#e5484d" stroke-width="1.6" fill="none"/>
+<text x="136.0" y="235.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">~</text>
+<line x1="284.0" y1="220.0" x2="250.0" y2="220.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="284.0" y1="250.0" x2="250.0" y2="250.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="284.0" y1="220.0" x2="284.0" y2="250.0" stroke="#1f9d55" stroke-width="3"/>
+<text x="290.0" y="235.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">short</text>
+<text x="210.0" y="235.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">h11, h21</text>
+<rect x="480.0" y="210.0" width="80.0" height="50.0" rx="5" stroke="currentColor" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.08"/>
+<line x1="446.0" y1="220.0" x2="480.0" y2="220.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="446.0" y1="250.0" x2="480.0" y2="250.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="446.0" cy="220.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<circle cx="446.0" cy="250.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="438.0" y="235.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#d9822b">open</text>
+<line x1="594.0" y1="220.0" x2="560.0" y2="220.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="594.0" y1="250.0" x2="560.0" y2="250.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="594.0" y1="220.0" x2="594.0" y2="224.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="594.0" y1="246.0" x2="594.0" y2="250.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="594.0" cy="235.0" r="11.0" stroke="#e5484d" stroke-width="1.6" fill="none"/>
+<text x="594.0" y="235.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">~</text>
+<text x="520.0" y="235.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">h12, h22</text>
+<line x1="20.0" y1="280.0" x2="680.0" y2="280.0" stroke="#8a8f98" stroke-width="0.8" stroke-dasharray="3 4"/>
+<text x="40.0" y="320.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="bold">ABCD</text>
+<rect x="170.0" y="295.0" width="80.0" height="50.0" rx="5" stroke="currentColor" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.08"/>
+<line x1="136.0" y1="305.0" x2="170.0" y2="305.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="136.0" y1="335.0" x2="170.0" y2="335.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="136.0" y1="305.0" x2="136.0" y2="309.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="136.0" y1="331.0" x2="136.0" y2="335.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="136.0" cy="320.0" r="11.0" stroke="#e5484d" stroke-width="1.6" fill="none"/>
+<text x="136.0" y="320.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">~</text>
+<line x1="284.0" y1="305.0" x2="250.0" y2="305.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="284.0" y1="335.0" x2="250.0" y2="335.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="284.0" cy="305.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<circle cx="284.0" cy="335.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="292.0" y="320.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#d9822b">open</text>
+<text x="210.0" y="320.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">A, C</text>
+<rect x="480.0" y="295.0" width="80.0" height="50.0" rx="5" stroke="currentColor" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.08"/>
+<line x1="446.0" y1="305.0" x2="480.0" y2="305.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="446.0" y1="335.0" x2="480.0" y2="335.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="446.0" y1="305.0" x2="446.0" y2="309.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="446.0" y1="331.0" x2="446.0" y2="335.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="446.0" cy="320.0" r="11.0" stroke="#e5484d" stroke-width="1.6" fill="none"/>
+<text x="446.0" y="320.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">~</text>
+<line x1="594.0" y1="305.0" x2="560.0" y2="305.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="594.0" y1="335.0" x2="560.0" y2="335.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="594.0" y1="305.0" x2="594.0" y2="335.0" stroke="#1f9d55" stroke-width="3"/>
+<text x="600.0" y="320.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">short</text>
+<text x="520.0" y="320.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">B, D</text>
+<text x="350.0" y="395.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">red ~ = the port we drive;  open = no current (I = 0);  short = no voltage (V = 0)</text>
+</svg>
