@@ -1,0 +1,12 @@
+title: Exam strategy for GATE EE and BHEL ET
+lines:
+  - The Exam strategy page has two new tabs, GATE EE and BHEL ET, next to the three APSC exams.
+  - "GATE: marks per subject in every paper from 2020 to 2026, how many GATE 1-mark and 2-mark questions are written here, and what is still missing."
+  - "BHEL: the test pattern (240 questions in 150 minutes), a plan for each part, and the portal's gaps."
+links:
+  - page: /strategy?exam=gate
+    label: GATE EE strategy
+  - page: /strategy?exam=bhel
+    label: BHEL ET strategy
+prs: []
+web_prs: [40]
