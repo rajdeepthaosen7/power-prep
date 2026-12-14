@@ -29,12 +29,14 @@ chapters:
     dir: 02-diode-rectifiers
     topics:
       - {slug: pe2-single-phase, name: "Single-phase diode rectifiers", note: 01-single-phase-rectifiers.md}
-      - {slug: pe2-three-phase, name: "Three-phase diode rectifiers", note: 02-three-phase-rectifiers.md}
+      - {slug: pe2-l-battery, name: "Diode with an inductor or a battery; which diodes conduct", note: 02-diode-l-battery.md}
+      - {slug: pe2-three-phase, name: "Three-phase diode rectifiers", note: 03-three-phase-rectifiers.md}
     name: Diode rectifiers
     sort: 2
-    description: Single-phase and three-phase diode rectifiers with R, L and battery loads, input power factor, diode circuit states.
-    legacy_topics: [diode-rectifiers-with-r-load-338, diode-rectifiers-with-l-load-130, diode-rectifiers-battery-charging-187,
-                    diode-rectifiers-input-power-factor-307, diode-switch-circuit-states-352]
+    description: Single-phase and three-phase diode rectifiers with R, L and battery loads, input power factor, overlap, diode circuit states.
+    # these earlier topics are fully replaced by the topics above; their questions are re-tagged by the content files
+    retire_legacy_topics: [diode-rectifiers-with-r-load-338, diode-rectifiers-with-l-load-130, diode-rectifiers-battery-charging-187,
+                           diode-rectifiers-input-power-factor-307, diode-switch-circuit-states-352]
 
   - slug: controlled-rectifiers
 

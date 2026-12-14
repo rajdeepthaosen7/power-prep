@@ -1,0 +1,316 @@
+# Power Electronics Chapter 2 PYQs, part 1: single-phase diode rectifiers.
+# Exam questions keep their original wording. "status": OFFICIAL_KEY | TWO_SOURCES | UNVERIFIED (solved by us).
+
+- key: forest-2025-88
+  topic: pe2-single-phase
+  sources: [{code: FOREST-2025, q: "88"}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    In half-wave rectifier, if the supply frequency is 60 Hz, then what is the AC ripple at output?
+  options:
+    - {label: A, md: "60 Hz", correct: true}
+    - {label: B, md: "30 Hz"}
+    - {label: C, md: "15 Hz"}
+    - {label: D, md: "0 Hz"}
+  solution: |
+    **Idea used:** see *Single-phase diode rectifiers → Ripple frequency*, Worked example 2, which is this question. A half-wave output has one hump per supply cycle, so it repeats at the supply frequency.
+
+    **Answer: (A) 60 Hz.** *(Our solution.)* A full-wave rectifier would give 120 Hz.
+
+- key: aephe-2024-55
+  topic: pe2-single-phase
+  sources: [{code: AEPHE-2024, q: "55"}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A half-wave rectifier with silicon diode produces (peak) maximum load current of 40 mA through a 1200 Ω resistor. If the voltage drop across the diode is 0.7 V, the PIV of the diode will be
+  options:
+    - {label: A, md: "48.7 V", correct: true}
+    - {label: B, md: "48 V"}
+    - {label: C, md: "24 V"}
+    - {label: D, md: "50 V"}
+  solution: |
+    **Idea used:** see *Single-phase diode rectifiers → Peak inverse voltage (PIV)*, Worked example 1, which is this question.
+
+    1. Peak load voltage $= 0.04\times1200 = 48$ V.
+    2. Supply peak $= 48 + 0.7 = 48.7$ V.
+    3. In the negative half the diode blocks the whole supply: PIV $= V_m = 48.7$ V.
+
+    **Note:** our copy of the paper reads 50 mA, which fits no option (it would give 60.7 V). The options fit 40 mA, so we have written 40 mA.
+
+    **Answer: (A) 48.7 V.** *(Our solution.)*
+
+- key: gate-2017-2-48
+  topic: pe2-single-phase
+  sources:
+    - {code: GATE-2017_2, q: "48", marks: 2, primary: true}
+    - {code: JEPHE-2025, q: "12"}
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    In the circuit shown in the figure, the diode used is ideal. The input power factor is ______. (Give the answer up to two decimal places.)
+
+    ![An ac source 100 sin(100πt) V feeds a 10 Ω resistor through an ideal diode, all in series.](fig:q-gate2017-2-48)
+  nat: {min: 0.70, max: 0.71}
+  options:
+    - {label: A, md: "0.707", correct: true}
+    - {label: B, md: "0.89"}
+    - {label: C, md: "1.0"}
+    - {label: D, md: "zero"}
+  solution: |
+    **Idea used:** see *Single-phase diode rectifiers → Input power factor*, Worked example 3, which is this question. Power factor = real power / (rms voltage × rms current).
+
+    1. $P = V_m^2/4R = 100^2/40 = 250$ W.
+    2. $I_s = V_m/2R = 5$ A; $S = (100/\sqrt2)\times5 = 353.6$ VA.
+    3. pf $= 250/353.6 = 0.707$.
+
+    **Asked before (APSC):** APSC JE (PHE) 2025 Q12 asks the same circuit as an MCQ with options 0.707, 0.89, 1.0 and zero.
+
+    **Answer: 0.71** (option A in the APSC paper). *(Our solution.)*
+
+- key: jmaegcl-2023-93
+  topic: pe2-single-phase
+  sources: [{code: JMAEGCL-2023, q: "93"}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    An AC voltage wave represented by V=322 sin 314t is rectified to DC voltage by a bridge rectifier. Calculate the average output DC voltage in volts across the load.
+  options:
+    - {label: A, md: "230"}
+    - {label: B, md: "335"}
+    - {label: C, md: "205", correct: true}
+    - {label: D, md: "102"}
+  solution: |
+    **Idea used:** see *Single-phase diode rectifiers → Full-wave average and rms output*, Worked example 4, which is this question.
+
+    $V_{dc} = 2V_m/\pi = 2\times322/\pi = 205$ V.
+
+    **Trap:** 230 V is the rms value of the supply; 102 V is the half-wave value.
+
+    **Answer: (C) 205.** *(Our solution.)*
+
+- key: gate-2004-28
+  topic: pe2-single-phase
+  sources: [{code: GATE-2004, q: "28", marks: 1}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A full-wave rectifier uses a centre-tapped transformer 230 V / 50–0–50 V and two diodes D1 and D2, fed from 230 V, 50 Hz. The peak reverse voltage across the diodes D1 and D2 is
+  options:
+    - {label: A, md: "$100\\sqrt2$ V", correct: true}
+    - {label: B, md: "100 V"}
+    - {label: C, md: "$50\\sqrt2$ V"}
+    - {label: D, md: "50 V"}
+  solution: |
+    **Idea used:** see *Single-phase diode rectifiers → PIV: centre-tap against bridge*, Worked example 6, which is this question. The off diode sees the whole secondary.
+
+    PIV $= 2V_m = 2\times50\sqrt2 = 100\sqrt2$ V.
+
+    **Trap:** $50\sqrt2$ V is the PIV of a bridge diode.
+
+    **Answer: (A).** *(Our solution.)*
+
+- key: gate-2022-32
+  topic: pe2-single-phase
+  sources: [{code: GATE-2022, q: "32", marks: 1}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A single-phase full-bridge diode rectifier feeds a resistive load of 50 Ω from a 200 V, 50 Hz single phase AC supply. If the diodes are ideal, then the active power, in watts, drawn by the load is ______ (round off to nearest integer).
+  nat: {min: 800, max: 800}
+  options:
+    - {label: A, md: "400"}
+    - {label: B, md: "648"}
+    - {label: C, md: "720"}
+    - {label: D, md: "800", correct: true}
+  solution: |
+    **Idea used:** see *Single-phase diode rectifiers → Full-wave average and rms output*, Worked example 5, which is this question. A full-wave output has the same rms as the input.
+
+    $P = 200^2/50 = 800$ W.
+
+    **Trap:** using the average voltage (180 V) gives 648 W, only the dc part of the power.
+
+    **Answer: 800.** *(Our solution.)*
+
+- key: aephe-2024-16
+  topic: pe2-single-phase
+  sources: [{code: AEPHE-2024, q: "16"}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A single-phase diode bridge rectifier supplies a highly inductive load. The load current can be assumed to be ripple free. The a.c. supply side current waveform will be
+  options:
+    - {label: A, md: "sinusoidal"}
+    - {label: B, md: "constant d.c."}
+    - {label: C, md: "square", correct: true}
+    - {label: D, md: "triangular"}
+  solution: |
+    **Idea used:** see *Single-phase diode rectifiers → Highly inductive load (constant current)*. The bridge steers a constant current $I_d$ out of the source one way in the positive half and the other way in the negative half: $\pm I_d$, a square wave.
+
+    **Answer: (C) square.** *(Our solution.)*
+
+- key: gate-2020-11
+  topic: pe2-single-phase
+  sources: [{code: GATE-2020, q: "11", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A single-phase, full-bridge diode rectifier fed from a 230 V, 50 Hz sinusoidal source supplies a series combination of finite resistance, R, and a very large inductance, L. The two most dominant frequency components in the source current are:
+  options:
+    - {label: A, md: "50 Hz, 0 Hz"}
+    - {label: B, md: "50 Hz, 100 Hz"}
+    - {label: C, md: "50 Hz, 150 Hz", correct: true}
+    - {label: D, md: "150 Hz, 250 Hz"}
+  solution: |
+    **Idea used:** see *Single-phase diode rectifiers → Harmonics of the square wave*. A very large L makes the load current constant, so the source current is a square wave: only odd harmonics, the $n$th of size $1/n$. Largest: 50 Hz, then 150 Hz.
+
+    **Trap:** 100 Hz is the ripple in the **output voltage**, not in the source current.
+
+    **Answer: (C).** *(Our solution.)*
+
+- key: gate-2014-s1-24
+  topic: pe2-single-phase
+  sources: [{code: GATE-2014, q: S1-Q24, marks: 1}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A single-phase diode bridge rectifier is fed from a 230 V (rms), 50 Hz sinusoidal voltage source and supplies a 10 A constant current source load. If we want to replace the current source with a resistor so that the rms value of the current supplied by the voltage source remains unchanged, the value of the resistance (in ohms) is (assume diodes to be ideal)
+  nat: {min: 23, max: 23}
+  options:
+    - {label: A, md: "11.5"}
+    - {label: B, md: "20.7"}
+    - {label: C, md: "23", correct: true}
+    - {label: D, md: "32.5"}
+  solution: |
+    **Idea used:** see *Single-phase diode rectifiers → Highly inductive load (constant current)*, Worked example 7, which is this question.
+
+    1. Square-wave source current of ±10 A: rms 10 A.
+    2. With a resistor, the source current is a sine of rms $230/R$. Set $230/R = 10$: $R = 23$ Ω.
+
+    **Trap:** matching the **average** current instead of the rms.
+
+    **Answer: 23.** *(Our solution.)*
+
+- key: gate-2017-1-53
+  topic: pe2-single-phase
+  sources: [{code: GATE-2017_1, q: "53", marks: 2}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 3
+  status: UNVERIFIED
+  stem: |
+    The figure below shows an uncontrolled diode bridge rectifier supplied from a 220 V, 50 Hz, 1-phase ac source. The load draws a constant current $I_o$ = 14 A. The conduction angle of the diode D$_1$ in degrees (rounded off to two decimal places) is ______.
+
+    ![A 220 V, 50 Hz source with L_s = 10 mH in series feeds a diode bridge (D1 and D4 on one leg, D3 and D2 on the other); the dc side carries a constant current I_o = 14 A.](fig:q-gate2017-1-53)
+  nat: {min: 223.5, max: 225}
+  options:
+    - {label: A, md: "180.00"}
+    - {label: B, md: "202.08"}
+    - {label: C, md: "224.17", correct: true}
+    - {label: D, md: "245.67"}
+  solution: |
+    **Idea used:** see *Single-phase diode rectifiers → Source inductance: overlap*, Worked example 8, which is this question. The source inductance makes all four diodes conduct together for an overlap angle $\mu$, so each diode conducts for $180° + \mu$.
+
+    1. $\omega L_s = 3.1416$ Ω; $V_m = 311.13$ V.
+    2. $\cos\mu = 1 - 2\times3.1416\times14/311.13 = 0.7173$, $\mu = 44.17°$.
+    3. Conduction angle $= 180° + 44.17° = 224.17°$.
+
+    **Trap:** 180° is the answer only without source inductance.
+
+    **Answer: about 224.17.** *(Our solution.)*
+
+- key: gate-2017-2-12
+  topic: pe2-single-phase
+  sources: [{code: GATE-2017_2, q: "12", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    In the circuit shown, the diodes are ideal, the inductance is small, and $I_0 \ne 0$. Which one of the following statements is true?
+
+    ![Half-wave rectifier with source inductance and freewheeling diode](fig:q-gate2017-2-12)
+
+    (In words: an AC source in series with a small inductance feeds diode D$_1$; a freewheeling diode D$_2$ is across the load, and the load is a constant current $I_0$.)
+  options:
+    - {label: A, md: "D$_1$ conducts for greater than 180° and D$_2$ conducts for greater than 180°.", correct: true}
+    - {label: B, md: "D$_2$ conducts for more than 180° and D$_1$ conducts for 180°."}
+    - {label: C, md: "D$_1$ conducts for 180° and D$_2$ conducts for 180°."}
+    - {label: D, md: "D$_1$ conducts for more than 180° and D$_2$ conducts for 180°."}
+  solution: |
+    **Idea used:** see *Single-phase diode rectifiers → Source inductance: overlap* (last paragraph). The inductance stops the current in either diode changing suddenly, so each hand-over between D$_1$ and D$_2$ takes an overlap during which both conduct.
+
+    1. At 180° the supply turns negative: D$_2$ starts, but D$_1$'s current falls to zero only gradually, so D$_1$ conducts beyond 180°.
+    2. At 360° the supply turns positive: D$_1$ starts, but its current rises gradually, so D$_2$ also conducts beyond its 180°.
+
+    **Trap:** (C) is true only with zero source inductance.
+
+    **Answer: (A).** *(Our solution.)*
+
+- key: gate-2026-34
+  topic: pe2-single-phase
+  sources: [{code: GATE-2026, q: "34", marks: 1}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    Consider the circuit shown. Assume that the diode D is ideal. The supply voltage $v_s = 325\sin(2\pi 50 t)$ V, $L = 500\ \mu$H, and $R = 10\ \Omega$. The peak diode current (in amperes) is ______ (Round off to one decimal place)
+
+    ![Half-wave rectifier with RL load](fig:q-gate2026-34)
+
+    (In words: a half-wave rectifier: $v_s$ → diode D → $L$ → $R$, all in series.)
+  nat: {min: 32.3, max: 32.6}
+  options:
+    - {label: A, md: "16.3"}
+    - {label: B, md: "23.0"}
+    - {label: C, md: "32.5", correct: true}
+    - {label: D, md: "65.0"}
+  solution: |
+    **Idea used:** see *Single-phase diode rectifiers → R–L load and the freewheeling diode*: compare $\omega L$ with $R$ first.
+
+    1. $\omega L = 314\times0.0005 = 0.157$ Ω, only 1.6 % of $R$: the circuit is almost a resistor.
+    2. $|Z| = \sqrt{10^2 + 0.157^2} \approx 10.001$ Ω, lag about 0.9°.
+    3. Peak current $\approx 325/10.001 = 32.5$ A.
+
+    **Trap:** halving for "half-wave" (16.3): the peak current is set by the peak voltage.
+
+    **Answer: 32.5.** *(Our solution.)*
+
+- key: uto-2025-73
+  topic: pe2-single-phase
+  sources: [{code: UTO-2025, q: "73"}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Arc-back is a phenomenon that occurs in
+  options:
+    - {label: A, md: "cells"}
+    - {label: B, md: "oil transformers"}
+    - {label: C, md: "mercury arc rectifiers", correct: true}
+    - {label: D, md: "oil cylinders"}
+  solution: |
+    **Idea used:** see *Single-phase diode rectifiers → Mercury arc rectifiers and arc-back*. Arc-back is the fault in which the arc of a mercury arc rectifier conducts in the reverse direction, from the cathode to an anode.
+
+    **Answer: (C).** *(Our solution.)*

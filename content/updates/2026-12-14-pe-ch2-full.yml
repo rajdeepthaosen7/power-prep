@@ -1,0 +1,7 @@
+title: "Power Electronics Chapter 2 rewritten: diode rectifiers"
+lines:
+  - Diode rectifiers is now written step by step in three parts (single-phase, a diode with an inductor or a battery, three-phase), with 17 worked examples.
+  - Every APSC and GATE question on the chapter is in it, including 21 questions that were missing, with 9 new figures.
+links:
+  - chapter: power-electronics/diode-rectifiers
+prs: [102]

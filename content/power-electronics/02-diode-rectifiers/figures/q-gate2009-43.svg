@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" viewBox="0 0 500 190">
+<g transform="translate(110,0)"><line x1="60.0" y1="40.0" x2="60.0" y2="89.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="60" cy="105" r="16" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M 51.2 105 q 4.48 -8.8 8.8 0 t 8.8 0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="60.0" y1="121.0" x2="60.0" y2="170.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="-88.0" y="105.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">v<tspan baseline-shift="sub" font-size="10">s</tspan> = 10 sin 100πt</text>
+<line x1="60.0" y1="40.0" x2="120.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="120.0" y1="40.0" x2="148.4" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="161.6" y1="40.0" x2="190.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="148.4,47.7 148.4,32.3 161.6,40.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="161.6" y1="47.7" x2="161.6" y2="32.3" stroke="currentColor" stroke-width="1.8"/>
+<text x="155.0" y="20.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">D</text>
+<line x1="190.0" y1="40.0" x2="250.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="250.0" y1="40.0" x2="250.0" y2="65.0" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 250 65 C 262 67.0, 262 83.0, 250 85.0 C 262 87.0, 262 103.0, 250 105.0 C 262 107.0, 262 123.0, 250 125.0 C 262 127.0, 262 143.0, 250 145.0 " fill="none" stroke="currentColor" stroke-width="1.6"/>
+<line x1="250.0" y1="145.0" x2="250.0" y2="170.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="272.0" y="105.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">L = (0.1/π) H</text>
+<line x1="60.0" y1="170.0" x2="250.0" y2="170.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="128.0" y="24.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="184.0" y="24.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text></g>
+</svg>

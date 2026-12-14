@@ -315,7 +315,7 @@ questions:
     type: NAT
     nat: {min: 57, max: 58}
     difficulty: 2
-    topic: diode-rectifiers-with-l-load-130
+    topic: pe2-three-phase
     stem: |
       A three-phase diode bridge rectifier is feeding a constant DC current of 100 A to a highly inductive load. If three-phase, 415 V,
       50 Hz AC source is supplying to this bridge rectifier then the rms value of the current in each diode, in ampere, is _____________.
