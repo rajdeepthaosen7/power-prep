@@ -51,6 +51,14 @@ public final class BoardView {
 
     public record LinkedCard(int num, String title, String state) {}
 
+    /**
+     * GET /api/board/for?item=C14: the cards a chapter, topic, question or mock page shows, so content links back to
+     * the board. why: ABOUT (the card is about this item), CHAPTER (a topic's chapter card), TOPIC (a card about one
+     * of this chapter's topics) or MENTION (a card that mentions the item). status is the card's column name.
+     */
+    public record ItemCard(int num, String title, String state, String status, String statusColor, String itemCode,
+                           String why) {}
+
     public record Comment(long id, String body, Instant createdAt, Instant editedAt) {}
 
     /** One history line. auto = the site did it by itself (studied, Mixed mock, carried over). */

@@ -363,6 +363,32 @@ public class BoardRepository {
             .param("id", cardId).query(Rows.of(BoardView.Event.class)).list();
     }
 
+    /** See {@link BoardView.ItemCard}: cards about an item, its chapter's card or its topics' cards, then mentions. */
+    List<BoardView.ItemCard> cardsFor(long userId, com.rajdeep.powerprep.ref.RefCode code) {
+        return jdbc.sql("""
+                WITH near AS (
+                    -- a topic's chapter card
+                    SELECT 'C' || c.num AS item, 'CHAPTER' AS why FROM topic t JOIN chapter c ON c.id = t.chapter_id
+                    WHERE :letter = 'T' AND t.num = :num AND c.num IS NOT NULL
+                    UNION ALL
+                    -- a chapter's topic cards
+                    SELECT 'T' || t.num, 'TOPIC' FROM topic t JOIN chapter c ON c.id = t.chapter_id
+                    WHERE :letter = 'C' AND c.num = :num AND t.num IS NOT NULL),
+                found AS (
+                    SELECT b.id, 'ABOUT' AS why, 1 AS rank FROM board_card b WHERE b.user_id = :uid AND b.item_code = :code
+                    UNION ALL
+                    SELECT b.id, n.why, 2 FROM board_card b JOIN near n ON n.item = b.item_code WHERE b.user_id = :uid
+                    UNION ALL
+                    SELECT bm.card_id, 'MENTION', 3 FROM board_mention bm WHERE bm.user_id = :uid AND bm.target = :code),
+                best AS (SELECT DISTINCT ON (id) id, why, rank FROM found ORDER BY id, rank)
+                SELECT b.num, b.title, b.state, s.name AS status, s.color AS status_color, b.item_code, best.why
+                FROM best JOIN board_card b ON b.id = best.id LEFT JOIN board_status s ON s.id = b.status_id
+                ORDER BY best.rank, b.num LIMIT 20""")
+            .param("uid", userId).param("code", code.code()).param("letter", code.code().substring(0, 1))
+            .param("num", code.num())
+            .query(Rows.of(BoardView.ItemCard.class)).list();
+    }
+
     /** Cards (other than {@code exceptCardId}) whose text or comments mention {@code target} (#12 or Q482). */
     List<BoardView.Mention> mentionsOf(long userId, String target, Long exceptCardId) {
         return jdbc.sql("""
