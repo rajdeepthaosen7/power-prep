@@ -1,0 +1,9 @@
+title: New Question bank page
+lines:
+  - Every question in the portal and every question of our past papers is in one list, with its ID, tags and source. Search by words or an ID like Q482, and filter by subject, chapter, exam, paper, marks or state.
+  - A dashboard on top shows how many questions are written, listed or missing, GATE 1-mark, 2-mark and aptitude counts, and where each paper's copy is kept.
+links:
+  - page: /bank
+    label: Question bank
+prs: [88]
+web_prs: [39]
