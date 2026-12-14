@@ -1,84 +1,320 @@
+## Two ways to join elements
+
+Lesson 1 gave two laws. This lesson uses them on the two simplest ways of joining elements: **one after the other** (series) and **side by side** (parallel). Think of water pipes. Pipes joined end to end make one long pipe, and the water has to push through all of them. Pipes joined side by side give the water several roads, and it flows more easily. Every result below is KVL or KCL applied to these two pictures; nothing has to be learnt by heart without its reason.
+
+A reminder of the symbols: $V$ is a voltage (volts, V), $I$ a current (amperes, A), $R$ a resistance (ohms, Ω), and Ohm's law is $V = IR$.
+
+![Series: one current, the voltages add. Parallel: one voltage, the currents add](fig:c2-series-parallel)
+
 ## Series connection
 
-Two or more elements are in **series** when they are joined end to end and **no other branch leaves the joints between them**. Then the same current flows through all of them (KCL at each joint).
+```definition
+Two or more elements are in **series** when they are joined end to end and **no other branch leaves the joints between them**. Then the same current flows through all of them.
+```
 
-For resistors in series:
+**Why the same current?** Look at a joint between two series elements. Only two branches meet there. KCL says (current in) = (current out), so the current that leaves the first element is exactly the current that enters the second. Like water in one pipe with no taps on the way: what goes in at one end comes out at the other.
 
+Be careful with the words "no other branch leaves the joint". If a third wire leaves the joint, some current can escape through it, and the two elements are **not** in series any more, however close they look in the drawing.
+
+**Deriving the series rule.** Let the same current $I$ flow through $R_1, R_2, \dots, R_n$. Each drop is $IR_k$ (Ohm's law). KVL round the loop with the source $V$:
+$$V = IR_1 + IR_2 + \dots + IR_n = I\,(R_1 + R_2 + \dots + R_n)$$
+One resistor $R_{eq}$ that takes the same current from the same $V$ must satisfy $V = IR_{eq}$. Compare the two:
+
+```formula
+**Series:**
 $$R_{eq} = R_1 + R_2 + \dots + R_n$$
+Same current in all; the voltages add: $V = V_1 + V_2 + \dots$
+```
 
-Proof: same current $I$; KVL gives $V = IR_1 + IR_2 + \dots = I(R_1 + R_2 + \dots)$.
+Four facts follow directly, each with its reason:
 
-Facts to remember:
+- $R_{eq}$ is **larger than the largest** resistor, because we add positive numbers to it.
+- $n$ equal resistors $R$ in series give $nR$.
+- With $n$ equal resistors across $V$, the current is $I = V/(nR)$, so each drop is $IR = V/(nR)\times R = V/n$. **The $R$ cancels**: each gets $V/n$ whatever the value of $R$. Halving or doubling every resistor does not change the voltage shares; only the current changes.
+- Power in series: $P = I^2R$ and $I$ is the same for all, so **$P$ is in proportion to $R$**: the **larger** resistor takes more power.
 
-- $R_{eq}$ is **larger than the largest** resistor.
-- $n$ equal resistors $R$ in series: $nR$.
-- Each one takes a voltage in proportion to its resistance (voltage divider, next topic). With $n$ equal resistors across $V$, each gets $V/n$, **whatever the value of $R$**. Halving or doubling every resistor does not change this; only the current changes.
-- Power in series: $P = I^2R \propto R$, so the **larger** resistor takes more power.
-
-**Example 1.** 2 Ω, 3 Ω and 5 Ω in series across 20 V: $R_{eq} = 10$ Ω, $I = 2$ A, voltages 4 V, 6 V, 10 V.
+```example Three resistors in series
+2 Ω, 3 Ω and 5 Ω are in series across 20 V.
+:::given
+$\given{R_1 = 2}$, $\given{R_2 = 3}$, $\given{R_3 = 5}$ Ω; $\given{V = 20}$ V.
+:::find
+$\find{R_{eq}}$, $\find{I}$, each voltage and each power.
+:::step $R_{eq} = 2 + 3 + 5$
+$10\ \Omega$
+:::step $I = V/R_{eq} = 20/10$
+$2$ A
+:::step Voltages $IR$: $2\times2$, $2\times3$, $2\times5$
+$4$ V, $6$ V, $10$ V
+:::step Check KVL: $4 + 6 + 10$
+$20$ V ✓
+:::step Powers $I^2R = 4R$: $4\times2$, $4\times3$, $4\times5$
+$8$ W, $12$ W, $20$ W
+:::answer
+$R_{eq} = 10$ Ω, $I = 2$ A, voltages 4, 6, 10 V, powers 8, 12, 20 W. The 5 Ω takes the biggest voltage and the biggest power, as "power in proportion to $R$" says.
+```
 
 ## Parallel connection
 
-Two or more elements are in **parallel** when they are connected across the **same pair of nodes**. Then they all have the same voltage (KVL).
+```definition
+Two or more elements are in **parallel** when they are connected across the **same pair of nodes**. Then they all have the same voltage.
+```
 
-For resistors in parallel, conductances add:
+**Why the same voltage?** Two elements across the same two nodes form a loop of just two elements. KVL round that loop says their voltages are equal. In the height picture: both elements start at the same height and end at the same height, so both have the same drop.
 
-$$\frac{1}{R_{eq}} = \frac{1}{R_1} + \frac{1}{R_2} + \dots \qquad G_{eq} = G_1 + G_2 + \dots$$
+**Deriving the parallel rule.** Let the common voltage be $V$. Each branch takes $V/R_k$ (Ohm's law). KCL at the top node: the total current $I$ splits into the branches, so
+$$I = \frac{V}{R_1} + \frac{V}{R_2} + \dots = V\left(\frac{1}{R_1} + \frac{1}{R_2} + \dots\right)$$
+One resistor $R_{eq}$ taking the same $I$ at the same $V$ has $I = V/R_{eq}$. Compare the two.
 
-Proof: same voltage $V$; KCL gives $I = V/R_1 + V/R_2 + \dots$
+It helps to name $1/R$. The **conductance** $G = 1/R$ says how easily a branch lets current through. Its unit is the siemens (S); a 4 Ω resistor has $G = 0.25$ S. In conductances the parallel rule is a plain sum.
 
-Facts to remember:
+```formula
+**Parallel:**
+$$\frac{1}{R_{eq}} = \frac{1}{R_1} + \frac{1}{R_2} + \dots \qquad\Longleftrightarrow\qquad G_{eq} = G_1 + G_2 + \dots$$
+Same voltage on all; the currents add: $I = I_1 + I_2 + \dots$
+```
 
-- $R_{eq}$ is **smaller than the smallest** resistor. This alone often kills two options.
-- Two resistors: $R_1 \parallel R_2 = \dfrac{R_1R_2}{R_1 + R_2}$ ("product over sum").
-- $n$ equal resistors $R$ in parallel: $R/n$.
-- $R \parallel 2R = \tfrac23R$, $R \parallel 3R = \tfrac34R$, $R \parallel R = \tfrac12R$.
-- $R \parallel 0 = 0$ (a short across anything shorts it). $R \parallel \infty = R$ (an open branch changes nothing).
-- Power in parallel: $P = V^2/R \propto 1/R$, so the **smaller** resistor takes more power.
+**Two resistors: product over sum.** Put the two fractions over a common denominator:
+$$\frac{1}{R_{eq}} = \frac{1}{R_1} + \frac{1}{R_2} = \frac{R_2 + R_1}{R_1R_2} \quad\Rightarrow\quad R_{eq} = \frac{R_1R_2}{R_1 + R_2}$$
+We write $R_1 \parallel R_2$ for "$R_1$ in parallel with $R_2$". (For three or more, use conductances; product over sum works only for two at a time.)
 
-**Example 2.** $2 \parallel 3 \parallel 6$: $\tfrac12 + \tfrac13 + \tfrac16 = \tfrac{3+2+1}{6} = 1$, so $R_{eq} = 1$ Ω.
+Now the facts, each with its reason:
 
-**Example 3 (taking out a common factor).** $600 \parallel 900 = 300\times(2 \parallel 3) = 300\times\tfrac{6}{5} = 360$ Ω.
+- $R_{eq}$ is **smaller than the smallest** resistor. Reason: $G_{eq}$ is the sum of all the conductances, so it is bigger than the biggest single conductance, which belongs to the smallest resistor. In water terms, opening one more pipe can only let **more** water through. This alone often kills two options.
+- $n$ equal resistors $R$ in parallel: $G_{eq} = n/R$, so $R_{eq} = R/n$.
+- **Ratio shortcuts.** Put $R_2 = kR$ in product over sum: $\dfrac{R\cdot kR}{R + kR} = \dfrac{kR^2}{(1 + k)R} = \dfrac{k}{k + 1}R$. So $R \parallel R = \tfrac12R$, $R \parallel 2R = \tfrac23R$, $R \parallel 3R = \tfrac34R$.
+- $R \parallel 0 = 0$: a plain wire across anything shorts it, since all the current takes the zero-resistance road. $R \parallel \infty = R$: an open branch (infinite resistance) takes no current and changes nothing.
+- Power in parallel: $P = V^2/R$ and $V$ is the same for all, so **$P$ is in proportion to $1/R$**: the **smaller** resistor takes more power. (The opposite of series. Both are true; they just hold a different quantity fixed.)
+
+```formula
+| | Series | Parallel |
+|---|---|---|
+| Same quantity | current | voltage |
+| $n$ equal resistors | $nR$ | $R/n$ |
+| Result is | larger than the largest | smaller than the smallest |
+| Bigger power goes to | the larger $R$ | the smaller $R$ |
+| Shortcuts | | $R \parallel R = \tfrac12R$, $R \parallel 2R = \tfrac23R$, $R \parallel 3R = \tfrac34R$ |
+```
+
+```example Three in parallel, by conductances
+Find $2 \parallel 3 \parallel 6$ (all in Ω).
+:::given
+$\given{2}$, $\given{3}$, $\given{6}$ Ω in parallel.
+:::find
+$\find{R_{eq}}$.
+:::step Conductances: $\tfrac12$, $\tfrac13$, $\tfrac16$ S. Common denominator 6
+$\tfrac36 + \tfrac26 + \tfrac16$
+:::step Add the tops: $3 + 2 + 1$
+$\tfrac66 = 1$ S
+:::step $R_{eq} = 1/G_{eq}$
+$\ans{1\ \Omega}$
+:::answer
+$R_{eq} = 1$ Ω, which is smaller than the smallest (2 Ω) ✓.
+```
+
+```example Taking out a common factor
+Find $600 \parallel 900$ (Ω).
+:::given
+$\given{600}$ Ω and $\given{900}$ Ω in parallel.
+:::find
+$\find{R_{eq}}$.
+:::step Both are 300 times a small number
+$600 = 300\times2$, $900 = 300\times3$
+:::step So $R_{eq} = 300\times(2 \parallel 3)$. Product over sum: $2\times3/(2 + 3)$
+$6/5 = 1.2$
+:::step Multiply back
+$300\times1.2 = \ans{360\ \Omega}$
+:::answer
+360 Ω. A common factor comes out of a parallel combination just as it does out of a series one, because every resistance in the network is scaled by the same number.
+```
+
+```example Two resistors from their series and parallel values
+Two resistors give 9 Ω in series and 2 Ω in parallel. Find them.
+:::given
+$\given{R_1 + R_2 = 9}$, $\given{\dfrac{R_1R_2}{R_1 + R_2} = 2}$.
+:::find
+$\find{R_1}$, $\find{R_2}$.
+:::step Parallel × series gives the product: $R_1R_2 = 2\times9$
+$R_1R_2 = 18$
+:::step Two numbers with sum 9 and product 18: try factor pairs of 18 (1, 18), (2, 9), (3, 6)
+$3 + 6 = 9$ ✓
+:::answer
+$\ans{3\ \Omega}$ and $\ans{6\ \Omega}$. Check: $3 \parallel 6 = 18/9 = 2$ Ω ✓.
+```
+
+```example Power shares in parallel
+A 2 Ω and a 6 Ω resistor are in parallel. The 2 Ω dissipates 18 W.
+:::given
+$\given{2\ \Omega}$ with $\given{18}$ W, in parallel with $\given{6\ \Omega}$.
+:::find
+$\find{P_6}$.
+:::step Same voltage, so $P$ goes as $1/R$: $P_6 = P_2\times\dfrac{2}{6}$
+$18\times\dfrac13$
+:::step Divide
+$\ans{6\text{ W}}$
+:::answer
+6 W. Second way: $V^2 = 18\times2 = 36$, so $V = 6$ V, and $P_6 = 36/6 = 6$ W ✓.
+```
 
 ## Finding the equivalent resistance of a network
 
-Work from the end **farthest** from the terminals towards the terminals, combining series and parallel groups step by step. Before you start, simplify the drawing:
+Work from the end **farthest** from the terminals towards the terminals, combining series and parallel groups step by step. But a drawing can hide its series and parallel groups. Before you start, simplify the drawing:
 
-1. **Name the nodes.** Put a letter at every node. Remember: wire with no element in it is one node. Give the same letter to all points joined by plain wire.
-2. **Remove shorted elements.** An element whose two ends are the same node carries no current and has no effect. Delete it.
-3. **Remove dangling elements.** An element that is connected at only one end (an open branch) carries no current. Delete it.
+1. **Name the nodes.** Put a letter at every node. Wire with no element in it is one node (lesson 1). Give the same letter to all points joined by plain wire.
+2. **Remove shorted elements.** An element whose two ends are the same node has zero voltage across it (both ends are at one potential), so by Ohm's law it carries no current. Delete it.
+3. **Remove dangling elements.** An element connected at only one end has no closed path, so KCL at its free end forces its current to zero. Delete it.
 4. **Redraw** with each lettered node as one dot and each element between its two letters. Series and parallel groups now become obvious.
 5. **Watch crossings.** Where two wires cross with a small hump (or with no dot), they are **not** connected. A dot means they are.
 
-**Example 4.** Five resistors are drawn in a zig-zag between A and B, but a straight wire joins the middle node to B. Then every element between the middle node and B is shorted (both ends are "B"), and $R_{AB}$ is just what lies between A and the middle node.
+![Shorted and dangling elements carry no current: after naming the nodes, only the 4 Ω is left between A and B](fig:c2-shorted-dangling)
 
-**Example 5 (step by step).** From A: 1 Ω to node P. Between P and the bottom node S: 3 Ω and 6 Ω (in parallel, $= 2$ Ω). From P: 2 Ω to node Q. Between Q and S: 3 Ω, 6 Ω, and a path of 1 Ω + 1 Ω (all three in parallel: $3 \parallel 6 \parallel 2 = 1$ Ω). From S: 0.8 Ω to B.
+```example A wire that shorts half the network
+From A, a 4 Ω resistor goes to node M. From M to the bottom wire B there are a 6 Ω, a 3 Ω and a plain wire. A 5 Ω also hangs from M with its other end free.
+:::given
+A–M: $\given{4\ \Omega}$; M–B: $\given{6\ \Omega}$, $\given{3\ \Omega}$ and a plain wire; $\given{5\ \Omega}$ from M to a free end.
+:::find
+$\find{R_{AB}}$.
+:::step Name nodes: the plain wire joins M to B, so they get the same letter
+M = B
+:::step The 6 Ω and 3 Ω now have both ends on one node: shorted, delete
+(gone)
+:::step The 5 Ω has a free end: dangling, delete
+(gone)
+:::step What is left between A and B
+$\ans{4\ \Omega}$
+:::answer
+$R_{AB} = 4$ Ω. Same result by the rule $R \parallel 0 = 0$: $6 \parallel 3 \parallel 0 = 0$, so $R_{AB} = 4 + 0$ ✓.
+```
 
-- Q to S: 1 Ω. Add the 2 Ω from P: 3 Ω between P and S through Q.
-- P to S: $2 \parallel 3 = 1.2$ Ω.
-- A to B: $1 + 1.2 + 0.8 = 3$ Ω.
+```example A network reduced step by step
+From A: 1 Ω to node P. Between P and the bottom node S: 3 Ω and 6 Ω. From P: 2 Ω to node Q. Between Q and S: 3 Ω, 6 Ω, and a path of 1 Ω + 1 Ω. From S: 0.8 Ω to B.
+:::given
+The network in the figure below, panel (a).
+:::find
+$\find{R_{AB}}$.
+:::step Start farthest from A and B: the three paths from Q to S. $1 + 1$
+$2\ \Omega$
+:::step $3 \parallel 6$ (product over sum: $18/9$)
+$2\ \Omega$
+:::step $2 \parallel 2$ (equal pair: half)
+$1\ \Omega$ between Q and S (panel b)
+:::step Path P → Q → S: $2 + 1$
+$3\ \Omega$
+:::step Between P and S, first the two resistors: $3 \parallel 6$
+$2\ \Omega$
+:::step Then with the 3 Ω path through Q: $2 \parallel 3$ (product over sum: $6/5$)
+$1.2\ \Omega$ (panel c)
+:::step A to B: $1 + 1.2 + 0.8$
+$\ans{3\ \Omega}$ (panel d)
+:::answer
+$R_{AB} = 3$ Ω. Sense check: it must be more than the series parts alone ($1 + 0.8 = 1.8$ Ω) and less than if the P–S part were open, so it is reasonable ✓.
+```
 
-## Inductors and capacitors (reminder)
+![The same network reduced in stages: (a) as given, (b) Q–S combined, (c) P–S combined, (d) one resistor](fig:c2-reduce-steps)
 
-- Uncoupled **inductors** combine like resistors: series add, parallel by product over sum.
-- **Capacitors** combine the opposite way: parallel add; series by product over sum ($\frac{1}{C} = \frac{1}{C_1} + \frac{1}{C_2}$).
+## Inductors and capacitors
+
+The same two laws give the rules for inductors and capacitors (uncoupled, that is, with no magnetic link between the inductors).
+
+**Inductors** ($v = L\,di/dt$, $L$ in henry, H):
+- Series: same current, so $v = L_1\dfrac{di}{dt} + L_2\dfrac{di}{dt} = (L_1 + L_2)\dfrac{di}{dt}$. They **add**, like resistors.
+- Parallel: same $v$, and $\dfrac{di}{dt} = \dfrac{v}{L_1} + \dfrac{v}{L_2}$, so $\dfrac{1}{L_{eq}} = \dfrac{1}{L_1} + \dfrac{1}{L_2}$: product over sum, like resistors.
+
+**Capacitors** ($q = Cv$, $C$ in farad, F):
+- Parallel: same $v$, so the charges add: $q = C_1v + C_2v = (C_1 + C_2)v$. They **add**. (Two capacitors side by side are like one capacitor with bigger plates.)
+- Series: the same current flows for the same time, so each holds the same charge $q$. Then $v = \dfrac{q}{C_1} + \dfrac{q}{C_2}$, so $\dfrac{1}{C_{eq}} = \dfrac{1}{C_1} + \dfrac{1}{C_2}$: product over sum. **The opposite of resistors.**
+
+```formula
+| | Series | Parallel |
+|---|---|---|
+| Resistors, inductors | add | product over sum |
+| Capacitors | product over sum | add |
+```
+
+```example Capacitors in a mixed group
+2 µF and 3 µF are in parallel, and this pair is in series with 5 µF.
+:::given
+$\given{2}$ µF ∥ $\given{3}$ µF, then in series with $\given{5}$ µF.
+:::find
+$\find{C_{eq}}$.
+:::step Parallel capacitors add: $2 + 3$
+$5$ µF
+:::step Series: product over sum, $5\times5/(5 + 5)$
+$25/10$
+:::step Divide
+$\ans{2.5\ \mu\text{F}}$
+:::answer
+2.5 µF. Sense check: in series the result is smaller than either part (smaller than 5 µF) ✓.
+```
 
 ## Sources in series and in parallel
 
-- **Voltage sources in series** add with their signs: 10 V and 4 V in series aiding give 14 V; opposing give 6 V.
-- **Current sources in parallel** add with their signs (arrows into the same node add; opposite arrows subtract).
-- Voltage sources in parallel are allowed **only if equal** (otherwise KVL fails). Current sources in series are allowed **only if equal** (otherwise KCL fails).
-- A resistor in **parallel with an ideal voltage source** does not change the voltage seen outside; for the outside circuit you may remove it (it still takes current from the source).
-- A resistor in **series with an ideal current source** does not change the current seen outside; for the outside circuit you may short it.
+- **Voltage sources in series** add with their signs (KVL along the string): 10 V and 4 V in series aiding give 14 V; opposing give 6 V.
+- **Current sources in parallel** add with their signs (KCL at their common node): arrows into the same node add; opposite arrows subtract.
+- Voltage sources in parallel are allowed **only if equal**. Two different voltages across the same two nodes would break KVL (the two-element loop would not add to zero).
+- Current sources in series are allowed **only if equal**. Two different currents forced through one joint would break KCL.
 
-**Example 6.** A node has a 2.5 A source feeding it, a 2.5 A source and a 5 A source drawing from it, and two 5 Ω resistors to the other node. Net current into the resistors: $2.5 - 2.5 - 5 = -5$ A. $5 \parallel 5 = 2.5$ Ω, so the node voltage is $-5\times2.5 = -12.5$ V (the top is 12.5 V **below** the bottom).
+Two "redundant" elements follow from the definition of ideal sources:
+
+- A resistor in **parallel with an ideal voltage source** does not change the voltage seen outside: the source fixes that voltage whatever else is across it. For the outside circuit you may remove it. (It still takes current from the source, so it matters for the **source's** current and power.)
+- A resistor in **series with an ideal current source** does not change the current seen outside: the source fixes that current. For the outside circuit you may short it. (It changes the voltage across the source.)
+
+![A resistor across an ideal voltage source, or in series with an ideal current source, changes nothing for the outside circuit](fig:c2-redundant)
+
+```example Current sources feeding one node
+A node has a 2.5 A source feeding it, a 2.5 A source and a 5 A source drawing from it, and two 5 Ω resistors from it to the other node (taken as 0 V).
+:::given
+Into the node: $\given{2.5}$ A. Out of it: $\given{2.5}$ A and $\given{5}$ A. Two $\given{5\ \Omega}$ resistors to the bottom node.
+:::find
+The voltage $\find{V}$ of the node.
+:::step Net current pushed into the node by the sources: $2.5 - 2.5 - 5$
+$-5$ A
+:::step That current must go down through the resistors: $5 \parallel 5$
+$2.5\ \Omega$
+:::step $V = I\times R$
+$-5\times2.5 = \ans{-12.5\text{ V}}$
+:::answer
+$V = -12.5$ V: the top node is 12.5 V **below** the bottom one. The resistors carry 5 A **up** (bottom to top), which is what the sources take out of the node.
+```
+
+```example A resistor across an ideal source
+An ideal 12 V source feeds a 3 Ω load. A 5 Ω resistor is then also connected directly across the same source.
+:::given
+Ideal $\given{12}$ V, load $\given{3\ \Omega}$, extra $\given{5\ \Omega}$ across the source.
+:::find
+The current in the 3 Ω, before and after.
+:::step Before: $12/3$
+$4$ A
+:::step After: the load still has the source's 12 V across it, so again $12/3$
+$\ans{4\text{ A}}$
+:::step What did change: the source current, $4 + 12/5$
+$4 + 2.4 = 6.4$ A
+:::answer
+The load current stays 4 A. Only the source's own current rises (to 6.4 A).
+```
 
 ## Without a calculator
 
 - Kill options with bounds: series result > largest; parallel result < smallest.
 - Use the ratio shortcuts ($R \parallel R$, $R \parallel 2R$, $R \parallel 3R$) and common factors.
 - With many equal resistors, count: $n$ in series is $nR$, $n$ in parallel is $R/n$.
+- For two unknown resistors from their series and parallel values: product = series × parallel.
 
 ## How the exam asks it
 
-**Typical GATE-style question:** Three 6 Ω resistors are connected in parallel, and the group is in series with 4 Ω. The total resistance is (A) 6 Ω (B) 22 Ω (C) 2 Ω (D) 10 Ω. Answer: (A), $2 + 4$.
+```remember
+- Series (same current): $R_{eq} = \sum R$, larger than the largest; $n$ equal give $nR$; each of $n$ equal resistors gets $V/n$ whatever $R$ is; $P$ in proportion to $R$.
+- Parallel (same voltage): $G_{eq} = \sum G$, smaller than the smallest; two: $R_1R_2/(R_1 + R_2)$; $n$ equal give $R/n$; $P$ in proportion to $1/R$.
+- $R \parallel kR = \dfrac{k}{k+1}R$: $R \parallel R = \tfrac12R$, $R \parallel 2R = \tfrac23R$, $R \parallel 3R = \tfrac34R$. $R \parallel 0 = 0$, $R \parallel \infty = R$.
+- Inductors combine like resistors; capacitors the opposite way (parallel add).
+- Voltage sources in series add; current sources in parallel add. Unequal voltage sources in parallel, or unequal current sources in series, are not allowed.
+- Delete shorted elements (both ends on one node) and dangling elements (one end free) before combining.
+```
+
+```watchout
+- Two elements are in series only if **no other branch** leaves the joint between them.
+- A long drawn wire is one node; a crossing with a hump (or no dot) is not a connection.
+- A resistor across an ideal voltage source changes the source current only, not what the outside circuit sees.
+- Product over sum is for **two** resistors at a time; for three or more add conductances.
+```
+
+**Typical GATE-style question:** Three 6 Ω resistors are connected in parallel, and the group is in series with 4 Ω. The total resistance is (A) 6 Ω (B) 22 Ω (C) 2 Ω (D) 10 Ω. Answer: (A), $6/3 + 4 = 2 + 4$.

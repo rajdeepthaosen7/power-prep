@@ -17,7 +17,7 @@
     - {label: C, md: "2.66 A", correct: true}
     - {label: D, md: "1.33 A"}
   solution: |
-    **Idea used:** source transformation turns the circuit into one loop — see *Source transformation* (Example 3).
+    **Idea used:** source transformation turns the circuit into one loop — see *Source transformation*.
 
     - 5 A in parallel with 4 Ω → 20 V in series with 4 Ω (+ at the top).
     - 10 A in parallel with 6 Ω → 60 V in series with 6 Ω (+ at the top).
@@ -49,7 +49,7 @@
     - {label: C, md: "$\\dfrac{39}{28}$ A", correct: true}
     - {label: D, md: "$\\dfrac{41}{28}$ A"}
   solution: |
-    **Idea used:** source transformation, then the current divider with conductances — see *Source transformation* (Example 2) and *Dividers → The current divider* (Example 5).
+    **Idea used:** source transformation, then the current divider with conductances — see *Source transformation* and *Dividers → The current divider*.
 
     - 15 V with 4 Ω in series → 3.75 A in parallel with 4 Ω.
     - Now all of these are between the top node and the bottom: 3.75 A and 6 A (both feeding the node), 4 Ω, 2 Ω and the 3 Ω + 5 Ω = 8 Ω path.
@@ -78,7 +78,7 @@
     - {label: C, md: "0.29 A from N to M"}
     - {label: D, md: "0.34 A from N to M"}
   solution: |
-    **Idea used:** Millman's theorem (several "source + resistor" branches across the same two nodes) — see *Source transformation → Millman's theorem* (Example 5).
+    **Idea used:** Millman's theorem (several "source + resistor" branches across the same two nodes) — see *Source transformation → Millman's theorem*.
 
     Three branches between M and N: 8 V with 12 Ω, 2 V with 8 Ω (both + towards M), and 8 Ω alone.
 
@@ -138,7 +138,7 @@
     - {label: C, md: "5.93 A"}
     - {label: D, md: "16 A"}
   solution: |
-    **Idea used:** source transformation of every branch (Millman) — see *Source transformation → Millman's theorem* (Example 4).
+    **Idea used:** source transformation of every branch (Millman) — see *Source transformation → Millman's theorem*.
 
     Each battery branch becomes a current source $E/R$ in parallel with $R$:
     $200/50 = 160/40 = 100/25 = 80/20 = 4$ A. Total current into the top wire: 16 A.
@@ -170,7 +170,7 @@
     - {label: C, md: "5, 5, 2.5"}
     - {label: D, md: "2.5, 5, 2.5"}
   solution: |
-    **Idea used:** delta to star — see *Star–delta* (Example 1).
+    **Idea used:** delta to star — see *Star–delta*.
 
     In the figure, $R_a$ is opposite node a (between b and c), $R_b$ between a and c, $R_c$ between a and b. Sum $= 40$ Ω.
 
@@ -224,7 +224,7 @@
     - {label: C, md: "2 mA"}
     - {label: D, md: "6 mA"}
   solution: |
-    **Idea used:** balanced bridge — see *Bridges and symmetry* (Example 2).
+    **Idea used:** balanced bridge — see *Bridges and symmetry*.
 
     The four arms are all 1 kΩ, so $1\times1 = 1\times1$: the bridge is balanced. C and D are at the same potential, and the middle 2 kΩ carries **no current**, whatever its value.
 
@@ -247,7 +247,7 @@
     - {label: C, md: "10 Ω", correct: true}
     - {label: D, md: "None of the above"}
   solution: |
-    **Idea used:** balanced bridge — see *Bridges and symmetry* (Example 1).
+    **Idea used:** balanced bridge — see *Bridges and symmetry*.
 
     Four equal arms: balanced, so the middle resistor carries no current and can be removed.
 
@@ -302,7 +302,7 @@
     - {label: C, md: "0.66 V"}
     - {label: D, md: "0.76 V"}
   solution: |
-    **Idea used:** voltage between the middle points of an unbalanced bridge — see *Bridges and symmetry* (Example 4).
+    **Idea used:** voltage between the middle points of an unbalanced bridge — see *Bridges and symmetry*.
 
     The 10 V source is across the top and bottom corners. A is the left corner (between 10 Ω above and 20 Ω below); B is the right corner (between 30 Ω above and 40 Ω below). A and B are open terminals, so each side is a plain divider. With the bottom corner at 0 V:
 
@@ -333,7 +333,7 @@
     - {label: C, md: "1 A"}
     - {label: D, md: "2.5 A"}
   solution: |
-    **Idea used:** symmetry (equal potentials) — see *Bridges and symmetry* (Example 5).
+    **Idea used:** symmetry (equal potentials) — see *Bridges and symmetry*.
 
     Call the left corners L+ (top, 5 V) and L− (bottom, 0 V). Each right corner is joined to **both** left corners by one 1 Ω each (top-right: by the top side to L+ and by a diagonal to L−; bottom-right: by the bottom side to L− and by the other diagonal to L+). The diagonals cross without joining.
 

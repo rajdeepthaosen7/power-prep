@@ -159,7 +159,7 @@
     - {label: C, md: "−48 V, +8 A"}
     - {label: D, md: "−24 V, +4 A"}
   solution: |
-    **Idea used:** KVL in a single loop with a dependent source — see *Kirchhoff's laws → KVL* (Example 8).
+    **Idea used:** KVL in a single loop with a dependent source — see *Kirchhoff's laws → KVL*.
 
     Take the loop current $i$ clockwise, as marked (left to right through the 4 Ω).
 
@@ -232,7 +232,7 @@
     - {label: C, md: "3.6 Ω"}
     - {label: D, md: "4.8 Ω"}
   solution: |
-    **Idea used:** name the nodes, watch the crossing, then series–parallel — see *Series and parallel → Finding the equivalent resistance* (Example 5).
+    **Idea used:** name the nodes, watch the crossing, then series–parallel — see *Series and parallel → Finding the equivalent resistance*.
 
     Name the nodes: P (after the first 1 Ω), Q (after the 2 Ω), S (the whole bottom wire: every point on it is one node).
 
@@ -294,7 +294,7 @@
     - {label: C, md: "10 V"}
     - {label: D, md: "5 V"}
   solution: |
-    **Idea used:** voltage divider — see *Dividers → The voltage divider* (Example 1).
+    **Idea used:** voltage divider — see *Dividers → The voltage divider*.
 
     $V_{80} = 25\times\dfrac{80}{80 + 20} = 25\times0.8 = 20$ V.
 
@@ -317,7 +317,7 @@
     - {label: C, md: "$V/n$", correct: true}
     - {label: D, md: "$V/n^2$"}
   solution: |
-    **Idea used:** in a series circuit the voltage divides in the ratio of the resistances — see *Dividers* (Example 2) and *Series and parallel → Series connection*.
+    **Idea used:** in a series circuit the voltage divides in the ratio of the resistances — see *Dividers* and *Series and parallel → Series connection*.
 
     All $n$ resistors are equal, so each takes $\dfrac{V}{n}$. Halving every resistor keeps them equal: the share stays $V/n$. Only the current doubles (from $V/nR$ to $2V/nR$).
 
@@ -342,7 +342,7 @@
     - {label: C, md: "5"}
     - {label: D, md: "12.5"}
   solution: |
-    **Idea used:** power ratios: parallel $P \propto 1/R$, series $P \propto R$ — see *Dividers → Using power ratios* (Example 6).
+    **Idea used:** power ratios: parallel $P \propto 1/R$, series $P \propto R$ — see *Dividers → Using power ratios*.
 
     The 5 Ω and the (4 + 6) = 10 Ω branch are in parallel, so they have the same voltage. Power $\propto 1/R$: the 10 Ω branch takes $10\times\dfrac{5}{10} = 5$ cal/s.
 
@@ -369,7 +369,7 @@
     - {label: C, md: "5.5 Ω"}
     - {label: D, md: "3.5 Ω"}
   solution: |
-    **Idea used:** work backwards with Ohm's law, KCL and KVL — see *Dividers → Finding an unknown resistor* (Example 7).
+    **Idea used:** work backwards with Ohm's law, KCL and KVL — see *Dividers → Finding an unknown resistor*.
 
     Let the voltage across the parallel pair be $4R$. Current in 14 Ω $= 4R/14$. Source current $I_s = 4 + 4R/14$.
 

@@ -5267,91 +5267,321 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 ', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec2-kirchhoffs-laws'), 1, 'Kirchhoff''s laws in full', '## What this chapter does
 
-Chapter 1 gave the rule of each element ($v = iR$, $i = C\,dv/dt$, $v = L\,di/dt$, sources) and a first look at Kirchhoff''s laws. In this chapter we use the two laws fully and learn the quick methods that turn a big network into a small one: series and parallel, voltage and current dividers, source conversion, star–delta, bridges, symmetry and ladders. Most APSC circuit questions are solved with exactly these tools, in under a minute, without a calculator.
+Chapter 1 gave the rule of each element on its own: $v = iR$ for a resistor, $i = C\,dv/dt$ for a capacitor, $v = L\,di/dt$ for an inductor, and the rules of ideal sources. It also gave a first look at Kirchhoff''s laws.
+
+A rule for one element is not enough to solve a circuit. We also need rules for **how the elements are joined**. Think of a town''s water pipes. Knowing how much each pipe resists the flow is not enough; you also need to know where the pipes meet and how the water shares out at each joint. Kirchhoff''s two laws are exactly these "joining" rules.
+
+In this chapter we use the two laws fully, and then build from them the quick methods that turn a big network into a small one: series and parallel, voltage and current dividers, source transformation, star–delta, bridges, symmetry and ladders. Most APSC circuit questions are solved with exactly these tools, in under a minute, without a calculator. Every one of these tools is just KCL and KVL used cleverly, so this first lesson is the base of the whole chapter.
 
 ## The words we need
 
+Before the laws, we need names for the parts of a drawing.
+
 ![Nodes, branches and loops in a small circuit](fig:c2-node-loop)
 
+```definition
 - **Branch:** one element (or one series string of elements treated together) between two nodes.
-- **Node:** a point where two or more branches meet. **All wire joined together without any element in between is one node**, however long it is drawn. This is the most common trap in "find the equivalent resistance" questions.
+- **Node:** a point where two or more branches meet. **All wire joined together without any element in between is one node**, however long it is drawn.
 - **Loop:** any closed path that starts at a node and comes back to it without passing through any node twice.
 - **Mesh:** a loop that has no other loop inside it (a "window" of the drawing).
-- **Essential node:** a node where three or more branches meet. Currents change only at essential nodes.
+- **Essential node:** a node where three or more branches meet. Currents can split only at essential nodes.
+```
 
-**Example 1.** A circuit has a source and two resistors in parallel with it, all drawn with long wires. However many corners the drawing has, there are only **2 nodes**: the top wire and the bottom wire. There are 3 branches and 2 meshes.
+Why is a long wire only one node? An ideal wire has zero resistance. By Ohm''s law the voltage across it is (current) × 0 = 0, so **every point on one piece of wire is at the same potential**. The drawing may bend the wire round many corners, but electrically it is one point stretched out. This is the most common trap in "find the equivalent resistance" questions.
+
+![The same wire, bent round many corners, is still one node: all blue wire is one node, all red wire is another](fig:c2-one-node)
+
+```example Counting nodes in a long drawing
+A source and three resistors are all connected between one long top wire and one long bottom wire. The drawing has eight corners in its wires.
+:::given
+One top wire, one bottom wire, four elements (V, R1, R2, R3) each joining the two wires.
+:::find
+The number of nodes, branches and meshes.
+:::step Points joined by plain wire are one node: the whole top wire
+node 1
+:::step The whole bottom wire
+node 2
+:::step Each element is one branch
+$1 + 3 = 4$ branches
+:::step Windows in the drawing (between V and R1, R1 and R2, R2 and R3)
+$3$ meshes
+:::answer
+**2 nodes**, 4 branches, 3 meshes. The eight corners do not matter: a corner is not a node.
+Sense check: all four elements have the same two ends, so they are all in parallel. That is only possible if there are just two nodes ✓.
+```
 
 ## Kirchhoff''s Current Law (KCL) in full
 
-> **At any node, the sum of the currents entering equals the sum of the currents leaving.** Written with signs: $\sum i_{\text{leaving}} = 0$.
+Stand at a road junction and count cars. Over one hour, the cars that drive in must equal the cars that drive out, because cars do not pile up inside the junction or vanish there. Water at a pipe joint behaves the same way. KCL says the same thing about electric charge at a node.
 
-Why it is true: charge cannot pile up at a node (a node has no capacitance), so charge flowing in each second must flow out in the same second.
+**Deriving KCL from conservation of charge.**
+
+1. Let $q$ be the charge (in coulombs, C) sitting at the node.
+2. A current is charge flowing per second ($1\text{ A} = 1\text{ C/s}$). In a short time $\Delta t$, the charge that flows in is $(\text{sum of currents in})\times\Delta t$, and the charge that flows out is $(\text{sum of currents out})\times\Delta t$.
+3. Charge is never created or destroyed. So the change in the node''s charge is
+$$\Delta q = (\textstyle\sum i_{\text{in}} - \sum i_{\text{out}})\,\Delta t$$
+4. A node is only a metal joint. It is not a capacitor: it has no plates and no room to store charge. So $\Delta q = 0$ at every moment.
+5. Divide by $\Delta t$: $\sum i_{\text{in}} - \sum i_{\text{out}} = 0$.
+
+```formula
+**KCL:** at any node, at every instant,
+$$\sum i_{\text{in}} = \sum i_{\text{out}} \qquad\text{or, the same thing,}\qquad \sum i_{\text{leaving}} = 0$$
+(currents entering count as negative "leaving" currents). It comes from **conservation of charge**.
+```
+
+KCL holds for any waveform, DC or AC, and at every instant, because the reasoning used nothing about how the current changes with time.
 
 ### Working with arrows and signs
 
-Each branch current has a **reference arrow**. The value written next to it may be negative.
+Each branch current has a **reference arrow**. The arrow is a guess of direction that we draw before solving. The value written next to it may come out negative.
 
-- A current of $-4$ A with its arrow **into** the node is really 4 A **leaving** the node.
-- Write KCL using the arrows as drawn: (sum of values with arrows in) = (sum of values with arrows out). Keep the signs of the values.
+- A current of $-4$ A with its arrow **into** the node is really 4 A **leaving** the node. A minus sign just means "the real flow is opposite to the arrow".
+- Write KCL using the arrows as drawn: (sum of values with arrows in) = (sum of values with arrows out). **Keep the signs of the values.** Do not "correct" an arrow before writing the equation.
 
-**Example 2.** At a node: $i_1 = 2$ A (arrow in), $i_2 = 3$ A (arrow out), $i_3 = -4$ A (arrow in), $i_4$ (arrow out). Then $2 + (-4) = 3 + i_4$, so $i_4 = -5$ A. The real current in branch 4 is 5 A **into** the node.
+![KCL at one node with one negative value: write the arrows as drawn and keep the signs](fig:c2-kcl-node)
+
+```example A node with a negative current
+At a node: $i_1 = 2$ A (arrow in), $i_2 = 3$ A (arrow out), $i_3 = -4$ A (arrow in), and $i_4$ (arrow out).
+:::given
+$\given{i_1 = 2}$ A in, $\given{i_2 = 3}$ A out, $\given{i_3 = -4}$ A in.
+:::find
+$\find{i_4}$ (arrow out), and the real direction of branch 4.
+:::step Sum of arrows in
+$2 + (-4) = -2$
+:::step Sum of arrows out
+$3 + i_4$
+:::step KCL: in = out
+$-2 = 3 + i_4$
+:::step Take 3 to the other side
+$i_4 = -2 - 3 = \ans{-5\text{ A}}$
+:::answer
+$i_4 = -5$ A. The real current in branch 4 is **5 A into** the node.
+Sense check with real directions: really in: 2 A (branch 1) + 5 A (branch 4) = 7 A. Really out: 3 A (branch 2) + 4 A (branch 3) = 7 A ✓.
+```
 
 ### KCL for a closed surface (cut set)
 
-Draw any closed boundary around part of a circuit: one node, several nodes, or a whole box. **The total current leaving the boundary is zero.** This "generalised KCL" often finds a current in one line, with no node equations.
+KCL is not only for a single point. Draw any closed boundary around part of a circuit: one node, several nodes, or a whole box of components. **The total current leaving the boundary is zero.** This "generalised KCL" often finds a current in one line, with no node equations.
 
-**Example 3.** Two networks are joined by only three wires. Currents from the left network to the right one are 3 A and $-1$ A in two of the wires. Current in the third wire from left to right $= 0 - 3 - (-1) = -2$ A, i.e. 2 A from right to left.
+**Why it is true.** Write KCL (sum leaving = 0) for every node inside the boundary and add all these equations.
 
-**Example 4 (a classic GATE idea).** Two networks are joined by only two paths: a 2 Ω resistor at the top, and at the bottom a 1 Ω resistor in parallel with a 2 A current source. If 3 A flows left to right through the top 2 Ω, then 3 A must flow **right to left** through the bottom paths together. Since the current source pushes 2 A left to right, the 1 Ω must carry $3 + 2 = 5$ A right to left, and the voltage across it is 5 V. No other part of either network matters.
+- A branch that lies **fully inside** the boundary joins two inside nodes. Its current leaves one of them and enters the other. So in the sum it appears once with + and once with −, and **cancels**.
+- A branch that **crosses** the boundary has only one end inside. Its current appears only once, and does not cancel.
+
+So the added equation says: (sum of currents in the crossing wires, taken as leaving) = 0. Charge cannot pile up inside the box, just as cars cannot pile up inside a junction.
+
+![A closed boundary around Network 1: inside currents cancel, so the currents in the three crossing wires add to zero](fig:c2-kcl-surface)
+
+```example Three wires between two networks
+Two networks are joined by only three wires. From network 1 to network 2, wire 1 carries 3 A and wire 2 carries $-1$ A.
+:::given
+$\given{3}$ A and $\given{-1}$ A from left to right in two of the wires.
+:::find
+$\find{i_3}$, the current from left to right in the third wire.
+:::step Draw a boundary round network 1. Sum leaving = 0
+$3 + (-1) + i_3 = 0$
+:::step Add the known values
+$2 + i_3 = 0$
+:::step Solve
+$i_3 = \ans{-2\text{ A}}$
+:::answer
+$i_3 = -2$ A from left to right, that is, **2 A from right to left**.
+Sense check: whatever goes into network 2 must come back out of it, so the three wires must add to zero ✓.
+```
+
+The next example is a classic GATE idea. Look for it whenever two parts of a circuit are joined by only two or three paths.
+
+```example Only two paths between two halves (GATE 2012 type)
+Two networks are joined by only two paths. The top path is a 2 Ω resistor from A (left) to B (right). The bottom path, from C (left) to D (right), is a 1 Ω resistor in parallel with a 2 A current source whose arrow points from C to D. We are told $V_A - V_B = 6$ V.
+:::given
+$\given{V_A - V_B = 6}$ V across the top $\given{2\ \Omega}$; bottom: $\given{1\ \Omega}$ in parallel with $\given{2}$ A (C to D).
+:::find
+$\find{V_C - V_D}$.
+:::step Current in the top 2 Ω, from A to B (left to right)
+$6 / 2 = 3$ A
+:::step Boundary round the whole left network: 3 A leaves at the top, so 3 A must come back through the bottom pair, right to left
+$3$ A from D to C (bottom pair together)
+:::step The source pushes 2 A from C to D (left to right). For a net 3 A from D to C, the 1 Ω must carry
+$3 + 2 = 5$ A from D to C
+:::step Current flows from higher to lower potential in a resistor, so D is higher than C by
+$5\times1 = 5$ V
+:::step So
+$V_C - V_D = \ans{-5\text{ V}}$
+:::answer
+$V_C - V_D = -5$ V. Nothing else inside either network (its sources and resistors) mattered.
+Sense check: net current across the cut: 3 A out at the top; at the bottom 5 A in through the 1 Ω and 2 A out through the source, net 3 A in ✓.
+```
 
 ## Kirchhoff''s Voltage Law (KVL) in full
 
-> **Around any closed loop, the algebraic sum of the voltages is zero.** Sum of rises = sum of drops.
+Walk around a hill. You climb some slopes and go down others. When you come back to the place where you started, you are at exactly the same height. All your climbs together must equal all your descents together.
 
-Why it is true: the potential at a point has one value. If you walk round a loop and return to the start, you must be back at the same potential.
+Electric **potential** is the "height" of a point in a circuit. Potential (in volts, V) is the energy that one coulomb of charge has at that point: 1 V = 1 joule per coulomb. A voltage between two points is a **difference** of potential, like a difference in height.
+
+**Deriving KVL.**
+
+1. Each point in the circuit has one potential, just as each spot on the hill has one height.
+2. Walk round a loop from point P and back to P. Each element you pass changes the potential by some amount (up or down).
+3. The total change = (potential at the end) − (potential at the start) = $V_P - V_P = 0$.
+4. So the changes add to zero: the rises equal the drops.
+
+The same idea in terms of energy: carry 1 C of charge once round the loop. It gains energy in some elements (sources) and gives it up in others (resistors). It ends where it started with the same energy, so the gains equal the losses. KVL comes from **conservation of energy**.
+
+```formula
+**KVL:** around any closed loop, at every instant,
+$$\sum v = 0 \qquad\text{or}\qquad \text{sum of rises} = \text{sum of drops}$$
+It comes from **conservation of energy** (potential has one value at each point).
+```
 
 ### The walking rule
 
-Walk round the loop in one direction (say clockwise).
+Walk round the loop in one direction (say clockwise) and add up what you meet:
 
-- Going from − to + across an element is a **rise** (+).
-- Going from + to − is a **drop** (−).
+- Going from − to + across an element is a **rise**: write it with +.
+- Going from + to − is a **drop**: write it with −.
 - Through a resistor **in the direction of its current**, you go from + to −: a drop of $IR$. Against the current: a rise of $IR$.
 
-Add everything up and set the sum to zero.
+Why does current enter a resistor at its + end? A resistor only uses up energy (it turns it into heat). Charge loses energy as it passes through, so it must go from high potential to low potential, like water flowing downhill. The end where current enters is therefore the higher (+) end.
 
-**Example 5.** One loop: a 24 V source and three elements in series. Drops across two of them are 10 V and 6 V. The third must drop $24 - 10 - 6 = 8$ V.
+![Walking clockwise round a loop: one rise (green) and three drops (red)](fig:c2-kvl-walk)
+
+![The potential along the walk: up 24 V in the source, then down 10, 6 and 8 V, back to the starting height](fig:c2-kvl-levels)
+
+```example One loop: the missing drop, and a power check
+One loop has a 24 V source and three resistors in series. The loop current is 2 A. The drops across two of the resistors are 10 V and 6 V.
+:::given
+Source $\given{24}$ V, drops $\given{10}$ V and $\given{6}$ V, current $\given{2}$ A.
+:::find
+The third drop $\find{V_3}$, and a check that power supplied = power used.
+:::step KVL: rises = drops
+$24 = 10 + 6 + V_3$
+:::step Add the known drops
+$10 + 6 = 16$
+:::step Subtract
+$V_3 = 24 - 16 = \ans{8\text{ V}}$
+:::step Power given by the source, $P = VI$
+$24\times2 = 48$ W
+:::step Power taken by the three resistors
+$10\times2 + 6\times2 + 8\times2 = 20 + 12 + 16$
+:::step Add
+$48$ W
+:::answer
+The third drop is **8 V**. Power check: 48 W supplied = 48 W used ✓.
+The power check is the energy form of KVL: multiply "24 = 10 + 6 + 8" by the common current 2 A and you get "48 = 20 + 12 + 16".
+```
 
 ### KVL along an open path (finding the voltage between two points)
 
-KVL also gives the voltage between any two points A and B: **start at B, walk to A along any path, and add the rises (subtract the drops).** The answer is $V_A - V_B$. Every path gives the same answer, so choose the path with the fewest unknowns.
+KVL also gives the voltage between two points A and B that are not joined by any element. Imagine the gap between them as an invisible element with voltage $V_{AB} = V_A - V_B$ across it. Now "gap + any path from B to A" is a closed loop, and KVL applies.
 
-**Example 6.** Node a is at 12 V and node c is at −3 V, both measured from ground. $V_{ac} = V_a - V_c = 12 - (-3) = 15$ V.
+The practical rule: **start at B, walk to A along any path, and add the rises (subtract the drops).** The total is $V_A - V_B$. Every path gives the same answer (each point has one height), so choose the path with the fewest unknowns.
 
-**Example 7.** From B to A the path has: a 5 V source (− to +, a rise), then a 2 Ω resistor carrying 1 A from A towards B (walking from B to A is against the current: a rise of 2 V). $V_A - V_B = 5 + 2 = 7$ V.
+```example Voltage between two nodes
+Measured from ground, node a is at 12 V and node c is at −3 V.
+:::given
+$\given{V_a = 12}$ V, $\given{V_c = -3}$ V (both from ground).
+:::find
+$\find{V_{ac}}$.
+:::step $V_{ac}$ means $V_a - V_c$
+$12 - (-3)$
+:::step Subtracting a negative adds
+$12 + 3 = \ans{15\text{ V}}$
+:::answer
+$V_{ac} = 15$ V: a is 15 V higher than c. Like heights: 12 m above sea level is 15 m above a point 3 m below sea level ✓.
+```
+
+```example Walking from B to A
+From B to A the path has: a 5 V source, crossed from its − to its + terminal; then a 2 Ω resistor that carries 1 A from A towards B.
+:::given
+Source $\given{5}$ V (− to +), resistor $\given{2\ \Omega}$ carrying $\given{1}$ A from A to B.
+:::find
+$\find{V_A - V_B}$.
+:::step The source, − to +: a rise
+$+5$ V
+:::step In the resistor, current flows from A to B, so A is its + end. Walking from B to A goes from − to +: a rise of $IR$
+$+1\times2 = +2$ V
+:::step Add the rises
+$5 + 2 = \ans{7\text{ V}}$
+:::answer
+$V_A - V_B = 7$ V. Sense check: current flows from A to B through the resistor, so A must be the higher point ✓.
+```
 
 ## How many independent equations?
 
-For a connected circuit with $b$ branches and $n$ nodes:
+For a connected circuit with $b$ branches and $n$ nodes, how many **different** equations do the two laws give? Equations that are just sums of others give no new information.
 
-- independent **KCL** equations: $n - 1$ (the last node''s equation is the sum of the others);
-- independent **KVL** equations: $b - n + 1$ (this equals the number of meshes in a flat drawing);
-- element (v–i) equations: one per branch, $b$.
+**KCL gives $n - 1$.** Every branch joins two nodes. Its current leaves one of them and enters the other. If you add the KCL equations ("sum leaving = 0") of all $n$ nodes, every branch current appears once as + and once as −, so the sum is $0 = 0$. That means the last node''s equation is already contained in the others. Drop it: $n - 1$ independent KCL equations are left.
 
-Together: $2b$ equations for $2b$ unknowns (a current and a voltage in every branch). Chapter 3 (node and mesh analysis) builds on these counts.
+**KVL gives $b - n + 1$.** Build the circuit one branch at a time. First join all $n$ nodes with the fewest branches possible and **no loop** (like the branches of a tree). That takes $n - 1$ branches. Each remaining branch, when you add it, closes exactly **one new loop**. So the number of new loops is $b - (n - 1) = b - n + 1$. For a flat drawing, this equals the number of meshes (windows).
+
+**Element laws give $b$**: one $v$–$i$ rule per branch.
+
+```formula
+| Equations | How many | Why |
+|---|---|---|
+| KCL (independent) | $n - 1$ | the $n$-th node''s equation is the sum of the others |
+| KVL (independent) | $b - n + 1$ | a tree uses $n - 1$ branches; each extra branch closes one loop |
+| element ($v$–$i$) laws | $b$ | one per branch |
+| **Total** | $2b$ | enough for the $2b$ unknowns (a current and a voltage in every branch) |
+```
+
+Chapter 3 (node and mesh analysis) builds on these counts.
+
+```example Counting equations
+A connected circuit has 6 branches and 4 nodes.
+:::given
+$\given{b = 6}$, $\given{n = 4}$.
+:::find
+The number of independent KCL and KVL equations.
+:::step KCL: $n - 1$
+$4 - 1 = \ans{3}$
+:::step KVL: $b - n + 1$
+$6 - 4 + 1 = \ans{3}$
+:::step Total with the element laws: $3 + 3 + 6$
+$12 = 2\times6$ ✓
+:::answer
+3 KCL and 3 KVL equations. The total, 12, matches the 12 unknowns (6 currents and 6 voltages).
+```
 
 ## Ideal sources and the two laws
 
-From Chapter 1, keep these two tools ready:
+From Chapter 1, keep these two tools ready. They follow straight from what an ideal source fixes and what it leaves free:
 
-- The **voltage across a current source** is not fixed by the source. Find it by **KVL** around a loop that contains it.
-- The **current through a voltage source** is not fixed by the source. Find it by **KCL** at one of its nodes.
+- An ideal current source fixes its **current**, not its voltage. So the **voltage across a current source** is found by **KVL** round a loop that contains it.
+- An ideal voltage source fixes its **voltage**, not its current. So the **current through a voltage source** is found by **KCL** at one of its nodes.
 
-**Example 8 (single loop with a dependent source).** A loop has a 12 V source, a 4 Ω resistor, a dependent voltage source $2V_o$, a 4 V source and a 6 Ω resistor, with $V_o$ the voltage across the 6 Ω resistor. Write KVL in terms of the loop current $i$, express $V_o$ in terms of $i$ (watch its marked polarity against the current direction), and solve one equation. A negative answer for $i$ just means the current flows against the chosen arrow.
+A dependent source (a source whose value depends on a voltage or current elsewhere in the circuit) is written into KVL or KCL like any other source. Its value is simply an expression instead of a number.
+
+```example Single loop with a dependent source
+One loop carries a clockwise current $i$. Walking clockwise you meet: a 12 V source (− to +), a 4 Ω resistor, a dependent voltage source of value $2V_o$ (crossed from its − to its +), a 4 V source (crossed from + to −), and a 6 Ω resistor. $V_o$ is the voltage across the 6 Ω, marked + at the end where the clockwise current enters.
+:::given
+$\given{12}$ V rise, $\given{4\ \Omega}$, dependent rise $\given{2V_o}$, $\given{4}$ V drop, $\given{6\ \Omega}$ with $V_o$.
+:::find
+$\find{i}$ and $\find{V_o}$.
+:::step Express $V_o$ through $i$: current enters the + end of the 6 Ω, so
+$V_o = 6i$
+:::step KVL clockwise (rises +, drops −)
+$12 - 4i + 2V_o - 4 - 6i = 0$
+:::step Put $V_o = 6i$, so $2V_o = 12i$
+$12 - 4i + 12i - 4 - 6i = 0$
+:::step Collect numbers: $12 - 4$
+$8$
+:::step Collect $i$ terms: $-4i + 12i - 6i$
+$2i$
+:::step So
+$8 + 2i = 0$
+:::step Solve
+$i = -8/2 = \ans{-4\text{ A}}$
+:::step Then
+$V_o = 6\times(-4) = \ans{-24\text{ V}}$
+:::answer
+$i = -4$ A: the current is really **4 A anticlockwise**. A negative answer is not an error; it just means the current flows against the chosen arrow.
+Check with KVL as rises = drops: rises $12 + 2V_o = 12 - 48 = -36$; drops $4i + 4 + 6i = -16 + 4 - 24 = -36$ ✓.
+```
 
 ## Power balance as a check
 
-In every circuit, total power delivered = total power absorbed (Chapter 1). After solving, check it: it catches sign mistakes quickly.
+In every complete circuit, **total power delivered = total power absorbed** (Chapter 1). This is not a new law: multiply each KVL term by the loop current and you get it, as in the 24 V example above. After solving, check it. It catches sign mistakes quickly.
 
 ## Without a calculator
 
@@ -5361,464 +5591,2019 @@ In every circuit, total power delivered = total power absorbed (Chapter 1). Afte
 
 ## How the exam asks it
 
-**Typical GATE-style question:** At a node, currents of 3 A and 5 A enter and 2 A leaves through one branch. The current in the fourth branch is (A) 6 A leaving (B) 6 A entering (C) 10 A leaving (D) 0. Answer: (A).
+```remember
+- Plain wire = one node, however many corners it has (zero resistance means zero voltage along it).
+- KCL: sum in = sum out at a node, from conservation of **charge**. It also holds for any closed boundary (inside currents cancel in pairs).
+- KVL: rises = drops round any loop, from conservation of **energy** (each point has one potential).
+- Voltage between two points: walk from B to A along any path, add rises, subtract drops; the answer is $V_A - V_B$.
+- Independent equations: $n - 1$ KCL, $b - n + 1$ KVL.
+- Current through a voltage source: by KCL. Voltage across a current source: by KVL.
+- Power balance (delivered = absorbed) is the quickest check of any answer.
+```
+
+```watchout
+- Write KCL with the arrows as drawn and keep the signs of the values. A negative value means the current flows against its arrow.
+- A corner in a wire is not a node; a dot (or a T-joint) is.
+- In a resistor, current enters the + end. Walking with the current is a drop, against it a rise.
+```
+
+**Typical GATE-style question:** At a node, currents of 3 A and 5 A enter and 2 A leaves through one branch. The current in the fourth branch is (A) 6 A leaving (B) 6 A entering (C) 10 A leaving (D) 0. Answer: (A), since in = out gives $3 + 5 = 2 + i$, so $i = 6$ A leaving.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec2-kirchhoffs-laws') AND cs.slug = 'main'), 'c2-node-loop', '<svg width="368" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" viewBox="-34.93599999999999 -123.80000000000001 320.282 158.3"><circle cx="0" cy="-46.8" r="18" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><path d="M 0.0,-0.0 L 0,-28.8 L 0,-28.8 M 0,-64.8 L 0,-64.8 L 0,-93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 3.6000000000000028,-37.800000000000004 L -3.6,-37.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 3.1963281457745923e-15,-52.2 L 0,-59.4" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 3.6000000000000036,-55.800000000000004 L -3.6,-55.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 5.731347020009614e-15,-93.60000000000001 L 46.8,-93.6 L 49.8,-102.6 L 55.8,-84.6 L 61.8,-102.6 L 67.8,-84.6 L 73.8,-102.6 L 79.8,-84.6 L 82.8,-93.6 L 129.6,-93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 129.6,-93.60000000000001 L 129.6,-64.8 L 138.6,-61.8 L 120.6,-55.8 L 138.6,-49.8 L 120.6,-43.8 L 138.6,-37.8 L 120.6,-31.8 L 129.6,-28.8 L 129.6,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 129.59999999999997,-0.0 L 64.8,-0 L 0,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 129.6,-93.60000000000001 L 190.8,-93.6 L 252,-93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 252.0,-93.60000000000001 L 252,-64.8 L 261,-61.8 L 243,-55.8 L 261,-49.8 L 243,-43.8 L 261,-37.8 L 243,-31.8 L 252,-28.8 L 252,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 251.99999999999997,-0.0 L 190.8,-0 L 129.6,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><text x="-21.599999999999994" y="-59.800000000000004" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="-21.599999999999994" dy="13">V</tspan></text><text x="64.8" y="-119.2" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="64.8" dy="13">R1</tspan></text><text x="142.2" y="-59.800000000000004" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="142.2" dy="13">R2</tspan></text><text x="264.59999999999997" y="-59.800000000000004" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="264.59999999999997" dy="13">R3</tspan></text><text x="125.99999999999997" y="10.400000000000002" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="125.99999999999997" dy="13">node b (the whole bottom wire)</tspan></text><text x="64.8" y="-56.199999999999996" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="64.8" dy="13">mesh 1</tspan></text><text x="194.4" y="-56.199999999999996" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="194.4" dy="13">mesh 2</tspan></text><circle cx="129.6" cy="-93.6" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="129.6" y="-112.89999999999999" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="129.6" dy="13">node a</tspan></text><circle cx="129.6" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /></svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec2-series-parallel'), 1, 'Series, parallel and equivalent resistance', '## Series connection
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec2-kirchhoffs-laws') AND cs.slug = 'main'), 'c2-one-node', '<svg width="562" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" viewBox="-34.93599999999999 -173.10000000000002 488.99899999999997 238.20000000000002"><circle cx="0" cy="-46.8" r="18" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><path d="M 0.0,-0.0 L 0,-28.8 L 0,-28.8 M 0,-64.8 L 0,-64.8 L 0,-93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 3.6000000000000028,-37.800000000000004 L -3.6,-37.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 3.1963281457745923e-15,-52.2 L 0,-59.4" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 3.6000000000000036,-55.800000000000004 L -3.6,-55.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,-93.60000000000001 L 0,-108 L 0,-122.4" style="stroke:#2f6bff;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,-122.39999999999999 L 39.6,-122.4 L 79.2,-122.4" style="stroke:#2f6bff;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 79.2,-122.39999999999999 L 118.8,-122.4 L 158.4,-122.4" style="stroke:#2f6bff;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 158.4,-122.39999999999999 L 176.4,-122.4 L 194.4,-122.4" style="stroke:#2f6bff;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 194.4,-122.39999999999999 L 194.4,-136.8 L 194.4,-151.2" style="stroke:#2f6bff;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 194.4,-151.20000000000002 L 226.8,-151.2 L 259.2,-151.2" style="stroke:#2f6bff;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 259.2,-151.20000000000002 L 259.2,-122.4 L 259.2,-93.6" style="stroke:#2f6bff;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 79.2,-122.39999999999999 L 79.2,-108 L 79.2,-93.6" style="stroke:#2f6bff;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 158.4,-122.39999999999999 L 158.4,-108 L 158.4,-93.6" style="stroke:#2f6bff;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 79.2,-93.60000000000001 L 79.2,-64.8 L 88.2,-61.8 L 70.2,-55.8 L 88.2,-49.8 L 70.2,-43.8 L 88.2,-37.8 L 70.2,-31.8 L 79.2,-28.8 L 79.2,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 158.4,-93.60000000000001 L 158.4,-64.8 L 167.4,-61.8 L 149.4,-55.8 L 167.4,-49.8 L 149.4,-43.8 L 167.4,-37.8 L 149.4,-31.8 L 158.4,-28.8 L 158.4,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 259.2,-93.60000000000001 L 259.2,-64.8 L 268.2,-61.8 L 250.2,-55.8 L 268.2,-49.8 L 250.2,-43.8 L 268.2,-37.8 L 250.2,-31.8 L 259.2,-28.8 L 259.2,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,-0.0 L 0,14.4 L 0,28.8" style="stroke:#e5484d;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,28.8 L 39.6,28.8 L 79.2,28.8" style="stroke:#e5484d;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 79.2,28.8 L 118.8,28.8 L 158.4,28.8" style="stroke:#e5484d;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 158.4,28.8 L 208.8,28.8 L 259.2,28.8" style="stroke:#e5484d;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 259.2,28.8 L 259.2,14.4 L 259.2,-0" style="stroke:#e5484d;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 79.2,-0.0 L 79.2,14.4 L 79.2,28.8" style="stroke:#e5484d;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 158.4,-0.0 L 158.4,14.4 L 158.4,28.8" style="stroke:#e5484d;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><text x="-21.599999999999994" y="-59.800000000000004" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="-21.599999999999994" dy="13">V</tspan></text><text x="91.8" y="-59.800000000000004" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="91.8" dy="13">R1</tspan></text><text x="171.0" y="-59.800000000000004" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="171.0" dy="13">R2</tspan></text><text x="271.8" y="-59.800000000000004" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="271.8" dy="13">R3</tspan></text><text x="133.20000000000002" y="-175.0" dominant-baseline="central" fill="#2f6bff" font-size="13" font-family="sans" text-anchor="middle"><tspan x="133.20000000000002" dy="13">all blue wire = ONE node (top)</tspan></text><text x="133.20000000000002" y="41.0" dominant-baseline="central" fill="#e5484d" font-size="13" font-family="sans" text-anchor="middle"><tspan x="133.20000000000002" dy="13">all red wire = ONE node (bottom)</tspan></text><text x="370.79999999999995" y="-81.39999999999999" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="370.79999999999995" dy="13">8 corners, but only 2 nodes</tspan></text><text x="370.79999999999995" y="-56.199999999999996" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="370.79999999999995" dy="13">4 branches: V, R1, R2, R3</tspan></text><text x="370.79999999999995" y="-31.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="370.79999999999995" dy="13">3 meshes (windows)</tspan></text><circle cx="79.2" cy="-122.4" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="158.4" cy="-122.4" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="79.2" cy="28.8" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="158.4" cy="28.8" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /></svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec2-kirchhoffs-laws') AND cs.slug = 'main'), 'c2-kcl-node', '<svg xmlns="http://www.w3.org/2000/svg" width="610" viewBox="0 0 610 250">
+<circle cx="160.0" cy="130.0" r="5" fill="currentColor"/>
+<line x1="40.0" y1="130.0" x2="160.0" y2="130.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="160.0" y1="30.0" x2="160.0" y2="130.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="160.0" y1="130.0" x2="280.0" y2="130.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="160.0" y1="130.0" x2="160.0" y2="230.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="50.0" y1="130.0" x2="111.0" y2="130.0" stroke="#2f6bff" stroke-width="2.4"/><polygon points="120.0,130.0 111.0,134.1 111.0,126.0" fill="#2f6bff"/>
+<text x="80.0" y="114.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">i1 = 2 A</text>
+<line x1="160.0" y1="100.0" x2="160.0" y2="47.0" stroke="#d9822b" stroke-width="2.4"/><polygon points="160.0,38.0 164.1,47.0 155.9,47.0" fill="#d9822b"/>
+<text x="174.0" y="60.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#d9822b">i2 = 3 A</text>
+<line x1="270.0" y1="130.0" x2="209.0" y2="130.0" stroke="#2f6bff" stroke-width="2.4"/><polygon points="200.0,130.0 209.0,126.0 209.0,134.1" fill="#2f6bff"/>
+<text x="238.0" y="114.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">i3 = −4 A</text>
+<line x1="160.0" y1="160.0" x2="160.0" y2="213.0" stroke="#d9822b" stroke-width="2.4"/><polygon points="160.0,222.0 155.9,213.0 164.1,213.0" fill="#d9822b"/>
+<text x="174.0" y="200.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#d9822b">i4 = ?</text>
+<text x="238.0" y="150.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">(really 4 A out)</text>
+<text x="330.0" y="40.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">Arrows drawn in (blue) and out (orange)</text>
+<text x="330.0" y="72.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">in:   2 + (−4) = −2</text>
+<text x="330.0" y="98.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#d9822b">out:  3 + i4</text>
+<text x="330.0" y="130.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">in = out:  −2 = 3 + i4</text>
+<text x="330.0" y="156.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">i4 = −5 A</text>
+<text x="330.0" y="188.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">minus sign: the real current</text>
+<text x="330.0" y="206.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">is 5 A INTO the node</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec2-kirchhoffs-laws') AND cs.slug = 'main'), 'c2-kcl-surface', '<svg xmlns="http://www.w3.org/2000/svg" width="500" viewBox="0 0 500 335">
+<rect x="30.0" y="40.0" width="140.0" height="190.0" rx="6" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="100.0" y="135.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Network 1</text>
+<rect x="330.0" y="40.0" width="140.0" height="190.0" rx="6" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="400.0" y="135.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Network 2</text>
+<line x1="170.0" y1="75.0" x2="330.0" y2="75.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="170.0" y1="135.0" x2="330.0" y2="135.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="170.0" y1="195.0" x2="330.0" y2="195.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="205.0" y1="75.0" x2="281.0" y2="75.0" stroke="#2f6bff" stroke-width="2.4"/><polygon points="290.0,75.0 281.0,79.0 281.0,71.0" fill="#2f6bff"/>
+<text x="248.0" y="60.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">3 A</text>
+<line x1="205.0" y1="135.0" x2="281.0" y2="135.0" stroke="#2f6bff" stroke-width="2.4"/><polygon points="290.0,135.0 281.0,139.1 281.0,130.9" fill="#2f6bff"/>
+<text x="248.0" y="120.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">−1 A</text>
+<line x1="205.0" y1="195.0" x2="281.0" y2="195.0" stroke="#d9822b" stroke-width="2.4"/><polygon points="290.0,195.0 281.0,199.1 281.0,190.9" fill="#d9822b"/>
+<text x="248.0" y="180.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">i3 = ?</text>
+<rect x="12.0" y="22.0" width="210.0" height="226.0" rx="26" stroke="#8e4ec6" stroke-width="2" fill="none" stroke-dasharray="7 5"/>
+<text x="117.0" y="266.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">closed boundary (dashed)</text>
+<circle cx="70.0" cy="150.0" r="4" fill="currentColor"/>
+<circle cx="130.0" cy="150.0" r="4" fill="currentColor"/>
+<line x1="70.0" y1="150.0" x2="130.0" y2="150.0" stroke="#8a8f98" stroke-width="1.6"/>
+<line x1="82.0" y1="150.0" x2="113.0" y2="150.0" stroke="#8a8f98" stroke-width="1.8"/><polygon points="120.0,150.0 113.0,153.2 113.0,146.8" fill="#8a8f98"/>
+<text x="100.0" y="172.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">inside currents</text>
+<text x="100.0" y="186.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">cancel in pairs</text>
+<text x="250.0" y="296.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Total leaving the boundary = 0:   3 + (−1) + i3 = 0   so   i3 = −2 A</text>
+<text x="250.0" y="318.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">(2 A really flows from Network 2 back to Network 1)</text>
+</svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec2-kirchhoffs-laws') AND cs.slug = 'main'), 'c2-kvl-walk', '<svg width="499" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" viewBox="-77.13399999999999 -159.79999999999998 434.198 189.99999999999997"><circle cx="0" cy="-64.8" r="18" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><path d="M 121.43 -40.9 a 47.7 34.2 0 1 1 0 -47.8" style="stroke:#8e4ec6;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><path d="M 126.317 -83.687 L 119.494 -86.809 L 123.357 -90.582 Z" style="stroke:#8e4ec6;fill:#8e4ec6;stroke-linecap:butt;stroke-linejoin:miter;" /><path d="M 0.0,-0.0 L 0,-46.8 L 0,-46.8 M 0,-82.8 L 0,-82.8 L 0,-129.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 3.6000000000000036,-55.800000000000004 L -3.6,-55.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 4.298510265007211e-15,-70.2 L 0,-77.4" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 3.6000000000000045,-73.8 L -3.6,-73.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 7.935711258474847e-15,-129.6 L 64.8,-129.6 L 67.8,-138.6 L 73.8,-120.6 L 79.8,-138.6 L 85.8,-120.6 L 91.8,-138.6 L 97.8,-120.6 L 100.8,-129.6 L 165.6,-129.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 165.6,-129.6 L 165.6,-82.8 L 174.6,-79.8 L 156.6,-73.8 L 174.6,-67.8 L 156.6,-61.8 L 174.6,-55.8 L 156.6,-49.8 L 165.6,-46.8 L 165.6,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 165.59999999999997,-0.0 L 100.8,-0 L 97.8,9 L 91.8,-9 L 85.8,9 L 79.8,-9 L 73.8,9 L 67.8,-9 L 64.8,-0 L -0,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><text x="-21.599999999999994" y="-77.8" dominant-baseline="central" fill="#1f9d55" font-size="13" font-family="sans" text-anchor="end"><tspan x="-21.599999999999994" dy="13">rise 24 V</tspan></text><text x="82.8" y="-155.2" dominant-baseline="ideographic" fill="#e5484d" font-size="13" font-family="sans" text-anchor="middle"><tspan x="82.8" dy="13">drop 10 V</tspan></text><text x="41.400000000000006" y="-130.0" dominant-baseline="hanging" fill="#e5484d" font-size="13" font-family="sans" text-anchor="middle"><tspan x="41.400000000000006" dy="13">+</tspan></text><text x="124.19999999999999" y="-130.0" dominant-baseline="hanging" fill="#e5484d" font-size="13" font-family="sans" text-anchor="middle"><tspan x="124.19999999999999" dy="13">−</tspan></text><text x="178.2" y="-77.8" dominant-baseline="central" fill="#e5484d" font-size="13" font-family="sans" text-anchor="start"><tspan x="178.2" dy="13">drop 6 V</tspan></text><text x="152.99999999999997" y="-110.19999999999999" dominant-baseline="central" fill="#e5484d" font-size="13" font-family="sans" text-anchor="end"><tspan x="152.99999999999997" dy="13">+</tspan></text><text x="152.99999999999997" y="-45.4" dominant-baseline="central" fill="#e5484d" font-size="13" font-family="sans" text-anchor="end"><tspan x="152.99999999999997" dy="13">−</tspan></text><text x="82.79999999999995" y="-0.400000000000011" dominant-baseline="hanging" fill="#e5484d" font-size="13" font-family="sans" text-anchor="middle"><tspan x="82.79999999999995" dy="13">drop 8 V</tspan></text><text x="124.19999999999996" y="-25.600000000000005" dominant-baseline="ideographic" fill="#e5484d" font-size="13" font-family="sans" text-anchor="middle"><tspan x="124.19999999999996" dy="13">+</tspan></text><text x="41.39999999999996" y="-25.600000000000016" dominant-baseline="ideographic" fill="#e5484d" font-size="13" font-family="sans" text-anchor="middle"><tspan x="41.39999999999996" dy="13">−</tspan></text><text x="87.3" y="-77.8" dominant-baseline="central" fill="#8e4ec6" font-size="13" font-family="sans" text-anchor="middle"><tspan x="87.3" dy="13">walk</tspan></text><text x="79.19999999999999" y="-119.19999999999999" dominant-baseline="central" fill="#2f6bff" font-size="13" font-family="sans" text-anchor="middle"><tspan x="79.19999999999999" dy="13">I = 2 A →</tspan></text><text x="298.8" y="-103.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="298.8" dy="13">rises = drops</tspan></text><text x="298.8" y="-77.8" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="298.8" dy="13">24 = 10 + 6 + 8</tspan></text><text x="298.8" y="-52.599999999999994" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="298.8" dy="13">+24 − 10 − 6 − 8 = 0</tspan></text></svg>
+', 5) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec2-kirchhoffs-laws') AND cs.slug = 'main'), 'c2-kvl-levels', '<svg xmlns="http://www.w3.org/2000/svg" width="480" viewBox="0 0 480 285">
+<line x1="70.0" y1="220.0" x2="440.0" y2="220.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="442.0,220.0 436.0,217.0 436.0,223.0" fill="currentColor"/>
+<line x1="70.0" y1="220.0" x2="70.0" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="70.0,20.0 67.0,26.0 73.0,26.0" fill="currentColor"/>
+<text x="76.0" y="22.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">potential (V)</text>
+<text x="250.0" y="248.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">position as you walk round the loop</text>
+<polyline points="70.0,220.0 160.0,44.6" fill="none" stroke="#1f9d55" stroke-width="3" stroke-linejoin="round"/>
+<text x="125.0" y="122.3" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">+24 (source)</text>
+<polyline points="160.0,44.6 250.0,117.7" fill="none" stroke="#e5484d" stroke-width="3" stroke-linejoin="round"/>
+<text x="215.0" y="71.2" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">−10</text>
+<polyline points="250.0,117.7 340.0,161.5" fill="none" stroke="#e5484d" stroke-width="3" stroke-linejoin="round"/>
+<text x="305.0" y="129.6" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">−6</text>
+<polyline points="340.0,161.5 430.0,220.0" fill="none" stroke="#e5484d" stroke-width="3" stroke-linejoin="round"/>
+<text x="395.0" y="180.8" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">−8</text>
+<circle cx="70.0" cy="220.0" r="4" fill="currentColor"/>
+<text x="70.0" y="236.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">start: 0 V</text>
+<circle cx="160.0" cy="44.6" r="4" fill="currentColor"/>
+<text x="160.0" y="30.6" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">24 V</text>
+<circle cx="250.0" cy="117.7" r="4" fill="currentColor"/>
+<text x="250.0" y="103.7" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">14 V</text>
+<circle cx="340.0" cy="161.5" r="4" fill="currentColor"/>
+<text x="340.0" y="147.5" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">8 V</text>
+<circle cx="430.0" cy="220.0" r="4" fill="currentColor"/>
+<text x="430.0" y="236.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">back at start: 0 V</text>
+<line x1="66.0" y1="161.5" x2="70.0" y2="161.5" stroke="currentColor" stroke-width="1.6"/>
+<text x="62.0" y="161.5" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">8</text>
+<line x1="66.0" y1="117.7" x2="70.0" y2="117.7" stroke="currentColor" stroke-width="1.6"/>
+<text x="62.0" y="117.7" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">14</text>
+<line x1="66.0" y1="44.6" x2="70.0" y2="44.6" stroke="currentColor" stroke-width="1.6"/>
+<text x="62.0" y="44.6" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">24</text>
+<text x="250.0" y="268.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Like walking round a hill: you end at the height where you started.</text>
+</svg>
+', 6) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec2-series-parallel'), 1, 'Series, parallel and equivalent resistance', '## Two ways to join elements
 
-Two or more elements are in **series** when they are joined end to end and **no other branch leaves the joints between them**. Then the same current flows through all of them (KCL at each joint).
+Lesson 1 gave two laws. This lesson uses them on the two simplest ways of joining elements: **one after the other** (series) and **side by side** (parallel). Think of water pipes. Pipes joined end to end make one long pipe, and the water has to push through all of them. Pipes joined side by side give the water several roads, and it flows more easily. Every result below is KVL or KCL applied to these two pictures; nothing has to be learnt by heart without its reason.
 
-For resistors in series:
+A reminder of the symbols: $V$ is a voltage (volts, V), $I$ a current (amperes, A), $R$ a resistance (ohms, Ω), and Ohm''s law is $V = IR$.
 
+![Series: one current, the voltages add. Parallel: one voltage, the currents add](fig:c2-series-parallel)
+
+## Series connection
+
+```definition
+Two or more elements are in **series** when they are joined end to end and **no other branch leaves the joints between them**. Then the same current flows through all of them.
+```
+
+**Why the same current?** Look at a joint between two series elements. Only two branches meet there. KCL says (current in) = (current out), so the current that leaves the first element is exactly the current that enters the second. Like water in one pipe with no taps on the way: what goes in at one end comes out at the other.
+
+Be careful with the words "no other branch leaves the joint". If a third wire leaves the joint, some current can escape through it, and the two elements are **not** in series any more, however close they look in the drawing.
+
+**Deriving the series rule.** Let the same current $I$ flow through $R_1, R_2, \dots, R_n$. Each drop is $IR_k$ (Ohm''s law). KVL round the loop with the source $V$:
+$$V = IR_1 + IR_2 + \dots + IR_n = I\,(R_1 + R_2 + \dots + R_n)$$
+One resistor $R_{eq}$ that takes the same current from the same $V$ must satisfy $V = IR_{eq}$. Compare the two:
+
+```formula
+**Series:**
 $$R_{eq} = R_1 + R_2 + \dots + R_n$$
+Same current in all; the voltages add: $V = V_1 + V_2 + \dots$
+```
 
-Proof: same current $I$; KVL gives $V = IR_1 + IR_2 + \dots = I(R_1 + R_2 + \dots)$.
+Four facts follow directly, each with its reason:
 
-Facts to remember:
+- $R_{eq}$ is **larger than the largest** resistor, because we add positive numbers to it.
+- $n$ equal resistors $R$ in series give $nR$.
+- With $n$ equal resistors across $V$, the current is $I = V/(nR)$, so each drop is $IR = V/(nR)\times R = V/n$. **The $R$ cancels**: each gets $V/n$ whatever the value of $R$. Halving or doubling every resistor does not change the voltage shares; only the current changes.
+- Power in series: $P = I^2R$ and $I$ is the same for all, so **$P$ is in proportion to $R$**: the **larger** resistor takes more power.
 
-- $R_{eq}$ is **larger than the largest** resistor.
-- $n$ equal resistors $R$ in series: $nR$.
-- Each one takes a voltage in proportion to its resistance (voltage divider, next topic). With $n$ equal resistors across $V$, each gets $V/n$, **whatever the value of $R$**. Halving or doubling every resistor does not change this; only the current changes.
-- Power in series: $P = I^2R \propto R$, so the **larger** resistor takes more power.
-
-**Example 1.** 2 Ω, 3 Ω and 5 Ω in series across 20 V: $R_{eq} = 10$ Ω, $I = 2$ A, voltages 4 V, 6 V, 10 V.
+```example Three resistors in series
+2 Ω, 3 Ω and 5 Ω are in series across 20 V.
+:::given
+$\given{R_1 = 2}$, $\given{R_2 = 3}$, $\given{R_3 = 5}$ Ω; $\given{V = 20}$ V.
+:::find
+$\find{R_{eq}}$, $\find{I}$, each voltage and each power.
+:::step $R_{eq} = 2 + 3 + 5$
+$10\ \Omega$
+:::step $I = V/R_{eq} = 20/10$
+$2$ A
+:::step Voltages $IR$: $2\times2$, $2\times3$, $2\times5$
+$4$ V, $6$ V, $10$ V
+:::step Check KVL: $4 + 6 + 10$
+$20$ V ✓
+:::step Powers $I^2R = 4R$: $4\times2$, $4\times3$, $4\times5$
+$8$ W, $12$ W, $20$ W
+:::answer
+$R_{eq} = 10$ Ω, $I = 2$ A, voltages 4, 6, 10 V, powers 8, 12, 20 W. The 5 Ω takes the biggest voltage and the biggest power, as "power in proportion to $R$" says.
+```
 
 ## Parallel connection
 
-Two or more elements are in **parallel** when they are connected across the **same pair of nodes**. Then they all have the same voltage (KVL).
+```definition
+Two or more elements are in **parallel** when they are connected across the **same pair of nodes**. Then they all have the same voltage.
+```
 
-For resistors in parallel, conductances add:
+**Why the same voltage?** Two elements across the same two nodes form a loop of just two elements. KVL round that loop says their voltages are equal. In the height picture: both elements start at the same height and end at the same height, so both have the same drop.
 
-$$\frac{1}{R_{eq}} = \frac{1}{R_1} + \frac{1}{R_2} + \dots \qquad G_{eq} = G_1 + G_2 + \dots$$
+**Deriving the parallel rule.** Let the common voltage be $V$. Each branch takes $V/R_k$ (Ohm''s law). KCL at the top node: the total current $I$ splits into the branches, so
+$$I = \frac{V}{R_1} + \frac{V}{R_2} + \dots = V\left(\frac{1}{R_1} + \frac{1}{R_2} + \dots\right)$$
+One resistor $R_{eq}$ taking the same $I$ at the same $V$ has $I = V/R_{eq}$. Compare the two.
 
-Proof: same voltage $V$; KCL gives $I = V/R_1 + V/R_2 + \dots$
+It helps to name $1/R$. The **conductance** $G = 1/R$ says how easily a branch lets current through. Its unit is the siemens (S); a 4 Ω resistor has $G = 0.25$ S. In conductances the parallel rule is a plain sum.
 
-Facts to remember:
+```formula
+**Parallel:**
+$$\frac{1}{R_{eq}} = \frac{1}{R_1} + \frac{1}{R_2} + \dots \qquad\Longleftrightarrow\qquad G_{eq} = G_1 + G_2 + \dots$$
+Same voltage on all; the currents add: $I = I_1 + I_2 + \dots$
+```
 
-- $R_{eq}$ is **smaller than the smallest** resistor. This alone often kills two options.
-- Two resistors: $R_1 \parallel R_2 = \dfrac{R_1R_2}{R_1 + R_2}$ ("product over sum").
-- $n$ equal resistors $R$ in parallel: $R/n$.
-- $R \parallel 2R = \tfrac23R$, $R \parallel 3R = \tfrac34R$, $R \parallel R = \tfrac12R$.
-- $R \parallel 0 = 0$ (a short across anything shorts it). $R \parallel \infty = R$ (an open branch changes nothing).
-- Power in parallel: $P = V^2/R \propto 1/R$, so the **smaller** resistor takes more power.
+**Two resistors: product over sum.** Put the two fractions over a common denominator:
+$$\frac{1}{R_{eq}} = \frac{1}{R_1} + \frac{1}{R_2} = \frac{R_2 + R_1}{R_1R_2} \quad\Rightarrow\quad R_{eq} = \frac{R_1R_2}{R_1 + R_2}$$
+We write $R_1 \parallel R_2$ for "$R_1$ in parallel with $R_2$". (For three or more, use conductances; product over sum works only for two at a time.)
 
-**Example 2.** $2 \parallel 3 \parallel 6$: $\tfrac12 + \tfrac13 + \tfrac16 = \tfrac{3+2+1}{6} = 1$, so $R_{eq} = 1$ Ω.
+Now the facts, each with its reason:
 
-**Example 3 (taking out a common factor).** $600 \parallel 900 = 300\times(2 \parallel 3) = 300\times\tfrac{6}{5} = 360$ Ω.
+- $R_{eq}$ is **smaller than the smallest** resistor. Reason: $G_{eq}$ is the sum of all the conductances, so it is bigger than the biggest single conductance, which belongs to the smallest resistor. In water terms, opening one more pipe can only let **more** water through. This alone often kills two options.
+- $n$ equal resistors $R$ in parallel: $G_{eq} = n/R$, so $R_{eq} = R/n$.
+- **Ratio shortcuts.** Put $R_2 = kR$ in product over sum: $\dfrac{R\cdot kR}{R + kR} = \dfrac{kR^2}{(1 + k)R} = \dfrac{k}{k + 1}R$. So $R \parallel R = \tfrac12R$, $R \parallel 2R = \tfrac23R$, $R \parallel 3R = \tfrac34R$.
+- $R \parallel 0 = 0$: a plain wire across anything shorts it, since all the current takes the zero-resistance road. $R \parallel \infty = R$: an open branch (infinite resistance) takes no current and changes nothing.
+- Power in parallel: $P = V^2/R$ and $V$ is the same for all, so **$P$ is in proportion to $1/R$**: the **smaller** resistor takes more power. (The opposite of series. Both are true; they just hold a different quantity fixed.)
+
+```formula
+| | Series | Parallel |
+|---|---|---|
+| Same quantity | current | voltage |
+| $n$ equal resistors | $nR$ | $R/n$ |
+| Result is | larger than the largest | smaller than the smallest |
+| Bigger power goes to | the larger $R$ | the smaller $R$ |
+| Shortcuts | | $R \parallel R = \tfrac12R$, $R \parallel 2R = \tfrac23R$, $R \parallel 3R = \tfrac34R$ |
+```
+
+```example Three in parallel, by conductances
+Find $2 \parallel 3 \parallel 6$ (all in Ω).
+:::given
+$\given{2}$, $\given{3}$, $\given{6}$ Ω in parallel.
+:::find
+$\find{R_{eq}}$.
+:::step Conductances: $\tfrac12$, $\tfrac13$, $\tfrac16$ S. Common denominator 6
+$\tfrac36 + \tfrac26 + \tfrac16$
+:::step Add the tops: $3 + 2 + 1$
+$\tfrac66 = 1$ S
+:::step $R_{eq} = 1/G_{eq}$
+$\ans{1\ \Omega}$
+:::answer
+$R_{eq} = 1$ Ω, which is smaller than the smallest (2 Ω) ✓.
+```
+
+```example Taking out a common factor
+Find $600 \parallel 900$ (Ω).
+:::given
+$\given{600}$ Ω and $\given{900}$ Ω in parallel.
+:::find
+$\find{R_{eq}}$.
+:::step Both are 300 times a small number
+$600 = 300\times2$, $900 = 300\times3$
+:::step So $R_{eq} = 300\times(2 \parallel 3)$. Product over sum: $2\times3/(2 + 3)$
+$6/5 = 1.2$
+:::step Multiply back
+$300\times1.2 = \ans{360\ \Omega}$
+:::answer
+360 Ω. A common factor comes out of a parallel combination just as it does out of a series one, because every resistance in the network is scaled by the same number.
+```
+
+```example Two resistors from their series and parallel values
+Two resistors give 9 Ω in series and 2 Ω in parallel. Find them.
+:::given
+$\given{R_1 + R_2 = 9}$, $\given{\dfrac{R_1R_2}{R_1 + R_2} = 2}$.
+:::find
+$\find{R_1}$, $\find{R_2}$.
+:::step Parallel × series gives the product: $R_1R_2 = 2\times9$
+$R_1R_2 = 18$
+:::step Two numbers with sum 9 and product 18: try factor pairs of 18 (1, 18), (2, 9), (3, 6)
+$3 + 6 = 9$ ✓
+:::answer
+$\ans{3\ \Omega}$ and $\ans{6\ \Omega}$. Check: $3 \parallel 6 = 18/9 = 2$ Ω ✓.
+```
+
+```example Power shares in parallel
+A 2 Ω and a 6 Ω resistor are in parallel. The 2 Ω dissipates 18 W.
+:::given
+$\given{2\ \Omega}$ with $\given{18}$ W, in parallel with $\given{6\ \Omega}$.
+:::find
+$\find{P_6}$.
+:::step Same voltage, so $P$ goes as $1/R$: $P_6 = P_2\times\dfrac{2}{6}$
+$18\times\dfrac13$
+:::step Divide
+$\ans{6\text{ W}}$
+:::answer
+6 W. Second way: $V^2 = 18\times2 = 36$, so $V = 6$ V, and $P_6 = 36/6 = 6$ W ✓.
+```
 
 ## Finding the equivalent resistance of a network
 
-Work from the end **farthest** from the terminals towards the terminals, combining series and parallel groups step by step. Before you start, simplify the drawing:
+Work from the end **farthest** from the terminals towards the terminals, combining series and parallel groups step by step. But a drawing can hide its series and parallel groups. Before you start, simplify the drawing:
 
-1. **Name the nodes.** Put a letter at every node. Remember: wire with no element in it is one node. Give the same letter to all points joined by plain wire.
-2. **Remove shorted elements.** An element whose two ends are the same node carries no current and has no effect. Delete it.
-3. **Remove dangling elements.** An element that is connected at only one end (an open branch) carries no current. Delete it.
+1. **Name the nodes.** Put a letter at every node. Wire with no element in it is one node (lesson 1). Give the same letter to all points joined by plain wire.
+2. **Remove shorted elements.** An element whose two ends are the same node has zero voltage across it (both ends are at one potential), so by Ohm''s law it carries no current. Delete it.
+3. **Remove dangling elements.** An element connected at only one end has no closed path, so KCL at its free end forces its current to zero. Delete it.
 4. **Redraw** with each lettered node as one dot and each element between its two letters. Series and parallel groups now become obvious.
 5. **Watch crossings.** Where two wires cross with a small hump (or with no dot), they are **not** connected. A dot means they are.
 
-**Example 4.** Five resistors are drawn in a zig-zag between A and B, but a straight wire joins the middle node to B. Then every element between the middle node and B is shorted (both ends are "B"), and $R_{AB}$ is just what lies between A and the middle node.
+![Shorted and dangling elements carry no current: after naming the nodes, only the 4 Ω is left between A and B](fig:c2-shorted-dangling)
 
-**Example 5 (step by step).** From A: 1 Ω to node P. Between P and the bottom node S: 3 Ω and 6 Ω (in parallel, $= 2$ Ω). From P: 2 Ω to node Q. Between Q and S: 3 Ω, 6 Ω, and a path of 1 Ω + 1 Ω (all three in parallel: $3 \parallel 6 \parallel 2 = 1$ Ω). From S: 0.8 Ω to B.
+```example A wire that shorts half the network
+From A, a 4 Ω resistor goes to node M. From M to the bottom wire B there are a 6 Ω, a 3 Ω and a plain wire. A 5 Ω also hangs from M with its other end free.
+:::given
+A–M: $\given{4\ \Omega}$; M–B: $\given{6\ \Omega}$, $\given{3\ \Omega}$ and a plain wire; $\given{5\ \Omega}$ from M to a free end.
+:::find
+$\find{R_{AB}}$.
+:::step Name nodes: the plain wire joins M to B, so they get the same letter
+M = B
+:::step The 6 Ω and 3 Ω now have both ends on one node: shorted, delete
+(gone)
+:::step The 5 Ω has a free end: dangling, delete
+(gone)
+:::step What is left between A and B
+$\ans{4\ \Omega}$
+:::answer
+$R_{AB} = 4$ Ω. Same result by the rule $R \parallel 0 = 0$: $6 \parallel 3 \parallel 0 = 0$, so $R_{AB} = 4 + 0$ ✓.
+```
 
-- Q to S: 1 Ω. Add the 2 Ω from P: 3 Ω between P and S through Q.
-- P to S: $2 \parallel 3 = 1.2$ Ω.
-- A to B: $1 + 1.2 + 0.8 = 3$ Ω.
+```example A network reduced step by step
+From A: 1 Ω to node P. Between P and the bottom node S: 3 Ω and 6 Ω. From P: 2 Ω to node Q. Between Q and S: 3 Ω, 6 Ω, and a path of 1 Ω + 1 Ω. From S: 0.8 Ω to B.
+:::given
+The network in the figure below, panel (a).
+:::find
+$\find{R_{AB}}$.
+:::step Start farthest from A and B: the three paths from Q to S. $1 + 1$
+$2\ \Omega$
+:::step $3 \parallel 6$ (product over sum: $18/9$)
+$2\ \Omega$
+:::step $2 \parallel 2$ (equal pair: half)
+$1\ \Omega$ between Q and S (panel b)
+:::step Path P → Q → S: $2 + 1$
+$3\ \Omega$
+:::step Between P and S, first the two resistors: $3 \parallel 6$
+$2\ \Omega$
+:::step Then with the 3 Ω path through Q: $2 \parallel 3$ (product over sum: $6/5$)
+$1.2\ \Omega$ (panel c)
+:::step A to B: $1 + 1.2 + 0.8$
+$\ans{3\ \Omega}$ (panel d)
+:::answer
+$R_{AB} = 3$ Ω. Sense check: it must be more than the series parts alone ($1 + 0.8 = 1.8$ Ω) and less than if the P–S part were open, so it is reasonable ✓.
+```
 
-## Inductors and capacitors (reminder)
+![The same network reduced in stages: (a) as given, (b) Q–S combined, (c) P–S combined, (d) one resistor](fig:c2-reduce-steps)
 
-- Uncoupled **inductors** combine like resistors: series add, parallel by product over sum.
-- **Capacitors** combine the opposite way: parallel add; series by product over sum ($\frac{1}{C} = \frac{1}{C_1} + \frac{1}{C_2}$).
+## Inductors and capacitors
+
+The same two laws give the rules for inductors and capacitors (uncoupled, that is, with no magnetic link between the inductors).
+
+**Inductors** ($v = L\,di/dt$, $L$ in henry, H):
+- Series: same current, so $v = L_1\dfrac{di}{dt} + L_2\dfrac{di}{dt} = (L_1 + L_2)\dfrac{di}{dt}$. They **add**, like resistors.
+- Parallel: same $v$, and $\dfrac{di}{dt} = \dfrac{v}{L_1} + \dfrac{v}{L_2}$, so $\dfrac{1}{L_{eq}} = \dfrac{1}{L_1} + \dfrac{1}{L_2}$: product over sum, like resistors.
+
+**Capacitors** ($q = Cv$, $C$ in farad, F):
+- Parallel: same $v$, so the charges add: $q = C_1v + C_2v = (C_1 + C_2)v$. They **add**. (Two capacitors side by side are like one capacitor with bigger plates.)
+- Series: the same current flows for the same time, so each holds the same charge $q$. Then $v = \dfrac{q}{C_1} + \dfrac{q}{C_2}$, so $\dfrac{1}{C_{eq}} = \dfrac{1}{C_1} + \dfrac{1}{C_2}$: product over sum. **The opposite of resistors.**
+
+```formula
+| | Series | Parallel |
+|---|---|---|
+| Resistors, inductors | add | product over sum |
+| Capacitors | product over sum | add |
+```
+
+```example Capacitors in a mixed group
+2 µF and 3 µF are in parallel, and this pair is in series with 5 µF.
+:::given
+$\given{2}$ µF ∥ $\given{3}$ µF, then in series with $\given{5}$ µF.
+:::find
+$\find{C_{eq}}$.
+:::step Parallel capacitors add: $2 + 3$
+$5$ µF
+:::step Series: product over sum, $5\times5/(5 + 5)$
+$25/10$
+:::step Divide
+$\ans{2.5\ \mu\text{F}}$
+:::answer
+2.5 µF. Sense check: in series the result is smaller than either part (smaller than 5 µF) ✓.
+```
 
 ## Sources in series and in parallel
 
-- **Voltage sources in series** add with their signs: 10 V and 4 V in series aiding give 14 V; opposing give 6 V.
-- **Current sources in parallel** add with their signs (arrows into the same node add; opposite arrows subtract).
-- Voltage sources in parallel are allowed **only if equal** (otherwise KVL fails). Current sources in series are allowed **only if equal** (otherwise KCL fails).
-- A resistor in **parallel with an ideal voltage source** does not change the voltage seen outside; for the outside circuit you may remove it (it still takes current from the source).
-- A resistor in **series with an ideal current source** does not change the current seen outside; for the outside circuit you may short it.
+- **Voltage sources in series** add with their signs (KVL along the string): 10 V and 4 V in series aiding give 14 V; opposing give 6 V.
+- **Current sources in parallel** add with their signs (KCL at their common node): arrows into the same node add; opposite arrows subtract.
+- Voltage sources in parallel are allowed **only if equal**. Two different voltages across the same two nodes would break KVL (the two-element loop would not add to zero).
+- Current sources in series are allowed **only if equal**. Two different currents forced through one joint would break KCL.
 
-**Example 6.** A node has a 2.5 A source feeding it, a 2.5 A source and a 5 A source drawing from it, and two 5 Ω resistors to the other node. Net current into the resistors: $2.5 - 2.5 - 5 = -5$ A. $5 \parallel 5 = 2.5$ Ω, so the node voltage is $-5\times2.5 = -12.5$ V (the top is 12.5 V **below** the bottom).
+Two "redundant" elements follow from the definition of ideal sources:
+
+- A resistor in **parallel with an ideal voltage source** does not change the voltage seen outside: the source fixes that voltage whatever else is across it. For the outside circuit you may remove it. (It still takes current from the source, so it matters for the **source''s** current and power.)
+- A resistor in **series with an ideal current source** does not change the current seen outside: the source fixes that current. For the outside circuit you may short it. (It changes the voltage across the source.)
+
+![A resistor across an ideal voltage source, or in series with an ideal current source, changes nothing for the outside circuit](fig:c2-redundant)
+
+```example Current sources feeding one node
+A node has a 2.5 A source feeding it, a 2.5 A source and a 5 A source drawing from it, and two 5 Ω resistors from it to the other node (taken as 0 V).
+:::given
+Into the node: $\given{2.5}$ A. Out of it: $\given{2.5}$ A and $\given{5}$ A. Two $\given{5\ \Omega}$ resistors to the bottom node.
+:::find
+The voltage $\find{V}$ of the node.
+:::step Net current pushed into the node by the sources: $2.5 - 2.5 - 5$
+$-5$ A
+:::step That current must go down through the resistors: $5 \parallel 5$
+$2.5\ \Omega$
+:::step $V = I\times R$
+$-5\times2.5 = \ans{-12.5\text{ V}}$
+:::answer
+$V = -12.5$ V: the top node is 12.5 V **below** the bottom one. The resistors carry 5 A **up** (bottom to top), which is what the sources take out of the node.
+```
+
+```example A resistor across an ideal source
+An ideal 12 V source feeds a 3 Ω load. A 5 Ω resistor is then also connected directly across the same source.
+:::given
+Ideal $\given{12}$ V, load $\given{3\ \Omega}$, extra $\given{5\ \Omega}$ across the source.
+:::find
+The current in the 3 Ω, before and after.
+:::step Before: $12/3$
+$4$ A
+:::step After: the load still has the source''s 12 V across it, so again $12/3$
+$\ans{4\text{ A}}$
+:::step What did change: the source current, $4 + 12/5$
+$4 + 2.4 = 6.4$ A
+:::answer
+The load current stays 4 A. Only the source''s own current rises (to 6.4 A).
+```
 
 ## Without a calculator
 
 - Kill options with bounds: series result > largest; parallel result < smallest.
 - Use the ratio shortcuts ($R \parallel R$, $R \parallel 2R$, $R \parallel 3R$) and common factors.
 - With many equal resistors, count: $n$ in series is $nR$, $n$ in parallel is $R/n$.
+- For two unknown resistors from their series and parallel values: product = series × parallel.
 
 ## How the exam asks it
 
-**Typical GATE-style question:** Three 6 Ω resistors are connected in parallel, and the group is in series with 4 Ω. The total resistance is (A) 6 Ω (B) 22 Ω (C) 2 Ω (D) 10 Ω. Answer: (A), $2 + 4$.
+```remember
+- Series (same current): $R_{eq} = \sum R$, larger than the largest; $n$ equal give $nR$; each of $n$ equal resistors gets $V/n$ whatever $R$ is; $P$ in proportion to $R$.
+- Parallel (same voltage): $G_{eq} = \sum G$, smaller than the smallest; two: $R_1R_2/(R_1 + R_2)$; $n$ equal give $R/n$; $P$ in proportion to $1/R$.
+- $R \parallel kR = \dfrac{k}{k+1}R$: $R \parallel R = \tfrac12R$, $R \parallel 2R = \tfrac23R$, $R \parallel 3R = \tfrac34R$. $R \parallel 0 = 0$, $R \parallel \infty = R$.
+- Inductors combine like resistors; capacitors the opposite way (parallel add).
+- Voltage sources in series add; current sources in parallel add. Unequal voltage sources in parallel, or unequal current sources in series, are not allowed.
+- Delete shorted elements (both ends on one node) and dangling elements (one end free) before combining.
+```
+
+```watchout
+- Two elements are in series only if **no other branch** leaves the joint between them.
+- A long drawn wire is one node; a crossing with a hump (or no dot) is not a connection.
+- A resistor across an ideal voltage source changes the source current only, not what the outside circuit sees.
+- Product over sum is for **two** resistors at a time; for three or more add conductances.
+```
+
+**Typical GATE-style question:** Three 6 Ω resistors are connected in parallel, and the group is in series with 4 Ω. The total resistance is (A) 6 Ω (B) 22 Ω (C) 2 Ω (D) 10 Ω. Answer: (A), $6/3 + 4 = 2 + 4$.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec2-dividers'), 1, 'Voltage and current dividers', '## The voltage divider
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec2-series-parallel') AND cs.slug = 'main'), 'c2-series-parallel', '<svg width="691" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" viewBox="-34.93599999999999 -123.80000000000001 601.0819999999999 185.3"><circle cx="0" cy="-46.8" r="18" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="352.8" cy="-46.8" r="18" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><path d="M 0.0,-0.0 L 0,-28.8 L 0,-28.8 M 0,-64.8 L 0,-64.8 L 0,-93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 3.6000000000000028,-37.800000000000004 L -3.6,-37.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 3.1963281457745923e-15,-52.2 L 0,-59.4" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 3.6000000000000036,-55.800000000000004 L -3.6,-55.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 5.731347020009614e-15,-93.60000000000001 L 28.8,-93.6 L 31.8,-102.6 L 37.8,-84.6 L 43.8,-102.6 L 49.8,-84.6 L 55.8,-102.6 L 61.8,-84.6 L 64.8,-93.6 L 93.6,-93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 93.60000000000001,-93.60000000000001 L 122.4,-93.6 L 125.4,-102.6 L 131.4,-84.6 L 137.4,-102.6 L 143.4,-84.6 L 149.4,-102.6 L 155.4,-84.6 L 158.4,-93.6 L 187.2,-93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 187.20000000000002,-93.60000000000001 L 203.4,-93.6 L 219.6,-93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 219.60000000000002,-93.60000000000001 L 219.6,-64.8 L 228.6,-61.8 L 210.6,-55.8 L 228.6,-49.8 L 210.6,-43.8 L 228.6,-37.8 L 210.6,-31.8 L 219.6,-28.8 L 219.6,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 219.6,-0.0 L 109.8,-0 L 0,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 352.8,-0.0 L 352.8,-28.8 L 352.8,-28.8 M 352.8,-64.8 L 352.8,-64.8 L 352.8,-93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 356.40000000000003,-37.800000000000004 L 349.2,-37.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 352.8,-52.2 L 352.8,-59.4" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 356.40000000000003,-55.800000000000004 L 349.2,-55.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 352.8,-93.60000000000001 L 378,-93.6 L 403.2,-93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 403.20000000000005,-93.60000000000001 L 468,-93.6 L 532.8,-93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 403.20000000000005,-93.60000000000001 L 403.2,-64.8 L 412.2,-61.8 L 394.2,-55.8 L 412.2,-49.8 L 394.2,-43.8 L 412.2,-37.8 L 394.2,-31.8 L 403.2,-28.8 L 403.2,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 468.0,-93.60000000000001 L 468,-64.8 L 477,-61.8 L 459,-55.8 L 477,-49.8 L 459,-43.8 L 477,-37.8 L 459,-31.8 L 468,-28.8 L 468,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 532.8000000000001,-93.60000000000001 L 532.8,-64.8 L 541.8,-61.8 L 523.8,-55.8 L 541.8,-49.8 L 523.8,-43.8 L 541.8,-37.8 L 523.8,-31.8 L 532.8,-28.8 L 532.8,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 352.8,-0.0 L 442.8,-0 L 532.8,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><text x="-21.599999999999994" y="-59.800000000000004" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="-21.599999999999994" dy="13">V</tspan></text><text x="46.80000000000001" y="-119.2" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="46.80000000000001" dy="13">R1</tspan></text><text x="23.400000000000006" y="-94.0" dominant-baseline="hanging" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="23.400000000000006" dy="13">+</tspan></text><text x="46.80000000000001" y="-94.0" dominant-baseline="hanging" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="46.80000000000001" dy="13">V1</tspan></text><text x="70.20000000000002" y="-94.0" dominant-baseline="hanging" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="70.20000000000002" dy="13">−</tspan></text><text x="140.4" y="-119.2" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="140.4" dy="13">R2</tspan></text><text x="117.0" y="-94.0" dominant-baseline="hanging" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="117.0" dy="13">+</tspan></text><text x="140.4" y="-94.0" dominant-baseline="hanging" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="140.4" dy="13">V2</tspan></text><text x="163.8" y="-94.0" dominant-baseline="hanging" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="163.8" dy="13">−</tspan></text><text x="232.20000000000002" y="-59.800000000000004" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="232.20000000000002" dy="13">R3</tspan></text><text x="207.0" y="-83.2" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="207.0" dy="13">+</tspan></text><text x="207.0" y="-59.800000000000004" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="207.0" dy="13">V3</tspan></text><text x="207.0" y="-36.4" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="207.0" dy="13">−</tspan></text><text x="104.39999999999999" y="15.799999999999997" dominant-baseline="central" fill="#2f6bff" font-size="13" font-family="sans" text-anchor="middle"><tspan x="104.39999999999999" dy="13">SERIES: same current I</tspan></text><text x="104.39999999999999" y="37.400000000000006" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="104.39999999999999" dy="13">V = V1 + V2 + V3</tspan></text><text x="331.20000000000005" y="-59.800000000000004" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="331.20000000000005" dy="13">V</tspan></text><text x="415.8" y="-59.800000000000004" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="415.8" dy="13">R1</tspan></text><text x="480.59999999999997" y="-59.800000000000004" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="480.59999999999997" dy="13">R2</tspan></text><text x="545.4" y="-59.800000000000004" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="545.4" dy="13">R3</tspan></text><text x="446.40000000000003" y="8.599999999999998" dominant-baseline="central" fill="#8e4ec6" font-size="13" font-family="sans" text-anchor="middle"><tspan x="446.40000000000003" dy="13">PARALLEL: same voltage V</tspan></text><text x="446.40000000000003" y="30.199999999999996" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="446.40000000000003" dy="13">I = I1 + I2 + I3</tspan></text><path d="M 7.200000000000006,-93.60000000000001 L 7.2,-93.6" style="stroke:#2f6bff;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 16 -93.6 L 7.2 -88.2 L 7.2 -99 Z" style="stroke:#2f6bff;fill:#2f6bff;stroke-linecap:butt;stroke-linejoin:miter;" /><text x="12.600000000000007" y="-117.39999999999999" dominant-baseline="ideographic" fill="#2f6bff" font-size="13" font-family="sans" text-anchor="middle"><tspan x="12.600000000000007" dy="13">I</tspan></text><circle cx="403.2" cy="-93.6" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><path d="M 403.20000000000005,-86.4 L 403.2,-86.4" style="stroke:#2f6bff;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 403.2 -77.6 L 397.8 -86.4 L 408.6 -86.4 Z" style="stroke:#2f6bff;fill:#2f6bff;stroke-linecap:butt;stroke-linejoin:miter;" /><text x="392.4000000000001" y="-94.0" dominant-baseline="central" fill="#2f6bff" font-size="13" font-family="sans" text-anchor="end"><tspan x="392.4000000000001" dy="13">I1</tspan></text><path d="M 468.0,-86.4 L 468,-86.4" style="stroke:#2f6bff;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 468 -77.6 L 462.6 -86.4 L 473.4 -86.4 Z" style="stroke:#2f6bff;fill:#2f6bff;stroke-linecap:butt;stroke-linejoin:miter;" /><text x="457.2" y="-94.0" dominant-baseline="central" fill="#2f6bff" font-size="13" font-family="sans" text-anchor="end"><tspan x="457.2" dy="13">I2</tspan></text><path d="M 532.8000000000001,-86.4 L 532.8,-86.4" style="stroke:#2f6bff;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 532.8 -77.6 L 527.4 -86.4 L 538.2 -86.4 Z" style="stroke:#2f6bff;fill:#2f6bff;stroke-linecap:butt;stroke-linejoin:miter;" /><text x="522.0" y="-94.0" dominant-baseline="central" fill="#2f6bff" font-size="13" font-family="sans" text-anchor="end"><tspan x="522.0" dy="13">I3</tspan></text><circle cx="468" cy="-93.6" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="403.2" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="468" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /></svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec2-series-parallel') AND cs.slug = 'main'), 'c2-shorted-dangling', '<svg width="608" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" viewBox="-19.636 -129.9 528.305 159.0"><path d="M 0.0,-93.60000000000001 L 28.8,-93.6 L 31.8,-102.6 L 37.8,-84.6 L 43.8,-102.6 L 49.8,-84.6 L 55.8,-102.6 L 61.8,-84.6 L 64.8,-93.6 L 93.6,-93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 93.60000000000001,-93.60000000000001 L 93.6,-64.8 L 102.6,-61.8 L 84.6,-55.8 L 102.6,-49.8 L 84.6,-43.8 L 102.6,-37.8 L 84.6,-31.8 L 93.6,-28.8 L 93.6,-0" style="stroke:#8a8f98;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 93.60000000000001,-93.60000000000001 L 122.4,-93.6 L 151.2,-93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 151.20000000000002,-93.60000000000001 L 151.2,-64.8 L 160.2,-61.8 L 142.2,-55.8 L 160.2,-49.8 L 142.2,-43.8 L 160.2,-37.8 L 142.2,-31.8 L 151.2,-28.8 L 151.2,-0" style="stroke:#8a8f98;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 151.20000000000002,-93.60000000000001 L 180,-93.6 L 208.8,-93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 208.79999999999998,-93.60000000000001 L 208.8,-46.8 L 208.8,-0" style="stroke:#1f9d55;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 208.79999999999998,-93.60000000000001 L 234,-93.6 L 237,-102.6 L 243,-84.6 L 249,-102.6 L 255,-84.6 L 261,-102.6 L 267,-84.6 L 270,-93.6 L 295.2,-93.6" style="stroke:#8a8f98;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,-0.0 L 104.4,-0 L 208.8,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 439.2,-93.60000000000001 L 439.2,-64.8 L 448.2,-61.8 L 430.2,-55.8 L 448.2,-49.8 L 430.2,-43.8 L 448.2,-37.8 L 430.2,-31.8 L 439.2,-28.8 L 439.2,-0" style="stroke:#1f9d55;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><text x="46.800000000000004" y="-119.2" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="46.800000000000004" dy="13">4 Ω</tspan></text><text x="106.19999999999999" y="-59.800000000000004" dominant-baseline="central" fill="#8a8f98" font-size="13" font-family="sans" text-anchor="start"><tspan x="106.19999999999999" dy="13">6 Ω</tspan></text><text x="163.79999999999998" y="-59.800000000000004" dominant-baseline="central" fill="#8a8f98" font-size="13" font-family="sans" text-anchor="start"><tspan x="163.79999999999998" dy="13">3 Ω</tspan></text><text x="252.0" y="-119.2" dominant-baseline="ideographic" fill="#8a8f98" font-size="13" font-family="sans" text-anchor="middle"><tspan x="252.0" dy="13">5 Ω</tspan></text><text x="306.0" y="-85.0" dominant-baseline="central" fill="#8a8f98" font-size="13" font-family="sans" text-anchor="middle"><tspan x="306.0" dy="13">free end:</tspan></text><text x="306.0" y="-67.0" dominant-baseline="central" fill="#8a8f98" font-size="13" font-family="sans" text-anchor="middle"><tspan x="306.0" dy="13">dangling, no current</tspan></text><text x="280.8" y="-49.0" dominant-baseline="central" fill="#1f9d55" font-size="13" font-family="sans" text-anchor="middle"><tspan x="280.8" dy="13">plain wire:</tspan></text><text x="288.0" y="-31.0" dominant-baseline="central" fill="#1f9d55" font-size="13" font-family="sans" text-anchor="middle"><tspan x="288.0" dy="13">M and B are one node</tspan></text><text x="126.0" y="5.0" dominant-baseline="central" fill="#8a8f98" font-size="13" font-family="sans" text-anchor="middle"><tspan x="126.0" dy="13">6 Ω and 3 Ω have both ends on M = B: shorted</tspan></text><text x="451.79999999999995" y="-59.800000000000004" dominant-baseline="central" fill="#1f9d55" font-size="13" font-family="sans" text-anchor="start"><tspan x="451.79999999999995" dy="13">4 Ω</tspan></text><text x="442.79999999999995" y="-131.8" dominant-baseline="central" fill="#1f9d55" font-size="13" font-family="sans" text-anchor="middle"><tspan x="442.79999999999995" dy="13">redrawn: R_AB = 4 Ω</tspan></text><circle cx="0" cy="-93.6" r="2.7" style="stroke:currentColor;fill:white;stroke-width:1.5;stroke-dasharray:-;" /><text x="-6.3" y="-106.60000000000001" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="-6.3" dy="13">A</tspan></text><circle cx="93.6" cy="-93.6" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="93.60000000000001" y="-112.89999999999999" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="93.60000000000001" dy="13">M</tspan></text><circle cx="295.2" cy="-93.6" r="2.7" style="stroke:currentColor;fill:white;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="0" cy="-0" r="2.7" style="stroke:currentColor;fill:white;stroke-width:1.5;stroke-dasharray:-;" /><text x="-6.3" y="-13.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="-6.3" dy="13">B</tspan></text><circle cx="93.6" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="151.2" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="208.8" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="439.2" cy="-93.6" r="2.7" style="stroke:currentColor;fill:white;stroke-width:1.5;stroke-dasharray:-;" /><text x="432.9" y="-106.60000000000001" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="432.9" dy="13">A</tspan></text><circle cx="439.2" cy="-0" r="2.7" style="stroke:currentColor;fill:white;stroke-width:1.5;stroke-dasharray:-;" /><text x="432.9" y="-13.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="432.9" dy="13">B</tspan></text></svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec2-series-parallel') AND cs.slug = 'main'), 'c2-reduce-steps', '<svg width="787" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" viewBox="-19.636 -335.1 684.452 365.3"><path d="M 0.0,-280.8 L 18,-280.8 L 21,-289.8 L 27,-271.8 L 33,-289.8 L 39,-271.8 L 45,-289.8 L 51,-271.8 L 54,-280.8 L 72,-280.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,-187.20000000000002 L 18,-187.2 L 21,-196.2 L 27,-178.2 L 33,-196.2 L 39,-178.2 L 45,-196.2 L 51,-178.2 L 54,-187.2 L 72,-187.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 72.0,-280.8 L 72,-252 L 81,-249 L 63,-243 L 81,-237 L 63,-231 L 81,-225 L 63,-219 L 72,-216 L 72,-187.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 72.0,-280.8 L 97.2,-280.8 L 122.4,-280.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 122.39999999999999,-280.8 L 122.4,-252 L 131.4,-249 L 113.4,-243 L 131.4,-237 L 113.4,-231 L 131.4,-225 L 113.4,-219 L 122.4,-216 L 122.4,-187.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 122.39999999999999,-280.8 L 140.4,-280.8 L 143.4,-289.8 L 149.4,-271.8 L 155.4,-289.8 L 161.4,-271.8 L 167.4,-289.8 L 173.4,-271.8 L 176.4,-280.8 L 194.4,-280.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 194.4,-280.8 L 194.4,-252 L 203.4,-249 L 185.4,-243 L 203.4,-237 L 185.4,-231 L 203.4,-225 L 185.4,-219 L 194.4,-216 L 194.4,-187.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 194.4,-280.8 L 252,-280.8 L 309.6,-280.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 252.0,-280.8 L 252,-252 L 261,-249 L 243,-243 L 261,-237 L 243,-231 L 261,-225 L 243,-219 L 252,-216 L 252,-187.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 309.59999999999997,-280.8 L 309.6,-275.4 L 318.6,-272.4 L 300.6,-266.4 L 318.6,-260.4 L 300.6,-254.4 L 318.6,-248.4 L 300.6,-242.4 L 309.6,-239.4 L 309.6,-234" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 309.59999999999997,-234.00000000000003 L 309.6,-228.6 L 318.6,-225.6 L 300.6,-219.6 L 318.6,-213.6 L 300.6,-207.6 L 318.6,-201.6 L 300.6,-195.6 L 309.6,-192.6 L 309.6,-187.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 72.0,-187.20000000000002 L 190.8,-187.2 L 309.6,-187.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 432.0,-280.8 L 450,-280.8 L 453,-289.8 L 459,-271.8 L 465,-289.8 L 471,-271.8 L 477,-289.8 L 483,-271.8 L 486,-280.8 L 504,-280.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 432.0,-187.20000000000002 L 450,-187.2 L 453,-196.2 L 459,-178.2 L 465,-196.2 L 471,-178.2 L 477,-196.2 L 483,-178.2 L 486,-187.2 L 504,-187.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 504.0,-280.8 L 504,-252 L 513,-249 L 495,-243 L 513,-237 L 495,-231 L 513,-225 L 495,-219 L 504,-216 L 504,-187.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 504.0,-280.8 L 529.2,-280.8 L 554.4,-280.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 554.4,-280.8 L 554.4,-252 L 563.4,-249 L 545.4,-243 L 563.4,-237 L 545.4,-231 L 563.4,-225 L 545.4,-219 L 554.4,-216 L 554.4,-187.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 554.4,-280.8 L 572.4,-280.8 L 575.4,-289.8 L 581.4,-271.8 L 587.4,-289.8 L 593.4,-271.8 L 599.4,-289.8 L 605.4,-271.8 L 608.4,-280.8 L 626.4,-280.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 626.4,-280.8 L 626.4,-252 L 635.4,-249 L 617.4,-243 L 635.4,-237 L 617.4,-231 L 635.4,-225 L 617.4,-219 L 626.4,-216 L 626.4,-187.2" style="stroke:#1f9d55;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 504.0,-187.20000000000002 L 565.2,-187.2 L 626.4,-187.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,-93.60000000000001 L 18,-93.6 L 21,-102.6 L 27,-84.6 L 33,-102.6 L 39,-84.6 L 45,-102.6 L 51,-84.6 L 54,-93.6 L 72,-93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,-0.0 L 18,-0 L 21,-9 L 27,9 L 33,-9 L 39,9 L 45,-9 L 51,9 L 54,-0 L 72,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 72.0,-93.60000000000001 L 72,-64.8 L 81,-61.8 L 63,-55.8 L 81,-49.8 L 63,-43.8 L 81,-37.8 L 63,-31.8 L 72,-28.8 L 72,-0" style="stroke:#1f9d55;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 432.0,-93.60000000000001 L 432,-64.8 L 441,-61.8 L 423,-55.8 L 441,-49.8 L 423,-43.8 L 441,-37.8 L 423,-31.8 L 432,-28.8 L 432,-0" style="stroke:#1f9d55;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><text x="36.0" y="-306.40000000000003" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="36.0" dy="13">1 Ω</tspan></text><text x="36.0" y="-187.60000000000002" dominant-baseline="hanging" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="36.0" dy="13">0.8 Ω</tspan></text><text x="84.6" y="-247.00000000000003" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="84.6" dy="13">3 Ω</tspan></text><text x="134.99999999999997" y="-247.00000000000003" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="134.99999999999997" dy="13">6 Ω</tspan></text><text x="158.4" y="-306.40000000000003" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="158.4" dy="13">2 Ω</tspan></text><text x="207.0" y="-247.00000000000003" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="207.0" dy="13">3 Ω</tspan></text><text x="264.59999999999997" y="-247.00000000000003" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="264.59999999999997" dy="13">6 Ω</tspan></text><text x="322.2" y="-270.40000000000003" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="322.2" dy="13">1 Ω</tspan></text><text x="322.2" y="-223.60000000000002" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="322.2" dy="13">1 Ω</tspan></text><text x="147.6" y="-337.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="147.6" dy="13">(a) as given</tspan></text><text x="468.0" y="-306.40000000000003" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="468.0" dy="13">1 Ω</tspan></text><text x="468.0" y="-187.60000000000002" dominant-baseline="hanging" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="468.0" dy="13">0.8 Ω</tspan></text><text x="516.6" y="-247.00000000000003" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="516.6" dy="13">3 Ω</tspan></text><text x="567.0" y="-247.00000000000003" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="567.0" dy="13">6 Ω</tspan></text><text x="590.4" y="-306.40000000000003" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="590.4" dy="13">2 Ω</tspan></text><text x="639.0" y="-247.00000000000003" dominant-baseline="central" fill="#1f9d55" font-size="13" font-family="sans" text-anchor="start"><tspan x="639.0" dy="13">1 Ω</tspan></text><text x="543.6" y="-337.0" dominant-baseline="central" fill="#1f9d55" font-size="13" font-family="sans" text-anchor="middle"><tspan x="543.6" dy="13">(b) Q–S: 3 || 6 || (1+1) = 1 Ω</tspan></text><text x="36.0" y="-119.2" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="36.0" dy="13">1 Ω</tspan></text><text x="36.0" y="-0.40000000000000036" dominant-baseline="hanging" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="36.0" dy="13">0.8 Ω</tspan></text><text x="84.6" y="-59.800000000000004" dominant-baseline="central" fill="#1f9d55" font-size="13" font-family="sans" text-anchor="start"><tspan x="84.6" dy="13">1.2 Ω</tspan></text><text x="97.2" y="-142.6" dominant-baseline="central" fill="#1f9d55" font-size="13" font-family="sans" text-anchor="middle"><tspan x="97.2" dy="13">(c) P–S: 3 || 6 || (2+1) = 1.2 Ω</tspan></text><text x="444.59999999999997" y="-59.800000000000004" dominant-baseline="central" fill="#1f9d55" font-size="13" font-family="sans" text-anchor="start"><tspan x="444.59999999999997" dy="13">3 Ω</tspan></text><text x="493.2" y="-142.6" dominant-baseline="central" fill="#1f9d55" font-size="13" font-family="sans" text-anchor="middle"><tspan x="493.2" dy="13">(d) 1 + 1.2 + 0.8 = 3 Ω</tspan></text><circle cx="0" cy="-280.8" r="2.7" style="stroke:currentColor;fill:white;stroke-width:1.5;stroke-dasharray:-;" /><text x="-6.3" y="-293.8" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="-6.3" dy="13">A</tspan></text><circle cx="0" cy="-187.2" r="2.7" style="stroke:currentColor;fill:white;stroke-width:1.5;stroke-dasharray:-;" /><text x="-6.3" y="-200.20000000000002" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="-6.3" dy="13">B</tspan></text><circle cx="72" cy="-280.8" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="72.0" y="-300.1" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="72.0" dy="13">P</tspan></text><circle cx="194.4" cy="-280.8" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="194.4" y="-300.1" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="194.4" dy="13">Q</tspan></text><circle cx="252" cy="-280.8" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="72" cy="-187.2" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="72.0" y="-193.9" dominant-baseline="hanging" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="72.0" dy="13">S</tspan></text><circle cx="432" cy="-280.8" r="2.7" style="stroke:currentColor;fill:white;stroke-width:1.5;stroke-dasharray:-;" /><text x="425.7" y="-293.8" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="425.7" dy="13">A</tspan></text><circle cx="432" cy="-187.2" r="2.7" style="stroke:currentColor;fill:white;stroke-width:1.5;stroke-dasharray:-;" /><text x="425.7" y="-200.20000000000002" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="425.7" dy="13">B</tspan></text><circle cx="504" cy="-280.8" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="504.0" y="-300.1" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="504.0" dy="13">P</tspan></text><circle cx="626.4" cy="-280.8" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="626.4" y="-300.1" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="626.4" dy="13">Q</tspan></text><circle cx="504" cy="-187.2" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="504.0" y="-193.9" dominant-baseline="hanging" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="504.0" dy="13">S</tspan></text><circle cx="0" cy="-93.6" r="2.7" style="stroke:currentColor;fill:white;stroke-width:1.5;stroke-dasharray:-;" /><text x="-6.3" y="-106.60000000000001" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="-6.3" dy="13">A</tspan></text><circle cx="0" cy="-0" r="2.7" style="stroke:currentColor;fill:white;stroke-width:1.5;stroke-dasharray:-;" /><text x="-6.3" y="-13.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="-6.3" dy="13">B</tspan></text><circle cx="72" cy="-93.6" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="72.0" y="-112.89999999999999" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="72.0" dy="13">P</tspan></text><circle cx="72" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="72.0" y="-6.7" dominant-baseline="hanging" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="72.0" dy="13">S</tspan></text><circle cx="432" cy="-93.6" r="2.7" style="stroke:currentColor;fill:white;stroke-width:1.5;stroke-dasharray:-;" /><text x="425.7" y="-106.60000000000001" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="425.7" dy="13">A</tspan></text><circle cx="432" cy="-0" r="2.7" style="stroke:currentColor;fill:white;stroke-width:1.5;stroke-dasharray:-;" /><text x="425.7" y="-13.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="425.7" dy="13">B</tspan></text></svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec2-series-parallel') AND cs.slug = 'main'), 'c2-redundant', '<svg width="549" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" viewBox="-36.606999999999985 -123.80000000000001 477.224 176.3"><circle cx="0" cy="-46.8" r="18" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="288" cy="-46.8" r="18" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><path d="M 0.0,-0.0 L 0,-28.8 L 0,-28.8 M 0,-64.8 L 0,-64.8 L 0,-93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 3.6000000000000028,-37.800000000000004 L -3.6,-37.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 3.1963281457745923e-15,-52.2 L 0,-59.4" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 3.6000000000000036,-55.800000000000004 L -3.6,-55.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,-93.60000000000001 L 46.8,-93.6 L 93.6,-93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 57.6,-93.60000000000001 L 57.6,-64.8 L 66.6,-61.8 L 48.6,-55.8 L 66.6,-49.8 L 48.6,-43.8 L 66.6,-37.8 L 48.6,-31.8 L 57.6,-28.8 L 57.6,-0" style="stroke:#8a8f98;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,-0.0 L 46.8,-0 L 93.6,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 288.0,-0.0 L 288,-28.8 L 288,-28.8 M 288,-64.8 L 288,-64.8 L 288,-93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 288.0,-37.800000000000004 L 288,-46.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 288 -53.8 L 290.7 -46.8 L 285.3 -46.8 Z" style="stroke:currentColor;fill:currentColor;stroke-linecap:butt;stroke-linejoin:miter;" /><path d="M 288.0,-93.60000000000001 L 316.8,-93.6 L 319.8,-102.6 L 325.8,-84.6 L 331.8,-102.6 L 337.8,-84.6 L 343.8,-102.6 L 349.8,-84.6 L 352.8,-93.6 L 381.6,-93.6" style="stroke:#8a8f98;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 288.0,-0.0 L 334.8,-0 L 381.6,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><text x="-21.599999999999994" y="-59.800000000000004" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="-21.599999999999994" dy="13">E</tspan></text><text x="70.19999999999999" y="-59.800000000000004" dominant-baseline="central" fill="#8a8f98" font-size="13" font-family="sans" text-anchor="start"><tspan x="70.19999999999999" dy="13">Rx</tspan></text><text x="50.400000000000006" y="8.599999999999998" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="50.400000000000006" dy="13">Rx across an ideal V source:</tspan></text><text x="50.400000000000006" y="28.4" dominant-baseline="central" fill="#1f9d55" font-size="13" font-family="sans" text-anchor="middle"><tspan x="50.400000000000006" dy="13">a–b still sees exactly E</tspan></text><text x="266.40000000000003" y="-59.800000000000004" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="266.40000000000003" dy="13">I</tspan></text><text x="334.8" y="-119.2" dominant-baseline="ideographic" fill="#8a8f98" font-size="13" font-family="sans" text-anchor="middle"><tspan x="334.8" dy="13">Ry</tspan></text><text x="338.40000000000003" y="8.599999999999998" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="338.40000000000003" dy="13">Ry in series with an ideal I source:</tspan></text><text x="338.40000000000003" y="28.4" dominant-baseline="central" fill="#1f9d55" font-size="13" font-family="sans" text-anchor="middle"><tspan x="338.40000000000003" dy="13">the load still gets exactly I</tspan></text><circle cx="57.6" cy="-93.6" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="57.6" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="93.6" cy="-93.6" r="2.7" style="stroke:currentColor;fill:white;stroke-width:1.5;stroke-dasharray:-;" /><text x="99.89999999999999" y="-106.60000000000001" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="99.89999999999999" dy="13">a</tspan></text><circle cx="93.6" cy="-0" r="2.7" style="stroke:currentColor;fill:white;stroke-width:1.5;stroke-dasharray:-;" /><text x="99.89999999999999" y="-13.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="99.89999999999999" dy="13">b</tspan></text><circle cx="381.6" cy="-93.6" r="2.7" style="stroke:currentColor;fill:white;stroke-width:1.5;stroke-dasharray:-;" /><text x="387.90000000000003" y="-106.60000000000001" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="387.90000000000003" dy="13">a</tspan></text><circle cx="381.6" cy="-0" r="2.7" style="stroke:currentColor;fill:white;stroke-width:1.5;stroke-dasharray:-;" /><text x="387.90000000000003" y="-13.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="387.90000000000003" dy="13">b</tspan></text></svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec2-dividers'), 1, 'Voltage and current dividers', '## Why dividers save time
+
+Most exam questions do not ask for every current and voltage in a circuit. They ask for **one** of them: the voltage across one resistor, or the current in one branch. The two divider rules give that one answer in one line, without finding everything else first. Both are just Ohm''s law plus the series or parallel rule from lesson 2, so we derive them first and then use them.
 
 ![Voltage divider (left) and current divider (right)](fig:c2-dividers)
 
-Two resistors $R_1$ and $R_2$ in **series** across a voltage $V$ carry the same current $I = \dfrac{V}{R_1 + R_2}$. So
+## The voltage divider
 
+Two resistors $R_1$ and $R_2$ in **series** across a voltage $V$. We want the voltage $V_1$ across $R_1$ alone.
+
+**Deriving it.**
+
+1. Series: the same current flows in both, and the total resistance is $R_1 + R_2$. So $I = \dfrac{V}{R_1 + R_2}$.
+2. Ohm''s law for $R_1$ alone: $V_1 = IR_1$.
+3. Put in $I$: $V_1 = \dfrac{V}{R_1 + R_2}\times R_1$.
+
+```formula
+**Voltage divider** (resistors in series):
 $$V_1 = V\,\frac{R_1}{R_1 + R_2}, \qquad V_2 = V\,\frac{R_2}{R_1 + R_2}$$
+For $n$ resistors in series: $V_k = V\,\dfrac{R_k}{R_1 + R_2 + \dots + R_n}$
+```
 
-In words: **the voltage divides in the ratio of the resistances.** The bigger resistor takes the bigger share.
+In words: **the voltage divides in the ratio of the resistances.** The bigger resistor takes the bigger share. The fraction $R_1/(R_1 + R_2)$ is "my resistance out of the total resistance".
 
-For $n$ resistors in series, $V_k = V\,\dfrac{R_k}{R_1 + R_2 + \dots + R_n}$.
+Why should this be so? Think of water pushed through a long pipe made of sections, some narrow and some wide. The pressure falls steadily along the pipe, and it falls most in the narrow (high-resistance) sections, where the friction is largest. Draw the potential along a series string against "ohms passed so far" and you get a straight line: equal ohms always eat equal volts, because the current is the same everywhere.
 
-**Example 1.** 80 Ω and 20 Ω in series across 25 V. $V_{80} = 25\times\dfrac{80}{100} = 20$ V, $V_{20} = 5$ V.
+![Potential along a series string of 2, 3 and 5 Ω across 20 V: a straight line, so each resistor''s share is in proportion to its ohms](fig:c2-potential-steps)
 
-**Example 2.** $n$ identical resistors in series across $V$: each gets $V/n$. If all are halved, each still gets $V/n$ (the ratio did not change).
+```example Voltage across one resistor
+80 Ω and 20 Ω are in series across 25 V.
+:::given
+$\given{R_1 = 80\ \Omega}$, $\given{R_2 = 20\ \Omega}$, $\given{V = 25}$ V.
+:::find
+$\find{V_{80}}$ and $\find{V_{20}}$.
+:::step Total resistance: $80 + 20$
+$100\ \Omega$
+:::step Fraction for the 80 Ω: $80/100$
+$0.8$
+:::step $V_{80} = 25\times0.8$
+$\ans{20\text{ V}}$
+:::step $V_{20} = 25 - 20$ (KVL)
+$\ans{5\text{ V}}$
+:::answer
+20 V and 5 V. Ratio check: $80 : 20 = 4 : 1$, and $20 : 5 = 4 : 1$ ✓.
+```
+
+```example All resistors halved
+$n$ identical resistors $R$ are in series across a d.c. voltage $V$. Every resistor is then replaced by one of value $R/2$.
+:::given
+$n$ equal resistors, first $\given{R}$ each, then $\given{R/2}$ each, supply $\given{V}$.
+:::find
+The voltage across each resistor after the change.
+:::step Divider for one resistor out of $n$ equal ones: $V\times\dfrac{R}{nR}$
+$V/n$
+:::step After halving: $V\times\dfrac{R/2}{n\cdot R/2}$
+$V/n$ (the $R/2$ cancels)
+:::answer
+Still $\ans{V/n}$. The share depends only on the **ratio** of the resistances, and halving all of them keeps every ratio. Only the current changes (it doubles).
+```
 
 ### Capacitors divide the other way
 
-Capacitors in series carry the same **charge**, so $V \propto 1/C$:
+Two capacitors $C_1$ and $C_2$ in series across $V$. Series capacitors carry the same current for the same time, so they hold the **same charge** $Q$ (lesson 2). Then:
 
-$$V_1 = V\,\frac{C_2}{C_1 + C_2}$$
+1. Each voltage is $V_1 = Q/C_1$, $V_2 = Q/C_2$.
+2. KVL: $V = \dfrac{Q}{C_1} + \dfrac{Q}{C_2} = Q\,\dfrac{C_1 + C_2}{C_1C_2}$, so $Q = V\,\dfrac{C_1C_2}{C_1 + C_2}$.
+3. Then $V_1 = \dfrac{Q}{C_1} = V\,\dfrac{C_2}{C_1 + C_2}$.
 
+```formula
+**Capacitive divider** (in series, starting uncharged):
+$$V_1 = V\,\frac{C_2}{C_1 + C_2}, \qquad V_2 = V\,\frac{C_1}{C_1 + C_2}$$
 The **smaller** capacitor takes the **larger** voltage.
+```
+
+This is natural once you remember that a capacitor''s "opposition" goes as $1/C$: a small capacitor fills up to a high voltage with only a little charge.
+
+```example A capacitive divider
+2 µF and 6 µF capacitors, uncharged, are connected in series across 80 V.
+:::given
+$\given{C_1 = 2}$ µF, $\given{C_2 = 6}$ µF, $\given{V = 80}$ V.
+:::find
+$\find{V_1}$ across the 2 µF.
+:::step The other capacitor goes on top: $C_2/(C_1 + C_2) = 6/(2 + 6)$
+$0.75$
+:::step $V_1 = 80\times0.75$
+$\ans{60\text{ V}}$
+:::step $V_2 = 80 - 60$
+$20$ V
+:::answer
+60 V across the 2 µF, 20 V across the 6 µF. Check the charges: $2\times60 = 120$ µC and $6\times20 = 120$ µC, equal as series capacitors must be ✓.
+```
 
 ### A loaded divider
 
-If a load $R_L$ is connected across $R_2$, the divider is changed: replace $R_2$ by $R_2 \parallel R_L$ first, then divide. A load always **lowers** the output voltage.
+A divider is often used to make a smaller voltage for something else: a lamp, a meter, an amplifier input. That "something" is a **load** resistance $R_L$ across $R_2$. The load is in **parallel** with $R_2$, so the divider is changed:
 
-**Example 3.** 10 kΩ and 10 kΩ across 12 V give 6 V. Put a 10 kΩ load across the lower one: $10 \parallel 10 = 5$ kΩ, so the output becomes $12\times\dfrac{5}{15} = 4$ V.
+1. Replace $R_2$ by $R_2 \parallel R_L$.
+2. Divide as before: $V_{out} = V\,\dfrac{R_2 \parallel R_L}{R_1 + R_2 \parallel R_L}$.
+
+Since $R_2 \parallel R_L$ is smaller than $R_2$ (parallel is smaller than the smallest), the lower part''s share falls. **A load always lowers the output voltage.** The effect is small only when $R_L$ is much larger than $R_2$, which is why a good voltmeter has a very high resistance.
+
+![A divider before and after a load is connected: the lower half becomes 10 kΩ in parallel with 10 kΩ = 5 kΩ, so the output falls from 6 V to 4 V](fig:c2-loaded-divider)
+
+```example Loading a divider
+10 kΩ and 10 kΩ in series across 12 V. A 10 kΩ load is then connected across the lower one.
+:::given
+$\given{R_1 = R_2 = 10}$ kΩ, $\given{V = 12}$ V, $\given{R_L = 10}$ kΩ.
+:::find
+$\find{V_{out}}$ without and with the load.
+:::step No load: $12\times10/20$
+$6$ V
+:::step With load, lower part: $10 \parallel 10$ (equal pair: half)
+$5$ kΩ
+:::step Total: $10 + 5$
+$15$ kΩ
+:::step $V_{out} = 12\times5/15$
+$\ans{4\text{ V}}$
+:::answer
+The output falls from 6 V to 4 V when the load is connected.
+```
+
+```example A voltmeter that loads the circuit
+Two 50 Ω resistors in series are across 100 V. A voltmeter of resistance 50 Ω is connected across the lower resistor.
+:::given
+$\given{50}$ Ω and $\given{50}$ Ω across $\given{100}$ V; meter $\given{50\ \Omega}$.
+:::find
+The meter reading.
+:::step The true voltage (no meter): $100\times50/100$
+$50$ V
+:::step With the meter, lower part: $50 \parallel 50$
+$25\ \Omega$
+:::step Total: $50 + 25$
+$75\ \Omega$
+:::step Reading $= 100\times25/75$
+$\ans{33.3\text{ V}}$
+:::answer
+The meter reads about 33.3 V instead of the true 50 V. A meter whose resistance is not much larger than the circuit''s resistances changes what it measures.
+```
 
 ## The current divider
 
-Two resistors in **parallel** with total current $I$ entering share the same voltage $V = I\,(R_1 \parallel R_2)$. So
+Two resistors $R_1$ and $R_2$ in **parallel**, with a total current $I$ entering. We want $I_1$, the current in $R_1$.
 
+**Deriving it.**
+
+1. Parallel: both have the same voltage, and the combination is $R_1 \parallel R_2 = \dfrac{R_1R_2}{R_1 + R_2}$. So $V = I\,\dfrac{R_1R_2}{R_1 + R_2}$.
+2. Ohm''s law for $R_1$: $I_1 = \dfrac{V}{R_1}$.
+3. Put in $V$: $I_1 = \dfrac{I}{R_1}\cdot\dfrac{R_1R_2}{R_1 + R_2}$. The $R_1$ cancels: $I_1 = I\,\dfrac{R_2}{R_1 + R_2}$.
+
+```formula
+**Current divider** (two resistors in parallel):
 $$I_1 = I\,\frac{R_2}{R_1 + R_2}, \qquad I_2 = I\,\frac{R_1}{R_1 + R_2}$$
+Note the **cross-over**: the current in $R_1$ has $R_2$ on top.
+```
 
-Note the **cross-over**: the current in $R_1$ has $R_2$ on top. **The current divides in the inverse ratio of the resistances**: the smaller resistor takes the larger current.
+**The current divides in the inverse ratio of the resistances**: the smaller resistor takes the larger current. Two water pipes side by side between the same two tanks: the wider pipe (smaller resistance) carries more water. The cross-over is what makes "smaller $R$, bigger share" come out right: $I_1$ is big when the **other** resistor $R_2$ is big.
 
-With conductances it looks like the voltage divider: $I_k = I\,\dfrac{G_k}{G_1 + G_2 + \dots}$. Use this form for three or more branches.
+**With conductances it looks like the voltage divider.** For any number of branches in parallel, the common voltage is $V = I/G_{total}$ (with $G = 1/R$, lesson 2). Each branch takes $I_k = G_kV$. So
+$$I_k = I\,\frac{G_k}{G_1 + G_2 + \dots}$$
+"My conductance out of the total conductance", exactly the mirror of the voltage divider. Use this form for three or more branches, where the cross-over form does not work.
 
-**Example 4.** 12 A into 4 Ω ∥ 2 Ω. $I_4 = 12\times\dfrac{2}{6} = 4$ A, $I_2 = 8$ A.
+```formula
+**Current divider, any number of branches:**
+$$I_k = I\,\frac{G_k}{G_1 + G_2 + \dots + G_n}, \qquad G = \frac1R$$
+```
 
-**Example 5.** 9.75 A into three branches of 4 Ω, 2 Ω and 8 Ω. Conductances 0.25, 0.5, 0.125 S, total 0.875 S. Current in the 8 Ω branch $= 9.75\times\dfrac{0.125}{0.875} = \dfrac{9.75}{7} = \dfrac{39}{28}$ A.
+```example Two branches
+12 A enters a 4 Ω and a 2 Ω in parallel.
+:::given
+$\given{I = 12}$ A, $\given{R_1 = 4\ \Omega}$, $\given{R_2 = 2\ \Omega}$.
+:::find
+$\find{I_4}$ and $\find{I_2}$.
+:::step Cross-over for the 4 Ω: $12\times\dfrac{2}{4 + 2}$
+$12\times\dfrac{2}{6}$
+:::step Multiply
+$\ans{4\text{ A}}$
+:::step The rest goes through the 2 Ω: $12 - 4$ (KCL)
+$\ans{8\text{ A}}$
+:::answer
+4 A in the 4 Ω, 8 A in the 2 Ω. Check: both have the same voltage, $4\times4 = 16$ V and $8\times2 = 16$ V ✓.
+```
+
+```example Three branches, by conductances
+9.75 A enters three parallel branches of 4 Ω, 2 Ω and 8 Ω.
+:::given
+$\given{I = 9.75}$ A; $\given{4}$, $\given{2}$, $\given{8}$ Ω in parallel.
+:::find
+$\find{I_8}$, the current in the 8 Ω.
+:::step Conductances in eighths of a siemens: $\tfrac14 = \tfrac28$, $\tfrac12 = \tfrac48$, $\tfrac18$
+$2, 4, 1$ eighths
+:::step Total: $2 + 4 + 1$
+$7$ eighths
+:::step The 8 Ω''s share: $1$ eighth out of $7$
+$\tfrac17$
+:::step $I_8 = 9.75\times\tfrac17$
+$\dfrac{9.75}{7} = \dfrac{39}{28} \approx \ans{1.39\text{ A}}$
+:::answer
+About 1.39 A. The 8 Ω, the largest resistor, takes the smallest share ✓.
+```
 
 ## Using power ratios (very common in APSC and GATE)
 
-- **Series** (same current): $P \propto R$. If one resistor''s power is known, the other''s is $P\,\dfrac{R_2}{R_1}$.
-- **Parallel** (same voltage): $P \propto 1/R$.
+Power can be shared out without finding any current at all.
 
-**Example 6.** A 4 Ω and a 6 Ω in series, and this pair in parallel with a 5 Ω. The 5 Ω produces 10 units of heat per second. Common voltage: $V^2 = 10\times5 = 50$. The 4 + 6 branch takes $V^2/10 = 5$ units, split in the ratio 4 : 6, so the 4 Ω produces 2 units.
+- **Series** (same current): $P = I^2R$ with $I$ the same, so **$P$ is in proportion to $R$**. If one resistor''s power $P_1$ is known, another''s is $P_1\,\dfrac{R_2}{R_1}$.
+- **Parallel** (same voltage): $P = V^2/R$ with $V$ the same, so **$P$ is in proportion to $1/R$**.
+
+Heat in calories per second is just power in another unit, so the same ratios hold.
+
+```example Heat shared in a series pair
+A 4 Ω and a 12 Ω are in series. The 4 Ω dissipates 8 W.
+:::given
+$\given{4\ \Omega}$: $\given{8}$ W; in series with $\given{12\ \Omega}$.
+:::find
+$\find{P_{12}}$.
+:::step Series: $P$ in proportion to $R$. Ratio $12/4$
+$3$
+:::step $P_{12} = 8\times3$
+$\ans{24\text{ W}}$
+:::answer
+24 W. Check: $I^2 = 8/4 = 2$, so $P_{12} = 2\times12 = 24$ W ✓.
+```
+
+```example Heat in a mixed group (GATE 2016 type)
+A 4 Ω and a 6 Ω are in series, and this pair is in parallel with a 5 Ω. The 5 Ω produces 10 calories of heat per second.
+:::given
+Branch 1: $\given{4} + \given{6}$ Ω; branch 2: $\given{5\ \Omega}$ with $\given{10}$ cal/s.
+:::find
+Heat in the $\find{4\ \Omega}$.
+:::step The two branches are in parallel, so they have the same $V$. For the 5 Ω, $V^2 = P\times R$ (in heat units)
+$V^2 = 10\times5 = 50$
+:::step Heat in the 4 + 6 branch: $V^2/10$
+$50/10 = 5$ cal/s
+:::step Inside that branch (series) heat goes as $R$: the 4 Ω''s share is $4/(4 + 6)$
+$0.4$
+:::step Heat in the 4 Ω: $5\times0.4$
+$\ans{2\text{ cal/s}}$
+:::answer
+2 calories per second. Sense check: the 6 Ω gets $5 - 2 = 3$ cal/s, and $2 : 3 = 4 : 6$ ✓.
+```
 
 ## Finding an unknown resistor
 
-Many questions give one current and ask for a resistor. Work **backwards** with Ohm''s law, KCL and KVL, one element at a time.
+Many questions give one current and ask for a resistor. Work **backwards** with Ohm''s law, KCL and KVL, one element at a time, starting from the element whose current or voltage you know.
 
-**Example 7.** 100 V source, then 12 Ω in series, then 14 Ω in parallel with $R$. The current in $R$ is 4 A.
+![Working back from the known current in R; the coloured values check the option R = 7 Ω](fig:c2-unknown-r)
 
-- Voltage across the parallel pair $= 4R$.
-- Current in 14 Ω $= 4R/14$. Source current $= 4 + 4R/14$.
-- KVL: $100 = 12\,(4 + 4R/14) + 4R$ ⇒ $52 = R\,(48/14 + 4) = R\times\dfrac{104}{14}$ ⇒ $R = 7$ Ω.
-
-Faster: **test the options.** With $R = 7$: pair voltage 28 V, current in 14 Ω is 2 A, total 6 A, drop in 12 Ω is 72 V, $72 + 28 = 100$ ✔.
+```example An unknown resistor from one current
+A 100 V source feeds a 12 Ω series resistor, followed by a 14 Ω in parallel with $R$. The current in $R$ is 4 A.
+:::given
+$\given{100}$ V, $\given{12\ \Omega}$ in series, $\given{14\ \Omega} \parallel R$, $\given{I_R = 4}$ A.
+:::find
+$\find{R}$.
+:::step Voltage across the parallel pair (Ohm''s law for $R$)
+$4R$
+:::step Current in the 14 Ω
+$4R/14$
+:::step Source current (KCL)
+$4 + 4R/14$
+:::step KVL: $100 = 12\times(\text{source current}) + 4R$
+$100 = 48 + \dfrac{48R}{14} + 4R$
+:::step Take 48 across: $100 - 48$
+$52 = \dfrac{48R}{14} + 4R$
+:::step Write $4R$ as $\dfrac{56R}{14}$ and add
+$52 = \dfrac{104R}{14}$
+:::step Solve: $R = 52\times14/104$
+$R = 14/2 = \ans{7\ \Omega}$
+:::answer
+$R = 7$ Ω.
+Faster: **test the options.** With $R = 7$: pair voltage $4\times7 = 28$ V; current in 14 Ω is $28/14 = 2$ A; total 6 A; drop in 12 Ω is $6\times12 = 72$ V; $72 + 28 = 100$ ✓.
+```
 
 ## Without a calculator
 
 - Divider answers are fractions of the supply: write the ratio first (80 : 20 = 4 : 1, so 4/5 of 25 V).
+- For three or more parallel branches, write conductances over a common denominator (eighths, twelfths) and count.
 - For unknown resistors, put each option back in; one fits in a few seconds.
 - Check: in a voltage divider each part is less than $V$; in a current divider each part is less than $I$.
 
 ## How the exam asks it
 
+```remember
+- Voltage divider (series): $V_k = V\dfrac{R_k}{\sum R}$; bigger $R$, bigger share; scaling every $R$ changes nothing.
+- Capacitors in series: $V_1 = V\dfrac{C_2}{C_1 + C_2}$; the smaller $C$ takes the larger voltage.
+- A load across a divider lowers the output: replace the lower resistor by its parallel combination with the load.
+- Current divider (parallel, two branches): $I_1 = I\dfrac{R_2}{R_1 + R_2}$ (cross-over); smaller $R$, bigger share.
+- Many branches: $I_k = I\dfrac{G_k}{\sum G}$.
+- Power: series $P$ in proportion to $R$; parallel $P$ in proportion to $1/R$.
+```
+
+```watchout
+- Do not use the voltage-divider form for a current divider: the current divider has the **other** resistor on top.
+- The cross-over form works for **two** branches only; for more, use conductances.
+- A meter or load across a divider changes the voltage it measures.
+```
+
 **Typical GATE-style question:** A 10 A current splits between 4 Ω and 6 Ω in parallel. The current in the 4 Ω resistor is (A) 4 A (B) 6 A (C) 5 A (D) 2.4 A. Answer: (B), the smaller resistor takes the larger share, $10 \times 6/10$.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec2-dividers') AND cs.slug = 'main'), 'c2-dividers', '<svg width="526" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" viewBox="-34.935999999999986 -194.50000000000003 457.082 199.10000000000005"><circle cx="0" cy="-93.6" r="18" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="252" cy="-93.6" r="18" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><path d="M 0.0,-0.0 L 0,-23.4 L 0,-46.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 2.865673510004807e-15,-46.800000000000004 L 0,-75.6 L 0,-75.6 M 0,-111.6 L 0,-111.6 L 0,-140.4" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 3.600000000000006,-84.60000000000001 L -3.6,-84.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 6.0620016557793985e-15,-99.0 L 0,-106.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 3.6000000000000068,-102.60000000000001 L -3.6,-102.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 8.597020530014421e-15,-140.4 L 0,-163.8 L 0,-187.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 1.1462694040019228e-14,-187.20000000000002 L 54,-187.2 L 108,-187.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 108.00000000000001,-187.20000000000002 L 108,-158.4 L 117,-155.4 L 99,-149.4 L 117,-143.4 L 99,-137.4 L 117,-131.4 L 99,-125.4 L 108,-122.4 L 108,-93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 108.0,-93.60000000000001 L 108,-64.8 L 117,-61.8 L 99,-55.8 L 117,-49.8 L 99,-43.8 L 117,-37.8 L 99,-31.8 L 108,-28.8 L 108,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 107.99999999999999,-0.0 L 54,-0 L 0,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 252.0,-0.0 L 252,-75.6 L 252,-75.6 M 252,-111.6 L 252,-111.6 L 252,-187.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 252.0,-84.60000000000001 L 252,-93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 252 -100.6 L 254.7 -93.6 L 249.3 -93.6 Z" style="stroke:currentColor;fill:currentColor;stroke-linecap:butt;stroke-linejoin:miter;" /><path d="M 252.0,-187.20000000000002 L 280.8,-187.2 L 309.6,-187.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 309.59999999999997,-187.20000000000002 L 309.6,-111.6 L 318.6,-108.6 L 300.6,-102.6 L 318.6,-96.6 L 300.6,-90.6 L 318.6,-84.6 L 300.6,-78.6 L 309.6,-75.6 L 309.6,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 309.5999999999999,-0.0 L 280.8,-0 L 252,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 309.59999999999997,-187.20000000000002 L 349.2,-187.2 L 388.8,-187.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 388.8,-187.20000000000002 L 388.8,-111.6 L 397.8,-108.6 L 379.8,-102.6 L 397.8,-96.6 L 379.8,-90.6 L 397.8,-84.6 L 379.8,-78.6 L 388.8,-75.6 L 388.8,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 388.79999999999995,-0.0 L 349.2,-0 L 309.6,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><text x="-21.59999999999999" y="-106.60000000000001" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="-21.59999999999999" dy="13">V</tspan></text><text x="120.60000000000002" y="-176.79999999999998" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="120.60000000000002" dy="13">+</tspan></text><text x="120.60000000000001" y="-153.4" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="120.60000000000001" dy="13">V1</tspan></text><text x="120.60000000000001" y="-130.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="120.60000000000001" dy="13">−</tspan></text><text x="95.4" y="-153.4" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="95.4" dy="13">R1</tspan></text><text x="120.6" y="-83.2" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="120.6" dy="13">+</tspan></text><text x="120.6" y="-59.800000000000004" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="120.6" dy="13">V2</tspan></text><text x="120.6" y="-36.4" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="120.6" dy="13">−</tspan></text><text x="95.39999999999999" y="-59.800000000000004" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="95.39999999999999" dy="13">R2</tspan></text><text x="230.4" y="-106.60000000000001" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="230.4" dy="13">I</tspan></text><text x="322.2" y="-106.60000000000001" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="322.2" dy="13">R1</tspan></text><text x="401.40000000000003" y="-106.60000000000001" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="401.40000000000003" dy="13">R2</tspan></text><text x="325.8" y="-160.60000000000002" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="325.8" dy="13">I1 ↓</tspan></text><text x="405.0" y="-160.60000000000002" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="405.0" dy="13">I2 ↓</tspan></text><circle cx="309.6" cy="-187.2" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /></svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec2-source-transformation'), 1, 'Source transformation and Millman''s theorem', '## Source transformation: the idea
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec2-dividers') AND cs.slug = 'main'), 'c2-potential-steps', '<svg xmlns="http://www.w3.org/2000/svg" width="540" viewBox="0 0 540 350">
+<line x1="70.0" y1="280.0" x2="480.0" y2="280.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="482.0,280.0 476.0,277.0 476.0,283.0" fill="currentColor"/>
+<line x1="70.0" y1="280.0" x2="70.0" y2="102.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="70.0,100.0 67.0,106.0 73.0,106.0" fill="currentColor"/>
+<text x="480.0" y="310.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">resistance passed from the + end (Ω)</text>
+<text x="20.0" y="96.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">potential (V)</text>
+<polyline points="76.0,50.0 81.7,56.0 87.3,44.0 93.0,56.0 98.7,44.0 104.3,56.0 110.0,44.0 115.7,56.0 121.3,44.0 127.0,56.0 132.7,44.0 138.3,56.0 144.0,50.0" fill="none" stroke="#2f6bff" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="70.0" y1="50.0" x2="76.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="144.0" y1="50.0" x2="150.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="110.0" y="30.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">2 Ω</text>
+<polyline points="156.0,50.0 165.0,56.0 174.0,44.0 183.0,56.0 192.0,44.0 201.0,56.0 210.0,44.0 219.0,56.0 228.0,44.0 237.0,56.0 246.0,44.0 255.0,56.0 264.0,50.0" fill="none" stroke="#8e4ec6" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="150.0" y1="50.0" x2="156.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="264.0" y1="50.0" x2="270.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="210.0" y="30.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">3 Ω</text>
+<polyline points="276.0,50.0 291.7,56.0 307.3,44.0 323.0,56.0 338.7,44.0 354.3,56.0 370.0,44.0 385.7,56.0 401.3,44.0 417.0,56.0 432.7,44.0 448.3,56.0 464.0,50.0" fill="none" stroke="#d9822b" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="270.0" y1="50.0" x2="276.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="464.0" y1="50.0" x2="470.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="370.0" y="30.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">5 Ω</text>
+<circle cx="70.0" cy="50.0" r="3.5" fill="currentColor"/>
+<line x1="70.0" y1="56.0" x2="70.0" y2="280.0" stroke="#8a8f98" stroke-width="0.8" stroke-dasharray="3 4"/>
+<circle cx="150.0" cy="50.0" r="3.5" fill="currentColor"/>
+<line x1="150.0" y1="56.0" x2="150.0" y2="280.0" stroke="#8a8f98" stroke-width="0.8" stroke-dasharray="3 4"/>
+<circle cx="270.0" cy="50.0" r="3.5" fill="currentColor"/>
+<line x1="270.0" y1="56.0" x2="270.0" y2="280.0" stroke="#8a8f98" stroke-width="0.8" stroke-dasharray="3 4"/>
+<circle cx="470.0" cy="50.0" r="3.5" fill="currentColor"/>
+<line x1="470.0" y1="56.0" x2="470.0" y2="280.0" stroke="#8a8f98" stroke-width="0.8" stroke-dasharray="3 4"/>
+<text x="70.0" y="68.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">+20 V</text>
+<text x="474.0" y="68.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">0 V</text>
+<polyline points="70.0,110.0 150.0,144.0" fill="none" stroke="#2f6bff" stroke-width="3" stroke-linejoin="round"/>
+<text x="118.0" y="117.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">drop 4 V</text>
+<polyline points="150.0,144.0 270.0,195.0" fill="none" stroke="#8e4ec6" stroke-width="3" stroke-linejoin="round"/>
+<text x="218.0" y="159.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">drop 6 V</text>
+<polyline points="270.0,195.0 470.0,280.0" fill="none" stroke="#d9822b" stroke-width="3" stroke-linejoin="round"/>
+<text x="378.0" y="227.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#d9822b">drop 10 V</text>
+<circle cx="70.0" cy="110.0" r="4" fill="currentColor"/>
+<line x1="66.0" y1="110.0" x2="70.0" y2="110.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="62.0" y="110.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">20</text>
+<circle cx="150.0" cy="144.0" r="4" fill="currentColor"/>
+<line x1="66.0" y1="144.0" x2="70.0" y2="144.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="62.0" y="144.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">16</text>
+<circle cx="270.0" cy="195.0" r="4" fill="currentColor"/>
+<line x1="66.0" y1="195.0" x2="70.0" y2="195.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="62.0" y="195.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">10</text>
+<circle cx="470.0" cy="280.0" r="4" fill="currentColor"/>
+<line x1="66.0" y1="280.0" x2="70.0" y2="280.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="62.0" y="280.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">0</text>
+<text x="270.0" y="335.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A straight line: equal ohms, equal volts. Each resistor''s share is in proportion to its ohms.</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec2-dividers') AND cs.slug = 'main'), 'c2-loaded-divider', '<svg width="691" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" viewBox="-52.641999999999996 -217.39999999999998 601.1 277.09999999999997"><circle cx="0" cy="-93.6" r="18" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="309.6" cy="-93.6" r="18" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><path d="M 0.0,-0.0 L 0,-75.6 L 0,-75.6 M 0,-111.6 L 0,-111.6 L 0,-187.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 3.600000000000005,-84.60000000000001 L -3.6,-84.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 6.0620016557793985e-15,-99.0 L 0,-106.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 3.6000000000000068,-102.60000000000001 L -3.6,-102.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,-187.20000000000002 L 28.8,-187.2 L 31.8,-196.2 L 37.8,-178.2 L 43.8,-196.2 L 49.8,-178.2 L 55.8,-196.2 L 61.8,-178.2 L 64.8,-187.2 L 93.6,-187.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 93.60000000000001,-187.20000000000002 L 93.6,-158.4 L 102.6,-155.4 L 84.6,-149.4 L 102.6,-143.4 L 84.6,-137.4 L 102.6,-131.4 L 84.6,-125.4 L 93.6,-122.4 L 93.6,-93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 93.6,-93.60000000000001 L 93.6,-64.8 L 102.6,-61.8 L 84.6,-55.8 L 102.6,-49.8 L 84.6,-43.8 L 102.6,-37.8 L 84.6,-31.8 L 93.6,-28.8 L 93.6,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 93.60000000000001,-0.0 L 46.8,-0 L 0,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 93.60000000000001,-93.60000000000001 L 126,-93.6 L 158.4,-93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 93.60000000000001,-0.0 L 126,-0 L 158.4,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 309.59999999999997,-0.0 L 309.6,-75.6 L 309.6,-75.6 M 309.6,-111.6 L 309.6,-111.6 L 309.6,-187.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 313.2,-84.60000000000001 L 306,-84.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 309.59999999999997,-99.0 L 309.6,-106.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 313.2,-102.60000000000001 L 306,-102.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 309.59999999999997,-187.20000000000002 L 338.4,-187.2 L 341.4,-196.2 L 347.4,-178.2 L 353.4,-196.2 L 359.4,-178.2 L 365.4,-196.2 L 371.4,-178.2 L 374.4,-187.2 L 403.2,-187.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 403.2,-187.20000000000002 L 403.2,-158.4 L 412.2,-155.4 L 394.2,-149.4 L 412.2,-143.4 L 394.2,-137.4 L 412.2,-131.4 L 394.2,-125.4 L 403.2,-122.4 L 403.2,-93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 403.2,-93.60000000000001 L 403.2,-64.8 L 412.2,-61.8 L 394.2,-55.8 L 412.2,-49.8 L 394.2,-43.8 L 412.2,-37.8 L 394.2,-31.8 L 403.2,-28.8 L 403.2,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 403.2,-0.0 L 356.4,-0 L 309.6,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 403.2,-93.60000000000001 L 435.6,-93.6 L 468,-93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 403.2,-0.0 L 435.6,-0 L 468,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 468.0,-93.60000000000001 L 468,-64.8 L 477,-61.8 L 459,-55.8 L 477,-49.8 L 459,-43.8 L 477,-37.8 L 459,-31.8 L 468,-28.8 L 468,-0" style="stroke:#d9822b;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><text x="-21.599999999999994" y="-106.60000000000001" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="-21.599999999999994" dy="13">12 V</tspan></text><text x="46.800000000000004" y="-212.79999999999998" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="46.800000000000004" dy="13">10 kΩ</tspan></text><text x="81.0" y="-153.4" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="81.0" dy="13">10 kΩ</tspan></text><text x="80.99999999999999" y="-59.800000000000004" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="80.99999999999999" dy="13">10 kΩ</tspan></text><text x="180.0" y="-63.400000000000006" dominant-baseline="central" fill="#1f9d55" font-size="13" font-family="sans" text-anchor="middle"><tspan x="180.0" dy="13">6 V</tspan></text><text x="82.80000000000001" y="8.599999999999998" dominant-baseline="central" fill="#1f9d55" font-size="13" font-family="sans" text-anchor="middle"><tspan x="82.80000000000001" dy="13">no load: out = 12 × 10/20 = 6 V</tspan></text><text x="288.0" y="-106.60000000000001" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="288.0" dy="13">12 V</tspan></text><text x="356.40000000000003" y="-212.79999999999998" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="356.40000000000003" dy="13">10 kΩ</tspan></text><text x="390.59999999999997" y="-153.4" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="390.59999999999997" dy="13">10 kΩ</tspan></text><text x="390.59999999999997" y="-59.800000000000004" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="390.59999999999997" dy="13">10 kΩ</tspan></text><text x="480.59999999999997" y="-59.800000000000004" dominant-baseline="central" fill="#d9822b" font-size="13" font-family="sans" text-anchor="start"><tspan x="480.59999999999997" dy="13">load 10 kΩ</tspan></text><text x="439.2" y="-56.199999999999996" dominant-baseline="central" fill="#e5484d" font-size="13" font-family="sans" text-anchor="middle"><tspan x="439.2" dy="13">4 V</tspan></text><text x="392.40000000000003" y="15.799999999999997" dominant-baseline="central" fill="#d9822b" font-size="13" font-family="sans" text-anchor="middle"><tspan x="392.40000000000003" dy="13">lower half = 10 || 10 = 5 kΩ</tspan></text><text x="392.40000000000003" y="35.6" dominant-baseline="central" fill="#e5484d" font-size="13" font-family="sans" text-anchor="middle"><tspan x="392.40000000000003" dy="13">out = 12 × 5/15 = 4 V</tspan></text><circle cx="93.6" cy="-93.6" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="93.6" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="158.4" cy="-93.6" r="2.7" style="stroke:currentColor;fill:white;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="158.4" cy="-0" r="2.7" style="stroke:currentColor;fill:white;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="403.2" cy="-93.6" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="403.2" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /></svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec2-dividers') AND cs.slug = 'main'), 'c2-unknown-r', '<svg width="652" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" viewBox="-60.05199999999999 -138.20000000000002 567.3530000000001 145.5"><circle cx="0" cy="-54" r="18" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><path d="M 0.0,-0.0 L 0,-36 L 0,-36 M 0,-72 L 0,-72 L 0,-108" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 3.600000000000003,-45.0 L -3.6,-45" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 3.637200993467639e-15,-59.4 L 0,-66.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 3.600000000000004,-63.0 L -3.6,-63" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,-108.0 L 36,-108 L 39,-117 L 45,-99 L 51,-117 L 57,-99 L 63,-117 L 69,-99 L 72,-108 L 108,-108" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 108.0,-108.0 L 108,-72 L 117,-69 L 99,-63 L 117,-57 L 99,-51 L 117,-45 L 99,-39 L 108,-36 L 108,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 108.0,-108.0 L 151.2,-108 L 194.4,-108" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 194.4,-108.0 L 194.4,-72 L 203.4,-69 L 185.4,-63 L 203.4,-57 L 185.4,-51 L 203.4,-45 L 185.4,-39 L 194.4,-36 L 194.4,-0" style="stroke:#d9822b;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 194.4,-0.0 L 97.2,-0 L 0,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><text x="-21.599999999999994" y="-67.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="-21.599999999999994" dy="13">100 V</tspan></text><text x="54.0" y="-133.60000000000002" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="54.0" dy="13">12 Ω</tspan></text><text x="54.0" y="-108.39999999999999" dominant-baseline="hanging" fill="#1f9d55" font-size="13" font-family="sans" text-anchor="middle"><tspan x="54.0" dy="13">72 V</tspan></text><text x="120.6" y="-67.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="120.6" dy="13">14 Ω</tspan></text><text x="207.0" y="-67.0" dominant-baseline="central" fill="#d9822b" font-size="13" font-family="sans" text-anchor="start"><tspan x="207.0" dy="13">R = 7 Ω ?</tspan></text><text x="406.8" y="-95.8" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="406.8" dy="13">test R = 7 Ω:</tspan></text><text x="406.8" y="-74.19999999999999" dominant-baseline="central" fill="#1f9d55" font-size="13" font-family="sans" text-anchor="middle"><tspan x="406.8" dy="13">pair voltage = 4 × 7 = 28 V</tspan></text><text x="406.8" y="-52.599999999999994" dominant-baseline="central" fill="#2f6bff" font-size="13" font-family="sans" text-anchor="middle"><tspan x="406.8" dy="13">14 Ω: 28/14 = 2 A; total 6 A</tspan></text><text x="406.8" y="-31.0" dominant-baseline="central" fill="#1f9d55" font-size="13" font-family="sans" text-anchor="middle"><tspan x="406.8" dy="13">12 Ω drop = 72 V; 72 + 28 = 100 ✓</tspan></text><path d="M 14.399999999999997,-108.0 L 14.4,-108" style="stroke:#2f6bff;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 23.2 -108 L 14.4 -102.6 L 14.4 -113.4 Z" style="stroke:#2f6bff;fill:#2f6bff;stroke-linecap:butt;stroke-linejoin:miter;" /><text x="19.799999999999997" y="-131.8" dominant-baseline="ideographic" fill="#2f6bff" font-size="13" font-family="sans" text-anchor="middle"><tspan x="19.799999999999997" dy="13">6 A</tspan></text><circle cx="108" cy="-108" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><path d="M 107.99999999999999,-93.60000000000001 L 108,-93.6" style="stroke:#2f6bff;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 108 -84.8 L 102.6 -93.6 L 113.4 -93.6 Z" style="stroke:#2f6bff;fill:#2f6bff;stroke-linecap:butt;stroke-linejoin:miter;" /><text x="97.19999999999999" y="-101.2" dominant-baseline="central" fill="#2f6bff" font-size="13" font-family="sans" text-anchor="end"><tspan x="97.19999999999999" dy="13">2 A</tspan></text><path d="M 194.4,-93.60000000000001 L 194.4,-93.6" style="stroke:#2f6bff;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 194.4 -84.8 L 189 -93.6 L 199.8 -93.6 Z" style="stroke:#2f6bff;fill:#2f6bff;stroke-linecap:butt;stroke-linejoin:miter;" /><text x="183.60000000000002" y="-101.2" dominant-baseline="central" fill="#2f6bff" font-size="13" font-family="sans" text-anchor="end"><tspan x="183.60000000000002" dy="13">4 A</tspan></text><circle cx="108" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /></svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec2-source-transformation'), 1, 'Source transformation and Millman''s theorem', '## One real source, two pictures
 
-Chapter 1 showed that a practical voltage source ($E$ in series with $r$) and a practical current source ($I$ in parallel with $r$) can be the same thing as seen from outside. Here we use this as a **tool to simplify circuits**.
+Connect a lamp to a car battery and measure the battery''s terminal voltage. Switch on more lamps, and the terminal voltage drops a little. The more current you draw, the lower it goes. A real source is not an ideal source: some of its voltage is used up inside it.
 
-$$E \text{ in series with } R \quad\Longleftrightarrow\quad I = \frac{E}{R} \text{ in parallel with } R$$
+If you measure carefully you find three things:
 
-Rules:
+- With nothing connected (open circuit, zero current), the terminals show the full voltage. Call it $E$ (volts).
+- With the terminals shorted (zero voltage), a certain largest current flows. Call it $I_{sc}$ (amperes, "short-circuit current").
+- In between, the terminal voltage $V$ falls in a **straight line** as the load current $I$ rises.
 
-- The **same $R$** appears in both forms (series in one, parallel in the other).
-- The current source arrow points towards the terminal that was **+** of the voltage source.
-- Both forms have the same open-circuit voltage ($E = IR$) and the same short-circuit current ($I = E/R$).
-- They are equivalent **only for the outside circuit**. The power lost inside $R$ is not the same in the two forms.
-- An ideal voltage source (no series $R$) or an ideal current source (no parallel $R$) cannot be transformed.
+Chapter 1 showed two circuits that behave exactly like this. Here we prove that they are the same thing seen from outside, and then use that as a **tool to simplify circuits**.
 
-**Example 1.** 15 V in series with 4 Ω becomes 3.75 A in parallel with 4 Ω.
+![The two models of a real source: voltage form (E in series with R) and current form (I in parallel with R)](fig:c2-source-models)
+
+**Voltage form: $E$ in series with $R$.** A load current $I$ flows out of terminal a. KVL from b to a: rise $E$ in the source, drop $RI$ in the resistor. So
+$$V = E - RI$$
+
+**Current form: $I_s$ in parallel with $R$.** The source pushes $I_s$ into the top node. KCL there: part of it, $V/R$, goes down through $R$, and the rest, $I$, goes out to the load. So $I_s = \dfrac{V}{R} + I$. Multiply by $R$ and rearrange:
+$$V = RI_s - RI$$
+
+**When are they the same?** Both are straight lines of $V$ against $I$. Two straight lines are the same line when they have the same slope and the same starting value.
+
+- Same slope: $-R$ in both. So the **same $R$** must appear in both forms (in series in one, in parallel in the other).
+- Same starting value (at $I = 0$): $E = RI_s$, that is, $I_s = E/R$.
+
+![Both forms give the same straight line of terminal voltage against load current: same open-circuit voltage, same short-circuit current](fig:c2-source-line)
+
+```formula
+**Source transformation:**
+$$E \text{ in series with } R \quad\Longleftrightarrow\quad I_s = \frac{E}{R} \text{ in parallel with } R$$
+Both have open-circuit voltage $E = I_sR$ and short-circuit current $I_s = E/R$.
+```
+
+Rules, each with its reason:
+
+- The **same $R$** appears in both forms (series in one, parallel in the other): it sets the slope of the line.
+- The current source arrow points towards the terminal that was **+** of the voltage source. Reason: the voltage form pushes current out of its + terminal into a load; the current form must push it out of the same terminal.
+- Both forms have the same open-circuit voltage ($E = I_sR$) and the same short-circuit current ($I_s = E/R$).
+- They are equivalent **only for the outside circuit**. The power lost inside $R$ is not the same in the two forms. On open circuit, for example, the voltage form carries no current and wastes nothing, while the current form drives all of $I_s$ round through its own $R$.
+- An **ideal** voltage source (no series $R$) cannot be transformed: $I_s = E/0$ would be infinite. An **ideal** current source (no parallel $R$, that is, $R$ infinite) cannot be transformed either: $E = I_s\times\infty$ would be infinite.
+
+```example Voltage form to current form
+Change 15 V in series with 4 Ω into a current source.
+:::given
+$\given{E = 15}$ V, $\given{R = 4\ \Omega}$ in series.
+:::find
+The equivalent $\find{I_s}$ in parallel with $R$.
+:::step $I_s = E/R = 15/4$
+$\ans{3.75\text{ A}}$
+:::step $R$ stays the same, now in parallel
+$4\ \Omega$
+:::answer
+3.75 A in parallel with 4 Ω, arrow towards the old + terminal. Check: a short across either form draws 3.75 A; either form on open circuit shows $3.75\times4 = 15$ V ✓.
+```
+
+```example Current form to voltage form
+Change a 6 A source in parallel with 5 Ω into a voltage source.
+:::given
+$\given{I_s = 6}$ A, $\given{R = 5\ \Omega}$ in parallel.
+:::find
+The equivalent $\find{E}$ in series with $R$.
+:::step $E = I_sR = 6\times5$
+$\ans{30\text{ V}}$
+:::answer
+30 V in series with 5 Ω, with + at the terminal the arrow pointed to.
+```
+
+```example Same outside, different inside
+A 10 V source in series with 2 Ω is replaced by its equivalent 5 A source in parallel with 2 Ω. A 3 Ω load is connected in each case.
+:::given
+Voltage form $\given{10}$ V, $\given{2\ \Omega}$; current form $\given{5}$ A, $\given{2\ \Omega}$; load $\given{3\ \Omega}$.
+:::find
+Load current, and the power lost in the internal 2 Ω, for each form.
+:::step Voltage form: $I = 10/(2 + 3)$
+$2$ A
+:::step Loss inside: $I^2R = 2^2\times2$
+$8$ W
+:::step Current form: current divider, load''s share $= 5\times\dfrac{2}{2 + 3}$
+$2$ A (same)
+:::step Internal 2 Ω carries $5 - 2$
+$3$ A
+:::step Loss inside: $3^2\times2$
+$18$ W
+:::answer
+The load gets 2 A (12 W) from both forms, but the internal losses are **8 W** and **18 W**. Equivalent outside, not inside.
+```
 
 ## Why it helps
 
-A string of "source + resistor" branches in parallel becomes a set of current sources in parallel (which simply add) and resistors in parallel (which combine). A long chain becomes one source and one resistor.
+Elements combine easily only in matching pairs: series elements add, parallel elements add. A "source in series with a resistor" sitting in parallel with other branches is awkward. Transform it, and it becomes a current source in parallel with a resistor. Now **current sources in parallel simply add**, and **resistors in parallel combine**. A long chain becomes one source and one resistor.
 
-**Example 2.** A 15 V source with 4 Ω in series feeds a node. From that node to ground: 2 Ω, a 6 A current source feeding the node, and a 3 Ω + 5 Ω path. Find the current in the 5 Ω.
+The rule of thumb:
+- Branches in **parallel** with each other? Use the **current form** (things in parallel add as currents).
+- Elements in **series** in one loop? Use the **voltage form** (things in series add as voltages).
 
-- 15 V and 4 Ω → 3.75 A in parallel with 4 Ω.
-- Current sources into the node: $3.75 + 6 = 9.75$ A.
-- Resistances from node to ground: 4 Ω, 2 Ω and 8 Ω (3 + 5) in parallel.
-- Current divider (Topic 3, Example 5): $I_{8\,\Omega} = \dfrac{39}{28}$ A ≈ 1.39 A.
+![Example: (a) as given; (b) the 15 V and 4 Ω turned into 3.75 A and 4 Ω; (c) the two current sources added](fig:c2-transform-steps)
 
-**Example 3.** A 5 A source in parallel with 4 Ω, then 5 Ω in series, then 6 Ω in parallel with a 10 A source (both current sources feed the top wire). Convert both ends: 20 V with 4 Ω, and 60 V with 6 Ω. Now it is one loop: $I = \dfrac{60 - 20}{4 + 5 + 6} = \dfrac{40}{15} = 2.67$ A through the 5 Ω (from the 10 A side to the 5 A side).
+```example One node fed by two sources
+A 15 V source with 4 Ω in series feeds a node X. From X to ground there are: a 2 Ω resistor, a 6 A current source feeding X, and a 3 Ω + 5 Ω path.
+:::given
+$\given{15}$ V with $\given{4\ \Omega}$; $\given{2\ \Omega}$; $\given{6}$ A into X; $\given{3} + \given{5}$ Ω.
+:::find
+$\find{I_5}$, the current in the 5 Ω.
+:::step Transform 15 V with 4 Ω: $15/4$
+$3.75$ A in parallel with 4 Ω (panel b)
+:::step Current sources in parallel add: $3.75 + 6$
+$9.75$ A into X (panel c)
+:::step The 3 Ω + 5 Ω path in series
+$8\ \Omega$
+:::step Now 9.75 A divides among 4 Ω, 2 Ω, 8 Ω. Conductances in eighths: $2, 4, 1$; total
+$7$ eighths
+:::step Share of the 8 Ω path: $9.75\times\tfrac17$
+$\dfrac{39}{28} \approx \ans{1.39\text{ A}}$
+:::answer
+About 1.39 A through the 5 Ω (it is in series with the 3 Ω, so the 8 Ω path''s current is the 5 Ω''s current). This is the same divider as in lesson 3.
+```
+
+```example Two current sources become one loop
+A 5 A current source in parallel with 4 Ω forms the left end, and a 10 A source in parallel with 6 Ω forms the right end; both current sources feed the top wire. A 5 Ω resistor joins the two top nodes; the bottom wire is common.
+:::given
+Left: $\given{5}$ A ∥ $\given{4\ \Omega}$; right: $\given{10}$ A ∥ $\given{6\ \Omega}$; middle $\given{5\ \Omega}$.
+:::find
+The current in the $\find{5\ \Omega}$.
+:::step Left end to voltage form: $5\times4$
+$20$ V in series with 4 Ω, + at the top
+:::step Right end: $10\times6$
+$60$ V in series with 6 Ω, + at the top
+:::step Now one loop. Both + ends face the top, so the sources oppose: net push $60 - 20$
+$40$ V
+:::step Total resistance round the loop: $4 + 5 + 6$
+$15\ \Omega$
+:::step $I = 40/15$
+$\ans{2.67\text{ A}}$
+:::answer
+About 2.67 A through the 5 Ω, flowing from the 10 A (stronger) side towards the 5 A side.
+```
 
 ## Millman''s theorem: many sources in parallel
 
-When several branches, each "$E_k$ in series with $R_k$", are connected between the **same two nodes**, the voltage between the nodes is
+A common pattern: several branches, each "$E_k$ in series with $R_k$", all connected between the **same two nodes**. (Think of several batteries, each with its own internal resistance, charging one bus.) We want the voltage $V$ between the two nodes.
 
-$$V = \frac{\dfrac{E_1}{R_1} + \dfrac{E_2}{R_2} + \dots}{\dfrac{1}{R_1} + \dfrac{1}{R_2} + \dots} = \frac{\sum E_k G_k}{\sum G_k}$$
+![Several source branches between the same two nodes; each branch sends (E_k − V)/R_k into the top node](fig:c2-millman)
 
-It is just source transformation done for all branches at once: each branch gives $E_k/R_k$ amperes; the currents add; the resistances combine in parallel. A branch that is only a resistor has $E = 0$ (it adds to the bottom, not the top). A current source branch adds its current directly to the top. Signs: take $E_k$ positive when its + side faces the top node.
+**Deriving it with KCL.** Take the bottom node as 0 V and the top node as $V$. Take each $E_k$ with its + towards the top node.
 
-**Example 4.** Four branches, each a battery with a series resistor: 200 V/50 Ω, 160 V/40 Ω, 100 V/25 Ω, 80 V/20 Ω, and a fifth branch of 20 Ω only. Each battery branch gives $E/R = 4$ A. Top: $4\times4 = 16$ A. Bottom: $\tfrac1{50} + \tfrac1{40} + \tfrac1{25} + \tfrac1{20} + \tfrac1{20} = 0.185$ S. $V = 16/0.185 \approx 86.5$ V. Current in the plain 20 Ω $\approx 4.32$ A.
+1. In branch $k$, the resistor $R_k$ has $E_k$ at its lower end and $V$ at its upper end. So the voltage across it is $E_k - V$, and the current it sends **up** into the top node is $\dfrac{E_k - V}{R_k}$.
+2. KCL at the top node: all these currents together (plus any current sources $I_j$ feeding the node) must add to zero:
+$$\sum_k \frac{E_k - V}{R_k} + \sum_j I_j = 0$$
+3. Write $G_k = 1/R_k$ and open the bracket: $\sum E_kG_k - V\sum G_k + \sum I_j = 0$.
+4. Solve for $V$.
 
-**Example 5 (two sources, one middle resistor).** 8 V with 12 Ω, and 2 V with 8 Ω, both + towards node M, and 8 Ω from M to the bottom N. $V_M = \dfrac{8/12 + 2/8}{1/12 + 1/8 + 1/8} = \dfrac{0.667 + 0.25}{0.333} = 2.75$ V. Current in the middle 8 Ω $= 2.75/8 \approx 0.34$ A from M to N.
+```formula
+**Millman''s theorem:**
+$$V = \frac{\dfrac{E_1}{R_1} + \dfrac{E_2}{R_2} + \dots + \sum I_j}{\dfrac{1}{R_1} + \dfrac{1}{R_2} + \dots} = \frac{\sum E_kG_k + \sum I_j}{\sum G_k}$$
+$E_k$ positive when its + faces the top node; $I_j$ positive when it feeds the top node.
+```
+
+It is just source transformation done for all branches at once: each branch becomes a current source $E_k/R_k$ in parallel with $R_k$; the current sources add (the top line); the resistors combine in parallel (the bottom line gives $1/R_{parallel}$); and $V = (\text{total current})\times R_{parallel}$.
+
+Special branches:
+- A branch that is **only a resistor** has $E = 0$. It adds to the bottom, not the top.
+- A **current source** branch adds its current directly to the top. It adds nothing to the bottom (an ideal current source has infinite resistance, so zero conductance).
+
+**Sense check.** When every branch has a voltage source and there are no current sources, $V$ is a **weighted average** of the $E_k$ (weights $G_k$). So it must lie between the smallest and the largest $E_k$.
+
+```example Four batteries and a load (Millman)
+Four branches, each a battery with a series resistor: 200 V with 50 Ω, 160 V with 40 Ω, 100 V with 25 Ω, 80 V with 20 Ω; and a fifth branch of 20 Ω only. All + terminals face the top bus.
+:::given
+$\given{200/50}$, $\given{160/40}$, $\given{100/25}$, $\given{80/20}$ (V/Ω), and $\given{20\ \Omega}$ alone.
+:::find
+The bus voltage $\find{V}$ and the current in the plain 20 Ω.
+:::step Each battery branch gives $E/R$: $200/50$, $160/40$, $100/25$, $80/20$
+$4$ A each
+:::step Top: $4\times4$
+$16$ A
+:::step Bottom: $\tfrac1{50} + \tfrac1{40} + \tfrac1{25} + \tfrac1{20} + \tfrac1{20}$
+$0.02 + 0.025 + 0.04 + 0.05 + 0.05$
+:::step Add
+$0.185$ S
+:::step $V = 16/0.185$
+$\approx \ans{86.5\text{ V}}$
+:::step Plain 20 Ω: $86.5/20$
+$\approx \ans{4.32\text{ A}}$
+:::answer
+About 86.5 V on the bus and 4.32 A in the 20 Ω load. (Not a weighted average of the batteries here, because the plain 20 Ω branch pulls the voltage down.)
+```
+
+```example Two sources and one middle resistor
+8 V with 12 Ω and 2 V with 8 Ω, both + towards node M, and an 8 Ω from M to the bottom node N.
+:::given
+$\given{8}$ V, $\given{12\ \Omega}$; $\given{2}$ V, $\given{8\ \Omega}$; $\given{8\ \Omega}$ alone.
+:::find
+$\find{V_M}$ and the current in the middle 8 Ω.
+:::step Work in 24ths: $\tfrac1{12} = \tfrac{2}{24}$, $\tfrac18 = \tfrac{3}{24}$
+unit $= \tfrac1{24}$ S
+:::step Top: $8\times\tfrac{2}{24} + 2\times\tfrac{3}{24}$
+$\tfrac{16}{24} + \tfrac{6}{24} = \tfrac{22}{24}$
+:::step Bottom: $\tfrac{2}{24} + \tfrac{3}{24} + \tfrac{3}{24}$
+$\tfrac{8}{24}$
+:::step $V_M$ = top ÷ bottom (the 24ths cancel)
+$22/8 = \ans{2.75\text{ V}}$
+:::step Middle 8 Ω: $2.75/8$
+$\approx \ans{0.34\text{ A}}$ from M to N
+:::answer
+$V_M = 2.75$ V; about 0.34 A flows down the middle 8 Ω.
+```
+
+```example A quick Millman
+Three branches between the same two nodes: 12 V with 3 Ω, 6 V with 6 Ω (both + towards the top), and a 6 Ω resistor alone.
+:::given
+$\given{12/3}$, $\given{6/6}$ (V/Ω), and $\given{6\ \Omega}$.
+:::find
+$\find{V}$ of the top node.
+:::step Top: $12/3 + 6/6$
+$4 + 1 = 5$ A
+:::step Bottom: $\tfrac13 + \tfrac16 + \tfrac16$ (in sixths: $2 + 1 + 1$)
+$\tfrac46 = \tfrac23$ S
+:::step $V = 5\div\tfrac23 = 5\times\tfrac32$
+$\ans{7.5\text{ V}}$
+:::answer
+7.5 V. Sense check: it lies below the larger source (12 V), and the plain resistor pulls it down, as it should ✓.
+```
 
 ## Without a calculator
 
 - Look for "$E$/$R$" pairs that give equal or round currents (200/50 = 160/40 = 4 A).
-- Work with conductances in a common unit: in Example 5, use $\tfrac1{24}$ as the unit: $\tfrac1{12} = \tfrac{2}{24}$, $\tfrac18 = \tfrac{3}{24}$.
+- Work with conductances in a common unit: for 12 Ω and 8 Ω, use $\tfrac1{24}$ S as the unit.
 - Check the result lies between the smallest and the largest source voltage when every branch has a source (a weighted average must).
+- Parallel branches: current form. One loop: voltage form.
 
 ## How the exam asks it
 
-**Typical GATE-style question:** A 5 A current source in parallel with 4 Ω becomes (A) 20 V in series with 4 Ω (B) 1.25 V in series with 4 Ω (C) 20 V in parallel with 4 Ω (D) 5 V in series with 4 Ω. Answer: (A).
+```remember
+- $E$ in series with $R$ ⇔ $E/R$ in parallel with the **same** $R$; arrow towards the old + terminal.
+- Equivalent only for the outside circuit; the internal losses differ.
+- Ideal sources (no $R$) cannot be transformed.
+- Millman: $V = \dfrac{\sum E_kG_k + \sum I_j}{\sum G_k}$ for branches across the same two nodes; a plain resistor adds only to the bottom, a current source only to the top.
+```
+
+```watchout
+- Do not change $R$ when transforming: series $R$ in one form becomes parallel $R$ in the other, same value.
+- Get the arrow direction from the + terminal; a wrong arrow flips the sign of everything after.
+- Do not use the transformed circuit to find the power **inside** the source.
+```
+
+**Typical GATE-style question:** A 5 A current source in parallel with 4 Ω becomes (A) 20 V in series with 4 Ω (B) 1.25 V in series with 4 Ω (C) 20 V in parallel with 4 Ω (D) 5 V in series with 4 Ω. Answer: (A), $E = I_sR = 5\times4$.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec2-source-transformation') AND cs.slug = 'main'), 'c2-source-models', '<svg width="525" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" viewBox="-34.93599999999999 -123.80000000000001 456.44599999999997 185.3"><circle cx="0" cy="-46.8" r="18" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="302.4" cy="-46.8" r="18" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><path d="M 0.0,-0.0 L 0,-28.8 L 0,-28.8 M 0,-64.8 L 0,-64.8 L 0,-93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 3.6000000000000028,-37.800000000000004 L -3.6,-37.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 3.1963281457745923e-15,-52.2 L 0,-59.4" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 3.6000000000000036,-55.800000000000004 L -3.6,-55.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,-93.60000000000001 L 28.8,-93.6 L 31.8,-102.6 L 37.8,-84.6 L 43.8,-102.6 L 49.8,-84.6 L 55.8,-102.6 L 61.8,-84.6 L 64.8,-93.6 L 93.6,-93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,-0.0 L 46.8,-0 L 93.6,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 302.40000000000003,-0.0 L 302.4,-28.8 L 302.4,-28.8 M 302.4,-64.8 L 302.4,-64.8 L 302.4,-93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 302.40000000000003,-37.800000000000004 L 302.4,-46.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 302.4 -53.8 L 305.1 -46.8 L 299.7 -46.8 Z" style="stroke:currentColor;fill:currentColor;stroke-linecap:butt;stroke-linejoin:miter;" /><path d="M 302.40000000000003,-93.60000000000001 L 352.8,-93.6 L 403.2,-93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 360.0,-93.60000000000001 L 360,-64.8 L 369,-61.8 L 351,-55.8 L 369,-49.8 L 351,-43.8 L 369,-37.8 L 351,-31.8 L 360,-28.8 L 360,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 302.40000000000003,-0.0 L 352.8,-0 L 403.2,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><text x="-21.599999999999994" y="-59.800000000000004" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="-21.599999999999994" dy="13">E</tspan></text><text x="46.800000000000004" y="-119.2" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="46.800000000000004" dy="13">R</tspan></text><text x="50.400000000000006" y="8.599999999999998" dominant-baseline="central" fill="#2f6bff" font-size="13" font-family="sans" text-anchor="middle"><tspan x="50.400000000000006" dy="13">voltage form</tspan></text><text x="180.0" y="-63.400000000000006" dominant-baseline="central" fill="#8e4ec6" font-size="13" font-family="sans" text-anchor="middle"><tspan x="180.0" dy="13">same as</tspan></text><text x="280.8" y="-59.800000000000004" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="280.8" dy="13">I = E/R</tspan></text><text x="372.59999999999997" y="-59.800000000000004" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="372.59999999999997" dy="13">R</tspan></text><text x="356.40000000000003" y="8.599999999999998" dominant-baseline="central" fill="#d9822b" font-size="13" font-family="sans" text-anchor="middle"><tspan x="356.40000000000003" dy="13">current form</tspan></text><text x="205.2" y="37.4" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="205.2" dy="13">same R in both; the arrow points to the terminal that was +</tspan></text><circle cx="93.6" cy="-93.6" r="2.7" style="stroke:currentColor;fill:white;stroke-width:1.5;stroke-dasharray:-;" /><text x="99.89999999999999" y="-106.60000000000001" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="99.89999999999999" dy="13">a</tspan></text><circle cx="93.6" cy="-0" r="2.7" style="stroke:currentColor;fill:white;stroke-width:1.5;stroke-dasharray:-;" /><text x="99.89999999999999" y="-13.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="99.89999999999999" dy="13">b</tspan></text><circle cx="360" cy="-93.6" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="360" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="403.2" cy="-93.6" r="2.7" style="stroke:currentColor;fill:white;stroke-width:1.5;stroke-dasharray:-;" /><text x="409.5" y="-106.60000000000001" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="409.5" dy="13">a</tspan></text><circle cx="403.2" cy="-0" r="2.7" style="stroke:currentColor;fill:white;stroke-width:1.5;stroke-dasharray:-;" /><text x="409.5" y="-13.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="409.5" dy="13">b</tspan></text></svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec2-source-transformation') AND cs.slug = 'main'), 'c2-source-line', '<svg xmlns="http://www.w3.org/2000/svg" width="480" viewBox="0 0 480 315">
+<line x1="70.0" y1="220.0" x2="410.0" y2="220.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="412.0,220.0 406.0,217.0 406.0,223.0" fill="currentColor"/>
+<line x1="70.0" y1="220.0" x2="70.0" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="70.0,20.0 67.0,26.0 73.0,26.0" fill="currentColor"/>
+<text x="76.0" y="22.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">terminal voltage (V)</text>
+<text x="187.3" y="238.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">load current (A) →</text>
+<polyline points="70.0,52.4 345.0,220.0" fill="none" stroke="#8e4ec6" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="70.0" cy="52.4" r="4.5" fill="currentColor"/>
+<circle cx="345.0" cy="220.0" r="4.5" fill="currentColor"/>
+<text x="80.0" y="48.4" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">open circuit: 15 V (= E)</text>
+<text x="345.0" y="236.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">short circuit: 3.75 A (= E/R)</text>
+<line x1="66.0" y1="52.4" x2="70.0" y2="52.4" stroke="currentColor" stroke-width="1.6"/>
+<text x="62.0" y="52.4" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">15</text>
+<circle cx="180.0" cy="119.4" r="4" fill="#1f9d55"/>
+<text x="190.0" y="109.4" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">a 6 Ω load: 1.5 A at 9 V (both forms)</text>
+<text x="240.0" y="276.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">voltage form:  V = E − R·I      current form:  V = R·(Is − I)</text>
+<text x="240.0" y="298.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">Same straight line when E = R·Is. Here E = 15 V, R = 4 Ω, Is = 3.75 A.</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec2-source-transformation') AND cs.slug = 'main'), 'c2-transform-steps', '<svg width="869" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" viewBox="-63.951999999999984 -123.80000000000001 755.552 336.5"><circle cx="0" cy="-46.8" r="18" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="151.2" cy="-46.8" r="18" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="360" cy="-46.8" r="18" style="stroke:#2f6bff;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="518.4" cy="-46.8" r="18" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="0" cy="133.2" r="18" style="stroke:#1f9d55;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><path d="M 0.0,-0.0 L 0,-28.8 L 0,-28.8 M 0,-64.8 L 0,-64.8 L 0,-93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 3.6000000000000028,-37.800000000000004 L -3.6,-37.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 3.1963281457745923e-15,-52.2 L 0,-59.4" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 3.6000000000000036,-55.800000000000004 L -3.6,-55.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,-93.60000000000001 L 25.2,-93.6 L 28.2,-102.6 L 34.2,-84.6 L 40.2,-102.6 L 46.2,-84.6 L 52.2,-102.6 L 58.2,-84.6 L 61.2,-93.6 L 86.4,-93.6" style="stroke:#2f6bff;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 86.39999999999999,-93.60000000000001 L 86.4,-64.8 L 95.4,-61.8 L 77.4,-55.8 L 95.4,-49.8 L 77.4,-43.8 L 95.4,-37.8 L 77.4,-31.8 L 86.4,-28.8 L 86.4,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 86.39999999999999,-93.60000000000001 L 118.8,-93.6 L 151.2,-93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 151.20000000000002,-0.0 L 151.2,-28.8 L 151.2,-28.8 M 151.2,-64.8 L 151.2,-64.8 L 151.2,-93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 151.20000000000002,-37.800000000000004 L 151.2,-46.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 151.2 -53.8 L 153.9 -46.8 L 148.5 -46.8 Z" style="stroke:currentColor;fill:currentColor;stroke-linecap:butt;stroke-linejoin:miter;" /><path d="M 151.20000000000002,-93.60000000000001 L 183.6,-93.6 L 216,-93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 216.0,-93.60000000000001 L 216,-88.2 L 225,-85.2 L 207,-79.2 L 225,-73.2 L 207,-67.2 L 225,-61.2 L 207,-55.2 L 216,-52.2 L 216,-46.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 216.0,-46.80000000000001 L 216,-41.4 L 225,-38.4 L 207,-32.4 L 225,-26.4 L 207,-20.4 L 225,-14.4 L 207,-8.4 L 216,-5.4 L 216,-0" style="stroke:#d9822b;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,-0.0 L 108,-0 L 216,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 360.0,-0.0 L 360,-28.8 L 360,-28.8 M 360,-64.8 L 360,-64.8 L 360,-93.6" style="stroke:#2f6bff;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 360.0,-37.800000000000004 L 360,-46.8" style="stroke:#2f6bff;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 360 -53.8 L 362.7 -46.8 L 357.3 -46.8 Z" style="stroke:#2f6bff;fill:#2f6bff;stroke-linecap:butt;stroke-linejoin:miter;" /><path d="M 360.0,-93.60000000000001 L 486,-93.6 L 612,-93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 410.40000000000003,-93.60000000000001 L 410.4,-64.8 L 419.4,-61.8 L 401.4,-55.8 L 419.4,-49.8 L 401.4,-43.8 L 419.4,-37.8 L 401.4,-31.8 L 410.4,-28.8 L 410.4,-0" style="stroke:#2f6bff;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 460.8,-93.60000000000001 L 460.8,-64.8 L 469.8,-61.8 L 451.8,-55.8 L 469.8,-49.8 L 451.8,-43.8 L 469.8,-37.8 L 451.8,-31.8 L 460.8,-28.8 L 460.8,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 518.4,-0.0 L 518.4,-28.8 L 518.4,-28.8 M 518.4,-64.8 L 518.4,-64.8 L 518.4,-93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 518.4,-37.800000000000004 L 518.4,-46.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 518.4 -53.8 L 521.1 -46.8 L 515.7 -46.8 Z" style="stroke:currentColor;fill:currentColor;stroke-linecap:butt;stroke-linejoin:miter;" /><path d="M 612.0,-93.60000000000001 L 612,-64.8 L 621,-61.8 L 603,-55.8 L 621,-49.8 L 603,-43.8 L 621,-37.8 L 603,-31.8 L 612,-28.8 L 612,-0" style="stroke:#d9822b;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 360.0,-0.0 L 486,-0 L 612,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,180.0 L 0,151.2 L 0,151.2 M 0,115.2 L 0,115.2 L 0,86.4" style="stroke:#1f9d55;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 2.3145824503884976e-15,142.20000000000002 L 0,133.2" style="stroke:#1f9d55;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0 126.2 L 2.7 133.2 L -2.7 133.2 Z" style="stroke:#1f9d55;fill:#1f9d55;stroke-linecap:butt;stroke-linejoin:miter;" /><path d="M 0.0,86.39999999999999 L 97.2,86.4 L 194.4,86.4" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 57.6,86.39999999999999 L 57.6,115.2 L 66.6,118.2 L 48.6,124.2 L 66.6,130.2 L 48.6,136.2 L 66.6,142.2 L 48.6,148.2 L 57.6,151.2 L 57.6,180" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 122.39999999999999,86.39999999999999 L 122.4,115.2 L 131.4,118.2 L 113.4,124.2 L 131.4,130.2 L 113.4,136.2 L 131.4,142.2 L 113.4,148.2 L 122.4,151.2 L 122.4,180" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 194.4,86.39999999999999 L 194.4,115.2 L 203.4,118.2 L 185.4,124.2 L 203.4,130.2 L 185.4,136.2 L 203.4,142.2 L 185.4,148.2 L 194.4,151.2 L 194.4,180" style="stroke:#d9822b;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,180.0 L 97.2,180 L 194.4,180" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><text x="-21.599999999999994" y="-59.800000000000004" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="-21.599999999999994" dy="13">15 V</tspan></text><text x="43.199999999999996" y="-119.2" dominant-baseline="ideographic" fill="#2f6bff" font-size="13" font-family="sans" text-anchor="middle"><tspan x="43.199999999999996" dy="13">4 Ω</tspan></text><text x="98.99999999999999" y="-59.800000000000004" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="98.99999999999999" dy="13">2 Ω</tspan></text><text x="172.8" y="-59.800000000000004" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="172.8" dy="13">6 A</tspan></text><text x="228.6" y="-83.2" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="228.6" dy="13">3 Ω</tspan></text><text x="228.6" y="-36.400000000000006" dominant-baseline="central" fill="#d9822b" font-size="13" font-family="sans" text-anchor="start"><tspan x="228.6" dy="13">5 Ω</tspan></text><text x="111.60000000000001" y="8.599999999999998" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="111.60000000000001" dy="13">(a) find the current in 5 Ω</tspan></text><text x="338.40000000000003" y="-59.800000000000004" dominant-baseline="central" fill="#2f6bff" font-size="13" font-family="sans" text-anchor="end"><tspan x="338.40000000000003" dy="13">3.75 A</tspan></text><text x="423.0" y="-59.800000000000004" dominant-baseline="central" fill="#2f6bff" font-size="13" font-family="sans" text-anchor="start"><tspan x="423.0" dy="13">4 Ω</tspan></text><text x="473.40000000000003" y="-59.800000000000004" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="473.40000000000003" dy="13">2 Ω</tspan></text><text x="540.0" y="-59.800000000000004" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="540.0" dy="13">6 A</tspan></text><text x="624.6" y="-59.800000000000004" dominant-baseline="central" fill="#d9822b" font-size="13" font-family="sans" text-anchor="start"><tspan x="624.6" dy="13">3 + 5 = 8 Ω</tspan></text><text x="489.59999999999997" y="8.599999999999998" dominant-baseline="central" fill="#2f6bff" font-size="13" font-family="sans" text-anchor="middle"><tspan x="489.59999999999997" dy="13">(b) 15 V with 4 Ω → 15/4 = 3.75 A with 4 Ω</tspan></text><text x="-21.599999999999994" y="120.20000000000002" dominant-baseline="central" fill="#1f9d55" font-size="13" font-family="sans" text-anchor="end"><tspan x="-21.599999999999994" dy="13">9.75 A</tspan></text><text x="70.19999999999999" y="120.20000000000002" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="70.19999999999999" dy="13">4 Ω</tspan></text><text x="134.99999999999997" y="120.20000000000002" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="134.99999999999997" dy="13">2 Ω</tspan></text><text x="207.0" y="120.20000000000002" dominant-baseline="central" fill="#d9822b" font-size="13" font-family="sans" text-anchor="start"><tspan x="207.0" dy="13">8 Ω</tspan></text><text x="100.80000000000001" y="188.60000000000002" dominant-baseline="central" fill="#1f9d55" font-size="13" font-family="sans" text-anchor="middle"><tspan x="100.80000000000001" dy="13">(c) sources add: 3.75 + 6 = 9.75 A</tspan></text><text x="417.59999999999997" y="98.60000000000001" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="417.59999999999997" dy="13">current divider with conductances:</tspan></text><text x="417.59999999999997" y="120.19999999999999" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="417.59999999999997" dy="13">I(8 Ω) = 9.75 × (1/8) ÷ (1/4 + 1/2 + 1/8)</tspan></text><text x="417.59999999999997" y="141.8" dominant-baseline="central" fill="#1f9d55" font-size="13" font-family="sans" text-anchor="middle"><tspan x="417.59999999999997" dy="13">= 9.75/7 ≈ 1.39 A</tspan></text><circle cx="86.4" cy="-93.6" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="86.39999999999999" y="-112.89999999999999" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="86.39999999999999" dy="13">X</tspan></text></svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec2-source-transformation') AND cs.slug = 'main'), 'c2-millman', '<svg width="674" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" viewBox="-60.95499999999999 -167.89999999999998 586.247 191.79999999999995"><circle cx="-0" cy="-36" r="18" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="93.6" cy="-36" r="18" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="187.2" cy="-36" r="18" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><path d="M 0.0,-144.0 L -0,-126 L 9,-123 L -9,-117 L 9,-111 L -9,-105 L 9,-99 L -9,-93 L -0,-90 L -0,-72" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M -1.3226185430791413e-14,-72.0 L -0,-54 L -0,-54 M -0,-18 L -0,-18 L -0,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 3.5999999999999788,-27.0 L -3.6,-27" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M -1.7524695695798622e-14,-48.6 L -0,-41.4" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 3.5999999999999823,-45.0 L -3.6,-45" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 93.60000000000001,-144.0 L 93.6,-126 L 102.6,-123 L 84.6,-117 L 102.6,-111 L 84.6,-105 L 102.6,-99 L 84.6,-93 L 93.6,-90 L 93.6,-72" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 93.6,-72.0 L 93.6,-54 L 93.6,-54 M 93.6,-18 L 93.6,-18 L 93.6,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 97.19999999999997,-27.0 L 90,-27" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 93.6,-48.6 L 93.6,-41.4" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 97.19999999999997,-45.0 L 90,-45" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 187.20000000000002,-144.0 L 187.2,-126 L 196.2,-123 L 178.2,-117 L 196.2,-111 L 178.2,-105 L 196.2,-99 L 178.2,-93 L 187.2,-90 L 187.2,-72" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 187.20000000000002,-72.0 L 187.2,-54 L 187.2,-54 M 187.2,-18 L 187.2,-18 L 187.2,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 190.79999999999998,-27.0 L 183.6,-27" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 187.20000000000002,-48.6 L 187.2,-41.4" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 190.79999999999998,-45.0 L 183.6,-45" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 280.8,-144.0 L 280.8,-90 L 289.8,-87 L 271.8,-81 L 289.8,-75 L 271.8,-69 L 289.8,-63 L 271.8,-57 L 280.8,-54 L 280.8,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,-144.0 L 140.4,-144 L 280.8,-144" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,-0.0 L 140.4,-0 L 280.8,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><text x="12.599999999999993" y="-121.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="12.599999999999993" dy="13">R1</tspan></text><text x="21.59999999999998" y="-49.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="21.59999999999998" dy="13">E1</tspan></text><text x="106.19999999999999" y="-121.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="106.19999999999999" dy="13">R2</tspan></text><text x="115.19999999999997" y="-49.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="115.19999999999997" dy="13">E2</tspan></text><text x="199.79999999999998" y="-121.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="199.79999999999998" dy="13">R3</tspan></text><text x="208.79999999999998" y="-49.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="208.79999999999998" dy="13">E3</tspan></text><text x="293.4" y="-85.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="293.4" dy="13">R4 (E4 = 0)</tspan></text><text x="457.2" y="-124.60000000000001" dominant-baseline="central" fill="#2f6bff" font-size="13" font-family="sans" text-anchor="middle"><tspan x="457.2" dy="13">current up branch k:</tspan></text><text x="457.2" y="-103.0" dominant-baseline="central" fill="#2f6bff" font-size="13" font-family="sans" text-anchor="middle"><tspan x="457.2" dy="13">(Ek − V)/Rk</tspan></text><text x="457.2" y="-74.2" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="457.2" dy="13">KCL at the top node:</tspan></text><text x="457.2" y="-52.6" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="457.2" dy="13">sum of (Ek − V)/Rk = 0</tspan></text><circle cx="93.6" cy="-144" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="93.6" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="187.2" cy="-144" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="187.2" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="280.8" cy="-144" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="280.8" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="0" cy="-144" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="0.0" y="-163.29999999999998" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="0.0" dy="13">top node, voltage V</tspan></text><circle cx="0" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="0.0" y="-6.7" dominant-baseline="hanging" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="0.0" dy="13">bottom node, 0 V</tspan></text></svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec2-star-delta'), 1, 'Star-delta conversion', '## Why we need star–delta
 
-Some networks have no series or parallel pair anywhere (a bridge with five resistors is the usual example). Converting a group of three resistors from one shape to the other creates series and parallel pairs, and then the network reduces.
+Lesson 2 reduced networks by finding series and parallel pairs. Some networks have **no** such pair anywhere. The usual example is a **bridge**: four resistors in a diamond A–C–B–D with a fifth resistor across the middle, from C to D.
+
+Check it. Are the A–C and C–B resistors in series? No: a third branch (the middle one) leaves their joint C. Are A–C and A–D in parallel? No: their far ends, C and D, are different nodes. Every pair fails one test or the other. Series and parallel alone cannot reduce this network.
+
+The way out: take a group of three resistors that form one shape, and replace it with three resistors of the other shape that behave the same from outside. After the swap, series and parallel pairs appear, and the network reduces. This lesson derives the swap in both directions, step by step.
+
+## The two shapes
 
 ![Delta (left) and its equivalent star (right)](fig:c2-star-delta)
 
-- **Delta (Δ, also π):** three resistors forming a triangle between three nodes a, b, c.
-- **Star (Y, also T):** three resistors from a, b, c to one common centre point.
+```definition
+- **Delta (Δ, also called π):** three resistors forming a triangle between three nodes a, b, c.
+- **Star (Y, also called T):** three resistors from a, b, c to one common centre point.
 
-The two are equivalent if the resistance measured between **every pair** of terminals is the same.
+Naming used in this lesson. In the delta, $R_a$ is the side **opposite** node a (between b and c), $R_b$ is opposite b (between c and a), $R_c$ is opposite c (between a and b). In the star, $R_1$ is the arm at node a, $R_2$ at b, $R_3$ at c.
+```
 
-Naming used here: in the delta, $R_a$ is the side **opposite** node a (between b and c), $R_b$ is opposite b (between c and a), $R_c$ is opposite c (between a and b). In the star, $R_1$ is the arm at node a, $R_2$ at b, $R_3$ at c.
+The outside circuit touches each shape only at its three terminals a, b, c. It cannot see inside. So if the two shapes give the same voltages and currents at a, b and c, the outside circuit cannot tell them apart, and we may swap one for the other.
 
-## Delta to star
+**The test we use:** the two shapes are equivalent if the resistance measured between **every pair** of terminals (with the third terminal left open) is the same. There are three pairs, so this gives three equations, and each shape has exactly three resistors to fix, so the three equations decide all three values. (A full proof that matching these three pair resistances makes the two shapes identical under any outside connection uses superposition from Chapter 4. At GATE level, accept the count: three unknowns, three conditions.)
 
+![Measuring between a and b with c open: the delta gives Rc in parallel with (Ra + Rb); the star gives R1 + R2, because R3 carries no current](fig:c2-pair-test)
+
+## Delta to star, fully derived
+
+Write $S$ for the sum of the three delta sides: $S = R_a + R_b + R_c$.
+
+**Step 1: the three pair equations.** Measure between each pair with the third terminal open.
+
+- **Pair a–b** (c open). In the star, the current goes in at a, through $R_1$, through $R_2$, out at b. $R_3$ goes to the open terminal c, so it carries nothing. Star: $R_1 + R_2$. In the delta, there are two roads from a to b: straight through $R_c$, or round through $R_b$ and $R_a$ in series. Delta: $R_c \parallel (R_a + R_b) = \dfrac{R_c(R_a + R_b)}{S}$.
+- **Pair b–c** (a open). Star: $R_2 + R_3$. Delta: $R_a \parallel (R_b + R_c) = \dfrac{R_a(R_b + R_c)}{S}$.
+- **Pair c–a** (b open). Star: $R_3 + R_1$. Delta: $R_b \parallel (R_c + R_a) = \dfrac{R_b(R_c + R_a)}{S}$.
+
+Set star = delta for each pair and open the brackets on the right:
+
+$$R_1 + R_2 = \frac{R_aR_c + R_bR_c}{S} \qquad (1)$$
+$$R_2 + R_3 = \frac{R_aR_b + R_aR_c}{S} \qquad (2)$$
+$$R_3 + R_1 = \frac{R_bR_c + R_aR_b}{S} \qquad (3)$$
+
+**Step 2: add all three.** On the left, each star arm appears twice: $2(R_1 + R_2 + R_3)$. On the right, each product appears twice ($R_aR_b$ in (2) and (3), $R_bR_c$ in (1) and (3), $R_aR_c$ in (1) and (2)): $\dfrac{2(R_aR_b + R_bR_c + R_cR_a)}{S}$. Divide by 2:
+
+$$R_1 + R_2 + R_3 = \frac{R_aR_b + R_bR_c + R_cR_a}{S} \qquad (4)$$
+
+**Step 3: subtract to get each arm alone.**
+
+- $R_1$: (4) minus (2). Left: $(R_1 + R_2 + R_3) - (R_2 + R_3) = R_1$. Right: $\dfrac{R_aR_b + R_bR_c + R_cR_a - R_aR_b - R_aR_c}{S} = \dfrac{R_bR_c}{S}$.
+- $R_2$: (4) minus (3). Left: $R_2$. Right: $\dfrac{R_aR_b + R_bR_c + R_cR_a - R_bR_c - R_aR_b}{S} = \dfrac{R_cR_a}{S}$.
+- $R_3$: (4) minus (1). Left: $R_3$. Right: $\dfrac{R_aR_b + R_bR_c + R_cR_a - R_aR_c - R_bR_c}{S} = \dfrac{R_aR_b}{S}$.
+
+```formula
+**Delta to star:**
 $$R_1 = \frac{R_bR_c}{R_a + R_b + R_c},\quad R_2 = \frac{R_cR_a}{R_a + R_b + R_c},\quad R_3 = \frac{R_aR_b}{R_a + R_b + R_c}$$
-
 **Rule:** star arm at a node = (product of the two delta sides **touching** that node) ÷ (sum of all three sides).
+```
 
-**Derivation (one pair is enough).** Between a and b, the star gives $R_1 + R_2$. The delta gives $R_c \parallel (R_a + R_b) = \dfrac{R_c(R_a + R_b)}{R_a + R_b + R_c}$. Write the same for the other two pairs, add two of them and subtract the third, and the formulas above appear.
+Check the rule against the picture: node a touches the sides $R_b$ (to c) and $R_c$ (to b), and indeed $R_1$ has $R_bR_c$ on top. The side opposite a, $R_a$, does not touch a, and it appears only in the sum.
 
-## Star to delta
+```example Delta to star (GATE 2004 type)
+A delta has $R_a = 20$ Ω (between b and c), $R_b = 10$ Ω (between c and a) and $R_c = 10$ Ω (between a and b).
+:::given
+$\given{R_a = 20}$, $\given{R_b = 10}$, $\given{R_c = 10}$ Ω.
+:::find
+The star arms $\find{R_1}$, $\find{R_2}$, $\find{R_3}$.
+:::step Sum of the sides (same bottom for all three arms): $20 + 10 + 10$
+$S = 40\ \Omega$
+:::step Arm at a: sides touching a are $R_b$ and $R_c$: $10\times10/40$
+$R_1 = 100/40 = \ans{2.5\ \Omega}$
+:::step Arm at b: sides touching b are $R_c$ and $R_a$: $10\times20/40$
+$R_2 = 200/40 = \ans{5\ \Omega}$
+:::step Arm at c: sides touching c are $R_a$ and $R_b$: $20\times10/40$
+$R_3 = 200/40 = \ans{5\ \Omega}$
+:::answer
+2.5 Ω, 5 Ω, 5 Ω. Check pair a–b: star $2.5 + 5 = 7.5$; delta $10 \parallel (20 + 10) = 300/40 = 7.5$ ✓.
+Without a calculator: node a touches the two 10 Ω sides, so its arm is the smallest; b and c each touch the 20 Ω side and are equal.
+```
 
-$$R_a = \frac{R_1R_2 + R_2R_3 + R_3R_1}{R_1},\quad R_b = \frac{\text{same top}}{R_2},\quad R_c = \frac{\text{same top}}{R_3}$$
+## Star to delta, fully derived
 
+Now the reverse: we know the star arms $R_1, R_2, R_3$ and want the delta sides. We reuse the three results just found.
+
+**Step 1: divide the delta-to-star results in pairs.** The bottom $S$ cancels each time.
+
+- $\dfrac{R_1}{R_2} = \dfrac{R_bR_c}{R_cR_a} = \dfrac{R_b}{R_a}$, so $R_b = R_a\dfrac{R_1}{R_2}$.
+- $\dfrac{R_1}{R_3} = \dfrac{R_bR_c}{R_aR_b} = \dfrac{R_c}{R_a}$, so $R_c = R_a\dfrac{R_1}{R_3}$.
+
+Now every delta side is written through $R_a$ alone.
+
+**Step 2: put these into $R_1 = \dfrac{R_bR_c}{R_a + R_b + R_c}$.** Write $P$ for the sum of the star products two at a time: $P = R_1R_2 + R_2R_3 + R_3R_1$.
+
+- Top: $R_bR_c = R_a\dfrac{R_1}{R_2}\times R_a\dfrac{R_1}{R_3} = \dfrac{R_a^2R_1^2}{R_2R_3}$.
+- Bottom: $R_a + R_a\dfrac{R_1}{R_2} + R_a\dfrac{R_1}{R_3}$. Put over the common denominator $R_2R_3$: $R_a\,\dfrac{R_2R_3 + R_1R_3 + R_1R_2}{R_2R_3} = \dfrac{R_aP}{R_2R_3}$.
+- Divide top by bottom. The $R_2R_3$ cancels, and one $R_a$ cancels: $R_1 = \dfrac{R_aR_1^2}{P}$.
+
+**Step 3: solve for $R_a$.** Divide both sides by $R_1$: $1 = \dfrac{R_aR_1}{P}$, so $R_a = \dfrac{P}{R_1}$.
+
+Then $R_b = R_a\dfrac{R_1}{R_2} = \dfrac{P}{R_1}\cdot\dfrac{R_1}{R_2} = \dfrac{P}{R_2}$, and in the same way $R_c = \dfrac{P}{R_3}$.
+
+```formula
+**Star to delta:** with $P = R_1R_2 + R_2R_3 + R_3R_1$,
+$$R_a = \frac{P}{R_1},\quad R_b = \frac{P}{R_2},\quad R_c = \frac{P}{R_3}$$
 **Rule:** delta side = (sum of the products of the star arms taken two at a time) ÷ (the star arm **opposite** that side).
+```
 
-In conductances the star-to-delta rule looks like delta-to-star: $G_{ab} = \dfrac{G_1G_2}{G_1 + G_2 + G_3}$.
+Remember "opposite": the side $R_a$ (between b and c) is divided by $R_1$, the arm at a, which is the one arm that side does **not** touch.
+
+**The same rule in conductances.** Write each resistance as a conductance $G = 1/R$. Take the side between a and b, $R_c = P/R_3$, so its conductance is $\dfrac{R_3}{P}$. Divide top and bottom by $R_1R_2R_3$: the bottom becomes $\dfrac{P}{R_1R_2R_3} = \dfrac{1}{R_3} + \dfrac{1}{R_1} + \dfrac{1}{R_2} = G_1 + G_2 + G_3$, and the top becomes $\dfrac{1}{R_1R_2} = G_1G_2$. So
+$$G_{ab} = \frac{G_1G_2}{G_1 + G_2 + G_3}$$
+In conductances, star to delta looks exactly like delta to star does in resistances. The two conversions are mirror images.
+
+```example Star to delta
+A star has arms $R_1 = 2$ Ω (to a), $R_2 = 2$ Ω (to b) and $R_3 = 4$ Ω (to c).
+:::given
+$\given{R_1 = 2}$, $\given{R_2 = 2}$, $\given{R_3 = 4}$ Ω.
+:::find
+The delta sides, especially $\find{R_{ab}}$.
+:::step Products two at a time: $2\times2$, $2\times4$, $4\times2$
+$4$, $8$, $8$
+:::step Add
+$P = 20$
+:::step Side a–b is opposite the arm at c ($R_3 = 4$): $20/4$
+$R_{ab} = \ans{5\ \Omega}$
+:::step Side b–c is opposite the arm at a ($R_1 = 2$): $20/2$
+$R_{bc} = 10\ \Omega$
+:::step Side c–a is opposite the arm at b ($R_2 = 2$): $20/2$
+$R_{ca} = 10\ \Omega$
+:::answer
+$R_{ab} = 5$ Ω, $R_{bc} = R_{ca} = 10$ Ω.
+Check by going back to a star: sum $5 + 10 + 10 = 25$; arm at a $= R_{ab}R_{ca}/25 = 50/25 = 2$ Ω ✓.
+```
 
 ## Special cases to remember
 
-- **All equal:** $R_Y = \dfrac{R_\Delta}{3}$, $R_\Delta = 3R_Y$.
-- **Scaling:** if every delta resistor is multiplied by $k$, every star arm is multiplied by $k$ too (top is $k^2$, bottom is $k$). Resistance networks scale linearly.
-- The star arms are always **smaller** than the delta sides they replace.
+- **All equal.** If every delta side is $R_\Delta$: each star arm is $\dfrac{R_\Delta\times R_\Delta}{3R_\Delta} = \dfrac{R_\Delta}{3}$. If every star arm is $R_Y$: $P = 3R_Y^2$, so each side is $\dfrac{3R_Y^2}{R_Y} = 3R_Y$.
+- **Scaling.** Multiply every delta side by $k$. The top of each star formula is a product of two sides, so it becomes $k^2$ times; the bottom is a sum, so it becomes $k$ times. Each star arm becomes $k^2/k = k$ times. In general, **multiplying every resistance in a network by $k$ multiplies every equivalent resistance by $k$.**
+- **Star arms are always smaller** than the delta sides they replace. Reason: $R_1 = \dfrac{R_bR_c}{R_a + R_b + R_c}$ has a bigger bottom than $\dfrac{R_bR_c}{R_b + R_c} = R_b \parallel R_c$, and $R_b \parallel R_c$ is already smaller than both $R_b$ and $R_c$.
 
-**Example 1.** $R_a = 20$ Ω, $R_b = 10$ Ω, $R_c = 10$ Ω. Sum = 40 Ω.
-- $R_1$ (at a) $= \dfrac{R_bR_c}{40} = \dfrac{100}{40} = 2.5$ Ω.
-- $R_2$ (at b) $= \dfrac{R_cR_a}{40} = \dfrac{200}{40} = 5$ Ω.
-- $R_3$ (at c) $= \dfrac{R_aR_b}{40} = 5$ Ω.
+```formula
+- Equal: $R_Y = \dfrac{R_\Delta}{3}$, $\quad R_\Delta = 3R_Y$.
+- Every delta side × $k$ ⇒ every star arm × $k$ (and the other way).
+- Star arm < either delta side touching its node.
+```
 
-**Example 2.** A star of three 4 Ω arms is the same as a delta of three 12 Ω sides.
+```example Equal resistors
+Three 9 Ω resistors in delta are converted to star. Separately, a star of three 4 Ω arms is converted to delta.
+:::given
+Delta $\given{9, 9, 9}$ Ω; star $\given{4, 4, 4}$ Ω.
+:::find
+The star arm $\find{R_Y}$ and the delta side $\find{R_\Delta}$.
+:::step Equal delta to star: $9/3$
+$R_Y = \ans{3\ \Omega}$
+:::step Equal star to delta: $3\times4$
+$R_\Delta = \ans{12\ \Omega}$
+:::answer
+3 Ω and 12 Ω. Check the first with the formula: $9\times9/27 = 81/27 = 3$ ✓.
+```
 
-**Example 3 (an unbalanced bridge).** Between A and B: 10 Ω (A–C), 20 Ω (A–D), 10 Ω (C–D), 30 Ω (C–B), 20 Ω (D–B). Convert the delta A–C–D (10, 20, 10; sum 40) to a star with centre O:
-- arm at A $= \dfrac{10\times20}{40} = 5$ Ω, arm at C $= \dfrac{10\times10}{40} = 2.5$ Ω, arm at D $= \dfrac{20\times10}{40} = 5$ Ω.
-- Now: A–O 5 Ω; then two paths to B: $2.5 + 30 = 32.5$ Ω and $5 + 20 = 25$ Ω in parallel $= \dfrac{32.5\times25}{57.5} \approx 14.1$ Ω.
-- $R_{AB} \approx 19.1$ Ω.
+```example Scaling a delta (GATE 2013 type)
+Every element of a delta is multiplied by $k$ ($k > 0$). By what factor do the elements of its equivalent star change?
+:::given
+Each delta side $\to$ $\given{kR}$.
+:::find
+The factor for each star arm.
+:::step New top, e.g. for $R_1$: $(kR_b)(kR_c)$
+$k^2R_bR_c$
+:::step New bottom: $kR_a + kR_b + kR_c$
+$k(R_a + R_b + R_c)$
+:::step Divide: $k^2/k$
+$\ans{k}$ times the old arm
+:::answer
+Every star arm is multiplied by $k$. Resistive networks scale linearly.
+```
+
+## Using it: an unbalanced bridge, both ways
+
+Before converting, always check whether a bridge is **balanced** (lesson 6). If it is, no conversion is needed. If not, either direction works. We do the same bridge both ways and get the same answer.
+
+![Delta to star: (a) delta A–C–D marked; (b) replaced by a star with centre O; (c) series and parallel finish the job](fig:c2-bridge-reduce)
+
+```example Unbalanced bridge, by delta to star
+Between A and B: 10 Ω (A–C), 20 Ω (A–D), 10 Ω (C–D), 30 Ω (C–B), 20 Ω (D–B).
+:::given
+A–C $\given{10}$, A–D $\given{20}$, C–D $\given{10}$, C–B $\given{30}$, D–B $\given{20}$ (Ω).
+:::find
+$\find{R_{AB}}$.
+:::step Check balance: products of opposite arms, $10\times20$ and $30\times20$
+$200 \ne 600$: not balanced
+:::step Take the delta A–C–D (sides 10, 10, 20). Sum
+$10 + 10 + 20 = 40$
+:::step Arm at A (sides touching A: 10 and 20): $10\times20/40$
+$5\ \Omega$
+:::step Arm at C (sides touching C: 10 and 10): $10\times10/40$
+$2.5\ \Omega$
+:::step Arm at D (sides touching D: 20 and 10): $20\times10/40$
+$5\ \Omega$
+:::step Path O–C–B: $2.5 + 30$
+$32.5\ \Omega$
+:::step Path O–D–B: $5 + 20$
+$25\ \Omega$
+:::step The two paths in parallel: $32.5\times25/(32.5 + 25)$
+$812.5/57.5 \approx 14.13\ \Omega$
+:::step Add the arm at A: $5 + 14.13$
+$R_{AB} \approx \ans{19.1\ \Omega}$
+:::answer
+$R_{AB} \approx 19.1$ Ω. Sense check: it lies between the "middle open" value $(10 + 30) \parallel (20 + 20) = 40 \parallel 40 = 20$ Ω and the "middle shorted" value $(10 \parallel 20) + (30 \parallel 20) = 6.67 + 12 = 18.67$ Ω, as a real middle resistor must ✓.
+```
+
+![Star to delta: (a) the star at C marked; (b) replaced by a delta A–D–B, which falls into parallel pairs](fig:c2-bridge-star-delta)
+
+```example The same bridge, by star to delta
+Same bridge. This time convert the **star** at node C (arms C–A 10 Ω, C–D 10 Ω, C–B 30 Ω) into a delta between A, D and B.
+:::given
+Star at C: to A $\given{10}$, to D $\given{10}$, to B $\given{30}$ (Ω).
+:::find
+$\find{R_{AB}}$ again.
+:::step Products two at a time: $10\times10$, $10\times30$, $30\times10$
+$100$, $300$, $300$
+:::step Add
+$P = 700$
+:::step Side A–B is opposite the arm to D (10): $700/10$
+$70\ \Omega$
+:::step Side D–B is opposite the arm to A (10): $700/10$
+$70\ \Omega$
+:::step Side A–D is opposite the arm to B (30): $700/30$
+$23.33\ \Omega$
+:::step New A–D lies in parallel with the old 20 Ω: $20\times23.33/43.33$
+$10.77\ \Omega$
+:::step New D–B lies in parallel with the old 20 Ω: $20\times70/90$
+$15.56\ \Omega$
+:::step Path A–D–B: $10.77 + 15.56$
+$26.33\ \Omega$
+:::step In parallel with the direct 70 Ω: $70\times26.33/96.33$
+$R_{AB} \approx \ans{19.1\ \Omega}$
+:::answer
+The same 19.1 Ω, as it must be: both conversions describe the same network.
+```
 
 ## Without a calculator
 
 - Equal resistors: divide or multiply by 3, nothing more.
-- For delta to star, the denominator is the same for all three arms; compute it once.
-- Before converting, check if the bridge is **balanced** (next topic). Then no conversion is needed.
+- For delta to star, the bottom is the same for all three arms; compute it once.
+- For star to delta, the top is the same for all three sides; compute it once.
+- Before converting, check if the bridge is **balanced** (next lesson). Then no conversion is needed.
 
 ## How the exam asks it
 
-**Typical GATE-style question:** Three 9 Ω resistors in delta are converted to star. Each star arm is (A) 27 Ω (B) 9 Ω (C) 3 Ω (D) 1 Ω. Answer: (C).
+```remember
+- Equivalent = same resistance between every pair of terminals (third terminal open).
+- Δ → Y: arm = (product of the two sides at that node) ÷ (sum of the three sides).
+- Y → Δ: side = (sum of products two at a time) ÷ (the opposite arm).
+- In conductances, Y → Δ: $G_{ab} = \dfrac{G_1G_2}{G_1 + G_2 + G_3}$.
+- Equal: $R_Y = R_\Delta/3$. Scaling every resistor by $k$ scales the other form by $k$. Star arms are smaller than the delta sides.
+```
+
+```watchout
+- Delta to star uses the two sides **touching** the node; star to delta divides by the arm **opposite** the side. Mixing these up is the usual mistake.
+- Keep the naming straight: $R_a$ is the delta side opposite a, not the side at a.
+- Do not convert a balanced bridge: open or short its middle instead.
+```
+
+**Typical GATE-style question:** Three 9 Ω resistors in delta are converted to star. Each star arm is (A) 27 Ω (B) 9 Ω (C) 3 Ω (D) 1 Ω. Answer: (C), $9/3$.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec2-star-delta') AND cs.slug = 'main'), 'c2-star-delta', '<svg width="588" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" viewBox="-17.529999999999998 -189.49999999999994 511.04 203.09999999999994"><path d="M 93.60000000000001,-162.0 L 131.395,-96.586 L 140.689,-98.49 L 128.105,-84.29 L 146.692,-88.1 L 134.108,-73.9 L 152.695,-77.71 L 140.111,-63.51 L 149.405,-65.414 L 187.2,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 187.20000000000002,-0.0 L 111.6,-0 L 108.6,9 L 102.6,-9 L 96.6,9 L 90.6,-9 L 84.6,9 L 78.6,-9 L 75.6,-0 L 0,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,-0.0 L 37.795,-65.414 L 31.503,-72.515 L 50.09,-68.705 L 37.506,-82.905 L 56.094,-79.095 L 43.51,-93.295 L 62.097,-89.485 L 55.805,-96.586 L 93.6,-162" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 381.59999999999997,-57.6 L 381.6,-93.6 L 372.6,-96.6 L 390.6,-102.6 L 372.6,-108.6 L 390.6,-114.6 L 372.6,-120.6 L 390.6,-126.6 L 381.6,-129.6 L 381.6,-165.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 381.59999999999997,-57.6 L 413.07,-38.234 L 420.342,-44.326 L 416.018,-25.852 L 430.562,-38.037 L 426.238,-19.563 L 440.782,-31.748 L 436.458,-13.274 L 443.73,-19.366 L 475.2,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 381.59999999999997,-57.6 L 350.13,-38.234 L 352.292,-28.997 L 337.748,-41.182 L 342.072,-22.707 L 327.528,-34.893 L 331.852,-16.418 L 317.308,-28.603 L 319.47,-19.366 L 288,0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><text x="151.30989992288133" y="-100.30349773322033" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="151.30989992288133" dy="13">Rc</tspan></text><text x="93.60000000000001" y="-25.600000000000012" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="93.60000000000001" dy="13">Ra</tspan></text><text x="35.89010007711867" y="-100.30349773322033" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="35.89010007711867" dy="13">Rb</tspan></text><text x="369.0" y="-124.6" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="369.0" dy="13">R1</tspan></text><text x="435.0036275633706" y="-52.530894790477255" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="435.0036275633706" dy="13">R2</tspan></text><text x="328.19637243662936" y="-52.53089479047724" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="328.19637243662936" dy="13">R3</tspan></text><circle cx="93.6" cy="-162" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="93.60000000000001" y="-181.29999999999998" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="93.60000000000001" dy="13">a</tspan></text><circle cx="187.2" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="193.5" y="-13.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="193.5" dy="13">b</tspan></text><circle cx="0" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="-6.3" y="-13.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="-6.3" dy="13">c</tspan></text><circle cx="381.6" cy="-165.6" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="381.59999999999997" y="-184.89999999999998" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="381.59999999999997" dy="13">a</tspan></text><circle cx="475.2" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="481.5" y="-13.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="481.5" dy="13">b</tspan></text><circle cx="288" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="281.7" y="-13.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="281.7" dy="13">c</tspan></text><circle cx="381.6" cy="-57.6" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /></svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec2-star-delta') AND cs.slug = 'main'), 'c2-pair-test', '<svg width="701" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" viewBox="-80.398 -189.49999999999994 609.908 255.9527206725279"><path d="M 93.60000000000001,-162.0 L 131.395,-96.586 L 140.689,-98.49 L 128.105,-84.29 L 146.692,-88.1 L 134.108,-73.9 L 152.695,-77.71 L 140.111,-63.51 L 149.405,-65.414 L 187.2,-0" style="stroke:#2f6bff;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 187.20000000000002,-0.0 L 111.6,-0 L 108.6,9 L 102.6,-9 L 96.6,9 L 90.6,-9 L 84.6,9 L 78.6,-9 L 75.6,-0 L 0,-0" style="stroke:#d9822b;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,-0.0 L 37.795,-65.414 L 31.503,-72.515 L 50.09,-68.705 L 37.506,-82.905 L 56.094,-79.095 L 43.51,-93.295 L 62.097,-89.485 L 55.805,-96.586 L 93.6,-162" style="stroke:#d9822b;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 417.59999999999997,-57.6 L 417.6,-93.6 L 408.6,-96.6 L 426.6,-102.6 L 408.6,-108.6 L 426.6,-114.6 L 408.6,-120.6 L 426.6,-126.6 L 417.6,-129.6 L 417.6,-165.6" style="stroke:#1f9d55;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 417.59999999999997,-57.6 L 449.07,-38.234 L 456.342,-44.326 L 452.018,-25.852 L 466.562,-38.037 L 462.238,-19.563 L 476.782,-31.748 L 472.458,-13.274 L 479.73,-19.366 L 511.2,-0" style="stroke:#1f9d55;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 417.59999999999997,-57.6 L 386.13,-38.234 L 388.292,-28.997 L 373.748,-41.182 L 378.072,-22.707 L 363.528,-34.893 L 367.852,-16.418 L 353.308,-28.603 L 355.47,-19.366 L 324,0" style="stroke:#8a8f98;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><text x="151.30989992288133" y="-100.30349773322033" dominant-baseline="ideographic" fill="#2f6bff" font-size="13" font-family="sans" text-anchor="start"><tspan x="151.30989992288133" dy="13">Rc</tspan></text><text x="93.60000000000001" y="-25.600000000000012" dominant-baseline="ideographic" fill="#d9822b" font-size="13" font-family="sans" text-anchor="middle"><tspan x="93.60000000000001" dy="13">Ra</tspan></text><text x="35.89010007711867" y="-100.30349773322033" dominant-baseline="ideographic" fill="#d9822b" font-size="13" font-family="sans" text-anchor="end"><tspan x="35.89010007711867" dy="13">Rb</tspan></text><text x="92.28388508866828" y="10.881886383970958" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="92.28388508866828" dy="13">delta seen from a–b:</tspan></text><text x="92.28388508866828" y="32.48188638397095" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="92.28388508866828" dy="13">Rc in parallel with (Ra + Rb)</tspan></text><text x="405.0" y="-124.6" dominant-baseline="central" fill="#1f9d55" font-size="13" font-family="sans" text-anchor="end"><tspan x="405.0" dy="13">R1</tspan></text><text x="471.0036275633706" y="-52.530894790477255" dominant-baseline="ideographic" fill="#1f9d55" font-size="13" font-family="sans" text-anchor="start"><tspan x="471.0036275633706" dy="13">R2</tspan></text><text x="364.19637243662936" y="-52.53089479047724" dominant-baseline="ideographic" fill="#8a8f98" font-size="13" font-family="sans" text-anchor="end"><tspan x="364.19637243662936" dy="13">R3</tspan></text><text x="416.42078079225524" y="20.752720672527964" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="416.42078079225524" dy="13">star seen from a–b:</tspan></text><text x="416.42078079225524" y="42.35272067252796" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="416.42078079225524" dy="13">R1 + R2 (R3 carries nothing)</tspan></text><circle cx="93.6" cy="-162" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="93.60000000000001" y="-181.29999999999998" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="93.60000000000001" dy="13">a</tspan></text><circle cx="187.2" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="193.5" y="-13.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="193.5" dy="13">b</tspan></text><circle cx="0" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="-6.3" y="-13.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="-6.3" dy="13">c (left open)</tspan></text><circle cx="417.6" cy="-165.6" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="417.59999999999997" y="-184.89999999999998" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="417.59999999999997" dy="13">a</tspan></text><circle cx="511.2" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="517.5" y="-13.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="517.5" dy="13">b</tspan></text><circle cx="324" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="317.7" y="-13.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="317.7" dy="13">c (left open)</tspan></text><circle cx="417.6" cy="-57.6" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /></svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec2-star-delta') AND cs.slug = 'main'), 'c2-bridge-reduce', '<svg width="1022" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" viewBox="-26.836 -124.7 888.872 283.4"><path d="M 0.0,-0.0 L 34.072,-34.072 L 29.829,-42.557 L 46.8,-34.072 L 38.315,-51.043 L 55.285,-42.557 L 46.8,-59.528 L 63.771,-51.043 L 59.528,-59.528 L 93.6,-93.6" style="stroke:#d9822b;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 93.60000000000001,-93.60000000000001 L 127.672,-59.528 L 136.157,-63.771 L 127.672,-46.8 L 144.643,-55.285 L 136.157,-38.315 L 153.128,-46.8 L 144.643,-29.829 L 153.128,-34.072 L 187.2,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,-0.0 L 34.072,34.072 L 42.557,29.829 L 34.072,46.8 L 51.043,38.315 L 42.557,55.285 L 59.528,46.8 L 51.043,63.771 L 59.528,59.528 L 93.6,93.6" style="stroke:#d9822b;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 93.60000000000001,93.60000000000001 L 127.672,59.528 L 123.429,51.043 L 140.4,59.528 L 131.915,42.557 L 148.885,51.043 L 140.4,34.072 L 157.371,42.557 L 153.128,34.072 L 187.2,0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 93.60000000000001,-93.60000000000001 L 93.6,-18 L 102.6,-15 L 84.6,-9 L 102.6,-3 L 84.6,3 L 102.6,9 L 84.6,15 L 93.6,18 L 93.6,93.6" style="stroke:#d9822b;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 288.0,-0.0 L 298.8,-0 L 301.8,-9 L 307.8,9 L 313.8,-9 L 319.8,9 L 325.8,-9 L 331.8,9 L 334.8,-0 L 345.6,-0" style="stroke:#1f9d55;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 345.59999999999997,-0.0 L 367.754,-32.001 L 362.062,-39.59 L 380.277,-34.277 L 368.893,-49.456 L 387.107,-44.144 L 375.723,-59.323 L 393.938,-54.01 L 388.246,-61.599 L 410.4,-93.6" style="stroke:#1f9d55;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 345.59999999999997,-0.0 L 367.754,32.001 L 376.862,29.344 L 365.477,44.523 L 383.692,39.211 L 372.308,54.389 L 390.523,49.077 L 379.138,64.256 L 388.246,61.599 L 410.4,93.6" style="stroke:#1f9d55;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 410.40000000000003,-93.60000000000001 L 444.472,-59.528 L 452.957,-63.771 L 444.472,-46.8 L 461.443,-55.285 L 452.957,-38.315 L 469.928,-46.8 L 461.443,-29.829 L 469.928,-34.072 L 504,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 410.40000000000003,93.60000000000001 L 444.472,59.528 L 440.229,51.043 L 457.2,59.528 L 448.715,42.557 L 465.685,51.043 L 457.2,34.072 L 474.171,42.557 L 469.928,34.072 L 504,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 612.0,-0.0 L 630,-0 L 633,-9 L 639,9 L 645,-9 L 651,9 L 657,-9 L 663,9 L 666,-0 L 684,-0" style="stroke:#1f9d55;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 684.0,-0.0 L 684,-23.4 L 684,-46.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 684.0,-46.800000000000004 L 694.8,-46.8 L 705.6,-46.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 684.0,-0.0 L 684,23.4 L 684,46.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 684.0,46.800000000000004 L 694.8,46.8 L 705.6,46.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 705.6,-46.800000000000004 L 734.4,-46.8 L 737.4,-55.8 L 743.4,-37.8 L 749.4,-55.8 L 755.4,-37.8 L 761.4,-55.8 L 767.4,-37.8 L 770.4,-46.8 L 799.2,-46.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 705.6,46.800000000000004 L 734.4,46.8 L 737.4,37.8 L 743.4,55.8 L 749.4,37.8 L 755.4,55.8 L 761.4,37.8 L 767.4,55.8 L 770.4,46.8 L 799.2,46.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 799.1999999999999,-46.800000000000004 L 810,-46.8 L 820.8,-46.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 820.8000000000001,-46.800000000000004 L 820.8,-0 L 820.8,46.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 820.8000000000001,46.800000000000004 L 810,46.8 L 799.2,46.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 820.8000000000001,-0.0 L 831.6,-0 L 842.4,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><text x="37.8904545570495" y="-68.70954544295049" dominant-baseline="ideographic" fill="#d9822b" font-size="13" font-family="sans" text-anchor="end"><tspan x="37.8904545570495" dy="13">10</tspan></text><text x="149.30954544295048" y="-68.70954544295051" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="149.30954544295048" dy="13">30</tspan></text><text x="37.8904545570495" y="42.70954544295049" dominant-baseline="hanging" fill="#d9822b" font-size="13" font-family="sans" text-anchor="end"><tspan x="37.8904545570495" dy="13">20</tspan></text><text x="149.30954544295048" y="42.70954544295051" dominant-baseline="hanging" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="149.30954544295048" dy="13">20</tspan></text><text x="106.2" y="-13.0" dominant-baseline="central" fill="#d9822b" font-size="13" font-family="sans" text-anchor="start"><tspan x="106.2" dy="13">10</tspan></text><text x="97.2" y="134.6" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="97.2" dy="13">(a) delta A–C–D (orange)</tspan></text><text x="316.8" y="-25.6" dominant-baseline="ideographic" fill="#1f9d55" font-size="13" font-family="sans" text-anchor="middle"><tspan x="316.8" dy="13">5</tspan></text><text x="367.6403783852884" y="-66.9720457332619" dominant-baseline="ideographic" fill="#1f9d55" font-size="13" font-family="sans" text-anchor="end"><tspan x="367.6403783852884" dy="13">2.5</tspan></text><text x="367.6403783852884" y="40.97204573326189" dominant-baseline="hanging" fill="#1f9d55" font-size="13" font-family="sans" text-anchor="end"><tspan x="367.6403783852884" dy="13">5</tspan></text><text x="466.10954544295055" y="-68.7095454429505" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="466.10954544295055" dy="13">30</tspan></text><text x="466.10954544295055" y="42.7095454429505" dominant-baseline="hanging" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="466.10954544295055" dy="13">20</tspan></text><text x="396.0" y="125.90883117545684" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="396.0" dy="13">(b) equivalent star, centre O (green)</tspan></text><text x="648.0" y="-25.6" dominant-baseline="ideographic" fill="#1f9d55" font-size="13" font-family="sans" text-anchor="middle"><tspan x="648.0" dy="13">5</tspan></text><text x="676.8000000000001" y="-0.40000000000000036" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="676.8000000000001" dy="13">O</tspan></text><text x="752.4000000000001" y="-72.4" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="752.4000000000001" dy="13">2.5 + 30 = 32.5</tspan></text><text x="752.4000000000001" y="46.4" dominant-baseline="hanging" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="752.4000000000001" dy="13">5 + 20 = 25</tspan></text><text x="730.8000000000001" y="91.39999999999999" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="730.8000000000001" dy="13">(c) R_AB = 5 + 32.5 || 25</tspan></text><text x="730.8000000000001" y="113.0" dominant-baseline="central" fill="#1f9d55" font-size="13" font-family="sans" text-anchor="middle"><tspan x="730.8000000000001" dy="13">= 5 + 14.13 = 19.13 Ω</tspan></text><circle cx="0" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="-13.5" y="-13.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="-13.5" dy="13">A</tspan></text><circle cx="93.6" cy="-93.6" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="93.60000000000001" y="-120.10000000000001" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="93.60000000000001" dy="13">C</tspan></text><circle cx="187.2" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="200.70000000000002" y="-13.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="200.70000000000002" dy="13">B</tspan></text><circle cx="93.6" cy="93.6" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="93.60000000000001" y="94.10000000000001" dominant-baseline="hanging" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="93.60000000000001" dy="13">D</tspan></text><circle cx="288" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="274.5" y="-13.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="274.5" dy="13">A</tspan></text><circle cx="345.6" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="345.59999999999997" y="0.5" dominant-baseline="hanging" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="345.59999999999997" dy="13">O</tspan></text><circle cx="410.4" cy="-93.6" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="410.40000000000003" y="-120.10000000000001" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="410.40000000000003" dy="13">C</tspan></text><circle cx="504" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="517.5" y="-13.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="517.5" dy="13">B</tspan></text><circle cx="410.4" cy="93.6" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="410.40000000000003" y="94.10000000000001" dominant-baseline="hanging" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="410.40000000000003" dy="13">D</tspan></text><circle cx="612" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="605.6999999999999" y="-13.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="605.6999999999999" dy="13">A</tspan></text><circle cx="684" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="842.4" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="848.6999999999999" y="-13.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="848.6999999999999" dy="13">B</tspan></text></svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec2-star-delta') AND cs.slug = 'main'), 'c2-bridge-star-delta', '<svg width="745" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" viewBox="-26.836 -124.7 647.8040000000001 269.0"><path d="M 0.0,-0.0 L 34.072,-34.072 L 29.829,-42.557 L 46.8,-34.072 L 38.315,-51.043 L 55.285,-42.557 L 46.8,-59.528 L 63.771,-51.043 L 59.528,-59.528 L 93.6,-93.6" style="stroke:#8e4ec6;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 93.60000000000001,-93.60000000000001 L 127.672,-59.528 L 136.157,-63.771 L 127.672,-46.8 L 144.643,-55.285 L 136.157,-38.315 L 153.128,-46.8 L 144.643,-29.829 L 153.128,-34.072 L 187.2,-0" style="stroke:#8e4ec6;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,-0.0 L 34.072,34.072 L 42.557,29.829 L 34.072,46.8 L 51.043,38.315 L 42.557,55.285 L 59.528,46.8 L 51.043,63.771 L 59.528,59.528 L 93.6,93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 93.60000000000001,93.60000000000001 L 127.672,59.528 L 123.429,51.043 L 140.4,59.528 L 131.915,42.557 L 148.885,51.043 L 140.4,34.072 L 157.371,42.557 L 153.128,34.072 L 187.2,0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 93.60000000000001,-93.60000000000001 L 93.6,-18 L 102.6,-15 L 84.6,-9 L 102.6,-3 L 84.6,3 L 102.6,9 L 84.6,15 L 93.6,18 L 93.6,93.6" style="stroke:#8e4ec6;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 309.59999999999997,-0.0 L 318.6,-0 L 327.6,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 327.59999999999997,-0.0 L 327.6,-16.2 L 327.6,-32.4" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 327.59999999999997,-0.0 L 327.6,16.2 L 327.6,32.4" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 327.59999999999997,-32.4 L 367.2,-32.4 L 370.2,-41.4 L 376.2,-23.4 L 382.2,-41.4 L 388.2,-23.4 L 394.2,-41.4 L 400.2,-23.4 L 403.2,-32.4 L 442.8,-32.4" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 327.59999999999997,32.4 L 367.2,32.4 L 370.2,23.4 L 376.2,41.4 L 382.2,23.4 L 388.2,41.4 L 394.2,23.4 L 400.2,41.4 L 403.2,32.4 L 442.8,32.4" style="stroke:#8e4ec6;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 442.8,-32.4 L 442.8,-0 L 442.8,32.4" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 442.8,-0.0 L 451.8,-0 L 460.8,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 460.8,-0.0 L 469.8,-0 L 478.8,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 478.8,-0.0 L 478.8,-16.2 L 478.8,-32.4" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 478.8,-0.0 L 478.8,16.2 L 478.8,32.4" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 478.8,-32.4 L 518.4,-32.4 L 521.4,-41.4 L 527.4,-23.4 L 533.4,-41.4 L 539.4,-23.4 L 545.4,-41.4 L 551.4,-23.4 L 554.4,-32.4 L 594,-32.4" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 478.8,32.4 L 518.4,32.4 L 521.4,23.4 L 527.4,41.4 L 533.4,23.4 L 539.4,41.4 L 545.4,23.4 L 551.4,41.4 L 554.4,32.4 L 594,32.4" style="stroke:#8e4ec6;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 594.0,-32.4 L 594,-0 L 594,32.4" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 594.0,-0.0 L 603,-0 L 612,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 309.59999999999997,-0.0 L 309.6,-43.2 L 309.6,-86.4" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 309.59999999999997,-86.39999999999999 L 442.8,-86.4 L 445.8,-95.4 L 451.8,-77.4 L 457.8,-95.4 L 463.8,-77.4 L 469.8,-95.4 L 475.8,-77.4 L 478.8,-86.4 L 612,-86.4" style="stroke:#8e4ec6;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 612.0,-86.39999999999999 L 612,-43.2 L 612,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><text x="37.8904545570495" y="-68.70954544295049" dominant-baseline="ideographic" fill="#8e4ec6" font-size="13" font-family="sans" text-anchor="end"><tspan x="37.8904545570495" dy="13">10</tspan></text><text x="149.30954544295048" y="-68.70954544295051" dominant-baseline="ideographic" fill="#8e4ec6" font-size="13" font-family="sans" text-anchor="start"><tspan x="149.30954544295048" dy="13">30</tspan></text><text x="37.8904545570495" y="42.70954544295049" dominant-baseline="hanging" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="37.8904545570495" dy="13">20</tspan></text><text x="149.30954544295048" y="42.70954544295051" dominant-baseline="hanging" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="149.30954544295048" dy="13">20</tspan></text><text x="106.2" y="-13.0" dominant-baseline="central" fill="#8e4ec6" font-size="13" font-family="sans" text-anchor="start"><tspan x="106.2" dy="13">10</tspan></text><text x="97.2" y="120.20000000000002" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="97.2" dy="13">(a) star at C (purple): arms 10, 30, 10</tspan></text><text x="385.2" y="-58.0" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="385.2" dy="13">20</tspan></text><text x="385.2" y="32.0" dominant-baseline="hanging" fill="#8e4ec6" font-size="13" font-family="sans" text-anchor="middle"><tspan x="385.2" dy="13">23.3</tspan></text><text x="536.4" y="-58.0" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="536.4" dy="13">20</tspan></text><text x="536.4" y="32.0" dominant-baseline="hanging" fill="#8e4ec6" font-size="13" font-family="sans" text-anchor="middle"><tspan x="536.4" dy="13">70</tspan></text><text x="460.8" y="-112.0" dominant-baseline="ideographic" fill="#8e4ec6" font-size="13" font-family="sans" text-anchor="middle"><tspan x="460.8" dy="13">70</tspan></text><text x="464.40000000000003" y="77.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="464.40000000000003" dy="13">(b) equivalent delta A–D–B (purple)</tspan></text><text x="464.40000000000003" y="98.60000000000001" dominant-baseline="central" fill="#1f9d55" font-size="13" font-family="sans" text-anchor="middle"><tspan x="464.40000000000003" dy="13">70 || (10.77 + 15.56) = 19.13 Ω</tspan></text><circle cx="0" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="-13.5" y="-13.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="-13.5" dy="13">A</tspan></text><circle cx="93.6" cy="-93.6" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="93.60000000000001" y="-120.10000000000001" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="93.60000000000001" dy="13">C</tspan></text><circle cx="187.2" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="200.70000000000002" y="-13.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="200.70000000000002" dy="13">B</tspan></text><circle cx="93.6" cy="93.6" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="93.60000000000001" y="94.10000000000001" dominant-baseline="hanging" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="93.60000000000001" dy="13">D</tspan></text><circle cx="309.6" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="309.59999999999997" y="0.5" dominant-baseline="hanging" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="309.59999999999997" dy="13">A</tspan></text><circle cx="460.8" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="460.8" y="0.5" dominant-baseline="hanging" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="460.8" dy="13">D</tspan></text><circle cx="612" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="612.0" y="0.5" dominant-baseline="hanging" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="612.0" dy="13">B</tspan></text></svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec2-bridges-symmetry'), 1, 'Bridges and symmetry', '## The bridge network
 
 ![Bridge: four arms P, Q, R, S with a middle branch between C and D](fig:c2-bridge)
 
-Four resistors form a diamond A–C–B–D: $P$ (A–C), $Q$ (C–B), $R$ (A–D), $S$ (D–B). A fifth branch (a resistor or a galvanometer) joins C and D. The supply is connected across A and B.
+Four resistors form a diamond A–C–B–D: $P$ (A–C), $Q$ (C–B), $R$ (A–D), $S$ (D–B). A fifth branch (a resistor, or a galvanometer, which is a sensitive current meter) joins C and D. The supply is connected across A and B.
 
-The middle branch makes the network neither series nor parallel. But in one important case it carries **no current**.
+The middle branch makes the network neither series nor parallel (lesson 5). In general we need star–delta to reduce it. But in one important case the middle branch carries **no current at all**, and the whole problem becomes easy. This lesson finds that case, and then a wider idea behind it: points that **must** be at the same potential.
 
 ## The balance condition
 
-The bridge is **balanced** when C and D are at the same potential. Then no current flows in the middle branch, whatever it is.
+Look at the bridge as **two voltage dividers side by side**. The left path A–C–B ($P$ then $Q$) and the right path A–D–B ($R$ then $S$) both run from the same top potential (A) to the same bottom potential (B). Think of two ramps from the same roof down to the same floor. C is a point part-way down the first ramp, D a point part-way down the second. If C and D are at the same height, a ball placed on a plank between them would not roll. The bridge is **balanced** when C and D are at the same potential; then no current flows in the middle branch, whatever it is.
 
-Find $V_C$ and $V_D$ by the voltage divider (with the middle branch removed). With $V$ across A–B and B as 0 V:
+**Derivation 1: by the voltage divider.** Remove the middle branch for a moment. Take B as 0 V and A as $V$. Each path is a plain divider (lesson 3):
+$$V_C = V\,\frac{Q}{P + Q}, \qquad V_D = V\,\frac{S}{R + S}$$
+Set them equal and cancel $V$:
+$$\frac{Q}{P + Q} = \frac{S}{R + S}$$
+Cross-multiply: $Q(R + S) = S(P + Q)$, that is, $QR + QS = SP + SQ$. The $QS$ on the left cancels the $SQ$ on the right, leaving $QR = PS$.
 
-$$V_C = V\frac{Q}{P + Q},\qquad V_D = V\frac{S}{R + S}$$
+**Derivation 2: by the currents.** Suppose the middle current is zero. Then the same current $I_1$ flows through $P$ and $Q$, and the same current $I_2$ through $R$ and $S$. C and D are at the same potential, so:
+- the drop from A to C equals the drop from A to D: $I_1P = I_2R$;
+- the drop from C to B equals the drop from D to B: $I_1Q = I_2S$.
 
-These are equal when $\dfrac{Q}{P + Q} = \dfrac{S}{R + S}$, which simplifies to
+Divide the first by the second. $I_1$ and $I_2$ cancel: $\dfrac{P}{Q} = \dfrac{R}{S}$. Same result.
 
-$$\boxed{\;\frac{P}{Q} = \frac{R}{S}\quad\text{or}\quad PS = QR\;}$$
+```formula
+**Balanced bridge:**
+$$\frac{P}{Q} = \frac{R}{S} \qquad\Longleftrightarrow\qquad PS = QR$$
+**Products of opposite arms are equal.** ($P$ and $S$ do not touch; $Q$ and $R$ do not touch.)
+The middle branch then carries **zero current**, whatever its value.
+```
 
-**Products of opposite arms are equal.** The same ratio idea works for impedances in AC bridges (Measurements).
+Note what does **not** appear in the condition: the supply voltage and the middle element. Balance depends only on the four arms. The same ratio idea, with impedances in place of resistances, is used in AC bridges (Measurements).
+
+```example Finding the fourth arm for balance
+In a bridge, $P = 4$ Ω (A–C), $Q = 8$ Ω (C–B), $R = 6$ Ω (A–D). Find $S$ (D–B) for no current in the C–D branch.
+:::given
+$\given{P = 4}$, $\given{Q = 8}$, $\given{R = 6}$ Ω.
+:::find
+$\find{S}$.
+:::step Balance: $PS = QR$
+$4S = 8\times6$
+:::step Multiply
+$4S = 48$
+:::step Divide by 4
+$S = \ans{12\ \Omega}$
+:::answer
+12 Ω. Ratio check: $P/Q = 4/8 = 0.5$ and $R/S = 6/12 = 0.5$ ✓.
+```
+
+```example Wheatstone bridge
+A Wheatstone bridge is balanced when $P/Q = R/S$. With $P = 1$ kΩ, $Q = 100$ Ω and $S = 47$ Ω, find the unknown $R$.
+:::given
+$\given{P = 1000}$, $\given{Q = 100}$, $\given{S = 47}$ Ω.
+:::find
+$\find{R}$.
+:::step $R = S\times\dfrac{P}{Q}$
+$47\times\dfrac{1000}{100}$
+:::step The ratio arm gives 10
+$47\times10 = \ans{470\ \Omega}$
+:::answer
+470 Ω. This is how a Wheatstone bridge measures resistance: the ratio arms $P/Q$ multiply the known $S$.
+```
 
 ## What to do with a balanced bridge
 
-Because the middle branch carries no current, you may either:
+Because the middle branch carries no current, you may do either of two things, and both are legal:
 
-- **remove** it (open it): then $R_{AB} = (P + Q) \parallel (R + S)$; or
-- **short** it (join C and D): then $R_{AB} = (P \parallel R) + (Q \parallel S)$.
+- **Remove** it (open it). Reason: it carried zero current, so taking it away changes no KCL equation anywhere. Then $R_{AB} = (P + Q) \parallel (R + S)$.
+- **Short** it (join C and D with a wire). Reason: C and D are already at the same potential, so a wire between them has no voltage to drive a current; every current and voltage stays as it was. Then $R_{AB} = (P \parallel R) + (Q \parallel S)$.
 
-Both give the same answer, and the middle resistor''s value does not matter.
+Both give the same answer, and the middle resistor''s value does not matter. In an exam, a balanced bridge''s middle resistor is a **distractor**.
 
-**Example 1.** All five resistors are 10 Ω. Balanced ($10\times10 = 10\times10$). $R_{AB} = 20 \parallel 20 = 10$ Ω.
+![A balanced bridge (2 × 6 = 4 × 3): opening the middle and shorting it give the same 3.6 Ω](fig:c2-bridge-open-short)
 
-**Example 2.** 1 kΩ in all four arms, 2 kΩ in the middle, 6 V across A–B. Balanced, so the current in the 2 kΩ is **0 mA**.
+```example All five resistors equal
+All five resistors of a bridge are 10 Ω.
+:::given
+$\given{P = Q = R = S = 10}$ Ω, middle $\given{10\ \Omega}$.
+:::find
+$\find{R_{AB}}$.
+:::step Balance: $10\times10 = 10\times10$
+balanced
+:::step Remove the middle: each path $10 + 10$
+$20\ \Omega$
+:::step Two equal paths in parallel: $20 \parallel 20$
+$\ans{10\ \Omega}$
+:::answer
+10 Ω. Check by shorting the middle: $(10 \parallel 10) + (10 \parallel 10) = 5 + 5 = 10$ Ω ✓.
+```
 
-**Example 3.** Arms 2, 4 (top path) and 3, 6 (bottom path), middle 5 Ω. $2\times6 = 4\times3$: balanced. $R_{AB} = 6 \parallel 9 = 3.6$ Ω.
+```example Current in the middle of a balanced bridge (GATE 2009 type)
+A bridge has 1 kΩ in all four arms and 2 kΩ in the middle branch, with 6 V across A–B.
+:::given
+Arms $\given{1}$ kΩ each, middle $\given{2}$ kΩ, $\given{6}$ V.
+:::find
+The current in the $\find{2\text{ k}\Omega}$.
+:::step Balance: $1\times1 = 1\times1$
+balanced
+:::step So C and D are at the same potential; voltage across the middle
+$0$ V
+:::step Current $= 0/2\text{ k}$
+$\ans{0\text{ mA}}$
+:::answer
+0 mA. The 2 kΩ value and the 6 V supply are both distractors.
+```
+
+```example A balanced bridge with unequal arms
+Arms 2 Ω (A–C) and 4 Ω (C–B) on one path, 3 Ω (A–D) and 6 Ω (D–B) on the other, middle 5 Ω.
+:::given
+$\given{P = 2}$, $\given{Q = 4}$, $\given{R = 3}$, $\given{S = 6}$ Ω; middle $\given{5\ \Omega}$.
+:::find
+$\find{R_{AB}}$.
+:::step Products of opposite arms: $2\times6$ and $4\times3$
+$12 = 12$: balanced
+:::step Open the middle: paths $2 + 4$ and $3 + 6$
+$6\ \Omega$ and $9\ \Omega$
+:::step $6 \parallel 9 = 54/15$
+$\ans{3.6\ \Omega}$
+:::step Check by shorting the middle: $2 \parallel 3 = 6/5$ and $4 \parallel 6 = 24/10$
+$1.2 + 2.4 = 3.6\ \Omega$ ✓
+:::answer
+3.6 Ω either way; the 5 Ω does not enter.
+```
 
 ## Voltage between the middle points of an unbalanced bridge
 
-If the bridge is not balanced and the middle branch is **open** (no element, just two terminals A and B to measure), find each side''s potential by the divider and subtract.
+If the bridge is not balanced and the middle is **open** (just two terminals to measure between), each path is still a plain divider. Find each mid-point''s potential by the divider and subtract.
 
-**Example 4.** 10 V across the bridge. Left path: 10 Ω then 20 Ω; right path: 30 Ω then 40 Ω (from the + end). Taking the − end as 0 V: point on the left $= 10\times\dfrac{20}{30} = 6.67$ V; point on the right $= 10\times\dfrac{40}{70} = 5.71$ V. Difference $\approx 0.95$ V.
+```example Open-circuit voltage between the mid-points (ESE 2024 type)
+10 V across a bridge. From the + end, the left path is 10 Ω then 20 Ω; the right path is 30 Ω then 40 Ω. A and B are the two mid-points, with nothing between them.
+:::given
+$\given{10}$ V; left $\given{10}$, $\given{20}$ Ω; right $\given{30}$, $\given{40}$ Ω.
+:::find
+$\find{V_{AB}}$.
+:::step Take the − end as 0 V. Left mid-point: the 20 Ω below it, $10\times\dfrac{20}{30}$
+$V_A = 6.67$ V
+:::step Right mid-point: the 40 Ω below it, $10\times\dfrac{40}{70}$
+$V_B = 5.71$ V
+:::step Subtract
+$V_{AB} = 6.67 - 5.71 \approx \ans{0.95\text{ V}}$
+:::answer
+About 0.95 V. Without a calculator: $\tfrac23 - \tfrac47 = \tfrac{14 - 12}{21} = \tfrac{2}{21}$, and $10\times\tfrac{2}{21} \approx 0.95$.
+```
 
-If the middle branch has a resistor and the bridge is unbalanced, use star–delta (Topic 5), Thevenin (Chapter 4) or node analysis (Chapter 3).
+If the middle branch has a resistor and the bridge is unbalanced, use star–delta (lesson 5), Thevenin (Chapter 4) or node analysis (Chapter 3).
 
 ## Symmetry: points at the same potential
 
-Balance is a special case of a bigger idea:
+Balance is a special case of a bigger idea.
 
-> **If two points must be at the same potential, any element between them carries no current, and the two points may be joined or separated as you like.**
+```remember
+**If two points must be at the same potential, any element between them carries no current, and the two points may be joined or separated as you like.**
+```
 
-How to spot equal potentials: look for a **mirror line** in the network. If the network looks the same when reflected, with A and B swapped in a matching way, then points that map onto each other across the mirror (or that lie on a line that must sit half-way between the terminals) are at the same potential.
+Why each part is true:
+- **No current:** equal potential means zero voltage across the element, and by Ohm''s law zero voltage gives zero current.
+- **May be separated:** removing an element that carries no current changes no KCL equation.
+- **May be joined:** before the wire is added, every current and voltage obeys KCL and KVL. After adding a wire between two equal-potential points, the same set of currents, with zero in the new wire, still obeys every law. A resistive network has only one solution, so nothing changes.
 
-**Example 5 (crossed square).** A 5 V source is on the left side of a square. The top and bottom sides are 1 Ω each, the two diagonals are 1 Ω each, and a 2 Ω resistor is on the right side. Each right corner is joined to **both** left corners by 1 Ω (one straight, one diagonal). By symmetry, each right corner sits exactly half-way between the two left corners: both are at 2.5 V. So the 2 Ω resistor has 0 V across it: **current 0**.
+**How to spot equal potentials.** Look for a **mirror line** in the drawing.
 
-**Example 6 (twelve equal resistors on a cube, between opposite corners).** From corner A, three edges go out to three corners that are all alike: they are at one potential and may be joined. In the same way the three corners next to B are at one potential. So $R = \dfrac{R}{3} + \dfrac{R}{6} + \dfrac{R}{3} = \dfrac{5}{6}R$.
+1. **Mirror line through both terminals** (A and B lie on the line, and the network looks the same when folded about it). Folding changes nothing, so points that land on each other are at the **same potential**. Join them.
+2. **Mirror line half-way between the terminals** (folding swaps A and B, and the network looks the same). Swapping A and B is like swapping the supply''s + and −, which turns every potential $v$ into $V - v$ (with B at 0 and A at $V$). A point lying **on** this middle line maps onto itself, so its potential satisfies $v = V - v$, that is, $v = V/2$. **All points on the middle line are at $V/2$**, and may be joined.
+
+```example A crossed square (GATE 2015 type)
+A 5 V source is on the left side of a square (top-left corner + at 5 V, bottom-left at 0 V). The top and bottom sides are 1 Ω each, the two diagonals are 1 Ω each (they cross without joining), and a 2 Ω resistor is on the right side.
+:::given
+Left corners $\given{5}$ V and $\given{0}$ V; sides and diagonals $\given{1\ \Omega}$; right side $\given{2\ \Omega}$.
+:::find
+The current $\find{i}$ in the 2 Ω.
+:::step Top-right corner: joined to the 5 V corner (top side) and to the 0 V corner (a diagonal), each by 1 Ω
+equal pull both ways
+:::step Bottom-right corner: joined to the 0 V corner (bottom side) and to the 5 V corner (the other diagonal), each by 1 Ω
+equal pull both ways
+:::step With the 2 Ω removed, each right corner is the middle of two equal 1 Ω between 5 V and 0 V: $5\times\tfrac12$
+$2.5$ V each
+:::step Voltage across the 2 Ω: $2.5 - 2.5$
+$0$ V
+:::step $i = 0/2$
+$\ans{0}$
+:::answer
+$i = 0$. Both right corners are at 2.5 V, so the 2 Ω has nothing to drive a current, and connecting it changes nothing.
+```
+
+![The crossed square: each right corner is tied by equal resistors to 5 V and 0 V, so both sit at 2.5 V and the 2 Ω carries nothing](fig:c2-crossed-square)
+
+```example Square with both diagonals, between adjacent corners
+Four equal resistors $R$ form the sides of a square ABCD, and two more $R$ form its diagonals (not joined where they cross). Find the resistance between the adjacent corners A and B. Then put $R = 4$ Ω.
+:::given
+Six equal resistors $\given{R}$; every corner joined to every other corner.
+:::find
+$\find{R_{AB}}$.
+:::step C and D are each joined to A by one $R$ and to B by one $R$. Swapping C and D leaves the network unchanged
+$V_C = V_D$
+:::step So the C–D resistor carries nothing: remove it. What is left: A–B direct, A–C–B, A–D–B
+$R$, $2R$, $2R$
+:::step Two equal $2R$ paths in parallel
+$R$
+:::step In parallel with the direct $R$
+$R \parallel R = \ans{R/2}$
+:::step With $R = 4$ Ω
+$\ans{2\ \Omega}$
+:::answer
+$R_{AB} = R/2$, which is 2 Ω for 4 Ω resistors. C and D both sit at $V/2$, half-way between A and B.
+```
+
+![Square with both diagonals: C and D look the same from A and B, so both sit at V/2 and the C–D resistor carries nothing](fig:c2-k4)
+
+### The cube of twelve resistors
+
+Twelve equal resistors $R$ form the edges of a cube. Find the resistance between two **opposite** corners A and B (the ends of the long diagonal through the cube).
+
+**By currents and symmetry.** Push a current $I$ in at A and take it out at B.
+
+1. Three edges leave A. The cube looks the same from each of them (turn the cube about the A–B diagonal by a third of a turn and the three edges swap places). So each carries $I/3$.
+2. Each of these three edges ends at a corner (blue in the picture) from which **two** more edges go on towards B. By the same symmetry they share equally: each carries $I/6$. That makes 6 middle edges with $I/6$ each.
+3. The three corners next to B (orange) each collect two of these: $2\times I/6 = I/3$, and pass it to B along the last three edges.
+
+Now walk from A to B along any path: one first edge, one middle edge, one last edge. KVL:
+$$V_{AB} = R\cdot\frac{I}{3} + R\cdot\frac{I}{6} + R\cdot\frac{I}{3} = \frac{5}{6}IR \quad\Rightarrow\quad R_{AB} = \frac{V_{AB}}{I} = \frac56R$$
+
+**By joining equal potentials.** The same symmetry says the three blue corners are at one potential, and the three orange corners at another. Join each group into a single node. Then A to blue is 3 edges in parallel ($R/3$), blue to orange is 6 edges in parallel ($R/6$), and orange to B is 3 edges in parallel ($R/3$). In series: $R/3 + R/6 + R/3 = 5R/6$. The same answer.
+
+![Cube between opposite corners: the blue corners share one potential and the orange corners another, so the cube folds into R/3 + R/6 + R/3](fig:c2-cube)
+
+```example Cube of 6 Ω resistors
+Twelve 6 Ω resistors form the edges of a cube. Find the resistance between diagonally opposite corners.
+:::given
+Twelve edges of $\given{R = 6\ \Omega}$.
+:::find
+$\find{R_{AB}}$ across the cube''s long diagonal.
+:::step A to the three blue corners: 3 edges in parallel, $6/3$
+$2\ \Omega$
+:::step Blue to orange: 6 edges in parallel, $6/6$
+$1\ \Omega$
+:::step Orange to B: 3 edges in parallel, $6/3$
+$2\ \Omega$
+:::step In series: $2 + 1 + 2$
+$\ans{5\ \Omega}$
+:::answer
+5 Ω, which is $\tfrac56\times6$ ✓.
+```
+
+**For interest: other pairs of corners.** Two more cube results are sometimes asked; both come from symmetry.
+- **Along one edge** (adjacent corners): $\tfrac{7}{12}R$. Reason: push $I$ in at A and take $I/8$ out of each of the 8 corners. The $7I/8$ that leaves A splits equally over its 3 edges, so edge A–B carries $7I/24$. Next push $I/8$ into each corner and take $I$ out at B: edge A–B again carries $7I/24$ in the same direction. Add the two cases (all the $I/8$ parts cancel): $I$ in at A, $I$ out at B, and edge A–B carries $7I/12$. So $V_{AB} = R\cdot 7I/12$ and $R_{AB} = 7R/12$.
+- **Across a face diagonal**: $\tfrac34R$. Reason: four corners lie on the middle plane half-way between A and B, so all four are at $V/2$, and the two edges joining them carry nothing. Remove those two edges; what is left is two paths of $2R$ (through the face) and one path of $3R$ (round the back face), all in parallel: $2R \parallel 2R \parallel 3R = R \parallel 3R = \tfrac34R$.
 
 ## Without a calculator
 
 - Always test $PS = QR$ first. If it holds, the middle branch disappears.
 - Look for mirror symmetry before writing any equation.
 - In a balanced bridge the middle element''s value is a **distractor**.
+- Unbalanced bridge with the middle open: two dividers, then subtract.
 
 ## How the exam asks it
 
-**Typical GATE-style question:** A Wheatstone bridge has arms 2 Ω, 4 Ω, 3 Ω and 6 Ω in order around the loop, with 10 Ω in the middle branch. The current in the 10 Ω branch is (A) 0 (B) 0.1 A (C) 1 A (D) cannot say. Answer: (A), $2 \times 6 = 4 \times 3$, so the bridge is balanced.
+```remember
+- Bridge P (A–C), Q (C–B), R (A–D), S (D–B): balanced when $PS = QR$ (products of opposite arms); balance does not depend on the supply or the middle element.
+- Balanced: middle current zero; open it, $R_{AB} = (P + Q) \parallel (R + S)$, or short it, $R_{AB} = (P \parallel R) + (Q \parallel S)$; both agree.
+- Unbalanced, middle open: $V_{CD}$ = difference of two divider voltages.
+- Equal-potential points may be joined or separated; an element between them carries nothing.
+- Mirror through both terminals: mirror-image points are at equal potential. Mirror half-way between them: points on the middle line are at $V/2$.
+- Cube of equal $R$: opposite corners $\tfrac56R$, one edge $\tfrac7{12}R$, face diagonal $\tfrac34R$. Square with both diagonals, adjacent corners: $\tfrac12R$.
+```
+
+```watchout
+- Do not compute with the middle resistor of a balanced bridge: it carries nothing.
+- Check balance with **opposite** arms ($P$ with $S$), not neighbouring arms.
+- Symmetry needs the **whole** network (values and connections) to look the same after folding, not just the shape of the drawing.
+```
+
+**Typical GATE-style question:** A Wheatstone bridge has arms $P = 2$ Ω (A–C), $Q = 4$ Ω (C–B), $R = 3$ Ω (A–D) and $S = 6$ Ω (D–B), with 10 Ω in the middle branch C–D. The current in the 10 Ω branch is (A) 0 (B) 0.1 A (C) 1 A (D) cannot say. Answer: (A), $2 \times 6 = 4 \times 3$, so the bridge is balanced.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec2-bridges-symmetry') AND cs.slug = 'main'), 'c2-bridge', '<svg width="325" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" viewBox="-47.800000000000026 -124.7 282.80000000000007 294.9"><circle cx="93.6" cy="147.6" r="18" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><path d="M 0.0,-0.0 L 34.072,-34.072 L 29.829,-42.557 L 46.8,-34.072 L 38.315,-51.043 L 55.285,-42.557 L 46.8,-59.528 L 63.771,-51.043 L 59.528,-59.528 L 93.6,-93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 93.60000000000001,-93.60000000000001 L 127.672,-59.528 L 136.157,-63.771 L 127.672,-46.8 L 144.643,-55.285 L 136.157,-38.315 L 153.128,-46.8 L 144.643,-29.829 L 153.128,-34.072 L 187.2,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,-0.0 L 34.072,34.072 L 42.557,29.829 L 34.072,46.8 L 51.043,38.315 L 42.557,55.285 L 59.528,46.8 L 51.043,63.771 L 59.528,59.528 L 93.6,93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 93.60000000000001,93.60000000000001 L 127.672,59.528 L 123.429,51.043 L 140.4,59.528 L 131.915,42.557 L 148.885,51.043 L 140.4,34.072 L 157.371,42.557 L 153.128,34.072 L 187.2,0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 93.60000000000001,-93.60000000000001 L 93.6,-18 L 102.6,-15 L 84.6,-9 L 102.6,-3 L 84.6,3 L 102.6,9 L 84.6,15 L 93.6,18 L 93.6,93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,-0.0 L -21.6,-0 L -43.2,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M -43.199999999999996,-5.290474172316566e-15 L -43.2,73.8 L -43.2,147.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M -43.200000000000024,147.6 L 75.6,147.6 L 75.6,147.6 M 111.6,147.6 L 111.6,147.6 L 230.4,147.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 84.60000000000001,151.2 L 84.6,144" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 99.0,147.6 L 106.2,147.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 102.60000000000001,151.2 L 102.6,144" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 230.4,147.6 L 230.4,73.8 L 230.4,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 230.4,-0.0 L 208.8,-0 L 187.2,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><text x="37.8904545570495" y="-68.70954544295049" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="37.8904545570495" dy="13">P</tspan></text><text x="149.30954544295048" y="-68.70954544295051" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="149.30954544295048" dy="13">Q</tspan></text><text x="37.8904545570495" y="42.70954544295049" dominant-baseline="hanging" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="37.8904545570495" dy="13">R</tspan></text><text x="149.30954544295048" y="42.70954544295051" dominant-baseline="hanging" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="149.30954544295048" dy="13">S</tspan></text><text x="106.2" y="-13.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="106.2" dy="13">G</tspan></text><text x="93.60000000000001" y="112.99999999999999" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="93.60000000000001" dy="13">V</tspan></text><circle cx="0" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="-13.5" y="-13.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="-13.5" dy="13">A</tspan></text><circle cx="93.6" cy="-93.6" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="93.60000000000001" y="-120.10000000000001" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="93.60000000000001" dy="13">C</tspan></text><circle cx="187.2" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="200.70000000000002" y="-13.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="200.70000000000002" dy="13">B</tspan></text><circle cx="93.6" cy="93.6" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="93.60000000000001" y="94.10000000000001" dominant-baseline="hanging" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="93.60000000000001" dy="13">D</tspan></text></svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec2-bridges-symmetry') AND cs.slug = 'main'), 'c2-bridge-open-short', '<svg width="625" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" viewBox="-26.836 -124.7 543.272 290.59999999999997"><path d="M 0.0,-0.0 L 34.072,-34.072 L 29.829,-42.557 L 46.8,-34.072 L 38.315,-51.043 L 55.285,-42.557 L 46.8,-59.528 L 63.771,-51.043 L 59.528,-59.528 L 93.6,-93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 93.60000000000001,-93.60000000000001 L 127.672,-59.528 L 136.157,-63.771 L 127.672,-46.8 L 144.643,-55.285 L 136.157,-38.315 L 153.128,-46.8 L 144.643,-29.829 L 153.128,-34.072 L 187.2,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,-0.0 L 34.072,34.072 L 42.557,29.829 L 34.072,46.8 L 51.043,38.315 L 42.557,55.285 L 59.528,46.8 L 51.043,63.771 L 59.528,59.528 L 93.6,93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 93.60000000000001,93.60000000000001 L 127.672,59.528 L 123.429,51.043 L 140.4,59.528 L 131.915,42.557 L 148.885,51.043 L 140.4,34.072 L 157.371,42.557 L 153.128,34.072 L 187.2,0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 93.60000000000001,-93.60000000000001 L 93.6,-18 L 102.6,-15 L 84.6,-9 L 102.6,-3 L 84.6,3 L 102.6,9 L 84.6,15 L 93.6,18 L 93.6,93.6" style="stroke:#8a8f98;fill:none;stroke-width:1.5;stroke-dasharray:7.4,3.2;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 302.40000000000003,-0.0 L 336.472,-34.072 L 332.229,-42.557 L 349.2,-34.072 L 340.715,-51.043 L 357.685,-42.557 L 349.2,-59.528 L 366.171,-51.043 L 361.928,-59.528 L 396,-93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 396.0,-93.60000000000001 L 430.072,-59.528 L 438.557,-63.771 L 430.072,-46.8 L 447.043,-55.285 L 438.557,-38.315 L 455.528,-46.8 L 447.043,-29.829 L 455.528,-34.072 L 489.6,0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 302.40000000000003,-0.0 L 336.472,34.072 L 344.957,29.829 L 336.472,46.8 L 353.443,38.315 L 344.957,55.285 L 361.928,46.8 L 353.443,63.771 L 361.928,59.528 L 396,93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 396.0,93.60000000000001 L 430.072,59.528 L 425.829,51.043 L 442.8,59.528 L 434.315,42.557 L 451.285,51.043 L 442.8,34.072 L 459.771,42.557 L 455.528,34.072 L 489.6,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 396.0,-93.60000000000001 L 396,-0 L 396,93.6" style="stroke:#1f9d55;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><text x="37.8904545570495" y="-68.70954544295049" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="37.8904545570495" dy="13">2</tspan></text><text x="149.30954544295048" y="-68.70954544295051" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="149.30954544295048" dy="13">4</tspan></text><text x="37.8904545570495" y="42.70954544295049" dominant-baseline="hanging" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="37.8904545570495" dy="13">3</tspan></text><text x="149.30954544295048" y="42.70954544295051" dominant-baseline="hanging" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="149.30954544295048" dy="13">6</tspan></text><text x="106.2" y="-13.0" dominant-baseline="central" fill="#8a8f98" font-size="13" font-family="sans" text-anchor="start"><tspan x="106.2" dy="13">5 removed</tspan></text><text x="97.2" y="120.20000000000002" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="97.2" dy="13">(a) open the middle:</tspan></text><text x="97.2" y="141.79999999999998" dominant-baseline="central" fill="#1f9d55" font-size="13" font-family="sans" text-anchor="middle"><tspan x="97.2" dy="13">(2 + 4) || (3 + 6) = 6 || 9 = 3.6 Ω</tspan></text><text x="340.2904545570495" y="-68.7095454429505" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="340.2904545570495" dy="13">2</tspan></text><text x="451.7095454429505" y="-68.70954544295049" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="451.7095454429505" dy="13">4</tspan></text><text x="340.2904545570495" y="42.7095454429505" dominant-baseline="hanging" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="340.2904545570495" dy="13">3</tspan></text><text x="451.7095454429505" y="42.70954544295049" dominant-baseline="hanging" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="451.7095454429505" dy="13">6</tspan></text><text x="435.59999999999997" y="-27.4" dominant-baseline="central" fill="#1f9d55" font-size="13" font-family="sans" text-anchor="middle"><tspan x="435.59999999999997" dy="13">short</tspan></text><text x="399.59999999999997" y="120.20000000000002" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="399.59999999999997" dy="13">(b) short the middle:</tspan></text><text x="399.59999999999997" y="141.79999999999998" dominant-baseline="central" fill="#1f9d55" font-size="13" font-family="sans" text-anchor="middle"><tspan x="399.59999999999997" dy="13">(2 || 3) + (4 || 6) = 1.2 + 2.4 = 3.6 Ω</tspan></text><circle cx="0" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="-13.5" y="-13.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="-13.5" dy="13">A</tspan></text><circle cx="93.6" cy="-93.6" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="93.60000000000001" y="-120.10000000000001" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="93.60000000000001" dy="13">C</tspan></text><circle cx="187.2" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="200.70000000000002" y="-13.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="200.70000000000002" dy="13">B</tspan></text><circle cx="93.6" cy="93.6" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="93.60000000000001" y="94.10000000000001" dominant-baseline="hanging" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="93.60000000000001" dy="13">D</tspan></text><circle cx="302.4" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="288.90000000000003" y="-13.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="288.90000000000003" dy="13">A</tspan></text><circle cx="396" cy="-93.6" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="396.0" y="-120.10000000000001" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="396.0" dy="13">C</tspan></text><circle cx="489.6" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="503.1" y="-13.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="503.1" dy="13">B</tspan></text><circle cx="396" cy="93.6" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="396.0" y="94.10000000000001" dominant-baseline="hanging" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="396.0" dy="13">D</tspan></text></svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec2-bridges-symmetry') AND cs.slug = 'main'), 'c2-crossed-square', '<svg width="627" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" viewBox="-45.23199999999999 -188.6 545.459 224.89999999999998"><circle cx="0" cy="-79.2" r="18" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><path d="M 0.0,-0.0 L 0,-61.2 L 0,-61.2 M 0,-97.2 L 0,-97.2 L 0,-158.4" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 3.6000000000000045,-70.2 L -3.6,-70.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 5.180255960393305e-15,-84.60000000000001 L 0,-91.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 3.600000000000006,-88.2 L -3.6,-88.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,-158.4 L 82.8,-158.4 L 85.8,-167.4 L 91.8,-149.4 L 97.8,-167.4 L 103.8,-149.4 L 109.8,-167.4 L 115.8,-149.4 L 118.8,-158.4 L 201.6,-158.4" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,-0.0 L 82.8,-0 L 85.8,-9 L 91.8,9 L 97.8,-9 L 103.8,9 L 109.8,-9 L 115.8,9 L 118.8,-0 L 201.6,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,-158.4 L 28.182,-136.257 L 36.102,-141.48 L 29.699,-123.62 L 45.537,-134.066 L 39.135,-116.206 L 54.973,-126.652 L 48.57,-108.792 L 56.49,-114.015 L 84.672,-91.872" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 84.672,-91.87200000000001 L 143.136,-45.936 L 201.6,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,-0.0 L 58.464,-45.936 L 116.928,-91.872" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 116.928,-91.872 L 145.11,-114.015 L 141.909,-122.946 L 157.748,-112.499 L 151.345,-130.359 L 167.183,-119.913 L 160.78,-137.773 L 176.619,-127.326 L 173.418,-136.257 L 201.6,-158.4" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 201.6,-158.4 L 201.6,-97.2 L 210.6,-94.2 L 192.6,-88.2 L 210.6,-82.2 L 192.6,-76.2 L 210.6,-70.2 L 192.6,-64.2 L 201.6,-61.2 L 201.6,-0" style="stroke:#8a8f98;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><text x="-21.599999999999994" y="-92.2" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="-21.599999999999994" dy="13">5 V</tspan></text><text x="100.8" y="-184.0" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="100.8" dy="13">1 Ω</tspan></text><text x="100.8" y="-0.40000000000000036" dominant-baseline="hanging" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="100.8" dy="13">1 Ω</tspan></text><text x="50.120551554341986" y="-148.04361106916255" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="50.120551554341986" dy="13">1 Ω</tspan></text><text x="167.048551554342" y="-128.22838893083747" dominant-baseline="hanging" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="167.048551554342" dy="13">1 Ω</tspan></text><text x="214.2" y="-92.2" dominant-baseline="central" fill="#8a8f98" font-size="13" font-family="sans" text-anchor="start"><tspan x="214.2" dy="13">2 Ω</tspan></text><text x="189.0" y="-92.2" dominant-baseline="central" fill="#1f9d55" font-size="13" font-family="sans" text-anchor="end"><tspan x="189.0" dy="13">i = 0</tspan></text><text x="-28.8" y="-189.4" dominant-baseline="central" fill="#2f6bff" font-size="13" font-family="sans" text-anchor="middle"><tspan x="-28.8" dy="13">5 V</tspan></text><text x="-28.8" y="12.2" dominant-baseline="central" fill="#2f6bff" font-size="13" font-family="sans" text-anchor="middle"><tspan x="-28.8" dy="13">0 V</tspan></text><text x="234.0" y="-189.4" dominant-baseline="central" fill="#1f9d55" font-size="13" font-family="sans" text-anchor="middle"><tspan x="234.0" dy="13">2.5 V</tspan></text><text x="234.0" y="12.2" dominant-baseline="central" fill="#1f9d55" font-size="13" font-family="sans" text-anchor="middle"><tspan x="234.0" dy="13">2.5 V</tspan></text><text x="414.0" y="-117.39999999999999" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="414.0" dy="13">each right corner: 1 Ω to 5 V</tspan></text><text x="414.0" y="-95.8" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="414.0" dy="13">and 1 Ω to 0 V, so 2.5 V</tspan></text><text x="414.0" y="-59.8" dominant-baseline="central" fill="#1f9d55" font-size="13" font-family="sans" text-anchor="middle"><tspan x="414.0" dy="13">both ends of 2 Ω at 2.5 V:</tspan></text><text x="414.0" y="-38.2" dominant-baseline="central" fill="#1f9d55" font-size="13" font-family="sans" text-anchor="middle"><tspan x="414.0" dy="13">no voltage, no current</tspan></text><circle cx="0" cy="-158.4" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="0" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="201.6" cy="-158.4" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="201.6" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /></svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec2-bridges-symmetry') AND cs.slug = 'main'), 'c2-k4', '<svg width="665" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" viewBox="-50.016411567194126 -196.15490360671555 578.63 226.35490360671554"><path d="M 0.0,-158.4 L 82.8,-158.4 L 85.8,-167.4 L 91.8,-149.4 L 97.8,-167.4 L 103.8,-149.4 L 109.8,-167.4 L 115.8,-149.4 L 118.8,-158.4 L 201.6,-158.4" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,-158.4 L 0,-97.2 L 9,-94.2 L -9,-88.2 L 9,-82.2 L -9,-76.2 L 9,-70.2 L -9,-64.2 L 0,-61.2 L 0,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 201.6,-158.4 L 201.6,-97.2 L 210.6,-94.2 L 192.6,-88.2 L 210.6,-82.2 L 192.6,-76.2 L 210.6,-70.2 L 192.6,-64.2 L 201.6,-61.2 L 201.6,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,-0.0 L 82.8,-0 L 85.8,-9 L 91.8,9 L 97.8,-9 L 103.8,9 L 109.8,-9 L 115.8,9 L 118.8,-0 L 201.6,-0" style="stroke:#8a8f98;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,-158.4 L 28.182,-136.257 L 36.102,-141.48 L 29.699,-123.62 L 45.537,-134.066 L 39.135,-116.206 L 54.973,-126.652 L 48.57,-108.792 L 56.49,-114.015 L 84.672,-91.872" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 84.672,-91.87200000000001 L 143.136,-45.936 L 201.6,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,-0.0 L 58.464,-45.936 L 116.928,-91.872" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 116.928,-91.872 L 145.11,-114.015 L 141.909,-122.946 L 157.748,-112.499 L 151.345,-130.359 L 167.183,-119.913 L 160.78,-137.773 L 176.619,-127.326 L 173.418,-136.257 L 201.6,-158.4" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><text x="100.8" y="-184.0" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="100.8" dy="13">R</tspan></text><text x="12.600000000000003" y="-92.2" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="12.600000000000003" dy="13">R</tspan></text><text x="214.2" y="-92.2" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="214.2" dy="13">R</tspan></text><text x="100.8" y="-0.40000000000000036" dominant-baseline="hanging" fill="#8a8f98" font-size="13" font-family="sans" text-anchor="middle"><tspan x="100.8" dy="13">R (no current)</tspan></text><text x="50.120551554341986" y="-148.04361106916255" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="50.120551554341986" dy="13">R</tspan></text><text x="167.048551554342" y="-128.22838893083747" dominant-baseline="hanging" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="167.048551554342" dy="13">R</tspan></text><text x="-20.993411567194133" y="-198.05490360671558" dominant-baseline="central" fill="#2f6bff" font-size="13" font-family="sans" text-anchor="middle"><tspan x="-20.993411567194133" dy="13">V</tspan></text><text x="223.80658843280588" y="-198.05490360671558" dominant-baseline="central" fill="#2f6bff" font-size="13" font-family="sans" text-anchor="middle"><tspan x="223.80658843280588" dy="13">0</tspan></text><text x="238.20658843280586" y="3.5450963932844246" dominant-baseline="central" fill="#1f9d55" font-size="13" font-family="sans" text-anchor="middle"><tspan x="238.20658843280586" dy="13">V/2</tspan></text><text x="-35.39341156719413" y="3.5450963932844246" dominant-baseline="central" fill="#1f9d55" font-size="13" font-family="sans" text-anchor="middle"><tspan x="-35.39341156719413" dy="13">V/2</tspan></text><text x="418.20658843280586" y="-126.05490360671558" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="418.20658843280586" dy="13">C and D look the same from A and B:</tspan></text><text x="418.20658843280586" y="-104.45490360671558" dominant-baseline="central" fill="#1f9d55" font-size="13" font-family="sans" text-anchor="middle"><tspan x="418.20658843280586" dy="13">both at V/2, so C–D carries nothing</tspan></text><text x="418.20658843280586" y="-68.45490360671556" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="418.20658843280586" dy="13">R_AB = R || 2R || 2R = R/2</tspan></text><circle cx="0" cy="-158.4" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="-6.3" y="-171.4" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="-6.3" dy="13">A</tspan></text><circle cx="201.6" cy="-158.4" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="207.89999999999998" y="-171.4" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="207.89999999999998" dy="13">B</tspan></text><circle cx="201.6" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="207.89999999999998" y="-13.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="207.89999999999998" dy="13">C</tspan></text><circle cx="0" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="-6.3" y="-13.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="-6.3" dy="13">D</tspan></text></svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec2-bridges-symmetry') AND cs.slug = 'main'), 'c2-cube', '<svg xmlns="http://www.w3.org/2000/svg" width="650" viewBox="0 0 650 340">
+<line x1="50.0" y1="250.0" x2="180.0" y2="250.0" stroke="#2f6bff" stroke-width="2.6"/>
+<line x1="50.0" y1="250.0" x2="50.0" y2="120.0" stroke="#2f6bff" stroke-width="2.6"/>
+<line x1="50.0" y1="250.0" x2="120.0" y2="190.0" stroke="#2f6bff" stroke-width="2.6" stroke-dasharray="6 4"/>
+<line x1="180.0" y1="250.0" x2="180.0" y2="120.0" stroke="#8e4ec6" stroke-width="2.6"/>
+<line x1="180.0" y1="250.0" x2="250.0" y2="190.0" stroke="#8e4ec6" stroke-width="2.6"/>
+<line x1="50.0" y1="120.0" x2="180.0" y2="120.0" stroke="#8e4ec6" stroke-width="2.6"/>
+<line x1="50.0" y1="120.0" x2="120.0" y2="60.0" stroke="#8e4ec6" stroke-width="2.6"/>
+<line x1="120.0" y1="190.0" x2="120.0" y2="60.0" stroke="#8e4ec6" stroke-width="2.6" stroke-dasharray="6 4"/>
+<line x1="120.0" y1="190.0" x2="250.0" y2="190.0" stroke="#8e4ec6" stroke-width="2.6" stroke-dasharray="6 4"/>
+<line x1="120.0" y1="60.0" x2="250.0" y2="60.0" stroke="#d9822b" stroke-width="2.6"/>
+<line x1="250.0" y1="190.0" x2="250.0" y2="60.0" stroke="#d9822b" stroke-width="2.6"/>
+<line x1="180.0" y1="120.0" x2="250.0" y2="60.0" stroke="#d9822b" stroke-width="2.6"/>
+<circle cx="180.0" cy="250.0" r="6" fill="#2f6bff"/>
+<circle cx="50.0" cy="120.0" r="6" fill="#2f6bff"/>
+<circle cx="120.0" cy="190.0" r="6" fill="#2f6bff"/>
+<circle cx="120.0" cy="60.0" r="6" fill="#d9822b"/>
+<circle cx="250.0" cy="190.0" r="6" fill="#d9822b"/>
+<circle cx="180.0" cy="120.0" r="6" fill="#d9822b"/>
+<circle cx="50.0" cy="250.0" r="6" fill="currentColor"/>
+<circle cx="250.0" cy="60.0" r="6" fill="currentColor"/>
+<text x="38.0" y="262.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">A</text>
+<text x="262.0" y="48.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">B</text>
+<text x="115.0" y="268.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">I/3</text>
+<text x="115.0" y="108.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">I/6</text>
+<text x="264.0" y="125.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#d9822b">I/3</text>
+<text x="150.0" y="290.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">every edge is a resistor R</text>
+<text x="150.0" y="308.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">blue corners: one potential</text>
+<text x="150.0" y="326.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">orange corners: one potential</text>
+<line x1="330.0" y1="150.0" x2="345.0" y2="150.0" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="345.0,150.0 350.4,156.0 355.8,144.0 361.2,156.0 366.7,144.0 372.1,156.0 377.5,144.0 382.9,156.0 388.3,144.0 393.8,156.0 399.2,144.0 404.6,156.0 410.0,150.0" fill="none" stroke="#2f6bff" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="410.0" y1="150.0" x2="425.0" y2="150.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="377.5" y="126.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">R/3</text>
+<text x="377.5" y="174.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">3 edges in ||</text>
+<line x1="425.0" y1="150.0" x2="440.0" y2="150.0" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="440.0,150.0 445.4,156.0 450.8,144.0 456.2,156.0 461.7,144.0 467.1,156.0 472.5,144.0 477.9,156.0 483.3,144.0 488.8,156.0 494.2,144.0 499.6,156.0 505.0,150.0" fill="none" stroke="#8e4ec6" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="505.0" y1="150.0" x2="520.0" y2="150.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="472.5" y="126.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="bold">R/6</text>
+<text x="472.5" y="174.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">6 edges in ||</text>
+<line x1="520.0" y1="150.0" x2="535.0" y2="150.0" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="535.0,150.0 540.4,156.0 545.8,144.0 551.2,156.0 556.7,144.0 562.1,156.0 567.5,144.0 572.9,156.0 578.3,144.0 583.8,156.0 589.2,144.0 594.6,156.0 600.0,150.0" fill="none" stroke="#d9822b" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="600.0" y1="150.0" x2="615.0" y2="150.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="567.5" y="126.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">R/3</text>
+<text x="567.5" y="174.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">3 edges in ||</text>
+<circle cx="330.0" cy="150.0" r="5" fill="currentColor"/>
+<text x="330.0" y="104.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A</text>
+<circle cx="425.0" cy="150.0" r="5" fill="#2f6bff"/>
+<text x="425.0" y="196.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">blue</text>
+<circle cx="520.0" cy="150.0" r="5" fill="#d9822b"/>
+<text x="520.0" y="196.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">orange</text>
+<circle cx="615.0" cy="150.0" r="5" fill="currentColor"/>
+<text x="615.0" y="104.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B</text>
+<text x="472.0" y="236.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">R_AB = R/3 + R/6 + R/3 = 5R/6</text>
+<text x="472.0" y="60.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">join equal-potential corners:</text>
+</svg>
+', 5) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec2-ladders'), 1, 'Ladder networks', '## The ladder network
 
-A **ladder** is a chain of repeated sections, each with a **series** element and a **shunt** element (to the bottom rail). It looks like a ladder lying on its side.
+A **ladder** is a chain of repeated sections. Each section has a **series** element (along the top rail) and a **shunt** element (from the top rail down to the bottom rail). Drawn out, it looks like a ladder lying on its side: the two rails are the sides, and the shunt elements are the rungs.
 
 ![A ladder: series elements along the top, shunt elements down to the bottom rail](fig:c2-ladder)
 
-### A finite ladder: start from the far end
+Ladders are everywhere: a long cable or power line is a ladder of tiny series resistances and shunt leakages; attenuators (circuits that cut a signal down in steps) and digital-to-analog converters are ladders too. In the exam, ladders come in two kinds: **finite** ladders (find $R_{in}$, or the voltage at the far end) and **infinite** ladders (find $R_{in}$). Both are solved by one idea: **work from the end that is easy**.
 
-Combine from the end **away from the input**:
+Symbols: $R_s$ is the series resistor of a section, $R_p$ the shunt (parallel) resistor, and $R_{in}$ the resistance seen at the input terminals.
 
-1. The last shunt and the last series element: series or parallel, whichever they are.
-2. Put the result in parallel with the next shunt, then in series with the next series element.
+## A finite ladder: start from the far end
+
+Look at a ladder from the input. Every element seems tangled with every other one. Now look from the **far end**. The last shunt and the last series element are plainly in series (nothing else leaves the joint between them). Combine them, and the result sits plainly in parallel with the next shunt. Combine again, and the result is in series with the next series element. The ladder **folds up** one rung at a time, like rolling up a mat from its far end.
+
+1. Start with the element **farthest from the input**.
+2. Combine it with the next element: series or parallel, whichever it is.
 3. Repeat until you reach the input.
 
-**Example 1.** Input, then 2 Ω series, 3 Ω shunt, 1 Ω series, 6 Ω shunt (last).
-- Far end: the 1 Ω series element leads into the 6 Ω shunt, so together they form 1 + 6 = 7 Ω.
-- In parallel with 3 Ω: $3 \parallel 7 = 2.1$ Ω.
-- In series with 2 Ω: $R_{in} = 4.1$ Ω.
+![A finite ladder folded up from the far end, one rung at a time](fig:c2-ladder-fold)
 
-### Working backwards for voltages (the "assume 1 A" trick)
+```example Input resistance of a two-section ladder
+From the input: a 2 Ω series, a 3 Ω shunt, a 1 Ω series and a 6 Ω shunt (last).
+:::given
+$\given{2}$ series, $\given{3}$ shunt, $\given{1}$ series, $\given{6}$ shunt (Ω).
+:::find
+$\find{R_{in}}$.
+:::step Far end: the 1 Ω series leads only into the 6 Ω shunt, so they are in series: $1 + 6$
+$7\ \Omega$ (panel b)
+:::step This 7 Ω hangs across the same two rails as the 3 Ω shunt: parallel, $3\times7/(3 + 7)$
+$21/10 = 2.1\ \Omega$ (panel c)
+:::step In series with the first 2 Ω: $2 + 2.1$
+$R_{in} = \ans{4.1\ \Omega}$ (panel d)
+:::answer
+$R_{in} = 4.1$ Ω. Bounds check: more than the first series resistor (2 Ω), less than 2 Ω + 3 Ω = 5 Ω (the most the rest could add, since the rest is in parallel with 3 Ω) ✓.
+```
 
-To find the output of a ladder, **assume** the current or voltage at the far end (say 1 A or 1 V), work back to the input with Ohm''s law and KCL, and then scale everything by (actual input) ÷ (input you got). This works because the network is linear.
+```example Another finite ladder
+From the input: a 5 Ω series, a 12 Ω shunt, a 2 Ω series and a 4 Ω shunt (last).
+:::given
+$\given{5}$ series, $\given{12}$ shunt, $\given{2}$ series, $\given{4}$ shunt (Ω).
+:::find
+$\find{R_{in}}$.
+:::step Far end in series: $2 + 4$
+$6\ \Omega$
+:::step In parallel with 12 Ω ($R \parallel 2R = \tfrac23\times6$)
+$4\ \Omega$
+:::step Add the first series 5 Ω
+$R_{in} = \ans{9\ \Omega}$
+:::answer
+9 Ω. The ratio shortcut $R \parallel 2R = \tfrac23R$ (lesson 2) saved the product over sum.
+```
 
-**Example 2.** Ladder: 1 Ω series, 1 Ω shunt, 1 Ω series, 1 Ω shunt (last), fed with 13 V. Find the voltage across the last shunt.
-- Assume 1 V across the last shunt: it carries 1 A; the series 1 Ω before it carries 1 A too, dropping 1 V. So the middle node is at 2 V.
-- Middle shunt carries 2 A. Total current in the first series 1 Ω: $1 + 2 = 3$ A, dropping 3 V. Input $= 2 + 3 = 5$ V.
-- Actual input is 13 V, so scale by $13/5$: output $= 13/5 = 2.6$ V.
+### Working backwards for voltages (the "assume 1 V" trick)
+
+Now the question is different: a voltage is applied at the input; find the voltage at the far end. The forward way is to find $R_{in}$, then the input current, then divide again and again. There is a quicker way that needs only additions.
+
+**Why it works: a resistive network is linear.** Every element obeys $V = IR$, a straight-line rule. So if you double the source, every current and every voltage in the network doubles: double the push, double every flow. In general, if the input is multiplied by $k$, every voltage and current is multiplied by $k$.
+
+So we may **pretend**. Assume a convenient value at the far end (1 V or 1 A), walk back to the input with Ohm''s law and KCL, and see what input that needs. Then scale everything by
+$$k = \frac{\text{actual input}}{\text{input you got}}$$
+
+![Assume 1 V across the last shunt and walk back to the input: the numbers grow 1, 2, 3, 5 and need no division](fig:c2-ladder-backward)
+
+```example Output of a 1 Ω ladder, by assuming 1 V
+Ladder: 1 Ω series, 1 Ω shunt, 1 Ω series, 1 Ω shunt (last), fed with 13 V.
+:::given
+All four resistors $\given{1\ \Omega}$; input $\given{13}$ V.
+:::find
+The voltage $\find{V_{out}}$ across the last shunt.
+:::step Assume 1 V across the last shunt. Its current: $1/1$
+$1$ A
+:::step The series 1 Ω before it carries the same 1 A; its drop: $1\times1$
+$1$ V
+:::step Middle node (KVL): $1 + 1$
+$2$ V
+:::step Middle shunt current: $2/1$
+$2$ A
+:::step First series 1 Ω carries both (KCL): $1 + 2$
+$3$ A
+:::step Its drop: $3\times1$
+$3$ V
+:::step Input needed: $2 + 3$
+$5$ V
+:::step Real input is 13 V: scale factor $13/5$
+$k = 2.6$
+:::step Real output: $1\times2.6$
+$V_{out} = \ans{2.6\text{ V}}$
+:::answer
+2.6 V. Check by the forward way: $R_{in} = 1 + 1 \parallel (1 + 1) = 1 + \tfrac23 = \tfrac53$ Ω; input current $13\div\tfrac53 = 7.8$ A; middle node $13 - 7.8 = 5.2$ V; last shunt gets half of that, $2.6$ V ✓.
+```
+
+```example A 2 Ω ladder fed with 15 V
+Ladder: 2 Ω series, 2 Ω shunt, 2 Ω series, 2 Ω shunt (last), fed with 15 V.
+:::given
+All four resistors $\given{2\ \Omega}$; input $\given{15}$ V.
+:::find
+$\find{V_{out}}$ across the last shunt.
+:::step Assume 1 V at the end. Last shunt current: $1/2$
+$0.5$ A
+:::step Series drop before it: $0.5\times2$
+$1$ V
+:::step Middle node: $1 + 1$
+$2$ V
+:::step Middle shunt current: $2/2$
+$1$ A
+:::step First series current: $0.5 + 1$
+$1.5$ A
+:::step Its drop: $1.5\times2$
+$3$ V
+:::step Input needed: $2 + 3$
+$5$ V
+:::step Scale: $15/5$
+$k = 3$
+:::step Real output: $1\times3$
+$V_{out} = \ans{3\text{ V}}$
+:::answer
+3 V. Notice the ratio input : output is 5 : 1 for **any** ladder of four equal resistors of this shape, whatever their value, because scaling every resistor changes no ratio (lesson 3).
+```
 
 ## The infinite ladder
 
-If the ladder goes on forever, adding one more section at the input does not change the input resistance. That gives an equation.
+If the ladder goes on forever, we cannot start from the far end, because there is none. But an endless ladder has a beautiful property: **cut off the first section, and what is left is the same endless ladder.** One rung fewer out of infinitely many is still infinitely many. So the part after the first section has the same input resistance $R$ as the whole ladder.
 
-Let one section be a series $R_s$ then a shunt $R_p$, and let the whole ladder have input resistance $R$. Then
+![An infinite ladder is one section followed by the same infinite ladder, so R = Rs + (Rp ∥ R)](fig:c2-infinite-self)
 
+**Deriving the equation.** Let one section be a series $R_s$ then a shunt $R_p$, and let the whole ladder have input resistance $R$.
+
+1. Replace "everything after the first section" by its resistance, $R$. It sits across the rails, in parallel with the first shunt $R_p$.
+2. The first series $R_s$ is in series with that combination:
 $$R = R_s + (R_p \parallel R) = R_s + \frac{R_pR}{R_p + R}$$
+3. Multiply both sides by $(R_p + R)$: $R(R_p + R) = R_s(R_p + R) + R_pR$.
+4. Open the brackets: $RR_p + R^2 = R_sR_p + R_sR + R_pR$.
+5. The $RR_p$ on the left cancels the $R_pR$ on the right: $R^2 = R_sR_p + R_sR$.
+6. Bring everything to one side:
+$$R^2 - R_sR - R_sR_p = 0$$
+7. Quadratic formula: $R = \dfrac{R_s \pm \sqrt{R_s^2 + 4R_sR_p}}{2}$. The square root is bigger than $R_s$, so the minus sign would give a negative resistance, which is impossible. Take the plus sign.
 
-Multiply out: $R^2 - R_sR - R_sR_p = 0$, so
+```formula
+**Infinite ladder** (series $R_s$ first, then shunt $R_p$, repeating):
+$$R = R_s + (R_p \parallel R) \quad\Rightarrow\quad R^2 - R_sR - R_sR_p = 0 \quad\Rightarrow\quad R = \frac{R_s + \sqrt{R_s^2 + 4R_sR_p}}{2}$$
+Bounds: $R_s < R < R_s + R_p$.
+```
 
-$$R = \frac{R_s + \sqrt{R_s^2 + 4R_sR_p}}{2}$$
+**Why the bounds.** $R = R_s + (R_p \parallel R)$, and the parallel part is more than 0 but less than $R_p$ (parallel is smaller than the smallest). So $R$ lies between $R_s$ and $R_s + R_p$. These two numbers alone often kill two options.
 
-(take the positive root: a resistance cannot be negative).
+```example Infinite ladder with Rs = 2 Ω, Rp = 1 Ω
+Every section has a 2 Ω series resistor followed by a 1 Ω shunt.
+:::given
+$\given{R_s = 2\ \Omega}$, $\given{R_p = 1\ \Omega}$.
+:::find
+$\find{R_{in}}$.
+:::step Equation: $R^2 - R_sR - R_sR_p = 0$ with $R_s = 2$, $R_sR_p = 2$
+$R^2 - 2R - 2 = 0$
+:::step Quadratic formula: $R = \dfrac{2 + \sqrt{4 + 8}}{2}$
+$\dfrac{2 + \sqrt{12}}{2}$
+:::step $\sqrt{12} = 2\sqrt3$, then divide by 2
+$R = 1 + \sqrt3$
+:::step $\sqrt3 \approx 1.732$
+$R \approx \ans{2.73\ \Omega}$
+:::answer
+$1 + \sqrt3 \approx 2.73$ Ω. Bounds check: between $R_s = 2$ and $R_s + R_p = 3$ ✓.
+```
 
-**Example 3.** $R_s = 2$ Ω, $R_p = 1$ Ω: $R^2 - 2R - 2 = 0$ ⇒ $R = 1 + \sqrt3 \approx 2.73$ Ω.
+```example The same ladder, but starting with a shunt (GATE 2016 type)
+Ladder A is the infinite ladder of the last example (2 Ω series first, then 1 Ω shunt, repeating). Ladder B is the same, but with a 1 Ω **shunt** placed at the input first, in front of ladder A.
+:::given
+$\given{R_A = 1 + \sqrt3}$ Ω; ladder B = 1 Ω shunt, then ladder A.
+:::find
+$\find{R_B}$ in terms of $R_A$.
+:::step Everything after the first 1 Ω shunt is exactly ladder A, connected across the same two rails
+$R_B = 1 \parallel R_A$
+:::step Product over sum
+$R_B = \dfrac{1\times R_A}{1 + R_A} = \dfrac{R_A}{1 + R_A}$
+:::step Value: $2.73/3.73$
+$R_B \approx \ans{0.73\ \Omega}$
+:::answer
+$R_B = \dfrac{R_A}{1 + R_A} \approx 0.73$ Ω, so $R_B < R_A$. A shunt at the input can only lower the resistance (parallel is smaller than the smallest).
+```
 
-**Example 4 (the same ladder, but starting with a shunt).** If the infinite ladder starts with the 1 Ω **shunt** at the input, followed by the ladder of Example 3, then $R_B = 1 \parallel R_A = \dfrac{R_A}{1 + R_A}$.
+```example All sections equal: the golden ratio
+Every series and every shunt resistor is $R$. Find the input resistance $R_{in}$.
+:::given
+$\given{R_s = R_p = R}$.
+:::find
+$\find{R_{in}}$ as a multiple of $R$.
+:::step Write $R_{in} = xR$. The equation becomes $x^2R^2 - R\cdot xR - R\cdot R = 0$; divide by $R^2$
+$x^2 - x - 1 = 0$
+:::step Quadratic formula
+$x = \dfrac{1 + \sqrt{1 + 4}}{2} = \dfrac{1 + \sqrt5}{2}$
+:::step $\sqrt5 \approx 2.236$
+$x \approx 1.618$
+:::answer
+$R_{in} = \dfrac{1 + \sqrt5}{2}R \approx 1.618R$, the golden ratio. For 1 Ω resistors, $R_{in} \approx 1.618$ Ω.
+```
 
-**Example 5.** $R_s = R_p = R$: $x^2 - x - 1 = 0$ (with $x = R_{in}/R$) gives $R_{in} = \dfrac{1 + \sqrt5}{2}R \approx 1.618R$ (the golden ratio).
+```example Testing options instead of solving
+An infinite ladder has a 1 Ω series resistor followed by a 2 Ω shunt in every section. Options: (A) 1 Ω (B) 2 Ω (C) 3 Ω (D) 1.5 Ω.
+:::given
+$\given{R_s = 1\ \Omega}$, $\given{R_p = 2\ \Omega}$.
+:::find
+$\find{R_{in}}$.
+:::step Bounds: between $R_s$ and $R_s + R_p$
+between 1 and 3: (A), (C) out
+:::step Test (B) in $R = R_s + (R_p \parallel R)$: right side $= 1 + (2 \parallel 2)$
+$1 + 1 = 2$ ✓
+:::answer
+$R_{in} = \ans{2\ \Omega}$, option (B). The quadratic agrees: $R^2 - R - 2 = 0$ factors as $(R - 2)(R + 1) = 0$.
+```
+
+**For interest: the voltage falls by the same factor in every section.** In an infinite ladder, each node looks into the same resistance $R$ as the input. So each section is the same divider: the voltage at the next node is the voltage at this node times
+$$\frac{R_p \parallel R}{R_s + R_p \parallel R} = \frac{R - R_s}{R}$$
+(the bottom is $R$ itself, from the self-similarity equation). For $R_s = R_p = 1$ Ω this is $0.618/1.618 \approx 0.38$: each node has about 38% of the voltage of the node before it. The voltage dies away in a geometric series, rung by rung.
 
 ## Without a calculator
 
-- For an infinite ladder, **do not solve the quadratic**: test the options in $R = R_s + R_p \parallel R$. The right option satisfies it.
+- For an infinite ladder, **do not solve the quadratic**: use the bounds, then test the options in $R = R_s + R_p \parallel R$. The right option satisfies it.
 - Bounds: $R_s < R_{in} < R_s + R_p$ for a ladder starting with a series element.
 - For finite ladders, the "assume 1 V at the end" trick needs only additions.
+- A shunt placed at the input of a known ladder: just put it in parallel.
 
 ## How the exam asks it
+
+```remember
+- Finite ladder: fold from the far end (series, then parallel, then series ...).
+- Output of a ladder: assume 1 V (or 1 A) at the far end, walk back, then scale by (actual input) ÷ (input you got). Works because the network is linear.
+- Infinite ladder: one section + the same ladder: $R = R_s + R_p \parallel R$, so $R^2 - R_sR - R_sR_p = 0$, positive root.
+- Equal sections ($R_s = R_p = R$): $R_{in} = \tfrac{1 + \sqrt5}{2}R \approx 1.618R$.
+- A ladder that starts with a shunt $R_p$ in front of a known ladder $R_A$: $R_{in} = R_p \parallel R_A$.
+```
+
+```watchout
+- Fold a finite ladder from the **far** end, not from the input.
+- In the infinite ladder equation, the part after the first section goes in **parallel with the shunt**, not in series with it.
+- Reject the negative root of the quadratic.
+- Check whether the ladder starts with a series element or a shunt: the two give different answers.
+```
 
 **Typical GATE-style question:** An infinite ladder has 1 Ω in each series arm and 1 Ω in each shunt arm. The input resistance is (A) 1 Ω (B) 2 Ω (C) $(1+\sqrt5)/2$ Ω (D) $\sqrt5$ Ω. Answer: (C), from $R = 1 + R/(1+R)$.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec2-ladders') AND cs.slug = 'main'), 'c2-ladder', '<svg width="434" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" viewBox="-36.483999999999995 -30.199999999999996 377.459 131.1"><path d="M 0.0,-0.0 L 10.8,-0 L 21.6,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 21.599999999999998,-0.0 L 46.8,-0 L 49.8,-9 L 55.8,9 L 61.8,-9 L 67.8,9 L 73.8,-9 L 79.8,9 L 82.8,-0 L 108,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 108.0,-0.0 L 108,28.8 L 117,31.8 L 99,37.8 L 117,43.8 L 99,49.8 L 117,55.8 L 99,61.8 L 108,64.8 L 108,93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 108.0,-0.0 L 133.2,-0 L 136.2,-9 L 142.2,9 L 148.2,-9 L 154.2,9 L 160.2,-9 L 166.2,9 L 169.2,-0 L 194.4,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 194.4,-0.0 L 194.4,28.8 L 203.4,31.8 L 185.4,37.8 L 203.4,43.8 L 185.4,49.8 L 203.4,55.8 L 185.4,61.8 L 194.4,64.8 L 194.4,93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 194.4,-0.0 L 219.6,-0 L 222.6,-9 L 228.6,9 L 234.6,-9 L 240.6,9 L 246.6,-9 L 252.6,9 L 255.6,-0 L 280.8,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 280.8,-0.0 L 280.8,28.8 L 289.8,31.8 L 271.8,37.8 L 289.8,43.8 L 271.8,49.8 L 289.8,55.8 L 271.8,61.8 L 280.8,64.8 L 280.8,93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 280.8,-0.0 L 291.6,-0 L 302.4,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,93.60000000000001 L 151.2,93.6 L 302.4,93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><text x="64.8" y="-25.6" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="64.8" dy="13">Rs</tspan></text><text x="120.6" y="33.800000000000004" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="120.6" dy="13">Rp</tspan></text><text x="151.20000000000002" y="-25.6" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="151.20000000000002" dy="13">Rs</tspan></text><text x="207.0" y="33.800000000000004" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="207.0" dy="13">Rp</tspan></text><text x="237.60000000000002" y="-25.6" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="237.60000000000002" dy="13">Rs</tspan></text><text x="293.40000000000003" y="33.800000000000004" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="293.40000000000003" dy="13">Rp</tspan></text><text x="327.59999999999997" y="30.199999999999996" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="327.59999999999997" dy="13">···</tspan></text><text x="-18.0" y="30.199999999999996" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="-18.0" dy="13">Rin →</tspan></text><circle cx="0" cy="-0" r="2.7" style="stroke:currentColor;fill:white;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="0" cy="93.6" r="2.7" style="stroke:currentColor;fill:white;stroke-width:1.5;stroke-dasharray:-;" /></svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec2-ladders') AND cs.slug = 'main'), 'c2-ladder-fold', '<svg width="637" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" viewBox="-27.84099999999998 -30.199999999999996 553.841 322.09999999999997"><path d="M 0.0,-0.0 L 21.6,-0 L 24.6,-9 L 30.6,9 L 36.6,-9 L 42.6,9 L 48.6,-9 L 54.6,9 L 57.6,-0 L 79.2,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 79.2,-0.0 L 79.2,25.2 L 88.2,28.2 L 70.2,34.2 L 88.2,40.2 L 70.2,46.2 L 88.2,52.2 L 70.2,58.2 L 79.2,61.2 L 79.2,86.4" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 79.2,-0.0 L 100.8,-0 L 103.8,-9 L 109.8,9 L 115.8,-9 L 121.8,9 L 127.8,-9 L 133.8,9 L 136.8,-0 L 158.4,-0" style="stroke:#d9822b;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 158.4,-0.0 L 158.4,25.2 L 167.4,28.2 L 149.4,34.2 L 167.4,40.2 L 149.4,46.2 L 167.4,52.2 L 149.4,58.2 L 158.4,61.2 L 158.4,86.4" style="stroke:#d9822b;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,86.39999999999999 L 79.2,86.4 L 158.4,86.4" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 302.40000000000003,-0.0 L 324,-0 L 327,-9 L 333,9 L 339,-9 L 345,9 L 351,-9 L 357,9 L 360,-0 L 381.6,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 381.6,-0.0 L 381.6,25.2 L 390.6,28.2 L 372.6,34.2 L 390.6,40.2 L 372.6,46.2 L 390.6,52.2 L 372.6,58.2 L 381.6,61.2 L 381.6,86.4" style="stroke:#d9822b;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 302.40000000000003,86.39999999999999 L 342,86.4 L 381.6,86.4" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 381.59999999999997,-0.0 L 414,-0 L 446.4,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 381.59999999999997,86.39999999999999 L 414,86.4 L 446.4,86.4" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 446.40000000000003,-0.0 L 446.4,25.2 L 455.4,28.2 L 437.4,34.2 L 455.4,40.2 L 437.4,46.2 L 455.4,52.2 L 437.4,58.2 L 446.4,61.2 L 446.4,86.4" style="stroke:#d9822b;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,165.6 L 21.6,165.6 L 24.6,156.6 L 30.6,174.6 L 36.6,156.6 L 42.6,174.6 L 48.6,156.6 L 54.6,174.6 L 57.6,165.6 L 79.2,165.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 79.2,165.6 L 79.2,190.8 L 88.2,193.8 L 70.2,199.8 L 88.2,205.8 L 70.2,211.8 L 88.2,217.8 L 70.2,223.8 L 79.2,226.8 L 79.2,252" style="stroke:#1f9d55;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,252.0 L 39.6,252 L 79.2,252" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 302.40000000000003,165.6 L 302.4,190.8 L 311.4,193.8 L 293.4,199.8 L 311.4,205.8 L 293.4,211.8 L 311.4,217.8 L 293.4,223.8 L 302.4,226.8 L 302.4,252" style="stroke:#1f9d55;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><text x="39.6" y="-25.6" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="39.6" dy="13">2 Ω</tspan></text><text x="91.8" y="30.199999999999996" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="91.8" dy="13">3 Ω</tspan></text><text x="118.80000000000001" y="-25.6" dominant-baseline="ideographic" fill="#d9822b" font-size="13" font-family="sans" text-anchor="middle"><tspan x="118.80000000000001" dy="13">1 Ω</tspan></text><text x="171.0" y="30.199999999999996" dominant-baseline="central" fill="#d9822b" font-size="13" font-family="sans" text-anchor="start"><tspan x="171.0" dy="13">6 Ω</tspan></text><text x="82.80000000000001" y="95.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="82.80000000000001" dy="13">(a) far end: 1 Ω and 6 Ω are in series</tspan></text><text x="342.0" y="-25.6" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="342.0" dy="13">2 Ω</tspan></text><text x="394.20000000000005" y="30.199999999999996" dominant-baseline="central" fill="#d9822b" font-size="13" font-family="sans" text-anchor="start"><tspan x="394.20000000000005" dy="13">3 Ω</tspan></text><text x="459.0" y="30.199999999999996" dominant-baseline="central" fill="#d9822b" font-size="13" font-family="sans" text-anchor="start"><tspan x="459.0" dy="13">1 + 6 = 7 Ω</tspan></text><text x="385.2" y="102.2" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="385.2" dy="13">(b) 3 Ω and 7 Ω are now in parallel</tspan></text><text x="39.6" y="140.0" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="39.6" dy="13">2 Ω</tspan></text><text x="91.8" y="195.79999999999998" dominant-baseline="central" fill="#1f9d55" font-size="13" font-family="sans" text-anchor="start"><tspan x="91.8" dy="13">3 || 7 = 2.1 Ω</tspan></text><text x="61.2" y="260.6" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="61.2" dy="13">(c) 2 Ω in series with 2.1 Ω</tspan></text><text x="315.0" y="195.79999999999998" dominant-baseline="central" fill="#1f9d55" font-size="13" font-family="sans" text-anchor="start"><tspan x="315.0" dy="13">Rin = 4.1 Ω</tspan></text><text x="342.0" y="267.8" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="342.0" dy="13">(d) the whole ladder</tspan></text><circle cx="0" cy="-0" r="2.7" style="stroke:currentColor;fill:white;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="0" cy="86.4" r="2.7" style="stroke:currentColor;fill:white;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="302.4" cy="-0" r="2.7" style="stroke:currentColor;fill:white;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="302.4" cy="86.4" r="2.7" style="stroke:currentColor;fill:white;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="0" cy="165.6" r="2.7" style="stroke:currentColor;fill:white;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="0" cy="252" r="2.7" style="stroke:currentColor;fill:white;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="302.4" cy="165.6" r="2.7" style="stroke:currentColor;fill:white;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="302.4" cy="252" r="2.7" style="stroke:currentColor;fill:white;stroke-width:1.5;stroke-dasharray:-;" /></svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec2-ladders') AND cs.slug = 'main'), 'c2-ladder-backward', '<svg width="805" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" viewBox="-42.916 -30.900000000000002 699.5809999999999 139.0"><path d="M 0.0,-0.0 L 43.2,-0 L 46.2,-9 L 52.2,9 L 58.2,-9 L 64.2,9 L 70.2,-9 L 76.2,9 L 79.2,-0 L 122.4,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 122.39999999999999,-0.0 L 122.4,32.4 L 131.4,35.4 L 113.4,41.4 L 131.4,47.4 L 113.4,53.4 L 131.4,59.4 L 113.4,65.4 L 122.4,68.4 L 122.4,100.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 122.39999999999999,-0.0 L 165.6,-0 L 168.6,-9 L 174.6,9 L 180.6,-9 L 186.6,9 L 192.6,-9 L 198.6,9 L 201.6,-0 L 244.8,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 244.79999999999998,-0.0 L 244.8,32.4 L 253.8,35.4 L 235.8,41.4 L 253.8,47.4 L 235.8,53.4 L 253.8,59.4 L 235.8,65.4 L 244.8,68.4 L 244.8,100.8" style="stroke:#d9822b;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,100.8 L 122.4,100.8 L 244.8,100.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><text x="61.2" y="-25.6" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="61.2" dy="13">1 Ω</tspan></text><text x="134.99999999999997" y="37.4" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="134.99999999999997" dy="13">1 Ω</tspan></text><text x="183.6" y="-25.6" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="183.6" dy="13">1 Ω</tspan></text><text x="257.4" y="37.4" dominant-baseline="central" fill="#d9822b" font-size="13" font-family="sans" text-anchor="start"><tspan x="257.4" dy="13">1 Ω</tspan></text><text x="64.8" y="3.200000000000003" dominant-baseline="central" fill="#2f6bff" font-size="13" font-family="sans" text-anchor="middle"><tspan x="64.8" dy="13">3 A, drop 3 V</tspan></text><text x="187.2" y="3.200000000000003" dominant-baseline="central" fill="#2f6bff" font-size="13" font-family="sans" text-anchor="middle"><tspan x="187.2" dy="13">1 A, drop 1 V</tspan></text><text x="126.0" y="-32.8" dominant-baseline="central" fill="#8e4ec6" font-size="13" font-family="sans" text-anchor="middle"><tspan x="126.0" dy="13">2 V</tspan></text><text x="102.60000000000001" y="41.0" dominant-baseline="central" fill="#2f6bff" font-size="13" font-family="sans" text-anchor="middle"><tspan x="102.60000000000001" dy="13">2 A</tspan></text><text x="248.39999999999998" y="-32.8" dominant-baseline="central" fill="#d9822b" font-size="13" font-family="sans" text-anchor="middle"><tspan x="248.39999999999998" dy="13">1 V</tspan></text><text x="313.2" y="23.0" dominant-baseline="central" fill="#d9822b" font-size="13" font-family="sans" text-anchor="middle"><tspan x="313.2" dy="13">assume</tspan></text><text x="313.2" y="41.0" dominant-baseline="central" fill="#d9822b" font-size="13" font-family="sans" text-anchor="middle"><tspan x="313.2" dy="13">1 V, 1 A</tspan></text><text x="-28.8" y="33.8" dominant-baseline="central" fill="#e5484d" font-size="13" font-family="sans" text-anchor="middle"><tspan x="-28.8" dy="13">5 V</tspan></text><text x="522.0" y="5.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="522.0" dy="13">assumed 1 V at the end gives 5 V at the input</tspan></text><text x="522.0" y="26.599999999999994" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="522.0" dy="13">real input 13 V: scale everything by 13/5</tspan></text><text x="522.0" y="55.39999999999999" dominant-baseline="central" fill="#1f9d55" font-size="13" font-family="sans" text-anchor="middle"><tspan x="522.0" dy="13">output = 1 × 13/5 = 2.6 V</tspan></text><circle cx="0" cy="-0" r="2.7" style="stroke:currentColor;fill:white;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="0" cy="100.8" r="2.7" style="stroke:currentColor;fill:white;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="122.4" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="122.4" cy="100.8" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /></svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec2-ladders') AND cs.slug = 'main'), 'c2-infinite-self', '<svg width="749" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" viewBox="-49.336 -68.7 651.272 198.6"><path d="M 0.0,-0.0 L 21.6,-0 L 24.6,-9 L 30.6,9 L 36.6,-9 L 42.6,9 L 48.6,-9 L 54.6,9 L 57.6,-0 L 79.2,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 79.2,-0.0 L 79.2,25.2 L 88.2,28.2 L 70.2,34.2 L 88.2,40.2 L 70.2,46.2 L 88.2,52.2 L 70.2,58.2 L 79.2,61.2 L 79.2,86.4" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 79.2,-0.0 L 100.8,-0 L 103.8,-9 L 109.8,9 L 115.8,-9 L 121.8,9 L 127.8,-9 L 133.8,9 L 136.8,-0 L 158.4,-0" style="stroke:#8e4ec6;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 158.4,-0.0 L 158.4,25.2 L 167.4,28.2 L 149.4,34.2 L 167.4,40.2 L 149.4,46.2 L 167.4,52.2 L 149.4,58.2 L 158.4,61.2 L 158.4,86.4" style="stroke:#8e4ec6;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 158.4,-0.0 L 180,-0 L 183,-9 L 189,9 L 195,-9 L 201,9 L 207,-9 L 213,9 L 216,-0 L 237.6,-0" style="stroke:#8e4ec6;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 237.60000000000002,-0.0 L 237.6,25.2 L 246.6,28.2 L 228.6,34.2 L 246.6,40.2 L 228.6,46.2 L 246.6,52.2 L 228.6,58.2 L 237.6,61.2 L 237.6,86.4" style="stroke:#8e4ec6;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,86.39999999999999 L 118.8,86.4 L 237.6,86.4" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 93.60000000000001,-36.0 L 205.2,-36 L 316.8,-36" style="stroke:#8e4ec6;fill:none;stroke-width:1.5;stroke-dasharray:7.4,3.2;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 316.8,-36.0 L 316.8,37.8 L 316.8,111.6" style="stroke:#8e4ec6;fill:none;stroke-width:1.5;stroke-dasharray:7.4,3.2;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 316.8,111.60000000000001 L 205.2,111.6 L 93.6,111.6" style="stroke:#8e4ec6;fill:none;stroke-width:1.5;stroke-dasharray:7.4,3.2;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 93.60000000000001,111.60000000000001 L 93.6,37.8 L 93.6,-36" style="stroke:#8e4ec6;fill:none;stroke-width:1.5;stroke-dasharray:7.4,3.2;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 432.0,-0.0 L 453.6,-0 L 456.6,-9 L 462.6,9 L 468.6,-9 L 474.6,9 L 480.6,-9 L 486.6,9 L 489.6,-0 L 511.2,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 511.2,-0.0 L 511.2,25.2 L 520.2,28.2 L 502.2,34.2 L 520.2,40.2 L 502.2,46.2 L 520.2,52.2 L 502.2,58.2 L 511.2,61.2 L 511.2,86.4" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 432.0,86.39999999999999 L 471.6,86.4 L 511.2,86.4" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 511.2,-0.0 L 543.6,-0 L 576,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 511.2,86.39999999999999 L 543.6,86.4 L 576,86.4" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 576.0,-0.0 L 576,25.2 L 585,28.2 L 567,34.2 L 585,40.2 L 567,46.2 L 585,52.2 L 567,58.2 L 576,61.2 L 576,86.4" style="stroke:#8e4ec6;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><text x="39.6" y="-25.6" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="39.6" dy="13">Rs</tspan></text><text x="66.60000000000001" y="30.199999999999996" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="66.60000000000001" dy="13">Rp</tspan></text><text x="118.80000000000001" y="-25.6" dominant-baseline="ideographic" fill="#8e4ec6" font-size="13" font-family="sans" text-anchor="middle"><tspan x="118.80000000000001" dy="13">Rs</tspan></text><text x="171.0" y="30.199999999999996" dominant-baseline="central" fill="#8e4ec6" font-size="13" font-family="sans" text-anchor="start"><tspan x="171.0" dy="13">Rp</tspan></text><text x="198.0" y="-25.6" dominant-baseline="ideographic" fill="#8e4ec6" font-size="13" font-family="sans" text-anchor="middle"><tspan x="198.0" dy="13">Rs</tspan></text><text x="250.20000000000002" y="30.199999999999996" dominant-baseline="central" fill="#8e4ec6" font-size="13" font-family="sans" text-anchor="start"><tspan x="250.20000000000002" dy="13">Rp</tspan></text><text x="288.0" y="26.599999999999994" dominant-baseline="central" fill="#8e4ec6" font-size="13" font-family="sans" text-anchor="middle"><tspan x="288.0" dy="13">· · ·</tspan></text><text x="194.4" y="-70.6" dominant-baseline="central" fill="#8e4ec6" font-size="13" font-family="sans" text-anchor="middle"><tspan x="194.4" dy="13">everything in the box is again the whole ladder: R</tspan></text><text x="-36.0" y="26.599999999999994" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="-36.0" dy="13">R →</tspan></text><text x="471.59999999999997" y="-25.6" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="471.59999999999997" dy="13">Rs</tspan></text><text x="523.8" y="30.199999999999996" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="523.8" dy="13">Rp</tspan></text><text x="588.6" y="30.199999999999996" dominant-baseline="central" fill="#8e4ec6" font-size="13" font-family="sans" text-anchor="start"><tspan x="588.6" dy="13">R</tspan></text><text x="507.59999999999997" y="105.80000000000001" dominant-baseline="central" fill="#1f9d55" font-size="13" font-family="sans" text-anchor="middle"><tspan x="507.59999999999997" dy="13">R = Rs + (Rp || R)</tspan></text><circle cx="0" cy="-0" r="2.7" style="stroke:currentColor;fill:white;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="0" cy="86.4" r="2.7" style="stroke:currentColor;fill:white;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="432" cy="-0" r="2.7" style="stroke:currentColor;fill:white;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="432" cy="86.4" r="2.7" style="stroke:currentColor;fill:white;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="511.2" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="511.2" cy="86.4" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /></svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec2-chapter-summary'), 1, 'Chapter 2 at a glance', '## Chapter 2 at a glance
+
+The whole chapter grew out of two laws. KCL (charge is conserved) and KVL (energy is conserved) gave the series and parallel rules; those gave the dividers; the dividers gave the bridge balance; matching what the outside circuit sees gave source transformation and star–delta; and "the rest looks the same" gave the infinite ladder. The picture below is the order in which to use the tools on any "reduce this network" question.
+
+![Which tool when: a step-by-step plan for reducing a resistive network](fig:c2-summary-flow)
 
 ### Kirchhoff''s laws
 
-- **KCL:** at a node (or across any closed boundary), current in = current out. Use the arrows as drawn and keep the signs of the values.
-- **KVL:** around any loop, rises = drops. Voltage between two points = sum of rises along **any** path from one to the other.
+```remember
+- **KCL:** at a node (or across any closed boundary), current in = current out. From conservation of charge. Use the arrows as drawn and keep the signs of the values.
+- **KVL:** around any loop, rises = drops. From conservation of energy. Voltage between two points = sum of rises along **any** path from one to the other.
 - One wire with no element in it = **one node**, however it is drawn.
-- Counts: $n - 1$ KCL equations, $b - n + 1$ KVL equations.
+- Counts: $n - 1$ independent KCL equations, $b - n + 1$ independent KVL equations.
 - Current through a voltage source: by KCL. Voltage across a current source: by KVL.
+- Power delivered = power absorbed: use it as a check.
+```
 
 ### Series and parallel
 
+![Series: same current, voltages add. Parallel: same voltage, currents add](fig:c2-series-parallel)
+
+```formula
 | | Series | Parallel |
 |---|---|---|
 | Same quantity | current | voltage |
 | Resistors | $R_1 + R_2$ | $\dfrac{R_1R_2}{R_1 + R_2}$ |
 | Result is | > largest | < smallest |
-| Power share | $\propto R$ | $\propto 1/R$ |
+| Power share | in proportion to $R$ | in proportion to $1/R$ |
 | Capacitors | $\dfrac{C_1C_2}{C_1 + C_2}$ | $C_1 + C_2$ |
+```
 
+```remember
 - $n$ equal: $nR$ in series, $R/n$ in parallel. $R \parallel 2R = \tfrac23R$, $R \parallel 3R = \tfrac34R$.
 - Delete shorted elements (both ends on one node) and dangling elements (one end free).
+- Inductors combine like resistors.
+- Voltage sources in series add; current sources in parallel add. A resistor across an ideal voltage source (or in series with an ideal current source) changes nothing outside.
+```
 
 ### Dividers
 
+```formula
 - Voltage divider: $V_1 = V\dfrac{R_1}{R_1 + R_2}$ (bigger $R$, bigger share).
 - Current divider: $I_1 = I\dfrac{R_2}{R_1 + R_2}$ (cross-over; smaller $R$, bigger share). For many branches use $I_k = I\,G_k/\sum G$.
+- Capacitors in series: $V_1 = V\dfrac{C_2}{C_1 + C_2}$ (smaller $C$, bigger voltage).
+```
+
+```remember
 - A load across a divider lowers its output: replace the lower resistor by its parallel combination with the load.
+- Equal scaling of every resistor changes no divider share.
+```
 
 ### Source transformation and Millman
 
+```formula
 - $E$ in series with $R$ ⇔ $E/R$ in parallel with $R$ (arrow towards the old + terminal).
 - Millman: $V = \dfrac{\sum E_kG_k + \sum I_k}{\sum G_k}$ for branches across the same two nodes.
+```
 
 ### Star–delta
 
-- Δ → Y: arm = (product of the two sides at that node) ÷ (sum of the three sides).
-- Y → Δ: side = (sum of products two at a time) ÷ (opposite arm).
+![Delta (left) and its equivalent star (right)](fig:c2-star-delta)
+
+```formula
+- Δ → Y: arm = (product of the two sides at that node) ÷ (sum of the three sides): $R_1 = \dfrac{R_bR_c}{R_a + R_b + R_c}$.
+- Y → Δ: side = (sum of products two at a time) ÷ (opposite arm): $R_a = \dfrac{R_1R_2 + R_2R_3 + R_3R_1}{R_1}$.
 - Equal: $R_Y = R_\Delta/3$. Scaling by $k$ scales the other form by $k$.
+```
 
 ### Bridges, symmetry, ladders
 
+```formula
 - Balance: $PS = QR$ (products of opposite arms). Then the middle branch carries zero current; open it or short it.
-- Points that symmetry forces to the same potential may be joined; any element between them carries nothing.
-- Infinite ladder: $R = R_s + R_p \parallel R$ ⇒ $R^2 - R_sR - R_sR_p = 0$.
+- Infinite ladder: $R = R_s + R_p \parallel R$ ⇒ $R^2 - R_sR - R_sR_p = 0$ ⇒ $R = \dfrac{R_s + \sqrt{R_s^2 + 4R_sR_p}}{2}$.
+```
+
+```remember
+- Points that symmetry forces to the same potential may be joined; any element between them carries nothing. Points on the middle line between the terminals sit at $V/2$.
+- Cube of equal $R$: opposite corners $\tfrac56R$, one edge $\tfrac7{12}R$, face diagonal $\tfrac34R$.
 - Finite ladder: combine from the far end; for voltages assume 1 V (or 1 A) at the end and scale.
+- Equal-section infinite ladder: $\tfrac{1 + \sqrt5}{2}R \approx 1.618R$.
+```
 
 ## Common traps
 
+```watchout
 - Treating a long drawn wire as several nodes.
 - Missing a crossover hump (no connection) or a dot (connection).
 - Using the voltage-divider formula for a current divider (forgetting the cross-over).
 - Keeping a resistor in parallel with an ideal voltage source when finding what the outside circuit sees (it changes the source current only).
 - In a balanced bridge, computing with the middle resistor: it is a distractor.
+- Checking balance with neighbouring arms instead of opposite arms.
 - Sign of a current given as negative: it flows against its arrow.
+- Star–delta: "touching" sides for Δ → Y, "opposite" arm for Y → Δ.
+```
 
 ## Working without a calculator
 
@@ -5827,7 +7612,44 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 - **Test options** for unknown resistors and infinite ladders: put the option back in and check one line.
 - **Use conductances** for three or more parallel branches; pick a common denominator (for 4, 2 and 8 Ω use eighths: 2 + 4 + 1 = 7 eighths).
 - **Check balance and symmetry** before any algebra.
+
+## How the exam asks it
+
+Almost every question in this chapter is one of five kinds: a KCL/KVL "find one value" question (often with a closed boundary), an equivalent-resistance network (name the nodes first), a divider or power-ratio question, a bridge or symmetry question (test balance first), or a ladder (far end, or self-similarity).
+
+**Typical GATE-style question:** Twelve 6 Ω resistors form the edges of a cube. The resistance between two diagonally opposite corners is (A) 6 Ω (B) 5 Ω (C) 3 Ω (D) 7.5 Ω. Answer: (B), $\tfrac56\times6$.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec2-chapter-summary') AND cs.slug = 'main'), 'c2-summary-flow', '<svg xmlns="http://www.w3.org/2000/svg" width="640" viewBox="0 0 640 450">
+<rect x="20.0" y="20.0" width="600.0" height="50.0" rx="8" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.1"/>
+<text x="36.0" y="37.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">1. Name every node</text>
+<text x="36.0" y="56.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">plain wire = one node; a dot joins, a hump does not</text>
+<line x1="320.0" y1="70.0" x2="320.0" y2="79.0" stroke="currentColor" stroke-width="1.6"/><polygon points="320.0,86.0 316.9,79.0 323.1,79.0" fill="currentColor"/>
+<rect x="20.0" y="88.0" width="600.0" height="50.0" rx="8" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.1"/>
+<text x="36.0" y="105.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">2. Delete idle elements</text>
+<text x="36.0" y="124.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">shorted (both ends on one node), dangling (one end free)</text>
+<line x1="320.0" y1="138.0" x2="320.0" y2="147.0" stroke="currentColor" stroke-width="1.6"/><polygon points="320.0,154.0 316.9,147.0 323.1,147.0" fill="currentColor"/>
+<rect x="20.0" y="156.0" width="600.0" height="50.0" rx="8" stroke="#8e4ec6" stroke-width="1.6" fill="#8e4ec6" fill-opacity="0.1"/>
+<text x="36.0" y="173.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6" font-weight="bold">3. Combine series and parallel</text>
+<text x="36.0" y="192.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">series: add R; parallel: add G (product over sum for two)</text>
+<line x1="320.0" y1="206.0" x2="320.0" y2="215.0" stroke="currentColor" stroke-width="1.6"/><polygon points="320.0,222.0 316.9,215.0 323.1,215.0" fill="currentColor"/>
+<rect x="20.0" y="224.0" width="600.0" height="50.0" rx="8" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.1"/>
+<text x="36.0" y="241.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">4. Bridge or symmetry?</text>
+<text x="36.0" y="260.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">PS = QR or equal-potential points: open or short the middle</text>
+<line x1="320.0" y1="274.0" x2="320.0" y2="283.0" stroke="currentColor" stroke-width="1.6"/><polygon points="320.0,290.0 316.9,283.0 323.1,283.0" fill="currentColor"/>
+<rect x="20.0" y="292.0" width="600.0" height="50.0" rx="8" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.1"/>
+<text x="36.0" y="309.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#d9822b" font-weight="bold">5. Still stuck? Star–delta</text>
+<text x="36.0" y="328.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">Δ→Y: product of sides at the node ÷ sum; Y→Δ: sum of products ÷ opposite arm</text>
+<line x1="320.0" y1="342.0" x2="320.0" y2="351.0" stroke="currentColor" stroke-width="1.6"/><polygon points="320.0,358.0 316.9,351.0 323.1,351.0" fill="currentColor"/>
+<rect x="20.0" y="360.0" width="600.0" height="50.0" rx="8" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.1"/>
+<text x="36.0" y="377.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">6. Repeating chain? Ladder</text>
+<text x="36.0" y="396.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">finite: fold from the far end; infinite: R = Rs + Rp || R</text>
+<text x="320.0" y="434.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">Sources inside? Turn E-with-series-R into E/R-with-parallel-R (or use Millman), then go on.</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec2-chapter-summary') AND cs.slug = 'main'), 'c2-series-parallel', '<svg width="691" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" viewBox="-34.93599999999999 -123.80000000000001 601.0819999999999 185.3"><circle cx="0" cy="-46.8" r="18" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="352.8" cy="-46.8" r="18" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><path d="M 0.0,-0.0 L 0,-28.8 L 0,-28.8 M 0,-64.8 L 0,-64.8 L 0,-93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 3.6000000000000028,-37.800000000000004 L -3.6,-37.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 3.1963281457745923e-15,-52.2 L 0,-59.4" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 3.6000000000000036,-55.800000000000004 L -3.6,-55.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 5.731347020009614e-15,-93.60000000000001 L 28.8,-93.6 L 31.8,-102.6 L 37.8,-84.6 L 43.8,-102.6 L 49.8,-84.6 L 55.8,-102.6 L 61.8,-84.6 L 64.8,-93.6 L 93.6,-93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 93.60000000000001,-93.60000000000001 L 122.4,-93.6 L 125.4,-102.6 L 131.4,-84.6 L 137.4,-102.6 L 143.4,-84.6 L 149.4,-102.6 L 155.4,-84.6 L 158.4,-93.6 L 187.2,-93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 187.20000000000002,-93.60000000000001 L 203.4,-93.6 L 219.6,-93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 219.60000000000002,-93.60000000000001 L 219.6,-64.8 L 228.6,-61.8 L 210.6,-55.8 L 228.6,-49.8 L 210.6,-43.8 L 228.6,-37.8 L 210.6,-31.8 L 219.6,-28.8 L 219.6,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 219.6,-0.0 L 109.8,-0 L 0,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 352.8,-0.0 L 352.8,-28.8 L 352.8,-28.8 M 352.8,-64.8 L 352.8,-64.8 L 352.8,-93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 356.40000000000003,-37.800000000000004 L 349.2,-37.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 352.8,-52.2 L 352.8,-59.4" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 356.40000000000003,-55.800000000000004 L 349.2,-55.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 352.8,-93.60000000000001 L 378,-93.6 L 403.2,-93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 403.20000000000005,-93.60000000000001 L 468,-93.6 L 532.8,-93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 403.20000000000005,-93.60000000000001 L 403.2,-64.8 L 412.2,-61.8 L 394.2,-55.8 L 412.2,-49.8 L 394.2,-43.8 L 412.2,-37.8 L 394.2,-31.8 L 403.2,-28.8 L 403.2,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 468.0,-93.60000000000001 L 468,-64.8 L 477,-61.8 L 459,-55.8 L 477,-49.8 L 459,-43.8 L 477,-37.8 L 459,-31.8 L 468,-28.8 L 468,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 532.8000000000001,-93.60000000000001 L 532.8,-64.8 L 541.8,-61.8 L 523.8,-55.8 L 541.8,-49.8 L 523.8,-43.8 L 541.8,-37.8 L 523.8,-31.8 L 532.8,-28.8 L 532.8,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 352.8,-0.0 L 442.8,-0 L 532.8,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><text x="-21.599999999999994" y="-59.800000000000004" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="-21.599999999999994" dy="13">V</tspan></text><text x="46.80000000000001" y="-119.2" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="46.80000000000001" dy="13">R1</tspan></text><text x="23.400000000000006" y="-94.0" dominant-baseline="hanging" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="23.400000000000006" dy="13">+</tspan></text><text x="46.80000000000001" y="-94.0" dominant-baseline="hanging" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="46.80000000000001" dy="13">V1</tspan></text><text x="70.20000000000002" y="-94.0" dominant-baseline="hanging" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="70.20000000000002" dy="13">−</tspan></text><text x="140.4" y="-119.2" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="140.4" dy="13">R2</tspan></text><text x="117.0" y="-94.0" dominant-baseline="hanging" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="117.0" dy="13">+</tspan></text><text x="140.4" y="-94.0" dominant-baseline="hanging" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="140.4" dy="13">V2</tspan></text><text x="163.8" y="-94.0" dominant-baseline="hanging" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="163.8" dy="13">−</tspan></text><text x="232.20000000000002" y="-59.800000000000004" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="232.20000000000002" dy="13">R3</tspan></text><text x="207.0" y="-83.2" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="207.0" dy="13">+</tspan></text><text x="207.0" y="-59.800000000000004" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="207.0" dy="13">V3</tspan></text><text x="207.0" y="-36.4" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="207.0" dy="13">−</tspan></text><text x="104.39999999999999" y="15.799999999999997" dominant-baseline="central" fill="#2f6bff" font-size="13" font-family="sans" text-anchor="middle"><tspan x="104.39999999999999" dy="13">SERIES: same current I</tspan></text><text x="104.39999999999999" y="37.400000000000006" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="104.39999999999999" dy="13">V = V1 + V2 + V3</tspan></text><text x="331.20000000000005" y="-59.800000000000004" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="331.20000000000005" dy="13">V</tspan></text><text x="415.8" y="-59.800000000000004" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="415.8" dy="13">R1</tspan></text><text x="480.59999999999997" y="-59.800000000000004" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="480.59999999999997" dy="13">R2</tspan></text><text x="545.4" y="-59.800000000000004" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="545.4" dy="13">R3</tspan></text><text x="446.40000000000003" y="8.599999999999998" dominant-baseline="central" fill="#8e4ec6" font-size="13" font-family="sans" text-anchor="middle"><tspan x="446.40000000000003" dy="13">PARALLEL: same voltage V</tspan></text><text x="446.40000000000003" y="30.199999999999996" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="446.40000000000003" dy="13">I = I1 + I2 + I3</tspan></text><path d="M 7.200000000000006,-93.60000000000001 L 7.2,-93.6" style="stroke:#2f6bff;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 16 -93.6 L 7.2 -88.2 L 7.2 -99 Z" style="stroke:#2f6bff;fill:#2f6bff;stroke-linecap:butt;stroke-linejoin:miter;" /><text x="12.600000000000007" y="-117.39999999999999" dominant-baseline="ideographic" fill="#2f6bff" font-size="13" font-family="sans" text-anchor="middle"><tspan x="12.600000000000007" dy="13">I</tspan></text><circle cx="403.2" cy="-93.6" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><path d="M 403.20000000000005,-86.4 L 403.2,-86.4" style="stroke:#2f6bff;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 403.2 -77.6 L 397.8 -86.4 L 408.6 -86.4 Z" style="stroke:#2f6bff;fill:#2f6bff;stroke-linecap:butt;stroke-linejoin:miter;" /><text x="392.4000000000001" y="-94.0" dominant-baseline="central" fill="#2f6bff" font-size="13" font-family="sans" text-anchor="end"><tspan x="392.4000000000001" dy="13">I1</tspan></text><path d="M 468.0,-86.4 L 468,-86.4" style="stroke:#2f6bff;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 468 -77.6 L 462.6 -86.4 L 473.4 -86.4 Z" style="stroke:#2f6bff;fill:#2f6bff;stroke-linecap:butt;stroke-linejoin:miter;" /><text x="457.2" y="-94.0" dominant-baseline="central" fill="#2f6bff" font-size="13" font-family="sans" text-anchor="end"><tspan x="457.2" dy="13">I2</tspan></text><path d="M 532.8000000000001,-86.4 L 532.8,-86.4" style="stroke:#2f6bff;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 532.8 -77.6 L 527.4 -86.4 L 538.2 -86.4 Z" style="stroke:#2f6bff;fill:#2f6bff;stroke-linecap:butt;stroke-linejoin:miter;" /><text x="522.0" y="-94.0" dominant-baseline="central" fill="#2f6bff" font-size="13" font-family="sans" text-anchor="end"><tspan x="522.0" dy="13">I3</tspan></text><circle cx="468" cy="-93.6" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="403.2" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="468" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /></svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec2-chapter-summary') AND cs.slug = 'main'), 'c2-star-delta', '<svg width="588" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" viewBox="-17.529999999999998 -189.49999999999994 511.04 203.09999999999994"><path d="M 93.60000000000001,-162.0 L 131.395,-96.586 L 140.689,-98.49 L 128.105,-84.29 L 146.692,-88.1 L 134.108,-73.9 L 152.695,-77.71 L 140.111,-63.51 L 149.405,-65.414 L 187.2,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 187.20000000000002,-0.0 L 111.6,-0 L 108.6,9 L 102.6,-9 L 96.6,9 L 90.6,-9 L 84.6,9 L 78.6,-9 L 75.6,-0 L 0,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,-0.0 L 37.795,-65.414 L 31.503,-72.515 L 50.09,-68.705 L 37.506,-82.905 L 56.094,-79.095 L 43.51,-93.295 L 62.097,-89.485 L 55.805,-96.586 L 93.6,-162" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 381.59999999999997,-57.6 L 381.6,-93.6 L 372.6,-96.6 L 390.6,-102.6 L 372.6,-108.6 L 390.6,-114.6 L 372.6,-120.6 L 390.6,-126.6 L 381.6,-129.6 L 381.6,-165.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 381.59999999999997,-57.6 L 413.07,-38.234 L 420.342,-44.326 L 416.018,-25.852 L 430.562,-38.037 L 426.238,-19.563 L 440.782,-31.748 L 436.458,-13.274 L 443.73,-19.366 L 475.2,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 381.59999999999997,-57.6 L 350.13,-38.234 L 352.292,-28.997 L 337.748,-41.182 L 342.072,-22.707 L 327.528,-34.893 L 331.852,-16.418 L 317.308,-28.603 L 319.47,-19.366 L 288,0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><text x="151.30989992288133" y="-100.30349773322033" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="151.30989992288133" dy="13">Rc</tspan></text><text x="93.60000000000001" y="-25.600000000000012" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="93.60000000000001" dy="13">Ra</tspan></text><text x="35.89010007711867" y="-100.30349773322033" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="35.89010007711867" dy="13">Rb</tspan></text><text x="369.0" y="-124.6" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="369.0" dy="13">R1</tspan></text><text x="435.0036275633706" y="-52.530894790477255" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="435.0036275633706" dy="13">R2</tspan></text><text x="328.19637243662936" y="-52.53089479047724" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="328.19637243662936" dy="13">R3</tspan></text><circle cx="93.6" cy="-162" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="93.60000000000001" y="-181.29999999999998" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="93.60000000000001" dy="13">a</tspan></text><circle cx="187.2" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="193.5" y="-13.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="193.5" dy="13">b</tspan></text><circle cx="0" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="-6.3" y="-13.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="-6.3" dy="13">c</tspan></text><circle cx="381.6" cy="-165.6" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="381.59999999999997" y="-184.89999999999998" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="381.59999999999997" dy="13">a</tspan></text><circle cx="475.2" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="481.5" y="-13.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="481.5" dy="13">b</tspan></text><circle cx="288" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="281.7" y="-13.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="281.7" dy="13">c</tspan></text><circle cx="381.6" cy="-57.6" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /></svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec3-graph'), 1, 'Network graph and number of equations', 'Before writing equations for a circuit, count how many you need. Too few and you can''t solve it; too many and you waste time in an exam with no calculator.
 
 The trick is to forget what each element is and keep only the shape: dots for nodes, lines for branches. That shape (the graph) tells you exactly how many KCL and KVL equations are independent.
@@ -16167,7 +17989,7 @@ The minus sign means 4.4 A actually flows **down** into the 8 V source''s + term
     VALUES (subj, tid, 'NUMERICAL', 'What are $Vo$ and $i$ respectively in the circuit shown below?', 'What are $V_o$ and $i$ respectively in the circuit shown below?
 
 ![Figure](fig:q-ese2026-102)
-', '**Idea used:** KVL in a single loop with a dependent source — see *Kirchhoff''s laws → KVL* (Example 8).
+', '**Idea used:** KVL in a single loop with a dependent source — see *Kirchhoff''s laws → KVL*.
 
 Take the loop current $i$ clockwise, as marked (left to right through the 4 Ω).
 
@@ -16194,7 +18016,7 @@ Step 3: put $V_o = -6i$: $16 - 10i + 12i = 0 \Rightarrow i = -8$ A, $V_o = -6(-8
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'What are $Vo$ and $i$ respectively in the circuit shown below?'), stem_md = 'What are $V_o$ and $i$ respectively in the circuit shown below?
 
 ![Figure](fig:q-ese2026-102)
-', solution_md = '**Idea used:** KVL in a single loop with a dependent source — see *Kirchhoff''s laws → KVL* (Example 8).
+', solution_md = '**Idea used:** KVL in a single loop with a dependent source — see *Kirchhoff''s laws → KVL*.
 
 Take the loop current $i$ clockwise, as marked (left to right through the 4 Ω).
 
@@ -16305,7 +18127,7 @@ The options give only magnitudes; the intended answer is 12.5 V. Strictly, with 
     VALUES (subj, tid, 'NUMERICAL', 'The equivalent resistance between the terminals A and B is Ω.', 'The equivalent resistance between the terminals A and B is ______ Ω.
 
 ![Figure](fig:q-gate2017-s1-19)
-', '**Idea used:** name the nodes, watch the crossing, then series–parallel — see *Series and parallel → Finding the equivalent resistance* (Example 5).
+', '**Idea used:** name the nodes, watch the crossing, then series–parallel — see *Series and parallel → Finding the equivalent resistance*.
 
 Name the nodes: P (after the first 1 Ω), Q (after the 2 Ω), S (the whole bottom wire: every point on it is one node).
 
@@ -16327,7 +18149,7 @@ Trap: if you join the diagonals at the crossing you get 2.8 Ω.
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The equivalent resistance between the terminals A and B is Ω.'), stem_md = 'The equivalent resistance between the terminals A and B is ______ Ω.
 
 ![Figure](fig:q-gate2017-s1-19)
-', solution_md = '**Idea used:** name the nodes, watch the crossing, then series–parallel — see *Series and parallel → Finding the equivalent resistance* (Example 5).
+', solution_md = '**Idea used:** name the nodes, watch the crossing, then series–parallel — see *Series and parallel → Finding the equivalent resistance*.
 
 Name the nodes: P (after the first 1 Ω), Q (after the 2 Ω), S (the whole bottom wire: every point on it is one node).
 
@@ -16425,7 +18247,7 @@ The two 10 Ω resistors are in parallel: 5 Ω. This is in series with $R$: $R + 
     VALUES (subj, tid, 'NUMERICAL', 'What is the potential drop across the 80 Ω resistor in the figure?', 'What is the potential drop across the 80 Ω resistor in the figure?
 
 ![Figure](fig:q-ese2017-50)
-', '**Idea used:** voltage divider — see *Dividers → The voltage divider* (Example 1).
+', '**Idea used:** voltage divider — see *Dividers → The voltage divider*.
 
 $V_{80} = 25\times\dfrac{80}{80 + 20} = 25\times0.8 = 20$ V.
 
@@ -16437,7 +18259,7 @@ $V_{80} = 25\times\dfrac{80}{80 + 20} = 25\times0.8 = 20$ V.
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'What is the potential drop across the 80 Ω resistor in the figure?'), stem_md = 'What is the potential drop across the 80 Ω resistor in the figure?
 
 ![Figure](fig:q-ese2017-50)
-', solution_md = '**Idea used:** voltage divider — see *Dividers → The voltage divider* (Example 1).
+', solution_md = '**Idea used:** voltage divider — see *Dividers → The voltage divider*.
 
 $V_{80} = 25\times\dfrac{80}{80 + 20} = 25\times0.8 = 20$ V.
 
@@ -16471,7 +18293,7 @@ $V_{80} = 25\times\dfrac{80}{80 + 20} = 25\times0.8 = 20$ V.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A series circuit contains $n$ linear identical resistors each with a value of $R$ and the circuit is connected to a d.c. voltage source of $V$. If the...', 'A series circuit contains $n$ linear identical resistors each with a value of $R$ and the circuit is connected to a d.c. voltage source of $V$. If the values of all resistors are halved, then the voltage across each resistor will be
-', '**Idea used:** in a series circuit the voltage divides in the ratio of the resistances — see *Dividers* (Example 2) and *Series and parallel → Series connection*.
+', '**Idea used:** in a series circuit the voltage divides in the ratio of the resistances — see *Dividers* and *Series and parallel → Series connection*.
 
 All $n$ resistors are equal, so each takes $\dfrac{V}{n}$. Halving every resistor keeps them equal: the share stays $V/n$. Only the current doubles (from $V/nR$ to $2V/nR$).
 
@@ -16479,7 +18301,7 @@ All $n$ resistors are equal, so each takes $\dfrac{V}{n}$. Halving every resisto
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-78', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A series circuit contains $n$ linear identical resistors each with a value of $R$ and the circuit is connected to a d.c. voltage source of $V$. If the...'), stem_md = 'A series circuit contains $n$ linear identical resistors each with a value of $R$ and the circuit is connected to a d.c. voltage source of $V$. If the values of all resistors are halved, then the voltage across each resistor will be
-', solution_md = '**Idea used:** in a series circuit the voltage divides in the ratio of the resistances — see *Dividers* (Example 2) and *Series and parallel → Series connection*.
+', solution_md = '**Idea used:** in a series circuit the voltage divides in the ratio of the resistances — see *Dividers* and *Series and parallel → Series connection*.
 
 All $n$ resistors are equal, so each takes $\dfrac{V}{n}$. Halving every resistor keeps them equal: the share stays $V/n$. Only the current doubles (from $V/nR$ to $2V/nR$).
 
@@ -16511,7 +18333,7 @@ All $n$ resistors are equal, so each takes $\dfrac{V}{n}$. Halving every resisto
     VALUES (subj, tid, 'NUMERICAL', 'In the portion of a circuit shown, if the heat generated in 5 Ω resistance is 10 calories per second, then heat generated by the 4 Ω resistance, in calories...', 'In the portion of a circuit shown, if the heat generated in 5 Ω resistance is 10 calories per second, then heat generated by the 4 Ω resistance, in calories per second, is ______.
 
 ![Figure](fig:q-gate2016-s1-17)
-', '**Idea used:** power ratios: parallel $P \propto 1/R$, series $P \propto R$ — see *Dividers → Using power ratios* (Example 6).
+', '**Idea used:** power ratios: parallel $P \propto 1/R$, series $P \propto R$ — see *Dividers → Using power ratios*.
 
 The 5 Ω and the (4 + 6) = 10 Ω branch are in parallel, so they have the same voltage. Power $\propto 1/R$: the 10 Ω branch takes $10\times\dfrac{5}{10} = 5$ cal/s.
 
@@ -16525,7 +18347,7 @@ Inside that branch, 4 Ω and 6 Ω are in series (same current), so power $\propt
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In the portion of a circuit shown, if the heat generated in 5 Ω resistance is 10 calories per second, then heat generated by the 4 Ω resistance, in calories...'), stem_md = 'In the portion of a circuit shown, if the heat generated in 5 Ω resistance is 10 calories per second, then heat generated by the 4 Ω resistance, in calories per second, is ______.
 
 ![Figure](fig:q-gate2016-s1-17)
-', solution_md = '**Idea used:** power ratios: parallel $P \propto 1/R$, series $P \propto R$ — see *Dividers → Using power ratios* (Example 6).
+', solution_md = '**Idea used:** power ratios: parallel $P \propto 1/R$, series $P \propto R$ — see *Dividers → Using power ratios*.
 
 The 5 Ω and the (4 + 6) = 10 Ω branch are in parallel, so they have the same voltage. Power $\propto 1/R$: the 10 Ω branch takes $10\times\dfrac{5}{10} = 5$ cal/s.
 
@@ -16563,7 +18385,7 @@ Inside that branch, 4 Ω and 6 Ω are in series (same current), so power $\propt
     VALUES (subj, tid, 'NUMERICAL', 'In the circuit shown, what value of $R$ will result in $I = 4$ A?', 'In the circuit shown, what value of $R$ will result in $I = 4$ A?
 
 ![Figure](fig:q-ese2018-17)
-', '**Idea used:** work backwards with Ohm''s law, KCL and KVL — see *Dividers → Finding an unknown resistor* (Example 7).
+', '**Idea used:** work backwards with Ohm''s law, KCL and KVL — see *Dividers → Finding an unknown resistor*.
 
 Let the voltage across the parallel pair be $4R$. Current in 14 Ω $= 4R/14$. Source current $I_s = 4 + 4R/14$.
 
@@ -16577,7 +18399,7 @@ KVL: $100 = 12I_s + 4R = 48 + \dfrac{48R}{14} + 4R$ ⇒ $52 = R\times\dfrac{104}
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In the circuit shown, what value of $R$ will result in $I = 4$ A?'), stem_md = 'In the circuit shown, what value of $R$ will result in $I = 4$ A?
 
 ![Figure](fig:q-ese2018-17)
-', solution_md = '**Idea used:** work backwards with Ohm''s law, KCL and KVL — see *Dividers → Finding an unknown resistor* (Example 7).
+', solution_md = '**Idea used:** work backwards with Ohm''s law, KCL and KVL — see *Dividers → Finding an unknown resistor*.
 
 Let the voltage across the parallel pair be $4R$. Current in 14 Ω $= 4R/14$. Source current $I_s = 4 + 4R/14$.
 
@@ -16723,7 +18545,7 @@ The 1 Ω in series with the current source has no effect on the rest of the circ
     VALUES (subj, tid, 'NUMERICAL', 'What is the current through the 5 Ω resistance in the circuit shown?', 'What is the current through the 5 Ω resistance in the circuit shown?
 
 ![Figure](fig:q-ese2017-60)
-', '**Idea used:** source transformation turns the circuit into one loop — see *Source transformation* (Example 3).
+', '**Idea used:** source transformation turns the circuit into one loop — see *Source transformation*.
 
 - 5 A in parallel with 4 Ω → 20 V in series with 4 Ω (+ at the top).
 - 10 A in parallel with 6 Ω → 60 V in series with 6 Ω (+ at the top).
@@ -16742,7 +18564,7 @@ flowing through the 5 Ω from the right (10 A side) to the left.
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'What is the current through the 5 Ω resistance in the circuit shown?'), stem_md = 'What is the current through the 5 Ω resistance in the circuit shown?
 
 ![Figure](fig:q-ese2017-60)
-', solution_md = '**Idea used:** source transformation turns the circuit into one loop — see *Source transformation* (Example 3).
+', solution_md = '**Idea used:** source transformation turns the circuit into one loop — see *Source transformation*.
 
 - 5 A in parallel with 4 Ω → 20 V in series with 4 Ω (+ at the top).
 - 10 A in parallel with 6 Ω → 60 V in series with 6 Ω (+ at the top).
@@ -16785,7 +18607,7 @@ flowing through the 5 Ω from the right (10 A side) to the left.
     VALUES (subj, tid, 'NUMERICAL', 'For the network shown in the figure, the current flowing through the 5 Ω resistance will be', 'For the network shown in the figure, the current flowing through the 5 Ω resistance will be
 
 ![Figure](fig:q-ese2018-26)
-', '**Idea used:** source transformation, then the current divider with conductances — see *Source transformation* (Example 2) and *Dividers → The current divider* (Example 5).
+', '**Idea used:** source transformation, then the current divider with conductances — see *Source transformation* and *Dividers → The current divider*.
 
 - 15 V with 4 Ω in series → 3.75 A in parallel with 4 Ω.
 - Now all of these are between the top node and the bottom: 3.75 A and 6 A (both feeding the node), 4 Ω, 2 Ω and the 3 Ω + 5 Ω = 8 Ω path.
@@ -16801,7 +18623,7 @@ flowing through the 5 Ω from the right (10 A side) to the left.
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'For the network shown in the figure, the current flowing through the 5 Ω resistance will be'), stem_md = 'For the network shown in the figure, the current flowing through the 5 Ω resistance will be
 
 ![Figure](fig:q-ese2018-26)
-', solution_md = '**Idea used:** source transformation, then the current divider with conductances — see *Source transformation* (Example 2) and *Dividers → The current divider* (Example 5).
+', solution_md = '**Idea used:** source transformation, then the current divider with conductances — see *Source transformation* and *Dividers → The current divider*.
 
 - 15 V with 4 Ω in series → 3.75 A in parallel with 4 Ω.
 - Now all of these are between the top node and the bottom: 3.75 A and 6 A (both feeding the node), 4 Ω, 2 Ω and the 3 Ω + 5 Ω = 8 Ω path.
@@ -16841,7 +18663,7 @@ flowing through the 5 Ω from the right (10 A side) to the left.
     VALUES (subj, tid, 'NUMERICAL', 'What is the current through the 8 Ω resistance connected across terminals, M and N in the circuit?', 'What is the current through the 8 Ω resistance connected across terminals, M and N in the circuit?
 
 ![Figure](fig:q-ese2017-41)
-', '**Idea used:** Millman''s theorem (several "source + resistor" branches across the same two nodes) — see *Source transformation → Millman''s theorem* (Example 5).
+', '**Idea used:** Millman''s theorem (several "source + resistor" branches across the same two nodes) — see *Source transformation → Millman''s theorem*.
 
 Three branches between M and N: 8 V with 12 Ω, 2 V with 8 Ω (both + towards M), and 8 Ω alone.
 
@@ -16857,7 +18679,7 @@ Current in the middle 8 Ω: $2.75/8 \approx 0.34$ A, from M (higher) to N.
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'What is the current through the 8 Ω resistance connected across terminals, M and N in the circuit?'), stem_md = 'What is the current through the 8 Ω resistance connected across terminals, M and N in the circuit?
 
 ![Figure](fig:q-ese2017-41)
-', solution_md = '**Idea used:** Millman''s theorem (several "source + resistor" branches across the same two nodes) — see *Source transformation → Millman''s theorem* (Example 5).
+', solution_md = '**Idea used:** Millman''s theorem (several "source + resistor" branches across the same two nodes) — see *Source transformation → Millman''s theorem*.
 
 Three branches between M and N: 8 V with 12 Ω, 2 V with 8 Ω (both + towards M), and 8 Ω alone.
 
@@ -16953,7 +18775,7 @@ Current in the 1 Ω $= 2.25/1 = 2.25$ A.
     VALUES (subj, tid, 'NUMERICAL', 'The current $I$ flowing in the circuit shown below in amperes is .', 'The current $I$ flowing in the circuit shown below in amperes is ______.
 
 ![Figure](fig:q-gate2019-42)
-', '**Idea used:** source transformation of every branch (Millman) — see *Source transformation → Millman''s theorem* (Example 4).
+', '**Idea used:** source transformation of every branch (Millman) — see *Source transformation → Millman''s theorem*.
 
 Each battery branch becomes a current source $E/R$ in parallel with $R$:
 $200/50 = 160/40 = 100/25 = 80/20 = 4$ A. Total current into the top wire: 16 A.
@@ -16972,7 +18794,7 @@ Traps: 16 A is the total source current; 5.93 A forgets the plain 20 Ω in the c
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The current $I$ flowing in the circuit shown below in amperes is .'), stem_md = 'The current $I$ flowing in the circuit shown below in amperes is ______.
 
 ![Figure](fig:q-gate2019-42)
-', solution_md = '**Idea used:** source transformation of every branch (Millman) — see *Source transformation → Millman''s theorem* (Example 4).
+', solution_md = '**Idea used:** source transformation of every branch (Millman) — see *Source transformation → Millman''s theorem*.
 
 Each battery branch becomes a current source $E/R$ in parallel with $R$:
 $200/50 = 160/40 = 100/25 = 80/20 = 4$ A. Total current into the top wire: 16 A.
@@ -17015,7 +18837,7 @@ Traps: 16 A is the total source current; 5.93 A forgets the plain 20 Ω in the c
     VALUES (subj, tid, 'NUMERICAL', 'In Fig., $Ra$, $Rb$ and $Rc$ are 20 Ω, 10 Ω and 10 Ω respectively. The resistances $R1$, $R2$ and $R3$ in Ω of an equivalent star-connection are', 'In Fig., $R_a$, $R_b$ and $R_c$ are 20 Ω, 10 Ω and 10 Ω respectively. The resistances $R_1$, $R_2$ and $R_3$ in Ω of an equivalent star-connection are
 
 ![Figure](fig:q-gate2004-33)
-', '**Idea used:** delta to star — see *Star–delta* (Example 1).
+', '**Idea used:** delta to star — see *Star–delta*.
 
 In the figure, $R_a$ is opposite node a (between b and c), $R_b$ between a and c, $R_c$ between a and b. Sum $= 40$ Ω.
 
@@ -17031,7 +18853,7 @@ In the figure, $R_a$ is opposite node a (between b and c), $R_b$ between a and c
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In Fig., $Ra$, $Rb$ and $Rc$ are 20 Ω, 10 Ω and 10 Ω respectively. The resistances $R1$, $R2$ and $R3$ in Ω of an equivalent star-connection are'), stem_md = 'In Fig., $R_a$, $R_b$ and $R_c$ are 20 Ω, 10 Ω and 10 Ω respectively. The resistances $R_1$, $R_2$ and $R_3$ in Ω of an equivalent star-connection are
 
 ![Figure](fig:q-gate2004-33)
-', solution_md = '**Idea used:** delta to star — see *Star–delta* (Example 1).
+', solution_md = '**Idea used:** delta to star — see *Star–delta*.
 
 In the figure, $R_a$ is opposite node a (between b and c), $R_b$ between a and c, $R_c$ between a and b. Sum $= 40$ Ω.
 
@@ -17119,7 +18941,7 @@ In general, multiplying every resistance in a network by $k$ multiplies every eq
     VALUES (subj, tid, 'NUMERICAL', 'The current through the 2 kΩ resistance in the circuit shown is', 'The current through the 2 kΩ resistance in the circuit shown is
 
 ![Figure](fig:q-gate2009-7)
-', '**Idea used:** balanced bridge — see *Bridges and symmetry* (Example 2).
+', '**Idea used:** balanced bridge — see *Bridges and symmetry*.
 
 The four arms are all 1 kΩ, so $1\times1 = 1\times1$: the bridge is balanced. C and D are at the same potential, and the middle 2 kΩ carries **no current**, whatever its value.
 
@@ -17129,7 +18951,7 @@ The four arms are all 1 kΩ, so $1\times1 = 1\times1$: the bridge is balanced. C
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The current through the 2 kΩ resistance in the circuit shown is'), stem_md = 'The current through the 2 kΩ resistance in the circuit shown is
 
 ![Figure](fig:q-gate2009-7)
-', solution_md = '**Idea used:** balanced bridge — see *Bridges and symmetry* (Example 2).
+', solution_md = '**Idea used:** balanced bridge — see *Bridges and symmetry*.
 
 The four arms are all 1 kΩ, so $1\times1 = 1\times1$: the bridge is balanced. C and D are at the same potential, and the middle 2 kΩ carries **no current**, whatever its value.
 
@@ -17163,7 +18985,7 @@ The four arms are all 1 kΩ, so $1\times1 = 1\times1$: the bridge is balanced. C
     VALUES (subj, tid, 'NUMERICAL', 'All resistances of the following circuit are of magnitude 10 Ω. The equivalent resistance between the terminals A and B of the circuit is', 'All resistances of the following circuit are of magnitude 10 Ω. The equivalent resistance between the terminals A and B of the circuit is
 
 ![Figure](fig:q-apdcl2023-37)
-', '**Idea used:** balanced bridge — see *Bridges and symmetry* (Example 1).
+', '**Idea used:** balanced bridge — see *Bridges and symmetry*.
 
 Four equal arms: balanced, so the middle resistor carries no current and can be removed.
 
@@ -17175,7 +18997,7 @@ $R_{AB} = (10 + 10) \parallel (10 + 10) = 20 \parallel 20 = 10$ Ω.
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'All resistances of the following circuit are of magnitude 10 Ω. The equivalent resistance between the terminals A and B of the circuit is'), stem_md = 'All resistances of the following circuit are of magnitude 10 Ω. The equivalent resistance between the terminals A and B of the circuit is
 
 ![Figure](fig:q-apdcl2023-37)
-', solution_md = '**Idea used:** balanced bridge — see *Bridges and symmetry* (Example 1).
+', solution_md = '**Idea used:** balanced bridge — see *Bridges and symmetry*.
 
 Four equal arms: balanced, so the middle resistor carries no current and can be removed.
 
@@ -17269,7 +19091,7 @@ $R_{AB} = 20 \parallel 20 = 10$ Ω.
     VALUES (subj, tid, 'NUMERICAL', 'What is the value of $V{AB}$ in the network shown in the figure?', 'What is the value of $V_{AB}$ in the network shown in the figure?
 
 ![Figure](fig:q-ese2024-51)
-', '**Idea used:** voltage between the middle points of an unbalanced bridge — see *Bridges and symmetry* (Example 4).
+', '**Idea used:** voltage between the middle points of an unbalanced bridge — see *Bridges and symmetry*.
 
 The 10 V source is across the top and bottom corners. A is the left corner (between 10 Ω above and 20 Ω below); B is the right corner (between 30 Ω above and 40 Ω below). A and B are open terminals, so each side is a plain divider. With the bottom corner at 0 V:
 
@@ -17285,7 +19107,7 @@ The 10 V source is across the top and bottom corners. A is the left corner (betw
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'What is the value of $V{AB}$ in the network shown in the figure?'), stem_md = 'What is the value of $V_{AB}$ in the network shown in the figure?
 
 ![Figure](fig:q-ese2024-51)
-', solution_md = '**Idea used:** voltage between the middle points of an unbalanced bridge — see *Bridges and symmetry* (Example 4).
+', solution_md = '**Idea used:** voltage between the middle points of an unbalanced bridge — see *Bridges and symmetry*.
 
 The 10 V source is across the top and bottom corners. A is the left corner (between 10 Ω above and 20 Ω below); B is the right corner (between 30 Ω above and 40 Ω below). A and B are open terminals, so each side is a plain divider. With the bottom corner at 0 V:
 
@@ -17325,7 +19147,7 @@ The 10 V source is across the top and bottom corners. A is the left corner (betw
     VALUES (subj, tid, 'NUMERICAL', 'The current $i$ (in Ampere) in the 2 Ω resistor of the given network is .', 'The current $i$ (in Ampere) in the 2 Ω resistor of the given network is ______.
 
 ![Figure](fig:q-gate2015-s2-29)
-', '**Idea used:** symmetry (equal potentials) — see *Bridges and symmetry* (Example 5).
+', '**Idea used:** symmetry (equal potentials) — see *Bridges and symmetry*.
 
 Call the left corners L+ (top, 5 V) and L− (bottom, 0 V). Each right corner is joined to **both** left corners by one 1 Ω each (top-right: by the top side to L+ and by a diagonal to L−; bottom-right: by the bottom side to L− and by the other diagonal to L+). The diagonals cross without joining.
 
@@ -17339,7 +19161,7 @@ $i = 0$.
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The current $i$ (in Ampere) in the 2 Ω resistor of the given network is .'), stem_md = 'The current $i$ (in Ampere) in the 2 Ω resistor of the given network is ______.
 
 ![Figure](fig:q-gate2015-s2-29)
-', solution_md = '**Idea used:** symmetry (equal potentials) — see *Bridges and symmetry* (Example 5).
+', solution_md = '**Idea used:** symmetry (equal potentials) — see *Bridges and symmetry*.
 
 Call the left corners L+ (top, 5 V) and L− (bottom, 0 V). Each right corner is joined to **both** left corners by one 1 Ω each (top-right: by the top side to L+ and by a diagonal to L−; bottom-right: by the bottom side to L− and by the other diagonal to L+). The diagonals cross without joining.
 

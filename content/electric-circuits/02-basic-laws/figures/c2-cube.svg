@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="650" viewBox="0 0 650 340">
+<line x1="50.0" y1="250.0" x2="180.0" y2="250.0" stroke="#2f6bff" stroke-width="2.6"/>
+<line x1="50.0" y1="250.0" x2="50.0" y2="120.0" stroke="#2f6bff" stroke-width="2.6"/>
+<line x1="50.0" y1="250.0" x2="120.0" y2="190.0" stroke="#2f6bff" stroke-width="2.6" stroke-dasharray="6 4"/>
+<line x1="180.0" y1="250.0" x2="180.0" y2="120.0" stroke="#8e4ec6" stroke-width="2.6"/>
+<line x1="180.0" y1="250.0" x2="250.0" y2="190.0" stroke="#8e4ec6" stroke-width="2.6"/>
+<line x1="50.0" y1="120.0" x2="180.0" y2="120.0" stroke="#8e4ec6" stroke-width="2.6"/>
+<line x1="50.0" y1="120.0" x2="120.0" y2="60.0" stroke="#8e4ec6" stroke-width="2.6"/>
+<line x1="120.0" y1="190.0" x2="120.0" y2="60.0" stroke="#8e4ec6" stroke-width="2.6" stroke-dasharray="6 4"/>
+<line x1="120.0" y1="190.0" x2="250.0" y2="190.0" stroke="#8e4ec6" stroke-width="2.6" stroke-dasharray="6 4"/>
+<line x1="120.0" y1="60.0" x2="250.0" y2="60.0" stroke="#d9822b" stroke-width="2.6"/>
+<line x1="250.0" y1="190.0" x2="250.0" y2="60.0" stroke="#d9822b" stroke-width="2.6"/>
+<line x1="180.0" y1="120.0" x2="250.0" y2="60.0" stroke="#d9822b" stroke-width="2.6"/>
+<circle cx="180.0" cy="250.0" r="6" fill="#2f6bff"/>
+<circle cx="50.0" cy="120.0" r="6" fill="#2f6bff"/>
+<circle cx="120.0" cy="190.0" r="6" fill="#2f6bff"/>
+<circle cx="120.0" cy="60.0" r="6" fill="#d9822b"/>
+<circle cx="250.0" cy="190.0" r="6" fill="#d9822b"/>
+<circle cx="180.0" cy="120.0" r="6" fill="#d9822b"/>
+<circle cx="50.0" cy="250.0" r="6" fill="currentColor"/>
+<circle cx="250.0" cy="60.0" r="6" fill="currentColor"/>
+<text x="38.0" y="262.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">A</text>
+<text x="262.0" y="48.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">B</text>
+<text x="115.0" y="268.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">I/3</text>
+<text x="115.0" y="108.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">I/6</text>
+<text x="264.0" y="125.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#d9822b">I/3</text>
+<text x="150.0" y="290.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">every edge is a resistor R</text>
+<text x="150.0" y="308.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">blue corners: one potential</text>
+<text x="150.0" y="326.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">orange corners: one potential</text>
+<line x1="330.0" y1="150.0" x2="345.0" y2="150.0" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="345.0,150.0 350.4,156.0 355.8,144.0 361.2,156.0 366.7,144.0 372.1,156.0 377.5,144.0 382.9,156.0 388.3,144.0 393.8,156.0 399.2,144.0 404.6,156.0 410.0,150.0" fill="none" stroke="#2f6bff" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="410.0" y1="150.0" x2="425.0" y2="150.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="377.5" y="126.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">R/3</text>
+<text x="377.5" y="174.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">3 edges in ||</text>
+<line x1="425.0" y1="150.0" x2="440.0" y2="150.0" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="440.0,150.0 445.4,156.0 450.8,144.0 456.2,156.0 461.7,144.0 467.1,156.0 472.5,144.0 477.9,156.0 483.3,144.0 488.8,156.0 494.2,144.0 499.6,156.0 505.0,150.0" fill="none" stroke="#8e4ec6" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="505.0" y1="150.0" x2="520.0" y2="150.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="472.5" y="126.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="bold">R/6</text>
+<text x="472.5" y="174.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">6 edges in ||</text>
+<line x1="520.0" y1="150.0" x2="535.0" y2="150.0" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="535.0,150.0 540.4,156.0 545.8,144.0 551.2,156.0 556.7,144.0 562.1,156.0 567.5,144.0 572.9,156.0 578.3,144.0 583.8,156.0 589.2,144.0 594.6,156.0 600.0,150.0" fill="none" stroke="#d9822b" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="600.0" y1="150.0" x2="615.0" y2="150.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="567.5" y="126.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">R/3</text>
+<text x="567.5" y="174.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">3 edges in ||</text>
+<circle cx="330.0" cy="150.0" r="5" fill="currentColor"/>
+<text x="330.0" y="104.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A</text>
+<circle cx="425.0" cy="150.0" r="5" fill="#2f6bff"/>
+<text x="425.0" y="196.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">blue</text>
+<circle cx="520.0" cy="150.0" r="5" fill="#d9822b"/>
+<text x="520.0" y="196.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">orange</text>
+<circle cx="615.0" cy="150.0" r="5" fill="currentColor"/>
+<text x="615.0" y="104.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B</text>
+<text x="472.0" y="236.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">R_AB = R/3 + R/6 + R/3 = 5R/6</text>
+<text x="472.0" y="60.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">join equal-potential corners:</text>
+</svg>
