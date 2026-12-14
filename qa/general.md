@@ -10,7 +10,8 @@ Improve the underlined part: Rita and Ravi are staying with some friends who **a
 
 **Problem found:** the portal does not show which part is underlined (the underline was lost when the question was typed in).
 From the options, the underlined part must be **"are owning"**. The same problem affects all 4 "Improve the underlined part"
-questions in `content/general-studies/02-english-grammar/questions-gs.yml` (APGCL 2023 Paper II Q5 and 3 more).
+questions in `content/general-studies/02-english-grammar/questions-gs.yml` (APGCL 2023 Paper II Q5 to Q8).
+**Fixed 14 Dec 2026:** the underlined part is now shown in bold. Worked out from the options (each option replaces exactly that part); the original paper is only on the owner's PC, so not yet checked against it.
 
 ### 1. Simple picture
 Some verbs are **actions**: you can be *in the middle* of doing them (running, eating, staying).

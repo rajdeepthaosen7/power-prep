@@ -19323,13 +19323,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
   IF qid IS NULL THEN
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', 'Improve the underlined part: Rita and Ravi are staying with some friends who are owning a farm.', 'Improve the underlined part: Rita and Ravi are staying with some friends who are owning a farm.
+    VALUES (subj, tid, 'THEORY', 'Improve the underlined part (shown in bold): Rita and Ravi are staying with some friends who are owning a farm.', 'Improve the underlined part (shown in bold): Rita and Ravi are staying with some friends who **are owning** a farm.
 ', '**Idea:** *Own* is a **stative verb** — no -ing form: friends who **own** a farm.
 
 **Also remember:** know, believe, belong, contain are stative too.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-5', 'PYQ') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Improve the underlined part: Rita and Ravi are staying with some friends who are owning a farm.'), stem_md = 'Improve the underlined part: Rita and Ravi are staying with some friends who are owning a farm.
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Improve the underlined part (shown in bold): Rita and Ravi are staying with some friends who are owning a farm.'), stem_md = 'Improve the underlined part (shown in bold): Rita and Ravi are staying with some friends who **are owning** a farm.
 ', solution_md = '**Idea:** *Own* is a **stative verb** — no -ing form: friends who **own** a farm.
 
 **Also remember:** know, believe, belong, contain are stative too.
@@ -19357,13 +19357,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
   IF qid IS NULL THEN
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', 'Improve the underlined part: He would surely assist me if I had requested him to do so.', 'Improve the underlined part: He would surely assist me if I had requested him to do so.
+    VALUES (subj, tid, 'THEORY', 'Improve the underlined part (shown in bold): He would surely assist me if I had requested him to do so.', 'Improve the underlined part (shown in bold): He **would surely assist me** if I had requested him to do so.
 ', '**Idea:** If + **had** + V3 (third conditional) → **would have** + V3.
 
 **Also remember:** second conditional: if + past → would + verb.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-6', 'PYQ') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Improve the underlined part: He would surely assist me if I had requested him to do so.'), stem_md = 'Improve the underlined part: He would surely assist me if I had requested him to do so.
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Improve the underlined part (shown in bold): He would surely assist me if I had requested him to do so.'), stem_md = 'Improve the underlined part (shown in bold): He **would surely assist me** if I had requested him to do so.
 ', solution_md = '**Idea:** If + **had** + V3 (third conditional) → **would have** + V3.
 
 **Also remember:** second conditional: if + past → would + verb.
@@ -19391,13 +19391,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
   IF qid IS NULL THEN
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', 'Improve the underlined part: As soon as Gautam arrived in home, he knew that something was wrong.', 'Improve the underlined part: As soon as Gautam arrived in home, he knew that something was wrong.
+    VALUES (subj, tid, 'THEORY', 'Improve the underlined part (shown in bold): As soon as Gautam arrived in home, he knew that something was wrong.', 'Improve the underlined part (shown in bold): As soon as Gautam **arrived in home**, he knew that something was wrong.
 ', '**Idea:** *Home* after arrive/reach/go takes **no preposition**: arrived home.
 
 **Also remember:** arrive at a place, arrive in a city.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-7', 'PYQ') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Improve the underlined part: As soon as Gautam arrived in home, he knew that something was wrong.'), stem_md = 'Improve the underlined part: As soon as Gautam arrived in home, he knew that something was wrong.
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Improve the underlined part (shown in bold): As soon as Gautam arrived in home, he knew that something was wrong.'), stem_md = 'Improve the underlined part (shown in bold): As soon as Gautam **arrived in home**, he knew that something was wrong.
 ', solution_md = '**Idea:** *Home* after arrive/reach/go takes **no preposition**: arrived home.
 
 **Also remember:** arrive at a place, arrive in a city.
@@ -19425,13 +19425,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
   IF qid IS NULL THEN
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', 'Improve the underlined part: The thief stole the cycle which he bought yesterday.', 'Improve the underlined part: The thief stole the cycle which he bought yesterday.
+    VALUES (subj, tid, 'THEORY', 'Improve the underlined part (shown in bold): The thief stole the cycle which he bought yesterday.', 'Improve the underlined part (shown in bold): The thief stole the cycle **which he bought yesterday**.
 ', '**Idea:** Buying came **before** stealing → **past perfect**: that he **had bought**.
 
 **Also remember:** the earlier of two past actions takes had + V3.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-gs-2023-8', 'PYQ') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Improve the underlined part: The thief stole the cycle which he bought yesterday.'), stem_md = 'Improve the underlined part: The thief stole the cycle which he bought yesterday.
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Improve the underlined part (shown in bold): The thief stole the cycle which he bought yesterday.'), stem_md = 'Improve the underlined part (shown in bold): The thief stole the cycle **which he bought yesterday**.
 ', solution_md = '**Idea:** Buying came **before** stealing → **past perfect**: that he **had bought**.
 
 **Also remember:** the earlier of two past actions takes had + V3.

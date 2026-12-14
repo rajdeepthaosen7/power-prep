@@ -21,16 +21,16 @@ P(GR, G, 3, "gs-en-sentence", "Complete the sentence: The teacher was ___ by her
 P(GR, G, 4, "gs-en-sentence", "Complete the sentence: One ___ the new scheme is that it might actually ___ those applicants that it was intended to encourage.",
   ["feature of, attract", "problem with, induce", "highlight of, stimulate", "drawback of, daunt"], "D",
   "Putting off the very people it should encourage = **daunt**; that is a **drawback**.", "daunt = discourage.")
-P(GR, G, 5, "gs-en-agreement-tense", "Improve the underlined part: Rita and Ravi are staying with some friends who are owning a farm.",
+P(GR, G, 5, "gs-en-agreement-tense", "Improve the underlined part (shown in bold): Rita and Ravi are staying with some friends who **are owning** a farm.",
   ["will be owning", "own", "has been owning", "has owned"], "B",
   "*Own* is a **stative verb** — no -ing form: friends who **own** a farm.", "know, believe, belong, contain are stative too.")
-P(GR, G, 6, "gs-en-conditionals", "Improve the underlined part: He would surely assist me if I had requested him to do so.",
+P(GR, G, 6, "gs-en-conditionals", "Improve the underlined part (shown in bold): He **would surely assist me** if I had requested him to do so.",
   ["would have surely assisted me", "would surely assisted me", "will have surely assisted me", "will be assisting me"], "A",
   "If + **had** + V3 (third conditional) → **would have** + V3.", "second conditional: if + past → would + verb.")
-P(GR, G, 7, "gs-en-prepositions", "Improve the underlined part: As soon as Gautam arrived in home, he knew that something was wrong.",
+P(GR, G, 7, "gs-en-prepositions", "Improve the underlined part (shown in bold): As soon as Gautam **arrived in home**, he knew that something was wrong.",
   ["arrived by home", "arrived home", "arrive home", "arrives at home"], "B",
   "*Home* after arrive/reach/go takes **no preposition**: arrived home.", "arrive at a place, arrive in a city.")
-P(GR, G, 8, "gs-en-agreement-tense", "Improve the underlined part: The thief stole the cycle which he bought yesterday.",
+P(GR, G, 8, "gs-en-agreement-tense", "Improve the underlined part (shown in bold): The thief stole the cycle **which he bought yesterday**.",
   ["that he bought yesterday", "that he was bought yesterday", "that he has bought yesterday", "that he had bought yesterday"], "D",
   "Buying came **before** stealing → **past perfect**: that he **had bought**.", "the earlier of two past actions takes had + V3.")
 P(GR, G, 9, "gs-en-sentence", "Rearrange: Our body takes in many toxins from — P: we eat, and we must have / Q: a process of purging these impurities / R: the atmosphere and the food",
