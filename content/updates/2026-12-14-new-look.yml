@@ -1,0 +1,11 @@
+title: The whole site now has the study board's look
+lines:
+  - Every page uses the same clean GitLab-style look, in day and night mode. Lessons keep a comfortable reading width.
+  - Small fixes after the change, like one date style, a heading on Progress and a blue Continue bar.
+links:
+  - page: /today
+    label: Today
+  - page: /dashboard
+    label: Progress
+prs: [80]
+web_prs: [23, 24]
