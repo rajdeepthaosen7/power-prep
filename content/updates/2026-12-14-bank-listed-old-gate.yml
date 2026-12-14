@@ -1,0 +1,8 @@
+title: Old GATE questions now each have a number in the Question bank
+lines:
+  - 190 questions from the old GATE papers (1992 to 2006) that are not written yet, mostly because of a figure or a misprint in our copy, now each have their own item number, subject and topic. They show as "Listed, not written" instead of "Not in portal".
+  - Only 4 old GATE questions are still not in the portal, each with its reason on the Question bank page.
+links:
+  - page: /bank
+    label: Question bank
+prs: [91]

@@ -1,7 +1,12 @@
 #!/usr/bin/env python3
 """content/bank/bank.yml -> src/main/resources/db/migration/R__content_zzzzz_bank.sql (tables bank_paper, bank_gap).
 
-The SQL runs after every other content file (its name sorts last), so every source code it names already exists."""
+The SQL runs after every other content file (its name sorts last), so every source code it names already exists.
+
+A gap with a topic (and a one-line summary) also gets its own question row: status TAGGED, no content_key, with a
+question_source row for its paper and question number. So it has an item number and shows as "Listed, not written"
+instead of "Not in portal". The row is made only when that paper question has no row yet. When the question is later
+written in content/gate-papers, build_papers.py finds this row by the same paper and number and makes it READY."""
 import pathlib, yaml
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
@@ -13,6 +18,31 @@ WHY = {"FIGURE", "MISPRINT", "TWO_ANSWERS", "MATHS", "CALCULATOR", "NOT_IN_COPY"
 
 def q(v):
     return "NULL" if v is None else "'" + str(v).replace("'", "''") + "'"
+
+
+def listed_row(key, g):
+    """SQL that gives a tagged gap its own TAGGED question row, once. A row made here earlier only has its topic and
+    summary brought up to date; a row that is written (READY) or came from anywhere else is left alone."""
+    topic, summary = g.get("topic"), str(g.get("summary") or "").strip()
+    assert topic and summary, f"gap {key} needs both topic and summary"
+    assert "${" not in summary and len(summary) <= 200, f"bad summary {key}"
+    where = f"s.code = {q(key[0])} AND qs.q_no = {q(key[1])}"
+    return "\n".join([
+        "DO $$ DECLARE qid int; tid int; subj int; BEGIN",
+        f"  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = {q(topic)} ORDER BY t.id LIMIT 1;",
+        f"  IF tid IS NULL THEN RAISE EXCEPTION 'bank gap {key[0]} {key[1]}: unknown topic {topic}'; END IF;",
+        f"  SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE {where};",
+        "  IF qid IS NULL THEN",
+        "    INSERT INTO question(subject_id, topic_id, summary, status, origin)",
+        f"    VALUES (subj, tid, {q(summary)}, 'TAGGED', 'PYQ') RETURNING id INTO qid;",
+        "    INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary)",
+        f"    SELECT id, {q(key[1])}, qid, {g['marks']}, TRUE FROM source WHERE code = {q(key[0])};",
+        "  ELSE",
+        f"    UPDATE question SET subject_id = subj, topic_id = tid, summary = {q(summary)}, updated_at = now()",
+        "    WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'",
+        f"      AND (topic_id, summary) IS DISTINCT FROM (tid, {q(summary)});",
+        "  END IF;",
+        "END $$;"])
 
 
 def build_sql(data):
@@ -29,7 +59,7 @@ def build_sql(data):
         lines.append("INSERT INTO bank_paper(source_id, file_ref, total, note) SELECT id, "
                      f"{q(p['file'])}, {'NULL' if total is None else total}, {q(p.get('note', ''))} "
                      f"FROM source WHERE code = {q(p['source'])};")
-    seen = set()
+    seen, listed = set(), []
     for g in gaps:
         key = (g["source"], str(g["q"]))
         assert key not in seen, f"duplicate gap {key}"
@@ -39,11 +69,14 @@ def build_sql(data):
         assert g.get("marks") in (1, 1.5, 2), f"bad marks {g}"
         lines.append("INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, "
                      f"{q(key[1])}, {g['marks']}, {q(g['why'])}, {q(g['reason'])} FROM source WHERE code = {q(key[0])};")
+        if g.get("topic") or g.get("summary"):
+            listed.append(listed_row(key, g))
+    lines += listed
     lines.append("DO $$ BEGIN IF (SELECT count(*) FROM bank_paper) <> %d OR (SELECT count(*) FROM bank_gap) <> %d THEN "
                  "RAISE EXCEPTION 'bank.yml names a source code that is not in the source table'; END IF; END $$;"
                  % (len(papers), len(gaps)))
     OUT.write_text("\n".join(lines) + "\n")
-    print(f"wrote {OUT.relative_to(ROOT)}: {len(papers)} papers, {len(gaps)} gaps")
+    print(f"wrote {OUT.relative_to(ROOT)}: {len(papers)} papers, {len(gaps)} gaps, {len(listed)} with their own row")
 
 
 
