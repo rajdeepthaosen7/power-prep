@@ -1,0 +1,9 @@
+title: About 30 repeated questions removed
+deployed: 2026-12-12 22:16
+lines:
+  - Questions that showed up twice in Study, PYQ and the crash mocks now show once, in the right chapter.
+  - The copy that stays lists both its sources, and your earlier answers moved to it.
+links:
+  - page: /pyq
+    label: PYQ
+prs: [12]

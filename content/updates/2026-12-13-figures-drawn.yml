@@ -1,0 +1,9 @@
+title: Figures drawn for 123 questions
+deployed: 2026-12-13 00:47
+lines:
+  - 123 questions that described their circuit or graph only in words now show the figure, drawn from the original paper.
+  - This covers the GATE EE 1992 to 2006 papers and 48 questions in the chapter banks. They work in day and night mode and on a phone.
+links:
+  - page: /pyq
+    label: PYQ (GATE papers)
+prs: [13, 14, 15, 16, 17]

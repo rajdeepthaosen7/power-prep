@@ -131,6 +131,13 @@ by writing the questions in chapter YAML with their GATE `sources`.
 - Any change to an endpoint: run `tools/golden/golden.py` with the old and the new jar (fresh copy of a snapshot DB,
   90 scripted calls incl. writes) and `cmp.py`; only intended differences may show. `mvn package` runs the unit tests.
 
+## What's new log (owner, 14 Dec 2026)
+- Every PR that changes the live site adds one entry file in `content/updates/` and rebuilds `R__site_updates.sql` with
+  `python3 content/tools/build_updates.py`. Format and rules: `content/updates/README.md`. A PR check enforces it.
+- Write the entry for the owner: plain, simple English, what he will see, with links to the changed chapters/lessons.
+- The site shows it on `/updates` (bell in the top bar with the unseen count). API: `GET /api/updates`,
+  `GET /api/updates/unseen`, `POST /api/updates/seen` (package `updates`).
+
 ## Content and data
 - All questions, solutions, notes and tags live in Postgres, served by the Java API. The frontend only displays.
 - Content is added through versioned files in the repo: `content/<subject>/chapters.yml`, chapter folders with

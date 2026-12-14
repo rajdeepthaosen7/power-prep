@@ -1,0 +1,30 @@
+# Every pull request that changes the live site adds one What's new entry (content/updates/*.yml), and the generated
+# R__site_updates.sql must match the entry files. Add the label "no-update-entry" to skip the first check
+# (for example a PR that only changes tests or docs under content/).
+name: What's new entry
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+permissions:
+  contents: read
+jobs:
+  entry:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: The PR adds an entry in content/updates
+        if: ${{ !contains(github.event.pull_request.labels.*.name, 'no-update-entry') }}
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          changed=$(git diff --name-only "$BASE"...HEAD)
+          if ! echo "$changed" | grep -qE '^(src/main/|content/)'; then echo "Nothing on the live site changes."; exit 0; fi
+          if echo "$changed" | grep -qE '^content/updates/[^/]+\.yml$'; then echo "Entry found."; exit 0; fi
+          echo "::error::This PR changes the site but adds no What's new entry. Add content/updates/YYYY-MM-DD-short-name.yml (see content/updates/README.md) and run python3 content/tools/build_updates.py, or add the label no-update-entry."
+          exit 1
+      - name: R__site_updates.sql is up to date
+        run: |
+          python3 -m pip install --quiet pyyaml
+          python3 content/tools/build_updates.py
+          git diff --exit-code src/main/resources/db/migration/R__site_updates.sql || { echo "::error::Run python3 content/tools/build_updates.py and commit R__site_updates.sql"; exit 1; }

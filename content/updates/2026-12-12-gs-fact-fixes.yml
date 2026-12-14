@@ -1,0 +1,8 @@
+title: "Paper II: four facts corrected"
+deployed: 2026-12-12 19:31
+lines:
+  - Four facts in the General Studies notes were wrong or out of date and are now fixed (first Assamese Sahitya Akademi winner, number of national parks in Assam, Bhut Jolokia GI tag, the Degana lithium claim).
+links:
+  - chapter: general-studies/assam-gk
+  - chapter: general-studies/static-gk
+prs: [8]

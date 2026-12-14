@@ -1,0 +1,16 @@
+title: Control Systems notes rewritten, all 7 chapters
+deployed: 2026-12-13 13:06
+lines:
+  - Every result is now worked out from where it comes from, with 155 new pictures.
+  - New lesson in chapter 7 on the stability of discrete-time systems.
+links:
+  - lesson: control-systems/state-space/ct7-discrete
+    label: "New lesson: Stability of discrete-time systems"
+  - chapter: control-systems/control-basics
+  - chapter: control-systems/time-response
+  - chapter: control-systems/stability-routh
+  - chapter: control-systems/root-locus
+  - chapter: control-systems/frequency-response
+  - chapter: control-systems/compensators-controllers
+  - chapter: control-systems/state-space
+prs: [36, 37, 38, 39, 40, 41, 42]

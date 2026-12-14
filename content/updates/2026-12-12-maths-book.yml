@@ -1,0 +1,17 @@
+title: GATE maths book, all 7 chapters
+deployed: 2026-12-12 19:30
+lines:
+  - Engineering Maths for GATE is now a separate book, with its own page and a Maths link in the top menu.
+  - Each chapter has short theory, formula boxes, solved examples from easy to hard, and the past GATE questions on it (206 in all).
+links:
+  - page: /maths
+    label: Open the maths book
+  - chapter: engineering-maths/linear-algebra
+  - chapter: engineering-maths/calculus
+  - chapter: engineering-maths/probability-statistics
+  - chapter: engineering-maths/vector-calculus
+  - chapter: engineering-maths/complex-variables
+  - chapter: engineering-maths/differential-equations
+  - chapter: engineering-maths/numerical-methods
+prs: [2, 3, 4, 5, 6, 7, 9]
+web_prs: [2]
