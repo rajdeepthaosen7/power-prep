@@ -105,3 +105,16 @@ chapters:
     topics:
       - {slug: gs-st-days-awards, name: "Days, awards, books and abbreviations", note: 01-days-awards-books.md}
       - {slug: gs-st-science, name: "Science, world and sports", note: 02-science-world.md}
+  - slug: current-affairs-2026
+    name: Current affairs 2026
+    sort: 8
+    part: GK
+    description: National and international current affairs of 2026 for the January 2027 exams; who holds which post, big events and the Budget 2026-27; power-sector figures, records and schemes; space, science and defence; summits and new leaders; awards, books and sports.
+    dir: 08-current-affairs
+    topics:
+      - {slug: gs-ca-india, name: "India: posts, events and Budget 2026-27", note: 01-india-polity-economy.md}
+      - {slug: gs-ca-power, name: "Power and energy news 2026", note: 02-power-energy.md}
+      - {slug: gs-ca-science, name: "Space, science and defence 2026", note: 03-science-space-defence.md}
+      - {slug: gs-ca-world, name: "World: summits and leaders 2026", note: 04-world-summits.md}
+      - {slug: gs-ca-awards, name: "Awards and books 2026", note: 05-awards-books.md}
+      - {slug: gs-ca-sports, name: "Sports 2026", note: 06-sports.md}

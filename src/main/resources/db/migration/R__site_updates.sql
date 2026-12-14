@@ -2,7 +2,7 @@
 -- Upsert keeps the first deploy time of an entry that gives no `deployed` time.
 DELETE FROM site_update_line;
 DELETE FROM site_update_link;
-DELETE FROM site_update WHERE key NOT IN ('2026-12-12-8085-and-revision-round', '2026-12-12-apdcl-gs-2023', '2026-12-12-assam-current-affairs', '2026-12-12-duplicates-removed', '2026-12-12-gs-fact-fixes', '2026-12-12-maths-book', '2026-12-13-asked-before', '2026-12-13-control-systems-rewrite', '2026-12-13-figures-drawn', '2026-12-13-power-systems-rewrite', '2026-12-13-progress-in-profile-menu', '2026-12-13-signals-systems-rewrite', '2026-12-14-assam-gk-full-notes', '2026-12-14-bank-listed-old-gate', '2026-12-14-board-statuses-labels', '2026-12-14-board-weeks-exams', '2026-12-14-card-links', '2026-12-14-electric-circuits-rewrite', '2026-12-14-electrical-machines-rewrite', '2026-12-14-exam-strategy', '2026-12-14-gitlab-menu', '2026-12-14-gs-aptitude-reasoning', '2026-12-14-gs-ei-notes', '2026-12-14-gs-english-notes', '2026-12-14-gs-english-practice', '2026-12-14-gs-page', '2026-12-14-item-numbers', '2026-12-14-new-look', '2026-12-14-progress-tabs', '2026-12-14-question-bank-data', '2026-12-14-question-bank-page', '2026-12-14-search', '2026-12-14-strategy-gate-bhel', '2026-12-14-study-board', '2026-12-14-whats-new');
+DELETE FROM site_update WHERE key NOT IN ('2026-12-12-8085-and-revision-round', '2026-12-12-apdcl-gs-2023', '2026-12-12-assam-current-affairs', '2026-12-12-duplicates-removed', '2026-12-12-gs-fact-fixes', '2026-12-12-maths-book', '2026-12-13-asked-before', '2026-12-13-control-systems-rewrite', '2026-12-13-figures-drawn', '2026-12-13-power-systems-rewrite', '2026-12-13-progress-in-profile-menu', '2026-12-13-signals-systems-rewrite', '2026-12-14-assam-gk-full-notes', '2026-12-14-bank-listed-old-gate', '2026-12-14-board-statuses-labels', '2026-12-14-board-weeks-exams', '2026-12-14-card-links', '2026-12-14-electric-circuits-rewrite', '2026-12-14-electrical-machines-rewrite', '2026-12-14-exam-strategy', '2026-12-14-gitlab-menu', '2026-12-14-gs-aptitude-reasoning', '2026-12-14-gs-current-affairs', '2026-12-14-gs-ei-notes', '2026-12-14-gs-english-notes', '2026-12-14-gs-english-practice', '2026-12-14-gs-page', '2026-12-14-item-numbers', '2026-12-14-new-look', '2026-12-14-progress-tabs', '2026-12-14-question-bank-data', '2026-12-14-question-bank-page', '2026-12-14-search', '2026-12-14-strategy-gate-bhel', '2026-12-14-study-board', '2026-12-14-whats-new');
 INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-12-8085-and-revision-round', COALESCE('2026-12-12 14:10:00+05:30'::timestamptz, now()), 'New 8085 chapter and a Revision round of old GATE questions')
   ON CONFLICT (key) DO UPDATE SET title = EXCLUDED.title, published_at = COALESCE('2026-12-12 14:10:00+05:30'::timestamptz, site_update.published_at);
 INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-12-apdcl-gs-2023', COALESCE('2026-12-12 21:37:00+05:30'::timestamptz, now()), 'Paper II: all 100 APDCL GS 2023 questions')
@@ -46,6 +46,8 @@ INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-14-exam-strat
 INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-14-gitlab-menu', COALESCE(NULL, now()), 'A new left menu for the whole site')
   ON CONFLICT (key) DO UPDATE SET title = EXCLUDED.title, published_at = COALESCE(NULL, site_update.published_at);
 INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-14-gs-aptitude-reasoning', COALESCE(NULL, now()), 'GS aptitude and reasoning filled in, with practice and mocks')
+  ON CONFLICT (key) DO UPDATE SET title = EXCLUDED.title, published_at = COALESCE(NULL, site_update.published_at);
+INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-14-gs-current-affairs', COALESCE(NULL, now()), 'Current affairs 2026 for GS Paper II')
   ON CONFLICT (key) DO UPDATE SET title = EXCLUDED.title, published_at = COALESCE(NULL, site_update.published_at);
 INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-14-gs-ei-notes', COALESCE(NULL, now()), 'Emotional intelligence notes rewritten, now 10 lessons')
   ON CONFLICT (key) DO UPDATE SET title = EXCLUDED.title, published_at = COALESCE(NULL, site_update.published_at);
@@ -122,6 +124,8 @@ INSERT INTO site_update_line(update_key, pos, text) VALUES
   ('2026-12-14-gs-aptitude-reasoning', 1, 'Numerical aptitude now has four full lessons that show why every shortcut works, including new ones on time and work, interest, clocks, calendars and areas.'),
   ('2026-12-14-gs-aptitude-reasoning', 2, 'Reasoning has a new lesson on statement and conclusion, assumptions, syllogisms and verbal deduction, as the 2026 APGCL syllabus lists them.'),
   ('2026-12-14-gs-aptitude-reasoning', 3, '126 new practice questions with explanations, and three tests per chapter (APSC questions, practice set, and a 25-question mixed block like the real paper).'),
+  ('2026-12-14-gs-current-affairs', 1, 'Six new lessons on India and world news of 2026, including a full lesson on power-sector figures, records and schemes.'),
+  ('2026-12-14-gs-current-affairs', 2, '92 practice questions with explanations, a test for each lesson, and a 25-question round at APSC pace.'),
   ('2026-12-14-gs-ei-notes', 1, 'Every idea in the Paper II emotional intelligence part is now explained with its reason, worked situation questions and common traps, with 6 new pictures.'),
   ('2026-12-14-gs-ei-notes', 2, 'Four new lessons cover the syllabus items that had no notes, from criticism of EI tests to improving your own EI, plus a one-page revision.'),
   ('2026-12-14-gs-ei-notes', 3, '64 new practice questions cover every lesson.'),
@@ -338,6 +342,10 @@ INSERT INTO site_update_link(update_key, pos, kind, label, context, href) VALUES
   ('2026-12-14-gs-aptitude-reasoning', 3, 'lesson', 'New lesson: Statements and syllogisms', 'Paper II: General Studies', '/study/general-studies/c/reasoning?topic=gs-re-logic'),
   ('2026-12-14-gs-aptitude-reasoning', 4, 'pr', 'Content PR #90', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/90'),
   ('2026-12-14-gs-aptitude-reasoning', 5, 'pr', 'Site PR #41', '', 'https://github.com/rajdeepthaosen7/power-prep-web/pull/41'),
+  ('2026-12-14-gs-current-affairs', 1, 'chapter', 'Ch 8. Current affairs 2026', 'Paper II: General Studies', '/study/general-studies/c/current-affairs-2026'),
+  ('2026-12-14-gs-current-affairs', 2, 'lesson', 'New lesson: Power and energy news 2026', 'Paper II: General Studies', '/study/general-studies/c/current-affairs-2026?topic=gs-ca-power'),
+  ('2026-12-14-gs-current-affairs', 3, 'pr', 'Content PR #92', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/92'),
+  ('2026-12-14-gs-current-affairs', 4, 'pr', 'Site PR #42', '', 'https://github.com/rajdeepthaosen7/power-prep-web/pull/42'),
   ('2026-12-14-gs-ei-notes', 1, 'chapter', 'Ch 1. Emotional intelligence and psychology', 'Paper II: General Studies', '/study/general-studies/c/emotional-intelligence'),
   ('2026-12-14-gs-ei-notes', 2, 'lesson', 'New lesson: Criticism of EI and how it is measured', 'Paper II: General Studies', '/study/general-studies/c/emotional-intelligence?topic=gs-ei-criticism'),
   ('2026-12-14-gs-ei-notes', 3, 'lesson', 'Short revision page', 'Paper II: General Studies', '/study/general-studies/c/emotional-intelligence?topic=gs-ei-chapter-summary'),
