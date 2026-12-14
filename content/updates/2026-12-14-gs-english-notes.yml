@@ -1,0 +1,13 @@
+title: GS English grammar notes completed to the APSC syllabus
+lines:
+  - Every rule used by an APSC 2023 English question is now taught, with the reason behind it.
+  - New lessons on articles, pronouns and confusing words, and on comprehension, cloze, instructions and verbal deduction.
+  - A one-page revision sheet for the chapter, and a corrected rule on "fight a fire".
+links:
+  - chapter: general-studies/english-grammar
+  - lesson: general-studies/english-grammar/gs-en-parts
+    label: "New lesson: Nouns, articles, pronouns and confusing words"
+  - lesson: general-studies/english-grammar/gs-en-reading
+    label: "New lesson: Comprehension, cloze and verbal deduction"
+  - lesson: general-studies/english-grammar/gs-en-grammar-chapter-summary
+prs: [81]
