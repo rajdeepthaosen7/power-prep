@@ -1,30 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="820" viewBox="0 0 820 305">
-<g style="color:#2f6bff"><polyline points="200.0,150.0 207.0,140.5 193.0,131.0 207.0,121.5 193.0,112.0 207.0,102.5 193.0,93.0 207.0,83.5 193.0,74.0 207.0,64.5 200.0,55.0" stroke="currentColor" fill="none" stroke-width="1.6"/></g>
-<g style="color:#e5484d"><polyline points="200.0,150.0 188.3,148.7 187.0,165.6 171.8,158.2 170.6,175.1 155.4,167.7 154.1,184.6 138.9,177.2 137.7,194.1 122.5,186.7 117.7,197.5" stroke="currentColor" fill="none" stroke-width="1.6"/></g>
-<g style="color:#1f9d55"><polyline points="200.0,150.0 204.7,160.8 220.0,153.4 221.2,170.3 236.4,162.9 237.6,179.8 252.9,172.4 254.1,189.3 269.3,181.9 270.5,198.8 282.3,197.5" stroke="currentColor" fill="none" stroke-width="1.6"/></g>
-<circle cx="200.0" cy="150.0" r="3.5" fill="currentColor"/>
-<text x="260.0" y="220.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">each winding gets V(L)/√3</text>
-<circle cx="200.0" cy="55.0" r="4.0" stroke="currentColor" fill="none" stroke-width="1.4"/>
-<text x="200.0" y="35.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">A</text>
-<circle cx="117.7" cy="197.5" r="4.0" stroke="currentColor" fill="none" stroke-width="1.4"/>
-<text x="100.4" y="207.5" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">B</text>
-<circle cx="282.3" cy="197.5" r="4.0" stroke="currentColor" fill="none" stroke-width="1.4"/>
-<text x="299.6" y="207.5" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">C</text>
-<text x="200.0" y="290.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(a) Start: windings in STAR</text>
-<g style="color:#2f6bff"><polyline points="620.0,55.0 607.1,63.4 612.4,82.2 593.4,87.1 598.6,106.0 579.7,110.9 584.9,129.8 565.9,134.6 571.2,153.5 552.2,158.4 557.5,177.2 538.5,182.1 537.7,197.5" stroke="currentColor" fill="none" stroke-width="1.6"/></g>
-<g style="color:#e5484d"><polyline points="537.7,197.5 551.4,204.5 565.2,190.5 578.9,204.5 592.6,190.5 606.3,204.5 620.0,190.5 633.7,204.5 647.4,190.5 661.1,204.5 674.8,190.5 688.6,204.5 702.3,197.5" stroke="currentColor" fill="none" stroke-width="1.6"/></g>
-<g style="color:#1f9d55"><polyline points="702.3,197.5 701.5,182.1 682.5,177.3 687.8,158.4 668.8,153.5 674.1,134.6 655.1,129.8 660.3,110.9 641.4,106.0 646.6,87.1 627.6,82.2 632.9,63.4 620.0,55.0" stroke="currentColor" fill="none" stroke-width="1.6"/></g>
-<text x="620.0" y="160.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">each winding</text>
-<text x="620.0" y="176.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">gets full V(L)</text>
-<circle cx="620.0" cy="55.0" r="4.0" stroke="currentColor" fill="none" stroke-width="1.4"/>
-<text x="620.0" y="35.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">A</text>
-<circle cx="537.7" cy="197.5" r="4.0" stroke="currentColor" fill="none" stroke-width="1.4"/>
-<text x="520.4" y="207.5" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">B</text>
-<circle cx="702.3" cy="197.5" r="4.0" stroke="currentColor" fill="none" stroke-width="1.4"/>
-<text x="719.6" y="207.5" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">C</text>
-<text x="620.0" y="290.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(b) Run: windings in DELTA</text>
-<text x="410.0" y="140.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">switch over</text>
-<text x="410.0" y="156.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">near full speed</text>
-<line x1="370.0" y1="170.0" x2="441.0" y2="170.0" stroke="currentColor" stroke-width="2"/><polygon points="450.0,170.0 441.0,174.1 441.0,165.9" fill="currentColor"/>
-<text x="410.0" y="20.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Star at start: voltage per winding ÷ √3, so torque and line current fall to 1/3</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="820" viewBox="0 0 820 435">
+<text x="410.0" y="18.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Same motor, same line voltage V(L), same winding impedance Z at standstill</text>
+<polyline points="190.0,172.0 197.0,164.2 183.0,156.4 197.0,148.6 183.0,140.8 197.0,133.0 183.0,125.2 197.0,117.4 183.0,109.6 197.0,101.8 190.0,94.0" fill="none" stroke="#2f6bff" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="190.0,172.0 179.7,169.8 180.0,185.9 166.2,177.6 166.5,193.7 152.7,185.4 153.0,201.5 139.2,193.2 139.5,209.3 125.7,201.0 122.5,211.0" fill="none" stroke="#e5484d" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="190.0,172.0 193.3,182.0 207.0,173.7 206.8,189.8 220.5,181.5 220.3,197.6 234.0,189.3 233.8,205.4 247.5,197.1 247.3,213.2 257.5,211.0" fill="none" stroke="#1f9d55" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="190.0" cy="172.0" r="4" fill="currentColor"/>
+<circle cx="190.0" cy="94.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<line x1="190.0" y1="60.0" x2="190.0" y2="80.0" stroke="#2f6bff" stroke-width="1.8"/><polygon points="190.0,87.0 186.8,80.0 193.2,80.0" fill="#2f6bff"/>
+<text x="190.0" y="46.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">A</text>
+<circle cx="122.5" cy="211.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<line x1="93.0" y1="228.0" x2="110.3" y2="218.0" stroke="#2f6bff" stroke-width="1.8"/><polygon points="116.4,214.5 111.9,220.7 108.8,215.3" fill="#2f6bff"/>
+<text x="80.9" y="235.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">B</text>
+<circle cx="257.5" cy="211.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<line x1="287.0" y1="228.0" x2="269.7" y2="218.0" stroke="#2f6bff" stroke-width="1.8"/><polygon points="263.6,214.5 271.2,215.3 268.1,220.7" fill="#2f6bff"/>
+<text x="299.1" y="235.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">C</text>
+<text x="190.0" y="290.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(a) Start in STAR</text>
+<text x="190.0" y="312.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">winding voltage = V(L) / √3</text>
+<text x="190.0" y="329.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">winding current = V(L) / (√3 Z)</text>
+<text x="190.0" y="346.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">line current = V(L) / (√3 Z)</text>
+<polyline points="630.0,94.0 617.7,101.2 623.6,119.0 605.3,122.8 611.2,140.5 592.9,144.2 598.8,162.0 580.5,165.8 586.4,183.5 568.1,187.2 574.0,205.0 555.7,208.8 555.5,223.0" fill="none" stroke="#2f6bff" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="555.5,223.0 567.9,230.0 580.3,216.0 592.8,230.0 605.2,216.0 617.6,230.0 630.0,216.0 642.4,230.0 654.8,216.0 667.2,230.0 679.7,216.0 692.1,230.0 704.5,223.0" fill="none" stroke="#e5484d" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="704.5,223.0 704.3,208.8 686.0,205.0 691.9,187.3 673.6,183.5 679.5,165.8 661.2,162.0 667.1,144.2 648.8,140.5 654.7,122.8 636.4,119.0 642.3,101.3 630.0,94.0" fill="none" stroke="#1f9d55" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="630.0" cy="94.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<line x1="630.0" y1="60.0" x2="630.0" y2="77.0" stroke="#2f6bff" stroke-width="3.4"/><polygon points="630.0,87.0 625.5,77.0 634.5,77.0" fill="#2f6bff"/>
+<text x="630.0" y="46.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">A</text>
+<circle cx="555.5" cy="223.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<line x1="526.1" y1="240.0" x2="540.8" y2="231.5" stroke="#2f6bff" stroke-width="3.4"/><polygon points="549.5,226.5 543.0,235.4 538.5,227.6" fill="#2f6bff"/>
+<text x="514.0" y="247.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">B</text>
+<circle cx="704.5" cy="223.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<line x1="733.9" y1="240.0" x2="719.2" y2="231.5" stroke="#2f6bff" stroke-width="3.4"/><polygon points="710.5,226.5 721.5,227.6 717.0,235.4" fill="#2f6bff"/>
+<text x="746.0" y="247.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">C</text>
+<text x="630.0" y="290.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(b) Run (or DOL) in DELTA</text>
+<text x="630.0" y="312.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">winding voltage = V(L)</text>
+<text x="630.0" y="329.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">winding current = V(L) / Z</text>
+<text x="630.0" y="346.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">line current = √3 × V(L) / Z</text>
+<line x1="360.0" y1="172.0" x2="451.0" y2="172.0" stroke="currentColor" stroke-width="2"/><polygon points="460.0,172.0 451.0,176.1 451.0,167.9" fill="currentColor"/>
+<text x="410.0" y="152.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">switch over</text>
+<text x="410.0" y="192.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">near full speed</text>
+<rect x="250.0" y="365.0" width="320.0" height="60.0" rx="6" stroke="#8e4ec6" stroke-width="1.6" fill="#8e4ec6" fill-opacity="0.08"/>
+<text x="410.0" y="378.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="600">line current, star ÷ delta: (1/√3) ÷ √3 = 1/3</text>
+<text x="410.0" y="395.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="600">torque, star ÷ delta: (1/√3)² = 1/3</text>
+<text x="410.0" y="413.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">blue arrows = line current (thick = big)</text>
 </svg>

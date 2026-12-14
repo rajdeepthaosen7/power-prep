@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" viewBox="0 0 760 265">
+<text x="380.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Consequent-pole idea: reverse the current in half the coils of each phase</text>
+<text x="190.0" y="44.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(a) Coil currents opposite: N, S</text>
+<rect x="30.0" y="150.0" width="320.0" height="16.0" rx="0" stroke="#8a8f98" stroke-width="1" fill="#8a8f98" fill-opacity="0.2"/>
+<text x="190.0" y="182.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">air gap, opened out flat</text>
+<rect x="80.0" y="72.0" width="60.0" height="68.0" rx="4" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.12"/>
+<text x="110.0" y="88.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">coil 1</text>
+<text x="110.0" y="116.0" font-size="18" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">N</text>
+<line x1="110.0" y1="150.0" x2="110.0" y2="140.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="110.0,132.0 113.6,140.0 106.4,140.0" fill="#e5484d"/>
+<rect x="240.0" y="72.0" width="60.0" height="68.0" rx="4" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.12"/>
+<text x="270.0" y="88.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">coil 2</text>
+<text x="270.0" y="116.0" font-size="18" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">S</text>
+<line x1="270.0" y1="132.0" x2="270.0" y2="142.0" stroke="#2f6bff" stroke-width="2.2"/><polygon points="270.0,150.0 266.4,142.0 273.6,142.0" fill="#2f6bff"/>
+<text x="190.0" y="206.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">one N and one S per coil pair: P poles</text>
+<text x="190.0" y="222.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Ns = 120f / P</text>
+<text x="570.0" y="44.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(b) Coil currents the same way: N, N</text>
+<rect x="410.0" y="150.0" width="320.0" height="16.0" rx="0" stroke="#8a8f98" stroke-width="1" fill="#8a8f98" fill-opacity="0.2"/>
+<text x="570.0" y="182.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">air gap, opened out flat</text>
+<rect x="460.0" y="72.0" width="60.0" height="68.0" rx="4" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.12"/>
+<text x="490.0" y="88.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">coil 1</text>
+<text x="490.0" y="116.0" font-size="18" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">N</text>
+<line x1="490.0" y1="150.0" x2="490.0" y2="140.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="490.0,132.0 493.6,140.0 486.4,140.0" fill="#e5484d"/>
+<rect x="620.0" y="72.0" width="60.0" height="68.0" rx="4" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.12"/>
+<text x="650.0" y="88.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">coil 2</text>
+<text x="650.0" y="116.0" font-size="18" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">N</text>
+<line x1="650.0" y1="150.0" x2="650.0" y2="140.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="650.0,132.0 653.6,140.0 646.4,140.0" fill="#e5484d"/>
+<text x="570.0" y="104.0" font-size="18" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">S</text>
+<text x="570.0" y="124.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">consequent</text>
+<line x1="570.0" y1="130.0" x2="570.0" y2="142.0" stroke="#2f6bff" stroke-width="1.6"/><polygon points="570.0,148.0 567.3,142.0 572.7,142.0" fill="#2f6bff"/>
+<text x="422.0" y="110.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">S</text>
+<text x="718.0" y="110.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">S</text>
+<text x="570.0" y="206.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">the flux of two N poles must come back somewhere:</text>
+<text x="570.0" y="222.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">S poles form in the gaps. Twice the poles, half the speed.</text>
+<text x="380.0" y="250.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">Example: 50 Hz, 4 poles → 8 poles: Ns from 1500 rpm to 750 rpm (2 : 1). A cage rotor follows any pole number.</text>
+</svg>

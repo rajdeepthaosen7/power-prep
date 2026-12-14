@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" viewBox="0 0 900 300">
+<line x1="70.0" y1="250.0" x2="231.0" y2="250.0" stroke="#2f6bff" stroke-width="2.2"/><polygon points="240.0,250.0 231.0,254.1 231.0,245.9" fill="#2f6bff"/>
+<text x="242.0" y="266.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff" font-style="italic">Isc</text>
+<line x1="110.0" y1="250.0" x2="110.0" y2="225.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="110.0,218.0 113.2,225.0 106.8,225.0" fill="#e5484d"/>
+<text x="118.0" y="228.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-style="italic">Er = Isc·Xl (small)</text>
+<line x1="70.0" y1="250.0" x2="70.0" y2="59.0" stroke="#8e4ec6" stroke-width="2.6"/><polygon points="70.0,50.0 74.0,59.0 66.0,59.0" fill="#8e4ec6"/>
+<text x="78.0" y="54.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6" font-style="italic">Ef = Isc·Xs</text>
+<text x="78.0" y="72.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">(Isc lags Ef by 90°)</text>
+<text x="78.0" y="130.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">V = 0 at the shorted terminals,</text>
+<text x="78.0" y="145.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">so the whole emf is used up</text>
+<text x="78.0" y="160.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">inside the machine</text>
+<text x="150.0" y="290.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(a) Emfs on short circuit</text>
+<line x1="470.0" y1="250.0" x2="470.0" y2="59.0" stroke="#d9822b" stroke-width="3"/><polygon points="470.0,50.0 474.1,59.0 465.9,59.0" fill="#d9822b"/>
+<text x="462.0" y="60.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#d9822b">F(field)</text>
+<line x1="496.0" y1="50.0" x2="496.0" y2="211.0" stroke="#2f6bff" stroke-width="3"/><polygon points="496.0,220.0 491.9,211.0 500.1,211.0" fill="#2f6bff"/>
+<text x="504.0" y="130.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">F(armature): almost equal and opposite</text>
+<text x="504.0" y="146.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">(strongly demagnetising)</text>
+<line x1="530.0" y1="250.0" x2="530.0" y2="228.0" stroke="#8e4ec6" stroke-width="3"/><polygon points="530.0,220.0 533.6,228.0 526.4,228.0" fill="#8e4ec6"/>
+<text x="540.0" y="236.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">resultant: small</text>
+<text x="600.0" y="290.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(b) Mmfs: little is left to make air-gap flux, so the iron never saturates</text>
+</svg>

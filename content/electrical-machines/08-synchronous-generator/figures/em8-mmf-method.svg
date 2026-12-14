@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" viewBox="0 0 640 405">
+<line x1="300.0" y1="300.0" x2="491.0" y2="300.0" stroke="currentColor" stroke-width="2.4"/><polygon points="500.0,300.0 491.0,304.1 491.0,295.9" fill="currentColor"/>
+<text x="504.0" y="314.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">V</text>
+<line x1="300.0" y1="300.0" x2="356.8" y2="342.6" stroke="#2f6bff" stroke-width="2.2"/><polygon points="364.0,348.0 354.4,345.8 359.2,339.4" fill="#2f6bff"/>
+<text x="372.0" y="352.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-style="italic">I (lags V by φ)</text>
+<line x1="300.0" y1="300.0" x2="300.0" y2="153.0" stroke="#d9822b" stroke-width="3"/><polygon points="300.0,144.0 304.1,153.0 295.9,153.0" fill="#d9822b"/>
+<text x="308.0" y="222.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#d9822b">Fo = 60 A</text>
+<text x="308.0" y="238.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#d9822b">(90° ahead of V)</text>
+<line x1="300.0" y1="144.0" x2="224.0" y2="87.0" stroke="#0f9d9a" stroke-width="3"/><polygon points="216.8,81.6 226.4,83.8 221.6,90.2" fill="#0f9d9a"/>
+<text x="218.8" y="67.6" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#0f9d9a">Far = 40 A (opposite to I)</text>
+<line x1="300.0" y1="300.0" x2="220.0" y2="90.0" stroke="#8e4ec6" stroke-width="3"/><polygon points="216.8,81.6 223.8,88.6 216.2,91.5" fill="#8e4ec6"/>
+<text x="246.4" y="190.8" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#8e4ec6">Fr = 89.9 A</text>
+<line x1="300.0" y1="144.0" x2="348.0" y2="180.0" stroke="#2f6bff" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="355.2" y="182.4" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">direction of I</text>
+<text x="330.0" y="392.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">0.8 pf lagging: Fr² = Fo² + Far² + 2·Fo·Far·sin φ</text>
+</svg>
