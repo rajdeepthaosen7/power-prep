@@ -111,6 +111,7 @@ INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELEC
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electric-circuits'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'coupled-circuits'), 'Ideal transformer and impedance reflection', 'ec9-transformer', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'coupled-circuits'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug IN ('inductors-in-series-parallel-coupled-coils-39', 'ideal-transformer-impedance-matching-279');
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electric-circuits'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'two-port'), 'Two-port parameters', 'ec10-parameters', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electric-circuits'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'two-port'), 'Conversions and interconnections', 'ec10-conversions', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'two-port'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug IN ('two-port-parameters-37');
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electric-circuits'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'three-phase'), 'Balanced three-phase and two-wattmeter method', 'ec11-balanced', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electric-circuits'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'three-phase'), 'Unbalanced and polyphase systems', 'ec11-unbalanced', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
@@ -17498,78 +17499,473 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="470.0" y="325.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">(the reflected impedance)</text>
 </svg>
 ', 6) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec10-parameters'), 1, 'Two-port parameters', 'Often we don''t care what is inside a box, only how it behaves at its two pairs of terminals: an amplifier, a filter, a transmission line. A two-port model describes the box with four numbers that link the two voltages and two currents. Different parameter sets just pick different pairs as the inputs.
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec10-parameters'), 1, 'Two-port parameters', '## Why a black box?
 
-## Two-port network
+Think of a mobile charger, an amplifier in a music system, a filter in a radio, or a 100 km power line. Each one has a pair of wires where power goes **in** and a pair of wires where power comes **out**. Inside, there may be dozens of parts.
 
-A box with an input port ($V_1$, $I_1$) and an output port ($V_2$, $I_2$), both currents entering. Four variables, two equations — six ways to choose which two are "outputs".
+Very often we do not care what is inside. We only want to know: *if I put this voltage and current in at one end, what voltage and current come out at the other end?* A shopkeeper treats a water pump the same way. He does not open it. He only needs to know: this much water pressure in, this much flow out.
+
+So we close the lid, call the circuit a **black box**, and describe it only by what we can measure at its two pairs of terminals. This idea is the **two-port network**. Its great use: once we know the box by a few numbers, we can join boxes together, put a source on one end and a load on the other, and find everything **without ever opening the box again**.
+
+## Ports and the sign rules
+
+A **port** is a pair of terminals where the current that goes in at one terminal comes out at the other. A wall socket is a port: the current that goes in by one pin returns by the other pin. This "same current in and out" is called the **port condition**.
+
+A two-port has an input port (port 1) and an output port (port 2). At each port we measure one voltage and one current, so there are **four quantities**:
+
+```definition
+**Two-port network:** a linear box (made of R, L, C, coupled coils and dependent sources, with **no independent source** inside) seen through two ports.
+- $V_1$, $I_1$: voltage (V) and current (A) at port 1, the input.
+- $V_2$, $I_2$: voltage (V) and current (A) at port 2, the output.
+- **Sign rule:** each voltage is + at the top terminal. **Both currents are counted as flowing INTO the box** at the + terminal.
+```
 
 ![The two-port conventions: both currents flow into the box](fig:ec10-box)
 
-## The parameter sets
+The rule "both currents into the box" looks strange at first. In real use, current goes into port 1 and comes **out** of port 2 into the load. With our rule, that real output current is $-I_2$. We keep the rule anyway because it treats both ports alike. Then the equations look the same from either side, and the symmetry rules later come out neat. Just remember: **a current that really comes out of port 2 gives a negative $I_2$.**
+
+## Four quantities, two equations
+
+Why can four quantities be tied together by just two equations? Because the box is **linear**: double every input and every output doubles. In a linear circuit, any quantity is a plain sum of the "cause" quantities, each multiplied by a fixed number. So if we choose any **two** of the four as causes (inputs), the other two come out as
+
+(output) = (number) × (cause 1) + (number) × (cause 2).
+
+Two equations, four fixed numbers. These four numbers are the **parameters** of the box. The number of ways to pick 2 causes out of 4 quantities is 6, so there are six parameter sets. Four of them are used all the time:
+
+| Set | Causes (inputs) | Outputs | Used for |
+|---|---|---|---|
+| **Z** (impedance) | $I_1$, $I_2$ | $V_1$, $V_2$ | passive networks, filters, series joins |
+| **Y** (admittance) | $V_1$, $V_2$ | $I_1$, $I_2$ | passive networks, filters, parallel joins |
+| **h** (hybrid) | $I_1$, $V_2$ | $V_1$, $I_2$ | **transistors** ($h_{ie}$, $h_{fe}$, …) |
+| **ABCD** (transmission) | $V_2$, $-I_2$ | $V_1$, $I_1$ | **power lines**, filters in a chain |
+
+The other two are the **g** parameters (the reverse of h) and the inverse transmission parameters (the reverse of ABCD). They are rarely asked.
+
+Why must there be no **independent** source inside? Because then even with all causes zero, some voltage would still appear, and the equation would need an extra constant term. The plain "number × cause" form would break. A **dependent** source is allowed: it is itself proportional to some voltage or current in the circuit, so it stays linear.
+
+## Z parameters (open-circuit impedance parameters)
+
+Take the two currents as causes and write the voltages:
 
 ```formula
-| Name | Equations | How to find |
-|---|---|---|
-| **Z (open-circuit impedance)** | $V_1 = Z_{11}I_1 + Z_{12}I_2$, $V_2 = Z_{21}I_1 + Z_{22}I_2$ | open the other port ($I = 0$) |
-| **Y (short-circuit admittance)** | $I_1 = Y_{11}V_1 + Y_{12}V_2$, $I_2 = Y_{21}V_1 + Y_{22}V_2$ | short the other port ($V = 0$) |
-| **h (hybrid)** | $V_1 = h_{11}I_1 + h_{12}V_2$, $I_2 = h_{21}I_1 + h_{22}V_2$ | $h_{11}, h_{21}$: output shorted; $h_{12}, h_{22}$: input open |
-| **ABCD (transmission)** | $V_1 = AV_2 - BI_2$, $I_1 = CV_2 - DI_2$ | used for cascades and power lines |
-$Y = Z^{-1}$.
+$$V_1 = Z_{11}I_1 + Z_{12}I_2$$
+$$V_2 = Z_{21}I_1 + Z_{22}I_2$$
+In matrix form $\begin{bmatrix}V_1\\V_2\end{bmatrix} = \begin{bmatrix}Z_{11} & Z_{12}\\ Z_{21} & Z_{22}\end{bmatrix}\begin{bmatrix}I_1\\I_2\end{bmatrix}$. Every Z parameter is in **ohm**.
 ```
 
-```example Z-parameters of a T network
+**How to measure them.** Each equation has two terms. To find one number at a time, we make one current zero, so one term vanishes. A current is made zero by **opening** that port (nothing connected, so no current can flow). That is why they are called **open-circuit** parameters.
+
+- **Port 2 open** ($I_2 = 0$), push $I_1$ into port 1. Then $V_1 = Z_{11}I_1$ and $V_2 = Z_{21}I_1$.
+- **Port 1 open** ($I_1 = 0$), push $I_2$ into port 2. Then $V_1 = Z_{12}I_2$ and $V_2 = Z_{22}I_2$.
+
+```definition
+- $Z_{11} = \dfrac{V_1}{I_1}\Big|_{I_2=0}$: **input (driving-point) impedance** with the output open (Ω).
+- $Z_{21} = \dfrac{V_2}{I_1}\Big|_{I_2=0}$: **forward transfer impedance**: volts produced at port 2 for each ampere pushed into port 1 (Ω).
+- $Z_{12} = \dfrac{V_1}{I_2}\Big|_{I_1=0}$: **reverse transfer impedance** (Ω).
+- $Z_{22} = \dfrac{V_2}{I_2}\Big|_{I_1=0}$: **output impedance** with the input open (Ω).
+```
+
+### Z parameters of a T network
+
+The **T network** has two series arms $Z_a$ (input side) and $Z_b$ (output side) on the top wire, and one shunt arm $Z_c$ from the middle to the common bottom wire. The **π network** has one series arm and two shunt arms. Both appear again and again.
+
+![The T network and the π network](fig:ec10-t-pi)
+
+Do the two open tests on the T, one at a time.
+
+![Open-circuit tests on a T network: the current flows only where it can](fig:ec10-z-tests)
+
+**Test (a): port 2 open.** No current can enter port 2, so **no current flows in $Z_b$**. All of $I_1$ goes through $Z_a$ and then down $Z_c$. So the input sees $Z_a$ and $Z_c$ in series: $Z_{11} = Z_a + Z_c$. The voltage at port 2 is the voltage across $Z_c$ (there is no drop in $Z_b$, since it carries no current): $V_2 = Z_cI_1$, so $Z_{21} = Z_c$.
+
+**Test (b): port 1 open.** Now $Z_a$ carries no current. $I_2$ goes through $Z_b$ and down $Z_c$: $Z_{22} = Z_b + Z_c$, and $V_1$ is the drop on $Z_c$: $Z_{12} = Z_c$.
+
+```formula
+**T network:** $\;Z_{11} = Z_a + Z_c,\quad Z_{22} = Z_b + Z_c,\quad Z_{12} = Z_{21} = Z_c$
+```
+
+The T and the Z matrix fit each other perfectly: the shared arm $Z_c$ is the "transfer" part, and each series arm adds only to its own side.
+
+```example Z parameters of a T network
 :::given
-T network: series arms 10 Ω (input) and 5 Ω (output), shunt arm 50 Ω.
+T network: input series arm $\given{10\ \Omega}$, shunt arm $\given{50\ \Omega}$, output series arm $\given{5\ \Omega}$.
 :::find
-$Z_{11}$, $Z_{12}$, $Z_{22}$.
-:::step $Z_{11}$: output open, input sees series + shunt
-$10 + 50 = 60$ Ω
-:::step $Z_{21}$: output open, $V_2$ = voltage on the shunt $= 50I_1$
-$50$ Ω
-:::step $Z_{22}$: input open
-$5 + 50 = 55$ Ω
+$\find{Z_{11}}$, $\find{Z_{12}}$, $\find{Z_{21}}$, $\find{Z_{22}}$.
+:::step $Z_{11}$: output open, so the input sees the 10 Ω and the 50 Ω in series
+$Z_{11} = 10 + 50 = 60\ \Omega$
+:::step $Z_{21}$: output open, $V_2$ = drop on the 50 Ω shunt (no drop on the 5 Ω, it carries no current)
+$V_2 = 50\times I_1$, so $Z_{21} = 50\ \Omega$
+:::step $Z_{22}$: input open, so port 2 sees the 5 Ω and the 50 Ω in series
+$Z_{22} = 5 + 50 = 55\ \Omega$
+:::step $Z_{12}$: input open, $V_1$ = drop on the 50 Ω shunt
+$V_1 = 50\times I_2$, so $Z_{12} = 50\ \Omega$
 :::answer
-**$Z_{11} = 60$, $Z_{12} = Z_{21} = 50$, $Z_{22} = 55$ Ω.**
+$\ans{Z_{11} = 60\ \Omega,\ Z_{12} = Z_{21} = 50\ \Omega,\ Z_{22} = 55\ \Omega}$.
+Sense check: $Z_{12} = Z_{21}$, as it must be for a network of plain resistors (see reciprocity below). The common trap is $Z_{12} = 55$: adding the output arm, which carries no current when the output is open.
 ```
 
-## Reciprocity and symmetry
+### Z parameters of a π network
+
+In the π, call the shunt arms $Z_A$ (at port 1) and $Z_B$ (at port 2), and the series arm $Z_C$. With port 2 open, $I_1$ splits two ways: down $Z_A$, or along $Z_C$ and down $Z_B$. So the input sees $Z_A$ in parallel with $(Z_C + Z_B)$. The part of $I_1$ that takes the second path is $I_1\dfrac{Z_A}{Z_A + Z_B + Z_C}$ (current divider), and it makes $V_2$ across $Z_B$.
+
+```formula
+**π network** (with $\Sigma = Z_A + Z_B + Z_C$):
+$$Z_{11} = \frac{Z_A(Z_B + Z_C)}{\Sigma},\qquad Z_{22} = \frac{Z_B(Z_A + Z_C)}{\Sigma},\qquad Z_{12} = Z_{21} = \frac{Z_AZ_B}{\Sigma}$$
+```
+
+```example Z parameters of a π network
+:::given
+π network: shunt $\given{10\ \Omega}$ at port 1, series $\given{5\ \Omega}$, shunt $\given{20\ \Omega}$ at port 2.
+:::find
+The Z parameters.
+:::step Total of the three arms
+$\Sigma = 10 + 5 + 20 = 35\ \Omega$
+:::step $Z_{11}$: 10 Ω in parallel with $(5 + 20)$
+$\dfrac{10\times25}{35} = \dfrac{250}{35} = 7.14\ \Omega$
+:::step Port 2 open: share of $I_1$ in the 25 Ω path $= I_1\times\dfrac{10}{35}$
+$0.286\,I_1$
+:::step $V_2$ = that current × 20 Ω
+$0.286\times20 = 5.71$, so $Z_{21} = 5.71\ \Omega$
+:::step $Z_{22}$: 20 Ω in parallel with $(5 + 10)$
+$\dfrac{20\times15}{35} = \dfrac{300}{35} = 8.57\ \Omega$
+:::answer
+$\ans{Z_{11} = 7.14,\ Z_{12} = Z_{21} = 5.71,\ Z_{22} = 8.57\ \Omega}$.
+Sense check: each of $Z_{11}$ and $Z_{22}$ is smaller than the shunt arm on its own side, as a parallel combination must be.
+```
+
+### A harder one: a bridged T
+
+When a resistor bridges across the T, the open test still works. You just follow the current honestly.
+
+```example Transfer impedance of a bridged T
+:::given
+From terminal 1 a $\given{6\ \Omega}$ goes to node N, and a $\given{2\ \Omega}$ goes from N to terminal 2. A $\given{4\ \Omega}$ goes from N to the bottom wire. A $\given{1\ \Omega}$ bridges terminal 1 to terminal 2 directly.
+:::find
+$\find{Z_{21}}$.
+:::step Port 2 open: $I_1$ can reach N by the 6 Ω, or by the 1 Ω then the 2 Ω
+path A $= 6\ \Omega$, path B $= 1 + 2 = 3\ \Omega$
+:::step Current divider: share in path B $= I_1\times\dfrac{6}{6 + 3}$
+$\dfrac{2}{3}I_1$
+:::step All of $I_1$ then flows down the 4 Ω, so the voltage of N is
+$V_N = 4\times I_1 = 4I_1$
+:::step Terminal 2 is above N by the drop in the 2 Ω (current $\tfrac23 I_1$ flows from 2 to N)
+$2\times\dfrac{2}{3}I_1 = \dfrac{4}{3}I_1$
+:::step Add
+$V_2 = 4I_1 + \dfrac43 I_1 = \dfrac{16}{3}I_1$
+:::answer
+$\ans{Z_{21} = 16/3 = 5.33\ \Omega}$. The trap: taking $V_2 = V_N$ (forgetting the drop in the 2 Ω) gives 4 Ω. Lesson 2 gets the same answer a second way, by adding Y matrices.
+```
+
+**When Z does not exist.** Take a single impedance $Z$ in the top wire between the ports (bottom wire common). Open port 2: there is now no closed path at all, so $I_1 = 0$ whatever $V_1$ is. $Z_{11} = V_1/0$ is infinite. So a pure **series** element has **no Z parameters**.
+
+## Y parameters (short-circuit admittance parameters)
+
+Now take the two voltages as causes and write the currents:
+
+```formula
+$$I_1 = Y_{11}V_1 + Y_{12}V_2$$
+$$I_2 = Y_{21}V_1 + Y_{22}V_2$$
+Every Y parameter is in **siemens** (S), the unit of admittance (1 S = 1 A per V = 1/Ω).
+```
+
+To kill one term, we make a **voltage** zero. A voltage is made zero by **shorting** the port with a wire. So these are the **short-circuit** parameters:
+
+```definition
+- $Y_{11} = \dfrac{I_1}{V_1}\Big|_{V_2=0}$: input admittance with the output shorted (S).
+- $Y_{21} = \dfrac{I_2}{V_1}\Big|_{V_2=0}$: forward transfer admittance (S).
+- $Y_{12} = \dfrac{I_1}{V_2}\Big|_{V_1=0}$: reverse transfer admittance (S).
+- $Y_{22} = \dfrac{I_2}{V_2}\Big|_{V_1=0}$: output admittance with the input shorted (S).
+```
+
+### Y parameters of a π network
+
+Use admittances for the π: $Y_a$ (shunt at port 1), $Y_b$ (shunt at port 2) and $Y_c$ (series arm).
+
+![Short-circuit tests on a π network: the short sends one shunt arm''s voltage to zero](fig:ec10-y-tests)
+
+**Test (a): port 2 shorted.** The right-hand node is tied to the bottom wire, so $Y_b$ has zero volts across it and carries nothing. Both $Y_a$ and $Y_c$ now have the full $V_1$ across them, so $I_1 = (Y_a + Y_c)V_1$: $\;Y_{11} = Y_a + Y_c$.
+
+The current in $Y_c$ is $Y_cV_1$, flowing left to right. At the right-hand end it goes down the short and **out** of the box at port 2. But $I_2$ is counted **into** the box. So $I_2 = -Y_cV_1$, and $Y_{21} = -Y_c$. **The minus sign is just the sign rule**: the real current comes out.
+
+**Test (b): port 1 shorted.** In the same way, $Y_{22} = Y_b + Y_c$ and $Y_{12} = -Y_c$.
+
+```formula
+**π network:** $\;Y_{11} = Y_a + Y_c,\quad Y_{22} = Y_b + Y_c,\quad Y_{12} = Y_{21} = -Y_c$
+```
+
+Notice the pattern: the π fits Y just as neatly as the T fits Z.
+
+```example Y parameters of a π network
+:::given
+The same π: shunt $\given{10\ \Omega}$ at port 1, series $\given{5\ \Omega}$, shunt $\given{20\ \Omega}$ at port 2.
+:::find
+The Y parameters.
+:::step Convert each arm to admittance: $1/10$, $1/5$, $1/20$
+$Y_a = 0.1$ S, $Y_c = 0.2$ S, $Y_b = 0.05$ S
+:::step $Y_{11} = Y_a + Y_c$
+$0.1 + 0.2 = 0.3$ S
+:::step $Y_{22} = Y_b + Y_c$
+$0.05 + 0.2 = 0.25$ S
+:::step $Y_{12} = Y_{21} = -Y_c$
+$-0.2$ S
+:::answer
+$\ans{Y_{11} = 0.3,\ Y_{12} = Y_{21} = -0.2,\ Y_{22} = 0.25\ \text{S}}$.
+Notice $Y_{11} = 0.3$ S while $1/Z_{11} = 1/7.14 = 0.14$ S. They are **not** reciprocals of each other, because they are measured with port 2 in different states (shorted for Y, open for Z).
+```
+
+### Y parameters of a T network
+
+The T is not as neat in Y, but the short test still works step by step.
+
+```example Y parameters of the T network
+:::given
+The T from before: series $\given{10\ \Omega}$, shunt $\given{50\ \Omega}$, series $\given{5\ \Omega}$.
+:::find
+$\find{Y_{11}}$, $\find{Y_{21}}$, $\find{Y_{22}}$.
+:::step Port 2 shorted: the 5 Ω now sits in parallel with the 50 Ω
+$\dfrac{50\times5}{50 + 5} = \dfrac{250}{55} = 4.545\ \Omega$
+:::step Input sees 10 Ω in series with that
+$10 + 4.545 = 14.545\ \Omega$
+:::step $Y_{11} = 1/14.545$
+$0.06875$ S
+:::step Share of $I_1$ that goes through the 5 Ω into the short $= I_1\times\dfrac{50}{55}$
+$0.909\,I_1$
+:::step It comes out of port 2, so $I_2 = -0.909\,I_1 = -0.909\times0.06875\,V_1$
+$I_2 = -0.0625\,V_1$, so $Y_{21} = -0.0625$ S
+:::step Port 1 shorted: port 2 sees 5 Ω + (10 Ω parallel 50 Ω)
+$5 + \dfrac{10\times50}{60} = 5 + 8.33 = 13.33\ \Omega$
+:::step $Y_{22} = 1/13.33$
+$0.075$ S
+:::answer
+$\ans{Y_{11} = 0.06875,\ Y_{12} = Y_{21} = -0.0625,\ Y_{22} = 0.075\ \text{S}}$.
+Again $Y_{11} \ne 1/Z_{11}$ ($1/60 = 0.0167$). Lesson 2 shows that the whole Y matrix is the matrix inverse of the whole Z matrix.
+```
+
+**When Y does not exist.** Take a single impedance $Z$ connected **across** the line (shunt), with plain wires running from port 1 to port 2. Short port 2: that short also shorts port 1, so $V_1$ must be 0 whatever current flows. $Y_{11} = I_1/0$ is infinite. So a pure **shunt** element has **no Y parameters**. (Its Z parameters are all equal to $Z$.)
+
+## h parameters (hybrid parameters)
+
+Now take $I_1$ and $V_2$ as causes:
+
+```formula
+$$V_1 = h_{11}I_1 + h_{12}V_2$$
+$$I_2 = h_{21}I_1 + h_{22}V_2$$
+```
+
+They are called **hybrid** (mixed) because the four numbers have different kinds of unit. The tests are mixed too: to kill the $V_2$ term we **short port 2**; to kill the $I_1$ term we **open port 1**.
+
+```definition
+- $h_{11} = \dfrac{V_1}{I_1}\Big|_{V_2=0}$: **input impedance** with the output shorted (Ω).
+- $h_{21} = \dfrac{I_2}{I_1}\Big|_{V_2=0}$: **forward current gain** (no unit).
+- $h_{12} = \dfrac{V_1}{V_2}\Big|_{I_1=0}$: **reverse voltage gain** (no unit).
+- $h_{22} = \dfrac{I_2}{V_2}\Big|_{I_1=0}$: **output admittance** with the input open (S).
+```
+
+**Why transistors use h.** A transistor''s input (base) behaves like a small resistance, and its output (collector) behaves like a current source with a large resistance across it. The natural way to test it is: short the output to find the current gain, and open the input to see what leaks back. Those are exactly the h tests. So a transistor datasheet gives $h_{ie}$ (input impedance, the $h_{11}$), $h_{fe}$ (forward current gain $\beta$, the $h_{21}$), $h_{re}$ and $h_{oe}$, where the "e" means common emitter.
+
+```example h parameters of the T network
+:::given
+The T: series $\given{10\ \Omega}$, shunt $\given{50\ \Omega}$, series $\given{5\ \Omega}$.
+:::find
+$\find{h_{11}}$, $\find{h_{21}}$, $\find{h_{12}}$, $\find{h_{22}}$.
+:::step Short port 2. The input sees 10 Ω + (50 parallel 5), found above
+$h_{11} = 14.545\ \Omega$
+:::step Same test: the current into the short is $\dfrac{50}{55}I_1$, and it comes out of port 2
+$I_2 = -\dfrac{50}{55}I_1$, so $h_{21} = -0.909$
+:::step Open port 1, apply $V_2$: current flows through 5 Ω and 50 Ω in series; $V_1$ is the voltage on the 50 Ω
+$V_1 = V_2\times\dfrac{50}{55}$, so $h_{12} = 0.909$
+:::step Same test: $I_2 = V_2/(5 + 50)$
+$h_{22} = \dfrac{1}{55} = 0.0182$ S
+:::answer
+$\ans{h_{11} = 14.55\ \Omega,\ h_{12} = 0.909,\ h_{21} = -0.909,\ h_{22} = 0.0182\ \text{S}}$.
+Sense check: $h_{12} = -h_{21}$. That is the reciprocity rule for h (proved below).
+```
+
+A **dependent source** inside the box changes the answers, often in a surprising way. Always include it in the KCL.
+
+```example Input impedance with a dependent source
+:::given
+From port 1 a $\given{1\ \Omega}$ carries $I_1$ to node X. From X, a $\given{2\ \Omega}$ goes down to the bottom wire, and another $\given{2\ \Omega}$ goes to port 2. A dependent current source of value $\given{0.5\,I_1}$ sits across this last 2 Ω, pushing current from X towards port 2.
+:::find
+$\find{h_{11}}$.
+:::step Short port 2 ($V_2 = 0$). Now both 2 Ω resistors go from X to 0 V. KCL at X: current in = current out
+$I_1 = \dfrac{V_X}{2} + \dfrac{V_X}{2} + 0.5I_1$
+:::step Collect
+$I_1 - 0.5I_1 = V_X$, so $V_X = 0.5\,I_1$
+:::step Walk from port 1: add the drop in the 1 Ω
+$V_1 = 1\times I_1 + 0.5I_1 = 1.5\,I_1$
+:::answer
+$\ans{h_{11} = 1.5\ \Omega}$. Without the source it would be $1 + (2\parallel2) = 2\ \Omega$. The source carries away half of $I_1$ by itself, so the resistors pass less current and the input looks smaller. A dependent source can make an input impedance smaller than the series resistor alone, even zero or negative.
+```
+
+**g parameters** are the h set turned around: causes $V_1$ and $I_2$, so $I_1 = g_{11}V_1 + g_{12}I_2$ and $V_2 = g_{21}V_1 + g_{22}I_2$. The g matrix is the inverse of the h matrix. They suit an amplifier driven by a voltage, but exams rarely ask them.
+
+## ABCD parameters (transmission parameters)
+
+Power engineers think in one direction: from the sending end (port 1) to the receiving end (port 2). They want the **input** in terms of the **output**:
+
+```formula
+$$V_1 = A\,V_2 + B\,(-I_2)$$
+$$I_1 = C\,V_2 + D\,(-I_2)$$
+```
+
+Why $-I_2$? Because $-I_2$ is the current that really **leaves** port 2 and goes into the load. When two boxes are joined in a chain, the current leaving box 1 is exactly the current entering box 2. Writing the equations with $-I_2$ makes this hand-over clean, so the matrices simply multiply (lesson 2).
+
+The tests are both at **port 2**:
+
+```definition
+- **Port 2 open** ($I_2 = 0$): $\;A = \dfrac{V_1}{V_2}$ (no unit), $\;C = \dfrac{I_1}{V_2}$ (S).
+- **Port 2 shorted** ($V_2 = 0$): $\;B = \dfrac{V_1}{-I_2}$ (Ω), $\;D = \dfrac{I_1}{-I_2}$ (no unit).
+- $A$ is the reverse voltage ratio, $D$ the reverse current ratio, $B$ a transfer impedance and $C$ a transfer admittance.
+```
+
+A quick way to remember the units: $B$ multiplies a current to give a voltage, so it is an impedance. $C$ multiplies a voltage to give a current, so it is an admittance.
+
+```example ABCD of the T network
+:::given
+The T: series $\given{10\ \Omega}$, shunt $\given{50\ \Omega}$, series $\given{5\ \Omega}$.
+:::find
+$\find{A, B, C, D}$.
+:::step Port 2 open: $I_1$ flows through 10 Ω and 50 Ω; $V_2$ is the drop on the 50 Ω
+$V_1 = 60I_1$ and $V_2 = 50I_1$
+:::step $A = V_1/V_2 = 60/50$
+$1.2$
+:::step $C = I_1/V_2 = 1/50$
+$0.02$ S
+:::step Port 2 shorted: $V_1 = 14.545\,I_1$ and $-I_2 = \dfrac{50}{55}I_1 = 0.909\,I_1$ (found above). $B = V_1/(-I_2)$
+$B = \dfrac{14.545}{0.909} = 16\ \Omega$
+:::step $D = I_1/(-I_2) = 1/0.909$
+$1.1$
+:::answer
+$\ans{A = 1.2,\ B = 16\ \Omega,\ C = 0.02\ \text{S},\ D = 1.1}$.
+Check: $AD - BC = 1.2\times1.1 - 16\times0.02 = 1.32 - 0.32 = 1$ ✓ (reciprocal). $A \ne D$, so not symmetric, as expected with unequal 10 Ω and 5 Ω arms.
+```
+
+Doing the same tests with letters gives the general results. For the π, the series arm is in one piece, so $B$ comes out as just that arm; for the T, the shunt arm is in one piece, so $C$ comes out as just that arm.
+
+```formula
+| Network | $A$ | $B$ | $C$ | $D$ |
+|---|---|---|---|---|
+| Series element $Z$ alone | 1 | $Z$ | 0 | 1 |
+| Shunt element $Y$ alone | 1 | 0 | $Y$ | 1 |
+| T ($Z_a$, $Z_c$ shunt, $Z_b$) | $1 + \dfrac{Z_a}{Z_c}$ | $Z_a + Z_b + \dfrac{Z_aZ_b}{Z_c}$ | $\dfrac{1}{Z_c}$ | $1 + \dfrac{Z_b}{Z_c}$ |
+| π ($Y_a$, $Y_c$ series, $Y_b$) | $1 + \dfrac{Y_b}{Y_c}$ | $\dfrac{1}{Y_c}$ | $Y_a + Y_b + \dfrac{Y_aY_b}{Y_c}$ | $1 + \dfrac{Y_a}{Y_c}$ |
+```
+
+Check the T row with our numbers: $A = 1 + 10/50 = 1.2$ ✓, $B = 15 + 50/50 = 16$ ✓, $C = 1/50$ ✓, $D = 1 + 5/50 = 1.1$ ✓. And the π row with the 10, 5, 20 Ω π ($Y_a = 0.1$, $Y_c = 0.2$, $Y_b = 0.05$ S): $A = 1.25$, $B = 5\ \Omega$, $C = 0.175$ S, $D = 1.5$, and $AD - BC = 1.875 - 0.875 = 1$ ✓. Notice that ABCD exists for a series element **and** a shunt element, where Z or Y failed. That is one more reason power engineers like it.
+
+## Which test for which set
+
+Every parameter is found by the same trick: drive one port, and either **open** or **short** a port so that one term of an equation vanishes.
+
+![The test for each parameter set: open kills a current, short kills a voltage](fig:ec10-tests-map)
+
+```formula
+| Set | Equations | How to find |
+|---|---|---|
+| **Z** (open-circuit impedance) | $V_1 = Z_{11}I_1 + Z_{12}I_2$, $V_2 = Z_{21}I_1 + Z_{22}I_2$ | open the other port ($I = 0$) |
+| **Y** (short-circuit admittance) | $I_1 = Y_{11}V_1 + Y_{12}V_2$, $I_2 = Y_{21}V_1 + Y_{22}V_2$ | short the other port ($V = 0$) |
+| **h** (hybrid) | $V_1 = h_{11}I_1 + h_{12}V_2$, $I_2 = h_{21}I_1 + h_{22}V_2$ | $h_{11}, h_{21}$: output shorted; $h_{12}, h_{22}$: input open |
+| **ABCD** (transmission) | $V_1 = AV_2 - BI_2$, $I_1 = CV_2 - DI_2$ | $A, C$: output open; $B, D$: output shorted |
+$Y = Z^{-1}$ (the matrix inverse, lesson 2).
+```
+
+## Reciprocity: does the box work the same both ways?
+
+The **reciprocity theorem** (from the theorems chapter) says: in a network of R, L, C and coupled coils, with **no dependent sources**, if a source at place 1 gives a certain response at place 2, then the same source moved to place 2 gives the same response back at place 1. Think of a plain pipe: water pushed from the left end flows exactly as well as water pushed from the right end. A one-way valve (a diode, a transistor, a dependent source) breaks this.
+
+Now translate the theorem into each parameter set.
+
+![Reciprocity: swap the source and the meter, and the reading stays the same](fig:ec10-reciprocity)
+
+**Z.** Push current $I$ into port 1 and read the open-circuit voltage at port 2: that reading is $Z_{21}I$. Swap: push $I$ into port 2 and read port 1: $Z_{12}I$. The theorem says the readings are equal, so $\mathbf{Z_{12} = Z_{21}}$.
+
+**Y.** Put voltage $E$ on port 1 and short port 2: the current in the short is $Y_{21}E$. Swap: $E$ on port 2, port 1 shorted: $Y_{12}E$. Equal, so $\mathbf{Y_{12} = Y_{21}}$.
+
+**ABCD.** Do the same short-circuit swap with the ABCD equations.
+1. $E$ on port 1, port 2 shorted ($V_2 = 0$): the first equation gives $E = B(-I_2)$, so the current out into the short is $E/B$.
+2. $E$ on port 2, port 1 shorted ($V_1 = 0$): the first equation gives $0 = AE - BI_2$, so $I_2 = AE/B$. The second gives $I_1 = CE - D\dfrac{AE}{B} = -\dfrac{(AD - BC)E}{B}$. The current out into the short at port 1 is $-I_1 = \dfrac{(AD - BC)E}{B}$.
+3. Reciprocity says the two short-circuit currents are equal: $\dfrac{E}{B} = \dfrac{(AD - BC)E}{B}$, so $\mathbf{AD - BC = 1}$.
+
+**h.** Write two of the h in terms of Z. With port 1 open ($I_1 = 0$), the Z equations give $V_1 = Z_{12}I_2$ and $V_2 = Z_{22}I_2$, so $h_{12} = V_1/V_2 = Z_{12}/Z_{22}$. With port 2 shorted ($V_2 = 0$), the second Z equation gives $0 = Z_{21}I_1 + Z_{22}I_2$, so $h_{21} = I_2/I_1 = -Z_{21}/Z_{22}$. If $Z_{12} = Z_{21}$, these differ only in sign: $\mathbf{h_{12} = -h_{21}}$. The minus sign has the same cause as before: the short-circuit current really comes out of port 2.
+
+```example A box that is not reciprocal
+:::given
+A simple amplifier model: port 1 is a $\given{5\ \Omega}$ resistor to the bottom wire. Port 2 is a $\given{2\ \Omega}$ resistor in series with a dependent voltage source $\given{10\,I_1}$ (+ at the top).
+:::find
+The Z parameters, and whether the box is reciprocal.
+:::step Port 1 side: whatever happens at port 2, $V_1$ is just the drop on the 5 Ω
+$V_1 = 5I_1 + 0\times I_2$
+:::step Port 2 side: walk down through the 2 Ω and the source
+$V_2 = 10I_1 + 2I_2$
+:::step Read off
+$Z_{11} = 5,\ Z_{12} = 0,\ Z_{21} = 10,\ Z_{22} = 2\ \Omega$
+:::answer
+$\ans{Z_{12} = 0 \ne Z_{21} = 10}$: **not reciprocal.** A signal at port 1 reaches port 2, but nothing at port 2 comes back to port 1. That is exactly what an amplifier is meant to do.
+```
+
+## Symmetry: do the two ends look the same?
+
+A network is **symmetrical** when you can swap port 1 and port 2 and nobody can tell from outside. A T with equal arms $Z_a = Z_b$, or a uniform power line, are examples. A symmetrical network of R, L and C is also reciprocal.
+
+**Z.** Looking in at port 1 with port 2 open must look the same as looking in at port 2 with port 1 open: $\mathbf{Z_{11} = Z_{22}}$.
+
+**Y.** Same idea with shorts: $\mathbf{Y_{11} = Y_{22}}$.
+
+**ABCD.** Find the two open-circuit input impedances from the ABCD equations.
+- Port 2 open ($I_2 = 0$): $V_1 = AV_2$ and $I_1 = CV_2$, so $Z_{11} = V_1/I_1 = A/C$.
+- Port 1 open ($I_1 = 0$): the second equation gives $0 = CV_2 - DI_2$, so $V_2/I_2 = D/C = Z_{22}$.
+- Symmetry needs $A/C = D/C$, so $\mathbf{A = D}$.
+
+**h.** Write the other two h in terms of Z as well. Short port 2: from $0 = Z_{21}I_1 + Z_{22}I_2$ we get $I_2 = -\dfrac{Z_{21}}{Z_{22}}I_1$, and then $V_1 = Z_{11}I_1 + Z_{12}I_2 = \dfrac{Z_{11}Z_{22} - Z_{12}Z_{21}}{Z_{22}}I_1$, which is $h_{11}$. Open port 1: $V_2 = Z_{22}I_2$, so $h_{22} = 1/Z_{22}$. Now combine with $h_{12}$ and $h_{21}$ from above:
+$$h_{11}h_{22} - h_{12}h_{21} = \frac{Z_{11}Z_{22} - Z_{12}Z_{21}}{Z_{22}^2} + \frac{Z_{12}Z_{21}}{Z_{22}^2} = \frac{Z_{11}}{Z_{22}}$$
+This is 1 exactly when $Z_{11} = Z_{22}$. So the h test for symmetry is $\mathbf{h_{11}h_{22} - h_{12}h_{21} = 1}$. (Check with our unequal T: $Z_{11}/Z_{22} = 60/55 = 1.09$, not 1, so not symmetric.)
+
+```example A symmetric T
+:::given
+A T with both series arms $\given{4\ \Omega}$ and shunt arm $\given{8\ \Omega}$.
+:::find
+ABCD, and check both conditions.
+:::step $A = 1 + Z_a/Z_c = 1 + 4/8$
+$1.5$
+:::step $B = Z_a + Z_b + Z_aZ_b/Z_c = 4 + 4 + 16/8$
+$10\ \Omega$
+:::step $C = 1/Z_c = 1/8$
+$0.125$ S
+:::step $D = 1 + Z_b/Z_c = 1 + 4/8$
+$1.5$
+:::step $AD - BC = 1.5\times1.5 - 10\times0.125$
+$2.25 - 1.25 = 1$
+:::answer
+$\ans{A = D = 1.5,\ B = 10\ \Omega,\ C = 0.125\ \text{S}}$: reciprocal ($AD - BC = 1$) ✓ and symmetric ($A = D$) ✓. In Z: $Z_{11} = Z_{22} = 12\ \Omega$, $Z_{12} = Z_{21} = 8\ \Omega$.
+```
 
 ```remember
 | Condition | Z | Y | h | ABCD |
 |---|---|---|---|---|
 | **Reciprocal** (R, L, C, transformers; no dependent sources) | $Z_{12} = Z_{21}$ | $Y_{12} = Y_{21}$ | $h_{12} = -h_{21}$ | $AD - BC = 1$ |
 | **Symmetrical** (ports can be swapped) | $Z_{11} = Z_{22}$ | $Y_{11} = Y_{22}$ | $h_{11}h_{22} - h_{12}h_{21} = 1$ | $A = D$ |
+A reciprocal network needs only **3** numbers (one pair is equal); a reciprocal **and** symmetrical one needs only **2**.
 ```
-
-## Interconnections
-
-```remember
-- **Series–series:** add Z matrices.
-- **Parallel–parallel:** add Y matrices.
-- **Series–parallel:** add h matrices.
-- **Cascade:** multiply ABCD matrices (in order).
-```
-
-```formula
-Transmission line ABCD: short line $A = D = 1$, $B = Z$, $C = 0$; at no load ($I_2 = 0$) the receiving voltage is $V_S/A$.
-```
-
-## Uses
-
-- h-parameters model **transistors** ($h_{ie}$, $h_{fe}$…).
-- ABCD models **transmission lines** and cascaded filters.
-- Z and Y model passive networks and filters.
 
 ## How the exam asks it
 
 ```remember
+- Z: open-circuit tests, ohm. Y: short-circuit tests, siemens. h: short port 2 for $h_{11}$, $h_{21}$; open port 1 for $h_{12}$, $h_{22}$. ABCD: open port 2 for $A$, $C$; short port 2 for $B$, $D$.
+- T network: $z_{11} = Z_a + Z_c$, $z_{22} = Z_b + Z_c$, $z_{12} = z_{21} = Z_c$. π network: $y_{11} = Y_a + Y_c$, $y_{22} = Y_b + Y_c$, $y_{12} = y_{21} = -Y_c$.
 - Reciprocal: $z_{12} = z_{21}$, $y_{12} = y_{21}$, $h_{12} = -h_{21}$, $AD - BC = 1$.
-- Symmetric: $z_{11} = z_{22}$, $A = D$.
-- Cascade: multiply ABCD; series: add Z; parallel: add Y.
+- Symmetric: $z_{11} = z_{22}$, $y_{11} = y_{22}$, $\Delta h = 1$, $A = D$.
+- Uses: h for **transistors**; ABCD for **transmission lines** and chains; Z and Y for passive networks and filters.
+- Series element alone: no Z. Shunt element alone: no Y. ABCD exists for both.
 ```
 
-**Typical GATE-style question:** For a reciprocal two-port, $AD - BC$ equals (A) 0 (B) 1 (C) −1 (D) $A + D$. Answer: (B).
+```watchout
+- $Y_{11} \ne 1/Z_{11}$: one is measured with port 2 shorted, the other with port 2 open.
+- In an open test, an arm that carries no current has no drop. Do not add the output arm into $Z_{21}$ of a T.
+- $I_2$ is counted **into** the box, so a current that comes out of port 2 makes $Y_{21}$ and $h_{21}$ negative. ABCD uses $-I_2$ for this reason.
+- A dependent source inside the box: include it in every KCL, and do not expect reciprocity.
+```
+
+**Typical GATE-style question:** For a reciprocal two-port, $AD - BC$ equals (A) 0 (B) 1 (C) −1 (D) $A + D$. Answer: (B), because a reciprocal box gives the same short-circuit current whichever end is driven.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec10-parameters') AND cs.slug = 'main'), 'ec10-box', '<svg xmlns="http://www.w3.org/2000/svg" width="660" viewBox="0 0 660 250">
 <rect x="230" y="40" width="200" height="140" rx="8" stroke="currentColor" fill="#2f6bff" fill-opacity="0.08" stroke-width="1.8"/>
@@ -17599,6 +17995,977 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="330.0" y="237.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">Z: V from I; Y: I from V; h: V1, I2 from I1, V2; ABCD: V1, I1 from V2, −I2</text>
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec10-parameters') AND cs.slug = 'main'), 'ec10-t-pi', '<svg xmlns="http://www.w3.org/2000/svg" width="720" viewBox="0 0 720 270">
+<text x="195.0" y="22.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">T network (a star)</text>
+<line x1="80.0" y1="70.0" x2="115.5" y2="70.0" stroke="currentColor" stroke-width="1.6"/><line x1="159.5" y1="70.0" x2="195.0" y2="70.0" stroke="currentColor" stroke-width="1.6"/><rect x="115.5" y="62.0" width="44.0" height="16.0" rx="3" stroke="currentColor" stroke-width="1.6" fill="none"/><text x="137.5" y="53.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">Za</text>
+<line x1="195.0" y1="70.0" x2="230.5" y2="70.0" stroke="currentColor" stroke-width="1.6"/><line x1="274.5" y1="70.0" x2="310.0" y2="70.0" stroke="currentColor" stroke-width="1.6"/><rect x="230.5" y="62.0" width="44.0" height="16.0" rx="3" stroke="currentColor" stroke-width="1.6" fill="none"/><text x="252.5" y="53.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">Zb</text>
+<line x1="195.0" y1="70.0" x2="195.0" y2="105.0" stroke="currentColor" stroke-width="1.6"/><line x1="195.0" y1="145.0" x2="195.0" y2="180.0" stroke="currentColor" stroke-width="1.6"/><rect x="187.0" y="105.0" width="16.0" height="40.0" rx="3" stroke="currentColor" stroke-width="1.6" fill="none"/><text x="208.0" y="125.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">Zc</text>
+<line x1="80.0" y1="180.0" x2="310.0" y2="180.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="195.0" cy="70.0" r="3.5" fill="currentColor"/>
+<circle cx="195.0" cy="180.0" r="3.5" fill="currentColor"/>
+<circle cx="76.0" cy="70.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<circle cx="76.0" cy="180.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<circle cx="314.0" cy="70.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<circle cx="314.0" cy="180.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="67.6" y="88.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text><text x="67.6" y="162.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text><text x="62.0" y="125.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff" font-style="italic">V1</text>
+<text x="322.4" y="88.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text><text x="322.4" y="162.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text><text x="328.0" y="125.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-style="italic">V2</text>
+<line x1="30.0" y1="70.0" x2="54.0" y2="70.0" stroke="#e5484d" stroke-width="2"/><polygon points="62.0,70.0 54.0,73.6 54.0,66.4" fill="#e5484d"/>
+<text x="44.0" y="56.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">I1</text>
+<line x1="362.0" y1="70.0" x2="338.0" y2="70.0" stroke="#e5484d" stroke-width="2"/><polygon points="330.0,70.0 338.0,66.4 338.0,73.6" fill="#e5484d"/>
+<text x="348.0" y="56.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">I2</text>
+<text x="195.0" y="210.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">two series arms Za, Zb on the top wire,</text>
+<text x="195.0" y="225.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">one shunt arm Zc down the middle</text>
+<text x="535.0" y="22.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">π network (a delta)</text>
+<line x1="420.0" y1="70.0" x2="465.0" y2="70.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="465.0" y1="70.0" x2="513.0" y2="70.0" stroke="currentColor" stroke-width="1.6"/><line x1="557.0" y1="70.0" x2="605.0" y2="70.0" stroke="currentColor" stroke-width="1.6"/><rect x="513.0" y="62.0" width="44.0" height="16.0" rx="3" stroke="currentColor" stroke-width="1.6" fill="none"/><text x="535.0" y="53.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">Yc</text>
+<line x1="605.0" y1="70.0" x2="650.0" y2="70.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="465.0" y1="70.0" x2="465.0" y2="105.0" stroke="currentColor" stroke-width="1.6"/><line x1="465.0" y1="145.0" x2="465.0" y2="180.0" stroke="currentColor" stroke-width="1.6"/><rect x="457.0" y="105.0" width="16.0" height="40.0" rx="3" stroke="currentColor" stroke-width="1.6" fill="none"/><text x="478.0" y="125.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">Ya</text>
+<line x1="605.0" y1="70.0" x2="605.0" y2="105.0" stroke="currentColor" stroke-width="1.6"/><line x1="605.0" y1="145.0" x2="605.0" y2="180.0" stroke="currentColor" stroke-width="1.6"/><rect x="597.0" y="105.0" width="16.0" height="40.0" rx="3" stroke="currentColor" stroke-width="1.6" fill="none"/><text x="618.0" y="125.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">Yb</text>
+<line x1="420.0" y1="180.0" x2="650.0" y2="180.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="465.0" cy="70.0" r="3.5" fill="currentColor"/>
+<circle cx="465.0" cy="180.0" r="3.5" fill="currentColor"/>
+<circle cx="605.0" cy="70.0" r="3.5" fill="currentColor"/>
+<circle cx="605.0" cy="180.0" r="3.5" fill="currentColor"/>
+<circle cx="416.0" cy="70.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<circle cx="416.0" cy="180.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<circle cx="654.0" cy="70.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<circle cx="654.0" cy="180.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="407.6" y="88.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text><text x="407.6" y="162.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text><text x="402.0" y="125.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff" font-style="italic">V1</text>
+<text x="662.4" y="88.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text><text x="662.4" y="162.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text><text x="668.0" y="125.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-style="italic">V2</text>
+<text x="535.0" y="210.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">one series arm Yc on the top wire,</text>
+<text x="535.0" y="225.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">two shunt arms Ya, Yb at the ends</text>
+<text x="360.0" y="252.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">bottom wire is common to both ports; labels are impedances (Z) or admittances (Y)</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec10-parameters') AND cs.slug = 'main'), 'ec10-z-tests', '<svg xmlns="http://www.w3.org/2000/svg" width="730" viewBox="0 0 730 250">
+<line x1="70.0" y1="60.0" x2="105.5" y2="60.0" stroke="#e5484d" stroke-width="1.6"/><line x1="149.5" y1="60.0" x2="185.0" y2="60.0" stroke="#e5484d" stroke-width="1.6"/><rect x="105.5" y="52.0" width="44.0" height="16.0" rx="3" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.12"/><text x="127.5" y="43.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">Za</text>
+<line x1="185.0" y1="60.0" x2="220.5" y2="60.0" stroke="#8a8f98" stroke-width="1.6"/><line x1="264.5" y1="60.0" x2="300.0" y2="60.0" stroke="#8a8f98" stroke-width="1.6"/><rect x="220.5" y="52.0" width="44.0" height="16.0" rx="3" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.12"/><text x="242.5" y="43.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-style="italic">Zb</text>
+<line x1="185.0" y1="60.0" x2="185.0" y2="95.0" stroke="#e5484d" stroke-width="1.6"/><line x1="185.0" y1="135.0" x2="185.0" y2="170.0" stroke="#e5484d" stroke-width="1.6"/><rect x="177.0" y="95.0" width="16.0" height="40.0" rx="3" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.12"/><text x="198.0" y="115.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-style="italic">Zc</text>
+<line x1="70.0" y1="170.0" x2="300.0" y2="170.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="185.0" cy="60.0" r="3.5" fill="currentColor"/>
+<circle cx="185.0" cy="170.0" r="3.5" fill="currentColor"/>
+<circle cx="66.0" cy="60.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<circle cx="66.0" cy="170.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<circle cx="304.0" cy="60.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<circle cx="304.0" cy="170.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<line x1="20.0" y1="60.0" x2="44.0" y2="60.0" stroke="#e5484d" stroke-width="2"/><polygon points="52.0,60.0 44.0,63.6 44.0,56.4" fill="#e5484d"/>
+<text x="34.0" y="46.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">I1</text>
+<text x="57.6" y="78.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text><text x="57.6" y="152.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text><text x="52.0" y="115.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff" font-style="italic">V1</text>
+<text x="312.4" y="78.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text><text x="312.4" y="152.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text><text x="318.0" y="115.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-style="italic">V2</text>
+<text x="255.0" y="90.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">no current</text>
+<line x1="185.0" y1="82.0" x2="185.0" y2="141.0" stroke="#e5484d" stroke-width="1.6"/><polygon points="185.0,148.0 181.8,141.0 188.2,141.0" fill="#e5484d"/>
+<text x="185.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">(a) port 2 OPEN (I2 = 0), drive port 1</text>
+<text x="185.0" y="215.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Z11 = V1 / I1 = Za + Zc</text>
+<text x="185.0" y="230.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Z21 = V2 / I1 = Zc  (V2 is the drop on Zc)</text>
+<line x1="430.0" y1="60.0" x2="465.5" y2="60.0" stroke="#8a8f98" stroke-width="1.6"/><line x1="509.5" y1="60.0" x2="545.0" y2="60.0" stroke="#8a8f98" stroke-width="1.6"/><rect x="465.5" y="52.0" width="44.0" height="16.0" rx="3" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.12"/><text x="487.5" y="43.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-style="italic">Za</text>
+<line x1="545.0" y1="60.0" x2="580.5" y2="60.0" stroke="#e5484d" stroke-width="1.6"/><line x1="624.5" y1="60.0" x2="660.0" y2="60.0" stroke="#e5484d" stroke-width="1.6"/><rect x="580.5" y="52.0" width="44.0" height="16.0" rx="3" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.12"/><text x="602.5" y="43.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">Zb</text>
+<line x1="545.0" y1="60.0" x2="545.0" y2="95.0" stroke="#e5484d" stroke-width="1.6"/><line x1="545.0" y1="135.0" x2="545.0" y2="170.0" stroke="#e5484d" stroke-width="1.6"/><rect x="537.0" y="95.0" width="16.0" height="40.0" rx="3" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.12"/><text x="558.0" y="115.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-style="italic">Zc</text>
+<line x1="430.0" y1="170.0" x2="660.0" y2="170.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="545.0" cy="60.0" r="3.5" fill="currentColor"/>
+<circle cx="545.0" cy="170.0" r="3.5" fill="currentColor"/>
+<circle cx="426.0" cy="60.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<circle cx="426.0" cy="170.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<circle cx="664.0" cy="60.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<circle cx="664.0" cy="170.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<line x1="710.0" y1="60.0" x2="686.0" y2="60.0" stroke="#e5484d" stroke-width="2"/><polygon points="678.0,60.0 686.0,56.4 686.0,63.6" fill="#e5484d"/>
+<text x="696.0" y="46.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">I2</text>
+<text x="417.6" y="78.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text><text x="417.6" y="152.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text><text x="412.0" y="115.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff" font-style="italic">V1</text>
+<text x="672.4" y="78.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text><text x="672.4" y="152.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text><text x="678.0" y="115.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-style="italic">V2</text>
+<text x="475.0" y="90.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">no current</text>
+<line x1="545.0" y1="82.0" x2="545.0" y2="141.0" stroke="#e5484d" stroke-width="1.6"/><polygon points="545.0,148.0 541.9,141.0 548.1,141.0" fill="#e5484d"/>
+<text x="545.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">(b) port 1 OPEN (I1 = 0), drive port 2</text>
+<text x="545.0" y="215.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Z22 = V2 / I2 = Zb + Zc</text>
+<text x="545.0" y="230.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Z12 = V1 / I2 = Zc  (V1 is the drop on Zc)</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec10-parameters') AND cs.slug = 'main'), 'ec10-y-tests', '<svg xmlns="http://www.w3.org/2000/svg" width="760" viewBox="0 0 760 256">
+<line x1="80.0" y1="70.0" x2="125.0" y2="70.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="125.0" y1="70.0" x2="173.0" y2="70.0" stroke="#e5484d" stroke-width="1.6"/><line x1="217.0" y1="70.0" x2="265.0" y2="70.0" stroke="#e5484d" stroke-width="1.6"/><rect x="173.0" y="62.0" width="44.0" height="16.0" rx="3" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.12"/><text x="195.0" y="53.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">Yc</text>
+<line x1="265.0" y1="70.0" x2="310.0" y2="70.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="125.0" y1="70.0" x2="125.0" y2="105.0" stroke="#e5484d" stroke-width="1.6"/><line x1="125.0" y1="145.0" x2="125.0" y2="180.0" stroke="#e5484d" stroke-width="1.6"/><rect x="117.0" y="105.0" width="16.0" height="40.0" rx="3" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.12"/><text x="138.0" y="125.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-style="italic">Ya</text>
+<line x1="265.0" y1="70.0" x2="265.0" y2="105.0" stroke="#8a8f98" stroke-width="1.6"/><line x1="265.0" y1="145.0" x2="265.0" y2="180.0" stroke="#8a8f98" stroke-width="1.6"/><rect x="257.0" y="105.0" width="16.0" height="40.0" rx="3" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.12"/><text x="278.0" y="125.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8a8f98" font-style="italic">Yb</text>
+<line x1="80.0" y1="180.0" x2="310.0" y2="180.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="125.0" cy="70.0" r="3.5" fill="currentColor"/>
+<circle cx="125.0" cy="180.0" r="3.5" fill="currentColor"/>
+<circle cx="265.0" cy="70.0" r="3.5" fill="currentColor"/>
+<circle cx="265.0" cy="180.0" r="3.5" fill="currentColor"/>
+<circle cx="76.0" cy="70.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<circle cx="76.0" cy="180.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<circle cx="314.0" cy="70.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<circle cx="314.0" cy="180.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="195.0" y="24.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">(a) port 2 SHORTED (V2 = 0), apply V1</text>
+<text x="67.6" y="88.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text><text x="67.6" y="162.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text><text x="62.0" y="125.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff" font-style="italic">V1</text>
+<line x1="314.0" y1="74.0" x2="314.0" y2="176.0" stroke="#1f9d55" stroke-width="3"/>
+<text x="322.0" y="125.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">short</text>
+<line x1="144.0" y1="86.0" x2="193.0" y2="86.0" stroke="#e5484d" stroke-width="1.6"/><polygon points="200.0,86.0 193.0,89.2 193.0,82.8" fill="#e5484d"/>
+<text x="172.0" y="100.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">Yc·V1</text>
+<line x1="350.0" y1="66.0" x2="329.0" y2="66.0" stroke="#2f6bff" stroke-width="1.6" stroke-dasharray="6 4"/><polygon points="322.0,66.0 329.0,62.9 329.0,69.2" fill="#2f6bff"/>
+<text x="354.0" y="54.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">I2 (counted inward)</text>
+<text x="277.0" y="166.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">V = 0</text>
+<text x="195.0" y="222.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Y11 = I1 / V1 = Ya + Yc</text>
+<text x="195.0" y="237.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Y21 = I2 / V1 = −Yc  (the current really comes OUT)</text>
+<line x1="440.0" y1="70.0" x2="485.0" y2="70.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="485.0" y1="70.0" x2="533.0" y2="70.0" stroke="#e5484d" stroke-width="1.6"/><line x1="577.0" y1="70.0" x2="625.0" y2="70.0" stroke="#e5484d" stroke-width="1.6"/><rect x="533.0" y="62.0" width="44.0" height="16.0" rx="3" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.12"/><text x="555.0" y="53.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">Yc</text>
+<line x1="625.0" y1="70.0" x2="670.0" y2="70.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="485.0" y1="70.0" x2="485.0" y2="105.0" stroke="#8a8f98" stroke-width="1.6"/><line x1="485.0" y1="145.0" x2="485.0" y2="180.0" stroke="#8a8f98" stroke-width="1.6"/><rect x="477.0" y="105.0" width="16.0" height="40.0" rx="3" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.12"/><text x="498.0" y="125.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8a8f98" font-style="italic">Ya</text>
+<line x1="625.0" y1="70.0" x2="625.0" y2="105.0" stroke="#e5484d" stroke-width="1.6"/><line x1="625.0" y1="145.0" x2="625.0" y2="180.0" stroke="#e5484d" stroke-width="1.6"/><rect x="617.0" y="105.0" width="16.0" height="40.0" rx="3" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.12"/><text x="638.0" y="125.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-style="italic">Yb</text>
+<line x1="440.0" y1="180.0" x2="670.0" y2="180.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="485.0" cy="70.0" r="3.5" fill="currentColor"/>
+<circle cx="485.0" cy="180.0" r="3.5" fill="currentColor"/>
+<circle cx="625.0" cy="70.0" r="3.5" fill="currentColor"/>
+<circle cx="625.0" cy="180.0" r="3.5" fill="currentColor"/>
+<circle cx="436.0" cy="70.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<circle cx="436.0" cy="180.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<circle cx="674.0" cy="70.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<circle cx="674.0" cy="180.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="555.0" y="24.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">(b) port 1 SHORTED (V1 = 0), apply V2</text>
+<text x="682.4" y="88.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text><text x="682.4" y="162.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text><text x="688.0" y="125.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-style="italic">V2</text>
+<line x1="436.0" y1="74.0" x2="436.0" y2="176.0" stroke="#1f9d55" stroke-width="3"/>
+<text x="428.0" y="125.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#1f9d55">short</text>
+<line x1="606.0" y1="86.0" x2="557.0" y2="86.0" stroke="#e5484d" stroke-width="1.6"/><polygon points="550.0,86.0 557.0,82.8 557.0,89.2" fill="#e5484d"/>
+<text x="578.0" y="100.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">Yc·V2</text>
+<text x="497.0" y="166.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">V = 0</text>
+<text x="555.0" y="222.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Y22 = I2 / V2 = Yb + Yc</text>
+<text x="555.0" y="237.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Y12 = I1 / V2 = −Yc</text>
+</svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec10-parameters') AND cs.slug = 'main'), 'ec10-tests-map', '<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 412">
+<text x="250.0" y="20.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">test 1</text>
+<text x="560.0" y="20.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">test 2</text>
+<text x="40.0" y="65.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="bold">Z</text>
+<rect x="170.0" y="40.0" width="80.0" height="50.0" rx="5" stroke="currentColor" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.08"/>
+<line x1="136.0" y1="50.0" x2="170.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="136.0" y1="80.0" x2="170.0" y2="80.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="136.0" y1="50.0" x2="136.0" y2="54.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="136.0" y1="76.0" x2="136.0" y2="80.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="136.0" cy="65.0" r="11.0" stroke="#e5484d" stroke-width="1.6" fill="none"/>
+<text x="136.0" y="65.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">~</text>
+<line x1="284.0" y1="50.0" x2="250.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="284.0" y1="80.0" x2="250.0" y2="80.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="284.0" cy="50.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<circle cx="284.0" cy="80.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="292.0" y="65.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#d9822b">open</text>
+<text x="210.0" y="65.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">Z11, Z21</text>
+<rect x="480.0" y="40.0" width="80.0" height="50.0" rx="5" stroke="currentColor" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.08"/>
+<line x1="446.0" y1="50.0" x2="480.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="446.0" y1="80.0" x2="480.0" y2="80.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="446.0" cy="50.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<circle cx="446.0" cy="80.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="438.0" y="65.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#d9822b">open</text>
+<line x1="594.0" y1="50.0" x2="560.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="594.0" y1="80.0" x2="560.0" y2="80.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="594.0" y1="50.0" x2="594.0" y2="54.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="594.0" y1="76.0" x2="594.0" y2="80.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="594.0" cy="65.0" r="11.0" stroke="#e5484d" stroke-width="1.6" fill="none"/>
+<text x="594.0" y="65.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">~</text>
+<text x="520.0" y="65.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">Z12, Z22</text>
+<line x1="20.0" y1="110.0" x2="680.0" y2="110.0" stroke="#8a8f98" stroke-width="0.8" stroke-dasharray="3 4"/>
+<text x="40.0" y="150.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="bold">Y</text>
+<rect x="170.0" y="125.0" width="80.0" height="50.0" rx="5" stroke="currentColor" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.08"/>
+<line x1="136.0" y1="135.0" x2="170.0" y2="135.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="136.0" y1="165.0" x2="170.0" y2="165.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="136.0" y1="135.0" x2="136.0" y2="139.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="136.0" y1="161.0" x2="136.0" y2="165.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="136.0" cy="150.0" r="11.0" stroke="#e5484d" stroke-width="1.6" fill="none"/>
+<text x="136.0" y="150.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">~</text>
+<line x1="284.0" y1="135.0" x2="250.0" y2="135.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="284.0" y1="165.0" x2="250.0" y2="165.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="284.0" y1="135.0" x2="284.0" y2="165.0" stroke="#1f9d55" stroke-width="3"/>
+<text x="290.0" y="150.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">short</text>
+<text x="210.0" y="150.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">Y11, Y21</text>
+<rect x="480.0" y="125.0" width="80.0" height="50.0" rx="5" stroke="currentColor" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.08"/>
+<line x1="446.0" y1="135.0" x2="480.0" y2="135.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="446.0" y1="165.0" x2="480.0" y2="165.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="446.0" y1="135.0" x2="446.0" y2="165.0" stroke="#1f9d55" stroke-width="3"/>
+<text x="440.0" y="150.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#1f9d55">short</text>
+<line x1="594.0" y1="135.0" x2="560.0" y2="135.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="594.0" y1="165.0" x2="560.0" y2="165.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="594.0" y1="135.0" x2="594.0" y2="139.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="594.0" y1="161.0" x2="594.0" y2="165.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="594.0" cy="150.0" r="11.0" stroke="#e5484d" stroke-width="1.6" fill="none"/>
+<text x="594.0" y="150.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">~</text>
+<text x="520.0" y="150.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">Y12, Y22</text>
+<line x1="20.0" y1="195.0" x2="680.0" y2="195.0" stroke="#8a8f98" stroke-width="0.8" stroke-dasharray="3 4"/>
+<text x="40.0" y="235.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="bold">h</text>
+<rect x="170.0" y="210.0" width="80.0" height="50.0" rx="5" stroke="currentColor" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.08"/>
+<line x1="136.0" y1="220.0" x2="170.0" y2="220.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="136.0" y1="250.0" x2="170.0" y2="250.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="136.0" y1="220.0" x2="136.0" y2="224.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="136.0" y1="246.0" x2="136.0" y2="250.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="136.0" cy="235.0" r="11.0" stroke="#e5484d" stroke-width="1.6" fill="none"/>
+<text x="136.0" y="235.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">~</text>
+<line x1="284.0" y1="220.0" x2="250.0" y2="220.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="284.0" y1="250.0" x2="250.0" y2="250.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="284.0" y1="220.0" x2="284.0" y2="250.0" stroke="#1f9d55" stroke-width="3"/>
+<text x="290.0" y="235.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">short</text>
+<text x="210.0" y="235.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">h11, h21</text>
+<rect x="480.0" y="210.0" width="80.0" height="50.0" rx="5" stroke="currentColor" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.08"/>
+<line x1="446.0" y1="220.0" x2="480.0" y2="220.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="446.0" y1="250.0" x2="480.0" y2="250.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="446.0" cy="220.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<circle cx="446.0" cy="250.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="438.0" y="235.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#d9822b">open</text>
+<line x1="594.0" y1="220.0" x2="560.0" y2="220.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="594.0" y1="250.0" x2="560.0" y2="250.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="594.0" y1="220.0" x2="594.0" y2="224.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="594.0" y1="246.0" x2="594.0" y2="250.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="594.0" cy="235.0" r="11.0" stroke="#e5484d" stroke-width="1.6" fill="none"/>
+<text x="594.0" y="235.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">~</text>
+<text x="520.0" y="235.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">h12, h22</text>
+<line x1="20.0" y1="280.0" x2="680.0" y2="280.0" stroke="#8a8f98" stroke-width="0.8" stroke-dasharray="3 4"/>
+<text x="40.0" y="320.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="bold">ABCD</text>
+<rect x="170.0" y="295.0" width="80.0" height="50.0" rx="5" stroke="currentColor" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.08"/>
+<line x1="136.0" y1="305.0" x2="170.0" y2="305.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="136.0" y1="335.0" x2="170.0" y2="335.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="136.0" y1="305.0" x2="136.0" y2="309.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="136.0" y1="331.0" x2="136.0" y2="335.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="136.0" cy="320.0" r="11.0" stroke="#e5484d" stroke-width="1.6" fill="none"/>
+<text x="136.0" y="320.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">~</text>
+<line x1="284.0" y1="305.0" x2="250.0" y2="305.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="284.0" y1="335.0" x2="250.0" y2="335.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="284.0" cy="305.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<circle cx="284.0" cy="335.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="292.0" y="320.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#d9822b">open</text>
+<text x="210.0" y="320.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">A, C</text>
+<rect x="480.0" y="295.0" width="80.0" height="50.0" rx="5" stroke="currentColor" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.08"/>
+<line x1="446.0" y1="305.0" x2="480.0" y2="305.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="446.0" y1="335.0" x2="480.0" y2="335.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="446.0" y1="305.0" x2="446.0" y2="309.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="446.0" y1="331.0" x2="446.0" y2="335.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="446.0" cy="320.0" r="11.0" stroke="#e5484d" stroke-width="1.6" fill="none"/>
+<text x="446.0" y="320.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">~</text>
+<line x1="594.0" y1="305.0" x2="560.0" y2="305.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="594.0" y1="335.0" x2="560.0" y2="335.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="594.0" y1="305.0" x2="594.0" y2="335.0" stroke="#1f9d55" stroke-width="3"/>
+<text x="600.0" y="320.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">short</text>
+<text x="520.0" y="320.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">B, D</text>
+<text x="350.0" y="395.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">red ~ = the port we drive;  open = no current (I = 0);  short = no voltage (V = 0)</text>
+</svg>
+', 5) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec10-parameters') AND cs.slug = 'main'), 'ec10-reciprocity', '<svg xmlns="http://www.w3.org/2000/svg" width="720" viewBox="0 0 720 250">
+<rect x="110.0" y="55.0" width="140.0" height="130.0" rx="8" stroke="currentColor" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.08"/><text x="180.0" y="120.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">R, L, C, M</text>
+<text x="180.0" y="160.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">no dependent sources</text>
+<line x1="60.0" y1="70.0" x2="110.0" y2="70.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="60.0" y1="170.0" x2="110.0" y2="170.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="250.0" y1="70.0" x2="300.0" y2="70.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="250.0" y1="170.0" x2="300.0" y2="170.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="60.0" y1="70.0" x2="60.0" y2="104.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="60.0" y1="136.0" x2="60.0" y2="170.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="60.0" cy="120.0" r="16.0" stroke="#e5484d" stroke-width="1.6" fill="none"/>
+<line x1="60.0" y1="130.0" x2="60.0" y2="117.0" stroke="#e5484d" stroke-width="1.8"/><polygon points="60.0,110.0 63.1,117.0 56.9,117.0" fill="#e5484d"/>
+<text x="38.0" y="120.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#e5484d" font-style="italic">I</text>
+<line x1="300.0" y1="70.0" x2="300.0" y2="104.0" stroke="currentColor" stroke-width="1.6"/><line x1="300.0" y1="136.0" x2="300.0" y2="170.0" stroke="currentColor" stroke-width="1.6"/><circle cx="300.0" cy="120.0" r="16.0" stroke="#2f6bff" stroke-width="1.6" fill="none"/><text x="300.0" y="120.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">V</text><text x="322.0" y="120.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-style="italic">reads V</text>
+<text x="180.0" y="30.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">(a) source at port 1, meter at port 2</text>
+<text x="180.0" y="222.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">port 2 is open (a meter draws no current)</text>
+<text x="180.0" y="237.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">V / I = Z21</text>
+<rect x="470.0" y="55.0" width="140.0" height="130.0" rx="8" stroke="currentColor" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.08"/><text x="540.0" y="120.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">R, L, C, M</text>
+<text x="540.0" y="160.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">no dependent sources</text>
+<line x1="420.0" y1="70.0" x2="470.0" y2="70.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="420.0" y1="170.0" x2="470.0" y2="170.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="610.0" y1="70.0" x2="660.0" y2="70.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="610.0" y1="170.0" x2="660.0" y2="170.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="420.0" y1="70.0" x2="420.0" y2="104.0" stroke="currentColor" stroke-width="1.6"/><line x1="420.0" y1="136.0" x2="420.0" y2="170.0" stroke="currentColor" stroke-width="1.6"/><circle cx="420.0" cy="120.0" r="16.0" stroke="#2f6bff" stroke-width="1.6" fill="none"/><text x="420.0" y="120.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">V</text><text x="442.0" y="120.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-style="italic"></text>
+<text x="420.0" y="188.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-style="italic">reads V</text>
+<line x1="660.0" y1="70.0" x2="660.0" y2="104.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="660.0" y1="136.0" x2="660.0" y2="170.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="660.0" cy="120.0" r="16.0" stroke="#e5484d" stroke-width="1.6" fill="none"/>
+<line x1="660.0" y1="130.0" x2="660.0" y2="117.0" stroke="#e5484d" stroke-width="1.8"/><polygon points="660.0,110.0 663.1,117.0 656.9,117.0" fill="#e5484d"/>
+<text x="638.0" y="120.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#e5484d" font-style="italic"></text>
+<text x="684.0" y="120.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-style="italic">I</text>
+<text x="540.0" y="30.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">(b) swap: source at port 2, meter at port 1</text>
+<text x="540.0" y="222.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">reciprocity theorem: the SAME V is read</text>
+<text x="540.0" y="237.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">V / I = Z12, so Z12 = Z21</text>
+</svg>
+', 6) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec10-conversions'), 1, 'Conversions and interconnections', '## Why convert from one set to another?
+
+In lesson 1 we met four ways to describe the same black box: Z, Y, h and ABCD. They are like the same distance written in metres, feet or kilometres. The box does not change; only the way of writing it changes.
+
+We need to move between them for three reasons:
+
+1. A question gives one set and asks for another ("the Z parameters are …, find $h_{21}$").
+2. Each way of **joining** boxes is easy in one set only. Boxes in a chain need ABCD; boxes side by side need Y; and so on.
+3. One set may be easy to **measure** for a given circuit and another easy to **use**.
+
+All conversions come from one idea: **take the two equations of the set you have, and rearrange them so that the causes of the set you want are on the right.** Nothing more. Let us do the three most useful ones in full.
+
+## Z from Y: the matrix inverse
+
+Write both sets in matrix form, with $\mathbf V$ the column of the two voltages and $\mathbf I$ the column of the two currents:
+$$\mathbf V = Z\,\mathbf I \qquad\text{and}\qquad \mathbf I = Y\,\mathbf V$$
+Put the second into the first: $\mathbf V = Z\,Y\,\mathbf V$. This holds for **every** pair of voltages, so $ZY$ must be the identity matrix (the matrix that changes nothing). So $Z$ and $Y$ undo each other: each is the **inverse** of the other.
+
+How do we invert a 2 × 2 matrix? Do it by plain elimination, so we see where the rule comes from. Start from the Y equations:
+$$I_1 = Y_{11}V_1 + Y_{12}V_2 \qquad (1)$$
+$$I_2 = Y_{21}V_1 + Y_{22}V_2 \qquad (2)$$
+To find $V_1$, remove $V_2$: multiply (1) by $Y_{22}$ and (2) by $Y_{12}$, then subtract:
+$$Y_{22}I_1 - Y_{12}I_2 = (Y_{11}Y_{22} - Y_{12}Y_{21})\,V_1$$
+The bracket is the **determinant** of Y; call it $\Delta_Y$. So
+$$V_1 = \frac{Y_{22}}{\Delta_Y}I_1 + \frac{-Y_{12}}{\Delta_Y}I_2$$
+In the same way (multiply (1) by $Y_{21}$, (2) by $Y_{11}$, subtract), $V_2 = \dfrac{-Y_{21}}{\Delta_Y}I_1 + \dfrac{Y_{11}}{\Delta_Y}I_2$. These are Z equations, so we can read off the Z parameters.
+
+```formula
+$$Z = Y^{-1}:\quad Z_{11} = \frac{Y_{22}}{\Delta_Y},\ \ Z_{12} = \frac{-Y_{12}}{\Delta_Y},\ \ Z_{21} = \frac{-Y_{21}}{\Delta_Y},\ \ Z_{22} = \frac{Y_{11}}{\Delta_Y},\qquad \Delta_Y = Y_{11}Y_{22} - Y_{12}Y_{21}$$
+**Rule for any 2 × 2 inverse:** swap the two diagonal terms, change the sign of the two off-diagonal terms, divide all four by the determinant. The same rule gives $Y = Z^{-1}$ with $\Delta_Z = Z_{11}Z_{22} - Z_{12}Z_{21}$.
+```
+
+Notice that $Z_{11}$ comes from $Y_{22}$, not from $1/Y_{11}$. This is the matrix reason behind the lesson 1 trap $Y_{11} \ne 1/Z_{11}$.
+
+```example Y of the T network by inverting Z
+:::given
+From lesson 1, the T (10 Ω, 50 Ω shunt, 5 Ω) has $\given{Z_{11} = 60,\ Z_{12} = Z_{21} = 50,\ Z_{22} = 55\ \Omega}$.
+:::find
+The Y parameters.
+:::step Determinant $\Delta_Z = Z_{11}Z_{22} - Z_{12}Z_{21} = 60\times55 - 50\times50$
+$3300 - 2500 = 800\ \Omega^2$
+:::step $Y_{11} = Z_{22}/\Delta_Z = 55/800$
+$0.06875$ S
+:::step $Y_{12} = Y_{21} = -Z_{12}/\Delta_Z = -50/800$
+$-0.0625$ S
+:::step $Y_{22} = Z_{11}/\Delta_Z = 60/800$
+$0.075$ S
+:::answer
+$\ans{Y_{11} = 0.06875,\ Y_{12} = Y_{21} = -0.0625,\ Y_{22} = 0.075\ \text{S}}$: exactly what the short-circuit tests gave in lesson 1 ✓. Two routes, one answer.
+```
+
+```example Z of the π network by inverting Y
+:::given
+From lesson 1, the π (10 Ω shunt, 5 Ω series, 20 Ω shunt) has $\given{Y_{11} = 0.3,\ Y_{12} = Y_{21} = -0.2,\ Y_{22} = 0.25\ \text{S}}$.
+:::find
+The Z parameters.
+:::step $\Delta_Y = 0.3\times0.25 - (-0.2)\times(-0.2)$
+$0.075 - 0.04 = 0.035\ \text{S}^2$
+:::step $Z_{11} = Y_{22}/\Delta_Y = 0.25/0.035$
+$7.14\ \Omega$
+:::step $Z_{12} = Z_{21} = -Y_{12}/\Delta_Y = 0.2/0.035$
+$5.71\ \Omega$
+:::step $Z_{22} = Y_{11}/\Delta_Y = 0.3/0.035$
+$8.57\ \Omega$
+:::answer
+$\ans{Z_{11} = 7.14,\ Z_{12} = Z_{21} = 5.71,\ Z_{22} = 8.57\ \Omega}$: the same as the open-circuit tests in lesson 1 ✓.
+```
+
+**When the inverse fails.** If the determinant is zero, we cannot divide by it, and the other set does not exist. A single shunt impedance $Z$ has $Z_{11} = Z_{12} = Z_{21} = Z_{22} = Z$, so $\Delta_Z = Z^2 - Z^2 = 0$: no Y parameters, just as lesson 1 found by the short test.
+
+## ABCD from Z
+
+We want $V_1$ and $I_1$ in terms of $V_2$ and $-I_2$. Start from the Z equations:
+$$V_1 = Z_{11}I_1 + Z_{12}I_2 \qquad (3)$$
+$$V_2 = Z_{21}I_1 + Z_{22}I_2 \qquad (4)$$
+
+1. **Get $I_1$ from (4).** $Z_{21}I_1 = V_2 - Z_{22}I_2$, so
+$$I_1 = \frac{1}{Z_{21}}V_2 + \frac{Z_{22}}{Z_{21}}(-I_2)$$
+That is the second ABCD equation: $C = 1/Z_{21}$ and $D = Z_{22}/Z_{21}$.
+2. **Put this $I_1$ into (3).**
+$$V_1 = \frac{Z_{11}}{Z_{21}}V_2 + \frac{Z_{11}Z_{22}}{Z_{21}}(-I_2) + Z_{12}I_2$$
+3. **Collect the $(-I_2)$ terms.** $Z_{12}I_2 = -Z_{12}(-I_2) = -\dfrac{Z_{12}Z_{21}}{Z_{21}}(-I_2)$, so the coefficient of $(-I_2)$ is $\dfrac{Z_{11}Z_{22} - Z_{12}Z_{21}}{Z_{21}} = \dfrac{\Delta_Z}{Z_{21}}$.
+
+```formula
+$$A = \frac{Z_{11}}{Z_{21}},\qquad B = \frac{\Delta_Z}{Z_{21}},\qquad C = \frac{1}{Z_{21}},\qquad D = \frac{Z_{22}}{Z_{21}}$$
+All four are divided by the **forward transfer** term $Z_{21}$. Going back: $Z_{11} = A/C$, $Z_{12} = (AD - BC)/C$, $Z_{21} = 1/C$, $Z_{22} = D/C$.
+```
+
+Each result makes physical sense. $C = 1/Z_{21}$: with port 2 open, $V_2 = Z_{21}I_1$, so $I_1/V_2 = 1/Z_{21}$. $A = Z_{11}/Z_{21}$: with port 2 open, $V_1/V_2 = (Z_{11}I_1)/(Z_{21}I_1)$. The conversion is just the open test seen twice.
+
+```example ABCD of the T from its Z
+:::given
+$\given{Z_{11} = 60,\ Z_{12} = Z_{21} = 50,\ Z_{22} = 55\ \Omega}$, $\Delta_Z = 800$.
+:::find
+$\find{A, B, C, D}$.
+:::step $A = Z_{11}/Z_{21} = 60/50$
+$1.2$
+:::step $B = \Delta_Z/Z_{21} = 800/50$
+$16\ \Omega$
+:::step $C = 1/Z_{21} = 1/50$
+$0.02$ S
+:::step $D = Z_{22}/Z_{21} = 55/50$
+$1.1$
+:::answer
+$\ans{A = 1.2,\ B = 16\ \Omega,\ C = 0.02\ \text{S},\ D = 1.1}$, the same as the direct tests of lesson 1 ✓.
+Notice: if $Z_{21} = 0$ (port 1 cannot affect port 2 at all), ABCD does not exist.
+```
+
+## h from Z
+
+Now we want $V_1$ and $I_2$ in terms of $I_1$ and $V_2$.
+
+1. **Get $I_2$ from (4).** $Z_{22}I_2 = V_2 - Z_{21}I_1$, so
+$$I_2 = -\frac{Z_{21}}{Z_{22}}I_1 + \frac{1}{Z_{22}}V_2$$
+That gives $h_{21} = -Z_{21}/Z_{22}$ and $h_{22} = 1/Z_{22}$.
+2. **Put it into (3).**
+$$V_1 = Z_{11}I_1 + Z_{12}\left(-\frac{Z_{21}}{Z_{22}}I_1 + \frac{1}{Z_{22}}V_2\right) = \frac{Z_{11}Z_{22} - Z_{12}Z_{21}}{Z_{22}}I_1 + \frac{Z_{12}}{Z_{22}}V_2$$
+
+```formula
+$$h_{11} = \frac{\Delta_Z}{Z_{22}},\qquad h_{12} = \frac{Z_{12}}{Z_{22}},\qquad h_{21} = -\frac{Z_{21}}{Z_{22}},\qquad h_{22} = \frac{1}{Z_{22}}$$
+All four are divided by $Z_{22}$, because $I_2$ was taken out of the $Z_{22}$ equation.
+```
+
+```example h of the T from its Z
+:::given
+$\given{Z_{11} = 60,\ Z_{12} = Z_{21} = 50,\ Z_{22} = 55\ \Omega}$, $\Delta_Z = 800$.
+:::find
+The h parameters.
+:::step $h_{11} = \Delta_Z/Z_{22} = 800/55$
+$14.55\ \Omega$
+:::step $h_{12} = Z_{12}/Z_{22} = 50/55$
+$0.909$
+:::step $h_{21} = -Z_{21}/Z_{22} = -50/55$
+$-0.909$
+:::step $h_{22} = 1/Z_{22} = 1/55$
+$0.0182$ S
+:::answer
+$\ans{h_{11} = 14.55\ \Omega,\ h_{12} = 0.909,\ h_{21} = -0.909,\ h_{22} = 0.0182\ \text{S}}$, matching lesson 1 ✓. Also $h_{12} = -h_{21}$ ✓ (reciprocal).
+```
+
+The same method, used on the other sets, fills the whole table below. You do not need to learn it by heart: in the exam, write down the two equations you have and rearrange them, as we just did. The table is for revision and for checking.
+
+```formula
+**Conversion table** ($\Delta_Z = Z_{11}Z_{22} - Z_{12}Z_{21}$, $\Delta_Y = Y_{11}Y_{22} - Y_{12}Y_{21}$, $\Delta_h = h_{11}h_{22} - h_{12}h_{21}$, $\Delta_T = AD - BC$)
+
+| Want Z | from Y | from h | from ABCD |
+|---|---|---|---|
+| $Z_{11}$ | $Y_{22}/\Delta_Y$ | $\Delta_h/h_{22}$ | $A/C$ |
+| $Z_{12}$ | $-Y_{12}/\Delta_Y$ | $h_{12}/h_{22}$ | $\Delta_T/C$ |
+| $Z_{21}$ | $-Y_{21}/\Delta_Y$ | $-h_{21}/h_{22}$ | $1/C$ |
+| $Z_{22}$ | $Y_{11}/\Delta_Y$ | $1/h_{22}$ | $D/C$ |
+
+| Want Y | from Z | from h | from ABCD |
+|---|---|---|---|
+| $Y_{11}$ | $Z_{22}/\Delta_Z$ | $1/h_{11}$ | $D/B$ |
+| $Y_{12}$ | $-Z_{12}/\Delta_Z$ | $-h_{12}/h_{11}$ | $-\Delta_T/B$ |
+| $Y_{21}$ | $-Z_{21}/\Delta_Z$ | $h_{21}/h_{11}$ | $-1/B$ |
+| $Y_{22}$ | $Z_{11}/\Delta_Z$ | $\Delta_h/h_{11}$ | $A/B$ |
+
+| Want h | from Z | from Y | from ABCD |
+|---|---|---|---|
+| $h_{11}$ | $\Delta_Z/Z_{22}$ | $1/Y_{11}$ | $B/D$ |
+| $h_{12}$ | $Z_{12}/Z_{22}$ | $-Y_{12}/Y_{11}$ | $\Delta_T/D$ |
+| $h_{21}$ | $-Z_{21}/Z_{22}$ | $Y_{21}/Y_{11}$ | $-1/D$ |
+| $h_{22}$ | $1/Z_{22}$ | $\Delta_Y/Y_{11}$ | $C/D$ |
+
+| Want ABCD | from Z | from Y | from h |
+|---|---|---|---|
+| $A$ | $Z_{11}/Z_{21}$ | $-Y_{22}/Y_{21}$ | $-\Delta_h/h_{21}$ |
+| $B$ | $\Delta_Z/Z_{21}$ | $-1/Y_{21}$ | $-h_{11}/h_{21}$ |
+| $C$ | $1/Z_{21}$ | $-\Delta_Y/Y_{21}$ | $-h_{22}/h_{21}$ |
+| $D$ | $Z_{22}/Z_{21}$ | $-Y_{11}/Y_{21}$ | $-1/h_{21}$ |
+```
+
+```remember
+- Z and Y: inverse matrices (swap the diagonal, negate the off-diagonal, divide by $\Delta$). $Y_{11} \ne 1/Z_{11}$.
+- ABCD from Z: all over $Z_{21}$. Z from ABCD: all over $C$. h from Z: all over $Z_{22}$. h from Y: all over $Y_{11}$.
+- Z exists only if $C \ne 0$; Y exists only if $B \ne 0$; ABCD exists only if $Z_{21} \ne 0$.
+- g is the inverse of h, just as Y is the inverse of Z.
+```
+
+## Joining two-ports together
+
+Big circuits are often built by joining small boxes. The beauty of two-ports is that **if we pick the right set, the parameters of the whole are simply added or multiplied.** There are four ways to join two boxes $N_a$ and $N_b$, and each one matches one set. The trick to see which: ask **what is shared** and **what adds**.
+
+One condition hides behind all of this: after joining, each box must still obey the port condition (the same current in and out at each of its ports). For boxes with a common bottom wire joined in parallel–parallel or in a chain, this is always true. For series joins it can fail, because the wiring may short part of a box. Exam questions assume it holds; in the lab, an ideal 1 : 1 transformer at one port makes it safe.
+
+### Series–series: add the Z matrices
+
+![Series–series: the same current flows through both boxes at each port](fig:ec10-conn-series)
+
+Look at the input side. Current $I_1$ enters the top box, comes out of it, and goes straight into the bottom box. So **both boxes carry the same $I_1$**, just like two resistors in series carry the same current. The voltages stack up: $V_1 = V_{1a} + V_{1b}$. The output side is the same: same $I_2$, $V_2 = V_{2a} + V_{2b}$.
+
+Now write each box in Z (causes: the currents, which are shared):
+$$V_1 = (Z_{11a}I_1 + Z_{12a}I_2) + (Z_{11b}I_1 + Z_{12b}I_2) = (Z_{11a} + Z_{11b})I_1 + (Z_{12a} + Z_{12b})I_2$$
+and the same for $V_2$. So the whole box has $Z_{11} = Z_{11a} + Z_{11b}$, and so on for each term.
+
+```formula
+**Series–series:** $\;[Z] = [Z_a] + [Z_b]$ (add term by term). Z is used because its causes, the currents, are what the two boxes share.
+```
+
+```example A resistor in the common wire
+:::given
+A T with arms $\given{10\ \Omega}$, $\given{5\ \Omega}$ and shunt $\given{40\ \Omega}$, and a separate $\given{10\ \Omega}$ resistor put into the common bottom wire (in series–series with the T).
+:::find
+The Z matrix of the combination.
+:::step Z of the T: $Z_{11} = 10 + 40$, $Z_{22} = 5 + 40$, $Z_{12} = Z_{21} = 40$
+$\begin{bmatrix}50 & 40\\ 40 & 45\end{bmatrix}$
+:::step A lone resistor $R$ in the common wire: every open test sees it, so all four terms are $R$
+$\begin{bmatrix}10 & 10\\ 10 & 10\end{bmatrix}$
+:::step Add term by term
+$\begin{bmatrix}60 & 50\\ 50 & 55\end{bmatrix}$
+:::answer
+$\ans{Z_{11} = 60,\ Z_{12} = Z_{21} = 50,\ Z_{22} = 55\ \Omega}$. Sense check: the 10 Ω in the common wire is simply in series with the 40 Ω shunt, which gives our old T with a 50 Ω shunt ✓.
+```
+
+### Parallel–parallel: add the Y matrices
+
+![Parallel–parallel: both boxes see the same port voltages](fig:ec10-conn-parallel)
+
+Now the top terminals of both boxes are joined, and so are the bottom ones, at each port. So **both boxes see the same $V_1$ and the same $V_2$**, like two resistors in parallel see the same voltage. The currents split and add: $I_1 = I_{1a} + I_{1b}$, $I_2 = I_{2a} + I_{2b}$. The shared quantities are the voltages, which are the causes in Y:
+$$I_1 = (Y_{11a}V_1 + Y_{12a}V_2) + (Y_{11b}V_1 + Y_{12b}V_2)$$
+
+```formula
+**Parallel–parallel:** $\;[Y] = [Y_a] + [Y_b]$.
+```
+
+This gives a neat second method for a **bridged T**: it is a plain T in parallel–parallel with the bridging element.
+
+![A bridged T is a T network in parallel with a series element](fig:ec10-bridged-t)
+
+```example Bridged T by adding Y matrices
+:::given
+The bridged T of lesson 1: T arms $\given{6\ \Omega}$ (port 1 side), $\given{2\ \Omega}$ (port 2 side), shunt $\given{4\ \Omega}$; bridge $\given{1\ \Omega}$.
+:::find
+$\find{Z_{21}}$ of the whole.
+:::step Z of the T alone: $Z_{11} = 6 + 4$, $Z_{22} = 2 + 4$, $Z_{12} = Z_{21} = 4$
+$\begin{bmatrix}10 & 4\\ 4 & 6\end{bmatrix}$
+:::step $\Delta_Z = 10\times6 - 4\times4$
+$60 - 16 = 44$
+:::step Y of the T: swap the diagonal, negate the rest, divide by 44
+$\dfrac{1}{44}\begin{bmatrix}6 & -4\\ -4 & 10\end{bmatrix}$
+:::step Y of a series element $R = 1\ \Omega$: $\begin{bmatrix}1/R & -1/R\\ -1/R & 1/R\end{bmatrix}$, written over 44
+$\dfrac{1}{44}\begin{bmatrix}44 & -44\\ -44 & 44\end{bmatrix}$
+:::step Add
+$\dfrac{1}{44}\begin{bmatrix}50 & -48\\ -48 & 54\end{bmatrix}$
+:::step $\Delta_Y = \dfrac{50\times54 - 48\times48}{44\times44}$
+$\dfrac{2700 - 2304}{1936} = \dfrac{396}{1936}$
+:::step $Z_{21} = -Y_{21}/\Delta_Y = \dfrac{48}{44}\times\dfrac{1936}{396}$
+$\dfrac{48\times44}{396} = \dfrac{2112}{396} = 5.33\ \Omega$
+:::answer
+$\ans{Z_{21} = 5.33\ \Omega}$, the same $16/3$ we got in lesson 1 by following the current ✓. The direct route was quicker here; the Y route never needs you to guess how the current splits.
+```
+
+### Series–parallel: add the h matrices
+
+![Series–parallel: the inputs share a current, the outputs share a voltage](fig:ec10-conn-hybrid)
+
+Inputs in series: the boxes **share $I_1$** and their $V_1$''s add. Outputs in parallel: the boxes **share $V_2$** and their $I_2$''s add. The set whose causes are exactly $I_1$ and $V_2$ is h. So:
+
+```formula
+**Series–parallel:** $\;[h] = [h_a] + [h_b]$. (The opposite join, inputs in parallel and outputs in series, adds the **g** matrices.)
+```
+
+This is the join in a transistor amplifier with "series" feedback at the input and "shunt" sampling at the output, which is one reason transistor circuits are worked in h.
+
+### Cascade (chain): multiply the ABCD matrices
+
+![Cascade: what comes out of the first box goes into the second](fig:ec10-conn-cascade)
+
+In a chain, the output of $N_1$ is the input of $N_2$. The voltage is handed over unchanged: $V_{2}$ of $N_1$ = $V_{1}$ of $N_2$. The current that **leaves** $N_1$ **enters** $N_2$: $(-I_2)$ of $N_1$ = $I_1$ of $N_2$. That is exactly why ABCD uses $-I_2$.
+
+Work backwards from the load. $N_2$ turns the final output $(V_2, -I_2)$ into the middle values $(V_m, I_m)$:
+$$\begin{bmatrix}V_m\\I_m\end{bmatrix} = T_2\begin{bmatrix}V_2\\-I_2\end{bmatrix}$$
+where $T_2$ is the ABCD matrix of $N_2$. Then $N_1$ turns the middle values into the input:
+$$\begin{bmatrix}V_1\\I_1\end{bmatrix} = T_1\begin{bmatrix}V_m\\I_m\end{bmatrix} = T_1T_2\begin{bmatrix}V_2\\-I_2\end{bmatrix}$$
+
+```formula
+**Cascade:** $\;\begin{bmatrix}A & B\\ C & D\end{bmatrix} = \begin{bmatrix}A_1 & B_1\\ C_1 & D_1\end{bmatrix}\begin{bmatrix}A_2 & B_2\\ C_2 & D_2\end{bmatrix}$ (source side first). Row × column: $A = A_1A_2 + B_1C_2$, $B = A_1B_2 + B_1D_2$, $C = C_1A_2 + D_1C_2$, $D = C_1B_2 + D_1D_2$.
+Matrix multiplication is not like ordinary multiplication: **the order matters**.
+```
+
+```example An L-section, both ways round
+:::given
+A series $\given{2\ \Omega}$ and a shunt $\given{4\ \Omega}$ (shunt admittance $0.25$ S).
+:::find
+ABCD with (i) the series arm first, (ii) the shunt arm first.
+:::step Series element: $\begin{bmatrix}1 & 2\\0 & 1\end{bmatrix}$; shunt element: $\begin{bmatrix}1 & 0\\ 0.25 & 1\end{bmatrix}$
+(lesson 1 table)
+:::step (i) $A = 1\times1 + 2\times0.25$
+$1.5$
+:::step (i) $B = 1\times0 + 2\times1$
+$2\ \Omega$
+:::step (i) $C = 0\times1 + 1\times0.25$
+$0.25$ S
+:::step (i) $D = 0\times0 + 1\times1$
+$1$
+:::step (ii) shunt first: $A = 1\times1 + 0\times0 = 1$, $B = 1\times2 + 0\times1 = 2$
+$A = 1,\ B = 2\ \Omega$
+:::step (ii) $C = 0.25\times1 + 1\times0 = 0.25$, $D = 0.25\times2 + 1\times1 = 1.5$
+$C = 0.25\ \text{S},\ D = 1.5$
+:::answer
+(i) $\ans{A = 1.5, B = 2, C = 0.25, D = 1}$; (ii) $\ans{A = 1, B = 2, C = 0.25, D = 1.5}$.
+Sense check by the open test: in (i), with the output open, the 2 Ω and 4 Ω form a potential divider, $V_2 = V_1\times4/6$, so $A = 6/4 = 1.5$ ✓. In (ii), the series 2 Ω carries no current when the output is open, so $V_2 = V_1$ and $A = 1$ ✓. Both have $AD - BC = 1$ ✓.
+```
+
+Multiply three matrices (series $Z_a$, shunt $1/Z_c$, series $Z_b$) and you get the T row of the lesson 1 ABCD table. A long chain of identical sections, such as a ladder filter or a line split into many small pieces, is just one matrix raised to a power.
+
+## T and π equivalents
+
+Any **reciprocal** two-port, however messy inside, behaves at its ports exactly like some T network (and some π network). Read lesson 1''s T result backwards: $Z_{12} = Z_c$, $Z_{11} = Z_a + Z_c$, $Z_{22} = Z_b + Z_c$. Solve for the arms. Do the same with the π result in Y.
+
+```formula
+**Equivalent T from Z:** $\;Z_c = Z_{12},\quad Z_a = Z_{11} - Z_{12},\quad Z_b = Z_{22} - Z_{12}$
+**Equivalent π from Y:** $\;Y_c = -Y_{12},\quad Y_a = Y_{11} + Y_{12},\quad Y_b = Y_{22} + Y_{12}$
+```
+
+Why reciprocal only? A T or π of plain elements has three arms, so it can match only three numbers. A non-reciprocal box has four different numbers ($Z_{12} \ne Z_{21}$), so it needs a dependent source as well.
+
+```example π equivalent of the T
+:::given
+The T with $\given{Y_{11} = 55/800,\ Y_{12} = Y_{21} = -50/800,\ Y_{22} = 60/800\ \text{S}}$ (from the first example).
+:::find
+The equivalent π, as resistances.
+:::step Series arm $Y_c = -Y_{12} = 50/800$ S
+$R_c = 800/50 = 16\ \Omega$
+:::step Port 1 shunt $Y_a = Y_{11} + Y_{12} = (55 - 50)/800 = 5/800$ S
+$R_a = 800/5 = 160\ \Omega$
+:::step Port 2 shunt $Y_b = Y_{22} + Y_{12} = (60 - 50)/800 = 10/800$ S
+$R_b = 800/10 = 80\ \Omega$
+:::answer
+$\ans{\pi:\ 160\ \Omega\ \text{(port 1 shunt)},\ 16\ \Omega\ \text{(series)},\ 80\ \Omega\ \text{(port 2 shunt)}}$.
+Sense check with star–delta (the T is a star, the π a delta): $\Sigma(\text{products}) = 10\times5 + 5\times50 + 50\times10 = 800$. Each delta arm = 800 ÷ the opposite star arm: $800/50 = 16$, $800/5 = 160$, $800/10 = 80$ ✓.
+```
+
+## A two-port between a source and a load
+
+In real use a box sits between a source (voltage $V_s$ with internal impedance $Z_s$) and a load $Z_L$. We want: the impedance the source sees, how much voltage reaches the load, and what the load sees looking back.
+
+![A two-port fed by a source and loaded by ZL](fig:ec10-terminated)
+
+The load adds one more equation. $I_2$ is counted into the box, so the current flowing down through the load is $-I_2$, and
+$$V_2 = -I_2Z_L$$
+
+**Input impedance (with Z).** Put $V_2 = -I_2Z_L$ into the second Z equation: $-I_2Z_L = Z_{21}I_1 + Z_{22}I_2$, so $I_2 = -\dfrac{Z_{21}}{Z_{22} + Z_L}I_1$. Put this into the first: $V_1 = Z_{11}I_1 - \dfrac{Z_{12}Z_{21}}{Z_{22} + Z_L}I_1$.
+
+**Input impedance (with ABCD).** Here it is even quicker. $-I_2 = V_2/Z_L$, so $V_1 = AV_2 + B\dfrac{V_2}{Z_L}$ and $I_1 = CV_2 + D\dfrac{V_2}{Z_L}$. Divide, and multiply top and bottom by $Z_L$.
+
+**Voltage gain.** From the same two lines, $V_2/V_1 = Z_L/(AZ_L + B)$.
+
+**Output impedance.** Kill the source ($V_s = 0$), so port 1 sees only $Z_s$: $V_1 = -I_1Z_s$. Put this into the ABCD equations: $AV_2 - BI_2 = -Z_s(CV_2 - DI_2)$, so $V_2(A + CZ_s) = I_2(B + DZ_s)$.
+
+```formula
+$$Z_{in} = Z_{11} - \frac{Z_{12}Z_{21}}{Z_{22} + Z_L} = \frac{AZ_L + B}{CZ_L + D}$$
+$$\frac{V_2}{V_1} = \frac{Z_L}{AZ_L + B},\qquad \frac{-I_2}{I_1} = \frac{1}{CZ_L + D}$$
+$$Z_{out} = Z_{22} - \frac{Z_{12}Z_{21}}{Z_{11} + Z_s} = \frac{DZ_s + B}{CZ_s + A},\qquad V_{Th} = \frac{Z_{21}}{Z_{11} + Z_s}V_s$$
+In h (transistor form): $Z_{in} = h_{11} - \dfrac{h_{12}h_{21}Z_L}{1 + h_{22}Z_L}$, current gain $\dfrac{I_2}{I_1} = \dfrac{h_{21}}{1 + h_{22}Z_L}$.
+```
+
+Two checks to trust the formula. Load removed ($Z_L \to \infty$): $Z_{in} \to A/C = Z_{11}$, the open-circuit input impedance ✓. Load shorted ($Z_L = 0$): $Z_{in} = B/D = h_{11}$, the short-circuit input impedance ✓. The $Z_{out}$ and $V_{Th}$ pair is simply Thevenin''s theorem seen from the load: $V_{Th}$ is the open-circuit $V_2$, which is $Z_{21}I_1$ with $I_1 = V_s/(Z_s + Z_{11})$.
+
+```example The T between a source and a load
+:::given
+The T (10 Ω, 50 Ω shunt, 5 Ω): $A = 1.2$, $B = 16\ \Omega$, $C = 0.02$ S, $D = 1.1$. Source $\given{V_s = 140\ \text{V}}$, $\given{Z_s = 10\ \Omega}$; load $\given{Z_L = 20\ \Omega}$.
+:::find
+$\find{Z_{in}}$, $\find{V_2}$, $\find{Z_{out}}$.
+:::step $AZ_L + B = 1.2\times20 + 16$
+$24 + 16 = 40\ \Omega$
+:::step $CZ_L + D = 0.02\times20 + 1.1$
+$0.4 + 1.1 = 1.5$
+:::step $Z_{in} = 40/1.5$
+$26.67\ \Omega$
+:::step $I_1 = V_s/(Z_s + Z_{in}) = 140/36.67$
+$3.818$ A
+:::step $V_1 = I_1Z_{in} = 3.818\times26.67$
+$101.8$ V
+:::step $V_2 = V_1\times Z_L/(AZ_L + B) = 101.8\times20/40$
+$50.9$ V
+:::step $Z_{out} = (DZ_s + B)/(CZ_s + A) = (1.1\times10 + 16)/(0.02\times10 + 1.2)$
+$27/1.4 = 19.29\ \Omega$
+:::answer
+$\ans{Z_{in} = 26.67\ \Omega,\ V_2 = 50.9\ \text{V},\ Z_{out} = 19.29\ \Omega}$.
+Check by plain circuit sense: looking in, $10 + 50\parallel(5 + 20) = 10 + 16.67 = 26.67$ ✓. Looking back from the load, $5 + 50\parallel(10 + 10) = 5 + 14.29 = 19.29$ ✓. Thevenin: $V_{Th} = 50\times140/70 = 100$ V, so $V_2 = 100\times20/39.29 = 50.9$ V ✓.
+```
+
+## Standard two-ports to know
+
+### A single series or shunt element
+
+```formula
+| Element | Z | Y | ABCD |
+|---|---|---|---|
+| Series $Z$ (in the top wire) | does not exist | $\begin{bmatrix}1/Z & -1/Z\\ -1/Z & 1/Z\end{bmatrix}$ | $\begin{bmatrix}1 & Z\\ 0 & 1\end{bmatrix}$ |
+| Shunt $Z$ (across the line) | $\begin{bmatrix}Z & Z\\ Z & Z\end{bmatrix}$ | does not exist | $\begin{bmatrix}1 & 0\\ 1/Z & 1\end{bmatrix}$ |
+```
+
+These two are the building blocks of every ladder. Any T, π or ladder network is a chain of them, so its ABCD is just a product.
+
+### The ideal transformer
+
+![An ideal transformer as a two-port](fig:ec10-ideal-xfmr)
+
+Take turns ratio $n = N_1/N_2$ (written $n : 1$), dots at the top terminals, and both currents into the dots, as the two-port rule says. From the coupled-circuits chapter:
+- Voltage goes with turns: $V_1 = nV_2$.
+- The ampere-turns of the two coils cancel (an ideal core needs no magnetising current): $N_1I_1 + N_2I_2 = 0$, so $I_1 = -I_2/n$. (The chapter on coupled circuits writes $I_1/I_2 = 1/n$ because there $I_2$ is taken as flowing **out** to the load; here it is counted in, which brings the minus sign.)
+
+Read these as ABCD equations: $V_1 = n\,V_2 + 0\times(-I_2)$ and $I_1 = 0\times V_2 + \dfrac1n(-I_2)$.
+
+```formula
+**Ideal transformer** ($n : 1$): $\;A = n,\ B = 0,\ C = 0,\ D = \dfrac1n$. $\;AD - BC = 1$ (reciprocal); $A = D$ only if $n = 1$.
+h form: $h_{11} = 0$, $h_{12} = n$, $h_{21} = -n$, $h_{22} = 0$ (and $h_{12} = -h_{21}$ ✓).
+**Z and Y do not exist** ($C = 0$ and $B = 0$). Loaded by $Z_L$: $Z_{in} = \dfrac{AZ_L + B}{CZ_L + D} = n^2Z_L$.
+```
+
+Why no Z? Open port 2: then $I_2 = 0$, which forces $I_1 = 0$ too, whatever $V_1$ is. An ideal transformer with an open secondary draws no current at all (its magnetising inductance is infinite), so $Z_{11}$ is infinite. The input impedance $n^2Z_L$ is the same "impedance reflection" result as in the coupled-circuits chapter, now coming out of the ABCD formula.
+
+### Transmission lines
+
+A power line is the classic ABCD two-port: port 1 is the sending end (S), port 2 the receiving end (R), and $-I_2$ is the load current $I_R$. The power systems chapter derives the details; the two-port view gives the key facts at once.
+
+```formula
+- **Short line** (series impedance $Z$ only): $A = D = 1$, $B = Z$, $C = 0$, which is the series-element matrix.
+- **Any line** is reciprocal ($AD - BC = 1$). A uniform line looks the same from both ends, so it is also symmetrical ($A = D$).
+- **At no load** ($I_2 = 0$): $V_S = AV_R$, so the receiving voltage is $V_R = V_S/A$.
+```
+
+```example Receiving voltage at no load
+:::given
+A line has $\given{A = 0.96}$ (taken as a real number) and is fed at $\given{V_S = 220\ \text{kV}}$. The load is switched off.
+:::find
+$\find{V_R}$ at no load.
+:::step Port 2 open, so $V_S = A\,V_R$
+$V_R = V_S/A$
+:::step Divide
+$220/0.96 = 229.2$ kV
+:::answer
+$\ans{V_R \approx 229\ \text{kV}}$: higher than the sending voltage, because $A < 1$. This rise at no load (from the line''s own capacitance) is the Ferranti effect of the power systems chapter.
+```
+
+## How the exam asks it
+
+```remember
+- $Z = Y^{-1}$: swap the diagonal, negate the off-diagonal, divide by $\Delta$. $Y_{11} \ne 1/Z_{11}$.
+- $A = Z_{11}/Z_{21}$, $B = \Delta_Z/Z_{21}$, $C = 1/Z_{21}$, $D = Z_{22}/Z_{21}$. $h_{11} = \Delta_Z/Z_{22}$, $h_{12} = Z_{12}/Z_{22}$, $h_{21} = -Z_{21}/Z_{22}$, $h_{22} = 1/Z_{22}$.
+- Series–series: add Z. Parallel–parallel: add Y. Series–parallel: add h. Parallel–series: add g. Cascade: multiply ABCD, in order.
+- Equivalent T: $Z_c = Z_{12}$, $Z_a = Z_{11} - Z_{12}$, $Z_b = Z_{22} - Z_{12}$. Equivalent π: $Y_c = -Y_{12}$, $Y_a = Y_{11} + Y_{12}$, $Y_b = Y_{22} + Y_{12}$.
+- Loaded: $Z_{in} = \dfrac{AZ_L + B}{CZ_L + D} = Z_{11} - \dfrac{Z_{12}Z_{21}}{Z_{22} + Z_L}$; $V_2/V_1 = Z_L/(AZ_L + B)$.
+- Ideal transformer $n : 1$: $A = n$, $D = 1/n$, $B = C = 0$; no Z, no Y; $Z_{in} = n^2Z_L$.
+- Short line: $A = D = 1$, $B = Z$, $C = 0$. No-load receiving voltage $= V_S/A$.
+```
+
+```watchout
+- In a cascade, the order of multiplication is the order of the boxes from the source. Swapping them changes the answer.
+- When converting, carry the minus signs: $Y_{12}$ of a passive network is negative, so $Z_{12} = -Y_{12}/\Delta_Y$ comes out positive.
+- The adding rules assume the port condition still holds after joining; exam questions assume it does.
+- $Z_L$ hangs on port 2 with $V_2 = -I_2Z_L$, not $+I_2Z_L$, because $I_2$ is counted into the box.
+```
+
+**Typical GATE-style question:** Two identical two-ports, each with $A = 1$, $B = 2\ \Omega$, $C = 0$, $D = 1$, are connected in cascade. The overall $B$ is (A) 1 Ω (B) 2 Ω (C) 4 Ω (D) 8 Ω. Answer: (C), since $B = A_1B_2 + B_1D_2 = 2 + 2 = 4$ Ω, just two series impedances adding.
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec10-conversions') AND cs.slug = 'main'), 'ec10-conn-series', '<svg xmlns="http://www.w3.org/2000/svg" width="580" viewBox="0 0 580 340">
+<rect x="220.0" y="40.0" width="140.0" height="80.0" rx="8" stroke="currentColor" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.08"/><text x="290.0" y="80.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">Na</text>
+<rect x="220.0" y="170.0" width="140.0" height="80.0" rx="8" stroke="currentColor" stroke-width="1.6" fill="#d9822b" fill-opacity="0.08"/><text x="290.0" y="210.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">Nb</text>
+<line x1="90.0" y1="54.0" x2="220.0" y2="54.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="170.0" y1="106.0" x2="220.0" y2="106.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="170.0" y1="106.0" x2="170.0" y2="184.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="170.0" y1="184.0" x2="220.0" y2="184.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="90.0" y1="236.0" x2="220.0" y2="236.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="86.0" cy="54.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<circle cx="86.0" cy="236.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<line x1="110.0" y1="54.0" x2="142.0" y2="54.0" stroke="#e5484d" stroke-width="2"/><polygon points="150.0,54.0 142.0,57.6 142.0,50.4" fill="#e5484d"/>
+<text x="130.0" y="40.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">I1</text>
+<text x="196.0" y="80.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-style="italic">V1a</text>
+<text x="196.0" y="210.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-style="italic">V1b</text>
+<line x1="160.0" y1="110.0" x2="160.0" y2="173.0" stroke="#e5484d" stroke-width="1.6"/><polygon points="160.0,180.0 156.8,173.0 163.2,173.0" fill="#e5484d"/>
+<text x="66.0" y="145.0" font-size="14" text-anchor="end" dominant-baseline="middle" fill="#2f6bff" font-style="italic">V1</text>
+<text x="76.0" y="72.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="76.0" y="218.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<line x1="360.0" y1="54.0" x2="490.0" y2="54.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="360.0" y1="106.0" x2="410.0" y2="106.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="410.0" y1="106.0" x2="410.0" y2="184.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="360.0" y1="184.0" x2="410.0" y2="184.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="360.0" y1="236.0" x2="490.0" y2="236.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="494.0" cy="54.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<circle cx="494.0" cy="236.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<line x1="470.0" y1="54.0" x2="438.0" y2="54.0" stroke="#e5484d" stroke-width="2"/><polygon points="430.0,54.0 438.0,50.4 438.0,57.6" fill="#e5484d"/>
+<text x="450.0" y="40.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">I2</text>
+<text x="384.0" y="80.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-style="italic">V2a</text>
+<text x="384.0" y="210.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-style="italic">V2b</text>
+<text x="514.0" y="145.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-style="italic">V2</text>
+<text x="504.0" y="72.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="504.0" y="218.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<text x="290.0" y="285.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">SERIES–SERIES: one current flows through both boxes at each port,</text>
+<text x="290.0" y="302.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">and the port voltages add:  V1 = V1a + V1b,  V2 = V2a + V2b</text>
+<text x="290.0" y="319.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">so  Z(whole) = Z(Na) + Z(Nb)   (add the Z matrices)</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec10-conversions') AND cs.slug = 'main'), 'ec10-conn-parallel', '<svg xmlns="http://www.w3.org/2000/svg" width="580" viewBox="0 0 580 340">
+<rect x="220.0" y="40.0" width="140.0" height="80.0" rx="8" stroke="currentColor" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.08"/><text x="290.0" y="80.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">Na</text>
+<rect x="220.0" y="170.0" width="140.0" height="80.0" rx="8" stroke="currentColor" stroke-width="1.6" fill="#d9822b" fill-opacity="0.08"/><text x="290.0" y="210.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">Nb</text>
+<line x1="90.0" y1="54.0" x2="220.0" y2="54.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="140.0" y1="54.0" x2="140.0" y2="184.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="140.0" y1="184.0" x2="220.0" y2="184.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="180.0" y1="106.0" x2="220.0" y2="106.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="180.0" y1="106.0" x2="180.0" y2="236.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="90.0" y1="236.0" x2="220.0" y2="236.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="140.0" cy="54.0" r="3.5" fill="currentColor"/>
+<circle cx="180.0" cy="236.0" r="3.5" fill="currentColor"/>
+<circle cx="86.0" cy="54.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<circle cx="86.0" cy="236.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<line x1="96.0" y1="54.0" x2="122.0" y2="54.0" stroke="#e5484d" stroke-width="2"/><polygon points="130.0,54.0 122.0,57.6 122.0,50.4" fill="#e5484d"/>
+<text x="112.0" y="40.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">I1</text>
+<line x1="160.0" y1="53.0" x2="189.0" y2="53.0" stroke="#e5484d" stroke-width="1.6"/><polygon points="196.0,53.0 189.0,56.1 189.0,49.9" fill="#e5484d"/>
+<text x="178.0" y="40.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">I1a</text>
+<line x1="186.0" y1="183.0" x2="209.0" y2="183.0" stroke="#e5484d" stroke-width="1.6"/><polygon points="216.0,183.0 209.0,186.2 209.0,179.8" fill="#e5484d"/>
+<text x="201.0" y="170.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">I1b</text>
+<text x="66.0" y="145.0" font-size="14" text-anchor="end" dominant-baseline="middle" fill="#2f6bff" font-style="italic">V1</text>
+<text x="76.0" y="72.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="76.0" y="218.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<line x1="360.0" y1="54.0" x2="490.0" y2="54.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="440.0" y1="54.0" x2="440.0" y2="184.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="360.0" y1="184.0" x2="440.0" y2="184.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="360.0" y1="106.0" x2="400.0" y2="106.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="400.0" y1="106.0" x2="400.0" y2="236.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="360.0" y1="236.0" x2="490.0" y2="236.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="440.0" cy="54.0" r="3.5" fill="currentColor"/>
+<circle cx="400.0" cy="236.0" r="3.5" fill="currentColor"/>
+<circle cx="494.0" cy="54.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<circle cx="494.0" cy="236.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<line x1="484.0" y1="54.0" x2="458.0" y2="54.0" stroke="#e5484d" stroke-width="2"/><polygon points="450.0,54.0 458.0,50.4 458.0,57.6" fill="#e5484d"/>
+<text x="468.0" y="40.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">I2</text>
+<text x="514.0" y="145.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-style="italic">V2</text>
+<text x="504.0" y="72.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="504.0" y="218.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<text x="290.0" y="285.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">PARALLEL–PARALLEL: both boxes see the same V1 and the same V2,</text>
+<text x="290.0" y="302.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">and the port currents add:  I1 = I1a + I1b,  I2 = I2a + I2b</text>
+<text x="290.0" y="319.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">so  Y(whole) = Y(Na) + Y(Nb)   (add the Y matrices)</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec10-conversions') AND cs.slug = 'main'), 'ec10-bridged-t', '<svg xmlns="http://www.w3.org/2000/svg" width="680" viewBox="0 0 680 280">
+<line x1="70.0" y1="110.0" x2="130.0" y2="110.0" stroke="#2f6bff" stroke-width="1.6"/><polyline points="130.0,110.0 133.3,115.0 136.7,105.0 140.0,115.0 143.3,105.0 146.7,115.0 150.0,105.0 153.3,115.0 156.7,105.0 160.0,115.0 163.3,105.0 166.7,115.0 170.0,110.0" fill="none" stroke="#2f6bff" stroke-width="1.6" stroke-linejoin="round"/><line x1="170.0" y1="110.0" x2="230.0" y2="110.0" stroke="#2f6bff" stroke-width="1.6"/><text x="150.0" y="95.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">6 Ω</text>
+<line x1="230.0" y1="110.0" x2="290.0" y2="110.0" stroke="#2f6bff" stroke-width="1.6"/><polyline points="290.0,110.0 293.3,115.0 296.7,105.0 300.0,115.0 303.3,105.0 306.7,115.0 310.0,105.0 313.3,115.0 316.7,105.0 320.0,115.0 323.3,105.0 326.7,115.0 330.0,110.0" fill="none" stroke="#2f6bff" stroke-width="1.6" stroke-linejoin="round"/><line x1="330.0" y1="110.0" x2="390.0" y2="110.0" stroke="#2f6bff" stroke-width="1.6"/><text x="310.0" y="95.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">2 Ω</text>
+<line x1="230.0" y1="110.0" x2="230.0" y2="145.0" stroke="#2f6bff" stroke-width="1.6"/><polyline points="230.0,145.0 235.0,148.3 225.0,151.7 235.0,155.0 225.0,158.3 235.0,161.7 225.0,165.0 235.0,168.3 225.0,171.7 235.0,175.0 225.0,178.3 235.0,181.7 230.0,185.0" fill="none" stroke="#2f6bff" stroke-width="1.6" stroke-linejoin="round"/><line x1="230.0" y1="185.0" x2="230.0" y2="220.0" stroke="#2f6bff" stroke-width="1.6"/><text x="242.0" y="165.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">4 Ω</text>
+<line x1="70.0" y1="220.0" x2="390.0" y2="220.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="230.0" cy="110.0" r="3.5" fill="currentColor"/>
+<circle cx="230.0" cy="220.0" r="3.5" fill="currentColor"/>
+<line x1="90.0" y1="110.0" x2="90.0" y2="50.0" stroke="#d9822b" stroke-width="1.6"/>
+<line x1="370.0" y1="110.0" x2="370.0" y2="50.0" stroke="#d9822b" stroke-width="1.6"/>
+<line x1="90.0" y1="50.0" x2="210.0" y2="50.0" stroke="#d9822b" stroke-width="1.6"/><polyline points="210.0,50.0 213.3,55.0 216.7,45.0 220.0,55.0 223.3,45.0 226.7,55.0 230.0,45.0 233.3,55.0 236.7,45.0 240.0,55.0 243.3,45.0 246.7,55.0 250.0,50.0" fill="none" stroke="#d9822b" stroke-width="1.6" stroke-linejoin="round"/><line x1="250.0" y1="50.0" x2="370.0" y2="50.0" stroke="#d9822b" stroke-width="1.6"/><text x="230.0" y="34.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">1 Ω (bridge)</text>
+<circle cx="90.0" cy="110.0" r="3.5" fill="currentColor"/>
+<circle cx="370.0" cy="110.0" r="3.5" fill="currentColor"/>
+<circle cx="66.0" cy="110.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<circle cx="66.0" cy="220.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<circle cx="394.0" cy="110.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<circle cx="394.0" cy="220.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="234.0" y="126.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="bold">N</text>
+<text x="57.6" y="128.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text><text x="57.6" y="202.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text><text x="52.0" y="165.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff" font-style="italic">V1</text>
+<text x="402.4" y="128.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text><text x="402.4" y="202.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text><text x="408.0" y="165.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-style="italic">V2</text>
+<text x="560.0" y="90.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">= blue T network</text>
+<text x="560.0" y="112.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">in PARALLEL–PARALLEL with</text>
+<text x="560.0" y="134.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">the orange series element</text>
+<text x="560.0" y="170.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="bold">so the Y matrices add</text>
+<text x="330.0" y="262.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">both pieces share terminals 1 and 2 and the common bottom wire, so they see the same V1 and V2</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec10-conversions') AND cs.slug = 'main'), 'ec10-conn-hybrid', '<svg xmlns="http://www.w3.org/2000/svg" width="580" viewBox="0 0 580 340">
+<rect x="220.0" y="40.0" width="140.0" height="80.0" rx="8" stroke="currentColor" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.08"/><text x="290.0" y="80.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">Na</text>
+<rect x="220.0" y="170.0" width="140.0" height="80.0" rx="8" stroke="currentColor" stroke-width="1.6" fill="#d9822b" fill-opacity="0.08"/><text x="290.0" y="210.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">Nb</text>
+<line x1="90.0" y1="54.0" x2="220.0" y2="54.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="170.0" y1="106.0" x2="220.0" y2="106.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="170.0" y1="106.0" x2="170.0" y2="184.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="170.0" y1="184.0" x2="220.0" y2="184.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="90.0" y1="236.0" x2="220.0" y2="236.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="86.0" cy="54.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<circle cx="86.0" cy="236.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<line x1="110.0" y1="54.0" x2="142.0" y2="54.0" stroke="#e5484d" stroke-width="2"/><polygon points="150.0,54.0 142.0,57.6 142.0,50.4" fill="#e5484d"/>
+<text x="130.0" y="40.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">I1</text>
+<text x="66.0" y="145.0" font-size="14" text-anchor="end" dominant-baseline="middle" fill="#2f6bff" font-style="italic">V1</text>
+<text x="76.0" y="72.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="76.0" y="218.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<text x="140.0" y="150.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">series</text>
+<line x1="360.0" y1="54.0" x2="490.0" y2="54.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="440.0" y1="54.0" x2="440.0" y2="184.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="360.0" y1="184.0" x2="440.0" y2="184.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="360.0" y1="106.0" x2="400.0" y2="106.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="400.0" y1="106.0" x2="400.0" y2="236.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="360.0" y1="236.0" x2="490.0" y2="236.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="440.0" cy="54.0" r="3.5" fill="currentColor"/>
+<circle cx="400.0" cy="236.0" r="3.5" fill="currentColor"/>
+<circle cx="494.0" cy="54.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<circle cx="494.0" cy="236.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<line x1="484.0" y1="54.0" x2="458.0" y2="54.0" stroke="#e5484d" stroke-width="2"/><polygon points="450.0,54.0 458.0,50.4 458.0,57.6" fill="#e5484d"/>
+<text x="468.0" y="40.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">I2</text>
+<text x="514.0" y="145.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-style="italic">V2</text>
+<text x="504.0" y="72.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="504.0" y="218.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<text x="446.0" y="150.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">parallel</text>
+<text x="290.0" y="285.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">SERIES–PARALLEL: input side shares I1 and adds V1;</text>
+<text x="290.0" y="302.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">output side shares V2 and adds I2</text>
+<text x="290.0" y="319.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">h takes I1 and V2 as inputs, so  h(whole) = h(Na) + h(Nb)</text>
+</svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec10-conversions') AND cs.slug = 'main'), 'ec10-conn-cascade', '<svg xmlns="http://www.w3.org/2000/svg" width="660" viewBox="0 0 660 260">
+<rect x="130.0" y="50.0" width="130.0" height="130.0" rx="8" stroke="currentColor" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.08"/><text x="195.0" y="115.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">N1</text>
+<rect x="400.0" y="50.0" width="130.0" height="130.0" rx="8" stroke="currentColor" stroke-width="1.6" fill="#d9822b" fill-opacity="0.08"/><text x="465.0" y="115.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">N2</text>
+<line x1="60.0" y1="70.0" x2="130.0" y2="70.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="60.0" y1="160.0" x2="130.0" y2="160.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="260.0" y1="70.0" x2="400.0" y2="70.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="260.0" y1="160.0" x2="400.0" y2="160.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="530.0" y1="70.0" x2="600.0" y2="70.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="530.0" y1="160.0" x2="600.0" y2="160.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="56.0" cy="70.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<circle cx="56.0" cy="160.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<circle cx="604.0" cy="70.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<circle cx="604.0" cy="160.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<line x1="70.0" y1="70.0" x2="102.0" y2="70.0" stroke="#e5484d" stroke-width="2"/><polygon points="110.0,70.0 102.0,73.6 102.0,66.4" fill="#e5484d"/>
+<text x="90.0" y="56.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">I1</text>
+<line x1="290.0" y1="70.0" x2="362.0" y2="70.0" stroke="#e5484d" stroke-width="2"/><polygon points="370.0,70.0 362.0,73.6 362.0,66.4" fill="#e5484d"/>
+<text x="330.0" y="44.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">−I2 of N1</text>
+<text x="330.0" y="58.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">= I1 of N2</text>
+<text x="330.0" y="119.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-style="italic">V2 of N1 = V1 of N2</text>
+<line x1="545.0" y1="70.0" x2="582.0" y2="70.0" stroke="#e5484d" stroke-width="2"/><polygon points="590.0,70.0 582.0,73.6 582.0,66.4" fill="#e5484d"/>
+<text x="568.0" y="56.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">−I2</text>
+<text x="40.0" y="115.0" font-size="14" text-anchor="end" dominant-baseline="middle" fill="#2f6bff" font-style="italic">V1</text>
+<text x="620.0" y="115.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-style="italic">V2</text>
+<text x="330.0" y="225.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">CASCADE: the output pair (V2, −I2) of N1 is the input pair of N2</text>
+<text x="330.0" y="242.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">so  ABCD(whole) = ABCD(N1) × ABCD(N2)   (multiply in order, source side first)</text>
+</svg>
+', 5) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec10-conversions') AND cs.slug = 'main'), 'ec10-terminated', '<svg xmlns="http://www.w3.org/2000/svg" width="600" viewBox="0 0 600 250">
+<line x1="40.0" y1="70.0" x2="40.0" y2="102.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="40.0" y1="138.0" x2="40.0" y2="170.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="40.0" cy="120.0" r="18.0" stroke="#1f9d55" stroke-width="1.6" fill="none"/><path d="M 31.0 120.0 q 4.5 -8 9 0 t 9 0" stroke="#1f9d55" stroke-width="1.6" fill="none"/>
+<text x="64.0" y="120.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-style="italic">Vs</text>
+<line x1="40.0" y1="70.0" x2="73.0" y2="70.0" stroke="#1f9d55" stroke-width="1.6"/><line x1="117.0" y1="70.0" x2="150.0" y2="70.0" stroke="#1f9d55" stroke-width="1.6"/><rect x="73.0" y="62.0" width="44.0" height="16.0" rx="3" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.12"/><text x="95.0" y="53.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-style="italic">Zs</text>
+<line x1="40.0" y1="170.0" x2="220.0" y2="170.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="150.0" y1="70.0" x2="220.0" y2="70.0" stroke="currentColor" stroke-width="1.6"/>
+<rect x="220.0" y="50.0" width="160.0" height="140.0" rx="8" stroke="currentColor" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.08"/><text x="300.0" y="120.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">two-port</text>
+<text x="300.0" y="140.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Z, Y, h or ABCD</text>
+<line x1="380.0" y1="70.0" x2="520.0" y2="70.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="380.0" y1="170.0" x2="520.0" y2="170.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="520.0" y1="70.0" x2="520.0" y2="100.0" stroke="#d9822b" stroke-width="1.6"/><line x1="520.0" y1="140.0" x2="520.0" y2="170.0" stroke="#d9822b" stroke-width="1.6"/><rect x="512.0" y="100.0" width="16.0" height="40.0" rx="3" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.12"/><text x="533.0" y="120.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#d9822b" font-style="italic">ZL</text>
+<line x1="160.0" y1="70.0" x2="192.0" y2="70.0" stroke="#e5484d" stroke-width="2"/><polygon points="200.0,70.0 192.0,73.6 192.0,66.4" fill="#e5484d"/>
+<text x="180.0" y="56.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">I1</text>
+<line x1="450.0" y1="70.0" x2="418.0" y2="70.0" stroke="#e5484d" stroke-width="2"/><polygon points="410.0,70.0 418.0,66.4 418.0,73.6" fill="#e5484d"/>
+<text x="430.0" y="56.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">I2</text>
+<text x="200.0" y="98.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="200.0" y="154.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<text x="196.0" y="122.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff" font-style="italic">V1</text>
+<text x="400.0" y="98.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="400.0" y="154.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<text x="404.0" y="122.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-style="italic">V2</text>
+<line x1="170.0" y1="210.0" x2="232.0" y2="210.0" stroke="#8e4ec6" stroke-width="1.8"/><polygon points="240.0,210.0 232.0,213.6 232.0,206.4" fill="#8e4ec6"/>
+<text x="205.0" y="228.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">Zin (looking in at port 1)</text>
+<line x1="430.0" y1="210.0" x2="368.0" y2="210.0" stroke="#8e4ec6" stroke-width="1.8"/><polygon points="360.0,210.0 368.0,206.4 368.0,213.6" fill="#8e4ec6"/>
+<text x="395.0" y="228.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">Zout (looking back from port 2)</text>
+<text x="300.0" y="26.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">load condition at port 2:  V2 = −I2 · ZL   (I2 is counted INTO the box)</text>
+</svg>
+', 6) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec10-conversions') AND cs.slug = 'main'), 'ec10-ideal-xfmr', '<svg xmlns="http://www.w3.org/2000/svg" width="480" viewBox="0 0 480 250">
+<line x1="60.0" y1="60.0" x2="200.0" y2="60.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="60.0" y1="170.0" x2="200.0" y2="170.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="200.0" y1="60.0" x2="200.0" y2="80.0" stroke="currentColor" stroke-width="1.6"/>
+<path d="M 200.0 80.0 a 8.8 8.8 0 0 1 0 17.5 a 8.8 8.8 0 0 1 0 17.5 a 8.8 8.8 0 0 1 0 17.5 a 8.8 8.8 0 0 1 0 17.5 " stroke="currentColor" stroke-width="1.6" fill="none"/>
+<line x1="200.0" y1="150.0" x2="200.0" y2="170.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="280.0" y1="60.0" x2="280.0" y2="80.0" stroke="currentColor" stroke-width="1.6"/>
+<path d="M 280 80 a 8.75 8.75 0 0 0 0 17.5 a 8.75 8.75 0 0 0 0 17.5 a 8.75 8.75 0 0 0 0 17.5 a 8.75 8.75 0 0 0 0 17.5 " stroke="currentColor" stroke-width="1.6" fill="none"/>
+<line x1="280.0" y1="150.0" x2="280.0" y2="170.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="232.0" y1="75.0" x2="232.0" y2="155.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="248.0" y1="75.0" x2="248.0" y2="155.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="280.0" y1="60.0" x2="420.0" y2="60.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="280.0" y1="170.0" x2="420.0" y2="170.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="188.0" cy="84.0" r="4" fill="currentColor"/>
+<circle cx="304.0" cy="84.0" r="4" fill="currentColor"/>
+<text x="240.0" y="36.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="bold">n : 1</text>
+<circle cx="56.0" cy="60.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<circle cx="56.0" cy="170.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<circle cx="424.0" cy="60.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<circle cx="424.0" cy="170.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<line x1="80.0" y1="60.0" x2="112.0" y2="60.0" stroke="#e5484d" stroke-width="2"/><polygon points="120.0,60.0 112.0,63.6 112.0,56.4" fill="#e5484d"/>
+<text x="100.0" y="46.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">I1</text>
+<line x1="400.0" y1="60.0" x2="368.0" y2="60.0" stroke="#e5484d" stroke-width="2"/><polygon points="360.0,60.0 368.0,56.4 368.0,63.6" fill="#e5484d"/>
+<text x="380.0" y="46.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">I2</text>
+<text x="47.6" y="78.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text><text x="47.6" y="152.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text><text x="42.0" y="115.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff" font-style="italic">V1</text>
+<text x="432.4" y="78.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text><text x="432.4" y="152.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text><text x="438.0" y="115.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-style="italic">V2</text>
+<text x="240.0" y="205.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">V1 = n·V2  and  I1 = −I2 / n   (both currents counted INTO the dots)</text>
+<text x="240.0" y="223.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A = n, B = 0, C = 0, D = 1/n;  AD − BC = 1;  Z and Y do not exist</text>
+</svg>
+', 7) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec11-balanced'), 1, 'Balanced three-phase and two-wattmeter method', 'Three-phase supply is three single-phase supplies, each 120° apart, like three people pedalling a bicycle in turn. The power stays smooth instead of pulsing, and fewer wires carry more power. Almost all generation and transmission uses it.
 
 ## Balanced three-phase supply

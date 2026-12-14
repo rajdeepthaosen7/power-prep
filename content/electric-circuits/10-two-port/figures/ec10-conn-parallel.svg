@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="580" viewBox="0 0 580 340">
+<rect x="220.0" y="40.0" width="140.0" height="80.0" rx="8" stroke="currentColor" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.08"/><text x="290.0" y="80.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">Na</text>
+<rect x="220.0" y="170.0" width="140.0" height="80.0" rx="8" stroke="currentColor" stroke-width="1.6" fill="#d9822b" fill-opacity="0.08"/><text x="290.0" y="210.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">Nb</text>
+<line x1="90.0" y1="54.0" x2="220.0" y2="54.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="140.0" y1="54.0" x2="140.0" y2="184.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="140.0" y1="184.0" x2="220.0" y2="184.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="180.0" y1="106.0" x2="220.0" y2="106.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="180.0" y1="106.0" x2="180.0" y2="236.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="90.0" y1="236.0" x2="220.0" y2="236.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="140.0" cy="54.0" r="3.5" fill="currentColor"/>
+<circle cx="180.0" cy="236.0" r="3.5" fill="currentColor"/>
+<circle cx="86.0" cy="54.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<circle cx="86.0" cy="236.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<line x1="96.0" y1="54.0" x2="122.0" y2="54.0" stroke="#e5484d" stroke-width="2"/><polygon points="130.0,54.0 122.0,57.6 122.0,50.4" fill="#e5484d"/>
+<text x="112.0" y="40.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">I1</text>
+<line x1="160.0" y1="53.0" x2="189.0" y2="53.0" stroke="#e5484d" stroke-width="1.6"/><polygon points="196.0,53.0 189.0,56.1 189.0,49.9" fill="#e5484d"/>
+<text x="178.0" y="40.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">I1a</text>
+<line x1="186.0" y1="183.0" x2="209.0" y2="183.0" stroke="#e5484d" stroke-width="1.6"/><polygon points="216.0,183.0 209.0,186.2 209.0,179.8" fill="#e5484d"/>
+<text x="201.0" y="170.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">I1b</text>
+<text x="66.0" y="145.0" font-size="14" text-anchor="end" dominant-baseline="middle" fill="#2f6bff" font-style="italic">V1</text>
+<text x="76.0" y="72.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="76.0" y="218.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<line x1="360.0" y1="54.0" x2="490.0" y2="54.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="440.0" y1="54.0" x2="440.0" y2="184.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="360.0" y1="184.0" x2="440.0" y2="184.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="360.0" y1="106.0" x2="400.0" y2="106.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="400.0" y1="106.0" x2="400.0" y2="236.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="360.0" y1="236.0" x2="490.0" y2="236.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="440.0" cy="54.0" r="3.5" fill="currentColor"/>
+<circle cx="400.0" cy="236.0" r="3.5" fill="currentColor"/>
+<circle cx="494.0" cy="54.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<circle cx="494.0" cy="236.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<line x1="484.0" y1="54.0" x2="458.0" y2="54.0" stroke="#e5484d" stroke-width="2"/><polygon points="450.0,54.0 458.0,50.4 458.0,57.6" fill="#e5484d"/>
+<text x="468.0" y="40.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">I2</text>
+<text x="514.0" y="145.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-style="italic">V2</text>
+<text x="504.0" y="72.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="504.0" y="218.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<text x="290.0" y="285.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">PARALLEL–PARALLEL: both boxes see the same V1 and the same V2,</text>
+<text x="290.0" y="302.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">and the port currents add:  I1 = I1a + I1b,  I2 = I2a + I2b</text>
+<text x="290.0" y="319.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">so  Y(whole) = Y(Na) + Y(Nb)   (add the Y matrices)</text>
+</svg>
