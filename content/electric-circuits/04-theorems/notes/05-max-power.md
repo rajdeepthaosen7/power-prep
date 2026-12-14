@@ -1,118 +1,260 @@
 ## The question
 
-A source with internal resistance $R_s$ (or any circuit reduced to its Thevenin form $V_{Th}$, $R_{Th}$) feeds a load $R_L$. Which load gets the **most power**?
+A source with internal resistance $R_s$ (or any circuit reduced to its Thevenin form: a voltage $V_{Th}$ in series with $R_{Th}$, lesson 3) feeds a load resistance $R_L$. We are free to choose $R_L$. Which load gets the **most power**?
 
-- If $R_L$ is very small, a big current flows, but the voltage across the load is tiny → little power.
-- If $R_L$ is very large, the voltage across it is nearly $V$, but the current is tiny → little power.
+Think of the two extreme loads first.
 
-So somewhere in between there is a best value.
+- **$R_L = 0$ (a short).** The current is as big as it can be, $V/R_s$. But the voltage across a short is zero, and power = voltage × current = 0.
+- **$R_L = \infty$ (open).** The voltage across the load is the full $V$. But no current flows, so the power is again 0.
 
-## Deriving the condition
+![Three loads on the same source: a short gets big current but no voltage, an open circuit gets full voltage but no current, and the matched load RL = Rs gets half of each, which is the most power](fig:ec4-mpt-extremes)
 
-```formula
-$$I = \frac{V}{R_s + R_L}, \qquad P_L = I^2R_L = \frac{V^2R_L}{(R_s + R_L)^2}$$
-```
-
-Make $P_L$ largest by setting $dP_L/dR_L = 0$:
-
-$$\frac{(R_s+R_L)^2 - R_L\cdot2(R_s+R_L)}{(R_s+R_L)^4} = 0 \ \Rightarrow\ R_s + R_L - 2R_L = 0 \ \Rightarrow\ R_L = R_s$$
-
-```definition
-**Maximum power transfer theorem (DC):** A load gets maximum power when its resistance **equals the Thevenin (source) resistance**: $R_L = R_{Th}$. Then
-$$P_{max} = \frac{V_{Th}^2}{4R_{Th}}$$
-```
+Zero at one end, zero at the other end, and positive in between. So somewhere in between there is a **best** load. Let us first find it by trying numbers, then prove it.
 
 ```example Table of load power
 :::given
 $V = 12$ V, $R_s = 3\ \Omega$.
 :::find
-Load power for $R_L$ = 1, 3, 9 Ω.
-:::step $R_L = 1$: $I = 12/4 = 3$ A
-$P = 9\times1 = 9$ W
-:::step $R_L = 3$: $I = 12/6 = 2$ A
-$P = 4\times3 = 12$ W
-:::step $R_L = 9$: $I = 12/12 = 1$ A
-$P = 1\times9 = 9$ W
+Load power for $R_L$ = 1, 3 and 9 Ω.
+:::step $R_L = 1$: $I = 12/(3+1) = 12/4 = 3$ A
+$P = 3^2\times1 = 9\times1 = 9$ W
+:::step $R_L = 3$: $I = 12/(3+3) = 12/6 = 2$ A
+$P = 2^2\times3 = 4\times3 = 12$ W
+:::step $R_L = 9$: $I = 12/(3+9) = 12/12 = 1$ A
+$P = 1^2\times9 = 9$ W
 :::answer
-Most power (12 W $= 12^2/(4\times3)$ ✓) at $R_L = R_s = 3\ \Omega$.
+The most power (12 W $= 12^2/(4\times3)$ ✓) comes at $R_L = R_s = 3\ \Omega$. A smaller or a larger load both get less.
 ```
+
+## Deriving the condition
+
+The current in the loop is $I = \dfrac{V}{R_s + R_L}$, and the load power is $P_L = I^2R_L$:
+
+```formula
+$$I = \frac{V}{R_s + R_L}, \qquad P_L = I^2R_L = \frac{V^2R_L}{(R_s + R_L)^2}$$
+```
+
+**By calculus.** At the top of a hill the slope is zero. So set $dP_L/dR_L = 0$. Use the quotient rule, $\dfrac{d}{dx}\dfrac{u}{w} = \dfrac{u'w - uw'}{w^2}$, with $u = R_L$ (so $u' = 1$) and $w = (R_s + R_L)^2$ (so $w' = 2(R_s + R_L)$); the constant $V^2$ stays outside:
+
+$$\frac{dP_L}{dR_L} = V^2\,\frac{(R_s+R_L)^2 - R_L\cdot2(R_s+R_L)}{(R_s+R_L)^4} = 0$$
+
+The fraction is zero only when its top is zero. Divide the top by $(R_s + R_L)$, which is never zero:
+
+$$R_s + R_L - 2R_L = 0 \quad\Rightarrow\quad R_L = R_s$$
+
+**Without calculus.** Turn the power upside down and use $(R_s + R_L)^2 = (R_s - R_L)^2 + 4R_sR_L$:
+
+$$\frac{V^2}{P_L} = \frac{(R_s + R_L)^2}{R_L} = \frac{(R_s - R_L)^2}{R_L} + 4R_s$$
+
+The first term is a square divided by a positive number, so it is never negative, and it is **zero only when $R_L = R_s$**. So $V^2/P_L$ is smallest, and $P_L$ is largest, at $R_L = R_s$. And then $V^2/P_L = 4R_s$, which gives the maximum power directly.
+
+```definition
+**Maximum power transfer theorem (DC):** A load gets maximum power when its resistance **equals the Thevenin (source) resistance**: $R_L = R_{Th}$. Then
+$$P_{max} = \frac{V_{Th}^2}{4R_{Th}}$$
+In Norton form ($I_N$ with $R_N$ in parallel): $P_{max} = \dfrac{I_N^2R_N}{4}$.
+```
+
+At the match, the voltage splits equally: half of $V_{Th}$ across $R_{Th}$ and half across the load. So $P_{max} = \dfrac{(V_{Th}/2)^2}{R_{Th}} = \dfrac{V_{Th}^2}{4R_{Th}}$, the same answer again.
 
 ![Load power peaks at RL = Rth, where efficiency is only 50 %](fig:ec4-maxpower)
 
+The curve is flat near its top. A load 2 times too big or 2 times too small still gets $4\times2/(1+2)^2 = 8/9$, about 89 %, of the maximum. So an exact match is not critical.
+
 ## Efficiency at maximum power
 
-At $R_L = R_s$, the same current flows through both equal resistances, so they take **equal** power:
+The same current $I$ flows through $R_s$ (inside the source) and $R_L$ (the load). The load gets $I^2R_L$; the source makes $I^2(R_s + R_L)$. So the **efficiency** $\eta$ (useful power ÷ power made) is
+
+$$\eta = \frac{I^2R_L}{I^2(R_s + R_L)} = \frac{R_L}{R_s + R_L}$$
+
+At $R_L = R_s$: $\eta = \dfrac{R_s}{2R_s} = \dfrac12$. Equal resistances in series with the same current take **equal** power, so half the power is wasted inside the source.
 
 ```remember
 - Efficiency at maximum power transfer = **50 %**: half the power is lost inside the source.
 - So if a load gets 30 W at maximum power transfer, the source **generates 60 W**.
-- Power systems never work this way (they want high efficiency, so $R_L \gg R_s$). Electronics and communication circuits (amplifier to speaker, antenna to receiver) do, because there the signal power matters most.
+- Power systems never work this way (they want high efficiency, so $R_L \gg R_s$, efficiency close to 100 %). Electronics and communication circuits (amplifier to speaker, antenna to receiver) do, because there the small signal power matters most, not the waste.
 ```
 
-## AC sources
+```example Power generated at maximum transfer
+:::given
+Under maximum power transfer, a source delivers 30 W to its load.
+:::find
+The power generated by the source.
+:::step At the match, the internal resistance takes the same power as the load
+$30$ W lost inside
+:::step Power generated
+$30 + 30 = 60$ W
+:::answer
+60 W (efficiency $30/60 = 50\%$).
+```
 
-Now the source has impedance $Z_s = R_s + jX_s$.
+## Using it on a real circuit: Thevenin first
+
+The theorem talks about $R_{Th}$, so first reduce the circuit to its Thevenin form (lesson 3), with the load removed.
+
+```example Maximum power from a divider circuit
+:::given
+12 V source, 4 Ω in series, 12 Ω across terminals a–b; a variable load $R_L$ across a–b.
+:::find
+$R_L$ for maximum power, and that power.
+:::step Thevenin voltage (divider)
+$12\times\dfrac{12}{16} = 9$ V
+:::step Thevenin resistance (source shorted): $4\parallel12$
+$\dfrac{4\times12}{16} = 3\ \Omega$
+:::step Best load
+$R_L = 3\ \Omega$
+:::step $P_{max} = V_{Th}^2/(4R_{Th})$
+$\dfrac{9^2}{4\times3} = \dfrac{81}{12} = 6.75$ W
+:::answer
+$R_L = 3\ \Omega$, 6.75 W. Note: the best load is **not** 4 Ω (the resistor next to the source) and not 12 Ω. It is what the load "sees" looking back.
+```
+
+The same works with dependent sources, as long as $R_{Th}$ is positive. In lesson 4 we found 28 V with 8 Ω, so the best load there is 8 Ω and $P_{max} = 28^2/(4\times8) = 784/32 = 24.5$ W. (With a negative $R_{Th}$ there is no maximum: the formula would give a negative "best load", which no real resistor can be.)
+
+## AC sources: the conjugate match
+
+Now the source has an impedance $Z_s = R_s + jX_s$ ($X_s$ = its reactance in ohms, positive if inductive). The load is $Z_L = R_L + jX_L$. Let $V$ be the **rms** source voltage. The current has size $|I| = \dfrac{V}{|Z_s + Z_L|}$, and only the load's **resistance** takes real power:
+
+$$P_L = |I|^2R_L = \frac{V^2R_L}{(R_s + R_L)^2 + (X_s + X_L)^2}$$
+
+We have two knobs, $R_L$ and $X_L$. Look at $X_L$ first. It appears only in the bottom, in the term $(X_s + X_L)^2$, which can never be negative. The bottom is smallest (and so the power largest) when this term is **zero**: $X_L = -X_s$. The load's reactance **cancels** the source's reactance. An inductive source needs a capacitive load, and the other way round. (This is resonance: the loop then acts like pure resistance.)
+
+With the reactances gone, we are back to the DC problem, so $R_L = R_s$.
+
+![Impedance plane: Zs = Rs + jXs and the best load Zs* = Rs - jXs are mirror images about the R axis; added together the reactances cancel and leave 2Rs](fig:ec4-conjugate)
 
 ```formula
 | Load allowed | Best load | Maximum power |
 |---|---|---|
 | Any complex $Z_L$ | $Z_L = Z_s^* = R_s - jX_s$ (**complex conjugate**: reactances cancel) | $\dfrac{V_{rms}^2}{4R_s}$ |
 | Pure resistance only | $R_L = \lvert Z_s\rvert = \sqrt{R_s^2 + X_s^2}$ | less than above |
+| Only $X_L$ adjustable ($R_L$ fixed) | $X_L = -X_s$ | $\dfrac{V^2R_L}{(R_s + R_L)^2}$ |
 ```
 
-Why the conjugate: with $X_L = -X_s$ the circuit is at resonance, the reactances cancel, and we are back to the DC problem with $R_L = R_s$.
+```example Conjugate match
+:::given
+A source of 100 V (rms) with $Z_s = 3 + j4\ \Omega$.
+:::find
+The best load and the maximum power.
+:::step Conjugate of $Z_s$
+$Z_L = 3 - j4\ \Omega$
+:::step Loop impedance: reactances cancel
+$(3 + 3) + j(4 - 4) = 6\ \Omega$
+:::step Current
+$100/6 = 16.67$ A
+:::step Load power $= I^2R_L$
+$16.67^2\times3 = 277.8\times3 = 833$ W
+:::step Check by formula $V^2/(4R_s)$
+$\dfrac{100^2}{4\times3} = \dfrac{10000}{12} = 833$ W ✓
+:::answer
+$Z_L = 3 - j4\ \Omega$ (a resistor with a capacitor), 833 W.
+```
+
+```watchout
+$P_{max} = V^2/(4R_s)$ needs the **rms** voltage. If the source is given as $v(t) = V_m\cos\omega t$, then $V_{rms} = V_m/\sqrt2$ and $P_{max} = V_m^2/(8R_s)$.
+```
+
+## When the load must be a pure resistance
+
+Often the load is a plain resistor (a heater, a lamp), so we cannot cancel the reactance. Only $R_L$ can change, and $X_L = 0$:
+
+$$P_L = \frac{V^2R_L}{(R_s + R_L)^2 + X_s^2}$$
+
+Set $dP_L/dR_L = 0$ with the quotient rule as before. The top of the derivative must be zero:
+
+$$(R_s + R_L)^2 + X_s^2 - R_L\cdot2(R_s + R_L) = 0$$
+
+Open the brackets: $R_s^2 + 2R_sR_L + R_L^2 + X_s^2 - 2R_sR_L - 2R_L^2 = 0$. The $2R_sR_L$ terms cancel, leaving
+
+$$R_s^2 + X_s^2 - R_L^2 = 0 \quad\Rightarrow\quad R_L = \sqrt{R_s^2 + X_s^2} = |Z_s|$$
+
+So a resistive load should equal the **size** of the source impedance, not its real part. (The DC rule $R_L = R_s$ is just the special case $X_s = 0$.)
+
+![Power in a resistive load fed from Zs = 4 + j3: the curve peaks at RL = 5 ohm, the magnitude of Zs, not at 4 ohm, the real part; the dashed line shows the higher maximum a conjugate load would get](fig:ec4-resistive-load)
 
 ```example Resistive load on a complex source
 :::given
-$Z_s = 4 + j3\ \Omega$; the load must be purely resistive.
+$Z_s = 4 + j3\ \Omega$; the load must be purely resistive; source voltage $V$ (rms).
 :::find
-Best $R_L$.
+Best $R_L$, and how much power it gets compared with $R_L = 4\ \Omega$ and with a conjugate load.
 :::step $|Z_s|^2 = 4^2 + 3^2$
-$25$
+$16 + 9 = 25$
 :::step Square root
-$5\ \Omega$
+$R_L = 5\ \Omega$
+:::step Power at 5 Ω: bottom $= (4+5)^2 + 3^2$
+$81 + 9 = 90$, so $P = 5V^2/90 = 0.0556\,V^2$
+:::step Power at 4 Ω: bottom $= (4+4)^2 + 3^2$
+$64 + 9 = 73$, so $P = 4V^2/73 = 0.0548\,V^2$
+:::step Conjugate load $4 - j3$: $V^2/(4\times4)$
+$0.0625\,V^2$
 :::answer
-$R_L = 5\ \Omega$ = the magnitude of $Z_s$. (Not 4 Ω, the real part, and not $4 - j3$, which is not resistive.)
+$R_L = 5\ \Omega$ = the magnitude of $Z_s$. It beats 4 Ω (the real part). The conjugate $4 - j3$ would give more, but it is not resistive, so it is not allowed here.
+```
+
+```remember
+- If the load's size can change but its power-factor angle is fixed, the best is $|Z_L| = |Z_s|$. A pure resistor is the case "angle = 0", which is why $R_L = |Z_s|$.
 ```
 
 ## When the source side can be changed
 
-The theorem answers "which **load**?" for a **fixed** source. If instead the **load is fixed** and we can change a resistance on the **source side**, the answer is different: make the source resistance as **small as possible**.
+The theorem answers "which **load**?" for a **fixed** source. If instead the **load is fixed** and we can change a resistance on the **source side**, the answer is different. The load power is $I^2R_L$ with $R_L$ fixed, so we simply want the **biggest current**: make the source resistance as **small as possible**.
 
 ```example Variable resistor across the series resistor
 :::given
-10 V source → 6 Ω in series → 3 Ω load. A variable $R$ is connected across the 6 Ω.
+10 V source → 6 Ω in series → 3 Ω load. A variable $R$ is connected across (in parallel with) the 6 Ω.
 :::find
 $R$ for maximum load power.
-:::step The load is fixed; more load current means more load power
+:::step The load is fixed; load power $= I^2\times3$ grows with the current
 we want the smallest series resistance
-:::step $R = 0$ shorts the 6 Ω
+:::step $R$ in parallel with 6 Ω is smallest (zero) when $R = 0$
 series resistance $= 0$
 :::step Load voltage
-$10$ V → $P = 10^2/3 = 33.3$ W
+$10$ V
+:::step Load power
+$10^2/3 = 100/3 = 33.3$ W
 :::answer
-$R = 0$. (Using "$R_L = R_s$" here would be wrong.)
+$R = 0$. (Using "$R_L = R_s$" here, to make the source side 3 Ω, would give only $10^2\times3/36 = 8.3$ W, which is wrong.)
 ```
 
 ## Variable resistance with a fixed reactance
 
+A source $V$ feeds a variable resistor $R$ in series with a fixed reactance $X$ (no other resistance). The power in $R$ is
+
+$$P = |I|^2R = \frac{V^2R}{R^2 + X^2}$$
+
+This is the resistive-load case with $R_s = 0$, so the best $R$ is $|Z_s| = |X|$. A quick check without calculus: $R^2 + X^2 - 2R|X| = (R - |X|)^2 \ge 0$, so the bottom is at least $2R|X|$, and $P \le \dfrac{V^2}{2|X|}$, reached when $R = |X|$.
+
+**Where does the current phasor go?** As $R$ goes from 0 to ∞:
+
+- At $R = 0$: $I = V/(jX)$, size $V/X$, 90° behind $V$ (for an inductive $X$).
+- At $R = \infty$: $I = 0$.
+- Always, the voltage across $R$ (in phase with $I$) and the voltage across $X$ (90° from $I$) are at right angles and add up to $V$.
+
+Call $\phi$ the angle by which $I$ lags $V$. The reactance voltage is $V\sin\phi$, so $|I| = V\sin\phi/X = (V/X)\sin\phi$. A point whose distance from the origin is (diameter) × sin(angle) lies on a **circle through the origin** with that diameter. So the tip of $I$ runs along a **semicircle of diameter $V/X$**.
+
+![As R goes from 0 to infinity, the tip of the current phasor moves along a semicircle of diameter V / X, from V / X at 90 degrees lag to zero; the point farthest along V is at R = X, the maximum-power point](fig:ec4-current-locus)
+
+The power is $V$ times the part of $I$ **along** $V$. On the semicircle, that part is largest at the point farthest to the right, which is one radius, $V/(2X)$, at 45° lag, that is, at $R = X$. So $P_{max} = V\times\dfrac{V}{2X} = \dfrac{V^2}{2X}$: the same answer from the picture.
+
 ```remember
 - $V$ feeds a variable $R$ in series with a fixed $X$: $P = \dfrac{V^2R}{R^2 + X^2}$, largest at $R = |X|$, giving $P_{max} = \dfrac{V^2}{2|X|}$.
-- As $R$ goes from 0 to ∞, the current phasor $I = V/(R + jX)$ traces a **semicircle** of diameter $V/X$ (at $R = 0$, $I = V/X$ at 90°; at $R = \infty$, $I = 0$).
+- As $R$ goes from 0 to ∞, the current phasor $I = V/(R + jX)$ traces a **semicircle** of diameter $V/X$ (at $R = 0$, $I = V/X$ at 90°; at $R = \infty$, $I = 0$). This circle is the seed of the induction-motor circle diagram.
 ```
 
 ## How the exam asks it
 
 ```remember
-- DC: $R_L = R_{Th}$, $P_{max} = V_{Th}^2/4R_{Th}$, efficiency 50 %.
-- AC, any load: $Z_L = Z_s^*$. AC, resistive load: $R_L = |Z_s|$.
+- DC: $R_L = R_{Th}$, $P_{max} = V_{Th}^2/4R_{Th} = I_N^2R_N/4$, efficiency 50 %.
+- Efficiency $\eta = R_L/(R_L + R_{Th})$; power systems run with $R_L \gg R_{Th}$.
+- AC, any load: $Z_L = Z_s^*$, $P_{max} = V_{rms}^2/4R_s$. AC, resistive load: $R_L = |Z_s|$.
 - Fixed load, variable source resistance → make it zero.
-- Current locus with variable $R$ and fixed $X$: semicircle, diameter $V/X$.
+- Current locus with variable $R$ and fixed $X$: semicircle, diameter $V/X$; $P_{max} = V^2/2X$ at $R = X$.
 ```
 
 ```watchout
 - Load power at maximum transfer is half of the power **generated**.
-- Resistive load on a complex source: use the magnitude $|Z_s|$.
+- Resistive load on a complex source: use the magnitude $|Z_s|$, not the real part.
+- Find $R_{Th}$ with the load removed; the best load is not "the resistor next to it".
+- Peak voltage given? Convert to rms first.
 ```
 
 **Typical GATE-style question:** A source of 20 V with 5 Ω internal resistance feeds a variable load. The maximum power is (A) 80 W (B) 40 W (C) 20 W (D) 10 W. Answer: (C), $20^2/(4 \times 5)$.

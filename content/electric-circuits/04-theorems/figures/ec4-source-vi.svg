@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 255">
+<line x1="40.0" y1="170.0" x2="210.0" y2="170.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="212.0,170.0 206.0,167.0 206.0,173.0" fill="currentColor"/>
+<line x1="40.0" y1="170.0" x2="40.0" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="40.0,20.0 37.0,26.0 43.0,26.0" fill="currentColor"/>
+<text x="210.0" y="200.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">I</text>
+<text x="46.0" y="22.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">V</text>
+<polyline points="40.0,72.0 192.0,72.0" fill="none" stroke="#2f6bff" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="34.0" y="72.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">Vs</text>
+<text x="120.0" y="222.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">ideal voltage source</text>
+<text x="120.0" y="240.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">flat: V never changes (R = 0)</text>
+<line x1="270.0" y1="170.0" x2="440.0" y2="170.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="442.0,170.0 436.0,167.0 436.0,173.0" fill="currentColor"/>
+<line x1="270.0" y1="170.0" x2="270.0" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="270.0,20.0 267.0,26.0 273.0,26.0" fill="currentColor"/>
+<text x="440.0" y="200.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">I</text>
+<text x="276.0" y="22.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">V</text>
+<polyline points="366.0,170.0 366.0,37.0" fill="none" stroke="#d9822b" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="366.0" y="184.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Is</text>
+<text x="350.0" y="222.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">ideal current source</text>
+<text x="350.0" y="240.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">vertical: I never changes (R = ∞)</text>
+<line x1="500.0" y1="170.0" x2="670.0" y2="170.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="672.0,170.0 666.0,167.0 666.0,173.0" fill="currentColor"/>
+<line x1="500.0" y1="170.0" x2="500.0" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="500.0,20.0 497.0,26.0 503.0,26.0" fill="currentColor"/>
+<text x="670.0" y="200.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">I</text>
+<text x="506.0" y="22.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">V</text>
+<polyline points="500.0,65.0 628.0,170.0" fill="none" stroke="#1f9d55" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="500.0" cy="65.0" r="4" fill="#1f9d55"/>
+<circle cx="628.0" cy="170.0" r="4" fill="#1f9d55"/>
+<text x="508.0" y="55.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">Voc = Vs = Is R</text>
+<text x="628.0" y="184.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">Isc = Vs / R = Is</text>
+<text x="576.8" y="107.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">slope R</text>
+<text x="580.0" y="222.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">practical source (either form)</text>
+<text x="580.0" y="240.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">sloping: V = Voc − R I</text>
+</svg>

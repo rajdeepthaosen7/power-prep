@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="580" viewBox="0 0 580 285">
+<line x1="70.0" y1="215.0" x2="500.0" y2="215.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="502.0,215.0 496.0,212.0 496.0,218.0" fill="currentColor"/>
+<line x1="70.0" y1="215.0" x2="70.0" y2="17.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="70.0,15.0 67.0,21.0 73.0,21.0" fill="currentColor"/>
+<text x="500.0" y="245.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">current (in units of i1)</text>
+<text x="76.0" y="17.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">power P = I²R (W)</text>
+<polyline points="70.0,215.0 73.4,215.0 76.8,214.9 80.2,214.9 83.6,214.8 87.0,214.7 90.4,214.5 93.8,214.4 97.2,214.2 100.6,213.9 104.0,213.7 107.4,213.4 110.8,213.1 114.2,212.8 117.6,212.4 121.0,212.1 124.4,211.7 127.8,211.2 131.1,210.8 134.5,210.3 137.9,209.8 141.3,209.2 144.7,208.7 148.1,208.1 151.5,207.5 154.9,206.8 158.3,206.2 161.7,205.5 165.1,204.8 168.5,204.0 171.9,203.2 175.3,202.4 178.7,201.6 182.1,200.8 185.5,199.9 188.9,199.0 192.3,198.1 195.7,197.1 199.1,196.1 202.5,195.1 205.9,194.1 209.3,193.0 212.7,192.0 216.1,190.8 219.5,189.7 222.9,188.5 226.3,187.4 229.7,186.1 233.1,184.9 236.5,183.6 239.9,182.3 243.2,181.0 246.6,179.7 250.0,178.3 253.4,176.9 256.8,175.5 260.2,174.0 263.6,172.6 267.0,171.1 270.4,169.5 273.8,168.0 277.2,166.4 280.6,164.8 284.0,163.2 287.4,161.5 290.8,159.8 294.2,158.1 297.6,156.4 301.0,154.6 304.4,152.8 307.8,151.0 311.2,149.2 314.6,147.3 318.0,145.4 321.4,143.5 324.8,141.5 328.2,139.6 331.6,137.6 335.0,135.5 338.4,133.5 341.8,131.4 345.2,129.3 348.6,127.2 352.0,125.0 355.4,122.8 358.8,120.6 362.1,118.4 365.5,116.1 368.9,113.8 372.3,111.5 375.7,109.2 379.1,106.8 382.5,104.4 385.9,102.0 389.3,99.6 392.7,97.1 396.1,94.6 399.5,92.1 402.9,89.5 406.3,87.0 409.7,84.4 413.1,81.7 416.5,79.1 419.9,76.4 423.3,73.7 426.7,71.0 430.1,68.2 433.5,65.4 436.9,62.6 440.3,59.8 443.7,56.9 447.1,54.1 450.5,51.1 453.9,48.2 457.3,45.2 460.7,42.2 464.1,39.2 467.5,36.2 470.9,33.1 474.2,30.0 477.6,26.9" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="193.5" y1="215.0" x2="193.5" y2="197.7" stroke="currentColor" stroke-width="1.6" stroke-dasharray="4 3"/>
+<circle cx="193.5" cy="197.7" r="4.5" fill="#2f6bff"/>
+<text x="185.5" y="195.7" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">i1 alone: 2 W</text>
+<text x="193.5" y="229.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="317.1" y1="215.0" x2="317.1" y2="145.9" stroke="currentColor" stroke-width="1.6" stroke-dasharray="4 3"/>
+<circle cx="317.1" cy="145.9" r="4.5" fill="#2f6bff"/>
+<text x="309.1" y="143.9" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">2 i1 alone: 8 W</text>
+<text x="317.1" y="229.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="440.6" y1="215.0" x2="440.6" y2="59.5" stroke="currentColor" stroke-width="1.6" stroke-dasharray="4 3"/>
+<circle cx="440.6" cy="59.5" r="4.5" fill="#1f9d55"/>
+<text x="432.6" y="57.5" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#1f9d55">together 3 i1: 18 W</text>
+<text x="440.6" y="229.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3</text>
+<line x1="70.0" y1="128.6" x2="477.6" y2="128.6" stroke="#e5484d" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="82.4" y="118.6" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">2 + 8 = 10 W: wrong</text>
+<text x="290.0" y="272.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">the extra 8 W is the cross term 2R i1 i2 = 2 × R × i1 × 2 i1 = 4 × (R i1²)</text>
+</svg>
