@@ -2,7 +2,7 @@
 -- Upsert keeps the first deploy time of an entry that gives no `deployed` time.
 DELETE FROM site_update_line;
 DELETE FROM site_update_link;
-DELETE FROM site_update WHERE key NOT IN ('2026-12-12-8085-and-revision-round', '2026-12-12-apdcl-gs-2023', '2026-12-12-assam-current-affairs', '2026-12-12-duplicates-removed', '2026-12-12-gs-fact-fixes', '2026-12-12-maths-book', '2026-12-13-asked-before', '2026-12-13-control-systems-rewrite', '2026-12-13-figures-drawn', '2026-12-13-power-systems-rewrite', '2026-12-13-progress-in-profile-menu', '2026-12-13-signals-systems-rewrite', '2026-12-14-assam-gk-full-notes', '2026-12-14-bank-listed-old-gate', '2026-12-14-board-statuses-labels', '2026-12-14-board-weeks-exams', '2026-12-14-card-links', '2026-12-14-electric-circuits-rewrite', '2026-12-14-electrical-machines-rewrite', '2026-12-14-exam-strategy', '2026-12-14-gitlab-menu', '2026-12-14-gs-aptitude-reasoning', '2026-12-14-gs-current-affairs', '2026-12-14-gs-ei-notes', '2026-12-14-gs-english-notes', '2026-12-14-gs-english-practice', '2026-12-14-gs-page', '2026-12-14-item-numbers', '2026-12-14-new-look', '2026-12-14-pe-exam-map', '2026-12-14-progress-tabs', '2026-12-14-question-bank-data', '2026-12-14-question-bank-page', '2026-12-14-search', '2026-12-14-strategy-gate-bhel', '2026-12-14-study-board', '2026-12-14-whats-new');
+DELETE FROM site_update WHERE key NOT IN ('2026-12-12-8085-and-revision-round', '2026-12-12-apdcl-gs-2023', '2026-12-12-assam-current-affairs', '2026-12-12-duplicates-removed', '2026-12-12-gs-fact-fixes', '2026-12-12-maths-book', '2026-12-13-asked-before', '2026-12-13-control-systems-rewrite', '2026-12-13-figures-drawn', '2026-12-13-power-systems-rewrite', '2026-12-13-progress-in-profile-menu', '2026-12-13-signals-systems-rewrite', '2026-12-14-assam-gk-full-notes', '2026-12-14-bank-listed-old-gate', '2026-12-14-board-statuses-labels', '2026-12-14-board-weeks-exams', '2026-12-14-card-links', '2026-12-14-electric-circuits-rewrite', '2026-12-14-electrical-machines-rewrite', '2026-12-14-exam-strategy', '2026-12-14-gitlab-menu', '2026-12-14-gs-aptitude-reasoning', '2026-12-14-gs-current-affairs', '2026-12-14-gs-ei-notes', '2026-12-14-gs-english-notes', '2026-12-14-gs-english-practice', '2026-12-14-gs-page', '2026-12-14-gs-static-gk', '2026-12-14-item-numbers', '2026-12-14-new-look', '2026-12-14-pe-exam-map', '2026-12-14-progress-tabs', '2026-12-14-question-bank-data', '2026-12-14-question-bank-page', '2026-12-14-search', '2026-12-14-strategy-gate-bhel', '2026-12-14-study-board', '2026-12-14-whats-new');
 INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-12-8085-and-revision-round', COALESCE('2026-12-12 14:10:00+05:30'::timestamptz, now()), 'New 8085 chapter and a Revision round of old GATE questions')
   ON CONFLICT (key) DO UPDATE SET title = EXCLUDED.title, published_at = COALESCE('2026-12-12 14:10:00+05:30'::timestamptz, site_update.published_at);
 INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-12-apdcl-gs-2023', COALESCE('2026-12-12 21:37:00+05:30'::timestamptz, now()), 'Paper II: all 100 APDCL GS 2023 questions')
@@ -57,6 +57,8 @@ INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-14-gs-english
   ON CONFLICT (key) DO UPDATE SET title = EXCLUDED.title, published_at = COALESCE(NULL, site_update.published_at);
 INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-14-gs-page', COALESCE('2026-12-14 13:15:00+05:30'::timestamptz, now()), 'Paper II (GS) gets its own page, and a roomier phone menu')
   ON CONFLICT (key) DO UPDATE SET title = EXCLUDED.title, published_at = COALESCE('2026-12-14 13:15:00+05:30'::timestamptz, site_update.published_at);
+INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-14-gs-static-gk', COALESCE(NULL, now()), 'More static GK for GS Paper II')
+  ON CONFLICT (key) DO UPDATE SET title = EXCLUDED.title, published_at = COALESCE(NULL, site_update.published_at);
 INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-14-item-numbers', COALESCE('2026-12-14 13:45:00+05:30'::timestamptz, now()), 'Every chapter, topic, question and mock has its own number')
   ON CONFLICT (key) DO UPDATE SET title = EXCLUDED.title, published_at = COALESCE('2026-12-14 13:45:00+05:30'::timestamptz, site_update.published_at);
 INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-14-new-look', COALESCE(NULL, now()), 'The whole site now has the study board''s look')
@@ -140,6 +142,8 @@ INSERT INTO site_update_line(update_key, pos, text) VALUES
   ('2026-12-14-gs-page', 1, 'The new GS page puts all of Paper II in one place, by APSC part (English, Aptitude and reasoning, Emotional intelligence, GK), with current affairs, the 2023 papers and the GS mocks.'),
   ('2026-12-14-gs-page', 2, 'The APGCL, APDCL and AEGCL 2023 Paper II papers can now be taken as full tests.'),
   ('2026-12-14-gs-page', 3, 'On a phone, the bottom bar has 4 bigger tabs and a More button for the rest.'),
+  ('2026-12-14-gs-static-gk', 1, 'Four new General knowledge lessons - books, authors, firsts and nicknames; inventions, instruments and units; dances, theatre and national symbols; and computer basics for the APDCL paper.'),
+  ('2026-12-14-gs-static-gk', 2, '97 practice questions with explanations, a test for each of the six lessons, all 45 APSC 2023 questions as one test, and a 25-question round at APSC pace.'),
   ('2026-12-14-item-numbers', 1, 'Each one shows a small grey tag like C14, T57, Q482 or M8. The number never changes.'),
   ('2026-12-14-item-numbers', 2, 'The button next to the tag copies a short link that always opens that item.'),
   ('2026-12-14-new-look', 1, 'Every page uses the same clean GitLab-style look, in day and night mode. Lessons keep a comfortable reading width.'),
@@ -367,6 +371,10 @@ INSERT INTO site_update_link(update_key, pos, kind, label, context, href) VALUES
   ('2026-12-14-gs-page', 2, 'pr', 'Content PR #71', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/71'),
   ('2026-12-14-gs-page', 3, 'pr', 'Site PR #6', '', 'https://github.com/rajdeepthaosen7/power-prep-web/pull/6'),
   ('2026-12-14-gs-page', 4, 'pr', 'Site PR #7', '', 'https://github.com/rajdeepthaosen7/power-prep-web/pull/7'),
+  ('2026-12-14-gs-static-gk', 1, 'chapter', 'Ch 7. General knowledge', 'Paper II: General Studies', '/study/general-studies/c/static-gk'),
+  ('2026-12-14-gs-static-gk', 2, 'lesson', 'New lesson: Computer basics', 'Paper II: General Studies', '/study/general-studies/c/static-gk?topic=gs-st-computer'),
+  ('2026-12-14-gs-static-gk', 3, 'pr', 'Content PR #94', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/94'),
+  ('2026-12-14-gs-static-gk', 4, 'pr', 'Site PR #43', '', 'https://github.com/rajdeepthaosen7/power-prep-web/pull/43'),
   ('2026-12-14-item-numbers', 1, 'pr', 'Content PR #73', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/73'),
   ('2026-12-14-item-numbers', 2, 'pr', 'Site PR #9', '', 'https://github.com/rajdeepthaosen7/power-prep-web/pull/9'),
   ('2026-12-14-new-look', 1, 'page', 'Today', '', '/today'),
