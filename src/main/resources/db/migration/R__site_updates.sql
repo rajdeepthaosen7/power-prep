@@ -2,7 +2,7 @@
 -- Upsert keeps the first deploy time of an entry that gives no `deployed` time.
 DELETE FROM site_update_line;
 DELETE FROM site_update_link;
-DELETE FROM site_update WHERE key NOT IN ('2026-12-12-8085-and-revision-round', '2026-12-12-apdcl-gs-2023', '2026-12-12-assam-current-affairs', '2026-12-12-duplicates-removed', '2026-12-12-gs-fact-fixes', '2026-12-12-maths-book', '2026-12-13-asked-before', '2026-12-13-control-systems-rewrite', '2026-12-13-figures-drawn', '2026-12-13-power-systems-rewrite', '2026-12-13-progress-in-profile-menu', '2026-12-13-signals-systems-rewrite', '2026-12-14-board-statuses-labels', '2026-12-14-board-weeks-exams', '2026-12-14-card-links', '2026-12-14-electric-circuits-rewrite', '2026-12-14-electrical-machines-rewrite', '2026-12-14-gitlab-menu', '2026-12-14-gs-page', '2026-12-14-item-numbers', '2026-12-14-new-look', '2026-12-14-progress-tabs', '2026-12-14-study-board', '2026-12-14-whats-new');
+DELETE FROM site_update WHERE key NOT IN ('2026-12-12-8085-and-revision-round', '2026-12-12-apdcl-gs-2023', '2026-12-12-assam-current-affairs', '2026-12-12-duplicates-removed', '2026-12-12-gs-fact-fixes', '2026-12-12-maths-book', '2026-12-13-asked-before', '2026-12-13-control-systems-rewrite', '2026-12-13-figures-drawn', '2026-12-13-power-systems-rewrite', '2026-12-13-progress-in-profile-menu', '2026-12-13-signals-systems-rewrite', '2026-12-14-board-statuses-labels', '2026-12-14-board-weeks-exams', '2026-12-14-card-links', '2026-12-14-electric-circuits-rewrite', '2026-12-14-electrical-machines-rewrite', '2026-12-14-gitlab-menu', '2026-12-14-gs-ei-notes', '2026-12-14-gs-page', '2026-12-14-item-numbers', '2026-12-14-new-look', '2026-12-14-progress-tabs', '2026-12-14-study-board', '2026-12-14-whats-new');
 INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-12-8085-and-revision-round', COALESCE('2026-12-12 14:10:00+05:30'::timestamptz, now()), 'New 8085 chapter and a Revision round of old GATE questions')
   ON CONFLICT (key) DO UPDATE SET title = EXCLUDED.title, published_at = COALESCE('2026-12-12 14:10:00+05:30'::timestamptz, site_update.published_at);
 INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-12-apdcl-gs-2023', COALESCE('2026-12-12 21:37:00+05:30'::timestamptz, now()), 'Paper II: all 100 APDCL GS 2023 questions')
@@ -38,6 +38,8 @@ INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-14-electric-c
 INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-14-electrical-machines-rewrite', COALESCE(NULL, now()), 'Electrical Machines notes rewritten, all 9 chapters')
   ON CONFLICT (key) DO UPDATE SET title = EXCLUDED.title, published_at = COALESCE(NULL, site_update.published_at);
 INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-14-gitlab-menu', COALESCE(NULL, now()), 'A new left menu for the whole site')
+  ON CONFLICT (key) DO UPDATE SET title = EXCLUDED.title, published_at = COALESCE(NULL, site_update.published_at);
+INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-14-gs-ei-notes', COALESCE(NULL, now()), 'Emotional intelligence notes rewritten, now 10 lessons')
   ON CONFLICT (key) DO UPDATE SET title = EXCLUDED.title, published_at = COALESCE(NULL, site_update.published_at);
 INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-14-gs-page', COALESCE('2026-12-14 13:15:00+05:30'::timestamptz, now()), 'Paper II (GS) gets its own page, and a roomier phone menu')
   ON CONFLICT (key) DO UPDATE SET title = EXCLUDED.title, published_at = COALESCE('2026-12-14 13:15:00+05:30'::timestamptz, site_update.published_at);
@@ -90,6 +92,9 @@ INSERT INTO site_update_line(update_key, pos, text) VALUES
   ('2026-12-14-electrical-machines-rewrite', 1, 'Every result is now worked out step by step, with 173 new pictures, everyday comparisons and more worked examples.'),
   ('2026-12-14-gitlab-menu', 1, 'Every page now has a menu on the left, like GitLab. Fold it to icons with the button at its foot.'),
   ('2026-12-14-gitlab-menu', 2, 'On a phone, the menu button at the top opens the same menu.'),
+  ('2026-12-14-gs-ei-notes', 1, 'Every idea in the Paper II emotional intelligence part is now explained with its reason, worked situation questions and common traps, with 6 new pictures.'),
+  ('2026-12-14-gs-ei-notes', 2, 'Four new lessons cover the syllabus items that had no notes, from criticism of EI tests to improving your own EI, plus a one-page revision.'),
+  ('2026-12-14-gs-ei-notes', 3, '64 new practice questions cover every lesson.'),
   ('2026-12-14-gs-page', 1, 'The new GS page puts all of Paper II in one place, by APSC part (English, Aptitude and reasoning, Emotional intelligence, GK), with current affairs, the 2023 papers and the GS mocks.'),
   ('2026-12-14-gs-page', 2, 'The APGCL, APDCL and AEGCL 2023 Paper II papers can now be taken as full tests.'),
   ('2026-12-14-gs-page', 3, 'On a phone, the bottom bar has 4 bigger tabs and a More button for the rest.'),
@@ -273,6 +278,10 @@ INSERT INTO site_update_link(update_key, pos, kind, label, context, href) VALUES
   ('2026-12-14-gitlab-menu', 2, 'pr', 'Site PR #18', '', 'https://github.com/rajdeepthaosen7/power-prep-web/pull/18'),
   ('2026-12-14-gitlab-menu', 3, 'pr', 'Site PR #19', '', 'https://github.com/rajdeepthaosen7/power-prep-web/pull/19'),
   ('2026-12-14-gitlab-menu', 4, 'pr', 'Site PR #20', '', 'https://github.com/rajdeepthaosen7/power-prep-web/pull/20'),
+  ('2026-12-14-gs-ei-notes', 1, 'chapter', 'Ch 1. Emotional intelligence and psychology', 'Paper II: General Studies', '/study/general-studies/c/emotional-intelligence'),
+  ('2026-12-14-gs-ei-notes', 2, 'lesson', 'New lesson: Criticism of EI and how it is measured', 'Paper II: General Studies', '/study/general-studies/c/emotional-intelligence?topic=gs-ei-criticism'),
+  ('2026-12-14-gs-ei-notes', 3, 'lesson', 'Short revision page', 'Paper II: General Studies', '/study/general-studies/c/emotional-intelligence?topic=gs-ei-chapter-summary'),
+  ('2026-12-14-gs-ei-notes', 4, 'pr', 'Content PR #82', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/82'),
   ('2026-12-14-gs-page', 1, 'page', 'GS (Paper II)', '', '/gs'),
   ('2026-12-14-gs-page', 2, 'pr', 'Content PR #71', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/71'),
   ('2026-12-14-gs-page', 3, 'pr', 'Site PR #6', '', 'https://github.com/rajdeepthaosen7/power-prep-web/pull/6'),

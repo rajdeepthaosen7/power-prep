@@ -1,0 +1,12 @@
+title: Emotional intelligence notes rewritten, now 10 lessons
+lines:
+  - Every idea in the Paper II emotional intelligence part is now explained with its reason, worked situation questions and common traps, with 6 new pictures.
+  - Four new lessons cover the syllabus items that had no notes, from criticism of EI tests to improving your own EI, plus a one-page revision.
+  - 64 new practice questions cover every lesson.
+links:
+  - chapter: general-studies/emotional-intelligence
+  - lesson: general-studies/emotional-intelligence/gs-ei-criticism
+    label: "New lesson: Criticism of EI and how it is measured"
+  - lesson: general-studies/emotional-intelligence/gs-ei-chapter-summary
+    label: Short revision page
+prs: [82]
