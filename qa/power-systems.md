@@ -95,3 +95,63 @@ Sign rule: load **bigger** than $Z_0$, so $\Gamma$ is positive (voltage rises). 
 ### 5. Why it is asked
 A "free mark" one-liner: the examiner checks if you know matched = no reflection. APSC loves this family
 (open / short / matched). No calculator: if the two numbers are equal, the answer is 0. Done in 5 seconds.
+
+## 14 Dec 2026: Why are the two overhead lines in parallel? (Q2722)
+
+**Question** (GATE EE 2003 Q52, 2 marks; portal Q2722):
+A surge of 20 kV magnitude travels along a lossless cable towards its junction with two identical lossless overhead
+transmission lines. The cable has 0.4 mH and 0.5 μF per km; each overhead line has 1.5 mH and 0.015 μF per km.
+The magnitude of the voltage at the junction due to the surge is
+(A) 36.72 kV (B) 18.36 kV (C) 6.07 kV (D) 33.93 kV
+
+**Answer: (D) 33.93 kV**, checked by us (no official key for 2003).
+
+**Owner's doubt:** how do we know the two overhead lines are joined in parallel?
+
+### 1. Simple picture
+A water pipe reaches a T-joint and splits into two pipes. The water at the joint can go into **either** pipe at the same
+moment: the two pipes sit **side by side**, both starting from the same point. That is parallel.
+Series would be: pipe A ends, and only then pipe B begins. Water must go through all of A before it ever reaches B.
+
+The word **"junction"** in the question means one single meeting point (like a bus): the cable ends there, and both
+overhead lines start there.
+
+### 2. Deeper: the rule for "parallel"
+Two things are in parallel when **both are connected between the same two points**, so they have the same voltage.
+- Point 1: the junction (all three conductors are bolted to it).
+- Point 2: the ground (every line's return path).
+- Line 1 sits between junction and ground. Line 2 also sits between junction and ground. Same two points, so they are **in parallel**.
+- The arriving surge sees both lines at the **same instant**; it splits its current between them; both get the **same voltage** (the junction voltage).
+
+Why each line "looks like a resistor": a travelling wave that enters a long line sees only the line's surge impedance
+$Z = \sqrt{L/C}$ (nothing has come back from the far end yet). So each overhead line is just a resistor of $Z$ from junction to ground,
+and two equal resistors in parallel give $Z/2$.
+
+**When would it be series?** Only if the wave had to travel through line 1 completely before reaching line 2
+(cable → line 1 → line 2, end to end). Then the question would say "a cable is connected to line A, which is connected to line B",
+and the wave would meet only one change at a time.
+
+### 3. The calculation, by hand
+1. Cable: $Z_1 = \sqrt{L/C} = \sqrt{0.4\times10^{-3} / 0.5\times10^{-6}}$.
+2. $0.4\times10^{-3} / 0.5\times10^{-6} = 0.8\times10^{3} = 800$.
+3. $\sqrt{800} = \sqrt{400\times2} = 20 \times 1.414 = 28.3\ \Omega$.
+4. Each overhead line: $1.5\times10^{-3} / 0.015\times10^{-6} = 100\times10^{3} = 10^{5}$.
+5. $\sqrt{10^5} = \sqrt{10^4 \times 10} = 100 \times 3.16 = 316\ \Omega$.
+6. Two lines in parallel: $Z_2 = 316 / 2 = 158\ \Omega$.
+7. Junction voltage (the wave goes from $Z_1$ into $Z_2$): $V_j = \dfrac{2Z_2}{Z_1 + Z_2}\,V$.
+8. $2Z_2 = 2 \times 158 = 316$.
+9. $Z_1 + Z_2 = 28 + 158 = 186$.
+10. $316 / 186 \approx 1.7$ (because $186 \times 1.7 = 316.2$).
+11. $V_j = 1.7 \times 20 = 34$ kV, so option **(D) 33.93 kV**.
+
+Sense check: the wave goes from a low-Z cable into a higher-Z line, so the voltage must **rise** (between 20 and 40 kV). Options C (6.07) and B (18.36) drop out at once.
+
+### 4. Why the other options are wrong: each one is a specific mistake
+- **(A) 36.72 kV**: you **forgot the parallel**, used $Z_2 = 316$: $2\times316/(28.3+316) = 1.835$, $\times 20 = 36.7$. This is the trap for exactly the doubt above.
+- **(B) 18.36 kV**: half of (A); the trap answer again, also forgetting the factor 2.
+- **(C) 6.07 kV**: swapped the order, as if the wave came from the lines into the cable: $2\times28.3/186.4 \times 20 = 6.07$.
+
+### 5. Why it is asked
+It checks three ideas at once: $Z = \sqrt{L/C}$, lines at a junction are in parallel, and the transmission formula $2Z_2/(Z_1+Z_2)$.
+Cable to overhead line is a real case: surges from an overhead line rise when they reach a cable end and vice versa, which is why
+surge arresters sit at cable-line junctions. The numbers work out by hand (800 and $10^5$ have easy square roots), so it fits APSC.

@@ -16,3 +16,4 @@ Each doubt is one `##` section with the date.
 |------|---------|-------|
 | 14 Dec 2026 | [Power Systems](power-systems.md) | Step wave hitting a reactor: voltage at first instant (GATE 2010 Q16 / APGCL 2023 Q96) |
 | 14 Dec 2026 | [Power Systems](power-systems.md) | Reflection coefficient of a matched line (Q2719, GATE 1998 Q1.4) |
+| 14 Dec 2026 | [Power Systems](power-systems.md) | Why two overhead lines at a junction are in parallel (Q2722, GATE 2003 Q52) |
