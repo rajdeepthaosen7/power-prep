@@ -1,0 +1,9 @@
+title: Exam strategy page for APGCL, AEGCL and APDCL
+lines:
+  - A new Exam strategy page has one tab for each power exam, with Paper I and Paper II side by side.
+  - Each tab shows what the 2023 paper asked per subject, what pays most for your time, and what the portal has or still lacks.
+links:
+  - page: /strategy
+    label: Exam strategy
+prs: [87]
+web_prs: [38]
