@@ -78,6 +78,30 @@ def q4_2():
     save("q-gate1994-4-2", svg(340, 215, *g))
 
 
+def q1_1():
+    """Left: dc network with resistors ab, bc and a top arc resistor ac, a voltage source ad (+ at a), current sources
+    bd and cd. Right: its graph (nodes a, b, c, d)."""
+    ya, yd = 50, 170
+    xa, xb, xc, xd = 30, 120, 210, 120
+    g = [path(f"M {xa} {ya} Q {xb} {ya - 55} {xc} {ya}", w=1.5), zig(100, 23, 140, 23, n=5, amp=5, lead=0.1),
+         zig(xa, ya, xb, ya, n=5, amp=5, lead=0.25), zig(xb, ya, xc, ya, n=5, amp=5, lead=0.25),
+         dot(xa, ya), dot(xb, ya), dot(xc, ya), label(xa - 10, ya + 4, "a"), label(xb, ya - 10, "b"), label(xc + 10, ya + 4, "c"),
+         # voltage source a-d
+         ln(xa, ya, xa + 20, ya + 40), f'<circle cx="{xa + 30}" cy="{ya + 60}" r="15" fill="none" stroke="currentColor" stroke-width="1.5"/>',
+         label(xa + 30, ya + 56, "+", size=11), label(xa + 30, ya + 72, "−", size=12), ln(xa + 40, ya + 72, xd, yd),
+         # current source b-d (arrow up)
+         ln(xb, ya, xb, ya + 45), csrc(xb, ya + 60, r=15, up=True), ln(xb, ya + 75, xb, yd),
+         # current source c-d
+         ln(xc, ya, xc - 20, ya + 40), csrc(xc - 30, ya + 60, r=15, up=True), ln(xc - 40, ya + 72, xd, yd),
+         dot(xd, yd), label(xd, yd + 18, "d")]
+    o = 280
+    g += [path(f"M {o + xa} {ya} Q {o + xb} {ya - 55} {o + xc} {ya}", w=1.5), ln(o + xa, ya, o + xc, ya),
+          ln(o + xa, ya, o + xd, yd), ln(o + xb, ya, o + xd, yd), ln(o + xc, ya, o + xd, yd)]
+    for x, y, n, dx, dy in [(xa, ya, "a", -10, 4), (xb, ya, "b", 0, -10), (xc, ya, "c", 10, 4), (xd, yd, "d", 0, 18)]:
+        g += [dot(o + x, y), label(o + x + dx, y + dy, n)]
+    save("q-gate1994-1-1", svg(520, 200, *g))
+
+
 if __name__ == "__main__":
     q1_10()
     q1_17()

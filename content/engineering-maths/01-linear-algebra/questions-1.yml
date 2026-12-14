@@ -1,5 +1,5 @@
 # Linear algebra PYQs, part 1: matrix basics, determinants and the inverse, rank and systems of equations (Dec 2026).
-# GATE EE 1995-2026 (GATE 1997 Q1.16 added Dec 2026). Exam questions keep their original wording.
+# GATE EE 1994-2026 (GATE 1994 Q1.12, Q4.11 and GATE 1997 Q1.16 added Dec 2026). Exam questions keep their original wording.
 # status: OFFICIAL_KEY = agrees with the official key printed in our copy of the paper;
 # UNVERIFIED = solved by us and checked by calculation (no official key in our copy of that paper).
 # Solutions: Idea / Steps / Trap / Also remember. Edit here and re-run content/tools/build_sql.py.
@@ -551,3 +551,55 @@
     - (D) false: $r(A) < r(A|b)$ means **no** solution.
 
     Answer: **A, B and C**.
+
+- key: gate-1994-1-12
+  topic: la-rank-equations
+  sources: [{code: GATE-1994, q: "1.12", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A $5 \times 7$ matrix has all its entries equal to $-1$. The rank of the matrix is
+  options:
+    - {label: A, md: '7'}
+    - {label: B, md: '5'}
+    - {label: C, md: '1', correct: true}
+    - {label: D, md: 'zero'}
+  solution: |
+    **Idea:** rank = the number of independent rows.
+
+    **Steps:**
+    - Every row is $[-1\ -1\ \cdots\ -1]$, the same row 5 times.
+    - Take row 1 away from rows 2 to 5 and they all become zero; only one non-zero row is left.
+    - So the rank is **1** **(C)**. It is not zero, because the matrix is not the zero matrix.
+
+    **Trap:** 5 (the number of rows) is only the largest the rank *could* be, not what it is here.
+
+- key: gate-1994-4-11
+  topic: la-rank-equations
+  sources: [{code: GATE-1994, q: "4.11", marks: 1}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  nat: {min: 1, max: 1}
+  stem: |
+    The number of linearly independent solutions of the system of equations
+    $\begin{bmatrix} 1 & 0 & 2 \\ 1 & -1 & 0 \\ 2 & -2 & 0 \end{bmatrix}\begin{bmatrix} x_1 \\ x_2 \\ x_3 \end{bmatrix} = 0$
+    is equal to __________. (The paper gave no options; these four are ours.)
+  options:
+    - {label: A, md: '0'}
+    - {label: B, md: '1', correct: true}
+    - {label: C, md: '2'}
+    - {label: D, md: '3'}
+  solution: |
+    **Idea:** for $AX = 0$ with $n$ unknowns, the number of independent solutions is $n - \text{rank}(A)$.
+
+    **Steps:**
+    - Row 3 $= 2 \times$ row 2, so row 3 adds nothing.
+    - Rows 1 and 2 are not multiples of each other, so the rank is 2.
+    - Independent solutions $= 3 - 2 = $ **1**.
+    - Check: $x_1 = x_2$ and $x_1 = -2x_3$ give all solutions as multiples of $(2, 2, -1)$, one direction only.
+
+    **Trap:** 3 rows does not mean rank 3; look for a row that is a multiple of another.
