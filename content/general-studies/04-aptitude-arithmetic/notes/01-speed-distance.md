@@ -112,6 +112,32 @@ Time to reach the top.
 **45 minutes** (not 48 — the last climb has no slip).
 ```
 
+## Trains and boats
+
+**Trains.** A train of length $L$ has passed a pole when its **back** reaches the pole, so it covers its own length $L$. To pass a platform of length $P$, the front must go from the start of the platform until the back leaves the far end: $L + P$. Two trains passing each other cover $L_1 + L_2$ at their **relative** speed.
+
+```formula
+- Pole or man: $t = \dfrac{L}{v}$. Platform or bridge: $t = \dfrac{L + P}{v}$.
+- Two trains, lengths $L_1$, $L_2$: $t = \dfrac{L_1 + L_2}{v_1 \pm v_2}$ (+ opposite directions, − same direction).
+```
+
+**Boats and streams.** A boat with speed $b$ in still water, on a stream flowing at $s$, goes downstream at $b + s$ (the water helps) and upstream at $b - s$ (the water pushes back). Adding and subtracting these two:
+
+$$b = \frac{\text{down} + \text{up}}{2},\qquad s = \frac{\text{down} - \text{up}}{2}$$
+
+```example Train crossing a platform
+:::given
+A 150 m train at 54 km/h crosses a 300 m platform.
+:::find
+Time taken.
+:::step Speed $54\times\frac5{18}$
+15 m/s
+:::step Distance $150 + 300$
+450 m
+:::answer
+**30 seconds.**
+```
+
 ## How the exam asks it
 
 ```remember

@@ -1,0 +1,120 @@
+# Chapter mocks (APSC format: 4-option MCQs, +1 / -0.25). The number of questions follows coverage, not a fixed count:
+#   pyq   - every APSC exam question of this chapter in the portal.
+#   fresh - only our own questions (practice file), at least one for every idea of the chapter.
+#   mix   - one 25-question block like the APSC paper's aptitude-and-reasoning part: exam questions and ours, all topics.
+- code: gs-aptitude-arithmetic-mock-pyq
+  title: 'Numerical aptitude: APSC questions'
+  variant: PYQ
+  description: All 11 APSC 2023 GS questions of this chapter in the portal, asked the APSC way.
+  questions:
+  - aegcl-gs-2023-1
+  - aegcl-gs-2023-2
+  - aegcl-gs-2023-3
+  - aegcl-gs-2023-4
+  - aegcl-gs-2023-5
+  - apgcl-gs-2023-26
+  - apgcl-gs-2023-27
+  - apgcl-gs-2023-28
+  - apgcl-gs-2023-29
+  - apgcl-gs-2023-30
+  - apgcl-gs-2023-46
+- code: gs-aptitude-arithmetic-mock-fresh
+  title: 'Numerical aptitude: practice set'
+  variant: FRESH
+  description: 'Our 65 questions: every idea of the chapter at least once, each with a short explanation.'
+  questions:
+  - gsa-p-050
+  - gsa-p-027
+  - gsa-p-064
+  - gsa-p-044
+  - gsa-p-011
+  - gsa-p-061
+  - gsa-p-009
+  - gsa-p-028
+  - gsa-p-049
+  - gsa-p-023
+  - gsa-p-020
+  - gsa-p-016
+  - gsa-p-039
+  - gsa-p-021
+  - gsa-p-052
+  - gsa-p-057
+  - gsa-p-034
+  - gsa-p-041
+  - gsa-p-065
+  - gsa-p-047
+  - gsa-p-002
+  - gsa-p-005
+  - gsa-p-038
+  - gsa-p-040
+  - gsa-p-012
+  - gsa-p-001
+  - gsa-p-037
+  - gsa-p-015
+  - gsa-p-006
+  - gsa-p-036
+  - gsa-p-003
+  - gsa-p-058
+  - gsa-p-042
+  - gsa-p-062
+  - gsa-p-014
+  - gsa-p-046
+  - gsa-p-008
+  - gsa-p-029
+  - gsa-p-022
+  - gsa-p-010
+  - gsa-p-013
+  - gsa-p-048
+  - gsa-p-053
+  - gsa-p-018
+  - gsa-p-026
+  - gsa-p-004
+  - gsa-p-051
+  - gsa-p-043
+  - gsa-p-055
+  - gsa-p-063
+  - gsa-p-045
+  - gsa-p-019
+  - gsa-p-056
+  - gsa-p-060
+  - gsa-p-007
+  - gsa-p-033
+  - gsa-p-054
+  - gsa-p-059
+  - gsa-p-035
+  - gsa-p-025
+  - gsa-p-032
+  - gsa-p-031
+  - gsa-p-024
+  - gsa-p-017
+  - gsa-p-030
+- code: gs-aptitude-arithmetic-mock-mix
+  title: 'Numerical aptitude: mixed, 25 questions'
+  variant: MIX
+  description: 'One 25-question block, the size of this part in the APSC paper: 11 exam questions and 14 of ours, every topic of the chapter, at APSC pace.'
+  questions:
+  - apgcl-gs-2023-30
+  - gsa-p-026
+  - aegcl-gs-2023-2
+  - aegcl-gs-2023-1
+  - aegcl-gs-2023-4
+  - gsa-p-050
+  - gsa-p-035
+  - apgcl-gs-2023-26
+  - gsa-p-045
+  - aegcl-gs-2023-3
+  - apgcl-gs-2023-46
+  - apgcl-gs-2023-29
+  - gsa-p-054
+  - apgcl-gs-2023-28
+  - gsa-p-060
+  - gsa-p-012
+  - apgcl-gs-2023-27
+  - gsa-p-023
+  - gsa-p-003
+  - gsa-p-056
+  - gsa-p-018
+  - aegcl-gs-2023-5
+  - gsa-p-007
+  - gsa-p-044
+  - gsa-p-028

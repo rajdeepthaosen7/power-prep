@@ -51,20 +51,23 @@ chapters:
     name: Numerical aptitude
     sort: 4
     part: Aptitude and reasoning
-    description: Speed, distance and time (relative speed, races, late/early); percentages, ratio, averages, time and work, interest, clocks and calendars.
+    description: Speed, distance and time (relative speed, trains, boats, races, late/early); percentages, profit and discount, ratio, averages, ages, mixtures; time and work, pipes, simple and compound interest; divisibility, clocks, calendars and areas.
     dir: 04-aptitude-arithmetic
     topics:
       - {slug: gs-apt-speed, name: "Speed, distance and time", note: 01-speed-distance.md}
-      - {slug: gs-apt-basics, name: "Arithmetic basics", note: 02-arithmetic-basics.md}
+      - {slug: gs-apt-basics, name: "Percentages, profit, ratio and averages", note: 02-arithmetic-basics.md}
+      - {slug: gs-apt-work, name: "Time and work, pipes and interest", note: 03-work-interest.md}
+      - {slug: gs-apt-numbers, name: "Numbers, clocks, calendars and areas", note: 04-numbers-clocks-areas.md}
   - slug: reasoning
     name: Reasoning
     sort: 5
     part: Aptitude and reasoning
-    description: Number and letter series, analogies, coding, meaningful order; directions, shadows, blood relations, seating; cubes, dice and counting figures.
+    description: Number and letter series, analogies, coding, meaningful order; directions, shadows, blood relations, seating; cubes, dice and counting figures; statement and conclusion, assumptions, syllogisms and verbal deduction.
     dir: 05-reasoning
     topics:
       - {slug: gs-re-series, name: "Series, analogies and coding", note: 01-series-analogy-coding.md}
       - {slug: gs-re-directions, name: "Directions, relations, cubes and dice", note: 02-directions-relations-cubes.md}
+      - {slug: gs-re-logic, name: "Statements, syllogisms and verbal deduction", note: 03-statements-syllogisms.md}
   - slug: assam-gk
     name: Assam GK
     sort: 6

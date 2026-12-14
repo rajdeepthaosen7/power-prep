@@ -1,0 +1,1370 @@
+# Our own APSC-style MCQs for reasoning (Paper II). Every idea in the three lessons appears at least once; the count
+# follows coverage, not a fixed number. Shown only in tests. Figure-based (non-verbal) questions come later.
+- key: gsr-p-001
+  topic: gs-re-series
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Find the next number: 2, 6, 12, 20, 30, ?
+  options:
+  - label: A
+    md: '36'
+  - label: B
+    md: '42'
+    correct: true
+  - label: C
+    md: '40'
+  - label: D
+    md: '44'
+  solution: |
+    **Idea:** Differences 4, 6, 8, 10 rise by 2; the next difference is 12.
+
+    **Steps:** 30 + 12 = 42. (Also $n(n + 1)$: 1×2, 2×3, … 6×7.)
+- key: gsr-p-002
+  topic: gs-re-series
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Find the next number: 4, 9, 19, 39, ?
+  options:
+  - label: A
+    md: '79'
+    correct: true
+  - label: B
+    md: '78'
+  - label: C
+    md: '59'
+  - label: D
+    md: '81'
+  solution: |
+    **Idea:** Each term is ×2 + 1.
+
+    **Steps:** $39\times2 + 1 = 79$.
+- key: gsr-p-003
+  topic: gs-re-series
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Find the next number: 3, 4, 7, 11, 18, ?
+  options:
+  - label: A
+    md: '25'
+  - label: B
+    md: '27'
+  - label: C
+    md: '30'
+  - label: D
+    md: '29'
+    correct: true
+  solution: |
+    **Idea:** Each term is the sum of the two before it.
+
+    **Steps:** 11 + 18 = 29.
+- key: gsr-p-004
+  topic: gs-re-series
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Find the missing number: 2, 5, 10, 17, ?, 37
+  options:
+  - label: A
+    md: '27'
+  - label: B
+    md: '25'
+  - label: C
+    md: '26'
+    correct: true
+  - label: D
+    md: '24'
+  solution: |
+    **Idea:** $n^2 + 1$: 1+1, 4+1, 9+1, 16+1, **25+1**, 36+1.
+
+    **Steps:** 26.
+- key: gsr-p-005
+  topic: gs-re-series
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Find the wrong number in the series: 1, 8, 27, 64, 124, 216
+  options:
+  - label: A
+    md: '216'
+  - label: B
+    md: '124'
+    correct: true
+  - label: C
+    md: '27'
+  - label: D
+    md: '64'
+  solution: |
+    **Idea:** These are cubes: $1^3, 2^3, 3^3, 4^3, 5^3, 6^3$.
+
+    **Steps:** $5^3 = 125$, not 124.
+- key: gsr-p-006
+  topic: gs-re-series
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Find the next number: 5, 10, 8, 16, 14, 28, ?
+  options:
+  - label: A
+    md: '26'
+    correct: true
+  - label: B
+    md: '56'
+  - label: C
+    md: '30'
+  - label: D
+    md: '24'
+  solution: |
+    **Idea:** The steps alternate: ×2, −2, ×2, −2, …
+
+    **Steps:** 28 − 2 = 26.
+- key: gsr-p-007
+  topic: gs-re-series
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Find the next number: 11, 13, 17, 19, 23, ?
+  options:
+  - label: A
+    md: '25'
+  - label: B
+    md: '27'
+  - label: C
+    md: '31'
+  - label: D
+    md: '29'
+    correct: true
+  solution: |
+    **Idea:** These are prime numbers in order.
+
+    **Steps:** After 23 the next prime is 29 (25 and 27 are not prime).
+- key: gsr-p-008
+  topic: gs-re-series
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Find the next letter: A, D, G, J, ?
+  options:
+  - label: A
+    md: N
+  - label: B
+    md: K
+  - label: C
+    md: M
+    correct: true
+  - label: D
+    md: L
+  solution: |
+    **Idea:** +3 each time (A1, D4, G7, J10).
+
+    **Steps:** 10 + 3 = 13 = M.
+- key: gsr-p-009
+  topic: gs-re-series
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Find the next term: AZ, BY, CX, DW, ?
+  options:
+  - label: A
+    md: EW
+  - label: B
+    md: EV
+    correct: true
+  - label: C
+    md: EU
+  - label: D
+    md: FV
+  solution: |
+    **Idea:** The first letter goes forward, the second backward; each pair adds to 27 (A + Z = 1 + 26).
+
+    **Steps:** E (5) and 27 − 5 = 22 = V → EV.
+- key: gsr-p-010
+  topic: gs-re-series
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    BDFH : CFIL :: DFHJ : ?
+  options:
+  - label: A
+    md: EHKN
+    correct: true
+  - label: B
+    md: EGKN
+  - label: C
+    md: EHJN
+  - label: D
+    md: FHKN
+  solution: |
+    **Idea:** In the first pair the letters move +1, +2, +3, +4 (B→C, D→F, F→I, H→L).
+
+    **Steps:** D+1 = E, F+2 = H, H+3 = K, J+4 = N.
+- key: gsr-p-011
+  topic: gs-re-series
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Which letter is 7th to the left of the 18th letter from the left end of the English alphabet?
+  options:
+  - label: A
+    md: L
+  - label: B
+    md: J
+  - label: C
+    md: Y
+  - label: D
+    md: K
+    correct: true
+  solution: |
+    **Idea:** 7th to the left means subtract 7.
+
+    **Steps:** 18 − 7 = 11 = K.
+- key: gsr-p-012
+  topic: gs-re-series
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Doctor : Hospital :: Teacher : ?
+  options:
+  - label: A
+    md: Book
+  - label: B
+    md: Class
+  - label: C
+    md: School
+    correct: true
+  - label: D
+    md: Student
+  solution: |
+    **Idea:** The relation is "works at".
+
+    **Steps:** A doctor works in a hospital; a teacher works in a school.
+- key: gsr-p-013
+  topic: gs-re-series
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Thermometer : Temperature :: Barometer : ?
+  options:
+  - label: A
+    md: Height
+  - label: B
+    md: Pressure
+    correct: true
+  - label: C
+    md: Humidity
+  - label: D
+    md: Rain
+  solution: |
+    **Idea:** Instrument : what it measures.
+
+    **Steps:** A barometer measures atmospheric pressure. (Humidity is measured by a hygrometer.)
+- key: gsr-p-014
+  topic: gs-re-series
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    8 : 64 :: 11 : ?
+  options:
+  - label: A
+    md: '121'
+    correct: true
+  - label: B
+    md: '111'
+  - label: C
+    md: '88'
+  - label: D
+    md: '132'
+  solution: |
+    **Idea:** $8^2 = 64$, so the second number is the square.
+
+    **Steps:** $11^2 = 121$.
+- key: gsr-p-015
+  topic: gs-re-series
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    3 : 27 :: 7 : ?
+  options:
+  - label: A
+    md: '49'
+  - label: B
+    md: '21'
+  - label: C
+    md: '243'
+  - label: D
+    md: '343'
+    correct: true
+  solution: |
+    **Idea:** $3^3 = 27$: the cube.
+
+    **Steps:** $7^3 = 343$.
+- key: gsr-p-016
+  topic: gs-re-series
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    If ASSAM is written as BTTBN, how is DISPUR written in that code?
+  options:
+  - label: A
+    md: CHROTQ
+  - label: B
+    md: EJSQVS
+  - label: C
+    md: EJTQVS
+    correct: true
+  - label: D
+    md: EJTQVT
+  solution: |
+    **Idea:** Each letter moves one step forward (A→B, S→T, M→N).
+
+    **Steps:** D→E, I→J, S→T, P→Q, U→V, R→S: EJTQVS.
+- key: gsr-p-017
+  topic: gs-re-series
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    If APPLE is coded as YNNJC, how is MANGO coded?
+  options:
+  - label: A
+    md: LZMFN
+  - label: B
+    md: KYLEM
+    correct: true
+  - label: C
+    md: NBOHP
+  - label: D
+    md: KYLFM
+  solution: |
+    **Idea:** A→Y, P→N, L→J, E→C: each letter moves 2 steps back.
+
+    **Steps:** M→K, A→Y, N→L, G→E, O→M: KYLEM.
+- key: gsr-p-018
+  topic: gs-re-series
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    If TEACHER is written as REHCAET, which word is written as YTISREVINU?
+  options:
+  - label: A
+    md: UNIVERSITY
+    correct: true
+  - label: B
+    md: UNIVERSAL
+  - label: C
+    md: DIVERSITY
+  - label: D
+    md: UNIVERSE
+  solution: |
+    **Idea:** The code writes the word backwards.
+
+    **Steps:** YTISREVINU read backwards is UNIVERSITY.
+- key: gsr-p-019
+  topic: gs-re-series
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    If CAT = 24 (adding letter positions), what is DOG?
+  options:
+  - label: A
+    md: '24'
+  - label: B
+    md: '27'
+  - label: C
+    md: '25'
+  - label: D
+    md: '26'
+    correct: true
+  solution: |
+    **Idea:** C3 + A1 + T20 = 24: the code is the sum of positions.
+
+    **Steps:** D4 + O15 + G7 = 26.
+- key: gsr-p-020
+  topic: gs-re-series
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    If 'sky' is called 'sea', 'sea' is called 'water', 'water' is called 'air' and 'air' is called 'cloud', what do fish live in?
+  options:
+  - label: A
+    md: sea
+  - label: B
+    md: cloud
+  - label: C
+    md: air
+    correct: true
+  - label: D
+    md: water
+  solution: |
+    **Idea:** Answer with the code word, not the real word.
+
+    **Steps:** Fish live in water, and water is called **air**.
+
+    **Trap:** "water" is the real answer, not the code.
+- key: gsr-p-021
+  topic: gs-re-series
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Arrange in a meaningful order: 1. Seed 2. Fruit 3. Plant 4. Flower
+  options:
+  - label: A
+    md: 1, 3, 2, 4
+  - label: B
+    md: 1, 3, 4, 2
+    correct: true
+  - label: C
+    md: 1, 4, 3, 2
+  - label: D
+    md: 3, 1, 4, 2
+  solution: |
+    **Idea:** Follow the natural life cycle.
+
+    **Steps:** A seed grows into a plant, which flowers and then gives fruit.
+- key: gsr-p-022
+  topic: gs-re-series
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Arrange in a meaningful order: 1. Key 2. Door 3. Lock 4. Room 5. Switch on
+  options:
+  - label: A
+    md: 1, 3, 2, 4, 5
+    correct: true
+  - label: B
+    md: 3, 1, 2, 4, 5
+  - label: C
+    md: 1, 2, 3, 4, 5
+  - label: D
+    md: 2, 1, 3, 4, 5
+  solution: |
+    **Idea:** Think of what happens first when you come home.
+
+    **Steps:** Take the key, open the lock, open the door, enter the room, switch on the light.
+- key: gsr-p-023
+  topic: gs-re-series
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Find the odd one out: Mercury, Venus, Moon, Mars
+  options:
+  - label: A
+    md: Mercury
+  - label: B
+    md: Venus
+  - label: C
+    md: Mars
+  - label: D
+    md: Moon
+    correct: true
+  solution: |
+    **Idea:** Find the group three of them share.
+
+    **Steps:** Mercury, Venus and Mars are planets; the Moon is a satellite.
+- key: gsr-p-024
+  topic: gs-re-series
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Find the odd one out: 21, 35, 49, 64
+  options:
+  - label: A
+    md: '35'
+  - label: B
+    md: '49'
+  - label: C
+    md: '64'
+    correct: true
+  - label: D
+    md: '21'
+  solution: |
+    **Idea:** 21, 35, 49 are all multiples of 7 (and odd).
+
+    **Steps:** 64 is not a multiple of 7.
+- key: gsr-p-025
+  topic: gs-re-directions
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    A man walks 6 km north, turns right and walks 8 km. How far is he from the start?
+  options:
+  - label: A
+    md: 2 km
+  - label: B
+    md: 10 km
+    correct: true
+  - label: C
+    md: 14 km
+  - label: D
+    md: 12 km
+  solution: |
+    **Idea:** The two walks are at right angles; use Pythagoras.
+
+    **Steps:** $\sqrt{6^2 + 8^2} = 10$ km.
+- key: gsr-p-026
+  topic: gs-re-directions
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Rita walks 5 km east, turns left and walks 3 km, then turns left again and walks 5 km. Where is Rita now from the starting point?
+  options:
+  - label: A
+    md: 3 km north
+    correct: true
+  - label: B
+    md: 3 km south
+  - label: C
+    md: 5 km west
+  - label: D
+    md: 8 km north
+  solution: |
+    **Idea:** Draw it with north up. Left from east is north; left from north is west.
+
+    **Steps:** The 5 km east and 5 km west cancel; Rita is 3 km north of the start.
+- key: gsr-p-027
+  topic: gs-re-directions
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    A man faces north. He turns 90° clockwise, then 180° anticlockwise, then 90° clockwise again. Which direction does he face now?
+  options:
+  - label: A
+    md: South
+  - label: B
+    md: East
+  - label: C
+    md: West
+  - label: D
+    md: North
+    correct: true
+  solution: |
+    **Idea:** Add the turns: clockwise +, anticlockwise −.
+
+    **Steps:** $+90 - 180 + 90 = 0°$: he faces north again.
+- key: gsr-p-028
+  topic: gs-re-directions
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    One morning after sunrise, Arun stands facing a pole. The pole's shadow falls exactly to Arun's right. Which direction is Arun facing?
+  options:
+  - label: A
+    md: East
+  - label: B
+    md: West
+  - label: C
+    md: South
+    correct: true
+  - label: D
+    md: North
+  solution: |
+    **Idea:** In the morning the Sun is in the east, so shadows fall to the **west**.
+
+    **Steps:** West is on your right only when you face south.
+- key: gsr-p-029
+  topic: gs-re-directions
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    In the evening, two friends stand back to back. The shadow of the first friend falls straight in front of that friend. Which way is the second friend facing?
+  options:
+  - label: A
+    md: South
+  - label: B
+    md: West
+    correct: true
+  - label: C
+    md: East
+  - label: D
+    md: North
+  solution: |
+    **Idea:** In the evening the Sun is in the west, so shadows fall to the **east**.
+
+    **Steps:** The first friend faces east (the shadow is in front). Standing back to back, the second faces west.
+- key: gsr-p-030
+  topic: gs-re-directions
+  type: MCQ
+  nature: THEORY
+  difficulty: 3
+  status: REVIEWED
+  stem: |
+    If north-east is called south and south-east is called west (all directions turned the same way), what is north called?
+  options:
+  - label: A
+    md: South-east
+    correct: true
+  - label: B
+    md: South-west
+  - label: C
+    md: North-west
+  - label: D
+    md: East
+  solution: |
+    **Idea:** Measure the turn in degrees clockwise from north: NE = 45°, S = 180°, so every direction is turned by +135°. Check: SE (135°) + 135° = 270° = west. ✓
+
+    **Steps:** North (0°) + 135° = 135° = **south-east**.
+- key: gsr-p-031
+  topic: gs-re-directions
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Pointing to a boy, Meena says, "He is the son of my mother's only son." How is the boy related to Meena?
+  options:
+  - label: A
+    md: Brother
+  - label: B
+    md: Son
+  - label: C
+    md: Cousin
+  - label: D
+    md: Nephew
+    correct: true
+  solution: |
+    **Idea:** Meena's mother's only son is Meena's brother.
+
+    **Steps:** The boy is Meena's brother's son: Meena's **nephew**.
+- key: gsr-p-032
+  topic: gs-re-directions
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Pointing to a girl, Kamal says, "I am my mother's only son. Her mother is my mother's only daughter." How is the girl related to Kamal?
+  options:
+  - label: A
+    md: Daughter
+  - label: B
+    md: Cousin
+  - label: C
+    md: Niece
+    correct: true
+  - label: D
+    md: Sister
+  solution: |
+    **Idea:** The only daughter of Kamal's mother is Kamal's sister (Kamal says he is the only son).
+
+    **Steps:** The girl's mother is Kamal's sister, so the girl is Kamal's **niece**.
+- key: gsr-p-033
+  topic: gs-re-directions
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    A is B's sister. C is B's mother. D is C's father. E is D's mother. How is A related to D?
+  options:
+  - label: A
+    md: Niece
+  - label: B
+    md: Granddaughter
+    correct: true
+  - label: C
+    md: Daughter
+  - label: D
+    md: Grandmother
+  solution: |
+    **Idea:** Build the tree from the top: E → D → C → B and A.
+
+    **Steps:** D is C's father, and A is C's daughter, so A is D's **granddaughter**.
+- key: gsr-p-034
+  topic: gs-re-directions
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Introducing a woman, Ravi says, "She is the wife of the only son of my father's mother." How is the woman related to Ravi?
+  options:
+  - label: A
+    md: Mother
+    correct: true
+  - label: B
+    md: Aunt
+  - label: C
+    md: Sister
+  - label: D
+    md: Grandmother
+  solution: |
+    **Idea:** My father's mother's only son is my father.
+
+    **Steps:** The wife of my father is my **mother**.
+- key: gsr-p-035
+  topic: gs-re-directions
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Five friends sit in a row facing north. C is in the middle. A is at the left end. B is to the immediate right of A. E is to the immediate left of D. Who is at the right end?
+  options:
+  - label: A
+    md: E
+  - label: B
+    md: C
+  - label: C
+    md: B
+  - label: D
+    md: D
+    correct: true
+  solution: |
+    **Idea:** Place the sure facts first.
+
+    **Steps:** Seats 1–5 from the left: A is 1, B is 2, C is 3. E is just left of D, so E is 4 and D is 5: **D** is at the right end.
+- key: gsr-p-036
+  topic: gs-re-directions
+  type: MCQ
+  nature: THEORY
+  difficulty: 3
+  status: REVIEWED
+  stem: |
+    Four friends A, B, C and D sit round a square table, one on each side, facing the centre. A is opposite B. C is to the immediate left of A. Who is to the immediate left of B?
+  options:
+  - label: A
+    md: A
+  - label: B
+    md: Cannot be decided
+  - label: C
+    md: D
+    correct: true
+  - label: D
+    md: C
+  solution: |
+    **Idea:** Facing the centre, the person on your immediate left is the next seat **clockwise** (seen from above).
+
+    **Steps:** Seats N, E, S, W clockwise. A at N, B at S (opposite). Facing the centre, A's left is the next seat clockwise: C at E. D takes W. B (at S) faces north; B's left is the next seat clockwise from S, which is W: **D**.
+- key: gsr-p-037
+  topic: gs-re-directions
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    A cube painted on all faces is cut into 64 equal small cubes. How many small cubes have no face painted?
+  options:
+  - label: A
+    md: '0'
+  - label: B
+    md: '8'
+    correct: true
+  - label: C
+    md: '16'
+  - label: D
+    md: '24'
+  solution: |
+    **Idea:** $n^3 = 64$ → $n = 4$. Unpainted cubes are the inner ones: $(n - 2)^3$.
+
+    **Steps:** $2^3 = 8$.
+- key: gsr-p-038
+  topic: gs-re-directions
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    A cube painted on all faces is cut into 64 equal small cubes. How many small cubes have exactly two faces painted?
+  options:
+  - label: A
+    md: '24'
+    correct: true
+  - label: B
+    md: '8'
+  - label: C
+    md: '16'
+  - label: D
+    md: '12'
+  solution: |
+    **Idea:** Two painted faces = edge cubes, not corners: $12(n - 2)$.
+
+    **Steps:** $12\times2 = 24$.
+- key: gsr-p-039
+  topic: gs-re-directions
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    A cube painted red on all faces is cut into 125 equal small cubes. How many small cubes have exactly one face painted?
+  options:
+  - label: A
+    md: '36'
+  - label: B
+    md: '27'
+  - label: C
+    md: '64'
+  - label: D
+    md: '54'
+    correct: true
+  solution: |
+    **Idea:** One painted face = centre of each face: $6(n - 2)^2$.
+
+    **Steps:** $n = 5$: $6\times9 = 54$.
+- key: gsr-p-040
+  topic: gs-re-directions
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    A painted cube is cut into 27 equal cubes. How many small cubes have three faces painted?
+  options:
+  - label: A
+    md: '12'
+  - label: B
+    md: '1'
+  - label: C
+    md: '8'
+    correct: true
+  - label: D
+    md: '6'
+  solution: |
+    **Idea:** Three painted faces belong only to the corner cubes.
+
+    **Steps:** A cube has 8 corners, whatever the size of the cut.
+- key: gsr-p-041
+  topic: gs-re-directions
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Two positions of a die show: (1) 1 on top with 2 and 3 on the visible sides; (2) 1 on top with 4 and 5 on the visible sides. Which number is opposite 1?
+  options:
+  - label: A
+    md: Cannot be decided
+  - label: B
+    md: '6'
+    correct: true
+  - label: C
+    md: '2'
+  - label: D
+    md: '4'
+  solution: |
+    **Idea:** The numbers seen next to 1 are all adjacent to 1. A number has 4 neighbours and 1 opposite.
+
+    **Steps:** 2, 3, 4, 5 all touch 1, so the only one left, **6**, is opposite 1.
+- key: gsr-p-042
+  topic: gs-re-directions
+  type: MCQ
+  nature: THEORY
+  difficulty: 3
+  status: REVIEWED
+  stem: |
+    On a die, 1 is adjacent to 2, 4 and 6. Which pair of numbers is certainly adjacent?
+  options:
+  - label: A
+    md: 3 and 5
+    correct: true
+  - label: B
+    md: 1 and 3
+  - label: C
+    md: 2 and 4
+  - label: D
+    md: 1 and 5
+  solution: |
+    **Idea:** 1 has 4 neighbours; 2, 4, 6 are three of them, so the fourth is 3 or 5, and the other is opposite 1.
+
+    **Steps:** The number opposite 1 touches every number except 1. So whichever of 3, 5 is opposite 1, it touches the other: **3 and 5** are adjacent for sure.
+- key: gsr-p-043
+  topic: gs-re-directions
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    A triangle has three lines drawn from its top corner to the base, splitting it into 4 small triangles side by side. How many triangles are there in all?
+  options:
+  - label: A
+    md: '4'
+  - label: B
+    md: '8'
+  - label: C
+    md: '7'
+  - label: D
+    md: '10'
+    correct: true
+  solution: |
+    **Idea:** Any choice of two of the 5 lines from the top corner (2 sides + 3 drawn lines) makes a triangle with the base.
+
+    **Steps:** For $m = 4$ small triangles: $\frac{m(m + 1)}{2} = 10$.
+- key: gsr-p-044
+  topic: gs-re-logic
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Statement: "All students who passed the test will get a certificate. Raju passed the test."
+
+    Conclusions: I. Raju will get a certificate. II. Only students who passed will get a certificate.
+  options:
+  - label: A
+    md: Both I and II follow
+  - label: B
+    md: Neither I nor II follows
+  - label: C
+    md: Only I follows
+    correct: true
+  - label: D
+    md: Only II follows
+  solution: |
+    **Idea:** A conclusion must follow from what is stated, nothing more.
+
+    **Steps:** I follows directly. II adds "only": the statement never says others cannot get one.
+- key: gsr-p-045
+  topic: gs-re-logic
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Statement: "The government has decided to raise the price of petrol from next month."
+
+    Conclusions: I. Petrol prices will be higher next month. II. People will stop using cars.
+  options:
+  - label: A
+    md: Neither follows
+  - label: B
+    md: Only I follows
+    correct: true
+  - label: C
+    md: Only II follows
+  - label: D
+    md: Both follow
+  solution: |
+    **Steps:** I is the plain result of the decision. II is a guess about people's behaviour that the statement does not support.
+- key: gsr-p-046
+  topic: gs-re-logic
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Statement: "Some of the trains running today are late."
+
+    Conclusions: I. All trains are late today. II. No train is on time today.
+  options:
+  - label: A
+    md: Neither I nor II follows
+    correct: true
+  - label: B
+    md: Only I follows
+  - label: C
+    md: Only II follows
+  - label: D
+    md: Either I or II follows
+  solution: |
+    **Idea:** "Some" does not allow "all" or "no".
+
+    **Steps:** Both conclusions go too far.
+
+    **Trap:** "Either I or II" is only for two conclusions where exactly one must be true.
+- key: gsr-p-047
+  topic: gs-re-logic
+  type: MCQ
+  nature: THEORY
+  difficulty: 3
+  status: REVIEWED
+  stem: |
+    Statement: "Mohan will either go to Guwahati or to Shillong this weekend."
+
+    Conclusions: I. Mohan will go to Guwahati. II. Mohan will not go to Guwahati.
+  options:
+  - label: A
+    md: Only I follows
+  - label: B
+    md: Neither follows
+  - label: C
+    md: Both follow
+  - label: D
+    md: Either I or II follows
+    correct: true
+  solution: |
+    **Idea:** I and II are opposites; exactly one of them must be true, but the statement does not say which.
+
+    **Steps:** So the answer is **either I or II**.
+- key: gsr-p-048
+  topic: gs-re-logic
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Statement: "Use our toothpaste for whiter teeth." (an advertisement)
+
+    Assumptions: I. People want whiter teeth. II. Other toothpastes do not whiten teeth.
+  options:
+  - label: A
+    md: Both are implicit
+  - label: B
+    md: Neither is implicit
+  - label: C
+    md: Only I is implicit
+    correct: true
+  - label: D
+    md: Only II is implicit
+  solution: |
+    **Idea:** An assumption is what the writer must take for granted. Test: if it were false, would the statement still make sense?
+
+    **Steps:** If nobody wanted whiter teeth, the advertisement would be pointless, so I is assumed. The advert does not need other brands to fail, so II is not.
+- key: gsr-p-049
+  topic: gs-re-logic
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Statement: "Please submit your application before 31 December so that it can be considered."
+
+    Assumptions: I. Applications after 31 December may not be considered. II. People can read and follow the notice.
+  options:
+  - label: A
+    md: Neither is implicit
+  - label: B
+    md: Both I and II are implicit
+    correct: true
+  - label: C
+    md: Only I is implicit
+  - label: D
+    md: Only II is implicit
+  solution: |
+    **Steps:** A deadline only makes sense if late forms may be left out (I), and a notice is written because the writer takes for granted that people will read and act on it (II).
+- key: gsr-p-050
+  topic: gs-re-logic
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Statement: "Many villages in the district were flooded after heavy rain."
+
+    Courses of action: I. The district administration should send relief to the flooded villages. II. All the villages should be moved to another district.
+  options:
+  - label: A
+    md: Only I follows
+    correct: true
+  - label: B
+    md: Only II follows
+  - label: C
+    md: Both follow
+  - label: D
+    md: Neither follows
+  solution: |
+    **Idea:** A course of action must be practical and solve the problem in the statement.
+
+    **Steps:** Relief (I) is practical and needed. Moving all villages (II) is extreme and impractical.
+- key: gsr-p-051
+  topic: gs-re-logic
+  type: MCQ
+  nature: THEORY
+  difficulty: 3
+  status: REVIEWED
+  stem: |
+    Events: (A) The price of onions rose sharply in the market. (B) Heavy rain damaged the onion crop in the main growing states.
+
+    Which is true?
+  options:
+  - label: A
+    md: A is the cause and B is its effect
+  - label: B
+    md: Both are effects of a common cause
+  - label: C
+    md: Both are independent causes
+  - label: D
+    md: B is the cause and A is its effect
+    correct: true
+  solution: |
+    **Idea:** Ask which event leads to the other.
+
+    **Steps:** A damaged crop means less supply, which pushes prices up: B causes A.
+- key: gsr-p-052
+  topic: gs-re-logic
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Statements: All pens are books. All books are tables.
+
+    Conclusions: I. All pens are tables. II. Some tables are pens.
+  options:
+  - label: A
+    md: Only II follows
+  - label: B
+    md: Neither follows
+  - label: C
+    md: Both I and II follow
+    correct: true
+  - label: D
+    md: Only I follows
+  solution: |
+    **Idea:** All A are B + all B are C → all A are C. And "all A are C" also gives "some C are A".
+
+    **Steps:** Pens ⊂ books ⊂ tables, so I follows; then some tables (those that are pens) are pens, so II follows too.
+- key: gsr-p-053
+  topic: gs-re-logic
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Statements: All cats are dogs. Some dogs are rats.
+
+    Conclusions: I. Some cats are rats. II. Some rats are dogs.
+  options:
+  - label: A
+    md: Neither follows
+  - label: B
+    md: Only II follows
+    correct: true
+  - label: C
+    md: Only I follows
+  - label: D
+    md: Both follow
+  solution: |
+    **Idea:** Draw the Venn diagram where the conclusion could be false. If you can, it does not follow.
+
+    **Steps:** The rats that are dogs may lie outside the cats circle, so I need not be true. II is just "some dogs are rats" turned round, so it follows.
+- key: gsr-p-054
+  topic: gs-re-logic
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Statements: No apple is a mango. All mangoes are fruits.
+
+    Conclusions: I. No apple is a fruit. II. Some fruits are not apples.
+  options:
+  - label: A
+    md: Only II follows
+    correct: true
+  - label: B
+    md: Only I follows
+  - label: C
+    md: Both follow
+  - label: D
+    md: Neither follows
+  solution: |
+    **Idea:** No A is B + all B are C → **some C are not A** (the mangoes are fruits that are not apples).
+
+    **Steps:** II follows. I does not: apples may still be fruits (outside the mango circle but inside the fruit circle).
+- key: gsr-p-055
+  topic: gs-re-logic
+  type: MCQ
+  nature: THEORY
+  difficulty: 3
+  status: REVIEWED
+  stem: |
+    Statements: Some teachers are singers. Some singers are dancers.
+
+    Conclusions: I. Some teachers are dancers. II. No teacher is a dancer.
+  options:
+  - label: A
+    md: Only I follows
+  - label: B
+    md: Neither follows
+  - label: C
+    md: Both follow
+  - label: D
+    md: Either I or II follows
+    correct: true
+  solution: |
+    **Idea:** Two "some" statements give no definite link between teachers and dancers. But I and II are exact opposites (some are / none are), so one of them must be true.
+
+    **Steps:** Neither follows by itself, and they form a complementary pair: **either I or II**.
+- key: gsr-p-056
+  topic: gs-re-logic
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Statements: All engineers are graduates. No graduate is illiterate.
+
+    Conclusion: ?
+  options:
+  - label: A
+    md: All graduates are engineers
+  - label: B
+    md: Some illiterates are graduates
+  - label: C
+    md: No engineer is illiterate
+    correct: true
+  - label: D
+    md: Some engineers are illiterate
+  solution: |
+    **Idea:** All A are B + no B is C → no A is C.
+
+    **Steps:** Engineers sit inside the graduates circle, which does not touch the illiterate circle: no engineer is illiterate.
+- key: gsr-p-057
+  topic: gs-re-logic
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Which statement is the exact opposite (contradiction) of "All birds can fly"?
+  options:
+  - label: A
+    md: All birds cannot fly
+  - label: B
+    md: Some birds cannot fly
+    correct: true
+  - label: C
+    md: No bird can fly
+  - label: D
+    md: Some birds can fly
+  solution: |
+    **Idea:** "All A are B" is false exactly when at least one A is not B.
+
+    **Steps:** So its opposite is "some A are not B". "No bird can fly" is too strong: both statements could be false together.
+- key: gsr-p-058
+  topic: gs-re-logic
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Ram is taller than Shyam. Shyam is taller than Mohan. Mohan is taller than Hari. Who is the shortest?
+  options:
+  - label: A
+    md: Hari
+    correct: true
+  - label: B
+    md: Mohan
+  - label: C
+    md: Shyam
+  - label: D
+    md: Cannot be decided
+  solution: |
+    **Idea:** Write them in one line, tallest first.
+
+    **Steps:** Ram > Shyam > Mohan > Hari: **Hari** is shortest.
+- key: gsr-p-059
+  topic: gs-re-logic
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Among P, Q, R and S, P is richer than Q but poorer than R. S is richer than R. Who is the richest?
+  options:
+  - label: A
+    md: R
+  - label: B
+    md: P
+  - label: C
+    md: Q
+  - label: D
+    md: S
+    correct: true
+  solution: |
+    **Steps:** R > P > Q, and S > R, so S > R > P > Q: **S** is the richest.
+- key: gsr-p-060
+  topic: gs-re-logic
+  type: MCQ
+  nature: THEORY
+  difficulty: 3
+  status: REVIEWED
+  stem: |
+    In a class, Anil ranks 12th from the top and 18th from the bottom. How many students are there in the class?
+  options:
+  - label: A
+    md: '28'
+  - label: B
+    md: '31'
+  - label: C
+    md: '29'
+    correct: true
+  - label: D
+    md: '30'
+  solution: |
+    **Idea:** Total = rank from top + rank from bottom − 1 (Anil is counted twice).
+
+    **Steps:** 12 + 18 − 1 = 29.
+- key: gsr-p-061
+  topic: gs-re-logic
+  type: MCQ
+  nature: THEORY
+  difficulty: 3
+  status: REVIEWED
+  stem: |
+    All the doctors in a hospital wear white coats. Some people in the hospital wearing white coats are not doctors. Asha is wearing a white coat in the hospital.
+
+    Which statement must be true?
+  options:
+  - label: A
+    md: Everyone in a white coat is a doctor
+  - label: B
+    md: Asha may or may not be a doctor
+    correct: true
+  - label: C
+    md: Asha is a doctor
+  - label: D
+    md: Asha is not a doctor
+  solution: |
+    **Idea:** "All doctors wear white coats" does not mean all white-coat wearers are doctors.
+
+    **Steps:** Asha could be a doctor or one of the others in white coats, so nothing definite follows.

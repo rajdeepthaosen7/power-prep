@@ -261,7 +261,7 @@
   solution: |
     **Steps:** $\frac d{30} - \frac d{45} = \frac{12}{60}$ → $\frac d{90} = 0.2$ → **18 km**.
 - key: apgcl-gs-2023-46
-  topic: gs-apt-basics
+  topic: gs-apt-numbers
   sources:
   - code: APGCLGS-2023
     q: '46'
