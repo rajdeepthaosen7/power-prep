@@ -1,0 +1,12 @@
+title: Progress has separate tabs for Paper I and Paper II
+deployed: 2026-12-14 13:30
+lines:
+  - Progress now has three tabs. Paper I is the electrical part, Paper II is GS by its four APSC parts, and Syllabus is the topic list.
+  - The Paper II tab shows past questions solved in each part, your accuracy, a rough likely score and your GS tests.
+links:
+  - page: /dashboard
+    label: Progress, Paper I
+  - page: /dashboard/gs
+    label: Progress, Paper II
+prs: [72, 74]
+web_prs: [8, 10]

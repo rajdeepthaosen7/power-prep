@@ -1,0 +1,7 @@
+title: Every chapter, topic, question and mock has its own number
+deployed: 2026-12-14 13:45
+lines:
+  - Each one shows a small grey tag like C14, T57, Q482 or M8. The number never changes.
+  - The button next to the tag copies a short link that always opens that item.
+prs: [73]
+web_prs: [9]

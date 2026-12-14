@@ -84,21 +84,23 @@ public class Paper2Service {
     }
 
     static Paper2Progress.Part part(String name, List<Paper2Repository.ChapterRow> rows, Paper2Repository.PartMockRow m) {
-        int studied = 0, written = 0, answered = 0, correct = 0, wrong = 0;
+        int studied = 0, written = 0, answered = 0, pastWritten = 0, pastAnswered = 0, correct = 0, wrong = 0;
         List<Paper2Progress.Chapter> out = new ArrayList<>();
         for (var c : rows) {
             if (c.studied()) studied++;
             written += c.written();
             answered += c.answered();
+            pastWritten += c.pyqWritten();
+            pastAnswered += c.pyqAnswered();
             correct += c.correct();
             wrong += c.wrong();
             out.add(new Paper2Progress.Chapter(c.slug(), c.name(), c.studied(), c.revised(), c.written(), c.answered(),
-                c.correct(), c.wrong()));
+                c.pyqWritten(), c.pyqAnswered(), c.correct(), c.wrong()));
         }
         Paper2Progress.PartMock last = m == null ? null : new Paper2Progress.PartMock(m.code(), m.title(), m.at(), m.total(),
             m.correct(), m.wrong(), m.marksCorrect().multiply(BigDecimal.valueOf(m.correct()))
                 .subtract(m.marksWrong().multiply(BigDecimal.valueOf(m.wrong()))).stripTrailingZeros());
-        return new Paper2Progress.Part(name, rows.size(), studied, written, answered, correct, wrong,
+        return new Paper2Progress.Part(name, rows.size(), studied, written, answered, pastWritten, pastAnswered, correct, wrong,
             likely(correct, wrong), last, List.copyOf(out));
     }
 

@@ -53,6 +53,21 @@ class Paper2ServiceTest {
     }
 
     @Test
+    void partsPastCountsAddUpToTheSummary() {
+        // A chapter with 11 past questions and 66 practice (current affairs) questions, as Assam GK has.
+        var gk = new Paper2Repository.ChapterRow("assam-gk", "Assam GK", "GK", false, false, 77, 11, 20, 4, 15, 5);
+        var p = Paper2Service.build(List.of(gk, ch("static-gk", "GK", false, 3, 1)),
+            List.of(), List.of(), List.of(), new Dashboard.Calendar(LocalDate.EPOCH, LocalDate.EPOCH, List.of()));
+        var part = p.parts().getFirst();
+        assertEquals(117, part.written());
+        assertEquals(41, part.pastWritten());
+        assertEquals(8, part.pastAnswered());
+        assertEquals(p.summary().pyqWritten(), p.parts().stream().mapToInt(Paper2Progress.Part::pastWritten).sum());
+        assertEquals(p.summary().pyqSolved(), p.parts().stream().mapToInt(Paper2Progress.Part::pastAnswered).sum());
+        assertEquals(11, part.chapterRows().getFirst().pastWritten());
+    }
+
+    @Test
     void totalAddsTheFourParts() {
         var p = Paper2Service.build(List.of(
                 ch("e", "English", false, 10, 0), ch("a", "Aptitude and reasoning", false, 10, 0),
