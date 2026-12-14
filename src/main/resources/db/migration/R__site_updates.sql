@@ -303,7 +303,7 @@ INSERT INTO site_update_link(update_key, pos, kind, label, context, href) VALUES
   ('2026-12-14-electrical-machines-rewrite', 17, 'pr', 'Content PR #69', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/69'),
   ('2026-12-14-electrical-machines-rewrite', 18, 'pr', 'Content PR #70', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/70'),
   ('2026-12-14-exam-strategy', 1, 'page', 'Exam strategy', '', '/strategy'),
-  ('2026-12-14-exam-strategy', 2, 'pr', 'Content PR #86', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/86'),
+  ('2026-12-14-exam-strategy', 2, 'pr', 'Content PR #87', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/87'),
   ('2026-12-14-exam-strategy', 3, 'pr', 'Site PR #38', '', 'https://github.com/rajdeepthaosen7/power-prep-web/pull/38'),
   ('2026-12-14-gitlab-menu', 1, 'page', 'Study board', '', '/board'),
   ('2026-12-14-gitlab-menu', 2, 'pr', 'Site PR #18', '', 'https://github.com/rajdeepthaosen7/power-prep-web/pull/18'),
