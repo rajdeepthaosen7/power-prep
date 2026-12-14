@@ -2,7 +2,7 @@
 -- Upsert keeps the first deploy time of an entry that gives no `deployed` time.
 DELETE FROM site_update_line;
 DELETE FROM site_update_link;
-DELETE FROM site_update WHERE key NOT IN ('2026-12-12-8085-and-revision-round', '2026-12-12-apdcl-gs-2023', '2026-12-12-assam-current-affairs', '2026-12-12-duplicates-removed', '2026-12-12-gs-fact-fixes', '2026-12-12-maths-book', '2026-12-13-asked-before', '2026-12-13-control-systems-rewrite', '2026-12-13-figures-drawn', '2026-12-13-power-systems-rewrite', '2026-12-13-progress-in-profile-menu', '2026-12-13-signals-systems-rewrite', '2026-12-14-electric-circuits-rewrite', '2026-12-14-whats-new');
+DELETE FROM site_update WHERE key NOT IN ('2026-12-12-8085-and-revision-round', '2026-12-12-apdcl-gs-2023', '2026-12-12-assam-current-affairs', '2026-12-12-duplicates-removed', '2026-12-12-gs-fact-fixes', '2026-12-12-maths-book', '2026-12-13-asked-before', '2026-12-13-control-systems-rewrite', '2026-12-13-figures-drawn', '2026-12-13-power-systems-rewrite', '2026-12-13-progress-in-profile-menu', '2026-12-13-signals-systems-rewrite', '2026-12-14-electric-circuits-rewrite', '2026-12-14-electrical-machines-rewrite', '2026-12-14-whats-new');
 INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-12-8085-and-revision-round', COALESCE('2026-12-12 14:10:00+05:30'::timestamptz, now()), 'New 8085 chapter and a Revision round of old GATE questions')
   ON CONFLICT (key) DO UPDATE SET title = EXCLUDED.title, published_at = COALESCE('2026-12-12 14:10:00+05:30'::timestamptz, site_update.published_at);
 INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-12-apdcl-gs-2023', COALESCE('2026-12-12 21:37:00+05:30'::timestamptz, now()), 'Paper II: all 100 APDCL GS 2023 questions')
@@ -29,6 +29,8 @@ INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-13-signals-sy
   ON CONFLICT (key) DO UPDATE SET title = EXCLUDED.title, published_at = COALESCE('2026-12-13 19:46:00+05:30'::timestamptz, site_update.published_at);
 INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-14-electric-circuits-rewrite', COALESCE('2026-12-14 11:00:00+05:30'::timestamptz, now()), 'Electric Circuits notes rewritten, all 11 chapters')
   ON CONFLICT (key) DO UPDATE SET title = EXCLUDED.title, published_at = COALESCE('2026-12-14 11:00:00+05:30'::timestamptz, site_update.published_at);
+INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-14-electrical-machines-rewrite', COALESCE(NULL, now()), 'Electrical Machines notes rewritten, all 9 chapters')
+  ON CONFLICT (key) DO UPDATE SET title = EXCLUDED.title, published_at = COALESCE(NULL, site_update.published_at);
 INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-14-whats-new', COALESCE(NULL, now()), 'A What''s new page and a bell for updates')
   ON CONFLICT (key) DO UPDATE SET title = EXCLUDED.title, published_at = COALESCE(NULL, site_update.published_at);
 INSERT INTO site_update_line(update_key, pos, text) VALUES
@@ -56,6 +58,7 @@ INSERT INTO site_update_line(update_key, pos, text) VALUES
   ('2026-12-13-signals-systems-rewrite', 2, 'Two new lessons, on the response to sinusoids (chapter 2) and the DFT (chapter 6).'),
   ('2026-12-14-electric-circuits-rewrite', 1, 'Every result is now worked out step by step, with 211 new pictures.'),
   ('2026-12-14-electric-circuits-rewrite', 2, 'Two new lessons, on mesh analysis (chapter 3) and two-port conversions and interconnections (chapter 10).'),
+  ('2026-12-14-electrical-machines-rewrite', 1, 'Every result is now worked out step by step, with 173 new pictures, everyday comparisons and more worked examples.'),
   ('2026-12-14-whats-new', 1, 'The bell at the top right now shows how many site updates you have not seen yet.'),
   ('2026-12-14-whats-new', 2, 'The What''s new page lists every update, newest first, with links to the chapters and lessons that changed.');
 INSERT INTO site_update_link(update_key, pos, kind, label, context, href) VALUES
@@ -194,6 +197,8 @@ INSERT INTO site_update_link(update_key, pos, kind, label, context, href) VALUES
   ('2026-12-14-electric-circuits-rewrite', 22, 'pr', 'Content PR #58', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/58'),
   ('2026-12-14-electric-circuits-rewrite', 23, 'pr', 'Content PR #59', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/59'),
   ('2026-12-14-electric-circuits-rewrite', 24, 'pr', 'Content PR #60', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/60'),
+  ('2026-12-14-electrical-machines-rewrite', 1, 'chapter', 'Ch 1. Magnetic circuits and transformer basics', 'Electrical Machines', '/study/electrical-machines/c/magnetic-basics'),
+  ('2026-12-14-electrical-machines-rewrite', 2, 'pr', 'Content PR #62', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/62'),
   ('2026-12-14-whats-new', 1, 'page', 'What''s new', '', '/updates'),
   ('2026-12-14-whats-new', 2, 'pr', 'Content PR #61', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/61'),
   ('2026-12-14-whats-new', 3, 'pr', 'Site PR #5', '', 'https://github.com/rajdeepthaosen7/power-prep-web/pull/5');

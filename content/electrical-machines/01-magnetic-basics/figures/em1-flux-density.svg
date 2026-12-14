@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" viewBox="0 0 680 335">
+<path d="M 40.0 70.0 C 300.0 70.0 360.0 134.0 640.0 134.0" stroke="#1f9d55" stroke-width="1.5" fill="none"/>
+<path d="M 40.0 94.0 C 300.0 94.0 360.0 140.0 640.0 140.0" stroke="#1f9d55" stroke-width="1.5" fill="none"/>
+<path d="M 40.0 118.0 C 300.0 118.0 360.0 146.0 640.0 146.0" stroke="#1f9d55" stroke-width="1.5" fill="none"/>
+<path d="M 40.0 142.0 C 300.0 142.0 360.0 152.0 640.0 152.0" stroke="#1f9d55" stroke-width="1.5" fill="none"/>
+<path d="M 40.0 166.0 C 300.0 166.0 360.0 158.0 640.0 158.0" stroke="#1f9d55" stroke-width="1.5" fill="none"/>
+<path d="M 40.0 190.0 C 300.0 190.0 360.0 164.0 640.0 164.0" stroke="#1f9d55" stroke-width="1.5" fill="none"/>
+<path d="M 40.0 214.0 C 300.0 214.0 360.0 170.0 640.0 170.0" stroke="#1f9d55" stroke-width="1.5" fill="none"/>
+<path d="M 40.0 238.0 C 300.0 238.0 360.0 176.0 640.0 176.0" stroke="#1f9d55" stroke-width="1.5" fill="none"/>
+<polygon points="110.0,70.0 102.0,73.6 102.0,66.4" fill="#1f9d55"/>
+<polygon points="110.0,94.0 102.0,97.6 102.0,90.4" fill="#1f9d55"/>
+<polygon points="110.0,118.0 102.0,121.6 102.0,114.4" fill="#1f9d55"/>
+<polygon points="110.0,142.0 102.0,145.6 102.0,138.4" fill="#1f9d55"/>
+<polygon points="110.0,166.0 102.0,169.6 102.0,162.4" fill="#1f9d55"/>
+<polygon points="110.0,190.0 102.0,193.6 102.0,186.4" fill="#1f9d55"/>
+<polygon points="110.0,214.0 102.0,217.6 102.0,210.4" fill="#1f9d55"/>
+<polygon points="110.0,238.0 102.0,241.6 102.0,234.4" fill="#1f9d55"/>
+<polygon points="600.0,134.0 593.0,137.2 593.0,130.8" fill="#1f9d55"/>
+<polygon points="600.0,140.0 593.0,143.2 593.0,136.8" fill="#1f9d55"/>
+<polygon points="600.0,146.0 593.0,149.2 593.0,142.8" fill="#1f9d55"/>
+<polygon points="600.0,152.0 593.0,155.2 593.0,148.8" fill="#1f9d55"/>
+<polygon points="600.0,158.0 593.0,161.2 593.0,154.8" fill="#1f9d55"/>
+<polygon points="600.0,164.0 593.0,167.2 593.0,160.8" fill="#1f9d55"/>
+<polygon points="600.0,170.0 593.0,173.2 593.0,166.8" fill="#1f9d55"/>
+<polygon points="600.0,176.0 593.0,179.2 593.0,172.8" fill="#1f9d55"/>
+<ellipse cx="150" cy="154" rx="14" ry="104" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.12" stroke-width="1.8"/>
+<ellipse cx="530" cy="155" rx="8" ry="28" stroke="#e5484d" fill="#e5484d" fill-opacity="0.15" stroke-width="1.8"/>
+<text x="150.0" y="285.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">big area A1</text>
+<text x="150.0" y="300.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">8 lines through it</text>
+<text x="150.0" y="315.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B = Φ/A1: small</text>
+<text x="530.0" y="210.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">area A2 = A1/4</text>
+<text x="530.0" y="225.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">the same 8 lines</text>
+<text x="530.0" y="240.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B = Φ/A2: four times bigger</text>
+<text x="340.0" y="30.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">The same flux Φ (8 lines) passes both windows. B tells how crowded the lines are.</text>
+</svg>

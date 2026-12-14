@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 215">
+<rect x="20.0" y="60.0" width="100.0" height="60.0" rx="6" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="70.0" y="82.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">generator</text>
+<text x="70.0" y="97.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">11 kV</text>
+<rect x="140.0" y="60.0" width="100.0" height="60.0" rx="6" stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<text x="190.0" y="82.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">step-up</text>
+<text x="190.0" y="97.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">11 → 400 kV</text>
+<rect x="300.0" y="60.0" width="120.0" height="60.0" rx="6" stroke="#e5484d" stroke-width="1.6" fill="none"/>
+<text x="360.0" y="82.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">line, 400 kV</text>
+<text x="360.0" y="97.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">small current</text>
+<rect x="460.0" y="60.0" width="100.0" height="60.0" rx="6" stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<text x="510.0" y="82.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">step-down</text>
+<text x="510.0" y="97.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">400 → 11 kV</text>
+<rect x="580.0" y="60.0" width="100.0" height="60.0" rx="6" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="630.0" y="82.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">homes</text>
+<text x="630.0" y="97.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">230 V</text>
+<line x1="120.0" y1="90.0" x2="133.0" y2="90.0" stroke="currentColor" stroke-width="1.8"/><polygon points="140.0,90.0 133.0,93.2 133.0,86.8" fill="currentColor"/>
+<line x1="240.0" y1="90.0" x2="293.0" y2="90.0" stroke="currentColor" stroke-width="1.8"/><polygon points="300.0,90.0 293.0,93.2 293.0,86.8" fill="currentColor"/>
+<line x1="420.0" y1="90.0" x2="453.0" y2="90.0" stroke="currentColor" stroke-width="1.8"/><polygon points="460.0,90.0 453.0,93.2 453.0,86.8" fill="currentColor"/>
+<line x1="560.0" y1="90.0" x2="573.0" y2="90.0" stroke="currentColor" stroke-width="1.8"/><polygon points="580.0,90.0 573.0,93.2 573.0,86.8" fill="currentColor"/>
+<text x="340.0" y="160.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">100 MW at 11 kV needs about 5250 A; at 400 kV only about 144 A (36 times less).</text>
+<text x="340.0" y="175.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Line loss I²R falls as the square: about 1300 times less. That is why we step up for sending</text>
+<text x="340.0" y="190.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">and step down for using, and only a transformer can do it so simply (98 to 99 % efficient).</text>
+</svg>

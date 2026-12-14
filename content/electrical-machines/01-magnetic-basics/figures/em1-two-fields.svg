@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" viewBox="0 0 680 345">
+<circle cx="170.0" cy="160.0" r="110.0" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.15"/>
+<circle cx="170.0" cy="160.0" r="65.0" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.3"/>
+<text x="170.0" y="30.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">stator (outer) and rotor (inner)</text>
+<line x1="170.0" y1="160.0" x2="261.0" y2="160.0" stroke="#2f6bff" stroke-width="3"/><polygon points="270.0,160.0 261.0,164.1 261.0,155.9" fill="#2f6bff"/>
+<text x="286.0" y="162.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">Fs</text>
+<line x1="170.0" y1="160.0" x2="202.8" y2="120.9" stroke="#e5484d" stroke-width="3"/><polygon points="208.6,114.0 205.9,123.5 199.7,118.3" fill="#e5484d"/>
+<text x="200.0" y="75.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">Fr</text>
+<text x="20.0" y="310.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">Fs = stator field (blue), Fr = rotor field (red)</text>
+<path d="M 205 160 A 35 35 0 0 0 192.5 133.2" stroke="#d9822b" stroke-width="1.6" fill="none"/>
+<text x="214.0" y="144.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#d9822b" font-style="italic">δ</text>
+<text x="170.0" y="330.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">the rotor field is pulled towards the stator field</text>
+<line x1="400.0" y1="210.0" x2="630.0" y2="210.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="632.0,210.0 626.0,207.0 626.0,213.0" fill="currentColor"/>
+<line x1="400.0" y1="210.0" x2="400.0" y2="52.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="400.0,50.0 397.0,56.0 403.0,56.0" fill="currentColor"/>
+<text x="630.0" y="240.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">δ (degrees)</text>
+<text x="406.0" y="52.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">torque</text>
+<polyline points="400.0,210.0 401.8,206.6 403.7,203.2 405.5,199.8 407.3,196.4 409.2,193.0 411.0,189.6 412.8,186.2 414.7,182.9 416.5,179.6 418.3,176.2 420.2,173.0 422.0,169.7 423.8,166.5 425.7,163.3 427.5,160.1 429.3,156.9 431.2,153.8 433.0,150.8 434.8,147.8 436.7,144.8 438.5,141.8 440.3,139.0 442.2,136.1 444.0,133.3 445.8,130.6 447.7,127.9 449.5,125.3 451.3,122.7 453.2,120.2 455.0,117.8 456.8,115.4 458.7,113.1 460.5,110.8 462.3,108.6 464.2,106.5 466.0,104.5 467.8,102.5 469.7,100.6 471.5,98.8 473.3,97.0 475.2,95.4 477.0,93.8 478.8,92.3 480.7,90.8 482.5,89.5 484.3,88.2 486.2,87.0 488.0,85.9 489.8,84.9 491.7,84.0 493.5,83.2 495.3,82.4 497.2,81.7 499.0,81.2 500.8,80.7 502.7,80.3 504.5,80.0 506.3,79.7 508.2,79.6 510.0,79.6 511.8,79.6 513.7,79.7 515.5,80.0 517.3,80.3 519.2,80.7 521.0,81.2 522.8,81.7 524.7,82.4 526.5,83.2 528.3,84.0 530.2,84.9 532.0,85.9 533.8,87.0 535.7,88.2 537.5,89.5 539.3,90.8 541.2,92.3 543.0,93.8 544.8,95.4 546.7,97.0 548.5,98.8 550.3,100.6 552.2,102.5 554.0,104.5 555.8,106.5 557.7,108.6 559.5,110.8 561.3,113.1 563.2,115.4 565.0,117.8 566.8,120.2 568.7,122.7 570.5,125.3 572.3,127.9 574.2,130.6 576.0,133.3 577.8,136.1 579.7,139.0 581.5,141.8 583.3,144.8 585.2,147.8 587.0,150.8 588.8,153.8 590.7,156.9 592.5,160.1 594.3,163.3 596.2,166.5 598.0,169.7 599.8,173.0 601.7,176.2 603.5,179.6 605.3,182.9 607.2,186.2 609.0,189.6 610.8,193.0 612.7,196.4 614.5,199.8 616.3,203.2 618.2,206.6 620.0,210.0" fill="none" stroke="#d9822b" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="510.0" y="223.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">90</text>
+<text x="620.0" y="223.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">180</text>
+<text x="510.0" y="67.6" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">largest at 90°</text>
+<text x="510.0" y="285.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">T is proportional to Fs × Fr × sin δ</text>
+</svg>

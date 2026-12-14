@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" viewBox="0 0 680 355">
+<rect x="80.0" y="110.0" width="300.0" height="210.0" rx="0" stroke="currentColor" stroke-width="1.6" fill="#9ad0ff" fill-opacity="0.2"/>
+<text x="230.0" y="305.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">tank filled with oil (insulation + cooling)</text>
+<path d="M 140 150 H 320 V 280 H 140 Z M 166 176 V 254 H 294 V 176 Z" fill="#8a8f98" fill-opacity="0.25" fill-rule="evenodd" stroke="currentColor" stroke-width="1.6"/>
+<ellipse cx="153.0" cy="180.0" rx="24" ry="5" stroke="#2f6bff" fill="none" stroke-width="1.8"/>
+<ellipse cx="153.0" cy="195.0" rx="24" ry="5" stroke="#2f6bff" fill="none" stroke-width="1.8"/>
+<ellipse cx="153.0" cy="210.0" rx="24" ry="5" stroke="#2f6bff" fill="none" stroke-width="1.8"/>
+<ellipse cx="153.0" cy="225.0" rx="24" ry="5" stroke="#2f6bff" fill="none" stroke-width="1.8"/>
+<ellipse cx="153.0" cy="240.0" rx="24" ry="5" stroke="#2f6bff" fill="none" stroke-width="1.8"/>
+<ellipse cx="307.0" cy="180.0" rx="24" ry="5" stroke="#e5484d" fill="none" stroke-width="1.8"/>
+<ellipse cx="307.0" cy="195.0" rx="24" ry="5" stroke="#e5484d" fill="none" stroke-width="1.8"/>
+<ellipse cx="307.0" cy="210.0" rx="24" ry="5" stroke="#e5484d" fill="none" stroke-width="1.8"/>
+<ellipse cx="307.0" cy="225.0" rx="24" ry="5" stroke="#e5484d" fill="none" stroke-width="1.8"/>
+<ellipse cx="307.0" cy="240.0" rx="24" ry="5" stroke="#e5484d" fill="none" stroke-width="1.8"/>
+<rect x="141.0" y="97.0" width="18.0" height="9.0" rx="3" stroke="#2f6bff" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.2"/>
+<rect x="142.0" y="86.0" width="16.0" height="9.0" rx="3" stroke="#2f6bff" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.2"/>
+<rect x="143.0" y="75.0" width="14.0" height="9.0" rx="3" stroke="#2f6bff" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.2"/>
+<rect x="144.0" y="64.0" width="12.0" height="9.0" rx="3" stroke="#2f6bff" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.2"/>
+<rect x="145.0" y="53.0" width="10.0" height="9.0" rx="3" stroke="#2f6bff" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.2"/>
+<text x="150.0" y="40.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">LV bushing</text>
+<rect x="291.0" y="97.0" width="18.0" height="9.0" rx="3" stroke="#e5484d" stroke-width="1.2" fill="#e5484d" fill-opacity="0.2"/>
+<rect x="292.0" y="86.0" width="16.0" height="9.0" rx="3" stroke="#e5484d" stroke-width="1.2" fill="#e5484d" fill-opacity="0.2"/>
+<rect x="293.0" y="75.0" width="14.0" height="9.0" rx="3" stroke="#e5484d" stroke-width="1.2" fill="#e5484d" fill-opacity="0.2"/>
+<rect x="294.0" y="64.0" width="12.0" height="9.0" rx="3" stroke="#e5484d" stroke-width="1.2" fill="#e5484d" fill-opacity="0.2"/>
+<rect x="295.0" y="53.0" width="10.0" height="9.0" rx="3" stroke="#e5484d" stroke-width="1.2" fill="#e5484d" fill-opacity="0.2"/>
+<text x="300.0" y="40.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">HV bushing</text>
+<rect x="430.0" y="60.0" width="170.0" height="50.0" rx="22" stroke="currentColor" stroke-width="1.6" fill="#9ad0ff" fill-opacity="0.25"/>
+<text x="515.0" y="85.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">conservator</text>
+<path d="M 380 130 H 450 V 110" stroke="currentColor" stroke-width="3" fill="none"/>
+<rect x="400.0" y="120.0" width="30.0" height="20.0" rx="0" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.3"/>
+<text x="436.0" y="158.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#d9822b">Buchholz relay</text>
+<path d="M 560 110 V 160" stroke="currentColor" stroke-width="2" fill="none"/>
+<rect x="545.0" y="160.0" width="30.0" height="55.0" rx="4" stroke="#8e4ec6" stroke-width="1.6" fill="#8e4ec6" fill-opacity="0.2"/>
+<text x="590.0" y="175.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">breather</text>
+<text x="590.0" y="190.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">(silica gel)</text>
+<text x="230.0" y="340.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">core and windings (LV next to the core) sit inside the tank</text>
+</svg>
