@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" viewBox="0 0 720 400">
+<line x1="50.0" y1="374.0" x2="588.0" y2="374.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="590.0,374.0 584.0,371.0 584.0,377.0" fill="currentColor"/>
+<line x1="50.0" y1="378.0" x2="50.0" y2="8.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="50.0,6.0 47.0,12.0 53.0,12.0" fill="currentColor"/>
+<text x="596.0" y="374.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">field current If</text>
+<text x="56.0" y="8.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">V</text>
+<text x="43.0" y="385.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="213.6" y1="371.0" x2="213.6" y2="377.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="213.6" y="387.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A</text>
+<line x1="47.0" y1="136.7" x2="53.0" y2="136.7" stroke="currentColor" stroke-width="1.2"/>
+<text x="44.0" y="136.7" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">rated V</text>
+<line x1="50.0" y1="136.7" x2="331.1" y2="136.7" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3" opacity="0.7"/>
+<polyline points="50.0,374.0 57.5,364.2 65.0,354.4 72.5,344.6 79.9,334.8 87.4,325.2 94.9,315.6 102.4,306.1 109.9,296.7 117.4,287.4 124.9,278.3 132.3,269.3 139.8,260.4 147.3,251.7 154.8,243.2 162.3,234.9 169.8,226.8 177.3,218.9 184.7,211.1 192.2,203.6 199.7,196.3 207.2,189.2 214.7,182.3 222.2,175.6 229.7,169.2 237.1,162.9 244.6,156.9 252.1,151.1 259.6,145.5 267.1,140.1 274.6,134.9 282.1,129.9 289.5,125.1 297.0,120.5 304.5,116.1 312.0,111.9 319.5,107.9 327.0,104.0 334.5,100.3 341.9,96.8 349.4,93.4 356.9,90.2 364.4,87.1 371.9,84.2 379.4,81.4 386.9,78.7 394.3,76.2 401.8,73.8 409.3,71.5 416.8,69.3 424.3,67.2 431.8,65.3 439.3,63.4 446.7,61.6 454.2,59.9 461.7,58.3 469.2,56.8 476.7,55.4 484.2,54.0 491.7,52.7 499.1,51.5 506.6,50.3 514.1,49.2 521.6,48.2 529.1,47.2 536.6,46.2 544.1,45.4 551.5,44.5 559.0,43.7 566.5,43.0 574.0,42.2" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
+<polyline points="50.0,374.0 57.5,364.2 65.0,354.3 72.5,344.5 79.9,334.7 87.4,324.8 94.9,315.0 102.4,305.2 109.9,295.3 117.4,285.5 124.9,275.7 132.3,265.8 139.8,256.0 147.3,246.2 154.8,236.3 162.3,226.5 169.8,216.7 177.3,206.8 184.7,197.0 192.2,187.2 199.7,177.4 207.2,167.5 214.7,157.7 222.2,147.9 229.7,138.0 237.1,128.2 244.6,118.4 252.1,108.5 259.6,98.7 267.1,88.9 274.6,79.0 282.1,69.2 289.5,59.4 297.0,49.5 304.5,39.7 312.0,29.9" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="5 4" opacity="0.75"/>
+<text x="555.3" y="37.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">OCC</text>
+<text x="244.6" y="89.2" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">air-gap line</text>
+<text x="566.5" y="193.6" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">ZPF curve</text>
+<text x="566.5" y="212.6" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">(rated current, zero pf lag)</text>
+<polyline points="213.6,374.0 215.4,371.6 217.3,369.3 219.1,366.9 221.0,364.5 222.9,362.1 224.8,359.8 226.6,357.4 228.5,355.0 230.4,352.6 232.3,350.3 234.2,347.9 236.1,345.5 238.0,343.1 240.0,340.8 241.9,338.4 243.8,336.0 245.8,333.7 247.7,331.3 249.7,328.9 251.6,326.5 253.6,324.2 255.6,321.8 257.6,319.4 259.6,317.0 261.6,314.7 263.6,312.3 265.7,309.9 267.7,307.5 269.8,305.2 271.8,302.8 273.9,300.4 276.0,298.1 278.1,295.7 280.2,293.3 282.4,290.9 284.5,288.6 286.7,286.2 288.8,283.8 291.0,281.4 293.2,279.1 295.5,276.7 297.7,274.3 299.9,271.9 302.2,269.6 304.5,267.2 306.8,264.8 309.1,262.5 311.5,260.1 313.8,257.7 316.2,255.3 318.6,253.0 321.1,250.6 323.5,248.2 326.0,245.8 328.5,243.5 331.0,241.1 333.6,238.7 336.2,236.3 338.8,234.0 341.4,231.6 344.1,229.2 346.8,226.9 349.5,224.5 352.3,222.1 355.1,219.7 358.0,217.4 360.8,215.0 363.8,212.6 366.7,210.2 369.7,207.9 372.8,205.5 375.9,203.1 379.0,200.7 382.2,198.4 385.4,196.0 388.7,193.6 392.1,191.3 395.5,188.9 399.0,186.5 402.5,184.1 406.1,181.8 409.8,179.4 413.6,177.0 417.4,174.6 421.3,172.3 425.4,169.9 429.5,167.5 433.7,165.1 438.0,162.8 442.4,160.4 446.9,158.0 451.6,155.7 456.4,153.3 461.4,150.9 466.4,148.5 471.7,146.2 477.2,143.8 482.8,141.4 488.6,139.0 494.7,136.7 501.0,134.3 507.6,131.9 514.5,129.5 521.7,127.2 529.2,124.8 537.2,122.4 545.6,120.1 554.6,117.7 564.1,115.3" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon points="331.1,136.7 371.2,84.5 494.7,136.7" stroke="#8e4ec6" stroke-width="1.8" fill="#8e4ec6" fill-opacity="0.15"/>
+<line x1="371.2" y1="84.5" x2="371.2" y2="136.7" stroke="#1f9d55" stroke-width="2"/>
+<line x1="371.2" y1="136.7" x2="494.7" y2="136.7" stroke="#2f6bff" stroke-width="2.4"/>
+<circle cx="494.7" cy="136.7" r="3.2" fill="currentColor"/>
+<text x="502.7" y="148.7" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">P</text>
+<circle cx="331.1" cy="136.7" r="3.2" fill="currentColor"/>
+<text x="325.1" y="150.7" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Q</text>
+<circle cx="371.2" cy="84.5" r="3.2" fill="currentColor"/>
+<text x="361.2" y="74.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">R</text>
+<circle cx="371.2" cy="136.7" r="3.2" fill="currentColor"/>
+<text x="371.2" y="150.7" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">S</text>
+<circle cx="213.6" cy="374.0" r="3.2" fill="currentColor"/>
+<text x="379.2" y="114.6" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">RS = I·Xl</text>
+<text x="432.9" y="166.7" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">SP = Fa (armature reaction)</text>
+<text x="574.0" y="262.5" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-weight="600">How to draw it:</text>
+<text x="574.0" y="278.5" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">1. A = field for rated current on short circuit</text>
+<text x="574.0" y="294.5" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">2. P = rated voltage on the ZPF curve</text>
+<text x="574.0" y="310.5" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">3. go left from P by QP = OA</text>
+<text x="574.0" y="326.5" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">4. from Q, draw QR parallel to the air-gap line</text>
+<text x="574.0" y="342.5" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">5. drop RS straight down onto QP</text>
+</svg>
