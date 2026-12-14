@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" viewBox="0 0 480 460">
+<line x1="80.0" y1="40.0" x2="400.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="80.0,40.0 80.0,55.0 75.0,57.5 85.0,62.5 75.0,67.5 85.0,72.5 75.0,77.5 85.0,82.5 80.0,85.0 80.0,100.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="80.0" y1="100.0" x2="80.0" y2="108.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="71.0" y1="108.0" x2="89.0" y2="108.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="74.0" y1="112.0" x2="86.0" y2="112.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="77.0" y1="116.0" x2="83.0" y2="116.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="90.0" y="70.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">2R</text>
+<polyline points="80.0,40.0 95.0,40.0 97.5,45.0 102.5,35.0 107.5,45.0 112.5,35.0 117.5,45.0 122.5,35.0 125.0,40.0 140.0,40.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="110.0" y="24.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">R</text>
+<polyline points="140.0,40.0 140.0,55.0 135.0,57.5 145.0,62.5 135.0,67.5 145.0,72.5 135.0,77.5 145.0,82.5 140.0,85.0 140.0,100.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="148.0" y="82.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">2R</text>
+<circle cx="140.0" cy="40.0" r="3" fill="currentColor"/>
+<polyline points="140.0,40.0 155.0,40.0 157.5,45.0 162.5,35.0 167.5,45.0 172.5,35.0 177.5,45.0 182.5,35.0 185.0,40.0 200.0,40.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="170.0" y="24.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">R</text>
+<polyline points="200.0,40.0 200.0,55.0 195.0,57.5 205.0,62.5 195.0,67.5 205.0,72.5 195.0,77.5 205.0,82.5 200.0,85.0 200.0,100.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="208.0" y="82.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">2R</text>
+<circle cx="200.0" cy="40.0" r="3" fill="currentColor"/>
+<polyline points="200.0,40.0 215.0,40.0 217.5,45.0 222.5,35.0 227.5,45.0 232.5,35.0 237.5,45.0 242.5,35.0 245.0,40.0 260.0,40.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="230.0" y="24.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">R</text>
+<polyline points="260.0,40.0 260.0,55.0 255.0,57.5 265.0,62.5 255.0,67.5 265.0,72.5 255.0,77.5 265.0,82.5 260.0,85.0 260.0,100.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="268.0" y="82.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">2R</text>
+<circle cx="260.0" cy="40.0" r="3" fill="currentColor"/>
+<rect x="120.0" y="205.0" width="160.0" height="50.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="200.0" y="232.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Counter</text>
+<circle cx="60.0" cy="230.0" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<line x1="63.5" y1="230.0" x2="120.0" y2="230.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="60.0" y="248.0" font-size="10" text-anchor="start" dominant-baseline="middle" fill="currentColor">1 kHz clock</text>
+<line x1="140.0" y1="100.0" x2="140.0" y2="205.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="200.0" y1="100.0" x2="200.0" y2="205.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="260.0" y1="100.0" x2="260.0" y2="205.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="320.0,120.0 320.0,180.0 390.0,150.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="329.0" y="135.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<text x="329.0" y="165.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<line x1="260.0" y1="40.0" x2="300.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="300.0" y1="40.0" x2="300.0" y2="135.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="300.0" y1="135.0" x2="320.0" y2="135.0" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="300.0,40.0 327.5,40.0 332.1,45.0 341.2,35.0 350.4,45.0 359.6,35.0 368.8,45.0 377.9,35.0 382.5,40.0 410.0,40.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="355.0" y="24.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1 kΩ</text>
+<line x1="410.0" y1="40.0" x2="410.0" y2="150.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="390.0" y1="150.0" x2="430.0" y2="150.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="410.0" cy="150.0" r="3" fill="currentColor"/>
+<circle cx="433.0" cy="150.0" r="3" fill="currentColor"/>
+<text x="440.0" y="150.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">V<tspan baseline-shift="sub" font-size="10">o</tspan></text>
+<line x1="320.0" y1="165.0" x2="305.0" y2="165.0" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="305.0,165.0 305.0,180.0 300.0,182.5 310.0,187.5 300.0,192.5 310.0,197.5 300.0,202.5 310.0,207.5 305.0,210.0 305.0,225.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="305.0" y1="225.0" x2="305.0" y2="233.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="296.0" y1="233.0" x2="314.0" y2="233.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="299.0" y1="237.0" x2="311.0" y2="237.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="302.0" y1="241.0" x2="308.0" y2="241.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="314.0" y="218.0" font-size="10" text-anchor="start" dominant-baseline="middle" fill="currentColor">10 kΩ</text>
+<line x1="355.0" y1="135.0" x2="355.0" y2="112.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="360.0" y="108.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">+12 V</text>
+<line x1="355.0" y1="165.0" x2="355.0" y2="188.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="360.0" y="192.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">−12 V</text>
+<line x1="60.0" y1="430.0" x2="60.0" y2="325.0" stroke="currentColor" stroke-width="0.6"/>
+<line x1="75.0" y1="430.0" x2="75.0" y2="325.0" stroke="currentColor" stroke-width="0.6"/>
+<line x1="90.0" y1="430.0" x2="90.0" y2="325.0" stroke="currentColor" stroke-width="0.6"/>
+<line x1="105.0" y1="430.0" x2="105.0" y2="325.0" stroke="currentColor" stroke-width="0.6"/>
+<line x1="120.0" y1="430.0" x2="120.0" y2="325.0" stroke="currentColor" stroke-width="0.6"/>
+<line x1="135.0" y1="430.0" x2="135.0" y2="325.0" stroke="currentColor" stroke-width="0.6"/>
+<line x1="150.0" y1="430.0" x2="150.0" y2="325.0" stroke="currentColor" stroke-width="0.6"/>
+<line x1="165.0" y1="430.0" x2="165.0" y2="325.0" stroke="currentColor" stroke-width="0.6"/>
+<line x1="180.0" y1="430.0" x2="180.0" y2="325.0" stroke="currentColor" stroke-width="0.6"/>
+<line x1="195.0" y1="430.0" x2="195.0" y2="325.0" stroke="currentColor" stroke-width="0.6"/>
+<line x1="210.0" y1="430.0" x2="210.0" y2="325.0" stroke="currentColor" stroke-width="0.6"/>
+<line x1="225.0" y1="430.0" x2="225.0" y2="325.0" stroke="currentColor" stroke-width="0.6"/>
+<line x1="240.0" y1="430.0" x2="240.0" y2="325.0" stroke="currentColor" stroke-width="0.6"/>
+<line x1="255.0" y1="430.0" x2="255.0" y2="325.0" stroke="currentColor" stroke-width="0.6"/>
+<line x1="270.0" y1="430.0" x2="270.0" y2="325.0" stroke="currentColor" stroke-width="0.6"/>
+<line x1="285.0" y1="430.0" x2="285.0" y2="325.0" stroke="currentColor" stroke-width="0.6"/>
+<line x1="300.0" y1="430.0" x2="300.0" y2="325.0" stroke="currentColor" stroke-width="0.6"/>
+<line x1="60.0" y1="430.0" x2="300.0" y2="430.0" stroke="currentColor" stroke-width="0.6"/>
+<text x="52.0" y="430.0" font-size="10" text-anchor="end" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="60.0" y1="415.0" x2="300.0" y2="415.0" stroke="currentColor" stroke-width="0.6"/>
+<text x="52.0" y="415.0" font-size="10" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="60.0" y1="400.0" x2="300.0" y2="400.0" stroke="currentColor" stroke-width="0.6"/>
+<text x="52.0" y="400.0" font-size="10" text-anchor="end" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="60.0" y1="385.0" x2="300.0" y2="385.0" stroke="currentColor" stroke-width="0.6"/>
+<text x="52.0" y="385.0" font-size="10" text-anchor="end" dominant-baseline="middle" fill="currentColor">3</text>
+<line x1="60.0" y1="370.0" x2="300.0" y2="370.0" stroke="currentColor" stroke-width="0.6"/>
+<text x="52.0" y="370.0" font-size="10" text-anchor="end" dominant-baseline="middle" fill="currentColor">4</text>
+<line x1="60.0" y1="355.0" x2="300.0" y2="355.0" stroke="currentColor" stroke-width="0.6"/>
+<text x="52.0" y="355.0" font-size="10" text-anchor="end" dominant-baseline="middle" fill="currentColor">5</text>
+<line x1="60.0" y1="340.0" x2="300.0" y2="340.0" stroke="currentColor" stroke-width="0.6"/>
+<text x="52.0" y="340.0" font-size="10" text-anchor="end" dominant-baseline="middle" fill="currentColor">6</text>
+<line x1="60.0" y1="325.0" x2="300.0" y2="325.0" stroke="currentColor" stroke-width="0.6"/>
+<text x="52.0" y="325.0" font-size="10" text-anchor="end" dominant-baseline="middle" fill="currentColor">7</text>
+<text x="60.0" y="442.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<text x="75.0" y="442.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<text x="90.0" y="442.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<text x="105.0" y="442.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3</text>
+<text x="120.0" y="442.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4</text>
+<text x="135.0" y="442.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">5</text>
+<text x="150.0" y="442.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">6</text>
+<text x="165.0" y="442.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">7</text>
+<text x="255.0" y="442.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">ms</text>
+<polyline points="60.0,325.0 75.0,325.0 75.0,385.0 90.0,385.0 90.0,355.0 105.0,355.0 105.0,415.0 120.0,415.0 120.0,340.0 135.0,340.0 135.0,400.0 150.0,400.0 150.0,370.0 165.0,370.0 165.0,430.0 180.0,430.0 180.0,325.0 195.0,325.0 195.0,385.0 210.0,385.0 210.0,355.0 225.0,355.0 225.0,415.0 240.0,415.0 240.0,340.0 255.0,340.0 255.0,400.0 270.0,400.0 270.0,370.0 285.0,370.0 285.0,430.0 300.0,430.0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+</svg>

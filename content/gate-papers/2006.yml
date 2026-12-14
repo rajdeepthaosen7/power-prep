@@ -5,16 +5,14 @@
 # Figures are drawn from the original paper (gatehelp copy; figures/build_2006.py); each keeps its old word description as
 #   alt text. Q18's drawn options are shown in one figure and also kept in words. The gatehelp copy prints Q70's latching
 #   current as 50 A; 50 mA (this copy's value) is the one that gives the options.
-# Already in chapter files, so not here: Q5, Q10, Q14, Q25.
+# Already in chapter files, so not here: Q5, Q10, Q25 (and the engineering mathematics Q24 and Q27, in
+#   content/engineering-maths).
+# Written in Dec 2026 from two copies of the paper (this scan and the gatehelp copy): Q4, Q13, Q14, Q17, Q19, Q23, Q26,
+#   Q28-Q30, Q32, Q48, Q49, Q52, Q57-Q59, Q61, Q72. Q13 (denominator), Q30 (option C) and Q72 (connection type) are
+#   misprinted in our copies; each solution says what we read and why.
 # Left out:
-#   engineering mathematics Q22, Q24, Q27, Q76, Q77 (not in the APSC Paper I syllabus; also, in this copy Q22 and Q76
-#   have no correct option);
-#   Q4, Q17, Q19, Q28, Q29, Q30, Q32, Q48, Q49, Q52, Q57, Q59, Q61 (the figure or the drawn options cannot be carried
-#   safely in words); Q13 (the options are 3x3 matrices for a second-order system: misprinted); Q23 and Q26 (wording
-#   unclear in this copy); Q58 (the numbers give "active region", but the common answer is "saturation"; left out
-#   until we can check the paper); Q68 (which "reverse biased" period is meant is unclear); Q69 (the printed battery
-#   resistance does not give any option); Q72 (the connection type is cut off in this copy); Q85 (needs the duty ratio
-#   from the figure).
+#   Q22, Q76, Q77 (engineering mathematics: no option is correct as printed in any copy we have);
+#   Q68, Q69, Q85 (power electronics: written with the power electronics chapter).
 # 8085 questions are in the 8085 chapter (content/8085-microprocessor), so not here: Q63, Q64.
 # Also written in chapter files (from APSC papers or another GATE item), so removed here as repeats: Q37.
 paper: {source: GATE-2006, q_prefix: "", key_prefix: gate2006, title: "GATE EE 2006"}
@@ -91,6 +89,32 @@ questions:
       2. $V_{th} = 1\angle0° \times (1 + j) = \sqrt2\angle45°$ V.
 
       **Answer: (D).**
+  - n: "4"
+    marks: 1
+    type: MCQ
+    difficulty: 2
+    topic: em1-magnetic-circuit
+    status: REVIEWED
+    stem: |
+      The three limbed non ideal core shown in the figure has three windings with nominal inductances L each when
+      measured individually with a single phase AC source. The inductance of the windings as connected will be
+
+      ![A three-limbed core with a winding on each limb, marked R, Y and B. The tops of all three windings are joined to one line and the bottoms to another line, so the three windings are in parallel](fig:q-gate2006-4)
+    options:
+      - {label: A, md: 'very low', correct: true}
+      - {label: B, md: 'L/3'}
+      - {label: C, md: '3L'}
+      - {label: D, md: 'very high'}
+    solution: |
+      **Idea used:** inductance is large only when the flux of a winding has an iron path to come back through.
+
+      1. One winding alone: its flux goes up its own limb and comes back down through the other two limbs. The path is all iron, so the inductance is L.
+      2. As connected, the three windings are in parallel and wound the same way, so the same voltage drives the same upward flux in all three limbs at the same moment.
+      3. In a three-limbed core the three limb fluxes must add to zero (the flux of one limb can only return through the other two). Three equal upward fluxes cannot do that.
+      4. So the flux has to close through the air outside the core, a path of very high reluctance. Small flux for the applied voltage means a very low inductance.
+      5. This is the same reason a three-limbed core transformer has a low zero-sequence magnetizing reactance.
+
+      **Answer: (A).**
   - n: "6"
     marks: 1
     type: MCQ
@@ -217,6 +241,55 @@ questions:
       **Note:** the answer list in our copy says (B); that is a well-known wrong idea.
 
       **Answer: (D).**
+  - n: "13"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: ct7-model
+    status: REVIEWED
+    stem: |
+      For a system with the transfer function $H(s) = \dfrac{3(s-2)}{s^3 + 4s^2 - 2s + 1}$, the matrix A in the state
+      space form $\dot x = Ax + Bu$ is equal to
+    options:
+      - {label: A, md: '$\begin{bmatrix}1&0&0\\0&1&0\\-1&2&-4\end{bmatrix}$'}
+      - {label: B, md: '$\begin{bmatrix}0&1&0\\0&0&1\\-1&2&-4\end{bmatrix}$', correct: true}
+      - {label: C, md: '$\begin{bmatrix}0&1&0\\3&-2&1\\1&-2&4\end{bmatrix}$'}
+      - {label: D, md: '$\begin{bmatrix}1&0&0\\0&0&1\\-1&2&-4\end{bmatrix}$'}
+    solution: |
+      **Idea used:** phase-variable (controllable canonical) form. For a denominator $s^3 + a_2s^2 + a_1s + a_0$,
+      $A = \begin{bmatrix}0&1&0\\0&0&1\\-a_0&-a_1&-a_2\end{bmatrix}$.
+
+      1. Here $a_2 = 4$, $a_1 = -2$, $a_0 = 1$.
+      2. The last row is $[-a_0,\ -a_1,\ -a_2] = [-1,\ 2,\ -4]$; the rows above are $[0\ 1\ 0]$ and $[0\ 0\ 1]$.
+      3. Only (B) has this shape. (A) and (D) do not have the 1s just above the diagonal.
+
+      **Note:** our copies print the denominator as $4s^2 - 2s + 1$. That is second order and could not give a 3 × 3 matrix; every option's last row $[-1, 2, -4]$ fits $s^3 + 4s^2 - 2s + 1$, so the $s^3$ term was lost in printing.
+
+      **Answer: (B).**
+  - n: "14"
+    marks: 1
+    type: MCQ
+    difficulty: 2
+    topic: sg7-roc
+    status: REVIEWED
+    stem: |
+      A discrete real allpass system has a pole at $z = 2\angle 30°$: it, therefore
+    options:
+      - {label: A, md: 'also has a pole at $\tfrac12 \angle 30°$'}
+      - {label: B, md: 'has a constant phase response over the z-plane: $\arg|H(z)|$ = constant'}
+      - {label: C, md: 'is stable only, if it is anticausal', correct: true}
+      - {label: D, md: 'has a constant phase response over the unit circle: $\arg|H(e^{j\Omega})|$ = constant'}
+    solution: |
+      **Idea used:** an allpass system pairs each pole $p$ with a zero at $1/p^*$; it has constant **magnitude** (not phase) on the unit circle.
+
+      1. Pole at $2\angle30°$, so there is a **zero** at $\tfrac12\angle30°$, not a pole. (A) is wrong.
+      2. Allpass means $|H(e^{j\Omega})|$ is constant; the phase changes with Ω. (B) and (D) are wrong.
+      3. The pole has $|z| = 2 > 1$. A causal system would have the ROC $|z| > 2$, which leaves out the unit circle, so it would be unstable.
+      4. An anticausal system has the ROC $|z| < 2$, which contains the unit circle, so it is stable. Hence it is stable only if anticausal.
+
+      **Note:** the answer list in our copy says (D), but an allpass system has constant magnitude, not constant phase.
+
+      **Answer: (C).**
   - n: "15"
     marks: 1
     type: MCQ
@@ -267,6 +340,31 @@ questions:
       3. So $P = \tfrac12(5\bar i) + \tfrac12(-5\bar i) = 0$.
 
       **Answer: (A) 0 W.**
+  - n: "17"
+    marks: 1
+    type: MCQ
+    difficulty: 2
+    topic: ad5-diode-circuits
+    status: REVIEWED
+    stem: |
+      What are the states of the three ideal diodes of the circuit shown in figure?
+
+      ![A 10 V source with 1 Ω in series feeds node A. D1 goes from A down to ground (anode at A). D2 goes from A to node B (anode at A), with a 1 Ω resistor across D2. At node B: 1 Ω to ground, D3 from ground up to B (anode at ground), and a 5 A current source pushing current into B](fig:q-gate2006-17)
+    options:
+      - {label: A, md: 'D1 ON, D2 OFF, D3 OFF', correct: true}
+      - {label: B, md: 'D1 OFF, D2 ON, D3 OFF'}
+      - {label: C, md: 'D1 ON, D2 OFF, D3 ON'}
+      - {label: D, md: 'D1 OFF, D2 ON, D3 ON'}
+    solution: |
+      **Idea used:** guess the states, solve, then check every diode.
+
+      1. Guess D1 ON. Then node A is at 0 V, and the 10 V source pushes $10/1 = 10$ A into A.
+      2. Node B (D2, D3 off): the 5 A source feeds two 1 Ω paths, one to ground and one back to A (at 0 V). So $V_B = 5 \times (1 \parallel 1) = 2.5$ V.
+      3. Check D2: anode A = 0 V, cathode B = 2.5 V, reverse biased, so OFF. ✓
+      4. Check D3: anode at ground, cathode B = 2.5 V, reverse biased, so OFF. ✓
+      5. Check D1: it carries $10 + 2.5 = 12.5$ A in its forward direction, so ON. ✓
+
+      **Answer: (A).**
   - n: "18"
     marks: 1
     type: MCQ
@@ -292,6 +390,31 @@ questions:
       2. Above 50 Hz (to reach 1.5 × speed): V stays at rated 440 V, so the flux falls (field weakening, constant power region).
 
       **Note:** the answer list in our copy says (A), but the motor and inverter cannot take more than rated voltage.
+
+      **Answer: (D).**
+  - n: "19"
+    marks: 1
+    type: MCQ
+    difficulty: 2
+    topic: ad7-circuits
+    status: REVIEWED
+    stem: |
+      For a given sinusoidal input voltage, the voltage waveform at point P of the clamper circuit shown in figure will be
+      (the options are drawn in the figure)
+
+      ![Top: V_in in series with C goes to node X, which is the op-amp's inverting input and is also joined to the top line. The non-inverting input is grounded. A diode goes from the op-amp output P (anode) up to the top line. R_L goes from the top line to ground. Supplies +12 V and -12 V. The input is a sine wave. Below, four options for the voltage at P: (A) the sine shifted up so its lowest point touches 0; (B) the sine shifted down so its highest point touches 0; (C) +12 V with short dips to -0.7 V; (D) -12 V with short pulses up to +0.7 V](fig:q-gate2006-19)
+    options:
+      - {label: A, md: 'the input sine shifted up so that its lowest point touches 0 V'}
+      - {label: B, md: 'the input sine shifted down so that its highest point touches 0 V'}
+      - {label: C, md: '+12 V, with short dips down to −0.7 V'}
+      - {label: D, md: '−12 V, with short pulses up to +0.7 V', correct: true}
+    solution: |
+      **Idea used:** this is a precision (op-amp) clamper. Look at the op-amp **output** P, not the load voltage.
+
+      1. The op-amp compares node X (− input) with 0 V (+ input). Whenever X is above 0, the output swings to −12 V. The diode then has its anode at −12 V and its cathode at X > 0, so it is OFF.
+      2. Near each negative peak of the input, X tries to go below 0. The output rises until the diode just conducts and tops up C, holding X at 0. At that moment $P = X + 0.7 \approx +0.7$ V.
+      3. So P sits at −12 V for most of the cycle, with short pulses up to +0.7 V at the negative peaks.
+      4. The load voltage (node X) is the sine shifted up with its lowest point at 0, which is drawing (A); that is not point P.
 
       **Answer: (D).**
   - n: "20"
@@ -341,6 +464,130 @@ questions:
       2. Check (A): $y[-1] = -h[0] = -1$ ✓; $y[0] = -h[1] + 2h[0] = 1 + 2 = 3$ ✓; $y[1] = -h[2] + 2h[1] = 1 - 2 = -1$ ✓; $y[2] = 2h[2] = -2$ ✓.
 
       **Answer: (A).**
+  - n: "23"
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: sg7-transform
+    status: REVIEWED
+    stem: |
+      The discrete-time signal $x[n] \leftrightarrow X(z) = \displaystyle\sum_{n=0}^{\infty} \frac{3^n}{2+n} z^{2n}$, where
+      $\leftrightarrow$ denotes a transform-pair relationship, is orthogonal to the signal
+    options:
+      - {label: A, md: '$y_1[n] \leftrightarrow Y_1(z) = \sum_{n=0}^{\infty} \left(\tfrac23\right)^n z^{-n}$'}
+      - {label: B, md: '$y_2[n] \leftrightarrow Y_2(z) = \sum_{n=0}^{\infty} (5^n - n) z^{-(2n+1)}$', correct: true}
+      - {label: C, md: '$y_3[n] \leftrightarrow Y_3(z) = \sum_{n=-\infty}^{\infty} 2^{-|n|} z^{-n}$'}
+      - {label: D, md: '$y_4[n] \leftrightarrow Y_4(z) = 2z^{-4} + 3z^{-2} + 1$'}
+    solution: |
+      **Idea used:** in $X(z) = \sum x[k]z^{-k}$, the power of $z$ tells where the sample sits. Two signals are orthogonal when $\sum_k x[k]y[k] = 0$.
+
+      1. $z^{2n} = z^{-k}$ with $k = -2n$. So $x[k]$ is non-zero only at $k = 0, -2, -4, \dots$, with $x[0] = \tfrac12$.
+      2. (B): $z^{-(2n+1)}$ puts $y_2$ only at $k = 1, 3, 5, \dots$ (odd, positive). No sample of $x$ sits there, so $\sum x[k]y_2[k] = 0$. Orthogonal.
+      3. (A): $y_1$ sits at $k = 0, 1, 2, \dots$; it meets $x$ at $k = 0$: sum $= \tfrac12 \times 1 \ne 0$.
+      4. (D): $y_4$ sits at $k = 0, 2, 4$; it meets $x$ at $k = 0$: sum $= \tfrac12 \ne 0$.
+      5. (C): $y_3$ is non-zero everywhere and positive, so the sum is positive.
+
+      **Answer: (B).**
+  - n: "26"
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: sg2-causality-stability
+    status: REVIEWED
+    stem: |
+      The running integrator, given by $y(t) = \displaystyle\int_{-\infty}^{t} x(t')\,dt'$
+    options:
+      - {label: A, md: 'has no finite singularities in its double sided Laplace Transform Y(s)'}
+      - {label: B, md: 'produces a bounded output for every causal bounded input'}
+      - {label: C, md: 'produces a bounded output for every anticausal bounded input'}
+      - {label: D, md: 'has no finite zeroes in its double sided Laplace Transform Y(s)', correct: true}
+    solution: |
+      **Idea used:** the running integrator is the system with transfer function $H(s) = 1/s$ (Y(s) in the options means this system function).
+
+      1. (A) is false: $1/s$ has a pole at $s = 0$, a finite singularity.
+      2. (B) is false: the unit step $u(t)$ is causal and bounded, but the output is the ramp $t\,u(t)$, which grows without limit.
+      3. (C) is false: $x(t) = u(-t)$ (equal to 1 for all $t \le 0$) is anticausal and bounded, but $\int_{-\infty}^{t} 1\,dt'$ is infinite.
+      4. (D) is true: $1/s$ has no zero anywhere in the finite s-plane (its only zero is at $s = \infty$).
+
+      **Note:** some answer lists give (B), but the step input shows the integrator is not BIBO stable.
+
+      **Answer: (D).**
+  - n: "28"
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: ec4-dependent
+    status: REVIEWED
+    stem: |
+      The parameters of the circuit shown in the figure are $R_i = 1$ MΩ, $R_o = 10$ Ω, $A = 10^6$ V/V. If $V_i = 1$ μV,
+      then output voltage, input impedance and output impedance respectively are
+
+      ![R_i is in the top line from the input terminal to the + end of v_i; the two input terminals are otherwise left open, and v_i is the voltage across them. A dependent voltage source A v_i, in series with R_o, feeds the output terminals; the bottom line is common](fig:q-gate2006-28)
+    options:
+      - {label: A, md: '1 V, ∞, 10 Ω', correct: true}
+      - {label: B, md: '1 V, 0, 10 Ω'}
+      - {label: C, md: '1 V, 0, ∞'}
+      - {label: D, md: '10 V, ∞, 10 Ω'}
+    solution: |
+      **Idea used:** read the input side as an open circuit: no current can flow through $R_i$.
+
+      1. Output (open circuit, no current in $R_o$): $V_o = A v_i = 10^6 \times 10^{-6} = 1$ V.
+      2. Input impedance: $R_i$ leads to an open end, so no current flows for any input voltage. Input impedance $= \infty$.
+      3. Output impedance: switch off the input ($v_i = 0$), so the dependent source is 0; looking in from the output we see only $R_o = 10$ Ω.
+
+      **Answer: (A).**
+  - n: "29"
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: ec3-nodal
+    status: REVIEWED
+    stem: |
+      In the circuit shown in the figure, the current source $I = 1$ A, voltage source $V = 5$ V,
+      $R_1 = R_2 = R_3 = 1$ Ω, $L_1 = L_2 = L_3 = 1$ H, $C_1 = C_2 = 1$ F. The currents (in A) through $R_3$ and through
+      the voltage source V respectively will be
+
+      ![On the left, current source I (pointing up) with L1 above it. Along the top, R1 then R2. After R1, a branch of C1 over L2 goes down to the bottom line. After R2 the right node has three branches to the bottom line: L3 over R3, C2, and the voltage source V (+ at the top)](fig:q-gate2006-29)
+    options:
+      - {label: A, md: '1, 4'}
+      - {label: B, md: '5, 1'}
+      - {label: C, md: '5, 2'}
+      - {label: D, md: '5, 4', correct: true}
+    solution: |
+      **Idea used:** both sources are dc, so in the steady state every inductor is a short and every capacitor is open.
+
+      1. The $C_1$–$L_2$ branch and $C_2$ carry no current (capacitors open).
+      2. The right node is held at 5 V by the source V. With $L_3$ shorted, $R_3$ has 5 V across it: current $= 5/1 = 5$ A.
+      3. The current source sends its 1 A through $L_1$, $R_1$ and $R_2$ into the right node.
+      4. Current balance at the right node: $1 + I_V = 5$, so the voltage source supplies $I_V = 4$ A.
+
+      **Answer: (D).**
+  - n: "30"
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ec10-parameters
+    status: REVIEWED
+    stem: |
+      The parameter type and the matrix representation of the relevant two port parameters that describe the circuit
+      shown are
+
+      ![Port 1 on the left: the top line from terminal 1 stops short, so port 1 is open. Port 2 on the right: its top terminal is joined straight down to the common bottom line, so port 2 is shorted](fig:q-gate2006-30)
+    options:
+      - {label: A, md: 'z parameters, $\begin{bmatrix}0&0\\0&0\end{bmatrix}$'}
+      - {label: B, md: 'h parameters, $\begin{bmatrix}1&0\\0&1\end{bmatrix}$'}
+      - {label: C, md: 'g parameters, $\begin{bmatrix}0&0\\0&0\end{bmatrix}$', correct: true}
+      - {label: D, md: 'z parameters, $\begin{bmatrix}1&0\\0&1\end{bmatrix}$'}
+    solution: |
+      **Idea used:** pick the parameter set whose **outputs** are the quantities the circuit fixes. Here $I_1 = 0$ always (port 1 open) and $V_2 = 0$ always (port 2 shorted).
+
+      1. g parameters: $I_1 = g_{11}V_1 + g_{12}I_2$ and $V_2 = g_{21}V_1 + g_{22}I_2$.
+      2. Since $I_1 = 0$ and $V_2 = 0$ for any $V_1$ and $I_2$, all four g parameters are 0: $\begin{bmatrix}0&0\\0&0\end{bmatrix}$.
+      3. z and h parameters do not exist here: they would need $V_1$ as an output, but $V_1$ can be anything while $I_1 = 0$.
+
+      **Note:** our copies print (C) as "h parameters"; with h parameters no option is correct. Another copy of the paper prints "g parameters", which we use.
+
+      **Answer: (C).**
   - n: "31"
     marks: 2
     type: MCQ
@@ -366,6 +613,33 @@ questions:
       2. (3) is false: Maxwell's divergence equations are $\nabla \cdot \vec D = \rho$ and $\nabla \cdot \vec B = 0$.
 
       **Answer: (D).**
+  - n: "32"
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ec7-series
+    status: REVIEWED
+    stem: |
+      The circuit shown in the figure is energized by a sinusoidal voltage source $V_1$ at a frequency which causes
+      resonance with a current of I. The phasor diagram which is applicable to this circuit is (the options are drawn in
+      the figure)
+
+      ![Top left: the circuit. The source V1 with a resistor above it (current I) on the left; a middle branch of R, L and C in series. V2 is measured across the middle branch, V1 across the source and V_C across C. Then the four phasor options: (A) I, V2 and V1 all along one horizontal line, with V_C pointing straight down; (B) and (C) triangles of phasors with V_C slanting; (D) V1 and V2 straight up, I horizontal and V_C straight down](fig:q-gate2006-32)
+    options:
+      - {label: A, md: 'I, $V_2$ and $V_1$ all in phase along one line ($V_1$ the longest), with $V_C$ at 90° behind them', correct: true}
+      - {label: B, md: 'a triangle with $V_1$ horizontal, $V_2$ and I slanting upward and $V_C$ slanting down'}
+      - {label: C, md: 'a triangle with $V_1$ horizontal, $V_2$ and I slanting downward and $V_C$ slanting up'}
+      - {label: D, md: '$V_1$ and $V_2$ along +90°, I along 0° and $V_C$ along −90°'}
+    solution: |
+      **Idea used:** at resonance the L and C voltages cancel, so the R–L–C branch acts like a pure resistance.
+
+      1. The source, the left resistor and the R–L–C branch are all in series, carrying I.
+      2. At resonance $V_2 = I R_{mid}$, in phase with I.
+      3. $V_1 = I R_{left} + V_2$, also in phase with I and longer than $V_2$.
+      4. $V_C = I/(j\omega C)$ lags I by 90°.
+      5. That is drawing (A): I, $V_2$, $V_1$ on one line and $V_C$ at right angles behind.
+
+      **Answer: (A).**
   - n: "33"
     marks: 2
     type: MCQ
@@ -692,6 +966,57 @@ questions:
       2. GS usually works from a flat start (all 1∠0°); needing a **good initial guess** is a weakness of NR, not GS. So (D) is the incorrect statement.
 
       **Answer: (D).**
+  - n: "48"
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ct5-bode
+    status: REVIEWED
+    stem: |
+      The Bode magnitude plot of $H(j\omega) = \dfrac{10^4(1 + j\omega)}{(10 + j\omega)(100 + j\omega)^2}$ is (the options
+      are drawn in the figure)
+
+      ![Four Bode magnitude graphs, |H| in dB against log ω, with marks from -1 to +3 and from -40 to 40 dB. (A) flat at -20 dB up to 0, rising to 0 dB at +1, flat to +2, then falling steeply. (B) flat at +20 dB up to 0, falling to 0 dB at +1, flat to +2, then falling steeply. (C) like (B) but rising steeply after +2. (D) 0 dB up to 0, falling to -20 dB at +1, flat to +2, then rising steeply](fig:q-gate2006-48)
+    options:
+      - {label: A, md: 'flat at −20 dB up to log ω = 0, rising to 0 dB at +1, flat to +2, then falling steeply', correct: true}
+      - {label: B, md: 'flat at +20 dB up to 0, falling to 0 dB at +1, flat to +2, then falling steeply'}
+      - {label: C, md: 'flat at +20 dB up to 0, falling to 0 dB at +1, flat to +2, then rising steeply'}
+      - {label: D, md: 'flat at 0 dB up to 0, falling to −20 dB at +1, flat to +2, then rising steeply'}
+    solution: |
+      **Idea used:** start from the low-frequency level, then change the slope at each corner.
+
+      1. Low frequency: $|H| = \dfrac{10^4}{10 \times 100^2} = 0.1$, which is −20 dB.
+      2. Zero at ω = 1 (log ω = 0): slope becomes +20 dB/decade, so the curve rises to 0 dB at log ω = 1.
+      3. Pole at ω = 10 (log ω = 1): slope back to 0, flat at 0 dB.
+      4. Double pole at ω = 100 (log ω = 2): slope −40 dB/decade, falling.
+      5. Only (A) has this shape.
+
+      **Answer: (A).**
+  - n: "49"
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ct4-rules
+    status: REVIEWED
+    stem: |
+      A closed-loop system has the characteristic function $(s^2 - 4)(s + 1) + K(s - 1) = 0$. Its root locus plot
+      against K is (the options are drawn in the figure)
+
+      ![Four root locus sketches. (A) and (B): poles at -2, -1 and +2, zero at +1; branches on the real axis between -2 and -1 that break away and go straight up and down, and a branch from +2 to +1. (A) also draws arrows on the real axis left of -2, between -1 and 0 and right of +2; (B) has no locus there. (C) and (D): a zero at -1 and poles at -2, +1 and +2, with branches breaking away between +1 and +2](fig:q-gate2006-49)
+    options:
+      - {label: A, md: 'poles −2, −1, +2 and zero +1, with locus on (−2, −1) and (+1, +2) and also on (−∞, −2), (−1, 0) and (+2, ∞)'}
+      - {label: B, md: 'poles −2, −1, +2 and zero +1, with locus only on (−2, −1), breaking away vertically, and on (+1, +2)', correct: true}
+      - {label: C, md: 'zero −1, poles −2, +1, +2, branches breaking away between +1 and +2'}
+      - {label: D, md: 'zero −1, poles −2, +1, +2, branches breaking away between +1 and +2 (other arrows)'}
+    solution: |
+      **Idea used:** write it as $1 + K\,G(s) = 0$ and use the root locus rules.
+
+      1. $G(s) = \dfrac{s - 1}{(s - 2)(s + 2)(s + 1)}$: poles at +2, −2, −1; zero at +1. So (C) and (D), with the zero at −1, are out.
+      2. Real-axis locus: a point is on it if the number of poles and zeros to its right is odd. That gives (+1, +2) and (−2, −1) only. (A) wrongly adds (−∞, −2), (−1, 0) and (+2, ∞).
+      3. Two branches go to infinity (3 poles − 1 zero), along ±90°, centred at $\sigma = \dfrac{(2 - 2 - 1) - (1)}{2} = -1$.
+      4. So the branches from −2 and −1 meet, break away and go straight up and down; the branch from +2 ends at the zero +1. That is (B).
+
+      **Answer: (B).**
   - n: "50"
     marks: 2
     type: MCQ
@@ -737,6 +1062,31 @@ questions:
       **Quick check:** $F(-1) = -1 - 3 - 5 - 7 - 4 + 20 = 0$ ✓.
 
       **Answer: (C).**
+  - n: "52"
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ct5-nyquist
+    status: REVIEWED
+    stem: |
+      Consider the following Nyquist plots of loop transfer functions over ω = 0 to ω = ∞. Which of these plots
+      represents a stable closed loop system?
+
+      ![Four Nyquist plots, each ending at the origin at ω = ∞, with -1 marked on the real axis. (1) comes up from below, crosses the negative real axis between -1 and 0, and curls into the origin. (2) comes down from above, goes round -1 and into the origin. (3) comes up from below-left, crosses the negative real axis to the left of -1, and curls over into the origin. (4) like (3), crossing to the left of -1, then dipping just below the axis near -1 before reaching the origin](fig:q-gate2006-52)
+    options:
+      - {label: A, md: '(1) only', correct: true}
+      - {label: B, md: 'all, except (1)'}
+      - {label: C, md: 'all, except (3)'}
+      - {label: D, md: '(1) and (2) only'}
+    solution: |
+      **Idea used:** for an open-loop stable system, the closed loop is stable when the Nyquist plot does not enclose the point −1.
+
+      1. (1) crosses the negative real axis between −1 and 0, so −1 stays outside: stable (gain margin above 1).
+      2. (2) goes round −1: encircled, unstable.
+      3. (3) and (4) cross the negative real axis to the left of −1, so −1 is enclosed: unstable.
+      4. Only plot (1) is stable.
+
+      **Answer: (A).**
   - n: "53"
     marks: 2
     type: MCQ
@@ -823,6 +1173,86 @@ questions:
       1. $R_1R_4 = R_2R_3$, so $R_1 = R_2R_3/R_4$.
 
       **Answer: (B).**
+  - n: "57"
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ad5-diode-circuits
+    status: REVIEWED
+    stem: |
+      Assuming the diodes $D_1$ and $D_2$ of the circuit shown in figure to be ideal ones, the transfer characteristics
+      of the circuit will be (the options are drawn in the figure)
+
+      ![Top: V_i feeds D1 (anode at V_i) to the output line V_o. From V_o to the bottom line: 2 Ω in series with a 10 V cell (+ at the top); and D2 with its anode on a 5 V cell (+ at the top) and its cathode at V_o. R_L = ∞. Below, four graphs of V_o against V_i: (A) flat at 10 up to V_i = 10, then rising with slope 1; (B) flat at 5 up to 5, then rising; (C) flat at 5 up to 5, rising, then flat at 10 from V_i = 10; (D) a line through the origin up to 10 at V_i = 10, then flat at 10](fig:q-gate2006-57)
+    options:
+      - {label: A, md: '$V_o = 10$ V for $V_i < 10$ V, and $V_o = V_i$ above', correct: true}
+      - {label: B, md: '$V_o = 5$ V for $V_i < 5$ V, and $V_o = V_i$ above'}
+      - {label: C, md: '$V_o = 5$ V below 5 V, $V_o = V_i$ from 5 to 10 V, and 10 V above'}
+      - {label: D, md: '$V_o = V_i$ up to 10 V, and 10 V above'}
+    solution: |
+      **Idea used:** with $R_L = \infty$, the output node is set by whichever source can push current into it.
+
+      1. With D1 off, no current flows in the 2 Ω, so $V_o$ = the 10 V cell = 10 V.
+      2. D2 then has 5 V on its anode and 10 V on its cathode: OFF. It never conducts, because $V_o$ never falls below 10 V.
+      3. D1 stays off while $V_i < 10$ V, so $V_o = 10$ V.
+      4. For $V_i > 10$ V, D1 conducts (ideal), so $V_o = V_i$ (current flows through 2 Ω into the 10 V cell).
+      5. That is flat at 10 V, then slope 1: drawing (A).
+
+      **Answer: (A).**
+  - n: "58"
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ad6-bjt
+    status: REVIEWED
+    stem: |
+      Consider the circuit shown in figure. If the β of the transistor is 30 and $I_{CBO}$ is 20 nA and the input
+      voltage is +5 V, then transistor would be operating in
+
+      ![V_i goes through 15 kΩ to the base of transistor Q; 100 kΩ goes from the base to -12 V; the collector goes through 2.2 kΩ to +12 V; the emitter is grounded](fig:q-gate2006-58)
+    options:
+      - {label: A, md: 'saturation region'}
+      - {label: B, md: 'active region', correct: true}
+      - {label: C, md: 'breakdown region'}
+      - {label: D, md: 'cut-off region'}
+    solution: |
+      **Idea used:** compare the base current with the base current needed to saturate.
+
+      1. Thevenin at the base: $V_{th} = 5 - \dfrac{15}{115}(5 + 12) = 2.78$ V, $R_{th} = 15 \parallel 100 = 13.0$ kΩ.
+      2. With $V_{BE} = 0.7$ V: $I_B = \dfrac{2.78 - 0.7}{13.0\text{ k}} = 0.16$ mA. ($I_{CBO}$ adds only $(\beta + 1) \times 20$ nA ≈ 0.6 μA.)
+      3. Saturation needs $I_{C,sat} = \dfrac{12 - 0.2}{2.2\text{ k}} = 5.36$ mA, so $I_{B,sat} = 5.36/30 = 0.18$ mA.
+      4. $0.16 < 0.18$ mA, so the transistor is in the active region: $I_C = 4.8$ mA, $V_{CE} \approx 1.5$ V.
+
+      **Note:** some answer lists give (A) saturation; that comes from ignoring $V_{BE}$ ($I_B = 2.78/13.0 = 0.21$ mA). With the usual 0.7 V it is active, but only just.
+
+      **Answer: (B).**
+  - n: "59"
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ad7-filters-oscillators
+    status: REVIEWED
+    stem: |
+      A relaxation oscillator is made using OPAMP as shown in figure. The supply voltages of the OPAMP are ±12 V. The
+      voltage waveform at point P will be (the options are drawn in the figure)
+
+      ![Top: C goes from the inverting input to ground. Between the output and the inverting input are R1 with a diode and R2 with a diode facing the other way. P is the non-inverting input, with 10 kΩ to ground. Between the output and P: 2 kΩ with a diode that conducts when the output is negative, and 10 kΩ with a diode that conducts when the output is positive. Below, four options for the voltage at P: (A) a square wave between +6 V and -10 V; (B) a square wave between +10 V and -6 V; (C) rising and falling exponential curves between +6 V and -10 V; (D) the same curves between +10 V and -6 V](fig:q-gate2006-59)
+    options:
+      - {label: A, md: 'a square wave between +6 V and −10 V', correct: true}
+      - {label: B, md: 'a square wave between +10 V and −6 V'}
+      - {label: C, md: 'exponential rises and falls between +6 V and −10 V'}
+      - {label: D, md: 'exponential rises and falls between +10 V and −6 V'}
+    solution: |
+      **Idea used:** P is the feedback (threshold) point. It follows the op-amp output through a divider, so it jumps when the output jumps.
+
+      1. Output at +12 V: only the diode with the 10 kΩ conducts. Divider 10 kΩ and 10 kΩ: $V_P = 12 \times \tfrac{10}{20} = +6$ V.
+      2. Output at −12 V: only the diode with the 2 kΩ conducts. Divider 2 kΩ and 10 kΩ: $V_P = -12 \times \tfrac{10}{12} = -10$ V.
+      3. The output is a square wave, so P is a square wave between +6 V and −10 V.
+      4. The capacitor voltage (− input) is the one that rises and falls exponentially between these two levels; that is drawing (C), but it is not point P.
+
+      **Note:** some answer lists give (C); that describes the capacitor, not point P.
+
+      **Answer: (A).**
   - n: "60"
     marks: 2
     type: MCQ
@@ -844,6 +1274,32 @@ questions:
 
       1. $Q_1$'s base sits at about $0.7 + 0.7 = 1.4$ V (two junctions to ground), below the 3 V emitter: base-emitter reverse biased, base-collector forward biased. This is **reverse active**.
       2. The current through 4 kΩ goes into $Q_2$'s base, so $Q_2$ is **ON** (saturated) and the output is LOW, as a NOT gate should be.
+
+      **Answer: (C).**
+  - n: "61"
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ad4-converters
+    status: REVIEWED
+    stem: |
+      A student has made a 3-bit binary down counter and connected to the R-2R ladder type DAC [Gain = (−1 kΩ/2R)] as
+      shown in figure to generate a staircase waveform. The output achieved is different as shown in figure. What could
+      be the possible cause of this error?
+
+      ![Top: a 1 kHz clock drives a 3-bit counter whose three outputs go to the three 2R legs of an R-2R ladder; the ladder feeds an op-amp with 1 kΩ feedback (non-inverting input to ground through 10 kΩ), output V_o. Below: the output seen, in 1 ms steps: 7, 3, 5, 1, 6, 2, 4, 0, then again 7, 3, 5, 1, 6, 2, 4](fig:q-gate2006-61)
+    options:
+      - {label: A, md: 'The resistance values are incorrect'}
+      - {label: B, md: 'The counter is not working properly'}
+      - {label: C, md: 'The connection from the counter to DAC is not proper', correct: true}
+      - {label: D, md: 'The R and 2R resistances are interchanged'}
+    solution: |
+      **Idea used:** write the expected and the seen outputs in binary and compare.
+
+      1. A down counter should give 7, 6, 5, 4, 3, 2, 1, 0.
+      2. The output seen is 7, 3, 5, 1, 6, 2, 4, 0.
+      3. In binary: 6 = 110 shows as 011 = 3; 4 = 100 shows as 001 = 1; 3 = 011 shows as 110 = 6; 1 = 001 shows as 100 = 4. Each value is the right count with its **bits in reverse order**.
+      4. The counter is counting correctly and the ladder gives clean levels 0 to 7; only the MSB and LSB wires are swapped. So the connection from the counter to the DAC is wrong.
 
       **Answer: (C).**
   - n: "62"
@@ -992,6 +1448,33 @@ questions:
       4. $E_{ph} = 4.44 \times 50 \times 160 \times 0.025 \times 0.958 \times 0.951 = 809$ V; $E_L = \sqrt3 \times 809 = 1401$ V.
 
       **Answer: (C) 1400.**
+  - n: "72"
+    marks: 2
+    type: MCQ
+    difficulty: 3
+    topic: em5-windings
+    status: REVIEWED
+    stem: |
+      A 4 pole, 50 Hz synchronous generator has 48 slots in which a double layer winding is housed. Each coil has 10 turns
+      and is short pitched by an angle of 36° electrical. The fundamental flux per pole is 0.025 Wb. The line-to-line
+      induced emf (in volts), for a two phase connection is approximately
+    options:
+      - {label: A, md: '1143'}
+      - {label: B, md: '1332'}
+      - {label: C, md: '1617', correct: true}
+      - {label: D, md: '1791'}
+    solution: |
+      **Idea used:** same machine as Q71, but now the 48 coils are shared between 2 phases.
+
+      1. Slots per pole per phase $q = 48/(4 \times 2) = 6$; slot angle $= 180° \times 4/48 = 15°$.
+      2. $k_d = \dfrac{\sin(6 \times 7.5°)}{6\sin7.5°} = \dfrac{0.707}{0.783} = 0.903$; $k_p = \cos18° = 0.951$.
+      3. Double layer: 48 coils × 10 turns = 480 turns, so $N_{ph} = 480/2 = 240$.
+      4. $E_{ph} = 4.44 \times 50 \times 240 \times 0.025 \times 0.903 \times 0.951 = 1144$ V. That is option (A), a phase value.
+      5. In a two-phase system the two phase voltages are 90° apart, so line-to-line $= \sqrt2 \times 1144 = 1617$ V.
+
+      **Note:** the wording of the connection type is not clear in our copies; Q71 already asks the three-phase value (1400 V), and only a two-phase connection gives any of these options. Some answer lists give (A) 1143, which is the phase emf, not the line-to-line emf.
+
+      **Answer: (C).**
   - n: "73"
     marks: 2
     type: MCQ

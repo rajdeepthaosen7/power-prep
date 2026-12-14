@@ -10,7 +10,8 @@ import org.springframework.stereotype.Repository;
 class JdbcBankRepository implements BankRepository {
     /**
      * Every row of the bank: questions in the portal (not RETIRED) and, as MISSING rows, the bank_gap entries no
-     * question_source row matches. {@code first_year}/{@code first_key} order rows by the earliest paper.
+     * question_source row matches. A gap whose question is now written is simply ignored (its reason no longer shows),
+     * so writing a question updates the bank by itself. {@code first_year}/{@code first_key} order rows by the earliest paper.
      */
     private static final String ROWS = """
             WITH src AS (
@@ -22,6 +23,7 @@ class JdbcBankRepository implements BankRepository {
             gap_of AS (
               SELECT DISTINCT ON (qs.question_id) qs.question_id, g.why, g.reason
               FROM bank_gap g JOIN question_source qs ON qs.source_id = g.source_id AND qs.q_no = g.q_no
+              JOIN question gq ON gq.id = qs.question_id AND gq.status <> 'READY'
               ORDER BY qs.question_id, g.why),
             bank AS (
               SELECT q.id, q.num,

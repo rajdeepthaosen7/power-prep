@@ -149,8 +149,9 @@ by writing the questions in chapter YAML with their GATE `sources`.
   Keep a list of what is dumped and what is still to be processed: `DUMP.md`. The owner's open items live in `TODO.md`.
 - Question bank (owner, 14 Dec 2026: "one bucket with question IDs, tags and sources"): `content/bank/bank.yml` says
   where our copy of each paper is kept and, for every question of a paper that is not written, why
-  (`python3 content/tools/build_bank.py` -> `R__content_zzzzz_bank.sql`; tables `bank_paper`, `bank_gap`). When a gap
-  is written, delete its row (BankCheckTest fails otherwise). API: `GET /api/bank/questions` (filters subject, chapter,
+  (`python3 content/tools/build_bank.py` -> `R__content_zzzzz_bank.sql`; tables `bank_paper`, `bank_gap`). A gap whose
+  question is written (status READY) is ignored, so writing a question updates the bank by itself; deleting the gap
+  row is tidy but not required. API: `GET /api/bank/questions` (filters subject, chapter,
   exam, source, year, marks, status WRITTEN/LISTED/MISSING, origin, q = words or Q482), `/api/bank/dashboard`,
   `/api/bank/filters` (package `bank`). To find a question in the background, query these (or the DB) by tag/ID
   instead of reading PDFs again.

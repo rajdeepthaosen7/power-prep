@@ -1,10 +1,37 @@
 # Vector calculus PYQs, part 2: line integrals, flux and the divergence theorem, Green's and Stokes' theorems (Dec 2026).
-# GATE EE 2007-2026. Exam questions keep their original wording.
+# GATE EE 2006-2026. Exam questions keep their original wording.
 # status: OFFICIAL_KEY = agrees with the official key printed in our copy of the paper;
 # UNVERIFIED = solved by us and checked by calculation (no official key in our copy of that paper).
 # GATE 2016 S2-Q9 and S2-Q31 moved here from content/gate-papers/2016-set2.yml (same keys), now that their chapter is written.
+# GATE 2006 Q24 added Dec 2026 (it was left out of content/gate-papers/2006.yml).
 
 # ---------------- Line integrals ----------------
+
+- key: gate-2006-24
+  topic: vec-line-integrals
+  sources: [{code: GATE-2006, q: "24", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    A surface $S(x, y) = 2x + 5y - 3$ is integrated once over a path consisting of the points that satisfy $(x + 1)^2 + (y - 1)^2 = \sqrt{2}$. The integral evaluates to
+  options:
+    - {label: A, md: '$17\sqrt{2}$'}
+    - {label: B, md: '$17/\sqrt{2}$'}
+    - {label: C, md: '$\sqrt{2}/17$'}
+    - {label: D, md: '0', correct: true}
+  solution: |
+    **Idea:** the path is a circle with centre $(-1, 1)$. Going once round a circle, a straight-line (linear) function like $S$ averages out to its value at the centre, because each point is balanced by the opposite point. So the integral is $S(\text{centre}) \times (\text{length of the circle})$. See *Line integrals*.
+
+    **Steps:**
+    - Radius: $r^2 = \sqrt{2}$, so $r = 2^{1/4}$. Put $x = -1 + r\cos\theta$, $y = 1 + r\sin\theta$, and $ds = r\,d\theta$.
+    - Then $S = 2(-1 + r\cos\theta) + 5(1 + r\sin\theta) - 3 = 0 + 2r\cos\theta + 5r\sin\theta$.
+    - The constant part is $S(-1, 1) = -2 + 5 - 3 = 0$.
+    - $\int_0^{2\pi} (2r\cos\theta + 5r\sin\theta)\,r\,d\theta = 0$, since $\cos\theta$ and $\sin\theta$ each add up to zero over a full turn.
+    - So the integral is 0. **(D)**.
+
+    **Trap:** the publisher's answer list gives (A). Every non-zero option assumes $S$ is not zero at the centre, but $2(-1) + 5(1) - 3 = 0$, so nothing is left after the $\cos$ and $\sin$ parts cancel.
 
 - key: gate-2013-24
   topic: vec-line-integrals

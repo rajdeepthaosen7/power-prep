@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" viewBox="0 0 360 230">
+<rect x="60.0" y="65.0" width="240.0" height="110.0" fill="none" stroke="currentColor" stroke-width="2"/>
+<rect x="95.0" y="93.0" width="66.0" height="54.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<rect x="199.0" y="93.0" width="66.0" height="54.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<rect x="49.0" y="100.0" width="22.0" height="40.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<line x1="49.0" y1="108.0" x2="71.0" y2="108.0" stroke="currentColor" stroke-width="1"/>
+<line x1="49.0" y1="116.0" x2="71.0" y2="116.0" stroke="currentColor" stroke-width="1"/>
+<line x1="49.0" y1="124.0" x2="71.0" y2="124.0" stroke="currentColor" stroke-width="1"/>
+<line x1="49.0" y1="132.0" x2="71.0" y2="132.0" stroke="currentColor" stroke-width="1"/>
+<line x1="52.0" y1="100.0" x2="52.0" y2="30.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="68.0" y1="140.0" x2="68.0" y2="210.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="52.0" cy="30.0" r="3" fill="currentColor"/>
+<circle cx="68.0" cy="210.0" r="3" fill="currentColor"/>
+<text x="60.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">R</text>
+<rect x="169.0" y="100.0" width="22.0" height="40.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<line x1="169.0" y1="108.0" x2="191.0" y2="108.0" stroke="currentColor" stroke-width="1"/>
+<line x1="169.0" y1="116.0" x2="191.0" y2="116.0" stroke="currentColor" stroke-width="1"/>
+<line x1="169.0" y1="124.0" x2="191.0" y2="124.0" stroke="currentColor" stroke-width="1"/>
+<line x1="169.0" y1="132.0" x2="191.0" y2="132.0" stroke="currentColor" stroke-width="1"/>
+<line x1="172.0" y1="100.0" x2="172.0" y2="30.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="188.0" y1="140.0" x2="188.0" y2="210.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="172.0" cy="30.0" r="3" fill="currentColor"/>
+<circle cx="188.0" cy="210.0" r="3" fill="currentColor"/>
+<text x="180.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Y</text>
+<rect x="289.0" y="100.0" width="22.0" height="40.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<line x1="289.0" y1="108.0" x2="311.0" y2="108.0" stroke="currentColor" stroke-width="1"/>
+<line x1="289.0" y1="116.0" x2="311.0" y2="116.0" stroke="currentColor" stroke-width="1"/>
+<line x1="289.0" y1="124.0" x2="311.0" y2="124.0" stroke="currentColor" stroke-width="1"/>
+<line x1="289.0" y1="132.0" x2="311.0" y2="132.0" stroke="currentColor" stroke-width="1"/>
+<line x1="292.0" y1="100.0" x2="292.0" y2="30.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="308.0" y1="140.0" x2="308.0" y2="210.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="292.0" cy="30.0" r="3" fill="currentColor"/>
+<circle cx="308.0" cy="210.0" r="3" fill="currentColor"/>
+<text x="300.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B</text>
+<line x1="30.0" y1="30.0" x2="330.0" y2="30.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="30.0" y1="210.0" x2="330.0" y2="210.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="30.0" cy="30.0" r="3" fill="currentColor"/>
+<circle cx="330.0" cy="30.0" r="3" fill="currentColor"/>
+<circle cx="30.0" cy="210.0" r="3" fill="currentColor"/>
+<circle cx="330.0" cy="210.0" r="3" fill="currentColor"/>
+</svg>

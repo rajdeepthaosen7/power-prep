@@ -1,0 +1,10 @@
+title: GATE 2006 old questions written, and a self-updating question bank
+lines:
+  - 21 more GATE 2006 questions are written with answers and full working, 14 of them with their figures drawn.
+  - Two of them (a line integral and a dice question) are in the Engineering Maths book.
+  - The Question bank now drops a question from its missing list as soon as it is written.
+links:
+  - page: /bank
+    label: Question bank
+  - lesson: engineering-maths/vector-calculus/vec-line-integrals
+  - lesson: engineering-maths/probability-statistics/prob-counting-basics

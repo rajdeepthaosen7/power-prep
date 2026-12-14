@@ -9,7 +9,8 @@
 #   topic + summary (optional): the topic slug and a one-line summary in our own words. A gap with them gets its own
 #     question row (status TAGGED), so it has an item number and shows as "Listed, not written". Leave both out when
 #     no topic fits; it then stays "Not in portal".
-# When a gap is written, delete its row here.
+# When a gap is written it drops out of the bank by itself (a gap whose question is written is ignored), so deleting
+#   its row here is tidy but not required.
 papers:
 - {source: GATE-2007, file: sources-public/gate-ee/GATE_EE_2007.pdf}
 - {source: GATE-2008, file: sources-public/gate-ee/GATE_EE_2008.pdf}
@@ -235,33 +236,12 @@ gaps:
 - {source: GATE-2005, q: '45', marks: 2, why: MATHS, reason: 'Engineering maths: not yet written in the maths book.', topic: vec-gradient, summary: 'Magnitude of the gradient of u = x^2/2 + y^2/3 at (1, 3)'}
 - {source: GATE-2005, q: '46', marks: 2, why: MATHS, reason: 'Engineering maths: not yet written in the maths book.', topic: de-constant-coefficients, summary: 'Limit as t tends to infinity of the solution of x'''' + 3x'' + 2x = 5'}
 - {source: GATE-2005, q: '73', marks: 2, why: FIGURE, reason: Both the waveforms and the four option circuits are drawings., topic: ad3-flip-flops, summary: 'Circuit that produces a given output Q from inputs X1 and X2'}
-- {source: GATE-2006, q: '4', marks: 1, why: FIGURE, reason: The figure or drawn options cannot be read safely in our copy., topic: em1-magnetic-circuit, summary: 'Three windings on a three-limbed core connected in series: total inductance'}
-- {source: GATE-2006, q: '13', marks: 1, why: MISPRINT, reason: Options are misprinted 3x3 matrices., topic: ct7-model, summary: 'Matrix A of the state-space form for H(s) = 3(s - 2)/(4s^2 - 2s + 1)'}
-- {source: GATE-2006, q: '14', marks: 1, why: CHECK, reason: 'A chapter question was once labelled 2006 Q14; it is really Q10, so Q14 still has to be checked and written.'}
-- {source: GATE-2006, q: '17', marks: 1, why: FIGURE, reason: The figure or drawn options cannot be read safely in our copy., topic: ad5-diode-circuits, summary: 'On and off states of three ideal diodes in a circuit with a 10 V source and a 5 A source'}
-- {source: GATE-2006, q: '19', marks: 1, why: FIGURE, reason: The figure or drawn options cannot be read safely in our copy., topic: ad5-diode-circuits, summary: 'Waveform at point P of an op-amp clamper circuit for a sinusoidal input'}
-- {source: GATE-2006, q: '22', marks: 2, why: MATHS, reason: Engineering maths (not in the APSC Paper I syllabus); some have no correct option in this copy., topic: cal-multiple-integrals, summary: 'Which integral expression equals the volume of a cone'}
-- {source: GATE-2006, q: '23', marks: 2, why: MISPRINT, reason: Wording unclear in this copy., topic: sg7-transform, summary: 'Which discrete-time signal is orthogonal to a given z-transform pair'}
-- {source: GATE-2006, q: '24', marks: 2, why: MATHS, reason: Engineering maths (not in the APSC Paper I syllabus); some have no correct option in this copy., topic: vec-line-integrals, summary: 'Integral of 2x + 5y - 3 along a circular path of radius root 2'}
-- {source: GATE-2006, q: '26', marks: 2, why: MISPRINT, reason: Wording unclear in this copy., topic: sg2-causality-stability, summary: 'Properties of the running integrator y(t) = integral of x up to t'}
-- {source: GATE-2006, q: '27', marks: 2, why: MATHS, reason: Engineering maths (not in the APSC Paper I syllabus); some have no correct option in this copy., topic: prob-counting-basics, summary: 'Two fair dice: probabilities about the sum r'}
-- {source: GATE-2006, q: '28', marks: 2, why: FIGURE, reason: The figure or drawn options cannot be read safely in our copy., topic: ec4-dependent, summary: 'Ideal amplifier model: output voltage, input and output impedance'}
-- {source: GATE-2006, q: '29', marks: 2, why: FIGURE, reason: The figure or drawn options cannot be read safely in our copy., topic: ec3-mesh, summary: 'DC steady state of an RLC network with a current source and a voltage source: currents and voltage'}
-- {source: GATE-2006, q: '30', marks: 2, why: FIGURE, reason: The figure or drawn options cannot be read safely in our copy., topic: ec10-parameters, summary: 'Which two-port parameters and matrix describe a given simple network'}
-- {source: GATE-2006, q: '32', marks: 2, why: FIGURE, reason: The figure or drawn options cannot be read safely in our copy., topic: ec7-series, summary: 'Phasor diagram of a circuit fed at its resonant frequency'}
-- {source: GATE-2006, q: '48', marks: 2, why: FIGURE, reason: The figure or drawn options cannot be read safely in our copy., topic: ct5-bode, summary: 'Bode magnitude plot of 10^4(1 + jw)/((10 + jw)(100 + jw)^2)'}
-- {source: GATE-2006, q: '49', marks: 2, why: FIGURE, reason: The figure or drawn options cannot be read safely in our copy., topic: ct4-rules, summary: 'Root locus of (s^2 - 4)(s + 1) + K(s - 1) = 0'}
-- {source: GATE-2006, q: '52', marks: 2, why: FIGURE, reason: The figure or drawn options cannot be read safely in our copy., topic: ct5-nyquist, summary: 'Which Nyquist plots of the loop transfer function give a stable closed loop'}
-- {source: GATE-2006, q: '57', marks: 2, why: FIGURE, reason: The figure or drawn options cannot be read safely in our copy., topic: ad5-diode-circuits, summary: 'Transfer characteristic of a two-diode clipper with 10 V and 5 V sources'}
-- {source: GATE-2006, q: '58', marks: 2, why: TWO_ANSWERS, reason: 'The numbers give ''active region'', but the common answer is ''saturation'': left out until checked.', topic: ad6-bjt, summary: 'Operating region of a BJT with beta 30 for a +5 V input'}
-- {source: GATE-2006, q: '59', marks: 2, why: FIGURE, reason: The figure or drawn options cannot be read safely in our copy., topic: ad7-filters-oscillators, summary: 'Voltage waveform at point P of an op-amp relaxation oscillator'}
-- {source: GATE-2006, q: '61', marks: 2, why: FIGURE, reason: The figure or drawn options cannot be read safely in our copy., topic: ad4-converters, summary: 'Possible cause of a wrong staircase output from a 3-bit counter and R-2R DAC'}
-- {source: GATE-2006, q: '68', marks: 2, why: TWO_ANSWERS, reason: Which 'reverse biased' period is meant is unclear., topic: pe3-three-phase, summary: 'Period for which each thyristor is reverse biased in a 3-phase bridge fed from a solar cell'}
-- {source: GATE-2006, q: '69', marks: 2, why: MISPRINT, reason: The printed battery resistance does not give any option., topic: pe3-single-phase, summary: 'Average battery charging current of a single-phase SCR bridge when one SCR is open circuited'}
-- {source: GATE-2006, q: '72', marks: 2, why: MISPRINT, reason: The connection type is cut off in this copy., topic: em5-windings, summary: 'Line-to-line induced emf for a three-phase connection of a 4-pole, 48-slot alternator'}
-- {source: GATE-2006, q: '76', marks: 2, why: MATHS, reason: Engineering maths (not in the APSC Paper I syllabus); some have no correct option in this copy., topic: la-rank-equations, summary: 'An orthogonal set of vectors with the same span as three given vectors'}
-- {source: GATE-2006, q: '77', marks: 2, why: MATHS, reason: Engineering maths (not in the APSC Paper I syllabus); some have no correct option in this copy., topic: la-rank-equations, summary: 'A vector that is linearly dependent on the given set of vectors'}
-- {source: GATE-2006, q: '85', marks: 2, why: FIGURE, reason: Needs the duty ratio from the figure., topic: pe4-commutation, summary: 'Average output voltage of a voltage-commutated chopper (duty ratio from the figure)'}
+- {source: GATE-2006, q: '22', marks: 2, why: MISPRINT, reason: 'Engineering maths: no option is correct as printed in any copy we have.', topic: cal-multiple-integrals, summary: 'Which integral expression equals the volume of a cone'}
+- {source: GATE-2006, q: '68', marks: 2, why: NOT_WRITTEN, reason: 'Power electronics: to be written with the power electronics chapter.', topic: pe3-three-phase, summary: 'Period for which each thyristor is reverse biased in a 3-phase bridge fed from a solar cell'}
+- {source: GATE-2006, q: '69', marks: 2, why: NOT_WRITTEN, reason: 'Power electronics: to be written with the power electronics chapter.', topic: pe3-single-phase, summary: 'Average battery charging current of a single-phase SCR bridge when one SCR is open circuited'}
+- {source: GATE-2006, q: '76', marks: 2, why: MISPRINT, reason: 'Engineering maths: no option is correct as printed in any copy we have.', topic: la-rank-equations, summary: 'An orthogonal set of vectors with the same span as three given vectors'}
+- {source: GATE-2006, q: '77', marks: 2, why: MISPRINT, reason: 'Engineering maths: no option is correct as printed in any copy we have.', topic: la-rank-equations, summary: 'A vector that is linearly dependent on the given set of vectors'}
+- {source: GATE-2006, q: '85', marks: 2, why: NOT_WRITTEN, reason: 'Power electronics: to be written with the power electronics chapter.', topic: pe4-commutation, summary: 'Average output voltage of a voltage-commutated chopper (duty ratio from the figure)'}
 - {source: GATE-2007, q: '6', marks: 1, why: NOT_WRITTEN, reason: 'Listed with its topic, but no study round has written it yet (most need a figure drawn).'}
 - {source: GATE-2008, q: '13', marks: 1, why: NOT_WRITTEN, reason: 'Listed with its topic, but no study round has written it yet (most need a figure drawn).'}
 - {source: GATE-2008, q: '14', marks: 1, why: NOT_WRITTEN, reason: 'Listed with its topic, but no study round has written it yet (most need a figure drawn).'}
