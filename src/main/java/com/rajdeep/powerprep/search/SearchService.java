@@ -7,11 +7,13 @@ import com.rajdeep.powerprep.ref.RefCode;
 import com.rajdeep.powerprep.ref.RefService;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
+import java.util.regex.Pattern;
 import org.springframework.stereotype.Service;
 
 /**
@@ -27,6 +29,8 @@ public class SearchService {
     public static final String MARK_START = "";
     public static final String MARK_END = "";
     public static final Set<String> SCOPES = Set.of("P1", "P2", "MATHS");
+    private static final Pattern SLUG = Pattern.compile("[a-z0-9][a-z0-9-]{0,79}");
+    private static final Pattern EXAM = Pattern.compile("[A-Z]{2,12}");
 
     /** Words shorter than this, or with a digit, are searched as typed, never corrected. */
     static final int MIN_CORRECT = 4;
@@ -40,10 +44,17 @@ public class SearchService {
     }
 
     public SearchResult search(String raw, String scopeRaw) {
-        String scope = scope(scopeRaw);
+        return search(raw, scopeRaw, null, null, null, null);
+    }
+
+    /** A search narrowed by filter chips; with no words, lists what the filters keep. */
+    public SearchResult search(String raw, String scopeRaw, String subject, String chapter, String exam,
+                               Integer year) {
+        SearchFilters f = new SearchFilters(scope(scopeRaw), slug(subject, "subject"), slug(chapter, "chapter"),
+            exam(exam), year(year));
         SearchQuery q = SearchQuery.of(raw);
         List<ItemRef> jumps = jumps(q);
-        if (q.isEmpty()) return SearchResult.empty(q.text(), jumps);
+        if (q.isEmpty()) return f.narrows() ? grouped(q.text(), null, null, jumps, f) : SearchResult.empty(q.text(), jumps);
 
         List<String> words = new ArrayList<>(q.words());
         boolean corrected = false;
@@ -59,13 +70,18 @@ public class SearchService {
             }
         }
 
+        return grouped(q.text(), SearchQuery.tsquery(words, q.paperCode().isEmpty()),
+            corrected ? String.join(" ", words) : null, jumps, f);
+    }
+
+    private SearchResult grouped(String text, String tsquery, String corrected, List<ItemRef> jumps, SearchFilters f) {
         Map<String, List<SearchHit>> groups = new HashMap<>();
         Map<String, Integer> totals = new HashMap<>();
-        for (SearchRepository.Row r : search.search(SearchQuery.tsquery(words, q.paperCode().isEmpty()), scope, PER_GROUP)) {
+        for (SearchRepository.Row r : search.search(tsquery, f, PER_GROUP)) {
             groups.computeIfAbsent(r.grp(), g -> new ArrayList<>()).add(r.hit());
             totals.put(r.grp(), r.total());
         }
-        return new SearchResult(q.text(), corrected ? String.join(" ", words) : null, jumps,
+        return new SearchResult(text, corrected, jumps,
             groups.getOrDefault("PAGE", List.of()), groups.getOrDefault("NOTE", List.of()),
             groups.getOrDefault("QUESTION", List.of()), groups.getOrDefault("MOCK", List.of()),
             new SearchResult.Counts(totals.getOrDefault("PAGE", 0), totals.getOrDefault("NOTE", 0),
@@ -75,6 +91,16 @@ public class SearchService {
     /** Every chapter, topic and mock by name, for the site to match while the person types, before any search. */
     public List<SearchName> names() {
         return search.names();
+    }
+
+    /** The subjects and exams the search box can offer as filter chips. */
+    public SearchFilterOptions filters() {
+        Map<String, List<Integer>> years = new LinkedHashMap<>();
+        for (SearchRepository.ExamYear e : search.examYears()) {
+            years.computeIfAbsent(e.exam(), k -> new ArrayList<>()).add(e.year());
+        }
+        return new SearchFilterOptions(search.subjects(),
+            years.entrySet().stream().map(e -> new SearchFilterOptions.Exam(e.getKey(), List.copyOf(e.getValue()))).toList());
     }
 
     private List<ItemRef> jumps(SearchQuery q) {
@@ -89,6 +115,26 @@ public class SearchService {
 
     private static boolean correctable(String word) {
         return word.length() >= MIN_CORRECT && word.chars().noneMatch(Character::isDigit);
+    }
+
+    private static String slug(String raw, String what) {
+        if (raw == null || raw.isBlank()) return null;
+        String s = raw.strip().toLowerCase(Locale.ROOT);
+        if (!SLUG.matcher(s).matches()) throw new BadRequestException(what + " must be a slug like power-systems");
+        return s;
+    }
+
+    private static String exam(String raw) {
+        if (raw == null || raw.isBlank()) return null;
+        String s = raw.strip().toUpperCase(Locale.ROOT);
+        if (!EXAM.matcher(s).matches()) throw new BadRequestException("exam must be letters, like GATE or APGCL");
+        return s;
+    }
+
+    private static Integer year(Integer year) {
+        if (year == null) return null;
+        if (year < 1980 || year > 2100) throw new BadRequestException("year must be between 1980 and 2100");
+        return year;
     }
 
     private static String scope(String raw) {

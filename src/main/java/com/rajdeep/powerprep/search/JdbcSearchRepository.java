@@ -37,28 +37,56 @@ class JdbcSearchRepository implements SearchRepository {
     }
 
     @Override
-    public List<Row> search(String tsquery, String scope, int perGroup) {
+    public List<Row> search(String tsquery, SearchFilters f, int perGroup) {
         return jdbc.sql("""
-                WITH q AS (SELECT to_tsquery('english', :tsq) AS query, to_tsquery('simple', :tsq) AS exact,
+                WITH q AS (SELECT CASE WHEN CAST(:tsq AS text) IS NULL THEN NULL ELSE to_tsquery('english', :tsq) END AS query,
+                                  CASE WHEN CAST(:tsq AS text) IS NULL THEN NULL ELSE to_tsquery('simple', :tsq) END AS exact,
                                   'StartSel=' || chr(57344) || ', StopSel=' || chr(57345) AS sel),
                 hits AS (
                     SELECT d.*, count(*) OVER (PARTITION BY d.grp) AS total,
                            row_number() OVER (PARTITION BY d.grp ORDER BY
-                               ts_rank_cd(d.doc, q.query, 1)
+                               coalesce(ts_rank_cd(d.doc, q.query, 1)
                                + CASE WHEN to_tsvector('simple', d.title) @@ q.exact THEN 1 ELSE 0 END
-                               + ts_rank_cd(to_tsvector('simple', d.body), q.exact, 1) DESC,
+                               + ts_rank_cd(to_tsvector('simple', d.body), q.exact, 1), 0) DESC,
                                d.sort, d.id) AS rn
                     FROM search_doc d, q
-                    WHERE d.doc @@ q.query AND (CAST(:scope AS text) IS NULL OR d.scope = :scope))
+                    WHERE (q.query IS NULL OR d.doc @@ q.query)
+                      AND (CAST(:scope AS text) IS NULL OR d.scope = :scope)
+                      AND (CAST(:subject AS text) IS NULL OR d.subject_slug = :subject)
+                      AND (CAST(:chapter AS text) IS NULL OR d.chapter_slug = :chapter)
+                      AND (CAST(:exam AS text) IS NULL OR CAST(:exam AS text) = ANY (d.exams))
+                      AND (CAST(:year AS int) IS NULL OR CAST(:year AS int) = ANY (d.years)))
                 SELECT h.grp, h.total, h.kind, h.num, h.scope,
-                       ts_headline('english', h.title, q.query, q.sel || ', HighlightAll=true') AS title,
+                       CASE WHEN q.query IS NULL THEN h.title
+                            ELSE ts_headline('english', h.title, q.query, q.sel || ', HighlightAll=true') END AS title,
                        CASE WHEN h.body = '' THEN NULL
+                            WHEN q.query IS NULL THEN left(h.body, 160) || CASE WHEN length(h.body) > 160 THEN ' …' ELSE '' END
                             ELSE ts_headline('english', h.body, q.query,
                                  q.sel || ', MaxWords=26, MinWords=12, MaxFragments=2, FragmentDelimiter=" … "') END AS snippet,
                        h.place, h.subject_slug, h.chapter_slug, h.topic_slug, h.section_id, h.test_code
                 FROM hits h, q WHERE h.rn <= :per ORDER BY h.grp, h.rn""")
-            .param("tsq", tsquery).param("scope", scope).param("per", perGroup)
+            .param("tsq", tsquery).param("scope", f.scope()).param("subject", f.subject())
+            .param("chapter", f.chapter()).param("exam", f.exam()).param("year", f.year()).param("per", perGroup)
             .query(Rows.of(Row.class)).list();
+    }
+
+    @Override
+    public List<SearchFilterOptions.Subject> subjects() {
+        return jdbc.sql("""
+                SELECT slug, search_subject_name(name) AS name, search_scope(slug) AS scope
+                FROM subject WHERE in_syllabus OR slug IN ('general-studies', 'engineering-maths')
+                ORDER BY sort_order, id""")
+            .query(Rows.of(SearchFilterOptions.Subject.class)).list();
+    }
+
+    @Override
+    public List<ExamYear> examYears() {
+        return jdbc.sql("""
+                SELECT DISTINCT upper(x.exam) AS exam, x.year
+                FROM search_doc d JOIN question_source qs ON qs.question_id = d.ref_id JOIN source x ON x.id = qs.source_id
+                WHERE d.grp = 'QUESTION'
+                ORDER BY 1, 2""")
+            .query(Rows.of(ExamYear.class)).list();
     }
 
     @Override

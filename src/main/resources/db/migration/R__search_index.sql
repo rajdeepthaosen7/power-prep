@@ -70,11 +70,11 @@ BEGIN
 
     -- Past questions that are written and shown in Study (never our own mock questions)
     INSERT INTO search_doc (grp, kind, ref_id, num, scope, title, place, body, subject_slug, chapter_slug, topic_slug,
-                            sort, doc)
+                            exams, years, sort, doc)
     SELECT 'QUESTION', 'QUESTION', q.id, q.num, search_scope(s.slug), src.title,
            concat_ws(' › ', search_subject_name(s.name), c.name, t.name),
            concat_ws(' Solution: ', search_plain(q.stem_md), nullif(search_plain(q.solution_md), '')),
-           s.slug, c.slug, t.slug, coalesce(q.num, 0),
+           s.slug, c.slug, t.slug, src.exams, src.years, coalesce(q.num, 0),
            setweight(to_tsvector('english', src.title || ' ' || src.also), 'A')
            || setweight(to_tsvector('english', coalesce(q.summary, '')), 'B')
            || setweight(to_tsvector('english', search_plain(q.stem_md)), 'B')
@@ -90,7 +90,13 @@ BEGIN
                         'Past question') AS title,
                coalesce((SELECT string_agg(x.exam || ' ' || x.year, ' ')
                          FROM question_source qs JOIN source x ON x.id = qs.source_id
-                         WHERE qs.question_id = q.id), '') AS also
+                         WHERE qs.question_id = q.id), '') AS also,
+               coalesce((SELECT array_agg(DISTINCT upper(x.exam))
+                         FROM question_source qs JOIN source x ON x.id = qs.source_id
+                         WHERE qs.question_id = q.id), '{}') AS exams,
+               coalesce((SELECT array_agg(DISTINCT x.year)
+                         FROM question_source qs JOIN source x ON x.id = qs.source_id
+                         WHERE qs.question_id = q.id), '{}') AS years
     ) src
     WHERE q.origin = 'PYQ' AND q.status = 'READY' AND coalesce(q.stem_md, '') <> '';
 

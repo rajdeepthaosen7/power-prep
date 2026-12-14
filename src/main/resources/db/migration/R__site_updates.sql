@@ -2,7 +2,7 @@
 -- Upsert keeps the first deploy time of an entry that gives no `deployed` time.
 DELETE FROM site_update_line;
 DELETE FROM site_update_link;
-DELETE FROM site_update WHERE key NOT IN ('2026-12-12-8085-and-revision-round', '2026-12-12-apdcl-gs-2023', '2026-12-12-assam-current-affairs', '2026-12-12-duplicates-removed', '2026-12-12-gs-fact-fixes', '2026-12-12-maths-book', '2026-12-13-asked-before', '2026-12-13-control-systems-rewrite', '2026-12-13-figures-drawn', '2026-12-13-power-systems-rewrite', '2026-12-13-progress-in-profile-menu', '2026-12-13-signals-systems-rewrite', '2026-12-14-board-statuses-labels', '2026-12-14-board-weeks-exams', '2026-12-14-card-links', '2026-12-14-electric-circuits-rewrite', '2026-12-14-electrical-machines-rewrite', '2026-12-14-gitlab-menu', '2026-12-14-gs-page', '2026-12-14-item-numbers', '2026-12-14-progress-tabs', '2026-12-14-study-board', '2026-12-14-whats-new');
+DELETE FROM site_update WHERE key NOT IN ('2026-12-12-8085-and-revision-round', '2026-12-12-apdcl-gs-2023', '2026-12-12-assam-current-affairs', '2026-12-12-duplicates-removed', '2026-12-12-gs-fact-fixes', '2026-12-12-maths-book', '2026-12-13-asked-before', '2026-12-13-control-systems-rewrite', '2026-12-13-figures-drawn', '2026-12-13-power-systems-rewrite', '2026-12-13-progress-in-profile-menu', '2026-12-13-signals-systems-rewrite', '2026-12-14-board-statuses-labels', '2026-12-14-board-weeks-exams', '2026-12-14-card-links', '2026-12-14-electric-circuits-rewrite', '2026-12-14-electrical-machines-rewrite', '2026-12-14-gitlab-menu', '2026-12-14-gs-page', '2026-12-14-item-numbers', '2026-12-14-new-look', '2026-12-14-progress-tabs', '2026-12-14-study-board', '2026-12-14-whats-new');
 INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-12-8085-and-revision-round', COALESCE('2026-12-12 14:10:00+05:30'::timestamptz, now()), 'New 8085 chapter and a Revision round of old GATE questions')
   ON CONFLICT (key) DO UPDATE SET title = EXCLUDED.title, published_at = COALESCE('2026-12-12 14:10:00+05:30'::timestamptz, site_update.published_at);
 INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-12-apdcl-gs-2023', COALESCE('2026-12-12 21:37:00+05:30'::timestamptz, now()), 'Paper II: all 100 APDCL GS 2023 questions')
@@ -43,6 +43,8 @@ INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-14-gs-page', 
   ON CONFLICT (key) DO UPDATE SET title = EXCLUDED.title, published_at = COALESCE('2026-12-14 13:15:00+05:30'::timestamptz, site_update.published_at);
 INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-14-item-numbers', COALESCE('2026-12-14 13:45:00+05:30'::timestamptz, now()), 'Every chapter, topic, question and mock has its own number')
   ON CONFLICT (key) DO UPDATE SET title = EXCLUDED.title, published_at = COALESCE('2026-12-14 13:45:00+05:30'::timestamptz, site_update.published_at);
+INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-14-new-look', COALESCE(NULL, now()), 'The whole site now has the study board''s look')
+  ON CONFLICT (key) DO UPDATE SET title = EXCLUDED.title, published_at = COALESCE(NULL, site_update.published_at);
 INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-14-progress-tabs', COALESCE('2026-12-14 13:30:00+05:30'::timestamptz, now()), 'Progress has separate tabs for Paper I and Paper II')
   ON CONFLICT (key) DO UPDATE SET title = EXCLUDED.title, published_at = COALESCE('2026-12-14 13:30:00+05:30'::timestamptz, site_update.published_at);
 INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-14-study-board', COALESCE(NULL, now()), 'A study board, like a GitLab project')
@@ -93,6 +95,8 @@ INSERT INTO site_update_line(update_key, pos, text) VALUES
   ('2026-12-14-gs-page', 3, 'On a phone, the bottom bar has 4 bigger tabs and a More button for the rest.'),
   ('2026-12-14-item-numbers', 1, 'Each one shows a small grey tag like C14, T57, Q482 or M8. The number never changes.'),
   ('2026-12-14-item-numbers', 2, 'The button next to the tag copies a short link that always opens that item.'),
+  ('2026-12-14-new-look', 1, 'Every page uses the same clean GitLab-style look, in day and night mode. Lessons keep a comfortable reading width.'),
+  ('2026-12-14-new-look', 2, 'Small fixes after the change, like one date style, a heading on Progress and a blue Continue bar.'),
   ('2026-12-14-progress-tabs', 1, 'Progress now has three tabs. Paper I is the electrical part, Paper II is GS by its four APSC parts, and Syllabus is the topic list.'),
   ('2026-12-14-progress-tabs', 2, 'The Paper II tab shows past questions solved in each part, your accuracy, a rough likely score and your GS tests.'),
   ('2026-12-14-study-board', 1, 'Every chapter is now a card on Board (in the menu). It moves to Revising when you study the chapter and to Done when you score 85% in its Mixed mock.'),
@@ -275,6 +279,11 @@ INSERT INTO site_update_link(update_key, pos, kind, label, context, href) VALUES
   ('2026-12-14-gs-page', 4, 'pr', 'Site PR #7', '', 'https://github.com/rajdeepthaosen7/power-prep-web/pull/7'),
   ('2026-12-14-item-numbers', 1, 'pr', 'Content PR #73', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/73'),
   ('2026-12-14-item-numbers', 2, 'pr', 'Site PR #9', '', 'https://github.com/rajdeepthaosen7/power-prep-web/pull/9'),
+  ('2026-12-14-new-look', 1, 'page', 'Today', '', '/today'),
+  ('2026-12-14-new-look', 2, 'page', 'Progress', '', '/dashboard'),
+  ('2026-12-14-new-look', 3, 'pr', 'Content PR #80', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/80'),
+  ('2026-12-14-new-look', 4, 'pr', 'Site PR #23', '', 'https://github.com/rajdeepthaosen7/power-prep-web/pull/23'),
+  ('2026-12-14-new-look', 5, 'pr', 'Site PR #24', '', 'https://github.com/rajdeepthaosen7/power-prep-web/pull/24'),
   ('2026-12-14-progress-tabs', 1, 'page', 'Progress, Paper I', '', '/dashboard'),
   ('2026-12-14-progress-tabs', 2, 'page', 'Progress, Paper II', '', '/dashboard/gs'),
   ('2026-12-14-progress-tabs', 3, 'pr', 'Content PR #72', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/72'),

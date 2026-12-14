@@ -21,8 +21,19 @@ public interface SearchRepository {
     /** The closest real word to a slip, or null when none is close enough. */
     String nearest(String word);
 
-    /** The best rows of each group for a tsquery (see {@link SearchQuery#tsquery}); scope null means all. */
-    List<Row> search(String tsquery, String scope, int perGroup);
+    /**
+     * The best rows of each group for a tsquery (see {@link SearchQuery#tsquery}) within the filters; a null
+     * tsquery lists what the filters keep, in study order.
+     */
+    List<Row> search(String tsquery, SearchFilters filters, int perGroup);
+
+    /** Subjects in study order, with their paper. */
+    List<SearchFilterOptions.Subject> subjects();
+
+    /** Every exam and year that a written past question comes from, as "exam year" pairs, by exam then year. */
+    List<ExamYear> examYears();
+
+    record ExamYear(String exam, int year) {}
 
     /** Question numbers asked in a paper as that question. */
     List<Integer> paperQuestions(SearchQuery.PaperCode code);

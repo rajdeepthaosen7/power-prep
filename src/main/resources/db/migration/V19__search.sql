@@ -23,11 +23,14 @@ CREATE TABLE search_doc (
     topic_slug   TEXT,
     section_id   INT,
     test_code    TEXT,
+    exams        TEXT[] NOT NULL DEFAULT '{}', -- past questions: the exams it was asked in (GATE, APGCL ...)
+    years        INT[] NOT NULL DEFAULT '{}',  -- past questions: the years it was asked in
     sort         INT NOT NULL DEFAULT 0, -- study order, to break ties
     doc          TSVECTOR NOT NULL
 );
 CREATE INDEX ix_search_doc_doc ON search_doc USING gin (doc);
 CREATE INDEX ix_search_doc_grp ON search_doc (grp);
+CREATE INDEX ix_search_doc_subject ON search_doc (subject_slug, chapter_slug);
 
 CREATE TABLE search_word (
     word TEXT PRIMARY KEY,

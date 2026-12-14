@@ -35,8 +35,9 @@ class SearchServiceTest {
                 KNOWN.stream().anyMatch(k -> k.startsWith(w)))).toList();
         }
         @Override public String nearest(String word) { return NEAR.get(word); }
-        @Override public List<Row> search(String tsquery, String scope, int perGroup) {
-            searched.add(tsquery + (scope == null ? "" : " @" + scope));
+        @Override public List<Row> search(String tsquery, SearchFilters f, int perGroup) {
+            searched.add(tsquery + (f.scope() == null ? "" : " @" + f.scope())
+                + (f.narrows() ? " " + f.subject() + "/" + f.chapter() + "/" + f.exam() + "/" + f.year() : ""));
             return List.of(row("PAGE", 7, "Transformers"), row("QUESTION", 42, "GATE 2007 Q3"),
                 row("QUESTION", 42, "GATE 2010 Q5"));
         }
@@ -45,6 +46,12 @@ class SearchServiceTest {
             return code.year() == 2015 ? List.of(629, 631) : List.of();
         }
         @Override public List<SearchName> names() { return List.of(); }
+        @Override public List<SearchFilterOptions.Subject> subjects() {
+            return List.of(new SearchFilterOptions.Subject("power-systems", "Power Systems", "P1"));
+        }
+        @Override public List<ExamYear> examYears() {
+            return List.of(new ExamYear("APGCL", 2023), new ExamYear("GATE", 2019), new ExamYear("GATE", 2021));
+        }
     };
 
     private final RefService refs = new RefService(new RefRepository() {
@@ -109,5 +116,33 @@ class SearchServiceTest {
     @Test
     void unknownScopeIsRefused() {
         assertThrows(BadRequestException.class, () -> service.search("motor", "P3"));
+    }
+
+    @Test
+    void filtersNarrowTheSearchAndWorkWithNoWords() {
+        service.search("transformer", null, "Power-Systems", "per-unit", "gate", 2019);
+        service.search("", "P1", null, null, "APGCL", null);
+        assertEquals(List.of("transformer:* power-systems/per-unit/GATE/2019", "null @P1 null/null/APGCL/null"), searched);
+    }
+
+    @Test
+    void aPaperAloneWithNoWordsStillAsksNothing() {
+        service.search("", "P2", null, null, null, null);
+        assertTrue(searched.isEmpty());
+    }
+
+    @Test
+    void badFiltersAreRefused() {
+        assertThrows(BadRequestException.class, () -> service.search("x", null, "power systems", null, null, null));
+        assertThrows(BadRequestException.class, () -> service.search("x", null, null, null, "GATE'--", null));
+        assertThrows(BadRequestException.class, () -> service.search("x", null, null, null, null, 1700));
+    }
+
+    @Test
+    void filterOptionsGroupYearsByExam() {
+        SearchFilterOptions o = service.filters();
+        assertEquals(1, o.subjects().size());
+        assertEquals(List.of(new SearchFilterOptions.Exam("APGCL", List.of(2023)),
+            new SearchFilterOptions.Exam("GATE", List.of(2019, 2021))), o.exams());
     }
 }
