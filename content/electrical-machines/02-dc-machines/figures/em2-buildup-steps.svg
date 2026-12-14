@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" viewBox="0 0 640 330">
+<line x1="60.0" y1="280.0" x2="590.0" y2="280.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="592.0,280.0 586.0,277.0 586.0,283.0" fill="currentColor"/>
+<line x1="60.0" y1="280.0" x2="60.0" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="60.0,20.0 57.0,26.0 63.0,26.0" fill="currentColor"/>
+<text x="590.0" y="310.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">field current If</text>
+<text x="66.0" y="22.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">generated emf E</text>
+<polyline points="60.0,270.4 64.3,264.7 68.7,259.1 73.0,253.4 77.3,247.8 81.7,242.2 86.0,236.7 90.3,231.2 94.7,225.7 99.0,220.3 103.3,215.0 107.7,209.7 112.0,204.5 116.3,199.4 120.7,194.4 125.0,189.5 129.3,184.7 133.7,180.0 138.0,175.4 142.3,170.9 146.7,166.4 151.0,162.2 155.3,158.0 159.7,153.9 164.0,150.0 168.3,146.1 172.7,142.4 177.0,138.8 181.3,135.3 185.7,131.9 190.0,128.6 194.3,125.5 198.7,122.4 203.0,119.5 207.3,116.7 211.7,113.9 216.0,111.3 220.3,108.8 224.7,106.3 229.0,104.0 233.3,101.8 237.7,99.6 242.0,97.6 246.3,95.6 250.7,93.7 255.0,91.9 259.3,90.1 263.7,88.5 268.0,86.9 272.3,85.4 276.7,83.9 281.0,82.5 285.3,81.2 289.7,79.9 294.0,78.7 298.3,77.6 302.7,76.5 307.0,75.4 311.3,74.4 315.7,73.5 320.0,72.6 324.3,71.7 328.7,70.9 333.0,70.1 337.3,69.3 341.7,68.6 346.0,68.0 350.3,67.3 354.7,66.7 359.0,66.1 363.3,65.6 367.7,65.0 372.0,64.5 376.3,64.0 380.7,63.6 385.0,63.2 389.3,62.7 393.7,62.4 398.0,62.0 402.3,61.6 406.7,61.3 411.0,61.0 415.3,60.7 419.7,60.4 424.0,60.1 428.3,59.9 432.7,59.6 437.0,59.4 441.3,59.2 445.7,58.9 450.0,58.7 454.3,58.6 458.7,58.4 463.0,58.2 467.3,58.0 471.7,57.9 476.0,57.7 480.3,57.6 484.7,57.5 489.0,57.3 493.3,57.2 497.7,57.1 502.0,57.0 506.3,56.9 510.7,56.8 515.0,56.7 519.3,56.6 523.7,56.5 528.0,56.5 532.3,56.4 536.7,56.3 541.0,56.2 545.3,56.2 549.7,56.1 554.0,56.1 558.3,56.0 562.7,56.0 567.0,55.9 571.3,55.9 575.7,55.8 580.0,55.8" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="60.0" y1="280.0" x2="424.0" y2="37.7" stroke="#1f9d55" stroke-width="2.2"/>
+<polyline points="60.0,270.4 74.4,270.4 74.4,251.5 102.8,251.5 102.8,215.7 156.6,215.7 156.6,156.8 245.1,156.8 245.1,96.1 336.2,96.1 336.2,69.5 376.2,69.5 376.2,64.1 384.4,64.1 384.4,63.2 385.7,63.2 385.7,63.1 385.8,63.1 385.8,63.1 385.9,63.1 385.9,63.1 385.9,63.1 385.9,63.1 385.9,63.1 385.9,63.1 385.9,63.1 385.9,63.1 385.9,63.1 385.9,63.1" fill="none" stroke="#d9822b" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="385.9" cy="63.1" r="5" fill="#8e4ec6"/>
+<text x="395.9" y="79.1" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">P: settles here</text>
+<text x="545.3" y="72.2" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">OCC</text>
+<text x="396.7" y="45.2" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#1f9d55">field line: V = If Rf</text>
+<text x="87.7" y="272.3" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">residual emf</text>
+<text x="276.7" y="226.2" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#d9822b">staircase: emf → field current →</text>
+<text x="276.7" y="241.2" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#d9822b">more flux → more emf ...</text>
+<text x="276.7" y="256.2" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#d9822b">Gap between the curves = voltage left</text>
+<text x="276.7" y="271.2" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#d9822b">over to grow If:  Lf dIf/dt = E − If Rf</text>
+</svg>

@@ -7,21 +7,21 @@ $$I_{start} = \frac{V - 0}{R_a} = \frac{V}{R_a}$$
 $R_a$ is a fraction of an ohm. So this current is ten or twenty times the rated current.
 
 ```example Worked example 1: starting current, and the resistance to tame it
-A $\given{220\ \text{V}}$ motor has $R_a = \given{0.5\ \Omega}$ and a rated current of $\given{40\ \text{A}}$. Find the current on direct switching. What resistance must be added in series to limit the starting current to $\given{1.5}$ times rated?
-:::given $V = 220$ V, $R_a = 0.5\ \Omega$, $I_{rated} = 40$ A
-:::find $I_{start}$ direct; $R_{ext}$
+A $\given{250\ \text{V}}$ motor has $R_a = \given{0.25\ \Omega}$ and a rated current of $\given{50\ \text{A}}$. Find the current on direct switching. What resistance must be added in series to limit the starting current to $\given{1.5}$ times rated?
+:::given $V = 250$ V, $R_a = 0.25\ \Omega$, $I_{rated} = 50$ A
+:::find $\find{I_{start}}$ direct; $\find{R_{ext}}$
 :::step Direct start ($E_b = 0$). $\fx{I = V/R_a}$
-$220 \div 0.5 = 440$ A
+$250 \div 0.25 = 1000$ A
 :::step Allowed starting current.
-$1.5 \times 40 = 60$ A
+$1.5 \times 50 = 75$ A
 :::step Total resistance needed. $\fx{R_{total} = V/I}$
-$220 \div 60 = 3.67\ \Omega$
+$250 \div 75 = 3.33\ \Omega$
 :::step Subtract what is already there.
-$3.67 - 0.5 = 3.17\ \Omega$
-:::answer $\ans{440\ \text{A direct; add about } 3.17\ \Omega}$
+$3.33 - 0.25 = 3.08\ \Omega$
+:::answer $\ans{1000\ \text{A direct; add about } 3.08\ \Omega}$. Direct switching would draw 20 times the rated current.
 ```
 
-What would 440 A do? It would overheat the armature, cause heavy **sparking** at the commutator (topic 3), give the load a violent **jerk**, and pull down the supply voltage for everyone else on the line.
+What would 1000 A do? It would overheat the armature, cause heavy **sparking** at the commutator (topic 3), give the load a violent **jerk**, and pull down the supply voltage for everyone else on the line.
 
 ```definition
 **Starter:** a variable resistance put **in series with the armature** at starting. Its job is to **limit the starting current** to a safe value (about 1.5 to 2 times rated). As the motor speeds up and the back emf builds up, the resistance is cut out step by step, until at full speed it is fully out.
@@ -30,7 +30,60 @@ What would 440 A do? It would overheat the armature, cause heavy **sparking** at
 ```remember
 During starting, keep the **field at full strength** (field rheostat fully cut out). Two reasons:
 1. Full flux gives the most torque per ampere ($T = K\phi I_a$), so the motor gets up to speed quickly with the least current.
-2. Weak flux would let the motor race ($N \propto 1/\phi$).
+2. Weak flux would let the motor race (speed goes as $1/\phi$).
+```
+
+Small motors (below about 1 kW) can be switched on directly: their armature resistance is relatively larger and their inertia small, so the current falls quickly.
+
+## Designing the starter steps
+
+How large should each section of the starter be? The idea: let the current swing between a **top limit** $I_1$ (the largest the motor can safely take) and a **bottom limit** $I_2$ (enough torque to keep accelerating).
+
+![Starting current swinging between I1 and I2 as each section is cut out, while the speed climbs](fig:em2-starter-steps)
+
+**Step 1. First stud.** The motor is still, $E_b = 0$. The total resistance $R_1$ (starter plus $R_a$) must hold the current to $I_1$:
+
+$$R_1 = \frac{V}{I_1}$$
+
+**Step 2. The motor speeds up on this stud.** $E_b$ rises, so the current falls. When it has fallen to $I_2$, the back emf is some value $E_1$:
+
+$$I_2 = \frac{V - E_1}{R_1}$$
+
+**Step 3. Cut out one section.** The resistance drops to $R_2$. The speed cannot change in an instant (the armature is heavy), so $E_b$ is still $E_1$. The current jumps back up to $I_1$:
+
+$$I_1 = \frac{V - E_1}{R_2}$$
+
+**Step 4. Divide the two equations.** The top lines are the same $(V - E_1)$, so they cancel:
+
+$$\frac{I_2}{I_1} = \frac{R_2}{R_1}$$
+
+The same happens on every stud. So each total resistance is the previous one times the same number $k = I_2/I_1$:
+
+```formula
+$$\frac{R_2}{R_1} = \frac{R_3}{R_2} = \dots = k = \frac{I_2}{I_1}$$
+$R_1 = V/I_1$, and the last value is $R_a$ itself (all sections cut out). With $n$ sections: $R_a = R_1k^n$, so $k^n = \dfrac{I_1R_a}{V}$.
+```
+
+The totals form a **geometric series** (each one a fixed fraction of the last), so the sections get smaller and smaller.
+
+```example Worked example 2: designing a 4-section starter
+A $\given{240\ \text{V}}$ shunt motor has $R_a = \given{0.25\ \Omega}$. The starting current must not exceed $\given{60\ \text{A}}$. The starter has $\given{4}$ sections. Find the total resistance on each stud, the size of each section, and the lower current limit.
+:::given $V = 240$ V, $R_a = 0.25\ \Omega$, $I_1 = 60$ A, $n = 4$
+:::find the totals $R_1 \dots R_5$, the sections, and $\find{I_2}$
+:::step First total. $\fx{R_1 = V/I_1}$
+$240 \div 60 = 4\ \Omega$
+:::step Find $k$. $\fx{k^n = I_1R_a/V}$
+$60 \times 0.25 = 15$
+$15 \div 240 = 1/16$
+:::step Fourth root of 1/16.
+$k = 1/2 = 0.5$
+:::step Totals, each half the last.
+$4,\ 2,\ 1,\ 0.5,\ 0.25\ \Omega$ (the last is $R_a$)
+:::step Sections = differences.
+$4 - 2 = 2$; $2 - 1 = 1$; $1 - 0.5 = 0.5$; $0.5 - 0.25 = 0.25\ \Omega$
+:::step Lower current limit. $\fx{I_2 = kI_1}$
+$0.5 \times 60 = 30$ A
+:::answer Sections $\ans{2,\ 1,\ 0.5,\ 0.25\ \Omega}$ (starter total 3.75 Ω); current swings between $\ans{60\ \text{A and } 30\ \text{A}}$. Check: on the last step, $E_b$ when the current falls to 30 A on the 0.5 Ω total is $240 - 30 \times 0.5 = 225$ V; with only $R_a$ the current becomes $(240 - 225)/0.25 = 60$ A ✓.
 ```
 
 ## The three-point starter: a guided tour
@@ -39,7 +92,7 @@ During starting, keep the **field at full strength** (field rheostat fully cut o
 
 A three-point starter has three terminals: **L** (line), **F** (field) and **A** (armature). Follow the figure.
 
-1. **The handle and studs.** The handle moves over a row of brass **studs**. Between the studs sit sections of the starting resistance. In the OFF position the handle touches nothing.
+1. **The handle and studs.** The handle moves over a row of brass **studs**. Between the studs sit sections of the starting resistance (sized as we just designed). In the OFF position the handle touches nothing.
 2. **Starting.** Move the handle to the first stud. Now the current goes: supply → L → handle → the **whole** starting resistance → A → armature. At the same time the shunt field is fed (through a brass arc) at full voltage, so the field is at full strength.
 3. **Speeding up.** As the motor speeds up, the back emf grows and the current falls. Move the handle stud by stud. Each step cuts out one section of resistance, and the current jumps up again to a safe value.
 4. **Running.** On the last stud all the resistance is out. The handle is held there by an electromagnet, the **hold-on coil** (also called the **no-volt coil**, NVC).
@@ -67,7 +120,7 @@ Why is a four-point starter needed? In a three-point starter the hold-on coil sh
 
 Topic 5 gave us the speed equation. With an extra resistance $R_{ext}$ in the armature circuit:
 
-$$N \propto \frac{V - I_a(R_a + R_{ext})}{\phi}$$
+$$N \text{ goes as } \frac{V - I_a(R_a + R_{ext})}{\phi}$$
 
 Three things can be changed: the flux $\phi$, the armature voltage $V$, and the armature resistance. That gives three methods.
 
@@ -77,7 +130,13 @@ First, one definition.
 **Base speed:** the speed at rated armature voltage, rated armature current and **full** field. It is the "normal" speed on the nameplate.
 ```
 
-![Speed control regions of a DC motor](fig:em2-speed-regions)
+Each method changes the speed–torque line of topic 5, $\omega = V/K\phi - (R_a + R_{ext})T/(K\phi)^2$, in its own way:
+
+![How each method moves the speed-torque line: (a) resistance tilts it, (b) voltage shifts it down in parallel, (c) weak field lifts it and makes it steeper](fig:em2-control-lines)
+
+- **(a) Armature resistance:** the starting point $V/K\phi$ stays put; the slope grows. The line **swings down**.
+- **(b) Armature voltage:** the slope stays the same; the starting point falls with $V$. The line **moves down in parallel**.
+- **(c) Field weakening:** $K\phi$ is on the bottom of both terms. The starting point rises (higher speed), and the slope grows even faster (it has $(K\phi)^2$ underneath).
 
 ### 1. Field (flux) control: speeds ABOVE base speed
 
@@ -85,41 +144,83 @@ Put a rheostat in series with the shunt field. More resistance → less field cu
 
 - It only weakens the field (you cannot raise it above full), so it gives speeds **above** base speed.
 - It is **cheap and efficient**: the field current is small (a few amperes), so little power is lost in the rheostat.
-- Armature voltage and current stay at their rated values, so the power $VI_a$ stays the same. This is a **constant-power** region: as speed rises, torque falls ($T = P/\omega$).
 - Too weak a field gives poor commutation and instability (strong armature reaction), so the top speed is limited, usually to about 2 to 3 times base speed.
 
-```example Worked example 2: field weakening
-A shunt motor runs at $\given{1000\ \text{rpm}}$. Its flux is reduced by $\given{20\ \%}$. Neglect the change in armature drop. Find the new speed.
+**Why constant power?** Keep the armature at rated voltage $V$ and rated current $I_a$ (the most it can carry without overheating). Then the power going in, $VI_a$, is the same at every field setting, and so is $E_bI_a = T\omega$. Look at the two halves: weakening $\phi$ makes $\omega$ go up as $1/\phi$, while $T = K\phi I_a$ goes down in proportion to $\phi$. Their product stays the same. This is a **constant-power** region: as speed rises, the torque available falls.
+
+```example Worked example 3: field weakening
+A shunt motor runs at $\given{1000\ \text{rpm}}$. Its flux is reduced by $\given{20\ \%}$. Neglect the change in armature drop. Find the new speed, and the torque available at rated current as a fraction of the old.
 :::given $N_1 = 1000$ rpm, $\phi_2 = 0.8\,\phi_1$
-:::find $N_2$
-:::step Speed ∝ $1/\phi$ (same $E_b$). $\fx{N_2 = N_1 \times \phi_1/\phi_2}$
+:::find $\find{N_2}$, and $T_2/T_1$
+:::step Speed goes as $1/\phi$ (same $E_b$). $\fx{N_2 = N_1 \times \phi_1/\phi_2}$
 $1000 \div 0.8 = 1250$ rpm
-:::answer $\ans{N_2 = 1250\ \text{rpm}}$. Weakening the field **raises** speed.
+:::step Torque goes as $\phi$ at the same current.
+$T_2/T_1 = 0.8$
+:::answer $\ans{N_2 = 1250\ \text{rpm}}$; torque at rated current $\ans{80\ \%}$ of before. Weakening the field **raises** speed; $1.25 \times 0.8 = 1$, so the power is unchanged ✓.
 ```
 
 ### 2. Armature voltage control: speeds BELOW base speed
 
-Keep the field full, and vary the voltage applied to the armature. Old way: the **Ward-Leonard system** (a motor-generator set supplying a variable voltage). Modern way: a controlled rectifier (thyristor converter) or a chopper.
+Keep the field full, and vary the voltage applied to the armature. Modern way: a controlled rectifier (thyristor converter) or a chopper. Old way: the **Ward-Leonard system**.
+
+![Ward-Leonard system: a motor-generator set gives the DC motor an armature voltage that can be set anywhere from zero to full, in either direction](fig:em2-ward-leonard)
+
+**How Ward-Leonard works.** An AC motor turns a DC generator G at constant speed. G's armature feeds the working motor M's armature directly. M's field is kept at full strength from a separate exciter. Now turn up G's field with a rheostat: G's voltage rises smoothly from zero to rated, and M runs from standstill up to base speed. Reverse G's field: its voltage reverses and M runs the other way. Weaken M's field to go above base speed. It is smooth and covers a huge range, but it needs three machines, so it is costly and bulky.
 
 - Gives **smooth control from zero up to base speed**.
 - Flux fixed and current rated → torque $K\phi I_a$ is the same at every speed. This is a **constant-torque** region.
-- Efficient, smooth, wide range. Ward-Leonard is used for lifts, rolling mills, paper machines.
+- Efficient, smooth, wide range. Ward-Leonard is used for lifts, rolling mills, paper machines, mine winders.
 
 ### 3. Armature resistance (rheostatic) control: below base speed
 
 Add a resistance in series with the armature. Bigger drop → lower $E_b$ → lower speed.
 
 - **Simple and cheap** to install.
-- **Wasteful:** the full armature current flows through the resistor and heats it. At half speed, about half the input is burnt in the resistor.
-- Speed changes a lot with load (poor speed regulation).
+- **Wasteful:** the full armature current flows through the resistor and heats it.
+- Speed changes a lot with load (poor speed regulation), because the steeper line droops more.
 - Used where low speeds are needed only for short times (cranes, hoists, traction).
+
+**How wasteful? Derived.** The power taken by the armature circuit is $VI_a$. The power converted to mechanical form is $E_bI_a$. So the efficiency of the armature circuit is
+
+$$\eta_{arm} = \frac{E_bI_a}{VI_a} = \frac{E_b}{V}$$
+
+At no load, $E_b$ is almost $V$ and the speed is $N_0$. Speed goes with $E_b$ (field constant), so $E_b/V \approx N/N_0$:
+
+```formula
+$$\eta_{arm} \approx \frac{N}{N_0}\qquad(\text{armature resistance control})$$
+Half speed → about half the input burnt in the resistors.
+```
+
+```example Worked example 4: armature resistance control
+A $\given{240\ \text{V}}$ shunt motor has $R_a = \given{0.4\ \Omega}$. It takes $\given{30\ \text{A}}$ at $\given{1200\ \text{rpm}}$. A resistance of $\given{3.6\ \Omega}$ is put in series with the armature; the load torque stays the same. Find the new speed and the power wasted in the added resistance.
+:::given $V = 240$ V, $R_a = 0.4\ \Omega$, $I_a = 30$ A, $N_1 = 1200$ rpm, $R_{ext} = 3.6\ \Omega$
+:::find $\find{N_2}$ and the loss in $R_{ext}$
+:::step Same torque, same flux → same current.
+$I_a = 30$ A
+:::step Old back emf.
+$30 \times 0.4 = 12$
+$240 - 12 = 228$ V
+:::step New back emf.
+$0.4 + 3.6 = 4\ \Omega$
+$30 \times 4 = 120$
+$240 - 120 = 120$ V
+:::step New speed. $\fx{N_2 = N_1 \times E_{b2}/E_{b1}}$
+$120 \div 228 = 0.526$
+$1200 \times 0.526 = 632$ rpm
+:::step Loss in the added resistance. $\fx{I_a^2R_{ext}}$
+$30^2 = 900$
+$900 \times 3.6 = 3240$ W
+:::answer $\ans{N_2 \approx 632\ \text{rpm}}$; $\ans{3.24\ \text{kW}}$ wasted. The armature input is $240 \times 30 = 7.2$ kW and $E_b/V = 120/240 = 50\ \%$: half the power is burnt, at about half the no-load speed ✓.
+```
+
+![Speed control regions of a DC motor](fig:em2-speed-regions)
 
 ```formula
 | Method | Speed range | Region | Efficiency |
 |---|---|---|---|
 | Field control | **above** base | constant **power** | good |
 | Armature voltage control | **below** base | constant **torque** | good |
-| Armature resistance control | below base | constant torque | **poor** |
+| Armature resistance control | below base | constant torque | **poor** (about $N/N_0$) |
 ```
 
 ```remember
@@ -140,11 +241,41 @@ The direction of torque depends on **two** things: the direction of the flux and
 
 To stop a motor quickly, we make it act as a **generator**. A generator's current flows against the motor's current, so its torque **opposes** the rotation, and the machine slows down. The three methods differ only in **where the energy goes**.
 
-**1. Regenerative braking.** The load drives the motor **faster** than its no-load speed. Examples: a train going downhill, a crane lowering a heavy load. Now $E_b > V$, so the machine becomes a generator and pushes current **back into the supply** (topic 4). The energy is not wasted: it is **returned to the mains**. It can hold the speed down, but it cannot bring the motor to a stop (it needs $E_b > V$).
+![The three braking connections: (a) dynamic, (b) plugging, (c) regenerative](fig:em2-braking)
 
-**2. Dynamic (rheostatic) braking.** **Disconnect the armature from the supply** and connect it across a **resistance**, keeping the field excited. The spinning armature generates an emf and drives a current through the resistance. The kinetic energy becomes **heat in the resistance**. As the speed falls, the emf and the braking torque fall too.
+**1. Regenerative braking.** The load drives the motor **faster** than its no-load speed. Examples: a train going downhill, a crane lowering a heavy load. Now $E_b > V$, so the machine becomes a generator and pushes current **back into the supply** (topic 4). The energy is not wasted: it is **returned to the mains**. It can hold the speed down, but it cannot bring the motor to a stop (it needs $E_b > V$, and $E_b$ falls with speed).
 
-**3. Plugging (counter-current braking).** **Reverse the armature supply connections** while the motor is running. Now the supply voltage and the back emf **add**: nearly $2V$ acts on the armature. A huge current flows (so extra resistance is put in), giving a very strong braking torque. This is the **fastest** stop. But the supply must be **switched off at zero speed**, or the motor will start running in reverse.
+**2. Dynamic (rheostatic) braking.** **Disconnect the armature from the supply** and connect it across a **resistance** $R_b$, keeping the field excited. The spinning armature generates an emf and drives a current through the resistance. The kinetic energy becomes **heat in the resistance**. As the speed falls, the emf and the current fall, so the braking torque falls too: the last part of the stop is slow.
+
+**3. Plugging (counter-current braking).** **Reverse the armature supply connections** while the motor is running. Now the supply voltage and the back emf **add**: nearly $2V$ acts on the armature. A huge current flows (so extra resistance is put in), giving a very strong braking torque. This is the **fastest** stop, because even at zero speed the supply still drives a current. But that is also its danger: the supply must be **switched off at zero speed**, or the motor will start running in reverse.
+
+```example Worked example 5: resistance for dynamic braking
+A $\given{240\ \text{V}}$ motor with $R_a = \given{0.25\ \Omega}$ is running with a back emf of $\given{230\ \text{V}}$. For dynamic braking its armature is switched across a resistor. What resistor keeps the first braking current to $\given{100\ \text{A}}$?
+:::given $E_b = 230$ V, $R_a = 0.25\ \Omega$, $I_{max} = 100$ A
+:::find $\find{R_b}$
+:::step Only the armature's own emf drives the current now.
+$230$ V
+:::step Total resistance needed. $\fx{R = E_b/I}$
+$230 \div 100 = 2.3\ \Omega$
+:::step Subtract $R_a$.
+$2.3 - 0.25 = 2.05\ \Omega$
+:::answer $\ans{R_b \approx 2.05\ \Omega}$
+```
+
+```example Worked example 6: current at the instant of plugging
+The same motor ($\given{240\ \text{V}}$, $R_a = \given{0.25\ \Omega}$, $E_b = \given{230\ \text{V}}$) is plugged instead. What resistance must be added so that the braking current does not exceed $\given{100\ \text{A}}$? What current flows just as the motor reaches zero speed?
+:::given $V = 240$ V, $E_b = 230$ V, $R_a = 0.25\ \Omega$, $I_{max} = 100$ A
+:::find $\find{R_{ext}}$, and the current at zero speed
+:::step In plugging, supply and back emf add.
+$240 + 230 = 470$ V
+:::step Total resistance needed. $\fx{R = (V + E_b)/I}$
+$470 \div 100 = 4.7\ \Omega$
+:::step Subtract $R_a$.
+$4.7 - 0.25 = 4.45\ \Omega$
+:::step At zero speed $E_b = 0$; only the supply drives the current.
+$240 \div 4.7 = 51$ A
+:::answer $\ans{R_{ext} \approx 4.45\ \Omega}$. Without it the current would be $470 \div 0.25 = 1880$ A. At zero speed about 51 A still flows, so the motor would start turning backwards unless it is switched off.
+```
 
 ```formula
 | Method | How | Energy goes to | Notes |
@@ -154,26 +285,14 @@ To stop a motor quickly, we make it act as a **generator**. A generator's curren
 | **Plugging** | **armature supply reversed** while running | heat (both kinetic energy and supply energy) | fastest; about $2V$ on armature; cut supply at zero speed |
 ```
 
-```example Worked example 3: current at the instant of plugging
-A $\given{220\ \text{V}}$ motor with $R_a = \given{0.5\ \Omega}$ is running with a back emf of $\given{210\ \text{V}}$. It is plugged. What resistance must be added so that the braking current does not exceed $\given{80\ \text{A}}$?
-:::given $V = 220$ V, $E_b = 210$ V, $R_a = 0.5\ \Omega$, $I_{max} = 80$ A
-:::find $R_{ext}$
-:::step In plugging, supply and back emf add.
-$220 + 210 = 430$ V
-:::step Total resistance needed. $\fx{R = 430/I}$
-$430 \div 80 = 5.375\ \Omega$
-:::step Subtract $R_a$.
-$5.375 - 0.5 = 4.875\ \Omega$
-:::answer $\ans{R_{ext} \approx 4.9\ \Omega}$. Without it, the current would be $430 \div 0.5 = 860$ A.
-```
-
 ## How the exam asks it
 
 ```remember
 **One-liners that keep coming:**
 - Starter limits starting current because $E_b = 0$ at start. Field at full strength during starting.
+- Starter steps: $R_{n+1}/R_n = I_2/I_1$, a geometric series; $R_1 = V/I_1$.
 - **2-point**: series motor (no-load release). **3-point**: shunt motor (hold-on coil in series with field). **4-point**: shunt motor with field control (hold-on coil across supply).
-- Field control → **above** base speed, **constant power**. Armature voltage control → **below** base speed, **constant torque**. Armature resistance → wasteful.
+- Field control → **above** base speed, **constant power**. Armature voltage control (Ward-Leonard) → **below** base speed, **constant torque**. Armature resistance → wasteful, efficiency about $N/N_0$.
 - Weaken the field → speed rises. Field opens while running → dangerous overspeed.
 - Reverse field **or** armature, not both. Swapping supply leads does not reverse.
 - Regenerative: energy back to supply. Dynamic: armature disconnected and connected across a resistance. Plugging: reverse armature connections; fastest.
@@ -182,5 +301,8 @@ $5.375 - 0.5 = 4.875\ \Omega$
 ```watchout
 - More resistance in the **field** → **faster**; in the **armature** → **slower**.
 - Plugging reverses the **armature** connections, not the field.
+- In plugging, $V$ and $E_b$ **add** ($V + E_b$); in dynamic braking only $E_b$ drives the current.
 - Regenerative braking cannot bring the motor to rest.
 ```
+
+**Typical GATE-style question:** *"A shunt motor's starter must keep the armature current between 50 A and 25 A on a 200 V supply. The total resistance in circuit on the first stud is…, and on the second stud…"* $R_1 = 200/50 =$ **4 Ω**; $k = 25/50 = 0.5$, so $R_2 =$ **2 Ω**.

@@ -198,7 +198,9 @@ INSERT INTO site_update_link(update_key, pos, kind, label, context, href) VALUES
   ('2026-12-14-electric-circuits-rewrite', 23, 'pr', 'Content PR #59', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/59'),
   ('2026-12-14-electric-circuits-rewrite', 24, 'pr', 'Content PR #60', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/60'),
   ('2026-12-14-electrical-machines-rewrite', 1, 'chapter', 'Ch 1. Magnetic circuits and transformer basics', 'Electrical Machines', '/study/electrical-machines/c/magnetic-basics'),
-  ('2026-12-14-electrical-machines-rewrite', 2, 'pr', 'Content PR #62', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/62'),
+  ('2026-12-14-electrical-machines-rewrite', 2, 'chapter', 'Ch 2. DC machines', 'Electrical Machines', '/study/electrical-machines/c/dc-machines'),
+  ('2026-12-14-electrical-machines-rewrite', 3, 'pr', 'Content PR #62', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/62'),
+  ('2026-12-14-electrical-machines-rewrite', 4, 'pr', 'Content PR #63', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/63'),
   ('2026-12-14-whats-new', 1, 'page', 'What''s new', '', '/updates'),
   ('2026-12-14-whats-new', 2, 'pr', 'Content PR #61', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/61'),
   ('2026-12-14-whats-new', 3, 'pr', 'Site PR #5', '', 'https://github.com/rajdeepthaosen7/power-prep-web/pull/5');

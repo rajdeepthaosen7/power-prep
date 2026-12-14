@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" viewBox="0 0 800 362">
+<rect x="330.0" y="10.0" width="140.0" height="36.0" rx="6" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.15"/>
+<text x="400.0" y="28.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">Total losses</text>
+<rect x="30.0" y="80.0" width="210.0" height="32.0" rx="6" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="135.0" y="96.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">Copper losses (I²R)</text>
+<path d="M 400 46 L 400 62 L 135 62 L 135 80" stroke="currentColor" stroke-width="1.2" fill="none"/>
+<rect x="50.0" y="134.0" width="190.0" height="30.0" rx="6" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.15"/>
+<text x="145.0" y="149.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">armature Ia²Ra</text>
+<path d="M 38 112 L 38 149 L 50 149" stroke="currentColor" stroke-width="1.0" fill="none"/>
+<rect x="50.0" y="174.0" width="190.0" height="30.0" rx="6" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.15"/>
+<text x="145.0" y="189.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">series field Ise²Rse</text>
+<path d="M 38 112 L 38 189 L 50 189" stroke="currentColor" stroke-width="1.0" fill="none"/>
+<rect x="50.0" y="214.0" width="190.0" height="30.0" rx="6" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.15"/>
+<text x="145.0" y="229.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">brush contact ≈ 2 V × Ia</text>
+<path d="M 38 112 L 38 229 L 50 229" stroke="currentColor" stroke-width="1.0" fill="none"/>
+<rect x="50.0" y="254.0" width="190.0" height="30.0" rx="6" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.15"/>
+<text x="145.0" y="269.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">shunt field V × Ish</text>
+<path d="M 38 112 L 38 269 L 50 269" stroke="currentColor" stroke-width="1.0" fill="none"/>
+<rect x="300.0" y="80.0" width="210.0" height="32.0" rx="6" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="405.0" y="96.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">Iron (core) losses</text>
+<path d="M 400 46 L 400 62 L 405 62 L 405 80" stroke="currentColor" stroke-width="1.2" fill="none"/>
+<rect x="320.0" y="134.0" width="190.0" height="30.0" rx="6" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.15"/>
+<text x="415.0" y="149.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">hysteresis</text>
+<path d="M 308 112 L 308 149 L 320 149" stroke="currentColor" stroke-width="1.0" fill="none"/>
+<rect x="320.0" y="174.0" width="190.0" height="30.0" rx="6" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.15"/>
+<text x="415.0" y="189.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">eddy currents</text>
+<path d="M 308 112 L 308 189 L 320 189" stroke="currentColor" stroke-width="1.0" fill="none"/>
+<rect x="560.0" y="80.0" width="210.0" height="32.0" rx="6" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="665.0" y="96.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">Mechanical losses</text>
+<path d="M 400 46 L 400 62 L 665 62 L 665 80" stroke="currentColor" stroke-width="1.2" fill="none"/>
+<rect x="580.0" y="134.0" width="190.0" height="30.0" rx="6" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.15"/>
+<text x="675.0" y="149.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">bearing and brush friction</text>
+<path d="M 568 112 L 568 149 L 580 149" stroke="currentColor" stroke-width="1.0" fill="none"/>
+<rect x="580.0" y="174.0" width="190.0" height="30.0" rx="6" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.15"/>
+<text x="675.0" y="189.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">windage (air)</text>
+<path d="M 568 112 L 568 189 L 580 189" stroke="currentColor" stroke-width="1.0" fill="none"/>
+<rect x="30.0" y="312.0" width="20.0" height="14.0" rx="0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.15"/><text x="56.0" y="319.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">variable: grows with load (I² for copper, I for brushes)</text>
+<rect x="380.0" y="312.0" width="20.0" height="14.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.15"/><text x="406.0" y="319.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">constant: same at every load (for fixed V, speed)</text>
+<text x="400.0" y="346.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Iron + mechanical = rotational (stray) losses.  Rotational + shunt field = constant losses Wc.</text>
+</svg>
