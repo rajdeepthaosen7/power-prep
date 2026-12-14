@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 300">
+<polygon points="280.0,150.0 115.0,245.3 115.0,54.7" stroke="#8a8f98" stroke-width="1.2" fill="none"/>
+<line x1="170.0" y1="150.0" x2="280.0" y2="150.0" stroke="#8a8f98" stroke-width="1.1" stroke-dasharray="4 3"/>
+<circle cx="280.0" cy="150.0" r="4" fill="#e5484d"/>
+<line x1="170.0" y1="150.0" x2="115.0" y2="245.3" stroke="#8a8f98" stroke-width="1.1" stroke-dasharray="4 3"/>
+<circle cx="115.0" cy="245.3" r="4" fill="#d9822b"/>
+<line x1="170.0" y1="150.0" x2="115.0" y2="54.7" stroke="#8a8f98" stroke-width="1.1" stroke-dasharray="4 3"/>
+<circle cx="115.0" cy="54.7" r="4" fill="#2f6bff"/>
+<text x="292.0" y="150.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">A</text>
+<text x="107.0" y="259.3" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">B</text>
+<text x="107.0" y="40.7" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">C</text>
+<line x1="197.5" y1="197.6" x2="280.0" y2="150.0" stroke="#1f9d55" stroke-width="2.2"/>
+<line x1="197.5" y1="197.6" x2="115.0" y2="245.3" stroke="#1f9d55" stroke-width="2.2"/>
+<line x1="197.5" y1="197.6" x2="115.0" y2="54.7" stroke="#1f9d55" stroke-width="2.2"/>
+<line x1="170.0" y1="150.0" x2="193.5" y2="190.7" stroke="#8e4ec6" stroke-width="2.0"/><polygon points="197.5,197.6 190.4,192.5 196.6,188.9" fill="#8e4ec6"/>
+<circle cx="170.0" cy="150.0" r="4" fill="currentColor"/><text x="164.0" y="164.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-weight="bold">N</text>
+<circle cx="197.5" cy="197.6" r="5" fill="#1f9d55"/><text x="191.5" y="181.6" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">N'</text>
+<text x="240.0" y="162.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">86.6 V</text>
+<text x="126.0" y="212.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">86.6 V</text>
+<text x="118.0" y="136.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">150 V</text>
+<text x="51.9" y="22.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="bold">phase C open, Z<tspan font-size="9" dy="4">A</tspan><tspan dy="-4"> = Z</tspan><tspan font-size="9" dy="4">B</tspan><tspan dy="-4">, no neutral</tspan></text>
+<text x="170.0" y="275.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">N' sits at the middle of line AB</text>
+<text x="370.0" y="70.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="bold">Z<tspan font-size="9" dy="4">A</tspan><tspan dy="-4"> and Z</tspan><tspan font-size="9" dy="4">B</tspan><tspan dy="-4"> are now in series</tspan></text>
+<text x="370.0" y="94.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">across the line voltage V<tspan font-size="9" dy="4">AB</tspan><tspan dy="-4"> = 173.2 V</tspan></text>
+<text x="370.0" y="118.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">equal Z: each gets half = 86.6 V</text>
+<text x="370.0" y="142.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor"></text>
+<text x="370.0" y="166.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">not 100 V: the star point has moved</text>
+<text x="370.0" y="190.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">the open gap in phase C sees 150 V</text>
+</svg>

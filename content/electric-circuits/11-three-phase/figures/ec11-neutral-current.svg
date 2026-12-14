@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" viewBox="0 0 600 230">
+<line x1="60.0" y1="150.0" x2="211.0" y2="150.0" stroke="#e5484d" stroke-width="2.6"/><polygon points="220.0,150.0 211.0,154.1 211.0,145.9" fill="#e5484d"/>
+<text x="226.0" y="138.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">I<tspan font-size="9" dy="4">A</tspan><tspan dy="-4"> = 10 A at 0°</tspan></text>
+<line x1="220.0" y1="150.0" x2="184.5" y2="211.5" stroke="#d9822b" stroke-width="2.6"/><polygon points="180.0,219.3 181.0,209.5 188.0,213.5" fill="#d9822b"/>
+<text x="210.0" y="194.6" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#d9822b">I<tspan font-size="9" dy="4">B</tspan><tspan dy="-4"> = 5 A at −120°</tspan></text>
+<line x1="180.0" y1="219.3" x2="104.5" y2="88.5" stroke="#2f6bff" stroke-width="2.6"/><polygon points="100.0,80.7 108.0,86.5 101.0,90.5" fill="#2f6bff"/>
+<text x="148.0" y="102.7" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">I<tspan font-size="9" dy="4">C</tspan><tspan dy="-4"> = 10 A at 120°</tspan></text>
+<line x1="60.0" y1="150.0" x2="95.5" y2="88.5" stroke="#1f9d55" stroke-width="3.0"/><polygon points="100.0,80.7 99.0,90.5 92.0,86.5" fill="#1f9d55"/>
+<text x="20.0" y="64.7" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">I<tspan font-size="9" dy="4">N</tspan><tspan dy="-4"> = sum = 5 A at 60°</tspan></text>
+<circle cx="60.0" cy="150.0" r="3.5" fill="currentColor"/>
+<text x="330.0" y="60.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="bold">put the three currents head to tail</text>
+<text x="330.0" y="84.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">balanced: the path closes, sum = 0</text>
+<text x="330.0" y="108.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">unbalanced: a gap is left</text>
+<text x="330.0" y="132.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">the neutral wire carries that gap</text>
+</svg>
