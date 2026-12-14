@@ -382,6 +382,8 @@ INSERT INTO site_update_link(update_key, pos, kind, label, context, href) VALUES
   ('2026-12-14-gs-english-practice', 3, 'page', 'Mocks: the new English tests', '', '/tests'),
   ('2026-12-14-gs-english-practice', 4, 'pr', 'Content PR #83', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/83'),
   ('2026-12-14-gs-full-mocks', 1, 'page', 'GS (Paper II): Full Paper II mocks', '', '/gs'),
+  ('2026-12-14-gs-full-mocks', 2, 'pr', 'Content PR #98', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/98'),
+  ('2026-12-14-gs-full-mocks', 3, 'pr', 'Site PR #48', '', 'https://github.com/rajdeepthaosen7/power-prep-web/pull/48'),
   ('2026-12-14-gs-page', 1, 'page', 'GS (Paper II)', '', '/gs'),
   ('2026-12-14-gs-page', 2, 'pr', 'Content PR #71', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/71'),
   ('2026-12-14-gs-page', 3, 'pr', 'Site PR #6', '', 'https://github.com/rajdeepthaosen7/power-prep-web/pull/6'),

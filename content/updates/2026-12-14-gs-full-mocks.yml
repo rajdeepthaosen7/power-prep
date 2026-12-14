@@ -5,5 +5,5 @@ lines:
 links:
   - page: /gs
     label: "GS (Paper II): Full Paper II mocks"
-prs: []
-web_prs: []
+prs: [98]
+web_prs: [48]
