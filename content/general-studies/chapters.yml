@@ -63,12 +63,26 @@ chapters:
     name: Assam GK
     sort: 6
     part: GK
-    description: Ahom kingdom and freedom struggle; Assamese literature, Jnanpith winners, poets' titles; Sankardev and culture; rivers, national parks and sanctuaries; Assam current affairs January-November 2026.
+    description: Full notes on Assam's history from ancient Kamarupa to today (Ahoms, Burmese invasions, British rule, freedom struggle, after 1947); Assamese literature, Jnanpith winners, sobriquets; Sankardeva, satras and culture; state schemes; rivers, national parks and sanctuaries; Assam current affairs January-November 2026.
     dir: 06-assam-gk
     topics:
-      - {slug: gs-as-history, name: "History of Assam", note: 01-history.md}
-      - {slug: gs-as-culture, name: "Literature and culture", note: 02-literature-culture.md}
+      - {slug: gs-as-anc-sources, name: "Ancient Assam: sources, names, legends and the three dynasties", note: h01-ancient-sources-dynasties.md}
+      - {slug: gs-as-anc-admin, name: "Ancient Assam: how Kamarupa was run and how people lived", note: h02-ancient-administration.md}
+      - {slug: gs-as-med-rise, name: "Medieval Assam begins: Buranjis, Bhuyans and the Turko-Afghan invasions", note: h03-medieval-sources-rise.md}
+      - {slug: gs-as-med-kingdoms, name: "Medieval kingdoms: Chutiya, Kachari and Koch", note: h04-chutiya-kachari-koch.md}
+      - {slug: gs-as-ahom-rise, name: "The Ahoms rise: Sukapha to Mir Jumla (1228–1663)", note: h05-ahom-rise-mughal-wars.md}
+      - {slug: gs-as-ahom-golden, name: "Saraighat, the golden age and the Moamoria revolt (1663–1795)", note: h06-saraighat-moamoria.md}
+      - {slug: gs-as-ahom-fall, name: "Fall of the Ahoms and the Burmese invasions (1795–1826)", note: h07-ahom-fall-burmese.md}
+      - {slug: gs-as-british-rule, name: "Treaty of Yandabo and early British rule (1823–1854)", note: h08-yandabo-british-rule.md}
+      - {slug: gs-as-tea-1857, name: "Tea, 1857, peasant risings and the Assamese awakening (1823–1905)", note: h09-tea-1857-awakening.md}
+      - {slug: gs-as-freedom, name: "Assam in the freedom struggle (1905–1947)", note: h10-freedom-struggle.md}
+      - {slug: gs-as-after-1947, name: "Assam after 1947: new states, language, the Assam Movement and Bodoland", note: h11-after-1947.md}
+      - {slug: gs-as-history, name: "History of Assam: one-page revision", note: 01-history.md}
+      - {slug: gs-as-literature, name: "Assamese literature: from the Charyapadas to the Jnanpith", note: c01-assamese-literature.md}
+      - {slug: gs-as-sankardeva, name: "Sankardeva, the Satras and the living culture of Assam", note: c02-sankardeva-satras-culture.md}
+      - {slug: gs-as-culture, name: "Literature and culture: one-page revision", note: 02-literature-culture.md}
       - {slug: gs-as-geography, name: "Geography and wildlife", note: 03-geography-wildlife.md}
+      - {slug: gs-as-schemes, name: "Assam's flagship schemes: Orunodoi, Nijut Moina, MMUA and more", note: s01-flagship-schemes.md}
       - {slug: gs-as-ca-polity, name: "Current affairs 2026: polity, government and schemes", note: 04-ca-polity-schemes.md}
       - {slug: gs-as-ca-economy, name: "Current affairs 2026: economy, infrastructure and energy", note: 05-ca-economy-infrastructure.md}
       - {slug: gs-as-ca-environment, name: "Current affairs 2026: environment and wildlife", note: 06-ca-environment-wildlife.md}
