@@ -147,6 +147,13 @@ by writing the questions in chapter YAML with their GATE `sources`.
 - Hierarchy: subject -> chapter -> topic, linked to the official syllabus. One question can have many sources (e.g. APGCL 2023 Q36 and GATE 2005).
 - Source material ("dump"): Google Drive folder `dump` (always) and a gitignored `dump/` folder in this repo (when on PC).
   Keep a list of what is dumped and what is still to be processed: `DUMP.md`. The owner's open items live in `TODO.md`.
+- Question bank (owner, 14 Dec 2026: "one bucket with question IDs, tags and sources"): `content/bank/bank.yml` says
+  where our copy of each paper is kept and, for every question of a paper that is not written, why
+  (`python3 content/tools/build_bank.py` -> `R__content_zzzzz_bank.sql`; tables `bank_paper`, `bank_gap`). When a gap
+  is written, delete its row (BankCheckTest fails otherwise). API: `GET /api/bank/questions` (filters subject, chapter,
+  exam, source, year, marks, status WRITTEN/LISTED/MISSING, origin, q = words or Q482), `/api/bank/dashboard`,
+  `/api/bank/filters` (package `bank`). To find a question in the background, query these (or the DB) by tag/ID
+  instead of reading PDFs again.
 
 ## Infra
 - Backend: Spring Boot 4.2 (Java 21, Flyway 12), Postgres on Neon (Singapore). It ran on Render (free, Docker) until the owner deleted the Render service on 27 Nov 2026; power-api.rajdeepthaosen.com is gone with it.

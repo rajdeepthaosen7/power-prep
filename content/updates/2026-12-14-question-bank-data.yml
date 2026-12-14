@@ -1,0 +1,8 @@
+title: GATE paper counts on Progress corrected
+lines:
+  - Three GATE questions were counted under the wrong paper or marks (GATE 1992 Q6.6, GATE 2004 Q37, GATE 2006 Q14), so the 1-mark gap on Progress now shows the true number.
+  - Every question we have not written yet now carries the reason it was left out, ready for the new Question bank page.
+links:
+  - page: /dashboard
+    label: Progress
+prs: [86]
