@@ -49,11 +49,13 @@ INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2023', 'GATE', '
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2024', 'GATE', 'GATE', 2024, 'GATE EE 2024') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2025', 'GATE', 'GATE', 2025, 'GATE EE 2025') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2026', 'GATE', 'GATE', 2026, 'GATE EE 2026') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('JEPHE-2025', 'STATE', 'JEPHE', 2025, 'APSC Junior Engineer PHE (Electrical) 2025') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('JMAEGCL-2023', 'STATE', 'JMAEGCL', 2023, 'APSC AEGCL Junior Manager (Electrical) 2023') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('JMAPGCL-2023', 'STATE', 'JMAPGCL', 2023, 'APSC APGCL Junior Manager (Electrical) 2023') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('UTO-2025', 'STATE', 'UTO', 2025, 'APSC Urban Tech Officer (Electrical) 2025') ON CONFLICT (code) DO NOTHING;
 -- chapters
 INSERT INTO chapter(subject_id, name, slug, sort_order, description) VALUES ((SELECT id FROM subject WHERE slug = 'power-electronics'), 'Power semiconductor devices', 'power-devices', 1, 'What power electronics does; the ideal switch and switch quadrants; power diode and reverse recovery; the thyristor (SCR), its characteristics, turn-on, gate circuits, ratings and protection; commutation and turn-off time; power BJT, MOSFET, IGBT, GTO, TRIAC; conduction and switching losses; choosing a device.') ON CONFLICT (subject_id, slug) DO UPDATE SET name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, description = EXCLUDED.description, updated_at = now();
-INSERT INTO chapter(subject_id, name, slug, sort_order, description) VALUES ((SELECT id FROM subject WHERE slug = 'power-electronics'), 'Diode rectifiers', 'diode-rectifiers', 2, 'Single-phase and three-phase diode rectifiers with R, L and battery loads, input power factor, diode circuit states.') ON CONFLICT (subject_id, slug) DO UPDATE SET name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, description = EXCLUDED.description, updated_at = now();
+INSERT INTO chapter(subject_id, name, slug, sort_order, description) VALUES ((SELECT id FROM subject WHERE slug = 'power-electronics'), 'Diode rectifiers', 'diode-rectifiers', 2, 'Single-phase and three-phase diode rectifiers with R, L and battery loads, input power factor, overlap, diode circuit states.') ON CONFLICT (subject_id, slug) DO UPDATE SET name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, description = EXCLUDED.description, updated_at = now();
 INSERT INTO chapter(subject_id, name, slug, sort_order, description) VALUES ((SELECT id FROM subject WHERE slug = 'power-electronics'), 'Controlled rectifiers', 'controlled-rectifiers', 3, 'Single-phase and three-phase phase-controlled converters, inversion, overlap, input power factor and harmonics, dual converters.') ON CONFLICT (subject_id, slug) DO UPDATE SET name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, description = EXCLUDED.description, updated_at = now();
 INSERT INTO chapter(subject_id, name, slug, sort_order, description) VALUES ((SELECT id FROM subject WHERE slug = 'power-electronics'), 'DC-DC converters (choppers)', 'dc-dc-converters', 4, 'Buck, boost and buck-boost converters, chopper classes, thyristor choppers and their commutation.') ON CONFLICT (subject_id, slug) DO UPDATE SET name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, description = EXCLUDED.description, updated_at = now();
 INSERT INTO chapter(subject_id, name, slug, sort_order, description) VALUES ((SELECT id FROM subject WHERE slug = 'power-electronics'), 'Inverters', 'inverters', 5, 'Single-phase and three-phase voltage source inverters, square wave and PWM, harmonics, current source inverters.') ON CONFLICT (subject_id, slug) DO UPDATE SET name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, description = EXCLUDED.description, updated_at = now();
@@ -68,8 +70,8 @@ INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELEC
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-electronics'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'power-devices'), 'Power transistors: BJT, MOSFET, IGBT, GTO and TRIAC', 'pe1-transistors', 6) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-electronics'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'power-devices'), 'Chapter 1 at a glance', 'pe1-chapter-summary', 7) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-electronics'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'diode-rectifiers'), 'Single-phase diode rectifiers', 'pe2-single-phase', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
-INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-electronics'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'diode-rectifiers'), 'Three-phase diode rectifiers', 'pe2-three-phase', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
-UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'diode-rectifiers'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug IN ('diode-rectifiers-with-r-load-338', 'diode-rectifiers-with-l-load-130', 'diode-rectifiers-battery-charging-187', 'diode-rectifiers-input-power-factor-307', 'diode-switch-circuit-states-352');
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-electronics'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'diode-rectifiers'), 'Diode with an inductor or a battery; which diodes conduct', 'pe2-l-battery', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-electronics'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'diode-rectifiers'), 'Three-phase diode rectifiers', 'pe2-three-phase', 3) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-electronics'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'controlled-rectifiers'), 'Phase control, half-wave converter, free-wheeling diode', 'pe3-half-wave', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-electronics'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'controlled-rectifiers'), 'Single-phase full and semi converters', 'pe3-single-phase', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-electronics'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'controlled-rectifiers'), 'Three-phase converters', 'pe3-three-phase', 3) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
@@ -1552,113 +1554,295 @@ Every formula below is derived in its own lesson; this is the list to revise fro
 - In a module with an anti-parallel diode, first find **which device carries the current** (its direction decides), then use that device''s $V_0$ and $r$.
 ```
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe2-single-phase'), 1, 'Single-phase diode rectifiers', 'The mains gives you ac, but a phone charger, a battery bank or a dc motor wants dc. A rectifier is a set of one-way valves (diodes) that let current flow only one way, so the negative halves of the sine get blocked or flipped. The output is bumpy dc, and most questions ask just two things: what its average value is, and what changes when the load is a big inductor or has a capacitor across it.
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe2-single-phase'), 1, 'Single-phase diode rectifiers', 'The mains gives you ac, but a phone charger, a battery or a dc motor wants dc. A **rectifier** is a set of one-way valves (diodes) that let current flow only one way. The negative halves of the sine wave are either blocked (half-wave) or flipped over (full-wave). The output is bumpy dc. Almost every exam question asks one of a few things: its average value, its rms value, the diode''s peak inverse voltage, the ripple frequency, or what the **supply current** looks like.
 
 ## What a rectifier does
 
 ```definition
-**Rectifier:** converts AC to DC. A **diode** rectifier is **uncontrolled**: the diodes turn on by themselves whenever they are forward biased, so the output voltage cannot be adjusted (for a given input).
+**Rectifier:** converts ac to dc. A **diode** rectifier is **uncontrolled**: each diode turns on by itself whenever it is forward biased, so the output voltage cannot be adjusted for a given input.
 ```
 
-Notation: supply $v_s = V_m\sin\omega t$, $V_m = \sqrt2V_s$.
+Notation used in the whole chapter: supply $v_s = V_m\sin\omega t$, rms value $V_s = V_m/\sqrt2$, supply frequency $f$ (50 Hz in India), $\theta = \omega t$.
 
-## 1. Single-phase half-wave, resistive load
+Two averages appear again and again. Every formula below is built from them:
 
-The diode conducts only in the positive half cycle.
+$$\frac{1}{2\pi}\int_0^{\pi}V_m\sin\theta\,d\theta = \frac{V_m}{2\pi}\Big[-\cos\theta\Big]_0^{\pi} = \frac{V_m}{2\pi}(1+1) = \frac{V_m}{\pi}$$
+
+$$\frac{1}{2\pi}\int_0^{\pi}V_m^2\sin^2\theta\,d\theta = \frac{V_m^2}{2\pi}\cdot\frac{\pi}{2} = \frac{V_m^2}{4} \quad\text{(using } \sin^2\theta = \tfrac12(1-\cos2\theta)\text{)}$$
+
+## Single-phase half-wave, resistive load
+<!-- exam: apsc -->
+
+One diode in series with the load $R$. In the positive half cycle the diode is forward biased and the load gets the supply voltage. In the negative half cycle the diode is reverse biased, no current flows, and the load voltage is zero.
+
+### Average and rms output
+
+The load voltage is $V_m\sin\theta$ from $0$ to $\pi$ and zero from $\pi$ to $2\pi$. So, from the two averages above:
 
 ```formula
-$$V_{dc} = \frac{V_m}{\pi} = 0.318V_m, \qquad V_{rms} = \frac{V_m}{2}$$
-PIV of the diode $= V_m$. Ripple frequency $= f$ (50 Hz).
+$$V_{dc} = \frac{V_m}{\pi} = 0.318V_m = 0.45V_s, \qquad V_{rms} = \sqrt{\frac{V_m^2}{4}} = \frac{V_m}{2}$$
+$I_{dc} = V_{dc}/R$, $I_{rms} = V_m/(2R)$.
 ```
 
-## 2. Single-phase full-wave
+From these come the "figures of merit" that APSC likes to ask:
 
-Two forms:
-- **Centre-tapped:** two diodes, transformer with a centre-tapped secondary. Each diode''s **PIV $= 2V_m$** (the off diode sees the whole secondary).
-- **Bridge:** four diodes, no centre tap. Each diode''s **PIV $= V_m$**.
+- **Form factor** $= V_{rms}/V_{dc} = (V_m/2)/(V_m/\pi) = \pi/2 = 1.57$.
+- **Ripple factor** $= \sqrt{FF^2 - 1} = \sqrt{1.57^2 - 1} = 1.21$ (the ac part is bigger than the dc part).
+- **Rectification efficiency** $= P_{dc}/P_{ac} = V_{dc}^2/V_{rms}^2 = (1/\pi)^2/(1/2)^2 = 4/\pi^2 = 40.5\,\%$.
 
-```formula
-With a resistive load:
-$$V_{dc} = \frac{2V_m}{\pi} = 0.637V_m = 0.9V_s, \qquad V_{rms} = \frac{V_m}{\sqrt2} = V_s$$
-Ripple frequency $= 2f$ (100 Hz).
-Form factor $= V_{rms}/V_{dc} = 1.11$; ripple factor $= \sqrt{FF^2 - 1} = 0.483$.
+### Peak inverse voltage (PIV)
+
+In the negative half cycle the diode is off and the load current is zero, so there is no drop across $R$. The **whole** supply voltage sits across the diode, in the reverse direction. Its largest value is $V_m$.
+
+```remember
+- PIV of the half-wave diode $= V_m$.
+- With a real diode (forward drop $V_D$, about 0.7 V for silicon), the load peak is $V_m - V_D$. So if a question gives the **load** peak, add $V_D$ back to get $V_m$; the PIV is $V_m$.
 ```
 
-```example Power in a bridge rectifier load
+```example Worked example 1: PIV with a silicon diode
 :::given
-Bridge rectifier, 200 V, 50 Hz supply, 50 Ω resistive load.
+Half-wave rectifier, silicon diode (drop 0.7 V), peak load current 40 mA through a 1200 Ω load.
+:::find
+PIV of the diode.
+:::step Peak load voltage
+$0.04 \times 1200 = 48$ V
+:::step Supply peak = load peak + diode drop
+$V_m = 48 + 0.7 = 48.7$ V
+:::step In the negative half the diode blocks the whole supply
+PIV $= V_m = 48.7$ V
+:::answer
+**48.7 V.**
+```
+
+### Ripple frequency
+
+The output repeats once every supply cycle (one hump, one gap). So the ripple frequency equals the supply frequency.
+
+```example Worked example 2: ripple at 60 Hz
+:::given
+Half-wave rectifier on a 60 Hz supply.
+:::find
+Frequency of the ac ripple at the output.
+:::step One hump per supply cycle
+ripple frequency $= f$
+:::answer
+**60 Hz.** (A full-wave rectifier would give 120 Hz.)
+```
+
+### Input power factor
+<!-- exam: gate -->
+
+Power factor of the source $= \dfrac{\text{real power}}{V_s \times I_s}$, where $I_s$ is the rms **source** current. Do not use $\cos\phi$ here: the current is not a sine wave.
+
+- Real power: the only resistor is $R$, so $P = I_{rms}^2R = \left(\dfrac{V_m}{2R}\right)^2R = \dfrac{V_m^2}{4R}$.
+- The source current is the load current, so $I_s = \dfrac{V_m}{2R}$.
+- Apparent power: $S = \dfrac{V_m}{\sqrt2}\cdot\dfrac{V_m}{2R} = \dfrac{V_m^2}{2\sqrt2R}$.
+
+```formula
+$$\text{pf} = \frac{V_m^2/4R}{V_m^2/2\sqrt2R} = \frac{2\sqrt2}{4} = \frac{1}{\sqrt2} = 0.707$$
+$V_m$ and $R$ cancel: a half-wave rectifier with a resistor always has input pf 0.707.
+```
+
+```example Worked example 3: input power factor
+:::given
+$v_s = 100\sin(100\pi t)$ V, ideal diode in series with 10 Ω.
+:::find
+Input power factor.
+:::step Real power
+$P = 100^2/(4\times10) = 250$ W
+:::step rms source current and apparent power
+$I_s = 100/(2\times10) = 5$ A; $S = (100/\sqrt2)\times5 = 353.6$ VA
+:::step pf
+$250/353.6 = 0.707$
+:::answer
+**0.71.**
+```
+
+## Single-phase full-wave
+<!-- exam: apsc -->
+
+Now both halves are used: the negative half is flipped over. Two circuits do it:
+- **Centre-tapped:** two diodes and a transformer whose secondary has a centre tap. Each half of the secondary feeds one diode.
+- **Bridge:** four diodes, no centre tap. In the positive half D1 and D2 conduct; in the negative half D3 and D4 conduct, and the current still goes through the load the same way.
+
+![Half-wave and full-wave outputs: the full-wave output has twice the average value](fig:pe2-rect)
+
+### Full-wave average and rms output
+
+The output is $|V_m\sin\theta|$: the half-wave hump now appears in **both** halves. So the average doubles, and the mean square doubles too.
+
+```formula
+$$V_{dc} = \frac{2V_m}{\pi} = 0.637V_m = 0.9V_s, \qquad V_{rms} = \sqrt{2\cdot\frac{V_m^2}{4}} = \frac{V_m}{\sqrt2} = V_s$$
+Ripple frequency $= 2f$ (100 Hz). Form factor $= \pi/(2\sqrt2) = 1.11$; ripple factor $= \sqrt{1.11^2 - 1} = 0.483$; efficiency $= 8/\pi^2 = 81\,\%$.
+With a resistor, the source current is a pure sine in phase with the voltage, so the input pf $= 1$.
+```
+
+The rms output equals the rms input. A resistor on a full-wave rectifier takes **the same power** as it would straight from the ac supply: flipping the negative half does not change $v^2$.
+
+### PIV: centre-tap against bridge
+
+- **Centre-tapped:** when the top diode conducts, the top end of the secondary is at $+V_m$ (measured from the centre tap) and the bottom end is at $-V_m$. The off diode has $+V_m$ on its cathode (through the load and the on diode) and $-V_m$ on its anode: it sees $2V_m$.
+- **Bridge:** each off diode is directly across the secondary through an on diode, so it sees only $V_m$.
+
+```remember
+PIV: half-wave $V_m$; centre-tapped $2V_m$; bridge $V_m$. That is why the bridge is preferred for high voltage. The centre-tap suits low voltage (only one diode drop in the path instead of two).
+```
+
+```example Worked example 4: average output of a bridge
+:::given
+$v = 322\sin314t$ rectified by a bridge, resistive load.
+:::find
+Average output voltage.
+:::step $V_{dc} = 2V_m/\pi$
+$2\times322/\pi = 205$ V
+:::answer
+**205 V.** (230 V is the rms value of the supply, not the dc output.)
+```
+
+```example Worked example 5: power in a bridge rectifier load
+:::given
+Bridge, 200 V, 50 Hz supply, 50 Ω resistive load, ideal diodes.
 :::find
 Load power.
-:::step Output rms equals input rms (full-wave)
+:::step Output rms equals input rms
 $V_{rms} = 200$ V
-:::step $P = V_{rms}^2/R = 200^2/50$
-$800$ W
+:::step $P = V_{rms}^2/R$
+$200^2/50 = 800$ W
 :::answer
-**800 W.** (Using $V_{dc}$ would give only the DC part of the power.)
+**800 W.** (Using $V_{dc} = 180$ V gives 648 W, which is only the dc part of the power.)
 ```
 
-```example PIV in a centre-tapped rectifier
+```example Worked example 6: PIV in a centre-tapped rectifier
 :::given
 Transformer 230 V / 50–0–50 V, two diodes.
 :::find
 PIV of each diode.
-:::step Peak of each half
+:::step Peak of each half of the secondary
 $50\sqrt2$ V
-:::step Off diode sees both halves
+:::step The off diode sees both halves
 $2\times50\sqrt2 = 100\sqrt2$ V
 :::answer
 **$100\sqrt2 = 141$ V.**
 ```
 
-![Half-wave and full-wave outputs: the full-wave output has twice the average value](fig:pe2-rect)
-
 ## Highly inductive load (constant current)
+<!-- exam: gate -->
 
-If the load has a very large inductance, the load current is almost **constant** ($I_d$). The diodes simply steer this current, so the **AC source current is a square wave** of $\pm I_d$.
+Put a very large inductor in series with the load. An inductor resists any change of current, so the load current becomes almost **constant**, $I_d$. The bridge now only **steers** this constant current: in the positive half it flows out of the source one way (D1, D2 on), in the negative half the other way (D3, D4 on). So the **ac source current is a square wave** of $\pm I_d$.
 
-```remember
-- Source current rms $= I_d$.
-- A square wave contains only **odd** harmonics: $I_n = \dfrac{4I_d}{n\pi\sqrt2}$ rms (fundamental $0.9I_d$, 3rd $= 1/3$ of fundamental, 5th $= 1/5$, …). So the dominant source frequencies are **50 Hz and 150 Hz**.
-- Displacement factor $= 1$ (fundamental in phase with voltage); distortion factor $= 0.9$ → input power factor $= 0.9$.
-- Output voltage is still $0.9V_s$ average.
+The output **voltage** is still $|V_m\sin\omega t|$ (the diodes still connect the load to the supply), so $V_{dc} = 0.9V_s$ as before.
+
+### Harmonics of the square wave
+
+A square wave of height $I_d$ has the Fourier series
+$$i_s = \frac{4I_d}{\pi}\left(\sin\omega t + \frac13\sin3\omega t + \frac15\sin5\omega t + \dots\right)$$
+It has no dc part and no even harmonics, because its two halves are mirror images.
+
+```formula
+- rms of the whole wave: $I_s = I_d$ (its square is $I_d^2$ all the time).
+- rms of the $n$th harmonic: $I_n = \dfrac{4I_d}{n\pi\sqrt2} = \dfrac{0.9I_d}{n}$, $n$ odd.
+- Fundamental $I_1 = 0.9I_d$; distortion factor $= I_1/I_s = 0.9$.
+- THD $= \sqrt{(I_s/I_1)^2 - 1} = \sqrt{1/0.81 - 1} = 48.4\,\%$.
+- The fundamental is in phase with the voltage (displacement factor 1), so the input **pf $= 0.9$**.
+- The two largest source-current components: **50 Hz and 150 Hz**.
 ```
 
-```example Equivalent resistor
+```example Worked example 7: the equal-rms resistor
 :::given
-Bridge on 230 V, 50 Hz feeding a constant 10 A load.
+Bridge on 230 V, 50 Hz, feeding a constant 10 A load.
 :::find
-Resistor that would draw the same rms source current.
-:::step Source current is a ±10 A square wave: rms
+The resistor that would draw the same rms source current.
+:::step Square-wave source current: rms
 $10$ A
-:::step With a resistor the source current is a sine with rms $230/R$; set $230/R = 10$
+:::step With a resistor the source current is a sine of rms $230/R$; set $230/R = 10$
 $R = 23$ Ω
 :::answer
 **23 Ω.**
 ```
 
+## Source inductance: overlap
+<!-- exam: gate -->
+
+A real supply has some inductance $L_s$ (the transformer''s leakage). The source current cannot jump from $-I_d$ to $+I_d$ in zero time. During the change, called **commutation**, all four diodes of the bridge conduct together for an angle $\mu$, the **overlap angle**. While all four conduct, the load is short-circuited, so the output voltage is zero.
+
+**Finding $\mu$.** During the overlap the source is shorted through $L_s$, so $V_m\sin\theta = \omega L_s\,\dfrac{di_s}{d\theta}$. From the voltage zero ($\theta = 0$) to $\theta = \mu$, the source current changes by $2I_d$ (from $-I_d$ to $+I_d$):
+$$\int_0^{\mu}V_m\sin\theta\,d\theta = \omega L_s\cdot2I_d \;\Rightarrow\; V_m(1-\cos\mu) = 2\omega L_sI_d$$
+
+```formula
+$$\cos\mu = 1 - \frac{2\omega L_sI_d}{V_m}$$
+- Each diode conducts for $180° + \mu$.
+- Output voltage lost: $V_m(1 - \cos\mu)/\pi = \dfrac{2\omega L_s}{\pi}I_d$, so $V_{dc} = \dfrac{2V_m}{\pi} - \dfrac{2\omega L_s}{\pi}I_d$.
+```
+
+```example Worked example 8: conduction angle of a bridge diode
+:::given
+Bridge on 220 V, 50 Hz, $L_s = 10$ mH, constant load current 14 A.
+:::find
+Conduction angle of D1.
+:::step $\omega L_s$ and $V_m$
+$\omega L_s = 314.16\times0.01 = 3.1416$ Ω; $V_m = 220\sqrt2 = 311.13$ V
+:::step $\cos\mu = 1 - 2\omega L_sI_d/V_m$
+$1 - 2\times3.1416\times14/311.13 = 0.7173$, so $\mu = 44.17°$
+:::step Conduction angle $= 180° + \mu$
+$224.17°$
+:::answer
+**About 224.17°.**
+```
+
+The same idea explains a half-wave rectifier with a freewheeling diode and a little source inductance: each hand-over between the main diode and the freewheeling diode takes an overlap, so **both** diodes conduct for more than 180°.
+
 ## Capacitor filter
 
-A capacitor across the load charges to the peak $V_m$ and discharges slowly between peaks. The diodes conduct only in short pulses near each peak (large, peaky current).
+A capacitor across the load charges up to the peak $V_m$ and then discharges slowly into the load until the next peak. The diodes conduct only in short pulses near each peak, so the diode current is large and peaky.
+
+Between peaks (almost a full output period, $T = 1/2f$ for full-wave) the capacitor alone feeds the load current $I_{dc}$. It loses charge $I_{dc}T$, so its voltage falls by $\Delta V = I_{dc}T/C$.
 
 ```formula
 Peak-to-peak ripple (full-wave): $$\Delta V \approx \frac{I_{dc}}{2fC} = \frac{V_m}{2fRC}$$
-(half-wave: $f$ instead of $2f$). Average output $\approx V_m - \Delta V/2$.
+Half-wave: use $f$ instead of $2f$. Average output $\approx V_m - \Delta V/2$.
 ```
 
-## Freewheeling diode
+## R–L load and the freewheeling diode
+<!-- exam: gate -->
 
-In a half-wave rectifier with an R–L load, a diode across the load (**freewheeling diode**) carries the inductor current when the supply reverses. It stops the output going negative, raises the average output voltage and makes the load current smoother.
+With an R–L load on a half-wave rectifier, the inductor keeps the current flowing after $\omega t = \pi$, even though the supply has gone negative. The diode conducts until the current falls to zero at an **extinction angle** $\beta > \pi$. Between $\pi$ and $\beta$ the load voltage is negative, so the average output **falls**.
+
+How far past $\pi$? It depends on $\omega L/R$. If $\omega L$ is tiny compared with $R$, the circuit is almost a resistor: $\beta \approx \pi$ and the peak current $\approx V_m/R$. Always compare $\omega L$ with $R$ first.
+
+A **freewheeling diode** across the load fixes the negative part. When the supply goes negative, the freewheeling diode turns on and carries the inductor current, clamping the load voltage at zero. Result: higher average output voltage, smoother load current, and the main diode is relieved.
+
+## Mercury arc rectifiers and arc-back
+<!-- exam: apsc -->
+
+Before silicon diodes, large rectifiers (railway traction, electrolysis) used the **mercury arc rectifier**: a tank with a pool of mercury as the cathode and graphite anodes. An arc in the mercury vapour conducts only from anode to cathode, so it acts like a diode.
+
+```remember
+**Arc-back** (backfire): a fault in the **mercury arc rectifier** in which the arc conducts in the **reverse** direction, from the cathode to an anode. It short-circuits the supply. It is the mercury arc rectifier''s version of a diode breaking down.
+```
 
 ## How the exam asks it
 
+### What APSC asks
+<!-- exam: apsc -->
+
 ```remember
-- Half-wave (R load): $V_{dc} = V_m/\pi$, $V_{rms} = V_m/2$.
-- Full-wave: $V_{dc} = 2V_m/\pi$, $V_{rms} = V_m/\sqrt2$; ripple frequency $2f$.
-- Peak inverse voltage: centre-tap $2V_m$, bridge $V_m$.
-- A freewheeling diode stops the output going negative with an inductive load.
+- Half-wave: $V_{dc} = V_m/\pi$, $V_{rms} = V_m/2$, PIV $V_m$, ripple frequency $f$, efficiency 40.5 %, ripple factor 1.21.
+- Full-wave: $V_{dc} = 2V_m/\pi$, $V_{rms} = V_m/\sqrt2$, ripple frequency $2f$, efficiency 81 %, ripple factor 0.48, FF 1.11.
+- PIV: centre-tap $2V_m$, bridge $V_m$. With a diode drop, the supply peak = load peak + 0.7 V.
+- Highly inductive load on a bridge: the supply current is a **square wave**.
+- Arc-back happens in mercury arc rectifiers.
 ```
 
-**Typical GATE-style question:** A single-phase full-wave diode bridge is fed from 230 V rms with a resistive load. The average output voltage is about (A) 103.5 V (B) 207 V (C) 230 V (D) 325 V. Answer: (B), because 2 × 325 / π ≈ 207 V.
+### What GATE asks
+<!-- exam: gate -->
+
+```remember
+- Power in a resistive load: use $V_{rms}$, not $V_{dc}$.
+- Constant-current load: square source current, $I_s = I_d$, pf 0.9, largest harmonics 50 Hz and 150 Hz.
+- Input pf of a half-wave rectifier with R: 0.707.
+- Source inductance: $\cos\mu = 1 - 2\omega L_sI_d/V_m$; diodes conduct $180° + \mu$.
+- Small $L$ in R–L: compare $\omega L$ with $R$ before using a big formula.
+```
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe2-single-phase') AND cs.slug = 'main'), 'pe2-rect', '<svg xmlns="http://www.w3.org/2000/svg" width="660" viewBox="0 0 660 245">
 <line x1="40.0" y1="118.7" x2="293.0" y2="118.7" stroke="currentColor" stroke-width="1.2"/>
@@ -1690,40 +1874,300 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="325.0" y="232.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">dashed curve: the ac supply; flat dashed line: the dc (average) output</text>
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe2-three-phase'), 1, 'Three-phase diode rectifiers', 'With three phases the diodes simply hand over to whichever phase is highest at each moment, so the output never dips far. More pulses per cycle means a smoother dc and smaller harmonics on the supply side. That is why big rectifiers are three-phase.
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe2-l-battery'), 1, 'Diode with an inductor or a battery; which diodes conduct', 'A diode with a plain resistor is easy: it conducts for exactly half a cycle. GATE likes to change the load. Put a **pure inductor** behind the diode and the diode never turns off. Put a **battery** behind it and the diode conducts for less than half a cycle. Put several dc sources around a few diodes and you must work out which diodes are on. One rule settles all of these: **a diode conducts while its current is positive, and blocks while the voltage across it is negative.**
+
+## A diode feeding a pure inductor
+<!-- exam: gate -->
+
+Supply $v_s = V_m\sin\omega t$, an ideal diode, and a pure inductor $L$ with no resistance. Start at $\omega t = 0$ with zero current.
+
+While the diode conducts, the whole supply voltage is across $L$:
+$$L\frac{di}{dt} = V_m\sin\omega t \;\Rightarrow\; i = \frac{V_m}{\omega L}\Big[-\cos\theta\Big]_0^{\theta} = \frac{V_m}{\omega L}(1 - \cos\omega t)$$
+
+Now look at this current. $1 - \cos\omega t$ is **never negative**: it rises from 0 to a peak of 2 at $\omega t = \pi$, falls back to 0 at $2\pi$, just touches zero, and rises again. The current never has to reverse, so the diode **never turns off**.
+
+Why does the current keep flowing after $\pi$, when the supply is negative? Because the inductor stored energy while the current rose. After $\pi$ the negative supply voltage slowly takes that energy back. It takes exactly as long to empty the inductor (from $\pi$ to $2\pi$) as it took to fill it (from 0 to $\pi$).
+
+![Diode and pure inductor: the current never goes negative, so the diode conducts for 360°](fig:pe2-diode-l)
+
+```formula
+$$i_L = \frac{V_m}{\omega L}(1 - \cos\omega t)$$
+- The diode conducts for the **whole cycle, 360°**.
+- Peak current $= \dfrac{2V_m}{\omega L}$ at $\omega t = \pi$; average current $= \dfrac{V_m}{\omega L}$.
+- An SCR fired at $\alpha = 0$ behaves exactly like the diode.
+```
+
+```example Worked example 1: conduction angle
+:::given
+An ideal diode connects an ac source to a pure inductance L.
+:::find
+For how long does the diode conduct?
+:::step Current while conducting
+$i = (V_m/\omega L)(1 - \cos\omega t) \ge 0$ for every $\omega t$
+:::step The current never needs to reverse
+the diode never turns off
+:::answer
+**360°.**
+```
+
+```example Worked example 2: the shape of the current
+:::given
+$v_s = 10\sin100\pi t$, ideal diode, $L = 0.1/\pi$ H.
+:::find
+The inductor current waveform.
+:::step $\omega L$
+$100\pi\times0.1/\pi = 10$ Ω
+:::step Current
+$i = (10/10)(1 - \cos100\pi t) = 1 - \cos100\pi t$ A
+:::step Shape
+zero at 0, 20, 40 ms; peak (2 A) at 10, 30 ms; never negative; smooth (no sharp corners)
+:::answer
+A **smooth wave** that touches zero once every 20 ms and peaks halfway between.
+```
+
+```example Worked example 3: an SCR at zero firing angle
+:::given
+$v = 230\sqrt2\sin(2\pi\times50t)$ V feeds an ideal inductor $L = 100$ mH through an ideal SCR fired at $\alpha = 0°$.
+:::find
+Peak inductor current.
+:::step $\omega L$
+$314.16\times0.1 = 31.42$ Ω
+:::step Peak $= 2V_m/\omega L$
+$2\times325.27/31.42$
+:::answer
+**20.71 A.**
+```
+
+### Switching on part-way through the cycle
+
+Suppose a switch in series closes at $\omega t = \theta_0$ (not at a zero crossing). Integrate from $\theta_0$ instead of 0:
+$$i = \frac{V_m}{\omega L}(\cos\theta_0 - \cos\omega t)$$
+
+This current rises to a peak at $\omega t = \pi$ (where $-\cos$ is largest) and falls back to zero at $\omega t = 2\pi - \theta_0$, where $\cos\omega t = \cos\theta_0$ again. There the current would have to go negative, so the diode turns off.
+
+```formula
+Switched on at $\theta_0$: peak $= \dfrac{V_m}{\omega L}(1 + \cos\theta_0)$, the diode conducts from $\theta_0$ to $2\pi - \theta_0$.
+```
+
+```example Worked example 4: switch closed at 2.5 ms
+:::given
+$v_s = 100\sin\omega t$, $\omega = 100\pi$ rad/s, $L = 31.83$ mH, a switch and a diode in series with $L$. The switch closes at $t = 2.5$ ms; initial current zero.
+:::find
+Peak inductor current in the first cycle.
+:::step $\omega L$
+$314.16\times0.03183 = 10$ Ω
+:::step Switching angle
+$\theta_0 = \omega t = 100\pi\times0.0025 = \pi/4 = 45°$
+:::step Peak $= (V_m/\omega L)(1 + \cos\theta_0)$
+$(100/10)(1 + 0.707)$
+:::answer
+**17.07 A.**
+```
+
+### Adding resistance
+
+With $R$ in series with $L$, energy is lost in $R$, so the inductor cannot give back everything it stored. The current reaches zero a little **after** $\pi$ but **before** $2\pi$, at the extinction angle $\beta$ ($\pi < \beta < 2\pi$). The larger $\omega L/R$, the closer $\beta$ comes to $2\pi$. Pure $R$: $\beta = \pi$. Pure $L$: $\beta = 2\pi$ (the 360° case above).
+
+## Charging a battery through a diode
+<!-- exam: gate -->
+
+A battery of voltage $E$ is charged from the ac supply through a diode and a current-limiting resistor $R$. The diode can conduct only while the supply is **higher** than the battery: $V_m\sin\theta > E$.
+
+![Battery charging: the diode conducts only while the supply is above E](fig:pe2-battery)
+
+```formula
+- Turn-on angle: $\theta_1 = \sin^{-1}(E/V_m)$; turn-off angle $\theta_2 = \pi - \theta_1$; conduction angle $\pi - 2\theta_1$.
+- Charging current: $i = \dfrac{V_m\sin\theta - E}{R}$ between $\theta_1$ and $\pi - \theta_1$.
+- Average current:
+$$I_{avg} = \frac{1}{2\pi R}\int_{\theta_1}^{\pi-\theta_1}(V_m\sin\theta - E)\,d\theta = \frac{1}{2\pi R}\Big[2V_m\cos\theta_1 - E(\pi - 2\theta_1)\Big]$$
+- Power into the battery $= EI_{avg}$. PIV of the diode $= V_m + E$ (at the negative peak the supply and the battery add).
+```
+
+```example Worked example 5: 12 V battery from a 4:1 transformer
+:::given
+230 V, 50 Hz mains, 4:1 step-down transformer, half-wave diode charging a 12 V battery through 19.04 Ω.
+:::find
+Charging (average) current.
+:::step Secondary peak
+$V_s = 230/4 = 57.5$ V; $V_m = 57.5\sqrt2 = 81.32$ V
+:::step Turn-on angle
+$\theta_1 = \sin^{-1}(12/81.32) = 8.49° = 0.148$ rad
+:::step Bracket
+$2\times81.32\times\cos8.49° - 12(\pi - 0.296) = 160.85 - 34.14 = 126.71$
+:::step Divide by $2\pi R = 119.63$
+$I_{avg} = 1.06$ A
+:::answer
+**About 1.06 A** (the nearest option in the GATE paper is 1.0 A).
+```
+
+```example Worked example 6: battery of 50 V
+:::given
+$v_s = 100\sin(2\pi50t)$ V, ideal diode, $R = 10$ Ω, battery $V_{dc} = 50$ V.
+:::find
+Average diode current.
+:::step Turn-on angle
+$\theta_1 = \sin^{-1}(50/100) = 30° = \pi/6$
+:::step Bracket
+$2\times100\times\cos30° - 50(\pi - \pi/3) = 173.21 - 104.72 = 68.49$
+:::step Divide by $2\pi R = 62.83$
+$I_{avg} = 1.09$ A
+:::answer
+**1.09 A.**
+```
+
+## Which diodes conduct? Circuits with dc sources
+<!-- exam: gate -->
+
+When a circuit has several ideal diodes and dc sources, guess the states and check them. Two facts speed this up:
+
+```remember
+- An **on** diode has zero voltage across it and a forward (positive) current. An **off** diode has zero current and a reverse (negative) voltage.
+- A **current source** must always find a path. If only one path is open, the diode on that path must conduct, whatever voltage it needs.
+- Between two possible paths, the current takes the one that ends at the **lower** voltage: the diode to the higher voltage is then reverse biased.
+```
+
+```example Worked example 7: three diodes, a switch and three cells
+:::given
+Common bottom rail. A 10 V cell feeds a 4 A dc current source into node X. D2 goes from X to node Y, which a 20 V cell holds at 20 V. A 2 A dc current source goes from Y into node Z. Switch S connects Z to the bottom rail. D3 goes from Z to a 40 V cell. D1 goes from X to Z. All ideal.
+:::find
+Which diodes conduct with S ON and with S OFF.
+:::step S ON: Z is held at 0 V
+D3 has 0 V on its anode and 40 V on its cathode: **off**
+:::step The 4 A from X can go through D1 (to Z, 0 V) or D2 (to Y, 20 V)
+it takes D1, so X = 0 V and D2 (0 V anode, 20 V cathode) is **off**. Only D1 conducts.
+:::step S OFF: the 2 A into Z has only one way out
+through D3, so **D3 conducts** and Z = 40 V
+:::step The 4 A from X can go through D1 (to 40 V) or D2 (to 20 V)
+it takes D2, so X = 20 V and D1 (20 V anode, 40 V cathode) is **off**
+:::answer
+S ON: D1 conducts, D2 and D3 are off. S OFF: D1 is off, D2 and D3 conduct.
+```
+
+## How the exam asks it
+
+### What GATE asks
+<!-- exam: gate -->
+
+```remember
+- Diode (or SCR at $\alpha = 0$) + pure L: conducts 360°, $i = (V_m/\omega L)(1 - \cos\omega t)$, peak $2V_m/\omega L$.
+- Switched on at $\theta_0$: peak $(V_m/\omega L)(1 + \cos\theta_0)$.
+- Battery charging: $\theta_1 = \sin^{-1}(E/V_m)$, $I_{avg} = [2V_m\cos\theta_1 - E(\pi - 2\theta_1)]/(2\pi R)$.
+- Diode states: a current source must find a path; the current takes the path to the lower voltage.
+```
+
+### What APSC asks
+<!-- exam: apsc -->
+
+APSC has asked the plainest case: a diode feeding a pure inductance conducts for **360°** (APGCL 2023, copied from GATE 2007).
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe2-l-battery') AND cs.slug = 'main'), 'pe2-diode-l', '<svg xmlns="http://www.w3.org/2000/svg" width="570" viewBox="0 0 570 290">
+<line x1="40.0" y1="160.4" x2="533.0" y2="160.4" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="535.0,160.4 529.0,157.4 529.0,163.4" fill="currentColor"/>
+<line x1="40.0" y1="228.0" x2="40.0" y2="38.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="40.0,36.0 37.0,42.0 43.0,42.0" fill="currentColor"/>
+<text x="541.0" y="160.4" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">ωt</text>
+<line x1="159.8" y1="157.4" x2="159.8" y2="163.4" stroke="currentColor" stroke-width="1.2"/>
+<text x="159.8" y="173.4" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">π</text>
+<line x1="279.5" y1="157.4" x2="279.5" y2="163.4" stroke="currentColor" stroke-width="1.2"/>
+<text x="279.5" y="173.4" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2π</text>
+<line x1="399.2" y1="157.4" x2="399.2" y2="163.4" stroke="currentColor" stroke-width="1.2"/>
+<text x="399.2" y="173.4" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3π</text>
+<line x1="519.0" y1="157.4" x2="519.0" y2="163.4" stroke="currentColor" stroke-width="1.2"/>
+<text x="519.0" y="173.4" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4π</text>
+<line x1="40.0" y1="111.6" x2="519.0" y2="111.6" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3" opacity="0.7"/>
+<polyline points="40.0,160.4 41.2,158.9 42.4,157.4 43.6,155.8 44.8,154.3 46.0,152.8 47.2,151.3 48.4,149.8 49.6,148.3 50.8,146.8 52.0,145.3 53.2,143.9 54.4,142.4 55.6,141.0 56.8,139.6 58.0,138.2 59.2,136.9 60.4,135.6 61.6,134.2 62.8,133.0 64.0,131.7 65.1,130.5 66.3,129.3 67.5,128.1 68.7,127.0 69.9,125.9 71.1,124.8 72.3,123.8 73.5,122.8 74.7,121.8 75.9,120.9 77.1,120.0 78.3,119.2 79.5,118.4 80.7,117.6 81.9,116.9 83.1,116.2 84.3,115.6 85.5,115.0 86.7,114.4 87.9,113.9 89.1,113.5 90.3,113.1 91.5,112.7 92.7,112.4 93.9,112.2 95.1,111.9 96.3,111.8 97.5,111.7 98.7,111.6 99.9,111.6 101.1,111.6 102.3,111.7 103.5,111.8 104.7,111.9 105.9,112.2 107.1,112.4 108.3,112.7 109.5,113.1 110.7,113.5 111.8,113.9 113.0,114.4 114.2,115.0 115.4,115.6 116.6,116.2 117.8,116.9 119.0,117.6 120.2,118.4 121.4,119.2 122.6,120.0 123.8,120.9 125.0,121.8 126.2,122.8 127.4,123.8 128.6,124.8 129.8,125.9 131.0,127.0 132.2,128.1 133.4,129.3 134.6,130.5 135.8,131.7 137.0,133.0 138.2,134.2 139.4,135.6 140.6,136.9 141.8,138.2 143.0,139.6 144.2,141.0 145.4,142.4 146.6,143.9 147.8,145.3 149.0,146.8 150.2,148.3 151.4,149.8 152.6,151.3 153.8,152.8 155.0,154.3 156.2,155.8 157.4,157.4 158.6,158.9 159.8,160.4 160.9,162.0 162.1,163.5 163.3,165.0 164.5,166.6 165.7,168.1 166.9,169.6 168.1,171.1 169.3,172.6 170.5,174.1 171.7,175.6 172.9,177.0 174.1,178.4 175.3,179.9 176.5,181.3 177.7,182.6 178.9,184.0 180.1,185.3 181.3,186.6 182.5,187.9 183.7,189.2 184.9,190.4 186.1,191.6 187.3,192.8 188.5,193.9 189.7,195.0 190.9,196.1 192.1,197.1 193.3,198.1 194.5,199.1 195.7,200.0 196.9,200.9 198.1,201.7 199.3,202.5 200.5,203.3 201.7,204.0 202.9,204.7 204.1,205.3 205.3,205.9 206.5,206.4 207.6,206.9 208.8,207.4 210.0,207.8 211.2,208.2 212.4,208.5 213.6,208.7 214.8,208.9 216.0,209.1 217.2,209.2 218.4,209.3 219.6,209.3 220.8,209.3 222.0,209.2 223.2,209.1 224.4,208.9 225.6,208.7 226.8,208.5 228.0,208.2 229.2,207.8 230.4,207.4 231.6,206.9 232.8,206.4 234.0,205.9 235.2,205.3 236.4,204.7 237.6,204.0 238.8,203.3 240.0,202.5 241.2,201.7 242.4,200.9 243.6,200.0 244.8,199.1 246.0,198.1 247.2,197.1 248.4,196.1 249.6,195.0 250.8,193.9 252.0,192.8 253.2,191.6 254.4,190.4 255.6,189.2 256.7,187.9 257.9,186.6 259.1,185.3 260.3,184.0 261.5,182.6 262.7,181.3 263.9,179.9 265.1,178.4 266.3,177.0 267.5,175.6 268.7,174.1 269.9,172.6 271.1,171.1 272.3,169.6 273.5,168.1 274.7,166.6 275.9,165.0 277.1,163.5 278.3,162.0 279.5,160.4 280.7,158.9 281.9,157.4 283.1,155.8 284.3,154.3 285.5,152.8 286.7,151.3 287.9,149.8 289.1,148.3 290.3,146.8 291.5,145.3 292.7,143.9 293.9,142.4 295.1,141.0 296.3,139.6 297.5,138.2 298.7,136.9 299.9,135.6 301.1,134.2 302.3,133.0 303.5,131.7 304.6,130.5 305.8,129.3 307.0,128.1 308.2,127.0 309.4,125.9 310.6,124.8 311.8,123.8 313.0,122.8 314.2,121.8 315.4,120.9 316.6,120.0 317.8,119.2 319.0,118.4 320.2,117.6 321.4,116.9 322.6,116.2 323.8,115.6 325.0,115.0 326.2,114.4 327.4,113.9 328.6,113.5 329.8,113.1 331.0,112.7 332.2,112.4 333.4,112.2 334.6,111.9 335.8,111.8 337.0,111.7 338.2,111.6 339.4,111.6 340.6,111.6 341.8,111.7 343.0,111.8 344.2,111.9 345.4,112.2 346.6,112.4 347.8,112.7 349.0,113.1 350.2,113.5 351.4,113.9 352.5,114.4 353.7,115.0 354.9,115.6 356.1,116.2 357.3,116.9 358.5,117.6 359.7,118.4 360.9,119.2 362.1,120.0 363.3,120.9 364.5,121.8 365.7,122.8 366.9,123.8 368.1,124.8 369.3,125.9 370.5,127.0 371.7,128.1 372.9,129.3 374.1,130.5 375.3,131.7 376.5,133.0 377.7,134.2 378.9,135.6 380.1,136.9 381.3,138.2 382.5,139.6 383.7,141.0 384.9,142.4 386.1,143.9 387.3,145.3 388.5,146.8 389.7,148.3 390.9,149.8 392.1,151.3 393.3,152.8 394.5,154.3 395.7,155.8 396.9,157.4 398.1,158.9 399.2,160.4 400.4,162.0 401.6,163.5 402.8,165.0 404.0,166.6 405.2,168.1 406.4,169.6 407.6,171.1 408.8,172.6 410.0,174.1 411.2,175.6 412.4,177.0 413.6,178.4 414.8,179.9 416.0,181.3 417.2,182.6 418.4,184.0 419.6,185.3 420.8,186.6 422.0,187.9 423.2,189.2 424.4,190.4 425.6,191.6 426.8,192.8 428.0,193.9 429.2,195.0 430.4,196.1 431.6,197.1 432.8,198.1 434.0,199.1 435.2,200.0 436.4,200.9 437.6,201.7 438.8,202.5 440.0,203.3 441.2,204.0 442.4,204.7 443.6,205.3 444.8,205.9 446.0,206.4 447.1,206.9 448.3,207.4 449.5,207.8 450.7,208.2 451.9,208.5 453.1,208.7 454.3,208.9 455.5,209.1 456.7,209.2 457.9,209.3 459.1,209.3 460.3,209.3 461.5,209.2 462.7,209.1 463.9,208.9 465.1,208.7 466.3,208.5 467.5,208.2 468.7,207.8 469.9,207.4 471.1,206.9 472.3,206.4 473.5,205.9 474.7,205.3 475.9,204.7 477.1,204.0 478.3,203.3 479.5,202.5 480.7,201.7 481.9,200.9 483.1,200.0 484.3,199.1 485.5,198.1 486.7,197.1 487.9,196.1 489.1,195.0 490.3,193.9 491.5,192.8 492.7,191.6 493.9,190.4 495.0,189.2 496.2,187.9 497.4,186.6 498.6,185.3 499.8,184.0 501.0,182.6 502.2,181.3 503.4,179.9 504.6,178.4 505.8,177.0 507.0,175.6 508.2,174.1 509.4,172.6 510.6,171.1 511.8,169.6 513.0,168.1 514.2,166.6 515.4,165.0 516.6,163.5 517.8,162.0 519.0,160.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="5 4" opacity="0.8"/>
+<polyline points="40.0,160.4 41.2,160.4 42.4,160.3 43.6,160.2 44.8,160.1 46.0,159.8 47.2,159.6 48.4,159.3 49.6,158.9 50.8,158.5 52.0,158.1 53.2,157.6 54.4,157.0 55.6,156.4 56.8,155.8 58.0,155.1 59.2,154.4 60.4,153.6 61.6,152.8 62.8,152.0 64.0,151.1 65.1,150.2 66.3,149.2 67.5,148.2 68.7,147.2 69.9,146.1 71.1,145.0 72.3,143.9 73.5,142.7 74.7,141.5 75.9,140.3 77.1,139.0 78.3,137.8 79.5,136.4 80.7,135.1 81.9,133.8 83.1,132.4 84.3,131.0 85.5,129.6 86.7,128.1 87.9,126.7 89.1,125.2 90.3,123.7 91.5,122.2 92.7,120.7 93.9,119.2 95.1,117.7 96.3,116.2 97.5,114.6 98.7,113.1 99.9,111.6 101.1,110.0 102.3,108.5 103.5,107.0 104.7,105.4 105.9,103.9 107.1,102.4 108.3,100.9 109.5,99.4 110.7,97.9 111.8,96.4 113.0,95.0 114.2,93.6 115.4,92.1 116.6,90.7 117.8,89.4 119.0,88.0 120.2,86.7 121.4,85.4 122.6,84.1 123.8,82.8 125.0,81.6 126.2,80.4 127.4,79.2 128.6,78.1 129.8,77.0 131.0,75.9 132.2,74.9 133.4,73.9 134.6,72.9 135.8,72.0 137.0,71.1 138.2,70.3 139.4,69.5 140.6,68.7 141.8,68.0 143.0,67.3 144.2,66.7 145.4,66.1 146.6,65.6 147.8,65.1 149.0,64.6 150.2,64.2 151.4,63.8 152.6,63.5 153.8,63.3 155.0,63.1 156.2,62.9 157.4,62.8 158.6,62.7 159.8,62.7 160.9,62.7 162.1,62.8 163.3,62.9 164.5,63.1 165.7,63.3 166.9,63.5 168.1,63.8 169.3,64.2 170.5,64.6 171.7,65.1 172.9,65.6 174.1,66.1 175.3,66.7 176.5,67.3 177.7,68.0 178.9,68.7 180.1,69.5 181.3,70.3 182.5,71.1 183.7,72.0 184.9,72.9 186.1,73.9 187.3,74.9 188.5,75.9 189.7,77.0 190.9,78.1 192.1,79.2 193.3,80.4 194.5,81.6 195.7,82.8 196.9,84.1 198.1,85.4 199.3,86.7 200.5,88.0 201.7,89.4 202.9,90.7 204.1,92.1 205.3,93.6 206.5,95.0 207.6,96.4 208.8,97.9 210.0,99.4 211.2,100.9 212.4,102.4 213.6,103.9 214.8,105.4 216.0,107.0 217.2,108.5 218.4,110.0 219.6,111.6 220.8,113.1 222.0,114.6 223.2,116.2 224.4,117.7 225.6,119.2 226.8,120.7 228.0,122.2 229.2,123.7 230.4,125.2 231.6,126.7 232.8,128.1 234.0,129.6 235.2,131.0 236.4,132.4 237.6,133.8 238.8,135.1 240.0,136.4 241.2,137.8 242.4,139.0 243.6,140.3 244.8,141.5 246.0,142.7 247.2,143.9 248.4,145.0 249.6,146.1 250.8,147.2 252.0,148.2 253.2,149.2 254.4,150.2 255.6,151.1 256.7,152.0 257.9,152.8 259.1,153.6 260.3,154.4 261.5,155.1 262.7,155.8 263.9,156.4 265.1,157.0 266.3,157.6 267.5,158.1 268.7,158.5 269.9,158.9 271.1,159.3 272.3,159.6 273.5,159.8 274.7,160.1 275.9,160.2 277.1,160.3 278.3,160.4 279.5,160.4 280.7,160.4 281.9,160.3 283.1,160.2 284.3,160.1 285.5,159.8 286.7,159.6 287.9,159.3 289.1,158.9 290.3,158.5 291.5,158.1 292.7,157.6 293.9,157.0 295.1,156.4 296.3,155.8 297.5,155.1 298.7,154.4 299.9,153.6 301.1,152.8 302.3,152.0 303.5,151.1 304.6,150.2 305.8,149.2 307.0,148.2 308.2,147.2 309.4,146.1 310.6,145.0 311.8,143.9 313.0,142.7 314.2,141.5 315.4,140.3 316.6,139.0 317.8,137.8 319.0,136.4 320.2,135.1 321.4,133.8 322.6,132.4 323.8,131.0 325.0,129.6 326.2,128.1 327.4,126.7 328.6,125.2 329.8,123.7 331.0,122.2 332.2,120.7 333.4,119.2 334.6,117.7 335.8,116.2 337.0,114.6 338.2,113.1 339.4,111.6 340.6,110.0 341.8,108.5 343.0,107.0 344.2,105.4 345.4,103.9 346.6,102.4 347.8,100.9 349.0,99.4 350.2,97.9 351.4,96.4 352.5,95.0 353.7,93.6 354.9,92.1 356.1,90.7 357.3,89.4 358.5,88.0 359.7,86.7 360.9,85.4 362.1,84.1 363.3,82.8 364.5,81.6 365.7,80.4 366.9,79.2 368.1,78.1 369.3,77.0 370.5,75.9 371.7,74.9 372.9,73.9 374.1,72.9 375.3,72.0 376.5,71.1 377.7,70.3 378.9,69.5 380.1,68.7 381.3,68.0 382.5,67.3 383.7,66.7 384.9,66.1 386.1,65.6 387.3,65.1 388.5,64.6 389.7,64.2 390.9,63.8 392.1,63.5 393.3,63.3 394.5,63.1 395.7,62.9 396.9,62.8 398.1,62.7 399.2,62.7 400.4,62.7 401.6,62.8 402.8,62.9 404.0,63.1 405.2,63.3 406.4,63.5 407.6,63.8 408.8,64.2 410.0,64.6 411.2,65.1 412.4,65.6 413.6,66.1 414.8,66.7 416.0,67.3 417.2,68.0 418.4,68.7 419.6,69.5 420.8,70.3 422.0,71.1 423.2,72.0 424.4,72.9 425.6,73.9 426.8,74.9 428.0,75.9 429.2,77.0 430.4,78.1 431.6,79.2 432.8,80.4 434.0,81.6 435.2,82.8 436.4,84.1 437.6,85.4 438.8,86.7 440.0,88.0 441.2,89.4 442.4,90.7 443.6,92.1 444.8,93.6 446.0,95.0 447.1,96.4 448.3,97.9 449.5,99.4 450.7,100.9 451.9,102.4 453.1,103.9 454.3,105.4 455.5,107.0 456.7,108.5 457.9,110.0 459.1,111.6 460.3,113.1 461.5,114.6 462.7,116.2 463.9,117.7 465.1,119.2 466.3,120.7 467.5,122.2 468.7,123.7 469.9,125.2 471.1,126.7 472.3,128.1 473.5,129.6 474.7,131.0 475.9,132.4 477.1,133.8 478.3,135.1 479.5,136.4 480.7,137.8 481.9,139.0 483.1,140.3 484.3,141.5 485.5,142.7 486.7,143.9 487.9,145.0 489.1,146.1 490.3,147.2 491.5,148.2 492.7,149.2 493.9,150.2 495.0,151.1 496.2,152.0 497.4,152.8 498.6,153.6 499.8,154.4 501.0,155.1 502.2,155.8 503.4,156.4 504.6,157.0 505.8,157.6 507.0,158.1 508.2,158.5 509.4,158.9 510.6,159.3 511.8,159.6 513.0,159.8 514.2,160.1 515.4,160.2 516.6,160.3 517.8,160.4 519.0,160.4" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="280.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">diode + pure inductor: iL = (Vm/ωL)(1 − cos ωt)</text>
+<text x="159.8" y="50.7" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">peak 2Vm/ωL at ωt = π</text>
+<text x="279.5" y="99.6" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">average Vm/ωL</text>
+<text x="280.0" y="262.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">dashed: supply voltage. The current touches zero only at 0, 2π, 4π and never goes negative,</text>
+<text x="280.0" y="278.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">so the diode never gets a chance to turn off: it conducts for the whole 360°.</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe2-l-battery') AND cs.slug = 'main'), 'pe2-battery', '<svg xmlns="http://www.w3.org/2000/svg" width="530" viewBox="0 0 530 275">
+<line x1="40.0" y1="139.5" x2="493.0" y2="139.5" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="495.0,139.5 489.0,136.5 489.0,142.5" fill="currentColor"/>
+<line x1="40.0" y1="228.0" x2="40.0" y2="38.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="40.0,36.0 37.0,42.0 43.0,42.0" fill="currentColor"/>
+<text x="501.0" y="139.5" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">ωt</text>
+<line x1="76.6" y1="136.5" x2="76.6" y2="142.5" stroke="currentColor" stroke-width="1.2"/>
+<text x="76.6" y="152.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">θ1</text>
+<line x1="222.9" y1="136.5" x2="222.9" y2="142.5" stroke="currentColor" stroke-width="1.2"/>
+<text x="222.9" y="152.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">π − θ1</text>
+<line x1="479.0" y1="136.5" x2="479.0" y2="142.5" stroke="currentColor" stroke-width="1.2"/>
+<text x="479.0" y="152.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2π</text>
+<polyline points="40.0,139.5 41.5,138.0 42.9,136.6 44.4,135.1 45.9,133.6 47.3,132.2 48.8,130.7 50.2,129.2 51.7,127.8 53.2,126.3 54.6,124.9 56.1,123.4 57.6,122.0 59.0,120.6 60.5,119.2 62.0,117.8 63.4,116.4 64.9,115.0 66.3,113.6 67.8,112.2 69.3,110.9 70.7,109.5 72.2,108.2 73.7,106.9 75.1,105.6 76.6,104.3 78.0,103.1 79.5,101.8 81.0,100.6 82.4,99.3 83.9,98.1 85.4,97.0 86.8,95.8 88.3,94.6 89.8,93.5 91.2,92.4 92.7,91.3 94.1,90.3 95.6,89.2 97.1,88.2 98.5,87.2 100.0,86.2 101.5,85.3 102.9,84.3 104.4,83.4 105.8,82.6 107.3,81.7 108.8,80.9 110.2,80.1 111.7,79.3 113.2,78.6 114.6,77.8 116.1,77.1 117.6,76.5 119.0,75.8 120.5,75.2 121.9,74.6 123.4,74.1 124.9,73.5 126.3,73.0 127.8,72.6 129.3,72.1 130.7,71.7 132.2,71.3 133.7,71.0 135.1,70.7 136.6,70.4 138.0,70.1 139.5,69.9 141.0,69.7 142.4,69.5 143.9,69.4 145.4,69.3 146.8,69.2 148.3,69.1 149.8,69.1 151.2,69.1 152.7,69.2 154.1,69.3 155.6,69.4 157.1,69.5 158.5,69.7 160.0,69.9 161.5,70.1 162.9,70.4 164.4,70.7 165.8,71.0 167.3,71.3 168.8,71.7 170.2,72.1 171.7,72.6 173.2,73.0 174.6,73.5 176.1,74.1 177.6,74.6 179.0,75.2 180.5,75.8 181.9,76.5 183.4,77.1 184.9,77.8 186.3,78.6 187.8,79.3 189.3,80.1 190.7,80.9 192.2,81.7 193.6,82.6 195.1,83.4 196.6,84.3 198.0,85.3 199.5,86.2 201.0,87.2 202.4,88.2 203.9,89.2 205.4,90.3 206.8,91.3 208.3,92.4 209.7,93.5 211.2,94.6 212.7,95.8 214.1,97.0 215.6,98.1 217.1,99.3 218.5,100.6 220.0,101.8 221.5,103.1 222.9,104.3 224.4,105.6 225.8,106.9 227.3,108.2 228.8,109.5 230.2,110.9 231.7,112.2 233.2,113.6 234.6,115.0 236.1,116.4 237.6,117.8 239.0,119.2 240.5,120.6 241.9,122.0 243.4,123.4 244.9,124.9 246.3,126.3 247.8,127.8 249.3,129.2 250.7,130.7 252.2,132.2 253.6,133.6 255.1,135.1 256.6,136.6 258.0,138.0 259.5,139.5 261.0,141.0 262.4,142.5 263.9,143.9 265.4,145.4 266.8,146.9 268.3,148.3 269.7,149.8 271.2,151.3 272.7,152.7 274.1,154.2 275.6,155.6 277.1,157.0 278.5,158.5 280.0,159.9 281.5,161.3 282.9,162.7 284.4,164.1 285.8,165.4 287.3,166.8 288.8,168.2 290.2,169.5 291.7,170.8 293.2,172.1 294.6,173.4 296.1,174.7 297.5,176.0 299.0,177.2 300.5,178.5 301.9,179.7 303.4,180.9 304.9,182.1 306.3,183.2 307.8,184.4 309.3,185.5 310.7,186.6 312.2,187.7 313.6,188.8 315.1,189.8 316.6,190.8 318.0,191.8 319.5,192.8 321.0,193.8 322.4,194.7 323.9,195.6 325.4,196.5 326.8,197.3 328.3,198.2 329.7,199.0 331.2,199.7 332.7,200.5 334.1,201.2 335.6,201.9 337.1,202.6 338.5,203.2 340.0,203.8 341.4,204.4 342.9,205.0 344.4,205.5 345.8,206.0 347.3,206.5 348.8,206.9 350.2,207.3 351.7,207.7 353.2,208.1 354.6,208.4 356.1,208.7 357.5,208.9 359.0,209.2 360.5,209.4 361.9,209.5 363.4,209.7 364.9,209.8 366.3,209.9 367.8,209.9 369.2,209.9 370.7,209.9 372.2,209.9 373.6,209.8 375.1,209.7 376.6,209.5 378.0,209.4 379.5,209.2 381.0,208.9 382.4,208.7 383.9,208.4 385.3,208.1 386.8,207.7 388.3,207.3 389.7,206.9 391.2,206.5 392.7,206.0 394.1,205.5 395.6,205.0 397.1,204.4 398.5,203.8 400.0,203.2 401.4,202.6 402.9,201.9 404.4,201.2 405.8,200.5 407.3,199.7 408.8,199.0 410.2,198.2 411.7,197.3 413.1,196.5 414.6,195.6 416.1,194.7 417.5,193.8 419.0,192.8 420.5,191.8 421.9,190.8 423.4,189.8 424.9,188.8 426.3,187.7 427.8,186.6 429.2,185.5 430.7,184.4 432.2,183.2 433.6,182.1 435.1,180.9 436.6,179.7 438.0,178.5 439.5,177.2 441.0,176.0 442.4,174.7 443.9,173.4 445.3,172.1 446.8,170.8 448.3,169.5 449.7,168.2 451.2,166.8 452.7,165.4 454.1,164.1 455.6,162.7 457.0,161.3 458.5,159.9 460.0,158.5 461.4,157.0 462.9,155.6 464.4,154.2 465.8,152.7 467.3,151.3 468.8,149.8 470.2,148.3 471.7,146.9 473.1,145.4 474.6,143.9 476.1,142.5 477.5,141.0 479.0,139.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="5 4" opacity="0.8"/>
+<polyline points="40.0,104.3 479.0,104.3" fill="none" stroke="#1f9d55" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="40.0,139.5 41.5,139.5 42.9,139.5 44.4,139.5 45.9,139.5 47.3,139.5 48.8,139.5 50.2,139.5 51.7,139.5 53.2,139.5 54.6,139.5 56.1,139.5 57.6,139.5 59.0,139.5 60.5,139.5 62.0,139.5 63.4,139.5 64.9,139.5 66.3,139.5 67.8,139.5 69.3,139.5 70.7,139.5 72.2,139.5 73.7,139.5 75.1,139.5 76.6,139.5 78.0,138.3 79.5,137.0 81.0,135.8 82.4,134.5 83.9,133.3 85.4,132.2 86.8,131.0 88.3,129.8 89.8,128.7 91.2,127.6 92.7,126.5 94.1,125.5 95.6,124.4 97.1,123.4 98.5,122.4 100.0,121.4 101.5,120.5 102.9,119.5 104.4,118.6 105.8,117.8 107.3,116.9 108.8,116.1 110.2,115.3 111.7,114.5 113.2,113.8 114.6,113.0 116.1,112.3 117.6,111.7 119.0,111.0 120.5,110.4 121.9,109.8 123.4,109.3 124.9,108.7 126.3,108.2 127.8,107.8 129.3,107.3 130.7,106.9 132.2,106.5 133.7,106.2 135.1,105.9 136.6,105.6 138.0,105.3 139.5,105.1 141.0,104.9 142.4,104.7 143.9,104.6 145.4,104.5 146.8,104.4 148.3,104.3 149.8,104.3 151.2,104.3 152.7,104.4 154.1,104.5 155.6,104.6 157.1,104.7 158.5,104.9 160.0,105.1 161.5,105.3 162.9,105.6 164.4,105.9 165.8,106.2 167.3,106.5 168.8,106.9 170.2,107.3 171.7,107.8 173.2,108.2 174.6,108.7 176.1,109.3 177.6,109.8 179.0,110.4 180.5,111.0 181.9,111.7 183.4,112.3 184.9,113.0 186.3,113.8 187.8,114.5 189.3,115.3 190.7,116.1 192.2,116.9 193.6,117.8 195.1,118.6 196.6,119.5 198.0,120.5 199.5,121.4 201.0,122.4 202.4,123.4 203.9,124.4 205.4,125.5 206.8,126.5 208.3,127.6 209.7,128.7 211.2,129.8 212.7,131.0 214.1,132.2 215.6,133.3 217.1,134.5 218.5,135.8 220.0,137.0 221.5,138.3 222.9,139.5 224.4,139.5 225.8,139.5 227.3,139.5 228.8,139.5 230.2,139.5 231.7,139.5 233.2,139.5 234.6,139.5 236.1,139.5 237.6,139.5 239.0,139.5 240.5,139.5 241.9,139.5 243.4,139.5 244.9,139.5 246.3,139.5 247.8,139.5 249.3,139.5 250.7,139.5 252.2,139.5 253.6,139.5 255.1,139.5 256.6,139.5 258.0,139.5 259.5,139.5 261.0,139.5 262.4,139.5 263.9,139.5 265.4,139.5 266.8,139.5 268.3,139.5 269.7,139.5 271.2,139.5 272.7,139.5 274.1,139.5 275.6,139.5 277.1,139.5 278.5,139.5 280.0,139.5 281.5,139.5 282.9,139.5 284.4,139.5 285.8,139.5 287.3,139.5 288.8,139.5 290.2,139.5 291.7,139.5 293.2,139.5 294.6,139.5 296.1,139.5 297.5,139.5 299.0,139.5 300.5,139.5 301.9,139.5 303.4,139.5 304.9,139.5 306.3,139.5 307.8,139.5 309.3,139.5 310.7,139.5 312.2,139.5 313.6,139.5 315.1,139.5 316.6,139.5 318.0,139.5 319.5,139.5 321.0,139.5 322.4,139.5 323.9,139.5 325.4,139.5 326.8,139.5 328.3,139.5 329.7,139.5 331.2,139.5 332.7,139.5 334.1,139.5 335.6,139.5 337.1,139.5 338.5,139.5 340.0,139.5 341.4,139.5 342.9,139.5 344.4,139.5 345.8,139.5 347.3,139.5 348.8,139.5 350.2,139.5 351.7,139.5 353.2,139.5 354.6,139.5 356.1,139.5 357.5,139.5 359.0,139.5 360.5,139.5 361.9,139.5 363.4,139.5 364.9,139.5 366.3,139.5 367.8,139.5 369.2,139.5 370.7,139.5 372.2,139.5 373.6,139.5 375.1,139.5 376.6,139.5 378.0,139.5 379.5,139.5 381.0,139.5 382.4,139.5 383.9,139.5 385.3,139.5 386.8,139.5 388.3,139.5 389.7,139.5 391.2,139.5 392.7,139.5 394.1,139.5 395.6,139.5 397.1,139.5 398.5,139.5 400.0,139.5 401.4,139.5 402.9,139.5 404.4,139.5 405.8,139.5 407.3,139.5 408.8,139.5 410.2,139.5 411.7,139.5 413.1,139.5 414.6,139.5 416.1,139.5 417.5,139.5 419.0,139.5 420.5,139.5 421.9,139.5 423.4,139.5 424.9,139.5 426.3,139.5 427.8,139.5 429.2,139.5 430.7,139.5 432.2,139.5 433.6,139.5 435.1,139.5 436.6,139.5 438.0,139.5 439.5,139.5 441.0,139.5 442.4,139.5 443.9,139.5 445.3,139.5 446.8,139.5 448.3,139.5 449.7,139.5 451.2,139.5 452.7,139.5 454.1,139.5 455.6,139.5 457.0,139.5 458.5,139.5 460.0,139.5 461.4,139.5 462.9,139.5 464.4,139.5 465.8,139.5 467.3,139.5 468.8,139.5 470.2,139.5 471.7,139.5 473.1,139.5 474.6,139.5 476.1,139.5 477.5,139.5 479.0,139.5" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="260.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">charging a battery E through a diode and a resistor R</text>
+<text x="380.2" y="92.3" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">battery voltage E</text>
+<text x="132.2" y="181.8" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">i = (Vm sin ωt − E)/R</text>
+<text x="260.0" y="262.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">The diode conducts only while the supply is above E: from θ1 = sin⁻¹(E/Vm) to π − θ1.</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe2-three-phase'), 1, 'Three-phase diode rectifiers', 'With three phases, the diodes simply hand over to whichever phase is highest at each moment, so the output never dips far. More pulses per cycle means a smoother dc and smaller harmonics on the supply side. That is why big rectifiers (HVDC, traction, industrial drives) are three-phase.
+
+Notation: $V_{mp}$ = peak **phase** voltage, $V_{ml} = \sqrt3V_{mp}$ = peak **line** voltage, $V_L$ = rms line voltage.
 
 ## Three-phase half-wave (3-pulse) rectifier
 
-Three diodes, one per phase, with a common cathode. At any instant the diode on the **most positive** phase conducts; each conducts for 120°.
+Three diodes, one in each phase, with their cathodes joined to the load. The diode on the **most positive** phase conducts, and its cathode voltage then reverse-biases the other two. Each phase is the highest for 120° (from 30° to 150° of its own sine), so each diode conducts for **120°**.
+
+**Average output.** The output follows one phase from 30° to 150°, and this repeats three times per cycle:
+$$V_{dc} = \frac{3}{2\pi}\int_{30°}^{150°}V_{mp}\sin\theta\,d\theta = \frac{3V_{mp}}{2\pi}(\cos30° + \cos30°) = \frac{3\sqrt3}{2\pi}V_{mp}$$
 
 ```formula
-$V_{mp}$ = peak **phase** voltage, $V_{ml}$ = peak **line** voltage $= \sqrt3V_{mp}$.
-$$V_{dc} = \frac{3\sqrt3}{2\pi}V_{mp} = 0.827V_{mp}$$
-Ripple frequency $= 3f$ (150 Hz). PIV of each diode $= \sqrt3V_{mp} = V_{ml}$.
+$$V_{dc} = \frac{3\sqrt3}{2\pi}V_{mp} = 0.827V_{mp} = 1.17V_{ph}$$
+Ripple frequency $= 3f$ (150 Hz). PIV of each diode $= V_{ml} = \sqrt3V_{mp}$ (an off diode sees the line voltage between its phase and the conducting phase).
 ```
 
 ## Three-phase bridge (6-pulse) rectifier
+<!-- exam: gate -->
 
-Six diodes. At any time, one diode of the top group (most positive phase) and one of the bottom group (most negative phase) conduct; the output is the **largest line voltage**. Each diode conducts for 120°; the output has six pulses per cycle.
+Six diodes in two groups. In the top group, the diode on the most positive phase conducts; in the bottom group, the diode on the most negative phase. So the load always gets the **largest line voltage**. A new line voltage takes over every 60°, so the output has six humps per cycle.
+
+**Average output.** The output follows one line voltage for 60° around its peak (from 60° to 120°):
+$$V_{dc} = \frac{6}{2\pi}\int_{60°}^{120°}V_{ml}\sin\theta\,d\theta = \frac{3V_{ml}}{\pi}(\cos60° + \cos60°) = \frac{3V_{ml}}{\pi}$$
 
 ```formula
-$$V_{dc} = \frac{3V_{ml}}{\pi} = \frac{3\sqrt3V_{mp}}{\pi} = 1.35V_L$$
-($V_L$ = rms line voltage.)
+$$V_{dc} = \frac{3V_{ml}}{\pi} = \frac{3\sqrt2}{\pi}V_L = 1.35V_L$$
 Ripple frequency $= 6f$ (300 Hz). PIV of each diode $= V_{ml}$.
-Output rms $\approx 1.352V_L$ — very close to $V_{dc}$: ripple factor only about 4 %.
+Output rms $\approx 1.352V_L$, almost equal to $V_{dc}$: the ripple factor is only about 4 %.
 ```
 
-```example DC output of a 3-phase bridge
+### Diode and line currents with a constant load current
+
+With a large inductor, the load current is a constant $I_d$. Each diode carries $I_d$ for 120° out of 360°, one third of the time.
+
+```formula
+- Diode: average $I_d/3$, rms $\sqrt{\tfrac13I_d^2} = I_d/\sqrt3 = 0.577I_d$.
+- Line current: $+I_d$ for 120°, zero for 60°, $-I_d$ for 120°, zero for 60°; rms $= \sqrt{\tfrac23}I_d = 0.816I_d$.
+- Fundamental of the line current: $\dfrac{\sqrt6}{\pi}I_d = 0.78I_d$.
+- Input pf $= \dfrac{0.78}{0.816} = \dfrac{3}{\pi} = 0.955$ (the fundamental is in phase with the phase voltage).
+```
+
+```example Worked example 1: dc output of a 3-phase bridge
 :::given
-3-phase bridge rectifier on a 415 V (line), 50 Hz supply, resistive load.
+3-phase bridge on 415 V (line), 50 Hz, resistive load.
 :::find
 Average output voltage and ripple frequency.
-:::step $V_{dc} = 1.35V_L = 1.35\times415$
-$560$ V
-:::step Ripple frequency $= 6\times50$
+:::step $V_{dc} = 1.35V_L$
+$1.35\times415 = 560$ V
+:::step Ripple frequency $= 6f$
 $300$ Hz
 :::answer
-**About 560 V DC with 300 Hz ripple.**
+**About 560 V dc, with 300 Hz ripple.**
+```
+
+```example Worked example 2: rms current of one diode
+:::given
+3-phase diode bridge feeding a constant 100 A to a highly inductive load, from 415 V, 50 Hz.
+:::find
+rms current in each diode.
+:::step Each diode carries 100 A for one third of the time
+$I_{rms} = \sqrt{\tfrac13\times100^2}$
+:::answer
+**57.7 A.** (The 415 V is not needed. 33.3 A is the average; 81.6 A is the line rms.)
 ```
 
 ## Pulse number
@@ -1735,34 +2179,41 @@ $300$ Hz
 | 1-ph full-wave (bridge or centre-tap) | 2 | $2f$ | $0.637V_m$ |
 | 3-ph half-wave | 3 | $3f$ | $0.827V_{mp}$ |
 | 3-ph bridge | 6 | $6f$ | $1.654V_{mp} = 1.35V_L$ |
-| 12-pulse (two bridges, Y and Δ fed) | 12 | $12f$ | — |
+| 12-pulse (two bridges, one fed from Y, one from Δ) | 12 | $12f$ | — |
 The same pulse numbers apply to **controlled** (thyristor) converters: a 3-phase full converter is 6-pulse, so its ripple is **300 Hz** on 50 Hz.
 ```
 
 ## Source current harmonics
 
-With a highly inductive load, each line current of a 6-pulse bridge is a quasi-square wave (120° positive, 60° zero, 120° negative). It contains harmonics of order
+A $p$-pulse rectifier with a constant load current draws line currents whose harmonics are of order
 
 ```formula
-$$n = 6k \pm 1 = 5, 7, 11, 13, \ldots$$
-No triplen (3rd, 9th) and no even harmonics. A 12-pulse rectifier removes the 5th and 7th as well ($n = 12k \pm 1$).
-Input power factor of a 6-pulse diode bridge (large L): $3/\pi = 0.955$.
+$$n = kp \pm 1 \qquad\text{6-pulse: } 5, 7, 11, 13, \ldots \qquad \text{12-pulse: } 11, 13, 23, 25, \ldots$$
+No triplen (3rd, 9th) and no even harmonics in a 6-pulse bridge. Each harmonic has size $I_1/n$.
 ```
 
 ```watchout
-- Use **line** voltage with the bridge formula ($1.35V_L$) and **phase** voltage with the half-wave formula ($0.827V_{mp}$). Mixing them is the most common error.
-- Diode rectifiers draw harmonic currents; large ones need filters or multi-pulse transformers.
+- Use **line** voltage with the bridge formula ($1.35V_L$) and **phase** voltage with the half-wave formula ($0.827V_{mp}$ or $1.17V_{ph}$). Mixing them is the most common error.
+- Diode rms current is $I_d/\sqrt3$, line rms current is $\sqrt{2/3}\,I_d$: do not swap them.
 ```
 
 ## How the exam asks it
 
+### What APSC asks
+<!-- exam: apsc -->
+
 ```remember
-- 3-pulse (half-wave): $V_{dc} = \dfrac{3\sqrt3\,V_m}{2\pi} \approx 0.827V_m$ (phase peak), each diode conducts 120°.
-- 6-pulse bridge: $V_{dc} = \dfrac{3V_{mL}}{\pi} \approx 1.35V_L$ (line rms), ripple at $6f$.
-- A p-pulse converter''s supply current has harmonics of order $kp \pm 1$.
+- Ripple frequency $= p\times f$: a 3-phase bridge (or full converter) on 50 Hz gives **300 Hz**; a 3-phase half-wave gives 150 Hz.
+- Higher pulse number: smaller ripple, smaller and fewer harmonics.
 ```
 
-**Typical GATE-style question:** The output ripple frequency of a three-phase full-wave (6-pulse) bridge rectifier on a 50 Hz supply is (A) 50 Hz (B) 150 Hz (C) 300 Hz (D) 100 Hz. Answer: (C)
+### What GATE asks
+<!-- exam: gate -->
+
+```remember
+- 3-pulse: $V_{dc} = 0.827V_{mp}$; 6-pulse: $V_{dc} = 1.35V_L$.
+- Constant load current: diode rms $I_d/\sqrt3$, line rms $0.816I_d$, pf 0.955, harmonics $6k \pm 1$.
+```
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe3-half-wave'), 1, 'Phase control, half-wave converter, free-wheeling diode', '## From diode rectifier to controlled rectifier
 
@@ -8972,127 +9423,190 @@ $20$ mJ
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe1-transistors');
   SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe2-single-phase';
-  SELECT id INTO qid FROM question WHERE content_key = 'gate-2022-32';
+  SELECT id INTO qid FROM question WHERE content_key = 'forest-2025-88';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2022', '32')) AND x.content_key IS NULL
+      WHERE (s.code, qs.q_no) IN (('FOREST-2025', '88')) AND x.content_key IS NULL
       ORDER BY qs.question_id LIMIT 1;
   END IF;
   IF qid IS NULL THEN
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'NUMERICAL', 'A single-phase full-bridge diode rectifier feeds a resistive load of 50 Ω from a 200 V, 50 Hz single phase AC supply. If the diodes are ideal, then the...', 'A single-phase full-bridge diode rectifier feeds a resistive load of 50 Ω from a 200 V, 50 Hz single phase AC supply. If the diodes are ideal, then the active power, in watts, drawn by the load is ______ (round off to nearest integer).
-', '**Idea:** Full-wave rectified sine has the **same rms** as the AC input.
+    VALUES (subj, tid, 'THEORY', 'In half-wave rectifier, if the supply frequency is 60 Hz, then what is the AC ripple at output?', 'In half-wave rectifier, if the supply frequency is 60 Hz, then what is the AC ripple at output?
+', '**Idea used:** see *Single-phase diode rectifiers → Ripple frequency*, Worked example 2, which is this question. A half-wave output has one hump per supply cycle, so it repeats at the supply frequency.
 
-**Steps:** $V_{rms} = 200$ V → $P = 200^2/50 = $ **800 W**.
-
-**Trap:** Using the average voltage ($0.9\times200 = 180$ V) gives 648 W.
-
-**Also remember:** a half-wave rectifier would give $V_m/2$ rms → half the power.
-', 'READY', 'NAT', 800, 800, 1, 'UNVERIFIED', 'gate-2022-32', 'PYQ') RETURNING id INTO qid;
+**Answer: (A) 60 Hz.** *(Our solution.)* A full-wave rectifier would give 120 Hz.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-88', 'PYQ') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A single-phase full-bridge diode rectifier feeds a resistive load of 50 Ω from a 200 V, 50 Hz single phase AC supply. If the diodes are ideal, then the...'), stem_md = 'A single-phase full-bridge diode rectifier feeds a resistive load of 50 Ω from a 200 V, 50 Hz single phase AC supply. If the diodes are ideal, then the active power, in watts, drawn by the load is ______ (round off to nearest integer).
-', solution_md = '**Idea:** Full-wave rectified sine has the **same rms** as the AC input.
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In half-wave rectifier, if the supply frequency is 60 Hz, then what is the AC ripple at output?'), stem_md = 'In half-wave rectifier, if the supply frequency is 60 Hz, then what is the AC ripple at output?
+', solution_md = '**Idea used:** see *Single-phase diode rectifiers → Ripple frequency*, Worked example 2, which is this question. A half-wave output has one hump per supply cycle, so it repeats at the supply frequency.
 
-**Steps:** $V_{rms} = 200$ V → $P = 200^2/50 = $ **800 W**.
-
-**Trap:** Using the average voltage ($0.9\times200 = 180$ V) gives 648 W.
-
-**Also remember:** a half-wave rectifier would give $V_m/2$ rms → half the power.
-', status = 'READY', answer_type = 'NAT', nat_min = 800, nat_max = 800, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2022-32', origin = 'PYQ', updated_at = now() WHERE id = qid;
+**Answer: (A) 60 Hz.** *(Our solution.)* A full-wave rectifier would give 120 Hz.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-88', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2022'), '32', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('32');
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '88', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('88');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '400', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '648', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '720', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '800', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '60 Hz', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '30 Hz', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '15 Hz', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0 Hz', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe2-single-phase');
   SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe2-single-phase';
-  SELECT id INTO qid FROM question WHERE content_key = 'gate-2014-s1-24';
+  SELECT id INTO qid FROM question WHERE content_key = 'aephe-2024-55';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2014', 'S1-Q24')) AND x.content_key IS NULL
+      WHERE (s.code, qs.q_no) IN (('AEPHE-2024', '55')) AND x.content_key IS NULL
       ORDER BY qs.question_id LIMIT 1;
   END IF;
   IF qid IS NULL THEN
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'NUMERICAL', 'A single-phase diode bridge rectifier is fed from a 230 V (rms), 50 Hz sinusoidal voltage source and supplies a 10 A constant current source load. If we...', 'A single-phase diode bridge rectifier is fed from a 230 V (rms), 50 Hz sinusoidal voltage source and supplies a 10 A constant current source load. If we want to replace the current source with a resistor so that the rms value of the current supplied by the voltage source remains unchanged, the value of the resistance (in ohms) is (assume diodes to be ideal)
-', '**Idea:** With a constant 10 A load, the source current is a ±10 A **square wave**: rms 10 A.
+    VALUES (subj, tid, 'NUMERICAL', 'A half-wave rectifier with silicon diode produces (peak) maximum load current of 40 mA through a 1200 Ω resistor. If the voltage drop across the diode is...', 'A half-wave rectifier with silicon diode produces (peak) maximum load current of 40 mA through a 1200 Ω resistor. If the voltage drop across the diode is 0.7 V, the PIV of the diode will be
+', '**Idea used:** see *Single-phase diode rectifiers → Peak inverse voltage (PIV)*, Worked example 1, which is this question.
 
-**Steps:** With a resistor, source current is sinusoidal: rms $= 230/R$. Set $230/R = 10$ → **R = 23 Ω**.
+1. Peak load voltage $= 0.04\times1200 = 48$ V.
+2. Supply peak $= 48 + 0.7 = 48.7$ V.
+3. In the negative half the diode blocks the whole supply: PIV $= V_m = 48.7$ V.
 
-**Trap:** Matching **average** current instead of rms.
+**Note:** our copy of the paper reads 50 mA, which fits no option (it would give 60.7 V). The options fit 40 mA, so we have written 40 mA.
 
-**Also remember:** the square-wave source current has THD ≈ 48 %.
-', 'READY', 'NAT', 23, 23, 1, 'UNVERIFIED', 'gate-2014-s1-24', 'PYQ') RETURNING id INTO qid;
+**Answer: (A) 48.7 V.** *(Our solution.)*
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aephe-2024-55', 'PYQ') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A single-phase diode bridge rectifier is fed from a 230 V (rms), 50 Hz sinusoidal voltage source and supplies a 10 A constant current source load. If we...'), stem_md = 'A single-phase diode bridge rectifier is fed from a 230 V (rms), 50 Hz sinusoidal voltage source and supplies a 10 A constant current source load. If we want to replace the current source with a resistor so that the rms value of the current supplied by the voltage source remains unchanged, the value of the resistance (in ohms) is (assume diodes to be ideal)
-', solution_md = '**Idea:** With a constant 10 A load, the source current is a ±10 A **square wave**: rms 10 A.
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A half-wave rectifier with silicon diode produces (peak) maximum load current of 40 mA through a 1200 Ω resistor. If the voltage drop across the diode is...'), stem_md = 'A half-wave rectifier with silicon diode produces (peak) maximum load current of 40 mA through a 1200 Ω resistor. If the voltage drop across the diode is 0.7 V, the PIV of the diode will be
+', solution_md = '**Idea used:** see *Single-phase diode rectifiers → Peak inverse voltage (PIV)*, Worked example 1, which is this question.
 
-**Steps:** With a resistor, source current is sinusoidal: rms $= 230/R$. Set $230/R = 10$ → **R = 23 Ω**.
+1. Peak load voltage $= 0.04\times1200 = 48$ V.
+2. Supply peak $= 48 + 0.7 = 48.7$ V.
+3. In the negative half the diode blocks the whole supply: PIV $= V_m = 48.7$ V.
 
-**Trap:** Matching **average** current instead of rms.
+**Note:** our copy of the paper reads 50 mA, which fits no option (it would give 60.7 V). The options fit 40 mA, so we have written 40 mA.
 
-**Also remember:** the square-wave source current has THD ≈ 48 %.
-', status = 'READY', answer_type = 'NAT', nat_min = 23, nat_max = 23, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s1-24', origin = 'PYQ', updated_at = now() WHERE id = qid;
+**Answer: (A) 48.7 V.** *(Our solution.)*
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aephe-2024-55', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S1-Q24', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S1-Q24');
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '55', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('55');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '11.5', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '20.7', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '23', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '32.5', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '48.7 V', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '48 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '24 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '50 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe2-single-phase');
   SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe2-single-phase';
-  SELECT id INTO qid FROM question WHERE content_key = 'gate-2020-11';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2017-2-48';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2020', '11')) AND x.content_key IS NULL
+      WHERE (s.code, qs.q_no) IN (('GATE-2017_2', '48'), ('JEPHE-2025', '12')) AND x.content_key IS NULL
       ORDER BY qs.question_id LIMIT 1;
   END IF;
   IF qid IS NULL THEN
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', 'A single-phase, full-bridge diode rectifier fed from a 230 V, 50 Hz sinusoidal source supplies a series combination of finite resistance, R, and a very...', 'A single-phase, full-bridge diode rectifier fed from a 230 V, 50 Hz sinusoidal source supplies a series combination of finite resistance, R, and a very large inductance, L. The two most dominant frequency components in the source current are:
-', '**Idea:** Very large L → constant load current → source current is a **square wave**.
+    VALUES (subj, tid, 'NUMERICAL', 'In the circuit shown in the figure, the diode used is ideal. The input power factor is . (Give the answer up to two decimal places.)', 'In the circuit shown in the figure, the diode used is ideal. The input power factor is ______. (Give the answer up to two decimal places.)
 
-**Steps:** A square wave has only **odd** harmonics: 50 Hz (fundamental) then 150 Hz (3rd, one-third the size). **50 Hz, 150 Hz.**
+![An ac source 100 sin(100πt) V feeds a 10 Ω resistor through an ideal diode, all in series.](fig:q-gate2017-2-48)
+', '**Idea used:** see *Single-phase diode rectifiers → Input power factor*, Worked example 3, which is this question. Power factor = real power / (rms voltage × rms current).
 
-**Trap:** 100 Hz is the **output** ripple, not in the source current.
+1. $P = V_m^2/4R = 100^2/40 = 250$ W.
+2. $I_s = V_m/2R = 5$ A; $S = (100/\sqrt2)\times5 = 353.6$ VA.
+3. pf $= 250/353.6 = 0.707$.
 
-**Also remember:** no DC in the AC source current of a bridge.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2020-11', 'PYQ') RETURNING id INTO qid;
+**Asked before (APSC):** APSC JE (PHE) 2025 Q12 asks the same circuit as an MCQ with options 0.707, 0.89, 1.0 and zero.
+
+**Answer: 0.71** (option A in the APSC paper). *(Our solution.)*
+', 'READY', 'NAT', 0.7, 0.71, 2, 'UNVERIFIED', 'gate-2017-2-48', 'PYQ') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A single-phase, full-bridge diode rectifier fed from a 230 V, 50 Hz sinusoidal source supplies a series combination of finite resistance, R, and a very...'), stem_md = 'A single-phase, full-bridge diode rectifier fed from a 230 V, 50 Hz sinusoidal source supplies a series combination of finite resistance, R, and a very large inductance, L. The two most dominant frequency components in the source current are:
-', solution_md = '**Idea:** Very large L → constant load current → source current is a **square wave**.
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In the circuit shown in the figure, the diode used is ideal. The input power factor is . (Give the answer up to two decimal places.)'), stem_md = 'In the circuit shown in the figure, the diode used is ideal. The input power factor is ______. (Give the answer up to two decimal places.)
 
-**Steps:** A square wave has only **odd** harmonics: 50 Hz (fundamental) then 150 Hz (3rd, one-third the size). **50 Hz, 150 Hz.**
+![An ac source 100 sin(100πt) V feeds a 10 Ω resistor through an ideal diode, all in series.](fig:q-gate2017-2-48)
+', solution_md = '**Idea used:** see *Single-phase diode rectifiers → Input power factor*, Worked example 3, which is this question. Power factor = real power / (rms voltage × rms current).
 
-**Trap:** 100 Hz is the **output** ripple, not in the source current.
+1. $P = V_m^2/4R = 100^2/40 = 250$ W.
+2. $I_s = V_m/2R = 5$ A; $S = (100/\sqrt2)\times5 = 353.6$ VA.
+3. pf $= 250/353.6 = 0.707$.
 
-**Also remember:** no DC in the AC source current of a bridge.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2020-11', origin = 'PYQ', updated_at = now() WHERE id = qid;
+**Asked before (APSC):** APSC JE (PHE) 2025 Q12 asks the same circuit as an MCQ with options 0.707, 0.89, 1.0 and zero.
+
+**Answer: 0.71** (option A in the APSC paper). *(Our solution.)*
+', status = 'READY', answer_type = 'NAT', nat_min = 0.7, nat_max = 0.71, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2017-2-48', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2020'), '11', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('11');
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_2'), '48', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JEPHE-2025'), '12', qid, NULL, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('48', '12');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '50 Hz, 0 Hz', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '50 Hz, 100 Hz', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '50 Hz, 150 Hz', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '150 Hz, 250 Hz', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0.707', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '0.89', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '1.0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'zero', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2017-2-48', '<svg xmlns="http://www.w3.org/2000/svg" width="430" viewBox="0 0 430 180">
+<g transform="translate(120,0)"><line x1="60.0" y1="40.0" x2="60.0" y2="84.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="60" cy="100" r="16" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M 51.2 100 q 4.48 -8.8 8.8 0 t 8.8 0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="60.0" y1="116.0" x2="60.0" y2="160.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="36.0" y="100.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">100 sin(100πt) V</text>
+<line x1="60.0" y1="40.0" x2="120.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="120.0" y1="40.0" x2="148.4" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="161.6" y1="40.0" x2="190.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="148.4,47.7 148.4,32.3 161.6,40.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="161.6" y1="47.7" x2="161.6" y2="32.3" stroke="currentColor" stroke-width="1.8"/>
+<line x1="190.0" y1="40.0" x2="250.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="250.0,40.0 250.0,70.0 245.0,75.0 255.0,85.0 245.0,95.0 255.0,105.0 245.0,115.0 255.0,125.0 250.0,130.0 250.0,160.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="266.0" y="100.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">10 Ω</text>
+<line x1="60.0" y1="160.0" x2="250.0" y2="160.0" stroke="currentColor" stroke-width="1.5"/></g>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe2-single-phase');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe2-single-phase';
+  SELECT id INTO qid FROM question WHERE content_key = 'jmaegcl-2023-93';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('JMAEGCL-2023', '93')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'An AC voltage wave represented by V=322 sin 314t is rectified to DC voltage by a bridge rectifier. Calculate the average output DC voltage in volts across...', 'An AC voltage wave represented by V=322 sin 314t is rectified to DC voltage by a bridge rectifier. Calculate the average output DC voltage in volts across the load.
+', '**Idea used:** see *Single-phase diode rectifiers → Full-wave average and rms output*, Worked example 4, which is this question.
+
+$V_{dc} = 2V_m/\pi = 2\times322/\pi = 205$ V.
+
+**Trap:** 230 V is the rms value of the supply; 102 V is the half-wave value.
+
+**Answer: (C) 205.** *(Our solution.)*
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmaegcl-2023-93', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'An AC voltage wave represented by V=322 sin 314t is rectified to DC voltage by a bridge rectifier. Calculate the average output DC voltage in volts across...'), stem_md = 'An AC voltage wave represented by V=322 sin 314t is rectified to DC voltage by a bridge rectifier. Calculate the average output DC voltage in volts across the load.
+', solution_md = '**Idea used:** see *Single-phase diode rectifiers → Full-wave average and rms output*, Worked example 4, which is this question.
+
+$V_{dc} = 2V_m/\pi = 2\times322/\pi = 205$ V.
+
+**Trap:** 230 V is the rms value of the supply; 102 V is the half-wave value.
+
+**Answer: (C) 205.** *(Our solution.)*
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmaegcl-2023-93', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAEGCL-2023'), '93', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('93');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '230', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '335', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '205', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '102', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe2-single-phase');
@@ -9109,23 +9623,23 @@ $20$ mJ
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A full-wave rectifier uses a centre-tapped transformer 230 V / 50–0–50 V and two diodes D1 and D2, fed from 230 V, 50 Hz. The peak reverse voltage across...', 'A full-wave rectifier uses a centre-tapped transformer 230 V / 50–0–50 V and two diodes D1 and D2, fed from 230 V, 50 Hz. The peak reverse voltage across the diodes D1 and D2 is
-', '**Idea:** In a centre-tapped rectifier, the off diode sees the **whole** secondary voltage.
+', '**Idea used:** see *Single-phase diode rectifiers → PIV: centre-tap against bridge*, Worked example 6, which is this question. The off diode sees the whole secondary.
 
-**Steps:** Each half: $50\sqrt2$ V peak. PIV $= 2V_m = $ **$100\sqrt2$ V**.
+PIV $= 2V_m = 2\times50\sqrt2 = 100\sqrt2$ V.
 
-**Trap:** $50\sqrt2$ is the PIV of a bridge rectifier diode.
+**Trap:** $50\sqrt2$ V is the PIV of a bridge diode.
 
-**Also remember:** that is why bridges are preferred at high voltage.
+**Answer: (A).** *(Our solution.)*
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2004-28', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A full-wave rectifier uses a centre-tapped transformer 230 V / 50–0–50 V and two diodes D1 and D2, fed from 230 V, 50 Hz. The peak reverse voltage across...'), stem_md = 'A full-wave rectifier uses a centre-tapped transformer 230 V / 50–0–50 V and two diodes D1 and D2, fed from 230 V, 50 Hz. The peak reverse voltage across the diodes D1 and D2 is
-', solution_md = '**Idea:** In a centre-tapped rectifier, the off diode sees the **whole** secondary voltage.
+', solution_md = '**Idea used:** see *Single-phase diode rectifiers → PIV: centre-tap against bridge*, Worked example 6, which is this question. The off diode sees the whole secondary.
 
-**Steps:** Each half: $50\sqrt2$ V peak. PIV $= 2V_m = $ **$100\sqrt2$ V**.
+PIV $= 2V_m = 2\times50\sqrt2 = 100\sqrt2$ V.
 
-**Trap:** $50\sqrt2$ is the PIV of a bridge rectifier diode.
+**Trap:** $50\sqrt2$ V is the PIV of a bridge diode.
 
-**Also remember:** that is why bridges are preferred at high voltage.
+**Answer: (A).** *(Our solution.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2004-28', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2004'), '28', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -9139,51 +9653,258 @@ $20$ mJ
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe2-single-phase');
   SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe2-three-phase';
-  SELECT id INTO qid FROM question WHERE content_key = 'jmapgcl-2023-87';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe2-single-phase';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2022-32';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('JMAPGCL-2023', '88')) AND x.content_key IS NULL
+      WHERE (s.code, qs.q_no) IN (('GATE-2022', '32')) AND x.content_key IS NULL
       ORDER BY qs.question_id LIMIT 1;
   END IF;
   IF qid IS NULL THEN
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'NUMERICAL', 'In a 3-phase, 50 Hz, full converter, the ripple frequency in output is', 'In a 3-phase, 50 Hz, full converter, the ripple frequency in output is
-', '**Idea:** Ripple frequency $= p\times f$, $p$ = pulse number.
+    VALUES (subj, tid, 'NUMERICAL', 'A single-phase full-bridge diode rectifier feeds a resistive load of 50 Ω from a 200 V, 50 Hz single phase AC supply. If the diodes are ideal, then the...', 'A single-phase full-bridge diode rectifier feeds a resistive load of 50 Ω from a 200 V, 50 Hz single phase AC supply. If the diodes are ideal, then the active power, in watts, drawn by the load is ______ (round off to nearest integer).
+', '**Idea used:** see *Single-phase diode rectifiers → Full-wave average and rms output*, Worked example 5, which is this question. A full-wave output has the same rms as the input.
 
-**Steps:** 3-phase full (bridge) converter is **6-pulse**: $6\times50 = $ **300 Hz**.
+$P = 200^2/50 = 800$ W.
 
-**Trap:** 150 Hz is the 3-pulse (half-wave) converter.
+**Trap:** using the average voltage (180 V) gives 648 W, only the dc part of the power.
 
-**Also remember:** higher pulse number → smaller, easier-to-filter ripple.
-
-**Asked before:** ISRO VSSC Technical Assistant (Electrical) 2016, the same question.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmapgcl-2023-87', 'PYQ') RETURNING id INTO qid;
+**Answer: 800.** *(Our solution.)*
+', 'READY', 'NAT', 800, 800, 1, 'UNVERIFIED', 'gate-2022-32', 'PYQ') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In a 3-phase, 50 Hz, full converter, the ripple frequency in output is'), stem_md = 'In a 3-phase, 50 Hz, full converter, the ripple frequency in output is
-', solution_md = '**Idea:** Ripple frequency $= p\times f$, $p$ = pulse number.
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A single-phase full-bridge diode rectifier feeds a resistive load of 50 Ω from a 200 V, 50 Hz single phase AC supply. If the diodes are ideal, then the...'), stem_md = 'A single-phase full-bridge diode rectifier feeds a resistive load of 50 Ω from a 200 V, 50 Hz single phase AC supply. If the diodes are ideal, then the active power, in watts, drawn by the load is ______ (round off to nearest integer).
+', solution_md = '**Idea used:** see *Single-phase diode rectifiers → Full-wave average and rms output*, Worked example 5, which is this question. A full-wave output has the same rms as the input.
 
-**Steps:** 3-phase full (bridge) converter is **6-pulse**: $6\times50 = $ **300 Hz**.
+$P = 200^2/50 = 800$ W.
 
-**Trap:** 150 Hz is the 3-pulse (half-wave) converter.
+**Trap:** using the average voltage (180 V) gives 648 W, only the dc part of the power.
 
-**Also remember:** higher pulse number → smaller, easier-to-filter ripple.
-
-**Asked before:** ISRO VSSC Technical Assistant (Electrical) 2016, the same question.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmapgcl-2023-87', origin = 'PYQ', updated_at = now() WHERE id = qid;
+**Answer: 800.** *(Our solution.)*
+', status = 'READY', answer_type = 'NAT', nat_min = 800, nat_max = 800, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2022-32', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '88', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('88');
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2022'), '32', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('32');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '50 Hz', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '100 Hz', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '150 Hz', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '300 Hz', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '400', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '648', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '720', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '800', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe2-three-phase');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe2-single-phase');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe2-single-phase';
+  SELECT id INTO qid FROM question WHERE content_key = 'aephe-2024-16';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('AEPHE-2024', '16')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'A single-phase diode bridge rectifier supplies a highly inductive load. The load current can be assumed to be ripple free. The a.c. supply side current...', 'A single-phase diode bridge rectifier supplies a highly inductive load. The load current can be assumed to be ripple free. The a.c. supply side current waveform will be
+', '**Idea used:** see *Single-phase diode rectifiers → Highly inductive load (constant current)*. The bridge steers a constant current $I_d$ out of the source one way in the positive half and the other way in the negative half: $\pm I_d$, a square wave.
+
+**Answer: (C) square.** *(Our solution.)*
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aephe-2024-16', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A single-phase diode bridge rectifier supplies a highly inductive load. The load current can be assumed to be ripple free. The a.c. supply side current...'), stem_md = 'A single-phase diode bridge rectifier supplies a highly inductive load. The load current can be assumed to be ripple free. The a.c. supply side current waveform will be
+', solution_md = '**Idea used:** see *Single-phase diode rectifiers → Highly inductive load (constant current)*. The bridge steers a constant current $I_d$ out of the source one way in the positive half and the other way in the negative half: $\pm I_d$, a square wave.
+
+**Answer: (C) square.** *(Our solution.)*
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aephe-2024-16', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '16', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('16');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'sinusoidal', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'constant d.c.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'square', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'triangular', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe2-single-phase');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe2-single-phase';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2020-11';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2020', '11')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'A single-phase, full-bridge diode rectifier fed from a 230 V, 50 Hz sinusoidal source supplies a series combination of finite resistance, R, and a very...', 'A single-phase, full-bridge diode rectifier fed from a 230 V, 50 Hz sinusoidal source supplies a series combination of finite resistance, R, and a very large inductance, L. The two most dominant frequency components in the source current are:
+', '**Idea used:** see *Single-phase diode rectifiers → Harmonics of the square wave*. A very large L makes the load current constant, so the source current is a square wave: only odd harmonics, the $n$th of size $1/n$. Largest: 50 Hz, then 150 Hz.
+
+**Trap:** 100 Hz is the ripple in the **output voltage**, not in the source current.
+
+**Answer: (C).** *(Our solution.)*
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2020-11', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A single-phase, full-bridge diode rectifier fed from a 230 V, 50 Hz sinusoidal source supplies a series combination of finite resistance, R, and a very...'), stem_md = 'A single-phase, full-bridge diode rectifier fed from a 230 V, 50 Hz sinusoidal source supplies a series combination of finite resistance, R, and a very large inductance, L. The two most dominant frequency components in the source current are:
+', solution_md = '**Idea used:** see *Single-phase diode rectifiers → Harmonics of the square wave*. A very large L makes the load current constant, so the source current is a square wave: only odd harmonics, the $n$th of size $1/n$. Largest: 50 Hz, then 150 Hz.
+
+**Trap:** 100 Hz is the ripple in the **output voltage**, not in the source current.
+
+**Answer: (C).** *(Our solution.)*
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2020-11', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2020'), '11', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('11');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '50 Hz, 0 Hz', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '50 Hz, 100 Hz', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '50 Hz, 150 Hz', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '150 Hz, 250 Hz', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe2-single-phase');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe2-single-phase';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2014-s1-24';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2014', 'S1-Q24')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A single-phase diode bridge rectifier is fed from a 230 V (rms), 50 Hz sinusoidal voltage source and supplies a 10 A constant current source load. If we...', 'A single-phase diode bridge rectifier is fed from a 230 V (rms), 50 Hz sinusoidal voltage source and supplies a 10 A constant current source load. If we want to replace the current source with a resistor so that the rms value of the current supplied by the voltage source remains unchanged, the value of the resistance (in ohms) is (assume diodes to be ideal)
+', '**Idea used:** see *Single-phase diode rectifiers → Highly inductive load (constant current)*, Worked example 7, which is this question.
+
+1. Square-wave source current of ±10 A: rms 10 A.
+2. With a resistor, the source current is a sine of rms $230/R$. Set $230/R = 10$: $R = 23$ Ω.
+
+**Trap:** matching the **average** current instead of the rms.
+
+**Answer: 23.** *(Our solution.)*
+', 'READY', 'NAT', 23, 23, 1, 'UNVERIFIED', 'gate-2014-s1-24', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A single-phase diode bridge rectifier is fed from a 230 V (rms), 50 Hz sinusoidal voltage source and supplies a 10 A constant current source load. If we...'), stem_md = 'A single-phase diode bridge rectifier is fed from a 230 V (rms), 50 Hz sinusoidal voltage source and supplies a 10 A constant current source load. If we want to replace the current source with a resistor so that the rms value of the current supplied by the voltage source remains unchanged, the value of the resistance (in ohms) is (assume diodes to be ideal)
+', solution_md = '**Idea used:** see *Single-phase diode rectifiers → Highly inductive load (constant current)*, Worked example 7, which is this question.
+
+1. Square-wave source current of ±10 A: rms 10 A.
+2. With a resistor, the source current is a sine of rms $230/R$. Set $230/R = 10$: $R = 23$ Ω.
+
+**Trap:** matching the **average** current instead of the rms.
+
+**Answer: 23.** *(Our solution.)*
+', status = 'READY', answer_type = 'NAT', nat_min = 23, nat_max = 23, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s1-24', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S1-Q24', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S1-Q24');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '11.5', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '20.7', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '23', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '32.5', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe2-single-phase');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe2-single-phase';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2017-1-53';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2017_1', '53')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The figure below shows an uncontrolled diode bridge rectifier supplied from a 220 V, 50 Hz, 1-phase ac source. The load draws a constant current $Io$ = 14...', 'The figure below shows an uncontrolled diode bridge rectifier supplied from a 220 V, 50 Hz, 1-phase ac source. The load draws a constant current $I_o$ = 14 A. The conduction angle of the diode D$_1$ in degrees (rounded off to two decimal places) is ______.
+
+![A 220 V, 50 Hz source with L_s = 10 mH in series feeds a diode bridge (D1 and D4 on one leg, D3 and D2 on the other); the dc side carries a constant current I_o = 14 A.](fig:q-gate2017-1-53)
+', '**Idea used:** see *Single-phase diode rectifiers → Source inductance: overlap*, Worked example 8, which is this question. The source inductance makes all four diodes conduct together for an overlap angle $\mu$, so each diode conducts for $180° + \mu$.
+
+1. $\omega L_s = 3.1416$ Ω; $V_m = 311.13$ V.
+2. $\cos\mu = 1 - 2\times3.1416\times14/311.13 = 0.7173$, $\mu = 44.17°$.
+3. Conduction angle $= 180° + 44.17° = 224.17°$.
+
+**Trap:** 180° is the answer only without source inductance.
+
+**Answer: about 224.17.** *(Our solution.)*
+', 'READY', 'NAT', 223.5, 225, 3, 'UNVERIFIED', 'gate-2017-1-53', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The figure below shows an uncontrolled diode bridge rectifier supplied from a 220 V, 50 Hz, 1-phase ac source. The load draws a constant current $Io$ = 14...'), stem_md = 'The figure below shows an uncontrolled diode bridge rectifier supplied from a 220 V, 50 Hz, 1-phase ac source. The load draws a constant current $I_o$ = 14 A. The conduction angle of the diode D$_1$ in degrees (rounded off to two decimal places) is ______.
+
+![A 220 V, 50 Hz source with L_s = 10 mH in series feeds a diode bridge (D1 and D4 on one leg, D3 and D2 on the other); the dc side carries a constant current I_o = 14 A.](fig:q-gate2017-1-53)
+', solution_md = '**Idea used:** see *Single-phase diode rectifiers → Source inductance: overlap*, Worked example 8, which is this question. The source inductance makes all four diodes conduct together for an overlap angle $\mu$, so each diode conducts for $180° + \mu$.
+
+1. $\omega L_s = 3.1416$ Ω; $V_m = 311.13$ V.
+2. $\cos\mu = 1 - 2\times3.1416\times14/311.13 = 0.7173$, $\mu = 44.17°$.
+3. Conduction angle $= 180° + 44.17° = 224.17°$.
+
+**Trap:** 180° is the answer only without source inductance.
+
+**Answer: about 224.17.** *(Our solution.)*
+', status = 'READY', answer_type = 'NAT', nat_min = 223.5, nat_max = 225, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'gate-2017-1-53', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_1'), '53', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('53');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '180.00', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '202.08', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '224.17', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '245.67', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2017-1-53', '<svg xmlns="http://www.w3.org/2000/svg" width="530" viewBox="0 0 530 280">
+<line x1="250.0" y1="40.0" x2="420.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="250.0" y1="260.0" x2="420.0" y2="260.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="320.0" cy="40.0" r="3" fill="currentColor"/>
+<circle cx="320.0" cy="260.0" r="3" fill="currentColor"/>
+<line x1="250.0" y1="100.0" x2="250.0" y2="76.6" stroke="currentColor" stroke-width="1.5"/>
+<line x1="250.0" y1="63.4" x2="250.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="257.7,76.6 242.3,76.6 250.0,63.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="257.7" y1="63.4" x2="242.3" y2="63.4" stroke="currentColor" stroke-width="1.8"/>
+<line x1="250.0" y1="260.0" x2="250.0" y2="186.6" stroke="currentColor" stroke-width="1.5"/>
+<line x1="250.0" y1="173.4" x2="250.0" y2="100.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="257.7,186.6 242.3,186.6 250.0,173.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="257.7" y1="173.4" x2="242.3" y2="173.4" stroke="currentColor" stroke-width="1.8"/>
+<line x1="320.0" y1="215.0" x2="320.0" y2="134.1" stroke="currentColor" stroke-width="1.5"/>
+<line x1="320.0" y1="120.9" x2="320.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="327.7,134.1 312.3,134.1 320.0,120.9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="327.7" y1="120.9" x2="312.3" y2="120.9" stroke="currentColor" stroke-width="1.8"/>
+<line x1="320.0" y1="260.0" x2="320.0" y2="244.1" stroke="currentColor" stroke-width="1.5"/>
+<line x1="320.0" y1="230.9" x2="320.0" y2="215.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="327.7,244.1 312.3,244.1 320.0,230.9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="327.7" y1="230.9" x2="312.3" y2="230.9" stroke="currentColor" stroke-width="1.8"/>
+<text x="220.0" y="70.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">D<tspan baseline-shift="sub" font-size="10">1</tspan></text>
+<text x="334.0" y="80.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">D<tspan baseline-shift="sub" font-size="10">3</tspan></text>
+<text x="220.0" y="240.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">D<tspan baseline-shift="sub" font-size="10">4</tspan></text>
+<text x="334.0" y="225.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">D<tspan baseline-shift="sub" font-size="10">2</tspan></text>
+<circle cx="250.0" cy="100.0" r="3" fill="currentColor"/>
+<circle cx="320.0" cy="215.0" r="3" fill="currentColor"/>
+<line x1="70.0" y1="100.0" x2="70.0" y2="141.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="70" cy="157" r="16" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M 61.2 157 q 4.48 -8.8 8.8 0 t 8.8 0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="70.0" y1="173.0" x2="70.0" y2="215.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="46.0" y="150.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">220 V,</text>
+<text x="46.0" y="168.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">50 Hz</text>
+<line x1="70.0" y1="100.0" x2="120.0" y2="100.0" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 120 100 c 1.8 -9, 15.8 -9, 17.5 0 c 1.8 -9, 15.8 -9, 17.5 0 c 1.8 -9, 15.8 -9, 17.5 0 c 1.8 -9, 15.8 -9, 17.5 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="190.0" y1="100.0" x2="250.0" y2="100.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="120.0" y="78.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">L<tspan baseline-shift="sub" font-size="10">s</tspan> = 10 mH</text>
+<line x1="70.0" y1="215.0" x2="242.0" y2="215.0" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 242 215 A 8 8 0 0 1 258 215" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="258.0" y1="215.0" x2="320.0" y2="215.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="420.0" y1="40.0" x2="420.0" y2="134.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="420" cy="150" r="16" fill="none" stroke="currentColor" stroke-width="1.5"/><line x1="420.0" y1="140.4" x2="420.0" y2="160.4" stroke="currentColor" stroke-width="1.3"/><polygon points="420.0,160.4 417.6,154.9 422.4,154.9" fill="currentColor"/>
+<line x1="420.0" y1="166.0" x2="420.0" y2="260.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="444.0" y="150.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">I<tspan baseline-shift="sub" font-size="10">o</tspan> = 14 A</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe2-single-phase');
   SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe2-single-phase';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2017-2-12';
@@ -9196,44 +9917,34 @@ $20$ mJ
   IF qid IS NULL THEN
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', 'In the circuit shown, the diodes are ideal, the inductance is small, and $I0 \ne 0$. Which one of the following statements is true? (In words: an AC source...', 'In the circuit shown, the diodes are ideal, the inductance is small, and $I_0 \ne 0$. Which one of the following
-statements is true?
+    VALUES (subj, tid, 'THEORY', 'In the circuit shown, the diodes are ideal, the inductance is small, and $I0 \ne 0$. Which one of the following statements is true? (In words: an AC source...', 'In the circuit shown, the diodes are ideal, the inductance is small, and $I_0 \ne 0$. Which one of the following statements is true?
 
 ![Half-wave rectifier with source inductance and freewheeling diode](fig:q-gate2017-2-12)
 
-(In words: an AC source in series with a small inductance feeds diode D$_1$; a freewheeling diode D$_2$ is across the load,
-and the load is a constant current $I_0$.)
-', '**Idea:** The source inductance does not let the current in D$_1$ change suddenly, so every hand-over between D$_1$ and D$_2$ takes a short **overlap** time during which **both** conduct.
+(In words: an AC source in series with a small inductance feeds diode D$_1$; a freewheeling diode D$_2$ is across the load, and the load is a constant current $I_0$.)
+', '**Idea used:** see *Single-phase diode rectifiers → Source inductance: overlap* (last paragraph). The inductance stops the current in either diode changing suddenly, so each hand-over between D$_1$ and D$_2$ takes an overlap during which both conduct.
 
-**Steps:**
-1. Positive half cycle: D$_1$ carries $I_0$.
-2. At $\omega t = 180°$ the source turns negative: D$_2$ starts, but the current in D$_1$ falls to zero only gradually → D$_1$ conducts a little **beyond** 180°.
-3. At $360°$ the source turns positive: D$_1$ starts, but its current rises gradually, so D$_2$ keeps conducting a little beyond its 180°.
-4. Each diode conducts for $180° + \mu$ (overlap angle): option **A**.
+1. At 180° the supply turns negative: D$_2$ starts, but D$_1$''s current falls to zero only gradually, so D$_1$ conducts beyond 180°.
+2. At 360° the supply turns positive: D$_1$ starts, but its current rises gradually, so D$_2$ also conducts beyond its 180°.
 
-**Trap:** C is right only with zero source inductance (instant hand-over).
+**Trap:** (C) is true only with zero source inductance.
 
-**Also remember:** source inductance → overlap angle $\mu$ → the average output voltage drops a little (the load voltage is zero during each overlap).
+**Answer: (A).** *(Our solution.)*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2017-2-12', 'PYQ') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In the circuit shown, the diodes are ideal, the inductance is small, and $I0 \ne 0$. Which one of the following statements is true? (In words: an AC source...'), stem_md = 'In the circuit shown, the diodes are ideal, the inductance is small, and $I_0 \ne 0$. Which one of the following
-statements is true?
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In the circuit shown, the diodes are ideal, the inductance is small, and $I0 \ne 0$. Which one of the following statements is true? (In words: an AC source...'), stem_md = 'In the circuit shown, the diodes are ideal, the inductance is small, and $I_0 \ne 0$. Which one of the following statements is true?
 
 ![Half-wave rectifier with source inductance and freewheeling diode](fig:q-gate2017-2-12)
 
-(In words: an AC source in series with a small inductance feeds diode D$_1$; a freewheeling diode D$_2$ is across the load,
-and the load is a constant current $I_0$.)
-', solution_md = '**Idea:** The source inductance does not let the current in D$_1$ change suddenly, so every hand-over between D$_1$ and D$_2$ takes a short **overlap** time during which **both** conduct.
+(In words: an AC source in series with a small inductance feeds diode D$_1$; a freewheeling diode D$_2$ is across the load, and the load is a constant current $I_0$.)
+', solution_md = '**Idea used:** see *Single-phase diode rectifiers → Source inductance: overlap* (last paragraph). The inductance stops the current in either diode changing suddenly, so each hand-over between D$_1$ and D$_2$ takes an overlap during which both conduct.
 
-**Steps:**
-1. Positive half cycle: D$_1$ carries $I_0$.
-2. At $\omega t = 180°$ the source turns negative: D$_2$ starts, but the current in D$_1$ falls to zero only gradually → D$_1$ conducts a little **beyond** 180°.
-3. At $360°$ the source turns positive: D$_1$ starts, but its current rises gradually, so D$_2$ keeps conducting a little beyond its 180°.
-4. Each diode conducts for $180° + \mu$ (overlap angle): option **A**.
+1. At 180° the supply turns negative: D$_2$ starts, but D$_1$''s current falls to zero only gradually, so D$_1$ conducts beyond 180°.
+2. At 360° the supply turns positive: D$_1$ starts, but its current rises gradually, so D$_2$ also conducts beyond its 180°.
 
-**Trap:** C is right only with zero source inductance (instant hand-over).
+**Trap:** (C) is true only with zero source inductance.
 
-**Also remember:** source inductance → overlap angle $\mu$ → the average output voltage drops a little (the load voltage is zero during each overlap).
+**Answer: (A).** *(Our solution.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2017-2-12', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_2'), '12', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -9260,40 +9971,36 @@ and the load is a constant current $I_0$.)
   IF qid IS NULL THEN
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'NUMERICAL', 'Consider the circuit shown. Assume that the diode D is ideal. The supply voltage $vs = 325\sin(2\pi 50 t)$ V, $L = 500\ \mu$H, and $R = 10\ \Omega$. The...', 'Consider the circuit shown. Assume that the diode D is ideal. The supply voltage $v_s = 325\sin(2\pi 50 t)$ V,
-$L = 500\ \mu$H, and $R = 10\ \Omega$. The peak diode current (in amperes) is ______ (Round off to one decimal place)
+    VALUES (subj, tid, 'NUMERICAL', 'Consider the circuit shown. Assume that the diode D is ideal. The supply voltage $vs = 325\sin(2\pi 50 t)$ V, $L = 500\ \mu$H, and $R = 10\ \Omega$. The...', 'Consider the circuit shown. Assume that the diode D is ideal. The supply voltage $v_s = 325\sin(2\pi 50 t)$ V, $L = 500\ \mu$H, and $R = 10\ \Omega$. The peak diode current (in amperes) is ______ (Round off to one decimal place)
 
 ![Half-wave rectifier with RL load](fig:q-gate2026-34)
 
 (In words: a half-wave rectifier: $v_s$ → diode D → $L$ → $R$, all in series.)
-', '**Idea:** Check how big $L$ is: $X_L = \omega L$ is tiny compared with $R$, so the circuit is almost purely resistive and the peak current is almost $V_m/R$.
+', '**Idea used:** see *Single-phase diode rectifiers → R–L load and the freewheeling diode*: compare $\omega L$ with $R$ first.
 
-**Steps:**
-1. $\omega L = 314 \times 0.0005 = 0.157\ \Omega$ (about 1.6 % of $R$).
-2. $|Z| = \sqrt{10^2 + 0.157^2} \approx 10.001\ \Omega$; the phase lag is only about $0.9°$, and the time constant $L/R = 50\ \mu$s dies out almost at once.
-3. Peak current $\approx \dfrac{325}{10.001} = $ **32.5 A**.
+1. $\omega L = 314\times0.0005 = 0.157$ Ω, only 1.6 % of $R$: the circuit is almost a resistor.
+2. $|Z| = \sqrt{10^2 + 0.157^2} \approx 10.001$ Ω, lag about 0.9°.
+3. Peak current $\approx 325/10.001 = 32.5$ A.
 
-**Trap:** Halving for "half-wave" (16.3) or doubling: the peak current is set by the peak voltage, not by the average.
+**Trap:** halving for "half-wave" (16.3): the peak current is set by the peak voltage.
 
-**Also remember:** with a large $L$, the diode would conduct beyond 180° (extinction angle $\beta > \pi$) and the peak would fall; here $L$ is too small for that.
+**Answer: 32.5.** *(Our solution.)*
 ', 'READY', 'NAT', 32.3, 32.6, 2, 'UNVERIFIED', 'gate-2026-34', 'PYQ') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Consider the circuit shown. Assume that the diode D is ideal. The supply voltage $vs = 325\sin(2\pi 50 t)$ V, $L = 500\ \mu$H, and $R = 10\ \Omega$. The...'), stem_md = 'Consider the circuit shown. Assume that the diode D is ideal. The supply voltage $v_s = 325\sin(2\pi 50 t)$ V,
-$L = 500\ \mu$H, and $R = 10\ \Omega$. The peak diode current (in amperes) is ______ (Round off to one decimal place)
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Consider the circuit shown. Assume that the diode D is ideal. The supply voltage $vs = 325\sin(2\pi 50 t)$ V, $L = 500\ \mu$H, and $R = 10\ \Omega$. The...'), stem_md = 'Consider the circuit shown. Assume that the diode D is ideal. The supply voltage $v_s = 325\sin(2\pi 50 t)$ V, $L = 500\ \mu$H, and $R = 10\ \Omega$. The peak diode current (in amperes) is ______ (Round off to one decimal place)
 
 ![Half-wave rectifier with RL load](fig:q-gate2026-34)
 
 (In words: a half-wave rectifier: $v_s$ → diode D → $L$ → $R$, all in series.)
-', solution_md = '**Idea:** Check how big $L$ is: $X_L = \omega L$ is tiny compared with $R$, so the circuit is almost purely resistive and the peak current is almost $V_m/R$.
+', solution_md = '**Idea used:** see *Single-phase diode rectifiers → R–L load and the freewheeling diode*: compare $\omega L$ with $R$ first.
 
-**Steps:**
-1. $\omega L = 314 \times 0.0005 = 0.157\ \Omega$ (about 1.6 % of $R$).
-2. $|Z| = \sqrt{10^2 + 0.157^2} \approx 10.001\ \Omega$; the phase lag is only about $0.9°$, and the time constant $L/R = 50\ \mu$s dies out almost at once.
-3. Peak current $\approx \dfrac{325}{10.001} = $ **32.5 A**.
+1. $\omega L = 314\times0.0005 = 0.157$ Ω, only 1.6 % of $R$: the circuit is almost a resistor.
+2. $|Z| = \sqrt{10^2 + 0.157^2} \approx 10.001$ Ω, lag about 0.9°.
+3. Peak current $\approx 325/10.001 = 32.5$ A.
 
-**Trap:** Halving for "half-wave" (16.3) or doubling: the peak current is set by the peak voltage, not by the average.
+**Trap:** halving for "half-wave" (16.3): the peak current is set by the peak voltage.
 
-**Also remember:** with a large $L$, the diode would conduct beyond 180° (extinction angle $\beta > \pi$) and the peak would fall; here $L$ is too small for that.
+**Answer: 32.5.** *(Our solution.)*
 ', status = 'READY', answer_type = 'NAT', nat_min = 32.3, nat_max = 32.6, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2026-34', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2026'), '34', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -9308,6 +10015,563 @@ $L = 500\ \mu$H, and $R = 10\ \Omega$. The peak diode current (in amperes) is __
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe2-single-phase');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe2-single-phase';
+  SELECT id INTO qid FROM question WHERE content_key = 'uto-2025-73';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('UTO-2025', '73')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Arc-back is a phenomenon that occurs in', 'Arc-back is a phenomenon that occurs in
+', '**Idea used:** see *Single-phase diode rectifiers → Mercury arc rectifiers and arc-back*. Arc-back is the fault in which the arc of a mercury arc rectifier conducts in the reverse direction, from the cathode to an anode.
+
+**Answer: (C).** *(Our solution.)*
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'uto-2025-73', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Arc-back is a phenomenon that occurs in'), stem_md = 'Arc-back is a phenomenon that occurs in
+', solution_md = '**Idea used:** see *Single-phase diode rectifiers → Mercury arc rectifiers and arc-back*. Arc-back is the fault in which the arc of a mercury arc rectifier conducts in the reverse direction, from the cathode to an anode.
+
+**Answer: (C).** *(Our solution.)*
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'uto-2025-73', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '73', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('73');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'cells', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'oil transformers', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'mercury arc rectifiers', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'oil cylinders', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe2-single-phase');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe2-l-battery';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2007-59';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2007', '59'), ('APGCL-2023', '85')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'In the circuit of adjacent figure the diode connects the ac source to a pure inductance L. The diode conducts for', 'In the circuit of adjacent figure the diode connects the ac source to a pure inductance L.
+
+![An ac source v_s in series with an ideal diode and a pure inductance L.](fig:q-gate2007-59)
+
+The diode conducts for
+', '**Idea used:** see *Diode with an inductor or a battery; which diodes conduct → A diode feeding a pure inductor*, Worked example 1, which is this question.
+
+While the diode conducts, $i = (V_m/\omega L)(1 - \cos\omega t)$. This is never negative, so the current never has to reverse and the diode never turns off.
+
+**Asked before (APSC):** APGCL AM 2023 Q85 asks the same question: "In the circuit given below, the diode connects the AC source to a pure inductance L: The diode conducts for". Its key gives (D).
+
+**Trap:** 180° is the answer for a resistive load.
+
+**Answer: (D) 360°.** *(APGCL 2023 key.)*
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2007-59', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In the circuit of adjacent figure the diode connects the ac source to a pure inductance L. The diode conducts for'), stem_md = 'In the circuit of adjacent figure the diode connects the ac source to a pure inductance L.
+
+![An ac source v_s in series with an ideal diode and a pure inductance L.](fig:q-gate2007-59)
+
+The diode conducts for
+', solution_md = '**Idea used:** see *Diode with an inductor or a battery; which diodes conduct → A diode feeding a pure inductor*, Worked example 1, which is this question.
+
+While the diode conducts, $i = (V_m/\omega L)(1 - \cos\omega t)$. This is never negative, so the current never has to reverse and the diode never turns off.
+
+**Asked before (APSC):** APGCL AM 2023 Q85 asks the same question: "In the circuit given below, the diode connects the AC source to a pure inductance L: The diode conducts for". Its key gives (D).
+
+**Trap:** 180° is the answer for a resistive load.
+
+**Answer: (D) 360°.** *(APGCL 2023 key.)*
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2007-59', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '59', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '85', qid, NULL, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('59', '85');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '90°', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '180°', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '270°', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '360°', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2007-59', '<svg xmlns="http://www.w3.org/2000/svg" width="340" viewBox="0 0 340 190">
+<line x1="60.0" y1="40.0" x2="60.0" y2="89.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="60" cy="105" r="16" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M 51.2 105 q 4.48 -8.8 8.8 0 t 8.8 0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="60.0" y1="121.0" x2="60.0" y2="170.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="24.0" y="105.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">AC</text>
+<line x1="60.0" y1="40.0" x2="120.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="120.0" y1="40.0" x2="148.4" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="161.6" y1="40.0" x2="190.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="148.4,47.7 148.4,32.3 161.6,40.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="161.6" y1="47.7" x2="161.6" y2="32.3" stroke="currentColor" stroke-width="1.8"/>
+<text x="155.0" y="20.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">D</text>
+<line x1="190.0" y1="40.0" x2="250.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="250.0" y1="40.0" x2="250.0" y2="65.0" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 250 65 C 262 67.0, 262 83.0, 250 85.0 C 262 87.0, 262 103.0, 250 105.0 C 262 107.0, 262 123.0, 250 125.0 C 262 127.0, 262 143.0, 250 145.0 " fill="none" stroke="currentColor" stroke-width="1.6"/>
+<line x1="250.0" y1="145.0" x2="250.0" y2="170.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="272.0" y="105.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">Pure L</text>
+<line x1="60.0" y1="170.0" x2="250.0" y2="170.0" stroke="currentColor" stroke-width="1.5"/>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe2-l-battery');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe2-l-battery';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2009-43';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2009', '43')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The circuit shows an ideal diode connected to a pure inductor and is connected to a purely sinusoidal 50Hz voltage source. Under ideal conditions the...', 'The circuit shows an ideal diode connected to a pure inductor and is connected to a purely sinusoidal 50Hz voltage source. Under ideal conditions the current waveform through the inductor will look like
+
+![A source v_s = 10 sin 100πt in series with an ideal diode and an inductor L = (0.1/π) H.](fig:q-gate2009-43)
+
+(The options in the paper are graphs of current against time in ms; they are described in words below.)
+', '**Idea used:** see *Diode with an inductor or a battery; which diodes conduct → A diode feeding a pure inductor*, Worked example 2, which is this question.
+
+1. $i = (V_m/\omega L)(1 - \cos\omega t)$, with $\omega L = 100\pi\times0.1/\pi = 10$ Ω, so $i = 1 - \cos100\pi t$ A.
+2. This is zero at 0, 20 and 40 ms, smooth at the bottom, and peaks at 10 and 30 ms (at 2 A by the formula; the paper''s graph is drawn to a different scale, but the shape decides).
+3. The diode never turns off, so there are no gaps (not D) and no cusps (not A or B).
+
+**Answer: (C).** *(Our solution.)*
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2009-43', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The circuit shows an ideal diode connected to a pure inductor and is connected to a purely sinusoidal 50Hz voltage source. Under ideal conditions the...'), stem_md = 'The circuit shows an ideal diode connected to a pure inductor and is connected to a purely sinusoidal 50Hz voltage source. Under ideal conditions the current waveform through the inductor will look like
+
+![A source v_s = 10 sin 100πt in series with an ideal diode and an inductor L = (0.1/π) H.](fig:q-gate2009-43)
+
+(The options in the paper are graphs of current against time in ms; they are described in words below.)
+', solution_md = '**Idea used:** see *Diode with an inductor or a battery; which diodes conduct → A diode feeding a pure inductor*, Worked example 2, which is this question.
+
+1. $i = (V_m/\omega L)(1 - \cos\omega t)$, with $\omega L = 100\pi\times0.1/\pi = 10$ Ω, so $i = 1 - \cos100\pi t$ A.
+2. This is zero at 0, 20 and 40 ms, smooth at the bottom, and peaks at 10 and 30 ms (at 2 A by the formula; the paper''s graph is drawn to a different scale, but the shape decides).
+3. The diode never turns off, so there are no gaps (not D) and no cusps (not A or B).
+
+**Answer: (C).** *(Our solution.)*
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2009-43', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2009'), '43', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('43');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Humps with sharp cusps, touching zero every 5 ms', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Humps with sharp cusps, touching zero every 10 ms (like a rectified sine)', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'A smooth wave that is zero at 0, 20 and 40 ms and peaks at 10 and 30 ms, never going negative', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Half-sine pulses from 0 to 10 ms, then zero from 10 to 20 ms, repeating', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2009-43', '<svg xmlns="http://www.w3.org/2000/svg" width="500" viewBox="0 0 500 190">
+<g transform="translate(110,0)"><line x1="60.0" y1="40.0" x2="60.0" y2="89.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="60" cy="105" r="16" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M 51.2 105 q 4.48 -8.8 8.8 0 t 8.8 0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="60.0" y1="121.0" x2="60.0" y2="170.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="-88.0" y="105.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">v<tspan baseline-shift="sub" font-size="10">s</tspan> = 10 sin 100πt</text>
+<line x1="60.0" y1="40.0" x2="120.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="120.0" y1="40.0" x2="148.4" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="161.6" y1="40.0" x2="190.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="148.4,47.7 148.4,32.3 161.6,40.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="161.6" y1="47.7" x2="161.6" y2="32.3" stroke="currentColor" stroke-width="1.8"/>
+<text x="155.0" y="20.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">D</text>
+<line x1="190.0" y1="40.0" x2="250.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="250.0" y1="40.0" x2="250.0" y2="65.0" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 250 65 C 262 67.0, 262 83.0, 250 85.0 C 262 87.0, 262 103.0, 250 105.0 C 262 107.0, 262 123.0, 250 125.0 C 262 127.0, 262 143.0, 250 145.0 " fill="none" stroke="currentColor" stroke-width="1.6"/>
+<line x1="250.0" y1="145.0" x2="250.0" y2="170.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="272.0" y="105.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">L = (0.1/π) H</text>
+<line x1="60.0" y1="170.0" x2="250.0" y2="170.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="128.0" y="24.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="184.0" y="24.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text></g>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe2-l-battery');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe2-l-battery';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2025-47';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2025', '47')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'An ideal sinusoidal voltage source v(t) = 230√2 sin(2π×50t) V feeds an ideal inductor L through an ideal SCR with firing angle α = 0°. If L = 100 mH, then...', 'An ideal sinusoidal voltage source v(t) = 230√2 sin(2π×50t) V feeds an ideal inductor L through an ideal SCR with firing angle α = 0°. If L = 100 mH, then the peak of the inductor current, in ampere, is closest to
+', '**Idea used:** see *Diode with an inductor or a battery; which diodes conduct → A diode feeding a pure inductor*, Worked example 3, which is this question. An SCR fired at α = 0 acts like a diode.
+
+1. $\omega L = 314.16\times0.1 = 31.42$ Ω; $V_m = 325.27$ V.
+2. Peak current $= 2V_m/\omega L = 2\times325.27/31.42 = 20.71$ A.
+
+**Trap:** 10.35 A is $V_m/\omega L$, the peak of the steady ac current; the diode circuit starts from zero and doubles it.
+
+**Answer: (A) 20.71.** *(Our solution.)*
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2025-47', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'An ideal sinusoidal voltage source v(t) = 230√2 sin(2π×50t) V feeds an ideal inductor L through an ideal SCR with firing angle α = 0°. If L = 100 mH, then...'), stem_md = 'An ideal sinusoidal voltage source v(t) = 230√2 sin(2π×50t) V feeds an ideal inductor L through an ideal SCR with firing angle α = 0°. If L = 100 mH, then the peak of the inductor current, in ampere, is closest to
+', solution_md = '**Idea used:** see *Diode with an inductor or a battery; which diodes conduct → A diode feeding a pure inductor*, Worked example 3, which is this question. An SCR fired at α = 0 acts like a diode.
+
+1. $\omega L = 314.16\times0.1 = 31.42$ Ω; $V_m = 325.27$ V.
+2. Peak current $= 2V_m/\omega L = 2\times325.27/31.42 = 20.71$ A.
+
+**Trap:** 10.35 A is $V_m/\omega L$, the peak of the steady ac current; the diode circuit starts from zero and doubles it.
+
+**Answer: (A) 20.71.** *(Our solution.)*
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2025-47', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2025'), '47', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('47');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '20.71', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '10.35', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '7.32', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe2-l-battery');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe2-l-battery';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2014-s3-54';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2014', 'S3-Q54')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A diode circuit feeds an ideal inductor as shown in the figure. Given vs = 100 sin(ωt) V, where ω = 100π rad/s, and L = 31.83 mH. The initial value of...', 'A diode circuit feeds an ideal inductor as shown in the figure. Given vs = 100 sin(ωt) V, where ω = 100π rad/s, and L = 31.83 mH. The initial value of inductor current is zero. Switch S is closed at t = 2.5 ms. The peak value of inductor current iL (in A) in the first cycle is ______.
+
+![A source v_s, a switch S closed at t = 2.5 ms, an ideal diode and an inductor L in series; i_L is the inductor current.](fig:q-gate2014-s3-54)
+', '**Idea used:** see *Diode with an inductor or a battery; which diodes conduct → Switching on part-way through the cycle*, Worked example 4, which is this question.
+
+1. $\omega L = 100\pi\times0.03183 = 10$ Ω. The switch closes at $\omega t = 45°$.
+2. $i = (V_m/\omega L)(\cos45° - \cos\omega t) = 10(0.7071 - \cos\omega t)$.
+3. Peak at $\omega t = 180°$: $10(0.7071 + 1) = 17.07$ A.
+
+**Trap:** 20 A is the peak if the switch closed at $t = 0$.
+
+**Answer: 17.07.** *(Our solution.)*
+', 'READY', 'NAT', 16.9, 17.2, 2, 'UNVERIFIED', 'gate-2014-s3-54', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A diode circuit feeds an ideal inductor as shown in the figure. Given vs = 100 sin(ωt) V, where ω = 100π rad/s, and L = 31.83 mH. The initial value of...'), stem_md = 'A diode circuit feeds an ideal inductor as shown in the figure. Given vs = 100 sin(ωt) V, where ω = 100π rad/s, and L = 31.83 mH. The initial value of inductor current is zero. Switch S is closed at t = 2.5 ms. The peak value of inductor current iL (in A) in the first cycle is ______.
+
+![A source v_s, a switch S closed at t = 2.5 ms, an ideal diode and an inductor L in series; i_L is the inductor current.](fig:q-gate2014-s3-54)
+', solution_md = '**Idea used:** see *Diode with an inductor or a battery; which diodes conduct → Switching on part-way through the cycle*, Worked example 4, which is this question.
+
+1. $\omega L = 100\pi\times0.03183 = 10$ Ω. The switch closes at $\omega t = 45°$.
+2. $i = (V_m/\omega L)(\cos45° - \cos\omega t) = 10(0.7071 - \cos\omega t)$.
+3. Peak at $\omega t = 180°$: $10(0.7071 + 1) = 17.07$ A.
+
+**Trap:** 20 A is the peak if the switch closed at $t = 0$.
+
+**Answer: 17.07.** *(Our solution.)*
+', status = 'READY', answer_type = 'NAT', nat_min = 16.9, nat_max = 17.2, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s3-54', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S3-Q54', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S3-Q54');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '7.07', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '10.00', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '17.07', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '20.00', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2014-s3-54', '<svg xmlns="http://www.w3.org/2000/svg" width="350" viewBox="0 0 350 200">
+<line x1="60.0" y1="50.0" x2="60.0" y2="99.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="60" cy="115" r="16" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M 51.2 115 q 4.48 -8.8 8.8 0 t 8.8 0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="60.0" y1="131.0" x2="60.0" y2="180.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="36.0" y="115.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">v<tspan baseline-shift="sub" font-size="10">s</tspan></text>
+<text x="72.0" y="92.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="72.0" y="140.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<line x1="60.0" y1="50.0" x2="100.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="100.0" cy="50.0" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="150.0" cy="50.0" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<line x1="103.0" y1="50.0" x2="146.0" y2="62.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="125.0" y="16.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">t = 2.5 ms</text>
+<text x="125.0" y="68.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">S</text>
+<line x1="150.0" y1="50.0" x2="180.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="180.0" y1="50.0" x2="203.4" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="216.6" y1="50.0" x2="240.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="203.4,57.7 203.4,42.3 216.6,50.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="216.6" y1="57.7" x2="216.6" y2="42.3" stroke="currentColor" stroke-width="1.8"/>
+<line x1="240.0" y1="50.0" x2="300.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="300.0" y1="50.0" x2="300.0" y2="75.0" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 300 75 C 312 77.0, 312 93.0, 300 95.0 C 312 97.0, 312 113.0, 300 115.0 C 312 117.0, 312 133.0, 300 135.0 C 312 137.0, 312 153.0, 300 155.0 " fill="none" stroke="currentColor" stroke-width="1.6"/>
+<line x1="300.0" y1="155.0" x2="300.0" y2="180.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="322.0" y="115.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">L</text>
+<line x1="270.0" y1="64.0" x2="292.0" y2="64.0" stroke="currentColor" stroke-width="1.3"/><polygon points="292.0,64.0 287.4,66.0 287.4,62.0" fill="currentColor"/>
+<text x="262.0" y="64.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">i<tspan baseline-shift="sub" font-size="10">L</tspan></text>
+<line x1="60.0" y1="180.0" x2="300.0" y2="180.0" stroke="currentColor" stroke-width="1.5"/>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe2-l-battery');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe2-l-battery';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2007-44';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2007', '44')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A single-phase, 230V, 50 Hz ac mains fed step down transformer (4:1) is supplying power to a half-wave uncontrolled ac-dc converter used for charging a...', 'A single-phase, 230V, 50 Hz ac mains fed step down transformer (4:1) is supplying power to a half-wave uncontrolled ac-dc converter used for charging a battery (12 V dc) with the series current limiting resistor being 19.04 Ω. The charging current is
+', '**Idea used:** see *Diode with an inductor or a battery; which diodes conduct → Charging a battery through a diode*, Worked example 5, which is this question.
+
+1. $V_m = (230/4)\sqrt2 = 81.32$ V; the diode turns on at $\theta_1 = \sin^{-1}(12/81.32) = 8.49°$.
+2. $I_{avg} = \dfrac{2V_m\cos\theta_1 - E(\pi - 2\theta_1)}{2\pi R} = \dfrac{126.71}{119.63} = 1.06$ A.
+
+**Answer: (D) 1.0 A** (nearest to 1.06 A). *(Our solution.)*
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2007-44', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A single-phase, 230V, 50 Hz ac mains fed step down transformer (4:1) is supplying power to a half-wave uncontrolled ac-dc converter used for charging a...'), stem_md = 'A single-phase, 230V, 50 Hz ac mains fed step down transformer (4:1) is supplying power to a half-wave uncontrolled ac-dc converter used for charging a battery (12 V dc) with the series current limiting resistor being 19.04 Ω. The charging current is
+', solution_md = '**Idea used:** see *Diode with an inductor or a battery; which diodes conduct → Charging a battery through a diode*, Worked example 5, which is this question.
+
+1. $V_m = (230/4)\sqrt2 = 81.32$ V; the diode turns on at $\theta_1 = \sin^{-1}(12/81.32) = 8.49°$.
+2. $I_{avg} = \dfrac{2V_m\cos\theta_1 - E(\pi - 2\theta_1)}{2\pi R} = \dfrac{126.71}{119.63} = 1.06$ A.
+
+**Answer: (D) 1.0 A** (nearest to 1.06 A). *(Our solution.)*
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2007-44', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '44', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('44');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '2.43 A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '1.65 A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '1.22 A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '1.0 A', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe2-l-battery');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe2-l-battery';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2026-61';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2026', '61')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Consider the circuit shown. Assume that the diode (D) is ideal. Given $vs = 100\sin(2\pi50t)$ V, $V{dc} = 50$ V, and $R = 10\ \Omega$, the average value of...', 'Consider the circuit shown. Assume that the diode (D) is ideal. Given $v_s = 100\sin(2\pi50t)$ V, $V_{dc} = 50$ V, and $R = 10\ \Omega$, the average value of the current through the diode is ______ A (Round off to two decimal places)
+
+![A source v_s = 100 sin(2π50t) V feeds a battery V_dc = 50 V through an ideal diode D and a resistor R = 10 Ω, all in series.](fig:q-gate2026-61)
+', '**Idea used:** see *Diode with an inductor or a battery; which diodes conduct → Charging a battery through a diode*, Worked example 6, which is this question.
+
+1. Turn-on angle $\theta_1 = \sin^{-1}(50/100) = 30°$.
+2. $I_{avg} = \dfrac{2\times100\cos30° - 50(\pi - \pi/3)}{2\pi\times10} = \dfrac{68.49}{62.83} = 1.09$ A.
+
+**Answer: 1.09.** *(Our solution.)*
+', 'READY', 'NAT', 1.07, 1.11, 2, 'UNVERIFIED', 'gate-2026-61', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Consider the circuit shown. Assume that the diode (D) is ideal. Given $vs = 100\sin(2\pi50t)$ V, $V{dc} = 50$ V, and $R = 10\ \Omega$, the average value of...'), stem_md = 'Consider the circuit shown. Assume that the diode (D) is ideal. Given $v_s = 100\sin(2\pi50t)$ V, $V_{dc} = 50$ V, and $R = 10\ \Omega$, the average value of the current through the diode is ______ A (Round off to two decimal places)
+
+![A source v_s = 100 sin(2π50t) V feeds a battery V_dc = 50 V through an ideal diode D and a resistor R = 10 Ω, all in series.](fig:q-gate2026-61)
+', solution_md = '**Idea used:** see *Diode with an inductor or a battery; which diodes conduct → Charging a battery through a diode*, Worked example 6, which is this question.
+
+1. Turn-on angle $\theta_1 = \sin^{-1}(50/100) = 30°$.
+2. $I_{avg} = \dfrac{2\times100\cos30° - 50(\pi - \pi/3)}{2\pi\times10} = \dfrac{68.49}{62.83} = 1.09$ A.
+
+**Answer: 1.09.** *(Our solution.)*
+', status = 'READY', answer_type = 'NAT', nat_min = 1.07, nat_max = 1.11, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2026-61', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2026'), '61', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('61');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0.50', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '1.09', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '2.18', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '3.18', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2026-61', '<svg xmlns="http://www.w3.org/2000/svg" width="540" viewBox="0 0 540 220">
+<g transform="translate(140,0)"><line x1="60.0" y1="40.0" x2="60.0" y2="104.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="60" cy="120" r="16" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M 51.2 120 q 4.48 -8.8 8.8 0 t 8.8 0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="60.0" y1="136.0" x2="60.0" y2="200.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="-108.0" y="120.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">v<tspan baseline-shift="sub" font-size="10">s</tspan> = 100 sin(2π50t)</text>
+<line x1="60.0" y1="40.0" x2="130.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="130.0" y1="40.0" x2="158.4" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="171.6" y1="40.0" x2="200.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="158.4,47.7 158.4,32.3 171.6,40.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="171.6" y1="47.7" x2="171.6" y2="32.3" stroke="currentColor" stroke-width="1.8"/>
+<text x="165.0" y="20.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">D</text>
+<line x1="200.0" y1="40.0" x2="270.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="270.0,40.0 270.0,58.8 265.0,61.9 275.0,68.1 265.0,74.4 275.0,80.6 265.0,86.9 275.0,93.1 270.0,96.2 270.0,115.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="290.0" y="80.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">R = 10 Ω</text>
+<circle cx="270" cy="150" r="15" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="270.0" y="143.7" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text><text x="270.0" y="157.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<line x1="270.0" y1="115.0" x2="270.0" y2="135.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="270.0" y1="165.0" x2="270.0" y2="200.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="292.0" y="150.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">V<tspan baseline-shift="sub" font-size="10">dc</tspan> = 50 V</text>
+<line x1="60.0" y1="200.0" x2="270.0" y2="200.0" stroke="currentColor" stroke-width="1.5"/></g>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe2-l-battery');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe2-l-battery';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2023-44';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2023', '44')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'All the elements in the circuit shown in the following figure are ideal. Which of the following statements is/are true?', 'All the elements in the circuit shown in the following figure are ideal. Which of the following statements is/are true?
+
+![A common bottom rail. A 10 V cell and a 4 A dc current source feed node X. D2 goes from X to a node held at 20 V by a 20 V cell. A 2 A dc current source goes from that node into node Z. Switch S connects Z to the bottom rail. D3 goes from Z to a 40 V cell. D1 goes from X to Z.](fig:q-gate2023-44)
+', '**Idea used:** see *Diode with an inductor or a battery; which diodes conduct → Which diodes conduct? Circuits with dc sources*, Worked example 7, which is this question.
+
+- **S ON:** Z is at 0 V, so D3 (0 V to 40 V) is off. The 4 A takes D1 to 0 V rather than D2 to 20 V, so X = 0 V and D2 is off. Only D1 conducts: (B) is true.
+- **S OFF:** the 2 A has only D3 as a way out, so D3 conducts and Z = 40 V. The 4 A now takes D2 (to 20 V) rather than D1 (to 40 V): D1 is off. (C) is true.
+
+**Answer: (B) and (C).** *(Our solution.)*
+', 'READY', 'MSQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2023-44', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'All the elements in the circuit shown in the following figure are ideal. Which of the following statements is/are true?'), stem_md = 'All the elements in the circuit shown in the following figure are ideal. Which of the following statements is/are true?
+
+![A common bottom rail. A 10 V cell and a 4 A dc current source feed node X. D2 goes from X to a node held at 20 V by a 20 V cell. A 2 A dc current source goes from that node into node Z. Switch S connects Z to the bottom rail. D3 goes from Z to a 40 V cell. D1 goes from X to Z.](fig:q-gate2023-44)
+', solution_md = '**Idea used:** see *Diode with an inductor or a battery; which diodes conduct → Which diodes conduct? Circuits with dc sources*, Worked example 7, which is this question.
+
+- **S ON:** Z is at 0 V, so D3 (0 V to 40 V) is off. The 4 A takes D1 to 0 V rather than D2 to 20 V, so X = 0 V and D2 is off. Only D1 conducts: (B) is true.
+- **S OFF:** the 2 A has only D3 as a way out, so D3 conducts and Z = 40 V. The 4 A now takes D2 (to 20 V) rather than D1 (to 40 V): D1 is off. (C) is true.
+
+**Answer: (B) and (C).** *(Our solution.)*
+', status = 'READY', answer_type = 'MSQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2023-44', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2023'), '44', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('44');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'When switch S is ON, both D1 and D2 conducts and D3 is reverse biased', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'When switch S is ON, D1 conducts and both D2 and D3 are reverse biased', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'When switch S is OFF, D1 is reverse biased and both D2 and D3 conduct', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'When switch S is OFF, D1 conducts, D2 is reverse biased and D3 conducts', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO question_mcq_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '(B) only', FALSE);
+  INSERT INTO question_mcq_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '(C) only', FALSE);
+  INSERT INTO question_mcq_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '(B) and (C) only', TRUE);
+  INSERT INTO question_mcq_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '(A) and (D) only', FALSE);
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2023-44', '<svg xmlns="http://www.w3.org/2000/svg" width="490" viewBox="0 0 490 240">
+<line x1="40.0" y1="130.0" x2="40.0" y2="160.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="40.0" y1="160.0" x2="40.0" y2="171.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="40.0" y1="179.0" x2="40.0" y2="190.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="27.0" y1="171.0" x2="53.0" y2="171.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="33.0" y1="179.0" x2="47.0" y2="179.0" stroke="currentColor" stroke-width="3"/>
+<line x1="40.0" y1="190.0" x2="40.0" y2="220.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="56.0" y="175.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">10 V</text>
+<line x1="40.0" y1="130.0" x2="76.0" y2="130.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="90" cy="130" r="14" fill="none" stroke="currentColor" stroke-width="1.5"/><line x1="81.6" y1="130.0" x2="99.1" y2="130.0" stroke="currentColor" stroke-width="1.3"/><polygon points="99.1,130.0 93.6,132.4 93.6,127.6" fill="currentColor"/>
+<line x1="104.0" y1="130.0" x2="150.0" y2="130.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="90.0" y="102.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4 A, DC</text>
+<circle cx="150.0" cy="130.0" r="3" fill="currentColor"/>
+<line x1="150.0" y1="130.0" x2="174.0" y2="130.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="186.0" y1="130.0" x2="210.0" y2="130.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="174.0,137.0 174.0,123.0 186.0,130.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="186.0" y1="137.0" x2="186.0" y2="123.0" stroke="currentColor" stroke-width="1.8"/>
+<text x="180.0" y="152.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">D<tspan baseline-shift="sub" font-size="9">2</tspan></text>
+<line x1="210.0" y1="130.0" x2="230.0" y2="130.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="230.0" cy="130.0" r="3" fill="currentColor"/>
+<line x1="230.0" y1="130.0" x2="230.0" y2="160.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="230.0" y1="160.0" x2="230.0" y2="171.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="230.0" y1="179.0" x2="230.0" y2="190.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="217.0" y1="171.0" x2="243.0" y2="171.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="223.0" y1="179.0" x2="237.0" y2="179.0" stroke="currentColor" stroke-width="3"/>
+<line x1="230.0" y1="190.0" x2="230.0" y2="220.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="246.0" y="175.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">20 V</text>
+<line x1="230.0" y1="130.0" x2="266.0" y2="130.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="280" cy="130" r="14" fill="none" stroke="currentColor" stroke-width="1.5"/><line x1="271.6" y1="130.0" x2="289.1" y2="130.0" stroke="currentColor" stroke-width="1.3"/><polygon points="289.1,130.0 283.6,132.4 283.6,127.6" fill="currentColor"/>
+<line x1="294.0" y1="130.0" x2="340.0" y2="130.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="280.0" y="102.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2 A, DC</text>
+<circle cx="340.0" cy="130.0" r="3" fill="currentColor"/>
+<line x1="340.0" y1="130.0" x2="340.0" y2="150.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="340.0" cy="150.0" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="340.0" cy="200.0" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<line x1="340.0" y1="153.0" x2="328.0" y2="196.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="340.0" y1="200.0" x2="340.0" y2="220.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="326.0" y="175.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">S</text>
+<line x1="340.0" y1="130.0" x2="369.0" y2="130.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="381.0" y1="130.0" x2="410.0" y2="130.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="369.0,137.0 369.0,123.0 381.0,130.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="381.0" y1="137.0" x2="381.0" y2="123.0" stroke="currentColor" stroke-width="1.8"/>
+<text x="375.0" y="108.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">D<tspan baseline-shift="sub" font-size="9">3</tspan></text>
+<line x1="410.0" y1="130.0" x2="430.0" y2="130.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="430.0" y1="130.0" x2="430.0" y2="160.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="430.0" y1="160.0" x2="430.0" y2="171.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="430.0" y1="179.0" x2="430.0" y2="190.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="417.0" y1="171.0" x2="443.0" y2="171.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="423.0" y1="179.0" x2="437.0" y2="179.0" stroke="currentColor" stroke-width="3"/>
+<line x1="430.0" y1="190.0" x2="430.0" y2="220.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="446.0" y="175.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">40 V</text>
+<line x1="150.0" y1="130.0" x2="150.0" y2="60.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="150.0" y1="60.0" x2="215.0" y2="60.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="215.0" y1="60.0" x2="239.0" y2="60.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="251.0" y1="60.0" x2="275.0" y2="60.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="239.0,67.0 239.0,53.0 251.0,60.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="251.0" y1="67.0" x2="251.0" y2="53.0" stroke="currentColor" stroke-width="1.8"/>
+<text x="245.0" y="38.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">D<tspan baseline-shift="sub" font-size="9">1</tspan></text>
+<line x1="275.0" y1="60.0" x2="340.0" y2="60.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="340.0" y1="60.0" x2="340.0" y2="130.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="340.0" cy="220.0" r="3" fill="currentColor"/>
+<circle cx="230.0" cy="220.0" r="3" fill="currentColor"/>
+<line x1="40.0" y1="220.0" x2="430.0" y2="220.0" stroke="currentColor" stroke-width="1.5"/>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe2-l-battery');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe2-three-phase';
+  SELECT id INTO qid FROM question WHERE content_key = 'jmapgcl-2023-87';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('JMAPGCL-2023', '88')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'In a 3-phase, 50 Hz, full converter, the ripple frequency in output is', 'In a 3-phase, 50 Hz, full converter, the ripple frequency in output is
+', '**Idea used:** see *Three-phase diode rectifiers → Pulse number*. A 3-phase full (bridge) converter is a 6-pulse converter, so its output ripple is $6\times50 = 300$ Hz.
+
+**Trap:** 150 Hz is the 3-pulse (half-wave) value.
+
+**Answer: (D) 300 Hz.** *(Our solution.)* The same question was also asked in ISRO VSSC TA 2016.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmapgcl-2023-87', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In a 3-phase, 50 Hz, full converter, the ripple frequency in output is'), stem_md = 'In a 3-phase, 50 Hz, full converter, the ripple frequency in output is
+', solution_md = '**Idea used:** see *Three-phase diode rectifiers → Pulse number*. A 3-phase full (bridge) converter is a 6-pulse converter, so its output ripple is $6\times50 = 300$ Hz.
+
+**Trap:** 150 Hz is the 3-pulse (half-wave) value.
+
+**Answer: (D) 300 Hz.** *(Our solution.)* The same question was also asked in ISRO VSSC TA 2016.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmapgcl-2023-87', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '88', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('88');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '50 Hz', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '100 Hz', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '150 Hz', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '300 Hz', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe2-three-phase');
   SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe3-converters';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2007-13';
@@ -11784,7 +13048,7 @@ UPDATE question SET subject_id = (SELECT id FROM subject WHERE slug = 'power-ele
 -- clean-up
 DELETE FROM question_link l WHERE NOT EXISTS (SELECT 1 FROM question_source qs WHERE qs.question_id = l.gate_question_id) OR NOT EXISTS (SELECT 1 FROM question_source qs WHERE qs.question_id = l.state_question_id);
 DELETE FROM question q WHERE q.origin = 'PYQ' AND NOT EXISTS (SELECT 1 FROM question_source qs WHERE qs.question_id = q.id) AND NOT EXISTS (SELECT 1 FROM attempt a WHERE a.question_id = q.id) AND NOT EXISTS (SELECT 1 FROM user_question_state u WHERE u.question_id = q.id) AND NOT EXISTS (SELECT 1 FROM test_question tq WHERE tq.question_id = q.id);
-DELETE FROM syllabus_item_topic st USING topic t WHERE st.topic_id = t.id AND t.subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND t.slug IN ('scr-characteristics-triggering-commutation-17', 'power-devices-conduction-loss-290', 'power-devices-diode-reverse-recovery-326', 'power-devices-selection-mosfet-igbt-scr-126', 'power-devices-switch-quadrants-characteristics-161', 'power-devices-switching-loss-295', 'power-devices-switching-transients-368');
-DELETE FROM topic t WHERE t.subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND t.slug IN ('scr-characteristics-triggering-commutation-17', 'power-devices-conduction-loss-290', 'power-devices-diode-reverse-recovery-326', 'power-devices-selection-mosfet-igbt-scr-126', 'power-devices-switch-quadrants-characteristics-161', 'power-devices-switching-loss-295', 'power-devices-switching-transients-368') AND NOT EXISTS (SELECT 1 FROM question x WHERE x.topic_id = t.id) AND NOT EXISTS (SELECT 1 FROM concept_section c WHERE c.topic_id = t.id) AND NOT EXISTS (SELECT 1 FROM syllabus_item_topic st WHERE st.topic_id = t.id);
+DELETE FROM syllabus_item_topic st USING topic t WHERE st.topic_id = t.id AND t.subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND t.slug IN ('scr-characteristics-triggering-commutation-17', 'power-devices-conduction-loss-290', 'power-devices-diode-reverse-recovery-326', 'power-devices-selection-mosfet-igbt-scr-126', 'power-devices-switch-quadrants-characteristics-161', 'power-devices-switching-loss-295', 'power-devices-switching-transients-368', 'diode-rectifiers-with-r-load-338', 'diode-rectifiers-with-l-load-130', 'diode-rectifiers-battery-charging-187', 'diode-rectifiers-input-power-factor-307', 'diode-switch-circuit-states-352');
+DELETE FROM topic t WHERE t.subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND t.slug IN ('scr-characteristics-triggering-commutation-17', 'power-devices-conduction-loss-290', 'power-devices-diode-reverse-recovery-326', 'power-devices-selection-mosfet-igbt-scr-126', 'power-devices-switch-quadrants-characteristics-161', 'power-devices-switching-loss-295', 'power-devices-switching-transients-368', 'diode-rectifiers-with-r-load-338', 'diode-rectifiers-with-l-load-130', 'diode-rectifiers-battery-charging-187', 'diode-rectifiers-input-power-factor-307', 'diode-switch-circuit-states-352') AND NOT EXISTS (SELECT 1 FROM question x WHERE x.topic_id = t.id) AND NOT EXISTS (SELECT 1 FROM concept_section c WHERE c.topic_id = t.id) AND NOT EXISTS (SELECT 1 FROM syllabus_item_topic st WHERE st.topic_id = t.id);
 UPDATE topic t SET chapter_id = NULL, updated_at = now() WHERE t.subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND t.chapter_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM question x WHERE x.topic_id = t.id) AND NOT EXISTS (SELECT 1 FROM concept_section c WHERE c.topic_id = t.id);
 END $ppimport$;

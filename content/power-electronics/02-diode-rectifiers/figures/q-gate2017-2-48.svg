@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="-130 0 440 180">
-<line x1="60.0" y1="40.0" x2="60.0" y2="84.0" stroke="currentColor" stroke-width="1.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="430" viewBox="0 0 430 180">
+<g transform="translate(120,0)"><line x1="60.0" y1="40.0" x2="60.0" y2="84.0" stroke="currentColor" stroke-width="1.5"/>
 <circle cx="60" cy="100" r="16" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M 51.2 100 q 4.48 -8.8 8.8 0 t 8.8 0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
 <line x1="60.0" y1="116.0" x2="60.0" y2="160.0" stroke="currentColor" stroke-width="1.5"/>
 <text x="36.0" y="100.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">100 sin(100πt) V</text>
@@ -11,5 +11,5 @@
 <line x1="190.0" y1="40.0" x2="250.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
 <polyline points="250.0,40.0 250.0,70.0 245.0,75.0 255.0,85.0 245.0,95.0 255.0,105.0 245.0,115.0 255.0,125.0 250.0,130.0 250.0,160.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
 <text x="266.0" y="100.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">10 Ω</text>
-<line x1="60.0" y1="160.0" x2="250.0" y2="160.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="60.0" y1="160.0" x2="250.0" y2="160.0" stroke="currentColor" stroke-width="1.5"/></g>
 </svg>

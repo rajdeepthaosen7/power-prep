@@ -1099,7 +1099,7 @@ def hcsrc(x, y, r=14, right=True):
 
 def _diode_l_loop(src_label, l_label, dlabel="D"):
     t, b = 40, 170
-    return [ln(60, t, 60, 89), vsrc(60, 105, r=16), ln(60, 121, 60, b), label(36, 105, src_label, anchor="end"),
+    return [ln(60, t, 60, 89), vsrc(60, 105, r=16), ln(60, 121, 60, b), label(38 - 7.0 * len(src_label), 105, src_label, anchor="start"),
             ln(60, t, 120, t), diode(120, t, 190, t, size=11), label(155, t - 20, dlabel, italic=True), ln(190, t, 250, t),
             ln(250, t, 250, 65), coil(250, 65, 145, turns=4, side=1), ln(250, 145, 250, b), label(272, 105, l_label, anchor="start"),
             ln(60, b, 250, b)]
@@ -1116,7 +1116,7 @@ def g2009_43():
     """v_s = 10 sin 100 pi t feeding an ideal diode D in series with L = (0.1/pi) H."""
     g = _diode_l_loop("v_s = 10 sin 100πt", "L = (0.1/π) H")
     g += [label(128, 24, "+", size=12), label(184, 24, "−", size=12)]
-    save("q-gate2009-43", svg(420, 190, *[x for x in g]).replace('viewBox="0 0 420 190"', 'viewBox="-110 0 420 190"'))
+    save("q-gate2009-43", svg(500, 190, '<g transform="translate(110,0)">' + "\n".join(g) + "</g>"))
 
 
 @fig("q-gate2014-s3-54", PE2)
@@ -1136,11 +1136,11 @@ def g2014_s3_54():
 def g2026_61():
     """v_s = 100 sin(2 pi 50 t); diode D on the top wire; R = 10 ohm and then Vdc = 50 V (+ at the top) down the right side."""
     t, b = 40, 200
-    g = [ln(60, t, 60, 104), vsrc(60, 120, r=16), ln(60, 136, 60, b), label(36, 120, "v_s = 100 sin(2π50t)", anchor="end"),
+    g = [ln(60, t, 60, 104), vsrc(60, 120, r=16), ln(60, 136, 60, b), label(-108, 120, "v_s = 100 sin(2π50t)", anchor="start"),
          ln(60, t, 130, t), diode(130, t, 200, t, size=11), label(165, t - 20, "D", italic=True), ln(200, t, 270, t),
          zig(270, t, 270, 115), label(290, 80, "R = 10 Ω", anchor="start"), dcsrc(270, 150, r=15), ln(270, 115, 270, 135), ln(270, 165, 270, b),
          label(292, 150, "V_dc = 50 V", anchor="start"), ln(60, b, 270, b)]
-    save("q-gate2026-61", svg(400, 220, *g).replace('viewBox="0 0 400 220"', 'viewBox="-150 0 550 220"').replace('width="400"', 'width="550"'))
+    save("q-gate2026-61", svg(540, 220, '<g transform="translate(140,0)">' + "\n".join(g) + "</g>"))
 
 
 @fig("q-gate2017-2-48", PE2)
@@ -1150,22 +1150,22 @@ def g2017_2_48():
     g = [ln(60, t, 60, 84), vsrc(60, 100, r=16), ln(60, 116, 60, b), label(36, 100, "100 sin(100πt) V", anchor="end"),
          ln(60, t, 120, t), diode(120, t, 190, t, size=11), ln(190, t, 250, t), zig(250, t, 250, b), label(266, 100, "10 Ω", anchor="start"),
          ln(60, b, 250, b)]
-    save("q-gate2017-2-48", svg(310, 180, *g).replace('viewBox="0 0 310 180"', 'viewBox="-130 0 440 180"').replace('width="310"', 'width="440"'))
+    save("q-gate2017-2-48", svg(430, 180, '<g transform="translate(120,0)">' + "\n".join(g) + "</g>"))
 
 
 @fig("q-gate2017-1-53", PE2)
 def g2017_1_53():
     """220 V, 50 Hz source; L_s = 10 mH in the top lead to the D1/D4 leg; the bottom lead hops over that leg to the D3/D2 leg.
     D1, D3 point up to the top rail; D4, D2 point up from the bottom rail. Load: constant current I_o = 14 A (arrow down)."""
-    top, bot, ya, yb = 40, 260, 120, 190
+    top, bot, ya, yb = 40, 260, 100, 215
     x1, x2, xl = 250, 320, 420
     g = [ln(x1, top, xl, top), ln(x1, bot, xl, bot), dot(x2, top), dot(x2, bot),
          diode(x1, ya, x1, top, size=11), diode(x1, bot, x1, ya, size=11), diode(x2, yb, x2, top, size=11), diode(x2, bot, x2, yb, size=11),
-         label(x1 - 16, 80, "D_1", anchor="end"), label(x2 + 14, 80, "D_3", anchor="start"),
-         label(x1 - 16, 225, "D_4", anchor="end"), label(x2 + 14, 225, "D_2", anchor="start"),
+         label(x1 - 30, 70, "D_1", anchor="start"), label(x2 + 14, 80, "D_3", anchor="start"),
+         label(x1 - 30, 240, "D_4", anchor="start"), label(x2 + 14, 225, "D_2", anchor="start"),
          dot(x1, ya), dot(x2, yb),
-         ln(70, ya, 70, 139), vsrc(70, 155, r=16), ln(70, 171, 70, yb), label(46, 155, "220 V,", anchor="end"), label(46, 173, "50 Hz", anchor="end"),
-         ln(70, ya, 120, ya), bumps(120, ya, 190, n=4), ln(190, ya, x1, ya), label(155, ya - 22, "L_s = 10 mH"),
+         ln(70, ya, 70, 141), vsrc(70, 157, r=16), ln(70, 173, 70, yb), label(46, 150, "220 V,", anchor="end"), label(46, 168, "50 Hz", anchor="end"),
+         ln(70, ya, 120, ya), bumps(120, ya, 190, n=4), ln(190, ya, x1, ya), label(120, ya - 22, "L_s = 10 mH", anchor="start"),
          ln(70, yb, x1 - 8, yb), path(f"M {x1 - 8} {yb} A 8 8 0 0 1 {x1 + 8} {yb}", w=1.5), ln(x1 + 8, yb, x2, yb),
          ln(xl, top, xl, 134), csrc(xl, 150, r=16, up=False), ln(xl, 166, xl, bot), label(xl + 24, 150, "I_o = 14 A", anchor="start")]
     save("q-gate2017-1-53", svg(530, 280, *g))
@@ -1177,7 +1177,7 @@ def g2023_44():
     (+ top) from Y down; 2 A dc source (arrow right) from Y to node Z; switch S from Z down; D3 from Z to the 40 V cell (+ top).
     D1 on a wire above, from X to Z."""
     m, b, top = 130, 220, 60
-    g = [ln(40, m, 40, 160), battery_v(40, 160, 190), ln(40, 190, 40, b), label(22, 175, "10 V", anchor="end"),
+    g = [ln(40, m, 40, 160), battery_v(40, 160, 190), ln(40, 190, 40, b), label(56, 175, "10 V", anchor="start"),
          ln(40, m, 76, m), hcsrc(90, m), ln(104, m, 150, m), label(90, m - 28, "4 A, DC", size=12), dot(150, m),
          diode(150, m, 210, m, size=10), label(180, m + 22, "D_2", size=12), ln(210, m, 230, m), dot(230, m),
          ln(230, m, 230, 160), battery_v(230, 160, 190), ln(230, 190, 230, b), label(246, 175, "20 V", anchor="start"),

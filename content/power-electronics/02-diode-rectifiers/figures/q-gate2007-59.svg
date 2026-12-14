@@ -2,7 +2,7 @@
 <line x1="60.0" y1="40.0" x2="60.0" y2="89.0" stroke="currentColor" stroke-width="1.5"/>
 <circle cx="60" cy="105" r="16" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M 51.2 105 q 4.48 -8.8 8.8 0 t 8.8 0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
 <line x1="60.0" y1="121.0" x2="60.0" y2="170.0" stroke="currentColor" stroke-width="1.5"/>
-<text x="36.0" y="105.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">AC</text>
+<text x="24.0" y="105.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">AC</text>
 <line x1="60.0" y1="40.0" x2="120.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
 <line x1="120.0" y1="40.0" x2="148.4" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
 <line x1="161.6" y1="40.0" x2="190.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>

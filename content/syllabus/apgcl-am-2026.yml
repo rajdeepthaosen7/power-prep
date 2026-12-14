@@ -549,16 +549,15 @@ sections:
     - pe1-intro-devices
     - pe1-power-diode
     - pe1-chapter-summary
-    - diode-switch-circuit-states-352
+    - pe2-l-battery
   - text: 'DC to DC conversion: Buck, Boost and Buck-Boost Converters'
     topics:
     - dc-dc-choppers-buck-boost-19
   - text: Single and three phase configuration of uncontrolled rectifiers
     topics:
-    - diode-rectifiers-with-r-load-338
-    - diode-rectifiers-with-l-load-130
-    - diode-rectifiers-battery-charging-187
-    - diode-rectifiers-input-power-factor-307
+    - pe2-single-phase
+    - pe2-l-battery
+    - pe2-three-phase
   - text: Voltage and Current commutated Thyristor based converters
     topics:
     - controlled-rectifiers-output-v-pf-overlap-18
@@ -575,7 +574,7 @@ sections:
   - text: Power factor and Distortion Factor of AC to DC converters
     topics:
     - input-power-factor-with-harmonics-distortion-factor-339
-    - diode-rectifiers-input-power-factor-307
+    - pe2-single-phase
   - text: Single-phase and three-phase voltage and current source inverters, sinusoidal pulse width modulation
     topics:
     - inverters-21

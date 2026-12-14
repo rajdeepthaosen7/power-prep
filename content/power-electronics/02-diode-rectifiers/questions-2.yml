@@ -1,0 +1,188 @@
+# Power Electronics Chapter 2 PYQs, part 2: a diode with an inductor or a battery; which diodes conduct.
+# Exam questions keep their original wording. "status": OFFICIAL_KEY | TWO_SOURCES | UNVERIFIED (solved by us).
+
+- key: gate-2007-59
+  topic: pe2-l-battery
+  sources:
+    - {code: GATE-2007, q: "59", marks: 2, primary: true}
+    - {code: APGCL-2023, q: "85"}
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    In the circuit of adjacent figure the diode connects the ac source to a pure inductance L.
+
+    ![An ac source v_s in series with an ideal diode and a pure inductance L.](fig:q-gate2007-59)
+
+    The diode conducts for
+  options:
+    - {label: A, md: "90°"}
+    - {label: B, md: "180°"}
+    - {label: C, md: "270°"}
+    - {label: D, md: "360°", correct: true}
+  solution: |
+    **Idea used:** see *Diode with an inductor or a battery; which diodes conduct → A diode feeding a pure inductor*, Worked example 1, which is this question.
+
+    While the diode conducts, $i = (V_m/\omega L)(1 - \cos\omega t)$. This is never negative, so the current never has to reverse and the diode never turns off.
+
+    **Asked before (APSC):** APGCL AM 2023 Q85 asks the same question: "In the circuit given below, the diode connects the AC source to a pure inductance L: The diode conducts for". Its key gives (D).
+
+    **Trap:** 180° is the answer for a resistive load.
+
+    **Answer: (D) 360°.** *(APGCL 2023 key.)*
+
+- key: gate-2009-43
+  topic: pe2-l-battery
+  sources: [{code: GATE-2009, q: "43", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    The circuit shows an ideal diode connected to a pure inductor and is connected to a purely sinusoidal 50Hz voltage source. Under ideal conditions the current waveform through the inductor will look like
+
+    ![A source v_s = 10 sin 100πt in series with an ideal diode and an inductor L = (0.1/π) H.](fig:q-gate2009-43)
+
+    (The options in the paper are graphs of current against time in ms; they are described in words below.)
+  options:
+    - {label: A, md: "Humps with sharp cusps, touching zero every 5 ms"}
+    - {label: B, md: "Humps with sharp cusps, touching zero every 10 ms (like a rectified sine)"}
+    - {label: C, md: "A smooth wave that is zero at 0, 20 and 40 ms and peaks at 10 and 30 ms, never going negative", correct: true}
+    - {label: D, md: "Half-sine pulses from 0 to 10 ms, then zero from 10 to 20 ms, repeating"}
+  solution: |
+    **Idea used:** see *Diode with an inductor or a battery; which diodes conduct → A diode feeding a pure inductor*, Worked example 2, which is this question.
+
+    1. $i = (V_m/\omega L)(1 - \cos\omega t)$, with $\omega L = 100\pi\times0.1/\pi = 10$ Ω, so $i = 1 - \cos100\pi t$ A.
+    2. This is zero at 0, 20 and 40 ms, smooth at the bottom, and peaks at 10 and 30 ms (at 2 A by the formula; the paper's graph is drawn to a different scale, but the shape decides).
+    3. The diode never turns off, so there are no gaps (not D) and no cusps (not A or B).
+
+    **Answer: (C).** *(Our solution.)*
+
+- key: gate-2025-47
+  topic: pe2-l-battery
+  sources: [{code: GATE-2025, q: "47", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    An ideal sinusoidal voltage source v(t) = 230√2 sin(2π×50t) V feeds an ideal inductor L through an ideal SCR with firing angle α = 0°. If L = 100 mH, then the peak of the inductor current, in ampere, is closest to
+  options:
+    - {label: A, md: "20.71", correct: true}
+    - {label: B, md: "0"}
+    - {label: C, md: "10.35"}
+    - {label: D, md: "7.32"}
+  solution: |
+    **Idea used:** see *Diode with an inductor or a battery; which diodes conduct → A diode feeding a pure inductor*, Worked example 3, which is this question. An SCR fired at α = 0 acts like a diode.
+
+    1. $\omega L = 314.16\times0.1 = 31.42$ Ω; $V_m = 325.27$ V.
+    2. Peak current $= 2V_m/\omega L = 2\times325.27/31.42 = 20.71$ A.
+
+    **Trap:** 10.35 A is $V_m/\omega L$, the peak of the steady ac current; the diode circuit starts from zero and doubles it.
+
+    **Answer: (A) 20.71.** *(Our solution.)*
+
+- key: gate-2014-s3-54
+  topic: pe2-l-battery
+  sources: [{code: GATE-2014, q: S3-Q54, marks: 2}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    A diode circuit feeds an ideal inductor as shown in the figure. Given vs = 100 sin(ωt) V, where ω = 100π rad/s, and L = 31.83 mH. The initial value of inductor current is zero. Switch S is closed at t = 2.5 ms. The peak value of inductor current iL (in A) in the first cycle is ______.
+
+    ![A source v_s, a switch S closed at t = 2.5 ms, an ideal diode and an inductor L in series; i_L is the inductor current.](fig:q-gate2014-s3-54)
+  nat: {min: 16.9, max: 17.2}
+  options:
+    - {label: A, md: "7.07"}
+    - {label: B, md: "10.00"}
+    - {label: C, md: "17.07", correct: true}
+    - {label: D, md: "20.00"}
+  solution: |
+    **Idea used:** see *Diode with an inductor or a battery; which diodes conduct → Switching on part-way through the cycle*, Worked example 4, which is this question.
+
+    1. $\omega L = 100\pi\times0.03183 = 10$ Ω. The switch closes at $\omega t = 45°$.
+    2. $i = (V_m/\omega L)(\cos45° - \cos\omega t) = 10(0.7071 - \cos\omega t)$.
+    3. Peak at $\omega t = 180°$: $10(0.7071 + 1) = 17.07$ A.
+
+    **Trap:** 20 A is the peak if the switch closed at $t = 0$.
+
+    **Answer: 17.07.** *(Our solution.)*
+
+- key: gate-2007-44
+  topic: pe2-l-battery
+  sources: [{code: GATE-2007, q: "44", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    A single-phase, 230V, 50 Hz ac mains fed step down transformer (4:1) is supplying power to a half-wave uncontrolled ac-dc converter used for charging a battery (12 V dc) with the series current limiting resistor being 19.04 Ω. The charging current is
+  options:
+    - {label: A, md: "2.43 A"}
+    - {label: B, md: "1.65 A"}
+    - {label: C, md: "1.22 A"}
+    - {label: D, md: "1.0 A", correct: true}
+  solution: |
+    **Idea used:** see *Diode with an inductor or a battery; which diodes conduct → Charging a battery through a diode*, Worked example 5, which is this question.
+
+    1. $V_m = (230/4)\sqrt2 = 81.32$ V; the diode turns on at $\theta_1 = \sin^{-1}(12/81.32) = 8.49°$.
+    2. $I_{avg} = \dfrac{2V_m\cos\theta_1 - E(\pi - 2\theta_1)}{2\pi R} = \dfrac{126.71}{119.63} = 1.06$ A.
+
+    **Answer: (D) 1.0 A** (nearest to 1.06 A). *(Our solution.)*
+
+- key: gate-2026-61
+  topic: pe2-l-battery
+  sources: [{code: GATE-2026, q: "61", marks: 2}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    Consider the circuit shown. Assume that the diode (D) is ideal. Given $v_s = 100\sin(2\pi50t)$ V, $V_{dc} = 50$ V, and $R = 10\ \Omega$, the average value of the current through the diode is ______ A (Round off to two decimal places)
+
+    ![A source v_s = 100 sin(2π50t) V feeds a battery V_dc = 50 V through an ideal diode D and a resistor R = 10 Ω, all in series.](fig:q-gate2026-61)
+  nat: {min: 1.07, max: 1.11}
+  options:
+    - {label: A, md: "0.50"}
+    - {label: B, md: "1.09", correct: true}
+    - {label: C, md: "2.18"}
+    - {label: D, md: "3.18"}
+  solution: |
+    **Idea used:** see *Diode with an inductor or a battery; which diodes conduct → Charging a battery through a diode*, Worked example 6, which is this question.
+
+    1. Turn-on angle $\theta_1 = \sin^{-1}(50/100) = 30°$.
+    2. $I_{avg} = \dfrac{2\times100\cos30° - 50(\pi - \pi/3)}{2\pi\times10} = \dfrac{68.49}{62.83} = 1.09$ A.
+
+    **Answer: 1.09.** *(Our solution.)*
+
+- key: gate-2023-44
+  topic: pe2-l-battery
+  sources: [{code: GATE-2023, q: "44", marks: 2}]
+  type: MSQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    All the elements in the circuit shown in the following figure are ideal. Which of the following statements is/are true?
+
+    ![A common bottom rail. A 10 V cell and a 4 A dc current source feed node X. D2 goes from X to a node held at 20 V by a 20 V cell. A 2 A dc current source goes from that node into node Z. Switch S connects Z to the bottom rail. D3 goes from Z to a 40 V cell. D1 goes from X to Z.](fig:q-gate2023-44)
+  options:
+    - {label: A, md: "When switch S is ON, both D1 and D2 conducts and D3 is reverse biased"}
+    - {label: B, md: "When switch S is ON, D1 conducts and both D2 and D3 are reverse biased", correct: true}
+    - {label: C, md: "When switch S is OFF, D1 is reverse biased and both D2 and D3 conduct", correct: true}
+    - {label: D, md: "When switch S is OFF, D1 conducts, D2 is reverse biased and D3 conducts"}
+  mcq_options:
+    - {label: A, md: "(B) only"}
+    - {label: B, md: "(C) only"}
+    - {label: C, md: "(B) and (C) only", correct: true}
+    - {label: D, md: "(A) and (D) only"}
+  solution: |
+    **Idea used:** see *Diode with an inductor or a battery; which diodes conduct → Which diodes conduct? Circuits with dc sources*, Worked example 7, which is this question.
+
+    - **S ON:** Z is at 0 V, so D3 (0 V to 40 V) is off. The 4 A takes D1 to 0 V rather than D2 to 20 V, so X = 0 V and D2 is off. Only D1 conducts: (B) is true.
+    - **S OFF:** the 2 A has only D3 as a way out, so D3 conducts and Z = 40 V. The 4 A now takes D2 (to 20 V) rather than D1 (to 40 V): D1 is off. (C) is true.
+
+    **Answer: (B) and (C).** *(Our solution.)*
