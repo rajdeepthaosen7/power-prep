@@ -25,6 +25,8 @@ import org.springframework.stereotype.Service;
 public class SearchService {
     /** Most rows of each group in one answer. */
     public static final int PER_GROUP = 5;
+    /** Most rows of each group the search page may ask for. */
+    public static final int MAX_PER_GROUP = 50;
     /** Wrap the matched words in titles and snippets: the site shows them in bold. Never in the site's own text. */
     public static final String MARK_START = "";
     public static final String MARK_END = "";
@@ -47,14 +49,20 @@ public class SearchService {
         return search(raw, scopeRaw, null, null, null, null);
     }
 
-    /** A search narrowed by filter chips; with no words, lists what the filters keep. */
     public SearchResult search(String raw, String scopeRaw, String subject, String chapter, String exam,
                                Integer year) {
+        return search(raw, scopeRaw, subject, chapter, exam, year, null);
+    }
+
+    /** A search narrowed by filter chips; with no words, lists what the filters keep. */
+    public SearchResult search(String raw, String scopeRaw, String subject, String chapter, String exam,
+                               Integer year, Integer limit) {
+        int per = limit == null ? PER_GROUP : Math.max(1, Math.min(MAX_PER_GROUP, limit));
         SearchFilters f = new SearchFilters(scope(scopeRaw), slug(subject, "subject"), slug(chapter, "chapter"),
             exam(exam), year(year));
         SearchQuery q = SearchQuery.of(raw);
         List<ItemRef> jumps = jumps(q);
-        if (q.isEmpty()) return f.narrows() ? grouped(q.text(), null, null, jumps, f) : SearchResult.empty(q.text(), jumps);
+        if (q.isEmpty()) return f.narrows() ? grouped(q.text(), null, null, jumps, f, per) : SearchResult.empty(q.text(), jumps);
 
         List<String> words = new ArrayList<>(q.words());
         boolean corrected = false;
@@ -71,13 +79,14 @@ public class SearchService {
         }
 
         return grouped(q.text(), SearchQuery.tsquery(words, q.paperCode().isEmpty()),
-            corrected ? String.join(" ", words) : null, jumps, f);
+            corrected ? String.join(" ", words) : null, jumps, f, per);
     }
 
-    private SearchResult grouped(String text, String tsquery, String corrected, List<ItemRef> jumps, SearchFilters f) {
+    private SearchResult grouped(String text, String tsquery, String corrected, List<ItemRef> jumps, SearchFilters f,
+                                 int per) {
         Map<String, List<SearchHit>> groups = new HashMap<>();
         Map<String, Integer> totals = new HashMap<>();
-        for (SearchRepository.Row r : search.search(tsquery, f, PER_GROUP)) {
+        for (SearchRepository.Row r : search.search(tsquery, f, per)) {
             groups.computeIfAbsent(r.grp(), g -> new ArrayList<>()).add(r.hit());
             totals.put(r.grp(), r.total());
         }

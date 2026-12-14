@@ -2,7 +2,7 @@
 -- Upsert keeps the first deploy time of an entry that gives no `deployed` time.
 DELETE FROM site_update_line;
 DELETE FROM site_update_link;
-DELETE FROM site_update WHERE key NOT IN ('2026-12-12-8085-and-revision-round', '2026-12-12-apdcl-gs-2023', '2026-12-12-assam-current-affairs', '2026-12-12-duplicates-removed', '2026-12-12-gs-fact-fixes', '2026-12-12-maths-book', '2026-12-13-asked-before', '2026-12-13-control-systems-rewrite', '2026-12-13-figures-drawn', '2026-12-13-power-systems-rewrite', '2026-12-13-progress-in-profile-menu', '2026-12-13-signals-systems-rewrite', '2026-12-14-assam-gk-full-notes', '2026-12-14-board-statuses-labels', '2026-12-14-board-weeks-exams', '2026-12-14-card-links', '2026-12-14-electric-circuits-rewrite', '2026-12-14-electrical-machines-rewrite', '2026-12-14-gitlab-menu', '2026-12-14-gs-ei-notes', '2026-12-14-gs-english-notes', '2026-12-14-gs-english-practice', '2026-12-14-gs-page', '2026-12-14-item-numbers', '2026-12-14-new-look', '2026-12-14-progress-tabs', '2026-12-14-study-board', '2026-12-14-whats-new');
+DELETE FROM site_update WHERE key NOT IN ('2026-12-12-8085-and-revision-round', '2026-12-12-apdcl-gs-2023', '2026-12-12-assam-current-affairs', '2026-12-12-duplicates-removed', '2026-12-12-gs-fact-fixes', '2026-12-12-maths-book', '2026-12-13-asked-before', '2026-12-13-control-systems-rewrite', '2026-12-13-figures-drawn', '2026-12-13-power-systems-rewrite', '2026-12-13-progress-in-profile-menu', '2026-12-13-signals-systems-rewrite', '2026-12-14-assam-gk-full-notes', '2026-12-14-board-statuses-labels', '2026-12-14-board-weeks-exams', '2026-12-14-card-links', '2026-12-14-electric-circuits-rewrite', '2026-12-14-electrical-machines-rewrite', '2026-12-14-gitlab-menu', '2026-12-14-gs-ei-notes', '2026-12-14-gs-english-notes', '2026-12-14-gs-english-practice', '2026-12-14-gs-page', '2026-12-14-item-numbers', '2026-12-14-new-look', '2026-12-14-progress-tabs', '2026-12-14-search', '2026-12-14-study-board', '2026-12-14-whats-new');
 INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-12-8085-and-revision-round', COALESCE('2026-12-12 14:10:00+05:30'::timestamptz, now()), 'New 8085 chapter and a Revision round of old GATE questions')
   ON CONFLICT (key) DO UPDATE SET title = EXCLUDED.title, published_at = COALESCE('2026-12-12 14:10:00+05:30'::timestamptz, site_update.published_at);
 INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-12-apdcl-gs-2023', COALESCE('2026-12-12 21:37:00+05:30'::timestamptz, now()), 'Paper II: all 100 APDCL GS 2023 questions')
@@ -55,6 +55,8 @@ INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-14-new-look',
   ON CONFLICT (key) DO UPDATE SET title = EXCLUDED.title, published_at = COALESCE(NULL, site_update.published_at);
 INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-14-progress-tabs', COALESCE('2026-12-14 13:30:00+05:30'::timestamptz, now()), 'Progress has separate tabs for Paper I and Paper II')
   ON CONFLICT (key) DO UPDATE SET title = EXCLUDED.title, published_at = COALESCE('2026-12-14 13:30:00+05:30'::timestamptz, site_update.published_at);
+INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-14-search', COALESCE(NULL, now()), 'Search the whole site from the top bar')
+  ON CONFLICT (key) DO UPDATE SET title = EXCLUDED.title, published_at = COALESCE(NULL, site_update.published_at);
 INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-14-study-board', COALESCE(NULL, now()), 'A study board, like a GitLab project')
   ON CONFLICT (key) DO UPDATE SET title = EXCLUDED.title, published_at = COALESCE(NULL, site_update.published_at);
 INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-14-whats-new', COALESCE(NULL, now()), 'A What''s new page and a bell for updates')
@@ -119,6 +121,9 @@ INSERT INTO site_update_line(update_key, pos, text) VALUES
   ('2026-12-14-new-look', 2, 'Small fixes after the change, like one date style, a heading on Progress and a blue Continue bar.'),
   ('2026-12-14-progress-tabs', 1, 'Progress now has three tabs. Paper I is the electrical part, Paper II is GS by its four APSC parts, and Syllabus is the topic list.'),
   ('2026-12-14-progress-tabs', 2, 'The Paper II tab shows past questions solved in each part, your accuracy, a rough likely score and your GS tests.'),
+  ('2026-12-14-search', 1, 'Type in the box at the top (or press /) to find chapters, topics, notes, past questions, mocks and study board cards as you type.'),
+  ('2026-12-14-search', 2, 'Words like GATE 2019, ~Weak, status:Doing or paper:2 become filters, and the box offers subjects and exams while you type.'),
+  ('2026-12-14-search', 3, 'Press Enter for the full results page, with tabs for each kind of result.'),
   ('2026-12-14-study-board', 1, 'Every chapter is now a card on Board (in the menu). It moves to Revising when you study the chapter and to Done when you score 85% in its Mixed mock.'),
   ('2026-12-14-study-board', 2, 'Add your own cards with priority, weight, week, labels and exam (%APGCL, %BHEL, %GATE). Unfinished cards move on to the next week by themselves.'),
   ('2026-12-14-study-board', 3, 'In a card or a comment, #12, C14, T57, Q482, M8, ~Weak and %APGCL become links.'),
@@ -327,6 +332,9 @@ INSERT INTO site_update_link(update_key, pos, kind, label, context, href) VALUES
   ('2026-12-14-progress-tabs', 4, 'pr', 'Content PR #74', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/74'),
   ('2026-12-14-progress-tabs', 5, 'pr', 'Site PR #8', '', 'https://github.com/rajdeepthaosen7/power-prep-web/pull/8'),
   ('2026-12-14-progress-tabs', 6, 'pr', 'Site PR #10', '', 'https://github.com/rajdeepthaosen7/power-prep-web/pull/10'),
+  ('2026-12-14-search', 1, 'page', 'Try a search', '', '/search?q=transformer'),
+  ('2026-12-14-search', 2, 'pr', 'Content PR #85', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/85'),
+  ('2026-12-14-search', 3, 'pr', 'Site PR #25', '', 'https://github.com/rajdeepthaosen7/power-prep-web/pull/25'),
   ('2026-12-14-study-board', 1, 'page', 'Study board', '', '/board'),
   ('2026-12-14-study-board', 2, 'pr', 'Content PR #75', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/75'),
   ('2026-12-14-study-board', 3, 'pr', 'Content PR #76', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/76'),

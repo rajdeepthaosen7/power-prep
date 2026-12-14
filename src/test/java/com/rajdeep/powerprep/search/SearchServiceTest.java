@@ -23,6 +23,7 @@ class SearchServiceTest {
     private static final Map<String, String> NEAR = Map.of("tranformer", "transformer", "efficency", "efficiency");
 
     private final List<String> searched = new ArrayList<>();
+    private final List<Integer> perGroups = new ArrayList<>();
     private final List<SearchQuery.PaperCode> papers = new ArrayList<>();
 
     private static SearchRepository.Row row(String grp, int total, String title) {
@@ -36,6 +37,7 @@ class SearchServiceTest {
         }
         @Override public String nearest(String word) { return NEAR.get(word); }
         @Override public List<Row> search(String tsquery, SearchFilters f, int perGroup) {
+            perGroups.add(perGroup);
             searched.add(tsquery + (f.scope() == null ? "" : " @" + f.scope())
                 + (f.narrows() ? " " + f.subject() + "/" + f.chapter() + "/" + f.exam() + "/" + f.year() : ""));
             return List.of(row("PAGE", 7, "Transformers"), row("QUESTION", 42, "GATE 2007 Q3"),
@@ -144,5 +146,14 @@ class SearchServiceTest {
         assertEquals(1, o.subjects().size());
         assertEquals(List.of(new SearchFilterOptions.Exam("APGCL", List.of(2023)),
             new SearchFilterOptions.Exam("GATE", List.of(2019, 2021))), o.exams());
+    }
+
+    @Test
+    void theSearchPageMayAskForMoreOfEachGroupUpToFifty() {
+        service.search("transformer", null);
+        service.search("transformer", null, null, null, null, null, 20);
+        service.search("transformer", null, null, null, null, null, 500);
+        service.search("transformer", null, null, null, null, null, 0);
+        assertEquals(List.of(5, 20, 50, 1), perGroups);
     }
 }

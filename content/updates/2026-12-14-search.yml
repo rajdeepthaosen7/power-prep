@@ -1,0 +1,10 @@
+title: Search the whole site from the top bar
+lines:
+  - Type in the box at the top (or press /) to find chapters, topics, notes, past questions, mocks and study board cards as you type.
+  - Words like GATE 2019, ~Weak, status:Doing or paper:2 become filters, and the box offers subjects and exams while you type.
+  - Press Enter for the full results page, with tabs for each kind of result.
+links:
+  - page: /search?q=transformer
+    label: Try a search
+prs: [85]
+web_prs: [25]
