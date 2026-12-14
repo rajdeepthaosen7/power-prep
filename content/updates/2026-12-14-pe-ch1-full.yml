@@ -5,5 +5,5 @@ lines:
   - Study pages have an APSC / GATE / Full content switch; APSC and GATE show only the parts that exam asks.
 links:
   - chapter: power-electronics/power-devices
-prs: []
+prs: [99]
 web_prs: [44, 46]
