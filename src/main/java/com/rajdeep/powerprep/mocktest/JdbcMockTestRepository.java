@@ -27,10 +27,10 @@ class JdbcMockTestRepository implements MockTestRepository {
             .map(r -> new TestList.Chapter(r.id(), r.slug(), r.name(), r.sortOrder(), List.of())).toList();
     }
 
-    private record TestRow(int id, String code, String title, String variant, String description, Integer durationMin,
+    private record TestRow(int id, Integer num, String code, String title, String variant, String description, Integer durationMin,
                            BigDecimal marksCorrect, BigDecimal marksWrong, Integer chapterId, long questions) {
         TestList.Test toTest() {
-            return new TestList.Test(id, code, title, variant, description, durationMin, marksCorrect, marksWrong,
+            return new TestList.Test(id, num, code, title, variant, description, durationMin, marksCorrect, marksWrong,
                 chapterId, questions, List.of());
         }
     }
@@ -38,7 +38,7 @@ class JdbcMockTestRepository implements MockTestRepository {
     @Override
     public List<TestList.Test> publishedTests(String subjectSlug) {
         return jdbc.sql("""
-                SELECT t.id, t.code, t.title, t.variant, t.description, t.duration_min, t.marks_correct, t.marks_wrong, t.chapter_id,
+                SELECT t.id, t.num, t.code, t.title, t.variant, t.description, t.duration_min, t.marks_correct, t.marks_wrong, t.chapter_id,
                        (SELECT count(*) FROM test_question tq WHERE tq.test_id = t.id) AS questions
                 FROM test t JOIN subject s ON s.id = t.subject_id
                 WHERE s.slug = :slug AND t.status = 'PUBLISHED' ORDER BY t.sort_order, t.id""")
@@ -64,7 +64,7 @@ class JdbcMockTestRepository implements MockTestRepository {
     @Override
     public List<TestList.Test> crashTests() {
         return jdbc.sql("""
-                SELECT t.id, t.code, t.title, t.variant, t.description, t.duration_min, t.marks_correct, t.marks_wrong, t.chapter_id,
+                SELECT t.id, t.num, t.code, t.title, t.variant, t.description, t.duration_min, t.marks_correct, t.marks_wrong, t.chapter_id,
                        (SELECT count(*) FROM test_question tq WHERE tq.test_id = t.id) AS questions
                 FROM test t WHERE t.kind = 'MOCK' AND t.code LIKE 'crash-%' AND t.status = 'PUBLISHED' ORDER BY t.sort_order, t.id""")
             .query(Rows.of(TestRow.class)).list().stream().map(TestRow::toTest).toList();
@@ -83,7 +83,7 @@ class JdbcMockTestRepository implements MockTestRepository {
     @Override
     public Optional<TestMeta> publishedTest(int testId, long userId) {
         return jdbc.sql("""
-                SELECT t.id, t.code, t.title, t.kind, t.variant, t.description, t.duration_min, t.marks_correct, t.marks_wrong,
+                SELECT t.id, t.num, t.code, t.title, t.kind, t.variant, t.description, t.duration_min, t.marks_correct, t.marks_wrong,
                        c.slug AS chapter_slug, c.name AS chapter_name, s.slug AS subject_slug, s.name AS subject_name,
                        (SELECT count(*) FROM test_question tq WHERE tq.test_id = t.id) AS questions
                 FROM test t LEFT JOIN chapter c ON c.id = t.chapter_id LEFT JOIN subject s ON s.id = t.subject_id
@@ -177,7 +177,7 @@ class JdbcMockTestRepository implements MockTestRepository {
     @Override
     public List<TestResult.QuestionRow> resultQuestions(long attemptId, int testId) {
         return jdbc.sql("""
-                SELECT q.id, tq.position, q.stem_md, q.solution_md, q.answer_status, q.origin, q.difficulty,
+                SELECT q.id, q.num, tq.position, q.stem_md, q.solution_md, q.answer_status, q.origin, q.difficulty,
                        t.name AS topic, t.slug AS topic_slug, t.sort_order AS topic_sort,
                        a.chosen_labels AS chosen, a.is_correct AS correct, a.time_ms,
                        q.answer_type, q.nat_min, q.nat_max, a.nat_value, a.self_mark, tq.marks
