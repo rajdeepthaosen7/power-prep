@@ -1,6 +1,7 @@
 # GATE EE 1992. Source: GATE-Electrical-Engineering-1992.pdf in the owner's dump (an examrace.com scan with a heavy watermark,
-# no answer key). Only Q1 (one-mark MCQ, Part A) is here; the rest of the 1992 paper in our copy is descriptive, and the
-# file also carries pages of the 1993 and 1994 papers (used for those years).
+# no answer key). Here: Q1 (one-mark MCQ, Part A) and the Q2 short answers 2.8 to 2.11 (no options were given: the four
+# options are ours, and number answers are NAT). The file also carries pages of the 1993 and 1994 papers (used for those years).
+# Q2 parts not here yet: 2.1, 2.2, 2.4, 2.6, 2.7 (they need their figures drawn); 2.12 is power electronics (its chapter).
 # IIT did not publish an answer key for GATE 1992, so every answer here was solved by us (status REVIEWED).
 # The SFG question once labelled "GATE 1992 Q6.6" in a chapter file is really GATE 1993 Q6.6 and was relabelled.
 # Left out: 1.1, 1.2, 1.4, 1.5, 1.6, 1.7, 1.13, 1.25 (the figure, the transfer function or the numbers are hidden by the
@@ -234,3 +235,105 @@ questions:
       1. Only faults **inside** the transformer (winding faults, core faults, oil loss) make gas, so it cannot see external faults.
 
       **Answer: (A).**
+  - n: "2.8"
+    marks: 1
+    type: NAT
+    difficulty: 2
+    topic: me5-digital
+    status: REVIEWED
+    stem: |
+      In a dual slope integrating type digital voltmeter, the first integration is carried out for 10 periods of the
+      supply frequency of 50 Hz. If the reference voltage used is 2 V, the total conversion time for an input of 1 V is
+      ______ s
+    nat: {min: 0.3, max: 0.3}
+    options:
+      - {label: A, md: '0.2'}
+      - {label: B, md: '0.1'}
+      - {label: C, md: '0.3', correct: true}
+      - {label: D, md: '0.4'}
+    solution: |
+      **Idea used:** a dual slope DVM first integrates the input for a fixed time $T_1$, then integrates the reference
+      (of opposite sign) until the output is back to zero. That second time is $T_2 = T_1 \dfrac{V_{in}}{V_{ref}}$.
+
+      1. One period at 50 Hz is 20 ms, so $T_1 = 10 \times 20$ ms $= 0.2$ s.
+      2. $T_2 = 0.2 \times \dfrac{1}{2} = 0.1$ s.
+      3. Total conversion time $= T_1 + T_2 = 0.2 + 0.1 = 0.3$ s.
+      4. 0.2 s (only $T_1$) and 0.1 s (only $T_2$) are the traps.
+
+      **Answer: 0.3 s.**
+  - n: "2.9"
+    marks: 1
+    type: NAT
+    difficulty: 1
+    topic: ef1-potential
+    status: REVIEWED
+    stem: |
+      An electrostatic potential is given by $\phi = 2x\sqrt{y}$ volts in the rectangular co-ordinate system. The
+      magnitude of the electric field at $x = 1$ m, $y = 1$ m is ______ V/m
+    nat: {min: 2.23, max: 2.24}
+    options:
+      - {label: A, md: '2'}
+      - {label: B, md: '3'}
+      - {label: C, md: '1'}
+      - {label: D, md: '2.236', correct: true}
+    solution: |
+      **Idea used:** the electric field is minus the gradient of the potential, $\vec E = -\nabla \phi$.
+
+      1. $\dfrac{\partial \phi}{\partial x} = 2\sqrt{y} = 2$ at $y = 1$.
+      2. $\dfrac{\partial \phi}{\partial y} = 2x \cdot \dfrac{1}{2\sqrt{y}} = \dfrac{x}{\sqrt{y}} = 1$ at $x = 1$, $y = 1$.
+      3. So $\vec E = -(2\,\hat a_x + 1\,\hat a_y)$ and $|\vec E| = \sqrt{2^2 + 1^2} = \sqrt 5 \approx 2.236$ V/m.
+      4. Adding the two parts as plain numbers gives 3, which is the trap.
+
+      **Answer: about 2.236 V/m.**
+  - n: "2.10"
+    marks: 1
+    type: NAT
+    difficulty: 2
+    topic: em2-motor
+    status: REVIEWED
+    stem: |
+      A separately excited dc motor has an armature resistance of 0.5 ohm. It runs off a 250 V dc supply drawing an
+      armature current of 20 A at 1,500 rpm. The torque developed for an armature current of 10 A will be ______ N m
+      for the same field current.
+    nat: {min: 15.2, max: 15.4}
+    options:
+      - {label: A, md: '15.92'}
+      - {label: B, md: '15.28', correct: true}
+      - {label: C, md: '30.56'}
+      - {label: D, md: '7.64'}
+    solution: |
+      **Idea used:** with the same field current, the flux is the same, so the torque is $T = K\phi\, I_a$: it is
+      simply proportional to the armature current.
+
+      1. Back emf at 20 A: $E_b = V - I_a R_a = 250 - 20 \times 0.5 = 240$ V.
+      2. Speed: $\omega = \dfrac{2\pi \times 1500}{60} = 157.08$ rad/s.
+      3. $K\phi = \dfrac{E_b}{\omega} = \dfrac{240}{157.08} = 1.528$ V s/rad (the same as N m/A).
+      4. At 10 A: $T = 1.528 \times 10 = 15.28$ N m.
+      5. Using 250 V in place of $E_b$ gives 15.92 N m, which is the trap. 30.56 N m is the torque at 20 A.
+
+      **Note:** the first digit of "20 A" is under the watermark in our scan; 20 A is the value this well-known
+      question uses.
+
+      **Answer: about 15.28 N m.**
+  - n: "2.11"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: load-flow-bus-classification-76
+    status: REVIEWED
+    stem: |
+      In load flow studies of a power system, the quantities specified at a voltage-controlled bus are ______ and ______
+      (The paper gave no options; these four are ours.)
+    options:
+      - {label: A, md: 'real power $P$ and reactive power $Q$'}
+      - {label: B, md: 'voltage magnitude $|V|$ and phase angle $\delta$'}
+      - {label: C, md: 'real power $P$ and voltage magnitude $|V|$', correct: true}
+      - {label: D, md: 'reactive power $Q$ and phase angle $\delta$'}
+    solution: |
+      **Idea used:** each bus has four quantities ($P$, $Q$, $|V|$, $\delta$); two are given and two are found.
+
+      1. A voltage-controlled (PV, generator) bus: the turbine sets $P$ and the exciter holds $|V|$. $Q$ and $\delta$ are found.
+      2. A load (PQ) bus has $P$ and $Q$ given (option A).
+      3. The slack bus has $|V|$ and $\delta$ given (option B).
+
+      **Answer: (C).**

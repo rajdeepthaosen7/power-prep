@@ -1,5 +1,5 @@
 # Numerical methods PYQs: roots, Newton-Raphson, numerical integration, Euler's method, least squares (Dec 2026).
-# GATE EE 2007-2026. Exam questions keep their original wording.
+# GATE EE 1994 and 2007-2026. Exam questions keep their original wording.
 # status: OFFICIAL_KEY = agrees with the official key printed in our copy of the paper;
 # UNVERIFIED = solved by us and checked by calculation (no official key in our copy of that paper).
 
@@ -53,6 +53,33 @@
     - $2^9 = 512$ is not enough; $2^{10} = 1024$ is. So $n = 10$.
 
     **Trap:** $\log_2 1000 = 9.97$; rounding down to 9 leaves the error at $0.002$. The function itself ($x^6 - x - 1$) does not matter for the count. Official key: 10 to 10.
+
+- key: gate-1994-4-9
+  topic: nm-roots-bisection
+  sources: [{code: GATE-1994, q: "4.9", marks: 1}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  nat: {min: 0, max: 0}
+  stem: |
+    The number of positive real roots of the equation $s^3 - 2s + 2 = 0$ is __________. (The paper gave no options; these
+    four are ours.)
+  options:
+    - {label: A, md: '0', correct: true}
+    - {label: B, md: '1'}
+    - {label: C, md: '2'}
+    - {label: D, md: '3'}
+  solution: |
+    **Idea:** Descartes' rule gives the most it can be; the lowest point of the curve settles it.
+
+    **Steps:**
+    - Signs of the coefficients: $+, -, +$ (the $s^2$ term is 0). That is 2 sign changes, so there are 2 or 0 positive roots.
+    - For $s > 0$ the curve $f(s) = s^3 - 2s + 2$ is lowest where $f'(s) = 3s^2 - 2 = 0$, at $s = \sqrt{2/3} \approx 0.816$.
+    - $f(0.816) \approx 0.544 - 1.633 + 2 = 0.91 > 0$. The curve never comes down to zero for $s > 0$.
+    - So there are **0** positive real roots. (The one real root is negative, near $s = -1.77$.)
+
+    **Trap:** 2 sign changes does not mean 2 roots; it means 2 **or** 0.
 
 # ---------------- Newton-Raphson ----------------
 

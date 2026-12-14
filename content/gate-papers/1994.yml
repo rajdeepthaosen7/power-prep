@@ -4,15 +4,43 @@
 #   the four options are ours (number answers are NAT). The copy has a publisher's answer list for Q1 only; where we
 #   differ (1.3, 1.4), the solution says why.
 # Already in chapter files, so not here: 1.14.
-# Left out: 1.1, 1.11, 1.15, 1.20, 3.1 (the figure or the drawn options cannot be read safely in our scan); 1.8 (our copy
-#   prints 350 kV, which gives none of the options; the options fit 360 kV); 1.12, 1.13 (mathematics);
+# Left out: 1.11, 1.15, 1.20, 3.1 (the figure or the drawn options cannot be read safely in our scan); 1.8 (our copy
+#   prints 350 kV, which gives none of the options; the options fit 360 kV);
 #   Q2 (true/false with a written reason: no single-answer form); 3.3, 3.4, 3.5 (matching with drawings or more
-#   than one fitting item); 4.9, 4.11 (mathematics); 4.15 (where the grounded resistor connects is unclear).
+#   than one fitting item); 4.15 (where the grounded resistor connects is unclear).
+# Mathematics is in the maths book (content/engineering-maths), so not here: 1.12, 1.13, 4.9, 4.11.
 # 8085 questions are in the 8085 chapter (content/8085-microprocessor), so not here: 1.18, 4.16.
 # Also written in chapter files (from APSC papers or another GATE item), so removed here as repeats: 1.16.
 # Figures are drawn from the original paper (figures/build_1994.py); each keeps its old word description as alt text.
 paper: {source: GATE-1994, q_prefix: "", key_prefix: gate1994, title: "GATE EE 1994"}
 questions:
+  - n: "1.1"
+    marks: 1
+    type: MCQ
+    difficulty: 2
+    topic: ec3-graph
+    status: REVIEWED
+    stem: |
+      The dc network shown has nodes a, b, c on top and d at the bottom. Resistors join a-b, b-c and a-c, a voltage
+      source joins a-d, and current sources join b-d and c-d. Which set of branches can be chosen as a proper tree?
+
+      ![The network (left) and its graph (right): resistors ab, bc and ac on top, a voltage source from a to d, current sources from b to d and from c to d](fig:q-gate1994-1-1)
+    options:
+      - {label: A, md: 'ab, bc, ad', correct: true}
+      - {label: B, md: 'ab, bd, cd'}
+      - {label: C, md: 'ac, bd, ad'}
+      - {label: D, md: 'ab, ac, cd'}
+    solution: |
+      **Idea used:** a **proper tree** is a tree that puts every voltage source in a twig (tree branch) and every current
+      source in a link. A voltage source fixes the voltage between its two nodes, which is what twigs carry; a current
+      source fixes a branch current, which is what links carry.
+
+      1. The graph has 4 nodes, so a tree has $4 - 1 = 3$ twigs and touches every node with no loop.
+      2. The voltage source ad must be a twig. So (B) and (D) are out.
+      3. The current sources bd and cd must be links. So (B), (C) and (D) are out.
+      4. (A) ab, bc, ad: it reaches a, b, c, d, has no loop, holds the voltage source and leaves bd and cd as links.
+
+      **Answer: (A).**
   - n: "1.2"
     marks: 1
     type: MCQ

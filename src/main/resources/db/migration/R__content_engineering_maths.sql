@@ -6,6 +6,7 @@ DO $ppimport$
 DECLARE qid int; subj int; tid int;
 BEGIN
 INSERT INTO source(code, kind, exam, year, title) VALUES ('EIPED-2024', 'STATE', 'EIPED', 2024, 'APSC Electrical Inspector, PED 2024') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-1994', 'GATE', 'GATE', 1994, 'GATE EE 1994') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-1995', 'GATE', 'GATE', 1995, 'GATE EE 1995') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-1997', 'GATE', 'GATE', 1997, 'GATE EE 1997') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-1998', 'GATE', 'GATE', 1998, 'GATE EE 1998') ON CONFLICT (code) DO NOTHING;
@@ -6257,6 +6258,100 @@ Answer: **A, B and C**.
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('la-rank-equations');
   SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'la-rank-equations';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-1994-1-12';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-1994', '1.12')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'A $5 \times 7$ matrix has all its entries equal to $-1$. The rank of the matrix is', 'A $5 \times 7$ matrix has all its entries equal to $-1$. The rank of the matrix is
+', '**Idea:** rank = the number of independent rows.
+
+**Steps:**
+- Every row is $[-1\ -1\ \cdots\ -1]$, the same row 5 times.
+- Take row 1 away from rows 2 to 5 and they all become zero; only one non-zero row is left.
+- So the rank is **1** **(C)**. It is not zero, because the matrix is not the zero matrix.
+
+**Trap:** 5 (the number of rows) is only the largest the rank *could* be, not what it is here.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-1994-1-12', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A $5 \times 7$ matrix has all its entries equal to $-1$. The rank of the matrix is'), stem_md = 'A $5 \times 7$ matrix has all its entries equal to $-1$. The rank of the matrix is
+', solution_md = '**Idea:** rank = the number of independent rows.
+
+**Steps:**
+- Every row is $[-1\ -1\ \cdots\ -1]$, the same row 5 times.
+- Take row 1 away from rows 2 to 5 and they all become zero; only one non-zero row is left.
+- So the rank is **1** **(C)**. It is not zero, because the matrix is not the zero matrix.
+
+**Trap:** 5 (the number of rows) is only the largest the rank *could* be, not what it is here.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1994-1-12', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1994'), '1.12', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('1.12');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '7', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '5', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '1', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'zero', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('la-rank-equations');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'la-rank-equations';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-1994-4-11';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-1994', '4.11')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The number of linearly independent solutions of the system of equations $\begin{bmatrix} 1 & 0 & 2 \\ 1 & -1 & 0 \\ 2 & -2 & 0 \end{bmatrix}\begin{bmatrix}...', 'The number of linearly independent solutions of the system of equations
+$\begin{bmatrix} 1 & 0 & 2 \\ 1 & -1 & 0 \\ 2 & -2 & 0 \end{bmatrix}\begin{bmatrix} x_1 \\ x_2 \\ x_3 \end{bmatrix} = 0$
+is equal to __________. (The paper gave no options; these four are ours.)
+', '**Idea:** for $AX = 0$ with $n$ unknowns, the number of independent solutions is $n - \text{rank}(A)$.
+
+**Steps:**
+- Row 3 $= 2 \times$ row 2, so row 3 adds nothing.
+- Rows 1 and 2 are not multiples of each other, so the rank is 2.
+- Independent solutions $= 3 - 2 = $ **1**.
+- Check: $x_1 = x_2$ and $x_1 = -2x_3$ give all solutions as multiples of $(2, 2, -1)$, one direction only.
+
+**Trap:** 3 rows does not mean rank 3; look for a row that is a multiple of another.
+', 'READY', 'NAT', 1, 1, 1, 'UNVERIFIED', 'gate-1994-4-11', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The number of linearly independent solutions of the system of equations $\begin{bmatrix} 1 & 0 & 2 \\ 1 & -1 & 0 \\ 2 & -2 & 0 \end{bmatrix}\begin{bmatrix}...'), stem_md = 'The number of linearly independent solutions of the system of equations
+$\begin{bmatrix} 1 & 0 & 2 \\ 1 & -1 & 0 \\ 2 & -2 & 0 \end{bmatrix}\begin{bmatrix} x_1 \\ x_2 \\ x_3 \end{bmatrix} = 0$
+is equal to __________. (The paper gave no options; these four are ours.)
+', solution_md = '**Idea:** for $AX = 0$ with $n$ unknowns, the number of independent solutions is $n - \text{rank}(A)$.
+
+**Steps:**
+- Row 3 $= 2 \times$ row 2, so row 3 adds nothing.
+- Rows 1 and 2 are not multiples of each other, so the rank is 2.
+- Independent solutions $= 3 - 2 = $ **1**.
+- Check: $x_1 = x_2$ and $x_1 = -2x_3$ give all solutions as multiples of $(2, 2, -1)$, one direction only.
+
+**Trap:** 3 rows does not mean rank 3; look for a row that is a multiple of another.
+', status = 'READY', answer_type = 'NAT', nat_min = 1, nat_max = 1, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1994-4-11', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1994'), '4.11', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('4.11');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '1', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '2', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '3', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('la-rank-equations');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'la-eigenvalues';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2009-20';
   IF qid IS NULL THEN
@@ -7299,6 +7394,50 @@ $a \le \tfrac{1}{3\sqrt3}$
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\frac{1}{3\sqrt3}$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\frac{1 + 2\sqrt3}{3\sqrt3}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\frac{1 + \sqrt3}{3\sqrt3}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('la-eigenvalues');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'la-eigenvalues';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-1994-1-13';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-1994', '1.13')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The eigen-values of the matrix $\begin{bmatrix} a & 1 \\ a & 1 \end{bmatrix}$ are', 'The eigen-values of the matrix $\begin{bmatrix} a & 1 \\ a & 1 \end{bmatrix}$ are
+', '**Idea:** for a 2×2 matrix, sum of eigenvalues = trace and product = determinant.
+
+**Steps:**
+- Trace $= a + 1$. Determinant $= a \cdot 1 - 1 \cdot a = 0$.
+- Product 0 means one eigenvalue is 0; then the other is the whole trace, $a + 1$.
+- So the eigenvalues are $(a+1)$ and $0$ **(A)**.
+
+**Trap:** the two rows are equal, so the matrix is singular, which is why one eigenvalue must be 0; (D) forgets the trace.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-1994-1-13', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The eigen-values of the matrix $\begin{bmatrix} a & 1 \\ a & 1 \end{bmatrix}$ are'), stem_md = 'The eigen-values of the matrix $\begin{bmatrix} a & 1 \\ a & 1 \end{bmatrix}$ are
+', solution_md = '**Idea:** for a 2×2 matrix, sum of eigenvalues = trace and product = determinant.
+
+**Steps:**
+- Trace $= a + 1$. Determinant $= a \cdot 1 - 1 \cdot a = 0$.
+- Product 0 means one eigenvalue is 0; then the other is the whole trace, $a + 1$.
+- So the eigenvalues are $(a+1)$ and $0$ **(A)**.
+
+**Trap:** the two rows are equal, so the matrix is singular, which is why one eigenvalue must be 0; (D) forgets the trace.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1994-1-13', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1994'), '1.13', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('1.13');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$(a+1),\ 0$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$a,\ 0$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$(a-1),\ 0$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$0,\ 0$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('la-eigenvalues');
@@ -14488,6 +14627,54 @@ is known as
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '9', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '11', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '1000', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('nm-roots-bisection');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'nm-roots-bisection';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-1994-4-9';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-1994', '4.9')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The number of positive real roots of the equation $s^3 - 2s + 2 = 0$ is . (The paper gave no options; these four are ours.)', 'The number of positive real roots of the equation $s^3 - 2s + 2 = 0$ is __________. (The paper gave no options; these
+four are ours.)
+', '**Idea:** Descartes'' rule gives the most it can be; the lowest point of the curve settles it.
+
+**Steps:**
+- Signs of the coefficients: $+, -, +$ (the $s^2$ term is 0). That is 2 sign changes, so there are 2 or 0 positive roots.
+- For $s > 0$ the curve $f(s) = s^3 - 2s + 2$ is lowest where $f''(s) = 3s^2 - 2 = 0$, at $s = \sqrt{2/3} \approx 0.816$.
+- $f(0.816) \approx 0.544 - 1.633 + 2 = 0.91 > 0$. The curve never comes down to zero for $s > 0$.
+- So there are **0** positive real roots. (The one real root is negative, near $s = -1.77$.)
+
+**Trap:** 2 sign changes does not mean 2 roots; it means 2 **or** 0.
+', 'READY', 'NAT', 0, 0, 2, 'UNVERIFIED', 'gate-1994-4-9', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The number of positive real roots of the equation $s^3 - 2s + 2 = 0$ is . (The paper gave no options; these four are ours.)'), stem_md = 'The number of positive real roots of the equation $s^3 - 2s + 2 = 0$ is __________. (The paper gave no options; these
+four are ours.)
+', solution_md = '**Idea:** Descartes'' rule gives the most it can be; the lowest point of the curve settles it.
+
+**Steps:**
+- Signs of the coefficients: $+, -, +$ (the $s^2$ term is 0). That is 2 sign changes, so there are 2 or 0 positive roots.
+- For $s > 0$ the curve $f(s) = s^3 - 2s + 2$ is lowest where $f''(s) = 3s^2 - 2 = 0$, at $s = \sqrt{2/3} \approx 0.816$.
+- $f(0.816) \approx 0.544 - 1.633 + 2 = 0.91 > 0$. The curve never comes down to zero for $s > 0$.
+- So there are **0** positive real roots. (The one real root is negative, near $s = -1.77$.)
+
+**Trap:** 2 sign changes does not mean 2 roots; it means 2 **or** 0.
+', status = 'READY', answer_type = 'NAT', nat_min = 0, nat_max = 0, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-1994-4-9', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1994'), '4.9', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('4.9');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '1', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '2', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '3', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('nm-roots-bisection');
