@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" viewBox="0 0 520 300">
+<text x="250.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">One loop: 6 V source, 3 Ω, 2 A current source</text>
+<polyline points="120.0,128.0 120.0,70.0 215.0,70.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="215.0,70.0 220.8,76.0 226.7,64.0 232.5,76.0 238.3,64.0 244.2,76.0 250.0,64.0 255.8,76.0 261.7,64.0 267.5,76.0 273.3,64.0 279.2,76.0 285.0,70.0" fill="none" stroke="#d9822b" stroke-width="1.6" stroke-linejoin="round"/><polyline points="285.0,70.0 380.0,70.0 380.0,128.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="380.0,162.0 380.0,220.0 120.0,220.0 120.0,162.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="120.0" cy="145.0" r="17.0" stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<text x="120.0" y="136.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">+</text>
+<text x="120.0" y="153.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="97.0" y="145.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">6 V</text>
+<circle cx="380.0" cy="145.0" r="17.0" stroke="#e5484d" stroke-width="1.6" fill="none"/>
+<line x1="380.0" y1="155.2" x2="380.0" y2="141.8" stroke="#e5484d" stroke-width="1.8"/><polygon points="380.0,134.8 383.1,141.8 376.9,141.8" fill="#e5484d"/>
+<text x="403.0" y="145.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">2 A</text>
+<text x="250.0" y="50.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">3 Ω</text>
+<polygon points="324.5,70.0 335.5,65.0 335.5,75.0" fill="#e5484d"/><polygon points="164.5,70.0 175.5,65.0 175.5,75.0" fill="#e5484d"/>
+<text x="170.0" y="88.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">2 A</text>
+<text x="290.0" y="88.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="700">+</text><text x="210.0" y="88.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="700">−</text>
+<circle cx="120.0" cy="70.0" r="5" fill="#8e4ec6"/><circle cx="380.0" cy="70.0" r="5" fill="#8e4ec6"/><circle cx="250.0" cy="220.0" r="5" fill="#8e4ec6"/>
+<text x="110.0" y="56.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#8e4ec6" font-weight="700">6 V</text>
+<text x="390.0" y="56.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6" font-weight="700">12 V</text>
+<text x="250.0" y="240.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">0 V (reference)</text>
+<text x="250.0" y="268.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">The current source fixes the current; Ohm's law gives the 6 V drop;</text>
+<text x="250.0" y="283.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">KVL gives the current source's voltage: 6 + 6 = 12 V.</text>
+</svg>

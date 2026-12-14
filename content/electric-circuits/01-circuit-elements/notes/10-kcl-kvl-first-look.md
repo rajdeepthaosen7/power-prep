@@ -1,85 +1,222 @@
 ## Why we need two more rules
 
-Each element gives one rule between its own $v$ and $i$. To join elements into a circuit we need two more rules about how the elements are **connected**. These are Kirchhoff's laws. Chapter 2 and 3 use them fully (nodal and mesh analysis). Here you need only the simple form, so that you can solve one-node and one-loop questions on elements and sources.
+Each element gives one rule between its own $v$ and $i$: $v = iR$, $i = C\,dv/dt$, $v = L\,di/dt$, $v = V_s$, $i = I_s$. But a circuit is several elements **joined together**, and the element rules say nothing about the joining. We need two more rules about how the elements are **connected**. These are Kirchhoff's laws. Chapters 2 and 3 use them fully (nodal and mesh analysis). Here you need only the simple form, so that you can solve one-node and one-loop questions on elements and sources.
 
 First, two words:
 
-- **Node:** a point where two or more elements meet (all the wire joined to it counts as one node).
-- **Loop:** any closed path that does not pass through the same node twice.
+- **Node:** a point where two or more elements meet. All the wire joined to it counts as one node, however long it is, because an ideal wire has no voltage across it.
+- **Loop:** any closed path through the circuit that does not pass through the same node twice.
 
 ## Kirchhoff's Current Law (KCL)
 
-> **The algebraic sum of the currents leaving a node is zero.** Equivalently: total current entering = total current leaving.
+Picture a junction of water pipes. Water flows in along some pipes and out along others. The joint itself is just metal: it has no tank, so water cannot pile up there. Every litre that arrives each second must leave in the same second.
 
-$$\sum i_{\text{leaving}} = 0$$
+![Left: at a pipe junction, 5 + 3 litres per second in equals 6 + 2 out. Right: at a circuit node, i1 + i2 = 5 + 3 A in equals i3 + i4 = 6 + 2 A out.](fig:c1-kcl-node)
 
-or, the same thing: $\sum i_{\text{in}} = \sum i_{\text{out}}$.
+A node in a circuit is the same. Current is charge per second. Suppose the currents flowing **into** a node add up to more than those flowing **out**. Then charge would build up on the node at the rate
 
-Reason: charge is conserved and a node cannot store charge, so whatever flows in must flow out.
+$$\frac{dq_{node}}{dt} = \sum i_{\text{in}} - \sum i_{\text{out}}$$
 
-KCL also holds for any **closed surface** (a "supernode" or "cut"): draw a closed boundary around any part of a circuit, even around a whole network. The total current crossing the boundary outward is zero.
+But a node is only a junction of ideal wires: in a lumped circuit (Lesson 1) it has no room to hold charge. Charge cannot be created or destroyed, and here it cannot be stored, so $dq_{node}/dt = 0$. That gives the law.
 
-**Example 1.** Three wires connect box A to box B. Currents from A to B are 2 A in wire 1, –5 A in wire 2. The current from A to B in wire 3 must be $0 - 2 - (-5) = 3$ A.
+```formula
+**KCL.** The algebraic sum of the currents leaving a node is zero. Equivalently: total current entering = total current leaving.
+$$\sum i_{\text{leaving}} = 0 \qquad\text{or}\qquad \sum i_{\text{in}} = \sum i_{\text{out}}$$
+KCL is **conservation of charge** at a point that cannot store charge.
+```
 
-**Consequence: series elements carry the same current.** Two elements joined at a node with nothing else connected there: what enters must leave.
+Signs: pick a direction for each current (an arrow). If the true current flows the other way, its value simply comes out negative. A current of $-5$ A "in" is 5 A out.
+
+### KCL for a closed surface
+
+The same reasoning works for any **closed surface** (a "supernode" or "cut"): draw a closed boundary around any part of a circuit, even around a whole network. As long as the part inside cannot store net charge, the total current crossing the boundary outward is zero. (A capacitor inside is fine: it holds $+q$ on one plate and $-q$ on the other, so its **net** charge stays zero.)
+
+![A closed surface drawn round box A cuts three wires. The total current leaving through the surface is zero, so 2 + (−5) + i3 = 0 and i3 = 3 A.](fig:c1-kcl-surface)
+
+```example Example 1 (KCL on a closed surface)
+:::given
+Three wires connect box A to box B. Currents from A to B are $\given{2\ \text{A}}$ in wire 1 and $\given{-5\ \text{A}}$ in wire 2.
+:::find
+The current from A to B in wire 3.
+:::step Surround box A; all three currents point out of the surface
+$2 + (-5) + i_3 = 0$
+:::step Solve
+$i_3 = 0 - 2 + 5$
+:::answer
+$\ans{i_3 = 3\ \text{A}}$ from A to B. Wire 2 actually carries 5 A from B to A, and wires 1 and 3 carry it back.
+```
+
+### Consequence: series elements carry the same current
+
+Two elements joined at a node with nothing else connected there are **in series**. KCL at that node has only two terms: what enters from one element must leave through the other. So **series elements carry the same current**.
+
+![Left: two resistors in series meet at a node with nothing else attached, so KCL gives the same current i in both. Right: two resistors in parallel form a loop of two elements, so KVL gives v1 = v2.](fig:c1-series-parallel-laws)
 
 ## Kirchhoff's Voltage Law (KVL)
 
-> **The algebraic sum of the voltages around any closed loop is zero.**
+Now picture walking round a hilly park and coming back to the gate where you started. You climbed some slopes and went down others. Whatever route you took, once you are back at the gate your total climb equals your total descent: your height at the gate has one value.
 
+Voltage is like height for charge. Each node has one **potential** (one "height"). The voltage across an element is the difference in potential between its two ends. Walk round a loop, adding up these differences, and you arrive back at the node you started from, at the same potential. So the differences must add to zero.
+
+The same fact in energy terms: carry a charge $q$ round the loop. Across each element it gains or loses energy $q\,v$ (Lesson 1: $w = vq$). Back at the start, it is in the same place with the same potential energy, so the gains and losses cancel: $q\sum v = 0$, which gives $\sum v = 0$.
+
+```formula
+**KVL.** The algebraic sum of the voltages around any closed loop is zero.
 $$\sum v_{\text{around a loop}} = 0$$
+KVL is **conservation of energy** (potential has one value at each node).
+```
 
-Reason: potential is single-valued. Walk round a loop and come back to the start: you must be back at the same potential (and the energy gained by a charge equals the energy lost).
+![Left: walk round a loop with a 12 V source and drops of 8 V and 4 V: +12 − 8 − 4 = 0. Right: the potential climbs to 12 V, falls to 4 V, then back to 0 V where the walk began.](fig:c1-kvl-walk)
 
-Practical method: walk round the loop in one direction. Add a voltage when you go from – to + (a rise) and subtract when you go from + to – (a drop), or the other way round, but be consistent.
+Practical method: walk round the loop in one direction. Add a voltage when you go from − to + (a **rise**) and subtract it when you go from + to − (a **drop**), or the other way round, but be consistent all the way round. Another way to say it: **sum of rises = sum of drops**.
 
-**Consequence: parallel elements have the same voltage.** Two elements across the same pair of nodes form a loop of two elements, so their voltages must be equal.
+```example A first KVL loop
+:::given
+A loop has a $\given{12\ \text{V}}$ source, a resistor with $\given{8\ \text{V}}$ across it, and a second resistor with unknown voltage $v$. Walking clockwise you go up through the source (− to +) and then through both resistors from + to −.
+:::find
+$v$.
+:::step Rises = drops
+$12 = 8 + v$
+:::step Solve
+$v = 4$ V
+:::answer
+$\ans{v = 4\ \text{V}}$. Check by heights: 0 → 12 → 4 → 0, back to the start ✓.
+```
+
+### Consequence: parallel elements have the same voltage
+
+Two elements across the same pair of nodes form a loop of just two elements. Walking round it, KVL gives $v_1 - v_2 = 0$. So **parallel elements have the same voltage**.
+
+```remember
+- KCL ⇐ charge conservation (a node cannot store charge). Gives: **series ⇒ same current**.
+- KVL ⇐ energy conservation (one potential per node). Gives: **parallel ⇒ same voltage**.
+- Both laws depend only on how the elements are **connected**, not on what the elements are. They hold for R, L, C, sources, linear or not, at every instant.
+```
 
 ## Using the laws with ideal sources
 
-Remember from the sources section:
+Remember from the sources lessons: each ideal source fixes **one** quantity, and the circuit decides the other. Kirchhoff's laws are how the circuit "decides":
 
 - The **voltage across a current source** is found by **KVL** round a loop containing it.
 - The **current through a voltage source** is found by **KCL** at one of its nodes.
 
-**Example 2.** One loop contains: an ideal 6 V source (+ at the top, on the left), a 3 Ω resistor along the top, and an ideal 2 A current source on the right with its arrow pointing **up**.
+![One loop: a 6 V source on the left, 3 ohm along the top, a 2 A current source on the right pointing up. With the bottom wire at 0 V, the top-left node is 6 V and the top-right node is 12 V.](fig:c1-loop-example)
 
-- The current source fixes the loop current: 2 A, upward through the current source, then **leftward** along the top through 3 Ω, then **down** through the 6 V source (entering its + terminal).
-- Voltage across the 3 Ω resistor $= 2\times3 = 6$ V, higher at its right end (current flows from + to – through a resistor).
-- Take the bottom wire as 0 V. Top-left node $= 6$ V (the voltage source). Top-right node $= 6 + 6 = 12$ V.
-- So the voltage across the current source (top with respect to bottom) is **12 V**.
+```example Example 2 (voltage across a current source)
+:::given
+One loop contains: an ideal $\given{6\ \text{V}}$ source (+ at the top, on the left), a $\given{3\ \Omega}$ resistor along the top, and an ideal $\given{2\ \text{A}}$ current source on the right with its arrow pointing **up**.
+:::find
+The voltage across the current source (top with respect to bottom), and a power check.
+:::step The current source fixes the loop current
+2 A up through it, **left** along the top through 3 Ω, **down** through the 6 V source (entering its +)
+:::step Ohm's law for the resistor; current flows from + to −, so its right end is higher
+$v_R = 2\times3 = 6$ V
+:::step Heights, with the bottom wire at 0 V
+top-left $= 6$ V; top-right $= 6 + 6 = 12$ V
+:::step Power: current source (current leaves its +)
+delivers $12\times2 = 24$ W
+:::step Resistor and 6 V source (current enters its +)
+absorb $2^2\times3 = 12$ W and $6\times2 = 12$ W
+:::answer
+$\ans{12\ \text{V}}$ across the current source. $24 = 12 + 12$ ✓: the 6 V source is being **charged**.
+```
 
-Power check: current source: current leaves its + (top) terminal ⇒ delivers $12\times2 = 24$ W. Resistor absorbs $2^2\times3 = 12$ W. 6 V source: current enters its + terminal ⇒ absorbs $6\times2 = 12$ W (it is being charged). $24 = 12 + 12$ ✔.
+```example Example 3 (KCL with a dependent source)
+:::given
+At one node, a current $I$ arrives through resistor $R_1$, a CCCS injects $\given{0.5\,I}$ into the node, and the only path out is a resistor carrying $\given{9\ \text{A}}$ away. $R_1$ is fed from an ideal $\given{40\ \text{V}}$ source whose current is this same $I$, leaving its + terminal.
+:::find
+$I$ and the power supplied by the 40 V source.
+:::step KCL at the node: in = out
+$I + 0.5I = 9$
+:::step Solve
+$1.5I = 9 \Rightarrow I = 6$ A
+:::step Source power (current leaves its +)
+$40\times6 = 240$ W
+:::answer
+$\ans{I = 6\ \text{A};\ 240\ \text{W supplied}}$. The dependent source is just one more current in the KCL sum; then add its control rule.
+```
 
-**Example 3 (KCL with a dependent source).** At one node, a current $I$ arrives through resistor $R_1$, a CCCS injects $0.5\,I$ into the node, and the only path out is a resistor carrying 9 A away. KCL: $I + 0.5I = 9$ ⇒ $I = 6$ A. If $R_1$ is fed from an ideal 40 V source whose current is this same $I$ leaving its + terminal, the source supplies $40\times6 = 240$ W.
+```example Example 4 (a node voltage that makes a branch current zero)
+:::given
+A node X connects: an ideal $\given{10\ \text{V}}$ source through a resistor of $\given{\alpha\ \Omega}$ (to ground), a $\given{2\ \Omega}$ resistor from X to ground, and an ideal $\given{5\ \text{A}}$ current source feeding X.
+:::find
+$V_X$, and the power of the 10 V source.
+:::step KCL at X: currents leaving = 5 A arriving
+$\dfrac{V_X - 10}{\alpha} + \dfrac{V_X}{2} = 5$
+:::step Try $V_X = 10$ V
+first term $= 0$; second term $= 10/2 = 5$ ✓
+:::step So the $\alpha$ branch carries
+$(10 - 10)/\alpha = 0$ A
+:::answer
+$\ans{V_X = 10\ \text{V for every}\ \alpha}$; the 10 V source carries no current and supplies **zero** power. Spot such "balance" cases before doing heavy algebra.
+```
 
-**Example 4 (a node voltage that makes a branch current zero).** A node X connects: an ideal 10 V source through a resistor $\alpha$ Ω (to ground), a 2 Ω resistor from X to ground, and an ideal 5 A current source feeding X. KCL at X: $\dfrac{V_X - 10}{\alpha} + \dfrac{V_X}{2} = 5$. Try $V_X = 10$: the first term is 0 and $10/2 = 5$ ✔. So $V_X = 10$ V for **every** $\alpha$, the current through the $\alpha$ branch is zero, and the 10 V source supplies **zero** power. Spot such "balance" cases before doing heavy algebra.
+```example Example 5 (element laws + KCL at one node)
+:::given
+A node has four branches: a $\given{3\ \text{A}}$ current source feeding the node; a resistor branch bringing in $\given{1\ \text{A}}$; a $\given{0.5\ \text{F}}$ capacitor leaving the node, with $\given{v_C = 2\sin4t}$ V (+ at the node); an inductor of $\given{1\ \text{H}}$ leaving the node to ground, with $v_L$ + at the node.
+:::find
+$i_L$ and $v_L$.
+:::step Capacitor current out of the node, $i_C = C\,dv_C/dt$
+$i_C = 0.5\times8\cos4t = 4\cos4t$ A
+:::step KCL: in = out
+$3 + 1 = 4\cos4t + i_L$
+:::step Solve
+$i_L = 4 - 4\cos4t$ A
+:::step Inductor law, $v_L = L\,di_L/dt$
+$v_L = 1\times16\sin4t = 16\sin4t$ V
+:::answer
+$\ans{i_L = 4 - 4\cos4t\ \text{A},\ v_L = 16\sin4t\ \text{V}}$. KCL holds at every instant, even with sines; each branch keeps its own element law.
+```
 
-**Example 5 (element laws + KCL at one node).** A node has four branches: a 3 A current source feeding the node; a resistor branch bringing in 1 A; a 0.5 F capacitor leaving the node, with $v_C = 2\sin4t$ V (+ at the node); an inductor of 1 H leaving the node to ground, with $v_L$ + at the node.
-- Capacitor current out of the node: $i_C = C\,\dfrac{dv_C}{dt} = 0.5\times8\cos4t = 4\cos4t$ A.
-- KCL: $3 + 1 = 4\cos4t + i_L$ ⇒ $i_L = 4 - 4\cos4t$ A.
-- Inductor voltage: $v_L = L\,\dfrac{di_L}{dt} = 1\times16\sin4t = 16\sin4t$ V.
-
-**Example 6 (KVL with element laws).** A battery $E$, a resistor $R$ and a capacitor $C$ are in series, carrying current $i$. KVL round the loop:
-$$iR + \frac1C\int i\,dt = E$$
-Differentiate once (E is constant): $R\,\dfrac{di}{dt} + \dfrac{i}{C} = 0$, i.e. $\dfrac{di}{dt} + \dfrac{1}{RC}\,i = 0$. Both forms are correct descriptions of the same circuit. This is the starting point of Chapter 5 (transients).
+```example Example 6 (KVL with element laws)
+:::given
+A battery $\given{E}$, a resistor $\given{R}$ and a capacitor $\given{C}$ are in series, carrying current $i$.
+:::find
+The equation that describes the loop.
+:::step Drops: $v_R = iR$ and $v_C = \frac1C\int i\,dt$
+rise $E$ = the two drops
+:::step KVL round the loop
+$iR + \dfrac1C\displaystyle\int i\,dt = E$
+:::step Differentiate once ($E$ is constant, so $dE/dt = 0$)
+$R\,\dfrac{di}{dt} + \dfrac{i}{C} = 0$
+:::step Divide by $R$
+$\dfrac{di}{dt} + \dfrac{1}{RC}\,i = 0$
+:::answer
+$\ans{iR + \frac1C\int i\,dt = E,\ \text{or}\ \frac{di}{dt} + \frac{i}{RC} = 0}$. Both forms are correct descriptions of the same circuit. This is the starting point of Chapter 5 (transients).
+```
 
 ## Power balance in a part of a circuit
 
-If you know the voltage across and the current through each element, you can find each element's absorbed power with the passive sign convention, and the total absorbed power of a **part** of a circuit (which need not be zero, since the rest of the circuit exchanges power with it).
+KCL and KVL together guarantee a **power balance** (Lesson 2): in a complete circuit, the total power absorbed by all elements is zero; what some deliver, the others absorb. For a **part** of a circuit, the total absorbed need not be zero, since the rest of the circuit exchanges power with it. Find each element's absorbed power with the passive sign convention and add.
 
-**Example 7.** Three batteries meet at one node. 7 A flows **into** the node through a 40 V battery, entering that battery at its + terminal. 4 A flows **out** of the node through a 20 V battery, entering that battery at its – terminal. The remaining 3 A flows out through a 10 V battery, entering at its + terminal.
-Absorbed powers: $+40\times7 = 280$ W; $-20\times4 = -80$ W; $+10\times3 = 30$ W. Total absorbed by the three $= 230$ W (the rest of the circuit supplies it).
+```example Example 7 (three batteries at one node)
+:::given
+Three batteries meet at one node. $\given{7\ \text{A}}$ flows **into** the node through a $\given{40\ \text{V}}$ battery, entering that battery at its + terminal. $\given{4\ \text{A}}$ flows **out** of the node through a $\given{20\ \text{V}}$ battery, entering that battery at its − terminal. The remaining 3 A flows out through a $\given{10\ \text{V}}$ battery, entering at its + terminal.
+:::find
+The total power absorbed by the three batteries.
+:::step KCL check at the node
+$7 = 4 + 3$ ✓
+:::step 40 V: current enters + (absorbs)
+$+40\times7 = 280$ W
+:::step 20 V: current enters − (delivers)
+$-20\times4 = -80$ W
+:::step 10 V: current enters + (absorbs)
+$+10\times3 = 30$ W
+:::answer
+$\ans{230\ \text{W absorbed}}$ by the three together; the rest of the circuit supplies it.
+```
 
 ## Summary of this section
 
-| Law | Statement | Gives |
-|---|---|---|
-| KCL | $\sum i_{\text{leaving}} = 0$ at a node or closed surface | series ⇒ same current; current in a voltage source |
-| KVL | $\sum v = 0$ round a loop | parallel ⇒ same voltage; voltage across a current source |
+| Law | Statement | Comes from | Gives |
+|---|---|---|---|
+| KCL | $\sum i_{\text{leaving}} = 0$ at a node or closed surface | conservation of charge | series ⇒ same current; current in a voltage source |
+| KVL | $\sum v = 0$ round a loop | conservation of energy | parallel ⇒ same voltage; voltage across a current source |
 
 Always finish with a power-balance check: total absorbed power of a complete circuit = 0.
 
 ## How the exam asks it
+
+Expect a theory line (which conservation law), a one-loop circuit with a current source (find its voltage by KVL), a node with a dependent source (KCL plus the control rule), a closed-surface current, a node with C and L branches (element laws plus KCL), or an RC loop equation.
 
 **Typical GATE-style question:** KCL is a statement of conservation of (A) energy (B) charge (C) flux (D) momentum. Answer: (B); KVL comes from conservation of energy.

@@ -1,81 +1,275 @@
 ## Power: the rate of using energy
 
-Voltage tells us the energy per coulomb. Current tells us coulombs per second. Multiply them and we get energy per second, which is **power**:
+A 100 W lamp and a 10 W lamp may both glow all evening. The 100 W lamp uses energy ten times faster. **Power** tells us how fast energy is given or taken.
 
-$$p = \frac{dw}{dt} = \frac{dw}{dq}\cdot\frac{dq}{dt} = v\,i$$
+```definition
+**Power** is the rate at which energy is given or taken: $p = \dfrac{dw}{dt}$.
+Unit: the **watt (W)**. $1\ \text{W} = 1\ \text{J/s}$. Large units: 1 kW $= 10^3$ W, 1 MW $= 10^6$ W.
+```
 
-Unit: watt (W). $1\ \text{W} = 1\ \text{J/s}$.
+### Why power = voltage × current
 
-Here $p$ is the **instantaneous power**: the power at one instant of time. If $v$ and $i$ change with time, $p$ also changes with time.
+We already know two "per" quantities from lesson 1:
 
-## The passive sign convention (the most important rule of this chapter)
+- **voltage** $v$ = joules **per coulomb** (energy each coulomb gives up when it goes from + to −);
+- **current** $i$ = coulombs **per second** (how many coulombs go through each second).
 
-An element has two terminals. We mark a voltage $v$ across it (with + and –) and a current $i$ through it (with an arrow). There are only two ways the arrow can sit:
+Think of a hill. The + end of an element is the top of the hill, the − end is the bottom. Each coulomb that rolls down gives up $v$ joules. Every second, $i$ coulombs roll down. So every second the element receives $v\times i$ joules.
+
+![Charges rolling down a 'hill' of v volts: each coulomb gives up v joules and i coulombs pass every second, so the energy per second is v times i](fig:c1-why-vi)
+
+The same thing in symbols. Write the rate of energy as a chain of two rates:
+
+$$p = \frac{dw}{dt} = \frac{dw}{dq}\cdot\frac{dq}{dt}$$
+
+The first factor is the voltage, the second is the current. So:
+
+```formula
+$$p = v\,i$$
+$p$ = instantaneous power (W), $v$ = voltage across the element (V), $i$ = current through it (A).
+```
+
+Here $p$ is the **instantaneous power**: the power at one instant. If $v$ and $i$ change with time, $p$ also changes with time, and $p(t) = v(t)\,i(t)$ at every instant.
+
+Unit check: volts × amperes $=$ (J/C) × (C/s) $=$ J/s $=$ W ✓.
+
+## The passive sign convention
+
+The formula $p = vi$ gives a number. But is that power going **into** the element or **coming out** of it? A lamp takes power; a battery driving the lamp gives power. We need a rule that tells us which, from the way $v$ and $i$ are marked. That rule is the most used rule of this whole chapter.
+
+An element has two terminals. We mark a voltage $v$ across it (with + and −) and a current $i$ through it (with an arrow). There are only two ways the arrow can sit relative to the + sign.
 
 ![Passive sign convention: the current arrow enters the terminal marked +](fig:c1-passive-sign)
 
-**Passive sign convention:** the current arrow **enters the + terminal**. When we mark $v$ and $i$ this way:
+**Case 1: the current enters the + end.** Positive charge goes in at the high end and comes out at the low end. It rolls **down** the hill inside the element. A charge rolling down gives up energy, and the element receives it. So $vi$ is the power **absorbed** (taken in) by the element.
 
-$$p = v\,i$$
+**Case 2: the current leaves the + end** (it enters the − end). Now positive charge goes in at the low end and comes out at the high end. It is **lifted up** the hill inside the element. Something inside the element must do that lifting: the element is **giving** energy to the charge, and the charge carries it to the rest of the circuit. So $vi$ is the power **delivered** by the element.
 
-is the power **absorbed** by the element.
+![Two cases with the same v and i: current entering the + end means the element absorbs vi; current leaving the + end means it delivers vi](fig:c1-psc-cases)
 
-- If $p > 0$: the element **absorbs** (takes in) power. A resistor, a charging battery, a capacitor being charged.
-- If $p < 0$: the element **delivers** (gives out) power. A battery driving a lamp.
+```definition
+**Passive sign convention:** mark the current arrow so that it **enters the + terminal**. Then
+$$p = v\,i \quad\text{is the power ABSORBED by the element.}$$
+- $p > 0$: the element **absorbs** power (a resistor; a battery being charged; a capacitor being charged).
+- $p < 0$: the element **delivers** power (a battery driving a lamp).
+```
 
-If the current arrow **leaves** the + terminal (enters the – terminal), then $v\,i$ is the power **delivered** by the element, so the absorbed power is $-v\,i$.
+```formula
+**Two-line rule:**
+- Current enters the + end ⇒ absorbed power $= +v\,i$.
+- Current enters the − end ⇒ absorbed power $= -v\,i$.
+And always: $p_{\text{absorbed}} = -\,p_{\text{delivered}}$.
+```
 
-> **Remember (two-line rule):**
-> Current enters + → absorbed power $= +vi$.
-> Current enters – → absorbed power $= -vi$.
+Think of it like money. "Absorbed $= -100$ W" means exactly the same as "delivered $= +100$ W", in the same way that "spent ₹ −100" means "earned ₹ 100". It is one fact said in two ways.
 
-Think of it like money. "Absorbed $= -100$ W" means exactly the same as "delivered $= +100$ W", in the same way that "spent ₹ –100" means "earned ₹ 100".
+The name "passive" comes from passive elements (resistors), which always absorb. With this convention a resistor always comes out with a positive number.
 
-**Example 1.** A 12 V battery has 3 A entering its + terminal (it is being charged). Absorbed power $= 12\times3 = 36$ W. The battery takes in 36 W.
+```example A battery being charged
+:::given
+A $\given{12\ \text{V}}$ battery has $\given{3\ \text{A}}$ entering its + terminal (a charger is pushing current into it).
+:::find
+The power absorbed by the battery.
+:::step Current enters the + end, so absorbed power $= +vi$
+$p = +12\times3$
+:::step Multiply
+$p = +36$ W
+:::answer
+$\ans{p_{\text{abs}} = +36\ \text{W}}$: the battery **takes in** 36 W (stored as chemical energy).
+```
 
-**Example 2.** A 12 V battery has 3 A leaving its + terminal (it is driving a load). Current enters the – terminal, so absorbed power $= -12\times3 = -36$ W, i.e. it **delivers** 36 W.
+```example The same battery driving a load
+:::given
+The same $\given{12\ \text{V}}$ battery now has $\given{3\ \text{A}}$ leaving its + terminal.
+:::find
+The power absorbed and the power delivered.
+:::step Current leaves the + end, so it enters the − end: absorbed $= -vi$
+$p_{\text{abs}} = -12\times3$
+:::step Multiply
+$p_{\text{abs}} = -36$ W
+:::step Delivered $= -$ absorbed
+$p_{\text{del}} = +36$ W
+:::answer
+$\ans{\text{absorbs } -36\ \text{W, i.e. delivers } 36\ \text{W}}$. Same battery, same 12 V and 3 A: only the direction of the current changed the answer.
+```
 
-**Example 3.** An element has $v = 8$ V (+ at top) and a current of 2 A flowing **upward** through it (entering at the bottom, the – terminal). Absorbed power $= -8\times2 = -16$ W. This element is a source: it delivers 16 W.
+```example An unknown element
+:::given
+An element has $\given{v = 8\ \text{V}}$ with + at the top. A current of $\given{2\ \text{A}}$ flows **upward** through it (it enters at the bottom).
+:::find
+Is it a load or a source? How much power?
+:::step The bottom is the − end, so the current enters the − end: absorbed $= -vi$
+$p_{\text{abs}} = -8\times2$
+:::step Multiply
+$p_{\text{abs}} = -16$ W
+:::answer
+$\ans{\text{It delivers } 16\ \text{W}}$: it is acting as a **source**. Sense check: inside it, the current is pushed from − (low) to + (high), i.e. uphill. Only a source can do that ✓.
+```
 
-> **Trap:** Some questions say "power supplied" but write the options as *absorbed* power (a source shown as a negative number), because textbooks such as Sadiku list absorbed power. Work out both sets: absorbed powers, and supplied powers (the same numbers with the opposite sign). If only one set appears among the options, that is the intended one. If both appear, go by the exact words of the question.
+```example Negative numbers in the data
+:::given
+An element is marked $v = \given{-5\ \text{V}}$ (+ at the top) and $i = \given{3\ \text{A}}$ with the arrow entering the top.
+:::find
+The power absorbed.
+:::step Arrow enters the + end, so absorbed $= +vi$; put in the signed values
+$p = (-5)\times3$
+:::step Multiply
+$p = -15$ W
+:::answer
+$\ans{p_{\text{abs}} = -15\ \text{W}}$: it delivers 15 W. The minus sign in $v$ means the bottom is really 5 V higher; the real current goes into the real − end. Use the rule with the **marked** signs and let the numbers carry their own signs.
+```
+
+```watchout
+**"Supplied" or "absorbed"?** Some questions say "power supplied" but write the options as **absorbed** power (a source shown as a negative number), because books such as Sadiku list absorbed powers. Work out both sets: absorbed powers, and supplied powers (the same numbers with the opposite sign). If only one set appears among the options, that is the intended one. If both appear, go by the exact words of the question.
+```
 
 ## Power balance (conservation of energy)
 
-Energy cannot be created or destroyed. So, at every instant, in any complete circuit:
+Energy cannot be created or destroyed. A circuit is a closed system: no energy comes in from outside except through its own sources, which are part of the circuit. So, at **every instant**, whatever power some elements give out must be taken in by the others. Nothing can pile up anywhere else.
 
-$$\sum p_{\text{absorbed}} = 0$$
+```formula
+**Power balance** (for a complete circuit, at every instant):
+$$\sum p_{\text{absorbed}} = 0 \qquad\Longleftrightarrow\qquad \text{total power delivered} = \text{total power absorbed}$$
+```
 
-In words: the total power delivered by some elements = the total power absorbed by the others.
+This is also called **Tellegen's balance**. It is a powerful check: after solving any circuit, add up the absorbed powers of all its elements. If the total is not zero, there is a mistake somewhere.
 
-This is called **Tellegen's balance** or simply power balance. It is a powerful check. After solving any circuit, add up the absorbed powers of all elements: the total must be zero.
+![A 10 V source driving 2 A through 5 ohm: the source absorbs -20 W, the resistor absorbs +20 W, and the sum is zero](fig:c1-power-balance)
 
-**Example 4.** A 10 V source drives 2 A through a resistor. Source absorbs $-20$ W (delivers 20 W). Resistor absorbs $+20$ W. Sum $= 0$. ✔
+```example Power balance in the simplest circuit
+:::given
+A $\given{10\ \text{V}}$ source drives $\given{2\ \text{A}}$ through a $5\ \Omega$ resistor (see the figure above).
+:::find
+The absorbed power of each element, and the sum.
+:::step Source: the current leaves its + end, so absorbed $= -vi$
+$-10\times2 = -20$ W
+:::step Resistor: the current enters its + end (the end joined to the source's +), so absorbed $= +vi$
+$+10\times2 = +20$ W
+:::step Add
+$-20 + 20 = 0$
+:::answer
+$\ans{\sum p_{\text{abs}} = 0}$ ✓. The source delivers 20 W and the resistor turns 20 W into heat.
+```
 
-If you are given only **part** of a circuit (a few elements), the sum of their absorbed powers need not be zero, because the rest of the circuit can give or take power.
+If you are given only **part** of a circuit (a few elements), the sum of their absorbed powers need **not** be zero. The rest of the circuit can give power to that part or take power from it.
+
+```example Three elements that are only part of a circuit
+:::given
+A current of $\given{5\ \text{A}}$ flows left to right along a chain of three elements: (1) a 50 V element, the current entering its + end; (2) a 30 V element, the current entering its − end; (3) a 20 V element, the current entering its + end.
+:::find
+The total power absorbed by the three.
+:::step Element 1: enters + ⇒ $+vi$
+$+50\times5 = +250$ W
+:::step Element 2: enters − ⇒ $-vi$
+$-30\times5 = -150$ W
+:::step Element 3: enters + ⇒ $+vi$
+$+20\times5 = +100$ W
+:::step Add
+$250 - 150 + 100 = 200$ W
+:::answer
+$\ans{200\ \text{W absorbed}}$ by these three together. The total is not zero, and that is fine: the rest of the circuit supplies these 200 W.
+```
 
 ## Energy
 
-Energy is power added up over time:
+Power is a rate. To get the energy used over a time, we add up the power over that time. If the power is constant at $P$ for a time $t$, the energy is simply $w = P\times t$: the area of a rectangle of height $P$ and width $t$ on a power–time graph. If the power changes, cut the time into thin strips $dt$; each strip gives $p\,dt$; adding them is an integral. This is the same "area" idea we used for charge in lesson 1.
 
-$$w = \int_{t_1}^{t_2} p\,dt$$
+```formula
+$$w = \int_{t_1}^{t_2} p\,dt \qquad (\text{constant power: } w = P\,t)$$
+**Energy = area under the power–time graph.** Unit: joule (J).
+$$1\ \text{kWh} = 1000\ \text{W}\times3600\ \text{s} = 3.6\times10^6\ \text{J} = 3.6\ \text{MJ}$$
+(1 kWh is the "unit" on an electricity bill.)
+```
 
-- For constant power: $w = p\times t$.
-- Unit: joule (J). The electricity bill uses kilowatt-hour: $1\ \text{kWh} = 1000\times3600 = 3.6\times10^6\ \text{J}$.
+![A power graph that rises from 0 to 60 W in 10 s and stays at 60 W till 30 s: the triangle gives 300 J and the rectangle 1200 J, 1500 J in all](fig:c1-energy-area)
 
-**Example 5.** A constant current of 3 A flows for 20 s through a heater, and 1.8 kJ of heat is produced. Power $= 1800/20 = 90$ W. Voltage across the heater $= p/i = 90/3 = 30$ V.
+```example Energy from a power graph
+:::given
+The power into a device rises in a straight line from 0 to $\given{60\ \text{W}}$ in the first 10 s, then stays at 60 W until $t = 30$ s (figure above).
+:::find
+The energy taken in 30 s.
+:::step Triangle from 0 to 10 s: $\tfrac12\times\text{base}\times\text{height}$
+$\tfrac12\times10\times60 = 300$ J
+:::step Width of the flat part
+$30 - 10 = 20$ s
+:::step Rectangle from 10 to 30 s
+$60\times20 = 1200$ J
+:::step Add
+$300 + 1200 = 1500$ J
+:::answer
+$\ans{w = 1500\ \text{J} = 1.5\ \text{kJ}}$. Sense check: had it been 60 W for the full 30 s we would get 1800 J; the slow start saves half of the first $60\times10 = 600$ J, i.e. 300 J, and $1800 - 300 = 1500$ ✓.
+```
 
-**Example 6.** A 100 W lamp is used for 5 hours a day for 30 days. Energy $= 100\times5\times30 = 15\,000$ Wh $= 15$ kWh (units).
+```example Finding the voltage from heat produced
+:::given
+A constant current of $\given{3\ \text{A}}$ flows for $\given{20\ \text{s}}$ through a heater, and $\given{1.8\ \text{kJ}}$ of heat is produced.
+:::find
+The voltage across the heater.
+:::step Constant power, so $P = w/t$
+$P = 1800\div20 = 90$ W
+:::step $P = v\,i$, so $v = P/i$
+$v = 90\div3 = 30$ V
+:::answer
+$\ans{v = 30\ \text{V}}$. Check: $w = v\,i\,t = 30\times3\times20 = 1800$ J ✓.
+```
 
-## Summary of this section
+```example Electricity bill
+:::given
+A $\given{100\ \text{W}}$ lamp is used $\given{5\ \text{hours}}$ a day for $\given{30\ \text{days}}$.
+:::find
+The energy used, in kWh and in joules.
+:::step Total hours
+$5\times30 = 150$ h
+:::step Energy in watt-hours
+$100\times150 = 15\,000$ Wh
+:::step Convert to kWh (divide by 1000)
+$15$ kWh
+:::step Convert to joules ($1$ kWh $= 3.6\times10^6$ J)
+$15\times3.6\times10^6 = 54\times10^6$ J
+:::answer
+$\ans{15\ \text{kWh} = 54\ \text{MJ}}$ (15 "units" on the bill).
+```
 
+```example Power that changes with time
+:::given
+An element has a constant $\given{v = 10\ \text{V}}$ across it and a current $\given{i = 2t}$ A entering its + end, from $t = 0$.
+:::find
+The power at $t = 3$ s, and the energy absorbed from 0 to 3 s.
+:::step $p = v\,i$ at every instant
+$p = 10\times2t = 20t$ W
+:::step At $t = 3$ s
+$p = 20\times3 = 60$ W
+:::step The graph of $20t$ is a triangle from 0 to 3 s: area $= \tfrac12\times3\times60$
+$w = 90$ J
+:::answer
+$\ans{p(3) = 60\ \text{W},\ w = 90\ \text{J}}$. By integration: $\int_0^3 20t\,dt = 10t^2\big|_0^3 = 90$ J ✓.
+```
+
+## Summary of this lesson
+
+```formula
 | Idea | Formula / rule |
 |---|---|
-| Instantaneous power | $p = v\,i$ |
+| Instantaneous power | $p = v\,i$ (because J/C × C/s = J/s) |
 | Passive sign convention | current enters + ⇒ $vi$ = absorbed power |
 | Absorbed vs delivered | $p_{\text{abs}} = -p_{\text{del}}$ |
 | Power balance | $\sum p_{\text{abs}} = 0$ for a complete circuit |
-| Energy | $w = \int p\,dt$; $1\ \text{kWh} = 3.6\ \text{MJ}$ |
+| Energy | $w = \int p\,dt$ = area under $p$–$t$; $1\ \text{kWh} = 3.6\ \text{MJ}$ |
+```
 
 ## How the exam asks it
 
-**Typical GATE-style question:** An element has 10 V across it, and 2 A leaves its + terminal. The element (A) absorbs 20 W (B) delivers 20 W (C) absorbs 5 W (D) delivers 5 W. Answer: (B), current leaves the + end, so it is a source.
+```remember
+- Find the + sign, then see where the arrow goes. Enters + ⇒ $+vi$ absorbed. Enters − ⇒ $-vi$ absorbed.
+- A negative absorbed power means the element is a source at that moment.
+- A battery can absorb (being charged) or deliver (driving a load): look at the current, not at the symbol.
+- Complete circuit: absorbed powers add to zero. Part of a circuit: they need not.
+- Energy is the area under the power graph; $w = vit$ for constant values.
+```
+
+```watchout
+- Read "supplied" and "absorbed" carefully; work out both sets of numbers and match the options.
+- When $v$ or $i$ is given as a negative number, keep its sign inside the formula; do not "fix" it by hand.
+```
+
+**Typical GATE-style question:** *An element has 10 V across it, and 2 A leaves its + terminal. The element (A) absorbs 20 W (B) delivers 20 W (C) absorbs 5 W (D) delivers 5 W.* The current leaves the + end, so absorbed $= -10\times2 = -20$ W, i.e. it delivers 20 W. **Answer: (B).**

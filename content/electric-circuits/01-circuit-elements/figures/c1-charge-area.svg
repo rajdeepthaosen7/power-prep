@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" viewBox="0 0 680 235">
+<line x1="50.0" y1="175.0" x2="290.0" y2="175.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="292.0,175.0 286.0,172.0 286.0,178.0" fill="currentColor"/>
+<line x1="50.0" y1="175.0" x2="50.0" y2="42.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="50.0,40.0 47.0,46.0 53.0,46.0" fill="currentColor"/>
+<text x="290.0" y="205.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">t (s)</text>
+<text x="56.0" y="42.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">i (mA)</text>
+<polygon points="50.0,175.0 50.0,91.7 222.5,91.7 222.5,175.0" stroke="#2f6bff" stroke-width="0" fill="#2f6bff" fill-opacity="0.22"/>
+<polyline points="50.0,91.7 222.5,91.7 222.5,175.0 268.5,175.0" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="222.5" y1="172.0" x2="222.5" y2="178.0" stroke="currentColor" stroke-width="1.2"/><text x="222.5" y="189.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">30</text><line x1="47.0" y1="91.7" x2="53.0" y2="91.7" stroke="currentColor" stroke-width="1.2"/><text x="44.0" y="91.7" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">2</text>
+<text x="136.2" y="133.3" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">area = 2 mA × 30 s</text>
+<text x="136.2" y="148.3" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">= 60 mC</text>
+<text x="165.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(a) constant current</text>
+<line x1="380.0" y1="175.0" x2="620.0" y2="175.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="622.0,175.0 616.0,172.0 616.0,178.0" fill="currentColor"/>
+<line x1="380.0" y1="175.0" x2="380.0" y2="42.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="380.0,40.0 377.0,46.0 383.0,46.0" fill="currentColor"/>
+<text x="620.0" y="205.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">t (s)</text>
+<text x="386.0" y="42.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">i (A)</text>
+<polygon points="380.0,175.0 552.5,67.9 552.5,175.0" stroke="#1f9d55" stroke-width="0" fill="#1f9d55" fill-opacity="0.22"/>
+<polyline points="380.0,175.0 592.8,42.9" fill="none" stroke="#1f9d55" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="552.5" y1="175.0" x2="552.5" y2="67.9" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="552.5" y1="172.0" x2="552.5" y2="178.0" stroke="currentColor" stroke-width="1.2"/><text x="552.5" y="189.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3</text><line x1="377.0" y1="67.9" x2="383.0" y2="67.9" stroke="currentColor" stroke-width="1.2"/><text x="374.0" y="67.9" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">6</text>
+<text x="584.1" y="82.1" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">i = 2t</text>
+<text x="497.9" y="146.4" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">½ × 3 × 6</text>
+<text x="497.9" y="161.4" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">= 9 C</text>
+<text x="495.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(b) current rising as a ramp</text>
+<text x="340.0" y="222.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">Charge that has passed = area under the current-time graph</text>
+</svg>

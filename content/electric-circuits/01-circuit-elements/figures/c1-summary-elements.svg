@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 265">
+<text x="345.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">R, L and C on one page</text>
+<rect x="15.0" y="35.0" width="210.0" height="190.0" rx="8" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.06"/>
+<text x="120.0" y="56.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="700">Resistor</text>
+<polyline points="70.0,90.0 90.0,90.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="90.0,90.0 95.0,96.0 100.0,84.0 105.0,96.0 110.0,84.0 115.0,96.0 120.0,84.0 125.0,96.0 130.0,84.0 135.0,96.0 140.0,84.0 145.0,96.0 150.0,90.0" fill="none" stroke="#d9822b" stroke-width="1.6" stroke-linejoin="round"/><polyline points="150.0,90.0 170.0,90.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="120.0" y="128.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="600">v = R i</text>
+<text x="120.0" y="152.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">uses energy: p = i²R</text>
+<text x="120.0" y="176.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">DC: just R</text>
+<text x="120.0" y="200.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">nothing stored</text>
+<rect x="240.0" y="35.0" width="210.0" height="190.0" rx="8" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.06"/>
+<text x="345.0" y="56.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">Capacitor</text>
+<polyline points="295.0,90.0 339.0,90.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><line x1="339.0" y1="76.0" x2="339.0" y2="104.0" stroke="#2f6bff" stroke-width="2"/><line x1="351.0" y1="76.0" x2="351.0" y2="104.0" stroke="#2f6bff" stroke-width="2"/><polyline points="351.0,90.0 395.0,90.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="345.0" y="128.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">i = C dv/dt</text>
+<text x="345.0" y="152.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">stores ½ C v²</text>
+<text x="345.0" y="176.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">DC steady state: OPEN</text>
+<text x="345.0" y="200.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">v cannot jump</text>
+<rect x="465.0" y="35.0" width="210.0" height="190.0" rx="8" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.06"/>
+<text x="570.0" y="56.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">Inductor</text>
+<polyline points="520.0,90.0 540.0,90.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M 540.0 90.0 a 7.5 7.5 0 0 1 15.0 0 a 7.5 7.5 0 0 1 15.0 0 a 7.5 7.5 0 0 1 15.0 0 a 7.5 7.5 0 0 1 15.0 0 " stroke="#1f9d55" stroke-width="1.6" fill="none"/><polyline points="600.0,90.0 620.0,90.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="570.0" y="128.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">v = L di/dt</text>
+<text x="570.0" y="152.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">stores ½ L i²</text>
+<text x="570.0" y="176.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">DC steady state: SHORT</text>
+<text x="570.0" y="200.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">i cannot jump</text>
+<text x="345.0" y="250.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">Capacitor and inductor are duals: swap v with i and C with L, and one rule turns into the other.</text>
+</svg>

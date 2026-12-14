@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 330">
+<text x="345.0" y="14.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Part of coil 1's flux also passes through coil 2</text>
+<ellipse cx="340" cy="110" rx="240" ry="40" stroke="#1f9d55" stroke-width="1.6" fill="none" stroke-dasharray="6 4"/>
+<ellipse cx="340" cy="190" rx="240" ry="40" stroke="#1f9d55" stroke-width="1.6" fill="none" stroke-dasharray="6 4"/>
+<ellipse cx="340" cy="92" rx="255" ry="58" stroke="#1f9d55" stroke-width="1.6" fill="none" stroke-dasharray="6 4"/>
+<ellipse cx="340" cy="208" rx="255" ry="58" stroke="#1f9d55" stroke-width="1.6" fill="none" stroke-dasharray="6 4"/>
+<ellipse cx="178" cy="134" rx="62" ry="16" stroke="#8a8f98" stroke-width="1.4" fill="none" stroke-dasharray="3 3"/>
+<ellipse cx="178" cy="166" rx="62" ry="16" stroke="#8a8f98" stroke-width="1.4" fill="none" stroke-dasharray="3 3"/>
+<line x1="80.0" y1="150.0" x2="600.0" y2="150.0" stroke="#1f9d55" stroke-width="1.6" stroke-dasharray="6 4"/>
+<ellipse cx="130" cy="150" rx="7" ry="22" stroke="#d9822b" stroke-width="2.4" fill="none"/>
+<ellipse cx="440" cy="150" rx="7" ry="22" stroke="#2f6bff" stroke-width="2.4" fill="none"/>
+<ellipse cx="154" cy="150" rx="7" ry="22" stroke="#d9822b" stroke-width="2.4" fill="none"/>
+<ellipse cx="464" cy="150" rx="7" ry="22" stroke="#2f6bff" stroke-width="2.4" fill="none"/>
+<ellipse cx="178" cy="150" rx="7" ry="22" stroke="#d9822b" stroke-width="2.4" fill="none"/>
+<ellipse cx="488" cy="150" rx="7" ry="22" stroke="#2f6bff" stroke-width="2.4" fill="none"/>
+<ellipse cx="202" cy="150" rx="7" ry="22" stroke="#d9822b" stroke-width="2.4" fill="none"/>
+<ellipse cx="512" cy="150" rx="7" ry="22" stroke="#2f6bff" stroke-width="2.4" fill="none"/>
+<ellipse cx="226" cy="150" rx="7" ry="22" stroke="#d9822b" stroke-width="2.4" fill="none"/>
+<ellipse cx="536" cy="150" rx="7" ry="22" stroke="#2f6bff" stroke-width="2.4" fill="none"/>
+<text x="178.0" y="200.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">coil 1 (L1), current i1</text>
+<text x="488.0" y="200.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">coil 2 (L2)</text>
+<text x="178.0" y="102.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">leakage: coil 1 only</text>
+<text x="345.0" y="282.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">green: mutual flux, links BOTH coils</text>
+<text x="345.0" y="306.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">A changing i1 changes the mutual flux, so a voltage v2 = M di1/dt appears in coil 2,</text>
+<text x="345.0" y="321.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">with no wire between them. k = how much of the flux is shared (0 to 1).</text>
+</svg>

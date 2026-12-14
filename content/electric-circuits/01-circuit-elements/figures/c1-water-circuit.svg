@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 265">
+<text x="180.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">A water circuit</text>
+<path d="M 70 102 V 60 H 290 V 102" stroke="#2f6bff" stroke-width="9" stroke-opacity="0.30" fill="none"/>
+<path d="M 290 148 V 190 H 70 V 148" stroke="#2f6bff" stroke-width="9" stroke-opacity="0.30" fill="none"/>
+<circle cx="70.0" cy="125.0" r="22.0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.15"/>
+<path d="M 60 134 A 13 13 0 1 1 80 134" stroke="#2f6bff" stroke-width="2" fill="none"/>
+<polygon points="81.0,135.0 77.5,128.0 84.5,128.0" fill="#2f6bff"/>
+<text x="100.0" y="125.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">pump</text>
+<circle cx="290.0" cy="125.0" r="22.0" stroke="#0f9d9a" stroke-width="1.6" fill="none"/>
+<line x1="268.0" y1="125.0" x2="312.0" y2="125.0" stroke="#0f9d9a" stroke-width="1.4"/>
+<line x1="274.4" y1="109.4" x2="305.6" y2="140.6" stroke="#0f9d9a" stroke-width="1.4"/>
+<line x1="290.0" y1="103.0" x2="290.0" y2="147.0" stroke="#0f9d9a" stroke-width="1.4"/>
+<line x1="305.6" y1="109.4" x2="274.4" y2="140.6" stroke="#0f9d9a" stroke-width="1.4"/>
+<text x="260.0" y="118.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">water</text>
+<text x="260.0" y="133.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">wheel</text>
+<line x1="140.0" y1="46.0" x2="211.0" y2="46.0" stroke="#2f6bff" stroke-width="2"/><polygon points="220.0,46.0 211.0,50.0 211.0,42.0" fill="#2f6bff"/>
+<line x1="220.0" y1="204.0" x2="149.0" y2="204.0" stroke="#2f6bff" stroke-width="2"/><polygon points="140.0,204.0 149.0,199.9 149.0,208.1" fill="#2f6bff"/>
+<text x="180.0" y="82.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">pipe carries the water</text>
+<text x="180.0" y="222.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">flow = litres per second</text>
+<text x="515.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">An electric circuit</text>
+<polyline points="405.0,107.0 405.0,60.0 625.0,60.0 625.0,112.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="625.0,138.0 625.0,190.0 405.0,190.0 405.0,143.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="405.0" cy="125.0" r="18.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="405.0" y="116.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">+</text>
+<text x="405.0" y="134.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">−</text>
+<text x="431.0" y="125.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">source</text>
+<circle cx="625.0" cy="125.0" r="13.0" stroke="currentColor" stroke-width="1.6" fill="none"/><line x1="615.9" y1="115.9" x2="634.1" y2="134.1" stroke="currentColor" stroke-width="1.6"/><line x1="615.9" y1="134.1" x2="634.1" y2="115.9" stroke="currentColor" stroke-width="1.6"/>
+<text x="603.0" y="118.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">lamp</text>
+<text x="603.0" y="133.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">(element)</text>
+<polygon points="520.5,60.0 509.5,55.0 509.5,65.0" fill="#e5484d"/>
+<text x="515.0" y="46.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">i</text>
+<polygon points="509.5,190.0 520.5,185.0 520.5,195.0" fill="#e5484d"/>
+<text x="515.0" y="82.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">wire carries the charge</text>
+<text x="515.0" y="222.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">current i = coulombs per second</text>
+<line x1="345.0" y1="40.0" x2="345.0" y2="230.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="345.0" y="250.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">pump's push (pressure)  is like  voltage v      ·      water flow  is like  current i</text>
+</svg>

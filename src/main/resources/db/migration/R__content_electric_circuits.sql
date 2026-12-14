@@ -117,185 +117,859 @@ UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT
 -- notes
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec1-charge-current-voltage'), 1, 'Charge, current and voltage', '## What is an electric circuit?
 
-Think of the water pipes in your house. A pump pushes water, the water flows through pipes, and somewhere it does useful work (it turns a small wheel, or fills a bucket). An electric circuit is the same idea:
+Think of the water pipes in a house. A pump pushes the water. The pipes carry it. Somewhere on the way the water does useful work: it turns a small water wheel, or fills a bucket. Then it comes back to the pump and goes round again.
 
-- a **source** (battery, generator) pushes electric charge,
-- **wires** carry the charge,
-- **elements** (lamp, heater, motor, resistor, capacitor, inductor) use or store the energy that the charge carries.
+An electric circuit is the same idea, with electric charge in place of water:
 
-An electric circuit is a closed path in which charge can flow from the source, through the elements, and back to the source.
+- a **source** (battery, generator) pushes electric charge, like the pump;
+- **wires** carry the charge, like the pipes;
+- **elements** (lamp, heater, motor, resistor, capacitor, inductor) use or store the energy that the charge carries, like the water wheel.
 
-In this chapter we study the **building blocks**: the elements and the sources. Every later chapter (KCL, theorems, transients, AC, three-phase) only joins these same blocks in bigger ways. If the blocks are clear, the rest becomes easy.
+![A water circuit and an electric circuit side by side: the pump is like the source, the pipe like the wire, the water wheel like the lamp; the flow of water is like the current, the push of the pump is like the voltage](fig:c1-water-circuit)
 
-### Lumped elements: the key assumption
+```definition
+An **electric circuit** is a closed path in which charge can flow from a source, through the elements, and back to the source.
+```
 
-In circuit theory we assume that each element is a **lump**: all its resistance sits in one place, all its capacitance in another place, and the wires between them are perfect (zero resistance, zero length electrically). This is called the **lumped element model**.
+The path must be **closed**. If you cut the pipe, water stops everywhere in the loop, not only at the cut. In the same way, if a wire is cut, the current stops everywhere in that loop.
 
-It is valid when the circuit is much smaller than the wavelength of the signal. At 50 Hz the wavelength is $\lambda = c/f = 3\times10^8/50 = 6000\ \text{km}$, so a whole substation is "small" and the lumped model works very well. A long transmission line (hundreds of km) is not small, so there we use *distributed* parameters (that is studied in Power Systems).
+In this chapter we study the **building blocks**: the elements and the sources. Every later chapter (network reduction, nodal and mesh analysis, theorems, transients, AC circuits, three-phase) only joins these same blocks in bigger and bigger ways. If the blocks are clear, the rest becomes easy.
 
-> **Remember:** All of Electric Circuits (this subject) uses lumped elements. "Distributed" appears only for long lines.
+## Lumped elements: the key assumption
+
+A real resistor has some size. A real wire has a little resistance. Its two ends are some distance apart. If we tried to keep every such detail, circuit problems would become impossible to solve by hand. So circuit theory makes one big simplifying assumption.
+
+```definition
+**Lumped element model:** each element is a **lump** that sits at one point. All its resistance (or capacitance, or inductance) is in that one lump. The wires joining the lumps are **perfect**: zero resistance, and so short that a change at one end reaches the other end at once.
+```
+
+When is this allowed? A voltage or current that changes with time travels along a wire as a wave, at nearly the speed of light, $c = 3\times10^8$ m/s. The **wavelength** $\lambda$ is the length of one complete wave. It is the distance the wave travels in one cycle:
+
+$$\lambda = \frac{c}{f}$$
+
+where $f$ is the frequency in hertz (cycles per second). At the power frequency of 50 Hz:
+
+$$\lambda = \frac{3\times10^8}{50} = 6\times10^6\ \text{m} = 6000\ \text{km}$$
+
+Now compare the size of the circuit with 6000 km. A whole substation is less than 1 km across. Over that tiny part of the wave, the voltage is practically the same everywhere at a given instant, just as the sea looks flat over the width of one small boat. So the substation can be treated as lumps joined by perfect wires.
+
+A transmission line of a few hundred kilometres is different. It covers a real part of the wave, so the voltage at one end and at the other end are not the same at the same instant. Its resistance, inductance and capacitance must be taken as **spread along its length**. That is the **distributed** model, studied in Power Systems.
+
+![On a 6000 km wave, a substation is only a dot (lumped), while a 400 km line covers a real part of the wave (distributed)](fig:c1-lumped)
+
+```remember
+- Lumped model is valid when the circuit is **much smaller than the wavelength** $\lambda = c/f$.
+- At 50 Hz, $\lambda = 6000$ km, so everything except long lines is lumped.
+- All of Electric Circuits (this subject) uses lumped elements. "Distributed" appears only for long lines.
+```
+
+```example How small is "small"?
+:::given
+A circuit works at $\given{f = 1\ \text{MHz}}$ (a radio frequency). $c = 3\times10^8$ m/s.
+:::find
+The wavelength, and whether a 2 m long cable in this circuit can be treated as lumped.
+:::step Wavelength $\lambda = c/f$
+$\lambda = \dfrac{3\times10^8}{1\times10^6}$
+:::step Divide the powers of ten
+$\lambda = 3\times10^{2} = 300$ m
+:::step Compare the cable with the wavelength
+$\dfrac{2}{300} \approx 0.007$, less than 1 % of a wavelength
+:::answer
+$\ans{\lambda = 300\ \text{m}}$, so a 2 m cable is still "small" and can be lumped.
+Sense check: at 50 Hz the wavelength is 6000 km; 1 MHz is 20 000 times higher, so the wavelength is 20 000 times shorter: $6000\ \text{km}\div20\,000 = 0.3$ km $= 300$ m ✓.
+```
 
 ## Charge
 
-Charge is the basic property of matter that causes electric force. Its symbol is $q$ (or $Q$) and its unit is the **coulomb (C)**.
+Rub a plastic comb on dry hair and it picks up small bits of paper. Something on the comb pulls the paper. That "something" is **electric charge**.
 
-- One electron carries $-1.602\times10^{-19}\ \text{C}$.
-- So $1\ \text{C}$ is the charge of about $6.24\times10^{18}$ electrons.
+```definition
+**Charge** is the basic property of matter that causes electric force. Symbol: $q$ (or $Q$ for a fixed amount). Unit: the **coulomb (C)**.
+- One electron carries $-1.602\times10^{-19}$ C. A proton carries $+1.602\times10^{-19}$ C.
+- Like charges push each other away; unlike charges pull each other.
+```
 
-Charge can neither be created nor destroyed. It only moves. This simple fact (conservation of charge) is the real reason behind Kirchhoff''s Current Law, which you will meet at the end of this chapter.
+One electron''s charge is extremely small. How many electrons make one coulomb? Divide 1 C by the charge of one electron.
+
+```example Electrons in one coulomb
+:::given
+Charge of one electron $= \given{1.602\times10^{-19}\ \text{C}}$ (size only).
+:::find
+The number of electrons in $1$ C.
+:::step Number $=$ total charge $\div$ charge of one
+$n = \dfrac{1}{1.602\times10^{-19}}$
+:::step Split it: $\dfrac{1}{1.602}\times10^{19}$
+$\dfrac{1}{1.602} = 0.624$
+:::step Put the power of ten back
+$n = 0.624\times10^{19} = 6.24\times10^{18}$
+:::answer
+$\ans{1\ \text{C} \approx 6.24\times10^{18}\ \text{electrons}}$: about six million million million electrons.
+```
+
+The most important fact about charge is this:
+
+```remember
+**Conservation of charge:** charge can neither be created nor destroyed. It only moves from one place to another.
+This simple fact is the real reason behind **Kirchhoff''s Current Law** (lesson 10 of this chapter).
+```
 
 ## Current
 
-**Current is the rate of flow of charge.**
+Stand on a bridge over a canal and count how many litres of water pass under you every second. That is the **flow** of the canal. Current is the same thing for charge.
 
+Pick any cross-section of a wire. Count the charge $\Delta q$ that crosses it in a short time $\Delta t$. The charge passing per second is $\Delta q/\Delta t$. If the flow keeps changing, we make $\Delta t$ very small, and the ratio becomes a derivative.
+
+![Charges crossing a cross-section of a wire: current is the charge crossing per second](fig:c1-current-count)
+
+```definition
+**Current** is the rate of flow of charge:
 $$i = \frac{dq}{dt}$$
+Unit: the **ampere (A)**. $1\ \text{A} = 1\ \text{C/s}$: one coulomb passing a point every second.
+Small units: 1 mA $= 10^{-3}$ A, 1 µA $= 10^{-6}$ A.
+```
 
-Unit: ampere (A). $1\ \text{A} = 1\ \text{C/s}$.
+We use a small $i$ for a current that may change with time ($i(t)$), and a capital $I$ for a constant (DC) current.
 
-If we know the current, we get the charge that has passed by adding up (integrating):
+### Charge from current: area under the graph
 
-$$q(t) = \int_{t_0}^{t} i\,dt \;+\; q(t_0)$$
+Now turn the question around. Suppose we know the current $i(t)$. How much charge has passed?
 
-Read this as: **charge = area under the current–time graph**. This one idea solves many exam questions on capacitors, because a capacitor stores exactly this charge.
+If the current is a constant $I$ for a time $t$, then each second $I$ coulombs pass, so in $t$ seconds the charge is $q = I\times t$. On a graph of current against time, $I\times t$ is the **area of a rectangle** of height $I$ and width $t$.
 
-**Example 1.** A current of 2 mA flows for 30 s. Charge passed $= 2\times10^{-3}\times30 = 0.06\ \text{C}$.
+If the current changes, cut the time into many thin strips of width $dt$. In each thin strip the current is almost constant, so the charge in that strip is $i\,dt$, the area of a thin rectangle. Add all the strips: that adding is exactly what an integral does.
 
-**Example 2.** A current rises in a straight line from 0 to 6 mA in 3 µs. The graph is a triangle, so charge $= \tfrac12\times(3\times10^{-6})\times(6\times10^{-3}) = 9\times10^{-9}\ \text{C} = 9\ \text{nC}$.
+```formula
+$$q(t) = q(t_0) + \int_{t_0}^{t} i\,dt$$
+**Charge passed = area under the current–time graph** (between $t_0$ and $t$). $q(t_0)$ is the charge already there at the start.
+```
+
+Area **below** the time axis (negative current) counts as **negative** charge. It means charge flowing the other way.
+
+![(a) a constant 2 mA for 30 s gives a rectangle of 60 mC; (b) a ramp i = 2t up to 3 s gives a triangle of 9 C](fig:c1-charge-area)
+
+This one idea solves many exam questions on capacitors, because a capacitor stores exactly this charge (lesson 5).
+
+```example Constant current
+:::given
+A current of $\given{2\ \text{mA}}$ flows for $\given{30\ \text{s}}$.
+:::find
+The charge that passes.
+:::step The graph is a rectangle: charge $=$ height $\times$ width
+$q = 2\times10^{-3}\times30$
+:::step Multiply
+$q = 60\times10^{-3} = 0.06$ C
+:::answer
+$\ans{q = 0.06\ \text{C} = 60\ \text{mC}}$. Unit trick: mA × s gives mC directly, so $2\times30 = 60$ mC ✓.
+```
+
+```example A current that rises as a straight line
+:::given
+A current rises in a straight line from $0$ to $\given{6\ \text{mA}}$ in $\given{3\ \mu\text{s}}$.
+:::find
+The charge that passes in these 3 µs.
+:::step The graph is a triangle: area $= \tfrac12\times\text{base}\times\text{height}$
+$q = \tfrac12\times(3\times10^{-6})\times(6\times10^{-3})$
+:::step Multiply the numbers: $\tfrac12\times3\times6$
+$9$
+:::step Multiply the powers of ten: $10^{-6}\times10^{-3}$
+$10^{-9}$
+:::answer
+$\ans{q = 9\times10^{-9}\ \text{C} = 9\ \text{nC}}$. Unit trick: µs × mA gives nC, and $\tfrac12\times3\times6 = 9$ ✓.
+```
+
+```example A current that changes direction
+:::given
+$\given{i = +4\ \text{A}}$ for $0 < t < 2$ s, then $\given{i = -2\ \text{A}}$ for $2 < t < 5$ s.
+:::find
+The net charge that has passed at $t = 5$ s.
+:::step Area of the first part (above the axis)
+$4\times2 = +8$ C
+:::step Width of the second part
+$5 - 2 = 3$ s
+:::step Area of the second part (below the axis, so negative)
+$-2\times3 = -6$ C
+:::step Add the areas
+$8 + (-6) = 2$ C
+:::answer
+$\ans{q = +2\ \text{C}}$. 8 C went one way, then 6 C came back, so 2 C is the net transfer.
+```
 
 ### Direction of current
 
-By agreement, the direction of current is the direction in which **positive** charge would move. Electrons actually move the opposite way, but we never need that in circuit work.
+By agreement, the direction of current is the direction in which **positive** charge would move. In a metal wire the moving charges are really electrons, which drift the opposite way. A flow of negative charge to the left has the same effect as a flow of positive charge to the right. So in circuit work we never need to think about electrons; we use this agreed direction (called the **conventional** direction).
 
-When you solve a circuit you may not know the real direction. Don''t worry: **choose any direction** and mark it with an arrow. If your answer comes out negative, the real current flows opposite to your arrow. That is all. A negative answer is not a mistake.
+When you solve a circuit you often do not know the real direction of a current. Do not worry. **Choose any direction** and mark it with an arrow. Write all your equations using that arrow. If the answer comes out negative, say $i = -3$ A, it simply means that 3 A flows **opposite** to your arrow. A negative answer is not a mistake.
+
+```watchout
+A negative current is not "less than zero current". $i = -3$ A is a current of 3 A flowing against the arrow you drew. The arrow is only a reference.
+```
 
 ### DC and AC
 
-- **DC (direct current):** constant with time, $i = I$.
-- **AC (alternating current):** changes direction periodically, for example $i = I_m\sin\omega t$.
-- Many exam questions use other shapes too: ramps, triangles, steps, pulses. The element laws in this chapter work for **any** shape of current or voltage.
+- **DC (direct current):** constant with time, $i = I$. A battery gives DC.
+- **AC (alternating current):** changes direction again and again, for example $i = I_m\sin\omega t$. The mains supply is AC.
+- Exam questions also use other shapes: ramps, triangles, steps, short pulses. The element laws in this chapter work for **any** shape of current or voltage, not only DC or sine waves.
 
 ## Voltage
 
-To push charge through an element, energy is needed. **Voltage (potential difference) between two points is the energy needed to move a unit positive charge from one point to the other.**
+Water does not flow through a pipe unless something pushes it. A pump raises the water pressure at one end; the water flows towards the lower pressure. For charge, this "push" is the **voltage**.
 
+A better picture is height. Lift a 1 kg stone up a hill and you give it energy. Let it roll down and it gives the energy back. The energy per kilogram depends only on the **difference in height**. Electric potential works the same way: each point of a circuit has an electric "height" called its **potential**. A positive charge going from a high-potential point to a low-potential point gives up energy. Taking it the other way needs energy.
+
+```definition
+The **voltage** (potential difference) between two points is the **energy needed to move a unit positive charge** (1 C) from one point to the other:
 $$v = \frac{dw}{dq}$$
+Unit: the **volt (V)**. $1\ \text{V} = 1\ \text{J/C}$. So a 12 V battery gives 12 joules to every coulomb it pushes through.
+```
 
-Unit: volt (V). $1\ \text{V} = 1\ \text{J/C}$.
+For a fixed voltage, this means: energy $w = v\times q$.
 
-Voltage is always **between two points**. We mark it with a **+** and a **–** sign. $v_{ab}$ means "potential of $a$ minus potential of $b$":
+```example Energy given to charge
+:::given
+A $\given{6\ \text{V}}$ battery pushes $\given{0.5\ \text{C}}$ of charge through a lamp.
+:::find
+The energy given to the lamp.
+:::step Each coulomb carries 6 J (that is what 6 V means), so $w = v\times q$
+$w = 6\times0.5$
+:::step Multiply
+$w = 3$ J
+:::answer
+$\ans{w = 3\ \text{J}}$. Sense check: half a coulomb gets half of 6 J ✓.
+```
 
-$$v_{ab} = v_a - v_b$$
+### Voltage is always between two points
 
-$$v_{ba} = -v_{ab}$$
+A height means nothing until you say "height above what?". In the same way, a voltage is always **between two points**. We mark it with a **+** sign at one point and a **−** sign at the other. The double-subscript notation makes it exact:
 
-So if $v_{ab} = 5\ \text{V}$, then point $a$ is 5 V higher than point $b$.
+```formula
+$$v_{ab} = v_a - v_b \qquad\qquad v_{ba} = -v_{ab}$$
+$v_{ab}$ = potential of point $a$ minus potential of point $b$. If $v_{ab} = 5$ V, point $a$ is 5 V **higher** than point $b$.
+```
 
-> **Remember:** Current flows **through** an element. Voltage appears **across** an element (between its two ends). Never mix the two words.
+The + sign marks the point we assume to be higher. If the answer comes out negative, the − point was really the higher one. It is the same idea as the current arrow.
+
+```example Reading double subscripts
+:::given
+$\given{v_a = 5\ \text{V}}$, $\given{v_b = 0}$, $\given{v_c = 3\ \text{V}}$ (all measured from the same reference).
+:::find
+$v_{ab}$, $v_{ac}$, $v_{cb}$ and $v_{ba}$.
+:::step $v_{ab} = v_a - v_b$
+$5 - 0 = 5$ V
+:::step $v_{ac} = v_a - v_c$
+$5 - 3 = 2$ V
+:::step $v_{cb} = v_c - v_b$
+$3 - 0 = 3$ V
+:::step $v_{ba} = -v_{ab}$
+$-5$ V
+:::answer
+$\ans{v_{ab} = 5,\ v_{ac} = 2,\ v_{cb} = 3,\ v_{ba} = -5}$ (all in volts). Check: going from $a$ to $c$ and then from $c$ to $b$ adds up: $v_{ac} + v_{cb} = 2 + 3 = 5 = v_{ab}$ ✓.
+```
+
+That last check is worth noticing: the voltage from $a$ to $b$ is the same whichever way you go, because each point has only one "height". This is the seed of **Kirchhoff''s Voltage Law** (lesson 10).
+
+### Through and across
+
+```remember
+Current flows **through** an element (it is measured in the wire, by an ammeter in series).
+Voltage appears **across** an element (between its two ends, measured by a voltmeter in parallel).
+Never mix the two words: "the voltage through a resistor" is wrong.
+```
 
 ### Ground (reference)
 
-In a big circuit we pick one point and call it **ground** or the **reference node**, with potential 0 V. Every other "node voltage" is measured from this point. Choosing a different ground changes the node voltages, but it never changes any voltage *between* two points, and never changes any current.
+Heights of hills are measured from sea level, but sea level is only a chosen zero. In a circuit we also choose one point and call it **ground** or the **reference node**. Its potential is taken as 0 V. Every other point''s potential (its **node voltage**) is then measured from it.
 
-## Summary of this section
+![The same three points with the ground at b and with the ground at c: every number changes, but the difference between any two points stays the same](fig:c1-voltage-height)
 
+Choosing a different ground changes all the node voltages by the same amount. Moving the zero of a ruler changes every reading, but not the length of anything. So a different ground never changes any voltage **between** two points, and never changes any current.
+
+```remember
+- Ground = the point we call 0 V. You may choose it anywhere.
+- Changing the ground changes node voltages, but **not** voltages between two points, and **not** currents.
+```
+
+## Summary of this lesson
+
+```formula
 | Quantity | Symbol | Unit | Key relation |
 |---|---|---|---|
-| Charge | $q$ | coulomb (C) | $q = \int i\,dt$ (area under $i$–$t$ graph) |
-| Current | $i$ | ampere (A) | $i = dq/dt$ (flows through) |
-| Voltage | $v$ | volt (V) | $v = dw/dq$ (appears across) |
+| Charge | $q$ | coulomb (C) | $q = q(t_0) + \int i\,dt$ (area under the $i$–$t$ graph) |
+| Current | $i$ | ampere (A) $=$ C/s | $i = dq/dt$ (flows **through**) |
+| Voltage | $v$ | volt (V) $=$ J/C | $v = dw/dq$; $v_{ab} = v_a - v_b$ (appears **across**) |
+| Wavelength | $\lambda$ | metre | $\lambda = c/f$; 6000 km at 50 Hz |
+```
 
 ## How the exam asks it
 
-**Typical GATE-style question:** A current $i(t) = 2t$ A flows into a capacitor from $t = 0$. The charge delivered in the first 3 s is (A) 6 C (B) 9 C (C) 18 C (D) 3 C. Answer: (B), the area under $2t$ from 0 to 3 is $t^2 = 9$.
+```remember
+- $1\ \text{A} = 1\ \text{C/s}$; $1\ \text{V} = 1\ \text{J/C}$; $1$ C $\approx 6.24\times10^{18}$ electrons.
+- Charge = area under the current graph; area below the axis is negative.
+- A negative current or voltage only means "opposite to the arrow or the + sign you chose".
+- Lumped model: circuit much smaller than $\lambda = c/f$.
+```
+
+```watchout
+- Do not forget the starting charge $q(t_0)$ when it is given.
+- Unit pairs that save time: mA × s = mC; mA × µs = nC; µA × s = µC.
+- "Distributed" belongs to long lines only; everything in this subject is lumped.
+```
+
+**Typical GATE-style question:** *A current $i(t) = 2t$ A flows into a capacitor from $t = 0$. The charge delivered in the first 3 s is (A) 6 C (B) 9 C (C) 18 C (D) 3 C.* The graph of $2t$ is a triangle of base 3 s and height 6 A, so the area is $\tfrac12\times3\times6 = 9$ C (the integral $\int_0^3 2t\,dt = t^2\big|_0^3 = 9$ gives the same). **Answer: (B).**
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec1-charge-current-voltage') AND cs.slug = 'main'), 'c1-water-circuit', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 265">
+<text x="180.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">A water circuit</text>
+<path d="M 70 102 V 60 H 290 V 102" stroke="#2f6bff" stroke-width="9" stroke-opacity="0.30" fill="none"/>
+<path d="M 290 148 V 190 H 70 V 148" stroke="#2f6bff" stroke-width="9" stroke-opacity="0.30" fill="none"/>
+<circle cx="70.0" cy="125.0" r="22.0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.15"/>
+<path d="M 60 134 A 13 13 0 1 1 80 134" stroke="#2f6bff" stroke-width="2" fill="none"/>
+<polygon points="81.0,135.0 77.5,128.0 84.5,128.0" fill="#2f6bff"/>
+<text x="100.0" y="125.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">pump</text>
+<circle cx="290.0" cy="125.0" r="22.0" stroke="#0f9d9a" stroke-width="1.6" fill="none"/>
+<line x1="268.0" y1="125.0" x2="312.0" y2="125.0" stroke="#0f9d9a" stroke-width="1.4"/>
+<line x1="274.4" y1="109.4" x2="305.6" y2="140.6" stroke="#0f9d9a" stroke-width="1.4"/>
+<line x1="290.0" y1="103.0" x2="290.0" y2="147.0" stroke="#0f9d9a" stroke-width="1.4"/>
+<line x1="305.6" y1="109.4" x2="274.4" y2="140.6" stroke="#0f9d9a" stroke-width="1.4"/>
+<text x="260.0" y="118.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">water</text>
+<text x="260.0" y="133.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">wheel</text>
+<line x1="140.0" y1="46.0" x2="211.0" y2="46.0" stroke="#2f6bff" stroke-width="2"/><polygon points="220.0,46.0 211.0,50.0 211.0,42.0" fill="#2f6bff"/>
+<line x1="220.0" y1="204.0" x2="149.0" y2="204.0" stroke="#2f6bff" stroke-width="2"/><polygon points="140.0,204.0 149.0,199.9 149.0,208.1" fill="#2f6bff"/>
+<text x="180.0" y="82.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">pipe carries the water</text>
+<text x="180.0" y="222.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">flow = litres per second</text>
+<text x="515.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">An electric circuit</text>
+<polyline points="405.0,107.0 405.0,60.0 625.0,60.0 625.0,112.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="625.0,138.0 625.0,190.0 405.0,190.0 405.0,143.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="405.0" cy="125.0" r="18.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="405.0" y="116.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">+</text>
+<text x="405.0" y="134.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">−</text>
+<text x="431.0" y="125.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">source</text>
+<circle cx="625.0" cy="125.0" r="13.0" stroke="currentColor" stroke-width="1.6" fill="none"/><line x1="615.9" y1="115.9" x2="634.1" y2="134.1" stroke="currentColor" stroke-width="1.6"/><line x1="615.9" y1="134.1" x2="634.1" y2="115.9" stroke="currentColor" stroke-width="1.6"/>
+<text x="603.0" y="118.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">lamp</text>
+<text x="603.0" y="133.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">(element)</text>
+<polygon points="520.5,60.0 509.5,55.0 509.5,65.0" fill="#e5484d"/>
+<text x="515.0" y="46.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">i</text>
+<polygon points="509.5,190.0 520.5,185.0 520.5,195.0" fill="#e5484d"/>
+<text x="515.0" y="82.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">wire carries the charge</text>
+<text x="515.0" y="222.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">current i = coulombs per second</text>
+<line x1="345.0" y1="40.0" x2="345.0" y2="230.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="345.0" y="250.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">pump''s push (pressure)  is like  voltage v      ·      water flow  is like  current i</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec1-charge-current-voltage') AND cs.slug = 'main'), 'c1-lumped', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 235">
+<text x="340.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">At 50 Hz one wavelength is 6000 km</text>
+<polyline points="40.0,70.0 42.0,69.3 44.0,68.7 46.0,68.0 48.0,67.3 50.0,66.7 52.0,66.0 54.0,65.3 56.0,64.7 58.0,64.0 60.0,63.3 62.0,62.7 64.0,62.0 66.0,61.4 68.0,60.8 70.0,60.1 72.0,59.5 74.0,58.8 76.0,58.2 78.0,57.6 80.0,57.0 82.0,56.4 84.0,55.8 86.0,55.2 88.0,54.6 90.0,54.0 92.0,53.4 94.0,52.9 96.0,52.3 98.0,51.7 100.0,51.2 102.0,50.7 104.0,50.1 106.0,49.6 108.0,49.1 110.0,48.6 112.0,48.1 114.0,47.6 116.0,47.1 118.0,46.7 120.0,46.2 122.0,45.8 124.0,45.3 126.0,44.9 128.0,44.5 130.0,44.1 132.0,43.7 134.0,43.3 136.0,43.0 138.0,42.6 140.0,42.3 142.0,42.0 144.0,41.6 146.0,41.3 148.0,41.0 150.0,40.8 152.0,40.5 154.0,40.2 156.0,40.0 158.0,39.8 160.0,39.6 162.0,39.4 164.0,39.2 166.0,39.0 168.0,38.8 170.0,38.7 172.0,38.6 174.0,38.4 176.0,38.3 178.0,38.3 180.0,38.2 182.0,38.1 184.0,38.1 186.0,38.0 188.0,38.0 190.0,38.0 192.0,38.0 194.0,38.0 196.0,38.1 198.0,38.1 200.0,38.2 202.0,38.3 204.0,38.3 206.0,38.4 208.0,38.6 210.0,38.7 212.0,38.8 214.0,39.0 216.0,39.2 218.0,39.4 220.0,39.6 222.0,39.8 224.0,40.0 226.0,40.2 228.0,40.5 230.0,40.8 232.0,41.0 234.0,41.3 236.0,41.6 238.0,42.0 240.0,42.3 242.0,42.6 244.0,43.0 246.0,43.3 248.0,43.7 250.0,44.1 252.0,44.5 254.0,44.9 256.0,45.3 258.0,45.8 260.0,46.2 262.0,46.7 264.0,47.1 266.0,47.6 268.0,48.1 270.0,48.6 272.0,49.1 274.0,49.6 276.0,50.1 278.0,50.7 280.0,51.2 282.0,51.7 284.0,52.3 286.0,52.9 288.0,53.4 290.0,54.0 292.0,54.6 294.0,55.2 296.0,55.8 298.0,56.4 300.0,57.0 302.0,57.6 304.0,58.2 306.0,58.8 308.0,59.5 310.0,60.1 312.0,60.8 314.0,61.4 316.0,62.0 318.0,62.7 320.0,63.3 322.0,64.0 324.0,64.7 326.0,65.3 328.0,66.0 330.0,66.7 332.0,67.3 334.0,68.0 336.0,68.7 338.0,69.3 340.0,70.0 342.0,70.7 344.0,71.3 346.0,72.0 348.0,72.7 350.0,73.3 352.0,74.0 354.0,74.7 356.0,75.3 358.0,76.0 360.0,76.7 362.0,77.3 364.0,78.0 366.0,78.6 368.0,79.2 370.0,79.9 372.0,80.5 374.0,81.2 376.0,81.8 378.0,82.4 380.0,83.0 382.0,83.6 384.0,84.2 386.0,84.8 388.0,85.4 390.0,86.0 392.0,86.6 394.0,87.1 396.0,87.7 398.0,88.3 400.0,88.8 402.0,89.3 404.0,89.9 406.0,90.4 408.0,90.9 410.0,91.4 412.0,91.9 414.0,92.4 416.0,92.9 418.0,93.3 420.0,93.8 422.0,94.2 424.0,94.7 426.0,95.1 428.0,95.5 430.0,95.9 432.0,96.3 434.0,96.7 436.0,97.0 438.0,97.4 440.0,97.7 442.0,98.0 444.0,98.4 446.0,98.7 448.0,99.0 450.0,99.2 452.0,99.5 454.0,99.8 456.0,100.0 458.0,100.2 460.0,100.4 462.0,100.6 464.0,100.8 466.0,101.0 468.0,101.2 470.0,101.3 472.0,101.4 474.0,101.6 476.0,101.7 478.0,101.7 480.0,101.8 482.0,101.9 484.0,101.9 486.0,102.0 488.0,102.0 490.0,102.0 492.0,102.0 494.0,102.0 496.0,101.9 498.0,101.9 500.0,101.8 502.0,101.7 504.0,101.7 506.0,101.6 508.0,101.4 510.0,101.3 512.0,101.2 514.0,101.0 516.0,100.8 518.0,100.6 520.0,100.4 522.0,100.2 524.0,100.0 526.0,99.8 528.0,99.5 530.0,99.2 532.0,99.0 534.0,98.7 536.0,98.4 538.0,98.0 540.0,97.7 542.0,97.4 544.0,97.0 546.0,96.7 548.0,96.3 550.0,95.9 552.0,95.5 554.0,95.1 556.0,94.7 558.0,94.2 560.0,93.8 562.0,93.3 564.0,92.9 566.0,92.4 568.0,91.9 570.0,91.4 572.0,90.9 574.0,90.4 576.0,89.9 578.0,89.3 580.0,88.8 582.0,88.3 584.0,87.7 586.0,87.1 588.0,86.6 590.0,86.0 592.0,85.4 594.0,84.8 596.0,84.2 598.0,83.6 600.0,83.0 602.0,82.4 604.0,81.8 606.0,81.2 608.0,80.5 610.0,79.9 612.0,79.2 614.0,78.6 616.0,78.0 618.0,77.3 620.0,76.7 622.0,76.0 624.0,75.3 626.0,74.7 628.0,74.0 630.0,73.3 632.0,72.7 634.0,72.0 636.0,71.3 638.0,70.7 640.0,70.0" fill="none" stroke="#2f6bff" stroke-width="2" stroke-linejoin="round"/>
+<line x1="40.0" y1="70.0" x2="640.0" y2="70.0" stroke="#8a8f98" stroke-width="1"/>
+<line x1="340.0" y1="120.0" x2="633.0" y2="120.0" stroke="currentColor" stroke-width="1.2"/><polygon points="640.0,120.0 633.0,123.2 633.0,116.8" fill="currentColor"/><line x1="340.0" y1="120.0" x2="47.0" y2="120.0" stroke="currentColor" stroke-width="1.2"/><polygon points="40.0,120.0 47.0,116.8 47.0,123.2" fill="currentColor"/>
+<text x="490.0" y="110.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">6000 km</text>
+<rect x="38.0" y="64.0" width="5.0" height="12.0" rx="0" stroke="#1f9d55" stroke-width="1" fill="#1f9d55" fill-opacity="0.5"/>
+<line x1="44.0" y1="150.0" x2="41.3" y2="85.0" stroke="#1f9d55" stroke-width="1.4"/><polygon points="41.0,78.0 44.4,84.9 38.1,85.1" fill="#1f9d55"/>
+<text x="40.0" y="165.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">a whole substation (under 1 km) is a dot on this scale:</text>
+<text x="40.0" y="180.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">the wave is the same all over it -&gt; LUMPED</text>
+<rect x="280.0" y="30.0" width="40.0" height="80.0" rx="0" stroke="#d9822b" stroke-width="1.2" fill="#d9822b" fill-opacity="0.18"/>
+<line x1="380.0" y1="200.0" x2="325.5" y2="106.1" stroke="#d9822b" stroke-width="1.4"/><polygon points="322.0,100.0 328.2,104.5 322.8,107.6" fill="#d9822b"/>
+<text x="384.0" y="205.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#d9822b">a 400 km line covers a real part of the wave:</text>
+<text x="384.0" y="220.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#d9822b">the voltage differs along it -&gt; DISTRIBUTED</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec1-charge-current-voltage') AND cs.slug = 'main'), 'c1-current-count', '<svg xmlns="http://www.w3.org/2000/svg" width="660" viewBox="0 0 660 242">
+<text x="330.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Current = charge crossing a cross-section, per second</text>
+<line x1="40.0" y1="60.0" x2="620.0" y2="60.0" stroke="currentColor" stroke-width="1.6"/><line x1="40.0" y1="150.0" x2="620.0" y2="150.0" stroke="currentColor" stroke-width="1.6"/>
+<ellipse cx="330" cy="105.0" rx="16" ry="45.0" stroke="#8e4ec6" stroke-width="2" fill="#8e4ec6" fill-opacity="0.12"/>
+<circle cx="90.0" cy="82.0" r="9.0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.15"/>
+<text x="90.0" y="82.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text>
+<line x1="101.0" y1="82.0" x2="118.0" y2="82.0" stroke="#e5484d" stroke-width="1.4"/><polygon points="124.0,82.0 118.0,84.7 118.0,79.3" fill="#e5484d"/>
+<circle cx="160.0" cy="120.0" r="9.0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.15"/>
+<text x="160.0" y="120.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text>
+<line x1="171.0" y1="120.0" x2="188.0" y2="120.0" stroke="#e5484d" stroke-width="1.4"/><polygon points="194.0,120.0 188.0,122.7 188.0,117.3" fill="#e5484d"/>
+<circle cx="230.0" cy="92.0" r="9.0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.15"/>
+<text x="230.0" y="92.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text>
+<line x1="241.0" y1="92.0" x2="258.0" y2="92.0" stroke="#e5484d" stroke-width="1.4"/><polygon points="264.0,92.0 258.0,94.7 258.0,89.3" fill="#e5484d"/>
+<circle cx="290.0" cy="130.0" r="9.0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.15"/>
+<text x="290.0" y="130.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text>
+<line x1="301.0" y1="130.0" x2="318.0" y2="130.0" stroke="#e5484d" stroke-width="1.4"/><polygon points="324.0,130.0 318.0,132.7 318.0,127.3" fill="#e5484d"/>
+<circle cx="380.0" cy="80.0" r="9.0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.15"/>
+<text x="380.0" y="80.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text>
+<line x1="391.0" y1="80.0" x2="408.0" y2="80.0" stroke="#e5484d" stroke-width="1.4"/><polygon points="414.0,80.0 408.0,82.7 408.0,77.3" fill="#e5484d"/>
+<circle cx="450.0" cy="118.0" r="9.0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.15"/>
+<text x="450.0" y="118.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text>
+<line x1="461.0" y1="118.0" x2="478.0" y2="118.0" stroke="#e5484d" stroke-width="1.4"/><polygon points="484.0,118.0 478.0,120.7 478.0,115.3" fill="#e5484d"/>
+<circle cx="520.0" cy="95.0" r="9.0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.15"/>
+<text x="520.0" y="95.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text>
+<line x1="531.0" y1="95.0" x2="548.0" y2="95.0" stroke="#e5484d" stroke-width="1.4"/><polygon points="554.0,95.0 548.0,97.7 548.0,92.3" fill="#e5484d"/>
+<circle cx="580.0" cy="130.0" r="9.0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.15"/>
+<text x="580.0" y="130.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text>
+<line x1="591.0" y1="130.0" x2="608.0" y2="130.0" stroke="#e5484d" stroke-width="1.4"/><polygon points="614.0,130.0 608.0,132.7 608.0,127.3" fill="#e5484d"/>
+<text x="330.0" y="168.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">cross-section</text>
+<line x1="250.0" y1="185.0" x2="401.0" y2="185.0" stroke="#e5484d" stroke-width="2.4"/><polygon points="410.0,185.0 401.0,189.1 401.0,180.9" fill="#e5484d"/>
+<text x="330.0" y="205.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">i = Δq / Δt   (charge Δq passes in time Δt)</text>
+<text x="330.0" y="228.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">Electrons really drift the other way; that changes nothing in circuit work.</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec1-charge-current-voltage') AND cs.slug = 'main'), 'c1-charge-area', '<svg xmlns="http://www.w3.org/2000/svg" width="680" viewBox="0 0 680 235">
+<line x1="50.0" y1="175.0" x2="290.0" y2="175.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="292.0,175.0 286.0,172.0 286.0,178.0" fill="currentColor"/>
+<line x1="50.0" y1="175.0" x2="50.0" y2="42.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="50.0,40.0 47.0,46.0 53.0,46.0" fill="currentColor"/>
+<text x="290.0" y="205.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">t (s)</text>
+<text x="56.0" y="42.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">i (mA)</text>
+<polygon points="50.0,175.0 50.0,91.7 222.5,91.7 222.5,175.0" stroke="#2f6bff" stroke-width="0" fill="#2f6bff" fill-opacity="0.22"/>
+<polyline points="50.0,91.7 222.5,91.7 222.5,175.0 268.5,175.0" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="222.5" y1="172.0" x2="222.5" y2="178.0" stroke="currentColor" stroke-width="1.2"/><text x="222.5" y="189.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">30</text><line x1="47.0" y1="91.7" x2="53.0" y2="91.7" stroke="currentColor" stroke-width="1.2"/><text x="44.0" y="91.7" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">2</text>
+<text x="136.2" y="133.3" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">area = 2 mA × 30 s</text>
+<text x="136.2" y="148.3" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">= 60 mC</text>
+<text x="165.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(a) constant current</text>
+<line x1="380.0" y1="175.0" x2="620.0" y2="175.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="622.0,175.0 616.0,172.0 616.0,178.0" fill="currentColor"/>
+<line x1="380.0" y1="175.0" x2="380.0" y2="42.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="380.0,40.0 377.0,46.0 383.0,46.0" fill="currentColor"/>
+<text x="620.0" y="205.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">t (s)</text>
+<text x="386.0" y="42.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">i (A)</text>
+<polygon points="380.0,175.0 552.5,67.9 552.5,175.0" stroke="#1f9d55" stroke-width="0" fill="#1f9d55" fill-opacity="0.22"/>
+<polyline points="380.0,175.0 592.8,42.9" fill="none" stroke="#1f9d55" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="552.5" y1="175.0" x2="552.5" y2="67.9" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="552.5" y1="172.0" x2="552.5" y2="178.0" stroke="currentColor" stroke-width="1.2"/><text x="552.5" y="189.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3</text><line x1="377.0" y1="67.9" x2="383.0" y2="67.9" stroke="currentColor" stroke-width="1.2"/><text x="374.0" y="67.9" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">6</text>
+<text x="584.1" y="82.1" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">i = 2t</text>
+<text x="497.9" y="146.4" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">½ × 3 × 6</text>
+<text x="497.9" y="161.4" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">= 9 C</text>
+<text x="495.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(b) current rising as a ramp</text>
+<text x="340.0" y="222.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">Charge that has passed = area under the current-time graph</text>
+</svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec1-charge-current-voltage') AND cs.slug = 'main'), 'c1-voltage-height', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 288">
+<text x="340.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Voltage is a difference in ''height'' (potential) between two points</text>
+<line x1="70.0" y1="228.0" x2="70.0" y2="43.2" stroke="#8a8f98" stroke-width="1.2"/>
+<line x1="67.0" y1="228.0" x2="73.0" y2="228.0" stroke="#8a8f98" stroke-width="1"/>
+<text x="62.0" y="228.0" font-size="10" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">-3 V</text>
+<line x1="67.0" y1="206.0" x2="73.0" y2="206.0" stroke="#8a8f98" stroke-width="1"/>
+<text x="62.0" y="206.0" font-size="10" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">-2 V</text>
+<line x1="67.0" y1="184.0" x2="73.0" y2="184.0" stroke="#8a8f98" stroke-width="1"/>
+<text x="62.0" y="184.0" font-size="10" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">-1 V</text>
+<line x1="67.0" y1="162.0" x2="73.0" y2="162.0" stroke="#8a8f98" stroke-width="1"/>
+<text x="62.0" y="162.0" font-size="10" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">0 V</text>
+<line x1="67.0" y1="140.0" x2="73.0" y2="140.0" stroke="#8a8f98" stroke-width="1"/>
+<text x="62.0" y="140.0" font-size="10" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">+1 V</text>
+<line x1="67.0" y1="118.0" x2="73.0" y2="118.0" stroke="#8a8f98" stroke-width="1"/>
+<text x="62.0" y="118.0" font-size="10" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">+2 V</text>
+<line x1="67.0" y1="96.0" x2="73.0" y2="96.0" stroke="#8a8f98" stroke-width="1"/>
+<text x="62.0" y="96.0" font-size="10" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">+3 V</text>
+<line x1="67.0" y1="74.0" x2="73.0" y2="74.0" stroke="#8a8f98" stroke-width="1"/>
+<text x="62.0" y="74.0" font-size="10" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">+4 V</text>
+<line x1="67.0" y1="52.0" x2="73.0" y2="52.0" stroke="#8a8f98" stroke-width="1"/>
+<text x="62.0" y="52.0" font-size="10" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">+5 V</text>
+<line x1="108.0" y1="52.0" x2="152.0" y2="52.0" stroke="#e5484d" stroke-width="3"/>
+<text x="130.0" y="40.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">a: +5 V</text>
+<line x1="178.0" y1="96.0" x2="222.0" y2="96.0" stroke="#d9822b" stroke-width="3"/>
+<text x="200.0" y="84.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">c: +3 V</text>
+<line x1="248.0" y1="162.0" x2="292.0" y2="162.0" stroke="#2f6bff" stroke-width="3"/>
+<text x="270.0" y="150.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">b: 0 V (ground)</text>
+<line x1="70.0" y1="162.0" x2="310.0" y2="162.0" stroke="#1f9d55" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="170.0" y="254.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">ground at b</text>
+<line x1="410.0" y1="228.0" x2="410.0" y2="43.2" stroke="#8a8f98" stroke-width="1.2"/>
+<line x1="407.0" y1="228.0" x2="413.0" y2="228.0" stroke="#8a8f98" stroke-width="1"/>
+<text x="402.0" y="228.0" font-size="10" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">-3 V</text>
+<line x1="407.0" y1="206.0" x2="413.0" y2="206.0" stroke="#8a8f98" stroke-width="1"/>
+<text x="402.0" y="206.0" font-size="10" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">-2 V</text>
+<line x1="407.0" y1="184.0" x2="413.0" y2="184.0" stroke="#8a8f98" stroke-width="1"/>
+<text x="402.0" y="184.0" font-size="10" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">-1 V</text>
+<line x1="407.0" y1="162.0" x2="413.0" y2="162.0" stroke="#8a8f98" stroke-width="1"/>
+<text x="402.0" y="162.0" font-size="10" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">0 V</text>
+<line x1="407.0" y1="140.0" x2="413.0" y2="140.0" stroke="#8a8f98" stroke-width="1"/>
+<text x="402.0" y="140.0" font-size="10" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">+1 V</text>
+<line x1="407.0" y1="118.0" x2="413.0" y2="118.0" stroke="#8a8f98" stroke-width="1"/>
+<text x="402.0" y="118.0" font-size="10" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">+2 V</text>
+<line x1="407.0" y1="96.0" x2="413.0" y2="96.0" stroke="#8a8f98" stroke-width="1"/>
+<text x="402.0" y="96.0" font-size="10" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">+3 V</text>
+<line x1="407.0" y1="74.0" x2="413.0" y2="74.0" stroke="#8a8f98" stroke-width="1"/>
+<text x="402.0" y="74.0" font-size="10" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">+4 V</text>
+<line x1="407.0" y1="52.0" x2="413.0" y2="52.0" stroke="#8a8f98" stroke-width="1"/>
+<text x="402.0" y="52.0" font-size="10" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">+5 V</text>
+<line x1="448.0" y1="118.0" x2="492.0" y2="118.0" stroke="#e5484d" stroke-width="3"/>
+<text x="470.0" y="106.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">a: +2 V</text>
+<line x1="518.0" y1="162.0" x2="562.0" y2="162.0" stroke="#d9822b" stroke-width="3"/>
+<text x="540.0" y="150.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">c: 0 V (ground)</text>
+<line x1="588.0" y1="228.0" x2="632.0" y2="228.0" stroke="#2f6bff" stroke-width="3"/>
+<text x="610.0" y="216.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">b: -3 V</text>
+<line x1="410.0" y1="162.0" x2="650.0" y2="162.0" stroke="#1f9d55" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="510.0" y="254.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">ground at c</text>
+<text x="340.0" y="276.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">Moving the ground moves every number, but a - b is 5 V and a - c is 2 V in both pictures.</text>
+</svg>
+', 5) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec1-power-energy'), 1, 'Power and energy', '## Power: the rate of using energy
 
-Voltage tells us the energy per coulomb. Current tells us coulombs per second. Multiply them and we get energy per second, which is **power**:
+A 100 W lamp and a 10 W lamp may both glow all evening. The 100 W lamp uses energy ten times faster. **Power** tells us how fast energy is given or taken.
 
-$$p = \frac{dw}{dt} = \frac{dw}{dq}\cdot\frac{dq}{dt} = v\,i$$
+```definition
+**Power** is the rate at which energy is given or taken: $p = \dfrac{dw}{dt}$.
+Unit: the **watt (W)**. $1\ \text{W} = 1\ \text{J/s}$. Large units: 1 kW $= 10^3$ W, 1 MW $= 10^6$ W.
+```
 
-Unit: watt (W). $1\ \text{W} = 1\ \text{J/s}$.
+### Why power = voltage × current
 
-Here $p$ is the **instantaneous power**: the power at one instant of time. If $v$ and $i$ change with time, $p$ also changes with time.
+We already know two "per" quantities from lesson 1:
 
-## The passive sign convention (the most important rule of this chapter)
+- **voltage** $v$ = joules **per coulomb** (energy each coulomb gives up when it goes from + to −);
+- **current** $i$ = coulombs **per second** (how many coulombs go through each second).
 
-An element has two terminals. We mark a voltage $v$ across it (with + and –) and a current $i$ through it (with an arrow). There are only two ways the arrow can sit:
+Think of a hill. The + end of an element is the top of the hill, the − end is the bottom. Each coulomb that rolls down gives up $v$ joules. Every second, $i$ coulombs roll down. So every second the element receives $v\times i$ joules.
+
+![Charges rolling down a ''hill'' of v volts: each coulomb gives up v joules and i coulombs pass every second, so the energy per second is v times i](fig:c1-why-vi)
+
+The same thing in symbols. Write the rate of energy as a chain of two rates:
+
+$$p = \frac{dw}{dt} = \frac{dw}{dq}\cdot\frac{dq}{dt}$$
+
+The first factor is the voltage, the second is the current. So:
+
+```formula
+$$p = v\,i$$
+$p$ = instantaneous power (W), $v$ = voltage across the element (V), $i$ = current through it (A).
+```
+
+Here $p$ is the **instantaneous power**: the power at one instant. If $v$ and $i$ change with time, $p$ also changes with time, and $p(t) = v(t)\,i(t)$ at every instant.
+
+Unit check: volts × amperes $=$ (J/C) × (C/s) $=$ J/s $=$ W ✓.
+
+## The passive sign convention
+
+The formula $p = vi$ gives a number. But is that power going **into** the element or **coming out** of it? A lamp takes power; a battery driving the lamp gives power. We need a rule that tells us which, from the way $v$ and $i$ are marked. That rule is the most used rule of this whole chapter.
+
+An element has two terminals. We mark a voltage $v$ across it (with + and −) and a current $i$ through it (with an arrow). There are only two ways the arrow can sit relative to the + sign.
 
 ![Passive sign convention: the current arrow enters the terminal marked +](fig:c1-passive-sign)
 
-**Passive sign convention:** the current arrow **enters the + terminal**. When we mark $v$ and $i$ this way:
+**Case 1: the current enters the + end.** Positive charge goes in at the high end and comes out at the low end. It rolls **down** the hill inside the element. A charge rolling down gives up energy, and the element receives it. So $vi$ is the power **absorbed** (taken in) by the element.
 
-$$p = v\,i$$
+**Case 2: the current leaves the + end** (it enters the − end). Now positive charge goes in at the low end and comes out at the high end. It is **lifted up** the hill inside the element. Something inside the element must do that lifting: the element is **giving** energy to the charge, and the charge carries it to the rest of the circuit. So $vi$ is the power **delivered** by the element.
 
-is the power **absorbed** by the element.
+![Two cases with the same v and i: current entering the + end means the element absorbs vi; current leaving the + end means it delivers vi](fig:c1-psc-cases)
 
-- If $p > 0$: the element **absorbs** (takes in) power. A resistor, a charging battery, a capacitor being charged.
-- If $p < 0$: the element **delivers** (gives out) power. A battery driving a lamp.
+```definition
+**Passive sign convention:** mark the current arrow so that it **enters the + terminal**. Then
+$$p = v\,i \quad\text{is the power ABSORBED by the element.}$$
+- $p > 0$: the element **absorbs** power (a resistor; a battery being charged; a capacitor being charged).
+- $p < 0$: the element **delivers** power (a battery driving a lamp).
+```
 
-If the current arrow **leaves** the + terminal (enters the – terminal), then $v\,i$ is the power **delivered** by the element, so the absorbed power is $-v\,i$.
+```formula
+**Two-line rule:**
+- Current enters the + end ⇒ absorbed power $= +v\,i$.
+- Current enters the − end ⇒ absorbed power $= -v\,i$.
+And always: $p_{\text{absorbed}} = -\,p_{\text{delivered}}$.
+```
 
-> **Remember (two-line rule):**
-> Current enters + → absorbed power $= +vi$.
-> Current enters – → absorbed power $= -vi$.
+Think of it like money. "Absorbed $= -100$ W" means exactly the same as "delivered $= +100$ W", in the same way that "spent ₹ −100" means "earned ₹ 100". It is one fact said in two ways.
 
-Think of it like money. "Absorbed $= -100$ W" means exactly the same as "delivered $= +100$ W", in the same way that "spent ₹ –100" means "earned ₹ 100".
+The name "passive" comes from passive elements (resistors), which always absorb. With this convention a resistor always comes out with a positive number.
 
-**Example 1.** A 12 V battery has 3 A entering its + terminal (it is being charged). Absorbed power $= 12\times3 = 36$ W. The battery takes in 36 W.
+```example A battery being charged
+:::given
+A $\given{12\ \text{V}}$ battery has $\given{3\ \text{A}}$ entering its + terminal (a charger is pushing current into it).
+:::find
+The power absorbed by the battery.
+:::step Current enters the + end, so absorbed power $= +vi$
+$p = +12\times3$
+:::step Multiply
+$p = +36$ W
+:::answer
+$\ans{p_{\text{abs}} = +36\ \text{W}}$: the battery **takes in** 36 W (stored as chemical energy).
+```
 
-**Example 2.** A 12 V battery has 3 A leaving its + terminal (it is driving a load). Current enters the – terminal, so absorbed power $= -12\times3 = -36$ W, i.e. it **delivers** 36 W.
+```example The same battery driving a load
+:::given
+The same $\given{12\ \text{V}}$ battery now has $\given{3\ \text{A}}$ leaving its + terminal.
+:::find
+The power absorbed and the power delivered.
+:::step Current leaves the + end, so it enters the − end: absorbed $= -vi$
+$p_{\text{abs}} = -12\times3$
+:::step Multiply
+$p_{\text{abs}} = -36$ W
+:::step Delivered $= -$ absorbed
+$p_{\text{del}} = +36$ W
+:::answer
+$\ans{\text{absorbs } -36\ \text{W, i.e. delivers } 36\ \text{W}}$. Same battery, same 12 V and 3 A: only the direction of the current changed the answer.
+```
 
-**Example 3.** An element has $v = 8$ V (+ at top) and a current of 2 A flowing **upward** through it (entering at the bottom, the – terminal). Absorbed power $= -8\times2 = -16$ W. This element is a source: it delivers 16 W.
+```example An unknown element
+:::given
+An element has $\given{v = 8\ \text{V}}$ with + at the top. A current of $\given{2\ \text{A}}$ flows **upward** through it (it enters at the bottom).
+:::find
+Is it a load or a source? How much power?
+:::step The bottom is the − end, so the current enters the − end: absorbed $= -vi$
+$p_{\text{abs}} = -8\times2$
+:::step Multiply
+$p_{\text{abs}} = -16$ W
+:::answer
+$\ans{\text{It delivers } 16\ \text{W}}$: it is acting as a **source**. Sense check: inside it, the current is pushed from − (low) to + (high), i.e. uphill. Only a source can do that ✓.
+```
 
-> **Trap:** Some questions say "power supplied" but write the options as *absorbed* power (a source shown as a negative number), because textbooks such as Sadiku list absorbed power. Work out both sets: absorbed powers, and supplied powers (the same numbers with the opposite sign). If only one set appears among the options, that is the intended one. If both appear, go by the exact words of the question.
+```example Negative numbers in the data
+:::given
+An element is marked $v = \given{-5\ \text{V}}$ (+ at the top) and $i = \given{3\ \text{A}}$ with the arrow entering the top.
+:::find
+The power absorbed.
+:::step Arrow enters the + end, so absorbed $= +vi$; put in the signed values
+$p = (-5)\times3$
+:::step Multiply
+$p = -15$ W
+:::answer
+$\ans{p_{\text{abs}} = -15\ \text{W}}$: it delivers 15 W. The minus sign in $v$ means the bottom is really 5 V higher; the real current goes into the real − end. Use the rule with the **marked** signs and let the numbers carry their own signs.
+```
+
+```watchout
+**"Supplied" or "absorbed"?** Some questions say "power supplied" but write the options as **absorbed** power (a source shown as a negative number), because books such as Sadiku list absorbed powers. Work out both sets: absorbed powers, and supplied powers (the same numbers with the opposite sign). If only one set appears among the options, that is the intended one. If both appear, go by the exact words of the question.
+```
 
 ## Power balance (conservation of energy)
 
-Energy cannot be created or destroyed. So, at every instant, in any complete circuit:
+Energy cannot be created or destroyed. A circuit is a closed system: no energy comes in from outside except through its own sources, which are part of the circuit. So, at **every instant**, whatever power some elements give out must be taken in by the others. Nothing can pile up anywhere else.
 
-$$\sum p_{\text{absorbed}} = 0$$
+```formula
+**Power balance** (for a complete circuit, at every instant):
+$$\sum p_{\text{absorbed}} = 0 \qquad\Longleftrightarrow\qquad \text{total power delivered} = \text{total power absorbed}$$
+```
 
-In words: the total power delivered by some elements = the total power absorbed by the others.
+This is also called **Tellegen''s balance**. It is a powerful check: after solving any circuit, add up the absorbed powers of all its elements. If the total is not zero, there is a mistake somewhere.
 
-This is called **Tellegen''s balance** or simply power balance. It is a powerful check. After solving any circuit, add up the absorbed powers of all elements: the total must be zero.
+![A 10 V source driving 2 A through 5 ohm: the source absorbs -20 W, the resistor absorbs +20 W, and the sum is zero](fig:c1-power-balance)
 
-**Example 4.** A 10 V source drives 2 A through a resistor. Source absorbs $-20$ W (delivers 20 W). Resistor absorbs $+20$ W. Sum $= 0$. ✔
+```example Power balance in the simplest circuit
+:::given
+A $\given{10\ \text{V}}$ source drives $\given{2\ \text{A}}$ through a $5\ \Omega$ resistor (see the figure above).
+:::find
+The absorbed power of each element, and the sum.
+:::step Source: the current leaves its + end, so absorbed $= -vi$
+$-10\times2 = -20$ W
+:::step Resistor: the current enters its + end (the end joined to the source''s +), so absorbed $= +vi$
+$+10\times2 = +20$ W
+:::step Add
+$-20 + 20 = 0$
+:::answer
+$\ans{\sum p_{\text{abs}} = 0}$ ✓. The source delivers 20 W and the resistor turns 20 W into heat.
+```
 
-If you are given only **part** of a circuit (a few elements), the sum of their absorbed powers need not be zero, because the rest of the circuit can give or take power.
+If you are given only **part** of a circuit (a few elements), the sum of their absorbed powers need **not** be zero. The rest of the circuit can give power to that part or take power from it.
+
+```example Three elements that are only part of a circuit
+:::given
+A current of $\given{5\ \text{A}}$ flows left to right along a chain of three elements: (1) a 50 V element, the current entering its + end; (2) a 30 V element, the current entering its − end; (3) a 20 V element, the current entering its + end.
+:::find
+The total power absorbed by the three.
+:::step Element 1: enters + ⇒ $+vi$
+$+50\times5 = +250$ W
+:::step Element 2: enters − ⇒ $-vi$
+$-30\times5 = -150$ W
+:::step Element 3: enters + ⇒ $+vi$
+$+20\times5 = +100$ W
+:::step Add
+$250 - 150 + 100 = 200$ W
+:::answer
+$\ans{200\ \text{W absorbed}}$ by these three together. The total is not zero, and that is fine: the rest of the circuit supplies these 200 W.
+```
 
 ## Energy
 
-Energy is power added up over time:
+Power is a rate. To get the energy used over a time, we add up the power over that time. If the power is constant at $P$ for a time $t$, the energy is simply $w = P\times t$: the area of a rectangle of height $P$ and width $t$ on a power–time graph. If the power changes, cut the time into thin strips $dt$; each strip gives $p\,dt$; adding them is an integral. This is the same "area" idea we used for charge in lesson 1.
 
-$$w = \int_{t_1}^{t_2} p\,dt$$
+```formula
+$$w = \int_{t_1}^{t_2} p\,dt \qquad (\text{constant power: } w = P\,t)$$
+**Energy = area under the power–time graph.** Unit: joule (J).
+$$1\ \text{kWh} = 1000\ \text{W}\times3600\ \text{s} = 3.6\times10^6\ \text{J} = 3.6\ \text{MJ}$$
+(1 kWh is the "unit" on an electricity bill.)
+```
 
-- For constant power: $w = p\times t$.
-- Unit: joule (J). The electricity bill uses kilowatt-hour: $1\ \text{kWh} = 1000\times3600 = 3.6\times10^6\ \text{J}$.
+![A power graph that rises from 0 to 60 W in 10 s and stays at 60 W till 30 s: the triangle gives 300 J and the rectangle 1200 J, 1500 J in all](fig:c1-energy-area)
 
-**Example 5.** A constant current of 3 A flows for 20 s through a heater, and 1.8 kJ of heat is produced. Power $= 1800/20 = 90$ W. Voltage across the heater $= p/i = 90/3 = 30$ V.
+```example Energy from a power graph
+:::given
+The power into a device rises in a straight line from 0 to $\given{60\ \text{W}}$ in the first 10 s, then stays at 60 W until $t = 30$ s (figure above).
+:::find
+The energy taken in 30 s.
+:::step Triangle from 0 to 10 s: $\tfrac12\times\text{base}\times\text{height}$
+$\tfrac12\times10\times60 = 300$ J
+:::step Width of the flat part
+$30 - 10 = 20$ s
+:::step Rectangle from 10 to 30 s
+$60\times20 = 1200$ J
+:::step Add
+$300 + 1200 = 1500$ J
+:::answer
+$\ans{w = 1500\ \text{J} = 1.5\ \text{kJ}}$. Sense check: had it been 60 W for the full 30 s we would get 1800 J; the slow start saves half of the first $60\times10 = 600$ J, i.e. 300 J, and $1800 - 300 = 1500$ ✓.
+```
 
-**Example 6.** A 100 W lamp is used for 5 hours a day for 30 days. Energy $= 100\times5\times30 = 15\,000$ Wh $= 15$ kWh (units).
+```example Finding the voltage from heat produced
+:::given
+A constant current of $\given{3\ \text{A}}$ flows for $\given{20\ \text{s}}$ through a heater, and $\given{1.8\ \text{kJ}}$ of heat is produced.
+:::find
+The voltage across the heater.
+:::step Constant power, so $P = w/t$
+$P = 1800\div20 = 90$ W
+:::step $P = v\,i$, so $v = P/i$
+$v = 90\div3 = 30$ V
+:::answer
+$\ans{v = 30\ \text{V}}$. Check: $w = v\,i\,t = 30\times3\times20 = 1800$ J ✓.
+```
 
-## Summary of this section
+```example Electricity bill
+:::given
+A $\given{100\ \text{W}}$ lamp is used $\given{5\ \text{hours}}$ a day for $\given{30\ \text{days}}$.
+:::find
+The energy used, in kWh and in joules.
+:::step Total hours
+$5\times30 = 150$ h
+:::step Energy in watt-hours
+$100\times150 = 15\,000$ Wh
+:::step Convert to kWh (divide by 1000)
+$15$ kWh
+:::step Convert to joules ($1$ kWh $= 3.6\times10^6$ J)
+$15\times3.6\times10^6 = 54\times10^6$ J
+:::answer
+$\ans{15\ \text{kWh} = 54\ \text{MJ}}$ (15 "units" on the bill).
+```
 
+```example Power that changes with time
+:::given
+An element has a constant $\given{v = 10\ \text{V}}$ across it and a current $\given{i = 2t}$ A entering its + end, from $t = 0$.
+:::find
+The power at $t = 3$ s, and the energy absorbed from 0 to 3 s.
+:::step $p = v\,i$ at every instant
+$p = 10\times2t = 20t$ W
+:::step At $t = 3$ s
+$p = 20\times3 = 60$ W
+:::step The graph of $20t$ is a triangle from 0 to 3 s: area $= \tfrac12\times3\times60$
+$w = 90$ J
+:::answer
+$\ans{p(3) = 60\ \text{W},\ w = 90\ \text{J}}$. By integration: $\int_0^3 20t\,dt = 10t^2\big|_0^3 = 90$ J ✓.
+```
+
+## Summary of this lesson
+
+```formula
 | Idea | Formula / rule |
 |---|---|
-| Instantaneous power | $p = v\,i$ |
+| Instantaneous power | $p = v\,i$ (because J/C × C/s = J/s) |
 | Passive sign convention | current enters + ⇒ $vi$ = absorbed power |
 | Absorbed vs delivered | $p_{\text{abs}} = -p_{\text{del}}$ |
 | Power balance | $\sum p_{\text{abs}} = 0$ for a complete circuit |
-| Energy | $w = \int p\,dt$; $1\ \text{kWh} = 3.6\ \text{MJ}$ |
+| Energy | $w = \int p\,dt$ = area under $p$–$t$; $1\ \text{kWh} = 3.6\ \text{MJ}$ |
+```
 
 ## How the exam asks it
 
-**Typical GATE-style question:** An element has 10 V across it, and 2 A leaves its + terminal. The element (A) absorbs 20 W (B) delivers 20 W (C) absorbs 5 W (D) delivers 5 W. Answer: (B), current leaves the + end, so it is a source.
+```remember
+- Find the + sign, then see where the arrow goes. Enters + ⇒ $+vi$ absorbed. Enters − ⇒ $-vi$ absorbed.
+- A negative absorbed power means the element is a source at that moment.
+- A battery can absorb (being charged) or deliver (driving a load): look at the current, not at the symbol.
+- Complete circuit: absorbed powers add to zero. Part of a circuit: they need not.
+- Energy is the area under the power graph; $w = vit$ for constant values.
+```
+
+```watchout
+- Read "supplied" and "absorbed" carefully; work out both sets of numbers and match the options.
+- When $v$ or $i$ is given as a negative number, keep its sign inside the formula; do not "fix" it by hand.
+```
+
+**Typical GATE-style question:** *An element has 10 V across it, and 2 A leaves its + terminal. The element (A) absorbs 20 W (B) delivers 20 W (C) absorbs 5 W (D) delivers 5 W.* The current leaves the + end, so absorbed $= -10\times2 = -20$ W, i.e. it delivers 20 W. **Answer: (B).**
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec1-power-energy') AND cs.slug = 'main'), 'c1-passive-sign', '<svg width="109" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" viewBox="-69.946 -26.200000000000003 94.55599999999998 182.0"><path d="M 0.0,-0.0 L -0,14.4 L -0,28.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M -5.290474172316566e-15,28.8 L -0,57.6 L 9,57.6 L 9,93.6 L -9,93.6 L -9,57.6 L -0,57.6 M -0,93.6 L -0,122.4" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M -2.2484515232345402e-14,122.4 L -0,136.8 L -0,151.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><text x="12.599999999999989" y="39.2" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="12.599999999999989" dy="13">+</tspan></text><text x="12.599999999999985" y="62.60000000000001" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="12.599999999999985" dy="13">v</tspan></text><text x="12.599999999999982" y="86.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="12.599999999999982" dy="13">−</tspan></text><text x="-18.00000000000001" y="62.60000000000001" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="-18.00000000000001" dy="13">element</tspan></text><path d="M 1.9839278146187122e-15,-10.8 L 0,-10.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0 -2 L -5.4 -10.8 L 5.4 -10.8 Z" style="stroke:currentColor;fill:currentColor;stroke-linecap:butt;stroke-linejoin:miter;" /><text x="-10.799999999999999" y="-18.4" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="-10.799999999999999" dy="13">i</tspan></text></svg>
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec1-power-energy') AND cs.slug = 'main'), 'c1-why-vi', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 270">
+<text x="330.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Why power = v × i</text>
+<polyline points="60.0,50.0 100.0,50.0 470.0,170.0 600.0,170.0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<text x="80.0" y="36.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">+ end (high)</text>
+<text x="560.0" y="188.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">− end (low)</text>
+<circle cx="137.0" cy="51.0" r="9.0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.18"/>
+<text x="137.0" y="51.0" font-size="9" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">1C</text>
+<circle cx="211.0" cy="75.0" r="9.0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.18"/>
+<text x="211.0" y="75.0" font-size="9" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">1C</text>
+<circle cx="285.0" cy="99.0" r="9.0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.18"/>
+<text x="285.0" y="99.0" font-size="9" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">1C</text>
+<circle cx="359.0" cy="123.0" r="9.0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.18"/>
+<text x="359.0" y="123.0" font-size="9" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">1C</text>
+<circle cx="433.0" cy="147.0" r="9.0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.18"/>
+<text x="433.0" y="147.0" font-size="9" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">1C</text>
+<line x1="610.0" y1="50.0" x2="610.0" y2="161.0" stroke="#2f6bff" stroke-width="1.6"/><polygon points="610.0,170.0 606.0,161.0 614.0,161.0" fill="#2f6bff"/><line x1="610.0" y1="170.0" x2="610.0" y2="59.0" stroke="#2f6bff" stroke-width="1.6"/><polygon points="610.0,50.0 614.0,59.0 606.0,59.0" fill="#2f6bff"/>
+<text x="618.0" y="110.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">v volts</text>
+<text x="330.0" y="218.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">each coulomb that goes down the ''hill'' gives up v joules (that is what 1 V means: 1 J per C)</text>
+<text x="330.0" y="235.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">i coulombs go down every second</text>
+<text x="330.0" y="252.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">so the energy given up per second = v × i joules per second = v × i watts</text>
+</svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec1-power-energy') AND cs.slug = 'main'), 'c1-passive-sign', '<svg width="109" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" viewBox="-69.946 -26.200000000000003 94.55599999999998 182.0"><path d="M 0.0,-0.0 L -0,14.4 L -0,28.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M -5.290474172316566e-15,28.8 L -0,57.6 L 9,57.6 L 9,93.6 L -9,93.6 L -9,57.6 L -0,57.6 M -0,93.6 L -0,122.4" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M -2.2484515232345402e-14,122.4 L -0,136.8 L -0,151.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><text x="12.599999999999989" y="39.2" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="12.599999999999989" dy="13">+</tspan></text><text x="12.599999999999985" y="62.60000000000001" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="12.599999999999985" dy="13">v</tspan></text><text x="12.599999999999982" y="86.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="12.599999999999982" dy="13">−</tspan></text><text x="-18.00000000000001" y="62.60000000000001" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="-18.00000000000001" dy="13">element</tspan></text><path d="M 1.9839278146187122e-15,-10.8 L 0,-10.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0 -2 L -5.4 -10.8 L 5.4 -10.8 Z" style="stroke:currentColor;fill:currentColor;stroke-linecap:butt;stroke-linejoin:miter;" /><text x="-10.799999999999999" y="-18.4" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="-10.799999999999999" dy="13">i</tspan></text></svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec1-power-energy') AND cs.slug = 'main'), 'c1-psc-cases', '<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 222">
+<text x="150.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Current enters the + end</text>
+<polyline points="150.0,45.0 150.0,80.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="150.0,150.0 150.0,185.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<rect x="133.0" y="80.0" width="34.0" height="70.0" rx="4" stroke="currentColor" stroke-width="1.6" fill="currentColor" fill-opacity="0.08"/>
+<text x="118.0" y="90.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">+</text><text x="118.0" y="140.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="100.0" y="115.0" font-size="14" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">v</text>
+<polygon points="150.0,67.5 145.0,56.5 155.0,56.5" fill="#e5484d"/>
+<text x="164.0" y="62.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">i</text>
+<text x="250.0" y="100.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">absorbed power = + v i</text>
+<text x="250.0" y="115.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">(a resistor; a battery</text>
+<text x="250.0" y="130.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">being charged)</text>
+<text x="490.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Current leaves the + end</text>
+<polyline points="490.0,45.0 490.0,80.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="490.0,150.0 490.0,185.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<rect x="473.0" y="80.0" width="34.0" height="70.0" rx="4" stroke="currentColor" stroke-width="1.6" fill="currentColor" fill-opacity="0.08"/>
+<text x="458.0" y="90.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">+</text><text x="458.0" y="140.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="440.0" y="115.0" font-size="14" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">v</text>
+<polygon points="490.0,56.5 485.0,67.5 495.0,67.5" fill="#e5484d"/>
+<text x="504.0" y="62.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">i</text>
+<text x="590.0" y="100.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">absorbed power = − v i</text>
+<text x="590.0" y="115.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">= it DELIVERS v i</text>
+<text x="590.0" y="130.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">(a battery driving a lamp)</text>
+<line x1="330.0" y1="40.0" x2="330.0" y2="190.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="345.0" y="210.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">Same element, same v and i: only where the arrow sits decides the sign.</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec1-power-energy') AND cs.slug = 'main'), 'c1-power-balance', '<svg xmlns="http://www.w3.org/2000/svg" width="640" viewBox="0 0 640 228">
+<polyline points="120.0,92.0 120.0,50.0 330.0,50.0 330.0,80.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="330.0,140.0 330.0,170.0 120.0,170.0 120.0,128.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="120.0" cy="110.0" r="18.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="120.0" y="101.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">+</text>
+<text x="120.0" y="119.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">−</text>
+<text x="96.0" y="110.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">10 V</text>
+<polyline points="330.0,80.0 336.0,85.0 324.0,90.0 336.0,95.0 324.0,100.0 336.0,105.0 324.0,110.0 336.0,115.0 324.0,120.0 336.0,125.0 324.0,130.0 336.0,135.0 330.0,140.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="344.0" y="110.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">5 Ω</text>
+<text x="314.0" y="82.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">+</text><text x="314.0" y="138.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<polygon points="230.5,50.0 219.5,45.0 219.5,55.0" fill="#e5484d"/>
+<text x="225.0" y="36.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">i = 2 A</text>
+<polygon points="219.5,170.0 230.5,165.0 230.5,175.0" fill="#e5484d"/>
+<text x="120.0" y="196.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">i LEAVES its + end</text>
+<text x="120.0" y="212.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">absorbs −20 W (gives 20 W)</text>
+<text x="330.0" y="196.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">i ENTERS its + end</text>
+<text x="330.0" y="212.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">absorbs +20 W</text>
+<line x1="420.0" y1="110.0" x2="544.0" y2="110.0" stroke="#8e4ec6" stroke-width="6"/><polygon points="560.0,110.0 544.0,117.2 544.0,102.8" fill="#8e4ec6"/>
+<text x="490.0" y="90.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">20 W flows</text>
+<text x="490.0" y="135.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">source -&gt; resistor</text>
+<text x="490.0" y="170.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">sum of absorbed powers</text>
+<text x="490.0" y="186.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">−20 + 20 = 0</text>
+</svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec1-power-energy') AND cs.slug = 'main'), 'c1-energy-area', '<svg xmlns="http://www.w3.org/2000/svg" width="650" viewBox="0 0 650 220">
+<line x1="60.0" y1="180.0" x2="510.0" y2="180.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="512.0,180.0 506.0,177.0 506.0,183.0" fill="currentColor"/>
+<line x1="60.0" y1="180.0" x2="60.0" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="60.0,30.0 57.0,36.0 63.0,36.0" fill="currentColor"/>
+<text x="510.0" y="210.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">t (s)</text>
+<text x="66.0" y="32.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">p (W)</text>
+<polygon points="60.0,180.0 189.4,75.0 189.4,180.0" stroke="#d9822b" stroke-width="0" fill="#d9822b" fill-opacity="0.22"/>
+<polygon points="189.4,180.0 189.4,75.0 448.2,75.0 448.2,180.0" stroke="#2f6bff" stroke-width="0" fill="#2f6bff" fill-opacity="0.22"/>
+<polyline points="60.0,180.0 189.4,75.0 448.2,75.0 448.2,180.0 487.1,180.0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="189.4" y1="177.0" x2="189.4" y2="183.0" stroke="currentColor" stroke-width="1.2"/><text x="189.4" y="194.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">10</text><line x1="448.2" y1="177.0" x2="448.2" y2="183.0" stroke="currentColor" stroke-width="1.2"/><text x="448.2" y="194.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">30</text><line x1="57.0" y1="75.0" x2="63.0" y2="75.0" stroke="currentColor" stroke-width="1.2"/><text x="54.0" y="75.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">60</text>
+<text x="148.0" y="155.5" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">½×10×60</text>
+<text x="148.0" y="170.5" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">= 300 J</text>
+<text x="318.8" y="127.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">60 × 20</text>
+<text x="318.8" y="142.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">= 1200 J</text>
+<text x="560.0" y="80.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">energy =</text>
+<text x="560.0" y="98.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">area under</text>
+<text x="560.0" y="116.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">the p-t graph</text>
+<text x="560.0" y="146.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="600">= 1500 J</text>
+</svg>
+', 5) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec1-kinds-of-elements'), 1, 'Kinds of circuit elements', '## An element is a rule between its voltage and current
 
-Every two-terminal element is fully described by **one rule that connects its voltage $v$ and its current $i$**. Nothing else about it matters for circuit analysis.
+What does a circuit "know" about a resistor? Not its colour, its size or its price. The only thing that matters for circuit analysis is **how its voltage and current are related**. A 10 Ω resistor is simply the rule "$v = 10\,i$". Give it a current, the rule tells you the voltage.
 
+So every two-terminal element is fully described by **one rule that connects its voltage $v$ and its current $i$** (the **v–i relation**). Nothing else about it matters.
+
+```formula
 | Element | Its rule (v–i relation) |
 |---|---|
 | Resistor | $v = R\,i$ |
@@ -305,135 +979,493 @@ Every two-terminal element is fully described by **one rule that connects its vo
 | Open circuit | $i = 0$ (any voltage) |
 | Ideal voltage source | $v = V_s$ (any current) |
 | Ideal current source | $i = I_s$ (any voltage) |
+```
 
-This "rule" view is very useful. It also explains two strange elements that appear in theory and in GATE:
+(The capacitor and inductor rules are derived in lessons 5 and 6; for now just read them as rules.)
 
-- **Nullator:** both $v = 0$ **and** $i = 0$ at the same time.
-- **Norator:** no rule at all, $v$ and $i$ can be anything.
+On a graph with $i$ along the bottom and $v$ up the side, each simple rule is a line. A resistor is a sloping line through the origin. A short circuit is the $i$-axis itself ($v = 0$ whatever $i$ is). An open circuit is the $v$-axis ($i = 0$ whatever $v$ is). An ideal voltage source is a horizontal line; an ideal current source is a vertical line.
 
-When elements are joined, their rules combine. For example, in **series** every element carries the **same current**. So if one element in a series string forces $i = 0$, the whole string carries $i = 0$, and you can then check what that does to the total voltage.
+![The v-i plane: a resistor is a sloping line through the origin, a short is the i-axis, an open is the v-axis, an ideal voltage source is a horizontal line and an ideal current source a vertical line](fig:c1-vi-plane)
+
+This "rule" view also explains two strange elements that appear in theory and in GATE:
+
+```definition
+- **Nullator:** both $v = 0$ **and** $i = 0$, at the same time. (Only one point of the v–i plane: the origin.)
+- **Norator:** no rule at all: $v$ and $i$ can be anything. (The whole plane.)
+They appear when op-amps are modelled: an ideal op-amp''s input behaves like a nullator, its output like a norator.
+```
+
+When elements are joined, their rules combine. In **series**, every element carries the **same current** (there is nowhere else for the current to go). In **parallel**, every element has the **same voltage** (they are across the same two points). So if one element in a series string forces $i = 0$, the whole string carries $i = 0$, and you then check what that does to the total voltage.
+
+```example A nullator in series with a resistor
+:::given
+A nullator ($v_N = 0$, $i_N = 0$) in series with a resistor $R$.
+:::find
+What the combination behaves like.
+:::step Series: same current; the nullator forces it
+$i = i_N = 0$
+:::step Resistor voltage
+$v_R = R\times0 = 0$
+:::step Total voltage of the combination
+$v = v_N + v_R = 0 + 0 = 0$
+:::answer
+Both $v = 0$ and $i = 0$: the combination is $\ans{\text{a nullator}}$. Not an open circuit (an open allows any voltage) and not a short (a short allows any current).
+```
 
 ## Linear and non-linear elements
 
-An element is **linear** if its v–i rule obeys **superposition**. Superposition has two parts:
+Suppose doubling the cause always doubles the effect, and two causes together give the sum of their separate effects. Such a system is called **linear**. A spring that stretches 1 cm for 1 kg stretches 2 cm for 2 kg, and 3 cm for 1 kg + 2 kg: it is linear. An overloaded spring that starts to give way is not.
 
+```definition
+An element (or circuit) is **linear** if its v–i rule obeys the **superposition** principle, which has two parts:
 1. **Additivity:** if input $x_1$ gives output $y_1$ and $x_2$ gives $y_2$, then $x_1 + x_2$ gives $y_1 + y_2$.
 2. **Homogeneity (scaling):** if $x$ gives $y$, then $kx$ gives $ky$ for any constant $k$.
+```
 
-For a resistive element this means: **its v–i graph is a straight line through the origin**.
+### What this means for a resistive element
 
-- $v = 5i$: linear (straight line through origin).
-- $v = i^2$: non-linear (curve).
-- $v = 5i + 2$: **non-linear!** The graph is a straight line, but it does not pass through the origin. Check: $i = 1$ gives $v = 7$, but $i = 2$ gives $v = 12$, not $14$. Homogeneity fails.
+For an element with a rule $v = f(i)$, homogeneity says $f(ki) = k\,f(i)$. Put $k = 0$: $f(0) = 0$, so the graph must **pass through the origin**. Additivity and homogeneity together then force the graph to be a **straight line**. So:
 
-> **Trap:** "Straight line" is not enough. A linear element''s graph must be a straight line **through the origin**.
+```formula
+A resistive element is **linear** $\iff$ its v–i graph is a **straight line through the origin**: $v = R\,i$.
+```
 
-R, L and C with constant values are linear, because $v = Ri$, $i = C\,dv/dt$ and $v = L\,di/dt$ all obey scaling and adding (differentiation is a linear operation).
+![Three tests: v = 5i doubles exactly (linear); v = 5i + 2 is straight but misses the origin (not linear); v = i squared is a curve (not linear)](fig:c1-linear-test)
+
+```example Is v = 5i + 2 linear?
+:::given
+An element with $\given{v = 5i + 2}$ ($v$ in volts, $i$ in amperes).
+:::find
+Whether it is linear.
+:::step Test homogeneity: at $i = 1$
+$v = 5\times1 + 2 = 7$ V
+:::step Double the current, $i = 2$
+$v = 5\times2 + 2 = 12$ V
+:::step Linear would need double the voltage
+$2\times7 = 14 \ne 12$
+:::answer
+$\ans{\text{Not linear}}$. The graph is a straight line, but it does not pass through the origin ($v = 2$ V at $i = 0$).
+```
+
+```watchout
+"Straight line" is **not** enough. A linear element''s graph must be a straight line **through the origin**. $v = ai + b$ with $b \ne 0$ is non-linear.
+```
+
+```example Is v = 3i² linear?
+:::given
+$\given{v = 3i^2}$.
+:::find
+Whether it is linear.
+:::step At $i = 1$
+$v = 3\times1 = 3$ V
+:::step At $i = 2$
+$v = 3\times4 = 12$ V
+:::step Linear would need
+$2\times3 = 6 \ne 12$
+:::answer
+$\ans{\text{Not linear}}$: doubling the current makes the voltage four times, not two times.
+```
+
+### Why R, L and C are linear
+
+- **Resistor:** $v = Ri$ with a constant $R$. Doubling $i$ doubles $v$; adding currents adds voltages. Linear.
+- **Capacitor:** $i = C\,dv/dt$. Differentiation is itself a linear operation: the slope of a sum is the sum of the slopes, $\dfrac{d}{dt}(v_1 + v_2) = \dfrac{dv_1}{dt} + \dfrac{dv_2}{dt}$, and the slope of $k$ times a graph is $k$ times its slope. So the capacitor rule obeys both tests. Linear.
+- **Inductor:** $v = L\,di/dt$: same reason. Linear.
+
+These are linear only while $R$, $L$, $C$ stay **constant**. An iron-cored coil whose core saturates has an $L$ that changes with current, and becomes non-linear.
 
 **Non-linear examples:** diode, transistor, thermistor, lamp filament (its resistance rises a lot as it heats), electric arc, iron-cored coil when the core saturates.
 
 ### Where do independent sources fit?
 
-An ideal DC source has the rule $v = V_s$ for every current. Its graph is a horizontal line that does not pass through the origin, so it does not satisfy homogeneity. That is why, when a question asks "which **elements** are linear", we count **R, L and C**, and not the source and not the diode. In circuit theory, independent sources are treated as the **inputs** (excitations) of a circuit, not as its linear elements. A "linear circuit" means: linear elements + independent sources.
+An ideal DC source has the rule $v = V_s$ for every current. Its graph is a horizontal line that does **not** pass through the origin, so it fails homogeneity. Yet we call circuits with batteries "linear circuits". The two statements fit together like this: in circuit theory, independent sources are the **inputs** (the "causes", or excitations) of a circuit. They are not counted among its elements. A **linear circuit** means: linear elements (R, L, C, linear dependent sources) driven by independent sources.
+
+```remember
+When a question asks "which **elements** are linear", count **R, L and C**. Not the independent source, and not the diode.
+```
 
 ### Why linearity matters
 
-Superposition, Thevenin, Norton, and almost every theorem in Chapter 4 need linearity. For a non-linear element you cannot write one fixed "resistance". To solve a circuit with a non-linear element you:
+Superposition, Thevenin, Norton and almost every theorem of Chapter 4 need linearity. For a non-linear element you cannot write one fixed "resistance": its ratio $v/i$ is different at each point of its curve. So Ohm''s law with one fixed $R$ cannot be used for it. To solve a circuit with one non-linear element you:
 
-1. write the straight-line equation of the rest of the circuit (the **load line**), and
+1. write the straight-line equation of the **rest of the circuit** (the **load line**, lesson 8), and
 2. solve it together with the non-linear rule, either by algebra (often a quadratic) or graphically (where the two graphs cross).
 
-Ohm''s law $v = Ri$ with one fixed $R$ cannot be used for the non-linear element itself.
+The resistor lesson (lesson 4) works such examples step by step.
 
 ## Bilateral and unilateral elements
 
-An element is **bilateral** if it behaves the same for current in either direction: reversing $v$ simply reverses $i$, with the same size.
+Turn a tap the other way and water flows the other way, just as easily. A one-way valve (like the valves in your heart) lets water pass in one direction only.
 
+```definition
+An element is **bilateral** if it behaves the same for current in either direction: reversing $v$ simply reverses $i$, with the same size. Otherwise it is **unilateral**.
 - R, L, C are bilateral.
-- A diode is **unilateral**: it conducts one way only.
+- A diode is **unilateral**: it conducts one way only, like a one-way valve.
+```
 
-Note that a **non-linear element can still be bilateral**. Example: $v = i^3$ gives $v = -8$ for $i = -2$ and $v = +8$ for $i = +2$: same behaviour both ways, so bilateral, but clearly non-linear. A lamp filament is also non-linear but bilateral. Linearity and bilaterality are two **separate** properties.
+In graph terms: a bilateral element''s v–i curve looks the same after turning it half a turn about the origin. If the point $(i, v)$ is on it, so is $(-i, -v)$.
+
+![v = i cubed is non-linear but bilateral (same shape both ways); a diode conducts one way only and is unilateral](fig:c1-bilateral)
+
+```example Non-linear but bilateral
+:::given
+An element with $\given{v = i^3}$.
+:::find
+Is it linear? Is it bilateral?
+:::step Linearity: at $i = 1$, $v = 1$; at $i = 2$
+$v = 8$, not $2$ ⇒ not linear
+:::step Bilateral: reverse the current, $i = -2$
+$v = (-2)^3 = -8$
+:::step Compare with $i = +2$
+$v = +8$: same size, opposite sign
+:::answer
+$\ans{\text{non-linear and bilateral}}$. A lamp filament is another example: its resistance changes with heat, but it glows the same for either direction of current.
+```
+
+```remember
+Linearity and bilaterality are two **separate** properties. A non-linear element can still be bilateral. R, L, C: linear **and** bilateral. Diode: non-linear **and** unilateral.
+```
 
 ## Active and passive elements
 
-- A **passive** element can never give out more energy than it has taken in. The total energy it absorbs from the start, $\int_{-\infty}^{t} p\,dt$, is never negative.
+A water wheel can only use the water''s energy; it cannot push water round the loop by itself. A pump can. Elements divide in the same way.
+
+```definition
+- A **passive** element can never give out more energy than it has taken in. The total energy it has absorbed since the beginning,
+$$w(t) = \int_{-\infty}^{t} p\,dt,$$
+is **never negative**, at any time $t$.
 - An **active** element can deliver net energy to the circuit for an unlimited time: batteries, generators, and the dependent sources used to model transistors and op-amps.
+```
 
-R, L and C are passive. But they are passive in different ways:
+```example A negative resistance is active
+:::given
+Two elements: A has $v = 4i$; B has $v = -2i$ (both with the passive sign convention).
+:::find
+Which is passive and which is active?
+:::step A: absorbed power $p = vi$
+$p = 4i\times i = 4i^2$
+:::step $i^2$ is never negative, so
+$p_A \ge 0$ at every instant ⇒ total absorbed energy never negative
+:::step B: absorbed power
+$p = -2i\times i = -2i^2$
+:::step So
+$p_B \le 0$: B delivers power whenever any current flows
+:::answer
+A is $\ans{\text{passive}}$ (a 4 Ω resistor). B is $\ans{\text{active}}$: a "negative resistance" keeps pushing out energy, which only an electronic circuit with its own power supply can do.
+```
 
+R, L and C are all passive. But they are passive in **different ways**:
+
+```formula
 | Element | What it does with energy |
 |---|---|
 | Resistor | **dissipates** it (turns it into heat). It never gives anything back. |
-| Inductor | **stores** it in the magnetic field. It can give it back, but only what it stored. |
 | Capacitor | **stores** it in the electric field. It can give it back, but only what it stored. |
+| Inductor | **stores** it in the magnetic field. It can give it back, but only what it stored. |
+```
 
-So a pure (ideal) inductor or capacitor **never dissipates** energy: it only stores and returns it. Over one full cycle of AC, an ideal capacitor or inductor takes energy in during one quarter-cycle and gives the same amount back in the next. Net energy over a full cycle $=0$. A conductor or a real resistor always dissipates.
+![Resistor: energy goes in and comes out as heat, never back. Capacitor and inductor: energy goes in and can come out again](fig:c1-energy-ways)
+
+### Why an ideal L or C takes nothing over a full AC cycle
+
+The stored energy of a capacitor depends only on its present voltage ($\tfrac12Cv^2$, derived in lesson 5), and that of an inductor only on its present current ($\tfrac12Li^2$, lesson 6). After one full AC cycle the voltage and current are back to exactly where they started. So the stored energy is back to its starting value, and the **net** energy taken over the cycle is zero.
+
+You can see the same thing in the power. During one quarter-cycle the capacitor (or inductor) charges up: $p > 0$. In the next quarter-cycle it gives the energy back: $p < 0$. The positive and negative areas under the $p$ curve are equal. A resistor is different: $p = i^2R$ is never negative, so its area only grows.
+
+![On AC, the power of a capacitor or inductor swings positive and negative with equal areas (net zero per cycle), while a resistor''s power i squared R is never negative](fig:c1-store-cycle)
+
+```remember
+- A pure (ideal) inductor or capacitor **never dissipates** energy: it only stores and returns it. Net energy over a full AC cycle $= 0$.
+- A conductor or a real resistor always dissipates.
+- An ideal diode neither dissipates nor stores: when ON its $v = 0$, when OFF its $i = 0$, so $p = vi = 0$.
+```
 
 ## Other ways to classify elements
 
+```formula
 | Property | Meaning | Examples |
 |---|---|---|
-| **Lumped vs distributed** | Lumped: element sits at one point. Distributed: spread over a length. | R, L, C are lumped; a long transmission line is distributed. |
-| **Time-invariant vs time-varying** | Does the element value change with time? | A fixed 10 Ω resistor is time-invariant; $R(t) = 2 + \sin t$ is time-varying. |
-| **With memory vs memoryless** | Does today''s $v$ depend on past $i$? | R is memoryless; L and C have memory (they "remember" stored energy). |
+| **Lumped vs distributed** | Lumped: the element sits at one point. Distributed: spread over a length. | R, L, C are lumped; a long transmission line is distributed. |
+| **Time-invariant vs time-varying** | Does the element''s value change with time? | A fixed 10 Ω resistor is time-invariant; $R(t) = 2 + \sin t$ is time-varying. |
+| **With memory vs memoryless** | Does today''s $v$ depend on past $i$? | R is memoryless; L and C have memory (they "remember" the stored energy). |
+```
 
-## Summary of this section
+Why do L and C have memory? A capacitor''s voltage is the total charge it has collected, divided by $C$, and that charge is the area under **all** the past current. So its voltage now depends on the whole history of its current. The inductor is the same with current and voltage swapped. A resistor''s voltage depends only on its current at this very instant.
 
+## Summary of this lesson
+
+```remember
 - An element = one v–i rule. Series ⇒ same current; parallel ⇒ same voltage.
-- Linear ⇔ superposition (additivity + homogeneity) ⇔ straight line **through origin**.
-- Non-linear elements can be bilateral. Linearity ≠ bilaterality.
-- R dissipates; L and C only store (net zero energy per AC cycle). All three are passive.
+- Linear ⇔ superposition (additivity + homogeneity) ⇔ a straight line **through the origin**.
+- R, L, C (constant values) are linear, because differentiation is linear.
+- Non-linear elements can be bilateral. Linearity and bilaterality are separate.
+- Passive: total absorbed energy never negative. R dissipates; L and C only store (net zero energy per AC cycle).
 - In "which elements are linear" questions, count R, L, C (not sources, not diodes).
+- Nullator: $v = 0$ and $i = 0$. Norator: anything.
+```
 
 ## How the exam asks it
 
-**Typical GATE-style question:** A device has $v = 3i + 2$. It is (A) linear (B) non-linear, since the line does not pass through the origin (C) time-varying (D) active and linear. Answer: (B).
+```watchout
+- $v = ai + b$ with $b \ne 0$ is **not** linear, although its graph is straight.
+- A non-linear network still can be bilateral; it can never obey superposition or homogeneity.
+- "Never dissipates, only stores" means a **pure** capacitor or inductor, not a resistor, conductor or diode.
+```
+
+**Typical GATE-style question:** *A device has $v = 3i + 2$. It is (A) linear (B) non-linear, since the line does not pass through the origin (C) time-varying (D) active and linear.* At $i = 1$, $v = 5$; at $i = 2$, $v = 8$, not 10. **Answer: (B).**
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec1-kinds-of-elements') AND cs.slug = 'main'), 'c1-vi-plane', '<svg xmlns="http://www.w3.org/2000/svg" width="710" viewBox="0 0 710 280">
+<line x1="240.0" y1="140.0" x2="420.0" y2="140.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="422.0,140.0 416.0,137.0 416.0,143.0" fill="currentColor"/>
+<line x1="240.0" y1="250.0" x2="240.0" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="240.0,20.0 237.0,26.0 243.0,26.0" fill="currentColor"/>
+<text x="420.0" y="170.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">i</text>
+<text x="246.0" y="22.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">v</text>
+<polyline points="70.0,217.0 410.0,63.0" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="414.2" y="63.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">resistor: v = R i</text>
+<line x1="70.0" y1="140.0" x2="410.0" y2="140.0" stroke="#1f9d55" stroke-width="3.5"/>
+<text x="155.0" y="154.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">short circuit: v = 0</text>
+<line x1="240.0" y1="250.0" x2="240.0" y2="30.0" stroke="#8e4ec6" stroke-width="3.5"/>
+<text x="246.4" y="211.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">open circuit: i = 0</text>
+<line x1="70.0" y1="46.5" x2="410.0" y2="46.5" stroke="#e5484d" stroke-width="2.2" stroke-dasharray="7 4"/>
+<text x="72.1" y="35.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">ideal voltage source: v = Vs</text>
+<line x1="367.5" y1="250.0" x2="367.5" y2="30.0" stroke="#d9822b" stroke-width="2.2" stroke-dasharray="7 4"/>
+<text x="371.8" y="228.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#d9822b">ideal current</text>
+<text x="371.8" y="242.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#d9822b">source: i = Is</text>
+<text x="605.0" y="90.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Each element is ONE rule</text>
+<text x="605.0" y="105.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">between v and i.</text>
+<text x="605.0" y="120.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">On a v-i graph each rule</text>
+<text x="605.0" y="135.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">is a line or a curve.</text>
+<text x="605.0" y="150.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor"></text>
+<text x="605.0" y="165.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">The circuit''s job is to find</text>
+<text x="605.0" y="180.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">the one point (v, i) that</text>
+<text x="605.0" y="195.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">obeys every rule at once.</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec1-kinds-of-elements') AND cs.slug = 'main'), 'c1-linear-test', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 255">
+<line x1="50.0" y1="170.0" x2="220.0" y2="170.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="222.0,170.0 216.0,167.0 216.0,173.0" fill="currentColor"/>
+<line x1="50.0" y1="170.0" x2="50.0" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="50.0,30.0 47.0,36.0 53.0,36.0" fill="currentColor"/>
+<text x="220.0" y="200.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">i</text>
+<text x="56.0" y="32.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">v</text>
+<polyline points="50.0,170.0 51.3,169.1 52.6,168.2 53.8,167.3 55.1,166.4 56.4,165.6 57.7,164.7 58.9,163.8 60.2,162.9 61.5,162.0 62.8,161.1 64.1,160.2 65.3,159.3 66.6,158.4 67.9,157.5 69.2,156.7 70.4,155.8 71.7,154.9 73.0,154.0 74.3,153.1 75.6,152.2 76.8,151.3 78.1,150.4 79.4,149.5 80.7,148.6 81.9,147.8 83.2,146.9 84.5,146.0 85.8,145.1 87.1,144.2 88.3,143.3 89.6,142.4 90.9,141.5 92.2,140.6 93.4,139.7 94.7,138.9 96.0,138.0 97.3,137.1 98.6,136.2 99.8,135.3 101.1,134.4 102.4,133.5 103.7,132.6 104.9,131.7 106.2,130.8 107.5,130.0 108.8,129.1 110.1,128.2 111.3,127.3 112.6,126.4 113.9,125.5 115.2,124.6 116.4,123.7 117.7,122.8 119.0,121.9 120.3,121.1 121.6,120.2 122.8,119.3 124.1,118.4 125.4,117.5 126.7,116.6 127.9,115.7 129.2,114.8 130.5,113.9 131.8,113.0 133.1,112.2 134.3,111.3 135.6,110.4 136.9,109.5 138.2,108.6 139.4,107.7 140.7,106.8 142.0,105.9 143.3,105.0 144.6,104.1 145.8,103.3 147.1,102.4 148.4,101.5 149.7,100.6 150.9,99.7 152.2,98.8 153.5,97.9 154.8,97.0 156.1,96.1 157.3,95.3 158.6,94.4 159.9,93.5 161.2,92.6 162.4,91.7 163.7,90.8 165.0,89.9 166.3,89.0 167.6,88.1 168.8,87.2 170.1,86.4 171.4,85.5 172.7,84.6 173.9,83.7 175.2,82.8 176.5,81.9 177.8,81.0 179.1,80.1 180.3,79.2 181.6,78.3 182.9,77.5 184.2,76.6 185.4,75.7 186.7,74.8 188.0,73.9 189.3,73.0 190.6,72.1 191.8,71.2 193.1,70.3 194.4,69.4 195.7,68.6 196.9,67.7 198.2,66.8 199.5,65.9 200.8,65.0 202.1,64.1 203.3,63.2" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="130.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">v = 5i</text>
+<text x="130.0" y="200.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">LINEAR</text>
+<text x="130.0" y="220.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">i = 1 -&gt; v = 5</text>
+<text x="130.0" y="234.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">i = 2 -&gt; v = 10  (double)</text>
+<line x1="275.0" y1="170.0" x2="445.0" y2="170.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="447.0,170.0 441.0,167.0 441.0,173.0" fill="currentColor"/>
+<line x1="275.0" y1="170.0" x2="275.0" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="275.0,30.0 272.0,36.0 278.0,36.0" fill="currentColor"/>
+<text x="445.0" y="200.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">i</text>
+<text x="281.0" y="32.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">v</text>
+<polyline points="275.0,151.4 276.3,150.5 277.6,149.6 278.8,148.8 280.1,147.9 281.4,147.0 282.7,146.1 283.9,145.2 285.2,144.3 286.5,143.4 287.8,142.5 289.1,141.6 290.3,140.8 291.6,139.9 292.9,139.0 294.2,138.1 295.4,137.2 296.7,136.3 298.0,135.4 299.3,134.5 300.6,133.6 301.8,132.7 303.1,131.9 304.4,131.0 305.7,130.1 306.9,129.2 308.2,128.3 309.5,127.4 310.8,126.5 312.1,125.6 313.3,124.7 314.6,123.8 315.9,123.0 317.2,122.1 318.4,121.2 319.7,120.3 321.0,119.4 322.3,118.5 323.6,117.6 324.8,116.7 326.1,115.8 327.4,114.9 328.7,114.1 329.9,113.2 331.2,112.3 332.5,111.4 333.8,110.5 335.1,109.6 336.3,108.7 337.6,107.8 338.9,106.9 340.2,106.0 341.4,105.2 342.7,104.3 344.0,103.4 345.3,102.5 346.6,101.6 347.8,100.7 349.1,99.8 350.4,98.9 351.7,98.0 352.9,97.1 354.2,96.3 355.5,95.4 356.8,94.5 358.1,93.6 359.3,92.7 360.6,91.8 361.9,90.9 363.2,90.0 364.4,89.1 365.7,88.2 367.0,87.4 368.3,86.5 369.6,85.6 370.8,84.7 372.1,83.8 373.4,82.9 374.7,82.0 375.9,81.1 377.2,80.2 378.5,79.3 379.8,78.5 381.1,77.6 382.3,76.7 383.6,75.8 384.9,74.9 386.2,74.0 387.4,73.1 388.7,72.2 390.0,71.3 391.3,70.4 392.6,69.6 393.8,68.7 395.1,67.8 396.4,66.9 397.7,66.0 398.9,65.1 400.2,64.2 401.5,63.3 402.8,62.4 404.1,61.6 405.3,60.7 406.6,59.8 407.9,58.9 409.2,58.0 410.4,57.1 411.7,56.2 413.0,55.3 414.3,54.4 415.6,53.5 416.8,52.7 418.1,51.8 419.4,50.9 420.7,50.0 421.9,49.1 423.2,48.2 424.5,47.3 425.8,46.4 427.1,45.5 428.3,44.6" fill="none" stroke="#d9822b" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="355.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="600">v = 5i + 2</text>
+<text x="355.0" y="200.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">NOT linear</text>
+<text x="355.0" y="220.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">i = 1 -&gt; v = 7</text>
+<text x="355.0" y="234.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">i = 2 -&gt; v = 12, not 14</text>
+<circle cx="275.0" cy="151.4" r="4" fill="#e5484d"/>
+<text x="283.0" y="159.4" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">misses the origin</text>
+<line x1="500.0" y1="170.0" x2="670.0" y2="170.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="672.0,170.0 666.0,167.0 666.0,173.0" fill="currentColor"/>
+<line x1="500.0" y1="170.0" x2="500.0" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="500.0,30.0 497.0,36.0 503.0,36.0" fill="currentColor"/>
+<text x="670.0" y="200.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">i</text>
+<text x="506.0" y="32.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">v</text>
+<polyline points="500.0,170.0 501.3,170.0 502.6,170.0 503.9,169.9 505.2,169.9 506.5,169.8 507.8,169.7 509.1,169.6 510.4,169.4 511.8,169.3 513.1,169.1 514.4,168.9 515.7,168.7 517.0,168.5 518.3,168.3 519.6,168.0 520.9,167.7 522.2,167.4 523.5,167.1 524.8,166.8 526.1,166.4 527.4,166.1 528.7,165.7 530.0,165.3 531.3,164.9 532.6,164.4 533.9,164.0 535.2,163.5 536.6,163.0 537.9,162.5 539.2,162.0 540.5,161.4 541.8,160.9 543.1,160.3 544.4,159.7 545.7,159.1 547.0,158.5 548.3,157.8 549.6,157.1 550.9,156.5 552.2,155.8 553.5,155.0 554.8,154.3 556.1,153.5 557.4,152.8 558.8,152.0 560.1,151.2 561.4,150.3 562.7,149.5 564.0,148.6 565.3,147.7 566.6,146.8 567.9,145.9 569.2,145.0 570.5,144.0 571.8,143.1 573.1,142.1 574.4,141.1 575.7,140.1 577.0,139.0 578.3,137.9 579.6,136.9 580.9,135.8 582.2,134.7 583.6,133.5 584.9,132.4 586.2,131.2 587.5,130.0 588.8,128.8 590.1,127.6 591.4,126.4 592.7,125.1 594.0,123.8 595.3,122.6 596.6,121.2 597.9,119.9 599.2,118.6 600.5,117.2 601.8,115.8 603.1,114.4 604.4,113.0 605.8,111.6 607.1,110.1 608.4,108.7 609.7,107.2 611.0,105.7 612.3,104.2 613.6,102.6 614.9,101.1 616.2,99.5 617.5,97.9 618.8,96.3 620.1,94.6 621.4,93.0 622.7,91.3 624.0,89.7 625.3,88.0 626.6,86.2 627.9,84.5 629.2,82.7 630.6,81.0 631.9,79.2 633.2,77.4 634.5,75.5 635.8,73.7 637.1,71.8 638.4,70.0 639.7,68.1 641.0,66.2 642.3,64.2 643.6,62.3 644.9,60.3 646.2,58.3 647.5,56.3 648.8,54.3 650.1,52.3 651.4,50.2 652.8,48.1 654.1,46.0 655.4,43.9 656.7,41.8" fill="none" stroke="#8e4ec6" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="580.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="600">v = i²</text>
+<text x="580.0" y="200.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">NOT linear</text>
+<text x="580.0" y="220.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">curve: doubling i</text>
+<text x="580.0" y="234.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">makes v four times</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec1-kinds-of-elements') AND cs.slug = 'main'), 'c1-bilateral', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 248">
+<line x1="170.0" y1="120.0" x2="300.0" y2="120.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="302.0,120.0 296.0,117.0 296.0,123.0" fill="currentColor"/>
+<line x1="170.0" y1="200.0" x2="170.0" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="170.0,30.0 167.0,36.0 173.0,36.0" fill="currentColor"/>
+<text x="300.0" y="150.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">i</text>
+<text x="176.0" y="32.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">v</text>
+<polyline points="50.0,200.0 52.0,196.1 54.0,192.3 56.0,188.6 58.0,185.0 60.0,181.6 62.0,178.3 64.0,175.1 66.0,172.1 68.0,169.1 70.0,166.3 72.0,163.6 74.0,161.0 76.0,158.5 78.0,156.1 80.0,153.8 82.0,151.5 84.0,149.4 86.0,147.4 88.0,145.5 90.0,143.7 92.0,142.0 94.0,140.3 96.0,138.8 98.0,137.3 100.0,135.9 102.0,134.6 104.0,133.3 106.0,132.1 108.0,131.0 110.0,130.0 112.0,129.0 114.0,128.1 116.0,127.3 118.0,126.5 120.0,125.8 122.0,125.1 124.0,124.5 126.0,123.9 128.0,123.4 130.0,123.0 132.0,122.5 134.0,122.2 136.0,121.8 138.0,121.5 140.0,121.2 142.0,121.0 144.0,120.8 146.0,120.6 148.0,120.5 150.0,120.4 152.0,120.3 154.0,120.2 156.0,120.1 158.0,120.1 160.0,120.0 162.0,120.0 164.0,120.0 166.0,120.0 168.0,120.0 170.0,120.0 172.0,120.0 174.0,120.0 176.0,120.0 178.0,120.0 180.0,120.0 182.0,119.9 184.0,119.9 186.0,119.8 188.0,119.7 190.0,119.6 192.0,119.5 194.0,119.4 196.0,119.2 198.0,119.0 200.0,118.8 202.0,118.5 204.0,118.2 206.0,117.8 208.0,117.5 210.0,117.0 212.0,116.6 214.0,116.1 216.0,115.5 218.0,114.9 220.0,114.2 222.0,113.5 224.0,112.7 226.0,111.9 228.0,111.0 230.0,110.0 232.0,109.0 234.0,107.9 236.0,106.7 238.0,105.4 240.0,104.1 242.0,102.7 244.0,101.2 246.0,99.7 248.0,98.0 250.0,96.3 252.0,94.5 254.0,92.6 256.0,90.6 258.0,88.5 260.0,86.2 262.0,83.9 264.0,81.5 266.0,79.0 268.0,76.4 270.0,73.7 272.0,70.9 274.0,67.9 276.0,64.9 278.0,61.7 280.0,58.4 282.0,55.0 284.0,51.4 286.0,47.7 288.0,43.9 290.0,40.0" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="170.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">v = i³ : non-linear but BILATERAL</text>
+<circle cx="266.0" cy="79.0" r="4" fill="#2f6bff"/><circle cx="74.0" cy="161.0" r="4" fill="#2f6bff"/>
+<text x="206.0" y="170.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">same shape both ways:</text>
+<text x="206.0" y="185.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">reverse i -&gt; v just reverses</text>
+<line x1="520.0" y1="182.2" x2="650.0" y2="182.2" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="652.0,182.2 646.0,179.2 646.0,185.2" fill="currentColor"/>
+<line x1="520.0" y1="200.0" x2="520.0" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="520.0,30.0 517.0,36.0 523.0,36.0" fill="currentColor"/>
+<text x="650.0" y="212.2" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">v</text>
+<text x="526.0" y="32.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">i</text>
+<polyline points="400.0,182.2 550.0,182.2 550.3,182.0 550.6,181.8 550.8,181.6 551.1,181.4 551.4,181.1 551.7,180.9 552.0,180.6 552.2,180.4 552.5,180.1 552.8,179.9 553.1,179.6 553.4,179.3 553.6,179.1 553.9,178.8 554.2,178.5 554.5,178.2 554.8,177.9 555.0,177.6 555.3,177.3 555.6,176.9 555.9,176.6 556.2,176.3 556.4,175.9 556.7,175.5 557.0,175.2 557.3,174.8 557.6,174.4 557.8,174.0 558.1,173.6 558.4,173.2 558.7,172.8 559.0,172.4 559.2,171.9 559.5,171.5 559.8,171.0 560.1,170.5 560.4,170.0 560.6,169.5 560.9,169.0 561.2,168.5 561.5,168.0 561.8,167.4 562.0,166.9 562.3,166.3 562.6,165.7 562.9,165.1 563.2,164.5 563.4,163.9 563.7,163.2 564.0,162.6 564.3,161.9 564.6,161.2 564.8,160.5 565.1,159.8 565.4,159.0 565.7,158.3 566.0,157.5 566.2,156.7 566.5,155.9 566.8,155.1 567.1,154.2 567.4,153.3 567.6,152.5 567.9,151.5 568.2,150.6 568.5,149.6 568.8,148.7 569.0,147.7 569.3,146.6 569.6,145.6 569.9,144.5 570.2,143.4 570.4,142.3 570.7,141.1 571.0,140.0 571.3,138.8 571.6,137.5 571.8,136.3 572.1,135.0 572.4,133.6 572.7,132.3 573.0,130.9 573.2,129.5 573.5,128.0 573.8,126.5 574.1,125.0 574.4,123.4 574.6,121.8 574.9,120.2 575.2,118.5 575.5,116.8 575.8,115.1 576.0,113.3 576.3,111.4 576.6,109.5 576.9,107.6 577.2,105.6 577.4,103.6 577.7,101.6 578.0,99.4 578.3,97.3 578.6,95.1 578.8,92.8 579.1,90.5 579.4,88.1 579.7,85.7 580.0,83.2 580.2,80.6 580.5,78.0 580.8,75.4 581.1,72.6 581.4,69.8 581.6,67.0 581.9,64.0 582.2,61.0 582.5,58.0 582.8,54.8 583.0,51.6 583.3,48.3 583.6,44.9" fill="none" stroke="#e5484d" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="520.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">diode: UNILATERAL</text>
+<text x="514.0" y="66.7" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#e5484d">conducts one way only:</text>
+<text x="514.0" y="81.7" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#e5484d">reverse v gives</text>
+<text x="514.0" y="96.7" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#e5484d">almost no i</text>
+<text x="345.0" y="235.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">Linear and bilateral are two separate questions: a curve can still be bilateral.</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec1-kinds-of-elements') AND cs.slug = 'main'), 'c1-energy-ways', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 225">
+<rect x="15.0" y="40.0" width="190.0" height="110.0" rx="6" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.15"/>
+<text x="110.0" y="72.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">Resistor</text>
+<text x="110.0" y="87.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">takes energy</text>
+<text x="110.0" y="102.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">turns it into heat</text>
+<text x="110.0" y="117.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">never gives it back</text>
+<line x1="80.0" y1="175.0" x2="80.0" y2="161.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="80.0,152.0 84.0,161.0 76.0,161.0" fill="#e5484d"/>
+<text x="74.0" y="188.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#e5484d">in</text>
+<path d="M 135 152 q 8 10 0 18 q -8 8 0 18" stroke="#8a8f98" stroke-width="1.6" fill="none"/>
+<text x="146.0" y="188.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">heat</text>
+<rect x="245.0" y="40.0" width="190.0" height="110.0" rx="6" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.15"/>
+<text x="340.0" y="72.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">Capacitor</text>
+<text x="340.0" y="87.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">stores it in the</text>
+<text x="340.0" y="102.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">electric field</text>
+<text x="340.0" y="117.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">can give it all back</text>
+<line x1="310.0" y1="175.0" x2="310.0" y2="161.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="310.0,152.0 314.1,161.0 305.9,161.0" fill="#e5484d"/>
+<text x="304.0" y="188.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#e5484d">in</text>
+<line x1="370.0" y1="152.0" x2="370.0" y2="166.0" stroke="#1f9d55" stroke-width="2.2"/><polygon points="370.0,175.0 365.9,166.0 374.1,166.0" fill="#1f9d55"/>
+<text x="376.0" y="188.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">out</text>
+<rect x="475.0" y="40.0" width="190.0" height="110.0" rx="6" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.15"/>
+<text x="570.0" y="72.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">Inductor</text>
+<text x="570.0" y="87.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">stores it in the</text>
+<text x="570.0" y="102.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">magnetic field</text>
+<text x="570.0" y="117.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">can give it all back</text>
+<line x1="540.0" y1="175.0" x2="540.0" y2="161.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="540.0,152.0 544.0,161.0 536.0,161.0" fill="#e5484d"/>
+<text x="534.0" y="188.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#e5484d">in</text>
+<line x1="600.0" y1="152.0" x2="600.0" y2="166.0" stroke="#1f9d55" stroke-width="2.2"/><polygon points="600.0,175.0 596.0,166.0 604.0,166.0" fill="#1f9d55"/>
+<text x="606.0" y="188.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">out</text>
+<text x="340.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">All three are PASSIVE: none can give out more than it took in</text>
+<text x="340.0" y="212.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">An ideal L or C never dissipates: over a full AC cycle it gives back all it took.</text>
+</svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec1-kinds-of-elements') AND cs.slug = 'main'), 'c1-store-cycle', '<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 215">
+<line x1="50.0" y1="105.0" x2="320.0" y2="105.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="322.0,105.0 316.0,102.0 316.0,108.0" fill="currentColor"/>
+<line x1="50.0" y1="170.0" x2="50.0" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="50.0,30.0 47.0,36.0 53.0,36.0" fill="currentColor"/>
+<text x="320.0" y="135.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">ωt</text>
+<text x="56.0" y="32.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">p</text>
+<polygon points="50.0,105.0 50.0,105.0 51.6,100.8 53.2,96.5 54.9,92.4 56.5,88.3 58.1,84.3 59.8,80.4 61.4,76.7 63.0,73.2 64.6,69.8 66.2,66.7 67.9,63.8 69.5,61.2 71.1,58.8 72.8,56.7 74.4,55.0 76.0,53.5 77.6,52.3 79.2,51.5 80.9,51.0 82.5,50.8 84.1,51.0 85.8,51.5 87.4,52.3 89.0,53.5 90.6,55.0 92.2,56.7 93.9,58.8 95.5,61.2 97.1,63.8 98.8,66.7 100.4,69.8 102.0,73.2 103.6,76.7 105.2,80.4 106.9,84.3 108.5,88.3 110.1,92.4 111.8,96.5 113.4,100.8 115.0,105.0 115.0,105.0" stroke="#1f9d55" stroke-width="0" fill="#1f9d55" fill-opacity="0.22"/>
+<polygon points="115.0,105.0 115.0,105.0 116.6,109.2 118.2,113.5 119.9,117.6 121.5,121.7 123.1,125.7 124.8,129.6 126.4,133.3 128.0,136.8 129.6,140.2 131.2,143.3 132.9,146.2 134.5,148.8 136.1,151.2 137.8,153.3 139.4,155.0 141.0,156.5 142.6,157.7 144.2,158.5 145.9,159.0 147.5,159.2 149.1,159.0 150.8,158.5 152.4,157.7 154.0,156.5 155.6,155.0 157.2,153.3 158.9,151.2 160.5,148.8 162.1,146.2 163.8,143.3 165.4,140.2 167.0,136.8 168.6,133.3 170.2,129.6 171.9,125.7 173.5,121.7 175.1,117.6 176.8,113.5 178.4,109.2 180.0,105.0 180.0,105.0" stroke="#e5484d" stroke-width="0" fill="#e5484d" fill-opacity="0.22"/>
+<polygon points="180.0,105.0 180.0,105.0 181.6,100.8 183.2,96.5 184.9,92.4 186.5,88.3 188.1,84.3 189.8,80.4 191.4,76.7 193.0,73.2 194.6,69.8 196.2,66.7 197.9,63.8 199.5,61.2 201.1,58.8 202.8,56.7 204.4,55.0 206.0,53.5 207.6,52.3 209.2,51.5 210.9,51.0 212.5,50.8 214.1,51.0 215.8,51.5 217.4,52.3 219.0,53.5 220.6,55.0 222.3,56.7 223.9,58.8 225.5,61.2 227.1,63.8 228.7,66.7 230.4,69.8 232.0,73.2 233.6,76.7 235.2,80.4 236.9,84.3 238.5,88.3 240.1,92.4 241.7,96.5 243.4,100.8 245.0,105.0 245.0,105.0" stroke="#1f9d55" stroke-width="0" fill="#1f9d55" fill-opacity="0.22"/>
+<polygon points="245.0,105.0 245.0,105.0 246.6,109.2 248.3,113.5 249.9,117.6 251.5,121.7 253.1,125.7 254.8,129.6 256.4,133.3 258.0,136.8 259.6,140.2 261.2,143.3 262.9,146.2 264.5,148.8 266.1,151.2 267.8,153.3 269.4,155.0 271.0,156.5 272.6,157.7 274.2,158.5 275.9,159.0 277.5,159.2 279.1,159.0 280.8,158.5 282.4,157.7 284.0,156.5 285.6,155.0 287.2,153.3 288.9,151.2 290.5,148.8 292.1,146.2 293.8,143.3 295.4,140.2 297.0,136.8 298.6,133.3 300.2,129.6 301.9,125.7 303.5,121.7 305.1,117.6 306.8,113.5 308.4,109.2 310.0,105.0 310.0,105.0" stroke="#e5484d" stroke-width="0" fill="#e5484d" fill-opacity="0.22"/>
+<polyline points="50.0,105.0 52.2,99.3 54.3,93.7 56.5,88.3 58.7,83.0 60.8,77.9 63.0,73.2 65.2,68.8 67.3,64.7 69.5,61.2 71.7,58.1 73.8,55.5 76.0,53.5 78.2,52.0 80.3,51.1 82.5,50.8 84.7,51.1 86.8,52.0 89.0,53.5 91.2,55.5 93.3,58.1 95.5,61.2 97.7,64.7 99.8,68.8 102.0,73.2 104.2,77.9 106.3,83.0 108.5,88.3 110.7,93.7 112.8,99.3 115.0,105.0 117.2,110.7 119.3,116.3 121.5,121.7 123.7,127.0 125.8,132.1 128.0,136.8 130.2,141.2 132.3,145.3 134.5,148.8 136.7,151.9 138.8,154.5 141.0,156.5 143.2,158.0 145.3,158.9 147.5,159.2 149.7,158.9 151.8,158.0 154.0,156.5 156.2,154.5 158.3,151.9 160.5,148.8 162.7,145.3 164.8,141.2 167.0,136.8 169.2,132.1 171.3,127.0 173.5,121.7 175.7,116.3 177.8,110.7 180.0,105.0 182.2,99.3 184.3,93.7 186.5,88.3 188.7,83.0 190.8,77.9 193.0,73.2 195.2,68.8 197.3,64.7 199.5,61.2 201.7,58.1 203.8,55.5 206.0,53.5 208.2,52.0 210.3,51.1 212.5,50.8 214.7,51.1 216.8,52.0 219.0,53.5 221.2,55.5 223.3,58.1 225.5,61.2 227.7,64.7 229.8,68.8 232.0,73.2 234.2,77.9 236.3,83.0 238.5,88.3 240.7,93.7 242.8,99.3 245.0,105.0 247.2,110.7 249.3,116.3 251.5,121.7 253.7,127.0 255.8,132.1 258.0,136.8 260.2,141.2 262.3,145.3 264.5,148.8 266.7,151.9 268.8,154.5 271.0,156.5 273.2,158.0 275.3,158.9 277.5,159.2 279.7,158.9 281.8,158.0 284.0,156.5 286.2,154.5 288.3,151.9 290.5,148.8 292.7,145.3 294.8,141.2 297.0,136.8 299.2,132.1 301.3,127.0 303.5,121.7 305.7,116.3 307.8,110.7 310.0,105.0" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="180.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">Capacitor or inductor on AC</text>
+<text x="82.5" y="86.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">stores</text>
+<text x="147.5" y="125.6" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">returns</text>
+<text x="180.0" y="200.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">p goes + and − equally: net energy per cycle = 0</text>
+<line x1="400.0" y1="105.0" x2="670.0" y2="105.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="672.0,105.0 666.0,102.0 666.0,108.0" fill="currentColor"/>
+<line x1="400.0" y1="170.0" x2="400.0" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="400.0,30.0 397.0,36.0 403.0,36.0" fill="currentColor"/>
+<text x="670.0" y="135.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">ωt</text>
+<text x="406.0" y="32.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">p</text>
+<polygon points="400.0,105.0 400.0,105.0 402.2,104.9 404.3,104.4 406.5,103.7 408.7,102.7 410.8,101.4 413.0,99.8 415.2,98.0 417.3,96.0 419.5,93.8 421.7,91.5 423.8,88.9 426.0,86.3 428.2,83.5 430.3,80.7 432.5,77.9 434.7,75.1 436.8,72.3 439.0,69.5 441.2,66.9 443.3,64.4 445.5,62.0 447.7,59.8 449.8,57.8 452.0,56.0 454.2,54.5 456.3,53.2 458.5,52.2 460.7,51.4 462.8,51.0 465.0,50.8 467.2,51.0 469.3,51.4 471.5,52.2 473.7,53.2 475.8,54.5 478.0,56.0 480.2,57.8 482.3,59.8 484.5,62.0 486.7,64.4 488.8,66.9 491.0,69.5 493.2,72.3 495.3,75.1 497.5,77.9 499.7,80.7 501.8,83.5 504.0,86.3 506.2,88.9 508.3,91.5 510.5,93.8 512.7,96.0 514.8,98.0 517.0,99.8 519.2,101.4 521.3,102.7 523.5,103.7 525.7,104.4 527.8,104.9 530.0,105.0 532.2,104.9 534.3,104.4 536.5,103.7 538.7,102.7 540.8,101.4 543.0,99.8 545.2,98.0 547.3,96.0 549.5,93.8 551.7,91.5 553.8,88.9 556.0,86.3 558.2,83.5 560.3,80.7 562.5,77.9 564.7,75.1 566.8,72.3 569.0,69.5 571.2,66.9 573.3,64.4 575.5,62.0 577.7,59.8 579.8,57.8 582.0,56.0 584.2,54.5 586.3,53.2 588.5,52.2 590.7,51.4 592.8,51.0 595.0,50.8 597.2,51.0 599.3,51.4 601.5,52.2 603.7,53.2 605.8,54.5 608.0,56.0 610.2,57.8 612.3,59.8 614.5,62.0 616.7,64.4 618.8,66.9 621.0,69.5 623.2,72.3 625.3,75.1 627.5,77.9 629.7,80.7 631.8,83.5 634.0,86.3 636.2,88.9 638.3,91.5 640.5,93.8 642.7,96.0 644.8,98.0 647.0,99.8 649.2,101.4 651.3,102.7 653.5,103.7 655.7,104.4 657.8,104.9 660.0,105.0 660.0,105.0" stroke="#d9822b" stroke-width="0" fill="#d9822b" fill-opacity="0.22"/>
+<polyline points="400.0,105.0 402.2,104.9 404.3,104.4 406.5,103.7 408.7,102.7 410.8,101.4 413.0,99.8 415.2,98.0 417.3,96.0 419.5,93.8 421.7,91.5 423.8,88.9 426.0,86.3 428.2,83.5 430.3,80.7 432.5,77.9 434.7,75.1 436.8,72.3 439.0,69.5 441.2,66.9 443.3,64.4 445.5,62.0 447.7,59.8 449.8,57.8 452.0,56.0 454.2,54.5 456.3,53.2 458.5,52.2 460.7,51.4 462.8,51.0 465.0,50.8 467.2,51.0 469.3,51.4 471.5,52.2 473.7,53.2 475.8,54.5 478.0,56.0 480.2,57.8 482.3,59.8 484.5,62.0 486.7,64.4 488.8,66.9 491.0,69.5 493.2,72.3 495.3,75.1 497.5,77.9 499.7,80.7 501.8,83.5 504.0,86.3 506.2,88.9 508.3,91.5 510.5,93.8 512.7,96.0 514.8,98.0 517.0,99.8 519.2,101.4 521.3,102.7 523.5,103.7 525.7,104.4 527.8,104.9 530.0,105.0 532.2,104.9 534.3,104.4 536.5,103.7 538.7,102.7 540.8,101.4 543.0,99.8 545.2,98.0 547.3,96.0 549.5,93.8 551.7,91.5 553.8,88.9 556.0,86.3 558.2,83.5 560.3,80.7 562.5,77.9 564.7,75.1 566.8,72.3 569.0,69.5 571.2,66.9 573.3,64.4 575.5,62.0 577.7,59.8 579.8,57.8 582.0,56.0 584.2,54.5 586.3,53.2 588.5,52.2 590.7,51.4 592.8,51.0 595.0,50.8 597.2,51.0 599.3,51.4 601.5,52.2 603.7,53.2 605.8,54.5 608.0,56.0 610.2,57.8 612.3,59.8 614.5,62.0 616.7,64.4 618.8,66.9 621.0,69.5 623.2,72.3 625.3,75.1 627.5,77.9 629.7,80.7 631.8,83.5 634.0,86.3 636.2,88.9 638.3,91.5 640.5,93.8 642.7,96.0 644.8,98.0 647.0,99.8 649.2,101.4 651.3,102.7 653.5,103.7 655.7,104.4 657.8,104.9 660.0,105.0" fill="none" stroke="#d9822b" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="530.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="600">Resistor on AC</text>
+<text x="530.0" y="200.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">p = i²R is never negative: it only takes</text>
+</svg>
+', 5) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec1-resistor'), 1, 'The resistor', '## Ohm''s law
 
-A resistor opposes the flow of current and turns electrical energy into heat. For a linear resistor (passive sign convention):
+Push water through a long, narrow pipe and the pipe "fights back": you need more pressure to get the same flow. A **resistor** does the same to charge. It opposes the flow of current, and the energy spent in pushing the charge through it turns into heat.
 
-$$v = R\,i$$
+Why heat? In a metal, the free electrons are pushed along by the voltage, but they keep bumping into the vibrating atoms of the metal. Each bump passes some of their energy to the atoms, which vibrate harder: the metal gets hot. Because of these bumps the charge does not speed up without limit; it settles at a steady drift speed. A bigger push (voltage) gives a proportionally bigger drift speed, so a proportionally bigger current. This is what Georg Ohm found by experiment: for a metal at a fixed temperature, the current is proportional to the voltage.
 
-$$i = G\,v, \quad G = \frac{1}{R}$$
+```definition
+**Ohm''s law** (passive sign convention):
+$$v = R\,i \qquad\text{or}\qquad i = G\,v,\quad G = \frac{1}{R}$$
+- $R$ = **resistance**, unit ohm (Ω). $1\ \Omega = 1$ V/A.
+- $G$ = **conductance**, unit siemens (S). (Old name: mho, ℧.) It says how **easily** current flows.
+```
 
-- $R$ = resistance, unit ohm (Ω).
-- $G$ = conductance, unit siemens (S). (Old name: mho, ℧.)
+Ohm''s law is a law of **experiment**, not a law of nature like conservation of charge. It holds for metals at constant temperature. It fails for a diode, a gas discharge or a hot lamp filament (lesson 3 called these non-linear).
 
-Two extreme cases:
+On a graph of $v$ against $i$, a linear resistor is a straight line through the origin with **slope $R$**. A steeper line is a bigger resistance. Two extreme cases are worth naming:
 
-- **Short circuit:** $R = 0$. Voltage across it is 0 whatever the current.
-- **Open circuit:** $R = \infty$ (or $G = 0$). Current through it is 0 whatever the voltage.
-
-The v–i graph of a linear resistor is a straight line through the origin with slope $R$ (on a $v$ vs $i$ plot).
+```remember
+- **Short circuit:** $R = 0$. Voltage across it is 0 whatever the current. (A perfect wire.)
+- **Open circuit:** $R = \infty$ (or $G = 0$). Current through it is 0 whatever the voltage. (A cut wire.)
+```
 
 ## What decides the resistance
 
-$$R = \rho\,\frac{l}{A}$$
+A resistor''s value comes from three things: its **length**, its **thickness** and its **material**. We can find how each one acts by building wires from identical pieces, with no new law at all.
 
-- $l$ = length of the conductor, $A$ = area of cross-section, $\rho$ = resistivity (Ω·m), a property of the material.
+Take one piece of wire, length $l$ and cross-section area $A$. Call its resistance $R$.
+
+- **Two pieces end to end** (length $2l$): the current must go through the first piece and then the second. That is **series**, so the resistances add: $R + R = 2R$. Double the length, double the resistance.
+- **Two pieces side by side** (area $2A$): the current now has two equal paths. That is **parallel**: each path carries half the current for the same voltage, so the resistance is $R/2$. Double the area, half the resistance.
+
+![Two equal pieces end to end make 2R (series); two side by side make R/2 (parallel). So R grows with length and falls with area](fig:c1-wire-rl)
+
+So $R$ goes up in step with $l$ and down in step with $A$. The number that turns "$l/A$" into ohms depends only on the material. It is called the **resistivity** $\rho$:
+
+```formula
+$$R = \rho\,\frac{l}{A}$$
+- $l$ = length (m), $A$ = area of cross-section (m²), $\rho$ = **resistivity** (Ω·m), a property of the material.
 - Longer wire ⇒ more resistance. Thicker wire ⇒ less resistance.
-- Copper $\rho \approx 1.7\times10^{-8}$ Ω·m (good conductor). Insulators have $\rho$ around $10^{10}$ to $10^{16}$ Ω·m.
+- Copper $\rho \approx 1.7\times10^{-8}$ Ω·m (good conductor). Nichrome (heater wire) $\approx 10^{-6}$ Ω·m. Insulators $10^{10}$ to $10^{16}$ Ω·m.
+```
+
+The meaning of $\rho$: it is the resistance of a cube of the material 1 m long with 1 m² cross-section, since then $R = \rho\times1/1 = \rho$.
+
+```example Length of heater wire
+:::given
+Nichrome wire, $\given{\rho = 10^{-6}\ \Omega\text{m}}$, diameter $\given{d = 0.5\ \text{mm}}$. We want $\given{R = 20\ \Omega}$.
+:::find
+The length $l$ needed.
+:::step Area of a circle $= \pi d^2/4$; $d = 0.5\times10^{-3}$ m, so $d^2$
+$0.25\times10^{-6}$ m²
+:::step Multiply by $\pi$
+$3.1416\times0.25\times10^{-6} = 0.7854\times10^{-6}$
+:::step Divide by 4
+$A = 0.1963\times10^{-6}$ m²
+:::step Rearrange $R = \rho l/A$ to $l = RA/\rho$
+$l = \dfrac{20\times0.1963\times10^{-6}}{10^{-6}}$
+:::step The $10^{-6}$ cancels
+$l = 20\times0.1963 = 3.93$ m
+:::answer
+$\ans{l \approx 3.9\ \text{m}}$. Sense check: nichrome has about 60 times the resistivity of copper, which is why a few metres of thin wire already give 20 Ω.
+```
 
 ### Conductor resistance and insulation resistance of a cable
 
-A cable has two very different resistances:
+A cable has two very different resistances, and they behave in **opposite** ways with length.
 
-1. **Conductor resistance**: along the length of the core. It is in **series** along the length, so it **increases** with length ($R \propto l$).
-2. **Insulation resistance**: the leakage path from core to sheath, **across** the insulation (radially). Every small piece of length gives its own leakage path, and all these paths are side by side, i.e. in **parallel**. So a longer cable has **more parallel paths** and **less** insulation resistance ($R_{ins} \propto 1/l$).
+1. **Conductor resistance:** along the length of the copper core. Cut the cable into thin slices along its length. The load current goes through slice after slice: they are in **series**, so this resistance **increases** with length (just like the "end to end" wire above).
+2. **Insulation resistance:** a tiny leakage current goes from the core to the sheath, **across** the insulation (outwards, radially). Every slice of the cable has its own leakage path, and all these paths connect the same two conductors (core and sheath): they are side by side, i.e. in **parallel**. A longer cable has **more parallel paths**, so **less** insulation resistance: $R_{ins}$ falls as $1/l$.
 
-So when two cables are joined end to end:
+![Along a cable the core current passes slices in series, while the leakage goes across the insulation from every slice in parallel](fig:c1-cable-insulation)
 
+```formula
+When two cables are joined end to end:
 - conductor resistances **add** (series): $R_c = R_{c1} + R_{c2}$
 - insulation resistances combine **in parallel**: $R_{ins} = \dfrac{R_{i1}R_{i2}}{R_{i1}+R_{i2}}$
+```
 
-**Example 1.** Two cables: conductor resistances 0.4 Ω and 0.6 Ω, insulation resistances 300 MΩ and 600 MΩ. Joined: $R_c = 1.0$ Ω, $R_{ins} = \dfrac{300\times600}{900} = 200$ MΩ.
+```example Two cables joined
+:::given
+Cable 1: conductor $\given{0.4\ \Omega}$, insulation $\given{300\ \text{M}\Omega}$. Cable 2: conductor $\given{0.6\ \Omega}$, insulation $\given{600\ \text{M}\Omega}$.
+:::find
+The conductor and insulation resistance of the joined cable.
+:::step Conductor: series
+$R_c = 0.4 + 0.6 = 1.0\ \Omega$
+:::step Insulation: parallel, product
+$300\times600 = 180\,000$
+:::step Sum
+$300 + 600 = 900$
+:::step Product over sum
+$R_{ins} = 180\,000\div900 = 200$ MΩ
+:::answer
+$\ans{R_c = 1.0\ \Omega,\ R_{ins} = 200\ \text{M}\Omega}$. Sense check: the joined cable is longer, so its conductor resistance is more than either, and its insulation resistance is **less** than either ✓.
+```
 
 ## Resistance changes with temperature
 
 ### What happens, in plain words
 
-Heat a copper wire and its resistance goes up. Measure it at a few temperatures and plot $R$ against $T$: over the normal working range the points lie on a **straight line**. So the resistance rises by the **same number of ohms for every 1 °C**.
+Heat a copper wire and its resistance goes up: the atoms vibrate harder, so the electrons bump into them more often. Measure it at a few temperatures and plot $R$ against $T$: over the normal working range the points lie on a **straight line**. So the resistance rises by the **same number of ohms for every 1 °C**.
 
 Look at one copper coil:
 
@@ -443,367 +1475,965 @@ Look at one copper coil:
 
 Every 1 °C adds **0.04 Ω**. That is the whole idea. Everything below just writes it as a formula.
 
-### The temperature coefficient $\alpha$
+![R against T for the coil: a straight line rising 0.04 ohm per degree; extended downwards it reaches zero at -230 degrees C](fig:c1-rt-line)
 
-We do not quote "0.04 Ω per °C", because that depends on the size of the coil (a coil of 100 Ω would rise 0.4 Ω per °C). Instead we compare the rise with the resistance at a chosen starting (reference) temperature:
+### The temperature coefficient α
 
-$$\alpha_{ref} = \frac{\text{rise in resistance per °C}}{\text{resistance at the reference temperature}}$$
+We do not quote "0.04 Ω per °C", because that depends on the size of the coil: a coil of 100 Ω of the same copper would rise 0.4 Ω per °C. Instead we compare the rise with the resistance at a chosen starting (reference) temperature. This gives a number that depends only on the material:
+
+```definition
+**Temperature coefficient of resistance** at a reference temperature $T_{ref}$:
+$$\alpha_{ref} = \frac{\text{rise in resistance per °C}}{\text{resistance at } T_{ref}} \qquad (\text{unit: per °C})$$
+```
 
 For the coil above, with 20 °C as reference: $\alpha_{20} = \dfrac{0.04}{10} = 0.004$ /°C. In words: **each 1 °C rise adds 0.4 % of the 20 °C resistance**.
 
-Now the formula follows directly. Rise from $T_{ref}$ to $T$ is $(T - T_{ref})$ degrees; each degree adds $\alpha_{ref}R_{ref}$ ohms:
+Now the formula follows directly. From $T_{ref}$ to $T$ the rise is $(T - T_{ref})$ degrees. Each degree adds $\alpha_{ref}R_{ref}$ ohms. So
 
-$$R_T = R_{ref} + \alpha_{ref}R_{ref}(T - T_{ref}) = R_{ref}\,[\,1 + \alpha_{ref}\,(T - T_{ref})\,]$$
+$$R_T = R_{ref} + \alpha_{ref}R_{ref}(T - T_{ref})$$
 
-Check with the table: $R_{70} = 10[1 + 0.004 \times 50] = 10 \times 1.2 = 12$ Ω. ✓
+Take $R_{ref}$ out as a common factor:
 
-Sign of $\alpha$:
+```formula
+$$R_T = R_{ref}\,[\,1 + \alpha_{ref}\,(T - T_{ref})\,]$$
+$R_T$ = resistance at temperature $T$; $R_{ref}$ = resistance at the reference $T_{ref}$; $\alpha_{ref}$ = coefficient **at that reference**.
+```
 
-- Metals: $\alpha > 0$ (copper ≈ 0.0039 /°C at 20 °C).
-- Carbon, semiconductors, electrolytes, insulators: $\alpha < 0$ (resistance falls when hot).
-- Alloys like manganin and constantan: $\alpha \approx 0$. That is why standard resistors are made from them: **high resistivity** (so a small coil gives a big resistance) and **very low temperature coefficient** (so the value stays fixed).
+Check with the table: $R_{70} = 10[1 + 0.004 \times 50] = 10 \times 1.2 = 12$ Ω ✓.
 
-### Why $\alpha$ depends on the reference temperature
+The sign of $\alpha$:
+
+```remember
+- Metals: $\alpha > 0$ (copper ≈ 0.0039 /°C at 20 °C, i.e. $1/\alpha_0 \approx 234.5$).
+- Carbon, semiconductors, electrolytes, insulators: $\alpha < 0$ (resistance **falls** when hot).
+- Alloys like manganin and constantan: $\alpha \approx 0$. That is why standard resistors are made from them: **high resistivity** (a small coil gives a big resistance) and **very low temperature coefficient** (the value stays fixed).
+```
+
+### The coefficient depends on the reference temperature
 
 The rise per °C (0.04 Ω for our coil) is fixed. But $\alpha$ divides it by the resistance **at the reference**, and that resistance is different at different references:
 
-- reference 20 °C: $\alpha_{20} = 0.04/10 = 0.004$
-- reference 70 °C: $\alpha_{70} = 0.04/12 = 0.00333$
+- reference 20 °C: $\alpha_{20} = 0.04/10 = 0.004$ /°C
+- reference 70 °C: $\alpha_{70} = 0.04/12 = 0.00333$ /°C
 
-Same coil, same line, two different $\alpha$s. A higher reference temperature means a bigger resistance underneath, so a **smaller** $\alpha$. So $\alpha$ is always stated **at** a temperature: $\alpha_0$ at 0 °C, $\alpha_{20}$ at 20 °C, and so on. When an exam gives two readings and asks for "the temperature coefficient" without naming a reference, give $\alpha_0$ (at 0 °C).
+Same coil, same straight line, two different $\alpha$s. A higher reference temperature means a bigger resistance underneath, so a **smaller** $\alpha$. So $\alpha$ is always stated **at** a temperature: $\alpha_0$ at 0 °C, $\alpha_{20}$ at 20 °C, and so on. When an exam gives two readings and asks for "the temperature coefficient" without naming a reference, give $\alpha_0$ (at 0 °C).
 
 ### The no-calculator trick: the "zero point" of the line
 
-Extend the straight line downwards. Our coil loses 0.04 Ω per °C going down, so from 10 Ω at 20 °C it reaches **zero** after $10/0.04 = 250$ °C, i.e. at $20 - 250 = -230$ °C. Call this temperature $-T_z$ (here $T_z = 230$).
+Extend the straight line downwards. Our coil loses 0.04 Ω per °C going down, so from 10 Ω at 20 °C it reaches **zero** after $10/0.04 = 250$ degrees, i.e. at $20 - 250 = -230$ °C. Call this temperature $-T_z$ (here $T_z = 230$). (Real copper does not truly reach zero there; the straight line is only a handy picture.)
 
-Now look at $\alpha$ again: $\alpha_{ref}$ = (rise per °C) ÷ (resistance at ref), and (resistance at ref) = (rise per °C) × (degrees from the zero point to ref). So
+Now look at $\alpha$ again. $\alpha_{ref}$ = (rise per °C) ÷ (resistance at ref). And the resistance at ref = (rise per °C) × (number of degrees from the zero point up to ref) $= (\text{rise per °C})\times(T_{ref} + T_z)$. The "rise per °C" cancels:
 
-$$\alpha_{ref} = \frac{1}{T_{ref} + T_z} \qquad\text{or}\qquad \frac{1}{\alpha_{ref}} = T_{ref} + T_z$$
+$$\alpha_{ref} = \frac{1}{T_{ref} + T_z}$$
 
-Check: $1/\alpha_{20} = 20 + 230 = 250$ ⇒ $\alpha_{20} = 1/250 = 0.004$ ✓; $1/\alpha_{70} = 300$ ⇒ $\alpha_{70} = 0.00333$ ✓.
+Check: $1/\alpha_{20} = 20 + 230 = 250$ ⇒ $\alpha_{20} = 0.004$ ✓; $1/\alpha_{70} = 70 + 230 = 300$ ⇒ $\alpha_{70} = 0.00333$ ✓.
 
 So **$1/\alpha$ simply goes up by 1 for every 1 °C you move the reference up**:
 
-$$\frac{1}{\alpha_{T_1}} = \frac{1}{\alpha_0} + T_1$$
-
-(This is the same as the textbook form $\alpha_{T_1} = \dfrac{\alpha_0}{1 + \alpha_0T_1}$, but much easier to use without a calculator.) For copper, $1/\alpha_0 \approx 234.5$, so copper''s line hits zero at about −234.5 °C.
+```formula
+$$\frac{1}{\alpha_{T_1}} = \frac{1}{\alpha_0} + T_1 \qquad\text{(same as the textbook form } \alpha_{T_1} = \frac{\alpha_0}{1 + \alpha_0T_1}\text{)}$$
+$1/\alpha$ at any reference = the number of degrees between that reference and the zero point of the line. For copper, $1/\alpha_0 \approx 234.5$.
+```
 
 ### Hot and cold resistance of a lamp
 
-A lamp filament (tungsten) runs at about 2500 °C. Its hot resistance is roughly 10–15 times its cold (room-temperature) resistance. This is why a lamp draws a big current for an instant when switched on.
+A lamp filament (tungsten) runs at about 2500 °C. Its hot resistance is roughly 10–15 times its cold (room-temperature) resistance. This is why a lamp draws a big current for an instant when switched on, and why lamps usually fail at the moment of switching on.
 
-- The rating "60 W, 240 V" tells us the **hot** resistance: $R_{hot} = V^2/P$.
+- The rating "60 W, 240 V" tells us the **hot** resistance, because the rating is what happens when the lamp is glowing: $R_{hot} = V^2/P$ (derived below under *Ratings*).
 - If you know the cold resistance and $\alpha$, you can find the filament temperature from $R_T = R_{ref}[1 + \alpha_{ref}(T - T_{ref})]$.
 
-**Example 2.** A lamp is rated 60 W, 240 V. Its resistance at 20 °C is 80 Ω and $\alpha_{20} = 5\times10^{-3}$ /°C. Find the filament temperature.
+```example Filament temperature
+:::given
+A lamp is rated $\given{60\ \text{W}, 240\ \text{V}}$. Its resistance at 20 °C is $\given{80\ \Omega}$ and $\given{\alpha_{20} = 5\times10^{-3}}$ /°C.
+:::find
+The filament temperature when it glows.
+:::step Hot resistance from the rating: $R_{hot} = V^2/P$; $240^2$
+$57\,600$
+:::step Divide by 60
+$R_{hot} = 57\,600\div60 = 960\ \Omega$
+:::step Put it in $R_T = R_{20}[1 + \alpha_{20}(T - 20)]$
+$960 = 80\,[1 + 0.005(T - 20)]$
+:::step Divide both sides by 80
+$12 = 1 + 0.005(T - 20)$
+:::step Take 1 to the left
+$11 = 0.005(T - 20)$
+:::step Divide by 0.005 (same as multiplying by 200)
+$T - 20 = 11\times200 = 2200$
+:::step Add 20
+$T = 2220$ °C
+:::answer
+$\ans{T \approx 2220\ ^\circ\text{C}}$. Sense check: the resistance became 12 times, i.e. it **rose by 11 times** $R_{20}$. Each °C adds 0.5 % $= 1/200$ of $R_{20}$, so we need $11\times200 = 2200$ °C of rise ✓.
+```
 
-1. Hot resistance from the rating: $R_{hot} = \dfrac{240^2}{60} = \dfrac{57600}{60} = 960$ Ω.
-2. Put it in the formula: $960 = 80\,[1 + 0.005(T - 20)]$.
-3. Divide both sides by 80: $12 = 1 + 0.005(T - 20)$.
-4. Take 1 to the left: $11 = 0.005(T - 20)$.
-5. Divide by 0.005 (same as multiplying by 200): $T - 20 = 11 \times 200 = 2200$.
-6. $T = 2220$ °C.
+```example Temperature coefficient from two readings
+:::given
+A resistor reads $\given{50\ \Omega}$ at 25 °C and $\given{57.2\ \Omega}$ at 70 °C.
+:::find
+Its temperature coefficient (a) at 25 °C, (b) at 0 °C.
+:::step Temperature rise
+$70 - 25 = 45$ °C
+:::step Resistance rise
+$57.2 - 50 = 7.2\ \Omega$
+:::step Rise per °C (no calculator: $7.2/45 = 72/450 = 8/50$)
+$7.2\div45 = 0.16\ \Omega$ per °C
+:::step (a) Divide by the resistance at 25 °C
+$\alpha_{25} = 0.16\div50 = 0.0032 = \dfrac{1}{312.5}$ /°C
+:::step (b) Resistance at 0 °C: go down 25 degrees, each removes 0.16 Ω
+$R_0 = 50 - 25\times0.16 = 50 - 4 = 46\ \Omega$
+:::step Divide the same rise per °C by $R_0$
+$\alpha_0 = 0.16\div46 = \dfrac{16}{4600} = \dfrac{1}{287.5}$ /°C
+:::step Check with the trick $1/\alpha_{25} = 1/\alpha_0 + 25$
+$287.5 + 25 = 312.5$ ✓
+:::answer
+$\ans{\alpha_{25} = 0.0032\ /^\circ\text{C},\ \alpha_0 = 1/287.5 \approx 0.00348\ /^\circ\text{C}}$.
+Why they differ: both use the same 0.16 Ω per °C, but (a) divides by 50 Ω and (b) by 46 Ω. A smaller resistance underneath gives a bigger $\alpha$, so $\alpha_0 > \alpha_{25}$.
+Second check: $R_{70} = 46[1 + 70/287.5] = 46 + 46\times70/287.5 = 46 + 11.2 = 57.2\ \Omega$ ✓.
+```
 
-Quick sense check: the resistance became 12 times, i.e. it **rose by 11 times** $R_{20}$. Each °C adds 0.5 % = 1/200 of $R_{20}$, so we need $11 \times 200 = 2200$ °C of rise.
+**The same answer by the formula only (the way most books show it).** Write both readings with 0 °C as reference: $50 = R_0(1 + 25\alpha_0)$ and $57.2 = R_0(1 + 70\alpha_0)$. Divide the second by the first ($R_0$ cancels): $\dfrac{57.2}{50} = \dfrac{1 + 70\alpha_0}{1 + 25\alpha_0}$. Cross-multiply: $57.2 + 1430\,\alpha_0 = 50 + 3500\,\alpha_0$ (since $57.2\times25 = 1430$ and $50\times70 = 3500$). Collect: $7.2 = 2070\,\alpha_0$, so $\alpha_0 = 7.2/2070 = 1/287.5$. Both ways agree; the "ohms per °C first" way is quicker and safer in the exam.
 
-**Example 3.** A resistor reads 50 Ω at 25 °C and 57.2 Ω at 70 °C. Find its temperature coefficient (a) at 25 °C, (b) at 0 °C.
+### Resistance from field and current density
 
-*Step 1: the rise per °C.* From 25 °C to 70 °C is a 45 °C rise, and the resistance rose by $57.2 - 50 = 7.2$ Ω. So each °C adds
+Some questions describe what happens **inside** the conductor instead of giving $V$ and $I$. Three quantities appear there.
 
-$$\frac{7.2}{45} = 0.16 \text{ Ω per °C}$$
+```definition
+- **Electric field** $E$ (V/m): how much voltage drops **per metre** along the conductor. A 2 m wire with 10 V across it has $E = 10/2 = 5$ V/m. So $V = E\,l$.
+- **Current density** $J$ (A/m²): how much current flows **through each square metre** of the cross-section. A wire of area $2\ \text{mm}^2 = 2\times10^{-6}$ m² carrying 4 A has $J = 4/(2\times10^{-6}) = 2\times10^6$ A/m². So $I = J\,A$.
+- **Conductivity** $\sigma$ (S/m): how easily the material lets current flow; $\sigma = 1/\rho$. Copper: $\sigma \approx 5.8\times10^7$ S/m.
+```
 
-(Without a calculator: $7.2/45 = 72/450 = 8/50 = 0.16$.)
+**Ohm''s law at a point.** A stronger field pushes more current through each square metre, and a better conductor carries more. So $J = \sigma E$. This is just Ohm''s law written for one tiny cube of the material.
 
-*(a) Reference 25 °C.* Divide the rise per °C by the resistance at 25 °C:
+![A conductor of length l and area A: E = V/l along it, J = I/A through it, and J = sigma E inside](fig:c1-field-density)
 
-$$\alpha_{25} = \frac{0.16}{50} = 0.0032 = \frac{1}{312.5} \text{ /°C}$$
-
-*(b) Reference 0 °C.* First we need the resistance at 0 °C. Going **down** from 25 °C to 0 °C is 25 degrees, and each degree removes 0.16 Ω:
-
-$$R_0 = 50 - 25 \times 0.16 = 50 - 4 = 46 \text{ Ω}$$
-
-Now divide the same rise per °C by this resistance:
-
-$$\alpha_0 = \frac{0.16}{46} = \frac{16}{4600} = \frac{1}{287.5} \text{ /°C}$$
-
-*Check with the trick:* $1/\alpha_{25} = 1/\alpha_0 + 25$ ⇒ $312.5 = 287.5 + 25$ ✓. (Also: $R_{70} = 46[1 + 70/287.5] = 46 + 11.2 = 57.2$ Ω ✓.)
-
-*Why the two answers differ:* both use the same 0.16 Ω per °C, but (a) divides by 50 Ω and (b) by 46 Ω. A smaller resistance underneath gives a bigger $\alpha$, so $\alpha_0 > \alpha_{25}$.
-
-*The same answer by the formula only (the way most books show it).* Write both readings with 0 °C as reference: $50 = R_0(1 + 25\alpha_0)$ and $57.2 = R_0(1 + 70\alpha_0)$. Divide the second by the first ($R_0$ cancels):
-
-$$\frac{57.2}{50} = \frac{1 + 70\alpha_0}{1 + 25\alpha_0}$$
-
-Cross-multiply: $57.2\,(1 + 25\alpha_0) = 50\,(1 + 70\alpha_0)$.
-Open the brackets: $57.2 + 1430\,\alpha_0 = 50 + 3500\,\alpha_0$ (since $57.2 \times 25 = 1430$ and $50 \times 70 = 3500$).
-Collect: $57.2 - 50 = 3500\,\alpha_0 - 1430\,\alpha_0$ ⇒ $7.2 = 2070\,\alpha_0$.
-So $\alpha_0 = \dfrac{7.2}{2070} = \dfrac{1}{287.5}$ (because $2070 \div 7.2 = 287.5$).
-
-Both ways give the same answer; the step-by-step way (find the ohms per °C first) is quicker and safer in the exam.
-
-### Resistance from electric field and current density
-
-Some questions describe what happens **inside** the conductor instead of giving $V$ and $I$. Three new quantities appear there. Here is what each one means.
-
-- **Electric field $E$** (unit V/m): how much voltage drops **per metre** along the conductor. A 2 m wire with 10 V across it has $E = 10/2 = 5$ V/m. So for a wire of length $l$:
-
-$$V = E\,l$$
-
-- **Current density $J$** (unit A/m²): how much current flows **through each square metre** of the cross-section. A wire of area 2 mm² $= 2\times10^{-6}$ m² carrying 4 A has $J = 4/(2\times10^{-6}) = 2\times10^{6}$ A/m². So for a wire of area $A$:
-
-$$I = J\,A$$
-
-- **Conductivity $\sigma$** (unit S/m): how easily the material lets current flow. It is simply the reciprocal of resistivity: $\sigma = 1/\rho$. Copper: $\sigma \approx 5.8\times10^{7}$ S/m.
-
-**Ohm''s law at a point.** A stronger field pushes more current through each square metre, and a better conductor carries more. So
-
-$$J = \sigma E$$
-
-This is just Ohm''s law ($I = V/R$) written for one tiny piece of the material.
-
-**Putting it together.** Divide $V$ by $I$:
+Now divide $V$ by $I$, one step at a time:
 
 1. $R = \dfrac{V}{I} = \dfrac{E\,l}{J\,A}$
 2. Put $J = \sigma E$: $R = \dfrac{E\,l}{\sigma E\,A}$
 3. $E$ cancels: $R = \dfrac{l}{\sigma A}$
-4. Since $\sigma = 1/\rho$: $R = \rho\,\dfrac{l}{A}$, the same formula we started this section with.
+4. Since $\sigma = 1/\rho$: $R = \rho\,\dfrac{l}{A}$: the same formula we built from pieces of wire.
 
-**Example (field and density).** A wire 4 m long and 1 mm² in area has 2 V across it and carries 10 A.
+```formula
+$$J = \sigma E, \qquad R = \frac{E\,l}{J\,A} = \frac{l}{\sigma A} = \rho\frac{l}{A}$$
+```
 
-1. $E = V/l = 2/4 = 0.5$ V/m.
-2. $J = I/A = 10/(1\times10^{-6}) = 10^{7}$ A/m².
-3. $\sigma = J/E = 10^{7}/0.5 = 2\times10^{7}$ S/m, so $\rho = 1/\sigma = 5\times10^{-8}$ Ω·m.
-4. Check: $R = V/I = 2/10 = 0.2$ Ω, and $\rho l/A = 5\times10^{-8}\times4/10^{-6} = 0.2$ Ω ✓.
+```example Field and density
+:::given
+A wire $\given{4\ \text{m}}$ long and $\given{1\ \text{mm}^2}$ in area has $\given{2\ \text{V}}$ across it and carries $\given{10\ \text{A}}$.
+:::find
+$E$, $J$, $\sigma$ and $\rho$; check $R$.
+:::step $E = V/l$
+$2\div4 = 0.5$ V/m
+:::step $J = I/A$, with $A = 10^{-6}$ m²
+$10\div10^{-6} = 10^7$ A/m²
+:::step $\sigma = J/E$
+$10^7\div0.5 = 2\times10^7$ S/m
+:::step $\rho = 1/\sigma$
+$1\div(2\times10^7) = 5\times10^{-8}\ \Omega$m
+:::step Check: $V/I$
+$2\div10 = 0.2\ \Omega$
+:::step Check: $\rho l/A = 5\times10^{-8}\times4\div10^{-6}$
+$20\times10^{-8}\div10^{-6} = 0.2\ \Omega$ ✓
+:::answer
+$\ans{E = 0.5\ \text{V/m},\ J = 10^7\ \text{A/m}^2,\ \sigma = 2\times10^7\ \text{S/m},\ \rho = 5\times10^{-8}\ \Omega\text{m}}$.
+```
 
 ## Power in a resistor
 
+Start from $p = vi$ (lesson 2) and use Ohm''s law to replace one of the two:
+
+- put $v = iR$: $\;p = (iR)\,i = i^2R$
+- put $i = v/R$: $\;p = v\,(v/R) = v^2/R$
+
+```formula
 $$p = v\,i = i^2R = \frac{v^2}{R}$$
-
 All three forms give the same answer. Choose the one that uses what you know:
+- same **current** (series) ⇒ use $i^2R$ ⇒ power grows with $R$
+- same **voltage** (parallel) ⇒ use $v^2/R$ ⇒ power falls as $R$ grows
+```
 
-- same **current** (series) ⇒ use $i^2R$ ⇒ power ∝ $R$
-- same **voltage** (parallel) ⇒ use $v^2/R$ ⇒ power ∝ $1/R$
-
-Since $i^2R \ge 0$ always, a resistor **always absorbs** power. It can never deliver.
+Since $i^2 \ge 0$ and $R > 0$, $i^2R \ge 0$ always: **a resistor always absorbs** power. It can never deliver.
 
 ### Ratings of lamps and heaters
 
-A rating "$P_r$ watts, $V_r$ volts" means: at $V_r$ the device takes $P_r$. So its resistance is
+A rating "$P_r$ watts, $V_r$ volts" means: **at $V_r$ the device takes $P_r$**. Put this into $P = V^2/R$ and solve for $R$:
 
+```formula
 $$R = \frac{V_r^2}{P_r}$$
+Unless told otherwise, take this resistance as constant (ignore its change with temperature).
+**Lower** wattage rating (same voltage) ⇒ **higher** resistance.
+```
 
-Unless told otherwise, we take this resistance as constant (we ignore the change with temperature).
+A 40 W, 230 V lamp has $R = 52\,900/40 = 1322$ Ω; a 100 W, 230 V lamp has $R = 52\,900/100 = 529$ Ω. The "weaker" lamp has the bigger resistance: it lets less current through at the same voltage.
 
-- **Lower** wattage rating ⇒ **higher** resistance. A 40 W, 230 V lamp has $R = 1322$ Ω; a 100 W, 230 V lamp has $R = 529$ Ω.
+### Lamps in series
 
-**Lamps in series** (same current, power $= i^2R$): the lamp with the **higher resistance** (the **lower** wattage rating) gets more power and **glows brighter**. Also, the total power drawn is **less** than either rating, because the total resistance is larger.
+In series both lamps carry the same current, so use $p = i^2R$: the lamp with the **higher resistance**, i.e. the **lower** wattage rating, gets more power and **glows brighter**. Also, the total resistance is larger than either lamp''s, so the current is smaller than either lamp''s rated current, and the total power drawn is **less** than either rating.
 
-**Lamps in parallel** (same voltage, power $= v^2/R$): each gets its rated voltage, so each gives its rated power; the higher wattage lamp is brighter.
+In parallel each lamp gets its rated voltage, so each gives its rated power: the higher-wattage lamp is brighter, as you would expect.
 
-**Example 4.** A 25 W, 230 V lamp and a 100 W, 230 V lamp are in series across 230 V. $R_1 = 230^2/25 = 2116$ Ω, $R_2 = 230^2/100 = 529$ Ω. Current $= 230/2645 = 0.087$ A. $P_1 = 0.087^2\times2116 = 16$ W, $P_2 = 4$ W. The **25 W lamp glows brighter**. Total $= 20$ W, less than either rating.
+![Two lamps in series: the 25 W lamp (bigger R) gets 16 W and the 100 W lamp only 4 W. In parallel each gets its rated power](fig:c1-lamps-series)
 
-**Example 5.** How many 120 W, 240 V heaters in series take the same total power from 240 V as one 40 W, 240 V heater?
-Equal power from the same supply needs equal total resistance. One 40 W heater: $240^2/40 = 1440$ Ω. Each 120 W heater: $240^2/120 = 480$ Ω. So $n\times480 = 1440$ ⇒ $n = 3$.
+```example Two lamps in series
+:::given
+A $\given{25\ \text{W}, 230\ \text{V}}$ lamp and a $\given{100\ \text{W}, 230\ \text{V}}$ lamp in series across 230 V.
+:::find
+The power in each lamp, and which glows brighter.
+:::step $230^2$
+$52\,900$
+:::step $R_1 = 52\,900\div25$
+$2116\ \Omega$
+:::step $R_2 = 52\,900\div100$
+$529\ \Omega$
+:::step Ratio of resistances
+$2116\div529 = 4$
+:::step Same current, so the 230 V splits in the ratio 4 : 1; one share $= 230\div5$
+$46$ V
+:::step Voltages
+$V_1 = 4\times46 = 184$ V, $V_2 = 46$ V
+:::step $P_1 = V_1^2/R_1 = 184^2\div2116 = 33\,856\div2116$
+$16$ W
+:::step $P_2 = V_2^2/R_2 = 46^2\div529 = 2116\div529$
+$4$ W
+:::answer
+$\ans{P_{25\text{ W lamp}} = 16\ \text{W},\ P_{100\text{ W lamp}} = 4\ \text{W}}$: the **25 W lamp glows brighter**. Total $= 20$ W, less than either rating ✓.
+```
+
+```example How many heaters in series?
+:::given
+Heaters rated $\given{120\ \text{W}, 240\ \text{V}}$, and one heater rated $\given{40\ \text{W}, 240\ \text{V}}$, all on a 240 V supply.
+:::find
+How many 120 W heaters in series take the same total power as one 40 W heater.
+:::step Same supply voltage and same power ⇒ same total resistance (since $P = V^2/R$). One 40 W heater: $240^2\div40$
+$57\,600\div40 = 1440\ \Omega$
+:::step Each 120 W heater: $57\,600\div120$
+$480\ \Omega$
+:::step Series resistances add: $n\times480 = 1440$
+$n = 1440\div480 = 3$
+:::answer
+$\ans{n = 3}$. Sense check: three in series share 240 V, 80 V each; each then takes $(1/3)^2 = 1/9$ of 120 W $= 13.3$ W; three of them $= 40$ W ✓.
+```
 
 ### Power when the current changes with time
 
-The formula $p = i^2R$ works at every instant. If $i = I_m\sin\omega t$:
+The formula $p = i^2R$ works at **every instant**, whatever the shape of the current. If $i = I_m\sin\omega t$ ($I_m$ = peak current, $\omega$ = angular frequency in rad/s):
 
-$$v = R I_m \sin\omega t$$
+$$v = R I_m \sin\omega t, \qquad p = v\,i = R I_m^2 \sin^2\omega t$$
 
-$$p = R I_m^2 \sin^2\omega t$$
+Now use $\sin^2 x = \tfrac12(1 - \cos2x)$:
 
-The power is never negative; it pulses between 0 and $RI_m^2$ at twice the supply frequency. Its average is $\tfrac12 RI_m^2$ (you will see this again as the RMS idea in the AC power chapter).
+$$p = \tfrac12 RI_m^2 - \tfrac12 RI_m^2\cos 2\omega t$$
 
-**Example 6.** $i = 3\sin 100t$ A in a 4 Ω resistor: $v = 12\sin 100t$ V, $p = 36\sin^2 100t$ W.
+Read it: a steady part $\tfrac12RI_m^2$ plus a part that swings at **twice** the frequency and averages to zero.
 
-## Resistors in series and in parallel (only what you need now)
+![For a sine current, the power i squared R pulses between 0 and R Im squared at twice the frequency, with average half R Im squared](fig:c1-sin-power)
 
-You will study network reduction fully in Chapter 2. For now:
+```formula
+For $i = I_m\sin\omega t$ in $R$: $\;p = RI_m^2\sin^2\omega t$, never negative, pulsing between 0 and $RI_m^2$ at **twice** the supply frequency, with **average** $\tfrac12 RI_m^2$.
+(This is the RMS idea of the AC power chapter.)
+```
 
-- **Series** (same current): $R_{eq} = R_1 + R_2 + \dots$
-- **Parallel** (same voltage): $\dfrac{1}{R_{eq}} = \dfrac{1}{R_1} + \dfrac{1}{R_2} + \dots$; for two, $R_{eq} = \dfrac{R_1R_2}{R_1+R_2}$
+```example Voltage and power for a sine current
+:::given
+$\given{i = 3\sin 100t}$ A in a $\given{4\ \Omega}$ resistor.
+:::find
+$v(t)$, $p(t)$ and the average power.
+:::step $v = Ri$
+$v = 4\times3\sin100t = 12\sin100t$ V
+:::step $p = vi$
+$p = 12\times3\sin^2 100t = 36\sin^2100t$ W
+:::step Average of $\sin^2$ is $\tfrac12$
+$P_{avg} = 36\times\tfrac12 = 18$ W
+:::answer
+$\ans{v = 12\sin100t\ \text{V},\ p = 36\sin^2 100t\ \text{W},\ P_{avg} = 18\ \text{W}}$. The power repeats at $200$ rad/s, twice the current''s 100 rad/s.
+```
 
-## Non-linear resistors: how to solve
+## Resistors in series and in parallel
 
-A non-linear resistor has a curved v–i rule, for example $V = kI^2$, or a resistance that depends on current, $R = a + bI$. Ohm''s law with a fixed $R$ cannot be used. The method:
+You will study network reduction fully in Chapter 2. Here is what you need now, with the reason.
 
-1. Write the equation of the **rest of the circuit**: for a source $E$ with internal resistance $r$, the terminal voltage is $V = E - Ir$ (the **load line**).
+- **Series** (same current $i$): the voltages add, $v = iR_1 + iR_2 + \dots = i(R_1 + R_2 + \dots)$. So the whole string acts as one resistor:
+- **Parallel** (same voltage $v$): the currents add, $i = v/R_1 + v/R_2 + \dots = v(1/R_1 + 1/R_2 + \dots)$. So conductances add.
+
+```formula
+- Series: $R_{eq} = R_1 + R_2 + \dots$
+- Parallel: $\dfrac{1}{R_{eq}} = \dfrac{1}{R_1} + \dfrac{1}{R_2} + \dots$ (i.e. $G_{eq} = G_1 + G_2 + \dots$); for two, $R_{eq} = \dfrac{R_1R_2}{R_1+R_2}$ (product over sum).
+```
+
+## Non-linear resistors
+
+A non-linear resistor has a curved v–i rule, for example $V = kI^2$, or a resistance that depends on its own current, $R = a + bI$. Its ratio $V/I$ changes from point to point, so **Ohm''s law with one fixed $R$ cannot be used**. But two facts are still true: the element obeys its own rule, and the rest of the circuit obeys its own rule. The actual current is the one value that satisfies **both** at once.
+
+### Non-linear resistors: how to solve
+
+1. Write the equation of the **rest of the circuit**. For a source $E$ with internal resistance $r$, the terminal voltage is $V = E - Ir$ (the **load line**, lesson 8).
 2. Put the non-linear rule into it.
 3. Solve the equation (often a quadratic).
-4. **Throw away the impossible root**: a passive element must have $V$ and $I$ of the same sign (it absorbs power), and the current cannot exceed what the circuit can drive.
+4. **Throw away the impossible root**: a passive element must have $V$ and $I$ of the same sign (it absorbs power), and the current cannot exceed what the circuit can drive ($E/r$).
 
-**Example 7.** A 6 V source with internal resistance 1 Ω feeds a non-linear resistor with $V = 2I^2$.
-$6 - I\times1 = 2I^2$ ⇒ $2I^2 + I - 6 = 0$ ⇒ $I = \dfrac{-1 \pm \sqrt{1+48}}{4} = \dfrac{-1\pm7}{4}$.
-So $I = 1.5$ A (the other root, $-2$ A, would make the passive element give power: reject).
-$V = 2(1.5)^2 = 4.5$ V, power in the resistor $= 4.5\times1.5 = 6.75$ W.
+**Graphical way:** draw the load line $V = E - Ir$ and the element''s curve on the same axes; the crossing point is the answer. This works even when the curve has no formula (only a measured graph).
 
-**Example 8.** A resistor has $R = (10 + I)$ Ω, where $I$ is its current in amperes. It is connected to 24 V.
-$24 = I(10 + I)$ ⇒ $I^2 + 10I - 24 = 0$ ⇒ $(I + 12)(I - 2) = 0$ ⇒ $I = 2$ A (reject $-12$).
+![The source''s load line V = 6 - I and the element''s curve V = 2I squared cross at I = 1.5 A, V = 4.5 V](fig:c1-nonlinear-loadline)
 
-**Graphical solution:** draw the load line $V = E - Ir$ and the curve of the non-linear element on the same axes; the crossing point is the answer. This works even when the curve has no formula (only a measured graph).
+```example A square-law resistor on a real source
+:::given
+A $\given{6\ \text{V}}$ source with internal resistance $\given{1\ \Omega}$ feeds a non-linear resistor with $\given{V = 2I^2}$.
+:::find
+The current, the voltage and the power in the resistor.
+:::step Rest of the circuit (load line)
+$V = 6 - I\times1$
+:::step Same $V$ in both rules
+$6 - I = 2I^2$
+:::step Bring everything to one side
+$2I^2 + I - 6 = 0$
+:::step Quadratic formula: $I = \dfrac{-1 \pm \sqrt{1 + 4\times2\times6}}{2\times2}$
+$I = \dfrac{-1 \pm \sqrt{49}}{4} = \dfrac{-1 \pm 7}{4}$
+:::step The two roots
+$I = 6/4 = 1.5$ A or $I = -8/4 = -2$ A
+:::step Reject $-2$ A: then $V = 2\times4 = +8$ V with $I < 0$, so $p = VI < 0$ (a passive element would be giving power)
+keep $I = 1.5$ A
+:::step $V = 2\times1.5^2$
+$2\times2.25 = 4.5$ V
+:::step Power $= VI$
+$4.5\times1.5 = 6.75$ W
+:::answer
+$\ans{I = 1.5\ \text{A},\ V = 4.5\ \text{V},\ P = 6.75\ \text{W}}$. Check on the load line: $6 - 1.5 = 4.5$ ✓.
+```
 
-## Summary of this section
+```example A resistance that depends on its current
+:::given
+A resistor has $\given{R = (10 + I)\ \Omega}$, where $I$ is its current in amperes. It is connected to an ideal $\given{24\ \text{V}}$ source.
+:::find
+The current.
+:::step $V = IR$
+$24 = I(10 + I)$
+:::step Open the bracket and bring to one side
+$I^2 + 10I - 24 = 0$
+:::step Factorise: two numbers with product $-24$ and sum $10$ are $12$ and $-2$
+$(I + 12)(I - 2) = 0$
+:::step Roots
+$I = 2$ A or $I = -12$ A
+:::step Reject $-12$ A (it would make $R = 10 - 12 = -2\ \Omega$, impossible)
+$I = 2$ A
+:::answer
+$\ans{I = 2\ \text{A}}$. Check: $R = 12\ \Omega$, and $2\times12 = 24$ V ✓.
+```
 
+## Summary of this lesson
+
+```formula
 | Idea | Formula / fact |
 |---|---|
 | Ohm''s law | $v = Ri$, $G = 1/R$ |
-| Resistance | $R = \rho l/A$ |
-| Temperature | $R_T = R_{ref}[1 + \alpha_{ref}(T - T_{ref})]$; $1/\alpha_{T} = 1/\alpha_0 + T$; metals $\alpha>0$ |
+| Resistance | $R = \rho l/A$; $J = \sigma E$, $\sigma = 1/\rho$ |
+| Temperature | $R_T = R_{ref}[1 + \alpha_{ref}(T - T_{ref})]$; $1/\alpha_T = 1/\alpha_0 + T$; metals $\alpha > 0$ |
 | Power | $p = i^2R = v^2/R \ge 0$ (always absorbs) |
 | Rated device | $R = V_r^2/P_r$; lower watts ⇒ higher R |
 | Series lamps | lower-watt lamp glows brighter; total power < each rating |
 | Cable | conductor R adds in series; insulation R combines in parallel |
+| Sine current | $p = RI_m^2\sin^2\omega t$, average $\tfrac12RI_m^2$, at twice the frequency |
 | Non-linear | load line + element rule ⇒ solve; reject the impossible root |
+```
 
 ## How the exam asks it
 
-**Typical GATE-style question:** Two bulbs, 100 W and 60 W, both rated 230 V, are connected in series across 230 V. The brighter one is (A) 100 W (B) 60 W (C) both equal (D) neither glows. Answer: (B), it has the larger resistance and the same current.
+```remember
+- Rated values give the **hot** resistance $V^2/P$.
+- "Ohms per °C first", then divide by the resistance at the reference you want.
+- Series ⇒ $i^2R$ (bigger R, more power); parallel ⇒ $v^2/R$ (smaller R, more power).
+- Equal total power from the same supply ⇔ equal total resistance.
+```
+
+```watchout
+- $\alpha$ must be used with the resistance **at its own reference** temperature.
+- Insulation resistance **falls** with length; conductor resistance **rises**.
+- For a non-linear element never write $I = E/(r + R)$ with a fixed $R$; solve with its own rule.
+```
+
+**Typical GATE-style question:** *Two bulbs, 100 W and 60 W, both rated 230 V, are connected in series across 230 V. The brighter one is (A) 100 W (B) 60 W (C) both equal (D) neither glows.* The 60 W bulb has the larger resistance ($V^2/P$), and in series both carry the same current, so it takes more power ($i^2R$). **Answer: (B).**
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec1-resistor') AND cs.slug = 'main'), 'c1-wire-rl', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 212">
+<text x="345.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Why R = ρ l / A: build a long or a thick wire from equal pieces</text>
+<rect x="40.0" y="77.0" width="120.0" height="26.0" rx="3" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.18"/>
+<text x="100.0" y="90.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">R</text>
+<text x="100.0" y="60.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">length l, area A</text>
+<text x="100.0" y="125.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">one piece: R</text>
+<rect x="240.0" y="77.0" width="120.0" height="26.0" rx="3" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.18"/>
+<text x="300.0" y="90.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">R</text><rect x="360.0" y="77.0" width="120.0" height="26.0" rx="3" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.18"/>
+<text x="420.0" y="90.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">R</text>
+<text x="360.0" y="60.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">length 2l: the current goes through both</text>
+<text x="360.0" y="125.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="600">series: R + R = 2R</text>
+<line x1="220.0" y1="90.0" x2="231.0" y2="90.0" stroke="#e5484d" stroke-width="1.8"/><polygon points="238.0,90.0 231.0,93.2 231.0,86.8" fill="#e5484d"/>
+<rect x="535.0" y="67.0" width="120.0" height="22.0" rx="3" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.18"/>
+<text x="595.0" y="78.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">R</text><rect x="535.0" y="91.0" width="120.0" height="22.0" rx="3" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.18"/>
+<text x="595.0" y="102.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">R</text>
+<text x="595.0" y="52.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">area 2A: side by side</text>
+<text x="595.0" y="135.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">parallel: R/2</text>
+<line x1="513.0" y1="90.0" x2="526.0" y2="90.0" stroke="#e5484d" stroke-width="1.8"/><polygon points="533.0,90.0 526.0,93.2 526.0,86.8" fill="#e5484d"/>
+<text x="345.0" y="175.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Double the length: double R.     Double the area: half R.     So R grows as l and falls as A:</text>
+<text x="345.0" y="197.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="600">R = ρ l / A,  where ρ (resistivity, Ω·m) depends only on the material</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec1-resistor') AND cs.slug = 'main'), 'c1-cable-insulation', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 260">
+<text x="345.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">A cable has two different resistances</text>
+<rect x="40.0" y="65.0" width="390.0" height="80.0" rx="4" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.12"/>
+<rect x="40.0" y="92.0" width="390.0" height="26.0" rx="2" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.35"/>
+<text x="235.0" y="105.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">copper core</text>
+<text x="240.0" y="77.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">insulation</text>
+<line x1="40.0" y1="61.0" x2="430.0" y2="61.0" stroke="currentColor" stroke-width="2.4"/><line x1="40.0" y1="149.0" x2="430.0" y2="149.0" stroke="currentColor" stroke-width="2.4"/>
+<text x="450.0" y="61.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">sheath</text>
+<line x1="60.0" y1="167.0" x2="401.0" y2="167.0" stroke="#e5484d" stroke-width="2"/><polygon points="410.0,167.0 401.0,171.1 401.0,162.9" fill="#e5484d"/>
+<text x="235.0" y="185.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">conductor resistance: current ALONG the core,</text>
+<text x="235.0" y="200.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">slices in SERIES, so it grows with length</text>
+<line x1="65.0" y1="92.0" x2="65.0" y2="69.0" stroke="#2f6bff" stroke-width="1.4"/><polygon points="65.0,63.0 67.7,69.0 62.3,69.0" fill="#2f6bff"/>
+<line x1="65.0" y1="118.0" x2="65.0" y2="141.0" stroke="#2f6bff" stroke-width="1.4"/><polygon points="65.0,147.0 62.3,141.0 67.7,141.0" fill="#2f6bff"/>
+<line x1="115.0" y1="92.0" x2="115.0" y2="69.0" stroke="#2f6bff" stroke-width="1.4"/><polygon points="115.0,63.0 117.7,69.0 112.3,69.0" fill="#2f6bff"/>
+<line x1="115.0" y1="118.0" x2="115.0" y2="141.0" stroke="#2f6bff" stroke-width="1.4"/><polygon points="115.0,147.0 112.3,141.0 117.7,141.0" fill="#2f6bff"/>
+<line x1="165.0" y1="92.0" x2="165.0" y2="69.0" stroke="#2f6bff" stroke-width="1.4"/><polygon points="165.0,63.0 167.7,69.0 162.3,69.0" fill="#2f6bff"/>
+<line x1="165.0" y1="118.0" x2="165.0" y2="141.0" stroke="#2f6bff" stroke-width="1.4"/><polygon points="165.0,147.0 162.3,141.0 167.7,141.0" fill="#2f6bff"/>
+<line x1="215.0" y1="92.0" x2="215.0" y2="69.0" stroke="#2f6bff" stroke-width="1.4"/><polygon points="215.0,63.0 217.7,69.0 212.3,69.0" fill="#2f6bff"/>
+<line x1="215.0" y1="118.0" x2="215.0" y2="141.0" stroke="#2f6bff" stroke-width="1.4"/><polygon points="215.0,147.0 212.3,141.0 217.7,141.0" fill="#2f6bff"/>
+<line x1="265.0" y1="92.0" x2="265.0" y2="69.0" stroke="#2f6bff" stroke-width="1.4"/><polygon points="265.0,63.0 267.7,69.0 262.3,69.0" fill="#2f6bff"/>
+<line x1="265.0" y1="118.0" x2="265.0" y2="141.0" stroke="#2f6bff" stroke-width="1.4"/><polygon points="265.0,147.0 262.3,141.0 267.7,141.0" fill="#2f6bff"/>
+<line x1="315.0" y1="92.0" x2="315.0" y2="69.0" stroke="#2f6bff" stroke-width="1.4"/><polygon points="315.0,63.0 317.7,69.0 312.3,69.0" fill="#2f6bff"/>
+<line x1="315.0" y1="118.0" x2="315.0" y2="141.0" stroke="#2f6bff" stroke-width="1.4"/><polygon points="315.0,147.0 312.3,141.0 317.7,141.0" fill="#2f6bff"/>
+<line x1="365.0" y1="92.0" x2="365.0" y2="69.0" stroke="#2f6bff" stroke-width="1.4"/><polygon points="365.0,63.0 367.7,69.0 362.3,69.0" fill="#2f6bff"/>
+<line x1="365.0" y1="118.0" x2="365.0" y2="141.0" stroke="#2f6bff" stroke-width="1.4"/><polygon points="365.0,147.0 362.3,141.0 367.7,141.0" fill="#2f6bff"/>
+<line x1="415.0" y1="92.0" x2="415.0" y2="69.0" stroke="#2f6bff" stroke-width="1.4"/><polygon points="415.0,63.0 417.7,69.0 412.3,69.0" fill="#2f6bff"/>
+<line x1="415.0" y1="118.0" x2="415.0" y2="141.0" stroke="#2f6bff" stroke-width="1.4"/><polygon points="415.0,147.0 412.3,141.0 417.7,141.0" fill="#2f6bff"/>
+<text x="235.0" y="225.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">insulation resistance: leakage ACROSS the insulation from every slice,</text>
+<text x="235.0" y="240.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">slices in PARALLEL, so a longer cable has LESS of it</text>
+<circle cx="580.0" cy="100.0" r="44.0" stroke="currentColor" stroke-width="2.4" fill="none"/><circle cx="580.0" cy="100.0" r="40.0" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.12"/><circle cx="580.0" cy="100.0" r="14.0" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.35"/>
+<line x1="595.0" y1="100.0" x2="614.0" y2="100.0" stroke="#2f6bff" stroke-width="1.3"/><polygon points="619.0,100.0 614.0,102.2 614.0,97.8" fill="#2f6bff"/>
+<line x1="590.6" y1="110.6" x2="604.0" y2="124.0" stroke="#2f6bff" stroke-width="1.3"/><polygon points="607.6,127.6 602.5,125.6 605.6,122.5" fill="#2f6bff"/>
+<line x1="580.0" y1="115.0" x2="580.0" y2="134.0" stroke="#2f6bff" stroke-width="1.3"/><polygon points="580.0,139.0 577.8,134.0 582.2,134.0" fill="#2f6bff"/>
+<line x1="569.4" y1="110.6" x2="556.0" y2="124.0" stroke="#2f6bff" stroke-width="1.3"/><polygon points="552.4,127.6 554.4,122.5 557.5,125.6" fill="#2f6bff"/>
+<line x1="565.0" y1="100.0" x2="546.0" y2="100.0" stroke="#2f6bff" stroke-width="1.3"/><polygon points="541.0,100.0 546.0,97.8 546.0,102.2" fill="#2f6bff"/>
+<line x1="569.4" y1="89.4" x2="556.0" y2="76.0" stroke="#2f6bff" stroke-width="1.3"/><polygon points="552.4,72.4 557.5,74.4 554.4,77.5" fill="#2f6bff"/>
+<line x1="580.0" y1="85.0" x2="580.0" y2="66.0" stroke="#2f6bff" stroke-width="1.3"/><polygon points="580.0,61.0 582.2,66.0 577.8,66.0" fill="#2f6bff"/>
+<line x1="590.6" y1="89.4" x2="604.0" y2="76.0" stroke="#2f6bff" stroke-width="1.3"/><polygon points="607.6,72.4 605.6,77.5 602.5,74.4" fill="#2f6bff"/>
+<text x="580.0" y="162.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">end view: leakage</text>
+<text x="580.0" y="176.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">goes out radially</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec1-resistor') AND cs.slug = 'main'), 'c1-rt-line', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 292">
+<line x1="422.9" y1="220.0" x2="560.0" y2="220.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="562.0,220.0 556.0,217.0 556.0,223.0" fill="currentColor"/>
+<line x1="422.9" y1="220.0" x2="422.9" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="422.9,20.0 419.9,26.0 425.9,26.0" fill="currentColor"/>
+<text x="560.0" y="250.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">T (°C)</text>
+<text x="428.9" y="22.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">R (Ω)</text>
+<polyline points="98.2,220.0 451.2,79.3" fill="none" stroke="#8a8f98" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<polyline points="451.2,79.3 542.9,42.7" fill="none" stroke="#2f6bff" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="451.2" cy="79.3" r="4" fill="#2f6bff"/>
+<circle cx="465.3" cy="73.6" r="4" fill="#2f6bff"/>
+<circle cx="479.4" cy="68.0" r="4" fill="#2f6bff"/>
+<circle cx="521.8" cy="51.1" r="4" fill="#2f6bff"/>
+<line x1="451.2" y1="217.0" x2="451.2" y2="223.0" stroke="currentColor" stroke-width="1.2"/><text x="451.2" y="234.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">20</text><line x1="521.8" y1="217.0" x2="521.8" y2="223.0" stroke="currentColor" stroke-width="1.2"/><text x="521.8" y="234.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">70</text><line x1="98.2" y1="217.0" x2="98.2" y2="223.0" stroke="currentColor" stroke-width="1.2"/><text x="98.2" y="234.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−230</text>
+<circle cx="98.2" cy="220.0" r="5" fill="#e5484d"/>
+<text x="90.2" y="252.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">the line extended hits R = 0 at −230 °C</text>
+<line x1="451.2" y1="79.3" x2="521.8" y2="79.3" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 3"/><line x1="521.8" y1="79.3" x2="521.8" y2="51.1" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="486.5" y="91.3" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">50 °C</text>
+<text x="527.8" y="65.2" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">+2 Ω</text>
+<text x="447.2" y="109.3" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">10 Ω at 20 °C</text>
+<text x="513.8" y="39.1" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">12 Ω at 70 °C</text>
+<text x="600.0" y="70.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">same slope:</text>
+<text x="600.0" y="85.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">0.04 Ω per °C</text>
+<text x="600.0" y="100.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6"></text>
+<text x="600.0" y="115.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">α20 = 0.04 / 10</text>
+<text x="600.0" y="130.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">= 0.004 /°C</text>
+<text x="600.0" y="145.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6"></text>
+<text x="600.0" y="160.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">α70 = 0.04 / 12</text>
+<text x="600.0" y="175.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">= 0.0033 /°C</text>
+<text x="340.0" y="278.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Metals: a straight line over the working range. 1/α at any reference = distance (°C) from −230 °C.</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec1-resistor') AND cs.slug = 'main'), 'c1-field-density', '<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 215">
+<text x="345.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Inside a conductor: field E, current density J, conductivity σ</text>
+<rect x="120.0" y="60.0" width="350.0" height="90.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.1"/>
+<ellipse cx="120" cy="105.0" rx="14" ry="45.0" stroke="#8e4ec6" stroke-width="2" fill="#8e4ec6" fill-opacity="0.15"/>
+<text x="98.0" y="105.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#8e4ec6">area A</text>
+<line x1="170.0" y1="72.0" x2="412.0" y2="72.0" stroke="#e5484d" stroke-width="1.6"/><polygon points="420.0,72.0 412.0,75.6 412.0,68.4" fill="#e5484d"/>
+<line x1="170.0" y1="116.0" x2="412.0" y2="116.0" stroke="#e5484d" stroke-width="1.6"/><polygon points="420.0,116.0 412.0,119.6 412.0,112.4" fill="#e5484d"/>
+<line x1="170.0" y1="138.0" x2="412.0" y2="138.0" stroke="#e5484d" stroke-width="1.6"/><polygon points="420.0,138.0 412.0,141.6 412.0,134.4" fill="#e5484d"/>
+<text x="295.0" y="94.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">J (A/m²): current through each m²</text>
+<line x1="120.0" y1="172.0" x2="463.0" y2="172.0" stroke="currentColor" stroke-width="1.2"/><polygon points="470.0,172.0 463.0,175.2 463.0,168.8" fill="currentColor"/><line x1="470.0" y1="172.0" x2="127.0" y2="172.0" stroke="currentColor" stroke-width="1.2"/><polygon points="120.0,172.0 127.0,168.8 127.0,175.2" fill="currentColor"/>
+<text x="295.0" y="186.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">length l</text>
+<text x="130.0" y="46.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">+</text><text x="460.0" y="46.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="295.0" y="46.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">V across the whole length</text>
+<text x="590.0" y="70.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">E = V / l  (V/m)</text>
+<text x="590.0" y="87.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">J = I / A  (A/m²)</text>
+<text x="590.0" y="104.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">J = σ E</text>
+<text x="590.0" y="121.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(Ohm''s law at a point)</text>
+<text x="590.0" y="138.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor"></text>
+<text x="590.0" y="155.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">R = V / I = El / JA</text>
+<text x="590.0" y="172.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">= l / (σA) = ρ l / A</text>
+</svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec1-resistor') AND cs.slug = 'main'), 'c1-lamps-series', '<svg xmlns="http://www.w3.org/2000/svg" width="720" viewBox="0 0 720 225">
+<text x="170.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">In series (same current)</text>
+<polyline points="70.0,98.0 70.0,60.0 115.0,60.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="145.0,60.0 215.0,60.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="245.0,60.0 300.0,60.0 300.0,170.0 70.0,170.0 70.0,124.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="70.0" cy="111.0" r="14.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="70.0" y="104.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">+</text>
+<text x="70.0" y="118.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">−</text>
+<text x="52.0" y="111.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">230 V</text>
+<circle cx="130.0" cy="60.0" r="14.0" stroke="currentColor" stroke-width="1.6" fill="none"/><line x1="120.2" y1="50.2" x2="139.8" y2="69.8" stroke="currentColor" stroke-width="1.6"/><line x1="120.2" y1="69.8" x2="139.8" y2="50.2" stroke="currentColor" stroke-width="1.6"/><circle cx="230.0" cy="60.0" r="14.0" stroke="currentColor" stroke-width="1.6" fill="none"/><line x1="220.2" y1="50.2" x2="239.8" y2="69.8" stroke="currentColor" stroke-width="1.6"/><line x1="220.2" y1="69.8" x2="239.8" y2="50.2" stroke="currentColor" stroke-width="1.6"/>
+<text x="130.0" y="36.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">25 W lamp</text><text x="230.0" y="36.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">100 W lamp</text>
+<text x="130.0" y="88.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">2116 Ω</text><text x="230.0" y="88.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">529 Ω</text>
+<text x="130.0" y="106.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">gets 16 W</text><text x="230.0" y="106.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">gets 4 W</text>
+<text x="175.0" y="195.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">p = i²R: the BIGGER R (25 W lamp) glows brighter</text>
+<text x="175.0" y="212.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">total 20 W: less than either rating</text>
+<text x="520.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">In parallel (same voltage)</text>
+<polyline points="390.0,98.0 390.0,60.0 580.0,60.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="390.0,124.0 390.0,170.0 580.0,170.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="390.0" cy="111.0" r="14.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="390.0" y="104.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">+</text>
+<text x="390.0" y="118.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">−</text>
+<polyline points="480.0,60.0 480.0,101.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="480.0,129.0 480.0,170.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="480.0" cy="115.0" r="14.0" stroke="currentColor" stroke-width="1.6" fill="none"/><line x1="470.2" y1="105.2" x2="489.8" y2="124.8" stroke="currentColor" stroke-width="1.6"/><line x1="470.2" y1="124.8" x2="489.8" y2="105.2" stroke="currentColor" stroke-width="1.6"/>
+<text x="500.0" y="102.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">25 W lamp</text>
+<text x="500.0" y="131.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#8a8f98" font-weight="700">gets 25 W</text>
+<polyline points="580.0,60.0 580.0,101.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="580.0,129.0 580.0,170.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="580.0" cy="115.0" r="14.0" stroke="currentColor" stroke-width="1.6" fill="none"/><line x1="570.2" y1="105.2" x2="589.8" y2="124.8" stroke="currentColor" stroke-width="1.6"/><line x1="570.2" y1="124.8" x2="589.8" y2="105.2" stroke="currentColor" stroke-width="1.6"/>
+<text x="600.0" y="102.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">100 W lamp</text>
+<text x="600.0" y="131.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="700">gets 100 W</text>
+<text x="520.0" y="195.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">p = v²/R: the SMALLER R (100 W lamp) glows brighter</text>
+<text x="520.0" y="212.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">each gets its rated power</text>
+</svg>
+', 5) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec1-resistor') AND cs.slug = 'main'), 'c1-sin-power', '<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 240">
+<line x1="60.0" y1="115.0" x2="590.0" y2="115.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="592.0,115.0 586.0,112.0 586.0,118.0" fill="currentColor"/>
+<line x1="60.0" y1="200.0" x2="60.0" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="60.0,20.0 57.0,26.0 63.0,26.0" fill="currentColor"/>
+<text x="590.0" y="145.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">ωt</text>
+<polyline points="60.0,115.0 64.3,111.2 68.7,107.5 73.0,103.9 77.3,100.4 81.7,97.0 86.0,93.9 90.3,90.9 94.7,88.3 99.0,85.9 103.3,83.9 107.7,82.1 112.0,80.8 116.3,79.8 120.7,79.2 125.0,79.0 129.3,79.2 133.7,79.8 138.0,80.8 142.3,82.1 146.7,83.9 151.0,85.9 155.3,88.3 159.7,90.9 164.0,93.9 168.3,97.0 172.7,100.4 177.0,103.9 181.3,107.5 185.7,111.2 190.0,115.0 194.3,118.8 198.7,122.5 203.0,126.1 207.3,129.6 211.7,133.0 216.0,136.1 220.3,139.1 224.7,141.7 229.0,144.1 233.3,146.1 237.7,147.9 242.0,149.2 246.3,150.2 250.7,150.8 255.0,151.0 259.3,150.8 263.7,150.2 268.0,149.2 272.3,147.9 276.7,146.1 281.0,144.1 285.3,141.7 289.7,139.1 294.0,136.1 298.3,133.0 302.7,129.6 307.0,126.1 311.3,122.5 315.7,118.8 320.0,115.0 324.3,111.2 328.7,107.5 333.0,103.9 337.3,100.4 341.7,97.0 346.0,93.9 350.3,90.9 354.7,88.3 359.0,85.9 363.3,83.9 367.7,82.1 372.0,80.8 376.3,79.8 380.7,79.2 385.0,79.0 389.3,79.2 393.7,79.8 398.0,80.8 402.3,82.1 406.7,83.9 411.0,85.9 415.3,88.3 419.7,90.9 424.0,93.9 428.3,97.0 432.7,100.4 437.0,103.9 441.3,107.5 445.7,111.2 450.0,115.0 454.3,118.8 458.7,122.5 463.0,126.1 467.3,129.6 471.7,133.0 476.0,136.1 480.3,139.1 484.7,141.7 489.0,144.1 493.3,146.1 497.7,147.9 502.0,149.2 506.3,150.2 510.7,150.8 515.0,151.0 519.3,150.8 523.7,150.2 528.0,149.2 532.3,147.9 536.7,146.1 541.0,144.1 545.3,141.7 549.7,139.1 554.0,136.1 558.3,133.0 562.7,129.6 567.0,126.1 571.3,122.5 575.7,118.8 580.0,115.0" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon points="60.0,115.0 60.0,115.0 64.3,114.3 68.7,112.2 73.0,108.8 77.3,104.2 81.7,98.7 86.0,92.4 90.3,85.7 94.7,78.9 99.0,72.2 103.3,66.0 107.7,60.4 112.0,55.9 116.3,52.4 120.7,50.3 125.0,49.6 129.3,50.3 133.7,52.4 138.0,55.9 142.3,60.4 146.7,66.0 151.0,72.2 155.3,78.9 159.7,85.7 164.0,92.4 168.3,98.7 172.7,104.2 177.0,108.8 181.3,112.2 185.7,114.3 190.0,115.0 194.3,114.3 198.7,112.2 203.0,108.8 207.3,104.2 211.7,98.7 216.0,92.4 220.3,85.7 224.7,78.9 229.0,72.2 233.3,66.0 237.7,60.4 242.0,55.9 246.3,52.4 250.7,50.3 255.0,49.6 259.3,50.3 263.7,52.4 268.0,55.9 272.3,60.4 276.7,66.0 281.0,72.2 285.3,78.9 289.7,85.7 294.0,92.4 298.3,98.7 302.7,104.2 307.0,108.8 311.3,112.2 315.7,114.3 320.0,115.0 324.3,114.3 328.7,112.2 333.0,108.8 337.3,104.2 341.7,98.7 346.0,92.4 350.3,85.7 354.7,78.9 359.0,72.2 363.3,66.0 367.7,60.4 372.0,55.9 376.3,52.4 380.7,50.3 385.0,49.6 389.3,50.3 393.7,52.4 398.0,55.9 402.3,60.4 406.7,66.0 411.0,72.2 415.3,78.9 419.7,85.7 424.0,92.4 428.3,98.7 432.7,104.2 437.0,108.8 441.3,112.2 445.7,114.3 450.0,115.0 454.3,114.3 458.7,112.2 463.0,108.8 467.3,104.2 471.7,98.7 476.0,92.4 480.3,85.7 484.7,78.9 489.0,72.2 493.3,66.0 497.7,60.4 502.0,55.9 506.3,52.4 510.7,50.3 515.0,49.6 519.3,50.3 523.7,52.4 528.0,55.9 532.3,60.4 536.7,66.0 541.0,72.2 545.3,78.9 549.7,85.7 554.0,92.4 558.3,98.7 562.7,104.2 567.0,108.8 571.3,112.2 575.7,114.3 580.0,115.0 580.0,115.0" stroke="#d9822b" stroke-width="0" fill="#d9822b" fill-opacity="0.15"/>
+<polyline points="60.0,115.0 64.3,114.3 68.7,112.2 73.0,108.8 77.3,104.2 81.7,98.7 86.0,92.4 90.3,85.7 94.7,78.9 99.0,72.2 103.3,66.0 107.7,60.4 112.0,55.9 116.3,52.4 120.7,50.3 125.0,49.6 129.3,50.3 133.7,52.4 138.0,55.9 142.3,60.4 146.7,66.0 151.0,72.2 155.3,78.9 159.7,85.7 164.0,92.4 168.3,98.7 172.7,104.2 177.0,108.8 181.3,112.2 185.7,114.3 190.0,115.0 194.3,114.3 198.7,112.2 203.0,108.8 207.3,104.2 211.7,98.7 216.0,92.4 220.3,85.7 224.7,78.9 229.0,72.2 233.3,66.0 237.7,60.4 242.0,55.9 246.3,52.4 250.7,50.3 255.0,49.6 259.3,50.3 263.7,52.4 268.0,55.9 272.3,60.4 276.7,66.0 281.0,72.2 285.3,78.9 289.7,85.7 294.0,92.4 298.3,98.7 302.7,104.2 307.0,108.8 311.3,112.2 315.7,114.3 320.0,115.0 324.3,114.3 328.7,112.2 333.0,108.8 337.3,104.2 341.7,98.7 346.0,92.4 350.3,85.7 354.7,78.9 359.0,72.2 363.3,66.0 367.7,60.4 372.0,55.9 376.3,52.4 380.7,50.3 385.0,49.6 389.3,50.3 393.7,52.4 398.0,55.9 402.3,60.4 406.7,66.0 411.0,72.2 415.3,78.9 419.7,85.7 424.0,92.4 428.3,98.7 432.7,104.2 437.0,108.8 441.3,112.2 445.7,114.3 450.0,115.0 454.3,114.3 458.7,112.2 463.0,108.8 467.3,104.2 471.7,98.7 476.0,92.4 480.3,85.7 484.7,78.9 489.0,72.2 493.3,66.0 497.7,60.4 502.0,55.9 506.3,52.4 510.7,50.3 515.0,49.6 519.3,50.3 523.7,52.4 528.0,55.9 532.3,60.4 536.7,66.0 541.0,72.2 545.3,78.9 549.7,85.7 554.0,92.4 558.3,98.7 562.7,104.2 567.0,108.8 571.3,112.2 575.7,114.3 580.0,115.0" fill="none" stroke="#d9822b" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="60.0" y1="82.3" x2="580.0" y2="82.3" stroke="#8e4ec6" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="588.0" y="49.6" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#d9822b">R·Im²</text>
+<text x="588.0" y="82.3" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">average ½R·Im²</text>
+<text x="125.0" y="164.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">i = Im sin ωt</text>
+<text x="287.6" y="39.8" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">p = R·Im² sin² ωt</text>
+<text x="330.0" y="228.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">p never goes below zero and pulses at TWICE the frequency of i</text>
+</svg>
+', 6) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec1-resistor') AND cs.slug = 'main'), 'c1-nonlinear-loadline', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 268">
+<line x1="70.0" y1="230.0" x2="410.0" y2="230.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="412.0,230.0 406.0,227.0 406.0,233.0" fill="currentColor"/>
+<line x1="70.0" y1="230.0" x2="70.0" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="70.0,20.0 67.0,26.0 73.0,26.0" fill="currentColor"/>
+<text x="410.0" y="260.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">I (A)</text>
+<text x="76.0" y="22.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">V (V)</text>
+<polyline points="70.0,58.6 400.0,150.0" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="70.0,230.0 71.6,230.0 73.2,229.9 74.8,229.9 76.4,229.8 77.9,229.7 79.5,229.5 81.1,229.3 82.7,229.1 84.3,228.9 85.9,228.6 87.5,228.4 89.1,228.0 90.7,227.7 92.3,227.3 93.8,226.9 95.4,226.5 97.0,226.1 98.6,225.6 100.2,225.1 101.8,224.6 103.4,224.0 105.0,223.4 106.6,222.8 108.2,222.2 109.7,221.5 111.3,220.8 112.9,220.1 114.5,219.4 116.1,218.6 117.7,217.8 119.3,216.9 120.9,216.1 122.5,215.2 124.1,214.3 125.6,213.4 127.2,212.4 128.8,211.4 130.4,210.4 132.0,209.3 133.6,208.3 135.2,207.2 136.8,206.0 138.4,204.9 140.0,203.7 141.5,202.5 143.1,201.3 144.7,200.0 146.3,198.7 147.9,197.4 149.5,196.0 151.1,194.7 152.7,193.3 154.3,191.8 155.9,190.4 157.4,188.9 159.0,187.4 160.6,185.9 162.2,184.3 163.8,182.7 165.4,181.1 167.0,179.5 168.6,177.8 170.2,176.1 171.8,174.4 173.3,172.6 174.9,170.8 176.5,169.0 178.1,167.2 179.7,165.3 181.3,163.5 182.9,161.5 184.5,159.6 186.1,157.6 187.6,155.6 189.2,153.6 190.8,151.6 192.4,149.5 194.0,147.4 195.6,145.2 197.2,143.1 198.8,140.9 200.4,138.7 202.0,136.4 203.5,134.2 205.1,131.9 206.7,129.6 208.3,127.2 209.9,124.8 211.5,122.4 213.1,120.0 214.7,117.5 216.3,115.0 217.9,112.5 219.4,110.0 221.0,107.4 222.6,104.8 224.2,102.2 225.8,99.6 227.4,96.9 229.0,94.2 230.6,91.5 232.2,88.7 233.8,85.9 235.3,83.1 236.9,80.3 238.5,77.4 240.1,74.5 241.7,71.6 243.3,68.6 244.9,65.7 246.5,62.7 248.1,59.6 249.7,56.6 251.2,53.5 252.8,50.4 254.4,47.2 256.0,44.1 257.6,40.9 259.2,37.7 260.8,34.4" fill="none" stroke="#e5484d" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="224.7" y1="230.0" x2="224.7" y2="101.4" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 3"/><line x1="70.0" y1="101.4" x2="224.7" y2="101.4" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 3"/>
+<circle cx="224.7" cy="101.4" r="5" fill="#8e4ec6"/>
+<line x1="224.7" y1="227.0" x2="224.7" y2="233.0" stroke="currentColor" stroke-width="1.2"/><text x="224.7" y="244.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1.5</text><line x1="67.0" y1="101.4" x2="73.0" y2="101.4" stroke="currentColor" stroke-width="1.2"/><text x="64.0" y="101.4" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">4.5</text><line x1="67.0" y1="58.6" x2="73.0" y2="58.6" stroke="currentColor" stroke-width="1.2"/><text x="64.0" y="58.6" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">6</text>
+<text x="296.9" y="117.1" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">source: V = 6 − 1·I</text>
+<text x="204.1" y="47.1" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#e5484d">element: V = 2I²</text>
+<text x="237.1" y="90.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">operating point</text>
+<text x="560.0" y="80.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">The current must obey</text>
+<text x="560.0" y="95.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">BOTH rules at once:</text>
+<text x="560.0" y="110.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor"></text>
+<text x="560.0" y="125.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">6 − I = 2I²</text>
+<text x="560.0" y="140.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">-&gt; I = 1.5 A, V = 4.5 V</text>
+<text x="560.0" y="155.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor"></text>
+<text x="560.0" y="170.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">The other root, I = −2 A,</text>
+<text x="560.0" y="185.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">is off the real graph:</text>
+<text x="560.0" y="200.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">reject it.</text>
+</svg>
+', 7) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec1-capacitor'), 1, 'The capacitor', '## What a capacitor is
 
-A capacitor is two conductors (plates) separated by an insulator (the **dielectric**). When a voltage $v$ is applied, charge $+q$ collects on one plate and $-q$ on the other. The charge is proportional to the voltage:
+A capacitor is two conductors (called **plates**) separated by an insulator (called the **dielectric**). No charge can pass through the insulator. So what happens when we connect a battery across it?
 
+The battery pulls some electrons off one plate and pushes the same number onto the other plate. One plate becomes positive ($+q$), the other negative ($-q$). The charges cannot cross the gap, so they **stay**, held by their pull on each other across the gap. This is how a capacitor **stores charge**. The battery keeps pushing until the voltage between the plates equals its own voltage; then it stops.
+
+How much charge goes on? Double the voltage and the battery pushes twice as hard, so twice the charge collects. The charge is **proportional** to the voltage. The constant of proportion is the capacitance.
+
+![Left: a battery puts +q on one plate and -q on the other; q = Cv. Right: like a tank, where the water is the charge, the level is the voltage and the floor area is C](fig:c1-cap-plates)
+
+```definition
 $$q = C\,v$$
+- $q$ = charge on the positive plate (C); the other plate has $-q$.
+- $v$ = voltage between the plates (V).
+- $C$ = **capacitance**, unit **farad (F)** $=$ C/V: the charge stored per volt.
+Practical values are small: µF ($10^{-6}$), nF ($10^{-9}$), pF ($10^{-12}$).
+```
 
-$C$ is the **capacitance**, unit farad (F). Practical values are in µF ($10^{-6}$), nF ($10^{-9}$) and pF ($10^{-12}$). For parallel plates, $C = \varepsilon A/d$ (bigger plates, thinner gap, better dielectric ⇒ more $C$). In circuits we just use the value $C$.
+A water tank is a good picture. The **water** in the tank is like the charge $q$. The **water level** is like the voltage $v$. The **floor area** of the tank is like $C$: a wide tank holds a lot of water for a small rise in level. Water = area × level, just as $q = C\times v$.
 
-Symbol: two parallel lines.
+**What decides $C$.** For two flat plates of area $A$ a distance $d$ apart, $C = \varepsilon A/d$, where $\varepsilon$ (permittivity, F/m) is a property of the insulator. The reasons, in words: bigger plates have more room for charge at the same voltage (a wider tank); a thinner gap puts the + and − charges closer, so they hold each other more strongly and more charge can sit there at the same voltage; a better dielectric does the same. In circuits we simply use the value $C$.
+
+The symbol is two parallel lines, the two plates.
 
 ![Capacitor and inductor symbols with passive sign convention](fig:c1-lc-symbols)
 
 ## The current–voltage rule
 
-Current is the rate of change of charge: $i = dq/dt = d(Cv)/dt$. With constant $C$:
+Current is the rate of flow of charge (lesson 1): $i = dq/dt$. The charge on the capacitor is $q = Cv$. If $C$ is constant, the charge can change only when $v$ changes. So:
 
-$$\boxed{\,i = C\,\frac{dv}{dt}\,}$$
+$$i = \frac{dq}{dt} = \frac{d(Cv)}{dt} = C\,\frac{dv}{dt}$$
 
-Read it slowly, it says a lot:
+```formula
+$$i = C\,\frac{dv}{dt}$$
+(passive sign convention: $i$ enters the + plate.)
+```
+
+Wait: no charge goes through the insulator, so how can there be a current "through" a capacitor? The current in the wire on one side brings charge **to** one plate, and the current in the wire on the other side takes the same charge **away** from the other plate. From outside it looks exactly like a current passing through. In the tank picture, water flows into the tank only while the level is rising.
+
+Read the rule slowly; it says a lot:
 
 1. **Current flows only while the voltage is changing.** If $v$ is constant (DC), $dv/dt = 0$ and $i = 0$.
-2. So in **DC steady state, a capacitor behaves as an open circuit.**
+2. So in **DC steady state, a capacitor behaves as an open circuit.** (A full tank takes no more water.)
 3. The current is decided by the **slope** of the voltage graph, not by its height. A big but steady voltage gives zero current; a small but fast-changing voltage gives a large current.
+
+```example Current from a voltage ramp
+:::given
+A $\given{5\ \mu\text{F}}$ capacitor''s voltage rises in a straight line from 0 to $\given{20\ \text{V}}$ in $\given{4\ \text{ms}}$, then stays at 20 V.
+:::find
+The current during and after the rise.
+:::step Slope of $v$ during the rise
+$\dfrac{dv}{dt} = \dfrac{20}{0.004} = 5000$ V/s
+:::step $i = C\,dv/dt$
+$i = 5\times10^{-6}\times5000$
+:::step Multiply
+$i = 0.025$ A $= 25$ mA
+:::step After 4 ms the voltage is flat: slope 0
+$i = 0$
+:::answer
+$\ans{25\ \text{mA (constant) during the rise, 0 after}}$. Unit trick: µF × (V/ms) = mA, and $5\times(20/4) = 25$ ✓.
+```
 
 ## Voltage from current (the integral form)
 
-Turn the rule around:
+Now turn the rule around. If we know the current, how does the voltage change? From lesson 1, the charge collected between $t_0$ and $t$ is the area under the current graph. Each coulomb collected raises the voltage by $1/C$ volts (since $v = q/C$). So:
 
-$$\boxed{\,v(t) = v(t_0) + \frac{1}{C}\int_{t_0}^{t} i\,dt\,}$$
+```formula
+$$v(t) = v(t_0) + \frac{1}{C}\int_{t_0}^{t} i\,dt$$
+**Change in capacitor voltage = (area under the current graph) ÷ C**, added to the starting voltage $v(t_0)$.
+```
 
-In words: **change in capacitor voltage = (area under the current graph) / C**, and we must add the starting voltage $v(t_0)$. Because the present voltage depends on all past current, the capacitor has **memory**.
+Because the present voltage depends on **all** the past current, the capacitor has **memory**: it remembers its history through the charge it holds.
 
-**Example 1.** A 5 µF capacitor''s voltage rises in a straight line from 0 to 20 V in 4 ms. Slope $= 20/0.004 = 5000$ V/s. Current $= 5\times10^{-6}\times5000 = 25$ mA, constant during the rise, and zero after the voltage stops changing.
+```example Two charging currents one after the other
+:::given
+An uncharged $\given{0.02\ \text{F}}$ capacitor is charged by $\given{3\ \text{mA}}$ for $\given{20\ \text{s}}$ and then by $\given{1\ \text{mA}}$ for $\given{40\ \text{s}}$.
+:::find
+The final voltage.
+:::step First area (charge)
+$3\times10^{-3}\times20 = 0.06$ C
+:::step Second area
+$1\times10^{-3}\times40 = 0.04$ C
+:::step Total charge
+$0.06 + 0.04 = 0.1$ C
+:::step $v = q/C$ (it started at 0 V)
+$v = 0.1\div0.02 = 5$ V
+:::answer
+$\ans{v = 5\ \text{V}}$.
+```
 
-**Example 2.** An uncharged 0.02 F capacitor is charged by 3 mA for 20 s and then by 1 mA for 40 s. Charge $= 3\times10^{-3}\times20 + 1\times10^{-3}\times40 = 0.06 + 0.04 = 0.1$ C. Voltage $= q/C = 0.1/0.02 = 5$ V.
+```example A triangular current pulse
+:::given
+An uncharged $\given{2\ \text{mF}}$ capacitor carries a current that rises in a straight line from 0 to $\given{50\ \text{mA}}$ in $\given{4\ \text{ms}}$.
+:::find
+The voltage at 4 ms.
+:::step Area of the triangle: $\tfrac12\times\text{base}\times\text{height}$
+$\tfrac12\times0.004\times0.05$
+:::step Multiply: $0.004\times0.05 = 0.0002$, half of it
+$1\times10^{-4}$ C
+:::step Divide by $C$
+$v = 10^{-4}\div(2\times10^{-3}) = 0.05$ V
+:::answer
+$\ans{v = 50\ \text{mV}}$. Unit trick: mA × ms = µC, so the area is $\tfrac12\times50\times4 = 100$ µC; µC ÷ mF = mV, so $100\div2 = 50$ mV ✓.
+```
 
-**Example 3.** An uncharged 2 mF capacitor carries a current that rises linearly from 0 to 50 mA in 4 ms. Area (triangle) $= \tfrac12\times0.004\times0.05 = 1\times10^{-4}$ C. So $v = 10^{-4}/(2\times10^{-3}) = 0.05$ V $= 50$ mV at 4 ms.
+### Standard waveform pairs
 
-### Standard waveform pairs (learn these shapes)
+Because $i = C\,dv/dt$, the current graph is just $C$ times the **slope graph** of the voltage graph. A straight piece of $v$ gives a flat piece of $i$. A rising $v$ gives positive $i$; a **falling** $v$ gives **negative** $i$.
 
-Because $i = C\,dv/dt$, the current graph is the **slope graph** of the voltage graph:
+![Top: a voltage ramp then flat gives a constant current then zero. Bottom: a triangular voltage gives a square-wave current; falling voltage gives negative current](fig:c1-cap-slope)
 
+```formula
 | Voltage across C | Current through C |
 |---|---|
 | constant (DC) | zero |
 | ramp (straight line rising) | constant |
 | triangular wave | square wave |
 | step (sudden jump) | impulse (infinite spike) |
-| $V_m\sin\omega t$ | $\omega C V_m\cos\omega t$ (current leads by 90°) |
+| $V_m\sin\omega t$ | $\omega C V_m\cos\omega t$ (current **leads** by 90°) |
+```
 
-**Example 4.** A triangular voltage swings between +5 V and –5 V, taking 2 s to go from top to bottom and 2 s to come back, and it starts at +5 V at $t = 0$. It is applied to a 0.2 F capacitor. Falling part: slope $= -10/2 = -5$ V/s ⇒ $i = 0.2\times(-5) = -1$ A. Rising part: $i = +1$ A. So the current is a square wave: –1 A for 0–2 s, +1 A for 2–4 s, and so on. Notice the **sign**: falling voltage ⇒ negative current.
+The last line: the slope of $\sin\omega t$ is $\omega\cos\omega t$, and $\cos$ reaches its peak a quarter-cycle (90°) before $\sin$ does. So in a capacitor the current peaks first: the current leads the voltage by 90°.
+
+```example Triangular voltage across a capacitor
+:::given
+A triangular voltage swings between $+5$ V and $-5$ V, taking 2 s to go from top to bottom and 2 s to come back. It starts at +5 V at $t = 0$. It is applied to a $\given{0.2\ \text{F}}$ capacitor.
+:::find
+The current.
+:::step Falling part (0 to 2 s): slope $= \dfrac{-5 - 5}{2}$
+$-10\div2 = -5$ V/s
+:::step $i = C\times\text{slope}$
+$0.2\times(-5) = -1$ A
+:::step Rising part (2 to 4 s): slope $= \dfrac{5 - (-5)}{2}$
+$+5$ V/s
+:::step $i$
+$0.2\times5 = +1$ A
+:::answer
+$\ans{\text{a square wave: } -1\ \text{A for 0–2 s, } +1\ \text{A for 2–4 s, and so on}}$. Notice the **sign**: falling voltage ⇒ negative current.
+```
+
+```example Sine voltage
+:::given
+$\given{v = 10\sin100t}$ V across a $\given{20\ \mu\text{F}}$ capacitor.
+:::find
+$i(t)$.
+:::step Slope of $v$: $\dfrac{d}{dt}(10\sin100t)$
+$10\times100\cos100t = 1000\cos100t$ V/s
+:::step Multiply by $C$
+$20\times10^{-6}\times1000\cos100t$
+:::step Simplify
+$i = 0.02\cos100t$ A
+:::answer
+$\ans{i = 20\cos100t\ \text{mA}}$: a cosine, so it leads the sine voltage by 90°. Its peak is $\omega CV_m = 100\times20\times10^{-6}\times10 = 0.02$ A ✓.
+```
 
 ## The capacitor voltage cannot jump
 
-From $i = C\,dv/dt$: to change $v$ by a finite amount in **zero** time, $dv/dt$ would be infinite, so the current would be infinite. In any circuit with finite currents this is impossible. Hence:
+Suppose the voltage of a capacitor tried to change by a finite amount, say 10 V, in **zero** time. The slope $dv/dt$ would be infinite, so the current $i = C\,dv/dt$ would be infinite. In any real circuit currents are finite (there is always some resistance to limit them). So this cannot happen. In the tank picture: you cannot raise the water level suddenly; filling takes time.
 
-> **Rule:** The voltage across a capacitor cannot change instantly: $v_C(0^+) = v_C(0^-)$, as long as the currents are finite.
+```remember
+**Rule:** the voltage across a capacitor cannot change instantly:
+$$v_C(0^+) = v_C(0^-)$$
+as long as the currents are finite. ($0^-$ = just before a switch moves, $0^+$ = just after.) This rule is the starting point of all transient problems (Chapter 5).
+```
 
-This rule is the starting point of all transient problems (Chapter 5).
+**What if the circuit is ideal, with no resistance anywhere?** For example, an ideal voltage source connected directly to an uncharged ideal capacitor by an ideal switch. Now KVL forces the capacitor voltage to equal the source voltage **at the very instant** the switch closes, and nothing limits the current. The voltage does jump, and the current is an **impulse**: a spike of zero width that carries a finite charge $q = C\,\Delta V$.
 
-**What if the circuit is ideal, with no resistance anywhere?** For example, an ideal voltage source connected directly to an uncharged ideal capacitor by an ideal switch. KVL forces the capacitor voltage to equal the source voltage **at the very instant** the switch closes. The voltage does jump, and the current is an **impulse**: a spike of zero width carrying a finite charge $q = C\,\Delta V$. So:
+- An ideal voltage source charges an ideal capacitor **immediately** (instantly), with an impulse of current.
+- Two ideal capacitors at different voltages, joined by an ideal switch, share charge **instantly**, again by an impulse of current.
 
-- an ideal voltage source charges an ideal capacitor **immediately** (instantly), with an impulse of current;
-- two ideal capacitors at different voltages, joined by an ideal switch, share charge **instantly**, again by an impulse of current.
-
-In a real circuit there is always some resistance, so the charging takes a little time (exponential, studied in Chapter 5).
+In a real circuit there is always some resistance, so the charging takes a little time (an exponential curve, studied in Chapter 5).
 
 ## Energy stored in a capacitor
 
-Power into the capacitor: $p = vi = Cv\,\dfrac{dv}{dt}$. Energy stored as the voltage rises from 0 to $V$:
+To charge a capacitor, the source must push each new bit of charge onto the plate **against** the voltage already there. Think of filling a tank from the bottom with a pump: the higher the water already is, the harder the pump must push.
 
-$$w = \int p\,dt = \int_0^V Cv\,dv = \frac12 CV^2$$
+Suppose the capacitor already has voltage $v$. Adding a small extra charge $dq$ costs energy $v\,dq$ (energy = voltage × charge, lesson 1). At the start $v = 0$, so the first bits cost nothing; the last bits cost almost $V$ each. On a graph of $v$ against $q$ this is a straight line $v = q/C$, and the total energy is the area of all the thin strips under it: a **triangle**.
 
-$$\boxed{\,w_C = \tfrac12 C v^2 = \frac{q^2}{2C} = \tfrac12 q v\,}$$
+![On a v-q graph the line v = q/C rises from 0 to V; each thin strip v dq is the energy to add dq, and the triangle''s area is half Q V](fig:c1-cap-energy-area)
 
+The same thing with the integral. Put $v = q/C$ and add the strips from $q = 0$ to $q = Q$:
+
+$$w = \int_0^Q v\,dq = \int_0^Q \frac{q}{C}\,dq = \frac{1}{C}\cdot\frac{Q^2}{2} = \frac{Q^2}{2C}$$
+
+Using $Q = CV$ this is also $\dfrac{(CV)^2}{2C} = \tfrac12CV^2$, or $\tfrac12QV$. (The triangle''s area $\tfrac12\times Q\times V$ says the same: the voltage climbed from 0 to $V$, so on average each coulomb was pushed against $V/2$.)
+
+```formula
+$$w_C = \tfrac12 C v^2 = \frac{q^2}{2C} = \tfrac12 q v$$
+```
+
+```remember
 - The energy depends only on the **present** voltage, not on how it got there.
-- It is stored in the electric field; an ideal capacitor does not dissipate it.
+- It is stored in the electric field between the plates; an ideal capacitor does not dissipate it.
 - Over one full cycle of AC the capacitor takes energy and gives all of it back: **net energy over a cycle is zero**.
+```
 
-**Example 5.** A 100 µF capacitor at 200 V stores $\tfrac12\times10^{-4}\times200^2 = 2$ J.
+```example Energy in a capacitor
+:::given
+A $\given{100\ \mu\text{F}}$ capacitor at $\given{200\ \text{V}}$.
+:::find
+The stored energy.
+:::step $V^2$
+$200^2 = 40\,000$
+:::step $C\times V^2$
+$100\times10^{-6}\times40\,000 = 4$
+:::step Half of it
+$w = 2$ J
+:::answer
+$\ans{w = 2\ \text{J}}$.
+```
 
 ### Charging a capacitor from a DC source: half the energy is always lost
 
-A DC source $V$ charges an uncharged capacitor $C$ through a resistor $R$ until it is full.
+A DC source $V$ charges an uncharged capacitor $C$ through a resistor $R$ until it is full (until the current stops).
 
-- Charge delivered by the source $= Q = CV$ (it all goes into the capacitor).
-- The source voltage is constant, so **energy given by the source** $= Q\times V = CV^2$.
-- **Energy stored** in the capacitor $= \tfrac12 CV^2$.
-- So **energy lost in the resistor** $= \tfrac12 CV^2$, exactly half, **whatever the value of $R$**.
+- Charge delivered by the source $= Q = CV$ (it all goes onto the capacitor).
+- The source''s voltage is $V$ the whole time. So it gives **every** coulomb the full $V$ joules: **energy given by the source** $= Q\times V = CV^2$. On the $v$–$q$ graph this is the whole **rectangle**.
+- **Energy stored** in the capacitor $= \tfrac12CV^2$: only the **triangle**.
+- The other triangle, $\tfrac12CV^2$, is turned into heat in the resistor: **exactly half, whatever the value of $R$**.
 
-**Example 6.** A 10 µF capacitor is charged to 100 V from a 100 V battery through a resistor. Source gives $CV^2 = 0.1$ J; capacitor stores 0.05 J; resistor turns 0.05 J into heat.
+![On the v-q graph the source gives the whole rectangle Q times V; the capacitor keeps the lower triangle and the upper triangle is lost as heat in R](fig:c1-charging-loss)
 
-> **Remember:** "Energy transferred from the source" while charging a capacitor to the source voltage $V$ is $QV = CV^2$, not $\tfrac12CV^2$.
+Why does $R$ not matter? A small $R$ allows a big current for a short time; a big $R$ a small current for a long time. The heat $\int i^2R\,dt$ comes out the same, because the graph argument above never used $R$ at all.
+
+```example Charging from a battery
+:::given
+A $\given{10\ \mu\text{F}}$ capacitor is charged to 100 V from a $\given{100\ \text{V}}$ battery through a resistor.
+:::find
+Energy from the battery, energy stored, energy lost.
+:::step Charge $Q = CV$
+$10\times10^{-6}\times100 = 10^{-3}$ C
+:::step Energy from the battery $= QV$
+$10^{-3}\times100 = 0.1$ J
+:::step Stored $= \tfrac12CV^2 = \tfrac12\times10^{-5}\times10^4$
+$0.05$ J
+:::step Lost $=$ given $-$ stored
+$0.1 - 0.05 = 0.05$ J
+:::answer
+$\ans{0.1\ \text{J given, 0.05 J stored, 0.05 J lost as heat}}$.
+```
+
+```watchout
+"Energy transferred from the source" while charging a capacitor to the source voltage $V$ is $QV = CV^2$, **not** $\tfrac12CV^2$.
+```
 
 ### Charge sharing between two capacitors
 
-A charged capacitor $C_1$ (at $V_1$) is connected across $C_2$ (at $V_2$). Charge moves until both have the same voltage. **Total charge is conserved** (no charge can leave the closed pair):
+A charged capacitor $C_1$ (at $V_1$) is connected across $C_2$ (at $V_2$). Charge flows from the higher-voltage one until both have the **same** voltage $V_f$ (two tanks joined at the bottom settle at one level).
 
-$$V_{final} = \frac{C_1V_1 + C_2V_2}{C_1 + C_2}$$
+Why can we find $V_f$ easily? The pair forms a closed island: no charge can come in or go out. So **the total charge is conserved**: $C_1V_1 + C_2V_2 = (C_1 + C_2)V_f$.
 
-Energy is **not** conserved: some is always lost (in the connecting resistance or as radiation), even when the switch is ideal.
+```formula
+$$V_f = \frac{C_1V_1 + C_2V_2}{C_1 + C_2}, \qquad \text{energy lost} = \frac{C_1C_2}{2(C_1 + C_2)}(V_1 - V_2)^2$$
+```
 
-**Example 7.** A 4 µF capacitor at 50 V is connected to an uncharged 1 µF capacitor. $V = \dfrac{4\times50}{5} = 40$ V. Energy before $= \tfrac12\times4\times10^{-6}\times2500 = 5$ mJ; after $= \tfrac12\times5\times10^{-6}\times1600 = 4$ mJ; lost $= 1$ mJ.
+Where does the loss formula come from? Energy before $= \tfrac12C_1V_1^2 + \tfrac12C_2V_2^2$; after $= \tfrac12(C_1+C_2)V_f^2 = \dfrac{(C_1V_1+C_2V_2)^2}{2(C_1+C_2)}$. Put both over $2(C_1+C_2)$ and subtract. The top becomes $(C_1+C_2)(C_1V_1^2 + C_2V_2^2) - (C_1V_1 + C_2V_2)^2$. Open both brackets: the $C_1^2V_1^2$ and $C_2^2V_2^2$ terms cancel, leaving $C_1C_2V_1^2 + C_1C_2V_2^2 - 2C_1C_2V_1V_2 = C_1C_2(V_1 - V_2)^2$.
+
+This is never negative, so energy is **always lost** unless the voltages were already equal. It is lost as heat in the connecting resistance (or as radiation), and the loss is the same even when the switch is ideal.
+
+![Before: 4 uF at 50 V and 1 uF at 0 V. After closing the switch: both at 40 V; the charge 200 uC is kept but the energy falls from 5 mJ to 4 mJ](fig:c1-charge-sharing)
+
+```example Charge sharing
+:::given
+A $\given{4\ \mu\text{F}}$ capacitor at $\given{50\ \text{V}}$ is connected to an uncharged $\given{1\ \mu\text{F}}$ capacitor.
+:::find
+The final voltage and the energy lost.
+:::step Total charge before
+$4\times50 + 1\times0 = 200\ \mu\text{C}$
+:::step Total capacitance
+$4 + 1 = 5\ \mu\text{F}$
+:::step $V_f$
+$200\div5 = 40$ V
+:::step Energy before $= \tfrac12\times4\,\mu\times50^2$
+$\tfrac12\times4\times2500 = 5000\ \mu\text{J} = 5$ mJ
+:::step Energy after $= \tfrac12\times5\,\mu\times40^2$
+$\tfrac12\times5\times1600 = 4000\ \mu\text{J} = 4$ mJ
+:::step Lost
+$5 - 4 = 1$ mJ
+:::answer
+$\ans{V_f = 40\ \text{V, 1 mJ lost}}$. Check with the formula: $\dfrac{4\times1}{2\times5}\times50^2 = 0.4\times2500 = 1000\ \mu\text{J} = 1$ mJ ✓.
+```
 
 ## Capacitors in parallel and in series
 
-**Parallel:** same voltage on all, charges add: $Q = (C_1 + C_2 + \dots)V$, so
+**Parallel:** all the capacitors are across the same two points, so they have the **same voltage** $V$. Each holds its own charge $C_kV$, and the source must supply all of them: $Q = C_1V + C_2V + \dots = (C_1 + C_2 + \dots)V$. Two tanks side by side, filled to the same level, act like one tank with the total floor area.
 
-$$C_{eq} = C_1 + C_2 + \dots$$
+**Series:** look at the inner plates (the bottom plate of $C_1$ and the top plate of $C_2$, and the wire between them). This "island" is connected to nothing else, and it started neutral. When the source pulls charge $Q$ off the outer plates, the island can only **shift** charge inside itself: $-Q$ on one inner plate, $+Q$ on the other. So the **same charge $Q$** sits on every capacitor. The voltages add: $V = Q/C_1 + Q/C_2 + \dots$
 
-This is like resistors in **series**.
+![Parallel capacitors share one voltage and their charges add; series capacitors carry the same charge because the inner plates form a neutral island, and their voltages add](fig:c1-cap-series-parallel)
 
-**Series:** the same charge $Q$ sits on every capacitor (the inner plates are isolated, so charge only shifts along). Voltages add: $V = Q/C_1 + Q/C_2 + \dots$, so
-
-$$\frac{1}{C_{eq}} = \frac{1}{C_1} + \frac{1}{C_2} + \dots$$
-
-This is like resistors in **parallel**.
-
+```formula
+- **Parallel:** $C_{eq} = C_1 + C_2 + \dots$ (like resistors in **series**)
+- **Series:** $\dfrac{1}{C_{eq}} = \dfrac{1}{C_1} + \dfrac{1}{C_2} + \dots$; for two, $C_{eq} = \dfrac{C_1C_2}{C_1+C_2}$ (like resistors in **parallel**)
 So the rules for capacitors are the **opposite** of the rules for resistors.
-
 In series, each capacitor''s voltage is $Q/C$: the **smallest capacitor takes the largest voltage**.
+```
 
-**Example 8.** 3 µF and 6 µF in series across 90 V. $C_{eq} = \dfrac{3\times6}{9} = 2$ µF, $Q = 2\times90 = 180$ µC, $V_{3\mu F} = 180/3 = 60$ V, $V_{6\mu F} = 30$ V.
+Why opposite? For a resistor, $R$ measures how hard it is for current to pass; for a capacitor, $C$ measures how easily it takes charge. They are "upside-down" measures, so their combining rules swap.
+
+```example Two capacitors in series
+:::given
+$\given{3\ \mu\text{F}}$ and $\given{6\ \mu\text{F}}$ in series across $\given{90\ \text{V}}$.
+:::find
+$C_{eq}$, the charge, and each voltage.
+:::step Product over sum
+$C_{eq} = \dfrac{3\times6}{3+6} = \dfrac{18}{9} = 2\ \mu\text{F}$
+:::step Charge $Q = C_{eq}V$
+$2\times90 = 180\ \mu\text{C}$
+:::step Voltage on 3 µF $= Q/C$
+$180\div3 = 60$ V
+:::step Voltage on 6 µF
+$180\div6 = 30$ V
+:::answer
+$\ans{C_{eq} = 2\ \mu\text{F},\ Q = 180\ \mu\text{C},\ 60\ \text{V and } 30\ \text{V}}$. Check: $60 + 30 = 90$ V ✓; the smaller capacitor has the larger voltage ✓.
+```
 
 ### Maximum safe voltage of a capacitor group
 
-Each capacitor has a voltage rating (breakdown voltage). For a **series** group, the common charge must not exceed the **smallest** "maximum charge" $Q_{max} = C\times V_{rated}$ of the capacitors in that series string.
+Each capacitor has a voltage rating: above it the dielectric breaks down. In a **series** string every capacitor carries the same charge, so the limit is set by charge, not by adding ratings. Each capacitor can safely hold at most $Q_{max} = C\times V_{rated}$. The string can carry only the **smallest** of these $Q_{max}$ values.
 
-**Example 9.** 4 µF (rated 20 V) in series with 2 µF (rated 15 V). Maximum charges: $4\times20 = 80$ µC and $2\times15 = 30$ µC. The string can carry only 30 µC. Then $V = 30/4 + 30/2 = 7.5 + 15 = 22.5$ V maximum. (Not $20 + 15 = 35$ V!)
+```example Safe voltage of a series pair
+:::given
+$\given{4\ \mu\text{F}}$ rated 20 V in series with $\given{2\ \mu\text{F}}$ rated 15 V.
+:::find
+The largest voltage the pair can take.
+:::step $Q_{max}$ of the 4 µF
+$4\times20 = 80\ \mu\text{C}$
+:::step $Q_{max}$ of the 2 µF
+$2\times15 = 30\ \mu\text{C}$
+:::step The string can carry only the smaller
+$Q = 30\ \mu\text{C}$
+:::step Voltage on 4 µF
+$30\div4 = 7.5$ V
+:::step Voltage on 2 µF (exactly its rating)
+$30\div2 = 15$ V
+:::step Add
+$7.5 + 15 = 22.5$ V
+:::answer
+$\ans{22.5\ \text{V}}$, not $20 + 15 = 35$ V! At 35 V the 2 µF capacitor would get $35\times\tfrac{4}{6} = 23.3$ V and break down.
+```
 
-If this series string is in parallel with another capacitor, the parallel capacitor also sees this same voltage; check that it is within its own rating, and add its charge to get the total charge.
+If this series string is in parallel with another capacitor, that capacitor sees the same voltage: check that it is within its own rating, and add its charge to get the total charge.
 
 ## Two useful circuit cases
 
-**Capacitor fed by an ideal current source $I$:** the voltage rises in a straight line:
-$$v(t) = v(0) + \frac{I}{C}\,t$$
-**Example 10.** A 0.5 µF capacitor with initial voltage +3 V is fed by an ideal 10 mA source (current entering its + terminal): $v = 3 + \dfrac{0.01}{0.5\times10^{-6}}t = 3 + 20\,000\,t$ V.
+**Capacitor fed by an ideal current source $I$.** The current is constant, so the area under it grows in a straight line: after time $t$ it is $I\,t$. Divide by $C$:
 
-**Capacitor in parallel with a resistor, driven by a voltage $v(t)$:** the source current is the sum of both branch currents:
+```formula
+$$v(t) = v(0) + \frac{I}{C}\,t \qquad\text{(a straight-line rise)}$$
+```
+
+```example Current source into a capacitor
+:::given
+A $\given{0.5\ \mu\text{F}}$ capacitor with initial voltage $\given{+3\ \text{V}}$ is fed by an ideal $\given{10\ \text{mA}}$ source (current entering its + terminal).
+:::find
+$v(t)$.
+:::step Slope $I/C$
+$\dfrac{0.01}{0.5\times10^{-6}} = 20\,000$ V/s
+:::step Add the starting voltage
+$v = 3 + 20\,000\,t$ V
+:::answer
+$\ans{v(t) = 3 + 20\,000\,t\ \text{V}}$: for example 23 V after 1 ms. It keeps rising for as long as the ideal source pushes.
+```
+
+**Capacitor in parallel with a resistor, driven by a voltage $v(t)$.** Both see the same $v$. The source current is the sum of the two branch currents (KCL, lesson 10):
+
+```formula
 $$i = \frac{v}{R} + C\frac{dv}{dt}$$
-For a triangular $v$, the first term is a triangle and the second is a square wave, so the total is a square wave with sloping tops.
+For a triangular $v$: the first term is a triangle (same shape as $v$), the second is a square wave (the slope), so the total is a **square wave with sloping tops**.
+```
 
-## Summary of this section
+```example R and C in parallel with a triangular voltage
+:::given
+$R = \given{2\ \Omega}$ and $C = \given{1\ \text{F}}$ in parallel. $v$ rises in a straight line from $-2$ V to $+2$ V in 2 s.
+:::find
+The source current at the start and the end of this rise.
+:::step Slope of $v$
+$\dfrac{2 - (-2)}{2} = 2$ V/s
+:::step Capacitor current (constant during the rise)
+$1\times2 = 2$ A
+:::step Resistor current at the start, $v = -2$
+$-2\div2 = -1$ A
+:::step Total at the start
+$2 + (-1) = 1$ A
+:::step Resistor current at the end, $v = +2$
+$+1$ A; total $= 2 + 1 = 3$ A
+:::answer
+$\ans{i \text{ rises in a straight line from } 1\ \text{A to } 3\ \text{A}}$ during the rise: a square-wave level (2 A) with a sloping top added by the resistor.
+```
 
+## Summary of this lesson
+
+```formula
 | Idea | Formula / fact |
 |---|---|
 | Charge | $q = Cv$ |
@@ -813,249 +2443,1278 @@ For a triangular $v$, the first term is a triangle and the second is a square wa
 | Continuity | $v_C$ cannot jump (finite current); ideal source ⇒ impulse current |
 | Energy | $\tfrac12Cv^2 = q^2/2C$; net zero over an AC cycle |
 | Charging from DC | source gives $CV^2$, C stores $\tfrac12CV^2$, half is lost |
+| Charge sharing | $V_f = (C_1V_1 + C_2V_2)/(C_1 + C_2)$; energy always lost |
 | Parallel / series | $C_1 + C_2$ / $\dfrac{C_1C_2}{C_1+C_2}$ (opposite of R) |
-| Series string | same $Q$; smallest $C$ takes most voltage |
+| Series string | same $Q$; smallest $C$ takes most voltage; limit by smallest $CV_{rated}$ |
+```
 
 ## How the exam asks it
 
-**Typical GATE-style question:** A 2 µF capacitor is charged to 100 V from a DC source through a resistor. The energy lost in the resistor is (A) 0 (B) 5 mJ (C) 10 mJ (D) 20 mJ. Answer: (C), half of $CV^2 = 20$ mJ is lost.
+```remember
+- Current = $C$ × slope of the voltage; voltage change = area of the current ÷ $C$.
+- Triangle voltage ⇒ square current; falling voltage ⇒ negative current.
+- Ideal source on ideal C: instant charging by an impulse of current.
+- Source energy $CV^2$, stored $\tfrac12CV^2$, lost $\tfrac12CV^2$ (any $R$).
+- In charge sharing, conserve **charge**, never energy.
+```
+
+```watchout
+- Do not add voltage ratings of series capacitors; use the common charge.
+- Do not forget $v(0)$ in the integral form.
+- Series capacitors combine like parallel resistors, and parallel like series.
+```
+
+**Typical GATE-style question:** *A 2 µF capacitor is charged to 100 V from a DC source through a resistor. The energy lost in the resistor is (A) 0 (B) 5 mJ (C) 10 mJ (D) 20 mJ.* The source gives $CV^2 = 2\times10^{-6}\times10^4 = 20$ mJ; the capacitor keeps half, 10 mJ; the other half is lost. **Answer: (C).**
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec1-capacitor') AND cs.slug = 'main'), 'c1-lc-symbols', '<svg width="321" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" viewBox="-44.2 -34.87888446931109 279.20000000000005 99.97888446931108"><path d="M 0.0,-0.0 L 43.56,-0 M 43.56,-9 L 43.56,9 M 50.04,-9 L 50.04,9 M 50.04,-0 L 93.6,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 136.79999999999998,-0.0 L 165.6,-0 L 165.633,-1.463 L 165.734,-2.964 L 165.904,-4.472 L 166.142,-5.955 L 166.446,-7.382 L 166.814,-8.722 L 167.24,-9.947 L 167.72,-11.033 L 168.245,-11.954 L 168.808,-12.693 L 169.4,-13.234 L 170.012,-13.565 L 170.634,-13.679 L 171.257,-13.574 L 171.869,-13.252 L 172.463,-12.72 L 173.027,-11.989 L 173.554,-11.075 L 174.035,-9.996 L 174.464,-8.776 L 174.834,-7.44 L 175.141,-6.016 L 175.382,-4.535 L 175.555,-3.027 L 175.659,-1.525 L 175.694,-0.06 L 175.665,1.337 L 175.574,2.637 L 175.426,3.812 L 175.228,4.838 L 174.988,5.692 L 174.712,6.357 L 174.411,6.819 L 174.093,7.068 L 173.769,7.099 L 173.449,6.911 L 173.142,6.508 L 172.858,5.899 L 172.606,5.096 L 172.395,4.117 L 172.233,2.981 L 172.125,1.714 L 172.078,0.341 L 172.095,-1.108 L 172.18,-2.603 L 172.333,-4.112 L 172.555,-5.604 L 172.844,-7.047 L 173.197,-8.41 L 173.61,-9.666 L 174.077,-10.787 L 174.591,-11.749 L 175.146,-12.534 L 175.732,-13.123 L 176.34,-13.505 L 176.961,-13.671 L 177.584,-13.619 L 178.2,-13.349 L 178.799,-12.866 L 179.371,-12.181 L 179.908,-11.309 L 180.401,-10.268 L 180.843,-9.08 L 181.227,-7.769 L 181.55,-6.364 L 181.807,-4.893 L 181.996,-3.389 L 182.116,-1.883 L 182.168,-0.406 L 182.154,1.01 L 182.077,2.336 L 181.943,3.543 L 181.756,4.607 L 181.525,5.504 L 181.257,6.216 L 180.961,6.727 L 180.646,7.028 L 180.323,7.111 L 180.001,6.976 L 179.69,6.624 L 179.4,6.063 L 179.14,5.305 L 178.918,4.366 L 178.744,3.266 L 178.622,2.028 L 178.56,0.678 L 178.562,-0.755 L 178.63,-2.242 L 178.767,-3.751 L 178.972,-5.25 L 179.245,-6.707 L 179.583,-8.092 L 179.982,-9.376 L 180.437,-10.532 L 180.941,-11.534 L 181.486,-12.363 L 182.066,-13 L 182.67,-13.433 L 183.288,-13.652 L 183.912,-13.652 L 184.53,-13.433 L 185.134,-13 L 185.714,-12.363 L 186.259,-11.534 L 186.763,-10.532 L 187.218,-9.376 L 187.617,-8.092 L 187.955,-6.707 L 188.228,-5.25 L 188.433,-3.751 L 188.57,-2.242 L 188.638,-0.755 L 188.64,0.678 L 188.578,2.028 L 188.456,3.266 L 188.282,4.366 L 188.06,5.305 L 187.8,6.063 L 187.51,6.624 L 187.199,6.976 L 186.877,7.111 L 186.554,7.028 L 186.239,6.727 L 185.943,6.216 L 185.675,5.504 L 185.444,4.607 L 185.257,3.543 L 185.123,2.336 L 185.046,1.01 L 185.032,-0.406 L 185.084,-1.883 L 185.204,-3.389 L 185.393,-4.893 L 185.65,-6.364 L 185.973,-7.769 L 186.357,-9.08 L 186.799,-10.268 L 187.292,-11.309 L 187.829,-12.181 L 188.401,-12.866 L 189,-13.349 L 189.616,-13.619 L 190.239,-13.671 L 190.86,-13.505 L 191.468,-13.123 L 192.054,-12.534 L 192.609,-11.749 L 193.123,-10.787 L 193.59,-9.666 L 194.003,-8.41 L 194.356,-7.047 L 194.645,-5.604 L 194.867,-4.112 L 195.02,-2.603 L 195.105,-1.108 L 195.122,0.341 L 195.075,1.714 L 194.967,2.981 L 194.805,4.117 L 194.594,5.096 L 194.342,5.899 L 194.058,6.508 L 193.751,6.911 L 193.431,7.099 L 193.107,7.068 L 192.789,6.819 L 192.488,6.357 L 192.212,5.692 L 191.972,4.838 L 191.774,3.812 L 191.626,2.637 L 191.535,1.337 L 191.506,-0.06 L 191.541,-1.525 L 191.645,-3.027 L 191.818,-4.535 L 192.059,-6.016 L 192.366,-7.44 L 192.736,-8.776 L 193.165,-9.996 L 193.646,-11.075 L 194.173,-11.989 L 194.737,-12.72 L 195.331,-13.252 L 195.943,-13.574 L 196.566,-13.679 L 197.188,-13.565 L 197.8,-13.234 L 198.392,-12.693 L 198.955,-11.954 L 199.48,-11.033 L 199.96,-9.947 L 200.386,-8.722 L 200.754,-7.382 L 201.058,-5.955 L 201.296,-4.472 L 201.466,-2.964 L 201.567,-1.463 L 201.6,-0 L 230.4,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><text x="23.4" y="-0.40000000000000036" dominant-baseline="hanging" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="23.4" dy="13">+</tspan></text><text x="46.8" y="-0.40000000000000036" dominant-baseline="hanging" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="46.8" dy="13">v</tspan></text><text x="70.19999999999999" y="-0.40000000000000036" dominant-baseline="hanging" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="70.19999999999999" dy="13">−</tspan></text><text x="46.8" y="-25.6" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="46.8" dy="13">C</tspan></text><text x="50.4" y="41.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="50.4" dy="13">i = C dv/dt</tspan></text><text x="160.20000000000002" y="-2.288529475610611" dominant-baseline="hanging" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="160.20000000000002" dy="13">+</tspan></text><text x="183.6" y="-2.288529475610611" dominant-baseline="hanging" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="183.6" dy="13">v</tspan></text><text x="207.0" y="-2.288529475610611" dominant-baseline="hanging" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="207.0" dy="13">−</tspan></text><text x="183.6" y="-30.278884469311087" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="183.6" dy="13">L</tspan></text><text x="187.2" y="40.99999999999995" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="187.2" dy="13">v = L di/dt</tspan></text><path d="M -39.6,-0.0 L -39.6,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M -30.8 0 L -39.6 5.4 L -39.6 -5.4 Z" style="stroke:currentColor;fill:currentColor;stroke-linecap:butt;stroke-linejoin:miter;" /><text x="-34.2" y="-23.799999999999997" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="-34.2" dy="13">i</tspan></text><path d="M 97.19999999999999,-0.0 L 97.2,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 106 0 L 97.2 5.4 L 97.2 -5.4 Z" style="stroke:currentColor;fill:currentColor;stroke-linecap:butt;stroke-linejoin:miter;" /><text x="102.6" y="-23.799999999999997" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="102.6" dy="13">i</tspan></text></svg>
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec1-capacitor') AND cs.slug = 'main'), 'c1-cap-plates', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 245">
+<text x="170.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">A capacitor: two plates, an insulator between</text>
+<rect x="90.0" y="64.0" width="160.0" height="6.0" rx="0" stroke="#e5484d" stroke-width="1.2" fill="#e5484d" fill-opacity="0.5"/><rect x="90.0" y="140.0" width="160.0" height="6.0" rx="0" stroke="#2f6bff" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.5"/>
+<rect x="90.0" y="70.0" width="160.0" height="70.0" rx="0" stroke="#8a8f98" stroke-width="0.6" fill="#8a8f98" fill-opacity="0.1"/>
+<text x="170.0" y="105.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">dielectric (insulator)</text>
+<text x="100.0" y="54.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text><text x="100.0" y="160.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="125.0" y="54.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text><text x="125.0" y="160.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="150.0" y="54.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text><text x="150.0" y="160.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="192.0" y="54.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text><text x="192.0" y="160.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="217.0" y="54.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text><text x="217.0" y="160.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="242.0" y="54.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text><text x="242.0" y="160.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="262.0" y="66.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="600">+q</text>
+<text x="262.0" y="144.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="600">−q</text>
+<polyline points="170.0,64.0 170.0,40.0 40.0,40.0 40.0,90.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="40.0,122.0 40.0,190.0 170.0,190.0 170.0,146.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="40.0" cy="106.0" r="15.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="40.0" y="98.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">+</text>
+<text x="40.0" y="113.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">−</text>
+<text x="61.0" y="106.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">v</text>
+<text x="170.0" y="212.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">q = C v : more voltage, more charge, in proportion</text>
+<text x="530.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Like a water tank</text>
+<polyline points="450.0,45.0 450.0,185.0 610.0,185.0 610.0,45.0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+<rect x="450.0" y="100.0" width="160.0" height="85.0" rx="0" stroke="#2f6bff" stroke-width="0" fill="#2f6bff" fill-opacity="0.22"/>
+<line x1="450.0" y1="100.0" x2="610.0" y2="100.0" stroke="#2f6bff" stroke-width="2"/>
+<line x1="628.0" y1="185.0" x2="628.0" y2="107.0" stroke="#d9822b" stroke-width="1.6"/><polygon points="628.0,100.0 631.1,107.0 624.9,107.0" fill="#d9822b"/><line x1="628.0" y1="100.0" x2="628.0" y2="178.0" stroke="#d9822b" stroke-width="1.6"/><polygon points="628.0,185.0 624.9,178.0 631.1,178.0" fill="#d9822b"/>
+<text x="636.0" y="142.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#d9822b">level = v</text>
+<text x="530.0" y="142.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">water = q</text>
+<line x1="450.0" y1="199.0" x2="603.0" y2="199.0" stroke="#1f9d55" stroke-width="1.4"/><polygon points="610.0,199.0 603.0,202.2 603.0,195.8" fill="#1f9d55"/><line x1="610.0" y1="199.0" x2="457.0" y2="199.0" stroke="#1f9d55" stroke-width="1.4"/><polygon points="450.0,199.0 457.0,195.8 457.0,202.2" fill="#1f9d55"/>
+<text x="530.0" y="213.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">floor area = C</text>
+<text x="530.0" y="232.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">water = area × level, just as q = C × v</text>
+</svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec1-capacitor') AND cs.slug = 'main'), 'c1-lc-symbols', '<svg width="321" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" viewBox="-44.2 -34.87888446931109 279.20000000000005 99.97888446931108"><path d="M 0.0,-0.0 L 43.56,-0 M 43.56,-9 L 43.56,9 M 50.04,-9 L 50.04,9 M 50.04,-0 L 93.6,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 136.79999999999998,-0.0 L 165.6,-0 L 165.633,-1.463 L 165.734,-2.964 L 165.904,-4.472 L 166.142,-5.955 L 166.446,-7.382 L 166.814,-8.722 L 167.24,-9.947 L 167.72,-11.033 L 168.245,-11.954 L 168.808,-12.693 L 169.4,-13.234 L 170.012,-13.565 L 170.634,-13.679 L 171.257,-13.574 L 171.869,-13.252 L 172.463,-12.72 L 173.027,-11.989 L 173.554,-11.075 L 174.035,-9.996 L 174.464,-8.776 L 174.834,-7.44 L 175.141,-6.016 L 175.382,-4.535 L 175.555,-3.027 L 175.659,-1.525 L 175.694,-0.06 L 175.665,1.337 L 175.574,2.637 L 175.426,3.812 L 175.228,4.838 L 174.988,5.692 L 174.712,6.357 L 174.411,6.819 L 174.093,7.068 L 173.769,7.099 L 173.449,6.911 L 173.142,6.508 L 172.858,5.899 L 172.606,5.096 L 172.395,4.117 L 172.233,2.981 L 172.125,1.714 L 172.078,0.341 L 172.095,-1.108 L 172.18,-2.603 L 172.333,-4.112 L 172.555,-5.604 L 172.844,-7.047 L 173.197,-8.41 L 173.61,-9.666 L 174.077,-10.787 L 174.591,-11.749 L 175.146,-12.534 L 175.732,-13.123 L 176.34,-13.505 L 176.961,-13.671 L 177.584,-13.619 L 178.2,-13.349 L 178.799,-12.866 L 179.371,-12.181 L 179.908,-11.309 L 180.401,-10.268 L 180.843,-9.08 L 181.227,-7.769 L 181.55,-6.364 L 181.807,-4.893 L 181.996,-3.389 L 182.116,-1.883 L 182.168,-0.406 L 182.154,1.01 L 182.077,2.336 L 181.943,3.543 L 181.756,4.607 L 181.525,5.504 L 181.257,6.216 L 180.961,6.727 L 180.646,7.028 L 180.323,7.111 L 180.001,6.976 L 179.69,6.624 L 179.4,6.063 L 179.14,5.305 L 178.918,4.366 L 178.744,3.266 L 178.622,2.028 L 178.56,0.678 L 178.562,-0.755 L 178.63,-2.242 L 178.767,-3.751 L 178.972,-5.25 L 179.245,-6.707 L 179.583,-8.092 L 179.982,-9.376 L 180.437,-10.532 L 180.941,-11.534 L 181.486,-12.363 L 182.066,-13 L 182.67,-13.433 L 183.288,-13.652 L 183.912,-13.652 L 184.53,-13.433 L 185.134,-13 L 185.714,-12.363 L 186.259,-11.534 L 186.763,-10.532 L 187.218,-9.376 L 187.617,-8.092 L 187.955,-6.707 L 188.228,-5.25 L 188.433,-3.751 L 188.57,-2.242 L 188.638,-0.755 L 188.64,0.678 L 188.578,2.028 L 188.456,3.266 L 188.282,4.366 L 188.06,5.305 L 187.8,6.063 L 187.51,6.624 L 187.199,6.976 L 186.877,7.111 L 186.554,7.028 L 186.239,6.727 L 185.943,6.216 L 185.675,5.504 L 185.444,4.607 L 185.257,3.543 L 185.123,2.336 L 185.046,1.01 L 185.032,-0.406 L 185.084,-1.883 L 185.204,-3.389 L 185.393,-4.893 L 185.65,-6.364 L 185.973,-7.769 L 186.357,-9.08 L 186.799,-10.268 L 187.292,-11.309 L 187.829,-12.181 L 188.401,-12.866 L 189,-13.349 L 189.616,-13.619 L 190.239,-13.671 L 190.86,-13.505 L 191.468,-13.123 L 192.054,-12.534 L 192.609,-11.749 L 193.123,-10.787 L 193.59,-9.666 L 194.003,-8.41 L 194.356,-7.047 L 194.645,-5.604 L 194.867,-4.112 L 195.02,-2.603 L 195.105,-1.108 L 195.122,0.341 L 195.075,1.714 L 194.967,2.981 L 194.805,4.117 L 194.594,5.096 L 194.342,5.899 L 194.058,6.508 L 193.751,6.911 L 193.431,7.099 L 193.107,7.068 L 192.789,6.819 L 192.488,6.357 L 192.212,5.692 L 191.972,4.838 L 191.774,3.812 L 191.626,2.637 L 191.535,1.337 L 191.506,-0.06 L 191.541,-1.525 L 191.645,-3.027 L 191.818,-4.535 L 192.059,-6.016 L 192.366,-7.44 L 192.736,-8.776 L 193.165,-9.996 L 193.646,-11.075 L 194.173,-11.989 L 194.737,-12.72 L 195.331,-13.252 L 195.943,-13.574 L 196.566,-13.679 L 197.188,-13.565 L 197.8,-13.234 L 198.392,-12.693 L 198.955,-11.954 L 199.48,-11.033 L 199.96,-9.947 L 200.386,-8.722 L 200.754,-7.382 L 201.058,-5.955 L 201.296,-4.472 L 201.466,-2.964 L 201.567,-1.463 L 201.6,-0 L 230.4,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><text x="23.4" y="-0.40000000000000036" dominant-baseline="hanging" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="23.4" dy="13">+</tspan></text><text x="46.8" y="-0.40000000000000036" dominant-baseline="hanging" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="46.8" dy="13">v</tspan></text><text x="70.19999999999999" y="-0.40000000000000036" dominant-baseline="hanging" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="70.19999999999999" dy="13">−</tspan></text><text x="46.8" y="-25.6" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="46.8" dy="13">C</tspan></text><text x="50.4" y="41.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="50.4" dy="13">i = C dv/dt</tspan></text><text x="160.20000000000002" y="-2.288529475610611" dominant-baseline="hanging" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="160.20000000000002" dy="13">+</tspan></text><text x="183.6" y="-2.288529475610611" dominant-baseline="hanging" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="183.6" dy="13">v</tspan></text><text x="207.0" y="-2.288529475610611" dominant-baseline="hanging" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="207.0" dy="13">−</tspan></text><text x="183.6" y="-30.278884469311087" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="183.6" dy="13">L</tspan></text><text x="187.2" y="40.99999999999995" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="187.2" dy="13">v = L di/dt</tspan></text><path d="M -39.6,-0.0 L -39.6,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M -30.8 0 L -39.6 5.4 L -39.6 -5.4 Z" style="stroke:currentColor;fill:currentColor;stroke-linecap:butt;stroke-linejoin:miter;" /><text x="-34.2" y="-23.799999999999997" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="-34.2" dy="13">i</tspan></text><path d="M 97.19999999999999,-0.0 L 97.2,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 106 0 L 97.2 5.4 L 97.2 -5.4 Z" style="stroke:currentColor;fill:currentColor;stroke-linecap:butt;stroke-linejoin:miter;" /><text x="102.6" y="-23.799999999999997" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="102.6" dy="13">i</tspan></text></svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec1-capacitor') AND cs.slug = 'main'), 'c1-cap-slope', '<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 385">
+<text x="170.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">voltage across C</text>
+<text x="520.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">current i = C × (slope of v)</text>
+<line x1="50.0" y1="140.0" x2="300.0" y2="140.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="302.0,140.0 296.0,137.0 296.0,143.0" fill="currentColor"/>
+<line x1="50.0" y1="140.0" x2="50.0" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="50.0,30.0 47.0,36.0 53.0,36.0" fill="currentColor"/>
+<text x="300.0" y="170.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">t (ms)</text>
+<text x="56.0" y="32.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">v (V)</text>
+<polyline points="50.0,140.0 187.1,56.7 283.1,56.7" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="187.1" y1="137.0" x2="187.1" y2="143.0" stroke="currentColor" stroke-width="1.2"/><text x="187.1" y="154.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4</text><line x1="47.0" y1="56.7" x2="53.0" y2="56.7" stroke="currentColor" stroke-width="1.2"/><text x="44.0" y="56.7" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">20</text>
+<text x="149.4" y="115.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">slope 5000 V/s</text>
+<line x1="400.0" y1="140.0" x2="650.0" y2="140.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="652.0,140.0 646.0,137.0 646.0,143.0" fill="currentColor"/>
+<line x1="400.0" y1="140.0" x2="400.0" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="400.0,30.0 397.0,36.0 403.0,36.0" fill="currentColor"/>
+<text x="650.0" y="170.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">t (ms)</text>
+<text x="406.0" y="32.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">i (mA)</text>
+<polyline points="400.0,61.9 537.1,61.9 537.1,140.0 633.1,140.0" fill="none" stroke="#e5484d" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="537.1" y1="137.0" x2="537.1" y2="143.0" stroke="currentColor" stroke-width="1.2"/><text x="537.1" y="154.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4</text><line x1="397.0" y1="61.9" x2="403.0" y2="61.9" stroke="currentColor" stroke-width="1.2"/><text x="394.0" y="61.9" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">25</text>
+<text x="585.1" y="102.5" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">flat v -&gt; zero i</text>
+<text x="345.0" y="192.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">C = 5 µF:  ramp -&gt; constant current 25 mA;  flat -&gt; zero current</text>
+<line x1="50.0" y1="280.0" x2="300.0" y2="280.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="302.0,280.0 296.0,277.0 296.0,283.0" fill="currentColor"/>
+<line x1="50.0" y1="335.0" x2="50.0" y2="217.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="50.0,215.0 47.0,221.0 53.0,221.0" fill="currentColor"/>
+<text x="300.0" y="310.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">t (s)</text>
+<text x="56.0" y="217.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">v (V)</text>
+<polyline points="50.0,240.7 107.1,319.3 164.3,240.7 221.4,319.3 278.6,240.7" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="107.1" y1="277.0" x2="107.1" y2="283.0" stroke="currentColor" stroke-width="1.2"/><text x="107.1" y="294.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text><line x1="164.3" y1="277.0" x2="164.3" y2="283.0" stroke="currentColor" stroke-width="1.2"/><text x="164.3" y="294.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4</text><line x1="47.0" y1="240.7" x2="53.0" y2="240.7" stroke="currentColor" stroke-width="1.2"/><text x="44.0" y="240.7" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">5</text><line x1="47.0" y1="319.3" x2="53.0" y2="319.3" stroke="currentColor" stroke-width="1.2"/><text x="44.0" y="319.3" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">−5</text>
+<line x1="400.0" y1="280.0" x2="650.0" y2="280.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="652.0,280.0 646.0,277.0 646.0,283.0" fill="currentColor"/>
+<line x1="400.0" y1="335.0" x2="400.0" y2="217.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="400.0,215.0 397.0,221.0 403.0,221.0" fill="currentColor"/>
+<text x="650.0" y="310.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">t (s)</text>
+<text x="406.0" y="217.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">i (A)</text>
+<polyline points="400.0,314.4 457.1,314.4 457.1,245.6 514.3,245.6 514.3,314.4 571.4,314.4 571.4,245.6 628.6,245.6" fill="none" stroke="#e5484d" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="397.0" y1="245.6" x2="403.0" y2="245.6" stroke="currentColor" stroke-width="1.2"/><text x="394.0" y="245.6" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text><line x1="397.0" y1="314.4" x2="403.0" y2="314.4" stroke="currentColor" stroke-width="1.2"/><text x="394.0" y="314.4" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">−1</text>
+<text x="345.0" y="370.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">C = 0.2 F:  triangle wave -&gt; square wave; FALLING v gives NEGATIVE i</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec1-capacitor') AND cs.slug = 'main'), 'c1-cap-energy-area', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 280">
+<line x1="70.0" y1="230.0" x2="410.0" y2="230.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="412.0,230.0 406.0,227.0 406.0,233.0" fill="currentColor"/>
+<line x1="70.0" y1="230.0" x2="70.0" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="70.0,20.0 67.0,26.0 73.0,26.0" fill="currentColor"/>
+<text x="410.0" y="260.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">charge q</text>
+<text x="76.0" y="22.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">voltage v</text>
+<polygon points="70.0,230.0 357.0,56.1 357.0,230.0" stroke="#2f6bff" stroke-width="0" fill="#2f6bff" fill-opacity="0.2"/>
+<polyline points="70.0,230.0 385.7,38.7" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<rect x="227.8" y="129.1" width="14.3" height="100.9" rx="0" stroke="#d9822b" stroke-width="1" fill="#d9822b" fill-opacity="0.5"/>
+<line x1="285.2" y1="82.2" x2="241.8" y2="146.0" stroke="#d9822b" stroke-width="1.4"/><polygon points="237.9,151.7 239.2,144.2 244.4,147.7" fill="#d9822b"/>
+<text x="285.2" y="70.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">strip: v · dq</text>
+<line x1="357.0" y1="230.0" x2="357.0" y2="56.1" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 3"/><line x1="70.0" y1="56.1" x2="357.0" y2="56.1" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="357.0" y1="227.0" x2="357.0" y2="233.0" stroke="currentColor" stroke-width="1.2"/><text x="357.0" y="244.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Q</text><line x1="67.0" y1="56.1" x2="73.0" y2="56.1" stroke="currentColor" stroke-width="1.2"/><text x="64.0" y="56.1" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">V</text>
+<text x="293.8" y="186.5" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">area = ½ Q V</text>
+<text x="351.2" y="43.9" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">v = q / C</text>
+<text x="560.0" y="70.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">To add a little charge dq</text>
+<text x="560.0" y="85.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">when the voltage is v</text>
+<text x="560.0" y="100.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">costs v · dq joules.</text>
+<text x="560.0" y="115.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor"></text>
+<text x="560.0" y="130.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Add all the strips:</text>
+<text x="560.0" y="145.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">the triangle''s area</text>
+<text x="560.0" y="160.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">½ Q V = ½ C V²</text>
+<text x="560.0" y="175.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor"></text>
+<text x="560.0" y="190.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(the voltage starts at 0,</text>
+<text x="560.0" y="205.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">so the average is V/2)</text>
+</svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec1-capacitor') AND cs.slug = 'main'), 'c1-charging-loss', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 280">
+<line x1="70.0" y1="230.0" x2="410.0" y2="230.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="412.0,230.0 406.0,227.0 406.0,233.0" fill="currentColor"/>
+<line x1="70.0" y1="230.0" x2="70.0" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="70.0,20.0 67.0,26.0 73.0,26.0" fill="currentColor"/>
+<text x="410.0" y="260.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">charge q</text>
+<text x="76.0" y="22.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">voltage v</text>
+<polygon points="70.0,230.0 357.0,56.1 357.0,230.0" stroke="#2f6bff" stroke-width="0" fill="#2f6bff" fill-opacity="0.25"/>
+<polygon points="70.0,230.0 70.0,56.1 357.0,56.1" stroke="#e5484d" stroke-width="0" fill="#e5484d" fill-opacity="0.22"/>
+<line x1="70.0" y1="56.1" x2="357.0" y2="56.1" stroke="#d9822b" stroke-width="2.6"/>
+<polyline points="70.0,230.0 357.0,56.1" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="357.0" y1="230.0" x2="357.0" y2="56.1" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="357.0" y1="227.0" x2="357.0" y2="233.0" stroke="currentColor" stroke-width="1.2"/><text x="357.0" y="244.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Q = CV</text><line x1="67.0" y1="56.1" x2="73.0" y2="56.1" stroke="currentColor" stroke-width="1.2"/><text x="64.0" y="56.1" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">V</text>
+<text x="213.5" y="44.1" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">source voltage stays V</text>
+<text x="161.8" y="104.8" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">lost in R</text>
+<text x="161.8" y="119.8" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">½ C V²</text>
+<text x="270.9" y="186.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">stored in C</text>
+<text x="270.9" y="201.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">½ C V²</text>
+<text x="560.0" y="75.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Source gives every coulomb</text>
+<text x="560.0" y="90.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">the full V: rectangle</text>
+<text x="560.0" y="105.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Q × V = C V².</text>
+<text x="560.0" y="120.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor"></text>
+<text x="560.0" y="135.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">The capacitor keeps</text>
+<text x="560.0" y="150.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">only the triangle, ½ C V².</text>
+<text x="560.0" y="165.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor"></text>
+<text x="560.0" y="180.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">The other half is heat</text>
+<text x="560.0" y="195.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">in R, for ANY value of R.</text>
+</svg>
+', 5) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec1-capacitor') AND cs.slug = 'main'), 'c1-charge-sharing', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 275">
+<text x="160.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Before: switch open</text>
+<polyline points="70.0,60.0 140.0,60.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="140.0" y1="60.0" x2="176.0" y2="42.0" stroke="currentColor" stroke-width="1.8"/>
+<circle cx="140.0" cy="60.0" r="3" fill="currentColor"/><circle cx="180.0" cy="60.0" r="3" fill="currentColor"/>
+<polyline points="180.0,60.0 250.0,60.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="70.0,60.0 70.0,104.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="70.0,116.0 70.0,160.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="250.0,60.0 250.0,104.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="250.0,116.0 250.0,160.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="70.0,160.0 250.0,160.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="48.0" y1="104.0" x2="92.0" y2="104.0" stroke="currentColor" stroke-width="2.6"/><line x1="48.0" y1="116.0" x2="92.0" y2="116.0" stroke="currentColor" stroke-width="2.6"/><line x1="228.0" y1="104.0" x2="272.0" y2="104.0" stroke="currentColor" stroke-width="2.6"/><line x1="228.0" y1="116.0" x2="272.0" y2="116.0" stroke="currentColor" stroke-width="2.6"/>
+<text x="42.0" y="110.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">4 µF</text><text x="278.0" y="110.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">1 µF</text>
+<text x="160.0" y="190.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">4 µF at 50 V: Q = 200 µC</text>
+<text x="160.0" y="205.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">1 µF at 0 V: Q = 0</text>
+<text x="160.0" y="220.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">energy = ½·4µ·2500 = 5 mJ</text>
+<text x="510.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">After: switch closed</text>
+<polyline points="420.0,60.0 490.0,60.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="490.0,60.0 530.0,60.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="490.0" cy="60.0" r="3" fill="currentColor"/><circle cx="530.0" cy="60.0" r="3" fill="currentColor"/>
+<polyline points="530.0,60.0 600.0,60.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="420.0,60.0 420.0,104.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="420.0,116.0 420.0,160.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="600.0,60.0 600.0,104.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="600.0,116.0 600.0,160.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="420.0,160.0 600.0,160.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="398.0" y1="104.0" x2="442.0" y2="104.0" stroke="currentColor" stroke-width="2.6"/><line x1="398.0" y1="116.0" x2="442.0" y2="116.0" stroke="currentColor" stroke-width="2.6"/><line x1="578.0" y1="104.0" x2="622.0" y2="104.0" stroke="currentColor" stroke-width="2.6"/><line x1="578.0" y1="116.0" x2="622.0" y2="116.0" stroke="currentColor" stroke-width="2.6"/>
+<text x="392.0" y="110.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">4 µF</text><text x="628.0" y="110.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">1 µF</text>
+<text x="510.0" y="190.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">same total Q = 200 µC on 5 µF</text>
+<text x="510.0" y="205.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">common V = 200/5 = 40 V</text>
+<text x="510.0" y="220.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">energy = ½·5µ·1600 = 4 mJ</text>
+<line x1="318.0" y1="110.0" x2="341.0" y2="110.0" stroke="#8a8f98" stroke-width="2"/><polygon points="350.0,110.0 341.0,114.0 341.0,106.0" fill="#8a8f98"/>
+<text x="345.0" y="260.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Charge is kept (it has nowhere to go); 1 mJ of energy is lost on the way.</text>
+</svg>
+', 6) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec1-capacitor') AND cs.slug = 'main'), 'c1-cap-series-parallel', '<svg xmlns="http://www.w3.org/2000/svg" width="710" viewBox="0 0 710 220">
+<text x="160.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Parallel: same v, charges add</text>
+<polyline points="40.0,98.0 40.0,50.0 250.0,50.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="40.0,132.0 40.0,180.0 250.0,180.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="40.0" cy="115.0" r="15.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="40.0" y="107.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">+</text>
+<text x="40.0" y="122.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">−</text>
+<text x="61.0" y="115.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">V</text>
+<polyline points="140.0,50.0 140.0,109.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="140.0,121.0 140.0,180.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><line x1="118.0" y1="109.0" x2="162.0" y2="109.0" stroke="currentColor" stroke-width="2.6"/><line x1="118.0" y1="121.0" x2="162.0" y2="121.0" stroke="currentColor" stroke-width="2.6"/>
+<text x="168.0" y="115.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">C1</text>
+<text x="168.0" y="133.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">Q1 = C1 V</text>
+<polyline points="250.0,50.0 250.0,109.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="250.0,121.0 250.0,180.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><line x1="228.0" y1="109.0" x2="272.0" y2="109.0" stroke="currentColor" stroke-width="2.6"/><line x1="228.0" y1="121.0" x2="272.0" y2="121.0" stroke="currentColor" stroke-width="2.6"/>
+<text x="278.0" y="115.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">C2</text>
+<text x="278.0" y="133.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">Q2 = C2 V</text>
+<text x="160.0" y="205.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="600">Q = (C1 + C2) V   -&gt;   C = C1 + C2</text>
+<text x="520.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Series: same Q, voltages add</text>
+<polyline points="400.0,98.0 400.0,50.0 620.0,50.0 620.0,70.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="620.0,82.0 620.0,148.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="620.0,160.0 620.0,180.0 400.0,180.0 400.0,132.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="400.0" cy="115.0" r="15.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="400.0" y="107.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">+</text>
+<text x="400.0" y="122.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">−</text>
+<text x="421.0" y="115.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">V</text>
+<line x1="598.0" y1="70.0" x2="642.0" y2="70.0" stroke="currentColor" stroke-width="2.6"/><line x1="598.0" y1="82.0" x2="642.0" y2="82.0" stroke="currentColor" stroke-width="2.6"/><line x1="598.0" y1="148.0" x2="642.0" y2="148.0" stroke="currentColor" stroke-width="2.6"/><line x1="598.0" y1="160.0" x2="642.0" y2="160.0" stroke="currentColor" stroke-width="2.6"/>
+<text x="660.0" y="64.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">+Q</text><text x="660.0" y="88.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">−Q</text>
+<text x="660.0" y="142.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">+Q</text><text x="660.0" y="166.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">−Q</text>
+<text x="588.0" y="70.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">C1</text><text x="588.0" y="160.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">C2</text>
+<rect x="592.0" y="78.0" width="58.0" height="74.0" rx="0" stroke="#1f9d55" stroke-width="1.4" fill="none" stroke-dasharray="5 4"/>
+<text x="500.0" y="100.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">island: was neutral,</text>
+<text x="500.0" y="115.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">has no way in or out,</text>
+<text x="500.0" y="130.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">so −Q + Q = 0 stays</text>
+<text x="520.0" y="205.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="600">V = Q/C1 + Q/C2   -&gt;   1/C = 1/C1 + 1/C2</text>
+</svg>
+', 7) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec1-inductor'), 1, 'The inductor', '## What an inductor is
 
-An inductor is a coil of wire. When current $i$ flows, it creates a magnetic flux $\phi$ that links the $N$ turns of the coil. The **flux linkage** $\lambda = N\phi$ is proportional to the current:
+An inductor is a coil of wire. Any current makes a magnetic field around the wire. When the wire is wound into a coil, the fields of all the turns add up and make a strong **magnetic flux** $\phi$ through the middle of the coil. (Flux, unit weber (Wb), is "how much magnetic field passes through" an area.)
 
+Each of the $N$ turns of the coil is threaded by this flux. So the total "linking" of flux with the coil is $N$ times $\phi$. This is called the **flux linkage**, $\lambda = N\phi$ (unit: weber-turn, Wb-t). Double the current and the field doubles, so $\phi$ doubles and $\lambda$ doubles. For a coil in air, the flux linkage is **proportional** to the current.
+
+![Left: current in a coil makes flux through it, and lambda = N phi = L i. Right: a flywheel, whose speed (like current) cannot change suddenly](fig:c1-coil-flux)
+
+```definition
 $$\lambda = L\,i$$
+- $\lambda = N\phi$ = flux linkage (Wb-turn); $i$ = current in the coil (A).
+- $L$ = **inductance** (self-inductance), unit **henry (H)** $=$ Wb-turn per ampere.
+An iron core gives a much larger $L$ than air (iron carries flux far more easily), but if the iron saturates $L$ is no longer constant and the inductor becomes non-linear.
+```
 
-$L$ is the **inductance** (self-inductance), unit henry (H). An iron core gives a much larger $L$ than air.
+Compare with the capacitor: a capacitor stores **charge** in proportion to **voltage** ($q = Cv$); an inductor stores **flux linkage** in proportion to **current** ($\lambda = Li$).
 
 ## The voltage–current rule
 
-When the current changes, the flux linkage changes, and by Faraday''s law a voltage is induced: $v = d\lambda/dt$. With constant $L$ (passive sign convention):
+**Faraday''s law** says: when the flux linking a coil **changes**, a voltage is induced in the coil equal to the rate of change of flux linkage, $v = d\lambda/dt$. Put $\lambda = Li$, with $L$ constant:
 
-$$\boxed{\,v = L\,\frac{di}{dt}\,}$$
+$$v = \frac{d\lambda}{dt} = \frac{d(Li)}{dt} = L\,\frac{di}{dt}$$
 
-Read it the same way as the capacitor rule, with $v$ and $i$ swapped:
+```formula
+$$v = L\,\frac{di}{dt}$$
+(passive sign convention: $i$ enters the + end.)
+```
 
-1. **Voltage appears only while the current is changing.** If $i$ is constant (DC), $v = 0$.
+**Lenz''s law** gives the direction: the induced voltage always **opposes the change** of current. Try to increase the current and the coil pushes back; try to reduce it and the coil pushes forward to keep it going. This is the inductor''s "inertia". A heavy **flywheel** behaves the same way: its speed (like current) cannot change suddenly, and a push (like voltage) is needed only to **change** its speed, not to keep it turning.
+
+Read the rule the same way as the capacitor rule, with $v$ and $i$ swapped:
+
+1. **Voltage appears only while the current is changing.** If $i$ is constant (DC), $di/dt = 0$ and $v = 0$.
 2. So in **DC steady state, an inductor behaves as a short circuit.**
-3. The voltage depends on the **slope** of the current graph, not its height. The induced voltage always opposes the change of current (Lenz''s law); that is the inductor''s "inertia".
+3. The voltage depends on the **slope** of the current graph, not its height.
+
+```example Voltage from a current ramp
+:::given
+A $\given{0.5\ \text{H}}$ inductor''s current rises in a straight line from 0 to $\given{4\ \text{A}}$ in $\given{2\ \text{s}}$, then stays at 4 A.
+:::find
+The voltage during and after the rise.
+:::step Slope of $i$
+$\dfrac{di}{dt} = \dfrac{4}{2} = 2$ A/s
+:::step $v = L\,di/dt$
+$v = 0.5\times2 = 1$ V
+:::step After 2 s the current is flat
+$v = 0.5\times0 = 0$
+:::answer
+$\ans{1\ \text{V during the rise, 0 V after}}$.
+```
 
 ## Current from voltage (the integral form)
 
-$$\boxed{\,i(t) = i(t_0) + \frac{1}{L}\int_{t_0}^{t} v\,dt\,}$$
+Turn the rule round: $di/dt = v/L$. The change in current over a time is the area under the voltage graph, divided by $L$ (the same "area" idea as charge from current):
 
-**Change in inductor current = (area under the voltage graph) / L**, plus the starting current. The inductor has **memory**: once the voltage is removed, an ideal (lossless) inductor keeps carrying whatever current it had reached. (A lossless coil short-circuited on itself would carry that current for ever.)
+```formula
+$$i(t) = i(t_0) + \frac{1}{L}\int_{t_0}^{t} v\,dt$$
+**Change in inductor current = (area under the voltage graph) ÷ L**, added to the starting current.
+```
 
-**Example 1.** A 0.5 H inductor''s current rises in a straight line from 0 to 4 A in 2 s. Slope $= 2$ A/s, so $v = 0.5\times2 = 1$ V during the rise, and 0 V after the current becomes constant.
+The inductor has **memory**: once the voltage is removed, an ideal (lossless) inductor keeps carrying whatever current it had reached, just as a flywheel on perfect bearings keeps spinning. (A lossless coil short-circuited on itself would carry that current for ever; superconducting magnets do exactly this.)
 
-**Example 2.** $v = 6t^2$ V is applied to a 4 H inductor for $t \ge 0$ with $i(0) = 0$. $i = \dfrac14\int_0^t 6t^2\,dt = \dfrac14\times2t^3 = 0.5\,t^3$ A.
+```example A voltage that grows as t²
+:::given
+$\given{v = 6t^2}$ V is applied to a $\given{4\ \text{H}}$ inductor for $t \ge 0$, with $i(0) = 0$.
+:::find
+$i(t)$.
+:::step $i = \dfrac1L\int_0^t v\,dt$
+$i = \dfrac14\displaystyle\int_0^t 6t^2\,dt$
+:::step Integrate: $\int 6t^2 dt = 2t^3$
+$i = \dfrac14\times2t^3$
+:::step Simplify
+$i = 0.5\,t^3$ A
+:::answer
+$\ans{i = 0.5\,t^3\ \text{A}}$. Check by going back: $L\,di/dt = 4\times1.5t^2 = 6t^2$ ✓.
+```
 
-**Example 3.** A 5 V pulse lasting 3 s is applied to a lossless 2 H inductor (initial current 0). During the pulse $di/dt = 5/2 = 2.5$ A/s, so the current rises linearly to $7.5$ A at 3 s. After the pulse $v = 0$, so $di/dt = 0$ and the current **stays at 7.5 A**. (It does **not** fall back to zero, and it is **not** a pulse.)
+```example A voltage pulse on a lossless inductor
+:::given
+A $\given{5\ \text{V}}$ pulse lasting $\given{3\ \text{s}}$ is applied to a lossless $\given{2\ \text{H}}$ inductor (initial current 0).
+:::find
+The current during and after the pulse.
+:::step During the pulse, $di/dt = v/L$
+$5\div2 = 2.5$ A/s
+:::step Current at 3 s (straight-line rise)
+$2.5\times3 = 7.5$ A
+:::step Same by area: area of the pulse $= 5\times3 = 15$ V·s, divided by $L$
+$15\div2 = 7.5$ A
+:::step After the pulse $v = 0$, so $di/dt = 0$
+$i$ stays at $7.5$ A
+:::answer
+$\ans{i \text{ rises linearly to } 7.5\ \text{A and then STAYS at } 7.5\ \text{A}}$. It does **not** fall back to zero, and it is **not** a pulse.
+```
+
+![A 5 V pulse for 3 s across 2 H: the current climbs 2.5 A per second to 7.5 A and then stays there](fig:c1-ind-pulse)
 
 ### Standard waveform pairs
 
-Because $v = L\,di/dt$, the voltage graph is the **slope graph** of the current graph:
+Because $v = L\,di/dt$, the voltage graph is $L$ times the **slope graph** of the current graph:
 
+```formula
 | Current through L | Voltage across L |
 |---|---|
 | constant (DC) | zero |
 | ramp | constant |
 | triangular wave | square wave |
 | step (sudden jump) | impulse |
-| $I_m\sin\omega t$ | $\omega L I_m\cos\omega t$ (voltage leads by 90°) |
+| $I_m\sin\omega t$ | $\omega L I_m\cos\omega t$ (voltage **leads** by 90°, current lags) |
+```
 
-And the reverse (voltage given, find current): a constant voltage across an ideal inductor gives a current that **keeps rising in a straight line**.
+And the reverse (voltage given, find current): a constant voltage across an ideal inductor gives a current that **keeps rising in a straight line**, because the area under a flat line keeps growing.
+
+```example Sine current
+:::given
+$\given{i = 2\sin50t}$ A in a $\given{0.1\ \text{H}}$ inductor.
+:::find
+$v(t)$.
+:::step Slope of $i$
+$\dfrac{di}{dt} = 2\times50\cos50t = 100\cos50t$ A/s
+:::step Multiply by $L$
+$v = 0.1\times100\cos50t$
+:::step Simplify
+$v = 10\cos50t$ V
+:::answer
+$\ans{v = 10\cos50t\ \text{V}}$: the voltage leads the current by 90° (the opposite of a capacitor). Peak $= \omega LI_m = 50\times0.1\times2 = 10$ V ✓.
+```
 
 ### Identifying an element from its waveforms
 
 Given the $v$ and $i$ graphs of an unknown element, test each rule:
 
+```remember
 - Is $v/i$ constant at every instant? ⇒ resistor, $R = v/i$.
 - Is $i$ proportional to the **slope** of $v$? ⇒ capacitor, $C = i \big/ \dfrac{dv}{dt}$.
 - Is $v$ proportional to the **slope** of $i$? ⇒ inductor, $L = v \big/ \dfrac{di}{dt}$.
+```
 
-**Example 4.** $v = 3$ V for $0 < t < 4$ s and 0 afterwards; $i$ rises linearly from 0 to 6 A over 0–4 s and then stays at 6 A. While $i$ rises, $di/dt = 1.5$ A/s and $v = 3$ V is constant; when $i$ stops changing, $v = 0$. That is the inductor rule: $L = 3/1.5 = 2$ H. (A capacitor would need the *current* to be proportional to the slope of $v$; here $v$ is flat while $i$ is non-zero, so it cannot be a capacitor.)
+```example Which element? (graphs)
+:::given
+$v = 3$ V for $0 < t < 4$ s and 0 afterwards; $i$ rises linearly from 0 to 6 A over 0–4 s and then stays at 6 A.
+:::find
+The element and its value.
+:::step Slope of $i$ during 0–4 s
+$6\div4 = 1.5$ A/s
+:::step Is $v$ proportional to the slope of $i$? $v/(di/dt)$ during 0–4 s
+$3\div1.5 = 2$
+:::step After 4 s: slope of $i$ is 0 and $v$ is 0
+consistent with $v = L\,di/dt$
+:::step Capacitor test fails: after 4 s $i = 6$ A while $v$ is flat (slope 0)
+a capacitor would need $i = 0$
+:::answer
+$\ans{\text{an inductor, } L = 2\ \text{H}}$.
+```
 
-**Example 5.** $v = 10t$ V and $i = t^2$ A. Slope of $i$ is $2t$, so $v/(di/dt) = 10t/2t = 5$: an inductor of 5 H. (Check capacitor: $i/(dv/dt) = t^2/10$ is not constant, so not a capacitor.)
+```example Which element? (formulas)
+:::given
+$\given{v = 10t}$ V and $\given{i = t^2}$ A.
+:::find
+The element and its value.
+:::step Resistor test: $v/i = 10t/t^2 = 10/t$
+not constant ⇒ not R
+:::step Inductor test: $di/dt = 2t$, so $v/(di/dt) = 10t/2t$
+$= 5$, constant ✓
+:::step Capacitor test: $dv/dt = 10$, so $i/(dv/dt) = t^2/10$
+not constant ⇒ not C
+:::answer
+$\ans{\text{an inductor of } 5\ \text{H}}$.
+```
 
 ## The inductor current cannot jump
 
-To change $i$ by a finite amount in zero time, $di/dt$ would be infinite, needing infinite voltage. So:
+To change $i$ by a finite amount in zero time, $di/dt$ would be infinite, and so would the voltage $v = L\,di/dt$. In a real circuit voltages are finite, so this cannot happen (a flywheel cannot be brought to a new speed in no time).
 
-> **Rule:** The current through an inductor cannot change instantly: $i_L(0^+) = i_L(0^-)$, as long as the voltages are finite.
+```remember
+**Rule:** the current through an inductor cannot change instantly:
+$$i_L(0^+) = i_L(0^-)$$
+as long as the voltages are finite. (Compare: a capacitor''s **voltage** cannot jump.)
+```
 
-What voltage source keeps a **constant DC current** through an ideal inductor? Once the current is flowing, $v = L\,di/dt = 0$, no voltage is needed at all. But to *start* that current from zero instantly, the source must give a jump of current, which needs $v = L\,I\,\delta(t)$: an **ideal impulse** of voltage at the start, and zero voltage afterwards.
+**What voltage source keeps a constant DC current through an ideal inductor?** Once the current is flowing at a steady value, $v = L\,di/dt = 0$: no voltage is needed at all. But to *start* that current from zero instantly, the current must jump from 0 to $I$ at $t = 0$, which needs an infinite $di/dt$ for zero time. The voltage that does this is an **ideal impulse**, $v = L\,I\,\delta(t)$: an infinitely tall, infinitely thin spike whose area is $LI$ volt-seconds (area ÷ $L$ = the jump $I$). After $t = 0$ the voltage is zero.
+
+![To keep a constant current I in an ideal inductor from t = 0, the source must give one voltage impulse of area L times I at t = 0, and zero voltage after that](fig:c1-impulse-start)
+
+In real circuits there is always some resistance or some limit, so the current takes a little time to build up (Chapter 5). The flip side matters too: breaking the current of a coil suddenly (opening a switch) tries to make $di/dt$ huge, so a very large voltage appears across the switch. That is the spark you see when switching off a motor or a relay coil.
 
 ## A real coil: resistance plus inductance
 
-A practical coil has the resistance $R$ of its wire in series with its inductance $L$:
+A practical coil is made of a long wire, and the wire has resistance $R$. Every turn has both: a little resistance and a little inductance. In a lumped model we collect all the resistance into one $R$ and all the inductance into one ideal $L$, carrying the same current, so they are in **series**. The voltages add:
 
+![A real coil drawn as R in series with an ideal L: v = R i + L di/dt](fig:c1-real-coil)
+
+```formula
 $$v = R\,i + L\,\frac{di}{dt}$$
+```
 
-**Example 6.** A coil has $R = 4$ Ω and $L = 0.2$ H. At one instant $i = 5$ A and rising at 30 A/s. $v = 4\times5 + 0.2\times30 = 20 + 6 = 26$ V.
+```example Voltage across a real coil
+:::given
+A coil has $\given{R = 4\ \Omega}$ and $\given{L = 0.2\ \text{H}}$. At one instant $\given{i = 5\ \text{A}}$ and rising at $\given{30\ \text{A/s}}$.
+:::find
+The voltage across the coil at that instant.
+:::step Resistive part $Ri$
+$4\times5 = 20$ V
+:::step Inductive part $L\,di/dt$
+$0.2\times30 = 6$ V
+:::step Add
+$20 + 6 = 26$ V
+:::answer
+$\ans{v = 26\ \text{V}}$. If the current were **falling** at 30 A/s, the inductive part would be $-6$ V and $v = 14$ V.
+```
 
 ## Power and energy in an inductor
 
+The power into the inductor is $p = vi$. Put $v = L\,di/dt$:
+
+```formula
 $$p = v\,i = L\,i\,\frac{di}{dt}$$
+- $p > 0$ while $|i|$ is increasing (energy goes into the magnetic field).
+- $p < 0$ while $|i|$ is decreasing (the field gives the energy back).
+- $p = 0$ when $i$ is constant (nothing is being stored or returned).
+```
 
-- $p > 0$ while $|i|$ is increasing (energy goes into the field).
-- $p < 0$ while $|i|$ is decreasing (the field gives energy back).
-- $p = 0$ when $i$ is constant.
+```example Power in an inductor
+:::given
+In a $\given{5\ \text{mH}}$ inductor, $\given{i = 2000t}$ A for $0 < t < 1$ ms.
+:::find
+$v$ and $p$.
+:::step Slope of $i$
+$2000$ A/s
+:::step $v = L\,di/dt$
+$5\times10^{-3}\times2000 = 10$ V
+:::step $p = vi$
+$10\times2000t = 20\,000\,t$ W
+:::answer
+$\ans{v = 10\ \text{V (constant)},\ p = 20\,000\,t\ \text{W}}$: the power grows in a straight line, up to 20 W at 1 ms.
+```
 
-**Example 7.** In a 5 mH inductor, $i = 2000t$ A for $0 < t < 1$ ms. $v = 5\times10^{-3}\times2000 = 10$ V, so $p = 10\times2000t = 20\,000\,t$ W, growing linearly with time.
+**Energy stored.** Add up the power while the current rises from 0 to $I$. Since $p\,dt = L\,i\,\dfrac{di}{dt}\,dt = L\,i\,di$:
 
-Energy stored as the current rises from 0 to $I$:
+$$w = \int_0^I L\,i\,di = L\cdot\frac{I^2}{2} = \tfrac12LI^2$$
 
-$$w = \int_0^I L\,i\,di = \tfrac12 LI^2$$
+The same result as an area. The energy put in during a short time is $v\,i\,dt$, and $v\,dt = d\lambda$ (from $v = d\lambda/dt$). So each small piece of energy is $i\,d\lambda$: a thin horizontal strip on a graph of $\lambda$ against $i$. All the strips together fill the triangle between the line $\lambda = Li$ and the $\lambda$-axis, of area $\tfrac12\Lambda I$, where $\Lambda = LI$ is the final flux linkage.
 
-$$\boxed{\,w_L = \tfrac12 L i^2 = \frac{\lambda^2}{2L} = \tfrac12\lambda i\,}$$
+![On a lambda-i graph, each strip i d-lambda is a small piece of energy; together they fill a triangle of area half Lambda I](fig:c1-ind-energy-area)
 
-**Example 8.** $L = 3$ H carrying 4 A: $w = \tfrac12\times3\times16 = 24$ J. Using flux linkage: $\lambda = Li = 12$ Wb-turn, $\lambda^2/2L = 144/6 = 24$ J. Same.
+```formula
+$$w_L = \tfrac12 L i^2 = \frac{\lambda^2}{2L} = \tfrac12\lambda i$$
+The energy depends only on the **present current**. It sits in the magnetic field. An ideal inductor never dissipates it; over a full AC cycle the net energy is zero.
+```
+
+```example Energy stored
+:::given
+$\given{L = 3\ \text{H}}$ carrying $\given{4\ \text{A}}$.
+:::find
+The stored energy, two ways.
+:::step $\tfrac12Li^2$: $i^2$
+$4^2 = 16$
+:::step $\tfrac12\times3\times16$
+$24$ J
+:::step Flux linkage $\lambda = Li$
+$3\times4 = 12$ Wb-turn
+:::step $\lambda^2/2L$
+$144\div6 = 24$ J
+:::answer
+$\ans{w = 24\ \text{J}}$ both ways ✓.
+```
 
 ### Energy taken by a real coil
 
-For a coil with $R$ and $L$, the energy taken from the source in a time interval is
+For a coil with $R$ and $L$, the energy taken from the source over a time interval is the heat in $R$ plus the **change** in the energy stored in $L$:
 
+```formula
 $$w_{abs} = \int i^2R\,dt + \Delta\!\left(\tfrac12 L i^2\right)$$
+For a current rising linearly from 0 to $I$ in time $T$: heat in $R$ $= \dfrac{I^2RT}{3}$.
+```
 
-The first term is the heat in $R$; the second is the change in energy stored in $L$.
+Where does $I^2RT/3$ come from? With $i = (I/T)\,t$, $\int_0^T i^2R\,dt = \dfrac{I^2R}{T^2}\cdot\dfrac{T^3}{3} = \dfrac{I^2RT}{3}$: one third of what a steady $I$ would give, because the current spends most of the time below $I$.
 
-**Example 9.** A coil with $R = 3$ Ω and $L = 1$ H. Its current rises linearly from 0 to 2 A in 3 s and then stays at 2 A until 5 s. Stored at 5 s: $\tfrac12\times1\times2^2 = 2$ J. Heat for 0–3 s ($i = \tfrac23 t$): $\int_0^3 3\cdot\tfrac49t^2\,dt = \tfrac43\cdot9 = 12$ J. Heat for 3–5 s: $2^2\times3\times2 = 24$ J. Total energy absorbed $= 2 + 12 + 24 = 38$ J.
+```example Energy absorbed by a real coil
+:::given
+A coil with $\given{R = 3\ \Omega}$ and $\given{L = 1\ \text{H}}$. Its current rises linearly from 0 to $\given{2\ \text{A}}$ in 3 s and then stays at 2 A until 5 s.
+:::find
+The total energy absorbed from 0 to 5 s.
+:::step Stored at 5 s: $\tfrac12\times1\times2^2$
+$2$ J
+:::step Heat during the rise, $I^2RT/3$
+$\dfrac{4\times3\times3}{3} = 12$ J
+:::step Heat during the flat part, $I^2R\times\text{time}$
+$4\times3\times2 = 24$ J
+:::step Add all
+$2 + 12 + 24 = 38$ J
+:::answer
+$\ans{w = 38\ \text{J}}$: 36 J became heat and 2 J is still stored in the field.
+```
 
-## Inductors in series and in parallel (no magnetic coupling)
+## Inductors in series and in parallel
 
-If the coils do not share flux, they combine **exactly like resistors**:
+If the coils do **not** share flux (no magnetic coupling), they combine **exactly like resistors**. The reasons:
 
+- **Series** (same current $i$, so the same $di/dt$): $v = L_1\dfrac{di}{dt} + L_2\dfrac{di}{dt} = (L_1 + L_2)\dfrac{di}{dt}$.
+- **Parallel** (same voltage $v$): each current changes at its own rate, $\dfrac{di_k}{dt} = \dfrac{v}{L_k}$, and the total current is the sum, so $\dfrac{di}{dt} = v\left(\dfrac{1}{L_1} + \dfrac{1}{L_2}\right)$.
+
+```formula
 - Series: $L_{eq} = L_1 + L_2 + \dots$
-- Parallel: $\dfrac{1}{L_{eq}} = \dfrac{1}{L_1} + \dfrac{1}{L_2} + \dots$
+- Parallel: $\dfrac{1}{L_{eq}} = \dfrac{1}{L_1} + \dfrac{1}{L_2} + \dots$; for two, $\dfrac{L_1L_2}{L_1+L_2}$
+If the coils are magnetically coupled, a mutual term $\pm2M$ must be added (next lesson).
+```
 
-If the coils are magnetically coupled, mutual inductance must be added or subtracted (next section).
+```example Series and parallel inductors
+:::given
+$\given{2\ \text{H}}$ and $\given{3\ \text{H}}$, not coupled.
+:::find
+$L_{eq}$ in series and in parallel.
+:::step Series
+$2 + 3 = 5$ H
+:::step Parallel: product over sum
+$\dfrac{2\times3}{2+3} = \dfrac{6}{5} = 1.2$ H
+:::answer
+$\ans{5\ \text{H in series, } 1.2\ \text{H in parallel}}$.
+```
+
+## DC steady state: C open, L short
+
+Switch on a DC source and wait. In the end nothing in the circuit changes any more: every voltage and current is constant. Then every $dv/dt$ and every $di/dt$ is zero. So every capacitor carries $i = C\times0 = 0$ (**open circuit**), and every inductor has $v = L\times0 = 0$ (**short circuit**). To find the final values, simply remove the capacitors and replace the inductors by wires.
+
+![A 12 V source, 2 ohm, an L in series with 4 ohm, and a C. In DC steady state the C is an open circuit and the L a short: i = 2 A and v_C = 8 V](fig:c1-dc-steady)
+
+```example Final values in a DC circuit
+:::given
+A $\given{12\ \text{V}}$ source feeds $2\ \Omega$, then a node with two branches to the bottom wire: (1) $L = \given{0.5\ \text{H}}$ in series with $4\ \Omega$; (2) $C = \given{100\ \mu\text{F}}$. (Figure above.)
+:::find
+The final current, $v_C$, and the energies stored.
+:::step C is open, L is a short: one loop, $12$ V across $2 + 4$
+$i = 12\div6 = 2$ A
+:::step The capacitor is across the L–4 Ω branch; L has 0 V, so $v_C = $ voltage on 4 Ω
+$v_C = 2\times4 = 8$ V
+:::step Energy in L: $\tfrac12\times0.5\times2^2$
+$1$ J
+:::step Energy in C: $\tfrac12\times10^{-4}\times8^2$
+$\tfrac12\times10^{-4}\times64 = 3.2\times10^{-3}$ J
+:::answer
+$\ans{i = 2\ \text{A},\ v_C = 8\ \text{V},\ w_L = 1\ \text{J},\ w_C = 3.2\ \text{mJ}}$.
+```
 
 ## Capacitor and inductor side by side (duality)
 
+```formula
 | | Capacitor | Inductor |
 |---|---|---|
 | Stores | charge $q = Cv$ | flux linkage $\lambda = Li$ |
 | Rule | $i = C\,dv/dt$ | $v = L\,di/dt$ |
+| Integral form | $v = v(0) + \frac1C\int i\,dt$ | $i = i(0) + \frac1L\int v\,dt$ |
 | Cannot jump | voltage | current |
 | DC steady state | open circuit | short circuit |
 | Energy | $\tfrac12Cv^2$ | $\tfrac12Li^2$ |
+| On a sine | current leads by 90° | current lags by 90° |
 | Series rule | like R in parallel | like R in series |
+```
 
-Swap $v \leftrightarrow i$ and $C \leftrightarrow L$ and every capacitor result becomes an inductor result. This is called **duality**, and it halves what you need to remember.
-
-## Summary of this section
-
-| Idea | Formula / fact |
-|---|---|
-| Flux linkage | $\lambda = Li$ |
-| Voltage | $v = L\,di/dt$ (slope of $i$) |
-| Current | $i = i(0) + \frac1L\int v\,dt$ (area of $v$ over $L$) |
-| DC steady state | short circuit |
-| Continuity | $i_L$ cannot jump; a sudden DC current needs an impulse of voltage |
-| Real coil | $v = Ri + L\,di/dt$ |
-| Energy | $\tfrac12Li^2 = \lambda^2/2L$ |
-| No coupling | combine like resistors |
+Swap $v \leftrightarrow i$ and $C \leftrightarrow L$ and every capacitor result becomes an inductor result. This is called **duality**, and it halves what you need to remember. (Series and parallel also swap: capacitors in series behave like inductors in parallel.)
 
 ## How the exam asks it
 
-**Typical GATE-style question:** The current in a 2 H inductor rises from 0 to 3 A. The energy stored is (A) 3 J (B) 6 J (C) 9 J (D) 18 J. Answer: (C), $\tfrac12 \times 2 \times 9$.
+```remember
+- $v = L\,di/dt$: voltage = $L$ × slope of the current. Current change = area of $v$ ÷ $L$.
+- After a voltage pulse, a lossless inductor''s current **stays** at its last value.
+- DC steady state: L is a short; C is an open.
+- A constant current from $t = 0$ in an ideal L needs one voltage impulse $LI\delta(t)$ at the start.
+- Energy $\tfrac12Li^2 = \lambda^2/2L$; real coil: heat $\int i^2R\,dt$ + change in $\tfrac12Li^2$.
+```
+
+```watchout
+- Do not forget $i(0)$ in the integral form.
+- A real coil''s energy includes the heat in $R$, not only $\tfrac12Li^2$.
+- Use the sign of $di/dt$: a falling current gives a negative $L\,di/dt$.
+```
+
+**Typical GATE-style question:** *The current in a 2 H inductor rises from 0 to 3 A. The energy stored is (A) 3 J (B) 6 J (C) 9 J (D) 18 J.* $\tfrac12\times2\times3^2 = 9$ J. **Answer: (C).**
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec1-inductor') AND cs.slug = 'main'), 'c1-coil-flux', '<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 250">
+<text x="190.0" y="14.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">A coil: current makes flux, flux links the turns</text>
+<ellipse cx="190" cy="97" rx="150" ry="28" stroke="#1f9d55" stroke-width="1.4" fill="none" stroke-dasharray="6 4"/>
+<ellipse cx="190" cy="153" rx="150" ry="28" stroke="#1f9d55" stroke-width="1.4" fill="none" stroke-dasharray="6 4"/>
+<ellipse cx="190" cy="81" rx="168" ry="44" stroke="#1f9d55" stroke-width="1.4" fill="none" stroke-dasharray="6 4"/>
+<ellipse cx="190" cy="169" rx="168" ry="44" stroke="#1f9d55" stroke-width="1.4" fill="none" stroke-dasharray="6 4"/>
+<line x1="30.0" y1="125.0" x2="350.0" y2="125.0" stroke="#1f9d55" stroke-width="1.6" stroke-dasharray="6 4"/>
+<ellipse cx="120" cy="125" rx="9" ry="30" stroke="#d9822b" stroke-width="2.4" fill="none"/>
+<ellipse cx="148" cy="125" rx="9" ry="30" stroke="#d9822b" stroke-width="2.4" fill="none"/>
+<ellipse cx="176" cy="125" rx="9" ry="30" stroke="#d9822b" stroke-width="2.4" fill="none"/>
+<ellipse cx="204" cy="125" rx="9" ry="30" stroke="#d9822b" stroke-width="2.4" fill="none"/>
+<ellipse cx="232" cy="125" rx="9" ry="30" stroke="#d9822b" stroke-width="2.4" fill="none"/>
+<ellipse cx="260" cy="125" rx="9" ry="30" stroke="#d9822b" stroke-width="2.4" fill="none"/>
+<polyline points="92.0,155.0 70.0,155.0 70.0,183.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="268.0,95.0 290.0,95.0 290.0,67.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="70.0,178.5 65.0,167.5 75.0,167.5" fill="#e5484d"/>
+<text x="80.0" y="173.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">i</text>
+<line x1="350.0" y1="125.0" x2="363.0" y2="125.0" stroke="#1f9d55" stroke-width="2"/><polygon points="372.0,125.0 363.0,129.1 363.0,121.0" fill="#1f9d55"/>
+<text x="376.0" y="125.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">flux φ</text>
+<text x="190.0" y="232.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="600">N turns, each linked by φ:  λ = N φ = L i</text>
+<text x="560.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Like a flywheel</text>
+<circle cx="560.0" cy="110.0" r="50.0" stroke="currentColor" stroke-width="2.2" fill="#8a8f98" fill-opacity="0.15"/><circle cx="560.0" cy="110.0" r="8.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<path d="M 595 60 A 62 62 0 0 1 620 100" stroke="#2f6bff" stroke-width="2" fill="none"/>
+<polygon points="620.0,102.0 616.0,94.0 624.0,94.0" fill="#2f6bff"/>
+<text x="560.0" y="182.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">current is like its speed:</text>
+<text x="560.0" y="196.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">it cannot change suddenly;</text>
+<text x="560.0" y="210.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">a push (voltage) is needed</text>
+<text x="560.0" y="224.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">only to CHANGE it</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec1-inductor') AND cs.slug = 'main'), 'c1-ind-pulse', '<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 192">
+<line x1="60.0" y1="130.0" x2="330.0" y2="130.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="332.0,130.0 326.0,127.0 326.0,133.0" fill="currentColor"/>
+<line x1="60.0" y1="130.0" x2="60.0" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="60.0,20.0 57.0,26.0 63.0,26.0" fill="currentColor"/>
+<text x="330.0" y="160.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">t (s)</text>
+<text x="66.0" y="22.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">v (V)</text>
+<polygon points="60.0,130.0 60.0,53.1 190.0,53.1 190.0,130.0" stroke="#2f6bff" stroke-width="0" fill="#2f6bff" fill-opacity="0.2"/>
+<polyline points="60.0,53.1 190.0,53.1 190.0,130.0 311.3,130.0" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="190.0" y1="127.0" x2="190.0" y2="133.0" stroke="currentColor" stroke-width="1.2"/><text x="190.0" y="144.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3</text><line x1="57.0" y1="53.1" x2="63.0" y2="53.1" stroke="currentColor" stroke-width="1.2"/><text x="54.0" y="53.1" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">5</text>
+<text x="125.0" y="93.1" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">area 15 V·s</text>
+<text x="190.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">5 V pulse across L = 2 H</text>
+<line x1="410.0" y1="130.0" x2="680.0" y2="130.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="682.0,130.0 676.0,127.0 676.0,133.0" fill="currentColor"/>
+<line x1="410.0" y1="130.0" x2="410.0" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="410.0,20.0 407.0,26.0 413.0,26.0" fill="currentColor"/>
+<text x="680.0" y="160.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">t (s)</text>
+<text x="416.0" y="22.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">i (A)</text>
+<polyline points="410.0,130.0 540.0,51.1 661.3,51.1" fill="none" stroke="#e5484d" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="540.0" y1="127.0" x2="540.0" y2="133.0" stroke="currentColor" stroke-width="1.2"/><text x="540.0" y="144.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3</text><line x1="407.0" y1="51.1" x2="413.0" y2="51.1" stroke="currentColor" stroke-width="1.2"/><text x="404.0" y="51.1" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">7.5</text>
+<text x="457.7" y="66.8" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">slope 5/2</text>
+<text x="605.0" y="42.6" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">stays!</text>
+<text x="540.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">current = area ÷ L</text>
+<text x="345.0" y="178.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">While v = 5 V the current climbs 2.5 A every second. When v = 0, di/dt = 0: the current STAYS at 7.5 A.</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec1-inductor') AND cs.slug = 'main'), 'c1-impulse-start', '<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 210">
+<line x1="100.0" y1="140.0" x2="310.0" y2="140.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="312.0,140.0 306.0,137.0 306.0,143.0" fill="currentColor"/>
+<line x1="100.0" y1="140.0" x2="100.0" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="100.0,30.0 97.0,36.0 103.0,36.0" fill="currentColor"/>
+<text x="310.0" y="170.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">t</text>
+<text x="106.0" y="32.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">v(t)</text>
+<line x1="100.0" y1="140.0" x2="100.0" y2="55.7" stroke="#2f6bff" stroke-width="2.6"/><polygon points="100.0,46.7 104.0,55.7 96.0,55.7" fill="#2f6bff"/>
+<text x="110.0" y="53.3" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">L·I·δ(t)</text>
+<line x1="100.0" y1="140.0" x2="292.0" y2="140.0" stroke="#2f6bff" stroke-width="2.4"/>
+<text x="212.0" y="120.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">then v = 0</text>
+<text x="180.0" y="18.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">the voltage the source must give</text>
+<line x1="440.0" y1="140.0" x2="650.0" y2="140.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="652.0,140.0 646.0,137.0 646.0,143.0" fill="currentColor"/>
+<line x1="440.0" y1="140.0" x2="440.0" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="440.0,30.0 437.0,36.0 443.0,36.0" fill="currentColor"/>
+<text x="650.0" y="170.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">t</text>
+<text x="446.0" y="32.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">i(t)</text>
+<polyline points="400.0,140.0 440.0,140.0 440.0,73.3 632.0,73.3" fill="none" stroke="#e5484d" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="437.0" y1="73.3" x2="443.0" y2="73.3" stroke="currentColor" stroke-width="1.2"/><text x="434.0" y="73.3" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">I</text>
+<text x="520.0" y="18.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">the constant current in L</text>
+<text x="345.0" y="196.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A jump of current needs an infinite di/dt: one impulse of voltage at t = 0, nothing afterwards.</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec1-inductor') AND cs.slug = 'main'), 'c1-real-coil', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 198">
+<text x="345.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">A real coil = its wire resistance R in series with an ideal L</text>
+<polyline points="60.0,90.0 150.0,90.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="150.0,90.0 158.3,96.0 166.7,84.0 175.0,96.0 183.3,84.0 191.7,96.0 200.0,84.0 208.3,96.0 216.7,84.0 225.0,96.0 233.3,84.0 241.7,96.0 250.0,90.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="250.0,90.0 330.0,90.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M 330.0 90.0 a 12.0 12.0 0 0 1 24.0 0 a 12.0 12.0 0 0 1 24.0 0 a 12.0 12.0 0 0 1 24.0 0 a 12.0 12.0 0 0 1 24.0 0 a 12.0 12.0 0 0 1 24.0 0 " stroke="currentColor" stroke-width="1.6" fill="none"/><polyline points="450.0,90.0 560.0,90.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="60.0" cy="90.0" r="4" fill="currentColor"/><circle cx="560.0" cy="90.0" r="4" fill="currentColor"/>
+<rect x="130.0" y="52.0" width="345.0" height="76.0" rx="0" stroke="#8a8f98" stroke-width="1.2" fill="none" stroke-dasharray="6 4"/>
+<text x="300.0" y="42.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">one real coil</text>
+<polygon points="100.5,90.0 89.5,85.0 89.5,95.0" fill="#e5484d"/>
+<text x="95.0" y="76.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">i</text>
+<text x="200.0" y="68.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">R</text><text x="390.0" y="68.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">L</text>
+<text x="150.0" y="116.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">+</text><text x="250.0" y="116.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text><text x="330.0" y="116.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">+</text><text x="450.0" y="116.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="200.0" y="116.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">R i</text><text x="390.0" y="116.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">L di/dt</text>
+<text x="60.0" y="130.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="700">+</text><text x="560.0" y="130.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="700">−</text>
+<text x="310.0" y="160.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="600">v = R i + L di/dt</text>
+<text x="310.0" y="182.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">the R part makes heat i²R; the L part stores ½ L i²</text>
+</svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec1-inductor') AND cs.slug = 'main'), 'c1-ind-energy-area', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 280">
+<line x1="70.0" y1="230.0" x2="410.0" y2="230.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="412.0,230.0 406.0,227.0 406.0,233.0" fill="currentColor"/>
+<line x1="70.0" y1="230.0" x2="70.0" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="70.0,20.0 67.0,26.0 73.0,26.0" fill="currentColor"/>
+<text x="410.0" y="260.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">current i</text>
+<text x="76.0" y="22.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">flux linkage λ</text>
+<polygon points="70.0,230.0 357.0,56.1 70.0,56.1" stroke="#1f9d55" stroke-width="0" fill="#1f9d55" fill-opacity="0.22"/>
+<polyline points="70.0,230.0 385.7,38.7" fill="none" stroke="#1f9d55" stroke-width="2.4" stroke-linejoin="round"/>
+<rect x="70.0" y="122.2" width="172.2" height="8.7" rx="0" stroke="#d9822b" stroke-width="1" fill="#d9822b" fill-opacity="0.5"/>
+<line x1="141.7" y1="82.2" x2="153.8" y2="117.3" stroke="#d9822b" stroke-width="1.4"/><polygon points="156.1,123.9 150.8,118.3 156.8,116.3" fill="#d9822b"/>
+<text x="141.7" y="70.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">strip: i · dλ</text>
+<line x1="357.0" y1="230.0" x2="357.0" y2="56.1" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 3"/><line x1="70.0" y1="56.1" x2="357.0" y2="56.1" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="357.0" y1="227.0" x2="357.0" y2="233.0" stroke="currentColor" stroke-width="1.2"/><text x="357.0" y="244.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">I</text><line x1="67.0" y1="56.1" x2="73.0" y2="56.1" stroke="currentColor" stroke-width="1.2"/><text x="64.0" y="56.1" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">Λ</text>
+<text x="127.4" y="160.4" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">area = ½ Λ I</text>
+<text x="368.4" y="68.3" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">λ = L i</text>
+<text x="560.0" y="70.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Energy in: v i dt = i dλ</text>
+<text x="560.0" y="85.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(since v = dλ/dt).</text>
+<text x="560.0" y="100.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor"></text>
+<text x="560.0" y="115.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Add the strips to the LEFT</text>
+<text x="560.0" y="130.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">of the line: triangle</text>
+<text x="560.0" y="145.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">½ Λ I = ½ L I² = Λ²/2L</text>
+</svg>
+', 5) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec1-inductor') AND cs.slug = 'main'), 'c1-dc-steady', '<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 250">
+<text x="175.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">The circuit</text>
+<polyline points="50.0,108.0 50.0,50.0 80.0,50.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="80.0,50.0 85.0,56.0 90.0,44.0 95.0,56.0 100.0,44.0 105.0,56.0 110.0,44.0 115.0,56.0 120.0,44.0 125.0,56.0 130.0,44.0 135.0,56.0 140.0,50.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="140.0,50.0 270.0,50.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="110.0" y="34.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2 Ω</text>
+<polyline points="50.0,132.0 50.0,190.0 270.0,190.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="50.0" cy="120.0" r="14.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="50.0" y="113.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">+</text>
+<text x="50.0" y="127.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">−</text>
+<text x="30.0" y="120.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">12 V</text>
+<circle cx="170.0" cy="50.0" r="3.5" fill="currentColor"/><circle cx="170.0" cy="190.0" r="3.5" fill="currentColor"/>
+<polyline points="170.0,50.0 170.0,70.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M 170.0 70.0 a 5.0 5.0 0 0 1 0 10.0 a 5.0 5.0 0 0 1 0 10.0 a 5.0 5.0 0 0 1 0 10.0 a 5.0 5.0 0 0 1 0 10.0 " stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="162.0" y="90.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">L</text>
+<polyline points="170.0,110.0 170.0,125.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="170.0,125.0 176.0,128.8 164.0,132.5 176.0,136.2 164.0,140.0 176.0,143.8 164.0,147.5 176.0,151.2 164.0,155.0 176.0,158.8 164.0,162.5 176.0,166.2 170.0,170.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="170.0,170.0 170.0,190.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="158.0" y="148.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">4 Ω</text>
+<polyline points="270.0,50.0 270.0,112.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="270.0,128.0 270.0,190.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="256.0" y1="114.0" x2="284.0" y2="114.0" stroke="currentColor" stroke-width="2.6"/><line x1="256.0" y1="126.0" x2="284.0" y2="126.0" stroke="currentColor" stroke-width="2.6"/>
+<text x="288.0" y="120.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">C</text>
+<text x="525.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Long after switching on (DC steady state)</text>
+<polyline points="400.0,108.0 400.0,50.0 430.0,50.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="430.0,50.0 435.0,56.0 440.0,44.0 445.0,56.0 450.0,44.0 455.0,56.0 460.0,44.0 465.0,56.0 470.0,44.0 475.0,56.0 480.0,44.0 485.0,56.0 490.0,50.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="490.0,50.0 620.0,50.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="460.0" y="34.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2 Ω</text>
+<polyline points="400.0,132.0 400.0,190.0 620.0,190.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="400.0" cy="120.0" r="14.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="400.0" y="113.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">+</text>
+<text x="400.0" y="127.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">−</text>
+<text x="380.0" y="120.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">12 V</text>
+<circle cx="520.0" cy="50.0" r="3.5" fill="currentColor"/><circle cx="520.0" cy="190.0" r="3.5" fill="currentColor"/>
+<polyline points="520.0,50.0 520.0,70.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="520.0,70.0 520.0,110.0" fill="none" stroke="#1f9d55" stroke-width="3" stroke-linejoin="round"/>
+<text x="512.0" y="90.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#1f9d55">L -&gt; short</text>
+<polyline points="520.0,110.0 520.0,125.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="520.0,125.0 526.0,128.8 514.0,132.5 526.0,136.2 514.0,140.0 526.0,143.8 514.0,147.5 526.0,151.2 514.0,155.0 526.0,158.8 514.0,162.5 526.0,166.2 520.0,170.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="520.0,170.0 520.0,190.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="508.0" y="148.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">4 Ω</text>
+<polyline points="620.0,50.0 620.0,112.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="620.0,128.0 620.0,190.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="606.0" y1="112.0" x2="634.0" y2="112.0" stroke="#8a8f98" stroke-width="1.4" stroke-dasharray="3 3"/><line x1="606.0" y1="128.0" x2="634.0" y2="128.0" stroke="#8a8f98" stroke-width="1.4" stroke-dasharray="3 3"/>
+<text x="602.0" y="112.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#e5484d">C -&gt; open</text>
+<text x="602.0" y="128.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#e5484d">v_C = 8 V</text>
+<text x="345.0" y="218.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">Nothing changes any more: C takes no current, L has no voltage.</text>
+<text x="345.0" y="233.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">i = 12 / (2 + 4) = 2 A,   v_C = voltage on the 4 Ω = 2 × 4 = 8 V</text>
+</svg>
+', 6) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec1-mutual-inductance'), 1, 'Mutual inductance: a first look', '## Mutual inductance (M): the fourth passive element
 
-The syllabus lists "R, L, C, **M** elements". Here is the basic idea. Coupled circuits are covered fully in Chapter 9.
+The syllabus lists "R, L, C, **M** elements". The first three are single parts with two ends. The fourth, $M$, is different: it is not a part you can hold. It is a **link between two coils** that sit close together. This lesson is a first look: what $M$ is, where it comes from, how strong it can be, how the dots on a circuit diagram tell its sign, and what happens when two coupled coils are joined in series. Chapter 9 (coupled circuits and transformers) goes much deeper.
 
-When two coils are near each other (or on the same core), part of the flux made by coil 1 also links coil 2. So a **changing** current in coil 1 induces a voltage in coil 2, even though no wire connects them:
+Before you start, remember two things from the inductor lesson:
 
-$$v_2 = M\,\frac{di_1}{dt}$$
+- A current $i$ in a coil of $N$ turns makes a magnetic flux $\phi$. The **flux linkage** is $\lambda = N\phi$, and for a coil in air (or iron that is not saturated) $\lambda = Li$.
+- **Faraday''s law:** when the flux linkage of a coil changes, a voltage $v = d\lambda/dt$ appears across it.
 
-$$v_1 = M\,\frac{di_2}{dt}$$
+Mutual inductance is nothing more than these two facts applied to **two** coils at once.
 
-$M$ is the **mutual inductance**, unit henry. The same $M$ works in both directions.
+## Flux that one coil makes and another coil catches
 
-### How strong is the coupling?
+Put coil 2 near coil 1 and pass a current $i_1$ through coil 1. Coil 1 makes flux. Most of it loops back around coil 1 itself, but **part of it also passes through the turns of coil 2**. Coil 2 has no current of its own and no wire joins it to coil 1, yet it is threaded by some of coil 1''s flux.
+
+![Two coils side by side. Some of the flux made by coil 1 (green, dashed) also passes through coil 2; the rest (grey, dotted) links coil 1 only and is called leakage flux.](fig:c1-mutual-flux)
+
+Give the pieces names:
+
+- $\phi_{21}$ = the part of coil 1''s flux that also passes through coil 2 (read "flux in 2 due to 1"). This is the **mutual flux**.
+- The rest of coil 1''s flux links coil 1 only. It is the **leakage flux** of coil 1.
+
+Think of two neighbours under one big umbrella-shaped tree. The tree belongs to the first garden, but some of its shade falls over the fence into the second garden. When the tree grows or is cut, the shade in the second garden changes too, even though nothing joins the two gardens except the shade.
+
+### From shared flux to a voltage in coil 2
+
+Coil 2 has $N_2$ turns, and each of them is threaded by $\phi_{21}$. So the flux linkage of coil 2 caused by coil 1 is
+
+$$\lambda_{21} = N_2\,\phi_{21}$$
+
+Double $i_1$ and every flux made by coil 1 doubles, so $\phi_{21}$ doubles and $\lambda_{21}$ doubles. So $\lambda_{21}$ is **proportional to** $i_1$. Write the constant of proportion as $M_{21}$:
+
+$$\lambda_{21} = M_{21}\, i_1$$
+
+Now apply Faraday''s law to coil 2. Its voltage is the rate of change of its flux linkage:
+
+$$v_2 = \frac{d\lambda_{21}}{dt} = \frac{d(M_{21}\,i_1)}{dt} = M_{21}\,\frac{di_1}{dt}$$
+
+The same reasoning with the roles swapped gives $v_1 = M_{12}\,di_2/dt$. It can be shown (from the energy stored in the pair, which must be the same whichever current is set up first) that $M_{12} = M_{21}$. So one number $M$ describes the link in **both** directions.
+
+```definition
+**Mutual inductance** $M$ (unit **henry**, H): the flux linkage of one coil per ampere of current in the other coil.
+$$M = \frac{\lambda_{21}}{i_1} = \frac{\lambda_{12}}{i_2}$$
+The same $M$ works both ways: coil 1 acting on coil 2, and coil 2 acting on coil 1.
+```
+
+```formula
+$$v_2 = M\,\frac{di_1}{dt} \qquad\qquad v_1 = M\,\frac{di_2}{dt}$$
+A **changing** current in one coil induces a voltage in the other coil, with no wire between them. The sign (+ or −) comes from the dots, explained below.
+```
+
+Three things follow at once, the same way they did for a single inductor:
+
+1. **Only a changing current couples.** A steady (DC) current in coil 1 gives $di_1/dt = 0$, so $v_2 = 0$. This is why a transformer does not work on steady DC.
+2. **The voltage depends on the slope** of $i_1$, not on its size.
+3. When both coils carry current, each coil has **two** voltage terms: its own self-induced part and the part from the other coil:
+$$v_1 = L_1\frac{di_1}{dt} \pm M\frac{di_2}{dt}, \qquad v_2 = L_2\frac{di_2}{dt} \pm M\frac{di_1}{dt}$$
+
+```example Voltage in the second coil from a ramp
+:::given
+Two coils have $\given{M = 0.2\ \text{H}}$. The current in coil 1 rises in a straight line from 0 to $\given{5\ \text{A}}$ in $\given{0.1\ \text{s}}$, then stays at 5 A. Coil 2 is open (no current).
+:::find
+The voltage across coil 2 during and after the rise.
+:::step Slope of $i_1$ during the rise
+$\dfrac{di_1}{dt} = \dfrac{5}{0.1} = 50$ A/s
+:::step $v_2 = M\,di_1/dt$
+$v_2 = 0.2\times50 = 10$ V
+:::step After the rise, $i_1$ is flat
+$v_2 = 0.2\times0 = 0$
+:::answer
+$\ans{10\ \text{V while } i_1 \text{ rises, 0 V after}}$. A steady 5 A in coil 1 gives nothing in coil 2, which is exactly what the formula says: only change couples.
+```
+
+```example A sine current in coil 1
+:::given
+$\given{i_1 = 2\sin 100t}$ A flows in coil 1. $\given{M = 50\ \text{mH}}$. Coil 2 is open.
+:::find
+$v_2(t)$, taking the + sign.
+:::step Differentiate $i_1$
+$\dfrac{di_1}{dt} = 2\times100\cos100t = 200\cos100t$ A/s
+:::step Multiply by $M = 0.05$ H
+$v_2 = 0.05\times200\cos100t$
+:::step Simplify
+$v_2 = 10\cos100t$ V
+:::answer
+$\ans{v_2 = 10\cos100t\ \text{V}}$, a sine of the same frequency, shifted by a quarter cycle. Check the size: $\omega M I_m = 100\times0.05\times2 = 10$ ✓.
+```
+
+## How strong is the coupling?
+
+$M$ cannot be any size we like. It is limited by the two self-inductances, because a coil cannot hand over more flux than it makes. Here is the reasoning.
+
+![Coils far apart share no flux (k close to 0); coils side by side share part of it (k between 0 and 1); coils on one iron core share almost all of it (k close to 1).](fig:c1-coupling-k)
+
+Let coil 1 (current $i_1$) make total flux $\phi_{11}$, and let a fraction $k_1$ of it pass through coil 2. Let coil 2 (current $i_2$) make total flux $\phi_{22}$, and let a fraction $k_2$ of it pass through coil 1. Each fraction lies between 0 and 1. Write the four inductances from their meanings:
+
+- Self-inductance of coil 1: $L_1 = \dfrac{N_1\phi_{11}}{i_1}$; of coil 2: $L_2 = \dfrac{N_2\phi_{22}}{i_2}$.
+- Mutual, coil 1 on coil 2: $M = \dfrac{N_2\,k_1\phi_{11}}{i_1}$.
+- Mutual, coil 2 on coil 1: $M = \dfrac{N_1\,k_2\phi_{22}}{i_2}$.
+
+Multiply the two expressions for $M$ together and regroup:
+
+$$M\times M = k_1k_2\cdot\frac{N_1\phi_{11}}{i_1}\cdot\frac{N_2\phi_{22}}{i_2} = k_1k_2\,L_1L_2$$
+
+Take the square root and call $k = \sqrt{k_1k_2}$:
 
 $$M = k\sqrt{L_1L_2}$$
 
-with $0 \le k \le 1$.
+Since $k_1 \le 1$ and $k_2 \le 1$, their product is at most 1, so $k$ is at most 1.
 
-$k$ is the **coefficient of coupling**. $k = 1$ means all the flux of one coil links the other (perfect coupling); $k = 0$ means no coupling. Note the formula uses the **product** $L_1L_2$ under the root, not the sum.
+```formula
+$$M = k\sqrt{L_1L_2}, \qquad 0 \le k \le 1$$
+$k$ = **coefficient of coupling** = the share of flux the two coils have in common.
+- $k = 0$: no shared flux, $M = 0$ (coils far apart, or at right angles).
+- $k = 1$: perfect coupling, every line of flux links both coils. This gives the **largest possible** $M$: $M_{max} = \sqrt{L_1L_2}$.
+```
 
-### The dot convention
+Rearranged, the same formula finds $k$ when $M$ is known: $k = M/\sqrt{L_1L_2}$.
 
-The sign of the mutually induced voltage depends on how the coils are wound. Instead of drawing the windings, we put a **dot** on one end of each coil:
+How close to 1 can $k$ get? Coils wound one over the other on a closed iron core (a power transformer) reach $k$ of about 0.99 or more, because iron carries flux far more easily than air and very little flux escapes. Air-cored coils placed side by side may have $k$ of 0.1 to 0.5.
 
-> If current **enters** the dotted end of one coil, the voltage it induces in the other coil is **positive at the dotted end** of that coil.
+```watchout
+The formula has the **product** $L_1L_2$ under a square root: the geometric mean. Not the sum $L_1 + L_2$, not the difference, and not the product without the root. If $M$ in an answer comes out larger than $\sqrt{L_1L_2}$, then $k > 1$, which is impossible: go back and check.
+```
 
-So the dots let us decide whether the mutual voltage term is $+M\,di/dt$ or $-M\,di/dt$.
+```example Largest possible mutual inductance
+:::given
+$\given{L_1 = 16\ \text{mH}}$, $\given{L_2 = 25\ \text{mH}}$.
+:::find
+The largest possible $M$, and $M$ when $k = 0.6$.
+:::step Largest $M$ needs $k = 1$
+$M_{max} = \sqrt{16\times25}$
+:::step Take the roots one by one
+$M_{max} = 4\times5 = 20$ mH
+:::step With $k = 0.6$
+$M = 0.6\times20 = 12$ mH
+:::answer
+$\ans{M_{max} = 20\ \text{mH};\ M = 12\ \text{mH at } k = 0.6}$. Sense check: 20 mH lies between 16 and 25 mH, as a geometric mean must.
+```
 
-### Two coupled coils in series
+```example Finding the coefficient of coupling
+:::given
+$\given{L_1 = 4\ \text{H}}$, $\given{L_2 = 9\ \text{H}}$, $\given{M = 3\ \text{H}}$.
+:::find
+$\find{k}$.
+:::step $k = M/\sqrt{L_1L_2}$
+$k = \dfrac{3}{\sqrt{4\times9}}$
+:::step Root
+$\sqrt{36} = 6$
+:::step Divide
+$k = 3/6 = 0.5$
+:::answer
+$\ans{k = 0.5}$: half the possible coupling. $M = 3$ H is below $M_{max} = 6$ H, so it is possible.
+```
 
-The same current $i$ flows through both coils.
+## The dot convention
 
-- **Aiding** (current enters both coils at their dots, or leaves both at their dots): $L_{eq} = L_1 + L_2 + 2M$
-- **Opposing** (current enters one coil at its dot and the other at its undotted end): $L_{eq} = L_1 + L_2 - 2M$
+The **size** of the mutual voltage is $M\,di/dt$. Its **sign** depends on which way round each coil is wound, because that decides whether coil 1''s flux enters coil 2 from the same side as coil 2''s own flux or from the opposite side. A circuit diagram does not show the windings. Instead, it puts a **dot** on one end of each coil. The dots are placed so that one simple rule gives every sign.
 
-Measuring both series connections gives $M$ directly:
+![Left: dots at the same ends; current into the dot of coil 1 makes the dotted end of coil 2 positive. Right: the dot of coil 2 is at its other end, so the induced + moves there too.](fig:c1-dot-rule)
 
-$$M = \frac{L_{aiding} - L_{opposing}}{4}$$
+```remember
+**Dot rule.** If current **enters** the dotted end of one coil (and is increasing), the voltage it induces in the other coil is **positive at the dotted end** of that coil.
+- Current entering a dot is "matched" with + at the other dot.
+- Current leaving by a dot (entering the undotted end) gives + at the **undotted** end of the other coil.
+```
 
-**Example 1.** Two coils give 500 mH when joined one way and 300 mH when one coil is reversed. $M = (500 - 300)/4 = 50$ mH. Also $L_1 + L_2 = (500 + 300)/2 = 400$ mH.
+Why does this work? The two dotted ends are chosen so that **currents entering both dots make fluxes in the same direction** in the core. Then a current entering the dot of coil 1 acts on coil 2 just as coil 2''s own current would if it entered at coil 2''s dot. Coil 2''s own current entering its dot makes its dotted end + (passive sign convention, $v = L\,di/dt$). So coil 1''s current does the same.
 
-**Example 2.** $L_1 = 4$ H, $L_2 = 9$ H, $k = 0.5$. $M = 0.5\sqrt{36} = 3$ H. Series aiding: $4 + 9 + 6 = 19$ H; series opposing: $4 + 9 - 6 = 7$ H.
+A practical way to write the equations:
 
-With three or more coupled coils in series, add $\pm 2M$ for **every pair**, deciding each sign from that pair''s dots. Chapter 9 gives many examples.
+- Mark each coil''s voltage with the passive sign convention (+ where its current enters).
+- If **both** currents enter (or both leave) their dotted ends, the mutual terms are $+M\,di/dt$.
+- If one enters at a dot and the other at an undotted end, the mutual terms are $-M\,di/dt$.
+
+```example Writing the equations from the dots
+:::given
+Two coupled coils, $\given{L_1 = 2\ \text{H}}$, $\given{L_2 = 3\ \text{H}}$, $\given{M = 1\ \text{H}}$. $i_1$ enters the dotted end of coil 1. $i_2$ enters the **undotted** end of coil 2. Voltages are marked + where each current enters.
+:::find
+The equations for $v_1$ and $v_2$, and their values when $di_1/dt = 4$ A/s and $di_2/dt = 2$ A/s.
+:::step One current enters a dot, the other does not: mutual terms are negative
+$v_1 = 2\dfrac{di_1}{dt} - 1\dfrac{di_2}{dt}$, $\quad v_2 = 3\dfrac{di_2}{dt} - 1\dfrac{di_1}{dt}$
+:::step Put in the slopes for coil 1
+$v_1 = 2\times4 - 1\times2 = 6$ V
+:::step Put in the slopes for coil 2
+$v_2 = 3\times2 - 1\times4 = 2$ V
+:::answer
+$\ans{v_1 = 6\ \text{V},\ v_2 = 2\ \text{V}}$. With both currents entering dots, the answers would have been $8 + 2 = 10$ V and $6 + 4 = 10$ V. The dots change the answer, so always read them first.
+```
+
+## Two coupled coils in series
+
+Join the two coils end to end so that one current $i$ flows through both. Each coil now carries $i$, so each coil''s voltage has its own self term and a mutual term driven by the **same** current $i$.
+
+![Top: i enters both dotted ends, the fluxes add, L_eq = L1 + L2 + 2M. Bottom: i enters one dot and leaves by the other, the fluxes fight, L_eq = L1 + L2 − 2M.](fig:c1-series-aid-opp)
+
+**Series aiding.** The current enters both coils at their dots (or leaves both at their dots). By the dot rule, every mutual term is +:
+
+$$v = \underbrace{L_1\frac{di}{dt} + M\frac{di}{dt}}_{\text{coil 1}} + \underbrace{L_2\frac{di}{dt} + M\frac{di}{dt}}_{\text{coil 2}} = (L_1 + L_2 + 2M)\frac{di}{dt}$$
+
+This has the form $v = L_{eq}\,di/dt$, so $L_{eq} = L_1 + L_2 + 2M$. The $M$ appears **twice**: once because coil 2 acts on coil 1, and once because coil 1 acts on coil 2.
+
+**Series opposing.** The current enters one coil at its dot and the other at its undotted end. Both mutual terms change sign:
+
+$$v = \left(L_1 - M\right)\frac{di}{dt} + \left(L_2 - M\right)\frac{di}{dt} = (L_1 + L_2 - 2M)\frac{di}{dt}$$
+
+```formula
+$$L_{aid} = L_1 + L_2 + 2M \qquad\qquad L_{opp} = L_1 + L_2 - 2M$$
+**Aiding:** current enters both dots (or leaves both). **Opposing:** current enters one dot and leaves by the other.
+```
+
+### Measuring M with two readings
+
+Join the coils one way and measure the total inductance; then reverse one coil and measure again. Subtract the two formulas: $L_{aid} - L_{opp} = 4M$. Add them: $L_{aid} + L_{opp} = 2(L_1 + L_2)$.
+
+```formula
+$$M = \frac{L_{aid} - L_{opp}}{4} \qquad\qquad L_1 + L_2 = \frac{L_{aid} + L_{opp}}{2}$$
+The larger reading is always the aiding one.
+```
+
+Why must $L_{opp}$ never be negative? Use $M \le \sqrt{L_1L_2}$:
+
+$$L_1 + L_2 - 2M \;\ge\; L_1 + L_2 - 2\sqrt{L_1L_2} = \left(\sqrt{L_1} - \sqrt{L_2}\right)^2 \;\ge\; 0$$
+
+So the opposing connection can be small, but never below zero. It reaches zero only for two **equal** coils with **perfect** coupling: their fluxes cancel exactly. This is how "non-inductive" wire-wound resistors are made: the wire is folded back on itself so the two halves oppose.
+
+```example Two readings give M
+:::given
+Two coils give $\given{500\ \text{mH}}$ when joined one way and $\given{300\ \text{mH}}$ when one coil is reversed.
+:::find
+$M$ and $L_1 + L_2$.
+:::step The larger reading is aiding
+$L_{aid} = 500$ mH, $L_{opp} = 300$ mH
+:::step $M = (L_{aid} - L_{opp})/4$
+$M = (500 - 300)/4 = 200/4 = 50$ mH
+:::step $L_1 + L_2 = (L_{aid} + L_{opp})/2$
+$L_1 + L_2 = 800/2 = 400$ mH
+:::answer
+$\ans{M = 50\ \text{mH},\ L_1 + L_2 = 400\ \text{mH}}$. Check: $400 + 100 = 500$ ✓ and $400 - 100 = 300$ ✓.
+```
+
+```example From k to both series values
+:::given
+$\given{L_1 = 4\ \text{H}}$, $\given{L_2 = 9\ \text{H}}$, $\given{k = 0.5}$.
+:::find
+$M$, $L_{aid}$ and $L_{opp}$.
+:::step $M = k\sqrt{L_1L_2}$
+$M = 0.5\times\sqrt{36} = 0.5\times6 = 3$ H
+:::step Aiding
+$L_{aid} = 4 + 9 + 2\times3 = 19$ H
+:::step Opposing
+$L_{opp} = 4 + 9 - 2\times3 = 7$ H
+:::answer
+$\ans{M = 3\ \text{H},\ L_{aid} = 19\ \text{H},\ L_{opp} = 7\ \text{H}}$. Check with the two-reading formula: $(19 - 7)/4 = 3$ ✓.
+```
+
+```example Reading the dots on a series pair
+:::given
+A $\given{3\ \text{H}}$ coil and a $\given{5\ \text{H}}$ coil are in series with $\given{M = 1.5\ \text{H}}$. The current enters the 3 H coil at its dot, and enters the 5 H coil at its **undotted** end.
+:::find
+$L_{eq}$ between the two outer ends.
+:::step Entering one dot, leaving by the other: opposing
+$L_{eq} = L_1 + L_2 - 2M$
+:::step Put in numbers
+$L_{eq} = 3 + 5 - 2\times1.5$
+:::step Simplify
+$L_{eq} = 8 - 3 = 5$ H
+:::answer
+$\ans{L_{eq} = 5\ \text{H}}$. The two common slips: missing the dot gives 11 H (aiding); forgetting the 2 gives 6.5 H.
+```
+
+### Three or more coils in series
+
+With three or more coupled coils carrying the same current, add every self-inductance, then add $\pm 2M$ for **every pair** of coils that are coupled. Decide each sign from that pair''s dots alone: + if the current enters both dots of that pair (or leaves both), − if it enters one and leaves by the other.
+
+```example Three coupled coils in series
+:::given
+Coils of $\given{1}$, $\given{2}$ and $\given{3\ \text{H}}$ in series. $\given{M_{12} = 0.5\ \text{H}}$ (aiding), $\given{M_{23} = 0.5\ \text{H}}$ (opposing), $\given{M_{13} = 0.2\ \text{H}}$ (aiding).
+:::find
+$L_{eq}$.
+:::step Add the self-inductances
+$1 + 2 + 3 = 6$ H
+:::step Pair 1–2 aiding, pair 2–3 opposing
+$+2\times0.5 - 2\times0.5 = 0$
+:::step Pair 1–3 aiding
+$+2\times0.2 = +0.4$ H
+:::answer
+$\ans{L_{eq} = 6.4\ \text{H}}$. Three pairs, three $2M$ terms, each with its own sign.
+```
 
 ## Summary of this section
 
 | Idea | Formula / fact |
 |---|---|
-| Mutual voltage | $v_2 = M\,di_1/dt$ |
-| Coupling | $M = k\sqrt{L_1L_2}$, $0\le k\le1$ |
+| Mutual voltage | $v_2 = M\,di_1/dt$, $v_1 = M\,di_2/dt$ (same $M$ both ways) |
+| DC | steady current couples nothing ($di/dt = 0$) |
+| Coupling | $M = k\sqrt{L_1L_2}$, $0\le k\le1$; $M_{max} = \sqrt{L_1L_2}$ |
 | Dot rule | current into a dot ⇒ induced voltage + at the other dot |
-| Series | $L_1 + L_2 \pm 2M$ |
+| Series | $L_1 + L_2 \pm 2M$ (+ aiding, − opposing) |
 | Find M | $(L_{aid} - L_{opp})/4$ |
+| Many coils | add $\pm 2M$ for every coupled pair |
+
+```remember
+- $M$ is a link between two coils made by **shared flux**; it acts only while current **changes**.
+- $k$ is a fraction of shared flux, so $k \le 1$ and $M \le \sqrt{L_1L_2}$ (geometric mean, not the sum).
+- Read the **dots** before writing any sign. The factor is **2M** in series, never just $M$.
+```
 
 ## How the exam asks it
 
+Questions on this first look are short: find $M_{max}$ or $k$ from $M = k\sqrt{L_1L_2}$, read the dots on two coils in series, or get $M$ from two series readings. The options are built from the usual slips: the sum or product instead of the root, $M$ instead of $2M$, and aiding instead of opposing.
+
 **Typical GATE-style question:** Two coupled coils give 10 H in series aiding and 6 H in series opposing. The mutual inductance is (A) 1 H (B) 2 H (C) 4 H (D) 8 H. Answer: (A), $(10-6)/4$.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec1-mutual-inductance') AND cs.slug = 'main'), 'c1-mutual-flux', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 330">
+<text x="345.0" y="14.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Part of coil 1''s flux also passes through coil 2</text>
+<ellipse cx="340" cy="110" rx="240" ry="40" stroke="#1f9d55" stroke-width="1.6" fill="none" stroke-dasharray="6 4"/>
+<ellipse cx="340" cy="190" rx="240" ry="40" stroke="#1f9d55" stroke-width="1.6" fill="none" stroke-dasharray="6 4"/>
+<ellipse cx="340" cy="92" rx="255" ry="58" stroke="#1f9d55" stroke-width="1.6" fill="none" stroke-dasharray="6 4"/>
+<ellipse cx="340" cy="208" rx="255" ry="58" stroke="#1f9d55" stroke-width="1.6" fill="none" stroke-dasharray="6 4"/>
+<ellipse cx="178" cy="134" rx="62" ry="16" stroke="#8a8f98" stroke-width="1.4" fill="none" stroke-dasharray="3 3"/>
+<ellipse cx="178" cy="166" rx="62" ry="16" stroke="#8a8f98" stroke-width="1.4" fill="none" stroke-dasharray="3 3"/>
+<line x1="80.0" y1="150.0" x2="600.0" y2="150.0" stroke="#1f9d55" stroke-width="1.6" stroke-dasharray="6 4"/>
+<ellipse cx="130" cy="150" rx="7" ry="22" stroke="#d9822b" stroke-width="2.4" fill="none"/>
+<ellipse cx="440" cy="150" rx="7" ry="22" stroke="#2f6bff" stroke-width="2.4" fill="none"/>
+<ellipse cx="154" cy="150" rx="7" ry="22" stroke="#d9822b" stroke-width="2.4" fill="none"/>
+<ellipse cx="464" cy="150" rx="7" ry="22" stroke="#2f6bff" stroke-width="2.4" fill="none"/>
+<ellipse cx="178" cy="150" rx="7" ry="22" stroke="#d9822b" stroke-width="2.4" fill="none"/>
+<ellipse cx="488" cy="150" rx="7" ry="22" stroke="#2f6bff" stroke-width="2.4" fill="none"/>
+<ellipse cx="202" cy="150" rx="7" ry="22" stroke="#d9822b" stroke-width="2.4" fill="none"/>
+<ellipse cx="512" cy="150" rx="7" ry="22" stroke="#2f6bff" stroke-width="2.4" fill="none"/>
+<ellipse cx="226" cy="150" rx="7" ry="22" stroke="#d9822b" stroke-width="2.4" fill="none"/>
+<ellipse cx="536" cy="150" rx="7" ry="22" stroke="#2f6bff" stroke-width="2.4" fill="none"/>
+<text x="178.0" y="200.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">coil 1 (L1), current i1</text>
+<text x="488.0" y="200.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">coil 2 (L2)</text>
+<text x="178.0" y="102.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">leakage: coil 1 only</text>
+<text x="345.0" y="282.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">green: mutual flux, links BOTH coils</text>
+<text x="345.0" y="306.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">A changing i1 changes the mutual flux, so a voltage v2 = M di1/dt appears in coil 2,</text>
+<text x="345.0" y="321.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">with no wire between them. k = how much of the flux is shared (0 to 1).</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec1-mutual-inductance') AND cs.slug = 'main'), 'c1-coupling-k', '<svg xmlns="http://www.w3.org/2000/svg" width="780" viewBox="0 0 780 285">
+<text x="390.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">How much flux is shared decides k</text>
+<ellipse cx="40" cy="110" rx="5" ry="18" stroke="#d9822b" stroke-width="2.2" fill="none"/>
+<ellipse cx="192" cy="110" rx="5" ry="18" stroke="#2f6bff" stroke-width="2.2" fill="none"/>
+<ellipse cx="54" cy="110" rx="5" ry="18" stroke="#d9822b" stroke-width="2.2" fill="none"/>
+<ellipse cx="206" cy="110" rx="5" ry="18" stroke="#2f6bff" stroke-width="2.2" fill="none"/>
+<ellipse cx="68" cy="110" rx="5" ry="18" stroke="#d9822b" stroke-width="2.2" fill="none"/>
+<ellipse cx="220" cy="110" rx="5" ry="18" stroke="#2f6bff" stroke-width="2.2" fill="none"/>
+<ellipse cx="82" cy="110" rx="5" ry="18" stroke="#d9822b" stroke-width="2.2" fill="none"/>
+<ellipse cx="234" cy="110" rx="5" ry="18" stroke="#2f6bff" stroke-width="2.2" fill="none"/>
+<ellipse cx="61" cy="84" rx="46" ry="26" stroke="#8a8f98" stroke-width="1.4" fill="none" stroke-dasharray="3 3"/>
+<ellipse cx="61" cy="136" rx="46" ry="26" stroke="#8a8f98" stroke-width="1.4" fill="none" stroke-dasharray="3 3"/>
+<ellipse cx="61" cy="70" rx="46" ry="40" stroke="#8a8f98" stroke-width="1.4" fill="none" stroke-dasharray="3 3"/>
+<ellipse cx="61" cy="150" rx="46" ry="40" stroke="#8a8f98" stroke-width="1.4" fill="none" stroke-dasharray="3 3"/>
+<text x="125.0" y="210.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">far apart: no flux shared</text>
+<text x="125.0" y="230.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">k ≈ 0, M ≈ 0</text>
+<ellipse cx="300" cy="110" rx="5" ry="18" stroke="#d9822b" stroke-width="2.2" fill="none"/>
+<ellipse cx="372" cy="110" rx="5" ry="18" stroke="#2f6bff" stroke-width="2.2" fill="none"/>
+<ellipse cx="314" cy="110" rx="5" ry="18" stroke="#d9822b" stroke-width="2.2" fill="none"/>
+<ellipse cx="386" cy="110" rx="5" ry="18" stroke="#2f6bff" stroke-width="2.2" fill="none"/>
+<ellipse cx="328" cy="110" rx="5" ry="18" stroke="#d9822b" stroke-width="2.2" fill="none"/>
+<ellipse cx="400" cy="110" rx="5" ry="18" stroke="#2f6bff" stroke-width="2.2" fill="none"/>
+<ellipse cx="342" cy="110" rx="5" ry="18" stroke="#d9822b" stroke-width="2.2" fill="none"/>
+<ellipse cx="414" cy="110" rx="5" ry="18" stroke="#2f6bff" stroke-width="2.2" fill="none"/>
+<ellipse cx="321" cy="84" rx="40" ry="26" stroke="#8a8f98" stroke-width="1.4" fill="none" stroke-dasharray="3 3"/>
+<ellipse cx="357" cy="70" rx="88" ry="40" stroke="#1f9d55" stroke-width="1.4" fill="none" stroke-dasharray="5 4"/>
+<ellipse cx="321" cy="136" rx="40" ry="26" stroke="#8a8f98" stroke-width="1.4" fill="none" stroke-dasharray="3 3"/>
+<ellipse cx="357" cy="150" rx="88" ry="40" stroke="#1f9d55" stroke-width="1.4" fill="none" stroke-dasharray="5 4"/>
+<text x="360.0" y="210.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">side by side: part shared</text>
+<text x="360.0" y="230.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="700">0 &lt; k &lt; 1</text>
+<rect x="540.0" y="60.0" width="200.0" height="100.0" rx="0" stroke="#8a8f98" stroke-width="8" fill="none"/>
+<ellipse cx="543" cy="80" rx="18" ry="5" stroke="#d9822b" stroke-width="2.2" fill="none"/>
+<ellipse cx="737" cy="80" rx="18" ry="5" stroke="#2f6bff" stroke-width="2.2" fill="none"/>
+<ellipse cx="543" cy="94" rx="18" ry="5" stroke="#d9822b" stroke-width="2.2" fill="none"/>
+<ellipse cx="737" cy="94" rx="18" ry="5" stroke="#2f6bff" stroke-width="2.2" fill="none"/>
+<ellipse cx="543" cy="108" rx="18" ry="5" stroke="#d9822b" stroke-width="2.2" fill="none"/>
+<ellipse cx="737" cy="108" rx="18" ry="5" stroke="#2f6bff" stroke-width="2.2" fill="none"/>
+<ellipse cx="543" cy="122" rx="18" ry="5" stroke="#d9822b" stroke-width="2.2" fill="none"/>
+<ellipse cx="737" cy="122" rx="18" ry="5" stroke="#2f6bff" stroke-width="2.2" fill="none"/>
+<rect x="556" y="76" width="168" height="68" stroke="#1f9d55" stroke-width="1.4" fill="none" stroke-dasharray="5 4"/>
+<text x="640.0" y="115.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">iron core</text>
+<text x="640.0" y="210.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">one iron core: almost all shared</text>
+<text x="640.0" y="230.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">k close to 1</text>
+<text x="390.0" y="266.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">green dashed = flux that links both coils;  grey dotted = leakage (links one coil only)</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec1-mutual-inductance') AND cs.slug = 'main'), 'c1-dot-rule', '<svg xmlns="http://www.w3.org/2000/svg" width="720" viewBox="0 0 720 200">
+<text x="150.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Dots at the same end</text>
+<polyline points="30.0,60.0 90.0,60.0 90.0,75.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M 90.0 75.0 a 7.5 7.5 0 0 1 0 15.0 a 7.5 7.5 0 0 1 0 15.0 a 7.5 7.5 0 0 1 0 15.0 a 7.5 7.5 0 0 1 0 15.0 " stroke="#d9822b" stroke-width="1.6" fill="none"/><polyline points="90.0,135.0 90.0,150.0 30.0,150.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="270.0,60.0 210.0,60.0 210.0,75.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M 210.0 75 a 7.5 7.5 0 0 0 0 15 a 7.5 7.5 0 0 0 0 15 a 7.5 7.5 0 0 0 0 15 a 7.5 7.5 0 0 0 0 15 " stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<polyline points="210.0,135.0 210.0,150.0 270.0,150.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="106.0" cy="72.0" r="4.5" fill="currentColor"/>
+<circle cx="194.0" cy="72.0" r="4.5" fill="currentColor"/>
+<polygon points="60.5,60.0 49.5,55.0 49.5,65.0" fill="#e5484d"/>
+<text x="55.0" y="46.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">i1 into the dot</text>
+<line x1="124.0" y1="70.0" x2="124.0" y2="140.0" stroke="#8a8f98" stroke-width="3"/><line x1="134.0" y1="70.0" x2="134.0" y2="140.0" stroke="#8a8f98" stroke-width="3"/>
+<text x="270.0" y="76.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">+</text><text x="270.0" y="134.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="285.0" y="105.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">v2 = M di1/dt</text>
+<text x="510.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Dot of coil 2 at the other end</text>
+<polyline points="390.0,60.0 450.0,60.0 450.0,75.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M 450.0 75.0 a 7.5 7.5 0 0 1 0 15.0 a 7.5 7.5 0 0 1 0 15.0 a 7.5 7.5 0 0 1 0 15.0 a 7.5 7.5 0 0 1 0 15.0 " stroke="#d9822b" stroke-width="1.6" fill="none"/><polyline points="450.0,135.0 450.0,150.0 390.0,150.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="630.0,60.0 570.0,60.0 570.0,75.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M 570.0 75 a 7.5 7.5 0 0 0 0 15 a 7.5 7.5 0 0 0 0 15 a 7.5 7.5 0 0 0 0 15 a 7.5 7.5 0 0 0 0 15 " stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<polyline points="570.0,135.0 570.0,150.0 630.0,150.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="466.0" cy="72.0" r="4.5" fill="currentColor"/>
+<circle cx="554.0" cy="138.0" r="4.5" fill="currentColor"/>
+<polygon points="420.5,60.0 409.5,55.0 409.5,65.0" fill="#e5484d"/>
+<text x="415.0" y="46.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">i1 into the dot</text>
+<line x1="484.0" y1="70.0" x2="484.0" y2="140.0" stroke="#8a8f98" stroke-width="3"/><line x1="494.0" y1="70.0" x2="494.0" y2="140.0" stroke="#8a8f98" stroke-width="3"/>
+<text x="630.0" y="76.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text><text x="630.0" y="134.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">+</text>
+<text x="645.0" y="105.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">v2 = M di1/dt</text>
+<text x="350.0" y="185.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="600">Current INTO a dot makes the OTHER coil''s dotted end + (while i1 is rising).</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec1-mutual-inductance') AND cs.slug = 'main'), 'c1-series-aid-opp', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 215">
+<text x="20.0" y="26.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="600">Aiding: i enters BOTH dotted ends (fluxes add)</text>
+<polyline points="40.0,60.0 120.0,60.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M 120.0 60.0 a 10.0 10.0 0 0 1 20.0 0 a 10.0 10.0 0 0 1 20.0 0 a 10.0 10.0 0 0 1 20.0 0 a 10.0 10.0 0 0 1 20.0 0 a 10.0 10.0 0 0 1 20.0 0 " stroke="#d9822b" stroke-width="1.6" fill="none"/><polyline points="220.0,60.0 330.0,60.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M 330.0 60.0 a 10.0 10.0 0 0 1 20.0 0 a 10.0 10.0 0 0 1 20.0 0 a 10.0 10.0 0 0 1 20.0 0 a 10.0 10.0 0 0 1 20.0 0 a 10.0 10.0 0 0 1 20.0 0 " stroke="#2f6bff" stroke-width="1.6" fill="none"/><polyline points="430.0,60.0 500.0,60.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="40.0" cy="60.0" r="4" fill="currentColor"/><circle cx="500.0" cy="60.0" r="4" fill="currentColor"/>
+<circle cx="124.0" cy="42.0" r="4.5" fill="currentColor"/>
+<circle cx="334.0" cy="42.0" r="4.5" fill="currentColor"/>
+<polygon points="85.5,60.0 74.5,55.0 74.5,65.0" fill="#e5484d"/>
+<text x="80.0" y="74.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">i</text>
+<text x="170.0" y="82.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">L1</text><text x="380.0" y="82.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">L2</text>
+<text x="520.0" y="60.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="600">L1 + L2 + 2M</text>
+<text x="20.0" y="116.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="600">Opposing: i enters one dot, leaves by the other (fluxes fight)</text>
+<polyline points="40.0,150.0 120.0,150.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M 120.0 150.0 a 10.0 10.0 0 0 1 20.0 0 a 10.0 10.0 0 0 1 20.0 0 a 10.0 10.0 0 0 1 20.0 0 a 10.0 10.0 0 0 1 20.0 0 a 10.0 10.0 0 0 1 20.0 0 " stroke="#d9822b" stroke-width="1.6" fill="none"/><polyline points="220.0,150.0 330.0,150.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M 330.0 150.0 a 10.0 10.0 0 0 1 20.0 0 a 10.0 10.0 0 0 1 20.0 0 a 10.0 10.0 0 0 1 20.0 0 a 10.0 10.0 0 0 1 20.0 0 a 10.0 10.0 0 0 1 20.0 0 " stroke="#2f6bff" stroke-width="1.6" fill="none"/><polyline points="430.0,150.0 500.0,150.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="40.0" cy="150.0" r="4" fill="currentColor"/><circle cx="500.0" cy="150.0" r="4" fill="currentColor"/>
+<circle cx="124.0" cy="132.0" r="4.5" fill="currentColor"/>
+<circle cx="426.0" cy="132.0" r="4.5" fill="currentColor"/>
+<polygon points="85.5,150.0 74.5,145.0 74.5,155.0" fill="#e5484d"/>
+<text x="80.0" y="164.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">i</text>
+<text x="170.0" y="172.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">L1</text><text x="380.0" y="172.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">L2</text>
+<text x="520.0" y="150.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="600">L1 + L2 − 2M</text>
+<text x="345.0" y="200.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">Subtract the two readings: (L1 + L2 + 2M) − (L1 + L2 − 2M) = 4M</text>
+</svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec1-independent-sources'), 1, 'Independent sources: ideal and practical', '## What a source does
 
-R, L and C cannot keep a circuit running on their own: they only use or store energy. A **source** supplies energy. An **independent source** has a value that does not depend on anything else in the circuit: a battery, a generator, a lab power supply.
+R, L and C cannot keep a circuit running on their own. A resistor only turns energy into heat; a capacitor or inductor only stores energy for a while and gives it back. Something has to **supply** the energy in the first place. That element is a **source**.
 
-There are two ideal sources. Learn each one through its v–i rule.
+An **independent source** has a value that does not depend on anything else in the circuit: a battery, a generator, a lab power supply. (A **dependent** source, in the next lesson, has a value set by some other voltage or current in the circuit.)
 
-![Symbols of independent and dependent sources](fig:c1-source-symbols)
+There are two ideal sources. Each one **fixes one quantity** and leaves the other quantity to the rest of the circuit. Learn each through its v–i rule, exactly as we learned R, L and C through theirs.
+
+![Symbols: a circle with + and − is an ideal voltage source; a circle with an arrow is an ideal current source; diamonds are dependent sources (next lesson).](fig:c1-source-symbols)
 
 ## The ideal voltage source
 
-> An **ideal voltage source** keeps a fixed voltage $V_s$ between its terminals, **whatever current flows through it**.
+Think of a perfect water pump that always keeps the same pressure difference between its outlet and inlet. Open the tap wide and more water flows; close it and less flows; the pressure stays the same. The **flow** is decided by the pipes, not by the pump.
+
+```definition
+An **ideal voltage source** keeps a fixed voltage $V_s$ between its terminals, **whatever current flows through it**.
+```
+
+What follows from this one sentence:
 
 - Its terminal voltage is completely independent of the current (and of the load).
-- The **current** through it is **not** fixed by the source: it is decided by the circuit connected to it.
-- Its internal resistance is **zero** (there is no internal voltage drop).
-- On a graph of $v$ against $i$ it is a horizontal line at $v = V_s$.
-- It can **deliver** power (current leaves its + terminal) or **absorb** power (current enters its + terminal, like a battery being charged).
-- A voltage source of value zero ($V_s = 0$) is a **short circuit**.
+- The **current** through it is **not** fixed by the source: it is decided by the circuit connected to it. Join a 10 V source to 5 Ω and the current is 2 A; join it to 2 Ω and the current is 5 A. The source does not mind.
+- Its internal resistance is **zero**. A real battery loses some voltage inside itself when it supplies current ($I\times r$). An ideal source loses nothing, so $r = 0$.
+- On a graph of $v$ against $i$ it is a **horizontal line** at $v = V_s$: one voltage, every current.
+- It can **deliver** power (current leaves its + terminal) or **absorb** power (current enters its + terminal, like a battery being charged). Lesson 2''s passive sign convention tells which.
+- A voltage source of value zero ($V_s = 0$) keeps $v = 0$ for every current. That is exactly what a **short circuit** (a plain wire) does. So **a zero voltage source is a short circuit.**
+
+![Left: the ideal voltage source is a horizontal line v = Vs; with Vs = 0 the line lies on the i-axis, which is a short circuit. Right: the ideal current source is a vertical line i = Is; with Is = 0 the line lies on the v-axis, which is an open circuit.](fig:c1-ideal-vi)
 
 ## The ideal current source
 
-> An **ideal current source** keeps a fixed current $I_s$ through itself, **whatever voltage appears across it**.
+Now think of a perfect gear pump that always pushes the same number of litres per second, however hard it has to push. Narrow pipes make it push harder; wide pipes let it push gently. The **flow** is fixed; the **pressure** it builds is decided by the pipes.
+
+```definition
+An **ideal current source** keeps a fixed current $I_s$ through itself, **whatever voltage appears across it**.
+```
 
 - The current is completely independent of the voltage.
-- The **voltage across** it is decided by the circuit connected to it, and can be positive, negative or zero.
-- Its internal resistance is **infinite**.
-- On a graph of $v$ against $i$ it is a vertical line at $i = I_s$.
-- A current source of value zero ($I_s = 0$) is an **open circuit**.
+- The **voltage across** it is decided by the circuit connected to it, and can be positive, negative or zero. Push 2 A through 5 Ω and the source shows 10 V; through 50 Ω it shows 100 V.
+- Its internal resistance is **infinite**. (If some current could leak back through an internal resistance, the output would fall as the voltage rose; an ideal source has no such leak, so its parallel resistance is infinite.)
+- On a graph of $v$ against $i$ it is a **vertical line** at $i = I_s$.
+- A current source of value zero ($I_s = 0$) keeps $i = 0$ for every voltage. That is an **open circuit**. So **a zero current source is an open circuit.**
 
-> **Remember:** For a voltage source you must find its **current** from the rest of the circuit. For a current source you must find its **voltage** from the rest of the circuit.
+```remember
+- Voltage source: you know its **voltage**; find its **current** from the rest of the circuit. Zero value = **short**. Internal $r = 0$.
+- Current source: you know its **current**; find its **voltage** from the rest of the circuit. Zero value = **open**. Internal $r = \infty$.
+```
+
+```example A voltage source decides only its voltage
+:::given
+An ideal $\given{12\ \text{V}}$ source feeds a load. The load is first $\given{4\ \Omega}$, then $\given{3\ \Omega}$.
+:::find
+The current and the power delivered in each case.
+:::step First load: the source fixes $v = 12$ V
+$i = 12/4 = 3$ A
+:::step Power delivered
+$p = 12\times3 = 36$ W
+:::step Second load
+$i = 12/3 = 4$ A, $p = 12\times4 = 48$ W
+:::answer
+$\ans{3\ \text{A, 36 W; then 4 A, 48 W}}$. The voltage never moved; the current and power followed the load.
+```
+
+```example A current source decides only its current
+:::given
+An ideal $\given{2\ \text{A}}$ current source drives a $\given{6\ \Omega}$ resistor, then a $\given{15\ \Omega}$ resistor.
+:::find
+The voltage across the source each time.
+:::step The source fixes $i = 2$ A; Ohm''s law gives $v$
+$v = 2\times6 = 12$ V
+:::step Second load
+$v = 2\times15 = 30$ V
+:::answer
+$\ans{12\ \text{V, then 30 V}}$. A bigger load makes the current source push harder.
+```
 
 ## Which connections are allowed
 
-Because each ideal source forces one quantity, some connections are impossible:
+Because each ideal source **forces** one quantity, two of them can make demands that clash. Two facts from Lesson 10 decide every case:
+
+- Elements in **parallel** share the **same voltage** (KVL).
+- Elements in **series** carry the **same current** (KCL).
+
+![Top row and bottom left: four connections that are not allowed, because two ideal elements demand different values of the same quantity. Bottom middle and right: a voltage source with a current source in parallel or in series is allowed, because each fixes a different quantity.](fig:c1-forbidden)
 
 | Connection | Allowed? | Why |
 |---|---|---|
@@ -1066,81 +3725,260 @@ Because each ideal source forces one quantity, some connections are impossible:
 | Voltage source **in parallel with a current source** | ✓ | The voltage is set by the voltage source; KCL gives the voltage source''s current. |
 | Voltage source **in series with a current source** | ✓ | The current is set by the current source; KVL gives the current source''s voltage. |
 
+The short-circuited voltage source is really the "two voltage sources in parallel" case again, because a short is a 0 V source. The open current source is the "two current sources in series" case again, because an open is a 0 A source. Two **equal** voltage sources in parallel (or equal current sources in series) are allowed but pointless: neither can tell how to share the current (or voltage), so the split is undefined.
+
 Two useful consequences for analysis:
 
 - Anything connected **in parallel with an ideal voltage source** does not change the voltage or current seen by the rest of the circuit. For the outside world it can be removed (it only changes the source''s own current).
 - Anything connected **in series with an ideal current source** does not change the current delivered to the rest of the circuit. For the outside world it can be removed (it only changes the source''s own voltage).
 
+```example A resistor across a voltage source changes nothing outside
+:::given
+An ideal $\given{10\ \text{V}}$ source has a $\given{5\ \Omega}$ resistor across it, and also feeds a $\given{2\ \Omega}$ load.
+:::find
+The load current, and the source current.
+:::step The load is across the 10 V source
+$i_{load} = 10/2 = 5$ A
+:::step The 5 Ω is also across 10 V
+$i_5 = 10/5 = 2$ A
+:::step KCL at the source terminal
+$i_{source} = 5 + 2 = 7$ A
+:::answer
+$\ans{i_{load} = 5\ \text{A};\ i_{source} = 7\ \text{A}}$. Remove the 5 Ω and the load still gets 5 A; only the source''s current changes.
+```
+
+```example A resistor in series with a current source changes nothing outside
+:::given
+An ideal $\given{2\ \text{A}}$ current source has $\given{100\ \Omega}$ in series with it, and drives a $\given{3\ \Omega}$ load.
+:::find
+The load current and the voltage across the current source.
+:::step Series: everything carries 2 A
+$i_{load} = 2$ A
+:::step KVL round the loop: the source must supply both drops
+$v_{source} = 2\times100 + 2\times3$
+:::step Add
+$v_{source} = 206$ V
+:::answer
+$\ans{i_{load} = 2\ \text{A};\ v_{source} = 206\ \text{V}}$. The 100 Ω only makes the source push harder.
+```
+
 ## Practical sources
 
-A real battery''s voltage falls when it supplies more current, because of its internal resistance $r$. Model it as an ideal source **plus** a resistor.
+A real battery''s voltage falls when it supplies more current. Measure a car battery: 12.6 V with nothing connected, but perhaps 10 V while the starter motor draws hundreds of amperes. The chemicals and plates inside have some resistance, and the current loses a voltage across it before reaching the terminals. Model this as an ideal source **plus** a resistor $r$, the **internal resistance**.
 
 ### Practical voltage source: $E$ in series with $r$
 
+Walk from terminal b, up through the ideal source (rise $E$), then through $r$ carrying current $I$ (drop $Ir$), to terminal a. By KVL the terminal voltage is what is left:
+
 $$V = E - I\,r$$
 
-This straight line on the $V$–$I$ graph is the source''s **load line**. It cuts the axes at:
+```formula
+$$V = E - I\,r$$
+$E$ = open-circuit (no-load) voltage, $r$ = internal resistance, $I$ = current delivered from the + terminal.
+```
 
-- open-circuit voltage $V_{oc} = E$ (when $I = 0$),
-- short-circuit current $I_{sc} = E/r$ (when $V = 0$).
+This straight line on the $V$–$I$ graph is the source''s **load line**. It cuts the axes at two points that anyone can measure:
+
+- open-circuit voltage $V_{oc} = E$ (when $I = 0$, no drop in $r$),
+- short-circuit current $I_{sc} = E/r$ (when the terminals are shorted, $V = 0$).
+
+Its slope is $-r$. So $r = V_{oc}/I_{sc}$: a stiff source (small $r$) has a nearly flat line; a soft source (large $r$) has a steep one.
 
 ![Practical source load line, with the load resistance line crossing it at the operating point](fig:c1-load-line)
 
-Connect a load $R_L$. The load''s own line is $V = IR_L$. Where the two lines cross is the **operating point**:
+Connect a load $R_L$. The load has its own rule, $V = IR_L$: a line from the origin with slope $R_L$. The actual current and voltage must satisfy **both** rules at once, so they sit where the two lines cross. That crossing is the **operating point**. Set the two rules equal:
 
-$$I = \frac{E}{r + R_L}$$
+$$E - Ir = IR_L \;\Rightarrow\; E = I(r + R_L)$$
 
-$$V = E\,\frac{R_L}{r + R_L}$$
+```formula
+$$I = \frac{E}{r + R_L} \qquad\qquad V = E\,\frac{R_L}{r + R_L}$$
+The second form is the voltage-divider rule: $E$ is shared between $r$ and $R_L$ in proportion to their resistances.
+```
 
-**Example 1.** A 12 V battery with $r = 0.5$ Ω feeds 5.5 Ω. $I = 12/6 = 2$ A; terminal voltage $V = 12 - 2\times0.5 = 11$ V.
+```example Terminal voltage of a battery
+:::given
+A $\given{12\ \text{V}}$ battery with $\given{r = 0.5\ \Omega}$ feeds a $\given{5.5\ \Omega}$ load.
+:::find
+The current and the terminal voltage.
+:::step $I = E/(r + R_L)$
+$I = 12/(0.5 + 5.5) = 12/6 = 2$ A
+:::step $V = E - Ir$
+$V = 12 - 2\times0.5 = 11$ V
+:::answer
+$\ans{I = 2\ \text{A},\ V = 11\ \text{V}}$. Check across the load: $2\times5.5 = 11$ V ✓.
+```
 
-**Example 2.** A source has the load line $v + 2i = 60$ ($v$ in volts, $i$ in amperes). Then $V_{oc} = 60$ V, $I_{sc} = 30$ A, $r = V_{oc}/I_{sc} = 2$ Ω. With a 3 Ω load: $v = 3i$, so $3i + 2i = 60$ ⇒ $i = 12$ A.
+```example Reading a load line
+:::given
+A source has the load line $\given{v + 2i = 60}$ ($v$ in volts, $i$ in amperes). It feeds a $\given{3\ \Omega}$ load.
+:::find
+$V_{oc}$, $I_{sc}$, $r$, and the load current.
+:::step Put $i = 0$
+$V_{oc} = 60$ V
+:::step Put $v = 0$
+$I_{sc} = 60/2 = 30$ A
+:::step $r = V_{oc}/I_{sc}$
+$r = 60/30 = 2$ Ω
+:::step Load rule $v = 3i$ into the load line
+$3i + 2i = 60 \Rightarrow i = 12$ A
+:::answer
+$\ans{V_{oc} = 60\ \text{V},\ I_{sc} = 30\ \text{A},\ r = 2\ \Omega,\ i = 12\ \text{A}}$. Check: $v = 36$ V and $36 + 24 = 60$ ✓.
+```
 
 ### Practical current source: $I_s$ in parallel with $r$
 
-$$I = I_s - \frac{V}{r}$$
+A current source can also be imperfect: some of its current leaks back through a resistance across it. At the top terminal, KCL says the source current $I_s$ splits into the leak through $r$ (which is $V/r$) and the current $I$ that goes out to the load:
 
-Same load line, written the other way. $I_{sc} = I_s$ and $V_{oc} = I_s\,r$.
+$$I_s = \frac{V}{r} + I \;\Rightarrow\; I = I_s - \frac{V}{r}$$
+
+Same kind of load line, written the other way. Put $V = 0$: $I_{sc} = I_s$. Put $I = 0$: $V_{oc} = I_s\,r$.
 
 ### Converting one into the other (source transformation)
 
-A voltage source $E$ in series with $r$ and a current source $I_s$ in parallel with the **same** $r$ behave identically at their terminals, when
+Rearrange the current-source rule by multiplying through by $r$:
 
-$$E = I_s\,r \quad (\text{same } r)$$
+$$I r = I_s r - V \;\Rightarrow\; V = I_s r - I r$$
 
-Two sources are equivalent at their terminals if and only if they have the **same open-circuit voltage and the same short-circuit current**. Then $r = V_{oc}/I_{sc}$ is automatically the same too. (They are equivalent only for the outside circuit; the power lost *inside* the two models is different.)
+Compare with the voltage-source rule $V = E - Ir$. They are the **same rule** when the resistances are the same and $E = I_s r$. Same rule means same line on the graph, so nothing connected outside can tell the two boxes apart.
 
-**Example 3.** 24 V in series with 4 Ω ⇔ 6 A in parallel with 4 Ω. Check: both give $V_{oc} = 24$ V and $I_{sc} = 6$ A.
+![A practical voltage source (E in series with r) and a practical current source (Is in parallel with r) give one and the same load line when E = Is r.](fig:c1-practical-pair)
 
-An **ideal** voltage source ($r = 0$) has $I_{sc} = \infty$, and an ideal current source ($r = \infty$) has $V_{oc} = \infty$. So **an ideal voltage source cannot be converted into a current source**, and vice versa.
+```formula
+$$E = I_s\,r \quad (\text{same } r) \qquad\text{or}\qquad I_s = \frac{E}{r}$$
+Voltage source $E$ in series with $r$ ⇔ current source $I_s$ in parallel with $r$. The current arrow points to the terminal that was the + end.
+```
+
+Two sources are equivalent at their terminals if and only if they have the **same open-circuit voltage and the same short-circuit current**. Two points fix a straight line, so equal $V_{oc}$ and equal $I_{sc}$ give the same line; then $r = V_{oc}/I_{sc}$ is automatically the same too.
+
+```example Converting a source
+:::given
+A $\given{24\ \text{V}}$ source in series with $\given{4\ \Omega}$.
+:::find
+The equivalent current source, and a check.
+:::step $I_s = E/r$
+$I_s = 24/4 = 6$ A, in parallel with 4 Ω
+:::step Check $V_{oc}$ of the current-source model
+$V_{oc} = 6\times4 = 24$ V ✓
+:::step Check $I_{sc}$ of the voltage-source model
+$I_{sc} = 24/4 = 6$ A ✓
+:::answer
+$\ans{6\ \text{A in parallel with}\ 4\ \Omega}$.
+```
+
+```watchout
+The two models are equivalent **only for the outside circuit**. The power lost **inside** them is different. With the terminals open, the voltage-source model carries no current and wastes nothing, while the current-source model above pushes 6 A round through its own 4 Ω and wastes $6^2\times4 = 144$ W. Never use a transformed model to find the losses inside the source.
+```
+
+An **ideal** voltage source ($r = 0$) has $I_{sc} = \infty$, and an ideal current source ($r = \infty$) has $V_{oc} = \infty$. There is no finite current source that can copy an infinite short-circuit current, so **an ideal voltage source cannot be converted into a current source**, and vice versa.
 
 ### When does a source behave as "constant voltage" or "constant current"?
 
-Compare the internal resistance $r$ with the load $R_L$:
+Start from the two operating-point formulas and compare the internal resistance $r$ with the load $R_L$.
 
-- $r \ll R_L$ (say $r = 2$ Ω, $R_L = 2$ kΩ): almost all of $E$ appears across the load, and changes in the load hardly change $V$. The source behaves as a **constant-voltage source**.
-- $r \gg R_L$ (say $r = 100$ kΩ, $R_L = 100$ Ω): the current is almost $E/r$ whatever the load. The source behaves as a **constant-current source**.
+- If $r \ll R_L$, then $r + R_L \approx R_L$, and $V = E\,\dfrac{R_L}{r + R_L} \approx E$. Almost all of $E$ appears across the load, and changing the load hardly changes $V$. The source behaves as a **constant-voltage source**. Example: $r = 2$ Ω, $R_L = 2$ kΩ gives $V = E\times2000/2002 \approx 0.999E$.
+- If $r \gg R_L$, then $r + R_L \approx r$, and $I = \dfrac{E}{r + R_L} \approx \dfrac{E}{r}$. The current is almost the same whatever the load. The source behaves as a **constant-current source**. Example: $r = 100$ kΩ, $R_L = 100$ Ω gives $I \approx E/100100 \approx E/r$.
 
-This is why a good voltage source has very low internal resistance and a good current source has very high internal resistance.
+![Left: a source with r = 0.2 ohm and two loads, 5 ohm and 10 ohm; the current doubles but V stays near 10 V. Right: a source with r = 10 ohm and loads of 0.5 and 1 ohm; the current hardly changes.](fig:c1-cv-cc)
+
+So a good voltage source has very **low** internal resistance, and a good current source has very **high** internal resistance. The same physical box can act as either, depending on the load it meets.
+
+```example Which kind of source is it?
+:::given
+A sensor gives $\given{E = 5\ \text{V}}$ with output resistance $\given{r = 50\ \Omega}$. It is read by a meter of $\given{R_L = 10\ \text{k}\Omega}$.
+:::find
+The voltage read, and how the sensor behaves.
+:::step Divider rule
+$V = 5\times\dfrac{10000}{10050}$
+:::step Simplify
+$V \approx 5\times0.995 = 4.975$ V
+:::answer
+$\ans{V \approx 4.98\ \text{V}}$: $r$ is 200 times smaller than $R_L$, so the sensor acts as a **constant-voltage** source; the meter sees almost all of $E$.
+```
 
 ## A first word on maximum power
 
-From a practical source ($E$, $r$), the load power is $P = \left(\dfrac{E}{r+R_L}\right)^2R_L$. It is largest when $R_L = r$, giving $P_{max} = \dfrac{E^2}{4r}$. Chapter 4 proves this and extends it.
+From a practical source ($E$, $r$) the load power is
+
+$$P = I^2R_L = \left(\frac{E}{r+R_L}\right)^2R_L$$
+
+At $R_L = 0$ (short) the current is large but the load voltage is zero, so $P = 0$. At $R_L = \infty$ (open) the voltage is $E$ but the current is zero, so $P = 0$ again. Somewhere in between, $P$ is largest. Differentiate with respect to $R_L$ and set the result to zero:
+
+$$\frac{dP}{dR_L} = E^2\,\frac{(r+R_L)^2 - 2R_L(r+R_L)}{(r+R_L)^4} = 0 \;\Rightarrow\; r + R_L = 2R_L \;\Rightarrow\; R_L = r$$
+
+Put $R_L = r$ back: $P_{max} = E^2 r/(2r)^2 = E^2/4r$.
+
+```formula
+$$R_L = r \quad\Rightarrow\quad P_{max} = \frac{E^2}{4r}$$
+Only for a source that really is a fixed $E$ with a fixed $r$. Chapter 4 proves this in general and extends it.
+```
+
+A quick table with $E = 12$ V, $r = 2$ Ω confirms it: $R_L = 1$ Ω gives 16 W, $R_L = 2$ Ω gives 18 W ($= 144/8$), $R_L = 4$ Ω gives 16 W, $R_L = 8$ Ω gives 11.5 W.
 
 For a source that is **not** a simple $E$ and $r$, do not use $R_L = r$ blindly. Draw its actual v–i graph and find the point where $V\times I$ is largest.
 
-**Example 4.** A bench supply works as an ideal 2 A current source as long as its voltage is below 12 V, and as an ideal 12 V voltage source otherwise. Along the current-source part, $P = 2V$ grows with $V$; along the voltage-source part, $P = 12I$ grows with $I$. So the maximum is at the corner: $V = 12$ V, $I = 2$ A, $P = 24$ W, reached with $R_L = 12/2 = 6$ Ω.
+![A bench supply''s graph: a flat 2 A line up to 12 V, then a vertical 12 V line. Curves of constant power V×I; the supply''s graph reaches the highest one at the corner, 12 V and 2 A.](fig:c1-bench-supply)
+
+```example A bench supply with two limits
+:::given
+A bench supply works as an ideal $\given{2\ \text{A}}$ current source as long as its voltage is below $\given{12\ \text{V}}$, and as an ideal 12 V voltage source otherwise (for any current from 2 A down to 0).
+:::find
+The load resistance for maximum power, and that power.
+:::step Along the current-source part ($I = 2$ A, $V < 12$ V)
+$P = 2V$, which grows as $V$ grows
+:::step Along the voltage-source part ($V = 12$ V, $I \le 2$ A)
+$P = 12I$, which grows as $I$ grows
+:::step Both parts are largest at the corner
+$P = 12\times2 = 24$ W
+:::step Load that puts the supply at the corner
+$R_L = 12/2 = 6$ Ω
+:::answer
+$\ans{R_L = 6\ \Omega,\ P_{max} = 24\ \text{W}}$ at 12 V and 2 A. There is no internal $r$ here to "match".
+```
 
 ## The v–i graph of a source with a resistor
 
-Combining a source and a resistor shifts and tilts the line:
+Combining a source and a resistor shifts and tilts the line. Write the rule with KCL or KVL first, then sketch it.
 
-- Current source $I_s$ in **parallel** with $R$, terminal current $I$ measured into the combination in the same direction as $I_s$ flows inside it: $I = I_s + V/R$. The graph starts at $I_s$ when $V = 0$ and **rises** with slope $1/R$.
-- Voltage source $E$ in **series** with $R$: $V = E + IR$ (for current entering +) — a line through $(0, E)$ with slope $R$.
+- **Current source $I_s$ in parallel with $R$**, terminal current $I$ measured **into** the combination in the same direction as $I_s$ flows inside it. KCL: the current entering splits into the source branch ($I_s$) and the resistor branch ($V/R$), so $I = I_s + V/R$. The graph starts at $I_s$ when $V = 0$ and **rises** with slope $1/R$. It crosses $I = 0$ at $V = -I_sR$.
+- **Voltage source $E$ in series with $R$**, current $I$ entering the + end. KVL: $V = E + IR$. A line through $(0, E)$ with slope $R$.
 
-Always write the rule first, then sketch it; do not guess from the picture.
+Compare these with the practical-source rules above: there the current was measured **out of** the + end, so the sign of the slope flips. The same box gives a rising or falling line depending only on which way you call the current positive.
 
-**Example 5.** A resistor $R$ connected to an ideal current source of $I$ amperes takes 32 W; connected to an ideal voltage source of the **same number** of volts ($V = I$ numerically) it takes 8 W. Then $I^2R = 32$ and $I^2/R = 8$. Dividing: $R^2 = 4$ ⇒ $R = 2$ Ω and $I = 4$ A.
+```watchout
+Always write the rule first, with the current direction marked, then sketch it. Do not guess the graph from the picture: a reversed current arrow turns a rising line into a falling one.
+```
+
+```example Graph of a current source with a parallel resistor
+:::given
+A $\given{3\ \text{mA}}$ current source in parallel with $\given{2\ \text{k}\Omega}$. $I$ enters the top terminal, in the same direction as the source current flows inside.
+:::find
+The $I$–$V$ rule and two points on its graph.
+:::step KCL at the top terminal
+$I = 3\ \text{mA} + \dfrac{V}{2\ \text{k}\Omega}$
+:::step At $V = 0$
+$I = 3$ mA
+:::step Where $I = 0$
+$V/2\ \text{k}\Omega = -3$ mA $\Rightarrow V = -6$ V
+:::answer
+$\ans{I = 3\ \text{mA} + V/2\ \text{k}\Omega}$: a straight line through $(0,\ 3\ \text{mA})$ and $(-6\ \text{V},\ 0)$, rising with slope 0.5 mA per volt.
+```
+
+```example Same number, two sources
+:::given
+A resistor $R$ connected to an ideal current source of $I$ amperes takes $\given{32\ \text{W}}$. Connected to an ideal voltage source of the **same number** of volts it takes $\given{8\ \text{W}}$.
+:::find
+$R$ and $I$.
+:::step Current source forces the current
+$I^2R = 32$
+:::step Voltage source forces the voltage ($V = I$ in number)
+$I^2/R = 8$
+:::step Divide the first by the second
+$R^2 = 32/8 = 4 \Rightarrow R = 2$ Ω
+:::step Back into $I^2R = 32$
+$I^2 = 16 \Rightarrow I = 4$ A
+:::answer
+$\ans{R = 2\ \Omega,\ I = 4\ \text{A}}$. Check: $16/2 = 8$ W ✓.
+```
 
 ## Summary of this section
 
@@ -1149,17 +3987,127 @@ Always write the rule first, then sketch it; do not guess from the picture.
 | Ideal voltage source | $v = V_s$ | its current | 0 | short circuit |
 | Ideal current source | $i = I_s$ | its voltage | ∞ | open circuit |
 
-- Not allowed: unequal voltage sources in parallel; unequal current sources in series.
+- Not allowed: unequal voltage sources in parallel; unequal current sources in series; a shorted voltage source; an open current source.
+- Parallel with a V source, or series with an I source: removable for the outside circuit.
 - Practical voltage source: $V = E - Ir$; practical current source: $I = I_s - V/r$; equivalent when $E = I_s r$.
-- Equivalent ⇔ same $V_{oc}$ and same $I_{sc}$.
+- Equivalent ⇔ same $V_{oc}$ and same $I_{sc}$. Internal losses differ. Ideal sources cannot be converted.
+- Operating point: $I = E/(r + R_L)$.
 - $r \ll R_L$ ⇒ constant voltage; $r \gg R_L$ ⇒ constant current.
+- Maximum power from $E$, $r$: $R_L = r$, $P_{max} = E^2/4r$; for other sources, find the largest $V\times I$ on the real graph.
 
 ## How the exam asks it
+
+Expect definitions (what an ideal source keeps fixed, its internal resistance), connection rules (which pairs are impossible), source transformation (same $V_{oc}$ and $I_{sc}$), constant-voltage or constant-current behaviour from $r$ against $R_L$, a load line meeting a resistor, and a supply with a current limit and a voltage limit.
 
 **Typical GATE-style question:** A practical voltage source of 12 V and 2 Ω internal resistance is equivalent to a current source of (A) 6 A with 2 Ω in parallel (B) 6 A with 2 Ω in series (C) 24 A with 2 Ω in parallel (D) 12 A with 1 Ω in parallel. Answer: (A).
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec1-independent-sources') AND cs.slug = 'main'), 'c1-source-symbols', '<svg width="694" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" viewBox="-45.17199999999999 -98.2 603.5420000000001 148.20000000000002"><circle cx="0" cy="-46.8" r="18" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="151.2" cy="-46.8" r="18" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><path d="M 0.0,-0.0 L 0,-28.8 L 0,-28.8 M 0,-64.8 L 0,-64.8 L 0,-93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 3.6000000000000028,-37.800000000000004 L -3.6,-37.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 3.1963281457745923e-15,-52.2 L 0,-59.4" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 3.6000000000000036,-55.800000000000004 L -3.6,-55.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 151.20000000000002,-0.0 L 151.2,-28.8 L 151.2,-28.8 M 151.2,-64.8 L 151.2,-64.8 L 151.2,-93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 151.20000000000002,-37.800000000000004 L 151.2,-46.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 151.2 -53.8 L 153.9 -46.8 L 148.5 -46.8 Z" style="stroke:currentColor;fill:currentColor;stroke-linecap:butt;stroke-linejoin:miter;" /><path d="M 302.40000000000003,-0.0 L 302.4,-28.8 L 284.4,-46.8 L 302.4,-64.8 L 320.4,-46.8 L 302.4,-28.8 M 302.4,-64.8 L 302.4,-93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 306.0,-37.800000000000004 L 298.8,-37.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 302.40000000000003,-52.2 L 302.4,-59.4" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 306.0,-55.800000000000004 L 298.8,-55.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 453.6,-0.0 L 453.6,-28.8 L 435.6,-46.8 L 453.6,-64.8 L 471.6,-46.8 L 453.6,-28.8 M 453.6,-64.8 L 453.6,-93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 453.6,-37.800000000000004 L 453.6,-46.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 453.6 -53.8 L 456.3 -46.8 L 450.9 -46.8 Z" style="stroke:currentColor;fill:currentColor;stroke-linecap:butt;stroke-linejoin:miter;" /><text x="28.800000000000004" y="-59.800000000000004" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="28.800000000000004" dy="13">Vs</tspan></text><text x="-3.6" y="12.899999999999999" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="-3.6" dy="13">ideal voltage</tspan><tspan x="-3.6" dy="13">source</tspan></text><text x="180.0" y="-59.800000000000004" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="180.0" dy="13">Is</tspan></text><text x="147.60000000000002" y="12.899999999999999" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="147.60000000000002" dy="13">ideal current</tspan><tspan x="147.60000000000002" dy="13">source</tspan></text><text x="331.20000000000005" y="-59.800000000000004" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="331.20000000000005" dy="13">μvx  or  r·ix</tspan></text><text x="298.8" y="12.899999999999999" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="298.8" dy="13">dependent voltage</tspan><tspan x="298.8" dy="13">source</tspan></text><text x="482.4000000000001" y="-59.800000000000004" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="482.4000000000001" dy="13">g·vx  or  β·ix</tspan></text><text x="450.00000000000006" y="12.899999999999999" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="450.00000000000006" dy="13">dependent current</tspan><tspan x="450.00000000000006" dy="13">source</tspan></text></svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec1-independent-sources') AND cs.slug = 'main'), 'c1-ideal-vi', '<svg xmlns="http://www.w3.org/2000/svg" width="720" viewBox="0 0 720 255">
+<text x="170.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Ideal voltage source</text>
+<line x1="170.0" y1="170.4" x2="310.0" y2="170.4" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="312.0,170.4 306.0,167.4 306.0,173.4" fill="currentColor"/>
+<line x1="170.0" y1="190.0" x2="170.0" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="170.0,30.0 167.0,36.0 173.0,36.0" fill="currentColor"/>
+<text x="310.0" y="200.4" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">i</text>
+<text x="176.0" y="32.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">v</text>
+<polyline points="40.0,72.6 300.0,72.6" fill="none" stroke="#2f6bff" stroke-width="2.8" stroke-linejoin="round"/>
+<line x1="37.0" y1="72.6" x2="43.0" y2="72.6" stroke="currentColor" stroke-width="1.2"/><text x="34.0" y="72.6" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">Vs</text>
+<text x="178.0" y="58.6" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">v = Vs for EVERY current</text>
+<line x1="100.7" y1="93.8" x2="145.7" y2="93.8" stroke="#e5484d" stroke-width="1.4"/><polygon points="152.7,93.8 145.7,97.0 145.7,90.7" fill="#e5484d"/><line x1="196.0" y1="93.8" x2="241.0" y2="93.8" stroke="#e5484d" stroke-width="1.4"/><polygon points="248.0,93.8 241.0,97.0 241.0,90.7" fill="#e5484d"/>
+<text x="170.0" y="113.4" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">i is set by the circuit</text>
+<polyline points="40.0,170.4 300.0,170.4" fill="none" stroke="#8a8f98" stroke-width="3" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<text x="170.0" y="220.4" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">Vs = 0: the line lies on the i-axis = SHORT circuit</text>
+<text x="510.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Ideal current source</text>
+<line x1="432.0" y1="115.0" x2="650.0" y2="115.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="652.0,115.0 646.0,112.0 646.0,118.0" fill="currentColor"/>
+<line x1="432.0" y1="190.0" x2="432.0" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="432.0,30.0 429.0,36.0 435.0,36.0" fill="currentColor"/>
+<text x="650.0" y="145.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">i</text>
+<text x="438.0" y="32.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">v</text>
+<polyline points="562.0,190.0 562.0,40.0" fill="none" stroke="#e5484d" stroke-width="2.8" stroke-linejoin="round"/>
+<text x="568.0" y="129.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">Is</text>
+<text x="572.0" y="55.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">i = Is for EVERY voltage</text>
+<line x1="546.4" y1="103.8" x2="546.4" y2="77.0" stroke="#2f6bff" stroke-width="1.4"/><polygon points="546.4,70.0 549.5,77.0 543.2,77.0" fill="#2f6bff"/><line x1="546.4" y1="126.2" x2="546.4" y2="153.0" stroke="#2f6bff" stroke-width="1.4"/><polygon points="546.4,160.0 543.2,153.0 549.5,153.0" fill="#2f6bff"/>
+<text x="572.4" y="81.2" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">v is set</text>
+<text x="572.4" y="96.2" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">by the circuit</text>
+<polyline points="432.0,190.0 432.0,40.0" fill="none" stroke="#8a8f98" stroke-width="3" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<text x="510.0" y="212.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">Is = 0: the line lies on the v-axis = OPEN circuit</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec1-independent-sources') AND cs.slug = 'main'), 'c1-forbidden', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 440">
+<text x="345.0" y="14.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Two ideal sources that demand different things cannot meet</text>
+<polyline points="50.0,82.0 50.0,50.0 170.0,50.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="170.0,50.0 170.0,82.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="170.0,118.0 170.0,150.0 50.0,150.0 50.0,118.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="50.0" cy="100.0" r="17.0" stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<text x="50.0" y="91.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">+</text>
+<text x="50.0" y="108.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="27.0" y="100.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">10 V</text>
+<circle cx="170.0" cy="100.0" r="17.0" stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<text x="170.0" y="91.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">+</text>
+<text x="170.0" y="108.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="193.0" y="100.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">5 V</text>
+<text x="110.0" y="172.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">NOT allowed</text>
+<text x="110.0" y="190.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">10 V and 5 V side by side:</text>
+<text x="110.0" y="205.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">one voltage, two demands</text>
+<polyline points="280.0,82.0 280.0,50.0 400.0,50.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="400.0,50.0 400.0,82.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="400.0,118.0 400.0,150.0 280.0,150.0 280.0,118.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="280.0" cy="100.0" r="17.0" stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<text x="280.0" y="91.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">+</text>
+<text x="280.0" y="108.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="257.0" y="100.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">10 V</text>
+<polyline points="400.0,82.0 400.0,118.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="340.0" y="172.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">NOT allowed</text>
+<text x="340.0" y="190.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">the short demands v = 0,</text>
+<text x="340.0" y="205.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">the source demands 10 V</text>
+<polyline points="510.0,82.0 510.0,50.0 630.0,50.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="630.0,50.0 630.0,82.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="630.0,118.0 630.0,150.0 510.0,150.0 510.0,118.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="510.0" cy="100.0" r="17.0" stroke="#e5484d" stroke-width="1.6" fill="none"/>
+<line x1="510.0" y1="110.2" x2="510.0" y2="96.8" stroke="#e5484d" stroke-width="1.8"/><polygon points="510.0,89.8 513.1,96.8 506.9,96.8" fill="#e5484d"/>
+<text x="487.0" y="100.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#e5484d">2 A</text>
+<circle cx="630.0" cy="100.0" r="17.0" stroke="#e5484d" stroke-width="1.6" fill="none"/>
+<line x1="630.0" y1="89.8" x2="630.0" y2="103.2" stroke="#e5484d" stroke-width="1.8"/><polygon points="630.0,110.2 626.9,103.2 633.1,103.2" fill="#e5484d"/>
+<text x="653.0" y="100.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">3 A</text>
+<text x="570.0" y="172.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">NOT allowed</text>
+<text x="570.0" y="190.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">one loop, so one current:</text>
+<text x="570.0" y="205.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">2 A and 3 A cannot both flow</text>
+<polyline points="50.0,292.0 50.0,260.0 170.0,260.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="170.0,260.0 170.0,292.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="170.0,328.0 170.0,360.0 50.0,360.0 50.0,328.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="50.0" cy="310.0" r="17.0" stroke="#e5484d" stroke-width="1.6" fill="none"/>
+<line x1="50.0" y1="320.2" x2="50.0" y2="306.8" stroke="#e5484d" stroke-width="1.8"/><polygon points="50.0,299.8 53.1,306.8 46.9,306.8" fill="#e5484d"/>
+<text x="27.0" y="310.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#e5484d">2 A</text>
+<circle cx="170.0" cy="292.0" r="3.0" stroke="currentColor" stroke-width="1.6" fill="none"/><circle cx="170.0" cy="328.0" r="3.0" stroke="currentColor" stroke-width="1.6" fill="none"/><text x="180.0" y="310.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">open</text>
+<text x="110.0" y="382.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">NOT allowed</text>
+<text x="110.0" y="400.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">the open end demands i = 0,</text>
+<text x="110.0" y="415.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">the source demands 2 A</text>
+<polyline points="280.0,292.0 280.0,260.0 400.0,260.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="400.0,260.0 400.0,292.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="400.0,328.0 400.0,360.0 280.0,360.0 280.0,328.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="280.0" cy="310.0" r="17.0" stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<text x="280.0" y="301.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">+</text>
+<text x="280.0" y="318.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="257.0" y="310.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">10 V</text>
+<circle cx="400.0" cy="310.0" r="17.0" stroke="#e5484d" stroke-width="1.6" fill="none"/>
+<line x1="400.0" y1="299.8" x2="400.0" y2="313.2" stroke="#e5484d" stroke-width="1.8"/><polygon points="400.0,320.2 396.9,313.2 403.1,313.2" fill="#e5484d"/>
+<text x="423.0" y="310.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">2 A</text>
+<text x="340.0" y="382.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">allowed</text>
+<text x="340.0" y="400.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">V source fixes v, I source fixes i:</text>
+<text x="340.0" y="415.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">no clash</text>
+<polyline points="510.0,292.0 510.0,260.0 552.0,260.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="588.0,260.0 630.0,260.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="570.0" cy="260.0" r="17.0" stroke="#e5484d" stroke-width="1.6" fill="none"/>
+<line x1="559.8" y1="260.0" x2="573.2" y2="260.0" stroke="#e5484d" stroke-width="1.8"/><polygon points="580.2,260.0 573.2,263.1 573.2,256.9" fill="#e5484d"/>
+<polyline points="630.0,260.0 630.0,292.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="630.0,328.0 630.0,360.0 510.0,360.0 510.0,328.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="510.0" cy="310.0" r="17.0" stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<text x="510.0" y="301.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">+</text>
+<text x="510.0" y="318.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="487.0" y="310.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">10 V</text>
+<polyline points="630.0,292.0 636.0,295.0 624.0,298.0 636.0,301.0 624.0,304.0 636.0,307.0 624.0,310.0 636.0,313.0 624.0,316.0 636.0,319.0 624.0,322.0 636.0,325.0 630.0,328.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="570.0" y="382.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">allowed</text>
+<text x="570.0" y="400.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">V source, I source, R in series:</text>
+<text x="570.0" y="415.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">the I source fixes the loop current</text>
+<text x="570.0" y="236.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">2 A</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec1-independent-sources') AND cs.slug = 'main'), 'c1-load-line', '<svg xmlns="http://www.w3.org/2000/svg" width="360" viewBox="0 0 360 220">
 <line x1="70.0" y1="194.0" x2="345.5" y2="194.0" stroke="currentColor" stroke-width="1.2"/>
 <polygon points="347.5,194.0 341.5,191.0 341.5,197.0" fill="currentColor"/>
@@ -1181,12 +4129,125 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="169.0" y="96.8" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">operating point</text>
 <circle cx="163.4" cy="109.5" r="4" fill="currentColor"/>
 </svg>
-', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec1-independent-sources') AND cs.slug = 'main'), 'c1-practical-pair', '<svg xmlns="http://www.w3.org/2000/svg" width="720" viewBox="0 0 720 255">
+<text x="120.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Practical voltage source</text>
+<polyline points="40.0,92.0 40.0,60.0 90.0,60.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="90.0,60.0 95.0,66.0 100.0,54.0 105.0,66.0 110.0,54.0 115.0,66.0 120.0,54.0 125.0,66.0 130.0,54.0 135.0,66.0 140.0,54.0 145.0,66.0 150.0,60.0" fill="none" stroke="#d9822b" stroke-width="1.6" stroke-linejoin="round"/><polyline points="150.0,60.0 200.0,60.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="40.0,128.0 40.0,160.0 200.0,160.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="40.0" cy="110.0" r="18.0" stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<text x="40.0" y="101.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">+</text>
+<text x="40.0" y="119.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="16.0" y="110.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">E</text>
+<text x="120.0" y="44.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">r</text>
+<circle cx="200.0" cy="60.0" r="3.5" stroke="currentColor" stroke-width="1.6" fill="none"/><circle cx="200.0" cy="160.0" r="3.5" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="212.0" y="60.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">a</text><text x="212.0" y="160.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">b</text>
+<text x="120.0" y="186.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">V = E − I r</text>
+<text x="370.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Practical current source</text>
+<polyline points="300.0,92.0 300.0,60.0 440.0,60.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="300.0,128.0 300.0,160.0 440.0,160.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="360.0,60.0 360.0,85.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="360.0,85.0 366.0,89.2 354.0,93.3 366.0,97.5 354.0,101.7 366.0,105.8 354.0,110.0 366.0,114.2 354.0,118.3 366.0,122.5 354.0,126.7 366.0,130.8 360.0,135.0" fill="none" stroke="#d9822b" stroke-width="1.6" stroke-linejoin="round"/><polyline points="360.0,135.0 360.0,160.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="300.0" cy="110.0" r="18.0" stroke="#e5484d" stroke-width="1.6" fill="none"/>
+<line x1="300.0" y1="120.8" x2="300.0" y2="106.2" stroke="#e5484d" stroke-width="1.8"/><polygon points="300.0,99.2 303.1,106.2 296.9,106.2" fill="#e5484d"/>
+<text x="276.0" y="110.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#e5484d">Is</text>
+<text x="372.0" y="110.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#d9822b">r</text>
+<circle cx="440.0" cy="60.0" r="3.5" stroke="currentColor" stroke-width="1.6" fill="none"/><circle cx="440.0" cy="160.0" r="3.5" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="452.0" y="60.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">a</text><text x="452.0" y="160.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">b</text>
+<text x="370.0" y="186.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">I = Is − V / r</text>
+<line x1="510.0" y1="170.0" x2="690.0" y2="170.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="692.0,170.0 686.0,167.0 686.0,173.0" fill="currentColor"/>
+<line x1="510.0" y1="170.0" x2="510.0" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="510.0,30.0 507.0,36.0 513.0,36.0" fill="currentColor"/>
+<text x="690.0" y="200.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">I</text>
+<text x="516.0" y="32.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">V</text>
+<polyline points="510.0,66.0 646.0,170.0" fill="none" stroke="#8e4ec6" stroke-width="2.6" stroke-linejoin="round"/>
+<line x1="507.0" y1="66.0" x2="513.0" y2="66.0" stroke="currentColor" stroke-width="1.2"/><text x="504.0" y="66.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">Voc</text><line x1="646.0" y1="167.0" x2="646.0" y2="173.0" stroke="currentColor" stroke-width="1.2"/><text x="646.0" y="184.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Isc</text>
+<text x="588.2" y="107.6" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">one line</text>
+<text x="250.0" y="225.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">Same open-circuit voltage (E = Is r) and same short-circuit current (E / r = Is):</text>
+<text x="250.0" y="240.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">the two boxes are the same to anything joined at a–b.</text>
+</svg>
+', 5) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec1-independent-sources') AND cs.slug = 'main'), 'c1-cv-cc', '<svg xmlns="http://www.w3.org/2000/svg" width="740" viewBox="0 0 740 290">
+<text x="170.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">r much smaller than the load</text>
+<line x1="50.0" y1="200.0" x2="310.0" y2="200.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="312.0,200.0 306.0,197.0 306.0,203.0" fill="currentColor"/>
+<line x1="50.0" y1="200.0" x2="50.0" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="50.0,30.0 47.0,36.0 53.0,36.0" fill="currentColor"/>
+<text x="310.0" y="230.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">I (A)</text>
+<text x="56.0" y="32.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">V (V)</text>
+<polyline points="50.0,66.7 300.0,74.7" fill="none" stroke="#2f6bff" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="50.0,200.0 241.7,46.7" fill="none" stroke="#8a8f98" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="50.0,200.0 145.8,46.7" fill="none" stroke="#8a8f98" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="210.3" cy="71.8" r="4.5" fill="#8e4ec6"/><circle cx="131.7" cy="69.3" r="4.5" fill="#8e4ec6"/>
+<line x1="47.0" y1="66.7" x2="53.0" y2="66.7" stroke="currentColor" stroke-width="1.2"/><text x="44.0" y="66.7" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">10</text>
+<text x="149.8" y="46.7" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">RL = 10 Ω</text>
+<text x="245.7" y="46.7" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">RL = 5 Ω</text>
+<text x="175.0" y="106.7" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">source: 10 V, r = 0.2 Ω</text>
+<text x="175.0" y="240.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">Halving the load doubles I,</text>
+<text x="175.0" y="255.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">but V stays near 10 V:</text>
+<text x="175.0" y="270.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">a CONSTANT-VOLTAGE source</text>
+<text x="525.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">r much larger than the load</text>
+<line x1="410.0" y1="200.0" x2="670.0" y2="200.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="672.0,200.0 666.0,197.0 666.0,203.0" fill="currentColor"/>
+<line x1="410.0" y1="200.0" x2="410.0" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="410.0,30.0 407.0,36.0 413.0,36.0" fill="currentColor"/>
+<text x="670.0" y="230.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">I (A)</text>
+<text x="416.0" y="32.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">V (V)</text>
+<polyline points="410.0,54.5 618.3,200.0" fill="none" stroke="#e5484d" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="410.0,200.0 660.0,182.5" fill="none" stroke="#8a8f98" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="410.0,200.0 660.0,191.3" fill="none" stroke="#8a8f98" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="608.4" cy="193.1" r="4.5" fill="#8e4ec6"/><circle cx="599.4" cy="186.8" r="4.5" fill="#8e4ec6"/>
+<line x1="407.0" y1="54.5" x2="413.0" y2="54.5" stroke="currentColor" stroke-width="1.2"/><text x="404.0" y="54.5" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">20</text><line x1="618.3" y1="197.0" x2="618.3" y2="203.0" stroke="currentColor" stroke-width="1.2"/><text x="618.3" y="214.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<text x="436.0" y="149.1" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">grey lines: loads</text>
+<text x="436.0" y="164.1" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">RL = 1 Ω (upper)</text>
+<text x="436.0" y="179.1" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">and 0.5 Ω (lower)</text>
+<text x="488.1" y="83.6" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">source: 20 V, r = 10 Ω</text>
+<text x="535.0" y="240.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">Doubling the load changes I</text>
+<text x="535.0" y="255.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">only from 1.90 A to 1.82 A:</text>
+<text x="535.0" y="270.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">a CONSTANT-CURRENT source</text>
+</svg>
+', 6) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec1-independent-sources') AND cs.slug = 'main'), 'c1-bench-supply', '<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 280">
+<text x="260.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">A bench supply: 2 A limit below 12 V, 12 V limit above</text>
+<line x1="60.0" y1="230.0" x2="390.0" y2="230.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="392.0,230.0 386.0,227.0 386.0,233.0" fill="currentColor"/>
+<line x1="60.0" y1="230.0" x2="60.0" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="60.0,30.0 57.0,36.0 63.0,36.0" fill="currentColor"/>
+<text x="390.0" y="260.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">V (V)</text>
+<text x="66.0" y="32.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">I (A)</text>
+<polyline points="121.5,44.8 123.7,51.0 125.8,56.9 128.0,62.4 130.2,67.5 132.3,72.3 134.5,76.9 136.6,81.2 138.8,85.3 140.9,89.1 143.1,92.8 145.2,96.2 147.4,99.5 149.5,102.7 151.7,105.7 153.8,108.5 156.0,111.3 158.2,113.9 160.3,116.3 162.5,118.7 164.6,121.0 166.8,123.2 168.9,125.3 171.1,127.4 173.2,129.3 175.4,131.2 177.5,133.0 179.7,134.8 181.8,136.4 184.0,138.1 186.2,139.6 188.3,141.2 190.5,142.6 192.6,144.0 194.8,145.4 196.9,146.7 199.1,148.0 201.2,149.3 203.4,150.5 205.5,151.7 207.7,152.8 209.8,153.9 212.0,155.0 214.2,156.0 216.3,157.1 218.5,158.1 220.6,159.0 222.8,160.0 224.9,160.9 227.1,161.8 229.2,162.6 231.4,163.5 233.5,164.3 235.7,165.1 237.8,165.9 240.0,166.7 242.2,167.4 244.3,168.1 246.5,168.9 248.6,169.6 250.8,170.2 252.9,170.9 255.1,171.6 257.2,172.2 259.4,172.8 261.5,173.4 263.7,174.0 265.8,174.6 268.0,175.2 270.2,175.8 272.3,176.3 274.5,176.8 276.6,177.4 278.8,177.9 280.9,178.4 283.1,178.9 285.2,179.4 287.4,179.9 289.5,180.3 291.7,180.8 293.8,181.2 296.0,181.7 298.2,182.1 300.3,182.6 302.5,183.0 304.6,183.4 306.8,183.8 308.9,184.2 311.1,184.6 313.2,185.0 315.4,185.4 317.5,185.7 319.7,186.1 321.8,186.5 324.0,186.8 326.2,187.2 328.3,187.5 330.5,187.8 332.6,188.2 334.8,188.5 336.9,188.8 339.1,189.2 341.2,189.5 343.4,189.8 345.5,190.1 347.7,190.4 349.8,190.7 352.0,191.0 354.2,191.2 356.3,191.5 358.5,191.8 360.6,192.1 362.8,192.3 364.9,192.6 367.1,192.9 369.2,193.1 371.4,193.4 373.5,193.6 375.7,193.9 377.8,194.1 380.0,194.4" fill="none" stroke="#8a8f98" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<text x="384.0" y="194.4" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">12 W</text>
+<polyline points="183.1,44.8 184.7,47.2 186.4,49.6 188.0,51.9 189.6,54.1 191.3,56.3 192.9,58.5 194.6,60.6 196.2,62.6 197.8,64.6 199.5,66.5 201.1,68.4 202.8,70.3 204.4,72.1 206.1,73.9 207.7,75.6 209.3,77.3 211.0,79.0 212.6,80.6 214.3,82.2 215.9,83.8 217.5,85.3 219.2,86.8 220.8,88.2 222.5,89.7 224.1,91.1 225.7,92.4 227.4,93.8 229.0,95.1 230.7,96.4 232.3,97.7 233.9,98.9 235.6,100.2 237.2,101.4 238.9,102.5 240.5,103.7 242.2,104.8 243.8,105.9 245.4,107.0 247.1,108.1 248.7,109.2 250.4,110.2 252.0,111.3 253.6,112.3 255.3,113.2 256.9,114.2 258.6,115.2 260.2,116.1 261.8,117.0 263.5,118.0 265.1,118.9 266.8,119.7 268.4,120.6 270.1,121.5 271.7,122.3 273.3,123.1 275.0,123.9 276.6,124.7 278.3,125.5 279.9,126.3 281.5,127.1 283.2,127.8 284.8,128.6 286.5,129.3 288.1,130.0 289.7,130.8 291.4,131.5 293.0,132.2 294.7,132.8 296.3,133.5 297.9,134.2 299.6,134.8 301.2,135.5 302.9,136.1 304.5,136.8 306.2,137.4 307.8,138.0 309.4,138.6 311.1,139.2 312.7,139.8 314.4,140.4 316.0,140.9 317.6,141.5 319.3,142.1 320.9,142.6 322.6,143.2 324.2,143.7 325.8,144.2 327.5,144.8 329.1,145.3 330.8,145.8 332.4,146.3 334.1,146.8 335.7,147.3 337.3,147.8 339.0,148.3 340.6,148.8 342.3,149.2 343.9,149.7 345.5,150.2 347.2,150.6 348.8,151.1 350.5,151.5 352.1,151.9 353.7,152.4 355.4,152.8 357.0,153.2 358.7,153.7 360.3,154.1 361.9,154.5 363.6,154.9 365.2,155.3 366.9,155.7 368.5,156.1 370.2,156.5 371.8,156.9 373.4,157.3 375.1,157.6 376.7,158.0 378.4,158.4 380.0,158.8" fill="none" stroke="#d9822b" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<text x="384.0" y="158.8" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#d9822b">24 W</text>
+<polyline points="244.6,44.8 245.7,45.9 246.9,47.0 248.0,48.1 249.1,49.2 250.3,50.2 251.4,51.3 252.5,52.3 253.6,53.4 254.8,54.4 255.9,55.4 257.0,56.4 258.2,57.4 259.3,58.4 260.4,59.4 261.5,60.3 262.7,61.3 263.8,62.2 264.9,63.1 266.1,64.0 267.2,64.9 268.3,65.8 269.4,66.7 270.6,67.6 271.7,68.4 272.8,69.3 273.9,70.1 275.1,71.0 276.2,71.8 277.3,72.6 278.5,73.5 279.6,74.3 280.7,75.1 281.8,75.8 283.0,76.6 284.1,77.4 285.2,78.2 286.4,78.9 287.5,79.7 288.6,80.4 289.7,81.1 290.9,81.9 292.0,82.6 293.1,83.3 294.3,84.0 295.4,84.7 296.5,85.4 297.6,86.1 298.8,86.8 299.9,87.4 301.0,88.1 302.2,88.8 303.3,89.4 304.4,90.1 305.5,90.7 306.7,91.4 307.8,92.0 308.9,92.6 310.1,93.2 311.2,93.8 312.3,94.5 313.4,95.1 314.6,95.7 315.7,96.2 316.8,96.8 317.9,97.4 319.1,98.0 320.2,98.6 321.3,99.1 322.5,99.7 323.6,100.3 324.7,100.8 325.8,101.4 327.0,101.9 328.1,102.4 329.2,103.0 330.4,103.5 331.5,104.0 332.6,104.5 333.7,105.1 334.9,105.6 336.0,106.1 337.1,106.6 338.3,107.1 339.4,107.6 340.5,108.1 341.6,108.6 342.8,109.1 343.9,109.5 345.0,110.0 346.2,110.5 347.3,111.0 348.4,111.4 349.5,111.9 350.7,112.3 351.8,112.8 352.9,113.2 354.1,113.7 355.2,114.1 356.3,114.6 357.4,115.0 358.6,115.5 359.7,115.9 360.8,116.3 361.9,116.7 363.1,117.2 364.2,117.6 365.3,118.0 366.5,118.4 367.6,118.8 368.7,119.2 369.8,119.6 371.0,120.0 372.1,120.4 373.2,120.8 374.4,121.2 375.5,121.6 376.6,122.0 377.7,122.4 378.9,122.7 380.0,123.1" fill="none" stroke="#8a8f98" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<text x="384.0" y="123.1" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">36 W</text>
+<polyline points="60.0,135.0 300.0,135.0 300.0,230.0" fill="none" stroke="#2f6bff" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="300.0" cy="135.0" r="5.5" fill="#e5484d"/>
+<line x1="300.0" y1="227.0" x2="300.0" y2="233.0" stroke="currentColor" stroke-width="1.2"/><text x="300.0" y="244.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">12</text><line x1="57.0" y1="135.0" x2="63.0" y2="135.0" stroke="currentColor" stroke-width="1.2"/><text x="54.0" y="135.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">2</text>
+<text x="170.0" y="182.5" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">along the 2 A line: P = 2V rises</text>
+<text x="294.0" y="208.6" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">along the 12 V line:</text>
+<text x="294.0" y="222.6" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">P = 12 I rises</text>
+<text x="560.0" y="90.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">Dashed curves: V × I = constant.</text>
+<text x="560.0" y="105.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d"></text>
+<text x="560.0" y="120.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">The supply''s graph touches</text>
+<text x="560.0" y="135.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">the highest one at the</text>
+<text x="560.0" y="150.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">CORNER: 12 V, 2 A, 24 W,</text>
+<text x="560.0" y="165.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">with RL = 12/2 = 6 Ω.</text>
+</svg>
+', 7) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec1-dependent-sources'), 1, 'Dependent (controlled) sources', '## Sources controlled by another voltage or current
 
-A **dependent** (controlled) source is a source whose value is set by a voltage or current **somewhere else in the circuit**. Transistors, op-amps, amplifiers and machines are modelled with them. They are drawn as a **diamond**.
+An independent source has a fixed value: 12 V is 12 V whatever happens. A **dependent** (controlled) source is a source whose value is set by a voltage or current **somewhere else in the circuit**. Turn up the controlling quantity and the source turns up with it, in strict proportion.
 
-There are four kinds:
+Why do we need such a thing? Because many real devices work this way. A transistor lets a small base current control a much larger collector current. An op-amp makes an output voltage that is a large multiple of a tiny input voltage. A generator''s output voltage is set by its field current. None of these can be drawn with R, L, C and fixed sources alone. A dependent source is the simplest element that captures "this quantity **controls** that one".
+
+Think of a tap and a hose. Your hand on the tap (the **control**) uses almost no energy, yet it sets how much water flows out of the hose. The water''s energy comes from the mains pressure, not from your hand. A dependent source is the hose; the controlling voltage or current is your hand.
+
+Dependent sources are drawn as a **diamond**, so you never confuse them with the circle of an independent source.
+
+## The four kinds
+
+The output can be a voltage or a current, and the control can be a voltage or a current. Two times two gives four kinds.
+
+![The four dependent sources. A controlling voltage vx or current ix somewhere in the circuit sets the value of a diamond-shaped source: VCVS (μ·vx), CCVS (r·ix), VCCS (g·vx) and CCCS (β·ix).](fig:c1-four-dependent)
 
 | Name | Output | Controlled by | Rule | Unit of the gain |
 |---|---|---|---|---|
@@ -1195,143 +4256,742 @@ There are four kinds:
 | VCCS (voltage-controlled current source) | current | a voltage $v_x$ | $i = g\,v_x$ | siemens (transconductance) |
 | CCCS (current-controlled current source) | current | a current $i_x$ | $i = \beta\,i_x$ | none |
 
-A dependent **voltage** source behaves exactly like an ideal voltage source (it fixes its voltage; its current is set by the circuit), only its value is $\mu v_x$ or $r\,i_x$ instead of a fixed number. A dependent **current** source behaves like an ideal current source.
+The unit of each gain is not something to learn by heart: it follows from the rule. The gain is output divided by control.
+
+- VCVS: volts ÷ volts, so $\mu$ has **no unit**. It is a voltage gain, like an amplifier''s "×100".
+- CCVS: volts ÷ amperes = **ohms**. It is called a **transresistance** ("trans" because the current and voltage are at different places, unlike an ordinary resistance).
+- VCCS: amperes ÷ volts = **siemens**. It is a **transconductance**. A transistor''s small-signal model uses one.
+- CCCS: amperes ÷ amperes, **no unit**. It is a current gain, like a transistor''s $\beta$.
+
+```definition
+A **dependent source** is an ideal voltage or current source whose value is a fixed multiple of a voltage or current elsewhere in the circuit. Symbol: a **diamond**, with + and − for a voltage output or an arrow for a current output.
+- A dependent **voltage** source behaves exactly like an ideal voltage source (it fixes its voltage; its current is set by the circuit), only its value is $\mu v_x$ or $r\,i_x$ instead of a fixed number.
+- A dependent **current** source behaves like an ideal current source (it fixes its current; its voltage is set by the circuit).
+```
+
+```example Reading off a dependent source''s value
+:::given
+In a circuit, the voltage across a certain resistor is $\given{v_x = 0.2\ \text{V}}$ and the current in a certain wire is $\given{i_x = 3\ \text{mA}}$.
+:::find
+The value of (a) a VCVS with $\mu = 50$, (b) a CCVS with $r = 2\ \text{k}\Omega$, (c) a VCCS with $g = 0.04$ S, (d) a CCCS with $\beta = 100$.
+:::step (a) $v = \mu v_x$
+$v = 50\times0.2 = 10$ V
+:::step (b) $v = r\,i_x$
+$v = 2000\times0.003 = 6$ V
+:::step (c) $i = g\,v_x$
+$i = 0.04\times0.2 = 0.008$ A $= 8$ mA
+:::step (d) $i = \beta\,i_x$
+$i = 100\times3 = 300$ mA
+:::answer
+$\ans{10\ \text{V},\ 6\ \text{V},\ 8\ \text{mA},\ 300\ \text{mA}}$. Units check: kΩ × mA = V, and S × V = A.
+```
+
+### A real device drawn with a dependent source
+
+Here is how an amplifier looks as a circuit model. The input terminals see a resistance $r_{in}$. The output is a VCVS of value $\mu v_{in}$, with a small output resistance $r_{out}$ in series, feeding the load.
+
+![An amplifier model. The input source sees only the resistance r_in. The voltage v_in across it sets a VCVS μ·v_in on the output side, which feeds the load through r_out.](fig:c1-amplifier-model)
+
+Look at what joins the two sides: **no wire**. Nothing flows from the input to the output. The input only **sets the value** of the output source. The energy delivered to the load comes from the amplifier''s power supply, which is not drawn: the diamond stands for it. This is the whole point of a dependent source.
+
+```example Gain of a simple amplifier model
+:::given
+In the model above, $\given{v_{in} = 0.05\ \text{V}}$, $\given{\mu = 200}$, $\given{r_{out} = 10\ \Omega}$ and $\given{R_L = 90\ \Omega}$.
+:::find
+The load voltage.
+:::step Value of the VCVS
+$\mu v_{in} = 200\times0.05 = 10$ V
+:::step Divider between $r_{out}$ and $R_L$
+$v_L = 10\times\dfrac{90}{10 + 90}$
+:::step Simplify
+$v_L = 9$ V
+:::answer
+$\ans{v_L = 9\ \text{V}}$, an overall voltage gain of $9/0.05 = 180$. A small control voltage produced a large output, with the energy coming from the supply.
+```
 
 ## Rules that still apply
 
-All the connection rules of ideal sources still hold:
+A dependent source is an ideal source in every way except that its value is not fixed. So all the connection rules of ideal sources from the previous lesson still hold:
 
 - A dependent voltage source in parallel with another voltage source must have **exactly the same** voltage, with the same polarity.
 - A dependent current source in series with another current source must carry **exactly the same** current, in the same direction around the loop.
 - A dependent voltage source in parallel with a current source, or a dependent current source in parallel with a voltage source, is always fine.
 
-These rules decide whether a circuit with dependent sources is **realizable** (possible) at all.
+These rules decide whether a circuit with dependent sources is **realizable** (possible) at all. With an independent pair, "different values" simply means "not allowed". With a dependent source the value contains a gain, so the rule turns into an **equation for the gain**: only one value of the gain makes the circuit possible.
 
-**Example 1.** A 5 V independent source (+ at top) is in parallel with a VCVS $v = k\,V_s$ where $V_s$ is the 5 V source''s own voltage, also drawn with + at top. Parallel ⇒ same voltage ⇒ $k\times5 = 5$ ⇒ $k = 1$ is the only allowed value. If the VCVS were drawn with + at the **bottom**, we would need $-kV_s = V_s$, i.e. $k = -1$.
+![Four two-element loops. A 5 V source in parallel with a VCVS k·Vs needs k = 1 (same polarity) or k = −1 (reversed polarity). A 2 A source and a CCCS β·Is in one loop need β = −1 if both arrows point up, or β = +1 if they point opposite ways.](fig:c1-realizable)
 
-**Example 2.** A 2 A independent current source and a CCCS $i = \beta I_s$ form a loop of just two elements (they are in series). Going round the loop, the current goes **up** through one and **down** through the other. If both are drawn with their arrows pointing **up**, then the CCCS current must equal **minus** the independent current: $\beta I_s = -I_s$ ⇒ $\beta = -1$. If the arrows point opposite ways (one up, one down), $\beta = +1$.
+```example Parallel voltage sources must agree
+:::given
+A $\given{5\ \text{V}}$ independent source (+ at top) is in parallel with a VCVS $\given{v = k\,V_s}$, where $V_s$ is the 5 V source''s own voltage.
+:::find
+The allowed $k$ (a) when the VCVS is drawn with + at the top, (b) with + at the bottom.
+:::step Parallel ⇒ same voltage, top measured against bottom
+(a) $k\times5 = 5$
+:::step Solve
+$k = 1$
+:::step (b) The VCVS gives the top $-kV_s$ against the bottom
+$-k\times5 = 5 \Rightarrow k = -1$
+:::answer
+$\ans{(a)\ k = 1;\ (b)\ k = -1}$. Any other $k$ makes two parallel voltage sources disagree, and the circuit is impossible.
+```
 
-**Example 3.** An independent voltage source $V_D$ in parallel with a VCCS $i = g V_D$: always realizable, for **any** $g$. The voltage is fixed by $V_D$ and the voltage source simply absorbs the difference of currents.
+```example Series current sources must agree round the loop
+:::given
+A $\given{2\ \text{A}}$ independent current source $I_s$ and a CCCS $\given{i = \beta I_s}$ form a loop of just two elements.
+:::find
+The allowed $\beta$ (a) when both arrows point **up**, (b) when one points up and the other down.
+:::step Two elements in one loop carry one loop current
+Going round, the current goes **up** through one element and **down** through the other
+:::step (a) Both arrows up: the CCCS arrow is against the loop direction
+$\beta I_s = -I_s \Rightarrow \beta = -1$
+:::step (b) Arrows opposite: both agree with the loop direction
+$\beta I_s = I_s \Rightarrow \beta = +1$
+:::answer
+$\ans{(a)\ \beta = -1;\ (b)\ \beta = +1}$. Always trace the loop before comparing arrows.
+```
+
+```example A voltage source with a VCCS
+:::given
+An independent voltage source $\given{V_D}$ in parallel with a VCCS $\given{i = g V_D}$.
+:::find
+Which values of $g$ are allowed.
+:::step The voltage is fixed by $V_D$
+The VCCS has no voltage of its own to argue about
+:::step The current is fixed by the VCCS
+KCL gives the voltage source''s current: it absorbs the difference
+:::answer
+$\ans{\text{any } g}$. A voltage source and a current source in parallel never clash. The same holds for a current source with a dependent voltage source across it.
+```
+
+## How to solve a circuit with a dependent source
+
+The method is the same as for any circuit, with one extra line:
+
+1. Treat the dependent source as an ideal source of unknown value ($4i_x$, $0.3v$, …).
+2. Write KVL or KCL as usual.
+3. Add one more equation: the **control equation**, which says what $i_x$ or $v_x$ is in terms of the circuit''s unknowns.
+4. Solve.
+
+![Left: a loop with a 12 V source, a 2 ohm resistor carrying ix and a CCVS 4·ix. Right: a node with a 2 A source, a 5 ohm resistor with voltage v and a VCCS 0.3·v.](fig:c1-dep-loop)
+
+```example A loop with a CCVS
+:::given
+A $\given{12\ \text{V}}$ source, a $\given{2\ \Omega}$ resistor and a CCVS $\given{4\,i_x}$ in one loop. $i_x$ is the loop current, flowing out of the source''s + end, through the resistor, and into the + end of the CCVS.
+:::find
+$i_x$, and the power of each element.
+:::step KVL round the loop: rise in the source = drops
+$12 = 2i_x + 4i_x$
+:::step Solve
+$6i_x = 12 \Rightarrow i_x = 2$ A
+:::step Resistor
+$p_R = 2^2\times2 = 8$ W absorbed
+:::step CCVS: voltage $4\times2 = 8$ V, current enters its +
+$p = 8\times2 = 16$ W absorbed
+:::step Source: current leaves its +
+$12\times2 = 24$ W delivered
+:::answer
+$\ans{i_x = 2\ \text{A}}$; $24 = 8 + 16$ ✓. Here the CCVS absorbs power, just like a $4\ \Omega$ resistor would: a CCVS controlled by its **own** current acts as a resistance $r$.
+```
+
+```example A node with a VCCS
+:::given
+A $\given{2\ \text{A}}$ source feeds a node that has a $\given{5\ \Omega}$ resistor (voltage $v$, + at the top) and a VCCS of $\given{0.3\,v}$ pointing down, both to the reference node.
+:::find
+$v$ and the power of each element.
+:::step KCL at the top node: in = out
+$2 = \dfrac{v}{5} + 0.3v$
+:::step Collect
+$2 = 0.5v \Rightarrow v = 4$ V
+:::step Resistor
+$p_R = 4^2/5 = 3.2$ W absorbed
+:::step VCCS: $0.3\times4 = 1.2$ A flowing down, entering its + end
+$p = 4\times1.2 = 4.8$ W absorbed
+:::answer
+$\ans{v = 4\ \text{V}}$; source delivers $2\times4 = 8$ W $= 3.2 + 4.8$ ✓. A VCCS controlled by its **own** voltage acts as a conductance $g$, here $1/0.3 \approx 3.33\ \Omega$.
+```
 
 ## Power of a dependent source
 
-Use the passive sign convention exactly as before. A dependent source can absorb or deliver power. It is an **active** element: it can deliver net energy, which models the energy coming from the power supply of a real transistor or op-amp.
+Use the passive sign convention exactly as before: absorbed power $= vi$ when current enters the + terminal. A dependent source can absorb or deliver power. It is an **active** element: it can deliver net energy, which models the energy coming from the power supply of a real transistor or op-amp. (If its control were arranged so that it always absorbed power, it would behave like a resistor, as the last two examples showed. When its control makes it deliver power, it behaves as a "negative resistance", which no passive element can do.)
 
-**Example 4.** A CCCS $i = 0.25\,i_x$, with $i_x = 8$ A, pushes its current upward, and the voltage across it is 6 V with + at the top. Its current $= 2$ A leaves the + terminal, so it **delivers** $6\times2 = 12$ W (absorbed power $= -12$ W).
+```example Power of a CCCS
+:::given
+A CCCS $\given{i = 0.25\,i_x}$, with $\given{i_x = 8\ \text{A}}$, pushes its current upward, and the voltage across it is $\given{6\ \text{V}}$ with + at the top.
+:::find
+The power it absorbs or delivers.
+:::step Value of the source
+$i = 0.25\times8 = 2$ A, upward
+:::step Upward current leaves the + (top) terminal
+the source is delivering
+:::step Power
+$p = 6\times2 = 12$ W
+:::answer
+$\ans{\text{delivers } 12\ \text{W}}$ (absorbed power $= -12$ W).
+```
+
+```watchout
+The **control** quantity ($i_x$ or $v_x$) is not the source''s own current or voltage, unless the circuit happens to make them the same. Use the source''s **own** voltage and current for its power. In the CCCS example the 8 A control current plays no part in the power; only the 2 A output and the 6 V across the source do.
+```
 
 ## One warning for later chapters
 
-When you use superposition or find a Thevenin resistance (Chapter 4), you "switch off" **independent** sources only (voltage source → short, current source → open). **Dependent sources are never switched off**, because they are not inputs: they are part of the circuit''s behaviour, like a resistor.
+When you use superposition or find a Thevenin resistance (Chapter 4), you "switch off" **independent** sources only (voltage source → short, current source → open). **Dependent sources are never switched off**, because they are not inputs: they are part of the circuit''s behaviour, like a resistor. A dependent source''s value is zero only when its control is zero, and that is for the circuit to decide, not for you.
+
+```remember
+- Four kinds: VCVS ($\mu$), CCVS ($r$, Ω), VCCS ($g$, S), CCCS ($\beta$). Diamond symbol. Gain unit = output unit ÷ control unit.
+- Same behaviour and same connection rules as ideal sources; the rules turn into an equation for the gain.
+- Solve with KVL/KCL plus the control equation.
+- Active; never switched off in superposition or Thevenin.
+```
 
 ## Summary of this section
 
 - Four kinds: VCVS ($\mu$), CCVS ($r$, Ω), VCCS ($g$, S), CCCS ($\beta$). Diamond symbol.
 - A dependent voltage source acts like an ideal voltage source; a dependent current source like an ideal current source.
-- Realizability: parallel voltage sources must match; series current sources must match (watch the arrow directions around the loop).
+- Realizability: parallel voltage sources must match; series current sources must match (watch the arrow directions around the loop). A voltage source with a current source is always fine, for any gain.
+- They model devices in which a small control sets a large output (transistors, op-amps, amplifiers, machines); the energy comes from a supply the diamond stands for.
 - Dependent sources are active elements and are never switched off in superposition or Thevenin.
 
 ## How the exam asks it
 
+The usual questions: name the unit of a gain (transresistance in ohms, transconductance in siemens), decide which gain makes a two-element circuit realizable, find the power of a dependent source, or say what happens to a dependent source in superposition.
+
 **Typical GATE-style question:** In superposition and in finding $R_{th}$, a dependent source is (A) shorted (B) opened (C) kept as it is (D) replaced by its internal resistance. Answer: (C).
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec1-dependent-sources') AND cs.slug = 'main'), 'c1-four-dependent', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 390">
+<text x="345.0" y="14.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Four dependent sources: a diamond whose value is set somewhere else</text>
+<rect x="8.0" y="34.0" width="330.0" height="168.0" rx="8" stroke="#8a8f98" stroke-width="1" fill="none" stroke-dasharray="4 4"/>
+<polyline points="70.0,60.0 70.0,80.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="70.0,80.0 76.0,84.2 64.0,88.3 76.0,92.5 64.0,96.7 76.0,100.8 64.0,105.0 76.0,109.2 64.0,113.3 76.0,117.5 64.0,121.7 76.0,125.8 70.0,130.0" fill="none" stroke="#d9822b" stroke-width="1.6" stroke-linejoin="round"/><polyline points="70.0,130.0 70.0,150.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="48.0" y="85.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="700">+</text><text x="48.0" y="127.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="700">−</text>
+<text x="48.0" y="106.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">vx</text>
+<text x="70.0" y="170.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">control (somewhere</text>
+<text x="70.0" y="184.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">else in the circuit)</text>
+<polyline points="240.0,60.0 240.0,86.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="240.0,126.0 240.0,150.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="240.0,86.0 260.0,106.0 240.0,126.0 220.0,106.0" stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<text x="240.0" y="96.4" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">+</text>
+<text x="240.0" y="115.6" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<path d="M 86 106 C 140 70, 160 70, 214 100" stroke="#8e4ec6" stroke-width="1.4" fill="none" stroke-dasharray="5 4"/>
+<polygon points="215.0,100.0 208.0,96.5 208.0,103.5" fill="#8e4ec6"/>
+<text x="155.0" y="68.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">sets</text>
+<text x="240.0" y="170.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">VCVS:  v = μ·vx</text>
+<text x="240.0" y="186.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">μ has no unit (V per V)</text>
+<rect x="358.0" y="34.0" width="330.0" height="168.0" rx="8" stroke="#8a8f98" stroke-width="1" fill="none" stroke-dasharray="4 4"/>
+<polyline points="420.0,60.0 420.0,80.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="420.0,80.0 426.0,84.2 414.0,88.3 426.0,92.5 414.0,96.7 426.0,100.8 414.0,105.0 426.0,109.2 414.0,113.3 426.0,117.5 414.0,121.7 426.0,125.8 420.0,130.0" fill="none" stroke="#d9822b" stroke-width="1.6" stroke-linejoin="round"/><polyline points="420.0,130.0 420.0,150.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="420.0,75.5 415.0,64.5 425.0,64.5" fill="#d9822b"/>
+<text x="404.0" y="70.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">ix</text>
+<text x="420.0" y="170.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">control (somewhere</text>
+<text x="420.0" y="184.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">else in the circuit)</text>
+<polyline points="590.0,60.0 590.0,86.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="590.0,126.0 590.0,150.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="590.0,86.0 610.0,106.0 590.0,126.0 570.0,106.0" stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<text x="590.0" y="96.4" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">+</text>
+<text x="590.0" y="115.6" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<path d="M 436 106 C 490 70, 510 70, 564 100" stroke="#8e4ec6" stroke-width="1.4" fill="none" stroke-dasharray="5 4"/>
+<polygon points="565.0,100.0 558.0,96.5 558.0,103.5" fill="#8e4ec6"/>
+<text x="505.0" y="68.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">sets</text>
+<text x="590.0" y="170.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">CCVS:  v = r·ix</text>
+<text x="590.0" y="186.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">r in ohms (V per A)</text>
+<rect x="8.0" y="214.0" width="330.0" height="168.0" rx="8" stroke="#8a8f98" stroke-width="1" fill="none" stroke-dasharray="4 4"/>
+<polyline points="70.0,240.0 70.0,260.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="70.0,260.0 76.0,264.2 64.0,268.3 76.0,272.5 64.0,276.7 76.0,280.8 64.0,285.0 76.0,289.2 64.0,293.3 76.0,297.5 64.0,301.7 76.0,305.8 70.0,310.0" fill="none" stroke="#d9822b" stroke-width="1.6" stroke-linejoin="round"/><polyline points="70.0,310.0 70.0,330.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="48.0" y="265.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="700">+</text><text x="48.0" y="307.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="700">−</text>
+<text x="48.0" y="286.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">vx</text>
+<text x="70.0" y="350.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">control (somewhere</text>
+<text x="70.0" y="364.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">else in the circuit)</text>
+<polyline points="240.0,240.0 240.0,266.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="240.0,306.0 240.0,330.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="240.0,266.0 260.0,286.0 240.0,306.0 220.0,286.0" stroke="#e5484d" stroke-width="1.6" fill="none"/><line x1="240.0" y1="298.0" x2="240.0" y2="281.0" stroke="#e5484d" stroke-width="1.8"/><polygon points="240.0,274.0 243.2,281.0 236.8,281.0" fill="#e5484d"/>
+<path d="M 86 286 C 140 250, 160 250, 214 280" stroke="#8e4ec6" stroke-width="1.4" fill="none" stroke-dasharray="5 4"/>
+<polygon points="215.0,280.0 208.0,276.5 208.0,283.5" fill="#8e4ec6"/>
+<text x="155.0" y="248.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">sets</text>
+<text x="240.0" y="350.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">VCCS:  i = g·vx</text>
+<text x="240.0" y="366.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">g in siemens (A per V)</text>
+<rect x="358.0" y="214.0" width="330.0" height="168.0" rx="8" stroke="#8a8f98" stroke-width="1" fill="none" stroke-dasharray="4 4"/>
+<polyline points="420.0,240.0 420.0,260.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="420.0,260.0 426.0,264.2 414.0,268.3 426.0,272.5 414.0,276.7 426.0,280.8 414.0,285.0 426.0,289.2 414.0,293.3 426.0,297.5 414.0,301.7 426.0,305.8 420.0,310.0" fill="none" stroke="#d9822b" stroke-width="1.6" stroke-linejoin="round"/><polyline points="420.0,310.0 420.0,330.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="420.0,255.5 415.0,244.5 425.0,244.5" fill="#d9822b"/>
+<text x="404.0" y="250.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">ix</text>
+<text x="420.0" y="350.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">control (somewhere</text>
+<text x="420.0" y="364.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">else in the circuit)</text>
+<polyline points="590.0,240.0 590.0,266.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="590.0,306.0 590.0,330.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="590.0,266.0 610.0,286.0 590.0,306.0 570.0,286.0" stroke="#e5484d" stroke-width="1.6" fill="none"/><line x1="590.0" y1="298.0" x2="590.0" y2="281.0" stroke="#e5484d" stroke-width="1.8"/><polygon points="590.0,274.0 593.1,281.0 586.9,281.0" fill="#e5484d"/>
+<path d="M 436 286 C 490 250, 510 250, 564 280" stroke="#8e4ec6" stroke-width="1.4" fill="none" stroke-dasharray="5 4"/>
+<polygon points="565.0,280.0 558.0,276.5 558.0,283.5" fill="#8e4ec6"/>
+<text x="505.0" y="248.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">sets</text>
+<text x="590.0" y="350.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">CCCS:  i = β·ix</text>
+<text x="590.0" y="366.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">β has no unit (A per A)</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec1-dependent-sources') AND cs.slug = 'main'), 'c1-amplifier-model', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 250">
+<text x="345.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">An amplifier drawn with a dependent source</text>
+<rect x="115.0" y="40.0" width="405.0" height="150.0" rx="8" stroke="#8a8f98" stroke-width="1.2" fill="#8a8f98" fill-opacity="0.06" stroke-dasharray="5 4"/>
+<text x="318.0" y="56.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">inside the amplifier</text>
+<circle cx="60.0" cy="115.0" r="17.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="60.0" y="106.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">+</text>
+<text x="60.0" y="123.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">−</text>
+<text x="37.0" y="115.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">vs</text>
+<polyline points="60.0,98.0 60.0,75.0 200.0,75.0 200.0,90.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="200.0,90.0 206.0,94.2 194.0,98.3 206.0,102.5 194.0,106.7 206.0,110.8 194.0,115.0 206.0,119.2 194.0,123.3 206.0,127.5 194.0,131.7 206.0,135.8 200.0,140.0" fill="none" stroke="#d9822b" stroke-width="1.6" stroke-linejoin="round"/><polyline points="200.0,140.0 200.0,155.0 60.0,155.0 60.0,132.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="212.0" y="115.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#d9822b">r_in</text>
+<text x="180.0" y="95.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="700">+</text><text x="180.0" y="137.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="700">−</text><text x="172.0" y="116.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#d9822b">v_in</text>
+<polygon points="360.0,95.0 380.0,115.0 360.0,135.0 340.0,115.0" stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<text x="360.0" y="105.4" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">+</text>
+<text x="360.0" y="124.6" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="388.0" y="132.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">μ·v_in</text>
+<polyline points="360.0,95.0 360.0,75.0 400.0,75.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="400.0,75.0 405.0,81.0 410.0,69.0 415.0,81.0 420.0,69.0 425.0,81.0 430.0,69.0 435.0,81.0 440.0,69.0 445.0,81.0 450.0,69.0 455.0,81.0 460.0,75.0" fill="none" stroke="#0f9d9a" stroke-width="1.6" stroke-linejoin="round"/><polyline points="460.0,75.0 600.0,75.0 600.0,90.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="430.0" y="60.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#0f9d9a">r_out</text>
+<polyline points="360.0,135.0 360.0,155.0 600.0,155.0 600.0,140.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="600.0,90.0 606.0,94.2 594.0,98.3 606.0,102.5 594.0,106.7 606.0,110.8 594.0,115.0 606.0,119.2 594.0,123.3 606.0,127.5 594.0,131.7 606.0,135.8 600.0,140.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="612.0" y="115.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">load RL</text>
+<path d="M 215 100 C 260 70, 300 80, 338 104" stroke="#8e4ec6" stroke-width="1.4" fill="none" stroke-dasharray="5 4"/>
+<text x="275.0" y="98.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">sets</text>
+<text x="345.0" y="215.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">No wire carries energy from the input to the output: the input only CONTROLS.</text>
+<text x="345.0" y="230.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">The output''s energy comes from the amplifier''s own power supply, which the diamond stands for.</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec1-dependent-sources') AND cs.slug = 'main'), 'c1-realizable', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 440">
+<text x="345.0" y="14.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Same connection rules as ideal sources: find the only gain that works</text>
+<polyline points="50.0,82.0 50.0,50.0 170.0,50.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="170.0,50.0 170.0,82.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="170.0,118.0 170.0,150.0 50.0,150.0 50.0,118.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="50.0" cy="100.0" r="17.0" stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<text x="50.0" y="91.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">+</text>
+<text x="50.0" y="108.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="27.0" y="100.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">5 V</text>
+<polygon points="170.0,81.0 189.0,100.0 170.0,119.0 151.0,100.0" stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<text x="170.0" y="90.9" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">+</text>
+<text x="170.0" y="109.1" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text><text x="196.0" y="100.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">k·Vs</text>
+<text x="110.0" y="172.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">allowed</text>
+<text x="110.0" y="190.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">+ at the top on both:</text>
+<text x="110.0" y="205.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">k·5 = 5, so k = 1</text>
+<polyline points="395.0,82.0 395.0,50.0 515.0,50.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="515.0,50.0 515.0,82.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="515.0,118.0 515.0,150.0 395.0,150.0 395.0,118.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="395.0" cy="100.0" r="17.0" stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<text x="395.0" y="91.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">+</text>
+<text x="395.0" y="108.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="372.0" y="100.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">5 V</text>
+<polygon points="515.0,81.0 534.0,100.0 515.0,119.0 496.0,100.0" stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<text x="515.0" y="109.1" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">+</text>
+<text x="515.0" y="90.9" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text><text x="541.0" y="100.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">k·Vs</text>
+<text x="455.0" y="172.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">allowed</text>
+<text x="455.0" y="190.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">+ at the bottom on the diamond:</text>
+<text x="455.0" y="205.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">−k·5 = 5, so k = −1</text>
+<polyline points="50.0,292.0 50.0,260.0 170.0,260.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="170.0,260.0 170.0,292.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="170.0,328.0 170.0,360.0 50.0,360.0 50.0,328.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="50.0" cy="310.0" r="17.0" stroke="#e5484d" stroke-width="1.6" fill="none"/>
+<line x1="50.0" y1="320.2" x2="50.0" y2="306.8" stroke="#e5484d" stroke-width="1.8"/><polygon points="50.0,299.8 53.1,306.8 46.9,306.8" fill="#e5484d"/>
+<text x="27.0" y="310.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#e5484d">2 A</text>
+<polygon points="170.0,291.0 189.0,310.0 170.0,329.0 151.0,310.0" stroke="#e5484d" stroke-width="1.6" fill="none"/><line x1="170.0" y1="321.4" x2="170.0" y2="305.6" stroke="#e5484d" stroke-width="1.8"/><polygon points="170.0,298.6 173.2,305.6 166.8,305.6" fill="#e5484d"/><text x="196.0" y="310.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">β·Is</text>
+<text x="110.0" y="382.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">allowed</text>
+<text x="110.0" y="400.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">both arrows up: one loop current</text>
+<text x="110.0" y="415.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">goes up one and down the other: β = −1</text>
+<polyline points="395.0,292.0 395.0,260.0 515.0,260.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="515.0,260.0 515.0,292.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="515.0,328.0 515.0,360.0 395.0,360.0 395.0,328.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="395.0" cy="310.0" r="17.0" stroke="#e5484d" stroke-width="1.6" fill="none"/>
+<line x1="395.0" y1="320.2" x2="395.0" y2="306.8" stroke="#e5484d" stroke-width="1.8"/><polygon points="395.0,299.8 398.1,306.8 391.9,306.8" fill="#e5484d"/>
+<text x="372.0" y="310.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#e5484d">2 A</text>
+<polygon points="515.0,291.0 534.0,310.0 515.0,329.0 496.0,310.0" stroke="#e5484d" stroke-width="1.6" fill="none"/><line x1="515.0" y1="298.6" x2="515.0" y2="314.4" stroke="#e5484d" stroke-width="1.8"/><polygon points="515.0,321.4 511.9,314.4 518.1,314.4" fill="#e5484d"/><text x="541.0" y="310.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">β·Is</text>
+<text x="455.0" y="382.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">allowed</text>
+<text x="455.0" y="400.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">arrows opposite: they agree</text>
+<text x="455.0" y="415.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">round the loop, so β = +1</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec1-dependent-sources') AND cs.slug = 'main'), 'c1-dep-loop', '<svg xmlns="http://www.w3.org/2000/svg" width="720" viewBox="0 0 720 245">
+<text x="170.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">A loop with a CCVS</text>
+<polyline points="50.0,103.0 50.0,60.0 130.0,60.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="130.0,60.0 135.0,66.0 140.0,54.0 145.0,66.0 150.0,54.0 155.0,66.0 160.0,54.0 165.0,66.0 170.0,54.0 175.0,66.0 180.0,54.0 185.0,66.0 190.0,60.0" fill="none" stroke="#d9822b" stroke-width="1.6" stroke-linejoin="round"/><polyline points="190.0,60.0 270.0,60.0 270.0,100.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="270.0,140.0 270.0,180.0 50.0,180.0 50.0,137.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="50.0" cy="120.0" r="17.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="50.0" y="111.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">+</text>
+<text x="50.0" y="128.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">−</text>
+<text x="27.0" y="120.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">12 V</text>
+<polygon points="270.0,100.0 290.0,120.0 270.0,140.0 250.0,120.0" stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<text x="270.0" y="110.4" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">+</text>
+<text x="270.0" y="129.6" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="298.0" y="120.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">4·ix</text>
+<text x="160.0" y="42.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">2 Ω</text>
+<polygon points="105.5,60.0 94.5,55.0 94.5,65.0" fill="#e5484d"/>
+<text x="100.0" y="46.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">ix</text>
+<text x="160.0" y="212.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">KVL: 12 = 2·ix + 4·ix</text>
+<text x="160.0" y="227.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">ix = 2 A</text>
+<text x="530.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">A node with a VCCS</text>
+<polyline points="420.0,60.0 640.0,60.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="420.0,180.0 640.0,180.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="420.0,60.0 420.0,103.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="420.0,137.0 420.0,180.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="420.0" cy="120.0" r="17.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<line x1="420.0" y1="130.2" x2="420.0" y2="116.8" stroke="currentColor" stroke-width="1.8"/><polygon points="420.0,109.8 423.1,116.8 416.9,116.8" fill="currentColor"/>
+<text x="397.0" y="120.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">2 A</text>
+<polyline points="530.0,60.0 530.0,95.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="530.0,95.0 536.0,99.2 524.0,103.3 536.0,107.5 524.0,111.7 536.0,115.8 524.0,120.0 536.0,124.2 524.0,128.3 536.0,132.5 524.0,136.7 536.0,140.8 530.0,145.0" fill="none" stroke="#d9822b" stroke-width="1.6" stroke-linejoin="round"/><polyline points="530.0,145.0 530.0,180.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="542.0" y="120.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#d9822b">5 Ω</text>
+<text x="514.0" y="92.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="700">+</text><text x="514.0" y="148.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="700">−</text><text x="514.0" y="120.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">v</text>
+<polyline points="640.0,60.0 640.0,100.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="640.0,140.0 640.0,180.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="640.0,100.0 660.0,120.0 640.0,140.0 620.0,120.0" stroke="#e5484d" stroke-width="1.6" fill="none"/><line x1="640.0" y1="108.0" x2="640.0" y2="125.0" stroke="#e5484d" stroke-width="1.8"/><polygon points="640.0,132.0 636.9,125.0 643.1,125.0" fill="#e5484d"/>
+<text x="666.0" y="120.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">0.3·v</text>
+<text x="530.0" y="212.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">KCL: 2 = v/5 + 0.3·v</text>
+<text x="530.0" y="227.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">v = 4 V</text>
+</svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec1-kcl-kvl-first-look'), 1, 'KCL and KVL: a first look', '## Why we need two more rules
 
-Each element gives one rule between its own $v$ and $i$. To join elements into a circuit we need two more rules about how the elements are **connected**. These are Kirchhoff''s laws. Chapter 2 and 3 use them fully (nodal and mesh analysis). Here you need only the simple form, so that you can solve one-node and one-loop questions on elements and sources.
+Each element gives one rule between its own $v$ and $i$: $v = iR$, $i = C\,dv/dt$, $v = L\,di/dt$, $v = V_s$, $i = I_s$. But a circuit is several elements **joined together**, and the element rules say nothing about the joining. We need two more rules about how the elements are **connected**. These are Kirchhoff''s laws. Chapters 2 and 3 use them fully (nodal and mesh analysis). Here you need only the simple form, so that you can solve one-node and one-loop questions on elements and sources.
 
 First, two words:
 
-- **Node:** a point where two or more elements meet (all the wire joined to it counts as one node).
-- **Loop:** any closed path that does not pass through the same node twice.
+- **Node:** a point where two or more elements meet. All the wire joined to it counts as one node, however long it is, because an ideal wire has no voltage across it.
+- **Loop:** any closed path through the circuit that does not pass through the same node twice.
 
 ## Kirchhoff''s Current Law (KCL)
 
-> **The algebraic sum of the currents leaving a node is zero.** Equivalently: total current entering = total current leaving.
+Picture a junction of water pipes. Water flows in along some pipes and out along others. The joint itself is just metal: it has no tank, so water cannot pile up there. Every litre that arrives each second must leave in the same second.
 
-$$\sum i_{\text{leaving}} = 0$$
+![Left: at a pipe junction, 5 + 3 litres per second in equals 6 + 2 out. Right: at a circuit node, i1 + i2 = 5 + 3 A in equals i3 + i4 = 6 + 2 A out.](fig:c1-kcl-node)
 
-or, the same thing: $\sum i_{\text{in}} = \sum i_{\text{out}}$.
+A node in a circuit is the same. Current is charge per second. Suppose the currents flowing **into** a node add up to more than those flowing **out**. Then charge would build up on the node at the rate
 
-Reason: charge is conserved and a node cannot store charge, so whatever flows in must flow out.
+$$\frac{dq_{node}}{dt} = \sum i_{\text{in}} - \sum i_{\text{out}}$$
 
-KCL also holds for any **closed surface** (a "supernode" or "cut"): draw a closed boundary around any part of a circuit, even around a whole network. The total current crossing the boundary outward is zero.
+But a node is only a junction of ideal wires: in a lumped circuit (Lesson 1) it has no room to hold charge. Charge cannot be created or destroyed, and here it cannot be stored, so $dq_{node}/dt = 0$. That gives the law.
 
-**Example 1.** Three wires connect box A to box B. Currents from A to B are 2 A in wire 1, –5 A in wire 2. The current from A to B in wire 3 must be $0 - 2 - (-5) = 3$ A.
+```formula
+**KCL.** The algebraic sum of the currents leaving a node is zero. Equivalently: total current entering = total current leaving.
+$$\sum i_{\text{leaving}} = 0 \qquad\text{or}\qquad \sum i_{\text{in}} = \sum i_{\text{out}}$$
+KCL is **conservation of charge** at a point that cannot store charge.
+```
 
-**Consequence: series elements carry the same current.** Two elements joined at a node with nothing else connected there: what enters must leave.
+Signs: pick a direction for each current (an arrow). If the true current flows the other way, its value simply comes out negative. A current of $-5$ A "in" is 5 A out.
+
+### KCL for a closed surface
+
+The same reasoning works for any **closed surface** (a "supernode" or "cut"): draw a closed boundary around any part of a circuit, even around a whole network. As long as the part inside cannot store net charge, the total current crossing the boundary outward is zero. (A capacitor inside is fine: it holds $+q$ on one plate and $-q$ on the other, so its **net** charge stays zero.)
+
+![A closed surface drawn round box A cuts three wires. The total current leaving through the surface is zero, so 2 + (−5) + i3 = 0 and i3 = 3 A.](fig:c1-kcl-surface)
+
+```example Example 1 (KCL on a closed surface)
+:::given
+Three wires connect box A to box B. Currents from A to B are $\given{2\ \text{A}}$ in wire 1 and $\given{-5\ \text{A}}$ in wire 2.
+:::find
+The current from A to B in wire 3.
+:::step Surround box A; all three currents point out of the surface
+$2 + (-5) + i_3 = 0$
+:::step Solve
+$i_3 = 0 - 2 + 5$
+:::answer
+$\ans{i_3 = 3\ \text{A}}$ from A to B. Wire 2 actually carries 5 A from B to A, and wires 1 and 3 carry it back.
+```
+
+### Consequence: series elements carry the same current
+
+Two elements joined at a node with nothing else connected there are **in series**. KCL at that node has only two terms: what enters from one element must leave through the other. So **series elements carry the same current**.
+
+![Left: two resistors in series meet at a node with nothing else attached, so KCL gives the same current i in both. Right: two resistors in parallel form a loop of two elements, so KVL gives v1 = v2.](fig:c1-series-parallel-laws)
 
 ## Kirchhoff''s Voltage Law (KVL)
 
-> **The algebraic sum of the voltages around any closed loop is zero.**
+Now picture walking round a hilly park and coming back to the gate where you started. You climbed some slopes and went down others. Whatever route you took, once you are back at the gate your total climb equals your total descent: your height at the gate has one value.
 
+Voltage is like height for charge. Each node has one **potential** (one "height"). The voltage across an element is the difference in potential between its two ends. Walk round a loop, adding up these differences, and you arrive back at the node you started from, at the same potential. So the differences must add to zero.
+
+The same fact in energy terms: carry a charge $q$ round the loop. Across each element it gains or loses energy $q\,v$ (Lesson 1: $w = vq$). Back at the start, it is in the same place with the same potential energy, so the gains and losses cancel: $q\sum v = 0$, which gives $\sum v = 0$.
+
+```formula
+**KVL.** The algebraic sum of the voltages around any closed loop is zero.
 $$\sum v_{\text{around a loop}} = 0$$
+KVL is **conservation of energy** (potential has one value at each node).
+```
 
-Reason: potential is single-valued. Walk round a loop and come back to the start: you must be back at the same potential (and the energy gained by a charge equals the energy lost).
+![Left: walk round a loop with a 12 V source and drops of 8 V and 4 V: +12 − 8 − 4 = 0. Right: the potential climbs to 12 V, falls to 4 V, then back to 0 V where the walk began.](fig:c1-kvl-walk)
 
-Practical method: walk round the loop in one direction. Add a voltage when you go from – to + (a rise) and subtract when you go from + to – (a drop), or the other way round, but be consistent.
+Practical method: walk round the loop in one direction. Add a voltage when you go from − to + (a **rise**) and subtract it when you go from + to − (a **drop**), or the other way round, but be consistent all the way round. Another way to say it: **sum of rises = sum of drops**.
 
-**Consequence: parallel elements have the same voltage.** Two elements across the same pair of nodes form a loop of two elements, so their voltages must be equal.
+```example A first KVL loop
+:::given
+A loop has a $\given{12\ \text{V}}$ source, a resistor with $\given{8\ \text{V}}$ across it, and a second resistor with unknown voltage $v$. Walking clockwise you go up through the source (− to +) and then through both resistors from + to −.
+:::find
+$v$.
+:::step Rises = drops
+$12 = 8 + v$
+:::step Solve
+$v = 4$ V
+:::answer
+$\ans{v = 4\ \text{V}}$. Check by heights: 0 → 12 → 4 → 0, back to the start ✓.
+```
+
+### Consequence: parallel elements have the same voltage
+
+Two elements across the same pair of nodes form a loop of just two elements. Walking round it, KVL gives $v_1 - v_2 = 0$. So **parallel elements have the same voltage**.
+
+```remember
+- KCL ⇐ charge conservation (a node cannot store charge). Gives: **series ⇒ same current**.
+- KVL ⇐ energy conservation (one potential per node). Gives: **parallel ⇒ same voltage**.
+- Both laws depend only on how the elements are **connected**, not on what the elements are. They hold for R, L, C, sources, linear or not, at every instant.
+```
 
 ## Using the laws with ideal sources
 
-Remember from the sources section:
+Remember from the sources lessons: each ideal source fixes **one** quantity, and the circuit decides the other. Kirchhoff''s laws are how the circuit "decides":
 
 - The **voltage across a current source** is found by **KVL** round a loop containing it.
 - The **current through a voltage source** is found by **KCL** at one of its nodes.
 
-**Example 2.** One loop contains: an ideal 6 V source (+ at the top, on the left), a 3 Ω resistor along the top, and an ideal 2 A current source on the right with its arrow pointing **up**.
+![One loop: a 6 V source on the left, 3 ohm along the top, a 2 A current source on the right pointing up. With the bottom wire at 0 V, the top-left node is 6 V and the top-right node is 12 V.](fig:c1-loop-example)
 
-- The current source fixes the loop current: 2 A, upward through the current source, then **leftward** along the top through 3 Ω, then **down** through the 6 V source (entering its + terminal).
-- Voltage across the 3 Ω resistor $= 2\times3 = 6$ V, higher at its right end (current flows from + to – through a resistor).
-- Take the bottom wire as 0 V. Top-left node $= 6$ V (the voltage source). Top-right node $= 6 + 6 = 12$ V.
-- So the voltage across the current source (top with respect to bottom) is **12 V**.
+```example Example 2 (voltage across a current source)
+:::given
+One loop contains: an ideal $\given{6\ \text{V}}$ source (+ at the top, on the left), a $\given{3\ \Omega}$ resistor along the top, and an ideal $\given{2\ \text{A}}$ current source on the right with its arrow pointing **up**.
+:::find
+The voltage across the current source (top with respect to bottom), and a power check.
+:::step The current source fixes the loop current
+2 A up through it, **left** along the top through 3 Ω, **down** through the 6 V source (entering its +)
+:::step Ohm''s law for the resistor; current flows from + to −, so its right end is higher
+$v_R = 2\times3 = 6$ V
+:::step Heights, with the bottom wire at 0 V
+top-left $= 6$ V; top-right $= 6 + 6 = 12$ V
+:::step Power: current source (current leaves its +)
+delivers $12\times2 = 24$ W
+:::step Resistor and 6 V source (current enters its +)
+absorb $2^2\times3 = 12$ W and $6\times2 = 12$ W
+:::answer
+$\ans{12\ \text{V}}$ across the current source. $24 = 12 + 12$ ✓: the 6 V source is being **charged**.
+```
 
-Power check: current source: current leaves its + (top) terminal ⇒ delivers $12\times2 = 24$ W. Resistor absorbs $2^2\times3 = 12$ W. 6 V source: current enters its + terminal ⇒ absorbs $6\times2 = 12$ W (it is being charged). $24 = 12 + 12$ ✔.
+```example Example 3 (KCL with a dependent source)
+:::given
+At one node, a current $I$ arrives through resistor $R_1$, a CCCS injects $\given{0.5\,I}$ into the node, and the only path out is a resistor carrying $\given{9\ \text{A}}$ away. $R_1$ is fed from an ideal $\given{40\ \text{V}}$ source whose current is this same $I$, leaving its + terminal.
+:::find
+$I$ and the power supplied by the 40 V source.
+:::step KCL at the node: in = out
+$I + 0.5I = 9$
+:::step Solve
+$1.5I = 9 \Rightarrow I = 6$ A
+:::step Source power (current leaves its +)
+$40\times6 = 240$ W
+:::answer
+$\ans{I = 6\ \text{A};\ 240\ \text{W supplied}}$. The dependent source is just one more current in the KCL sum; then add its control rule.
+```
 
-**Example 3 (KCL with a dependent source).** At one node, a current $I$ arrives through resistor $R_1$, a CCCS injects $0.5\,I$ into the node, and the only path out is a resistor carrying 9 A away. KCL: $I + 0.5I = 9$ ⇒ $I = 6$ A. If $R_1$ is fed from an ideal 40 V source whose current is this same $I$ leaving its + terminal, the source supplies $40\times6 = 240$ W.
+```example Example 4 (a node voltage that makes a branch current zero)
+:::given
+A node X connects: an ideal $\given{10\ \text{V}}$ source through a resistor of $\given{\alpha\ \Omega}$ (to ground), a $\given{2\ \Omega}$ resistor from X to ground, and an ideal $\given{5\ \text{A}}$ current source feeding X.
+:::find
+$V_X$, and the power of the 10 V source.
+:::step KCL at X: currents leaving = 5 A arriving
+$\dfrac{V_X - 10}{\alpha} + \dfrac{V_X}{2} = 5$
+:::step Try $V_X = 10$ V
+first term $= 0$; second term $= 10/2 = 5$ ✓
+:::step So the $\alpha$ branch carries
+$(10 - 10)/\alpha = 0$ A
+:::answer
+$\ans{V_X = 10\ \text{V for every}\ \alpha}$; the 10 V source carries no current and supplies **zero** power. Spot such "balance" cases before doing heavy algebra.
+```
 
-**Example 4 (a node voltage that makes a branch current zero).** A node X connects: an ideal 10 V source through a resistor $\alpha$ Ω (to ground), a 2 Ω resistor from X to ground, and an ideal 5 A current source feeding X. KCL at X: $\dfrac{V_X - 10}{\alpha} + \dfrac{V_X}{2} = 5$. Try $V_X = 10$: the first term is 0 and $10/2 = 5$ ✔. So $V_X = 10$ V for **every** $\alpha$, the current through the $\alpha$ branch is zero, and the 10 V source supplies **zero** power. Spot such "balance" cases before doing heavy algebra.
+```example Example 5 (element laws + KCL at one node)
+:::given
+A node has four branches: a $\given{3\ \text{A}}$ current source feeding the node; a resistor branch bringing in $\given{1\ \text{A}}$; a $\given{0.5\ \text{F}}$ capacitor leaving the node, with $\given{v_C = 2\sin4t}$ V (+ at the node); an inductor of $\given{1\ \text{H}}$ leaving the node to ground, with $v_L$ + at the node.
+:::find
+$i_L$ and $v_L$.
+:::step Capacitor current out of the node, $i_C = C\,dv_C/dt$
+$i_C = 0.5\times8\cos4t = 4\cos4t$ A
+:::step KCL: in = out
+$3 + 1 = 4\cos4t + i_L$
+:::step Solve
+$i_L = 4 - 4\cos4t$ A
+:::step Inductor law, $v_L = L\,di_L/dt$
+$v_L = 1\times16\sin4t = 16\sin4t$ V
+:::answer
+$\ans{i_L = 4 - 4\cos4t\ \text{A},\ v_L = 16\sin4t\ \text{V}}$. KCL holds at every instant, even with sines; each branch keeps its own element law.
+```
 
-**Example 5 (element laws + KCL at one node).** A node has four branches: a 3 A current source feeding the node; a resistor branch bringing in 1 A; a 0.5 F capacitor leaving the node, with $v_C = 2\sin4t$ V (+ at the node); an inductor of 1 H leaving the node to ground, with $v_L$ + at the node.
-- Capacitor current out of the node: $i_C = C\,\dfrac{dv_C}{dt} = 0.5\times8\cos4t = 4\cos4t$ A.
-- KCL: $3 + 1 = 4\cos4t + i_L$ ⇒ $i_L = 4 - 4\cos4t$ A.
-- Inductor voltage: $v_L = L\,\dfrac{di_L}{dt} = 1\times16\sin4t = 16\sin4t$ V.
-
-**Example 6 (KVL with element laws).** A battery $E$, a resistor $R$ and a capacitor $C$ are in series, carrying current $i$. KVL round the loop:
-$$iR + \frac1C\int i\,dt = E$$
-Differentiate once (E is constant): $R\,\dfrac{di}{dt} + \dfrac{i}{C} = 0$, i.e. $\dfrac{di}{dt} + \dfrac{1}{RC}\,i = 0$. Both forms are correct descriptions of the same circuit. This is the starting point of Chapter 5 (transients).
+```example Example 6 (KVL with element laws)
+:::given
+A battery $\given{E}$, a resistor $\given{R}$ and a capacitor $\given{C}$ are in series, carrying current $i$.
+:::find
+The equation that describes the loop.
+:::step Drops: $v_R = iR$ and $v_C = \frac1C\int i\,dt$
+rise $E$ = the two drops
+:::step KVL round the loop
+$iR + \dfrac1C\displaystyle\int i\,dt = E$
+:::step Differentiate once ($E$ is constant, so $dE/dt = 0$)
+$R\,\dfrac{di}{dt} + \dfrac{i}{C} = 0$
+:::step Divide by $R$
+$\dfrac{di}{dt} + \dfrac{1}{RC}\,i = 0$
+:::answer
+$\ans{iR + \frac1C\int i\,dt = E,\ \text{or}\ \frac{di}{dt} + \frac{i}{RC} = 0}$. Both forms are correct descriptions of the same circuit. This is the starting point of Chapter 5 (transients).
+```
 
 ## Power balance in a part of a circuit
 
-If you know the voltage across and the current through each element, you can find each element''s absorbed power with the passive sign convention, and the total absorbed power of a **part** of a circuit (which need not be zero, since the rest of the circuit exchanges power with it).
+KCL and KVL together guarantee a **power balance** (Lesson 2): in a complete circuit, the total power absorbed by all elements is zero; what some deliver, the others absorb. For a **part** of a circuit, the total absorbed need not be zero, since the rest of the circuit exchanges power with it. Find each element''s absorbed power with the passive sign convention and add.
 
-**Example 7.** Three batteries meet at one node. 7 A flows **into** the node through a 40 V battery, entering that battery at its + terminal. 4 A flows **out** of the node through a 20 V battery, entering that battery at its – terminal. The remaining 3 A flows out through a 10 V battery, entering at its + terminal.
-Absorbed powers: $+40\times7 = 280$ W; $-20\times4 = -80$ W; $+10\times3 = 30$ W. Total absorbed by the three $= 230$ W (the rest of the circuit supplies it).
+```example Example 7 (three batteries at one node)
+:::given
+Three batteries meet at one node. $\given{7\ \text{A}}$ flows **into** the node through a $\given{40\ \text{V}}$ battery, entering that battery at its + terminal. $\given{4\ \text{A}}$ flows **out** of the node through a $\given{20\ \text{V}}$ battery, entering that battery at its − terminal. The remaining 3 A flows out through a $\given{10\ \text{V}}$ battery, entering at its + terminal.
+:::find
+The total power absorbed by the three batteries.
+:::step KCL check at the node
+$7 = 4 + 3$ ✓
+:::step 40 V: current enters + (absorbs)
+$+40\times7 = 280$ W
+:::step 20 V: current enters − (delivers)
+$-20\times4 = -80$ W
+:::step 10 V: current enters + (absorbs)
+$+10\times3 = 30$ W
+:::answer
+$\ans{230\ \text{W absorbed}}$ by the three together; the rest of the circuit supplies it.
+```
 
 ## Summary of this section
 
-| Law | Statement | Gives |
-|---|---|---|
-| KCL | $\sum i_{\text{leaving}} = 0$ at a node or closed surface | series ⇒ same current; current in a voltage source |
-| KVL | $\sum v = 0$ round a loop | parallel ⇒ same voltage; voltage across a current source |
+| Law | Statement | Comes from | Gives |
+|---|---|---|---|
+| KCL | $\sum i_{\text{leaving}} = 0$ at a node or closed surface | conservation of charge | series ⇒ same current; current in a voltage source |
+| KVL | $\sum v = 0$ round a loop | conservation of energy | parallel ⇒ same voltage; voltage across a current source |
 
 Always finish with a power-balance check: total absorbed power of a complete circuit = 0.
 
 ## How the exam asks it
 
+Expect a theory line (which conservation law), a one-loop circuit with a current source (find its voltage by KVL), a node with a dependent source (KCL plus the control rule), a closed-surface current, a node with C and L branches (element laws plus KCL), or an RC loop equation.
+
 **Typical GATE-style question:** KCL is a statement of conservation of (A) energy (B) charge (C) flux (D) momentum. Answer: (B); KVL comes from conservation of energy.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec1-kcl-kvl-first-look') AND cs.slug = 'main'), 'c1-kcl-node', '<svg xmlns="http://www.w3.org/2000/svg" width="720" viewBox="0 0 720 270">
+<text x="170.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Water at a pipe junction</text>
+<path d="M 170 130 L 65.0 130.0" stroke="#2f6bff" stroke-width="12" stroke-opacity="0.28" fill="none" stroke-linecap="round"/>
+<path d="M 170 130 L 170.0 25.0" stroke="#2f6bff" stroke-width="12" stroke-opacity="0.28" fill="none" stroke-linecap="round"/>
+<path d="M 170 130 L 275.0 130.0" stroke="#2f6bff" stroke-width="12" stroke-opacity="0.28" fill="none" stroke-linecap="round"/>
+<path d="M 170 130 L 222.5 220.9" stroke="#2f6bff" stroke-width="12" stroke-opacity="0.28" fill="none" stroke-linecap="round"/>
+<circle cx="170.0" cy="130.0" r="9.0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.5"/>
+<line x1="75.0" y1="112.0" x2="121.0" y2="112.0" stroke="#2f6bff" stroke-width="2"/><polygon points="130.0,112.0 121.0,116.0 121.0,108.0" fill="#2f6bff"/><text x="102.0" y="100.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">5 L/s in</text>
+<line x1="152.0" y1="35.0" x2="152.0" y2="81.0" stroke="#2f6bff" stroke-width="2"/><polygon points="152.0,90.0 147.9,81.0 156.1,81.0" fill="#2f6bff"/><text x="146.0" y="60.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">3 L/s in</text>
+<line x1="210.0" y1="112.0" x2="256.0" y2="112.0" stroke="#2f6bff" stroke-width="2"/><polygon points="265.0,112.0 256.0,116.0 256.0,108.0" fill="#2f6bff"/><text x="238.0" y="100.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">6 L/s out</text>
+<line x1="200.0" y1="164.0" x2="221.6" y2="202.2" stroke="#2f6bff" stroke-width="2"/><polygon points="226.0,210.0 218.0,204.2 225.1,200.2" fill="#2f6bff"/><text x="234.0" y="194.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">2 L/s out</text>
+<text x="170.0" y="255.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">nothing piles up at the joint: 5 + 3 = 6 + 2</text>
+<text x="530.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Current at a node</text>
+<polyline points="530.0,130.0 410.0,130.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="530.0,130.0 530.0,30.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="530.0,130.0 650.0,130.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="530.0,130.0 600.0,220.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="530.0" cy="130.0" r="6" fill="currentColor"/>
+<polygon points="465.5,130.0 454.5,125.0 454.5,135.0" fill="#e5484d"/>
+<text x="460.0" y="116.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">i1 = 5 A</text>
+<polygon points="530.0,75.5 525.0,64.5 535.0,64.5" fill="#e5484d"/>
+<text x="518.0" y="70.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#e5484d">i2 = 3 A</text>
+<polygon points="605.5,130.0 594.5,125.0 594.5,135.0" fill="#1f9d55"/>
+<text x="600.0" y="116.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">i3 = 6 A</text>
+<line x1="558.0" y1="166.0" x2="570.8" y2="182.2" stroke="#1f9d55" stroke-width="2.4"/><polygon points="577.0,190.0 567.3,185.0 574.3,179.4" fill="#1f9d55"/>
+<text x="592.0" y="180.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">i4 = 2 A</text>
+<text x="530.0" y="255.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">a node stores no charge: in = out, 5 + 3 = 6 + 2</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec1-kcl-kvl-first-look') AND cs.slug = 'main'), 'c1-kcl-surface', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 285">
+<text x="470.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">KCL for a closed surface: draw a boundary round any part</text>
+<rect x="60.0" y="50.0" width="170.0" height="160.0" rx="10" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.08"/>
+<text x="145.0" y="130.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="700">box A</text>
+<rect x="460.0" y="50.0" width="170.0" height="160.0" rx="10" stroke="#0f9d9a" stroke-width="1.6" fill="#0f9d9a" fill-opacity="0.08"/>
+<text x="545.0" y="130.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#0f9d9a" font-weight="700">box B</text>
+<polyline points="230.0,80.0 460.0,80.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="350.5,80.0 339.5,75.0 339.5,85.0" fill="#e5484d"/>
+<text x="345.0" y="68.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">wire 1: 2 A</text>
+<polyline points="230.0,130.0 460.0,130.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="350.5,130.0 339.5,125.0 339.5,135.0" fill="#e5484d"/>
+<text x="345.0" y="118.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">wire 2: −5 A</text>
+<polyline points="230.0,180.0 460.0,180.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="350.5,180.0 339.5,175.0 339.5,185.0" fill="#e5484d"/>
+<text x="345.0" y="168.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">wire 3: ?</text>
+<ellipse cx="145" cy="130" rx="125" ry="110" stroke="#8e4ec6" stroke-width="1.8" fill="none" stroke-dasharray="7 5"/>
+<text x="145.0" y="262.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">closed surface round box A</text>
+<text x="545.0" y="245.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">total out of the surface = 0:</text>
+<text x="545.0" y="260.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">2 + (−5) + i3 = 0, so i3 = 3 A</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec1-kcl-kvl-first-look') AND cs.slug = 'main'), 'c1-series-parallel-laws', '<svg xmlns="http://www.w3.org/2000/svg" width="720" viewBox="0 0 720 215">
+<text x="170.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Series: same current (KCL)</text>
+<polyline points="30.0,90.0 80.0,90.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="80.0,90.0 85.0,96.0 90.0,84.0 95.0,96.0 100.0,84.0 105.0,96.0 110.0,84.0 115.0,96.0 120.0,84.0 125.0,96.0 130.0,84.0 135.0,96.0 140.0,90.0" fill="none" stroke="#d9822b" stroke-width="1.6" stroke-linejoin="round"/><polyline points="140.0,90.0 200.0,90.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="200.0,90.0 205.0,96.0 210.0,84.0 215.0,96.0 220.0,84.0 225.0,96.0 230.0,84.0 235.0,96.0 240.0,84.0 245.0,96.0 250.0,84.0 255.0,96.0 260.0,90.0" fill="none" stroke="#0f9d9a" stroke-width="1.6" stroke-linejoin="round"/><polyline points="260.0,90.0 310.0,90.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="170.0" cy="90.0" r="5" fill="#8e4ec6"/>
+<polygon points="60.5,90.0 49.5,85.0 49.5,95.0" fill="#e5484d"/>
+<text x="55.0" y="76.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">i</text><polygon points="295.5,90.0 284.5,85.0 284.5,95.0" fill="#e5484d"/>
+<text x="290.0" y="76.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">i</text>
+<text x="170.0" y="140.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">only two elements meet at the middle node:</text>
+<text x="170.0" y="155.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">what enters from one must leave by the other</text>
+<text x="530.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Parallel: same voltage (KVL)</text>
+<polyline points="430.0,50.0 630.0,50.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="430.0,150.0 630.0,150.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="480.0,50.0 480.0,75.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="480.0,75.0 486.0,79.2 474.0,83.3 486.0,87.5 474.0,91.7 486.0,95.8 474.0,100.0 486.0,104.2 474.0,108.3 486.0,112.5 474.0,116.7 486.0,120.8 480.0,125.0" fill="none" stroke="#d9822b" stroke-width="1.6" stroke-linejoin="round"/><polyline points="480.0,125.0 480.0,150.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="580.0,50.0 580.0,75.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="580.0,75.0 586.0,79.2 574.0,83.3 586.0,87.5 574.0,91.7 586.0,95.8 574.0,100.0 586.0,104.2 574.0,108.3 586.0,112.5 574.0,116.7 586.0,120.8 580.0,125.0" fill="none" stroke="#0f9d9a" stroke-width="1.6" stroke-linejoin="round"/><polyline points="580.0,125.0 580.0,150.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="462.0" y="80.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="700">+</text><text x="462.0" y="122.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="700">−</text><text x="458.0" y="101.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#d9822b">v1</text>
+<text x="598.0" y="80.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#0f9d9a" font-weight="700">+</text><text x="598.0" y="122.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#0f9d9a" font-weight="700">−</text><text x="604.0" y="101.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#0f9d9a">v2</text>
+<path d="M 505 120 A 22 22 0 1 1 555 120" stroke="#8e4ec6" stroke-width="1.4" fill="none"/>
+<polygon points="555.0,121.0 551.5,114.0 558.5,114.0" fill="#8e4ec6"/>
+<text x="530.0" y="180.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">the two form a loop: v1 − v2 = 0,</text>
+<text x="530.0" y="195.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">so v1 = v2</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec1-kcl-kvl-first-look') AND cs.slug = 'main'), 'c1-kvl-walk', '<svg xmlns="http://www.w3.org/2000/svg" width="720" viewBox="0 0 720 290">
+<text x="180.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Walk round a loop</text>
+<polyline points="70.0,123.0 70.0,60.0 150.0,60.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="150.0,60.0 155.0,66.0 160.0,54.0 165.0,66.0 170.0,54.0 175.0,66.0 180.0,54.0 185.0,66.0 190.0,54.0 195.0,66.0 200.0,54.0 205.0,66.0 210.0,60.0" fill="none" stroke="#d9822b" stroke-width="1.6" stroke-linejoin="round"/><polyline points="210.0,60.0 290.0,60.0 290.0,110.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="290.0,110.0 296.0,115.0 284.0,120.0 296.0,125.0 284.0,130.0 296.0,135.0 284.0,140.0 296.0,145.0 284.0,150.0 296.0,155.0 284.0,160.0 296.0,165.0 290.0,170.0" fill="none" stroke="#0f9d9a" stroke-width="1.6" stroke-linejoin="round"/><polyline points="290.0,170.0 290.0,220.0 70.0,220.0 70.0,157.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="70.0" cy="140.0" r="17.0" stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<text x="70.0" y="131.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">+</text>
+<text x="70.0" y="148.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="47.0" y="140.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">12 V</text>
+<text x="150.0" y="42.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="700">+</text><text x="210.0" y="42.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="700">−</text><text x="180.0" y="42.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">8 V</text>
+<text x="306.0" y="112.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#0f9d9a" font-weight="700">+</text><text x="306.0" y="168.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#0f9d9a" font-weight="700">−</text><text x="316.0" y="140.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#0f9d9a">4 V</text>
+<path d="M 110 190 A 50 50 0 1 1 250 190" stroke="#8e4ec6" stroke-width="1.6" fill="none"/>
+<polygon points="250.0,191.0 246.0,183.0 254.0,183.0" fill="#8e4ec6"/>
+<text x="180.0" y="140.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">walk</text>
+<text x="180.0" y="250.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">rise 12, drop 8, drop 4:</text>
+<text x="180.0" y="265.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">+12 − 8 − 4 = 0</text>
+<text x="540.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Voltage is height: the walk ends where it began</text>
+<rect x="430.0" y="230.0" width="50.0" height="0.0" rx="0" stroke="#2f6bff" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.18"/>
+<text x="455.0" y="220.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">0 V</text>
+<text x="455.0" y="246.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">start</text>
+<text x="455.0" y="261.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(bottom)</text>
+<rect x="495.0" y="74.0" width="50.0" height="156.0" rx="0" stroke="#2f6bff" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.18"/>
+<text x="520.0" y="64.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">12 V</text>
+<text x="520.0" y="246.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">after</text>
+<text x="520.0" y="261.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">12 V rise</text>
+<rect x="560.0" y="178.0" width="50.0" height="52.0" rx="0" stroke="#2f6bff" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.18"/>
+<text x="585.0" y="168.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">4 V</text>
+<text x="585.0" y="246.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">after</text>
+<text x="585.0" y="261.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">8 V drop</text>
+<rect x="625.0" y="230.0" width="50.0" height="0.0" rx="0" stroke="#2f6bff" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.18"/>
+<text x="650.0" y="220.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">0 V</text>
+<text x="650.0" y="246.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">after</text>
+<text x="650.0" y="261.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4 V drop</text>
+<line x1="420.0" y1="230.0" x2="700.0" y2="230.0" stroke="currentColor" stroke-width="1.2"/>
+</svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec1-kcl-kvl-first-look') AND cs.slug = 'main'), 'c1-loop-example', '<svg xmlns="http://www.w3.org/2000/svg" width="520" viewBox="0 0 520 300">
+<text x="250.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">One loop: 6 V source, 3 Ω, 2 A current source</text>
+<polyline points="120.0,128.0 120.0,70.0 215.0,70.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="215.0,70.0 220.8,76.0 226.7,64.0 232.5,76.0 238.3,64.0 244.2,76.0 250.0,64.0 255.8,76.0 261.7,64.0 267.5,76.0 273.3,64.0 279.2,76.0 285.0,70.0" fill="none" stroke="#d9822b" stroke-width="1.6" stroke-linejoin="round"/><polyline points="285.0,70.0 380.0,70.0 380.0,128.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="380.0,162.0 380.0,220.0 120.0,220.0 120.0,162.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="120.0" cy="145.0" r="17.0" stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<text x="120.0" y="136.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">+</text>
+<text x="120.0" y="153.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="97.0" y="145.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">6 V</text>
+<circle cx="380.0" cy="145.0" r="17.0" stroke="#e5484d" stroke-width="1.6" fill="none"/>
+<line x1="380.0" y1="155.2" x2="380.0" y2="141.8" stroke="#e5484d" stroke-width="1.8"/><polygon points="380.0,134.8 383.1,141.8 376.9,141.8" fill="#e5484d"/>
+<text x="403.0" y="145.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">2 A</text>
+<text x="250.0" y="50.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">3 Ω</text>
+<polygon points="324.5,70.0 335.5,65.0 335.5,75.0" fill="#e5484d"/><polygon points="164.5,70.0 175.5,65.0 175.5,75.0" fill="#e5484d"/>
+<text x="170.0" y="88.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">2 A</text>
+<text x="290.0" y="88.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="700">+</text><text x="210.0" y="88.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="700">−</text>
+<circle cx="120.0" cy="70.0" r="5" fill="#8e4ec6"/><circle cx="380.0" cy="70.0" r="5" fill="#8e4ec6"/><circle cx="250.0" cy="220.0" r="5" fill="#8e4ec6"/>
+<text x="110.0" y="56.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#8e4ec6" font-weight="700">6 V</text>
+<text x="390.0" y="56.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6" font-weight="700">12 V</text>
+<text x="250.0" y="240.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">0 V (reference)</text>
+<text x="250.0" y="268.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">The current source fixes the current; Ohm''s law gives the 6 V drop;</text>
+<text x="250.0" y="283.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">KVL gives the current source''s voltage: 6 + 6 = 12 V.</text>
+</svg>
+', 5) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec1-chapter-summary'), 1, 'Chapter 1 at a glance', '## Chapter 1 at a glance
 
-Use this page for quick revision. Every line was explained in the sections before.
+Use this page for quick revision. Every line was explained and derived in the sections before; if a line does not make sense, go back to its lesson rather than learning it by heart.
+
+![How the chapter fits together: charge, current and voltage lead to power and energy, then to the kinds of elements; the element rules, the source rules and Kirchhoff''s two laws together give enough equations to solve any circuit.](fig:c1-chapter-map)
 
 ### The basic quantities
 
 - $i = dq/dt$, $q = \int i\,dt$ (area under the current graph).
 - Voltage is **across**, current is **through**. $v_{ab} = v_a - v_b$.
 - $p = vi$. Current enters + ⇒ $vi$ is **absorbed**. Sum of absorbed powers in a complete circuit $= 0$.
-- $w = \int p\,dt$; $1$ kWh $= 3.6$ MJ.
+- $w = \int p\,dt$ (area under the power graph); $1$ kWh $= 3.6$ MJ.
+- Lumped model: valid when the circuit is much smaller than a wavelength ($\lambda = c/f$, 6000 km at 50 Hz).
 
 ### Elements
+
+![Resistor, capacitor and inductor on one page: their rules, energy, behaviour in DC steady state, and what cannot jump.](fig:c1-summary-elements)
 
 | | Resistor | Capacitor | Inductor |
 |---|---|---|---|
@@ -1346,13 +5006,15 @@ Use this page for quick revision. Every line was explained in the sections befor
 - Linear ⇔ superposition (additivity + homogeneity) ⇔ straight line **through the origin**. $v = ai + b$ with $b \ne 0$ is **not** linear.
 - Non-linear can still be bilateral. R, L, C: linear, bilateral, passive, lumped. Diode: non-linear, unilateral.
 - Pure L and C never dissipate; net energy over one AC cycle is zero.
-- $R_T = R_0[1 + \alpha_0(T - T_0)]$. Rated device: $R = V^2/P$. Series lamps: the lower-watt lamp is brighter.
+- $R = \rho l/A$. $R_T = R_0[1 + \alpha_0(T - T_0)]$; $\alpha$ depends on the reference temperature. Rated device: $R = V^2/P$. Series lamps: the lower-watt lamp is brighter.
 - Cable: conductor resistances add in series; insulation resistances combine in parallel.
-- Charging C from DC: the source gives $CV^2$, C stores $\tfrac12CV^2$, half is lost. Charge sharing: $V = \dfrac{C_1V_1 + C_2V_2}{C_1 + C_2}$.
+- Charging C from DC: the source gives $CV^2$, C stores $\tfrac12CV^2$, half is lost. Charge sharing: $V = \dfrac{C_1V_1 + C_2V_2}{C_1 + C_2}$, and energy is always lost.
 - Series capacitors: same charge; safe voltage is set by the smallest $Q_{max} = CV_{rated}$.
-- Mutual: $M = k\sqrt{L_1L_2}$; series $L_1 + L_2 \pm 2M$; $M = (L_{aid} - L_{opp})/4$.
+- Mutual: $M = k\sqrt{L_1L_2}$ with $k \le 1$; series $L_1 + L_2 \pm 2M$; $M = (L_{aid} - L_{opp})/4$.
 
 ### Sources
+
+![The v–i graphs of the sources: a horizontal line for an ideal voltage source, a vertical line for an ideal current source, and a falling line V = E − Ir for a practical source.](fig:c1-summary-sources)
 
 | | Ideal voltage source | Ideal current source |
 |---|---|---|
@@ -1364,12 +5026,22 @@ Use this page for quick revision. Every line was explained in the sections befor
 
 - Practical: $V = E - Ir$; $E = I_s r$; equivalent ⇔ same $V_{oc}$ and $I_{sc}$. Ideal sources cannot be converted.
 - $r \ll R_L$ ⇒ constant voltage; $r \gg R_L$ ⇒ constant current.
-- Dependent sources: VCVS, CCVS, CCCS, VCCS; active; never switched off.
+- Maximum power from $E$ and $r$: $R_L = r$, $P_{max} = E^2/4r$. For other supplies, find the largest $V\times I$ on the real graph.
+- Dependent sources: VCVS ($\mu$), CCVS ($r$, Ω), VCCS ($g$, S), CCCS ($\beta$); active; same connection rules as ideal sources; never switched off.
 
 ### Kirchhoff
 
-- KCL: $\sum i = 0$ at a node or a closed surface. KVL: $\sum v = 0$ round a loop.
+- KCL: $\sum i = 0$ at a node or a closed surface (conservation of charge). KVL: $\sum v = 0$ round a loop (conservation of energy).
+- Series ⇒ same current. Parallel ⇒ same voltage.
 - Voltage across a current source ⇒ KVL. Current through a voltage source ⇒ KCL.
+
+```remember
+The four ideas that most questions in this chapter test:
+1. **Sign:** current into + means absorbed power $vi$.
+2. **Memory:** $v_C$ and $i_L$ cannot jump; the integral forms need $v(0)$ and $i(0)$.
+3. **Energy:** stored $\tfrac12Cv^2$ and $\tfrac12Li^2$; supplied while charging $CV^2$.
+4. **Sources:** each ideal source fixes one quantity; the circuit (KCL/KVL) fixes the other.
+```
 
 ### Common traps
 
@@ -1380,6 +5052,53 @@ Use this page for quick revision. Every line was explained in the sections befor
 5. Adding voltage ratings of series capacitors. Use the common charge.
 6. In a two-element loop, two arrows that both point "up" are **opposite** currents around the loop.
 7. Forgetting the starting value $v(0)$ or $i(0)$ in the integral forms.
+8. Using $M$ instead of $2M$ for coupled coils in series, or the sum $L_1 + L_2$ instead of $\sqrt{L_1L_2}$ for the largest $M$.
+9. Using a dependent source''s **control** quantity instead of its own voltage and current when finding its power.
+
+### Three quick mixed checks
+
+```example Energy and power together
+:::given
+A $\given{4\ \text{H}}$ inductor''s current rises steadily from 0 to $\given{3\ \text{A}}$ in $\given{2\ \text{s}}$.
+:::find
+The voltage, the power at the end, and the energy stored.
+:::step $v = L\,di/dt$
+$v = 4\times\dfrac{3}{2} = 6$ V
+:::step Power at the end, $p = vi$
+$p = 6\times3 = 18$ W
+:::step Energy, $\tfrac12Li^2$
+$w = \tfrac12\times4\times9 = 18$ J
+:::answer
+$\ans{6\ \text{V},\ 18\ \text{W},\ 18\ \text{J}}$. Check by area: power rises in a straight line from 0 to 18 W over 2 s, so the area is $\tfrac12\times2\times18 = 18$ J ✓.
+```
+
+```example Source with a load line
+:::given
+A source has $\given{V_{oc} = 24\ \text{V}}$ and $\given{I_{sc} = 8\ \text{A}}$. It feeds $\given{R_L = 3\ \Omega}$.
+:::find
+The load current and the load power.
+:::step Internal resistance
+$r = 24/8 = 3$ Ω
+:::step Operating point
+$I = 24/(3 + 3) = 4$ A
+:::step Load power
+$P = 4^2\times3 = 48$ W
+:::answer
+$\ans{4\ \text{A},\ 48\ \text{W}}$. Here $R_L = r$, so this is the maximum: $E^2/4r = 576/12 = 48$ W ✓.
+```
+
+```example A capacitor at DC
+:::given
+A $\given{10\ \mu\text{F}}$ capacitor in parallel with $\given{2\ \text{k}\Omega}$ is fed by a $\given{5\ \text{mA}}$ current source, long after switch-on.
+:::find
+The capacitor voltage and its stored energy.
+:::step DC steady state: the capacitor is open, all current goes through R
+$v = 5\ \text{mA}\times2\ \text{k}\Omega = 10$ V
+:::step Energy
+$w = \tfrac12\times10\times10^{-6}\times100$
+:::answer
+$\ans{10\ \text{V},\ 0.5\ \text{mJ}}$. Units trick: mA × kΩ = V.
+```
 
 ## Working without a calculator
 
@@ -1391,7 +5110,20 @@ Often one rough estimate is enough. If the options are 4.05, 6.02, 7.67 and 8.35
 
 ### 2. Test the options instead of solving
 
-For a quadratic or a non-linear element, put each option back into the equation. One option usually fits in a few seconds. Example: $V = 3 - 2I$ and $V = I^2$. Try $I = 1$: $3 - 2 = 1 = 1^2$ ✔.
+For a quadratic or a non-linear element, put each option back into the equation. One option usually fits in a few seconds.
+
+```example Testing options on a non-linear element
+:::given
+A source $\given{V = 3 - 2I}$ feeds an element with $\given{V = I^2}$. Options for $I$: 0.5 A, 1 A, 1.5 A, 3 A.
+:::find
+The current.
+:::step Try $I = 1$ in the source
+$V = 3 - 2 = 1$
+:::step Same $I$ in the element
+$V = 1^2 = 1$ ✓
+:::answer
+$\ans{I = 1\ \text{A}}$, found without solving the quadratic.
+```
 
 ### 3. Use ratios, not full values
 
@@ -1434,7 +5166,105 @@ Write the numbers in these units and the powers of ten disappear.
 - **Units:** energy must come out in joules, power in watts. An option with the wrong units is wrong.
 - **Limits:** if $R \to 0$ or $R \to \infty$, does your answer behave sensibly?
 - **Sign:** decide the sign from the physics (absorbing or delivering, rising or falling) before doing any arithmetic.
+
+## How the exam asks it
+
+Questions from this chapter are short and usually test one idea each: a sign, a definition, a stored or lost energy, a connection rule, or one KCL/KVL equation. Read every option before you calculate.
+
+**Typical GATE-style question:** A 2 µF capacitor is charged to 100 V. The energy stored is (A) 0.01 J (B) 0.02 J (C) 0.1 J (D) 0.2 J. Answer: (A), $\tfrac12\times2\times10^{-6}\times100^2 = 0.01$ J.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec1-chapter-summary') AND cs.slug = 'main'), 'c1-chapter-map', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 300">
+<text x="345.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">How the chapter fits together</text>
+<rect x="20.0" y="40.0" width="190.0" height="60.0" rx="6" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.15"/>
+<text x="115.0" y="55.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">charge q</text>
+<text x="115.0" y="70.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">current i = dq/dt</text>
+<text x="115.0" y="85.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">voltage v = dw/dq</text>
+<rect x="250.0" y="40.0" width="190.0" height="60.0" rx="6" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.15"/>
+<text x="345.0" y="55.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">power p = v i</text>
+<text x="345.0" y="70.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">energy w = ∫ p dt</text>
+<text x="345.0" y="85.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">passive sign convention</text>
+<rect x="480.0" y="40.0" width="190.0" height="60.0" rx="6" stroke="#8e4ec6" stroke-width="1.6" fill="#8e4ec6" fill-opacity="0.15"/>
+<text x="575.0" y="55.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">kinds of elements:</text>
+<text x="575.0" y="70.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">linear, bilateral,</text>
+<text x="575.0" y="85.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">active, passive</text>
+<rect x="20.0" y="140.0" width="190.0" height="75.0" rx="6" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.15"/>
+<text x="115.0" y="162.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">element rules:</text>
+<text x="115.0" y="177.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">v = Ri,  i = C dv/dt,</text>
+<text x="115.0" y="192.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">v = L di/dt,  v2 = M di1/dt</text>
+<rect x="250.0" y="140.0" width="190.0" height="75.0" rx="6" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.15"/>
+<text x="345.0" y="162.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">sources:</text>
+<text x="345.0" y="177.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">independent V and I,</text>
+<text x="345.0" y="192.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">practical, dependent</text>
+<rect x="480.0" y="140.0" width="190.0" height="75.0" rx="6" stroke="#0f9d9a" stroke-width="1.6" fill="#0f9d9a" fill-opacity="0.15"/>
+<text x="575.0" y="162.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">connection rules:</text>
+<text x="575.0" y="177.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">KCL (charge),</text>
+<text x="575.0" y="192.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">KVL (energy)</text>
+<line x1="212.0" y1="70.0" x2="240.0" y2="70.0" stroke="currentColor" stroke-width="1.6"/><polygon points="248.0,70.0 240.0,73.6 240.0,66.4" fill="currentColor"/><line x1="442.0" y1="70.0" x2="470.0" y2="70.0" stroke="currentColor" stroke-width="1.6"/><polygon points="478.0,70.0 470.0,73.6 470.0,66.4" fill="currentColor"/>
+<polyline points="575.0,102.0 575.0,120.0 115.0,120.0 115.0,128.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><line x1="115.0" y1="127.0" x2="115.0" y2="130.0" stroke="currentColor" stroke-width="1.6"/><polygon points="115.0,138.0 111.4,130.0 118.6,130.0" fill="currentColor"/>
+<line x1="212.0" y1="177.0" x2="240.0" y2="177.0" stroke="currentColor" stroke-width="1.6"/><polygon points="248.0,177.0 240.0,180.6 240.0,173.4" fill="currentColor"/><line x1="442.0" y1="177.0" x2="470.0" y2="177.0" stroke="currentColor" stroke-width="1.6"/><polygon points="478.0,177.0 470.0,180.6 470.0,173.4" fill="currentColor"/>
+<rect x="20.0" y="240.0" width="650.0" height="45.0" rx="8" stroke="#8e4ec6" stroke-width="1.6" fill="#8e4ec6" fill-opacity="0.08"/>
+<text x="345.0" y="258.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="600">element rules + source rules + KCL + KVL = enough equations to solve ANY circuit</text>
+<text x="345.0" y="276.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">(Chapters 2–3 turn this into nodal and mesh analysis)</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec1-chapter-summary') AND cs.slug = 'main'), 'c1-summary-elements', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 265">
+<text x="345.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">R, L and C on one page</text>
+<rect x="15.0" y="35.0" width="210.0" height="190.0" rx="8" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.06"/>
+<text x="120.0" y="56.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="700">Resistor</text>
+<polyline points="70.0,90.0 90.0,90.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="90.0,90.0 95.0,96.0 100.0,84.0 105.0,96.0 110.0,84.0 115.0,96.0 120.0,84.0 125.0,96.0 130.0,84.0 135.0,96.0 140.0,84.0 145.0,96.0 150.0,90.0" fill="none" stroke="#d9822b" stroke-width="1.6" stroke-linejoin="round"/><polyline points="150.0,90.0 170.0,90.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="120.0" y="128.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="600">v = R i</text>
+<text x="120.0" y="152.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">uses energy: p = i²R</text>
+<text x="120.0" y="176.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">DC: just R</text>
+<text x="120.0" y="200.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">nothing stored</text>
+<rect x="240.0" y="35.0" width="210.0" height="190.0" rx="8" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.06"/>
+<text x="345.0" y="56.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">Capacitor</text>
+<polyline points="295.0,90.0 339.0,90.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><line x1="339.0" y1="76.0" x2="339.0" y2="104.0" stroke="#2f6bff" stroke-width="2"/><line x1="351.0" y1="76.0" x2="351.0" y2="104.0" stroke="#2f6bff" stroke-width="2"/><polyline points="351.0,90.0 395.0,90.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="345.0" y="128.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">i = C dv/dt</text>
+<text x="345.0" y="152.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">stores ½ C v²</text>
+<text x="345.0" y="176.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">DC steady state: OPEN</text>
+<text x="345.0" y="200.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">v cannot jump</text>
+<rect x="465.0" y="35.0" width="210.0" height="190.0" rx="8" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.06"/>
+<text x="570.0" y="56.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">Inductor</text>
+<polyline points="520.0,90.0 540.0,90.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M 540.0 90.0 a 7.5 7.5 0 0 1 15.0 0 a 7.5 7.5 0 0 1 15.0 0 a 7.5 7.5 0 0 1 15.0 0 a 7.5 7.5 0 0 1 15.0 0 " stroke="#1f9d55" stroke-width="1.6" fill="none"/><polyline points="600.0,90.0 620.0,90.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="570.0" y="128.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">v = L di/dt</text>
+<text x="570.0" y="152.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">stores ½ L i²</text>
+<text x="570.0" y="176.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">DC steady state: SHORT</text>
+<text x="570.0" y="200.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">i cannot jump</text>
+<text x="345.0" y="250.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">Capacitor and inductor are duals: swap v with i and C with L, and one rule turns into the other.</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec1-chapter-summary') AND cs.slug = 'main'), 'c1-summary-sources', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 260">
+<text x="345.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">The source graphs side by side (V up, I across; I out of the + end)</text>
+<line x1="50.0" y1="160.0" x2="200.0" y2="160.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="202.0,160.0 196.0,157.0 196.0,163.0" fill="currentColor"/>
+<line x1="50.0" y1="160.0" x2="50.0" y2="42.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="50.0,40.0 47.0,46.0 53.0,46.0" fill="currentColor"/>
+<text x="200.0" y="190.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">I</text>
+<text x="56.0" y="42.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">V</text>
+<polyline points="50.0,85.0 177.3,85.0" fill="none" stroke="#2f6bff" stroke-width="2.8" stroke-linejoin="round"/>
+<text x="120.0" y="200.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">ideal voltage source</text>
+<text x="120.0" y="216.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">horizontal: V fixed</text>
+<line x1="280.0" y1="160.0" x2="430.0" y2="160.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="432.0,160.0 426.0,157.0 426.0,163.0" fill="currentColor"/>
+<line x1="280.0" y1="160.0" x2="280.0" y2="42.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="280.0,40.0 277.0,46.0 283.0,46.0" fill="currentColor"/>
+<text x="430.0" y="190.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">I</text>
+<text x="286.0" y="42.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">V</text>
+<polyline points="359.5,160.0 359.5,60.0" fill="none" stroke="#e5484d" stroke-width="2.8" stroke-linejoin="round"/>
+<text x="350.0" y="200.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">ideal current source</text>
+<text x="350.0" y="216.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">vertical: I fixed</text>
+<line x1="510.0" y1="160.0" x2="660.0" y2="160.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="662.0,160.0 656.0,157.0 656.0,163.0" fill="currentColor"/>
+<line x1="510.0" y1="160.0" x2="510.0" y2="42.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="510.0,40.0 507.0,46.0 513.0,46.0" fill="currentColor"/>
+<text x="660.0" y="190.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">I</text>
+<text x="516.0" y="42.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">V</text>
+<polyline points="510.0,75.0 618.2,160.0" fill="none" stroke="#8e4ec6" stroke-width="2.8" stroke-linejoin="round"/>
+<text x="580.0" y="200.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="600">practical source</text>
+<text x="580.0" y="216.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">V = E − I r</text>
+<text x="345.0" y="246.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">The practical line meets the axes at Voc = E and Isc = E / r; its slope is −r.</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec2-kirchhoffs-laws'), 1, 'Kirchhoff''s laws in full', '## What this chapter does
 
 Chapter 1 gave the rule of each element ($v = iR$, $i = C\,dv/dt$, $v = L\,di/dt$, sources) and a first look at Kirchhoff''s laws. In this chapter we use the two laws fully and learn the quick methods that turn a big network into a small one: series and parallel, voltage and current dividers, source conversion, star–delta, bridges, symmetry and ladders. Most APSC circuit questions are solved with exactly these tools, in under a minute, without a calculator.

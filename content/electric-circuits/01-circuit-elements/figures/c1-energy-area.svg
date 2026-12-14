@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="650" viewBox="0 0 650 220">
+<line x1="60.0" y1="180.0" x2="510.0" y2="180.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="512.0,180.0 506.0,177.0 506.0,183.0" fill="currentColor"/>
+<line x1="60.0" y1="180.0" x2="60.0" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="60.0,30.0 57.0,36.0 63.0,36.0" fill="currentColor"/>
+<text x="510.0" y="210.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">t (s)</text>
+<text x="66.0" y="32.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">p (W)</text>
+<polygon points="60.0,180.0 189.4,75.0 189.4,180.0" stroke="#d9822b" stroke-width="0" fill="#d9822b" fill-opacity="0.22"/>
+<polygon points="189.4,180.0 189.4,75.0 448.2,75.0 448.2,180.0" stroke="#2f6bff" stroke-width="0" fill="#2f6bff" fill-opacity="0.22"/>
+<polyline points="60.0,180.0 189.4,75.0 448.2,75.0 448.2,180.0 487.1,180.0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="189.4" y1="177.0" x2="189.4" y2="183.0" stroke="currentColor" stroke-width="1.2"/><text x="189.4" y="194.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">10</text><line x1="448.2" y1="177.0" x2="448.2" y2="183.0" stroke="currentColor" stroke-width="1.2"/><text x="448.2" y="194.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">30</text><line x1="57.0" y1="75.0" x2="63.0" y2="75.0" stroke="currentColor" stroke-width="1.2"/><text x="54.0" y="75.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">60</text>
+<text x="148.0" y="155.5" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">½×10×60</text>
+<text x="148.0" y="170.5" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">= 300 J</text>
+<text x="318.8" y="127.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">60 × 20</text>
+<text x="318.8" y="142.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">= 1200 J</text>
+<text x="560.0" y="80.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">energy =</text>
+<text x="560.0" y="98.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">area under</text>
+<text x="560.0" y="116.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">the p-t graph</text>
+<text x="560.0" y="146.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="600">= 1500 J</text>
+</svg>

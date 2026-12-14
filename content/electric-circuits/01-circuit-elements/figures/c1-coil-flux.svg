@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 250">
+<text x="190.0" y="14.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">A coil: current makes flux, flux links the turns</text>
+<ellipse cx="190" cy="97" rx="150" ry="28" stroke="#1f9d55" stroke-width="1.4" fill="none" stroke-dasharray="6 4"/>
+<ellipse cx="190" cy="153" rx="150" ry="28" stroke="#1f9d55" stroke-width="1.4" fill="none" stroke-dasharray="6 4"/>
+<ellipse cx="190" cy="81" rx="168" ry="44" stroke="#1f9d55" stroke-width="1.4" fill="none" stroke-dasharray="6 4"/>
+<ellipse cx="190" cy="169" rx="168" ry="44" stroke="#1f9d55" stroke-width="1.4" fill="none" stroke-dasharray="6 4"/>
+<line x1="30.0" y1="125.0" x2="350.0" y2="125.0" stroke="#1f9d55" stroke-width="1.6" stroke-dasharray="6 4"/>
+<ellipse cx="120" cy="125" rx="9" ry="30" stroke="#d9822b" stroke-width="2.4" fill="none"/>
+<ellipse cx="148" cy="125" rx="9" ry="30" stroke="#d9822b" stroke-width="2.4" fill="none"/>
+<ellipse cx="176" cy="125" rx="9" ry="30" stroke="#d9822b" stroke-width="2.4" fill="none"/>
+<ellipse cx="204" cy="125" rx="9" ry="30" stroke="#d9822b" stroke-width="2.4" fill="none"/>
+<ellipse cx="232" cy="125" rx="9" ry="30" stroke="#d9822b" stroke-width="2.4" fill="none"/>
+<ellipse cx="260" cy="125" rx="9" ry="30" stroke="#d9822b" stroke-width="2.4" fill="none"/>
+<polyline points="92.0,155.0 70.0,155.0 70.0,183.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="268.0,95.0 290.0,95.0 290.0,67.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="70.0,178.5 65.0,167.5 75.0,167.5" fill="#e5484d"/>
+<text x="80.0" y="173.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">i</text>
+<line x1="350.0" y1="125.0" x2="363.0" y2="125.0" stroke="#1f9d55" stroke-width="2"/><polygon points="372.0,125.0 363.0,129.1 363.0,121.0" fill="#1f9d55"/>
+<text x="376.0" y="125.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">flux φ</text>
+<text x="190.0" y="232.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="600">N turns, each linked by φ:  λ = N φ = L i</text>
+<text x="560.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Like a flywheel</text>
+<circle cx="560.0" cy="110.0" r="50.0" stroke="currentColor" stroke-width="2.2" fill="#8a8f98" fill-opacity="0.15"/><circle cx="560.0" cy="110.0" r="8.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<path d="M 595 60 A 62 62 0 0 1 620 100" stroke="#2f6bff" stroke-width="2" fill="none"/>
+<polygon points="620.0,102.0 616.0,94.0 624.0,94.0" fill="#2f6bff"/>
+<text x="560.0" y="182.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">current is like its speed:</text>
+<text x="560.0" y="196.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">it cannot change suddenly;</text>
+<text x="560.0" y="210.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">a push (voltage) is needed</text>
+<text x="560.0" y="224.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">only to CHANGE it</text>
+</svg>

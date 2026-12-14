@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 245">
+<text x="170.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">A capacitor: two plates, an insulator between</text>
+<rect x="90.0" y="64.0" width="160.0" height="6.0" rx="0" stroke="#e5484d" stroke-width="1.2" fill="#e5484d" fill-opacity="0.5"/><rect x="90.0" y="140.0" width="160.0" height="6.0" rx="0" stroke="#2f6bff" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.5"/>
+<rect x="90.0" y="70.0" width="160.0" height="70.0" rx="0" stroke="#8a8f98" stroke-width="0.6" fill="#8a8f98" fill-opacity="0.1"/>
+<text x="170.0" y="105.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">dielectric (insulator)</text>
+<text x="100.0" y="54.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text><text x="100.0" y="160.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="125.0" y="54.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text><text x="125.0" y="160.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="150.0" y="54.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text><text x="150.0" y="160.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="192.0" y="54.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text><text x="192.0" y="160.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="217.0" y="54.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text><text x="217.0" y="160.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="242.0" y="54.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text><text x="242.0" y="160.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="262.0" y="66.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="600">+q</text>
+<text x="262.0" y="144.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="600">−q</text>
+<polyline points="170.0,64.0 170.0,40.0 40.0,40.0 40.0,90.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="40.0,122.0 40.0,190.0 170.0,190.0 170.0,146.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="40.0" cy="106.0" r="15.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="40.0" y="98.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">+</text>
+<text x="40.0" y="113.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">−</text>
+<text x="61.0" y="106.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">v</text>
+<text x="170.0" y="212.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">q = C v : more voltage, more charge, in proportion</text>
+<text x="530.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Like a water tank</text>
+<polyline points="450.0,45.0 450.0,185.0 610.0,185.0 610.0,45.0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+<rect x="450.0" y="100.0" width="160.0" height="85.0" rx="0" stroke="#2f6bff" stroke-width="0" fill="#2f6bff" fill-opacity="0.22"/>
+<line x1="450.0" y1="100.0" x2="610.0" y2="100.0" stroke="#2f6bff" stroke-width="2"/>
+<line x1="628.0" y1="185.0" x2="628.0" y2="107.0" stroke="#d9822b" stroke-width="1.6"/><polygon points="628.0,100.0 631.1,107.0 624.9,107.0" fill="#d9822b"/><line x1="628.0" y1="100.0" x2="628.0" y2="178.0" stroke="#d9822b" stroke-width="1.6"/><polygon points="628.0,185.0 624.9,178.0 631.1,178.0" fill="#d9822b"/>
+<text x="636.0" y="142.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#d9822b">level = v</text>
+<text x="530.0" y="142.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">water = q</text>
+<line x1="450.0" y1="199.0" x2="603.0" y2="199.0" stroke="#1f9d55" stroke-width="1.4"/><polygon points="610.0,199.0 603.0,202.2 603.0,195.8" fill="#1f9d55"/><line x1="610.0" y1="199.0" x2="457.0" y2="199.0" stroke="#1f9d55" stroke-width="1.4"/><polygon points="450.0,199.0 457.0,195.8 457.0,202.2" fill="#1f9d55"/>
+<text x="530.0" y="213.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">floor area = C</text>
+<text x="530.0" y="232.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">water = area × level, just as q = C × v</text>
+</svg>

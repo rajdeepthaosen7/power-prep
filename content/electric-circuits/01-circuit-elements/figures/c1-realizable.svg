@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 440">
+<text x="345.0" y="14.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Same connection rules as ideal sources: find the only gain that works</text>
+<polyline points="50.0,82.0 50.0,50.0 170.0,50.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="170.0,50.0 170.0,82.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="170.0,118.0 170.0,150.0 50.0,150.0 50.0,118.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="50.0" cy="100.0" r="17.0" stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<text x="50.0" y="91.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">+</text>
+<text x="50.0" y="108.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="27.0" y="100.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">5 V</text>
+<polygon points="170.0,81.0 189.0,100.0 170.0,119.0 151.0,100.0" stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<text x="170.0" y="90.9" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">+</text>
+<text x="170.0" y="109.1" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text><text x="196.0" y="100.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">k·Vs</text>
+<text x="110.0" y="172.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">allowed</text>
+<text x="110.0" y="190.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">+ at the top on both:</text>
+<text x="110.0" y="205.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">k·5 = 5, so k = 1</text>
+<polyline points="395.0,82.0 395.0,50.0 515.0,50.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="515.0,50.0 515.0,82.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="515.0,118.0 515.0,150.0 395.0,150.0 395.0,118.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="395.0" cy="100.0" r="17.0" stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<text x="395.0" y="91.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">+</text>
+<text x="395.0" y="108.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="372.0" y="100.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">5 V</text>
+<polygon points="515.0,81.0 534.0,100.0 515.0,119.0 496.0,100.0" stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<text x="515.0" y="109.1" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">+</text>
+<text x="515.0" y="90.9" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text><text x="541.0" y="100.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">k·Vs</text>
+<text x="455.0" y="172.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">allowed</text>
+<text x="455.0" y="190.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">+ at the bottom on the diamond:</text>
+<text x="455.0" y="205.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">−k·5 = 5, so k = −1</text>
+<polyline points="50.0,292.0 50.0,260.0 170.0,260.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="170.0,260.0 170.0,292.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="170.0,328.0 170.0,360.0 50.0,360.0 50.0,328.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="50.0" cy="310.0" r="17.0" stroke="#e5484d" stroke-width="1.6" fill="none"/>
+<line x1="50.0" y1="320.2" x2="50.0" y2="306.8" stroke="#e5484d" stroke-width="1.8"/><polygon points="50.0,299.8 53.1,306.8 46.9,306.8" fill="#e5484d"/>
+<text x="27.0" y="310.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#e5484d">2 A</text>
+<polygon points="170.0,291.0 189.0,310.0 170.0,329.0 151.0,310.0" stroke="#e5484d" stroke-width="1.6" fill="none"/><line x1="170.0" y1="321.4" x2="170.0" y2="305.6" stroke="#e5484d" stroke-width="1.8"/><polygon points="170.0,298.6 173.2,305.6 166.8,305.6" fill="#e5484d"/><text x="196.0" y="310.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">β·Is</text>
+<text x="110.0" y="382.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">allowed</text>
+<text x="110.0" y="400.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">both arrows up: one loop current</text>
+<text x="110.0" y="415.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">goes up one and down the other: β = −1</text>
+<polyline points="395.0,292.0 395.0,260.0 515.0,260.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="515.0,260.0 515.0,292.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="515.0,328.0 515.0,360.0 395.0,360.0 395.0,328.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="395.0" cy="310.0" r="17.0" stroke="#e5484d" stroke-width="1.6" fill="none"/>
+<line x1="395.0" y1="320.2" x2="395.0" y2="306.8" stroke="#e5484d" stroke-width="1.8"/><polygon points="395.0,299.8 398.1,306.8 391.9,306.8" fill="#e5484d"/>
+<text x="372.0" y="310.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#e5484d">2 A</text>
+<polygon points="515.0,291.0 534.0,310.0 515.0,329.0 496.0,310.0" stroke="#e5484d" stroke-width="1.6" fill="none"/><line x1="515.0" y1="298.6" x2="515.0" y2="314.4" stroke="#e5484d" stroke-width="1.8"/><polygon points="515.0,321.4 511.9,314.4 518.1,314.4" fill="#e5484d"/><text x="541.0" y="310.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">β·Is</text>
+<text x="455.0" y="382.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">allowed</text>
+<text x="455.0" y="400.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">arrows opposite: they agree</text>
+<text x="455.0" y="415.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">round the loop, so β = +1</text>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 212">
+<text x="345.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Why R = ρ l / A: build a long or a thick wire from equal pieces</text>
+<rect x="40.0" y="77.0" width="120.0" height="26.0" rx="3" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.18"/>
+<text x="100.0" y="90.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">R</text>
+<text x="100.0" y="60.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">length l, area A</text>
+<text x="100.0" y="125.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">one piece: R</text>
+<rect x="240.0" y="77.0" width="120.0" height="26.0" rx="3" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.18"/>
+<text x="300.0" y="90.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">R</text><rect x="360.0" y="77.0" width="120.0" height="26.0" rx="3" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.18"/>
+<text x="420.0" y="90.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">R</text>
+<text x="360.0" y="60.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">length 2l: the current goes through both</text>
+<text x="360.0" y="125.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="600">series: R + R = 2R</text>
+<line x1="220.0" y1="90.0" x2="231.0" y2="90.0" stroke="#e5484d" stroke-width="1.8"/><polygon points="238.0,90.0 231.0,93.2 231.0,86.8" fill="#e5484d"/>
+<rect x="535.0" y="67.0" width="120.0" height="22.0" rx="3" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.18"/>
+<text x="595.0" y="78.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">R</text><rect x="535.0" y="91.0" width="120.0" height="22.0" rx="3" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.18"/>
+<text x="595.0" y="102.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">R</text>
+<text x="595.0" y="52.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">area 2A: side by side</text>
+<text x="595.0" y="135.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">parallel: R/2</text>
+<line x1="513.0" y1="90.0" x2="526.0" y2="90.0" stroke="#e5484d" stroke-width="1.8"/><polygon points="533.0,90.0 526.0,93.2 526.0,86.8" fill="#e5484d"/>
+<text x="345.0" y="175.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Double the length: double R.     Double the area: half R.     So R grows as l and falls as A:</text>
+<text x="345.0" y="197.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="600">R = ρ l / A,  where ρ (resistivity, Ω·m) depends only on the material</text>
+</svg>
