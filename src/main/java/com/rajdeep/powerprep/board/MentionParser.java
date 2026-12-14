@@ -9,7 +9,7 @@ import java.util.regex.Pattern;
 
 /**
  * Finds GitLab-style references in a card's text or a comment: {@code #12} (card), {@code C14 T57 Q482 M8} (chapter,
- * topic, question, mock), {@code ~Weak} or {@code ~"Two words"} (label) and {@code %APGCL} (milestone).
+ * topic, question, mock), {@code ~Weak}, {@code ~topic::Machines} or {@code ~"Two words"} (label) and {@code %APGCL} (milestone).
  * Text inside code (`like this` or a ``` block) is skipped, as GitLab does.
  */
 public final class MentionParser {
@@ -33,7 +33,7 @@ public final class MentionParser {
         "(?<![\\w#~%/&])#(?<card>[1-9][0-9]{0,8})\\b"
             + "|(?<![\\w/#])(?<item>[CTQM][1-9][0-9]{0,8})\\b"
             + "|(?<![\\w~])~\"(?<qlabel>[^\"\\n]{1,40})\""
-            + "|(?<![\\w~])~(?<label>[A-Za-z0-9][A-Za-z0-9_-]{0,39})"
+            + "|(?<![\\w~])~(?<label>[A-Za-z0-9][A-Za-z0-9_-]{0,39}(?:::[A-Za-z0-9][A-Za-z0-9_-]{0,37})*)"
             + "|(?<![\\w%])%(?<ms>[A-Za-z0-9][A-Za-z0-9_-]{0,23})\\b");
 
     private MentionParser() {}

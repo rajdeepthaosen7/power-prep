@@ -97,6 +97,24 @@ public class BoardController {
         board.deleteLabel(user.requireId(), id);
     }
 
+    @PostMapping("/statuses")
+    @ResponseStatus(HttpStatus.CREATED)
+    public List<BoardView.Status> addStatus(@RequestBody BoardRequests.StatusBody body, CurrentUser user) {
+        return board.addStatus(user.requireId(), body);
+    }
+
+    /** Returns every status, since a change can reorder them or move the default. */
+    @PatchMapping("/statuses/{id}")
+    public List<BoardView.Status> changeStatus(@PathVariable long id, @RequestBody BoardRequests.StatusBody body, CurrentUser user) {
+        return board.changeStatus(user.requireId(), id, body);
+    }
+
+    /** Its cards move to {@code moveTo}, or to its category's default status. */
+    @DeleteMapping("/statuses/{id}")
+    public List<BoardView.Status> deleteStatus(@PathVariable long id, @RequestParam(required = false) Long moveTo, CurrentUser user) {
+        return board.deleteStatus(user.requireId(), id, moveTo);
+    }
+
     @PostMapping("/milestones")
     @ResponseStatus(HttpStatus.CREATED)
     public BoardView.Milestone addMilestone(@RequestBody BoardRequests.MilestoneBody body, CurrentUser user) {

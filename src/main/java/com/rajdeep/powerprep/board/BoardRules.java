@@ -34,6 +34,18 @@ public final class BoardRules {
 
     private BoardRules() {}
 
+    /** A category's name in plain words, for messages. */
+    static String categoryName(String category) {
+        return switch (category) {
+            case "BACKLOG" -> "Backlog";
+            case "TODO" -> "To do";
+            case "DOING" -> "Doing";
+            case "REVISING" -> "Revising";
+            case "DONE" -> "Done";
+            default -> category;
+        };
+    }
+
     /** The Monday of the week that holds {@code day}: iterations run Monday to Sunday. */
     public static LocalDate weekOf(LocalDate day) {
         return day.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY));
@@ -77,8 +89,22 @@ public final class BoardRules {
         return PAPER_1;
     }
 
-    /** Which default milestone a subject's chapter card gets: GATE for maths, APGCL for the rest. */
-    static String milestoneFor(String subjectSlug) {
-        return MATHS_SLUG.equals(subjectSlug) ? "GATE" : "APGCL";
+    /**
+     * Which default exams a subject's chapter card counts for: GATE for maths, APGCL for GS, and APGCL, BHEL and
+     * GATE for an electrical subject (GATE EE covers the same subjects). The first is the card's main exam.
+     */
+    static List<String> milestonesFor(String subjectSlug) {
+        if (MATHS_SLUG.equals(subjectSlug)) return List.of("GATE");
+        if (GS_SLUG.equals(subjectSlug)) return List.of("APGCL");
+        return List.of("APGCL", "BHEL", "GATE");
+    }
+
+    /**
+     * A scoped label's scope, as in GitLab: the part before the last {@code ::} ("topic::Machines" → "topic"), or
+     * null for a plain label. A card keeps only one label of each scope.
+     */
+    static String scopeOf(String labelName) {
+        int i = labelName == null ? -1 : labelName.lastIndexOf("::");
+        return i <= 0 ? null : labelName.substring(0, i).toLowerCase();
     }
 }

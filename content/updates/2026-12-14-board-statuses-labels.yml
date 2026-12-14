@@ -1,0 +1,10 @@
+title: Board statuses, labels and exams you can change
+lines:
+  - "A card can now count for more than one exam. Electrical chapter cards count for APGCL, BHEL and GATE, maths for GATE, GS for APGCL."
+  - "Statuses (board columns) can be renamed, coloured, reordered and added. Studied chapters still move to Revising and passed Mixed mocks to Done by themselves."
+  - "Labels get a description, any colour, a star for priority and an archive. Two-part labels like topic::Machines work like GitLab's scoped labels."
+links:
+  - page: /board
+    label: Study board
+prs: [78]
+web_prs: []

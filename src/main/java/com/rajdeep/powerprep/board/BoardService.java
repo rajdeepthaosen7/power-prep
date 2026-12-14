@@ -35,6 +35,7 @@ import org.springframework.transaction.annotation.Transactional;
 public class BoardService {
     private static final Pattern MILESTONE_CODE = Pattern.compile("[A-Za-z0-9_-]{1,24}");
     private static final List<String> COLORS = List.of("gray", "red", "orange", "amber", "green", "teal", "blue", "purple", "pink");
+    private static final Pattern HEX_COLOR = Pattern.compile("#[0-9a-f]{6}");
     private static final int MAX_BODY = 20_000;
 
     private final BoardRepository repo;
@@ -55,7 +56,8 @@ public class BoardService {
     public BoardView.Board board(long uid) {
         LocalDate today = today();
         sync(uid, today);
-        return new BoardView.Board(today, BoardRules.weekOf(today), repo.cards(uid), repo.labels(uid), repo.milestones(uid, today));
+        return new BoardView.Board(today, BoardRules.weekOf(today), repo.cards(uid), repo.labels(uid),
+            repo.milestones(uid, today), repo.statuses(uid));
     }
 
     /** Brings the board up to date: first-open setup, new chapter cards, cards that move by themselves, carry-over. */
@@ -67,6 +69,7 @@ public class BoardService {
             for (BoardRules.DefaultMilestone m : BoardRules.DEFAULT_MILESTONES) repo.insertMilestone(uid, m.code(), m.title(), m.due());
             for (List<String> l : BoardRules.DEFAULT_LABELS) repo.insertLabel(uid, l.get(0), l.get(1));
         }
+        if (todo.empty() || todo.statuses()) repo.insertDefaultStatuses(uid);
         if (todo.chapters()) repo.addChapterCards(uid, today, nextDue(uid, today));
         if (todo.studied() || todo.chapters()) repo.moveStudiedChapters(uid);
         if (todo.mixed() || todo.chapters()) repo.moveMixedPassed(uid);
@@ -152,21 +155,25 @@ public class BoardService {
         sync(uid, today);
         String title = title(req.title());
         String body = body(req.body());
-        String state = req.state() == null ? "TODO" : state(req.state());
+        BoardRepository.StatusRow status = req.status() != null ? status(uid, req.status())
+            : defaultStatus(uid, req.state() == null ? "TODO" : state(req.state()));
+        String state = status.category();
         int weight = req.weight() == null ? 1 : weight(req.weight());
         LocalDate iteration = blank(req.iteration()) ? null : BoardRules.weekOf(date(req.iteration(), "iteration"));
-        BoardRepository.MilestoneRow ms = blank(req.milestone()) ? null : milestone(uid, req.milestone());
+        List<BoardRepository.MilestoneRow> mss = milestonesOf(uid, req.milestones(), req.milestone());
+        LocalDate examDue = mss.stream().map(BoardRepository.MilestoneRow::dueDate).min(LocalDate::compareTo).orElse(null);
         LocalDate due = blank(req.dueDate()) ? null : date(req.dueDate(), "dueDate");
         Item item = blank(req.item()) ? new Item(null, null) : item(req.item());
         List<BoardRepository.LabelRow> labels = labels(uid, req.labels());
         boolean weak = labels.stream().anyMatch(l -> l.name().equalsIgnoreCase(BoardRules.WEAK));
         String priority = req.priority() != null ? priority(req.priority())
-            : BoardRules.startPriority(ms == null ? null : ms.dueDate(), nextDue(uid, today), today, weak);
+            : BoardRules.startPriority(examDue, nextDue(uid, today), today, weak);
         int num = repo.nextNum(uid);
-        long id = repo.insertCard(uid, num, title, body, state, priority, weight, iteration,
-            ms == null ? null : ms.id(), due, item.code(), item.testId());
+        long id = repo.insertCard(uid, num, title, body, state, priority, weight, iteration, due, item.code(), item.testId(),
+            status.id());
         for (BoardRepository.LabelRow l : labels) repo.setLabel(id, l.id(), true);
-        repo.event(id, "CREATED", null, state, false, null);
+        for (BoardRepository.MilestoneRow m : mss) repo.setMilestone(id, m.id(), true);
+        repo.event(id, "CREATED", null, status.name(), false, null);
         mentions(uid, id, num, null, body);
         return detail(uid, num);
     }
@@ -179,13 +186,17 @@ public class BoardService {
         BoardRepository.CardRow old = row(uid, num);
         String title = req.title() == null ? old.title() : title(req.title());
         String body = req.body() == null ? old.bodyMd() : body(req.body());
-        String state = req.state() == null ? old.state() : state(req.state());
+        BoardRepository.StatusRow oldStatus = old.statusId() == null ? null : statusOrNull(uid, old.statusId());
+        BoardRepository.StatusRow status = oldStatus;
+        if (req.status() != null) status = status(uid, req.status());
+        else if (req.state() != null && (oldStatus == null || !oldStatus.category().equals(state(req.state()))))
+            status = defaultStatus(uid, state(req.state()));
+        if (status == null) status = defaultStatus(uid, old.state());
+        String state = status.category();
         String priority = req.priority() == null ? old.priority() : priority(req.priority());
         int weight = req.weight() == null ? old.weight() : weight(req.weight());
         LocalDate iteration = req.iteration() == null ? old.iteration()
             : blank(req.iteration()) ? null : BoardRules.weekOf(date(req.iteration(), "iteration"));
-        Long msId = old.milestoneId();
-        if (req.milestone() != null) msId = blank(req.milestone()) ? null : milestone(uid, req.milestone()).id();
         LocalDate due = req.dueDate() == null ? old.dueDate() : blank(req.dueDate()) ? null : date(req.dueDate(), "dueDate");
         String itemCode = old.itemCode();
         Integer testId = old.testId();
@@ -196,16 +207,25 @@ public class BoardService {
             testId = it.testId();
         }
         repo.updateCard(new BoardRepository.CardRow(old.id(), num, title, body, state, priority, weight, iteration,
-            msId, due, itemCode, old.chapterId(), testId));
+            due, itemCode, old.chapterId(), testId, status.id()));
 
         long id = old.id();
         if (!title.equals(old.title())) repo.event(id, "TITLE", old.title(), title, false, null);
         if (!Objects.equals(body, old.bodyMd())) repo.event(id, "BODY", null, null, false, null);
-        if (!state.equals(old.state())) repo.event(id, "STATE", old.state(), state, false, null);
+        if (!Objects.equals(status.id(), old.statusId()))
+            repo.event(id, "STATUS", oldStatus == null ? null : oldStatus.name(), status.name(), false, null);
         if (!priority.equals(old.priority())) repo.event(id, "PRIORITY", old.priority(), priority, false, null);
         if (weight != old.weight()) repo.event(id, "WEIGHT", String.valueOf(old.weight()), String.valueOf(weight), false, null);
         if (!Objects.equals(iteration, old.iteration())) repo.event(id, "ITERATION", str(old.iteration()), str(iteration), false, null);
-        if (!Objects.equals(msId, old.milestoneId())) repo.event(id, "MILESTONE", msCode(uid, old.milestoneId()), msCode(uid, msId), false, null);
+        if (req.milestones() != null || req.milestone() != null) {
+            Set<Long> now = new LinkedHashSet<>();
+            milestonesOf(uid, req.milestones(), req.milestone()).forEach(m -> now.add(m.id()));
+            Set<Long> before = new LinkedHashSet<>(repo.milestoneIdsOf(id));
+            Map<Long, String> codes = new HashMap<>();
+            repo.milestoneRows(uid).forEach(m -> codes.put(m.id(), m.code()));
+            for (Long m : before) if (!now.contains(m)) { repo.setMilestone(id, m, false); repo.event(id, "MILESTONE", codes.get(m), null, false, null); }
+            for (Long m : now) if (!before.contains(m)) { repo.setMilestone(id, m, true); repo.event(id, "MILESTONE", null, codes.get(m), false, null); }
+        }
         if (!Objects.equals(due, old.dueDate())) repo.event(id, "DUE", str(old.dueDate()), str(due), false, null);
         if (!Objects.equals(itemCode, old.itemCode())) repo.event(id, "ITEM", old.itemCode(), itemCode, false, null);
         if (req.labels() != null) {
@@ -310,7 +330,9 @@ public class BoardService {
         String name = labelName(req.name());
         if (repo.labelNameTaken(uid, name, 0)) throw new ConflictException("you already have a label called " + name);
         long id = repo.insertLabel(uid, name, color(req.color()));
-        return repo.labels(uid).stream().filter(l -> l.id() == id).findFirst().orElseThrow();
+        repo.updateLabel(id, name, color(req.color()), description(req.description()), Boolean.TRUE.equals(req.archived()));
+        if (Boolean.TRUE.equals(req.starred()) || req.priority() != null) reorder(uid, id, true, req.priority());
+        return label(uid, id);
     }
 
     @Transactional
@@ -319,9 +341,15 @@ public class BoardService {
         BoardRepository.LabelRow l = repo.labelRow(uid, id).orElseThrow(() -> new NotFoundException("label not found"));
         String name = req == null || req.name() == null ? l.name() : labelName(req.name());
         String color = req == null || req.color() == null ? l.color() : color(req.color());
+        String description = req == null || req.description() == null ? l.description() : description(req.description());
+        boolean archived = req == null || req.archived() == null ? l.archived() : req.archived();
         if (repo.labelNameTaken(uid, name, id)) throw new ConflictException("you already have a label called " + name);
-        repo.updateLabel(id, name, color);
-        return repo.labels(uid).stream().filter(x -> x.id() == id).findFirst().orElseThrow();
+        repo.updateLabel(id, name, color, description, archived);
+        if (req != null && (req.starred() != null || req.priority() != null)) {
+            boolean starred = req.starred() != null ? req.starred() : true;
+            reorder(uid, id, starred, req.priority());
+        }
+        return label(uid, id);
     }
 
     @Transactional
@@ -329,6 +357,121 @@ public class BoardService {
         repo.lock(uid);
         repo.labelRow(uid, id).orElseThrow(() -> new NotFoundException("label not found"));
         repo.deleteLabel(id);
+        reorder(uid, -1, false, null);
+    }
+
+    private BoardView.Label label(long uid, long id) {
+        return repo.labels(uid).stream().filter(x -> x.id() == id).findFirst().orElseThrow();
+    }
+
+    /**
+     * Stars or unstars a label and puts it at {@code place} in the priority order (1 first; null keeps its place,
+     * or puts a newly starred label last). The order is kept as 1, 2, 3 ... with no gaps.
+     */
+    private void reorder(long uid, long id, boolean starred, Integer place) {
+        List<Long> order = new ArrayList<>(repo.labelRows(uid).stream().filter(l -> l.priority() != null)
+            .map(BoardRepository.LabelRow::id).toList());
+        int was = order.indexOf(id);
+        if (starred) {
+            if (place != null) {
+                if (place < 1) throw new BadRequestException("priority starts at 1");
+                order.remove(id);
+                order.add(Math.min(place - 1, order.size()), id);
+            } else if (was < 0) {
+                order.add(id);
+            }
+        } else {
+            order.remove(id);
+        }
+        repo.setLabelPriorities(uid, order);
+    }
+
+    // ---- statuses ----
+
+    @Transactional
+    public List<BoardView.Status> addStatus(long uid, BoardRequests.StatusBody req) {
+        sync(uid, today());
+        if (req == null) throw new BadRequestException("send the status");
+        String name = statusName(req.name());
+        if (repo.statusRows(uid).stream().anyMatch(s -> s.name().equalsIgnoreCase(name)))
+            throw new ConflictException("you already have a status called " + name);
+        String category = req.category() == null ? "TODO" : state(req.category());
+        long id = repo.insertStatus(uid, name, color(req.color()), category, description(req.description()));
+        if (req.position() != null) place(uid, id, category, req.position());
+        if (Boolean.TRUE.equals(req.makeDefault())) repo.makeDefaultStatus(uid, id, category);
+        return repo.statuses(uid);
+    }
+
+    @Transactional
+    public List<BoardView.Status> changeStatus(long uid, long id, BoardRequests.StatusBody req) {
+        sync(uid, today());
+        if (req == null) throw new BadRequestException("send what to change");
+        BoardRepository.StatusRow s = status(uid, id);
+        String name = req.name() == null ? s.name() : statusName(req.name());
+        if (repo.statusRows(uid).stream().anyMatch(x -> x.id() != id && x.name().equalsIgnoreCase(name)))
+            throw new ConflictException("you already have a status called " + name);
+        String category = req.category() == null ? s.category() : state(req.category());
+        if (!category.equals(s.category()) && s.isDefault())
+            throw new ConflictException(s.name() + " is the default " + BoardRules.categoryName(s.category())
+                + " status. Make another status the default first, then move this one.");
+        repo.updateStatus(id, name, req.color() == null ? s.color() : color(req.color()), category,
+            req.description() == null ? s.description() : description(req.description()));
+        if (!category.equals(s.category())) {
+            repo.setCategoryOfCards(id, category);
+            place(uid, id, category, req.position() == null ? Integer.MAX_VALUE : req.position());
+            repo.orderStatuses(repo.statusRows(uid).stream().filter(x -> x.category().equals(s.category()))
+                .map(BoardRepository.StatusRow::id).toList());
+        } else if (req.position() != null) {
+            place(uid, id, category, req.position());
+        }
+        if (Boolean.TRUE.equals(req.makeDefault())) repo.makeDefaultStatus(uid, id, category);
+        return repo.statuses(uid);
+    }
+
+    @Transactional
+    public List<BoardView.Status> deleteStatus(long uid, long id, Long moveTo) {
+        sync(uid, today());
+        BoardRepository.StatusRow s = status(uid, id);
+        if (s.isDefault())
+            throw new ConflictException(s.name() + " is the default " + BoardRules.categoryName(s.category())
+                + " status. Make another status the default first, then delete this one.");
+        BoardRepository.StatusRow to = moveTo == null ? defaultStatus(uid, s.category()) : status(uid, moveTo);
+        if (to.id() == id) throw new BadRequestException("move its cards to another status");
+        repo.moveCardsToStatus(id, to.id(), to.category());
+        repo.deleteStatus(id);
+        List<Long> left = repo.statusRows(uid).stream().filter(x -> x.category().equals(s.category()))
+            .map(BoardRepository.StatusRow::id).toList();
+        repo.orderStatuses(left);
+        return repo.statuses(uid);
+    }
+
+    /** Puts a status at {@code position} among its category's statuses (0 first) and numbers them again. */
+    private void place(long uid, long id, String category, int position) {
+        List<Long> ids = new ArrayList<>(repo.statusRows(uid).stream().filter(x -> x.category().equals(category))
+            .map(BoardRepository.StatusRow::id).toList());
+        ids.remove(id);
+        ids.add(Math.max(0, Math.min(position, ids.size())), id);
+        repo.orderStatuses(ids);
+    }
+
+    private BoardRepository.StatusRow status(long uid, long id) {
+        return Optional.ofNullable(statusOrNull(uid, id)).orElseThrow(() -> new NotFoundException("status not found"));
+    }
+
+    private BoardRepository.StatusRow statusOrNull(long uid, long id) {
+        return repo.statusRows(uid).stream().filter(s -> s.id() == id).findFirst().orElse(null);
+    }
+
+    private BoardRepository.StatusRow defaultStatus(long uid, String category) {
+        return repo.statusRows(uid).stream().filter(s -> s.category().equals(category) && s.isDefault()).findFirst()
+            .orElseThrow(() -> new ConflictException("no default status for " + BoardRules.categoryName(category)));
+    }
+
+    private static String statusName(String n) {
+        if (n == null || n.isBlank()) throw new BadRequestException("a status needs a name");
+        String s = n.strip();
+        if (s.length() > 32 || s.contains("\n")) throw new BadRequestException("a status name is 1 to 32 characters");
+        return s;
     }
 
     // ---- milestones ----
@@ -449,9 +592,16 @@ public class BoardService {
             .orElseThrow(() -> new NotFoundException("milestone %" + c + " was not found"));
     }
 
-    private String msCode(long uid, Long id) {
-        if (id == null) return null;
-        return repo.milestoneRows(uid).stream().filter(m -> m.id() == id).map(BoardRepository.MilestoneRow::code).findFirst().orElse(null);
+    /** The exams a card should count for: {@code codes} when sent, else the one {@code code} ("" for none). */
+    private List<BoardRepository.MilestoneRow> milestonesOf(long uid, List<String> codes, String code) {
+        List<String> want = codes != null ? codes : blank(code) ? List.of() : List.of(code);
+        List<BoardRepository.MilestoneRow> out = new ArrayList<>();
+        for (String c : want) {
+            if (blank(c)) continue;
+            BoardRepository.MilestoneRow m = milestone(uid, c);
+            if (!out.contains(m)) out.add(m);
+        }
+        return out;
     }
 
     private List<BoardRepository.LabelRow> labels(long uid, List<String> names) {
@@ -464,7 +614,11 @@ public class BoardService {
             String key = n.trim().replaceFirst("^~", "").replaceAll("^\"|\"$", "").toLowerCase();
             BoardRepository.LabelRow l = Optional.ofNullable(byName.get(key))
                 .orElseThrow(() -> new BadRequestException("no label called " + n.trim()));
-            if (!out.contains(l)) out.add(l);
+            if (out.contains(l)) continue;
+            // A card keeps one label of each scope (topic::A and topic::B): the one named later wins.
+            String scope = BoardRules.scopeOf(l.name());
+            if (scope != null) out.removeIf(o -> scope.equals(BoardRules.scopeOf(o.name())));
+            out.add(l);
         }
         return out;
     }
@@ -510,13 +664,22 @@ public class BoardService {
         if (n == null || n.isBlank()) throw new BadRequestException("a label needs a name");
         String s = n.strip().replaceFirst("^~", "");
         if (s.isEmpty() || s.length() > 40 || s.contains("\"") || s.contains("\n")) throw new BadRequestException("a label name is 1 to 40 characters, with no quote marks");
+        if (s.startsWith("::") || s.endsWith("::")) throw new BadRequestException("a scoped label is written like topic::Machines");
+        return s;
+    }
+
+    private static String description(String d) {
+        if (d == null || d.isBlank()) return null;
+        String s = d.strip();
+        if (s.length() > 300) throw new BadRequestException("keep the description to 300 characters");
         return s;
     }
 
     private static String color(String c) {
         if (c == null || c.isBlank()) return "gray";
         String v = c.trim().toLowerCase();
-        if (!COLORS.contains(v)) throw new BadRequestException("colour must be one of " + COLORS);
+        if (!COLORS.contains(v) && !HEX_COLOR.matcher(v).matches())
+            throw new BadRequestException("colour must be one of " + COLORS + " or a code like #1f75cb");
         return v;
     }
 

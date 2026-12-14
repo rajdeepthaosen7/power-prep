@@ -35,4 +35,11 @@ class MentionParserTest {
         assertTrue(MentionParser.parse(null).isEmpty());
         assertTrue(MentionParser.parse("  ").isEmpty());
     }
+
+    @Test
+    void readsScopedLabels() {
+        List<MentionParser.Ref> refs = MentionParser.parse("Tag ~topic::Machines and ~\"exam::GATE EE\".");
+        assertEquals(List.of("~topic::Machines", "~\"exam::GATE EE\""), refs.stream().map(MentionParser.Ref::token).toList());
+        assertEquals("topic::Machines", refs.get(0).value());
+    }
 }

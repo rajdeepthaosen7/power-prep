@@ -2,7 +2,7 @@
 -- Upsert keeps the first deploy time of an entry that gives no `deployed` time.
 DELETE FROM site_update_line;
 DELETE FROM site_update_link;
-DELETE FROM site_update WHERE key NOT IN ('2026-12-12-8085-and-revision-round', '2026-12-12-apdcl-gs-2023', '2026-12-12-assam-current-affairs', '2026-12-12-duplicates-removed', '2026-12-12-gs-fact-fixes', '2026-12-12-maths-book', '2026-12-13-asked-before', '2026-12-13-control-systems-rewrite', '2026-12-13-figures-drawn', '2026-12-13-power-systems-rewrite', '2026-12-13-progress-in-profile-menu', '2026-12-13-signals-systems-rewrite', '2026-12-14-board-weeks-exams', '2026-12-14-electric-circuits-rewrite', '2026-12-14-electrical-machines-rewrite', '2026-12-14-gs-page', '2026-12-14-item-numbers', '2026-12-14-progress-tabs', '2026-12-14-study-board', '2026-12-14-whats-new');
+DELETE FROM site_update WHERE key NOT IN ('2026-12-12-8085-and-revision-round', '2026-12-12-apdcl-gs-2023', '2026-12-12-assam-current-affairs', '2026-12-12-duplicates-removed', '2026-12-12-gs-fact-fixes', '2026-12-12-maths-book', '2026-12-13-asked-before', '2026-12-13-control-systems-rewrite', '2026-12-13-figures-drawn', '2026-12-13-power-systems-rewrite', '2026-12-13-progress-in-profile-menu', '2026-12-13-signals-systems-rewrite', '2026-12-14-board-statuses-labels', '2026-12-14-board-weeks-exams', '2026-12-14-electric-circuits-rewrite', '2026-12-14-electrical-machines-rewrite', '2026-12-14-gs-page', '2026-12-14-item-numbers', '2026-12-14-progress-tabs', '2026-12-14-study-board', '2026-12-14-whats-new');
 INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-12-8085-and-revision-round', COALESCE('2026-12-12 14:10:00+05:30'::timestamptz, now()), 'New 8085 chapter and a Revision round of old GATE questions')
   ON CONFLICT (key) DO UPDATE SET title = EXCLUDED.title, published_at = COALESCE('2026-12-12 14:10:00+05:30'::timestamptz, site_update.published_at);
 INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-12-apdcl-gs-2023', COALESCE('2026-12-12 21:37:00+05:30'::timestamptz, now()), 'Paper II: all 100 APDCL GS 2023 questions')
@@ -27,6 +27,8 @@ INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-13-progress-i
   ON CONFLICT (key) DO UPDATE SET title = EXCLUDED.title, published_at = COALESCE('2026-12-13 09:26:00+05:30'::timestamptz, site_update.published_at);
 INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-13-signals-systems-rewrite', COALESCE('2026-12-13 19:46:00+05:30'::timestamptz, now()), 'Signals and Systems notes rewritten, all 7 chapters')
   ON CONFLICT (key) DO UPDATE SET title = EXCLUDED.title, published_at = COALESCE('2026-12-13 19:46:00+05:30'::timestamptz, site_update.published_at);
+INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-14-board-statuses-labels', COALESCE(NULL, now()), 'Board statuses, labels and exams you can change')
+  ON CONFLICT (key) DO UPDATE SET title = EXCLUDED.title, published_at = COALESCE(NULL, site_update.published_at);
 INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-14-board-weeks-exams', COALESCE(NULL, now()), 'Weeks and Exams on the study board')
   ON CONFLICT (key) DO UPDATE SET title = EXCLUDED.title, published_at = COALESCE(NULL, site_update.published_at);
 INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-14-electric-circuits-rewrite', COALESCE('2026-12-14 11:00:00+05:30'::timestamptz, now()), 'Electric Circuits notes rewritten, all 11 chapters')
@@ -66,6 +68,9 @@ INSERT INTO site_update_line(update_key, pos, text) VALUES
   ('2026-12-13-progress-in-profile-menu', 1, 'Progress (dashboard and syllabus) now opens from your picture at the top right, so the top bar has more room.'),
   ('2026-12-13-signals-systems-rewrite', 1, 'Every result is now worked out step by step, with 165 new pictures.'),
   ('2026-12-13-signals-systems-rewrite', 2, 'Two new lessons, on the response to sinusoids (chapter 2) and the DFT (chapter 6).'),
+  ('2026-12-14-board-statuses-labels', 1, 'A card can now count for more than one exam. Electrical chapter cards count for APGCL, BHEL and GATE, maths for GATE, GS for APGCL.'),
+  ('2026-12-14-board-statuses-labels', 2, 'Statuses (board columns) can be renamed, coloured, reordered and added. Studied chapters still move to Revising and passed Mixed mocks to Done by themselves.'),
+  ('2026-12-14-board-statuses-labels', 3, 'Labels get a description, any colour, a star for priority and an archive. Two-part labels like topic::Machines work like GitLab''s scoped labels.'),
   ('2026-12-14-board-weeks-exams', 1, 'Board now has Weeks and Exams views next to Board and List.'),
   ('2026-12-14-board-weeks-exams', 2, 'Weeks shows what you planned and finished each week, and what carried on.'),
   ('2026-12-14-board-weeks-exams', 3, 'Exams shows how much is left for each exam, your pace, whether you finish in time, and a burndown chart.'),
@@ -196,6 +201,8 @@ INSERT INTO site_update_link(update_key, pos, kind, label, context, href) VALUES
   ('2026-12-13-signals-systems-rewrite', 14, 'pr', 'Content PR #47', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/47'),
   ('2026-12-13-signals-systems-rewrite', 15, 'pr', 'Content PR #48', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/48'),
   ('2026-12-13-signals-systems-rewrite', 16, 'pr', 'Content PR #49', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/49'),
+  ('2026-12-14-board-statuses-labels', 1, 'page', 'Study board', '', '/board'),
+  ('2026-12-14-board-statuses-labels', 2, 'pr', 'Content PR #78', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/78'),
   ('2026-12-14-board-weeks-exams', 1, 'page', 'Exams view', '', '/board?view=exams'),
   ('2026-12-14-board-weeks-exams', 2, 'pr', 'Content PR #77', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/77'),
   ('2026-12-14-board-weeks-exams', 3, 'pr', 'Site PR #12', '', 'https://github.com/rajdeepthaosen7/power-prep-web/pull/12'),
