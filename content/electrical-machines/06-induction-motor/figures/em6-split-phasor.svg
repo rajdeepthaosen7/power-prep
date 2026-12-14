@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" viewBox="0 0 620 305">
+<line x1="60.0" y1="70.0" x2="351.0" y2="70.0" stroke="currentColor" stroke-width="2.4"/><polygon points="360.0,70.0 351.0,74.0 351.0,66.0" fill="currentColor"/>
+<text x="372.0" y="70.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="currentColor">V</text>
+<line x1="60.0" y1="70.0" x2="115.9" y2="242.1" stroke="#2f6bff" stroke-width="2.2"/><polygon points="118.7,250.7 112.1,243.4 119.8,240.9" fill="#2f6bff"/>
+<text x="128.7" y="250.7" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">I(main): low R, high X, lags about 70 to 80°</text>
+<line x1="60.0" y1="70.0" x2="175.8" y2="181.8" stroke="#e5484d" stroke-width="2.2"/><polygon points="182.3,188.1 173.0,184.8 178.6,178.9" fill="#e5484d"/>
+<text x="192.3" y="184.1" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">I(aux): thin wire, high R, lags only about 40 to 45°</text>
+<path d="M 89.4 160.4 A 95 95 0 0 0 128.3 136.0" stroke="#8e4ec6" stroke-width="1.6" fill="none"/>
+<text x="122.5" y="170.1" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">α</text>
+<text x="300.0" y="290.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">α is only about 25 to 30°, so sin α is about 0.5: moderate starting torque</text>
+</svg>

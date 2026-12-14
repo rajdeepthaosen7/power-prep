@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" viewBox="0 0 840 240">
+<line x1="10.0" y1="120.0" x2="160.0" y2="120.0" stroke="currentColor" stroke-width="1.0" stroke-dasharray="4 3"/>
+<line x1="85.0" y1="120.0" x2="107.0" y2="120.0" stroke="#2f6bff" stroke-width="2.0"/><polygon points="115.0,120.0 107.0,123.6 107.0,116.4" fill="#2f6bff"/>
+<line x1="85.0" y1="120.0" x2="107.0" y2="120.0" stroke="#e5484d" stroke-width="2.0"/><polygon points="115.0,120.0 107.0,123.6 107.0,116.4" fill="#e5484d"/>
+<line x1="85.0" y1="120.0" x2="134.0" y2="120.0" stroke="#8e4ec6" stroke-width="3.4"/><polygon points="145.0,120.0 134.0,125.0 134.0,115.0" fill="#8e4ec6"/>
+<text x="85.0" y="200.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">ωt = 0°</text>
+<text x="85.0" y="220.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">sum = full, along axis</text>
+<line x1="175.0" y1="120.0" x2="325.0" y2="120.0" stroke="currentColor" stroke-width="1.0" stroke-dasharray="4 3"/>
+<line x1="250.0" y1="120.0" x2="265.6" y2="104.4" stroke="#2f6bff" stroke-width="2.0"/><polygon points="271.2,98.8 268.1,107.0 263.0,101.9" fill="#2f6bff"/>
+<line x1="250.0" y1="120.0" x2="265.6" y2="135.6" stroke="#e5484d" stroke-width="2.0"/><polygon points="271.2,141.2 263.0,138.1 268.1,133.0" fill="#e5484d"/>
+<line x1="250.0" y1="120.0" x2="281.4" y2="120.0" stroke="#8e4ec6" stroke-width="3.4"/><polygon points="292.4,120.0 281.4,125.0 281.4,115.0" fill="#8e4ec6"/>
+<text x="250.0" y="200.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">ωt = 45°</text>
+<text x="250.0" y="220.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">sum = 0.71 of full</text>
+<line x1="340.0" y1="120.0" x2="490.0" y2="120.0" stroke="currentColor" stroke-width="1.0" stroke-dasharray="4 3"/>
+<line x1="415.0" y1="120.0" x2="415.0" y2="98.0" stroke="#2f6bff" stroke-width="2.0"/><polygon points="415.0,90.0 418.6,98.0 411.4,98.0" fill="#2f6bff"/>
+<line x1="415.0" y1="120.0" x2="415.0" y2="142.0" stroke="#e5484d" stroke-width="2.0"/><polygon points="415.0,150.0 411.4,142.0 418.6,142.0" fill="#e5484d"/>
+<circle cx="415.0" cy="120.0" r="4" fill="#8e4ec6"/>
+<text x="415.0" y="200.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">ωt = 90°</text>
+<text x="415.0" y="220.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">sum = zero</text>
+<line x1="505.0" y1="120.0" x2="655.0" y2="120.0" stroke="currentColor" stroke-width="1.0" stroke-dasharray="4 3"/>
+<line x1="580.0" y1="120.0" x2="564.4" y2="104.4" stroke="#2f6bff" stroke-width="2.0"/><polygon points="558.8,98.8 567.0,101.9 561.9,107.0" fill="#2f6bff"/>
+<line x1="580.0" y1="120.0" x2="564.4" y2="135.6" stroke="#e5484d" stroke-width="2.0"/><polygon points="558.8,141.2 561.9,133.0 567.0,138.1" fill="#e5484d"/>
+<line x1="580.0" y1="120.0" x2="548.6" y2="120.0" stroke="#8e4ec6" stroke-width="3.4"/><polygon points="537.6,120.0 548.6,115.0 548.6,125.0" fill="#8e4ec6"/>
+<text x="580.0" y="200.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">ωt = 135°</text>
+<text x="580.0" y="220.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">sum = 0.71, reversed</text>
+<line x1="670.0" y1="120.0" x2="820.0" y2="120.0" stroke="currentColor" stroke-width="1.0" stroke-dasharray="4 3"/>
+<line x1="745.0" y1="120.0" x2="723.0" y2="120.0" stroke="#2f6bff" stroke-width="2.0"/><polygon points="715.0,120.0 723.0,116.4 723.0,123.6" fill="#2f6bff"/>
+<line x1="745.0" y1="120.0" x2="723.0" y2="120.0" stroke="#e5484d" stroke-width="2.0"/><polygon points="715.0,120.0 723.0,116.4 723.0,123.6" fill="#e5484d"/>
+<line x1="745.0" y1="120.0" x2="696.0" y2="120.0" stroke="#8e4ec6" stroke-width="3.4"/><polygon points="685.0,120.0 696.0,115.0 696.0,125.0" fill="#8e4ec6"/>
+<text x="745.0" y="200.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">ωt = 180°</text>
+<text x="745.0" y="220.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">sum = full, reversed</text>
+<text x="420.0" y="20.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">blue: forward half-field (turns anticlockwise).   Red:  backward half-field (turns clockwise)</text>
+<text x="420.0" y="38.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">purple: their sum = the real field of one winding. It stays on the winding axis and only grows, shrinks and reverses.</text>
+</svg>

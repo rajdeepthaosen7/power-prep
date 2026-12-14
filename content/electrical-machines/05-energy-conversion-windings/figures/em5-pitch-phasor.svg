@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="830" viewBox="0 0 830 265">
+<text x="135.0" y="28.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(a) full pitch: in phase</text>
+<line x1="40.0" y1="130.0" x2="121.0" y2="130.0" stroke="#2f6bff" stroke-width="2.4"/><polygon points="130.0,130.0 121.0,134.1 121.0,126.0" fill="#2f6bff"/>
+<line x1="130.0" y1="130.0" x2="211.0" y2="130.0" stroke="#e5484d" stroke-width="2.4"/><polygon points="220.0,130.0 211.0,134.1 211.0,126.0" fill="#e5484d"/>
+<text x="85.0" y="115.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">side 1</text>
+<text x="175.0" y="115.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">side 2</text>
+<line x1="40.0" y1="170.0" x2="211.0" y2="170.0" stroke="#8e4ec6" stroke-width="2.8"/><polygon points="220.0,170.0 211.0,174.1 211.0,165.9" fill="#8e4ec6"/>
+<text x="130.0" y="186.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">coil emf = E + E = 2E</text>
+<text x="405.0" y="28.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(b) short by α = 36°</text>
+<line x1="310.0" y1="170.0" x2="391.0" y2="170.0" stroke="#2f6bff" stroke-width="2.4"/><polygon points="400.0,170.0 391.0,174.1 391.0,165.9" fill="#2f6bff"/>
+<line x1="400.0" y1="170.0" x2="465.5" y2="122.4" stroke="#e5484d" stroke-width="2.4"/><polygon points="472.8,117.1 467.9,125.7 463.1,119.1" fill="#e5484d"/>
+<line x1="310.0" y1="170.0" x2="464.3" y2="119.9" stroke="#8e4ec6" stroke-width="2.8"/><polygon points="472.8,117.1 465.5,123.7 463.0,116.0" fill="#8e4ec6"/>
+<line x1="400.0" y1="170.0" x2="445.0" y2="170.0" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3"/>
+<path d="M 430.0 170.0 A 30 30 0 0 0 424.3 152.4" stroke="#e5484d" fill="none" stroke-width="1.4"/>
+<text x="442.0" y="160.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">α</text>
+<path d="M 362.0 170.0 A 52 52 0 0 0 359.5 153.9" stroke="#8e4ec6" fill="none" stroke-width="1.4"/>
+<text x="374.0" y="161.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">α/2</text>
+<text x="405.0" y="188.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">coil emf = 2E cos(α/2)</text>
+<text x="405.0" y="206.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">= 2E × 0.951 (kp = 0.951)</text>
+<text x="675.0" y="28.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(c) 5th harmonic, same coil</text>
+<line x1="580.0" y1="130.0" x2="661.0" y2="130.0" stroke="#2f6bff" stroke-width="2.4"/><polygon points="670.0,130.0 661.0,134.1 661.0,126.0" fill="#2f6bff"/>
+<line x1="670.0" y1="118.0" x2="589.0" y2="118.0" stroke="#e5484d" stroke-width="2.4"/><polygon points="580.0,118.0 589.0,114.0 589.0,122.0" fill="#e5484d"/>
+<text x="678.0" y="124.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="600">5α = 180°</text>
+<text x="675.0" y="186.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">the two side emfs face opposite</text>
+<text x="675.0" y="204.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">ways: coil emf = 0 (kp5 = 0)</text>
+<text x="415.0" y="250.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Blue and red arrows: emfs of the two coil sides (taken round the coil). Purple: their sum.</text>
+</svg>

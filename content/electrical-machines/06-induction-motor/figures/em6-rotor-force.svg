@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" viewBox="0 0 760 330">
+<rect x="20.0" y="40.0" width="330.0" height="30.0" rx="0" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.15"/>
+<rect x="140.0" y="70.0" width="90.0" height="26.0" rx="0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.3"/>
+<text x="185.0" y="83.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">N</text>
+<line x1="150.0" y1="55.0" x2="211.0" y2="55.0" stroke="#8e4ec6" stroke-width="2.2"/><polygon points="220.0,55.0 211.0,59.0 211.0,51.0" fill="#8e4ec6"/>
+<text x="280.0" y="55.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">field moves at Ns</text>
+<line x1="160.0" y1="98.0" x2="160.0" y2="143.0" stroke="#2f6bff" stroke-width="1.4"/><polygon points="160.0,150.0 156.8,143.0 163.2,143.0" fill="#2f6bff"/>
+<line x1="185.0" y1="98.0" x2="185.0" y2="143.0" stroke="#2f6bff" stroke-width="1.4"/><polygon points="185.0,150.0 181.8,143.0 188.2,143.0" fill="#2f6bff"/>
+<line x1="210.0" y1="98.0" x2="210.0" y2="143.0" stroke="#2f6bff" stroke-width="1.4"/><polygon points="210.0,150.0 206.8,143.0 213.2,143.0" fill="#2f6bff"/>
+<text x="250.0" y="128.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">B (down)</text>
+<rect x="20.0" y="160.0" width="330.0" height="50.0" rx="0" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.08"/>
+<circle cx="50.0" cy="175.0" r="10.0" stroke="#d9822b" stroke-width="1.6" fill="none"/>
+<circle cx="104.0" cy="175.0" r="10.0" stroke="#d9822b" stroke-width="1.6" fill="none"/>
+<circle cx="158.0" cy="175.0" r="10.0" stroke="#d9822b" stroke-width="1.6" fill="none"/>
+<circle cx="158.0" cy="175.0" r="3.5" fill="#d9822b"/>
+<circle cx="212.0" cy="175.0" r="10.0" stroke="#d9822b" stroke-width="1.6" fill="none"/>
+<circle cx="212.0" cy="175.0" r="3.5" fill="#d9822b"/>
+<circle cx="266.0" cy="175.0" r="10.0" stroke="#d9822b" stroke-width="1.6" fill="none"/>
+<circle cx="320.0" cy="175.0" r="10.0" stroke="#d9822b" stroke-width="1.6" fill="none"/>
+<line x1="185.0" y1="196.0" x2="246.0" y2="196.0" stroke="#1f9d55" stroke-width="2.6"/><polygon points="255.0,196.0 246.0,200.1 246.0,191.9" fill="#1f9d55"/>
+<text x="265.0" y="196.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">force</text>
+<text x="185.0" y="242.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(a) rotor slower than the field</text>
+<rect x="400.0" y="40.0" width="330.0" height="30.0" rx="0" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.15"/>
+<rect x="520.0" y="70.0" width="90.0" height="26.0" rx="0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.3"/>
+<text x="565.0" y="83.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">N</text>
+<line x1="530.0" y1="55.0" x2="591.0" y2="55.0" stroke="#8e4ec6" stroke-width="2.2"/><polygon points="600.0,55.0 591.0,59.0 591.0,51.0" fill="#8e4ec6"/>
+<text x="660.0" y="55.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">field moves at Ns</text>
+<line x1="540.0" y1="98.0" x2="540.0" y2="143.0" stroke="#2f6bff" stroke-width="1.4"/><polygon points="540.0,150.0 536.9,143.0 543.1,143.0" fill="#2f6bff"/>
+<line x1="565.0" y1="98.0" x2="565.0" y2="143.0" stroke="#2f6bff" stroke-width="1.4"/><polygon points="565.0,150.0 561.9,143.0 568.1,143.0" fill="#2f6bff"/>
+<line x1="590.0" y1="98.0" x2="590.0" y2="143.0" stroke="#2f6bff" stroke-width="1.4"/><polygon points="590.0,150.0 586.9,143.0 593.1,143.0" fill="#2f6bff"/>
+<text x="630.0" y="128.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">B (down)</text>
+<rect x="400.0" y="160.0" width="330.0" height="50.0" rx="0" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.08"/>
+<circle cx="430.0" cy="175.0" r="10.0" stroke="#d9822b" stroke-width="1.6" fill="none"/>
+<circle cx="484.0" cy="175.0" r="10.0" stroke="#d9822b" stroke-width="1.6" fill="none"/>
+<circle cx="538.0" cy="175.0" r="10.0" stroke="#d9822b" stroke-width="1.6" fill="none"/>
+<circle cx="592.0" cy="175.0" r="10.0" stroke="#d9822b" stroke-width="1.6" fill="none"/>
+<circle cx="646.0" cy="175.0" r="10.0" stroke="#d9822b" stroke-width="1.6" fill="none"/>
+<circle cx="700.0" cy="175.0" r="10.0" stroke="#d9822b" stroke-width="1.6" fill="none"/>
+<text x="565.0" y="242.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(b) rotor at Ns: nothing to cut</text>
+<text x="20.0" y="270.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">Relative to the field, the bar moves LEFT.</text>
+<text x="20.0" y="285.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">Right-hand rule: current out of the page (dot).</text>
+<text x="20.0" y="300.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">Left-hand rule: force to the RIGHT,</text>
+<text x="20.0" y="315.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">the same way as the field turns.</text>
+<line x1="470.0" y1="222.0" x2="532.0" y2="222.0" stroke="#1f9d55" stroke-width="2.0"/><polygon points="540.0,222.0 532.0,225.6 532.0,218.4" fill="#1f9d55"/>
+<text x="548.0" y="222.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">rotor also at Ns</text>
+<text x="400.0" y="270.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">Same speed as the field: no cutting,</text>
+<text x="400.0" y="285.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">so no emf, no current, no force.</text>
+<text x="400.0" y="300.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">The rotor must always stay a little behind.</text>
+</svg>
