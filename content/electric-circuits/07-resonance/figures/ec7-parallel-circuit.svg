@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" viewBox="0 0 720 255">
+<text x="350.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Parallel RLC: one voltage across all three branches</text>
+<circle cx="70.0" cy="145.0" r="18.0" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M 61.0 145.0 q 4.5 -8 9 0 t 9 0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<line x1="70.0" y1="70.0" x2="70.0" y2="127.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="70.0" y1="163.0" x2="70.0" y2="220.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="42.0" y="145.0" font-size="14" text-anchor="end" dominant-baseline="middle" fill="#e5484d" font-weight="600">V</text>
+<line x1="70.0" y1="70.0" x2="440.0" y2="70.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="70.0" y1="220.0" x2="440.0" y2="220.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="100.0" y1="57.0" x2="162.0" y2="57.0" stroke="#1f9d55" stroke-width="2.0"/><polygon points="170.0,57.0 162.0,60.6 162.0,53.4" fill="#1f9d55"/>
+<text x="135.0" y="42.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">line current I</text>
+<circle cx="220.0" cy="70.0" r="3" fill="currentColor"/>
+<circle cx="220.0" cy="220.0" r="3" fill="currentColor"/>
+<circle cx="330.0" cy="70.0" r="3" fill="currentColor"/>
+<circle cx="330.0" cy="220.0" r="3" fill="currentColor"/>
+<circle cx="440.0" cy="70.0" r="3" fill="currentColor"/>
+<circle cx="440.0" cy="220.0" r="3" fill="currentColor"/>
+<line x1="220.0" y1="70.0" x2="220.0" y2="115.0" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="220.0,115.0 226.0,120.0 214.0,125.0 226.0,130.0 214.0,135.0 226.0,140.0 214.0,145.0 226.0,150.0 214.0,155.0 226.0,160.0 214.0,165.0 226.0,170.0 220.0,175.0" fill="none" stroke="#d9822b" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="220.0" y1="175.0" x2="220.0" y2="220.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="206.0" y="145.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#d9822b" font-weight="600">R</text>
+<line x1="236.0" y1="92.0" x2="236.0" y2="116.0" stroke="#d9822b" stroke-width="1.6"/><polygon points="236.0,122.0 233.3,116.0 238.7,116.0" fill="#d9822b"/>
+<text x="242.0" y="100.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#d9822b">I_R</text>
+<line x1="330.0" y1="70.0" x2="330.0" y2="115.0" stroke="currentColor" stroke-width="1.6"/>
+<path d="M 330.0 115.0 a 7.5 7.5 0 0 1 0 15.0 a 7.5 7.5 0 0 1 0 15.0 a 7.5 7.5 0 0 1 0 15.0 a 7.5 7.5 0 0 1 0 15.0 " stroke="#8e4ec6" stroke-width="1.6" fill="none"/>
+<line x1="330.0" y1="175.0" x2="330.0" y2="220.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="314.0" y="145.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#8e4ec6" font-weight="600">L</text>
+<line x1="312.0" y1="88.0" x2="312.0" y2="112.0" stroke="#8e4ec6" stroke-width="1.6"/><polygon points="312.0,118.0 309.3,112.0 314.7,112.0" fill="#8e4ec6"/>
+<text x="306.0" y="96.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#8e4ec6">I_L</text>
+<line x1="440.0" y1="70.0" x2="440.0" y2="140.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="428.0" y1="140.0" x2="452.0" y2="140.0" stroke="#0f9d9a" stroke-width="2"/><line x1="428.0" y1="150.0" x2="452.0" y2="150.0" stroke="#0f9d9a" stroke-width="2"/>
+<line x1="440.0" y1="150.0" x2="440.0" y2="220.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="458.0" y="145.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#0f9d9a" font-weight="600">C</text>
+<line x1="456.0" y1="92.0" x2="456.0" y2="116.0" stroke="#0f9d9a" stroke-width="1.6"/><polygon points="456.0,122.0 453.3,116.0 458.7,116.0" fill="#0f9d9a"/>
+<text x="462.0" y="100.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#0f9d9a">I_C</text>
+<rect x="352.0" y="98.0" width="70.0" height="94.0" rx="22" stroke="#e5484d" stroke-width="1.6" fill="none" stroke-dasharray="5 3"/>
+<line x1="422.0" y1="160.0" x2="422.0" y2="135.0" stroke="#e5484d" stroke-width="1.6"/><polygon points="422.0,128.0 425.1,135.0 418.9,135.0" fill="#e5484d"/>
+<line x1="352.0" y1="130.0" x2="352.0" y2="155.0" stroke="#e5484d" stroke-width="1.6"/><polygon points="352.0,162.0 348.9,155.0 355.1,155.0" fill="#e5484d"/>
+<text x="600.0" y="110.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">KCL: I = I_R + I_L + I_C</text>
+<text x="600.0" y="127.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(added as phasors)</text>
+<text x="600.0" y="144.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor"></text>
+<text x="600.0" y="161.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">At resonance a large current</text>
+<text x="600.0" y="178.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">swings round the L–C loop</text>
+<text x="600.0" y="195.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(red), while the line</text>
+<text x="600.0" y="212.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">brings in only I = I_R.</text>
+<text x="600.0" y="230.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">Y = 1/R + j(ωC − 1/ωL)</text>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 305">
+<polygon points="60.0,275.0 360.0,275.0 360.0,55.0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.06"/>
+<polygon points="60.0,275.0 360.0,275.0 360.0,195.1" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.12"/>
+<text x="210.0" y="291.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">P (unchanged)</text>
+<line x1="386.0" y1="195.1" x2="386.0" y2="64.0" stroke="#0f9d9a" stroke-width="2.4"/><polygon points="386.0,55.0 390.1,64.0 381.9,64.0" fill="#0f9d9a"/>
+<text x="394.0" y="125.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#0f9d9a">QC = P(tan φ1 − tan φ2)</text>
+<text x="394.0" y="141.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#0f9d9a">supplied by the capacitor</text>
+<text x="370.0" y="235.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">Q2</text>
+<text x="352.0" y="116.6" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#e5484d">Q1</text>
+<text x="190.0" y="143.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#e5484d">S1 (before)</text>
+<text x="250.0" y="237.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">S2 (after)</text>
+<path d="M 130.0 275.0 A 70 70 0 0 0 116.4 233.6" stroke="#e5484d" stroke-width="1.3" fill="none"/>
+<path d="M 110.0 275.0 A 50 50 0 0 0 108.3 262.1" stroke="#1f9d55" stroke-width="1.3" fill="none"/>
+<text x="136.0" y="241.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">φ1</text>
+<text x="116.0" y="265.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">φ2</text>
+<text x="360.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Same P, smaller Q, so smaller S and a smaller line current</text>
+</svg>

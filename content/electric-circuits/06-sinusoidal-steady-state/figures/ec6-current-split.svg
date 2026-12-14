@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" viewBox="0 0 640 275">
+<line x1="70.0" y1="70.0" x2="391.0" y2="70.0" stroke="#2f6bff" stroke-width="2.4"/><polygon points="400.0,70.0 391.0,74.0 391.0,66.0" fill="#2f6bff"/>
+<text x="404.0" y="70.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">V (reference)</text>
+<line x1="70.0" y1="70.0" x2="231.6" y2="205.6" stroke="#e5484d" stroke-width="2.6"/><polygon points="238.5,211.4 229.0,208.7 234.2,202.5" fill="#e5484d"/>
+<text x="246.5" y="217.4" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">I</text>
+<line x1="238.5" y1="211.4" x2="238.5" y2="70.0" stroke="#8a8f98" stroke-width="1.2" stroke-dasharray="4 3"/>
+<line x1="70.0" y1="74.0" x2="229.5" y2="74.0" stroke="#1f9d55" stroke-width="3.0"/><polygon points="238.5,74.0 229.5,78.0 229.5,70.0" fill="#1f9d55"/>
+<text x="154.3" y="58.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">I cos φ: in step with V (working part)</text>
+<line x1="256.5" y1="70.0" x2="256.5" y2="202.4" stroke="#d9822b" stroke-width="3.0"/><polygon points="256.5,211.4 252.5,202.4 260.6,202.4" fill="#d9822b"/>
+<text x="264.5" y="140.7" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#d9822b">I sin φ: 90° behind V</text>
+<text x="264.5" y="156.7" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#d9822b">(reactive part)</text>
+<path d="M 108.3 102.1 A 50 50 0 0 0 120.0 70.0" stroke="currentColor" stroke-width="1.3" fill="none"/>
+<text x="128.0" y="88.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">φ</text>
+<text x="300.0" y="236.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Multiply each part by V:</text>
+<text x="300.0" y="256.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">P = VI cos φ (W);  Q = VI sin φ (VAR);  S = VI (VA)</text>
+</svg>
