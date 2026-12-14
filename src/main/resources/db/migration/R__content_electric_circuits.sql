@@ -15982,74 +15982,662 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="525.0" y="262.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">example: Vth = 20 V rms, Zth = 4 + j3 Ω</text>
 </svg>
 ', 10) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec9-mutual'), 1, 'Mutual inductance and dot convention', 'Put two coils close together and they start talking. A changing current in one makes a changing flux, and part of that flux passes through the other coil and induces a voltage there. How strongly they are linked is the mutual inductance M. The dots on a diagram tell you whether the two fluxes help each other or fight.
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec9-mutual'), 1, 'Mutual inductance and dot convention', '## The story of this chapter
 
-## Mutual inductance
+Put two coils close together and they start "talking" to each other. Send a changing current through one coil, and a voltage appears across the other coil, even though no wire joins them. That is how a transformer, a phone charger, a wireless charging pad and an induction cooker all work.
 
-When the changing current of coil 1 makes flux that links coil 2, a voltage is induced in coil 2:
+The link between the two coils is **magnetic flux**. This lesson answers four questions, one by one:
 
-```formula
-$$v_2 = M\frac{di_1}{dt}, \qquad M = k\sqrt{L_1L_2}, \quad 0 \le k \le 1$$
-$k$ = **coefficient of coupling** (fraction of flux linking both coils). So $M \le \sqrt{L_1L_2}$.
+1. How do we measure how strongly two coils are linked? (Mutual inductance $M$ and the coupling coefficient $k$.)
+2. What voltage does one coil make in the other, and with which sign? (The dot convention.)
+3. What happens when we join coupled coils in series or in parallel? (The $L_1 + L_2 \pm 2M$ results.)
+4. How do we solve a circuit that contains coupled coils? (Energy, the T-equivalent and mesh analysis.)
+
+## First, one coil alone: self-inductance
+
+Let us recall what one coil does, because everything else is built on it.
+
+A coil has $N$ turns of wire. A current $i$ through it makes a magnetic **flux** $\phi$ (unit: weber, Wb) through the coil. Every turn is threaded by this flux, so the total "amount of flux caught by the coil" is $N\phi$. This is called the **flux linkage** $\lambda$ (unit: weber-turn).
+
+```definition
+**Flux linkage** $\lambda = N\phi$ (Wb-turn): flux through the coil × number of turns.
+**Self-inductance** $L = \dfrac{\lambda}{i} = \dfrac{N\phi}{i}$ (henry, H): flux linkage made per ampere of the coil''s own current.
 ```
 
-## Dot convention
+By Faraday''s law, when the flux linkage changes, a voltage is induced: $v = \dfrac{d\lambda}{dt}$. Since $\lambda = Li$,
+
+$$v = L\frac{di}{dt}.$$
+
+So a coil reacts only to a **change** of current. A 10 mH coil whose current rises at 100 A/s has $v = 0.01 \times 100 = 1$ V across it. A steady DC current gives no voltage at all.
+
+Think of a heavy flywheel: it does not mind spinning steadily, it only resists being speeded up or slowed down. A coil is the flywheel of electricity.
+
+## Two coils: the flux is shared
+
+Now put a second coil near the first. Coil 1 has $N_1$ turns and carries $i_1$. Coil 2 has $N_2$ turns and is left open, so $i_2 = 0$.
+
+The flux made by coil 1 is $\phi_1$. Look at where it goes:
+
+- One part, $\phi_{11}$, loops round coil 1 only and never reaches coil 2. This is the **leakage flux**.
+- The other part, $\phi_{21}$, goes on through coil 2 as well. This is the **mutual flux**. (Read $\phi_{21}$ as "flux in coil **2** due to coil **1**".)
+
+![Coil 1 carries i1. Its flux splits: the orange leakage loop goes round coil 1 only; the blue mutual loops pass through coil 1 and also through the open coil 2, where they induce v2](fig:ec9-flux-sharing)
+
+So $\phi_1 = \phi_{11} + \phi_{21}$, just like water from a tap where part spills on the floor and part reaches the bucket.
+
+Coil 2 catches the mutual flux in all of its $N_2$ turns, so its flux linkage is $\lambda_{21} = N_2\phi_{21}$. When $i_1$ changes, $\phi_{21}$ changes, and coil 2 gets a voltage $v_2 = \dfrac{d\lambda_{21}}{dt}$. We define a constant for this link in exactly the same way as we defined $L$:
+
+```definition
+**Mutual inductance** of coil 2 with respect to coil 1:
+$$M_{21} = \frac{N_2\,\phi_{21}}{i_1} \quad\text{(henry)}$$
+= flux linkage made **in coil 2** per ampere **in coil 1**. Then the voltage induced in coil 2 is
+$$v_2 = M_{21}\frac{di_1}{dt}.$$
+```
+
+In the same way, a current $i_2$ in coil 2 sends some flux $\phi_{12}$ through coil 1, and $M_{12} = N_1\phi_{12}/i_2$.
+
+A surprising fact: **$M_{12} = M_{21}$ always**, even if the coils are of very different sizes. We will prove it from energy later in this lesson. So we simply write $M$.
+
+```example Mutual inductance from flux
+:::given Coil 2 has $\given{N_2 = 200}$ turns. A current $\given{i_1 = 2\ \text{A}}$ in coil 1 sends $\given{\phi_{21} = 0.5\ \text{mWb}}$ through coil 2. Coil 1''s total flux is $\given{\phi_1 = 0.8\ \text{mWb}}$.
+:::find $\find{M}$, and the fraction of coil 1''s flux that reaches coil 2
+:::step Flux linkage of coil 2: $\lambda_{21} = N_2\phi_{21}$
+$200 \times 0.5\times10^{-3} = 0.1$ Wb-turn
+:::step $M = \lambda_{21}/i_1$
+$0.1 / 2 = 0.05$ H
+:::step Fraction reaching coil 2: $\phi_{21}/\phi_1$
+$0.5/0.8 = 0.625$
+:::answer $\ans{M = 50\ \text{mH}}$; 62.5 % of coil 1''s flux reaches coil 2. Sense check: if coil 1''s current changes at 10 A/s, coil 2 gets $0.05 \times 10 = 0.5$ V without any wire joining them.
+```
+
+## How tight is the link: the coupling coefficient k
+
+Two coils on one iron core share almost all their flux. Two coils far apart in air share very little. We want one number, between 0 and 1, that says how tight the link is.
+
+Let $k_1 = \phi_{21}/\phi_1$ be the fraction of coil 1''s flux that reaches coil 2, and $k_2 = \phi_{12}/\phi_2$ the fraction of coil 2''s flux that reaches coil 1. A part can never be bigger than the whole, so $k_1 \le 1$ and $k_2 \le 1$.
+
+Now multiply the two mutual inductances. Step by step:
+
+1. $M_{21} = \dfrac{N_2\phi_{21}}{i_1} = \dfrac{N_2 k_1\phi_1}{i_1}$ and $M_{12} = \dfrac{N_1\phi_{12}}{i_2} = \dfrac{N_1 k_2\phi_2}{i_2}$.
+2. Multiply: $M_{21}M_{12} = k_1k_2\cdot\dfrac{N_1\phi_1}{i_1}\cdot\dfrac{N_2\phi_2}{i_2}$.
+3. But $\dfrac{N_1\phi_1}{i_1} = L_1$ and $\dfrac{N_2\phi_2}{i_2} = L_2$. And $M_{21}M_{12} = M^2$. So $M^2 = k_1k_2L_1L_2$.
+4. Take the square root and call $k = \sqrt{k_1k_2}$:
+
+```formula
+$$M = k\sqrt{L_1L_2}, \qquad k = \frac{M}{\sqrt{L_1L_2}}, \qquad 0 \le k \le 1$$
+$k$ = **coefficient of coupling** (the fraction of flux that links both coils). Since $k \le 1$: $\;M \le \sqrt{L_1L_2}$.
+```
+
+$k$ is at most 1 because each of $k_1$, $k_2$ is a fraction of a whole. ($k = 1$ means no leakage at all.) A second, deeper proof from energy comes later.
 
 ```remember
-- Current **entering** the dotted terminal of one coil induces a voltage that is **positive at the dotted terminal** of the other.
-- Both currents enter (or both leave) dots → mutual term **adds** (+M); one enters, one leaves → **subtracts** (−M).
+- $k = 1$: **perfect coupling**, every line of flux links both coils (the ideal transformer of lesson 2).
+- $k$ above about 0.5: **tightly coupled**. Iron-cored power transformers: $k \approx 0.95$ to $0.99+$.
+- $k$ below about 0.5: **loosely coupled**. Air-cored coils: $k$ is much less than 1.
+- $k = 0$: no coupling (coils far apart, or at right angles to each other).
 ```
 
-![Dots tell whether two coupled coils in series add or subtract 2M](fig:ec9-dots)
+```example M from k (the classic one-mark question)
+:::given $\given{L_1 = 4\ \text{mH}},\ \given{L_2 = 9\ \text{mH}},\ \given{k = 0.5}$
+:::find $\find{M}$
+:::step $L_1L_2$
+$4 \times 9 = 36\ \text{mH}^2$
+:::step $\sqrt{L_1L_2}$
+$\sqrt{36} = 6$ mH
+:::step $M = k\sqrt{L_1L_2}$
+$0.5 \times 6 = 3$ mH
+:::answer $\ans{M = 3\ \text{mH}}$. Sense check: $M$ is less than $\sqrt{L_1L_2} = 6$ mH, as it must be.
+```
 
-## Coils in series
+```example k from measured values
+:::given $\given{L_1 = 0.2\ \text{H}},\ \given{L_2 = 0.8\ \text{H}},\ \given{M = 0.3\ \text{H}}$
+:::find $\find{k}$
+:::step $L_1L_2$
+$0.2 \times 0.8 = 0.16$
+:::step Square root
+$\sqrt{0.16} = 0.4$ H
+:::step $k = M/\sqrt{L_1L_2}$
+$0.3/0.4 = 0.75$
+:::answer $\ans{k = 0.75}$, a tightly coupled pair. If someone claimed $M = 0.5$ H for these coils, you would know at once it is impossible ($0.5 > 0.4$).
+```
+
+## The two voltage equations
+
+Now let both coils carry current. Coil 1 has its own flux (from $i_1$) and also receives flux from coil 2 (from $i_2$). So its voltage has two parts: a **self** part and a **mutual** part.
+
+$$v_1 = L_1\frac{di_1}{dt} \pm M\frac{di_2}{dt}, \qquad v_2 = L_2\frac{di_2}{dt} \pm M\frac{di_1}{dt}$$
+
+The mutual part is **+** when the flux from the other coil **helps** this coil''s own flux (they point the same way through the coil), and **−** when it **fights** it. In AC steady state (phasors, $\frac{d}{dt} \to j\omega$):
+
+$$V_1 = j\omega L_1 I_1 \pm j\omega M I_2, \qquad V_2 = j\omega L_2 I_2 \pm j\omega M I_1$$
+
+$\omega M$ is called the **mutual reactance** (ohms), just as $\omega L$ is the self-reactance.
+
+So everything depends on one question: **do the two fluxes help or fight?** That depends on how each coil is wound round the core. A circuit diagram does not show the core or the winding direction. We need a short mark that carries this information. That mark is the **dot**.
+
+## The dot convention
+
+### What a dot means
+
+One end of each coil gets a dot. The dots are placed so that:
+
+```definition
+**Dot convention:** currents **entering** the dotted ends of both coils make fluxes that **add** (help each other) in the core.
+Equivalent statement: a current entering the dotted end of one coil induces a voltage in the other coil that is **positive at its dotted end**.
+```
+
+The two statements say the same thing. "Dotted ends go positive together": when the flux in the core increases, both dotted ends rise in voltage at the same moment, like two children on the same side of a seesaw who always go up together.
+
+### How to find the dots from the winding
+
+Suppose you are given a drawing of the core and the windings. Use the **right-hand grip rule**: curl the fingers of your right hand along the current in the turns; your thumb points along the flux.
+
+1. Pick one end of coil 1 (say A) and put a dot on it.
+2. Imagine current entering A. Use the grip rule to find the direction of the flux it makes in the core. Follow that flux round the core.
+3. Now look at coil 2. Find which of its ends current must enter to make flux in the **same** direction round the core. Put the second dot there.
+
+![Finding the dots. In (a) coil 2 is wound like coil 1, but since the flux goes up the left limb and down the right limb, the second dot lands on the bottom end D. In (b) coil 2 is wound the other way and the dot is on the top end C](fig:ec9-dot-winding)
+
+Notice the trap in picture (a). Both coils look wound "the same way", yet the dots are at opposite ends (A at the top, D at the bottom). The reason is that the flux goes **up** one limb and **down** the other, because it travels round the core in a loop. Always follow the flux round the core; never judge by looks.
+
+**Dots from a test (when you cannot see the winding).** Connect a battery through a switch to coil 1, with the + side of the battery on end A. Put a DC voltmeter across coil 2. At the moment the switch closes, $i_1$ rises into A. The end of coil 2 that kicks **positive** is A''s partner, so it gets the dot.
+
+### The sign rule for writing equations
+
+For each coil we take the voltage $v$ with **+ at the end where its current enters** (the usual passive sign convention, as for a resistor). Then:
+
+```remember
+- Current **entering** the dotted end of one coil makes a mutual voltage that is **positive at the dotted end** of the other coil.
+- Both currents enter dots, or both leave dots → mutual term is **+M** (same sign as the self term).
+- One current enters a dot and the other leaves a dot (enters the undotted end) → mutual term is **−M**.
+```
+
+![The sign rule. (a) Both currents enter dotted ends: the mutual terms are +M. (b) The dot of coil 2 is at the bottom, so i2 enters the undotted end: the mutual terms are −M](fig:ec9-sign-rule)
+
+**Why the rule works.** If both currents enter dots, their fluxes add (that is what the dots mean). More flux through coil 1 means more flux linkage, so coil 1''s voltage gets an **extra** $M\,di_2/dt$. If one current enters at the undotted end, its flux opposes, the flux linkage of coil 1 is **reduced**, and the term is subtracted.
+
+**Important:** coil 2 can have a voltage even when its own current is zero. With coil 2 open, $i_2 = 0$, so $v_2 = \pm M\,di_1/dt$ only. That is how you measure $M$ in a laboratory, and how a transformer gives an output with nothing connected.
+
+```example Voltage on an open coil
+:::given $\given{M = 0.1\ \text{H}}$. $\given{i_1 = 2\sin 100t}$ A enters the dotted end of coil 1. Coil 2 is open.
+:::find $\find{v_2}$, taken + at the dotted end of coil 2
+:::step Coil 2 is open, so its self term is zero
+$v_2 = M\,\dfrac{di_1}{dt}$ (+ sign: $i_1$ enters the dot, so the dotted end of coil 2 is positive)
+:::step Differentiate $i_1$
+$\dfrac{di_1}{dt} = 2 \times 100\cos 100t = 200\cos 100t$ A/s
+:::step Multiply by $M$
+$v_2 = 0.1 \times 200\cos 100t = 20\cos 100t$ V
+:::answer $\ans{v_2 = 20\cos 100t\ \text{V}}$. Check with phasors: $\omega M = 100 \times 0.1 = 10\ \Omega$; $|V_2| = \omega M|I_1| = 10 \times 2 = 20$ V ✓. The voltage leads the current by 90°, as for any inductive voltage.
+```
+
+## Coupled coils in series
+
+Join the two coils one after the other, so the **same current $i$** flows through both. There are two ways to join them.
+
+**Series aiding:** the current enters both dotted ends.
+
+1. Coil 1: self part $L_1\,di/dt$. The current in coil 2 also enters a dot, so the mutual part is $+M\,di/dt$. So $v_1 = (L_1 + M)\,di/dt$.
+2. Coil 2: in the same way, $v_2 = (L_2 + M)\,di/dt$.
+3. Total: $v = v_1 + v_2 = (L_1 + L_2 + 2M)\,di/dt$.
+
+**Series opposing:** the current enters the dot of one coil and leaves by the dot of the other. Every mutual term changes sign, so $v = (L_1 + L_2 - 2M)\,di/dt$.
+
+Why **2M** and not just $M$? Because the link works **both ways**: coil 1 gets $M$ from coil 2, and coil 2 gets $M$ from coil 1. Two links, two $M$s.
+
+![Series aiding (current enters both dots: the fluxes add) and series opposing (enters one dot, leaves the other: the fluxes oppose)](fig:ec9-dots)
 
 ```formula
-Series **aiding** (currents enter both dots): $L = L_1 + L_2 + 2M$
-Series **opposing**: $L = L_1 + L_2 - 2M$
-So $M = \dfrac{L_{aid} - L_{opp}}{4}$.
+Series **aiding** (current enters both dots): $\;L_{aid} = L_1 + L_2 + 2M$
+Series **opposing**: $\;L_{opp} = L_1 + L_2 - 2M$
+Subtract the two: $L_{aid} - L_{opp} = 4M$, so
+$$M = \frac{L_{aid} - L_{opp}}{4}$$
+Add the two: $L_{aid} + L_{opp} = 2(L_1 + L_2)$.
 ```
 
-```example Measuring M
-:::given
-Two coils in series measure 380 µH one way and 240 µH the other way.
-:::find
-M.
-:::step Difference $= 4M$
-$380 - 240 = 140$ µH
+This gives the standard way to **measure $M$**: measure the total inductance with the coils joined one way, then reverse the connections of one coil and measure again.
+
+Can $L_{opp}$ ever be negative? No. Using $M \le \sqrt{L_1L_2}$: $L_1 + L_2 - 2M \ge L_1 + L_2 - 2\sqrt{L_1L_2} = (\sqrt{L_1} - \sqrt{L_2})^2 \ge 0$. A real pair of coils always has a positive total inductance.
+
+```example Measuring M (GATE 2014)
+:::given Two identical coupled coils in series measure $\given{380\ \mu\text{H}}$ one way and $\given{240\ \mu\text{H}}$ the other way.
+:::find $\find{M}$, and $k$
+:::step The bigger value is the aiding connection; the difference is $4M$
+$380 - 240 = 140\ \mu$H
 :::step $M = 140/4$
-$35$ µH
-:::answer
-**M = 35 µH.** (Each coil, if identical: $L_1 + L_2 = 310$ → 155 µH; $k = 35/155 = 0.23$.)
+$35\ \mu$H
+:::step Sum $= 2(L_1 + L_2)$
+$380 + 240 = 620$, so $L_1 + L_2 = 310\ \mu$H
+:::step Identical coils, so each coil
+$L = 310/2 = 155\ \mu$H
+:::step $k = M/\sqrt{L_1L_2} = M/L$ (equal coils)
+$35/155 = 0.23$
+:::answer $\ans{M = 35\ \mu\text{H}}$, $k \approx 0.23$ (loosely coupled). Trap: dividing the difference by 2 gives 70 µH, which is wrong.
 ```
 
-## Coils in parallel
+```example Both connections from k
+:::given $\given{L_1 = 6\ \text{mH}},\ \given{L_2 = 4\ \text{mH}},\ \given{k = 0.5}$
+:::find $\find{L_{aid}}$ and $\find{L_{opp}}$
+:::step $\sqrt{L_1L_2}$
+$\sqrt{24} = 4.90$ mH
+:::step $M = k\sqrt{L_1L_2}$
+$0.5 \times 4.90 = 2.45$ mH
+:::step $2M$
+$2 \times 2.45 = 4.90$ mH
+:::step $L_{aid} = L_1 + L_2 + 2M$
+$6 + 4 + 4.90 = 14.9$ mH
+:::step $L_{opp} = L_1 + L_2 - 2M$
+$6 + 4 - 4.90 = 5.10$ mH
+:::answer $\ans{L_{aid} = 14.9\ \text{mH},\ L_{opp} = 5.1\ \text{mH}}$. Check: $(14.9 - 5.1)/4 = 2.45$ mH $= M$ ✓.
+```
+
+## Coupled coils in parallel
+
+Now join the two coils side by side. The **same voltage $v$** is across both, and the total current splits: $i = i_1 + i_2$.
+
+![Coupled coils in parallel: aiding (dots at the same end) and opposing (dots at opposite ends)](fig:ec9-parallel)
+
+**Parallel aiding** (both dots at the top, both currents enter the dots):
+
+1. Coil 1: $\;v = L_1\dfrac{di_1}{dt} + M\dfrac{di_2}{dt}$
+2. Coil 2: $\;v = M\dfrac{di_1}{dt} + L_2\dfrac{di_2}{dt}$
+3. These are two equations in two unknowns, $\dfrac{di_1}{dt}$ and $\dfrac{di_2}{dt}$. Solve them (multiply (1) by $L_2$, (2) by $M$, and subtract):
+$$\frac{di_1}{dt} = \frac{(L_2 - M)\,v}{L_1L_2 - M^2}, \qquad \frac{di_2}{dt} = \frac{(L_1 - M)\,v}{L_1L_2 - M^2}$$
+4. Add them to get the total: $\;\dfrac{di}{dt} = \dfrac{(L_1 + L_2 - 2M)\,v}{L_1L_2 - M^2}$
+5. The equivalent inductance is $L = v \big/ \dfrac{di}{dt}$. Flip the fraction.
+
+**Parallel opposing** (dots at opposite ends): every $M$ becomes $-M$. $M^2$ does not change, and $-2M$ becomes $+2M$.
 
 ```formula
-Parallel aiding: $L = \dfrac{L_1L_2 - M^2}{L_1 + L_2 - 2M}$; opposing: $L = \dfrac{L_1L_2 - M^2}{L_1 + L_2 + 2M}$.
+Parallel **aiding**: $\;L = \dfrac{L_1L_2 - M^2}{L_1 + L_2 - 2M}$
+Parallel **opposing**: $\;L = \dfrac{L_1L_2 - M^2}{L_1 + L_2 + 2M}$
 ```
 
-## Energy stored
+**Check the formula with special cases** (a good habit in the exam):
+- $M = 0$ (no coupling): $L = \dfrac{L_1L_2}{L_1 + L_2}$, the ordinary "product over sum" for two inductors in parallel ✓.
+- Two identical coils, $L_1 = L_2 = L_0$, aiding: $L = \dfrac{L_0^2 - M^2}{2(L_0 - M)} = \dfrac{(L_0 - M)(L_0 + M)}{2(L_0 - M)} = \dfrac{L_0 + M}{2}$. With $M = 0$ this is $L_0/2$ ✓. With perfect coupling ($M = L_0$) it is $L_0$: two identical, perfectly coupled coils side by side behave like one coil made of thicker wire. Makes sense.
+- Identical coils, opposing: $L = \dfrac{L_0 - M}{2}$.
+
+```example Parallel coils
+:::given $\given{L_1 = 6\ \text{mH}},\ \given{L_2 = 4\ \text{mH}},\ \given{M = 2\ \text{mH}}$
+:::find $\find{L}$ for parallel aiding and parallel opposing
+:::step Top: $L_1L_2 - M^2$
+$6\times4 - 2\times2 = 24 - 4 = 20\ \text{mH}^2$
+:::step Bottom, aiding: $L_1 + L_2 - 2M$
+$6 + 4 - 4 = 6$ mH
+:::step $L_{aiding}$
+$20/6 = 3.33$ mH
+:::step Bottom, opposing: $L_1 + L_2 + 2M$
+$6 + 4 + 4 = 14$ mH
+:::step $L_{opposing}$
+$20/14 = 1.43$ mH
+:::answer $\ans{3.33\ \text{mH (aiding)},\ 1.43\ \text{mH (opposing)}}$. Compare with no coupling: $24/10 = 2.4$ mH. Aiding raises it, opposing lowers it, just as in series ✓.
+```
+
+## Energy stored in coupled coils
+
+A single coil carrying current $I$ stores $W = \frac12LI^2$ in its magnetic field. What do two coupled coils store? Let us **build up the currents in two stages** and add the energy we put in at each stage. (Energy put in = $\int v\,i\,dt$.)
+
+**Stage 1.** Raise $i_1$ from 0 to $I_1$, keeping $i_2 = 0$.
+- Coil 1 takes $\frac12L_1I_1^2$ (just as a single coil).
+- Coil 2 gets a mutual voltage, but its current is zero, so power into it is $v_2 \times 0 = 0$. No energy.
+
+**Stage 2.** Hold $i_1 = I_1$ steady and raise $i_2$ from 0 to $I_2$ (both entering dots).
+- Coil 2 takes $\frac12L_2I_2^2$.
+- Coil 1: its current is steady, so no self voltage. But now it has a mutual voltage $M_{12}\,di_2/dt$, and it carries $I_1$. So it takes power $I_1 \cdot M_{12}\dfrac{di_2}{dt}$. Over the whole stage this adds up to $\displaystyle\int_0^{I_2} M_{12}I_1\,di_2 = M_{12}I_1I_2$.
+
+Total: $W = \frac12L_1I_1^2 + \frac12L_2I_2^2 + M_{12}I_1I_2$.
+
+**Proof that $M_{12} = M_{21}$.** Do it in the other order (first $i_2$, then $i_1$). The same steps give $W = \frac12L_1I_1^2 + \frac12L_2I_2^2 + M_{21}I_1I_2$. But the stored energy depends only on the final state of the magnetic field (the final currents), not on the order in which we got there, just as the water in a tank depends only on its level, not on which tap filled it first. So the two totals are equal, and $M_{12} = M_{21} = M$.
+
+If one current enters a dotted end and the other enters an undotted end, the fluxes oppose and the mutual energy is subtracted.
 
 ```formula
-$$W = \frac12L_1i_1^2 + \frac12L_2i_2^2 \pm Mi_1i_2$$
-Since W can never be negative, $M \le \sqrt{L_1L_2}$.
+$$W = \frac12L_1i_1^2 + \frac12L_2i_2^2 \pm M\,i_1i_2$$
++ when both currents enter (or both leave) the dots; − otherwise.
+Since $W$ can never be negative, $M \le \sqrt{L_1L_2}$, that is $k \le 1$.
 ```
 
-## Equivalent T circuit
+### Why k can never exceed 1: the energy proof
 
-Two coils with a common terminal (dots at the same end) = T network: series arms $L_1 - M$ and $L_2 - M$, shunt arm $M$.
+Coils are passive: they can only give back energy they were given. So $W \ge 0$ for **every** pair of currents. Take the worst case, the minus sign:
+
+$$W = \frac12L_1i_1^2 + \frac12L_2i_2^2 - M\,i_1i_2$$
+
+Add and subtract $\sqrt{L_1L_2}\,i_1i_2$ to make a perfect square:
+
+$$W = \frac12\left(\sqrt{L_1}\,i_1 - \sqrt{L_2}\,i_2\right)^2 + \left(\sqrt{L_1L_2} - M\right)i_1i_2$$
+
+(Check: the square opens up to $\frac12L_1i_1^2 + \frac12L_2i_2^2 - \sqrt{L_1L_2}\,i_1i_2$, and the second term adds back $\sqrt{L_1L_2}\,i_1i_2 - Mi_1i_2$. ✓)
+
+Now choose the currents so that the square is zero: $\sqrt{L_1}\,i_1 = \sqrt{L_2}\,i_2$, both positive. Then only the second term is left, and $i_1i_2$ is positive. For $W \ge 0$ we need
+
+$$\sqrt{L_1L_2} - M \ge 0 \quad\Rightarrow\quad M \le \sqrt{L_1L_2} \quad\Rightarrow\quad k \le 1.$$
+
+If $M$ were bigger than $\sqrt{L_1L_2}$, we could pick currents that make the stored energy negative: the coils would hand out energy that nobody put in. That is impossible, so $k \le 1$ always. This is why the GATE answer to "M satisfies…" is $M \le \sqrt{L_1L_2}$.
+
+```example Stored energy
+:::given $\given{L_1 = 0.4\ \text{H}},\ \given{L_2 = 0.9\ \text{H}},\ \given{M = 0.3\ \text{H}}$; $\given{i_1 = 5\ \text{A}}$, $\given{i_2 = 2\ \text{A}}$
+:::find $\find{W}$ when both currents enter the dots, and when one enters the undotted end
+:::step $\frac12L_1i_1^2$
+$0.5 \times 0.4 \times 25 = 5$ J
+:::step $\frac12L_2i_2^2$
+$0.5 \times 0.9 \times 4 = 1.8$ J
+:::step $M\,i_1i_2$
+$0.3 \times 5 \times 2 = 3$ J
+:::step Aiding: add all three
+$5 + 1.8 + 3 = 9.8$ J
+:::step Opposing: subtract the mutual part
+$5 + 1.8 - 3 = 3.8$ J
+:::answer $\ans{9.8\ \text{J aiding},\ 3.8\ \text{J opposing}}$. Check $k$: $\sqrt{0.4\times0.9} = \sqrt{0.36} = 0.6$, so $k = 0.3/0.6 = 0.5 \le 1$, and the opposing energy stays positive ✓.
+```
+
+## The T-equivalent: removing the coupling
+
+Coupling makes circuit equations awkward, because the voltage of one coil depends on the current of another. When the two coils **share a common terminal** (for example, both lower ends are joined), we can replace them with three plain, uncoupled inductors in a T shape.
+
+![Two coupled coils with a common bottom wire (left) behave exactly like the T of three plain inductors L1 − M, L2 − M and M (right)](fig:ec9-t-equiv)
+
+**Derivation.** Take the dots at the top (away from the common wire), with $i_1$ and $i_2$ both entering the dots and returning through the common wire.
+
+1. Write the two equations: $\;v_1 = L_1\dfrac{di_1}{dt} + M\dfrac{di_2}{dt}$, $\;v_2 = M\dfrac{di_1}{dt} + L_2\dfrac{di_2}{dt}$.
+2. In the first, split $L_1$ as $(L_1 - M) + M$:
+$$v_1 = (L_1 - M)\frac{di_1}{dt} + M\frac{di_1}{dt} + M\frac{di_2}{dt} = (L_1 - M)\frac{di_1}{dt} + M\frac{d(i_1 + i_2)}{dt}$$
+3. Do the same in the second:
+$$v_2 = (L_2 - M)\frac{di_2}{dt} + M\frac{d(i_1 + i_2)}{dt}$$
+4. Read these as a circuit. $v_1$ = drop in an inductor $(L_1 - M)$ carrying $i_1$, plus drop in an inductor $M$ carrying $(i_1 + i_2)$. $v_2$ = drop in $(L_2 - M)$ carrying $i_2$, plus the **same** drop in $M$. That is exactly a T: two series arms and one shared middle arm carrying $i_1 + i_2$.
+
+```formula
+**T-equivalent** (dots at the same ends, common terminal at the other ends):
+series arms $\;L_1 - M\;$ and $\;L_2 - M$, shunt arm $\;M$.
+If one dot is moved to the other end: replace $M$ by $-M$, giving arms $L_1 + M$, $L_2 + M$ and a shunt of $-M$.
+```
+
+A "negative inductance" ($-M$, or $L_1 - M$ when $M > L_1$) cannot be bought in a shop, but it is perfectly fine **on paper**: the T is only a calculating tool, and the totals always come out right.
+
+**Shorted secondary: a useful result.** Short coil 2 ($v_2 = 0$) and find the inductance seen at coil 1. From the second equation, $0 = M\,di_1/dt + L_2\,di_2/dt$, so $di_2/dt = -(M/L_2)\,di_1/dt$. Put this into the first:
+$$v_1 = L_1\frac{di_1}{dt} - \frac{M^2}{L_2}\frac{di_1}{dt} \quad\Rightarrow\quad L_{in} = L_1 - \frac{M^2}{L_2} = L_1(1 - k^2)$$
+(using $M^2 = k^2L_1L_2$). With perfect coupling ($k = 1$) a shorted secondary kills the inductance completely. The part that remains, $L_1(1 - k^2)$, is due to the leakage flux.
+
+```example Shorted secondary, two ways
+:::given $\given{L_1 = 10\ \text{mH}},\ \given{L_2 = 6\ \text{mH}},\ \given{M = 4\ \text{mH}}$, dots at the same ends, coil 2 shorted.
+:::find $\find{L_{in}}$ seen at coil 1
+:::step T arms: $L_1 - M$, $L_2 - M$, shunt $M$
+$10 - 4 = 6$ mH, $\;6 - 4 = 2$ mH, $\;4$ mH
+:::step Shorting coil 2 puts the 2 mH arm in parallel with the 4 mH shunt
+$\dfrac{2\times4}{2 + 4} = \dfrac{8}{6} = 1.333$ mH
+:::step Add the 6 mH series arm
+$6 + 1.333 = 7.333$ mH
+:::step Second way: $L_1 - M^2/L_2$
+$10 - 16/6 = 10 - 2.667 = 7.333$ mH
+:::answer $\ans{L_{in} = 7.33\ \text{mH}}$ both ways ✓. Third check: $k^2 = 16/60 = 0.267$, and $10\times(1 - 0.267) = 7.33$ mH ✓.
+```
+
+## Mesh analysis with coupled coils
+
+This is how the exam tests everything together. The method is ordinary mesh analysis with **one extra term** for each coupled coil.
+
+```remember
+**Steps for mesh analysis with coupled coils**
+1. Draw the mesh currents (all clockwise is easiest).
+2. For each coupled coil, find the current **through the coil** and its direction (a mesh current, or a difference of two).
+3. In each coil write the self drop $j\omega L\,I_{coil}$ as usual.
+4. Add the mutual drop $\pm j\omega M\,I_{other\ coil}$: **+** if both coil currents enter (or both leave) their dots, **−** otherwise.
+5. Write KVL round each mesh and solve.
+```
+
+A safe way to get the signs right: **replace the coupling by controlled voltage sources.** In series with each coil, draw a source of value $j\omega M \times$ (current in the other coil). Its + end is at the **dotted** end if the other current **enters** its dot, and at the **undotted** end if the other current leaves its dot. After that, the coils are plain inductors and you just walk round each mesh.
+
+![(a) A circuit with two coupled coils in separate meshes. (b) The same circuit with each mutual voltage drawn as a controlled voltage source, so no coupling is left](fig:ec9-mesh)
+
+```example Mesh analysis, step by step
+:::given The circuit in (a): $\given{V_s = 10\angle0^\circ\ \text{V}}$, $\given{R_1 = 2\ \Omega}$, $\given{\omega L_1 = 5\ \Omega}$, $\given{\omega L_2 = 8\ \Omega}$, $\given{\omega M = 4\ \Omega}$, $\given{R_2 = 8\ \Omega}$; both dots at the top; mesh currents $I_1$, $I_2$ clockwise.
+:::find $\find{I_1}$, $\find{I_2}$, the power in $R_2$
+:::step Directions: $I_1$ flows down through coil 1, entering its dot. $I_2$ flows up through coil 2, so it leaves its dot
+one enters, one leaves → mutual terms are $-j4$
+:::step KVL, mesh 1: source = drops in $R_1$ and coil 1
+$10 = 2I_1 + j5I_1 - j4I_2$
+:::step KVL, mesh 2: drops in coil 2 and $R_2$ add to zero
+$0 = j8I_2 - j4I_1 + 8I_2$
+:::step Mesh 2 gives $I_2$ in terms of $I_1$
+$I_2 = \dfrac{j4}{8 + j8}\,I_1$
+:::step Multiply top and bottom by $(8 - j8)$: top
+$j4(8 - j8) = j32 - j^2 32 = 32 + j32$
+:::step Bottom
+$(8 + j8)(8 - j8) = 64 + 64 = 128$
+:::step So
+$I_2 = \dfrac{32 + j32}{128}I_1 = (0.25 + j0.25)\,I_1$
+:::step Put this into mesh 1: the mutual part
+$j4 \times (0.25 + j0.25) = j1 + j^2 1 = -1 + j1$
+:::step Mesh 1 becomes
+$10 = (2 + j5)I_1 - (-1 + j1)I_1 = (3 + j4)I_1$
+:::step $I_1 = 10/(3 + j4)$; multiply by $(3 - j4)/(3 - j4)$
+$I_1 = \dfrac{10(3 - j4)}{25} = 1.2 - j1.6$ A
+:::step Size and angle of $I_1$
+$\sqrt{1.44 + 2.56} = 2$ A, at $-53.13^\circ$
+:::step $I_2 = (0.25 + j0.25)(1.2 - j1.6)$
+$0.3 - j0.4 + j0.3 - j^2 0.4 = 0.7 - j0.1$ A
+:::step $|I_2|^2$
+$0.49 + 0.01 = 0.5$
+:::step Power in $R_2$
+$0.5 \times 8 = 4$ W
+:::answer $\ans{I_1 = 2\angle{-53.1^\circ}\ \text{A},\ I_2 = 0.707\angle{-8.1^\circ}\ \text{A},\ P_{R_2} = 4\ \text{W}}$.
+Power check: the source gives $\text{Re}(V_sI_1^*) = 10 \times 1.2 = 12$ W. $R_1$ takes $|I_1|^2R_1 = 4\times2 = 8$ W and $R_2$ takes 4 W: $8 + 4 = 12$ W ✓. The coupled coils take no real power; they only pass it across.
+```
+
+Two things to notice in this example:
+
+- The source sees $3 + j4\ \Omega$. Of this, $2 + j5$ is the primary''s own impedance, and the extra $1 - j1$ came across from the secondary through $M$. This "reflected impedance" is the main idea of the linear transformer in lesson 2.
+- If the dot of coil 2 were moved to the bottom, both mutual terms would become $+j4$. Then $I_2 = -(0.25 + j0.25)I_1$: the same size, opposite sign. $I_1$ and the input impedance would not change at all, because the mutual terms enter as $(j\omega M)^2$. **The dots change the phase of the secondary current, not the input impedance**, when the coils share no branch.
 
 ## How the exam asks it
 
 ```remember
-- $M = k\sqrt{L_1L_2}$; series $L_1 + L_2 \pm 2M$.
-- Parallel aiding: $L = \dfrac{L_1L_2 - M^2}{L_1 + L_2 - 2M}$.
-- Energy $= \tfrac12L_1i_1^2 + \tfrac12L_2i_2^2 \pm Mi_1i_2$.
+- $M = \dfrac{N_2\phi_{21}}{i_1}$; $M_{12} = M_{21}$ (proved from energy).
+- $M = k\sqrt{L_1L_2}$, $0 \le k \le 1$; so $M \le \sqrt{L_1L_2}$. $k$ = fraction of flux that links both coils.
+- Mutual voltage: $v_2 = \pm M\,di_1/dt$; current into a dot makes the other dotted end positive.
+- Both currents enter (or leave) dots → $+M$; otherwise $-M$.
+- Series: $L_1 + L_2 \pm 2M$; $M = (L_{aid} - L_{opp})/4$.
+- Parallel aiding: $L = \dfrac{L_1L_2 - M^2}{L_1 + L_2 - 2M}$; opposing: $+2M$ in the bottom.
+- Energy $= \tfrac12L_1i_1^2 + \tfrac12L_2i_2^2 \pm Mi_1i_2$; $W \ge 0$ gives $k \le 1$.
+- T-equivalent (dots at the same ends): arms $L_1 - M$, $L_2 - M$, shunt $M$.
+- Shorted secondary: $L_{in} = L_1 - M^2/L_2 = L_1(1 - k^2)$.
 ```
 
-**Typical GATE-style question:** Two coils of 4 mH and 9 mH have k = 0.5. The mutual inductance is (A) 3 mH (B) 6 mH (C) 1.5 mH (D) 6.5 mH. Answer: (A), $0.5\sqrt{36}$.
+```watchout
+- $M = (L_{aid} - L_{opp})/4$, not $/2$: the difference is $4M$.
+- The second dot is found by following the flux **round the core**; coils that "look the same" on opposite limbs get dots at opposite ends.
+- In series, the mutual term is $2M$, not $M$: each coil feels the other.
+- In the parallel formulas, $M^2$ in the top never changes sign; only the $\mp 2M$ in the bottom does.
+- An open coil still has a voltage: $v_2 = M\,di_1/dt$ even though $i_2 = 0$.
+- $M$ can never be more than $\sqrt{L_1L_2}$. If a question''s numbers give $k > 1$, they are wrong (or you mixed up mH and H).
+```
+
+**Typical GATE-style question:** Two coils of 4 mH and 9 mH have k = 0.5. The mutual inductance is (A) 3 mH (B) 6 mH (C) 1.5 mH (D) 6.5 mH. Answer: (A), $0.5\sqrt{36} = 0.5 \times 6 = 3$ mH.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec9-mutual') AND cs.slug = 'main'), 'ec9-flux-sharing', '<svg xmlns="http://www.w3.org/2000/svg" width="580" viewBox="0 0 580 325">
+<path d="M 105 166 L 455 166 C 500 166 500 46 455 46 L 105 46 C 60 46 60 166 105 166 Z" stroke="#2f6bff" stroke-width="1.5" fill="none"/>
+<path d="M 105 160 L 455 160 C 488 160 488 64 455 64 L 105 64 C 72 64 72 160 105 160 Z" stroke="#2f6bff" stroke-width="1.5" fill="none"/>
+<line x1="265.0" y1="166.0" x2="282.0" y2="166.0" stroke="#2f6bff" stroke-width="1.8"/><polygon points="290.0,166.0 282.0,169.6 282.0,162.4" fill="#2f6bff"/>
+<line x1="300.0" y1="46.0" x2="278.0" y2="46.0" stroke="#2f6bff" stroke-width="1.8"/><polygon points="270.0,46.0 278.0,42.4 278.0,49.6" fill="#2f6bff"/>
+<path d="M 125 152 L 240 152 C 272 152 272 112 240 112 L 125 112 C 93 112 93 152 125 152 Z" stroke="#d9822b" stroke-width="1.5" fill="none"/>
+<line x1="190.0" y1="112.0" x2="176.0" y2="112.0" stroke="#d9822b" stroke-width="1.8"/><polygon points="168.0,112.0 176.0,108.4 176.0,115.6" fill="#d9822b"/>
+<ellipse cx="130" cy="170" rx="6" ry="27" stroke="currentColor" stroke-width="1.8" fill="none"/>
+<ellipse cx="150" cy="170" rx="6" ry="27" stroke="currentColor" stroke-width="1.8" fill="none"/>
+<ellipse cx="170" cy="170" rx="6" ry="27" stroke="currentColor" stroke-width="1.8" fill="none"/>
+<ellipse cx="190" cy="170" rx="6" ry="27" stroke="currentColor" stroke-width="1.8" fill="none"/>
+<ellipse cx="210" cy="170" rx="6" ry="27" stroke="currentColor" stroke-width="1.8" fill="none"/>
+<ellipse cx="230" cy="170" rx="6" ry="27" stroke="currentColor" stroke-width="1.8" fill="none"/>
+<ellipse cx="330" cy="170" rx="6" ry="27" stroke="currentColor" stroke-width="1.8" fill="none"/>
+<ellipse cx="350" cy="170" rx="6" ry="27" stroke="currentColor" stroke-width="1.8" fill="none"/>
+<ellipse cx="370" cy="170" rx="6" ry="27" stroke="currentColor" stroke-width="1.8" fill="none"/>
+<ellipse cx="390" cy="170" rx="6" ry="27" stroke="currentColor" stroke-width="1.8" fill="none"/>
+<ellipse cx="410" cy="170" rx="6" ry="27" stroke="currentColor" stroke-width="1.8" fill="none"/>
+<ellipse cx="430" cy="170" rx="6" ry="27" stroke="currentColor" stroke-width="1.8" fill="none"/>
+<polyline points="130.0,197.0 130.0,250.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="130.0" cy="253.0" r="3.5" stroke="currentColor" stroke-width="1.4" fill="none"/>
+<polyline points="230.0,197.0 230.0,250.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="230.0" cy="253.0" r="3.5" stroke="currentColor" stroke-width="1.4" fill="none"/>
+<line x1="118.0" y1="248.0" x2="118.0" y2="222.0" stroke="#e5484d" stroke-width="1.8"/><polygon points="118.0,214.0 121.6,222.0 114.4,222.0" fill="#e5484d"/>
+<text x="108.0" y="232.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#e5484d" font-style="italic">i1</text>
+<polyline points="330.0,197.0 330.0,250.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="330.0" cy="253.0" r="3.5" stroke="currentColor" stroke-width="1.4" fill="none"/>
+<polyline points="430.0,197.0 430.0,250.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="430.0" cy="253.0" r="3.5" stroke="currentColor" stroke-width="1.4" fill="none"/>
+<text x="345.0" y="253.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">+</text>
+<text x="415.0" y="253.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">−</text>
+<text x="380.0" y="253.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-style="italic">v2</text>
+<text x="180.0" y="280.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">coil 1: N1 turns, carries i1</text>
+<text x="380.0" y="280.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">coil 2: N2 turns, open (i2 = 0)</text>
+<text x="280.0" y="22.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">φ21 (blue): mutual flux, passes through coil 1 AND coil 2</text>
+<text x="182.0" y="92.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">φ11 (orange): leakage, links coil 1 only</text>
+<text x="280.0" y="312.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">φ1 = φ11 + φ21.   Only φ21 links coil 2, so only φ21 makes v2.   (The lines close the same way below the axis.)</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec9-mutual') AND cs.slug = 'main'), 'ec9-dot-winding', '<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 345">
+<text x="175.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(a) coil 2 wound like coil 1</text>
+<path d="M 60 50 H 300 V 262 H 60 Z M 100 90 H 260 V 222 H 100 Z" fill="#8a8f98" fill-opacity="0.18" fill-rule="evenodd" stroke="currentColor" stroke-width="1.4"/>
+<rect x="80.0" y="70.0" width="200.0" height="172.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="none" stroke-dasharray="6 4"/>
+<line x1="160.0" y1="70.0" x2="187.0" y2="70.0" stroke="#1f9d55" stroke-width="2"/><polygon points="196.0,70.0 187.0,74.0 187.0,66.0" fill="#1f9d55"/>
+<line x1="200.0" y1="242.0" x2="173.0" y2="242.0" stroke="#1f9d55" stroke-width="2"/><polygon points="164.0,242.0 173.0,237.9 173.0,246.1" fill="#1f9d55"/>
+<line x1="106.0" y1="118.0" x2="54.0" y2="134.0" stroke="#8a8f98" stroke-width="1.4" stroke-dasharray="3 3"/>
+<line x1="106.0" y1="142.0" x2="54.0" y2="158.0" stroke="#8a8f98" stroke-width="1.4" stroke-dasharray="3 3"/>
+<line x1="106.0" y1="166.0" x2="54.0" y2="182.0" stroke="#8a8f98" stroke-width="1.4" stroke-dasharray="3 3"/>
+<line x1="106.0" y1="190.0" x2="54.0" y2="206.0" stroke="#8a8f98" stroke-width="1.4" stroke-dasharray="3 3"/>
+<line x1="54.0" y1="110.0" x2="106.0" y2="118.0" stroke="currentColor" stroke-width="2.2"/>
+<line x1="54.0" y1="134.0" x2="106.0" y2="142.0" stroke="currentColor" stroke-width="2.2"/>
+<line x1="54.0" y1="158.0" x2="106.0" y2="166.0" stroke="currentColor" stroke-width="2.2"/>
+<line x1="54.0" y1="182.0" x2="106.0" y2="190.0" stroke="currentColor" stroke-width="2.2"/>
+<line x1="71.1" y1="112.6" x2="81.0" y2="114.2" stroke="#e5484d" stroke-width="2.4"/><polygon points="88.9,115.4 80.4,117.7 81.5,110.6" fill="#e5484d"/>
+<polyline points="20.0,110.0 54.0,110.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="17.0" cy="110.0" r="3.5" stroke="currentColor" stroke-width="1.4" fill="none"/>
+<polyline points="20.0,206.0 54.0,206.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="17.0" cy="206.0" r="3.5" stroke="currentColor" stroke-width="1.4" fill="none"/>
+<text x="17.0" y="94.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">A</text>
+<text x="17.0" y="223.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">B</text>
+<circle cx="32.0" cy="100.0" r="4" fill="#8e4ec6"/>
+<line x1="306.0" y1="94.0" x2="254.0" y2="110.0" stroke="#8a8f98" stroke-width="1.4" stroke-dasharray="3 3"/>
+<line x1="306.0" y1="118.0" x2="254.0" y2="134.0" stroke="#8a8f98" stroke-width="1.4" stroke-dasharray="3 3"/>
+<line x1="306.0" y1="142.0" x2="254.0" y2="158.0" stroke="#8a8f98" stroke-width="1.4" stroke-dasharray="3 3"/>
+<line x1="306.0" y1="166.0" x2="254.0" y2="182.0" stroke="#8a8f98" stroke-width="1.4" stroke-dasharray="3 3"/>
+<line x1="254.0" y1="110.0" x2="306.0" y2="118.0" stroke="currentColor" stroke-width="2.2"/>
+<line x1="254.0" y1="134.0" x2="306.0" y2="142.0" stroke="currentColor" stroke-width="2.2"/>
+<line x1="254.0" y1="158.0" x2="306.0" y2="166.0" stroke="currentColor" stroke-width="2.2"/>
+<line x1="254.0" y1="182.0" x2="306.0" y2="190.0" stroke="currentColor" stroke-width="2.2"/>
+<line x1="271.1" y1="112.6" x2="281.0" y2="114.2" stroke="#e5484d" stroke-width="2.4"/><polygon points="288.9,115.4 280.4,117.7 281.5,110.6" fill="#e5484d"/>
+<polyline points="306.0,94.0 335.0,94.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="338.0" cy="94.0" r="3.5" stroke="currentColor" stroke-width="1.4" fill="none"/>
+<polyline points="306.0,190.0 335.0,190.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="338.0" cy="190.0" r="3.5" stroke="currentColor" stroke-width="1.4" fill="none"/>
+<text x="338.0" y="78.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">C</text>
+<text x="338.0" y="207.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">D</text>
+<circle cx="322.0" cy="200.0" r="4" fill="#8e4ec6"/>
+<text x="180.0" y="156.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-style="italic">φ</text>
+<text x="180.0" y="284.0" font-size="11.5" text-anchor="middle" dominant-baseline="middle" fill="currentColor">into A: flux goes up the left limb, then clockwise</text>
+<text x="180.0" y="299.0" font-size="11.5" text-anchor="middle" dominant-baseline="middle" fill="currentColor">into C: flux UP the right limb: fights it</text>
+<text x="180.0" y="314.0" font-size="11.5" text-anchor="middle" dominant-baseline="middle" fill="currentColor">into D: flux down: helps.  Dots on A and D</text>
+<text x="525.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(b) coil 2 wound the other way</text>
+<path d="M 410 50 H 650 V 262 H 410 Z M 450 90 H 610 V 222 H 450 Z" fill="#8a8f98" fill-opacity="0.18" fill-rule="evenodd" stroke="currentColor" stroke-width="1.4"/>
+<rect x="430.0" y="70.0" width="200.0" height="172.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="none" stroke-dasharray="6 4"/>
+<line x1="510.0" y1="70.0" x2="537.0" y2="70.0" stroke="#1f9d55" stroke-width="2"/><polygon points="546.0,70.0 537.0,74.0 537.0,66.0" fill="#1f9d55"/>
+<line x1="550.0" y1="242.0" x2="523.0" y2="242.0" stroke="#1f9d55" stroke-width="2"/><polygon points="514.0,242.0 523.0,237.9 523.0,246.1" fill="#1f9d55"/>
+<line x1="456.0" y1="118.0" x2="404.0" y2="134.0" stroke="#8a8f98" stroke-width="1.4" stroke-dasharray="3 3"/>
+<line x1="456.0" y1="142.0" x2="404.0" y2="158.0" stroke="#8a8f98" stroke-width="1.4" stroke-dasharray="3 3"/>
+<line x1="456.0" y1="166.0" x2="404.0" y2="182.0" stroke="#8a8f98" stroke-width="1.4" stroke-dasharray="3 3"/>
+<line x1="456.0" y1="190.0" x2="404.0" y2="206.0" stroke="#8a8f98" stroke-width="1.4" stroke-dasharray="3 3"/>
+<line x1="404.0" y1="110.0" x2="456.0" y2="118.0" stroke="currentColor" stroke-width="2.2"/>
+<line x1="404.0" y1="134.0" x2="456.0" y2="142.0" stroke="currentColor" stroke-width="2.2"/>
+<line x1="404.0" y1="158.0" x2="456.0" y2="166.0" stroke="currentColor" stroke-width="2.2"/>
+<line x1="404.0" y1="182.0" x2="456.0" y2="190.0" stroke="currentColor" stroke-width="2.2"/>
+<line x1="421.1" y1="112.6" x2="431.0" y2="114.2" stroke="#e5484d" stroke-width="2.4"/><polygon points="438.9,115.4 430.4,117.7 431.5,110.6" fill="#e5484d"/>
+<polyline points="370.0,110.0 404.0,110.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="367.0" cy="110.0" r="3.5" stroke="currentColor" stroke-width="1.4" fill="none"/>
+<polyline points="370.0,206.0 404.0,206.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="367.0" cy="206.0" r="3.5" stroke="currentColor" stroke-width="1.4" fill="none"/>
+<text x="367.0" y="94.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">A</text>
+<text x="367.0" y="223.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">B</text>
+<circle cx="382.0" cy="100.0" r="4" fill="#8e4ec6"/>
+<line x1="604.0" y1="118.0" x2="656.0" y2="134.0" stroke="#8a8f98" stroke-width="1.4" stroke-dasharray="3 3"/>
+<line x1="604.0" y1="142.0" x2="656.0" y2="158.0" stroke="#8a8f98" stroke-width="1.4" stroke-dasharray="3 3"/>
+<line x1="604.0" y1="166.0" x2="656.0" y2="182.0" stroke="#8a8f98" stroke-width="1.4" stroke-dasharray="3 3"/>
+<line x1="604.0" y1="190.0" x2="656.0" y2="206.0" stroke="#8a8f98" stroke-width="1.4" stroke-dasharray="3 3"/>
+<line x1="656.0" y1="110.0" x2="604.0" y2="118.0" stroke="currentColor" stroke-width="2.2"/>
+<line x1="656.0" y1="134.0" x2="604.0" y2="142.0" stroke="currentColor" stroke-width="2.2"/>
+<line x1="656.0" y1="158.0" x2="604.0" y2="166.0" stroke="currentColor" stroke-width="2.2"/>
+<line x1="656.0" y1="182.0" x2="604.0" y2="190.0" stroke="currentColor" stroke-width="2.2"/>
+<line x1="638.9" y1="112.6" x2="629.0" y2="114.2" stroke="#e5484d" stroke-width="2.4"/><polygon points="621.1,115.4 628.5,110.6 629.6,117.7" fill="#e5484d"/>
+<polyline points="656.0,110.0 685.0,110.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="688.0" cy="110.0" r="3.5" stroke="currentColor" stroke-width="1.4" fill="none"/>
+<polyline points="656.0,206.0 685.0,206.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="688.0" cy="206.0" r="3.5" stroke="currentColor" stroke-width="1.4" fill="none"/>
+<text x="688.0" y="94.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">C</text>
+<text x="688.0" y="223.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">D</text>
+<circle cx="672.0" cy="100.0" r="4" fill="#8e4ec6"/>
+<text x="530.0" y="156.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-style="italic">φ</text>
+<text x="530.0" y="284.0" font-size="11.5" text-anchor="middle" dominant-baseline="middle" fill="currentColor">into A: flux goes up the left limb, then clockwise</text>
+<text x="530.0" y="299.0" font-size="11.5" text-anchor="middle" dominant-baseline="middle" fill="currentColor">into C: flux DOWN the right limb: helps</text>
+<text x="530.0" y="314.0" font-size="11.5" text-anchor="middle" dominant-baseline="middle" fill="currentColor">so the dots go on A and C</text>
+<text x="350.0" y="335.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">Red arrows: the current on the front of each coil when current enters the TOP terminal. Grey dashes: wire behind the core.</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec9-mutual') AND cs.slug = 'main'), 'ec9-sign-rule', '<svg xmlns="http://www.w3.org/2000/svg" width="640" viewBox="0 0 640 250">
+<text x="150.0" y="20.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">(a) both currents enter dots: + M</text>
+<path d="M 110.0 80.0 a 10.0 10.0 0 0 1 0 20.0 a 10.0 10.0 0 0 1 0 20.0 a 10.0 10.0 0 0 1 0 20.0 a 10.0 10.0 0 0 1 0 20.0 " stroke="currentColor" stroke-width="1.6" fill="none"/>
+<path d="M 190.0 80.0 a 10.0 10.0 0 0 0 0 20.0 a 10.0 10.0 0 0 0 0 20.0 a 10.0 10.0 0 0 0 0 20.0 a 10.0 10.0 0 0 0 0 20.0 " stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="150.0" y="120.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">M</text>
+<polyline points="110.0,80.0 110.0,60.0 40.0,60.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="37.0" cy="60.0" r="3.5" stroke="currentColor" stroke-width="1.4" fill="none"/>
+<polyline points="110.0,160.0 110.0,180.0 40.0,180.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="37.0" cy="180.0" r="3.5" stroke="currentColor" stroke-width="1.4" fill="none"/>
+<polyline points="190.0,80.0 190.0,60.0 260.0,60.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="263.0" cy="60.0" r="3.5" stroke="currentColor" stroke-width="1.4" fill="none"/>
+<polyline points="190.0,160.0 190.0,180.0 260.0,180.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="263.0" cy="180.0" r="3.5" stroke="currentColor" stroke-width="1.4" fill="none"/>
+<circle cx="97.0" cy="83.0" r="4" fill="#8e4ec6"/>
+<circle cx="203.0" cy="83.0" r="4" fill="#8e4ec6"/>
+<text x="95.0" y="120.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">L1</text>
+<text x="205.0" y="120.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">L2</text>
+<line x1="52.0" y1="60.0" x2="78.0" y2="60.0" stroke="#e5484d" stroke-width="1.8"/><polygon points="86.0,60.0 78.0,63.6 78.0,56.4" fill="#e5484d"/>
+<text x="68.0" y="46.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">i1</text>
+<line x1="248.0" y1="60.0" x2="222.0" y2="60.0" stroke="#2f6bff" stroke-width="1.8"/><polygon points="214.0,60.0 222.0,56.4 222.0,63.6" fill="#2f6bff"/>
+<text x="232.0" y="46.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-style="italic">i2</text>
+<text x="22.0" y="72.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="22.0" y="168.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<text x="22.0" y="120.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">v1</text>
+<text x="280.0" y="72.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="280.0" y="168.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<text x="280.0" y="120.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">v2</text>
+<text x="150.0" y="212.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">v1 = L1 di1/dt + M di2/dt</text>
+<text x="150.0" y="232.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">v2 = L2 di2/dt + M di1/dt</text>
+<text x="480.0" y="20.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">(b) i2 enters the undotted end: − M</text>
+<path d="M 440.0 80.0 a 10.0 10.0 0 0 1 0 20.0 a 10.0 10.0 0 0 1 0 20.0 a 10.0 10.0 0 0 1 0 20.0 a 10.0 10.0 0 0 1 0 20.0 " stroke="currentColor" stroke-width="1.6" fill="none"/>
+<path d="M 520.0 80.0 a 10.0 10.0 0 0 0 0 20.0 a 10.0 10.0 0 0 0 0 20.0 a 10.0 10.0 0 0 0 0 20.0 a 10.0 10.0 0 0 0 0 20.0 " stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="480.0" y="120.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">M</text>
+<polyline points="440.0,80.0 440.0,60.0 370.0,60.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="367.0" cy="60.0" r="3.5" stroke="currentColor" stroke-width="1.4" fill="none"/>
+<polyline points="440.0,160.0 440.0,180.0 370.0,180.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="367.0" cy="180.0" r="3.5" stroke="currentColor" stroke-width="1.4" fill="none"/>
+<polyline points="520.0,80.0 520.0,60.0 590.0,60.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="593.0" cy="60.0" r="3.5" stroke="currentColor" stroke-width="1.4" fill="none"/>
+<polyline points="520.0,160.0 520.0,180.0 590.0,180.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="593.0" cy="180.0" r="3.5" stroke="currentColor" stroke-width="1.4" fill="none"/>
+<circle cx="427.0" cy="83.0" r="4" fill="#8e4ec6"/>
+<circle cx="533.0" cy="157.0" r="4" fill="#8e4ec6"/>
+<text x="425.0" y="120.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">L1</text>
+<text x="535.0" y="120.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">L2</text>
+<line x1="382.0" y1="60.0" x2="408.0" y2="60.0" stroke="#e5484d" stroke-width="1.8"/><polygon points="416.0,60.0 408.0,63.6 408.0,56.4" fill="#e5484d"/>
+<text x="398.0" y="46.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">i1</text>
+<line x1="578.0" y1="60.0" x2="552.0" y2="60.0" stroke="#2f6bff" stroke-width="1.8"/><polygon points="544.0,60.0 552.0,56.4 552.0,63.6" fill="#2f6bff"/>
+<text x="562.0" y="46.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-style="italic">i2</text>
+<text x="352.0" y="72.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="352.0" y="168.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<text x="352.0" y="120.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">v1</text>
+<text x="610.0" y="72.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="610.0" y="168.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<text x="610.0" y="120.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">v2</text>
+<text x="480.0" y="212.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">v1 = L1 di1/dt − M di2/dt</text>
+<text x="480.0" y="232.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">v2 = L2 di2/dt − M di1/dt</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec9-mutual') AND cs.slug = 'main'), 'ec9-dots', '<svg xmlns="http://www.w3.org/2000/svg" width="680" viewBox="0 0 680 205">
 <line x1="30.0" y1="80.0" x2="60.0" y2="80.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
 <path d="M60,80 a10,10 0 0,1 20,0 a10,10 0 0,1 20,0 a10,10 0 0,1 20,0 a10,10 0 0,1 20,0" stroke="currentColor" fill="none" stroke-width="1.6"/>
@@ -16079,52 +16667,837 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="500.0" y="145.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">L = L1 + L2 − 2M (series opposing)</text>
 <text x="330.0" y="190.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">M = k√(L1 L2), 0 ≤ k ≤ 1. Measure both: M = (L_aid − L_opp) / 4</text>
 </svg>
-', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec9-transformer'), 1, 'Ideal transformer and impedance reflection', 'An ideal transformer is two perfectly coupled coils with no losses. It changes voltage up and current down by the same ratio, so the power stays the same. Seen from the primary, a load on the secondary looks bigger or smaller by the square of the turns ratio.
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec9-mutual') AND cs.slug = 'main'), 'ec9-parallel', '<svg xmlns="http://www.w3.org/2000/svg" width="660" viewBox="0 0 660 265">
+<text x="160.0" y="20.0" font-size="12.5" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">(a) parallel aiding: dots at the same end</text>
+<polyline points="45.0,60.0 250.0,60.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="45.0,200.0 250.0,200.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="42.0" cy="60.0" r="3.5" stroke="currentColor" stroke-width="1.4" fill="none"/>
+<circle cx="42.0" cy="200.0" r="3.5" stroke="currentColor" stroke-width="1.4" fill="none"/>
+<polyline points="150.0,60.0 150.0,90.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M 150.0 90.0 a 10.0 10.0 0 0 1 0 20.0 a 10.0 10.0 0 0 1 0 20.0 a 10.0 10.0 0 0 1 0 20.0 a 10.0 10.0 0 0 1 0 20.0 " stroke="currentColor" stroke-width="1.6" fill="none"/>
+<polyline points="150.0,170.0 150.0,200.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="250.0,60.0 250.0,90.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M 250.0 90.0 a 10.0 10.0 0 0 1 0 20.0 a 10.0 10.0 0 0 1 0 20.0 a 10.0 10.0 0 0 1 0 20.0 a 10.0 10.0 0 0 1 0 20.0 " stroke="currentColor" stroke-width="1.6" fill="none"/>
+<polyline points="250.0,170.0 250.0,200.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="137.0" cy="93.0" r="4" fill="#8e4ec6"/>
+<circle cx="237.0" cy="93.0" r="4" fill="#8e4ec6"/>
+<text x="200.0" y="130.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">M</text>
+<text x="128.0" y="130.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">L1</text>
+<text x="228.0" y="130.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">L2</text>
+<line x1="60.0" y1="50.0" x2="87.0" y2="50.0" stroke="#e5484d" stroke-width="1.8"/><polygon points="95.0,50.0 87.0,53.6 87.0,46.4" fill="#e5484d"/>
+<text x="77.0" y="38.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">i</text>
+<line x1="140.0" y1="64.0" x2="140.0" y2="79.0" stroke="#e5484d" stroke-width="1.6"/><polygon points="140.0,86.0 136.8,79.0 143.2,79.0" fill="#e5484d"/>
+<text x="128.0" y="75.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#e5484d" font-style="italic">i1</text>
+<line x1="240.0" y1="64.0" x2="240.0" y2="79.0" stroke="#e5484d" stroke-width="1.6"/><polygon points="240.0,86.0 236.8,79.0 243.2,79.0" fill="#e5484d"/>
+<text x="228.0" y="75.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#e5484d" font-style="italic">i2</text>
+<text x="25.0" y="72.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="25.0" y="188.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<text x="25.0" y="130.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">v</text>
+<text x="160.0" y="228.0" font-size="11.5" text-anchor="middle" dominant-baseline="middle" fill="currentColor">the same v across both coils; i = i1 + i2</text>
+<text x="160.0" y="250.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">L = (L1L2 − M²) / (L1 + L2 − 2M)</text>
+<text x="490.0" y="20.0" font-size="12.5" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">(b) parallel opposing: dots at opposite ends</text>
+<polyline points="375.0,60.0 580.0,60.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="375.0,200.0 580.0,200.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="372.0" cy="60.0" r="3.5" stroke="currentColor" stroke-width="1.4" fill="none"/>
+<circle cx="372.0" cy="200.0" r="3.5" stroke="currentColor" stroke-width="1.4" fill="none"/>
+<polyline points="480.0,60.0 480.0,90.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M 480.0 90.0 a 10.0 10.0 0 0 1 0 20.0 a 10.0 10.0 0 0 1 0 20.0 a 10.0 10.0 0 0 1 0 20.0 a 10.0 10.0 0 0 1 0 20.0 " stroke="currentColor" stroke-width="1.6" fill="none"/>
+<polyline points="480.0,170.0 480.0,200.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="580.0,60.0 580.0,90.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M 580.0 90.0 a 10.0 10.0 0 0 1 0 20.0 a 10.0 10.0 0 0 1 0 20.0 a 10.0 10.0 0 0 1 0 20.0 a 10.0 10.0 0 0 1 0 20.0 " stroke="currentColor" stroke-width="1.6" fill="none"/>
+<polyline points="580.0,170.0 580.0,200.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="467.0" cy="93.0" r="4" fill="#8e4ec6"/>
+<circle cx="567.0" cy="167.0" r="4" fill="#8e4ec6"/>
+<text x="530.0" y="130.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">M</text>
+<text x="458.0" y="130.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">L1</text>
+<text x="558.0" y="130.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">L2</text>
+<line x1="390.0" y1="50.0" x2="417.0" y2="50.0" stroke="#e5484d" stroke-width="1.8"/><polygon points="425.0,50.0 417.0,53.6 417.0,46.4" fill="#e5484d"/>
+<text x="407.0" y="38.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">i</text>
+<line x1="470.0" y1="64.0" x2="470.0" y2="79.0" stroke="#e5484d" stroke-width="1.6"/><polygon points="470.0,86.0 466.9,79.0 473.1,79.0" fill="#e5484d"/>
+<text x="458.0" y="75.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#e5484d" font-style="italic">i1</text>
+<line x1="570.0" y1="64.0" x2="570.0" y2="79.0" stroke="#e5484d" stroke-width="1.6"/><polygon points="570.0,86.0 566.9,79.0 573.1,79.0" fill="#e5484d"/>
+<text x="558.0" y="75.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#e5484d" font-style="italic">i2</text>
+<text x="355.0" y="72.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="355.0" y="188.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<text x="355.0" y="130.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">v</text>
+<text x="490.0" y="228.0" font-size="11.5" text-anchor="middle" dominant-baseline="middle" fill="currentColor">the same v across both coils; i = i1 + i2</text>
+<text x="490.0" y="250.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">L = (L1L2 − M²) / (L1 + L2 + 2M)</text>
+</svg>
+', 5) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec9-mutual') AND cs.slug = 'main'), 'ec9-t-equiv', '<svg xmlns="http://www.w3.org/2000/svg" width="660" viewBox="0 0 660 240">
+<text x="150.0" y="12.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">two coils with one common terminal</text>
+<path d="M 110.0 75.0 a 10.0 10.0 0 0 1 0 20.0 a 10.0 10.0 0 0 1 0 20.0 a 10.0 10.0 0 0 1 0 20.0 a 10.0 10.0 0 0 1 0 20.0 " stroke="currentColor" stroke-width="1.6" fill="none"/>
+<path d="M 190.0 75.0 a 10.0 10.0 0 0 0 0 20.0 a 10.0 10.0 0 0 0 0 20.0 a 10.0 10.0 0 0 0 0 20.0 a 10.0 10.0 0 0 0 0 20.0 " stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="150.0" y="115.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">M</text>
+<polyline points="110.0,75.0 110.0,55.0 40.0,55.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="37.0" cy="55.0" r="3.5" stroke="currentColor" stroke-width="1.4" fill="none"/>
+<polyline points="190.0,75.0 190.0,55.0 260.0,55.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="263.0" cy="55.0" r="3.5" stroke="currentColor" stroke-width="1.4" fill="none"/>
+<polyline points="110.0,155.0 110.0,190.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="190.0,155.0 190.0,190.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="40.0,190.0 260.0,190.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="37.0" cy="190.0" r="3.5" stroke="currentColor" stroke-width="1.4" fill="none"/>
+<circle cx="263.0" cy="190.0" r="3.5" stroke="currentColor" stroke-width="1.4" fill="none"/>
+<circle cx="97.0" cy="78.0" r="4" fill="#8e4ec6"/>
+<circle cx="203.0" cy="78.0" r="4" fill="#8e4ec6"/>
+<text x="95.0" y="115.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">L1</text>
+<text x="205.0" y="115.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">L2</text>
+<line x1="50.0" y1="45.0" x2="77.0" y2="45.0" stroke="#e5484d" stroke-width="1.8"/><polygon points="85.0,45.0 77.0,48.6 77.0,41.4" fill="#e5484d"/>
+<text x="67.0" y="33.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">i1</text>
+<line x1="250.0" y1="45.0" x2="223.0" y2="45.0" stroke="#2f6bff" stroke-width="1.8"/><polygon points="215.0,45.0 223.0,41.4 223.0,48.6" fill="#2f6bff"/>
+<text x="232.0" y="33.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-style="italic">i2</text>
+<text x="37.0" y="120.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">v1</text>
+<text x="263.0" y="120.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">v2</text>
+<text x="305.0" y="122.0" font-size="30" text-anchor="middle" dominant-baseline="middle" fill="currentColor">=</text>
+<text x="495.0" y="12.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">the T-equivalent (no coupling left)</text>
+<circle cx="347.0" cy="55.0" r="3.5" stroke="currentColor" stroke-width="1.4" fill="none"/>
+<polyline points="350.0,55.0 370.0,55.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M 370.0 55.0 a 10.0 10.0 0 0 1 20.0 0 a 10.0 10.0 0 0 1 20.0 0 a 10.0 10.0 0 0 1 20.0 0 a 10.0 10.0 0 0 1 20.0 0 " stroke="currentColor" stroke-width="1.6" fill="none"/>
+<polyline points="450.0,55.0 510.0,55.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M 510.0 55.0 a 10.0 10.0 0 0 1 20.0 0 a 10.0 10.0 0 0 1 20.0 0 a 10.0 10.0 0 0 1 20.0 0 a 10.0 10.0 0 0 1 20.0 0 " stroke="currentColor" stroke-width="1.6" fill="none"/>
+<polyline points="590.0,55.0 620.0,55.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="623.0" cy="55.0" r="3.5" stroke="currentColor" stroke-width="1.4" fill="none"/>
+<circle cx="480.0" cy="55.0" r="3.5" fill="currentColor"/>
+<polyline points="480.0,55.0 480.0,85.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M 480.0 85.0 a 9.4 9.4 0 0 1 0 18.8 a 9.4 9.4 0 0 1 0 18.8 a 9.4 9.4 0 0 1 0 18.8 a 9.4 9.4 0 0 1 0 18.8 " stroke="currentColor" stroke-width="1.6" fill="none"/>
+<polyline points="480.0,160.0 480.0,190.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="350.0,190.0 620.0,190.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="347.0" cy="190.0" r="3.5" stroke="currentColor" stroke-width="1.4" fill="none"/>
+<circle cx="623.0" cy="190.0" r="3.5" stroke="currentColor" stroke-width="1.4" fill="none"/>
+<text x="410.0" y="33.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-style="italic">L1 − M</text>
+<text x="550.0" y="33.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-style="italic">L2 − M</text>
+<text x="503.0" y="122.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6" font-style="italic">M</text>
+<line x1="468.0" y1="92.0" x2="468.0" y2="113.0" stroke="#d9822b" stroke-width="1.6"/><polygon points="468.0,120.0 464.9,113.0 471.1,113.0" fill="#d9822b"/>
+<text x="462.0" y="106.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#d9822b" font-style="italic">i1 + i2</text>
+<text x="330.0" y="225.0" font-size="11.5" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Dots at the same ends (both away from the common wire). If one dot is moved: L1 + M, L2 + M and a shunt of −M.</text>
+</svg>
+', 6) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec9-mutual') AND cs.slug = 'main'), 'ec9-mesh', '<svg xmlns="http://www.w3.org/2000/svg" width="640" viewBox="0 0 640 512">
+<circle cx="90.0" cy="130.0" r="18.0" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M 81.0 130.0 q 4.5 -8 9 0 t 9 0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="66.0" y="112.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="64.0" y="132.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">Vs = 10 V</text>
+<polyline points="90.0,112.0 90.0,50.0 130.0,50.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<rect x="130.0" y="41.0" width="60.0" height="18.0" rx="0" stroke="currentColor" stroke-width="1.6" fill="none"/><text x="160.0" y="30.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">2 Ω</text>
+<polyline points="190.0,50.0 240.0,50.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="90.0,148.0 90.0,210.0 240.0,210.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="310.0,50.0 440.0,50.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="310.0,210.0 440.0,210.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="440.0,50.0 440.0,100.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<rect x="431.0" y="100.0" width="18.0" height="60.0" rx="0" stroke="currentColor" stroke-width="1.6" fill="none"/><text x="456.0" y="130.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">8 Ω</text>
+<polyline points="440.0,160.0 440.0,210.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="240.0,50.0 240.0,90.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M 240.0 90.0 a 10.0 10.0 0 0 1 0 20.0 a 10.0 10.0 0 0 1 0 20.0 a 10.0 10.0 0 0 1 0 20.0 a 10.0 10.0 0 0 1 0 20.0 " stroke="currentColor" stroke-width="1.6" fill="none"/>
+<polyline points="240.0,170.0 240.0,210.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="310.0,50.0 310.0,90.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M 310.0 90.0 a 10.0 10.0 0 0 0 0 20.0 a 10.0 10.0 0 0 0 0 20.0 a 10.0 10.0 0 0 0 0 20.0 a 10.0 10.0 0 0 0 0 20.0 " stroke="currentColor" stroke-width="1.6" fill="none"/>
+<polyline points="310.0,170.0 310.0,210.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="227.0" cy="93.0" r="4" fill="#8e4ec6"/>
+<circle cx="323.0" cy="93.0" r="4" fill="#8e4ec6"/>
+<text x="275.0" y="130.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">M</text>
+<text x="226.0" y="150.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">j5 Ω</text>
+<text x="324.0" y="150.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">j8 Ω</text>
+<text x="10.0" y="16.0" font-size="12.5" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="600">(a) the circuit: ωL1 = 5 Ω, ωL2 = 8 Ω, ωM = 4 Ω, both dots at the top</text>
+<polyline points="173.0,107.5 175.7,109.3 178.2,111.5 180.4,113.9 182.3,116.6 183.8,119.5 184.9,122.6 185.7,125.8 186.0,129.1 185.9,132.4 185.4,135.6 184.5,138.8 183.2,141.8 181.5,144.6 179.5,147.2 177.1,149.5 174.5,151.6 171.7,153.2 168.7,154.5 165.5,155.4 162.3,155.9 159.0,156.0 155.7,155.6 152.5,154.9 149.4,153.8 146.5,152.2 143.8,150.3 141.4,148.1 139.2,145.6 137.4,142.9 136.0,139.9 134.9,136.8 134.3,133.6 134.0,130.3 134.2,127.1 134.7,123.8 135.7,120.7 137.1,117.7" fill="none" stroke="#e5484d" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="137.1" y1="117.7" x2="138.2" y2="116.3" stroke="#e5484d" stroke-width="1.6"/><polygon points="143.3,110.1 141.0,118.6 135.4,114.0" fill="#e5484d"/>
+<text x="160.0" y="130.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">I1</text>
+<polyline points="389.0,109.2 391.5,110.9 393.8,112.9 395.8,115.1 397.6,117.6 399.0,120.3 400.0,123.2 400.7,126.1 401.0,129.2 400.9,132.2 400.4,135.2 399.6,138.1 398.4,140.9 396.8,143.5 395.0,145.9 392.8,148.0 390.4,149.9 387.8,151.4 385.0,152.6 382.1,153.5 379.1,153.9 376.1,154.0 373.0,153.7 370.1,153.0 367.2,151.9 364.5,150.5 362.1,148.8 359.8,146.7 357.8,144.4 356.2,141.9 354.8,139.2 353.8,136.3 353.2,133.3 353.0,130.3 353.2,127.3 353.7,124.3 354.6,121.4 355.9,118.6" fill="none" stroke="#2f6bff" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="355.9" y1="118.6" x2="356.5" y2="117.8" stroke="#2f6bff" stroke-width="1.6"/><polygon points="361.6,111.6 359.3,120.1 353.7,115.5" fill="#2f6bff"/>
+<text x="377.0" y="130.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-style="italic">I2</text>
+<circle cx="90.0" cy="370.0" r="18.0" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M 81.0 370.0 q 4.5 -8 9 0 t 9 0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="66.0" y="352.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="64.0" y="372.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">Vs = 10 V</text>
+<polyline points="90.0,352.0 90.0,290.0 130.0,290.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<rect x="130.0" y="281.0" width="60.0" height="18.0" rx="0" stroke="currentColor" stroke-width="1.6" fill="none"/><text x="160.0" y="270.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">2 Ω</text>
+<polyline points="190.0,290.0 240.0,290.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="90.0,388.0 90.0,450.0 240.0,450.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="310.0,290.0 440.0,290.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="310.0,450.0 440.0,450.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="440.0,290.0 440.0,340.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<rect x="431.0" y="340.0" width="18.0" height="60.0" rx="0" stroke="currentColor" stroke-width="1.6" fill="none"/><text x="456.0" y="370.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">8 Ω</text>
+<polyline points="440.0,400.0 440.0,450.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="240.0,290.0 240.0,310.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M 240.0 310.0 a 10.0 10.0 0 0 1 0 20.0 a 10.0 10.0 0 0 1 0 20.0 a 10.0 10.0 0 0 1 0 20.0 " stroke="currentColor" stroke-width="1.6" fill="none"/>
+<polyline points="240.0,370.0 240.0,390.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="240.0,390.0 255.0,405.0 240.0,420.0 225.0,405.0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.08"/>
+<text x="240.0" y="398.5" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">−</text>
+<text x="240.0" y="411.5" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">+</text>
+<text x="220.0" y="405.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff" font-style="italic">j4·I2</text>
+<polyline points="240.0,420.0 240.0,450.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="310.0,290.0 310.0,310.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M 310.0 310.0 a 10.0 10.0 0 0 0 0 20.0 a 10.0 10.0 0 0 0 0 20.0 a 10.0 10.0 0 0 0 0 20.0 " stroke="currentColor" stroke-width="1.6" fill="none"/>
+<polyline points="310.0,370.0 310.0,390.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="310.0,390.0 325.0,405.0 310.0,420.0 295.0,405.0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.08"/>
+<text x="310.0" y="398.5" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">+</text>
+<text x="310.0" y="411.5" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">−</text>
+<text x="330.0" y="405.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-style="italic">j4·I1</text>
+<polyline points="310.0,420.0 310.0,450.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="226.0" y="340.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">j5 Ω</text>
+<text x="324.0" y="340.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">j8 Ω</text>
+<text x="10.0" y="256.0" font-size="12.5" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="600">(b) the same circuit, each mutual voltage drawn as a controlled source</text>
+<polyline points="173.0,347.5 175.7,349.3 178.2,351.5 180.4,353.9 182.3,356.6 183.8,359.5 184.9,362.6 185.7,365.8 186.0,369.1 185.9,372.4 185.4,375.6 184.5,378.8 183.2,381.8 181.5,384.6 179.5,387.2 177.1,389.5 174.5,391.6 171.7,393.2 168.7,394.5 165.5,395.4 162.3,395.9 159.0,396.0 155.7,395.6 152.5,394.9 149.4,393.8 146.5,392.2 143.8,390.3 141.4,388.1 139.2,385.6 137.4,382.9 136.0,379.9 134.9,376.8 134.3,373.6 134.0,370.3 134.2,367.1 134.7,363.8 135.7,360.7 137.1,357.7" fill="none" stroke="#e5484d" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="137.1" y1="357.7" x2="138.2" y2="356.3" stroke="#e5484d" stroke-width="1.6"/><polygon points="143.3,350.1 141.0,358.6 135.4,354.0" fill="#e5484d"/>
+<text x="160.0" y="370.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">I1</text>
+<polyline points="389.0,349.2 391.5,350.9 393.8,352.9 395.8,355.1 397.6,357.6 399.0,360.3 400.0,363.2 400.7,366.1 401.0,369.2 400.9,372.2 400.4,375.2 399.6,378.1 398.4,380.9 396.8,383.5 395.0,385.9 392.8,388.0 390.4,389.9 387.8,391.4 385.0,392.6 382.1,393.5 379.1,393.9 376.1,394.0 373.0,393.7 370.1,393.0 367.2,391.9 364.5,390.5 362.1,388.8 359.8,386.7 357.8,384.4 356.2,381.9 354.8,379.2 353.8,376.3 353.2,373.3 353.0,370.3 353.2,367.3 353.7,364.3 354.6,361.4 355.9,358.6" fill="none" stroke="#2f6bff" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="355.9" y1="358.6" x2="356.5" y2="357.8" stroke="#2f6bff" stroke-width="1.6"/><polygon points="361.6,351.6 359.3,360.1 353.7,355.5" fill="#2f6bff"/>
+<text x="377.0" y="370.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-style="italic">I2</text>
+<text x="10.0" y="478.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">I1 enters the dot of coil 1, so coil 2 gets j4·I1 with + at its dot (top).</text>
+<text x="10.0" y="498.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">I2 leaves the dot of coil 2 (it enters at the bottom), so coil 1 gets j4·I2 with + at its bottom end.</text>
+</svg>
+', 7) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec9-transformer'), 1, 'Ideal transformer and impedance reflection', '## From coupled coils to a transformer
 
-## Ideal transformer
+A **transformer** is just two coupled coils wound on one iron core. The coil connected to the supply is the **primary** (coil 1, $N_1$ turns). The coil connected to the load is the **secondary** (coil 2, $N_2$ turns). In lesson 1 we handled coupled coils with $L_1$, $L_2$ and $M$. That always works, but it is slow.
+
+A good iron-cored transformer is so close to "perfect" that we can make three bold assumptions. They turn the messy coupled-coil equations into two one-line rules. The result is the **ideal transformer**. It changes the voltage up and the current down by the same ratio, so the power stays the same, and it makes a load look bigger or smaller by the square of the turns ratio.
+
+At the end of this lesson we come back to the "not perfect" case, the **linear transformer**, and see how the ideal rules grow out of it.
+
+## The three ideal conditions
 
 ```definition
-**Ideal transformer:** perfect coupling ($k = 1$), no losses, infinite inductances. Turns ratio $n = N_1 : N_2$.
-$$\frac{V_1}{V_2} = \frac{N_1}{N_2} = n, \qquad \frac{I_1}{I_2} = \frac{N_2}{N_1} = \frac1n$$
+An **ideal transformer** has:
+1. **Perfect coupling**, $k = 1$: every line of flux passes through every turn of both coils. No leakage flux.
+2. **No losses**: the windings have zero resistance, and the core has no hysteresis or eddy-current loss.
+3. **Infinite inductances** ($L_1, L_2 \to \infty$): the core is so easy to magnetise that it needs almost no current to set up its flux. (Their ratio stays fixed: $L_2/L_1 = (N_2/N_1)^2$.)
 ```
 
-## Impedance reflection
+Each condition gives one result:
+- Condition 1 gives the **voltage ratio** (the same flux in every turn).
+- Condition 2 gives **power in = power out**.
+- Condition 3 gives the **current ratio** exactly (no current is "wasted" on magnetising the core).
+
+![A transformer: primary with N1 turns, secondary with N2 turns, and the same flux in every turn of both](fig:ec9-ideal-core)
+
+## The voltage ratio, from Faraday''s law
+
+With perfect coupling, one single flux $\phi$ goes round the core and passes through **every** turn of both coils. By Faraday''s law, each turn gets a voltage $d\phi/dt$, and the turns of a coil are in series, so their voltages add:
+
+$$v_1 = N_1\frac{d\phi}{dt}, \qquad v_2 = N_2\frac{d\phi}{dt}$$
+
+Divide the second by the first. The $d\phi/dt$ cancels:
+
+$$\frac{v_2}{v_1} = \frac{N_2}{N_1}$$
+
+This holds at every instant, for any waveform (as long as it changes; see the watchout at the end). Another way to say it: **every turn gets the same voltage**, the "volts per turn" $v_1/N_1 = v_2/N_2$. A coil with more turns simply adds up more of them, like a stack of identical batteries in series.
+
+```definition
+**Turns ratio** $n = \dfrac{N_2}{N_1}$, written on the diagram as **1 : n** (primary : secondary).
+- $n > 1$: step-up transformer (more turns on the secondary).
+- $n < 1$: step-down transformer.
+Some books use $a = \dfrac{N_1}{N_2} = \dfrac1n$ instead. Both are common; always check which one a question uses.
+```
+
+**How big is the voltage? The EMF equation.** Let the flux be $\phi = \phi_m\sin\omega t$ ($\phi_m$ = peak flux, Wb). Then $v = N\dfrac{d\phi}{dt} = N\omega\phi_m\cos\omega t$. The peak is $N\omega\phi_m = 2\pi fN\phi_m$, and the rms value is the peak divided by $\sqrt2$:
+
+$$V_{rms} = \frac{2\pi}{\sqrt2}fN\phi_m = 4.44\,fN\phi_m$$
+
+```example Volts per turn
+:::given A 50 Hz transformer core carries a peak flux $\given{\phi_m = 2\ \text{mWb}}$. Primary $\given{N_1 = 500}$ turns, secondary $\given{N_2 = 100}$ turns.
+:::find $\find{V_1}$, $\find{V_2}$ (rms)
+:::step $V_1 = 4.44\,fN_1\phi_m$
+$4.44 \times 50 \times 500 \times 0.002$
+:::step $4.44 \times 50$
+$222$
+:::step $500 \times 0.002$
+$1$
+:::step So
+$V_1 = 222 \times 1 = 222$ V
+:::step Volts per turn
+$222/500 = 0.444$ V per turn
+:::step $V_2$ = volts per turn × $N_2$
+$0.444 \times 100 = 44.4$ V
+:::answer $\ans{V_1 = 222\ \text{V},\ V_2 = 44.4\ \text{V}}$. Check with the ratio: $n = 100/500 = 0.2$, and $0.2 \times 222 = 44.4$ V ✓.
+```
+
+**The same result from lesson 1.** The inductance of a coil on a core is $L = N^2/\mathcal R$, where $\mathcal R$ is the **reluctance** of the core (its "magnetic resistance", in ampere-turns per weber; flux = ampere-turns ÷ reluctance, just as current = voltage ÷ resistance). With perfect coupling, $M = N_1N_2/\mathcal R$. Then $M/L_1 = N_2/N_1 = n$, and $M = \sqrt{L_1L_2}$ (that is, $k = 1$). With the secondary open, lesson 1 gives $V_2 = j\omega MI_1$ and $V_1 = j\omega L_1I_1$, so $V_2/V_1 = M/L_1 = n$. The same answer from the coupled-coil equations ✓.
+
+## The current ratio, two ways
+
+**Way 1: power balance.** The ideal transformer has no losses and stores no energy (condition 3 means it needs no magnetising current, so nothing is kept in the core). So every watt that goes in at the primary comes out at the secondary:
+
+$$v_1i_1 = v_2i_2 \quad\Rightarrow\quad \frac{i_2}{i_1} = \frac{v_1}{v_2} = \frac{N_1}{N_2} = \frac1n$$
+
+**Way 2: the ampere-turns must balance.** A current $i$ in $N$ turns pushes flux round the core with a "magnetic push" of $Ni$ ampere-turns. In an ideal core (infinite inductance, zero reluctance), any net push at all would make an infinite flux. So the pushes of the two coils must cancel exactly: $N_1i_1 = N_2i_2$, with $i_1$ flowing **into** the primary''s dot and $i_2$ flowing **out of** the secondary''s dot. This gives $i_2/i_1 = N_1/N_2$, the same answer.
+
+Think of bicycle gears. A small gear driving a big one turns it more slowly but with more force. Speed goes down and force goes up by the same ratio, so the power (force × speed) is unchanged. A transformer does the same with voltage and current.
 
 ```formula
-A load $Z_L$ on the secondary looks, from the primary, like
-$$Z_{in} = n^2Z_L = \left(\frac{N_1}{N_2}\right)^2Z_L$$
-Every impedance moves across the transformer multiplied by (turns ratio)² towards the side with more turns.
+**Ideal transformer**, ratio $1 : n$ (with $n = N_2/N_1$), dots at the same ends, $I_1$ into the dot of the primary and $I_2$ out of the dot of the secondary:
+$$\frac{V_2}{V_1} = \frac{N_2}{N_1} = n, \qquad \frac{I_2}{I_1} = \frac{N_1}{N_2} = \frac1n, \qquad V_1I_1 = V_2I_2$$
+In the other notation ($a = N_1/N_2$): $\;V_1/V_2 = a$, $\;I_1/I_2 = 1/a$.
+**Step-up in voltage = step-down in current**, by the same ratio.
 ```
 
-```example Matching a speaker
-:::given
-An 8 Ω speaker must look like 800 Ω to an amplifier.
-:::find
-Turns ratio.
-:::step $n^2 = 800/8$
-$100$
-:::step $n = \sqrt{100}$
-$10$
-:::answer
-**$N_1 : N_2 = 10 : 1$** — this gives maximum power transfer (impedance matching).
+```example A step-down transformer
+:::given $\given{V_1 = 230\ \text{V}}$, $\given{N_1 = 1000}$, $\given{N_2 = 50}$; the secondary feeds a load that takes $\given{I_2 = 2\ \text{A}}$.
+:::find $\find{V_2}$, $\find{I_1}$, and the power on each side
+:::step $n = N_2/N_1$
+$50/1000 = 0.05$
+:::step $V_2 = nV_1$
+$0.05 \times 230 = 11.5$ V
+:::step $I_1 = nI_2$ (the current is stepped by the opposite ratio)
+$0.05 \times 2 = 0.1$ A
+:::step Power in
+$230 \times 0.1 = 23$ W
+:::step Power out
+$11.5 \times 2 = 23$ W
+:::answer $\ans{V_2 = 11.5\ \text{V},\ I_1 = 0.1\ \text{A}}$, 23 W on both sides ✓. The low-voltage side always carries the bigger current, which is why it has the thicker wire.
 ```
+
+## Dot polarity in the equations
+
+The ratios above have a sign, and the sign comes from the dots, exactly as in lesson 1.
+
+- **Voltages.** Dotted ends rise and fall together (the same flux makes both). So if $V_1$ and $V_2$ are both taken **+ at the dotted ends**, $V_2 = +nV_1$: they are in phase. If one of them is taken + at the undotted end, $V_2 = -nV_1$: 180° out of phase.
+- **Currents.** The ampere-turns must cancel. A current **into** the primary dot is cancelled by a current **out of** the secondary dot. So with $I_1$ into a dot and $I_2$ out of a dot, $I_2 = +I_1/n$. If both currents are taken **into** their dots, $I_2 = -I_1/n$.
+
+![(a) Both dots at the top: V2 = nV1 and I2 = I1/n. (b) The secondary dot moved to the bottom, with the same reference directions: both ratios change sign](fig:ec9-xfmr-dots)
 
 ```remember
-- An ideal transformer transfers power without loss: $V_1I_1 = V_2I_2$.
-- With the dots at the same ends, primary and secondary voltages are in phase.
-- To make an input look purely resistive at some frequency, reflect each L and C and pick the turns so the reactances cancel (resonance) and the resistance matches.
+- $V_1$, $V_2$ both + at the dots → $V_2 = nV_1$ (in phase). With the dots at the same ends, primary and secondary voltages are in phase.
+- $I_1$ into a dot and $I_2$ out of a dot → $I_2 = I_1/n$. Both into dots → $I_2 = -I_1/n$.
+- Moving one dot flips the sign of the voltage ratio **and** of the current ratio, but not of the power: $V_2I_2$ stays $V_1I_1$.
 ```
+
+```example A dot at the other end
+:::given A $\given{1 : 4}$ ideal transformer. $\given{V_1 = 50\angle0^\circ\ \text{V}}$, + at the primary''s dot. The secondary dot is at the **bottom**, but $V_2$ is measured + at the **top**.
+:::find $\find{V_2}$
+:::step With both + at the dots, it would be $nV_1$
+$4 \times 50 = 200$ V
+:::step $V_2$ is taken + at the undotted end, so the sign flips
+$V_2 = -200$ V
+:::step As a phasor
+$200\angle180^\circ$ V
+:::answer $\ans{V_2 = 200\angle 180^\circ\ \text{V}}$. Same size, opposite phase. The power delivered to a load is unaffected.
+```
+
+## Impedance reflection: what the primary sees
+
+Connect a load $Z_L$ to the secondary. Then $V_2 = Z_LI_2$ (with $I_2$ out of the dot, into the top of the load). What impedance does the source see at the primary? Step by step:
+
+1. From the voltage ratio: $V_1 = \dfrac{V_2}{n}$.
+2. From the current ratio: $I_1 = nI_2$.
+3. Divide: $Z_{in} = \dfrac{V_1}{I_1} = \dfrac{V_2/n}{nI_2} = \dfrac{1}{n^2}\cdot\dfrac{V_2}{I_2} = \dfrac{Z_L}{n^2}$.
+
+Why $n^2$ and not $n$? Because the transformer acts **twice**: it divides the voltage by $n$ **and** multiplies the current by $n$. Impedance is voltage ÷ current, so it changes by $n \times n$.
+
+Notice also that the dots do not matter here. Moving a dot flips the sign of both $V_2$ and $I_2$, and the two signs cancel in $V_2/I_2$.
+
+```formula
+**Impedance reflection** (ratio $1 : n$, $n = N_2/N_1$):
+$$Z_{in} = \frac{Z_L}{n^2} = \left(\frac{N_1}{N_2}\right)^2Z_L \qquad (\text{with } a = N_1/N_2:\ Z_{in} = a^2Z_L)$$
+An impedance looks **bigger on the side with more turns**, by the square of the turns ratio. The dots do not affect it.
+```
+
+**What happens to each kind of element.**
+- A resistor $R$ looks like $R/n^2$.
+- An inductor: $j\omega L/n^2 = j\omega(L/n^2)$, so it looks like an inductor of $L/n^2$.
+- A capacitor: $\dfrac{1}{n^2\cdot j\omega C} = \dfrac{1}{j\omega(n^2C)}$, so it looks like a capacitor of $n^2C$. **The capacitance goes the other way**, because a capacitor''s impedance is $1/C$.
+
+```example Matching a speaker
+:::given An $\given{8\ \Omega}$ speaker must look like $\given{800\ \Omega}$ to an amplifier.
+:::find The turns ratio $\find{N_1 : N_2}$
+:::step $Z_{in} = Z_L/n^2$, so $n^2 = Z_L/Z_{in}$
+$n^2 = 8/800 = 0.01$
+:::step $n = \sqrt{0.01}$
+$n = 0.1$, so $N_2/N_1 = 0.1$
+:::step Flip to get $N_1 : N_2$
+$N_1/N_2 = 1/0.1 = 10$
+:::answer $\ans{N_1 : N_2 = 10 : 1}$ (step-down). Check: $8 \times 10^2 = 800\ \Omega$ ✓. The speaker sits on the side with fewer turns, so it looks bigger from the side with more turns. This gives maximum power transfer (impedance matching), as we see below.
+```
+
+```example Step-down transformer, seen from the primary
+:::given A $\given{10\ \Omega}$ load on the secondary of an ideal $\given{5 : 1}$ step-down transformer ($N_1 : N_2 = 5 : 1$).
+:::find $\find{Z_{in}}$
+:::step $a = N_1/N_2$
+$5$
+:::step $Z_{in} = a^2Z_L$
+$25 \times 10 = 250\ \Omega$
+:::answer $\ans{Z_{in} = 250\ \Omega}$. Sense check: the primary has more turns, so the load must look bigger from there ✓.
+```
+
+```example A capacitor across the secondary
+:::given A $\given{1 : 2}$ ideal transformer with a $\given{10\ \mu\text{F}}$ capacitor on the secondary.
+:::find The capacitance seen at the primary
+:::step $n^2$
+$2^2 = 4$
+:::step A capacitor reflects as $n^2C$
+$4 \times 10 = 40\ \mu$F
+:::answer $\ans{40\ \mu\text{F}}$. Check with impedance: the impedance becomes $1/4$, and a capacitor with $1/4$ of the impedance has 4 times the capacitance ✓. (Trap: answering $10/4 = 2.5\ \mu$F.)
+```
+
+## Moving whole circuits across: reflecting sources too
+
+Often the primary has a source with its own impedance (a source $V_s$ with $Z_s$), and the secondary has a load $Z_L$. We can get rid of the transformer by moving everything to **one** side.
+
+**Moving the secondary to the primary.** We have already done it: $Z_L$ becomes $Z_L/n^2$.
+
+**Moving the primary to the secondary.** Let us find the Thevenin equivalent of "source + transformer" as seen from the secondary terminals.
+1. **Open-circuit voltage.** With the secondary open, $I_2 = 0$, so $I_1 = nI_2 = 0$. No current, so no drop in $Z_s$: $V_1 = V_s$. Then $V_{oc} = nV_1 = nV_s$.
+2. **Short-circuit current.** With the secondary shorted, $V_2 = 0$, so $V_1 = V_2/n = 0$. All of $V_s$ is across $Z_s$: $I_1 = V_s/Z_s$. Then $I_{sc} = I_1/n = \dfrac{V_s}{nZ_s}$.
+3. **Thevenin impedance.** $Z_{th} = \dfrac{V_{oc}}{I_{sc}} = \dfrac{nV_s}{V_s/(nZ_s)} = n^2Z_s$.
+
+So, from the secondary, the primary circuit looks like a source $nV_s$ in series with $n^2Z_s$.
+
+![(a) The real circuit. (b) Seen from the primary: the load becomes ZL/n². (c) Seen from the secondary: the source becomes nVs and its impedance n²Zs](fig:ec9-reflect)
+
+```formula
+**Reflecting across a 1 : n ideal transformer:**
+- Primary → secondary: impedances × $n^2$, voltage sources × $n$, current sources ÷ $n$.
+- Secondary → primary: impedances ÷ $n^2$, voltage sources ÷ $n$, current sources × $n$.
+- If the dots are at opposite ends, a reflected **source** changes sign; impedances do not.
+- Valid only if the two sides have **no other connection** between them (no wire joining primary and secondary).
+```
+
+The rule for current sources follows from the current ratio: currents go the opposite way to voltages ($I_2 = I_1/n$).
+
+```example Solve it from both sides
+:::given $\given{V_s = 100\angle0^\circ\ \text{V}}$, $\given{R_s = 1\ \Omega}$, ideal $\given{1 : 2}$ transformer, load $\given{Z_L = 20 + j32\ \Omega}$; dots at the same ends.
+:::find $\find{I_1}$, $\find{I_2}$, the load power
+:::step Load seen from the primary: $Z_L/n^2$
+$(20 + j32)/4 = 5 + j8\ \Omega$
+:::step Total impedance in the primary loop
+$1 + 5 + j8 = 6 + j8\ \Omega$
+:::step Its size
+$\sqrt{36 + 64} = \sqrt{100} = 10\ \Omega$, angle $53.13^\circ$
+:::step $I_1 = V_s/Z$
+$100/10 = 10$ A at $-53.13^\circ$
+:::step $I_2 = I_1/n$
+$10/2 = 5$ A at $-53.13^\circ$
+:::step Load power $= |I_2|^2R_L$
+$25 \times 20 = 500$ W
+:::step Check from the secondary side: source $nV_s$
+$2 \times 100 = 200$ V
+:::step Source impedance $n^2R_s$
+$4 \times 1 = 4\ \Omega$
+:::step Secondary loop impedance and current
+$4 + 20 + j32 = 24 + j32$, size $\sqrt{576 + 1024} = 40\ \Omega$; $\;I_2 = 200/40 = 5$ A ✓
+:::answer $\ans{I_1 = 10\angle{-53.1^\circ}\ \text{A},\ I_2 = 5\angle{-53.1^\circ}\ \text{A},\ P_L = 500\ \text{W}}$. A third check: the reflected load''s resistance carries $I_1$, and $10^2 \times 5 = 500$ W ✓. The power is the same whichever side you calculate on, because the ideal transformer loses nothing.
+```
+
+## Maximum power transfer by choosing the turns ratio
+
+A source with internal resistance $R_s$ gives the most power to a resistive load when the load equals $R_s$ (the maximum power theorem). But a real load (a speaker of 8 Ω, an antenna of 75 Ω) is fixed. We cannot change it, but we **can** change how big it looks, with a transformer.
+
+Let the load seen from the primary be $x = R_L/n^2$. The power into it is
+
+$$P = I^2x = \frac{V_s^2\,x}{(R_s + x)^2}.$$
+
+Where is $P$ biggest? Differentiate with respect to $x$ and set it to zero. The top of the derivative is $(R_s + x)^2 - 2x(R_s + x)$. Take out $(R_s + x)$: it becomes $(R_s + x) - 2x = R_s - x$. This is zero when $x = R_s$.
+
+Common sense agrees. If $x$ is tiny, the current is large but the load has hardly any voltage across it. If $x$ is huge, the voltage is large but hardly any current flows. The best is in between, at $x = R_s$, where the power splits equally between the source and the load.
+
+![Load power against the turns ratio for Rs = 800 Ω and RL = 8 Ω. The peak is at n = 0.1, where the reflected load equals Rs](fig:ec9-max-power)
+
+```formula
+**Matching with an ideal transformer:** choose $n$ so that $\dfrac{R_L}{n^2} = R_s$:
+$$n = \frac{N_2}{N_1} = \sqrt{\frac{R_L}{R_s}}, \qquad P_{max} = \frac{V_s^2}{4R_s}$$
+($V_s$ rms). If the load is complex and only $n$ can be chosen, match the sizes: $|Z_L|/n^2 = |Z_s|$.
+```
+
+```example Speaker matching, with and without the transformer
+:::given Amplifier: $\given{V_s = 20\ \text{V}}$ (rms), $\given{R_s = 800\ \Omega}$. Speaker: $\given{R_L = 8\ \Omega}$.
+:::find The best $\find{n}$, $\find{P_{max}}$, and the power without a transformer
+:::step $n = \sqrt{R_L/R_s}$
+$\sqrt{8/800} = \sqrt{0.01} = 0.1$
+:::step So $N_1 : N_2$
+$1/0.1 = 10$, that is $10 : 1$
+:::step $P_{max} = V_s^2/(4R_s)$
+$400/(4 \times 800) = 400/3200 = 0.125$ W
+:::step Without a transformer: current
+$20/(800 + 8) = 20/808 = 0.0248$ A
+:::step Power in the speaker
+$0.0248^2 \times 8 = 0.000613 \times 8 = 0.0049$ W
+:::step Compare
+$0.125/0.0049 \approx 25$
+:::answer $\ans{n = 0.1\ (N_1 : N_2 = 10 : 1),\ P_{max} = 0.125\ \text{W}}$. Connected directly, the speaker gets only 0.0049 W, about 25 times less. That is why audio amplifiers with valves used an output transformer.
+```
+
+**Making an input look purely resistive.** Sometimes the turns are chosen so that reactances cancel and the resistance comes out right. Reflect each element to the input, one transformer at a time, then set the imaginary part to zero (resonance) and the real part to the required value.
+
+![Two ideal transformers in a chain, with C before the first and L between them, and R at the end](fig:ec9-chain)
+
+```example Purely resistive input (a two-transformer chain)
+:::given The chain above: $\given{C = 50\ \mu\text{F}}$, first transformer $\given{1 : b}$, $\given{L = 5\ \text{mH}}$, second transformer $\given{1 : a}$, $\given{R = 8\ \Omega}$; $\given{\omega = 1000\ \text{rad/s}}$.
+:::find $\find{a}$ and $\find{b}$ so that $Z_{in}$ is a pure $2\ \Omega$
+:::step Reactance of $C$: $X_C = 1/(\omega C)$
+$1/(1000 \times 50\times10^{-6}) = 1/0.05 = 20\ \Omega$
+:::step Reactance of $L$: $X_L = \omega L$
+$1000 \times 5\times10^{-3} = 5\ \Omega$
+:::step $R$ seen at the middle (through $1 : a$)
+$8/a^2$
+:::step The middle impedance
+$j5 + 8/a^2$
+:::step Seen at the input (through $1 : b$), plus the capacitor
+$Z_{in} = -j20 + \dfrac{j5 + 8/a^2}{b^2}$
+:::step Imaginary part zero: $5/b^2 = 20$
+$b^2 = 5/20 = 0.25$, so $b = 0.5$
+:::step Real part $= 2$: $(8/a^2)/0.25 = 2$
+$8/a^2 = 2 \times 0.25 = 0.5$
+:::step Solve for $a$
+$a^2 = 8/0.5 = 16$, so $a = 4$
+:::answer $\ans{a = 4,\ b = 0.5}$. Check: $8/16 = 0.5\ \Omega$; middle $= 0.5 + j5$; divided by $0.25$ gives $2 + j20$; add $-j20$: $Z_{in} = 2\ \Omega$ ✓. (This is exactly the method of the GATE 2015 question on this chapter, with different numbers.)
+```
+
+## The linear (non-ideal) transformer
+
+Now drop the three ideal conditions. Two coupled coils with $k < 1$, winding resistances $R_1$ and $R_2$, and a load $Z_L$: this is a **linear transformer** (air-cored transformers in radio circuits are like this). We cannot use the turns-ratio rules; we use mesh analysis from lesson 1.
+
+![(a) A linear transformer with R1, L1, L2, M, R2 and a load. (b) What the source sees: Z11 in series with the reflected impedance ω²M²/Z22](fig:ec9-linear)
+
+Take $I_1$ into the primary dot and $I_2$ out of the secondary dot (clockwise mesh currents), so the mutual terms are $-j\omega M$. Call the total self impedance of each loop
+
+$$Z_{11} = R_1 + j\omega L_1, \qquad Z_{22} = R_2 + j\omega L_2 + Z_L.$$
+
+1. Primary mesh: $\;V_s = Z_{11}I_1 - j\omega MI_2$
+2. Secondary mesh: $\;0 = -j\omega MI_1 + Z_{22}I_2$, so $\;I_2 = \dfrac{j\omega M}{Z_{22}}I_1$
+3. Put $I_2$ into the primary: $\;V_s = Z_{11}I_1 - j\omega M\cdot\dfrac{j\omega M}{Z_{22}}I_1 = Z_{11}I_1 - \dfrac{j^2\omega^2M^2}{Z_{22}}I_1$
+4. Since $j^2 = -1$: $\;V_s = \left(Z_{11} + \dfrac{\omega^2M^2}{Z_{22}}\right)I_1$
+
+```formula
+**Linear transformer:**
+$$Z_{in} = Z_{11} + \frac{\omega^2M^2}{Z_{22}}, \qquad Z_R = \frac{\omega^2M^2}{Z_{22}} \ \ (\text{reflected impedance})$$
+$Z_{11} = R_1 + j\omega L_1$; $\;Z_{22} = R_2 + j\omega L_2 + Z_L$. The dots do not matter ($M$ appears squared).
+```
+
+**What the formula tells us:**
+- The whole secondary shows up in the primary as **one extra series impedance** $Z_R$.
+- **The reactance flips sign.** If $Z_{22} = R + jX$ (inductive), then $Z_R = \dfrac{\omega^2M^2(R - jX)}{R^2 + X^2}$, which has a **negative** (capacitive) reactance. An inductive secondary makes the primary look less inductive. (We saw this in lesson 1''s mesh example: $2 + j5$ became $3 + j4$.)
+- **Open secondary** ($Z_L \to \infty$, so $Z_{22} \to \infty$): $Z_R = 0$ and $Z_{in} = Z_{11}$. The primary is just a coil, as it should be.
+
+```example A linear transformer
+:::given $\given{V_s = 50\angle0^\circ\ \text{V}}$, $\given{R_1 = R_2 = 0}$, $\given{\omega L_1 = 16\ \Omega}$, $\given{\omega L_2 = 8\ \Omega}$, $\given{\omega M = 10\ \Omega}$, $\given{Z_L = 6\ \Omega}$.
+:::find $\find{Z_{in}}$, $\find{I_1}$, $\find{I_2}$, the load power
+:::step $Z_{22} = j\omega L_2 + Z_L$
+$6 + j8\ \Omega$
+:::step $\omega^2M^2$
+$10^2 = 100$
+:::step $Z_R = 100/(6 + j8)$; multiply top and bottom by $(6 - j8)$
+$\dfrac{100(6 - j8)}{36 + 64} = \dfrac{100(6 - j8)}{100} = 6 - j8\ \Omega$
+:::step $Z_{in} = Z_{11} + Z_R$
+$j16 + 6 - j8 = 6 + j8\ \Omega$
+:::step Size of $Z_{in}$
+$\sqrt{36 + 64} = 10\ \Omega$ at $53.13^\circ$
+:::step $I_1 = V_s/Z_{in}$
+$50/10 = 5$ A at $-53.13^\circ$
+:::step $I_2 = j\omega M I_1/Z_{22}$: sizes
+$10 \times 5/10 = 5$ A
+:::step Angles: $90^\circ - 53.13^\circ - 53.13^\circ$
+$-16.26^\circ$
+:::step Load power $|I_2|^2 Z_L$
+$25 \times 6 = 150$ W
+:::answer $\ans{Z_{in} = 6 + j8\ \Omega,\ I_1 = 5\angle{-53.1^\circ}\ \text{A},\ I_2 = 5\angle{-16.3^\circ}\ \text{A},\ P_L = 150\ \text{W}}$.
+Checks: $k = 10/\sqrt{16 \times 8} = 10/11.3 = 0.88$, below 1 ✓. Power in $= \text{Re}(Z_{in})|I_1|^2 = 6 \times 25 = 150$ W, all of it reaching the load since there is no winding resistance ✓. The inductive secondary reflected as $-j8$, capacitive ✓.
+```
+
+### How the ideal transformer grows out of the linear one
+
+Let us apply the three ideal conditions to the formula, one at a time.
+
+1. **No losses**: $R_1 = R_2 = 0$. Then $Z_{in} = j\omega L_1 + \dfrac{\omega^2M^2}{j\omega L_2 + Z_L}$.
+2. **Perfect coupling**: $M^2 = L_1L_2$. Put everything over one denominator:
+$$Z_{in} = \frac{j\omega L_1(j\omega L_2 + Z_L) + \omega^2L_1L_2}{j\omega L_2 + Z_L} = \frac{-\omega^2L_1L_2 + j\omega L_1Z_L + \omega^2L_1L_2}{j\omega L_2 + Z_L} = \frac{j\omega L_1Z_L}{j\omega L_2 + Z_L}$$
+Since $L_2 = n^2L_1$, divide top and bottom by $n^2$: this is $\dfrac{j\omega L_1\cdot(Z_L/n^2)}{j\omega L_1 + Z_L/n^2}$, which is **$j\omega L_1$ in parallel with $Z_L/n^2$**. The reflected load is already there; the primary''s own inductance sits across it and takes a small magnetising current.
+3. **Infinite inductances**: $L_1 \to \infty$. A huge $j\omega L_1$ in parallel with $Z_L/n^2$ takes almost no current and drops out:
+$$Z_{in} \to \frac{Z_L}{n^2}$$
+which is exactly the ideal rule ✓.
+
+So the ideal transformer is not a separate theory. It is the linear transformer with no resistance, no leakage, and a perfect core. Each condition removes one thing: losses, the leakage, and the magnetising current.
 
 ## How the exam asks it
 
 ```remember
-- $V_1/V_2 = N_1/N_2 = a$; $I_1/I_2 = 1/a$.
-- Load seen from primary: $Z'' = a^2Z_L$.
+- Ideal: $k = 1$, no losses, $L_1, L_2 \to \infty$ (zero magnetising current).
+- $V_2/V_1 = N_2/N_1 = n$ (Faraday, same flux in every turn); $I_2/I_1 = N_1/N_2 = 1/n$ (power balance, or ampere-turn balance).
+- An ideal transformer transfers power without loss: $V_1I_1 = V_2I_2$.
+- Other notation: $a = N_1/N_2$: $V_1/V_2 = a$; $I_1/I_2 = 1/a$; load seen from the primary $Z'' = a^2Z_L$.
+- $1 : n$ notation: $Z_{in} = Z_L/n^2$. An impedance looks bigger on the side with more turns. $L \to L/n^2$, $R \to R/n^2$, but $C \to n^2C$.
+- Primary → secondary: $V_s \to nV_s$, $Z_s \to n^2Z_s$.
+- With the dots at the same ends, primary and secondary voltages are in phase; moving one dot puts a minus sign on $V_2$ and $I_2$, not on impedances.
+- Maximum power: $R_L/n^2 = R_s$, so $n = \sqrt{R_L/R_s}$; $P_{max} = V_s^2/4R_s$.
+- To make an input look purely resistive at some frequency, reflect each L and C and pick the turns so the reactances cancel (resonance) and the resistance matches.
+- Linear transformer: $Z_{in} = Z_{11} + \omega^2M^2/Z_{22}$; the reflected reactance has the opposite sign.
 ```
 
-**Typical GATE-style question:** A 10 Ω load is on the secondary of an ideal 5:1 step-down transformer. The impedance seen from the primary is (A) 2 Ω (B) 50 Ω (C) 250 Ω (D) 0.4 Ω. Answer: (C), $25 \times 10$.
+```watchout
+- Check the notation first: is the ratio $N_1 : N_2$ or $1 : n$? Squaring the wrong ratio gives an answer that is off by a factor of $n^4$.
+- Impedance goes with the **square** of the turns ratio; voltage and current go with the ratio itself.
+- A capacitance reflects the opposite way to $R$ and $L$ ($n^2C$, not $C/n^2$).
+- Reflecting sources only works when the primary and secondary have no other connection between them.
+- A transformer does **not** work on steady DC: with no change of flux, $d\phi/dt = 0$ and the secondary gets nothing. (The ideal model is a model of AC behaviour.)
+- In $\omega^2M^2/Z_{22}$, $Z_{22}$ includes the load **and** the secondary''s own $R_2 + j\omega L_2$.
+```
+
+**Typical GATE-style question:** A 10 Ω load is on the secondary of an ideal 5:1 step-down transformer. The impedance seen from the primary is (A) 2 Ω (B) 50 Ω (C) 250 Ω (D) 0.4 Ω. Answer: (C), $25 \times 10 = 250\ \Omega$.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec9-transformer') AND cs.slug = 'main'), 'ec9-ideal-core', '<svg xmlns="http://www.w3.org/2000/svg" width="640" viewBox="0 0 640 335">
+<path d="M 180 50 H 460 V 270 H 180 Z M 220 90 H 420 V 230 H 220 Z" fill="#8a8f98" fill-opacity="0.18" fill-rule="evenodd" stroke="currentColor" stroke-width="1.4"/>
+<rect x="200.0" y="70.0" width="240.0" height="180.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="none" stroke-dasharray="6 4"/>
+<line x1="300.0" y1="70.0" x2="327.0" y2="70.0" stroke="#1f9d55" stroke-width="2"/><polygon points="336.0,70.0 327.0,74.0 327.0,66.0" fill="#1f9d55"/>
+<line x1="340.0" y1="250.0" x2="313.0" y2="250.0" stroke="#1f9d55" stroke-width="2"/><polygon points="304.0,250.0 313.0,245.9 313.0,254.1" fill="#1f9d55"/>
+<text x="320.0" y="150.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">φ: the same flux</text>
+<text x="320.0" y="168.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">in every turn</text>
+<line x1="226.0" y1="118.0" x2="174.0" y2="134.0" stroke="#8a8f98" stroke-width="1.4" stroke-dasharray="3 3"/>
+<line x1="226.0" y1="142.0" x2="174.0" y2="158.0" stroke="#8a8f98" stroke-width="1.4" stroke-dasharray="3 3"/>
+<line x1="226.0" y1="166.0" x2="174.0" y2="182.0" stroke="#8a8f98" stroke-width="1.4" stroke-dasharray="3 3"/>
+<line x1="226.0" y1="190.0" x2="174.0" y2="206.0" stroke="#8a8f98" stroke-width="1.4" stroke-dasharray="3 3"/>
+<line x1="174.0" y1="110.0" x2="226.0" y2="118.0" stroke="currentColor" stroke-width="2.2"/>
+<line x1="174.0" y1="134.0" x2="226.0" y2="142.0" stroke="currentColor" stroke-width="2.2"/>
+<line x1="174.0" y1="158.0" x2="226.0" y2="166.0" stroke="currentColor" stroke-width="2.2"/>
+<line x1="174.0" y1="182.0" x2="226.0" y2="190.0" stroke="currentColor" stroke-width="2.2"/>
+<line x1="414.0" y1="105.0" x2="466.0" y2="117.0" stroke="#8a8f98" stroke-width="1.4" stroke-dasharray="3 3"/>
+<line x1="414.0" y1="124.0" x2="466.0" y2="136.0" stroke="#8a8f98" stroke-width="1.4" stroke-dasharray="3 3"/>
+<line x1="414.0" y1="143.0" x2="466.0" y2="155.0" stroke="#8a8f98" stroke-width="1.4" stroke-dasharray="3 3"/>
+<line x1="414.0" y1="162.0" x2="466.0" y2="174.0" stroke="#8a8f98" stroke-width="1.4" stroke-dasharray="3 3"/>
+<line x1="414.0" y1="181.0" x2="466.0" y2="193.0" stroke="#8a8f98" stroke-width="1.4" stroke-dasharray="3 3"/>
+<line x1="414.0" y1="200.0" x2="466.0" y2="212.0" stroke="#8a8f98" stroke-width="1.4" stroke-dasharray="3 3"/>
+<line x1="466.0" y1="98.0" x2="414.0" y2="105.0" stroke="currentColor" stroke-width="2.2"/>
+<line x1="466.0" y1="117.0" x2="414.0" y2="124.0" stroke="currentColor" stroke-width="2.2"/>
+<line x1="466.0" y1="136.0" x2="414.0" y2="143.0" stroke="currentColor" stroke-width="2.2"/>
+<line x1="466.0" y1="155.0" x2="414.0" y2="162.0" stroke="currentColor" stroke-width="2.2"/>
+<line x1="466.0" y1="174.0" x2="414.0" y2="181.0" stroke="currentColor" stroke-width="2.2"/>
+<line x1="466.0" y1="193.0" x2="414.0" y2="200.0" stroke="currentColor" stroke-width="2.2"/>
+<polyline points="174.0,110.0 95.0,110.0 95.0,140.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="95.0" cy="158.0" r="18.0" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M 86.0 158.0 q 4.5 -8 9 0 t 9 0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<polyline points="95.0,176.0 95.0,206.0 174.0,206.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="68.0" y="158.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">v1</text>
+<text x="80.0" y="128.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<line x1="100.0" y1="100.0" x2="124.0" y2="100.0" stroke="#e5484d" stroke-width="1.8"/><polygon points="132.0,100.0 124.0,103.6 124.0,96.4" fill="#e5484d"/>
+<text x="116.0" y="86.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">i1</text>
+<polyline points="466.0,98.0 565.0,98.0 565.0,125.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="565.0,125.0 571.0,130.0 559.0,135.0 571.0,140.0 559.0,145.0 571.0,150.0 559.0,155.0 571.0,160.0 559.0,165.0 571.0,170.0 559.0,175.0 571.0,180.0 565.0,185.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="565.0,185.0 565.0,212.0 466.0,212.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="582.0" y="155.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">load</text>
+<text x="540.0" y="118.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">+</text>
+<text x="540.0" y="195.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">−</text>
+<text x="540.0" y="156.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-style="italic">v2</text>
+<line x1="500.0" y1="88.0" x2="527.0" y2="88.0" stroke="#2f6bff" stroke-width="1.8"/><polygon points="535.0,88.0 527.0,91.6 527.0,84.4" fill="#2f6bff"/>
+<text x="518.0" y="74.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-style="italic">i2</text>
+<circle cx="160.0" cy="98.0" r="4" fill="#8e4ec6"/>
+<circle cx="480.0" cy="86.0" r="4" fill="#8e4ec6"/>
+<text x="200.0" y="288.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">primary: N1 turns</text>
+<text x="440.0" y="288.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">secondary: N2 turns</text>
+<text x="320.0" y="318.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">v1 = N1·dφ/dt,   v2 = N2·dφ/dt,   so v2/v1 = N2/N1 = n</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec9-transformer') AND cs.slug = 'main'), 'ec9-xfmr-dots', '<svg xmlns="http://www.w3.org/2000/svg" width="660" viewBox="0 0 660 275">
+<text x="155.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">(a) both dots at the top</text>
+<path d="M 120.0 80.0 a 10.0 10.0 0 0 1 0 20.0 a 10.0 10.0 0 0 1 0 20.0 a 10.0 10.0 0 0 1 0 20.0 a 10.0 10.0 0 0 1 0 20.0 " stroke="currentColor" stroke-width="1.6" fill="none"/>
+<path d="M 190.0 80.0 a 10.0 10.0 0 0 0 0 20.0 a 10.0 10.0 0 0 0 0 20.0 a 10.0 10.0 0 0 0 0 20.0 a 10.0 10.0 0 0 0 0 20.0 " stroke="currentColor" stroke-width="1.6" fill="none"/>
+<line x1="150.0" y1="76.0" x2="150.0" y2="164.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="160.0" y1="76.0" x2="160.0" y2="164.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="107.0" cy="83.0" r="4" fill="#8e4ec6"/>
+<circle cx="203.0" cy="83.0" r="4" fill="#8e4ec6"/>
+<text x="155.0" y="50.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">1 : n</text>
+<polyline points="120.0,80.0 120.0,62.0 50.0,62.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="47.0" cy="62.0" r="3.5" stroke="currentColor" stroke-width="1.4" fill="none"/>
+<polyline points="120.0,160.0 120.0,178.0 50.0,178.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="47.0" cy="178.0" r="3.5" stroke="currentColor" stroke-width="1.4" fill="none"/>
+<polyline points="190.0,80.0 190.0,62.0 260.0,62.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="263.0" cy="62.0" r="3.5" stroke="currentColor" stroke-width="1.4" fill="none"/>
+<polyline points="190.0,160.0 190.0,178.0 260.0,178.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="263.0" cy="178.0" r="3.5" stroke="currentColor" stroke-width="1.4" fill="none"/>
+<line x1="60.0" y1="72.0" x2="87.0" y2="72.0" stroke="#e5484d" stroke-width="1.8"/><polygon points="95.0,72.0 87.0,75.6 87.0,68.4" fill="#e5484d"/>
+<text x="77.0" y="86.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">I1</text>
+<line x1="215.0" y1="72.0" x2="242.0" y2="72.0" stroke="#2f6bff" stroke-width="1.8"/><polygon points="250.0,72.0 242.0,75.6 242.0,68.4" fill="#2f6bff"/>
+<text x="232.0" y="86.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-style="italic">I2</text>
+<text x="30.0" y="74.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="30.0" y="166.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<text x="30.0" y="120.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">V1</text>
+<text x="282.0" y="74.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="282.0" y="166.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<text x="282.0" y="120.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">V2</text>
+<text x="155.0" y="212.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">V2 = n·V1</text>
+<text x="155.0" y="234.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">I2 = I1 / n</text>
+<text x="485.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">(b) secondary dot moved to the bottom</text>
+<path d="M 450.0 80.0 a 10.0 10.0 0 0 1 0 20.0 a 10.0 10.0 0 0 1 0 20.0 a 10.0 10.0 0 0 1 0 20.0 a 10.0 10.0 0 0 1 0 20.0 " stroke="currentColor" stroke-width="1.6" fill="none"/>
+<path d="M 520.0 80.0 a 10.0 10.0 0 0 0 0 20.0 a 10.0 10.0 0 0 0 0 20.0 a 10.0 10.0 0 0 0 0 20.0 a 10.0 10.0 0 0 0 0 20.0 " stroke="currentColor" stroke-width="1.6" fill="none"/>
+<line x1="480.0" y1="76.0" x2="480.0" y2="164.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="490.0" y1="76.0" x2="490.0" y2="164.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="437.0" cy="83.0" r="4" fill="#8e4ec6"/>
+<circle cx="533.0" cy="157.0" r="4" fill="#8e4ec6"/>
+<text x="485.0" y="50.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">1 : n</text>
+<polyline points="450.0,80.0 450.0,62.0 380.0,62.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="377.0" cy="62.0" r="3.5" stroke="currentColor" stroke-width="1.4" fill="none"/>
+<polyline points="450.0,160.0 450.0,178.0 380.0,178.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="377.0" cy="178.0" r="3.5" stroke="currentColor" stroke-width="1.4" fill="none"/>
+<polyline points="520.0,80.0 520.0,62.0 590.0,62.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="593.0" cy="62.0" r="3.5" stroke="currentColor" stroke-width="1.4" fill="none"/>
+<polyline points="520.0,160.0 520.0,178.0 590.0,178.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="593.0" cy="178.0" r="3.5" stroke="currentColor" stroke-width="1.4" fill="none"/>
+<line x1="390.0" y1="72.0" x2="417.0" y2="72.0" stroke="#e5484d" stroke-width="1.8"/><polygon points="425.0,72.0 417.0,75.6 417.0,68.4" fill="#e5484d"/>
+<text x="407.0" y="86.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">I1</text>
+<line x1="545.0" y1="72.0" x2="572.0" y2="72.0" stroke="#2f6bff" stroke-width="1.8"/><polygon points="580.0,72.0 572.0,75.6 572.0,68.4" fill="#2f6bff"/>
+<text x="562.0" y="86.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-style="italic">I2</text>
+<text x="360.0" y="74.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="360.0" y="166.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<text x="360.0" y="120.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">V1</text>
+<text x="612.0" y="74.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="612.0" y="166.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<text x="612.0" y="120.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">V2</text>
+<text x="485.0" y="212.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">V2 = −n·V1</text>
+<text x="485.0" y="234.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">I2 = −I1 / n</text>
+<text x="330.0" y="262.0" font-size="11.5" text-anchor="middle" dominant-baseline="middle" fill="currentColor">In both: V1, V2 are + at the top; I1 flows in at the top, I2 flows out at the top.</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec9-transformer') AND cs.slug = 'main'), 'ec9-reflect', '<svg xmlns="http://www.w3.org/2000/svg" width="660" viewBox="0 0 660 455">
+<circle cx="60.0" cy="95.0" r="18.0" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M 51.0 95.0 q 4.5 -8 9 0 t 9 0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="42.0" y="72.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="34.0" y="97.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#e5484d" font-style="italic">Vs</text>
+<polyline points="60.0,77.0 60.0,50.0 95.0,50.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<rect x="95.0" y="41.0" width="60.0" height="18.0" rx="0" stroke="#d9822b" stroke-width="1.6" fill="none"/><text x="125.0" y="30.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-style="italic">Zs</text>
+<polyline points="60.0,113.0 60.0,140.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="155.0,50.0 210.0,50.0 210.0,65.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M 210.0 65.0 a 10.0 10.0 0 0 1 0 20.0 a 10.0 10.0 0 0 1 0 20.0 a 10.0 10.0 0 0 1 0 20.0 " stroke="currentColor" stroke-width="1.6" fill="none"/>
+<path d="M 280.0 65.0 a 10.0 10.0 0 0 0 0 20.0 a 10.0 10.0 0 0 0 0 20.0 a 10.0 10.0 0 0 0 0 20.0 " stroke="currentColor" stroke-width="1.6" fill="none"/>
+<line x1="240.0" y1="61.0" x2="240.0" y2="129.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="250.0" y1="61.0" x2="250.0" y2="129.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="197.0" cy="68.0" r="4" fill="#8e4ec6"/>
+<circle cx="293.0" cy="68.0" r="4" fill="#8e4ec6"/>
+<text x="245.0" y="40.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">1 : n</text>
+<polyline points="210.0,125.0 210.0,140.0 60.0,140.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="280.0,65.0 280.0,50.0 370.0,50.0 370.0,70.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<rect x="361.0" y="70.0" width="18.0" height="50.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="none"/><text x="386.0" y="95.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-style="italic">ZL</text>
+<polyline points="370.0,120.0 370.0,140.0 280.0,140.0 280.0,125.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="430.0" y="80.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="600">(a) the real circuit</text>
+<line x1="10.0" y1="155.0" x2="650.0" y2="155.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 4"/>
+<circle cx="60.0" cy="245.0" r="18.0" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M 51.0 245.0 q 4.5 -8 9 0 t 9 0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="42.0" y="222.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="34.0" y="247.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#e5484d" font-style="italic">Vs</text>
+<polyline points="60.0,227.0 60.0,200.0 95.0,200.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<rect x="95.0" y="191.0" width="60.0" height="18.0" rx="0" stroke="#d9822b" stroke-width="1.6" fill="none"/><text x="125.0" y="180.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-style="italic">Zs</text>
+<polyline points="60.0,263.0 60.0,290.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="155.0,200.0 230.0,200.0 230.0,220.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<rect x="221.0" y="220.0" width="18.0" height="50.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="none"/><text x="246.0" y="245.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-style="italic">ZL / n²</text>
+<polyline points="230.0,270.0 230.0,290.0 60.0,290.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="430.0" y="222.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="600">(b) seen from the primary:</text>
+<text x="430.0" y="242.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">the load is divided by n²</text>
+<text x="430.0" y="260.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">(the source stays as it is)</text>
+<line x1="10.0" y1="305.0" x2="650.0" y2="305.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 4"/>
+<circle cx="60.0" cy="395.0" r="18.0" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M 51.0 395.0 q 4.5 -8 9 0 t 9 0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="42.0" y="372.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="34.0" y="397.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#e5484d" font-style="italic">n·Vs</text>
+<polyline points="60.0,377.0 60.0,350.0 95.0,350.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<rect x="95.0" y="341.0" width="60.0" height="18.0" rx="0" stroke="#d9822b" stroke-width="1.6" fill="none"/><text x="125.0" y="330.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-style="italic">n²·Zs</text>
+<polyline points="60.0,413.0 60.0,440.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="155.0,350.0 230.0,350.0 230.0,370.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<rect x="221.0" y="370.0" width="18.0" height="50.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="none"/><text x="246.0" y="395.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-style="italic">ZL</text>
+<polyline points="230.0,420.0 230.0,440.0 60.0,440.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="430.0" y="372.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="600">(c) seen from the secondary:</text>
+<text x="430.0" y="392.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">source voltage × n,</text>
+<text x="430.0" y="410.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#d9822b">source impedance × n²</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec9-transformer') AND cs.slug = 'main'), 'ec9-max-power', '<svg xmlns="http://www.w3.org/2000/svg" width="630" viewBox="0 0 630 305">
+<line x1="80.0" y1="240.0" x2="560.0" y2="240.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="562.0,240.0 556.0,237.0 556.0,243.0" fill="currentColor"/>
+<line x1="80.0" y1="240.0" x2="80.0" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="80.0,30.0 77.0,36.0 83.0,36.0" fill="currentColor"/>
+<text x="560.0" y="270.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">turns ratio n = N2/N1</text>
+<text x="86.0" y="32.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">P / Pmax</text>
+<polyline points="94.1,230.0 95.6,227.8 97.1,225.4 98.7,222.9 100.2,220.1 101.7,217.2 103.2,214.2 104.7,211.0 106.3,207.6 107.8,204.2 109.3,200.6 110.8,197.0 112.3,193.3 113.9,189.4 115.4,185.6 116.9,181.6 118.4,177.7 119.9,173.7 121.5,169.7 123.0,165.7 124.5,161.7 126.0,157.7 127.5,153.7 129.1,149.7 130.6,145.8 132.1,141.9 133.6,138.1 135.1,134.4 136.7,130.7 138.2,127.1 139.7,123.5 141.2,120.1 142.7,116.7 144.2,113.4 145.8,110.3 147.3,107.2 148.8,104.2 150.3,101.3 151.8,98.5 153.4,95.8 154.9,93.3 156.4,90.8 157.9,88.5 159.4,86.2 161.0,84.1 162.5,82.0 164.0,80.1 165.5,78.3 167.0,76.6 168.6,75.0 170.1,73.5 171.6,72.1 173.1,70.7 174.6,69.5 176.2,68.4 177.7,67.4 179.2,66.4 180.7,65.6 182.2,64.8 183.8,64.2 185.3,63.6 186.8,63.0 188.3,62.6 189.8,62.2 191.4,61.9 192.9,61.7 194.4,61.6 195.9,61.5 197.4,61.4 199.0,61.5 200.5,61.5 202.0,61.7 203.5,61.9 205.0,62.1 206.6,62.4 208.1,62.7 209.6,63.1 211.1,63.6 212.6,64.0 214.2,64.5 215.7,65.1 217.2,65.6 218.7,66.3 220.2,66.9 221.8,67.6 223.3,68.3 224.8,69.0 226.3,69.7 227.8,70.5 229.4,71.3 230.9,72.1 232.4,73.0 233.9,73.8 235.4,74.7 236.9,75.6 238.5,76.5 240.0,77.4 241.5,78.3 243.0,79.3 244.5,80.2 246.1,81.2 247.6,82.2 249.1,83.2 250.6,84.1 252.1,85.1 253.7,86.1 255.2,87.1 256.7,88.1 258.2,89.2 259.7,90.2 261.3,91.2 262.8,92.2 264.3,93.2 265.8,94.3 267.3,95.3 268.9,96.3 270.4,97.3 271.9,98.3 273.4,99.4 274.9,100.4 276.5,101.4 278.0,102.4 279.5,103.4 281.0,104.4 282.5,105.4 284.1,106.4 285.6,107.4 287.1,108.4 288.6,109.4 290.1,110.4 291.7,111.4 293.2,112.3 294.7,113.3 296.2,114.3 297.7,115.2 299.3,116.2 300.8,117.1 302.3,118.1 303.8,119.0 305.3,119.9 306.9,120.9 308.4,121.8 309.9,122.7 311.4,123.6 312.9,124.5 314.5,125.4 316.0,126.3 317.5,127.2 319.0,128.0 320.5,128.9 322.1,129.8 323.6,130.6 325.1,131.5 326.6,132.3 328.1,133.1 329.6,134.0 331.2,134.8 332.7,135.6 334.2,136.4 335.7,137.2 337.2,138.0 338.8,138.8 340.3,139.6 341.8,140.3 343.3,141.1 344.8,141.8 346.4,142.6 347.9,143.3 349.4,144.1 350.9,144.8 352.4,145.5 354.0,146.3 355.5,147.0 357.0,147.7 358.5,148.4 360.0,149.1 361.6,149.8 363.1,150.5 364.6,151.1 366.1,151.8 367.6,152.5 369.2,153.1 370.7,153.8 372.2,154.4 373.7,155.1 375.2,155.7 376.8,156.3 378.3,156.9 379.8,157.6 381.3,158.2 382.8,158.8 384.4,159.4 385.9,160.0 387.4,160.5 388.9,161.1 390.4,161.7 392.0,162.3 393.5,162.8 395.0,163.4 396.5,164.0 398.0,164.5 399.6,165.1 401.1,165.6 402.6,166.1 404.1,166.7 405.6,167.2 407.2,167.7 408.7,168.2 410.2,168.7 411.7,169.2 413.2,169.7 414.7,170.2 416.3,170.7 417.8,171.2 419.3,171.7 420.8,172.2 422.3,172.7 423.9,173.1 425.4,173.6 426.9,174.1 428.4,174.5 429.9,175.0 431.5,175.4 433.0,175.9 434.5,176.3 436.0,176.7 437.5,177.2 439.1,177.6 440.6,178.0 442.1,178.4 443.6,178.9 445.1,179.3 446.7,179.7 448.2,180.1 449.7,180.5 451.2,180.9 452.7,181.3 454.3,181.7 455.8,182.0 457.3,182.4 458.8,182.8 460.3,183.2 461.9,183.6 463.4,183.9 464.9,184.3 466.4,184.7 467.9,185.0 469.5,185.4 471.0,185.7 472.5,186.1 474.0,186.4 475.5,186.8 477.1,187.1 478.6,187.5 480.1,187.8 481.6,188.1 483.1,188.5 484.7,188.8 486.2,189.1 487.7,189.4 489.2,189.7 490.7,190.1 492.3,190.4 493.8,190.7 495.3,191.0 496.8,191.3 498.3,191.6 499.9,191.9 501.4,192.2 502.9,192.5 504.4,192.8 505.9,193.1 507.4,193.3 509.0,193.6 510.5,193.9 512.0,194.2 513.5,194.5 515.0,194.7 516.6,195.0 518.1,195.3 519.6,195.5 521.1,195.8 522.6,196.1 524.2,196.3 525.7,196.6 527.2,196.9 528.7,197.1 530.2,197.4 531.8,197.6 533.3,197.9 534.8,198.1 536.3,198.3 537.8,198.6 539.4,198.8 540.9,199.1 542.4,199.3 543.9,199.5 545.4,199.8 547.0,200.0 548.5,200.2 550.0,200.5" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="197.5" y1="240.0" x2="197.5" y2="61.4" stroke="#1f9d55" stroke-width="1.4" stroke-dasharray="5 4"/>
+<line x1="80.0" y1="61.4" x2="197.5" y2="61.4" stroke="#1f9d55" stroke-width="1.2" stroke-dasharray="5 4"/>
+<circle cx="197.5" cy="61.4" r="4.5" fill="#1f9d55"/>
+<line x1="197.5" y1="240.0" x2="197.5" y2="245.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="197.5" y="257.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0.1</text>
+<line x1="315.0" y1="240.0" x2="315.0" y2="245.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="315.0" y="257.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0.2</text>
+<line x1="432.5" y1="240.0" x2="432.5" y2="245.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="432.5" y="257.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0.3</text>
+<line x1="550.0" y1="240.0" x2="550.0" y2="245.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="550.0" y="257.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0.4</text>
+<text x="72.0" y="61.4" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<text x="72.0" y="150.7" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">0.5</text>
+<line x1="76.0" y1="150.7" x2="80.0" y2="150.7" stroke="currentColor" stroke-width="1.6"/>
+<text x="207.5" y="47.4" font-size="12.5" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">best: RL/n² = Rs, so n = √(RL/Rs) = 0.1</text>
+<text x="338.5" y="70.4" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">n too big: the load looks too small</text>
+<text x="338.5" y="88.2" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">to the source (RL/n² below Rs)</text>
+<text x="111.7" y="213.2" font-size="11.5" text-anchor="start" dominant-baseline="middle" fill="currentColor">n too small:</text>
+<text x="111.7" y="227.5" font-size="11.5" text-anchor="start" dominant-baseline="middle" fill="currentColor">load looks huge</text>
+<text x="315.0" y="292.0" font-size="11.5" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Source: Rs = 800 Ω. Load: RL = 8 Ω. With no transformer (n = 1) the load gets only 0.04 of Pmax.</text>
+</svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec9-transformer') AND cs.slug = 'main'), 'ec9-chain', '<svg xmlns="http://www.w3.org/2000/svg" width="640" viewBox="0 0 640 205">
+<circle cx="30.0" cy="60.0" r="3.5" stroke="currentColor" stroke-width="1.4" fill="none"/>
+<circle cx="30.0" cy="160.0" r="3.5" stroke="currentColor" stroke-width="1.4" fill="none"/>
+<line x1="35.0" y1="35.0" x2="68.0" y2="35.0" stroke="currentColor" stroke-width="1.4"/><polygon points="75.0,35.0 68.0,38.1 68.0,31.9" fill="currentColor"/>
+<text x="55.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">Zin</text>
+<polyline points="33.0,60.0 85.0,60.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="85.0" y1="48.0" x2="85.0" y2="72.0" stroke="currentColor" stroke-width="2"/><line x1="95.0" y1="48.0" x2="95.0" y2="72.0" stroke="currentColor" stroke-width="2"/>
+<polyline points="95.0,60.0 150.0,60.0 150.0,75.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="90.0" y="88.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-style="italic">C = 50 µF</text>
+<polyline points="33.0,160.0 150.0,160.0 150.0,145.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M 150.0 75.0 a 8.8 8.8 0 0 1 0 17.5 a 8.8 8.8 0 0 1 0 17.5 a 8.8 8.8 0 0 1 0 17.5 a 8.8 8.8 0 0 1 0 17.5 " stroke="currentColor" stroke-width="1.6" fill="none"/>
+<path d="M 220.0 75.0 a 8.8 8.8 0 0 0 0 17.5 a 8.8 8.8 0 0 0 0 17.5 a 8.8 8.8 0 0 0 0 17.5 a 8.8 8.8 0 0 0 0 17.5 " stroke="currentColor" stroke-width="1.6" fill="none"/>
+<line x1="180.0" y1="71.0" x2="180.0" y2="149.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="190.0" y1="71.0" x2="190.0" y2="149.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="137.0" cy="78.0" r="4" fill="#8e4ec6"/>
+<circle cx="233.0" cy="78.0" r="4" fill="#8e4ec6"/>
+<text x="185.0" y="40.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">1 : b</text>
+<polyline points="220.0,75.0 220.0,60.0 260.0,60.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M 260.0 60.0 a 7.5 7.5 0 0 1 15.0 0 a 7.5 7.5 0 0 1 15.0 0 a 7.5 7.5 0 0 1 15.0 0 a 7.5 7.5 0 0 1 15.0 0 " stroke="currentColor" stroke-width="1.6" fill="none"/>
+<polyline points="320.0,60.0 380.0,60.0 380.0,75.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="290.0" y="38.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-style="italic">L = 5 mH</text>
+<polyline points="220.0,145.0 220.0,160.0 380.0,160.0 380.0,145.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M 380.0 75.0 a 8.8 8.8 0 0 1 0 17.5 a 8.8 8.8 0 0 1 0 17.5 a 8.8 8.8 0 0 1 0 17.5 a 8.8 8.8 0 0 1 0 17.5 " stroke="currentColor" stroke-width="1.6" fill="none"/>
+<path d="M 450.0 75.0 a 8.8 8.8 0 0 0 0 17.5 a 8.8 8.8 0 0 0 0 17.5 a 8.8 8.8 0 0 0 0 17.5 a 8.8 8.8 0 0 0 0 17.5 " stroke="currentColor" stroke-width="1.6" fill="none"/>
+<line x1="410.0" y1="71.0" x2="410.0" y2="149.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="420.0" y1="71.0" x2="420.0" y2="149.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="367.0" cy="78.0" r="4" fill="#8e4ec6"/>
+<circle cx="463.0" cy="78.0" r="4" fill="#8e4ec6"/>
+<text x="415.0" y="40.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">1 : a</text>
+<polyline points="450.0,75.0 450.0,60.0 530.0,60.0 530.0,85.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="530.0,85.0 536.0,89.2 524.0,93.3 536.0,97.5 524.0,101.7 536.0,105.8 524.0,110.0 536.0,114.2 524.0,118.3 536.0,122.5 524.0,126.7 536.0,130.8 530.0,135.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="530.0,135.0 530.0,160.0 450.0,160.0 450.0,145.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="545.0" y="110.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-style="italic">R = 8 Ω</text>
+<text x="310.0" y="192.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">ω = 1000 rad/s. Pick a and b so that Zin is a pure resistance of 2 Ω.</text>
+</svg>
+', 5) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec9-transformer') AND cs.slug = 'main'), 'ec9-linear', '<svg xmlns="http://www.w3.org/2000/svg" width="660" viewBox="0 0 660 385">
+<text x="10.0" y="16.0" font-size="12.5" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="600">(a) a linear transformer: k below 1, with winding resistance</text>
+<circle cx="60.0" cy="110.0" r="18.0" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M 51.0 110.0 q 4.5 -8 9 0 t 9 0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="42.0" y="86.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="34.0" y="112.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#e5484d" font-style="italic">Vs</text>
+<polyline points="60.0,92.0 60.0,55.0 90.0,55.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<rect x="90.0" y="46.0" width="50.0" height="18.0" rx="0" stroke="currentColor" stroke-width="1.6" fill="none"/><text x="115.0" y="35.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">R1</text>
+<polyline points="140.0,55.0 210.0,55.0 210.0,70.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M 210.0 70.0 a 10.0 10.0 0 0 1 0 20.0 a 10.0 10.0 0 0 1 0 20.0 a 10.0 10.0 0 0 1 0 20.0 a 10.0 10.0 0 0 1 0 20.0 " stroke="currentColor" stroke-width="1.6" fill="none"/>
+<polyline points="210.0,150.0 210.0,170.0 60.0,170.0 60.0,128.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M 280.0 70.0 a 10.0 10.0 0 0 0 0 20.0 a 10.0 10.0 0 0 0 0 20.0 a 10.0 10.0 0 0 0 0 20.0 a 10.0 10.0 0 0 0 0 20.0 " stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="245.0" y="110.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">M</text>
+<circle cx="197.0" cy="73.0" r="4" fill="#8e4ec6"/>
+<circle cx="293.0" cy="73.0" r="4" fill="#8e4ec6"/>
+<text x="193.0" y="125.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">L1</text>
+<text x="297.0" y="125.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">L2</text>
+<polyline points="280.0,70.0 280.0,55.0 320.0,55.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<rect x="320.0" y="46.0" width="50.0" height="18.0" rx="0" stroke="currentColor" stroke-width="1.6" fill="none"/><text x="345.0" y="35.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">R2</text>
+<polyline points="370.0,55.0 420.0,55.0 420.0,85.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<rect x="411.0" y="85.0" width="18.0" height="50.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="none"/><text x="436.0" y="110.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-style="italic">ZL</text>
+<polyline points="420.0,135.0 420.0,170.0 280.0,170.0 280.0,150.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="150.0" y1="45.0" x2="177.0" y2="45.0" stroke="#e5484d" stroke-width="1.8"/><polygon points="185.0,45.0 177.0,48.6 177.0,41.4" fill="#e5484d"/>
+<text x="167.0" y="33.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">I1</text>
+<line x1="380.0" y1="45.0" x2="402.0" y2="45.0" stroke="#2f6bff" stroke-width="1.8"/><polygon points="410.0,45.0 402.0,48.6 402.0,41.4" fill="#2f6bff"/>
+<text x="395.0" y="33.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-style="italic">I2</text>
+<text x="470.0" y="80.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">primary loop:</text>
+<text x="470.0" y="98.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-style="italic">Z11 = R1 + jωL1</text>
+<text x="470.0" y="125.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">secondary loop:</text>
+<text x="470.0" y="143.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-style="italic">Z22 = R2 + jωL2 + ZL</text>
+<line x1="10.0" y1="195.0" x2="650.0" y2="195.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="10.0" y="216.0" font-size="12.5" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="600">(b) what the source sees: the whole secondary becomes one extra impedance</text>
+<circle cx="60.0" cy="310.0" r="18.0" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M 51.0 310.0 q 4.5 -8 9 0 t 9 0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="42.0" y="286.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="34.0" y="312.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#e5484d" font-style="italic">Vs</text>
+<polyline points="60.0,292.0 60.0,255.0 90.0,255.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<rect x="90.0" y="246.0" width="80.0" height="18.0" rx="0" stroke="#e5484d" stroke-width="1.6" fill="none"/><text x="130.0" y="235.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">Z11</text>
+<polyline points="170.0,255.0 240.0,255.0 240.0,280.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<rect x="231.0" y="280.0" width="18.0" height="60.0" rx="0" stroke="#8e4ec6" stroke-width="1.6" fill="none"/><text x="256.0" y="310.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6" font-style="italic">ZR = ω²M² / Z22</text>
+<polyline points="240.0,340.0 240.0,370.0 60.0,370.0 60.0,328.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="470.0" y="300.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6" font-style="italic">Zin = Z11 + ω²M² / Z22</text>
+<text x="470.0" y="325.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">(the reflected impedance)</text>
+</svg>
+', 6) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec10-parameters'), 1, 'Two-port parameters', 'Often we don''t care what is inside a box, only how it behaves at its two pairs of terminals: an amplifier, a filter, a transmission line. A two-port model describes the box with four numbers that link the two voltages and two currents. Different parameter sets just pick different pairs as the inputs.
 
 ## Two-port network

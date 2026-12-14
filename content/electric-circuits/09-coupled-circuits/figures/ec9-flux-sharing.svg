@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="580" viewBox="0 0 580 325">
+<path d="M 105 166 L 455 166 C 500 166 500 46 455 46 L 105 46 C 60 46 60 166 105 166 Z" stroke="#2f6bff" stroke-width="1.5" fill="none"/>
+<path d="M 105 160 L 455 160 C 488 160 488 64 455 64 L 105 64 C 72 64 72 160 105 160 Z" stroke="#2f6bff" stroke-width="1.5" fill="none"/>
+<line x1="265.0" y1="166.0" x2="282.0" y2="166.0" stroke="#2f6bff" stroke-width="1.8"/><polygon points="290.0,166.0 282.0,169.6 282.0,162.4" fill="#2f6bff"/>
+<line x1="300.0" y1="46.0" x2="278.0" y2="46.0" stroke="#2f6bff" stroke-width="1.8"/><polygon points="270.0,46.0 278.0,42.4 278.0,49.6" fill="#2f6bff"/>
+<path d="M 125 152 L 240 152 C 272 152 272 112 240 112 L 125 112 C 93 112 93 152 125 152 Z" stroke="#d9822b" stroke-width="1.5" fill="none"/>
+<line x1="190.0" y1="112.0" x2="176.0" y2="112.0" stroke="#d9822b" stroke-width="1.8"/><polygon points="168.0,112.0 176.0,108.4 176.0,115.6" fill="#d9822b"/>
+<ellipse cx="130" cy="170" rx="6" ry="27" stroke="currentColor" stroke-width="1.8" fill="none"/>
+<ellipse cx="150" cy="170" rx="6" ry="27" stroke="currentColor" stroke-width="1.8" fill="none"/>
+<ellipse cx="170" cy="170" rx="6" ry="27" stroke="currentColor" stroke-width="1.8" fill="none"/>
+<ellipse cx="190" cy="170" rx="6" ry="27" stroke="currentColor" stroke-width="1.8" fill="none"/>
+<ellipse cx="210" cy="170" rx="6" ry="27" stroke="currentColor" stroke-width="1.8" fill="none"/>
+<ellipse cx="230" cy="170" rx="6" ry="27" stroke="currentColor" stroke-width="1.8" fill="none"/>
+<ellipse cx="330" cy="170" rx="6" ry="27" stroke="currentColor" stroke-width="1.8" fill="none"/>
+<ellipse cx="350" cy="170" rx="6" ry="27" stroke="currentColor" stroke-width="1.8" fill="none"/>
+<ellipse cx="370" cy="170" rx="6" ry="27" stroke="currentColor" stroke-width="1.8" fill="none"/>
+<ellipse cx="390" cy="170" rx="6" ry="27" stroke="currentColor" stroke-width="1.8" fill="none"/>
+<ellipse cx="410" cy="170" rx="6" ry="27" stroke="currentColor" stroke-width="1.8" fill="none"/>
+<ellipse cx="430" cy="170" rx="6" ry="27" stroke="currentColor" stroke-width="1.8" fill="none"/>
+<polyline points="130.0,197.0 130.0,250.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="130.0" cy="253.0" r="3.5" stroke="currentColor" stroke-width="1.4" fill="none"/>
+<polyline points="230.0,197.0 230.0,250.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="230.0" cy="253.0" r="3.5" stroke="currentColor" stroke-width="1.4" fill="none"/>
+<line x1="118.0" y1="248.0" x2="118.0" y2="222.0" stroke="#e5484d" stroke-width="1.8"/><polygon points="118.0,214.0 121.6,222.0 114.4,222.0" fill="#e5484d"/>
+<text x="108.0" y="232.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#e5484d" font-style="italic">i1</text>
+<polyline points="330.0,197.0 330.0,250.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="330.0" cy="253.0" r="3.5" stroke="currentColor" stroke-width="1.4" fill="none"/>
+<polyline points="430.0,197.0 430.0,250.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="430.0" cy="253.0" r="3.5" stroke="currentColor" stroke-width="1.4" fill="none"/>
+<text x="345.0" y="253.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">+</text>
+<text x="415.0" y="253.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">−</text>
+<text x="380.0" y="253.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-style="italic">v2</text>
+<text x="180.0" y="280.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">coil 1: N1 turns, carries i1</text>
+<text x="380.0" y="280.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">coil 2: N2 turns, open (i2 = 0)</text>
+<text x="280.0" y="22.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">φ21 (blue): mutual flux, passes through coil 1 AND coil 2</text>
+<text x="182.0" y="92.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">φ11 (orange): leakage, links coil 1 only</text>
+<text x="280.0" y="312.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">φ1 = φ11 + φ21.   Only φ21 links coil 2, so only φ21 makes v2.   (The lines close the same way below the axis.)</text>
+</svg>
