@@ -17,7 +17,7 @@ class JdbcStudyRepository implements StudyRepository {
     @Override
     public List<ChapterRow> chaptersOf(String subjectSlug) {
         return jdbc.sql("""
-                SELECT c.id, c.slug, c.name, c.description, c.sort_order, s.name AS subject_name, c.part
+                SELECT c.id, c.num, c.slug, c.name, c.description, c.sort_order, s.name AS subject_name, c.part
                 FROM chapter c JOIN subject s ON s.id = c.subject_id
                 WHERE s.slug = :slug ORDER BY c.sort_order""")
             .param("slug", subjectSlug).query(Rows.of(ChapterRow.class)).list();
@@ -26,7 +26,7 @@ class JdbcStudyRepository implements StudyRepository {
     @Override
     public List<TopicSummary> topicSummaries(String subjectSlug, long userId) {
         return jdbc.sql("""
-                SELECT t.id, t.slug, t.name, t.chapter_id, t.sort_order,
+                SELECT t.id, t.num, t.slug, t.name, t.chapter_id, t.sort_order,
                        (SELECT count(*) FROM concept_section cs WHERE cs.topic_id = t.id AND cs.status = 'PUBLISHED') AS notes,
                        (SELECT count(*) FROM question q WHERE q.topic_id = t.id AND q.status <> 'RETIRED' AND q.origin = 'PYQ') AS questions,
                        (SELECT count(*) FROM question q WHERE q.topic_id = t.id AND q.status = 'READY' AND q.origin = 'PYQ') AS ready,
@@ -41,7 +41,7 @@ class JdbcStudyRepository implements StudyRepository {
     @Override
     public List<ChapterProgressView> chapterProgress(long userId) {
         return jdbc.sql("""
-                SELECT s.slug AS subject_slug, c.id, c.slug, c.name, c.sort_order,
+                SELECT s.slug AS subject_slug, c.id, c.num, c.slug, c.name, c.sort_order,
                        (SELECT count(*) FROM concept_section cs JOIN topic t ON t.id = cs.topic_id
                          WHERE t.chapter_id = c.id AND cs.status = 'PUBLISHED') AS notes,
                        (SELECT count(*) FROM question q JOIN topic t ON t.id = q.topic_id
@@ -65,14 +65,14 @@ class JdbcStudyRepository implements StudyRepository {
     @Override
     public Optional<ChapterRow> chapter(String subjectSlug, String chapterSlug) {
         return jdbc.sql("""
-                SELECT c.id, c.slug, c.name, c.description, c.sort_order, s.name AS subject_name, c.part
+                SELECT c.id, c.num, c.slug, c.name, c.description, c.sort_order, s.name AS subject_name, c.part
                 FROM chapter c JOIN subject s ON s.id = c.subject_id WHERE s.slug = :subject AND c.slug = :chapter""")
             .param("subject", subjectSlug).param("chapter", chapterSlug).query(Rows.of(ChapterRow.class)).optional();
     }
 
     @Override
     public List<TopicRef> topicsOf(int chapterId) {
-        return jdbc.sql("SELECT t.id, t.slug, t.name FROM topic t WHERE t.chapter_id = :id ORDER BY t.sort_order, t.name")
+        return jdbc.sql("SELECT t.id, t.num, t.slug, t.name FROM topic t WHERE t.chapter_id = :id ORDER BY t.sort_order, t.name")
             .param("id", chapterId).query(Rows.of(TopicRef.class)).list();
     }
 
@@ -88,7 +88,7 @@ class JdbcStudyRepository implements StudyRepository {
     @Override
     public List<QuestionRow> readyExamQuestions(int chapterId) {
         return jdbc.sql("""
-                SELECT q.id, q.topic_id, q.content_key AS key, q.stem_md, q.answer_type, q.nature, q.difficulty, q.answer_status
+                SELECT q.id, q.num, q.topic_id, q.content_key AS key, q.stem_md, q.answer_type, q.nature, q.difficulty, q.answer_status
                 FROM question q JOIN topic t ON t.id = q.topic_id
                 WHERE t.chapter_id = :id AND q.status = 'READY' AND q.origin = 'PYQ'
                 ORDER BY t.sort_order, q.difficulty NULLS LAST, q.id""")

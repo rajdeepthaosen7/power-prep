@@ -1,3 +1,3 @@
 package com.rajdeep.powerprep.study;
 
-public record TopicRef(int id, String slug, String name) {}
+public record TopicRef(int id, Integer num, String slug, String name) {}

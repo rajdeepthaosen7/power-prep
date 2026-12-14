@@ -15,7 +15,7 @@ public record TestResult(long attemptId, TestMeta test, String mode, String styl
                          BigDecimal accuracy, List<TopicScore> topics, List<Question> questions,
                          Map<String, String> figures, List<HistoryEntry> history) {
 
-    public record QuestionRow(int id, int position, String stemMd, String solutionMd, String answerStatus, String origin,
+    public record QuestionRow(int id, Integer num, int position, String stemMd, String solutionMd, String answerStatus, String origin,
                               Integer difficulty, String topic, String topicSlug, int topicSort, String chosen,
                               Boolean correct, Integer timeMs, String answerType, BigDecimal natMin, BigDecimal natMax,
                               BigDecimal natValue, String selfMark, BigDecimal marks) {}
