@@ -66,7 +66,48 @@ def q2_16():
     save("q-gate2001-2-16", svg(420, 260, *g))
 
 
+def _curve(x0, y0, x1, y1, bend=0.55):
+    """Rising saturation-type curve from (x0, y0) up to (x1, y1)."""
+    cx, cy = x0 + (x1 - x0) * 0.08, y0 - (y0 - y1) * bend
+    return path(f"M {x0} {y0} Q {cx:.1f} {cy:.1f} {x1} {y1}", w=1.7)
+
+
+def q1_8():
+    """Alternator magnetization curves: no-load and A from the origin; B from a separate point;
+    C, rated-current upf curve and D all from the same point on the field-current axis."""
+    ox, oy = 50, 230
+    g = [arrowto(ox - 20, oy, 470, oy, size=8), arrowto(ox, oy + 10, ox, 30, size=8),
+         label(250, 252, "Exciting current", size=13),
+         _curve(ox, oy, 150, 100), label(110, 62, "No load", size=12), arrowto(110, 72, 96, 120, size=6),
+         _curve(ox, oy, 150, 140, bend=0.45), label(110, 205, "A", size=13), arrowto(106, 194, 92, 181, size=5),
+         _curve(165, oy, 215, 125, bend=0.6), label(225, 205, "B", size=13), arrowto(220, 194, 188, 165, size=5),
+         _curve(290, oy, 315, 125, bend=0.65), label(262, 175, "C", size=13), arrowto(268, 165, 296, 160, size=5),
+         _curve(290, oy, 395, 95, bend=0.6),
+         label(395, 48, "Rated armature", size=12), label(395, 64, "current, unity pf", size=12), arrowto(380, 74, 360, 112, size=6),
+         _curve(290, oy, 380, 125, bend=0.55), label(375, 205, "D", size=13), arrowto(368, 194, 330, 167, size=5)]
+    save("q-gate2001-1-8", svg(480, 265, *g))
+
+
+def q1_21():
+    """4-to-1 MUX: inputs 3, 2, 1 tied to VCC, input 0 to ground; S1 = X, S0 = Y; output f."""
+    bx, by, bw, bh = 150, 30, 140, 140
+    g = [box(bx + bw / 2, by + bh / 2, bw, bh), label(bx + 80, by + 40, "4-to-1 MUX", size=13)]
+    ys = {3: 50, 2: 80, 1: 110, 0: 140}
+    for k, y in ys.items():
+        g += [ln(bx - 30, y, bx, y), label(bx + 12, y, str(k), size=12)]
+    g += [ln(bx - 30, 50, bx - 30, 110), ln(bx - 30, 80, bx - 70, 80), dot(bx - 30, 80), dot(bx - 70, 80),
+          label(bx - 70, 62, "V_CC", size=13),
+          ln(bx - 30, 140, bx - 30, 175), gnd(bx - 30, 175),
+          ln(bx + bw, 100, bx + bw + 60, 100), dot(bx + bw + 60, 100), label(bx + bw + 70, 100, "f", italic=True, anchor="start"),
+          label(bx + 80, by + bh - 14, "S_1", size=12), label(bx + 115, by + bh - 14, "S_0", size=12),
+          ln(bx + 80, by + bh, bx + 80, by + bh + 35), dot(bx + 80, by + bh + 35), label(bx + 80, by + bh + 50, "x", italic=True),
+          ln(bx + 115, by + bh, bx + 115, by + bh + 35), dot(bx + 115, by + bh + 35), label(bx + 115, by + bh + 50, "y", italic=True)]
+    save("q-gate2001-1-21", svg(400, 235, *g))
+
+
 if __name__ == "__main__":
     q1_14()
     q2_3()
     q2_16()
+    q1_8()
+    q1_21()

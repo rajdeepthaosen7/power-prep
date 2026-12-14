@@ -5,10 +5,11 @@
 # Q2 had blanks and no options. Number answers are NAT (with four options we added, for APSC-style practice); word answers
 # are MCQ with four options we added. Q3.3 is a matching set; the four options are ours too.
 # Already in chapter files, so not here: 1.1, 1.2, 1.3, 1.5, 1.6, 1.11, 1.12, 1.14, 1.15, 1.16, 1.17, 1.18, 2.17.
-# Left out: 1.10 (the angle symbols are garbled in our copy); 1.25 (mathematics: it is in the GATE maths book, Engineering Maths Ch1); 2.5, 2.16,
-#   2.21, 2.25 (need the figure); 2.6 (C printed as "100 mF", which gives an odd Q; likely 100 μF, cannot check); 2.12
-#   (wording garbled); 2.20 (complement bars lost, so J and K connections are unclear); 3.1, 3.2, 3.5 (matching with
-#   drawings); 3.4 (two items can be argued for "Anderson bridge").
+# Left out: 1.10 (the angle symbols are garbled in our copy); 1.25 (mathematics: it is in the GATE maths book, Engineering Maths Ch1); 2.6 (C
+#   printed as "100 mF", which gives an odd Q; likely 100 μF, cannot check); 2.21 (a "figure 8" gives 500 Hz upright and
+#   2 kHz on its side, and the paper shows no drawing); 2.25 and 3.5 (power electronics: left for the PE chapters);
+#   3.2 (matching with drawings that are muddled in our copy); 3.4 (two items can be argued for "Anderson bridge").
+# 2.12 and 2.20 are written from the standard wording, with a note on each (our copy is garbled there).
 # 8085 questions are in the 8085 chapter (content/8085-microprocessor), so not here: 1.20 (as a second source of APGCL 2023 Q84).
 paper: {source: GATE-1995, q_prefix: "", key_prefix: gate1995, title: "GATE EE 1995"}
 questions:
@@ -313,6 +314,30 @@ questions:
       **Trap:** (C) has the wrong sign; the integral of two positive functions must be positive.
 
       **Answer: (A).**
+  - n: "2.5"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: ec6-phasors
+    status: REVIEWED
+    stem: |
+      For the circuit shown in the figure, the transfer function $\dfrac{E_0(s)}{E_1(s)}$ is equal to ______ (The paper
+      gave no options; these four are ours.)
+
+      ![Series L and R from the input e1(t); capacitor C across the output e0(t)](fig:q-gate1995-2-5)
+    options:
+      - {label: A, md: '$\dfrac{1}{s^2LC + sRC + 1}$', correct: true}
+      - {label: B, md: '$\dfrac{s^2LC}{s^2LC + sRC + 1}$'}
+      - {label: C, md: '$\dfrac{sRC}{s^2LC + sRC + 1}$'}
+      - {label: D, md: '$\dfrac{1}{s^2LC + sL/R + 1}$'}
+    solution: |
+      **Idea used:** the output is taken across C, so this is a voltage divider of $1/sC$ against the series $sL + R$.
+
+      1. $\dfrac{E_0}{E_1} = \dfrac{1/sC}{sL + R + 1/sC}$.
+      2. Multiply top and bottom by $sC$: $\dfrac{1}{s^2LC + sRC + 1}$.
+      3. Quick check: at $s = 0$ (dc) the capacitor is open, so $e_0 = e_1$ and the ratio is 1. Only (A) gives 1.
+
+      **Answer: (A).**
   - n: "2.7"
     marks: 1
     type: NAT
@@ -424,6 +449,31 @@ questions:
       2. A cable therefore always runs **below** its natural load: it generates reactive power (charging) at all loads.
 
       **Answer: (C).**
+  - n: "2.12"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: load-flow-bus-classification-76
+    status: REVIEWED
+    stem: |
+      In load-flow analysis, a voltage-controlled bus is treated as a load bus in subsequent iterations when its ______
+      (The paper gave no options; these four are ours.)
+    options:
+      - {label: A, md: 'voltage magnitude goes outside its limits'}
+      - {label: B, md: 'active power limit is violated'}
+      - {label: C, md: 'reactive power limit is violated', correct: true}
+      - {label: D, md: 'phase angle becomes too large'}
+    solution: |
+      **Idea used:** a voltage-controlled (PV) bus holds its voltage only by adjusting the generator's reactive power $Q$.
+
+      1. At a PV bus, $P$ and $|V|$ are fixed, and $Q$ is worked out in each iteration.
+      2. If the needed $Q$ goes past the generator's limit ($Q_{min}$ or $Q_{max}$), the generator cannot hold the voltage.
+      3. So $Q$ is fixed at that limit and $|V|$ is set free: the bus is now treated like a load (PQ) bus.
+
+      **Note:** the end of this question is jumbled in our copy (it runs into Q2.13); the wording above is the standard
+      form of this question.
+
+      **Answer: (C).**
   - n: "2.13"
     marks: 1
     type: MCQ
@@ -489,6 +539,31 @@ questions:
       2. A plain impedance relay (circle centred on the origin) needs a separate directional unit.
 
       **Answer: (C).**
+  - n: "2.16"
+    marks: 1
+    type: NAT
+    difficulty: 1
+    topic: ec6-phasors
+    status: REVIEWED
+    stem: |
+      In the circuit of the figure, ammeter $A_2$ reads 12 A and $A_3$ reads 9 A. $A_1$ will read ______ A
+
+      ![AC source with ammeter A1 in the main line, feeding a resistor branch with A2 and an inductor branch with A3 in parallel](fig:q-gate1995-2-16)
+    nat: {min: 15, max: 15}
+    options:
+      - {label: A, md: '21'}
+      - {label: B, md: '3'}
+      - {label: C, md: '15', correct: true}
+      - {label: D, md: '10.5'}
+    solution: |
+      **Idea used:** in parallel branches the currents add as phasors, not as plain numbers.
+
+      1. The resistor current (12 A) is in phase with the voltage.
+      2. The inductor current (9 A) lags the voltage by 90°.
+      3. So the total is $\sqrt{12^2 + 9^2} = \sqrt{225} = 15$ A.
+      4. 21 A would be the plain sum, which is the trap.
+
+      **Answer: 15 A.**
   - n: "2.18"
     marks: 1
     type: MCQ
@@ -531,6 +606,33 @@ questions:
       2. Common mode voltage $= V_0$. (This is why a follower needs an op-amp with a good input common-mode range.)
 
       **Answer: (C).**
+  - n: "2.20"
+    marks: 1
+    type: NAT
+    difficulty: 1
+    topic: ad3-flip-flops
+    status: REVIEWED
+    stem: |
+      For a J-K flip-flop its J input is tied to its own $\bar{Q}$ output and its K input is connected to its own $Q$
+      output. If the flip-flop is fed with a clock of frequency 1 MHz, its $Q$ output frequency will be ______ MHz
+    nat: {min: 0.5, max: 0.5}
+    options:
+      - {label: A, md: '1'}
+      - {label: B, md: '0.5', correct: true}
+      - {label: C, md: '2'}
+      - {label: D, md: '0 (Q does not change)'}
+    solution: |
+      **Idea used:** check what J and K are for each value of $Q$.
+
+      1. If $Q = 0$: $J = \bar{Q} = 1$, $K = Q = 0$, so the next clock sets $Q = 1$.
+      2. If $Q = 1$: $J = 0$, $K = 1$, so the next clock resets $Q = 0$.
+      3. So $Q$ changes on every clock pulse: the flip-flop toggles, and the output has half the clock frequency.
+      4. $1\ \text{MHz} / 2 = 0.5$ MHz.
+
+      **Note:** the bars over Q are lost in our copy of the paper. The question only makes sense this way round; with
+      J = Q and K = $\bar{Q}$ the flip-flop would just hold its state.
+
+      **Answer: 0.5 MHz.**
   - n: "2.22"
     marks: 1
     type: NAT
@@ -596,6 +698,34 @@ questions:
       1. $t_c = \dfrac{CV}{I} = \dfrac{2\times10^{-6} \times 200}{10} = 40$ μs.
 
       **Answer: 40 μs.**
+  - n: "3.1"
+    marks: 1
+    type: MCQ
+    difficulty: 2
+    topic: ct2-second-order
+    status: REVIEWED
+    stem: |
+      Match each set of root locations of the characteristic equation of a second-order system (A to E, left) with its
+      unit step response (P to T, right).
+
+      ![Left: five s-plane pole plots A to E. Right: five unit step responses P to T](fig:q-gate1995-3-1)
+
+      (The paper asked for matched pairs; these four options are ours.)
+    options:
+      - {label: A, md: 'A-T, B-S, C-P, D-R, E-Q', correct: true}
+      - {label: B, md: 'A-S, B-T, C-P, D-R, E-Q'}
+      - {label: C, md: 'A-T, B-S, C-R, D-P, E-Q'}
+      - {label: D, md: 'A-T, B-S, C-P, D-Q, E-R'}
+    solution: |
+      **Idea used:** real part of a pole = growth or decay; imaginary part = oscillation.
+
+      1. A, two real poles in the left half: each term dies out with no oscillation, so the output rises to 1 with no overshoot (T).
+      2. B, complex poles in the left half: decaying oscillation that settles at 1 (S).
+      3. C, poles on the $j\omega$ axis (zero real part): the oscillation neither grows nor dies, so it goes on for ever (P).
+      4. D, complex poles in the right half: growing oscillation (R).
+      5. E, real poles in the right half: grows without bound with no oscillation (Q).
+
+      **Answer: (A).**
   - n: "3.3"
     marks: 1
     type: MCQ

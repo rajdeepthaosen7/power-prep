@@ -7,6 +7,7 @@ DECLARE qid int; subj int; tid int;
 BEGIN
 INSERT INTO source(code, kind, exam, year, title) VALUES ('EIPED-2024', 'STATE', 'EIPED', 2024, 'APSC Electrical Inspector, PED 2024') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-1995', 'GATE', 'GATE', 1995, 'GATE EE 1995') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-1997', 'GATE', 'GATE', 1997, 'GATE EE 1997') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-1998', 'GATE', 'GATE', 1998, 'GATE EE 1998') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2002', 'GATE', 'GATE', 2002, 'GATE EE 2002') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2005', 'GATE', 'GATE', 2005, 'GATE EE 2005') ON CONFLICT (code) DO NOTHING;
@@ -5634,6 +5635,52 @@ Which of the following options is correct?
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('la-determinants-inverse');
   SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'la-determinants-inverse';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-1997-1-16';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-1997', '1.16')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'A square matrix is called singular, if its', 'A square matrix is called singular, if its
+', '**Idea:** "singular" means the matrix has **no inverse**. The inverse is $A^{-1} = \dfrac{\operatorname{adj} A}{|A|}$, so it fails to exist exactly when $|A| = 0$.
+
+**Steps:**
+- $|A| = 0$: you cannot divide by zero, so $A^{-1}$ does not exist. The matrix is singular. **(B)**.
+- $|A| = 1$ (A) is a perfectly good non-zero determinant, so such a matrix has an inverse.
+- A determinant of a matrix with finite entries is a finite number, so (C) cannot happen.
+- Rank 1 (D) makes a matrix singular only when it is 2×2 or bigger; a 1×1 matrix $[5]$ has rank 1 and is not singular. So (D) is not the definition.
+
+**Trap:** a singular matrix of size $n$ has rank **less than $n$**, not rank exactly 1.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-1997-1-16', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A square matrix is called singular, if its'), stem_md = 'A square matrix is called singular, if its
+', solution_md = '**Idea:** "singular" means the matrix has **no inverse**. The inverse is $A^{-1} = \dfrac{\operatorname{adj} A}{|A|}$, so it fails to exist exactly when $|A| = 0$.
+
+**Steps:**
+- $|A| = 0$: you cannot divide by zero, so $A^{-1}$ does not exist. The matrix is singular. **(B)**.
+- $|A| = 1$ (A) is a perfectly good non-zero determinant, so such a matrix has an inverse.
+- A determinant of a matrix with finite entries is a finite number, so (C) cannot happen.
+- Rank 1 (D) makes a matrix singular only when it is 2×2 or bigger; a 1×1 matrix $[5]$ has rank 1 and is not singular. So (D) is not the definition.
+
+**Trap:** a singular matrix of size $n$ has rank **less than $n$**, not rank exactly 1.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1997-1-16', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1997'), '1.16', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('1.16');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'determinant is unity', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'determinant is zero', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'determinant is infinity', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'rank is unity', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('la-determinants-inverse');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'la-rank-equations';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-1998-1-15';
   IF qid IS NULL THEN
@@ -9055,6 +9102,48 @@ The magnitude of the line integral of the vector field $F = -y\hat{i} + x\hat{j}
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('cal-definite-integrals');
   SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'cal-definite-integrals';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2005-11';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2005', '11')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'If $S = \displaystyle\int1^{\infty} x^{-3}\,dx$, then S has the value', 'If $S = \displaystyle\int_1^{\infty} x^{-3}\,dx$, then S has the value
+', '**Idea:** an integral up to $\infty$ is the limit of the integral up to $b$ as $b \to \infty$. Use $\int x^n dx = \dfrac{x^{n+1}}{n+1}$.
+
+**Steps:**
+- $\displaystyle\int_1^{b} x^{-3}\,dx = \left[\frac{x^{-2}}{-2}\right]_1^{b} = -\frac{1}{2b^2} + \frac{1}{2}$.
+- As $b \to \infty$, $\dfrac{1}{2b^2} \to 0$, so $S = \dfrac12$. **(C)**.
+
+**Trap:** using $\dfrac{x^{n+1}}{n+1}$ with $n + 1 = -3 + 1$ but dividing by $-3$ instead of $-2$ gives a wrong answer like $-\tfrac13$ (A). The area of a positive function can never be negative.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2005-11', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'If $S = \displaystyle\int1^{\infty} x^{-3}\,dx$, then S has the value'), stem_md = 'If $S = \displaystyle\int_1^{\infty} x^{-3}\,dx$, then S has the value
+', solution_md = '**Idea:** an integral up to $\infty$ is the limit of the integral up to $b$ as $b \to \infty$. Use $\int x^n dx = \dfrac{x^{n+1}}{n+1}$.
+
+**Steps:**
+- $\displaystyle\int_1^{b} x^{-3}\,dx = \left[\frac{x^{-2}}{-2}\right]_1^{b} = -\frac{1}{2b^2} + \frac{1}{2}$.
+- As $b \to \infty$, $\dfrac{1}{2b^2} \to 0$, so $S = \dfrac12$. **(C)**.
+
+**Trap:** using $\dfrac{x^{n+1}}{n+1}$ with $n + 1 = -3 + 1$ but dividing by $-3$ instead of $-2$ gives a wrong answer like $-\tfrac13$ (A). The area of a positive function can never be negative.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2005-11', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2005'), '11', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('11');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$-\tfrac{1}{3}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\tfrac{1}{4}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\tfrac{1}{2}$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '1', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('cal-definite-integrals');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'cal-partial-derivatives';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2017_2-18';
   IF qid IS NULL THEN
@@ -10149,6 +10238,52 @@ $P(\text{A wins}) = p + q^2p + q^4p + \cdots = \dfrac{p}{1 - q^2} = \dfrac{1/6}{
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$1/2$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$2/3$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$3/4$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('prob-conditional-bayes');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'prob-conditional-bayes';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2005-10';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2005', '10')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'If P and Q are two random events, then the following is TRUE:', 'If P and Q are two random events, then the following is TRUE:
+', '**Idea:** $P \cap Q$ is a part of $P$, and a part can never be more likely than the whole. Test the other options with the definitions of *independent* ($\Pr(P \cap Q) = \Pr(P)\Pr(Q)$) and *mutually exclusive* ($\Pr(P \cap Q) = 0$).
+
+**Steps:**
+- (A): independent means $\Pr(P \cap Q) = \Pr(P)\Pr(Q)$, which is 0 only if one event is impossible. False.
+- (B): $\Pr(P \cup Q) = \Pr(P) + \Pr(Q) - \Pr(P \cap Q)$, so it is **at most** the sum, not at least. False.
+- (C): mutually exclusive gives $\Pr(P \cap Q) = 0$, but independence needs $\Pr(P)\Pr(Q)$, which is not 0 when both can happen. So such events are actually **dependent** (one happening rules out the other). False.
+- (D): every outcome in $P \cap Q$ is also in $P$, so $\Pr(P \cap Q) \le \Pr(P)$. True. **(D)**.
+
+**Trap:** "mutually exclusive" and "independent" sound alike but are close to opposites.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2005-10', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'If P and Q are two random events, then the following is TRUE:'), stem_md = 'If P and Q are two random events, then the following is TRUE:
+', solution_md = '**Idea:** $P \cap Q$ is a part of $P$, and a part can never be more likely than the whole. Test the other options with the definitions of *independent* ($\Pr(P \cap Q) = \Pr(P)\Pr(Q)$) and *mutually exclusive* ($\Pr(P \cap Q) = 0$).
+
+**Steps:**
+- (A): independent means $\Pr(P \cap Q) = \Pr(P)\Pr(Q)$, which is 0 only if one event is impossible. False.
+- (B): $\Pr(P \cup Q) = \Pr(P) + \Pr(Q) - \Pr(P \cap Q)$, so it is **at most** the sum, not at least. False.
+- (C): mutually exclusive gives $\Pr(P \cap Q) = 0$, but independence needs $\Pr(P)\Pr(Q)$, which is not 0 when both can happen. So such events are actually **dependent** (one happening rules out the other). False.
+- (D): every outcome in $P \cap Q$ is also in $P$, so $\Pr(P \cap Q) \le \Pr(P)$. True. **(D)**.
+
+**Trap:** "mutually exclusive" and "independent" sound alike but are close to opposites.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2005-10', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2005'), '10', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('10');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Independence of P and Q implies that probability $(P \cap Q) = 0$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Probability $(P \cup Q) \ge$ Probability (P) + Probability (Q)', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'If P and Q are mutually exclusive, then they must be independent', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Probability $(P \cap Q) \le$ Probability (P)', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('prob-conditional-bayes');
@@ -13747,6 +13882,50 @@ $$\frac{dy}{dx} = 2x - y, \qquad y(0) = 1$$
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$(-10, 10)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$(-10, 2)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$(0, 10)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('de-first-order-linear');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'de-first-order-linear';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2005-12';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2005', '12')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The solution of the first order differential equation $\dot{x}(t) = -3x(t)$, $x(0) = x0$ is:', 'The solution of the first order differential equation $\dot{x}(t) = -3x(t)$, $x(0) = x_0$ is:
+', '**Idea:** separate the variables: $\dfrac{dx}{x} = -3\,dt$.
+
+**Steps:**
+- Integrate: $\ln x = -3t + c$, so $x = A e^{-3t}$.
+- At $t = 0$: $x(0) = A = x_0$. So $x(t) = x_0 e^{-3t}$. **(A)**.
+- Check: $\dot x = -3x_0 e^{-3t} = -3x$. Correct.
+
+**Trap:** (B) has no $t$ in it, so it is a constant and cannot satisfy $\dot x = -3x$ unless $x_0 = 0$. (C) has time constant 3 s; here the time constant is $1/3$ s.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2005-12', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The solution of the first order differential equation $\dot{x}(t) = -3x(t)$, $x(0) = x0$ is:'), stem_md = 'The solution of the first order differential equation $\dot{x}(t) = -3x(t)$, $x(0) = x_0$ is:
+', solution_md = '**Idea:** separate the variables: $\dfrac{dx}{x} = -3\,dt$.
+
+**Steps:**
+- Integrate: $\ln x = -3t + c$, so $x = A e^{-3t}$.
+- At $t = 0$: $x(0) = A = x_0$. So $x(t) = x_0 e^{-3t}$. **(A)**.
+- Check: $\dot x = -3x_0 e^{-3t} = -3x$. Correct.
+
+**Trap:** (B) has no $t$ in it, so it is a constant and cannot satisfy $\dot x = -3x$ unless $x_0 = 0$. (C) has time constant 3 s; here the time constant is $1/3$ s.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2005-12', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2005'), '12', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('12');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$x(t) = x_0 e^{-3t}$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$x(t) = x_0 e^{-3}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$x(t) = x_0 e^{-t/3}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$x(t) = x_0 e^{-t}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('de-first-order-linear');

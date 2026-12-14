@@ -3,8 +3,8 @@
 # Only Section A (Q1 one-mark and Q2 two-mark objective questions) is here; Section B was descriptive (5-mark).
 # Already in chapter files, so not here: 1.2, 1.7, 1.9, 1.10 (also APGCL 2023 Q6), 1.11, 1.13, 1.14, 1.15, 1.16, 1.25,
 #   2.4, 2.10, 2.20, 2.21, 2.23.
-# Left out: 1.5 (options are symbols); 1.8 and 1.24 (more than one option can be argued and no key exists); 1.12 (the
-#   figure is unclear in our copy); 2.6 (complement bars lost); 2.7 (options (b) and (c) have the same magnitude plot, so the Bode plot cannot pick one); 2.9 ("voltage drop" can be read three ways, giving
+# Written in Dec 2026 with drawn figures: 1.5 (the four symbols are drawn) and 1.12.
+# Left out: 1.8 and 1.24 (more than one option can be argued and no key exists); 2.6 (complement bars lost); 2.7 (options (b) and (c) have the same magnitude plot, so the Bode plot cannot pick one); 2.9 ("voltage drop" can be read three ways, giving
 #   different options).
 # Figures are drawn from the original paper (figures/build_1999.py); each keeps its old word description as alt text.
 #   Q2.22 has no figure in the original paper (its words are the whole question), so nothing is drawn for it.
@@ -72,6 +72,32 @@ questions:
       **Trap:** cm²/s (option D) is the unit of the diffusion constant.
 
       **Answer: (A).**
+  - n: "1.5"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: ad6-mosfet-feedback
+    status: REVIEWED
+    stem: |
+      An enhancement type n-channel MOSFET is represented by the symbol
+
+      ![Four FET symbols. (a) gate plate, channel drawn as three broken pieces, arrow on the middle (substrate) lead pointing in towards the channel. (b) the same broken channel, arrow on the substrate lead pointing out, away from the channel. (c) gate plate, channel drawn as one solid line, arrow on the source lead pointing in towards the channel. (d) a JFET: gate lead with an arrow pointing into a solid channel](fig:q-gate1999-1-5)
+    options:
+      - {label: A, md: 'Symbol (a): broken channel, substrate arrow pointing in', correct: true}
+      - {label: B, md: 'Symbol (b): broken channel, substrate arrow pointing out'}
+      - {label: C, md: 'Symbol (c): solid channel, arrow pointing in on the source lead'}
+      - {label: D, md: 'Symbol (d): gate arrow into a solid channel (JFET)'}
+    solution: |
+      **Idea used:** in a MOSFET symbol the channel line tells the type and the arrow tells the channel.
+
+      1. **Broken** channel line = **enhancement** type (no channel until the gate makes one). A **solid** line = depletion
+         type (the channel is already there).
+      2. The arrow is on the p-n junction between substrate and channel and points from p to n. Arrow **in** = n-channel;
+         arrow out = p-channel.
+      3. (a) is broken with the arrow in: enhancement, n-channel. (b) is enhancement p-channel; (c) has a solid channel,
+         so it is a depletion type; (d) has the arrow on the gate with no insulating gap, so it is a JFET.
+
+      **Answer: (A).**
   - n: "1.6"
     marks: 1
     type: MCQ
@@ -91,6 +117,31 @@ questions:
       1. For silicon the forward voltage falls by about **2 mV per °C**.
 
       **Answer: (B) decreases.**
+  - n: "1.12"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: ec6-phasors
+    status: REVIEWED
+    stem: |
+      The current in the circuit shown in Fig.1.12 is:
+
+      ![A series loop: a 100 V, 50 Hz source, a 20 ohm resistor, an inductor with 200 V across it and a capacitor with 200 V across it; i is the loop current](fig:q-gate1999-1-12)
+    options:
+      - {label: A, md: '5 A', correct: true}
+      - {label: B, md: '10 A'}
+      - {label: C, md: '15 A'}
+      - {label: D, md: '25 A'}
+    solution: |
+      **Idea used:** in a series R-L-C loop the inductor and capacitor voltages are 180° apart.
+
+      1. The same current flows through L and C, and both show 200 V, so $V_L = V_C$: the circuit is at **resonance**.
+      2. The two 200 V phasors point in opposite directions and cancel. So the whole 100 V source voltage appears across R.
+      3. $i = \dfrac{100}{20} = 5$ A.
+
+      **Note:** you cannot add 100 + 200 + 200 as plain numbers; voltages in an ac circuit add as phasors.
+
+      **Answer: (A) 5 A.**
   - n: "1.17"
     marks: 1
     type: MCQ

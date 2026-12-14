@@ -4,8 +4,9 @@
 #   old word description kept as alt text.
 # Already in chapter files, so not here: Q1, Q2, Q3, Q5, Q10, Q11, Q15, Q18, Q21, Q22, Q24, Q27, Q29, Q30, Q38, Q77, Q81;
 #   and two that APSC copied word for word, now sources of the APSC questions: Q39 (APGCL 2023 Q93), Q75 (APGCL 2023 Q53).
-# Left out: Q9 (the figure does not show whether P and Q are at the same field current); Q19, Q66, Q68 (complement bars
-#   lost in our copy); Q28, Q41, Q84, Q86 (options are drawings); Q31 (the source frequency is not given);
+# Written in Dec 2026 with drawn figures: Q9 (P is drawn straight above Q, so they are at the same field current) and
+#   Q19 (the complement bars are clear in the GATE Forum copy).
+# Left out: Q66, Q68 (complement bars lost in our copy); Q28, Q41, Q84, Q86 (options are drawings); Q31 (the source frequency is not given);
 #   Q32, Q34, Q36, Q37, Q43, Q63, Q67, Q85 (circuits too involved to describe safely); Q69 and Q79 (no option is right
 #   with the printed numbers); Q73 (the printed options lost their minus signs).
 # 8085 questions are in the 8085 chapter (content/8085-microprocessor), so not here: Q20, Q70.
@@ -107,6 +108,36 @@ questions:
       2. The real power of the load is unchanged (an ideal capacitor takes none), so the **fuel input stays the same**.
 
       **Answer: (D).**
+  - n: 9
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: em8-regulation
+    status: REVIEWED
+    stem: |
+      Curves X and Y in Fig.Q9 denote open circuit and full-load zero power factor (zpf) characteristics of a synchronous
+      generator. Q is a point on the zpf characteristics at 1.0 p.u. voltage. The vertical distance PQ in Fig.Q.9 gives
+      the voltage drop across
+
+      ![Voltage (p.u.) against field current. X is the open-circuit curve from the origin; Y is the full-load zpf curve, starting further right on the field-current axis and below X. Q is on Y at 1.0 p.u.; a vertical line through Q, at the same field current, meets X at P above it](fig:q-gate2003-9)
+    options:
+      - {label: A, md: 'Synchronous reactance', correct: true}
+      - {label: B, md: 'Magnetizing reactance'}
+      - {label: C, md: 'Potier reactance'}
+      - {label: D, md: 'Leakage reactance'}
+    solution: |
+      **Idea used:** at one field current, the open-circuit curve gives the internal emf $E_f$, and the zpf curve gives the
+      terminal voltage $V$ when full-load zpf current flows.
+
+      1. P and Q are at the **same field current**, so PQ $= E_f - V$.
+      2. At zero pf lagging, all the drops are in line with V: $E_f = V + I X_s$ (resistance neglected). So
+         PQ $= I X_s$: the drop across the **synchronous reactance**.
+
+      **Note:** the Potier reactance drop is found from the Potier triangle, a different construction (a line drawn
+      parallel to the air-gap line), not from the vertical distance at one field current. The paper prints
+      "asynchronous generator"; the curves (open circuit and zpf) are those of a synchronous generator.
+
+      **Answer: (A).**
   - n: 12
     marks: 1
     type: MCQ
@@ -221,6 +252,32 @@ questions:
       **Check:** $V_{CE} = 12 - 3.3 \times 0.9 - 3.3 \times 0.9 \approx 6$ V, so it is in the active region.
 
       **Answer: (B).**
+  - n: 19
+    marks: 1
+    type: MCQ
+    difficulty: 2
+    topic: ad2-mux
+    status: REVIEWED
+    stem: |
+      Fig.Q19 shows a 4 to 1 MUX to be used to implement the sum S of a 1-bit full adder with input bits P and Q and the
+      carry input $C_{in}$. Which of the following combinations of inputs to $I_0, I_1, I_2$ and $I_3$ of the MUX will
+      realize the sum S?
+
+      ![A 4 to 1 MUX with inputs I0 to I3 on the left (to be chosen), select inputs S1 = P and S0 = Q, and output F = S](fig:q-gate2003-19)
+    options:
+      - {label: A, md: '$I_0 = I_1 = C_{in}$; $I_2 = I_3 = \overline{C_{in}}$'}
+      - {label: B, md: '$I_0 = I_1 = \overline{C_{in}}$; $I_2 = I_3 = C_{in}$'}
+      - {label: C, md: '$I_0 = I_3 = C_{in}$; $I_1 = I_2 = \overline{C_{in}}$', correct: true}
+      - {label: D, md: '$I_0 = I_3 = \overline{C_{in}}$; $I_1 = I_2 = C_{in}$'}
+    solution: |
+      **Idea used:** the full-adder sum is $S = P \oplus Q \oplus C_{in}$. For each select code PQ, work out what S is in
+      terms of $C_{in}$.
+
+      1. PQ = 00: $S = 0 \oplus C_{in} = C_{in}$, so $I_0 = C_{in}$.
+      2. PQ = 01 and PQ = 10: $P \oplus Q = 1$, so $S = \overline{C_{in}}$: $I_1 = I_2 = \overline{C_{in}}$.
+      3. PQ = 11: $P \oplus Q = 0$, so $S = C_{in}$: $I_3 = C_{in}$.
+
+      **Answer: (C).**
   - n: 23
     marks: 1
     type: MCQ

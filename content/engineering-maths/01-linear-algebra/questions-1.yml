@@ -1,5 +1,5 @@
 # Linear algebra PYQs, part 1: matrix basics, determinants and the inverse, rank and systems of equations (Dec 2026).
-# GATE EE 1995-2026. Exam questions keep their original wording.
+# GATE EE 1995-2026 (GATE 1997 Q1.16 added Dec 2026). Exam questions keep their original wording.
 # status: OFFICIAL_KEY = agrees with the official key printed in our copy of the paper;
 # UNVERIFIED = solved by us and checked by calculation (no official key in our copy of that paper).
 # Solutions: Idea / Steps / Trap / Also remember. Edit here and re-run content/tools/build_sql.py.
@@ -204,6 +204,31 @@
     **Idea:** $M^{-1}M = I$, and the element in row $i$, column $j$ of this product is (row $i$ of $M^{-1}$)(column $j$ of $M$) $= u_i^Tv_j$.
 
     **Steps:** $M^{-1}M = \begin{bmatrix} u_1^Tv_1 & u_1^Tv_2 \\ u_2^Tv_1 & u_2^Tv_2 \end{bmatrix} = \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}$. The diagonal gives statement 1 and the off-diagonal gives statement 2: **both true (C)**.
+
+- key: gate-1997-1-16
+  topic: la-determinants-inverse
+  sources: [{code: GATE-1997, q: "1.16", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A square matrix is called singular, if its
+  options:
+    - {label: A, md: 'determinant is unity'}
+    - {label: B, md: 'determinant is zero', correct: true}
+    - {label: C, md: 'determinant is infinity'}
+    - {label: D, md: 'rank is unity'}
+  solution: |
+    **Idea:** "singular" means the matrix has **no inverse**. The inverse is $A^{-1} = \dfrac{\operatorname{adj} A}{|A|}$, so it fails to exist exactly when $|A| = 0$.
+
+    **Steps:**
+    - $|A| = 0$: you cannot divide by zero, so $A^{-1}$ does not exist. The matrix is singular. **(B)**.
+    - $|A| = 1$ (A) is a perfectly good non-zero determinant, so such a matrix has an inverse.
+    - A determinant of a matrix with finite entries is a finite number, so (C) cannot happen.
+    - Rank 1 (D) makes a matrix singular only when it is 2×2 or bigger; a 1×1 matrix $[5]$ has rank 1 and is not singular. So (D) is not the definition.
+
+    **Trap:** a singular matrix of size $n$ has rank **less than $n$**, not rank exactly 1.
 
 # ---------------- Rank, linear independence and systems of equations ----------------
 

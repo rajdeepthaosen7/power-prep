@@ -2,9 +2,9 @@
 # IIT did not publish an answer key for GATE 1996, so every answer here was solved by us (status REVIEWED).
 # Only Section A objective parts are here: Q1 (one-mark MCQ) and Q2 (two-mark MCQ). Q3 (matching) and Section B are not.
 # Already in chapter files, so not here: 1.10, 1.13, 1.36.
-# Left out: 1.5, 1.6, 1.9, 1.19, 1.45, 1.47, 1.48 (the figure cannot be read safely in our scan); 1.15 (two options can be
+# Left out: 1.19, 1.45, 1.47, 1.48 (the figure cannot be read safely in our scan); 1.15 (two options can be
 #   argued: Dy and Yd banks of the same vector group can also run in parallel); 1.16 (pole pitch in slots or in coil sides
-#   gives different options); 1.25 (stepper motors have no topic yet); 1.31 and 1.33 (more than one option can be argued);
+#   gives different options); 1.31 and 1.33 (more than one option can be argued);
 #   1.41 ("across the supply" and "across the load" are both used for the pressure coil); 2.4 (an item is missing from the
 #   list in our copy); Q3 (matching sets).
 # Also written in chapter files (from APSC papers or another GATE item), so removed here as repeats: 1.4, 1.17.
@@ -74,6 +74,58 @@ questions:
       1. So the ramp error is **zero**. (A parabola would give a constant error.)
 
       **Answer: (C).**
+  - n: "1.5"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: sg3-series
+    status: REVIEWED
+    stem: |
+      A periodic rectangular signal $x(t)$ has the waveform shown in the figure. The frequency of the fifth harmonic of
+      its spectrum is
+
+      ![Rectangular wave x(t), high from 0 to 2 ms and low from 2 to 4 ms, repeating](fig:q-gate1996-1-5)
+    options:
+      - {label: A, md: '40 Hz'}
+      - {label: B, md: '200 Hz'}
+      - {label: C, md: '250 Hz'}
+      - {label: D, md: '1250 Hz', correct: true}
+    solution: |
+      **Idea used:** the $n$th harmonic is $n$ times the fundamental, and the fundamental is $1/T$.
+
+      1. The wave repeats every 4 ms (high for 2 ms, low for 2 ms), so $T = 4$ ms.
+      2. Fundamental $f_0 = 1/T = 250$ Hz.
+      3. Fifth harmonic $= 5 \times 250 = 1250$ Hz. (This square wave has odd harmonics only, so the fifth is present.)
+      4. 250 Hz is the fundamental, which is the trap.
+
+      **Answer: (D).**
+  - n: "1.6"
+    marks: 1
+    type: MCQ
+    difficulty: 2
+    topic: ec4-max-power
+    status: REVIEWED
+    stem: |
+      In the circuit shown in the figure, X is an element which always absorbs power. During a particular operation, it
+      sets up a current of 1 A in the direction shown and absorbs a power $P_x$. It is possible that X can absorb the same
+      power $P_x$ for another current $i$. The value of this current is
+
+      ![Loop with element X, a 6 V cell and a 1 ohm resistor; current i shown clockwise](fig:q-gate1996-1-6)
+    options:
+      - {label: A, md: '$(3 - \sqrt{14})$ A'}
+      - {label: B, md: '$(3 + \sqrt{14})$ A'}
+      - {label: C, md: '5 A', correct: true}
+      - {label: D, md: 'none of these'}
+    solution: |
+      **Idea used:** whatever X is, the cell and the resistor fix the voltage across X for each current.
+
+      1. KVL round the loop: $6 = v_X + 1 \cdot i$, so $v_X = 6 - i$.
+      2. Power taken by X: $P = v_X\, i = 6i - i^2$.
+      3. At $i = 1$ A: $P_x = 6 - 1 = 5$ W.
+      4. Same power again: $6i - i^2 = 5 \Rightarrow i^2 - 6i + 5 = 0 \Rightarrow (i - 1)(i - 5) = 0$, so $i = 5$ A.
+      5. Check: at 5 A, $v_X = 1$ V and $P = 5$ W. (The two currents sit either side of the maximum-power point, $i = 3$ A.)
+
+      **Answer: (C).**
   - n: "1.7"
     marks: 1
     type: MCQ
@@ -116,6 +168,32 @@ questions:
       2. $\dfrac{dv_C}{dt} = \dfrac{1}{RC}$ V/s.
 
       **Answer: (D).**
+  - n: "1.9"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: ec4-thevenin-norton
+    status: REVIEWED
+    stem: |
+      The $v$-$i$ characteristic as seen from the terminal-pair (A, B) of the network of the figure is shown in the
+      figure. If an inductance of value 6 mH is connected across the terminal-pair (A, B), the time constant of the system
+      will be
+
+      ![A network of linear resistors and independent sources with terminals A and B, and its v-i line from 4 mA at v = 0 to 8 V at i = 0](fig:q-gate1996-1-9)
+    options:
+      - {label: A, md: '3 μs', correct: true}
+      - {label: B, md: '12 s'}
+      - {label: C, md: '32 s'}
+      - {label: D, md: 'unknown, unless the actual network is specified'}
+    solution: |
+      **Idea used:** the $v$-$i$ line of a linear network gives its Thevenin equivalent, which is all the inductor sees.
+
+      1. Open circuit ($i = 0$): $V_{th} = 8$ V. Short circuit ($v = 0$): $I_{sc} = 4$ mA.
+      2. $R_{th} = V_{th}/I_{sc} = 8 / 0.004 = 2$ kΩ.
+      3. Time constant $\tau = L/R_{th} = 6 \times 10^{-3} / 2000 = 3 \times 10^{-6}$ s $= 3$ μs.
+      4. (D) is the trap: we do not need the inside of the network, because its line tells us $R_{th}$.
+
+      **Answer: (A).**
   - n: "1.11"
     marks: 1
     type: MCQ
@@ -294,6 +372,26 @@ questions:
       1. So torque ∝ (current)², high at low speed and falling as speed rises: a **series** characteristic (high starting torque, speed varies a lot with load).
 
       **Answer: (C).**
+  - n: "1.25"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: special-machines-stepper-motor-189
+    status: REVIEWED
+    stem: |
+      Which type of motor is most suitable for a computer printer drive?
+    options:
+      - {label: A, md: 'Reluctance motor'}
+      - {label: B, md: 'Hysteresis motor'}
+      - {label: C, md: 'Shaded pole motor'}
+      - {label: D, md: 'Stepper motor', correct: true}
+    solution: |
+      **Idea used:** a printer moves its head and paper in exact small steps, under digital control.
+
+      1. A stepper motor turns by a fixed angle for each pulse it gets, so the position is known just by counting pulses, with no feedback sensor.
+      2. Reluctance and hysteresis motors run at a steady synchronous speed (clocks, tape drives); a shaded pole motor is a cheap fan motor.
+
+      **Answer: (D).**
   - n: "1.26"
     marks: 1
     type: MCQ

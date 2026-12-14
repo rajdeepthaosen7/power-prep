@@ -1,5 +1,5 @@
 # Probability PYQs, part 1: counting and basic probability, conditional probability, random variables (Dec 2026).
-# GATE EE 2006-2026. Exam questions keep their original wording.
+# GATE EE 2005-2026 (GATE 2005 Q10 added Dec 2026). Exam questions keep their original wording.
 # status: OFFICIAL_KEY = agrees with the official key printed in our copy of the paper;
 # UNVERIFIED = solved by us and checked by calculation (no official key in our copy of that paper).
 # GATE 2016 S1-Q26 moved here from content/gate-papers/2016-set1.yml (same key), now that its chapter is written.
@@ -249,6 +249,31 @@
     **Steps:** $\tfrac12 + \tfrac18 + \tfrac{1}{32} + \cdots = \dfrac{1/2}{1 - 1/4} = \dfrac23$. **(C)**.
 
     **Check:** even number of tosses $= \tfrac14 + \tfrac1{16} + \cdots = \tfrac13$, and $\tfrac23 + \tfrac13 = 1$. Official key: C.
+
+- key: gate-2005-10
+  topic: prob-conditional-bayes
+  sources: [{code: GATE-2005, q: "10", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    If P and Q are two random events, then the following is TRUE:
+  options:
+    - {label: A, md: 'Independence of P and Q implies that probability $(P \cap Q) = 0$'}
+    - {label: B, md: 'Probability $(P \cup Q) \ge$ Probability (P) + Probability (Q)'}
+    - {label: C, md: 'If P and Q are mutually exclusive, then they must be independent'}
+    - {label: D, md: 'Probability $(P \cap Q) \le$ Probability (P)', correct: true}
+  solution: |
+    **Idea:** $P \cap Q$ is a part of $P$, and a part can never be more likely than the whole. Test the other options with the definitions of *independent* ($\Pr(P \cap Q) = \Pr(P)\Pr(Q)$) and *mutually exclusive* ($\Pr(P \cap Q) = 0$).
+
+    **Steps:**
+    - (A): independent means $\Pr(P \cap Q) = \Pr(P)\Pr(Q)$, which is 0 only if one event is impossible. False.
+    - (B): $\Pr(P \cup Q) = \Pr(P) + \Pr(Q) - \Pr(P \cap Q)$, so it is **at most** the sum, not at least. False.
+    - (C): mutually exclusive gives $\Pr(P \cap Q) = 0$, but independence needs $\Pr(P)\Pr(Q)$, which is not 0 when both can happen. So such events are actually **dependent** (one happening rules out the other). False.
+    - (D): every outcome in $P \cap Q$ is also in $P$, so $\Pr(P \cap Q) \le \Pr(P)$. True. **(D)**.
+
+    **Trap:** "mutually exclusive" and "independent" sound alike but are close to opposites.
 
 # ---------------- Random variables, mean and variance ----------------
 

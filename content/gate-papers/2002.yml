@@ -4,8 +4,8 @@
 #   The gatehelp copy prints Q2.8's pulse as 10 V; 11 V (this copy's value) is the one that gives the options.
 # Only Section A (Q1 one-mark and Q2 two-mark objective questions) is here; Section B was descriptive (5-mark).
 # Already in chapter files, so not here: 1.3 (APGCL 2023 Q9), 1.4, 1.5, 1.6 (also APGCL 2023 Q34), 1.8, 1.10, 1.24, 2.19.
-# Left out for now (figures that words cannot carry safely, or options that are drawings): 1.2, 1.9, 1.12, 1.13,
-#   1.18, 2.10, 2.11, 2.16, 2.18, 2.22, 2.23, 2.24. Maths 1.21 is in the GATE maths book (Engineering Maths Ch1).
+# Written in Dec 2026 with drawn figures: 1.2, 1.9, 1.12, 1.13, 1.18.
+# Left out for now (figures that words cannot carry safely, or options that are drawings): 2.10, 2.11, 2.16, 2.18, 2.22, 2.23, 2.24. Maths 1.21 is in the GATE maths book (Engineering Maths Ch1).
 # 8085 questions are in the 8085 chapter (content/8085-microprocessor), so not here: 1.14.
 # Also written in chapter files (from APSC papers or another GATE item), so removed here as repeats: 1.23, 1.25.
 paper: {source: GATE-2002, q_prefix: "", key_prefix: gate2002, title: "GATE EE 2002"}
@@ -30,6 +30,30 @@ questions:
       2. $v_C = \dfrac{1}{C}\displaystyle\int 5\delta(t)\,dt = \dfrac{5}{C}u(t)$: the voltage jumps to $5/C$ and stays there.
 
       **Answer: (D).**
+  - n: "1.2"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: sg3-series
+    status: REVIEWED
+    stem: |
+      Fourier Series for the waveform, f(t) shown in Fig.1.2 is
+
+      ![A triangular wave f(t): it is +1 at t = 0 and t = 2, and -1 at t = -1, 1 and 3, with straight lines in between (period 2)](fig:q-gate2002-1-2)
+    options:
+      - {label: A, md: '$\dfrac{8}{\pi^2}\left[\sin(\pi t) + \tfrac19\sin(3\pi t) + \tfrac{1}{25}\sin(5\pi t) + \dots\right]$'}
+      - {label: B, md: '$\dfrac{8}{\pi^2}\left[\sin(\pi t) - \tfrac19\cos(3\pi t) + \tfrac{1}{25}\sin(5\pi t) + \dots\right]$'}
+      - {label: C, md: '$\dfrac{8}{\pi^2}\left[\cos(\pi t) + \tfrac19\cos(3\pi t) + \tfrac{1}{25}\cos(5\pi t) + \dots\right]$', correct: true}
+      - {label: D, md: '$\dfrac{8}{\pi^2}\left[\cos(\pi t) - \tfrac19\sin(3\pi t) + \tfrac{1}{25}\sin(5\pi t) + \dots\right]$'}
+    solution: |
+      **Idea used:** symmetry decides which terms appear. An **even** function, $f(-t) = f(t)$, has only cosine terms.
+
+      1. The wave has its peak at $t = 0$ and is a mirror image about the vertical axis, so it is even: no sine terms.
+      2. Options A, B and D all contain sines, so only C can be right.
+      3. Check: the wave has zero average and half-wave symmetry, so only odd harmonics appear, with
+         $a_n = \dfrac{8}{\pi^2 n^2}$ for odd $n$ (period 2, so $\omega_0 = \pi$). That is exactly C.
+
+      **Answer: (C).**
   - n: "1.7"
     marks: 1
     type: MCQ
@@ -58,6 +82,35 @@ questions:
       **Trap:** Curve C is the series motor at light/normal load (unsaturated); the question says saturated.
 
       **Answer: (b) Curve B.**
+  - n: "1.9"
+    marks: 1
+    type: MCQ
+    difficulty: 2
+    topic: em4-connections
+    status: REVIEWED
+    stem: |
+      A 400V/200V/200V, 50 Hz three winding transformer is connected as shown in Fig.1.9. The reading of the voltmeter, V,
+      will be
+
+      ![One core with three windings side by side, all wound the same way as drawn (no polarity dots): the 400 V winding, then two 200 V windings. The 400 V, 50 Hz source is across the 400 V winding. The top of the source also goes to the top of the first 200 V winding; the bottoms of the two 200 V windings are joined; the voltmeter V is between the top of the second 200 V winding and the bottom of the 400 V winding](fig:q-gate2002-1-9)
+    options:
+      - {label: A, md: '0 V'}
+      - {label: B, md: '400 V', correct: true}
+      - {label: C, md: '600 V'}
+      - {label: D, md: '800 V'}
+    solution: |
+      **Idea used:** walk round the loop and add each winding's voltage with its sign; windings wound the same way have
+      their tops in phase.
+
+      1. Start at the bottom of the 400 V winding and go up through it: +400 V.
+      2. From its top, go down through the first 200 V winding (top to bottom): −200 V.
+      3. Across the joined bottoms and up the second 200 V winding: +200 V.
+      4. Voltmeter reading = 400 − 200 + 200 = **400 V**.
+
+      **Note:** the figure has no polarity dots, so all three windings are taken as wound the same way, as drawn. (The two
+      200 V windings are in series opposition, so they cancel and the meter sees just the 400 V.)
+
+      **Answer: (B) 400 V.**
   - n: "1.11"
     marks: 1
     type: MCQ
@@ -81,6 +134,62 @@ questions:
       **Trap:** $2V_m/50\pi$ (option D) is the full-wave value.
 
       **Answer: (A).**
+  - n: "1.12"
+    marks: 1
+    type: MCQ
+    difficulty: 2
+    topic: ad5-zener
+    status: REVIEWED
+    stem: |
+      The cut-in voltage of both Zener diode Dz and diode D shown in Fig.1.12 is 0.7 V, while break down voltage of Dz is
+      3.3 V and reverse breakdown voltage of D is 50 V. the other parameters can be assumed to be the same as those of an
+      ideal diode. The values of the peak output voltage (V0) are
+
+      ![A source 10 sin(ωt), ω = 314 rad/s, feeds a series 1 kΩ resistor. Across the output are: the Zener Dz (cathode at the top) in series with diode D (anode at the top, cathode at the bottom), and a 1 kΩ load resistor. V0 is the voltage across the load, top positive](fig:q-gate2002-1-12)
+    options:
+      - {label: A, md: '3.3 V in the positive half cycle and 1.4 V in the negative half cycle'}
+      - {label: B, md: '4 V in the positive half cycle and 5 V in the negative half cycle', correct: true}
+      - {label: C, md: '3.3 V in both positive and negative half cycles'}
+      - {label: D, md: '4 V in both positive and negative half cycles'}
+    solution: |
+      **Idea used:** check each half cycle: which diodes conduct, and is the open-circuit output bigger than the clamp?
+
+      1. Without the diodes, the two 1 kΩ resistors halve the input: peak $10 \times \tfrac{1}{2} = 5$ V.
+      2. **Positive half:** the top is positive. Dz is reverse biased and breaks down at 3.3 V; D is forward biased (0.7 V).
+         The branch holds the output at $3.3 + 0.7 = 4$ V, which is below 5 V, so the peak is **4 V**.
+      3. **Negative half:** D is reverse biased and needs 50 V to break down, so the branch carries no current (Dz's forward
+         drop cannot help with D blocking). The output is the plain divider: peak **5 V**.
+
+      **Note:** the load's label is cut off in our copy (it shows only "I"); it is taken as 1 kΩ, the value that gives
+      one of the options.
+
+      **Answer: (B).**
+  - n: "1.13"
+    marks: 1
+    type: MCQ
+    difficulty: 2
+    topic: me3-three-phase
+    status: REVIEWED
+    stem: |
+      The line-to-line input voltage to the 3 phase, 50 Hz, ac circuit shown in Fig.1.13 is 100 V rms. Assuming that the
+      phase sequence is RYB, the wattmeters would read.
+
+      ![A balanced star load of 5∠60° Ω per phase on lines R, Y and B. Wattmeter W1 has its current coil in line R and its pressure coil from R to Y; wattmeter W2 has its current coil in line B and its pressure coil from B to Y](fig:q-gate2002-1-13)
+    options:
+      - {label: A, md: 'W1 = 886 W and W2 = 886 W'}
+      - {label: B, md: 'W1 = 500 W and W2 = 500 W'}
+      - {label: C, md: 'W1 = 0 W and W2 = 1000 W', correct: true}
+      - {label: D, md: 'W1 = 250 W and W2 = 750 W'}
+    solution: |
+      **Idea used:** two-wattmeter method: the readings are $V_LI_L\cos(30° + \phi)$ and $V_LI_L\cos(30° - \phi)$.
+
+      1. Phase voltage $= 100/\sqrt3 = 57.7$ V, so $I_L = 57.7/5 = 11.55$ A and $\phi = 60°$ (lagging).
+      2. $V_LI_L = 100 \times 11.55 = 1155$.
+      3. With sequence RYB, the meter in line R (pressure coil R-Y) reads $1155\cos(30° + 60°) = 0$ W, and the meter in
+         line B (pressure coil B-Y) reads $1155\cos(30° - 60°) = 1155 \times 0.866 = 1000$ W.
+      4. Check: total $= \sqrt3 \times 100 \times 11.55 \times \cos 60° = 1000$ W.
+
+      **Answer: (C) W1 = 0 W and W2 = 1000 W.**
   - n: "1.15"
     marks: 1
     type: MCQ
@@ -147,6 +256,33 @@ questions:
       2. The field lines bunch together on the side facing the ground, so the stress is highest at the **lower surface** of the conductor.
 
       **Answer: (B).**
+  - n: "1.18"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: ps15-distance
+    status: REVIEWED
+    stem: |
+      Consider the problem of relay co-ordination for the distance relays R1 and R2 on adjacent lines of a transmission
+      system (Fig.1.18). The Zone 1 and Zone 2 settings for both the relays are indicated on the diagram. Which of the
+      following indicates the correct time setting for the Zone 2 of relays R1 and R2.
+
+      ![Three lines in a row. R1 is at the start of the first line, R2 at the start of the second. Zone 1 of R1 ends inside the first line; Zone 2 of R1 reaches into the second line and ends beyond the end of Zone 1 of R2. Zone 1 of R2 ends inside the second line; Zone 2 of R2 reaches into the third line](fig:q-gate2002-1-18)
+    options:
+      - {label: A, md: '$T_{Z2R1} = 0.6$ s, $T_{Z2R2} = 0.3$ s', correct: true}
+      - {label: B, md: '$T_{Z2R1} = 0.3$ s, $T_{Z2R2} = 0.6$ s'}
+      - {label: C, md: '$T_{Z2R1} = 0.3$ s, $T_{Z2R2} = 0.3$ s'}
+      - {label: D, md: '$T_{Z2R1} = 0.1$ s, $T_{Z2R2} = 0.3$ s'}
+    solution: |
+      **Idea used:** where two relays' zones overlap, the relay nearer the fault must trip first; the farther relay waits
+      one grading step longer.
+
+      1. Zone 2 of R1 reaches past the end of Zone 1 of R2. A fault in that gap is seen by Zone 2 of R1 and by Zone 2 of R2.
+      2. R2 is nearer, so R2 should clear it, and R1 should act only as back-up. So $T_{Z2R1}$ must be **longer** than
+         $T_{Z2R2}$.
+      3. Only (A) has $T_{Z2R1} > T_{Z2R2}$ (0.6 s against 0.3 s).
+
+      **Answer: (A).**
   - n: "1.19"
     marks: 1
     type: MCQ
