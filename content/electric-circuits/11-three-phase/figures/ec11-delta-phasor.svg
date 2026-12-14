@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" viewBox="0 0 720 340">
+<line x1="170.0" y1="170.0" x2="119.5" y2="257.5" stroke="#8e4ec6" stroke-width="1.6"/><polygon points="115.0,265.3 116.0,255.4 123.0,259.5" fill="#8e4ec6"/>
+<text x="87.2" y="275.3" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6" font-style="italic">I<tspan font-size="9" dy="4">BC</tspan></text>
+<line x1="170.0" y1="170.0" x2="119.5" y2="82.5" stroke="#8e4ec6" stroke-width="2.2"/><polygon points="115.0,74.7 123.0,80.5 116.0,84.6" fill="#8e4ec6"/>
+<text x="98.1" y="62.7" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6" font-style="italic">I<tspan font-size="9" dy="4">CA</tspan></text>
+<line x1="170.0" y1="170.0" x2="271.0" y2="170.0" stroke="#8e4ec6" stroke-width="2.4"/><polygon points="280.0,170.0 271.0,174.1 271.0,165.9" fill="#8e4ec6"/>
+<text x="275.1" y="156.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6" font-style="italic">I<tspan font-size="9" dy="4">AB</tspan></text>
+<line x1="170.0" y1="170.0" x2="220.5" y2="257.5" stroke="#8e4ec6" stroke-width="1.6" stroke-dasharray="6 4"/><polygon points="225.0,265.3 217.0,259.5 224.0,255.4" fill="#8e4ec6"/>
+<text x="170.0" y="269.3" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6" font-style="italic">−I<tspan font-size="9" dy="4">CA</tspan></text>
+<line x1="280.0" y1="170.0" x2="330.5" y2="257.5" stroke="#8e4ec6" stroke-width="1.6" stroke-dasharray="6 4"/><polygon points="335.0,265.3 327.0,259.5 334.0,255.4" fill="#8e4ec6"/>
+<line x1="170.0" y1="170.0" x2="327.2" y2="260.8" stroke="#e5484d" stroke-width="3.0"/><polygon points="335.0,265.3 325.2,264.3 329.2,257.3" fill="#e5484d"/>
+<text x="343.0" y="271.3" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-style="italic" font-weight="bold">I<tspan font-size="10" dy="4">A</tspan></text>
+<path d="M 230.0 170.0 A 60.0 60.0 0 0 1 222.0 200.0" stroke="#1f9d55" stroke-width="1.6" fill="none"/>
+<text x="238.0" y="188.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">30°</text>
+<text x="410.0" y="60.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="bold">I<tspan font-size="9" dy="4">A</tspan><tspan dy="-4"> = I</tspan><tspan font-size="9" dy="4">AB</tspan><tspan dy="-4"> − I</tspan><tspan font-size="9" dy="4">CA</tspan><tspan dy="-4"> = I</tspan><tspan font-size="9" dy="4">AB</tspan><tspan dy="-4"> + (−I</tspan><tspan font-size="9" dy="4">CA</tspan><tspan dy="-4">)</tspan></text>
+<text x="410.0" y="86.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">two arrows of length I<tspan font-size="9" dy="4">ph</tspan><tspan dy="-4">, 60° apart</tspan></text>
+<text x="410.0" y="112.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">diagonal = 2 I<tspan font-size="9" dy="4">ph</tspan><tspan dy="-4"> cos 30° = √3 I</tspan><tspan font-size="9" dy="4">ph</tspan></text>
+<text x="410.0" y="138.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">it points 30° behind I<tspan font-size="9" dy="4">AB</tspan></text>
+<text x="410.0" y="164.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor"></text>
+<text x="410.0" y="190.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">line current = √3 × phase current,</text>
+<text x="410.0" y="216.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">lagging its phase current by 30°</text>
+<text x="410.0" y="242.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">(sequence ABC)</text>
+</svg>

@@ -18966,95 +18966,723 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="240.0" y="223.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A = n, B = 0, C = 0, D = 1/n;  AD − BC = 1;  Z and Y do not exist</text>
 </svg>
 ', 7) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec11-balanced'), 1, 'Balanced three-phase and two-wattmeter method', 'Three-phase supply is three single-phase supplies, each 120° apart, like three people pedalling a bicycle in turn. The power stays smooth instead of pulsing, and fewer wires carry more power. Almost all generation and transmission uses it.
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec11-balanced'), 1, 'Balanced three-phase and two-wattmeter method', '## Why not just one phase?
 
-## Balanced three-phase supply
+Think of a bicycle ridden by one person. The push on the pedal is strong when the foot is pressing down and almost zero when the pedal is at the top or the bottom. The ride is jerky. Now picture a cycle with **three** riders whose pedals are set one-third of a turn apart. When one rider is at a dead point, the other two are pushing. The total push hardly changes, and the ride is smooth.
 
-Three voltages of equal magnitude, 120° apart. Sequence **ABC (positive)**: B lags A by 120°, C lags B by 120°.
+Three-phase supply is exactly this idea. Instead of one AC voltage, we use **three AC voltages of the same size and frequency, each one-third of a cycle (120°) behind the one before**. Almost all generation, transmission and big motors use it. In this lesson we see **why** (two reasons, both derived), and then learn the two ways of connecting the three phases, star and delta, and how to measure their power.
+
+### How three voltages are made
+
+A generator has a magnet that spins inside a fixed ring of iron. Put **three identical coils** in the ring, spaced 120° apart in space. As the magnet sweeps past, it reaches coil A first, then coil B one-third of a turn later, then coil C. So the three induced voltages are the same wave, but each starts 120° later than the one before:
+
+$$v_A = V_m\sin\omega t, \qquad v_B = V_m\sin(\omega t - 120^\circ), \qquad v_C = V_m\sin(\omega t - 240^\circ)$$
+
+Here $V_m$ is the **peak** voltage of each wave (volts, for example 325 V), and $\omega = 2\pi f$ is the angular frequency (radians per second; $f$ = 50 Hz gives $\omega = 314$ rad/s). The rms value is $V_m/\sqrt2$ (325 V peak is 230 V rms).
+
+![Three equal sine waves, each 120 degrees behind the one before; at the instant 90 degrees they are +1, -0.5 and -0.5, which add to zero](fig:ec11-three-waves)
+
+```definition
+A **balanced three-phase** set is three voltages (or currents) that are
+- **equal in size** (same rms value),
+- **equal in frequency**, and
+- **120° apart** from each other.
+As phasors (from Chapter 6, a phasor $V\angle\theta$ = an arrow of length $V$ rms at angle $\theta$):
+$$V_A = V\angle0^\circ, \quad V_B = V\angle-120^\circ, \quad V_C = V\angle+120^\circ \ (= V\angle-240^\circ)$$
+```
+
+### A balanced set always adds to zero
+
+Look at the picture at the instant $\omega t = 90^\circ$: $v_A = +1$, $v_B = \sin(-30^\circ) = -0.5$, $v_C = \sin(-150^\circ) = -0.5$. The sum is $1 - 0.5 - 0.5 = 0$. Try any other instant and you get zero again. The phasors show why. Add the three arrows using $\cos120^\circ = -0.5$ and $\sin120^\circ = 0.866$:
+
+$$1\angle0^\circ + 1\angle-120^\circ + 1\angle120^\circ = 1 + (-0.5 - j0.866) + (-0.5 + j0.866) = 0$$
+
+The real parts cancel ($1 - 0.5 - 0.5$) and the $j$ parts cancel ($-0.866 + 0.866$). In a picture: put the three arrows head to tail and they close into an equilateral triangle, ending where they started. Keep this fact in mind. Almost every result of this chapter grows out of it.
+
+```remember
+**Three equal arrows 120° apart add to zero.** So for a balanced set: $V_A + V_B + V_C = 0$ and $I_A + I_B + I_C = 0$, at every instant.
+```
+
+## Reason 1: the total power is constant
+
+### One phase alone pulses
+
+In one phase, the voltage is $v = V_m\sin\omega t$ and a load takes the current $i = I_m\sin(\omega t - \phi)$. Here $\phi$ is the **load angle**: how far the current lags the voltage (degrees; for a load of power factor 0.8 lagging, $\phi = 36.87^\circ$). The power at each instant is $p = vi$:
+
+$$p = V_mI_m\sin\omega t\,\sin(\omega t - \phi)$$
+
+Use the school identity $2\sin X\sin Y = \cos(X - Y) - \cos(X + Y)$, with $X = \omega t$ and $Y = \omega t - \phi$:
+
+$$p = \frac{V_mI_m}{2}\left[\cos\phi - \cos(2\omega t - \phi)\right] = VI\left[\cos\phi - \cos(2\omega t - \phi)\right]$$
+
+since $\dfrac{V_mI_m}{2} = \dfrac{V_m}{\sqrt2}\cdot\dfrac{I_m}{\sqrt2} = VI$ (rms values). Two parts:
+- $VI\cos\phi$: a **steady** part. This is the average power you already know.
+- $-VI\cos(2\omega t - \phi)$: a part that swings up and down at **twice** the supply frequency.
+
+So single-phase power **pulses** 100 times a second. A single-phase motor gets a jerky torque, which is why it hums and vibrates.
+
+### Three phases together are steady
+
+Phase B is the same as phase A but 120° later, so its power has $2(\omega t - 120^\circ) = 2\omega t - 240^\circ$ inside the cosine. Phase C is 240° later, so it has $2\omega t - 480^\circ$:
+
+$$p_A + p_B + p_C = 3VI\cos\phi - VI\left[\cos(2\omega t - \phi) + \cos(2\omega t - \phi - 240^\circ) + \cos(2\omega t - \phi - 480^\circ)\right]$$
+
+Now look at the angles in the bracket: they are 0°, −240° and −480° apart. Remove whole turns of 360°: −240° is the same as +120°, and −480° is the same as −120°. So the bracket is **three equal waves 120° apart**, and we just saw that such a set adds to zero. The pulsing parts cancel completely:
+
+![Each phase''s power pulses between 0 and 2VI, but the three pulses are shifted so the total stays flat at 3VI](fig:ec11-power-smooth)
 
 ```formula
-**Star (Y):** $V_L = \sqrt3V_{ph}$, $I_L = I_{ph}$; for ABC: $V_{AB} = \sqrt3V_{AN}\angle+30^\circ$.
-**Delta (Δ):** $V_L = V_{ph}$, $I_L = \sqrt3I_{ph}$; line current lags the phase current by 30° (ABC).
-Power: $P = \sqrt3V_LI_L\cos\phi$, $\phi$ = load (phase) angle.
+**Instantaneous power of a balanced three-phase load:**
+$$p = p_A + p_B + p_C = 3\,V_{ph}I_{ph}\cos\phi \qquad (\text{constant: it does not depend on } t)$$
+$V_{ph}$, $I_{ph}$ = rms voltage across and current through one phase; $\phi$ = load angle of one phase.
+Single-phase power, by contrast, pulses at twice the supply frequency.
 ```
 
-```example Line voltage phasor
+This is the bicycle with three riders. A three-phase motor gets a steady torque and runs smoothly. (The same is true of any balanced polyphase system, including the two-phase one in topic 2.)
+
+```example Check that the total really stays still
 :::given
-$V_{AN} = 10\angle15^\circ$ V, sequence ABC.
+A balanced resistive load ($\phi = 0$): $V = 230$ V and $I = 10$ A per phase.
 :::find
-$V_{BC}$.
-:::step $V_{AB} = \sqrt3\times10\angle(15 + 30)^\circ$
-$10\sqrt3\angle45^\circ$
-:::step $V_{BC}$ lags $V_{AB}$ by 120°
-$10\sqrt3\angle-75^\circ$
+$p_A$, $p_B$, $p_C$ and their total at the instant $\omega t = 0$.
+:::step With $\phi = 0$ each phase gives $p = VI[1 - \cos(2\omega t - \text{shift})]$. First $VI$
+$230\times10 = 2300$ W
+:::step Phase A: shift 0°, so $\cos(0^\circ) = 1$
+$p_A = 2300\times(1 - 1) = 0$
+:::step Phase B: shift 240°, $\cos(-240^\circ) = -0.5$
+$p_B = 2300\times(1 + 0.5) = 3450$ W
+:::step Phase C: shift 480°, $\cos(-480^\circ) = \cos(120^\circ) = -0.5$
+$p_C = 2300\times(1 + 0.5) = 3450$ W
+:::step Add
+$0 + 3450 + 3450 = 6900$ W
 :::answer
-**$V_{BC} = 10\sqrt3\angle-75^\circ$ V.**
+$\ans{p = 6900\ \text{W}}$. Sense check: $3VI\cos\phi = 3\times2300\times1 = 6900$ W ✓. At this instant phase A gives nothing, and phases B and C make up for it.
 ```
 
-```example Star load current
+## Reason 2: less copper for the same job
+
+Suppose we must send a power $P$ over a distance, at the same voltage between wires $V$, at the same power factor $\cos\phi$, and with the **same loss** in the wires. Compare a single-phase line (2 wires) with a three-phase line (3 wires).
+
+**Single-phase.** Current $I_1 = \dfrac{P}{V\cos\phi}$. Each wire has resistance $R_1$, so the loss is $2I_1^2R_1 = \dfrac{2P^2R_1}{V^2\cos^2\phi}$.
+
+**Three-phase** (power formula derived later in this lesson). Current $I_3 = \dfrac{P}{\sqrt3V\cos\phi}$. Loss $= 3I_3^2R_3 = 3\cdot\dfrac{P^2}{3V^2\cos^2\phi}\cdot R_3 = \dfrac{P^2R_3}{V^2\cos^2\phi}$.
+
+**Equal loss:** $2R_1 = R_3$. So each three-phase wire may have **twice** the resistance, which means **half** the cross-section area (resistance goes as 1/area). Count the copper, wires × area:
+- single-phase: $2\times A_1 = 2A_1$
+- three-phase: $3\times\dfrac{A_1}{2} = 1.5A_1$
+
+```formula
+**Copper needed (same power, distance, voltage between wires, loss and pf):**
+$$\frac{\text{three-phase copper}}{\text{single-phase copper}} = \frac{1.5}{2} = \frac34 = 75\%$$
+```
+
+```example Copper saved
 :::given
-Balanced star load $10\angle36.87^\circ$ Ω per phase on 400 V.
+A single-phase 2-wire line needs 1200 kg of copper.
 :::find
-Line current and power.
-:::step $V_{ph} = 400/\sqrt3$
+Copper for a three-phase 3-wire line doing the same job.
+:::step Three-phase needs $\tfrac34$ of the copper
+$1200\times0.75$
+:::step Multiply
+$900$ kg
+:::answer
+$\ans{900\ \text{kg}}$: a saving of 300 kg, one quarter.
+```
+
+```remember
+Why three-phase: (1) **constant total power**, so smooth torque; (2) **75% of the copper** of single-phase for the same job; (3) three-phase currents make a **rotating magnetic field**, so induction motors start by themselves (Electrical Machines); (4) a three-phase machine gives more output from the same frame size.
+```
+
+## Phase sequence
+
+The **phase sequence** is the order in which the three voltages reach their peaks. Imagine the three phasor arrows spinning anticlockwise (that is how phasors rotate) and a watcher standing still at one place. The order in which the arrows pass the watcher is the phase sequence.
+
+![ABC and ACB sequences: the same three arrows spinning anticlockwise; a fixed watcher sees A, B, C in one case and A, C, B in the other](fig:ec11-sequence)
+
+```definition
+- **Positive sequence ABC** (also written RYB): $V_B$ lags $V_A$ by 120°, and $V_C$ lags $V_B$ by 120°. So $V_A = V\angle0^\circ$, $V_B = V\angle-120^\circ$, $V_C = V\angle120^\circ$.
+- **Negative sequence ACB** (RBY): $V_C$ lags $V_A$ by 120°, and $V_B$ lags $V_C$. So $V_B = V\angle120^\circ$, $V_C = V\angle-120^\circ$.
+(R, Y, B = red, yellow, blue are the Indian names of A, B, C.)
+```
+
+Why does the order matter? A three-phase motor turns in the direction of the sequence. **Swap any two supply lines and the motor runs backwards.** Two generators may be connected together only if their sequences match. And, as we will see, the sequence decides whether line voltages lead or lag phase voltages, and which wattmeter reads more. Unless a question says otherwise, take **ABC**.
+
+## Star (Y) connection
+
+Join one end of each of the three coils at a common point **N**, the **neutral** or **star point**. The other three ends A, B, C go out as the **lines**. A fourth wire may come from N (the neutral wire), or it may not.
+
+![A star-connected source: the windings meet at N; the phase voltage V_AN is across one winding, the line voltage V_AB is between two lines, and I_A flows through winding A and line A](fig:ec11-star-circuit)
+
+Two kinds of voltage now exist:
+- **Phase voltage** $V_{ph}$: across **one** winding, from a line to N. Example: $V_{AN}$.
+- **Line voltage** $V_L$: between **two lines**. Example: $V_{AB}$ (the voltage of A measured from B).
+
+And one kind of current: line A is simply the continuation of winding A, like a pipe that carries on into the next pipe. So **line current = phase current**.
+
+### Line voltage from phase voltages, by phasor subtraction
+
+Going from B to A through the star, Kirchhoff''s voltage law gives
+
+$$V_{AB} = V_{AN} - V_{BN}$$
+
+**The algebra.** Take $V_{AN} = V\angle0^\circ = V$ and $V_{BN} = V\angle-120^\circ = V(-0.5 - j0.866)$:
+
+$$V_{AB} = V - V(-0.5 - j0.866) = V(1.5 + j0.866)$$
+
+Its size is $V\sqrt{1.5^2 + 0.866^2} = V\sqrt{2.25 + 0.75} = V\sqrt3$, and its angle is $\tan^{-1}(0.866/1.5) = \tan^{-1}(0.577) = 30^\circ$. So $V_{AB} = \sqrt3\,V\angle30^\circ$.
+
+**The picture.** Subtracting an arrow is adding its reverse: $V_{AB} = V_{AN} + (-V_{BN})$. The reverse of $V_{BN}$ (which points at −120°) points at +60°. So we add two arrows of equal length $V$ that are 60° apart. Equal sides make a rhombus, and the diagonal of a rhombus cuts the angle exactly in half: it lies **30°** from each arrow. Its length is two shadows of length $V\cos30^\circ$ each: $2V\cos30^\circ = 2V\times0.866 = \sqrt3V$.
+
+![Phasor subtraction in a star: V_AB = V_AN + (-V_BN) is the diagonal of a rhombus, 30 degrees ahead of V_AN and √3 times as long](fig:ec11-star-phasor)
+
+The same happens for every pair: $V_{BC} = \sqrt3V_{BN}\angle30^\circ$ and $V_{CA} = \sqrt3V_{CN}\angle30^\circ$. The three line voltages are again a balanced set, 120° apart.
+
+**For ACB sequence** $V_{BN} = V\angle120^\circ = V(-0.5 + j0.866)$, so $V_{AB} = V(1.5 - j0.866) = \sqrt3V\angle-30^\circ$: the line voltage now **lags** its phase voltage by 30°.
+
+![Star connection summary: line voltage = √3 × phase voltage and leads it by 30°; line current = phase current](fig:ec11-star)
+
+```formula
+**Star (Y):**
+$$V_L = \sqrt3\,V_{ph}, \qquad I_L = I_{ph}$$
+Sequence ABC: $V_{AB} = \sqrt3\,V_{AN}\angle+30^\circ$ (line voltage **leads** its phase voltage by 30°).
+Sequence ACB: $V_{AB} = \sqrt3\,V_{AN}\angle-30^\circ$ (line voltage **lags** by 30°).
+```
+
+So the familiar "400 V three-phase" is the line voltage, and each house gets the phase voltage $400/\sqrt3 = 230.9 \approx 230$ V.
+
+**Why the neutral wire carries nothing in a balanced star.** By KCL at N, the neutral current is $I_N = I_A + I_B + I_C$. For a balanced load the three currents are equal and 120° apart, so they add to zero. The neutral wire could be removed and nothing would change. (In topic 2 the load is unbalanced, and then it matters a lot.)
+
+```example Line voltage from a phase voltage
+:::given
+Balanced star, sequence ABC, $\given{V_{AN} = 20\angle10^\circ\ \text{V}}$.
+:::find
+$\find{V_{AB}}$, $\find{V_{BC}}$ and $\find{V_{CA}}$.
+:::step Size of a line voltage: $\sqrt3\times20$
+$34.64$ V
+:::step Angle of $V_{AB}$: 30° ahead of $V_{AN}$
+$10^\circ + 30^\circ = 40^\circ$
+:::step So
+$V_{AB} = 34.64\angle40^\circ$ V
+:::step $V_{BC}$ lags $V_{AB}$ by 120° (sequence ABC)
+$40^\circ - 120^\circ = -80^\circ$
+:::step $V_{CA}$ lags $V_{BC}$ by 120°
+$-80^\circ - 120^\circ = -200^\circ$, the same as $+160^\circ$
+:::answer
+$\ans{V_{AB} = 20\sqrt3\angle40^\circ}$, $\ans{V_{BC} = 20\sqrt3\angle-80^\circ}$, $\ans{V_{CA} = 20\sqrt3\angle160^\circ}$ V.
+Sense check: the three angles 40°, −80°, 160° are 120° apart, as a balanced set must be ✓.
+```
+
+## Delta (Δ) connection
+
+Now join the three coils (or loads) **end to end in a closed ring**, like a triangle. Each corner of the triangle goes out as a line. There is no star point, so there is no neutral wire.
+
+![A delta load: each load sits between two lines; the line current I_A splits at corner A into the phase currents](fig:ec11-delta-circuit)
+
+**Voltages.** Each load sits directly across two lines. So **phase voltage = line voltage**.
+
+**Currents.** Now the currents differ. At corner A, the line current $I_A$ comes in, the phase current $I_{CA}$ also comes in (from side CA), and the phase current $I_{AB}$ goes out (into side AB). KCL at the corner:
+
+$$I_A + I_{CA} = I_{AB} \quad\Rightarrow\quad I_A = I_{AB} - I_{CA}$$
+
+This is the same pattern as the star voltages: a difference of two equal arrows 120° apart. Take $I_{AB} = I\angle0^\circ$; for sequence ABC, $I_{BC} = I\angle-120^\circ$ and $I_{CA} = I\angle120^\circ = I(-0.5 + j0.866)$:
+
+$$I_A = I - I(-0.5 + j0.866) = I(1.5 - j0.866) = \sqrt3\,I\angle-30^\circ$$
+
+In the picture, $-I_{CA}$ points at −60°. Adding it to $I_{AB}$ gives the diagonal of a rhombus: $\sqrt3$ times as long, lying 30° **behind** $I_{AB}$.
+
+![Phasor subtraction in a delta: I_A = I_AB + (-I_CA) is √3 times I_AB and lags it by 30 degrees](fig:ec11-delta-phasor)
+
+```formula
+**Delta (Δ):**
+$$V_L = V_{ph}, \qquad I_L = \sqrt3\,I_{ph}$$
+Sequence ABC: $I_A = \sqrt3\,I_{AB}\angle-30^\circ$ (line current **lags** its phase current by 30°).
+```
+
+Notice the mirror image. In star, voltages get the $\sqrt3$ and currents stay equal. In delta, currents get the $\sqrt3$ and voltages stay equal. The reason is the same in both: a line quantity is the **difference of two phase quantities** 120° apart.
+
+A delta of **source** windings is a closed loop. Does a current race round it with no load? No: the loop voltage is $V_A + V_B + V_C = 0$ for a balanced set, so nothing pushes a current round the ring.
+
+## Power in a three-phase load
+
+Each phase is a plain single-phase load: power $V_{ph}I_{ph}\cos\phi$. The three phases are equal, so the total is three times one phase:
+
+$$P = 3\,V_{ph}I_{ph}\cos\phi$$
+
+Usually we know the **line** values (they are what meters on the lines show). Put them in:
+- **Star:** $V_{ph} = V_L/\sqrt3$, $I_{ph} = I_L$. So $P = 3\cdot\dfrac{V_L}{\sqrt3}\cdot I_L\cos\phi = \sqrt3\,V_LI_L\cos\phi$ (because $3/\sqrt3 = \sqrt3$).
+- **Delta:** $V_{ph} = V_L$, $I_{ph} = I_L/\sqrt3$. So $P = 3\cdot V_L\cdot\dfrac{I_L}{\sqrt3}\cos\phi = \sqrt3\,V_LI_L\cos\phi$.
+
+The **same formula for both**. In the same way, reactive power uses $\sin\phi$ and apparent power drops the angle.
+
+```formula
+**Power of a balanced three-phase load (star or delta):**
+$$P = \sqrt3\,V_LI_L\cos\phi\ \ (\text{W}), \qquad Q = \sqrt3\,V_LI_L\sin\phi\ \ (\text{var}), \qquad S = \sqrt3\,V_LI_L\ \ (\text{VA})$$
+$\phi$ = angle between the **phase** voltage and the **phase** current = angle of the load impedance.
+```
+
+```watchout
+- $\phi$ is **not** the angle between the line voltage and the line current. In a star, the line voltage is 30° away from the phase voltage, so the angle between $V_L$ and $I_L$ is $30^\circ \pm \phi$. At unity pf that angle is **30°**, not 0°.
+- Never put the line voltage across a star impedance. Each star impedance has only $V_L/\sqrt3$ across it.
+```
+
+```example Star load on a 400 V supply
+:::given
+Balanced star load, $\given{Z = 10\angle36.87^\circ\ \Omega}$ per phase, on a $\given{400\ \text{V}}$ (line) supply.
+:::find
+Line current $\find{I_L}$, power $\find{P}$ and reactive power $\find{Q}$.
+:::step Phase voltage in star: $400/\sqrt3$
 $230.9$ V
-:::step $I = 230.9/10$
-$23.1$ A
-:::step $P = \sqrt3\times400\times23.1\times0.8$
-$12.8$ kW
+:::step Phase current $= V_{ph}/|Z|$: $230.9/10$
+$23.09$ A
+:::step Star: line current = phase current
+$I_L = 23.09$ A
+:::step $\cos36.87^\circ$ and $\sin36.87^\circ$ (the 3-4-5 triangle)
+$0.8$ and $0.6$
+:::step $\sqrt3V_LI_L$: $1.732\times400\times23.09$
+$16\,000$ VA
+:::step $P = 16\,000\times0.8$
+$12\,800$ W
+:::step $Q = 16\,000\times0.6$
+$9600$ var
 :::answer
-**23.1 A, 12.8 kW.**
+$\ans{I_L = 23.1\ \text{A}}$, $\ans{P = 12.8\ \text{kW}}$, $\ans{Q = 9.6\ \text{kvar}}$.
+Sense check by heat in the resistance: $R = 10\times0.8 = 8\ \Omega$, and $3\times23.09^2\times8 = 3\times533.3\times8 = 12\,800$ W ✓.
 ```
 
-```remember
-- Per-phase method: replace every delta by its equivalent star ($Z_Y = Z_\Delta/3$) and solve **one phase**.
-- At upf, line current is in phase with the **phase** voltage, so it is **30°** away from the **line** voltage.
-- Total instantaneous power of a balanced polyphase system is **constant** ($p = 3V_{ph}I_{ph}\cos\phi$), unlike single-phase power, which pulses at $2f$.
+```example The same three impedances in delta
+:::given
+The same three $\given{10\angle36.87^\circ\ \Omega}$ impedances, now in **delta** on $\given{400\ \text{V}}$.
+:::find
+Phase current, line current and power.
+:::step Delta: each impedance has the full line voltage
+$V_{ph} = 400$ V
+:::step Phase current $400/10$
+$40$ A
+:::step Line current $= \sqrt3\times40$
+$69.28$ A
+:::step $P = 3I_{ph}^2R = 3\times40^2\times8$
+$3\times1600\times8 = 38\,400$ W
+:::answer
+$I_{ph} = 40$ A, $\ans{I_L = 69.3\ \text{A}}$, $\ans{P = 38.4\ \text{kW}}$.
+Sense check: $38.4/12.8 = 3$. In delta each impedance gets $\sqrt3$ times the voltage, so $(\sqrt3)^2 = 3$ times the power. **The same impedances take 3 times the power in delta as in star.** (Star-delta starters of motors use exactly this to cut the starting current.)
 ```
 
-![Star connection: the line voltage is √3 times the phase voltage and leads it by 30°](fig:ec11-star)
+```example Angle between line voltage and line current at unity pf
+:::given
+A balanced star load at unity power factor ($\phi = 0$), sequence ABC.
+:::find
+The angle between the line voltage $V_{AB}$ and the line current $I_A$.
+:::step Unity pf: $I_A$ is in phase with the **phase** voltage $V_{AN}$
+angle of $I_A$ = angle of $V_{AN}$
+:::step Star, ABC: $V_{AB}$ is 30° ahead of $V_{AN}$
+so $V_{AB}$ is 30° ahead of $I_A$
+:::answer
+$\ans{30^\circ}$, not 0°. A common trap: "unity pf" is about phase quantities, not line quantities.
+```
 
-## Two-wattmeter method
+## The per-phase method and star-delta conversion
+
+A balanced circuit is really three identical single-phase circuits, 120° apart. So we solve **one phase** and get the other two by shifting the angle by ±120°. To do that easily, we like every part to be in **star**, so that one phase is a simple loop from a line to the neutral.
+
+**Changing a balanced delta into an equal star.** The equal star must take the **same line current** from the same lines.
+- Delta of $Z_\Delta$: phase current $V_L/|Z_\Delta|$, so line current $= \sqrt3V_L/|Z_\Delta|$.
+- Star of $Z_Y$: line current $= \dfrac{V_L/\sqrt3}{|Z_Y|}$.
+
+Set them equal: $\dfrac{\sqrt3V_L}{|Z_\Delta|} = \dfrac{V_L}{\sqrt3|Z_Y|}$. Cross-multiply: $3|Z_Y| = |Z_\Delta|$. The angle stays the same (both draw current at the same power factor).
+
+You can also get it from the delta-star formula of Chapter 4: $Z_Y = \dfrac{Z_\Delta\cdot Z_\Delta}{Z_\Delta + Z_\Delta + Z_\Delta} = \dfrac{Z_\Delta^2}{3Z_\Delta} = \dfrac{Z_\Delta}{3}$.
 
 ```formula
-For a balanced load (sequence ABC), the two wattmeters read
-$$W_1 = V_LI_L\cos(30^\circ - \phi), \qquad W_2 = V_LI_L\cos(30^\circ + \phi)$$
-$$P = W_1 + W_2, \qquad \tan\phi = \sqrt3\frac{W_1 - W_2}{W_1 + W_2}, \qquad Q = \sqrt3(W_1 - W_2)$$
+**Balanced star-delta conversion:**
+$$Z_Y = \frac{Z_\Delta}{3}, \qquad Z_\Delta = 3Z_Y$$
 ```
+
+![Per-phase method: change each delta into an equal star of Z_Δ/3, then solve one phase as a single loop with V_ph = V_L/√3](fig:ec11-per-phase)
 
 ```remember
-| pf | Readings |
-|---|---|
-| 1 ($\phi = 0$) | equal |
-| 0.866 | ratio 2 : 1 |
-| 0.5 ($\phi = 60^\circ$) | one reads **zero** |
-| < 0.5 | one reads **negative** (reverse its coil) |
-| 0 | equal and opposite |
+**Per-phase method, step by step:**
+1. Change every delta (load or source) into its equal star: $Z_Y = Z_\Delta/3$.
+2. Draw one phase: source $V_{ph} = V_L/\sqrt3$, then the line impedance and the star load impedances in series (and in parallel where two loads sit on the same lines). The neutral joins the star points; it carries no current.
+3. Solve this single-phase circuit for $I_L$.
+4. Power of all three phases $= 3\times$ (one phase). Currents in phases B and C: shift the angle by −120° and +120°.
+5. If you need the current **inside** an original delta, divide the line current by $\sqrt3$.
 ```
 
-```example Ratio 2 : 1
+```example A delta load and a star load on the same lines
 :::given
-Two-wattmeter readings in the ratio 2 : 1.
+A $\given{173.2\ \text{V}}$ ($= 100\sqrt3$ V) three-phase supply feeds two balanced loads at once: a delta of $\given{Z_1 = 9 + j12\ \Omega}$ per phase and a star of $\given{Z_2 = 3 + j4\ \Omega}$ per phase.
 :::find
-Power factor.
-:::step $\tan\phi = \sqrt3\times\dfrac{2 - 1}{2 + 1}$
-$0.577$
-:::step $\phi$
-$30^\circ$
+The current in each supply line.
+:::step Delta to star: $Z_1/3$
+$(9 + j12)/3 = 3 + j4\ \Omega$
+:::step Per phase, two equal $3 + j4$ in parallel: half of one
+$1.5 + j2\ \Omega$
+:::step Size: $\sqrt{1.5^2 + 2^2} = \sqrt{2.25 + 4}$
+$\sqrt{6.25} = 2.5\ \Omega$
+:::step Phase voltage: $173.2/\sqrt3$
+$100$ V
+:::step Line current $100/2.5$
+$40$ A
 :::answer
-**pf = 0.866.**
+$\ans{I_L = 40\ \text{A}}$.
+Sense check by loads: the star takes $100/5 = 20$ A; the delta takes $\sqrt3\times(173.2/15) = \sqrt3\times11.55 = 20$ A; both at the same angle (53.13°), so they add straight: 40 A ✓. Using 173.2 V across a star impedance would give an answer $\sqrt3$ times too big.
+```
+
+## The two-wattmeter method
+
+### What a wattmeter reads
+
+A wattmeter has two coils. The **current coil** (CC) is put in series with a line, so it carries a current $I$. The **pressure coil** (PC) is put across two points, so it feels a voltage $V$. The pointer settles at the average of $v\times i$:
+
+$$W = V\,I\cos(\text{angle between that } V \text{ and that } I)$$
+
+The meter does not know or care whether $V$ is a phase or a line voltage. It just multiplies what its two coils see. Keep this in mind; it is the key to the whole method.
+
+### Why two meters are enough for any 3-wire load (Blondel)
+
+Put meter $W_1$ with its current coil in line A and its pressure coil from A to C. Put $W_2$ with its current coil in line B and its pressure coil from B to C. Line C has no meter.
+
+![Two-wattmeter connection: current coils in lines A and B, both pressure coils going to the common line C](fig:ec11-twowatt-circuit)
+
+The power taken by the load at any instant, measured from any point N (real or imaginary), is
+
+$$p = v_{AN}i_A + v_{BN}i_B + v_{CN}i_C$$
+
+With only three wires, KCL says $i_A + i_B + i_C = 0$, so $i_C = -i_A - i_B$. Put it in:
+
+$$p = v_{AN}i_A + v_{BN}i_B - v_{CN}i_A - v_{CN}i_B = (v_{AN} - v_{CN})\,i_A + (v_{BN} - v_{CN})\,i_B = v_{AC}\,i_A + v_{BC}\,i_B$$
+
+The first term is exactly what $W_1$ multiplies ($v_{AC}$ and $i_A$). The second is what $W_2$ multiplies. So $W_1 + W_2$ = total power, **for any 3-wire load, star or delta, balanced or not**. We never needed the neutral.
+
+### The two readings for a balanced load
+
+Now take a balanced load with load angle $\phi$ (lagging), sequence ABC. Use the star picture: $V_{AN}$ at 0°, so $I_A$ at $-\phi$ and $I_B$ at $-120^\circ - \phi$. The line voltages, from the star rule (each $\sqrt3V_{ph}$, 30° ahead of its own phase voltage):
+- $V_{AC} = -V_{CA}$. $V_{CA}$ is 30° ahead of $V_{CN}$ (at 120°), so at 150°; reversing it adds 180°: $V_{AC}$ is at **−30°**.
+- $V_{BC}$ is 30° ahead of $V_{BN}$ (at −120°), so at **−90°**.
+
+**$W_1$:** $V_{AC}$ at −30°, $I_A$ at $-\phi$. The angle between them is $\phi - 30^\circ$. So $W_1 = V_LI_L\cos(\phi - 30^\circ) = V_LI_L\cos(30^\circ - \phi)$ (a cosine does not care about the sign of its angle).
+
+**$W_2$:** $V_{BC}$ at −90°, $I_B$ at $-120^\circ - \phi$. The angle between them is $(-90^\circ) - (-120^\circ - \phi) = 30^\circ + \phi$. So $W_2 = V_LI_L\cos(30^\circ + \phi)$.
+
+![Phasors for the two-wattmeter method: W1 sees V_AC and I_A at an angle φ − 30°, W2 sees V_BC and I_B at an angle 30° + φ](fig:ec11-twowatt-phasor)
+
+```formula
+**Two wattmeters, balanced load, lagging angle $\phi$:**
+$$W_1 = V_LI_L\cos(30^\circ - \phi), \qquad W_2 = V_LI_L\cos(30^\circ + \phi)$$
+(For a leading load the two expressions swap meters: the other meter becomes the bigger one.)
+```
+
+### Total power, reactive power and power factor from the two readings
+
+**Add them.** Use $\cos(X - Y) + \cos(X + Y) = 2\cos X\cos Y$ with $X = 30^\circ$, $Y = \phi$:
+
+$$W_1 + W_2 = V_LI_L\cdot2\cos30^\circ\cos\phi = V_LI_L\cdot2\cdot\frac{\sqrt3}{2}\cos\phi = \sqrt3V_LI_L\cos\phi = P$$
+
+**Subtract them.** Use $\cos(X - Y) - \cos(X + Y) = 2\sin X\sin Y$:
+
+$$W_1 - W_2 = V_LI_L\cdot2\sin30^\circ\sin\phi = V_LI_L\cdot2\cdot\frac12\sin\phi = V_LI_L\sin\phi$$
+
+Multiply by $\sqrt3$ and you get the reactive power $Q = \sqrt3V_LI_L\sin\phi$. Finally $\tan\phi = Q/P$:
+
+```formula
+$$P = W_1 + W_2, \qquad Q = \sqrt3\,(W_1 - W_2), \qquad \tan\phi = \sqrt3\,\frac{W_1 - W_2}{W_1 + W_2}$$
+Power factor $= \cos\phi$. (The $P$ result holds for any 3-wire load; the $Q$ and $\tan\phi$ results need a **balanced** load.)
+```
+
+### What the readings tell you: the special cases
+
+$W_2 = V_LI_L\cos(30^\circ + \phi)$ falls as $\phi$ grows. A cosine becomes zero at 90° and negative beyond. So watch $30^\circ + \phi$:
+
+![W1 and W2 against the load angle: equal at pf 1, ratio 2 to 1 at pf 0.866, W2 zero at pf 0.5, W2 negative below pf 0.5](fig:ec11-twowatt-graph)
+
+- **pf = 1** ($\phi = 0$): $W_1 = W_2 = V_LI_L\cos30^\circ$. **Equal readings.**
+- **pf = 0.866** ($\phi = 30^\circ$): $W_1 = V_LI_L\cos0^\circ = V_LI_L$, $W_2 = V_LI_L\cos60^\circ = 0.5V_LI_L$. **Ratio 2 : 1.**
+- **pf = 0.5** ($\phi = 60^\circ$): $W_2 = V_LI_L\cos90^\circ = 0$. **One meter reads zero**; the other reads the whole power.
+- **pf below 0.5** ($\phi > 60^\circ$): $30^\circ + \phi > 90^\circ$, so the cosine is negative. **$W_2$ reads negative.** The pointer tries to move below zero. In practice you reverse that meter''s current-coil (or pressure-coil) connection to get an upscale reading, and then **count it as negative** in every formula.
+- **pf = 0** ($\phi = 90^\circ$): $W_1 = V_LI_L\cos(-60^\circ) = +0.5V_LI_L$, $W_2 = V_LI_L\cos120^\circ = -0.5V_LI_L$. **Equal and opposite**: total power zero, as it must be for a pure reactance.
+
+```remember
+| pf | $\phi$ | Readings |
+|---|---|---|
+| 1 | 0° | equal |
+| 0.866 | 30° | ratio 2 : 1 |
+| 0.5 | 60° | one reads **zero** |
+| below 0.5 | above 60° | one reads **negative** (reverse its coil, take it as negative) |
+| 0 | 90° | equal and opposite |
+```
+
+```example Readings from a known load
+:::given
+Balanced load on $\given{V_L = 400\ \text{V}}$, $\given{I_L = 10\ \text{A}}$, pf $\given{0.8}$ lagging.
+:::find
+$\find{W_1}$, $\find{W_2}$, and check their sum.
+:::step $\phi = \cos^{-1}0.8$
+$36.87^\circ$
+:::step $V_LI_L = 400\times10$
+$4000$ VA
+:::step $W_1$: angle $30^\circ - 36.87^\circ$
+$-6.87^\circ$, $\cos(-6.87^\circ) = 0.9928$
+:::step $W_1 = 4000\times0.9928$
+$3971$ W
+:::step $W_2$: angle $30^\circ + 36.87^\circ$
+$66.87^\circ$, $\cos66.87^\circ = 0.3928$
+:::step $W_2 = 4000\times0.3928$
+$1571$ W
+:::step Sum
+$3971 + 1571 = 5542$ W
+:::answer
+$\ans{W_1 = 3971\ \text{W}}$, $\ans{W_2 = 1571\ \text{W}}$.
+Sense check: $\sqrt3\times400\times10\times0.8 = 1.732\times3200 = 5542$ W ✓.
+```
+
+```example Power factor from a 2 : 1 ratio
+:::given
+Two-wattmeter readings $\given{W_1 = 8\ \text{kW}}$ and $\given{W_2 = 4\ \text{kW}}$ on a balanced load.
+:::find
+Total power, reactive power and power factor.
+:::step $P = W_1 + W_2$
+$8 + 4 = 12$ kW
+:::step $W_1 - W_2$
+$8 - 4 = 4$ kW
+:::step $Q = \sqrt3\times4$
+$6.93$ kvar
+:::step $\tan\phi = \sqrt3\times4/12$
+$1.732/3 = 0.577$
+:::step $\phi = \tan^{-1}0.577$
+$30^\circ$
+:::step $\cos30^\circ$
+$0.866$
+:::answer
+$\ans{P = 12\ \text{kW}}$, $\ans{Q = 6.93\ \text{kvar}}$, $\ans{\text{pf} = 0.866}$. Any 2 : 1 ratio gives 0.866, as the table says ✓.
+```
+
+```example One meter reads negative
+:::given
+On a balanced load, $W_1 = 5$ kW. $W_2$ gave a backward kick; after reversing its current coil it read 1 kW. So $\given{W_2 = -1\ \text{kW}}$.
+:::find
+Total power and power factor.
+:::step $P = W_1 + W_2 = 5 + (-1)$
+$4$ kW
+:::step $W_1 - W_2 = 5 - (-1)$
+$6$ kW
+:::step $\tan\phi = \sqrt3\times6/4 = 10.39/4$
+$2.598$
+:::step $\phi = \tan^{-1}2.598$
+$68.95^\circ$
+:::step $\cos68.95^\circ$
+$0.359$
+:::answer
+$\ans{P = 4\ \text{kW}}$, $\ans{\text{pf} = 0.36}$ lagging.
+Sense check: a negative reading means pf below 0.5, and 0.36 is below 0.5 ✓. Forgetting the minus sign gives $P = 6$ kW and pf 0.76, both wrong.
+```
+
+```example One meter reads zero
+:::given
+In a two-wattmeter test one meter reads zero.
+:::find
+The power factor.
+:::step Zero reading: $W_2 = V_LI_L\cos(30^\circ + \phi) = 0$
+$30^\circ + \phi = 90^\circ$
+:::step So
+$\phi = 60^\circ$
+:::answer
+$\ans{\text{pf} = \cos60^\circ = 0.5}$. By the tan formula: $\tan\phi = \sqrt3(W_1 - 0)/(W_1 + 0) = \sqrt3$, so $\phi = 60^\circ$ ✓.
+```
+
+### Reactive power with one wattmeter
+
+A single wattmeter can measure the reactive power of a balanced load. Put its current coil in line A and its pressure coil **across the other two lines**, B and C. It multiplies $V_{BC}$ and $I_A$. From the phasor picture above, $V_{BC}$ is at −90° and $I_A$ at $-\phi$; the angle between them is $90^\circ - \phi$. So
+
+$$W = V_LI_L\cos(90^\circ - \phi) = V_LI_L\sin\phi$$
+
+```formula
+**One-wattmeter reactive power (balanced load):** current coil in line A, pressure coil across lines B and C:
+$$W = V_LI_L\sin\phi, \qquad Q = \sqrt3\,W$$
+```
+
+```example Reactive power from one meter
+:::given
+A wattmeter with its current coil in line A and its pressure coil across B and C reads $\given{2\ \text{kW}}$ (balanced load).
+:::find
+The reactive power of the load.
+:::step $Q = \sqrt3\times W$
+$1.732\times2$
+:::step Multiply
+$3.464$ kvar
+:::answer
+$\ans{Q = 3.46\ \text{kvar}}$. The meter''s scale says "watts", but connected this way it measures $V_LI_L\sin\phi$, which is a reactive quantity.
 ```
 
 ## How the exam asks it
 
 ```remember
-- Star: $V_L = \sqrt3V_{ph}$, $I_L = I_{ph}$. Delta: $V_L = V_{ph}$, $I_L = \sqrt3I_{ph}$.
-- $P = \sqrt3V_LI_L\cos\phi$.
-- Two wattmeters: $P = W_1 + W_2$; $\tan\phi = \sqrt3\dfrac{W_1 - W_2}{W_1 + W_2}$; at pf 0.5 one reads zero.
+- Balanced set: equal sizes, 120° apart; the three always add to zero.
+- Balanced three-phase power is **constant**: $p = 3V_{ph}I_{ph}\cos\phi$. Single-phase power pulses at $2f$.
+- Three-phase needs **75%** of the copper of single-phase for the same job.
+- Sequence ABC: B lags A by 120°. Swapping two lines reverses a motor.
+- Star: $V_L = \sqrt3V_{ph}$ (leading by 30° for ABC), $I_L = I_{ph}$. Delta: $V_L = V_{ph}$, $I_L = \sqrt3I_{ph}$ (lagging by 30° for ABC).
+- $P = \sqrt3V_LI_L\cos\phi$ for both; $\phi$ = phase angle of the load. At upf, $V_L$ and $I_L$ are 30° apart.
+- $Z_Y = Z_\Delta/3$. Same impedances take 3 times the power in delta as in star.
+- Two wattmeters: $W_{1,2} = V_LI_L\cos(30^\circ \mp \phi)$; $P = W_1 + W_2$; $Q = \sqrt3(W_1 - W_2)$; $\tan\phi = \sqrt3\dfrac{W_1 - W_2}{W_1 + W_2}$.
+- pf 1: equal. pf 0.866: 2 : 1. pf 0.5: one reads zero. pf below 0.5: one reads negative. pf 0: equal and opposite.
+- One wattmeter with PC across the other two lines reads $V_LI_L\sin\phi$; $Q = \sqrt3W$.
 ```
 
-**Typical GATE-style question:** In the two-wattmeter method one wattmeter reads zero. The power factor is (A) 1 (B) 0.866 (C) 0.5 (D) 0. Answer: (C).
+```watchout
+- Use $V_L/\sqrt3$ across a **star** impedance, the full $V_L$ across a **delta** impedance.
+- A negative wattmeter reading must enter the formulas **with its minus sign**.
+- The 30° shift between line and phase quantities flips sign with the sequence (ABC: line voltage leads; ACB: it lags).
+```
+
+**Typical GATE-style question:** In the two-wattmeter method one wattmeter reads zero. The power factor is (A) 1 (B) 0.866 (C) 0.5 (D) 0. Answer: (C), because $W_2 = V_LI_L\cos(30^\circ + \phi) = 0$ needs $\phi = 60^\circ$.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec11-balanced') AND cs.slug = 'main'), 'ec11-three-waves', '<svg xmlns="http://www.w3.org/2000/svg" width="640" viewBox="0 0 640 280">
+<line x1="50.0" y1="125.0" x2="580.0" y2="125.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="582.0,125.0 576.0,122.0 576.0,128.0" fill="currentColor"/>
+<line x1="50.0" y1="220.0" x2="50.0" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="50.0,20.0 47.0,26.0 53.0,26.0" fill="currentColor"/>
+<text x="580.0" y="155.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">ωt (degrees)</text>
+<text x="56.0" y="22.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">v</text>
+<polyline points="50.0,125.0 54.3,120.8 58.7,116.6 63.0,112.5 67.3,108.3 71.7,104.3 76.0,100.3 80.3,96.3 84.7,92.5 89.0,88.7 93.3,85.1 97.7,81.6 102.0,78.2 106.3,75.0 110.7,71.9 115.0,69.0 119.3,66.2 123.7,63.6 128.0,61.3 132.3,59.1 136.7,57.1 141.0,55.3 145.3,53.7 149.7,52.4 154.0,51.3 158.3,50.4 162.7,49.7 167.0,49.2 171.3,49.0 175.7,49.0 180.0,49.3 184.3,49.8 188.7,50.5 193.0,51.4 197.3,52.6 201.7,54.0 206.0,55.6 210.3,57.4 214.7,59.4 219.0,61.6 223.3,64.0 227.7,66.6 232.0,69.4 236.3,72.4 240.7,75.5 245.0,78.7 249.3,82.1 253.7,85.7 258.0,89.3 262.3,93.1 266.7,96.9 271.0,100.9 275.3,104.9 279.7,109.0 284.0,113.1 288.3,117.3 292.7,121.5 297.0,125.7 301.3,129.9 305.7,134.0 310.0,138.2 314.3,142.3 318.7,146.4 323.0,150.4 327.3,154.3 331.7,158.1 336.0,161.8 340.3,165.5 344.7,169.0 349.0,172.3 353.3,175.5 357.7,178.6 362.0,181.5 366.3,184.2 370.7,186.7 375.0,189.1 379.3,191.3 383.7,193.2 388.0,195.0 392.3,196.5 396.7,197.8 401.0,198.9 405.3,199.8 409.7,200.4 414.0,200.8 418.3,201.0 422.7,200.9 427.0,200.7 431.3,200.1 435.7,199.4 440.0,198.4 444.3,197.2 448.7,195.8 453.0,194.2 457.3,192.3 461.7,190.3 466.0,188.0 470.3,185.6 474.7,182.9 479.0,180.1 483.3,177.2 487.7,174.0 492.0,170.7 496.3,167.3 500.7,163.8 505.0,160.1 509.3,156.3 513.7,152.4 518.0,148.5 522.3,144.5 526.7,140.4 531.0,136.2 535.3,132.1 539.7,127.9 544.0,123.7 548.3,119.5 552.7,115.3 557.0,111.2 561.3,107.0 565.7,103.0 570.0,99.0" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="166.4" y="35.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-style="italic">v<tspan font-size="10" dy="4">A</tspan></text>
+<polyline points="50.0,190.8 54.3,192.8 58.7,194.6 63.0,196.2 67.3,197.5 71.7,198.7 76.0,199.6 80.3,200.3 84.7,200.7 89.0,201.0 93.3,201.0 97.7,200.7 102.0,200.3 106.3,199.6 110.7,198.6 115.0,197.5 119.3,196.1 123.7,194.5 128.0,192.7 132.3,190.7 136.7,188.5 141.0,186.1 145.3,183.5 149.7,180.7 154.0,177.8 158.3,174.7 162.7,171.4 167.0,168.0 171.3,164.5 175.7,160.9 180.0,157.1 184.3,153.3 188.7,149.3 193.0,145.3 197.3,141.2 201.7,137.1 206.0,132.9 210.3,128.8 214.7,124.6 219.0,120.4 223.3,116.2 227.7,112.0 232.0,107.9 236.3,103.8 240.7,99.8 245.0,95.9 249.3,92.1 253.7,88.3 258.0,84.7 262.3,81.2 266.7,77.9 271.0,74.6 275.3,71.6 279.7,68.7 284.0,65.9 288.3,63.4 292.7,61.0 297.0,58.9 301.3,56.9 305.7,55.1 310.0,53.6 314.3,52.3 318.7,51.2 323.0,50.3 327.3,49.6 331.7,49.2 336.0,49.0 340.3,49.1 344.7,49.3 349.0,49.8 353.3,50.6 357.7,51.5 362.0,52.7 366.3,54.1 370.7,55.8 375.0,57.6 379.3,59.6 383.7,61.9 388.0,64.3 392.3,66.9 396.7,69.7 401.0,72.7 405.3,75.8 409.7,79.1 414.0,82.5 418.3,86.0 422.7,89.7 427.0,93.5 431.3,97.4 435.7,101.3 440.0,105.3 444.3,109.4 448.7,113.5 453.0,117.7 457.3,121.9 461.7,126.1 466.0,130.3 470.3,134.5 474.7,138.6 479.0,142.7 483.3,146.8 487.7,150.8 492.0,154.7 496.3,158.5 500.7,162.2 505.0,165.8 509.3,169.3 513.7,172.7 518.0,175.9 522.3,178.9 526.7,181.8 531.0,184.5 535.3,187.0 539.7,189.3 544.0,191.5 548.3,193.4 552.7,195.1 557.0,196.6 561.3,197.9 565.7,199.0 570.0,199.8" fill="none" stroke="#d9822b" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="330.6" y="35.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#d9822b" font-style="italic">v<tspan font-size="10" dy="4">B</tspan></text>
+<polyline points="50.0,59.2 54.3,61.4 58.7,63.8 63.0,66.4 67.3,69.1 71.7,72.0 76.0,75.1 80.3,78.4 84.7,81.8 89.0,85.3 93.3,88.9 97.7,92.7 102.0,96.5 106.3,100.5 110.7,104.5 115.0,108.6 119.3,112.7 123.7,116.8 128.0,121.0 132.3,125.2 136.7,129.4 141.0,133.6 145.3,137.8 149.7,141.9 154.0,145.9 158.3,150.0 162.7,153.9 167.0,157.7 171.3,161.5 175.7,165.1 180.0,168.6 184.3,172.0 188.7,175.2 193.0,178.3 197.3,181.2 201.7,183.9 206.0,186.5 210.3,188.9 214.7,191.0 219.0,193.0 223.3,194.8 227.7,196.3 232.0,197.7 236.3,198.8 240.7,199.7 245.0,200.3 249.3,200.8 253.7,201.0 258.0,201.0 262.3,200.7 266.7,200.2 271.0,199.5 275.3,198.5 279.7,197.3 284.0,196.0 288.3,194.3 292.7,192.5 297.0,190.5 301.3,188.3 305.7,185.8 310.0,183.2 314.3,180.4 318.7,177.5 323.0,174.4 327.3,171.1 331.7,167.7 336.0,164.1 340.3,160.5 344.7,156.7 349.0,152.9 353.3,148.9 357.7,144.9 362.0,140.8 366.3,136.7 370.7,132.5 375.0,128.3 379.3,124.1 383.7,119.9 388.0,115.7 392.3,111.6 396.7,107.5 401.0,103.4 405.3,99.4 409.7,95.5 414.0,91.7 418.3,88.0 422.7,84.4 427.0,80.9 431.3,77.5 435.7,74.3 440.0,71.3 444.3,68.4 448.7,65.7 453.0,63.1 457.3,60.8 461.7,58.6 466.0,56.7 470.3,55.0 474.7,53.4 479.0,52.1 483.3,51.0 487.7,50.2 492.0,49.6 496.3,49.2 500.7,49.0 505.0,49.1 509.3,49.4 513.7,49.9 518.0,50.7 522.3,51.6 526.7,52.9 531.0,54.3 535.3,55.9 539.7,57.8 544.0,59.9 548.3,62.1 552.7,64.6 557.0,67.2 561.3,70.0 565.7,73.0 570.0,76.1" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="494.8" y="35.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-style="italic">v<tspan font-size="10" dy="4">C</tspan></text>
+<line x1="214.2" y1="122.0" x2="214.2" y2="128.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="214.2" y="139.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">120°</text>
+<line x1="378.4" y1="122.0" x2="378.4" y2="128.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="378.4" y="139.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">240°</text>
+<line x1="542.6" y1="122.0" x2="542.6" y2="128.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="542.6" y="139.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">360°</text>
+<line x1="173.2" y1="33.8" x2="173.2" y2="216.2" stroke="#8a8f98" stroke-width="1.2" stroke-dasharray="4 3"/>
+<circle cx="173.2" cy="49.0" r="4" fill="#e5484d"/>
+<circle cx="173.2" cy="163.0" r="4" fill="#d9822b"/>
+<circle cx="173.2" cy="163.0" r="4" fill="#2f6bff"/>
+<text x="181.2" y="63.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">+1</text>
+<text x="181.2" y="177.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">−0.5 and −0.5</text>
+<text x="181.2" y="208.6" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">sum = 1 − 0.5 − 0.5 = 0</text>
+<text x="310.0" y="262.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">three equal waves, each 120° behind the one before; at every instant they add to zero</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec11-balanced') AND cs.slug = 'main'), 'ec11-power-smooth', '<svg xmlns="http://www.w3.org/2000/svg" width="620" viewBox="0 0 620 320">
+<line x1="50.0" y1="230.0" x2="560.0" y2="230.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="562.0,230.0 556.0,227.0 556.0,233.0" fill="currentColor"/>
+<line x1="50.0" y1="230.0" x2="50.0" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="50.0,20.0 47.0,26.0 53.0,26.0" fill="currentColor"/>
+<text x="560.0" y="260.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">ωt (degrees)</text>
+<text x="56.0" y="22.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">power (in units of V I)</text>
+<polyline points="50.0,230.0 54.2,229.7 58.3,228.7 62.5,227.1 66.7,224.9 70.8,222.1 75.0,218.8 79.2,214.9 83.3,210.5 87.5,205.8 91.7,200.6 95.8,195.1 100.0,189.4 104.2,183.4 108.3,177.3 112.5,171.2 116.7,165.0 120.8,158.9 125.0,153.0 129.2,147.3 133.3,141.8 137.5,136.6 141.7,131.8 145.8,127.5 150.0,123.6 154.2,120.2 158.3,117.4 162.5,115.2 166.7,113.6 170.8,112.7 175.0,112.4 179.2,112.7 183.3,113.6 187.5,115.2 191.7,117.4 195.8,120.2 200.0,123.6 204.2,127.5 208.3,131.8 212.5,136.6 216.7,141.8 220.8,147.3 225.0,153.0 229.2,158.9 233.3,165.0 237.5,171.2 241.7,177.3 245.8,183.4 250.0,189.4 254.2,195.1 258.3,200.6 262.5,205.8 266.7,210.5 270.8,214.9 275.0,218.8 279.2,222.1 283.3,224.9 287.5,227.1 291.7,228.7 295.8,229.7 300.0,230.0 304.2,229.7 308.3,228.7 312.5,227.1 316.7,224.9 320.8,222.1 325.0,218.8 329.2,214.9 333.3,210.5 337.5,205.8 341.7,200.6 345.8,195.1 350.0,189.4 354.2,183.4 358.3,177.3 362.5,171.2 366.7,165.0 370.8,158.9 375.0,153.0 379.2,147.3 383.3,141.8 387.5,136.6 391.7,131.8 395.8,127.5 400.0,123.6 404.2,120.2 408.3,117.4 412.5,115.2 416.7,113.6 420.8,112.7 425.0,112.4 429.2,112.7 433.3,113.6 437.5,115.2 441.7,117.4 445.8,120.2 450.0,123.6 454.2,127.5 458.3,131.8 462.5,136.6 466.7,141.8 470.8,147.3 475.0,153.0 479.2,158.9 483.3,165.0 487.5,171.2 491.7,177.3 495.8,183.4 500.0,189.4 504.2,195.1 508.3,200.6 512.5,205.8 516.7,210.5 520.8,214.9 525.0,218.8 529.2,222.1 533.3,224.9 537.5,227.1 541.7,228.7 545.8,229.7 550.0,230.0" fill="none" stroke="#e5484d" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="50.0,141.8 54.2,136.6 58.3,131.8 62.5,127.5 66.7,123.6 70.8,120.2 75.0,117.4 79.2,115.2 83.3,113.6 87.5,112.7 91.7,112.4 95.8,112.7 100.0,113.6 104.2,115.2 108.3,117.4 112.5,120.2 116.7,123.6 120.8,127.5 125.0,131.8 129.2,136.6 133.3,141.8 137.5,147.3 141.7,153.0 145.8,158.9 150.0,165.0 154.2,171.2 158.3,177.3 162.5,183.4 166.7,189.4 170.8,195.1 175.0,200.6 179.2,205.8 183.3,210.5 187.5,214.9 191.7,218.8 195.8,222.1 200.0,224.9 204.2,227.1 208.3,228.7 212.5,229.7 216.7,230.0 220.8,229.7 225.0,228.7 229.2,227.1 233.3,224.9 237.5,222.1 241.7,218.8 245.8,214.9 250.0,210.5 254.2,205.8 258.3,200.6 262.5,195.1 266.7,189.4 270.8,183.4 275.0,177.3 279.2,171.2 283.3,165.0 287.5,158.9 291.7,153.0 295.8,147.3 300.0,141.8 304.2,136.6 308.3,131.8 312.5,127.5 316.7,123.6 320.8,120.2 325.0,117.4 329.2,115.2 333.3,113.6 337.5,112.7 341.7,112.4 345.8,112.7 350.0,113.6 354.2,115.2 358.3,117.4 362.5,120.2 366.7,123.6 370.8,127.5 375.0,131.8 379.2,136.6 383.3,141.8 387.5,147.3 391.7,153.0 395.8,158.9 400.0,165.0 404.2,171.2 408.3,177.3 412.5,183.4 416.7,189.4 420.8,195.1 425.0,200.6 429.2,205.8 433.3,210.5 437.5,214.9 441.7,218.8 445.8,222.1 450.0,224.9 454.2,227.1 458.3,228.7 462.5,229.7 466.7,230.0 470.8,229.7 475.0,228.7 479.2,227.1 483.3,224.9 487.5,222.1 491.7,218.8 495.8,214.9 500.0,210.5 504.2,205.8 508.3,200.6 512.5,195.1 516.7,189.4 520.8,183.4 525.0,177.3 529.2,171.2 533.3,165.0 537.5,158.9 541.7,153.0 545.8,147.3 550.0,141.8" fill="none" stroke="#d9822b" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="50.0,141.8 54.2,147.3 58.3,153.0 62.5,158.9 66.7,165.0 70.8,171.2 75.0,177.3 79.2,183.4 83.3,189.4 87.5,195.1 91.7,200.6 95.8,205.8 100.0,210.5 104.2,214.9 108.3,218.8 112.5,222.1 116.7,224.9 120.8,227.1 125.0,228.7 129.2,229.7 133.3,230.0 137.5,229.7 141.7,228.7 145.8,227.1 150.0,224.9 154.2,222.1 158.3,218.8 162.5,214.9 166.7,210.5 170.8,205.8 175.0,200.6 179.2,195.1 183.3,189.4 187.5,183.4 191.7,177.3 195.8,171.2 200.0,165.0 204.2,158.9 208.3,153.0 212.5,147.3 216.7,141.8 220.8,136.6 225.0,131.8 229.2,127.5 233.3,123.6 237.5,120.2 241.7,117.4 245.8,115.2 250.0,113.6 254.2,112.7 258.3,112.4 262.5,112.7 266.7,113.6 270.8,115.2 275.0,117.4 279.2,120.2 283.3,123.6 287.5,127.5 291.7,131.8 295.8,136.6 300.0,141.8 304.2,147.3 308.3,153.0 312.5,158.9 316.7,165.0 320.8,171.2 325.0,177.3 329.2,183.4 333.3,189.4 337.5,195.1 341.7,200.6 345.8,205.8 350.0,210.5 354.2,214.9 358.3,218.8 362.5,222.1 366.7,224.9 370.8,227.1 375.0,228.7 379.2,229.7 383.3,230.0 387.5,229.7 391.7,228.7 395.8,227.1 400.0,224.9 404.2,222.1 408.3,218.8 412.5,214.9 416.7,210.5 420.8,205.8 425.0,200.6 429.2,195.1 433.3,189.4 437.5,183.4 441.7,177.3 445.8,171.2 450.0,165.0 454.2,158.9 458.3,153.0 462.5,147.3 466.7,141.8 470.8,136.6 475.0,131.8 479.2,127.5 483.3,123.6 487.5,120.2 491.7,117.4 495.8,115.2 500.0,113.6 504.2,112.7 508.3,112.4 512.5,112.7 516.7,113.6 520.8,115.2 525.0,117.4 529.2,120.2 533.3,123.6 537.5,127.5 541.7,131.8 545.8,136.6 550.0,141.8" fill="none" stroke="#2f6bff" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="50.0,53.5 550.0,53.5" fill="none" stroke="#1f9d55" stroke-width="3.2" stroke-linejoin="round"/>
+<text x="556.0" y="41.5" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">total p = 3 V I cos φ (flat)</text>
+<text x="168.7" y="100.4" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-style="italic">p<tspan font-size="9" dy="4">A</tspan></text>
+<text x="85.4" y="100.4" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#d9822b" font-style="italic">p<tspan font-size="9" dy="4">B</tspan></text>
+<text x="252.1" y="100.4" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-style="italic">p<tspan font-size="9" dy="4">C</tspan></text>
+<line x1="175.0" y1="227.0" x2="175.0" y2="233.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="175.0" y="244.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">90°</text>
+<line x1="300.0" y1="227.0" x2="300.0" y2="233.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="300.0" y="244.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">180°</text>
+<line x1="425.0" y1="227.0" x2="425.0" y2="233.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="425.0" y="244.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">270°</text>
+<line x1="550.0" y1="227.0" x2="550.0" y2="233.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="550.0" y="244.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">360°</text>
+<line x1="47.0" y1="171.2" x2="53.0" y2="171.2" stroke="currentColor" stroke-width="1.6"/>
+<text x="44.0" y="171.2" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<text x="44.0" y="112.4" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">2</text>
+<text x="44.0" y="53.5" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">3</text>
+<text x="300.0" y="290.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">resistive load (cos φ = 1): each phase pulses between 0 and 2 V I at twice the supply frequency;</text>
+<text x="300.0" y="306.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">the three pulses are shifted so their dips and peaks cancel: the total never moves</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec11-balanced') AND cs.slug = 'main'), 'ec11-sequence', '<svg xmlns="http://www.w3.org/2000/svg" width="660" viewBox="0 0 660 305">
+<line x1="130.0" y1="140.0" x2="206.0" y2="140.0" stroke="#e5484d" stroke-width="2.4"/><polygon points="215.0,140.0 206.0,144.1 206.0,135.9" fill="#e5484d"/>
+<text x="226.3" y="140.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-style="italic">V<tspan font-size="10" dy="4">A</tspan></text>
+<line x1="130.0" y1="140.0" x2="92.0" y2="205.8" stroke="#d9822b" stroke-width="2.4"/><polygon points="87.5,213.6 88.5,203.8 95.5,207.8" fill="#d9822b"/>
+<text x="71.8" y="229.2" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#d9822b" font-style="italic">V<tspan font-size="10" dy="4">B</tspan></text>
+<line x1="130.0" y1="140.0" x2="92.0" y2="74.2" stroke="#2f6bff" stroke-width="2.4"/><polygon points="87.5,66.4 95.5,72.2 88.5,76.2" fill="#2f6bff"/>
+<text x="71.8" y="50.8" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-style="italic">V<tspan font-size="10" dy="4">C</tspan></text>
+<path d="M 167.6 126.3 A 40.0 40.0 0 0 0 123.1 100.6" stroke="#8a8f98" stroke-width="1.6" fill="none"/>
+<line x1="129.1" y1="101.6" x2="129.9" y2="101.8" stroke="#8a8f98" stroke-width="1.6"/><polygon points="122.1,100.1 130.6,98.3 129.1,105.3" fill="#8a8f98"/>
+<text x="138.0" y="82.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">spin</text>
+<circle cx="265.0" cy="140.0" r="5" fill="#1f9d55"/>
+<text x="265.0" y="158.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">fixed watcher</text>
+<text x="150.0" y="22.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">ABC (positive sequence)</text>
+<text x="150.0" y="252.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">watcher sees A, then B, then C</text>
+<line x1="470.0" y1="140.0" x2="546.0" y2="140.0" stroke="#e5484d" stroke-width="2.4"/><polygon points="555.0,140.0 546.0,144.1 546.0,135.9" fill="#e5484d"/>
+<text x="566.3" y="140.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-style="italic">V<tspan font-size="10" dy="4">A</tspan></text>
+<line x1="470.0" y1="140.0" x2="432.0" y2="205.8" stroke="#2f6bff" stroke-width="2.4"/><polygon points="427.5,213.6 428.5,203.8 435.5,207.8" fill="#2f6bff"/>
+<text x="411.8" y="229.2" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-style="italic">V<tspan font-size="10" dy="4">C</tspan></text>
+<line x1="470.0" y1="140.0" x2="432.0" y2="74.2" stroke="#d9822b" stroke-width="2.4"/><polygon points="427.5,66.4 435.5,72.2 428.5,76.2" fill="#d9822b"/>
+<text x="411.8" y="50.8" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#d9822b" font-style="italic">V<tspan font-size="10" dy="4">B</tspan></text>
+<path d="M 507.6 126.3 A 40.0 40.0 0 0 0 463.1 100.6" stroke="#8a8f98" stroke-width="1.6" fill="none"/>
+<line x1="469.1" y1="101.6" x2="469.9" y2="101.8" stroke="#8a8f98" stroke-width="1.6"/><polygon points="462.1,100.1 470.6,98.3 469.1,105.3" fill="#8a8f98"/>
+<text x="478.0" y="82.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">spin</text>
+<circle cx="605.0" cy="140.0" r="5" fill="#1f9d55"/>
+<text x="605.0" y="158.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">fixed watcher</text>
+<text x="490.0" y="22.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">ACB (negative sequence)</text>
+<text x="490.0" y="252.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">watcher sees A, then C, then B</text>
+<text x="320.0" y="290.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">same three arrows, same spin; only the labels of the two lagging arrows are swapped</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec11-balanced') AND cs.slug = 'main'), 'ec11-star-circuit', '<svg xmlns="http://www.w3.org/2000/svg" width="680" viewBox="0 0 680 305">
+<polyline points="130.0,150.0 136.0,138.8 124.0,127.5 136.0,116.2 124.0,105.0 136.0,93.8 124.0,82.5 136.0,71.2 130.0,60.0" fill="none" stroke="#e5484d" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="130.0" cy="60.0" r="3.5" fill="currentColor"/>
+<polyline points="130.0,150.0 136.7,160.8 152.5,156.1 156.2,172.1 172.0,167.3 175.7,183.3 191.5,178.6 195.2,194.6 207.9,195.0" fill="none" stroke="#d9822b" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="207.9" cy="195.0" r="3.5" fill="currentColor"/>
+<polyline points="130.0,150.0 117.3,150.4 113.5,166.4 97.8,161.7 94.0,177.7 78.3,172.9 74.5,188.9 58.8,184.2 52.1,195.0" fill="none" stroke="#2f6bff" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="52.1" cy="195.0" r="3.5" fill="currentColor"/>
+<circle cx="130.0" cy="150.0" r="4" fill="currentColor"/>
+<text x="116.0" y="152.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-weight="bold">N</text>
+<text x="20.0" y="290.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">star-connected source (three windings meet at N)</text>
+<line x1="130.0" y1="60.0" x2="600.0" y2="60.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="207.9" y1="195.0" x2="600.0" y2="195.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="52.1" y1="195.0" x2="52.1" y2="250.0" stroke="currentColor" stroke-width="1.6"/><line x1="52.1" y1="250.0" x2="600.0" y2="250.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="130.0" y1="150.0" x2="600.0" y2="150.0" stroke="#8a8f98" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="230.0" y="162.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">neutral wire (may be absent)</text>
+<text x="608.0" y="60.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">line A</text>
+<text x="608.0" y="195.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#d9822b">line B</text>
+<text x="608.0" y="250.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">line C</text>
+<line x1="211.0" y1="60.0" x2="213.0" y2="60.0" stroke="#e5484d" stroke-width="2.0"/><polygon points="222.0,60.0 213.0,64.0 213.0,56.0" fill="#e5484d"/>
+<text x="210.0" y="42.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-style="italic">I<tspan font-size="9" dy="4">A</tspan></text>
+<text x="240.0" y="42.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">: the same current in winding A and in line A</text>
+<line x1="420.0" y1="150.0" x2="420.0" y2="73.0" stroke="#2f6bff" stroke-width="2.2"/><polygon points="420.0,64.0 424.1,73.0 415.9,73.0" fill="#2f6bff"/>
+<text x="428.0" y="92.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-style="italic">V<tspan font-size="9" dy="4">AN</tspan></text>
+<text x="428.0" y="108.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">phase voltage</text>
+<line x1="540.0" y1="195.0" x2="540.0" y2="73.0" stroke="#1f9d55" stroke-width="2.2"/><polygon points="540.0,64.0 544.0,73.0 536.0,73.0" fill="#1f9d55"/>
+<text x="548.0" y="92.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-style="italic">V<tspan font-size="9" dy="4">AB</tspan></text>
+<text x="548.0" y="108.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">line voltage</text>
+</svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec11-balanced') AND cs.slug = 'main'), 'ec11-star-phasor', '<svg xmlns="http://www.w3.org/2000/svg" width="660" viewBox="0 0 660 350">
+<line x1="170.0" y1="190.0" x2="109.5" y2="85.2" stroke="#2f6bff" stroke-width="1.6"/><polygon points="105.0,77.4 113.0,83.2 106.0,87.2" fill="#2f6bff"/>
+<text x="86.1" y="67.4" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-style="italic">V<tspan font-size="9" dy="4">CN</tspan></text>
+<line x1="170.0" y1="190.0" x2="291.0" y2="190.0" stroke="#e5484d" stroke-width="2.4"/><polygon points="300.0,190.0 291.0,194.1 291.0,185.9" fill="#e5484d"/>
+<text x="285.1" y="206.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-style="italic">V<tspan font-size="9" dy="4">AN</tspan></text>
+<line x1="170.0" y1="190.0" x2="109.5" y2="294.8" stroke="#d9822b" stroke-width="2.4"/><polygon points="105.0,302.6 106.0,292.8 113.0,296.8" fill="#d9822b"/>
+<text x="75.2" y="310.6" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#d9822b" font-style="italic">V<tspan font-size="9" dy="4">BN</tspan></text>
+<line x1="170.0" y1="190.0" x2="230.5" y2="85.2" stroke="#d9822b" stroke-width="1.8" stroke-dasharray="6 4"/><polygon points="235.0,77.4 234.0,87.2 227.0,83.2" fill="#d9822b"/>
+<text x="214.5" y="65.4" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#d9822b" font-style="italic">−V<tspan font-size="9" dy="4">BN</tspan></text>
+<line x1="300.0" y1="190.0" x2="360.5" y2="85.2" stroke="#d9822b" stroke-width="1.6" stroke-dasharray="6 4"/><polygon points="365.0,77.4 364.0,87.2 357.0,83.2" fill="#d9822b"/>
+<line x1="170.0" y1="190.0" x2="357.2" y2="81.9" stroke="#1f9d55" stroke-width="3.0"/><polygon points="365.0,77.4 359.2,85.4 355.2,78.4" fill="#1f9d55"/>
+<text x="373.0" y="73.4" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-style="italic" font-weight="bold">V<tspan font-size="10" dy="4">AB</tspan></text>
+<path d="M 225.0 190.0 A 55.0 55.0 0 0 0 217.6 162.5" stroke="#8e4ec6" stroke-width="1.6" fill="none"/>
+<text x="232.0" y="176.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">30°</text>
+<path d="M 199.4 173.0 A 34.0 34.0 0 0 0 187.0 160.6" stroke="#8a8f98" stroke-width="1.4" fill="none"/>
+<text x="196.0" y="150.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">30°</text>
+<text x="170.0" y="204.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">N</text>
+<text x="410.0" y="50.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="bold">V<tspan font-size="9" dy="4">AB</tspan><tspan dy="-4"> = V</tspan><tspan font-size="9" dy="4">AN</tspan><tspan dy="-4"> − V</tspan><tspan font-size="9" dy="4">BN</tspan></text>
+<text x="410.0" y="76.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">= V<tspan font-size="9" dy="4">AN</tspan><tspan dy="-4"> + (−V</tspan><tspan font-size="9" dy="4">BN</tspan><tspan dy="-4">)</tspan></text>
+<text x="410.0" y="102.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">two arrows, each of length V<tspan font-size="9" dy="4">ph</tspan><tspan dy="-4">,</tspan></text>
+<text x="410.0" y="128.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">60° apart</text>
+<text x="410.0" y="154.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">the diagonal cuts the 60° in half:</text>
+<text x="410.0" y="180.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">it is 30° from each</text>
+<text x="410.0" y="206.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">its length = 2 V<tspan font-size="9" dy="4">ph</tspan><tspan dy="-4"> cos 30°</tspan></text>
+<text x="410.0" y="232.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">= √3 V<tspan font-size="9" dy="4">ph</tspan></text>
+<text x="330.0" y="335.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">sequence ABC: every line voltage is √3 times a phase voltage and 30° ahead of it</text>
+</svg>
+', 5) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec11-balanced') AND cs.slug = 'main'), 'ec11-star', '<svg xmlns="http://www.w3.org/2000/svg" width="680" viewBox="0 0 680 290">
 <line x1="200.0" y1="150.0" x2="200.0" y2="59.0" stroke="#e5484d" stroke-width="2.4"/><polygon points="200.0,50.0 204.1,59.0 195.9,59.0" fill="#e5484d"/>
 <text x="200.0" y="32.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">VR</text>
@@ -19074,70 +19702,824 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="470.0" y="214.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">line voltage = phase voltage</text>
 <text x="470.0" y="246.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">either way: P = √3 VL IL cos φ</text>
 </svg>
-', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec11-unbalanced'), 1, 'Unbalanced and polyphase systems', 'When the three phase loads are not equal, the neat √3 rules break. The neutral starts carrying current, or, with no neutral, the star point shifts. The way out is to go back to basics: KCL at the star point and one phase at a time.
+', 6) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec11-balanced') AND cs.slug = 'main'), 'ec11-delta-circuit', '<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 340">
+<line x1="330.0" y1="60.0" x2="363.0" y2="117.0" stroke="currentColor" stroke-width="1.6"/><polyline points="363.0,117.0 362.2,127.6 377.0,129.2 371.0,142.8 385.8,144.4 379.8,158.0 394.6,159.6 388.6,173.2 403.4,174.8 397.4,188.4 407.0,193.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><line x1="407.0" y1="193.0" x2="440.0" y2="250.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="440.0" y1="250.0" x2="374.0" y2="250.0" stroke="currentColor" stroke-width="1.6"/><polyline points="374.0,250.0 365.2,244.0 356.4,256.0 347.6,244.0 338.8,256.0 330.0,244.0 321.2,256.0 312.4,244.0 303.6,256.0 294.8,244.0 286.0,250.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><line x1="286.0" y1="250.0" x2="220.0" y2="250.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="220.0" y1="250.0" x2="253.0" y2="193.0" stroke="currentColor" stroke-width="1.6"/><polyline points="253.0,193.0 262.6,188.4 256.6,174.8 271.4,173.2 265.4,159.6 280.2,158.0 274.2,144.4 289.0,142.8 283.0,129.2 297.8,127.6 297.0,117.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><line x1="297.0" y1="117.0" x2="330.0" y2="60.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="330.0" cy="60.0" r="4" fill="currentColor"/>
+<circle cx="440.0" cy="250.0" r="4" fill="currentColor"/>
+<circle cx="220.0" cy="250.0" r="4" fill="currentColor"/>
+<text x="340.0" y="48.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">A</text>
+<text x="456.0" y="244.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">B</text>
+<text x="216.0" y="232.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">C</text>
+<line x1="390.0" y1="119.7" x2="413.6" y2="160.4" stroke="#8e4ec6" stroke-width="2.0"/><polygon points="418.1,168.2 410.1,162.4 417.1,158.4" fill="#8e4ec6"/><text x="416.1" y="135.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6" font-style="italic">I<tspan font-size="9" dy="4">AB</tspan></text>
+<line x1="358.0" y1="272.0" x2="311.0" y2="272.0" stroke="#8e4ec6" stroke-width="2.0"/><polygon points="302.0,272.0 311.0,267.9 311.0,276.1" fill="#8e4ec6"/><text x="321.1" y="288.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6" font-style="italic">I<tspan font-size="9" dy="4">BC</tspan></text>
+<line x1="241.9" y1="168.2" x2="265.5" y2="127.5" stroke="#8e4ec6" stroke-width="2.0"/><polygon points="270.0,119.7 269.0,129.6 262.0,125.5" fill="#8e4ec6"/><text x="223.1" y="135.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6" font-style="italic">I<tspan font-size="9" dy="4">CA</tspan></text>
+<line x1="40.0" y1="60.0" x2="330.0" y2="60.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="40.0" y1="250.0" x2="220.0" y2="250.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="40.0" y1="315.0" x2="440.0" y2="315.0" stroke="currentColor" stroke-width="1.6"/><line x1="440.0" y1="315.0" x2="440.0" y2="250.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="111.0" y1="60.0" x2="113.0" y2="60.0" stroke="#e5484d" stroke-width="2.0"/><polygon points="122.0,60.0 113.0,64.0 113.0,56.0" fill="#e5484d"/>
+<text x="113.7" y="44.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-style="italic">I<tspan font-size="9" dy="4">A</tspan></text>
+<line x1="111.0" y1="250.0" x2="113.0" y2="250.0" stroke="#2f6bff" stroke-width="2.0"/><polygon points="122.0,250.0 113.0,254.1 113.0,245.9" fill="#2f6bff"/>
+<text x="113.7" y="234.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-style="italic">I<tspan font-size="9" dy="4">C</tspan></text>
+<line x1="111.0" y1="315.0" x2="113.0" y2="315.0" stroke="#d9822b" stroke-width="2.0"/><polygon points="122.0,315.0 113.0,319.1 113.0,310.9" fill="#d9822b"/>
+<text x="113.7" y="299.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#d9822b" font-style="italic">I<tspan font-size="9" dy="4">B</tspan></text>
+<text x="20.0" y="60.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">A</text>
+<text x="20.0" y="250.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">C</text>
+<text x="20.0" y="315.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">B</text>
+<text x="480.0" y="60.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="bold">each load sits right across</text>
+<text x="480.0" y="84.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="bold">two lines:</text>
+<text x="480.0" y="108.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">phase voltage = line voltage</text>
+<text x="480.0" y="132.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor"></text>
+<text x="480.0" y="156.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="bold">KCL at corner A:</text>
+<text x="480.0" y="180.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">I<tspan font-size="9" dy="4">A</tspan><tspan dy="-4"> + I</tspan><tspan font-size="9" dy="4">CA</tspan><tspan dy="-4"> = I</tspan><tspan font-size="9" dy="4">AB</tspan></text>
+<text x="480.0" y="204.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">so I<tspan font-size="9" dy="4">A</tspan><tspan dy="-4"> = I</tspan><tspan font-size="9" dy="4">AB</tspan><tspan dy="-4"> − I</tspan><tspan font-size="9" dy="4">CA</tspan></text>
+</svg>
+', 7) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec11-balanced') AND cs.slug = 'main'), 'ec11-delta-phasor', '<svg xmlns="http://www.w3.org/2000/svg" width="720" viewBox="0 0 720 340">
+<line x1="170.0" y1="170.0" x2="119.5" y2="257.5" stroke="#8e4ec6" stroke-width="1.6"/><polygon points="115.0,265.3 116.0,255.4 123.0,259.5" fill="#8e4ec6"/>
+<text x="87.2" y="275.3" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6" font-style="italic">I<tspan font-size="9" dy="4">BC</tspan></text>
+<line x1="170.0" y1="170.0" x2="119.5" y2="82.5" stroke="#8e4ec6" stroke-width="2.2"/><polygon points="115.0,74.7 123.0,80.5 116.0,84.6" fill="#8e4ec6"/>
+<text x="98.1" y="62.7" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6" font-style="italic">I<tspan font-size="9" dy="4">CA</tspan></text>
+<line x1="170.0" y1="170.0" x2="271.0" y2="170.0" stroke="#8e4ec6" stroke-width="2.4"/><polygon points="280.0,170.0 271.0,174.1 271.0,165.9" fill="#8e4ec6"/>
+<text x="275.1" y="156.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6" font-style="italic">I<tspan font-size="9" dy="4">AB</tspan></text>
+<line x1="170.0" y1="170.0" x2="220.5" y2="257.5" stroke="#8e4ec6" stroke-width="1.6" stroke-dasharray="6 4"/><polygon points="225.0,265.3 217.0,259.5 224.0,255.4" fill="#8e4ec6"/>
+<text x="170.0" y="269.3" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6" font-style="italic">−I<tspan font-size="9" dy="4">CA</tspan></text>
+<line x1="280.0" y1="170.0" x2="330.5" y2="257.5" stroke="#8e4ec6" stroke-width="1.6" stroke-dasharray="6 4"/><polygon points="335.0,265.3 327.0,259.5 334.0,255.4" fill="#8e4ec6"/>
+<line x1="170.0" y1="170.0" x2="327.2" y2="260.8" stroke="#e5484d" stroke-width="3.0"/><polygon points="335.0,265.3 325.2,264.3 329.2,257.3" fill="#e5484d"/>
+<text x="343.0" y="271.3" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-style="italic" font-weight="bold">I<tspan font-size="10" dy="4">A</tspan></text>
+<path d="M 230.0 170.0 A 60.0 60.0 0 0 1 222.0 200.0" stroke="#1f9d55" stroke-width="1.6" fill="none"/>
+<text x="238.0" y="188.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">30°</text>
+<text x="410.0" y="60.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="bold">I<tspan font-size="9" dy="4">A</tspan><tspan dy="-4"> = I</tspan><tspan font-size="9" dy="4">AB</tspan><tspan dy="-4"> − I</tspan><tspan font-size="9" dy="4">CA</tspan><tspan dy="-4"> = I</tspan><tspan font-size="9" dy="4">AB</tspan><tspan dy="-4"> + (−I</tspan><tspan font-size="9" dy="4">CA</tspan><tspan dy="-4">)</tspan></text>
+<text x="410.0" y="86.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">two arrows of length I<tspan font-size="9" dy="4">ph</tspan><tspan dy="-4">, 60° apart</tspan></text>
+<text x="410.0" y="112.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">diagonal = 2 I<tspan font-size="9" dy="4">ph</tspan><tspan dy="-4"> cos 30° = √3 I</tspan><tspan font-size="9" dy="4">ph</tspan></text>
+<text x="410.0" y="138.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">it points 30° behind I<tspan font-size="9" dy="4">AB</tspan></text>
+<text x="410.0" y="164.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor"></text>
+<text x="410.0" y="190.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">line current = √3 × phase current,</text>
+<text x="410.0" y="216.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">lagging its phase current by 30°</text>
+<text x="410.0" y="242.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">(sequence ABC)</text>
+</svg>
+', 8) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec11-balanced') AND cs.slug = 'main'), 'ec11-per-phase', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 230">
+<line x1="90.0" y1="40.0" x2="108.0" y2="73.0" stroke="currentColor" stroke-width="1.6"/><polyline points="108.0,73.0 105.1,80.3 118.1,78.9 109.9,89.1 122.9,87.7 114.7,97.9 127.7,96.5 119.5,106.7 132.5,105.3 124.3,115.5 132.0,117.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><line x1="132.0" y1="117.0" x2="150.0" y2="150.0" stroke="currentColor" stroke-width="1.6"/><line x1="150.0" y1="150.0" x2="114.0" y2="150.0" stroke="currentColor" stroke-width="1.6"/><polyline points="114.0,150.0 109.2,144.0 104.4,156.0 99.6,144.0 94.8,156.0 90.0,144.0 85.2,156.0 80.4,144.0 75.6,156.0 70.8,144.0 66.0,150.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><line x1="66.0" y1="150.0" x2="30.0" y2="150.0" stroke="currentColor" stroke-width="1.6"/><line x1="30.0" y1="150.0" x2="48.0" y2="117.0" stroke="currentColor" stroke-width="1.6"/><polyline points="48.0,117.0 55.7,115.5 47.5,105.3 60.5,106.7 52.3,96.5 65.3,97.9 57.1,87.7 70.1,89.1 61.9,78.9 74.9,80.3 72.0,73.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><line x1="72.0" y1="73.0" x2="90.0" y2="40.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="21.9" y="185.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">delta: Z<tspan font-size="9" dy="4">Δ</tspan><tspan dy="-4"> per phase</tspan></text>
+<text x="185.0" y="100.0" font-size="26" text-anchor="middle" dominant-baseline="middle" fill="currentColor">⇒</text>
+<line x1="280.0" y1="105.0" x2="280.0" y2="88.8" stroke="currentColor" stroke-width="1.6"/><polyline points="280.0,88.8 286.0,85.5 274.0,82.2 286.0,79.0 274.0,75.8 286.0,72.5 274.0,69.2 286.0,66.0 274.0,62.8 286.0,59.5 280.0,56.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><line x1="280.0" y1="56.2" x2="280.0" y2="40.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="280.0" cy="40.0" r="3" fill="currentColor"/>
+<line x1="280.0" y1="105.0" x2="294.1" y2="113.1" stroke="currentColor" stroke-width="1.6"/><polyline points="294.1,113.1 293.9,119.9 302.7,111.2 299.5,123.2 308.3,114.4 305.1,126.4 314.0,117.7 310.8,129.7 319.6,120.9 316.4,132.9 322.2,129.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><line x1="322.2" y1="129.4" x2="336.3" y2="137.5" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="336.3" cy="137.5" r="3" fill="currentColor"/>
+<line x1="280.0" y1="105.0" x2="265.9" y2="113.1" stroke="currentColor" stroke-width="1.6"/><polyline points="265.9,113.1 260.1,109.6 263.3,121.6 254.5,112.8 257.7,124.8 248.9,116.1 252.0,128.1 243.2,119.3 246.4,131.3 237.6,122.6 237.8,129.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><line x1="237.8" y1="129.4" x2="223.7" y2="137.5" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="223.7" cy="137.5" r="3" fill="currentColor"/>
+<circle cx="280.0" cy="105.0" r="4" fill="currentColor"/>
+<text x="205.6" y="185.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6" font-weight="bold">equal star: Z<tspan font-size="9" dy="4">Y</tspan><tspan dy="-4"> = Z</tspan><tspan font-size="9" dy="4">Δ</tspan><tspan dy="-4">/3</tspan></text>
+<circle cx="420.0" cy="115.0" r="18.0" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M 411.0 115.0 q 4.5 -8 9 0 t 9 0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<line x1="420.0" y1="60.0" x2="420.0" y2="97.0" stroke="currentColor" stroke-width="1.6"/><line x1="420.0" y1="133.0" x2="420.0" y2="170.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="420.0" y1="60.0" x2="500.0" y2="60.0" stroke="currentColor" stroke-width="1.6"/><polyline points="500.0,60.0 506.0,66.0 512.0,54.0 518.0,66.0 524.0,54.0 530.0,66.0 536.0,54.0 542.0,66.0 548.0,54.0 554.0,66.0 560.0,60.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><line x1="560.0" y1="60.0" x2="640.0" y2="60.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="640.0" y1="60.0" x2="640.0" y2="170.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="420.0" y1="170.0" x2="640.0" y2="170.0" stroke="#8a8f98" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="523.7" y="42.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6" font-style="italic">Z<tspan font-size="9" dy="4">Y</tspan></text>
+<text x="376.2" y="107.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-style="italic">V<tspan font-size="9" dy="4">ph</tspan></text>
+<text x="348.8" y="125.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">= V<tspan font-size="9" dy="4">L</tspan><tspan dy="-4">/√3</tspan></text>
+<line x1="596.0" y1="60.0" x2="598.0" y2="60.0" stroke="#e5484d" stroke-width="2.0"/><polygon points="607.0,60.0 598.0,64.0 598.0,56.0" fill="#e5484d"/>
+<text x="598.7" y="44.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-style="italic">I<tspan font-size="9" dy="4">L</tspan></text>
+<text x="530.0" y="186.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">neutral: carries no current when balanced</text>
+<text x="530.0" y="210.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">solve this one phase; total power = 3 × one phase</text>
+</svg>
+', 9) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec11-balanced') AND cs.slug = 'main'), 'ec11-twowatt-circuit', '<svg xmlns="http://www.w3.org/2000/svg" width="660" viewBox="0 0 660 290">
+<text x="30.0" y="60.0" font-size="14" text-anchor="end" dominant-baseline="middle" fill="#e5484d" font-weight="bold">A</text>
+<text x="30.0" y="140.0" font-size="14" text-anchor="end" dominant-baseline="middle" fill="#d9822b" font-weight="bold">B</text>
+<text x="30.0" y="220.0" font-size="14" text-anchor="end" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">C</text>
+<line x1="40.0" y1="60.0" x2="200.0" y2="60.0" stroke="currentColor" stroke-width="1.6"/><line x1="260.0" y1="60.0" x2="520.0" y2="60.0" stroke="currentColor" stroke-width="1.6"/>
+<rect x="200.0" y="44.0" width="60.0" height="32.0" rx="4" stroke="currentColor" stroke-width="1.6" fill="none"/><text x="223.7" y="60.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="bold">W<tspan font-size="9" dy="4">1</tspan></text>
+<line x1="40.0" y1="140.0" x2="320.0" y2="140.0" stroke="currentColor" stroke-width="1.6"/><line x1="380.0" y1="140.0" x2="520.0" y2="140.0" stroke="currentColor" stroke-width="1.6"/>
+<rect x="320.0" y="124.0" width="60.0" height="32.0" rx="4" stroke="currentColor" stroke-width="1.6" fill="none"/><text x="343.7" y="140.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="bold">W<tspan font-size="9" dy="4">2</tspan></text>
+<line x1="40.0" y1="220.0" x2="520.0" y2="220.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="240.0" y1="76.0" x2="240.0" y2="220.0" stroke="#8e4ec6" stroke-width="1.4" stroke-dasharray="5 3"/><circle cx="240.0" cy="220.0" r="4" fill="#8e4ec6"/>
+<line x1="360.0" y1="156.0" x2="360.0" y2="220.0" stroke="#8e4ec6" stroke-width="1.4" stroke-dasharray="5 3"/><circle cx="360.0" cy="220.0" r="4" fill="#8e4ec6"/>
+<text x="248.0" y="180.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">pressure coil A to C</text>
+<text x="368.0" y="190.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">pressure coil B to C</text>
+<text x="230.0" y="36.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">current coil in line A</text>
+<text x="350.0" y="116.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">current coil in line B</text>
+<text x="300.0" y="240.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">line C: no meter (the common line)</text>
+<rect x="520.0" y="40.0" width="120.0" height="200.0" rx="6" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="580.0" y="117.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">any 3-wire</text>
+<text x="580.0" y="132.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">load</text>
+<text x="580.0" y="147.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(star or delta,</text>
+<text x="580.0" y="162.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">balanced or not)</text>
+<text x="330.0" y="270.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">W1 + W2 = total power taken by the load (Blondel)</text>
+</svg>
+', 10) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec11-balanced') AND cs.slug = 'main'), 'ec11-twowatt-phasor', '<svg xmlns="http://www.w3.org/2000/svg" width="740" viewBox="0 0 740 370">
+<line x1="210.0" y1="170.0" x2="301.0" y2="170.0" stroke="#e5484d" stroke-width="1.4"/><polygon points="310.0,170.0 301.0,174.1 301.0,165.9" fill="#e5484d"/>
+<text x="319.8" y="170.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-style="italic">V<tspan font-size="9" dy="4">AN</tspan></text>
+<line x1="210.0" y1="170.0" x2="164.5" y2="248.8" stroke="#d9822b" stroke-width="1.4"/><polygon points="160.0,256.6 161.0,246.8 168.0,250.8" fill="#d9822b"/>
+<text x="142.8" y="272.2" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#d9822b" font-style="italic">V<tspan font-size="9" dy="4">BN</tspan></text>
+<line x1="210.0" y1="170.0" x2="164.5" y2="91.2" stroke="#2f6bff" stroke-width="1.4"/><polygon points="160.0,83.4 168.0,89.2 161.0,93.2" fill="#2f6bff"/>
+<text x="142.8" y="67.8" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-style="italic">V<tspan font-size="9" dy="4">CN</tspan></text>
+<line x1="210.0" y1="170.0" x2="352.0" y2="252.0" stroke="#1f9d55" stroke-width="2.6"/><polygon points="359.8,256.5 350.0,255.5 354.1,248.5" fill="#1f9d55"/>
+<text x="367.8" y="260.5" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-style="italic" font-weight="bold">V<tspan font-size="10" dy="4">AC</tspan></text>
+<line x1="210.0" y1="170.0" x2="210.0" y2="334.0" stroke="#0f9d9a" stroke-width="2.6"/><polygon points="210.0,343.0 205.9,334.0 214.1,334.0" fill="#0f9d9a"/>
+<text x="220.0" y="339.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#0f9d9a" font-style="italic" font-weight="bold">V<tspan font-size="10" dy="4">BC</tspan></text>
+<line x1="210.0" y1="170.0" x2="291.0" y2="266.5" stroke="#e5484d" stroke-width="2.6"/><polygon points="296.8,273.4 287.9,269.1 294.1,263.9" fill="#e5484d"/>
+<text x="274.3" y="283.4" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-style="italic" font-weight="bold">I<tspan font-size="9" dy="4">A</tspan></text>
+<line x1="210.0" y1="170.0" x2="85.9" y2="191.9" stroke="#d9822b" stroke-width="2.6"/><polygon points="77.1,193.4 85.2,187.9 86.6,195.9" fill="#d9822b"/>
+<text x="56.5" y="183.4" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#d9822b" font-style="italic" font-weight="bold">I<tspan font-size="9" dy="4">B</tspan></text>
+<path d="M 252.0 170.0 A 42.0 42.0 0 0 1 237.0 202.2" stroke="#8a8f98" stroke-width="1.4" fill="none"/>
+<text x="258.0" y="184.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8a8f98" font-style="italic">φ</text>
+<path d="M 307.0 226.0 A 112.0 112.0 0 0 1 282.0 255.8" stroke="#1f9d55" stroke-width="2.0" fill="none"/>
+<text x="318.0" y="298.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">φ − 30°</text>
+<path d="M 210.0 228.0 A 58.0 58.0 0 0 1 152.9 180.1" stroke="#0f9d9a" stroke-width="2.0" fill="none"/>
+<text x="160.0" y="236.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#0f9d9a">30° + φ</text>
+<text x="440.0" y="50.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="bold">lagging load, angle φ, sequence ABC</text>
+<text x="440.0" y="74.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">W<tspan font-size="9" dy="4">1</tspan><tspan dy="-4"> sees V</tspan><tspan font-size="9" dy="4">AC</tspan><tspan dy="-4"> and I</tspan><tspan font-size="9" dy="4">A</tspan><tspan dy="-4">:</tspan></text>
+<text x="440.0" y="98.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">angle between them = φ − 30°</text>
+<text x="440.0" y="122.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">W<tspan font-size="9" dy="4">1</tspan><tspan dy="-4"> = V</tspan><tspan font-size="9" dy="4">L</tspan><tspan dy="-4"> I</tspan><tspan font-size="9" dy="4">L</tspan><tspan dy="-4"> cos(30° − φ)</tspan></text>
+<text x="440.0" y="146.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor"></text>
+<text x="440.0" y="170.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#0f9d9a" font-weight="bold">W<tspan font-size="9" dy="4">2</tspan><tspan dy="-4"> sees V</tspan><tspan font-size="9" dy="4">BC</tspan><tspan dy="-4"> and I</tspan><tspan font-size="9" dy="4">B</tspan><tspan dy="-4">:</tspan></text>
+<text x="440.0" y="194.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#0f9d9a">angle between them = 30° + φ</text>
+<text x="440.0" y="218.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#0f9d9a" font-weight="bold">W<tspan font-size="9" dy="4">2</tspan><tspan dy="-4"> = V</tspan><tspan font-size="9" dy="4">L</tspan><tspan dy="-4"> I</tspan><tspan font-size="9" dy="4">L</tspan><tspan dy="-4"> cos(30° + φ)</tspan></text>
+<text x="440.0" y="242.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor"></text>
+<text x="440.0" y="266.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">(cos(φ − 30°) = cos(30° − φ))</text>
+</svg>
+', 11) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec11-balanced') AND cs.slug = 'main'), 'ec11-twowatt-graph', '<svg xmlns="http://www.w3.org/2000/svg" width="620" viewBox="0 0 620 330">
+<text x="536.0" y="189.7" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">φ</text>
+<line x1="60.0" y1="203.7" x2="530.0" y2="203.7" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="532.0,203.7 526.0,200.7 526.0,206.7" fill="currentColor"/>
+<line x1="60.0" y1="260.0" x2="60.0" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="60.0,20.0 57.0,26.0 63.0,26.0" fill="currentColor"/>
+<text x="66.0" y="22.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">reading as a multiple of VL IL</text>
+<rect x="366.7" y="30.0" width="153.3" height="230.0" rx="0" stroke="#e5484d" stroke-width="0" fill="#e5484d" fill-opacity="0.07"/>
+<polyline points="60.0,122.4 63.8,121.8 67.7,121.2 71.5,120.6 75.3,120.0 79.2,119.5 83.0,118.9 86.8,118.4 90.7,117.9 94.5,117.4 98.3,116.9 102.2,116.5 106.0,116.0 109.8,115.6 113.7,115.2 117.5,114.8 121.3,114.4 125.2,114.0 129.0,113.7 132.8,113.3 136.7,113.0 140.5,112.7 144.3,112.4 148.2,112.1 152.0,111.8 155.8,111.6 159.7,111.4 163.5,111.2 167.3,111.0 171.2,110.8 175.0,110.6 178.8,110.4 182.7,110.3 186.5,110.2 190.3,110.1 194.2,110.0 198.0,109.9 201.8,109.9 205.7,109.8 209.5,109.8 213.3,109.8 217.2,109.8 221.0,109.8 224.8,109.9 228.7,109.9 232.5,110.0 236.3,110.1 240.2,110.2 244.0,110.3 247.8,110.4 251.7,110.6 255.5,110.8 259.3,111.0 263.2,111.2 267.0,111.4 270.8,111.6 274.7,111.8 278.5,112.1 282.3,112.4 286.2,112.7 290.0,113.0 293.8,113.3 297.7,113.7 301.5,114.0 305.3,114.4 309.2,114.8 313.0,115.2 316.8,115.6 320.7,116.0 324.5,116.5 328.3,116.9 332.2,117.4 336.0,117.9 339.8,118.4 343.7,118.9 347.5,119.5 351.3,120.0 355.2,120.6 359.0,121.2 362.8,121.8 366.7,122.4 370.5,123.0 374.3,123.6 378.2,124.3 382.0,124.9 385.8,125.6 389.7,126.3 393.5,127.0 397.3,127.7 401.2,128.5 405.0,129.2 408.8,129.9 412.7,130.7 416.5,131.5 420.3,132.3 424.2,133.1 428.0,133.9 431.8,134.7 435.7,135.6 439.5,136.4 443.3,137.3 447.2,138.2 451.0,139.1 454.8,139.9 458.7,140.9 462.5,141.8 466.3,142.7 470.2,143.6 474.0,144.6 477.8,145.6 481.7,146.5 485.5,147.5 489.3,148.5 493.2,149.5 497.0,150.5 500.8,151.5 504.7,152.5 508.5,153.6 512.3,154.6 516.2,155.7 520.0,156.7" fill="none" stroke="#1f9d55" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="60.0,122.4 63.8,123.0 67.7,123.6 71.5,124.3 75.3,124.9 79.2,125.6 83.0,126.3 86.8,127.0 90.7,127.7 94.5,128.5 98.3,129.2 102.2,129.9 106.0,130.7 109.8,131.5 113.7,132.3 117.5,133.1 121.3,133.9 125.2,134.7 129.0,135.6 132.8,136.4 136.7,137.3 140.5,138.2 144.3,139.1 148.2,139.9 152.0,140.9 155.8,141.8 159.7,142.7 163.5,143.6 167.3,144.6 171.2,145.6 175.0,146.5 178.8,147.5 182.7,148.5 186.5,149.5 190.3,150.5 194.2,151.5 198.0,152.5 201.8,153.6 205.7,154.6 209.5,155.7 213.3,156.7 217.2,157.8 221.0,158.9 224.8,160.0 228.7,161.1 232.5,162.2 236.3,163.3 240.2,164.4 244.0,165.5 247.8,166.6 251.7,167.7 255.5,168.9 259.3,170.0 263.2,171.2 267.0,172.3 270.8,173.5 274.7,174.7 278.5,175.8 282.3,177.0 286.2,178.2 290.0,179.4 293.8,180.6 297.7,181.8 301.5,183.0 305.3,184.2 309.2,185.4 313.0,186.6 316.8,187.8 320.7,189.0 324.5,190.2 328.3,191.4 332.2,192.6 336.0,193.9 339.8,195.1 343.7,196.3 347.5,197.5 351.3,198.8 355.2,200.0 359.0,201.2 362.8,202.4 366.7,203.7 370.5,204.9 374.3,206.1 378.2,207.4 382.0,208.6 385.8,209.8 389.7,211.0 393.5,212.3 397.3,213.5 401.2,214.7 405.0,215.9 408.8,217.1 412.7,218.4 416.5,219.6 420.3,220.8 424.2,222.0 428.0,223.2 431.8,224.4 435.7,225.6 439.5,226.8 443.3,228.0 447.2,229.2 451.0,230.3 454.8,231.5 458.7,232.7 462.5,233.8 466.3,235.0 470.2,236.2 474.0,237.3 477.8,238.5 481.7,239.6 485.5,240.7 489.3,241.9 493.2,243.0 497.0,244.1 500.8,245.2 504.7,246.3 508.5,247.4 512.3,248.5 516.2,249.5 520.0,250.6" fill="none" stroke="#0f9d9a" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="60.0,41.1 63.8,41.1 67.7,41.1 71.5,41.2 75.3,41.3 79.2,41.4 83.0,41.6 86.8,41.8 90.7,42.0 94.5,42.2 98.3,42.5 102.2,42.8 106.0,43.1 109.8,43.4 113.7,43.8 117.5,44.2 121.3,44.6 125.2,45.1 129.0,45.6 132.8,46.1 136.7,46.6 140.5,47.2 144.3,47.8 148.2,48.4 152.0,49.0 155.8,49.7 159.7,50.4 163.5,51.1 167.3,51.9 171.2,52.6 175.0,53.5 178.8,54.3 182.7,55.1 186.5,56.0 190.3,56.9 194.2,57.8 198.0,58.8 201.8,59.8 205.7,60.8 209.5,61.8 213.3,62.9 217.2,63.9 221.0,65.0 224.8,66.2 228.7,67.3 232.5,68.5 236.3,69.7 240.2,70.9 244.0,72.1 247.8,73.4 251.7,74.7 255.5,76.0 259.3,77.3 263.2,78.7 267.0,80.0 270.8,81.4 274.7,82.8 278.5,84.3 282.3,85.7 286.2,87.2 290.0,88.7 293.8,90.2 297.7,91.7 301.5,93.3 305.3,94.9 309.2,96.5 313.0,98.1 316.8,99.7 320.7,101.3 324.5,103.0 328.3,104.7 332.2,106.4 336.0,108.1 339.8,109.8 343.7,111.6 347.5,113.3 351.3,115.1 355.2,116.9 359.0,118.7 362.8,120.5 366.7,122.4 370.5,124.2 374.3,126.1 378.2,128.0 382.0,129.9 385.8,131.8 389.7,133.7 393.5,135.6 397.3,137.5 401.2,139.5 405.0,141.4 408.8,143.4 412.7,145.4 416.5,147.4 420.3,149.4 424.2,151.4 428.0,153.4 431.8,155.5 435.7,157.5 439.5,159.5 443.3,161.6 447.2,163.6 451.0,165.7 454.8,167.8 458.7,169.9 462.5,172.0 466.3,174.0 470.2,176.1 474.0,178.2 477.8,180.3 481.7,182.4 485.5,184.6 489.3,186.7 493.2,188.8 497.0,190.9 500.8,193.0 504.7,195.2 508.5,197.3 512.3,199.4 516.2,201.5 520.0,203.7" fill="none" stroke="#8e4ec6" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<text x="75.3" y="76.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">W<tspan font-size="9" dy="4">1</tspan><tspan dy="-4"> + W</tspan><tspan font-size="9" dy="4">2</tspan><tspan dy="-4"> = √3 cos φ</tspan></text>
+<text x="438.2" y="116.1" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">W<tspan font-size="9" dy="4">1</tspan></text>
+<text x="244.0" y="180.2" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#0f9d9a" font-weight="bold">W<tspan font-size="9" dy="4">2</tspan></text>
+<line x1="60.0" y1="200.7" x2="60.0" y2="206.7" stroke="currentColor" stroke-width="1.6"/>
+<text x="60.0" y="274.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0°</text>
+<text x="60.0" y="290.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">pf 1</text>
+<line x1="213.3" y1="200.7" x2="213.3" y2="206.7" stroke="currentColor" stroke-width="1.6"/>
+<text x="213.3" y="274.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">30°</text>
+<text x="213.3" y="290.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">pf 0.866</text>
+<line x1="366.7" y1="200.7" x2="366.7" y2="206.7" stroke="currentColor" stroke-width="1.6"/>
+<text x="366.7" y="274.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">60°</text>
+<text x="366.7" y="290.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">pf 0.5</text>
+<line x1="520.0" y1="200.7" x2="520.0" y2="206.7" stroke="currentColor" stroke-width="1.6"/>
+<text x="520.0" y="274.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">90°</text>
+<text x="520.0" y="290.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">pf 0</text>
+<line x1="57.0" y1="156.7" x2="63.0" y2="156.7" stroke="currentColor" stroke-width="1.6"/>
+<text x="54.0" y="156.7" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">0.5</text>
+<line x1="57.0" y1="109.8" x2="63.0" y2="109.8" stroke="currentColor" stroke-width="1.6"/>
+<text x="54.0" y="109.8" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="57.0" y1="62.9" x2="63.0" y2="62.9" stroke="currentColor" stroke-width="1.6"/>
+<text x="54.0" y="62.9" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">1.5</text>
+<text x="54.0" y="250.6" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">−0.5</text>
+<line x1="213.3" y1="109.8" x2="213.3" y2="156.7" stroke="#8a8f98" stroke-width="1.2" stroke-dasharray="3 3"/>
+<circle cx="213.3" cy="109.8" r="4" fill="#1f9d55"/><circle cx="213.3" cy="156.7" r="4" fill="#0f9d9a"/>
+<text x="219.3" y="136.1" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">2 : 1</text>
+<circle cx="366.7" cy="203.7" r="5" fill="#e5484d"/>
+<text x="372.7" y="189.7" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">W2 = 0</text>
+<text x="443.3" y="53.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">W2 negative</text>
+<text x="443.3" y="69.5" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">(pf below 0.5)</text>
+</svg>
+', 12) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec11-unbalanced'), 1, 'Unbalanced and polyphase systems', '## When the three phases are not equal
 
-## Unbalanced loads
+In topic 1 every phase of the load was the same, so we could solve one phase and copy the answer to the other two. Real loads are often not like that. In a housing colony, one phase may feed a street full of air conditioners while another feeds a few lights. The supply is still balanced (the generator makes three equal voltages, 120° apart), but the **load is unbalanced**: the three impedances $Z_A$, $Z_B$, $Z_C$ are not equal.
 
-When the three load impedances are not equal, per-phase shortcuts fail.
+Then the neat $\sqrt3$ shortcuts break, and "solve one phase" no longer works. What still works is the plain old toolkit of Chapters 2 and 3: **Kirchhoff''s laws, applied to each phase**. This lesson shows how, case by case.
 
-```remember
-- **Four-wire star (with neutral):** each phase is independent: $I_a = V_{an}/Z_a$ etc.; the neutral carries $I_n = I_a + I_b + I_c$.
-- **Three-wire star (no neutral):** the load star point floats. Find the **neutral shift voltage** (Millman''s theorem):
-$$V_{n''n} = \frac{V_{an}Y_a + V_{bn}Y_b + V_{cn}Y_c}{Y_a + Y_b + Y_c}$$
-Then $V_{an''} = V_{an} - V_{n''n}$, etc. The shift is zero only if $V_{an}Y_a + V_{bn}Y_b + V_{cn}Y_c = 0$.
-- **Delta loads:** each phase still sees its line voltage: $I_{ab} = V_{ab}/Z_{ab}$; line currents by KCL.
+![A balanced star source feeding an unbalanced star load; the neutral wire between N and N'' may be present (4-wire) or absent (3-wire)](fig:ec11-star-star)
+
+Look at the picture. The source star point is N. The load star point is N''. Everything depends on **one question: is there a neutral wire joining N and N''?**
+
+## Unbalanced star with a neutral wire (four-wire)
+
+The neutral wire is like a fat water pipe joining the bottoms of three tanks: it holds both points at the **same level**. With N'' tied to N, the voltage across each load phase is exactly the source phase voltage, whatever the loads are. So each phase is a separate little circuit:
+
+$$I_A = \frac{V_{AN}}{Z_A}, \qquad I_B = \frac{V_{BN}}{Z_B}, \qquad I_C = \frac{V_{CN}}{Z_C}$$
+
+The three currents are no longer equal, so they no longer add to zero. KCL at N'' says the difference must go somewhere, and it goes **back along the neutral wire**:
+
+```formula
+**Unbalanced star, four-wire:**
+$$I_A = \frac{V_{AN}}{Z_A},\quad I_B = \frac{V_{BN}}{Z_B},\quad I_C = \frac{V_{CN}}{Z_C}, \qquad I_N = I_A + I_B + I_C \ \ (\text{as phasors})$$
+Each phase works on its own; the neutral carries the phasor sum (often called $I_N = I_R + I_Y + I_B$).
 ```
 
-```example Neutral shift
+**Add as phasors, not as numbers.** The neutral current is the gap left when you put the three current arrows head to tail. For a balanced load the arrows close a triangle and the gap is zero. For an unbalanced load a gap is left, and that gap is $I_N$.
+
+![Three unequal current arrows put head to tail do not close; the gap, drawn in green, is the neutral current](fig:ec11-neutral-current)
+
+```example Neutral current of a four-wire load
 :::given
-Phase voltages 100 V (ABC); $Z_a = 10$ Ω, $Z_b = 10$ Ω, $Z_c = \infty$ (phase c open), no neutral.
+Phase voltage $\given{230\ \text{V}}$, sequence ABC, resistive loads $\given{Z_A = 23\ \Omega}$, $\given{Z_B = 46\ \Omega}$, $\given{Z_C = 23\ \Omega}$, with neutral.
 :::find
-Voltage across $Z_a$.
-:::step With c open, $Z_a$ and $Z_b$ are in series across $V_{ab}$
-$|V_{ab}| = 173.2$ V
-:::step Equal impedances share it equally
-$86.6$ V each
+The three line currents and the neutral current.
+:::step $I_A = 230\angle0^\circ/23$
+$10\angle0^\circ = 10 + j0$ A
+:::step $I_B = 230\angle-120^\circ/46$
+$5\angle-120^\circ = 5(-0.5 - j0.866) = -2.5 - j4.33$ A
+:::step $I_C = 230\angle120^\circ/23$
+$10\angle120^\circ = 10(-0.5 + j0.866) = -5 + j8.66$ A
+:::step Add the real parts
+$10 - 2.5 - 5 = 2.5$
+:::step Add the $j$ parts
+$0 - 4.33 + 8.66 = 4.33$
+:::step $I_N = 2.5 + j4.33$; size $\sqrt{2.5^2 + 4.33^2} = \sqrt{6.25 + 18.75}$
+$\sqrt{25} = 5$ A
+:::step Angle $\tan^{-1}(4.33/2.5)$
+$60^\circ$
 :::answer
-**86.6 V** (not 100 V): the load star point has shifted.
+$I_A = 10$ A, $I_B = 5$ A, $I_C = 10$ A, and $\ans{I_N = 5\angle60^\circ\ \text{A}}$.
+Sense check: if phase B also took 10 A, the load would be balanced and $I_N = 0$. Phase B is "short" by 5 A, and the neutral carries exactly 5 A, pointing opposite to the missing 5 A ($-5\angle-120^\circ = 5\angle60^\circ$) ✓. Adding plain numbers ($10 + 5 + 10 = 25$ A) is the classic mistake.
+```
+
+Notice: with the neutral present, a fault in one phase (an open circuit, say) only kills that phase. The other two keep their normal 230 V. That is why house supplies are always four-wire.
+
+## Unbalanced star without a neutral (three-wire): the neutral shift
+
+Now take the neutral wire away. The load star point N'' is no longer held to N. It is **free to float**, like a knot tied in three rubber bands pulled by three people: it settles wherever the pulls balance. The load star point settles where the three load currents add to zero, because KCL at N'' now reads
+
+$$I_A + I_B + I_C = 0 \qquad (\text{nothing can leave N'' except along the three lines})$$
+
+The voltage between the two star points, $V_{N''N}$, is called the **neutral shift voltage** (or neutral displacement). Let us find it.
+
+### Deriving the neutral shift (Millman''s theorem)
+
+Write each load voltage as "source phase voltage minus the shift". Going from A through the load to N'', and comparing with N:
+
+$$V_{AN''} = V_{AN} - V_{N''N}$$
+
+and the same for B and C. It helps to use the **admittance** $Y = 1/Z$ (unit siemens, S; for example $Z = 10\ \Omega$ gives $Y = 0.1$ S), because then current = voltage × admittance with no division. The three load currents are
+
+$$I_A = (V_{AN} - V_{N''N})Y_A, \quad I_B = (V_{BN} - V_{N''N})Y_B, \quad I_C = (V_{CN} - V_{N''N})Y_C$$
+
+Put them into KCL at N'' ($I_A + I_B + I_C = 0$):
+
+$$V_{AN}Y_A + V_{BN}Y_B + V_{CN}Y_C - V_{N''N}(Y_A + Y_B + Y_C) = 0$$
+
+Move the last term to the other side and divide:
+
+```formula
+**Neutral shift voltage (three-wire star load, no neutral):**
+$$V_{N''N} = \frac{V_{AN}Y_A + V_{BN}Y_B + V_{CN}Y_C}{Y_A + Y_B + Y_C}$$
+Then each load voltage is $V_{AN''} = V_{AN} - V_{N''N}$ (and the same for B, C), and $I_A = V_{AN''}Y_A$, and so on.
+This is **Millman''s theorem**: the voltage of a common point is the admittance-weighted average of the voltages feeding it.
+```
+
+**What the formula says in words.** $V_{N''N}$ is a weighted average of the three source phase voltages. The weights are the admittances. A **heavy** phase (small $Z$, big $Y$) has a big weight, so it **pulls the star point towards itself**. Pulled closer, that heavy phase gets **less** voltage, and the light phases get **more**. This is why, when a neutral breaks in a building, lights on lightly loaded phases suddenly glow too brightly and may burn out.
+
+**Check with a balanced load.** All $Y$ equal: the top becomes $Y(V_{AN} + V_{BN} + V_{CN}) = Y\times0 = 0$. No shift, as expected.
+
+![Without a neutral the load star point N'' moves away from N, towards the heavy phase A: phase A gets 75 V, phases B and C get 114.6 V each](fig:ec11-neutral-shift)
+
+```example Neutral shift with one heavy phase
+:::given
+Phase voltage $\given{100\ \text{V}}$, sequence ABC, no neutral. Resistive load $\given{Z_A = 10\ \Omega}$, $\given{Z_B = Z_C = 20\ \Omega}$.
+:::find
+$\find{V_{N''N}}$ and the voltage across each load phase.
+:::step Admittances $Y = 1/Z$
+$Y_A = 0.1$ S, $Y_B = Y_C = 0.05$ S
+:::step Top, phase A: $100\angle0^\circ\times0.1$
+$10$
+:::step Top, phases B and C together: $0.05\times100(1\angle-120^\circ + 1\angle120^\circ)$
+$5\times(-0.5 - 0.5) = -5$ (the $j$ parts cancel)
+:::step Whole top
+$10 - 5 = 5$
+:::step Bottom: $0.1 + 0.05 + 0.05$
+$0.2$ S
+:::step $V_{N''N} = 5/0.2$
+$25\angle0^\circ$ V
+:::step $V_{AN''} = 100 - 25$
+$75$ V
+:::step $V_{BN''} = 100\angle-120^\circ - 25 = (-50 - j86.6) - 25$
+$-75 - j86.6$
+:::step Size: $\sqrt{75^2 + 86.6^2} = \sqrt{5625 + 7500}$
+$\sqrt{13125} = 114.6$ V
+:::answer
+$\ans{V_{N''N} = 25\ \text{V}}$; the heavy phase A gets $\ans{75\ \text{V}}$, phases B and C get $\ans{114.6\ \text{V}}$ each (C by the same working with $+j86.6$).
+Sense check by KCL: $I_A = 75/10 = 7.5$ A; $I_B = (-75 - j86.6)/20 = -3.75 - j4.33$; $I_C = -3.75 + j4.33$. Sum: $7.5 - 3.75 - 3.75 = 0$ and $-4.33 + 4.33 = 0$ ✓.
+```
+
+### A special case: one phase open, no neutral
+
+If phase C opens, $Z_C = \infty$, so $Y_C = 0$. Now no current can flow in C, so $Z_A$ and $Z_B$ are simply **in series across the line voltage** $V_{AB}$. That is the quickest way to think about it.
+
+![With phase C open and Z_A = Z_B, the star point N'' slides to the middle of line AB: each load gets 86.6 V, and the open gap in phase C sees 150 V](fig:ec11-open-phase)
+
+```example One phase open, no neutral
+:::given
+Phase voltage $\given{100\ \text{V}}$ (ABC); $\given{Z_A = Z_B = 10\ \Omega}$; $\given{Z_C = \infty}$ (phase C open); no neutral.
+:::find
+The voltage across $Z_A$, and the voltage across the open gap in phase C.
+:::step With C open, $Z_A$ and $Z_B$ are in series across the line voltage
+$|V_{AB}| = \sqrt3\times100 = 173.2$ V
+:::step Equal impedances share it equally
+$173.2/2 = 86.6$ V each
+:::step The same by Millman: $V_{N''N} = \dfrac{0.1(100 + 100\angle-120^\circ)}{0.1 + 0.1}$
+$\dfrac{100 + (-50 - j86.6)}{2} = 25 - j43.3$ V
+:::step $V_{AN''} = 100 - (25 - j43.3) = 75 + j43.3$; size $\sqrt{5625 + 1875}$
+$\sqrt{7500} = 86.6$ V ✓
+:::step Gap in C: $V_{CN''} = (-50 + j86.6) - (25 - j43.3)$
+$-75 + j129.9$
+:::step Size $\sqrt{75^2 + 129.9^2} = \sqrt{5625 + 16875}$
+$\sqrt{22500} = 150$ V
+:::answer
+$\ans{86.6\ \text{V}}$ across $Z_A$ (not 100 V: the star point has shifted to the middle of line AB). The open gap sees $\ans{150\ \text{V}}$, which is $1.5$ times the phase voltage.
+With a neutral, $Z_A$ would still get its full 100 V.
+```
+
+### When is there no shift even though the load is unbalanced?
+
+$V_{N''N} = 0$ whenever the **top** of Millman''s formula is zero:
+
+$$V_{AN}Y_A + V_{BN}Y_B + V_{CN}Y_C = 0$$
+
+In words: the three currents that would flow if N'' sat at N must already add to zero. A balanced load is one way, but special unequal loads can do it too. Then you could join N to N'' and no current would flow in the wire.
+
+```example Choosing Z_C for zero neutral shift
+:::given
+Supply phase voltage $V$ (ABC). $\given{Z_A = 20\ \Omega}$, $\given{Z_B = 40\angle60^\circ\ \Omega}$, no neutral.
+:::find
+$\find{Z_C}$ so that $V_{N''N} = 0$.
+:::step Take $V_{AN} = V\angle0^\circ$. $Y_A = 1/20$
+$0.05$ S, so $V_{AN}Y_A = 0.05V$
+:::step $Y_B = 1/(40\angle60^\circ)$
+$0.025\angle-60^\circ$ S
+:::step $V_{BN}Y_B$: multiply sizes, add angles $-120^\circ + (-60^\circ)$
+$0.025V\angle-180^\circ = -0.025V$
+:::step First two terms together
+$0.05V - 0.025V = 0.025V$
+:::step Need the third term to cancel this
+$V_{CN}Y_C = -0.025V = 0.025V\angle180^\circ$
+:::step $V_{CN} = V\angle120^\circ$, so $Y_C = 0.025\angle(180^\circ - 120^\circ)$
+$Y_C = 0.025\angle60^\circ$ S
+:::step $Z_C = 1/Y_C$
+$40\angle-60^\circ\ \Omega$
+:::answer
+$\ans{Z_C = 40\angle-60^\circ\ \Omega}$ (a capacitive load).
+Trap: guessing $Z_C = Z_B$. Equal $Z_B$ and $Z_C$ with a different $Z_A$ always shifts the neutral.
+```
+
+## Unbalanced delta load
+
+A delta has no star point, so there is **nothing to shift**. Each load still sits straight across two lines and gets the full line voltage, whatever the other two loads are. So:
+
+1. Phase currents directly: $I_{AB} = V_{AB}/Z_{AB}$, $I_{BC} = V_{BC}/Z_{BC}$, $I_{CA} = V_{CA}/Z_{CA}$.
+2. Line currents by KCL at each corner, exactly as in topic 1: $I_A = I_{AB} - I_{CA}$, $I_B = I_{BC} - I_{AB}$, $I_C = I_{CA} - I_{BC}$.
+3. The line currents are now unequal and the $\sqrt3$ rule fails, but they **still add to zero** (three wires, KCL), so this check always works.
+4. Power: add the three phase powers, $I_{AB}^2R_{AB} + I_{BC}^2R_{BC} + I_{CA}^2R_{CA}$.
+
+![The delta load again: each phase current comes from its own line voltage, and each line current is a difference of two phase currents](fig:ec11-delta-circuit)
+
+```example An open-delta load
+:::given
+Line voltage $\given{100\ \text{V}}$, sequence ABC: $V_{AB} = 100\angle0^\circ$, $V_{BC} = 100\angle-120^\circ$, $V_{CA} = 100\angle120^\circ$. Loads $\given{Z_{AB} = Z_{BC} = 10\ \Omega}$; side CA is **open**.
+:::find
+The three line currents.
+:::step $I_{AB} = 100\angle0^\circ/10$
+$10 + j0$ A
+:::step $I_{BC} = 100\angle-120^\circ/10$
+$10\angle-120^\circ = -5 - j8.66$ A
+:::step Side CA open
+$I_{CA} = 0$
+:::step $I_A = I_{AB} - I_{CA}$
+$10$ A
+:::step $I_B = I_{BC} - I_{AB} = (-5 - j8.66) - 10$
+$-15 - j8.66$; size $\sqrt{225 + 75} = \sqrt{300} = 17.32$ A
+:::step $I_C = I_{CA} - I_{BC} = 0 - (-5 - j8.66)$
+$5 + j8.66$; size 10 A
+:::answer
+$\ans{I_A = 10\ \text{A}}$, $\ans{I_B = 17.3\ \text{A}}$, $\ans{I_C = 10\ \text{A}}$. Line B feeds both loads, so it carries the most.
+Sense check: $10 + (-15 - j8.66) + (5 + j8.66) = 0$ ✓ (KCL).
+```
+
+For an unbalanced load, the **two-wattmeter method still gives the total power** (Blondel''s proof in topic 1 never assumed balance). But the formula $\tan\phi = \sqrt3(W_1 - W_2)/(W_1 + W_2)$ is meaningless here, because the three phases do not share one angle $\phi$.
+
+## Phase-sequence indicators
+
+Before connecting a motor, or before joining two supplies, an electrician must know the sequence. A **phase-sequence indicator** tells it. There are two kinds.
+
+**1. Rotating type.** A tiny three-phase induction motor: three coils feed a rotating field that drags a light disc round. The disc turns one way for ABC and the other way for ACB. It works on the same rotating-field idea as any induction motor.
+
+**2. Static type (two lamps and a capacitor).** This one is a neat use of the neutral shift. Connect a star of three branches with **no neutral**: a capacitor $C$ on line A, and two identical lamps (resistance $R$ each) on lines B and C. Choose $C$ so that its reactance $X_C = 1/(\omega C)$ equals $R$.
+
+![Static phase-sequence indicator: a capacitor on A and lamps on B and C, star point floating; the star point moves towards C, so the lamp on B glows brightly and the lamp on C is dim](fig:ec11-seq-indicator)
+
+**Why one lamp is brighter.** The load is unbalanced (one branch is a capacitor), so the floating star point shifts. Where to? Millman tells us. In units of $V_{ph}$, with $V_{AN} = 1\angle0^\circ$:
+- the capacitor''s admittance is $Y_A = j\omega C = j/X_C = j/R$ (a capacitor''s current leads its voltage by 90°, hence the $j$);
+- each lamp: $Y_B = Y_C = 1/R$.
+
+$$V_{N''N} = \frac{j\cdot1 + 1\angle-120^\circ + 1\angle120^\circ}{j + 1 + 1} = \frac{j - 1}{2 + j}$$
+
+(The $1/R$ cancels from top and bottom, and $1\angle-120^\circ + 1\angle120^\circ = -1$.) To divide, multiply top and bottom by $2 - j$:
+
+$$\frac{(-1 + j)(2 - j)}{(2 + j)(2 - j)} = \frac{-2 + j + 2j - j^2}{4 + 1} = \frac{-2 + 3j + 1}{5} = -0.2 + j0.6$$
+
+The star point moves up and to the left, **towards corner C**. So the lamp on C gets a small voltage, and the lamp on B a big one.
+
+```example Lamp voltages in the static indicator
+:::given
+$\given{V_{ph} = 100\ \text{V}}$, sequence ABC; capacitor on A with $X_C = R$; lamps of resistance $R$ on B and C. So $V_{N''N} = 100(-0.2 + j0.6) = -20 + j60$ V.
+:::find
+The voltage across each lamp.
+:::step $V_{BN} = 100\angle-120^\circ$
+$-50 - j86.6$
+:::step $V_{BN''} = V_{BN} - V_{N''N} = (-50 - j86.6) - (-20 + j60)$
+$-30 - j146.6$
+:::step Size $\sqrt{30^2 + 146.6^2} = \sqrt{900 + 21492}$
+$\sqrt{22392} = 149.6$ V
+:::step $V_{CN} = 100\angle120^\circ$
+$-50 + j86.6$
+:::step $V_{CN''} = (-50 + j86.6) - (-20 + j60)$
+$-30 + j26.6$
+:::step Size $\sqrt{900 + 708}$
+$\sqrt{1608} = 40.1$ V
+:::answer
+Lamp on B: $\ans{149.6\ \text{V}}$ (bright). Lamp on C: $\ans{40.1\ \text{V}}$ (dim). Ratio about 3.7 : 1, easy to see.
+**Rule:** with the capacitor on A, the **bright lamp is on the phase that comes next after A**. If B is bright, the sequence is ABC; if C is bright, it is ACB.
 ```
 
 ## Polyphase systems in general
 
+Three is not the only number of phases. Rectifier transformers often use **six** phases; old supplies sometimes used **two**. An $n$-phase balanced system has $n$ equal voltages spread evenly round the circle, **$360^\circ/n$** apart.
+
+**Line voltage of an $n$-phase star.** The line voltage between two neighbouring phases is the difference of two arrows of length $V_{ph}$ that are $360^\circ/n$ apart. In a picture it is the **chord** joining their tips. Cut that isosceles triangle in half: each half is a right-angled triangle with hypotenuse $V_{ph}$ and half-angle $180^\circ/n$, so half the chord is $V_{ph}\sin(180^\circ/n)$.
+
+![Line voltage of an n-phase star is the chord between neighbouring phasor tips: √3 times the phase voltage for 3 phases, equal to it for 6 phases](fig:ec11-n-phase)
+
 ```formula
-An $n$-phase balanced system has $n$ voltages displaced by $360^\circ/n$ (except **two-phase**, which uses 90°).
-Balanced two-phase currents: $I_m\sin\omega t$ and $I_m\cos\omega t$ — 90° apart.
+**$n$-phase balanced star:**
+$$\text{phase spacing} = \frac{360^\circ}{n}, \qquad V_L = 2V_{ph}\sin\frac{180^\circ}{n}$$
+Check: $n = 3$ gives $2\sin60^\circ = \sqrt3$ ✓. $n = 6$ gives $2\sin30^\circ = 1$, so $V_L = V_{ph}$.
+**Exception, two-phase:** the two voltages are **90°** apart (not 180°).
 ```
 
-```example Two-phase three-wire power
+```example A six-phase star
 :::given
-Phase a: $v = 220\sin\omega t$, $i = 10\sin\omega t$. Phase b: $v = 220\cos\omega t$, $i = 10\cos\omega t$.
+Six-phase balanced star, $\given{V_{ph} = 100\ \text{V}}$.
 :::find
-Total instantaneous power.
-:::step $p = 2200\sin^2\omega t + 2200\cos^2\omega t$
-$2200(\sin^2 + \cos^2)$
+The voltage between neighbouring lines.
+:::step Spacing $360^\circ/6$
+$60^\circ$
+:::step $V_L = 2\times100\times\sin(180^\circ/6) = 200\sin30^\circ$
+$200\times0.5 = 100$ V
 :::answer
-**2200 W, constant** — a balanced polyphase system gives smooth power.
+$\ans{V_L = 100\ \text{V}}$, the same as the phase voltage. Sense check: neighbouring tips and the centre form an equilateral triangle (60° at the centre, two equal sides), so all three sides are equal ✓.
 ```
 
-## Power measurement summary
+### Why two-phase uses 90°, not 180°
+
+If we used the rule $360^\circ/2 = 180^\circ$, the two voltages would be exact opposites, $+v$ and $-v$. That is just one single-phase voltage with a centre tap: it cannot make a rotating field, and its power still pulses. So the **two-phase system is taken as half of a four-phase system**: two voltages **90° apart**.
+
+$$v_a = V_m\sin\omega t, \qquad v_b = V_m\sin(\omega t - 90^\circ) \ \text{ or } \ V_m\cos\omega t \ (\text{the other sequence})$$
+
+![Two-phase system: two equal waves 90 degrees apart; in a three-wire system the common wire carries the phasor sum, √2 times one phase current](fig:ec11-two-phase)
+
+```definition
+A **balanced two-phase** system has two voltages (or currents) of **equal size**, **90° apart**, for example $I_m\sin\omega t$ and $I_m\cos\omega t$.
+A **two-phase three-wire** system shares one wire as a common return for both phases.
+```
+
+**Power is constant here too.** For a balanced two-phase load at unity pf, $p = V_mI_m\sin^2\omega t + V_mI_m\cos^2\omega t = V_mI_m(\sin^2\omega t + \cos^2\omega t) = V_mI_m$, a constant. (With a load angle the same thing happens: the two pulsing parts are 180° apart at double frequency and cancel.) So two-phase, like three-phase, gives smooth power.
+
+**The common wire of a three-wire system** carries both phase currents together. They are equal and 90° apart, so their phasor sum is the diagonal of a square: $\sqrt2I$. In the same way, the voltage between the two outer wires is $\sqrt2V_{ph}$.
+
+```example Total power of a two-phase system
+:::given
+Phase a: $v_a = 100\sin\omega t$ V, $i_a = 4\sin\omega t$ A. Phase b: $v_b = 100\cos\omega t$ V, $i_b = 4\cos\omega t$ A.
+:::find
+The total instantaneous power from source to load.
+:::step $p = v_ai_a + v_bi_b$
+$400\sin^2\omega t + 400\cos^2\omega t$
+:::step Take 400 out
+$400(\sin^2\omega t + \cos^2\omega t)$
+:::step $\sin^2 + \cos^2 = 1$
+$400$ W
+:::answer
+$\ans{p = 400\ \text{W}}$, **constant**. Each phase alone pulses between 0 and 400 W; together they never move.
+Trap: looking at one phase only ($400\sin^2\omega t$) and calling that the answer.
+```
+
+```example When are two-phase currents balanced?
+:::given
+$i_1 = I_m\sin(\omega t - 20^\circ)$ and $i_2 = I_m\cos(\omega t - \phi_2)$.
+:::find
+$\phi_2$ for a balanced two-phase set.
+:::step Write $i_2$ as a sine: $\cos\theta = \sin(\theta + 90^\circ)$
+$i_2 = I_m\sin(\omega t - \phi_2 + 90^\circ)$
+:::step Phase of $i_2$ minus phase of $i_1$
+$(-\phi_2 + 90^\circ) - (-20^\circ) = 110^\circ - \phi_2$
+:::step Balanced two-phase needs exactly 90°
+$110^\circ - \phi_2 = 90^\circ$
+:::step So
+$\phi_2 = 20^\circ$
+:::answer
+$\ans{\phi_2 = 20^\circ}$, the same angle as in $i_1$. In general $I_m\sin(\omega t - \phi_1)$ and $I_m\cos(\omega t - \phi_2)$ are balanced when $\phi_1 = \phi_2$.
+Trap: thinking "balanced" means 120° apart. That is for three-phase.
+```
+
+```example Current in the common wire
+:::given
+Balanced two-phase three-wire system, each phase current $\given{10\ \text{A}}$.
+:::find
+The current in the common wire.
+:::step Two equal currents 90° apart: sum $= \sqrt{10^2 + 10^2}$
+$\sqrt{200}$
+:::step Work it out
+$14.14$ A
+:::answer
+$\ans{14.1\ \text{A}}$ ($\sqrt2$ times a phase current), so the common wire must be thicker than the other two.
+```
+
+## How many wattmeters? (Blondel''s theorem)
+
+In topic 1 we proved that two meters measure the power of any 3-wire load. The same trick works for any number of wires. Pick one wire as the common point for all pressure coils. Its current is minus the sum of all the others (KCL), so when you write the total power, the common wire''s term drops out, exactly as $i_C$ did before. One meter is left for each of the other wires.
+
+```formula
+**Blondel''s theorem:** the total power of a system with $n$ wires (any load, balanced or not) is measured by **$n - 1$ wattmeters**, each with its current coil in one wire and its pressure coil from that wire to a common wire.
+```
 
 | System | Wattmeters needed |
 |---|---|
 | 3-phase, 4-wire (any load) | 3 |
-| 3-phase, 3-wire (any load) | 2 (Blondel''s theorem: $n - 1$ for $n$ wires) |
-| Balanced 3-phase (with neutral available) | 1 (× 3) |
+| 3-phase, 3-wire (any load) | 2 (two-wattmeter method) |
+| Balanced 3-phase (neutral or a star point available) | 1 (reading × 3) |
+
+For a balanced load, one meter between a line and the neutral reads one phase''s power, so the total is 3 times the reading. If there is no neutral, an **artificial star** of three equal resistors gives a star point to connect the pressure coil to.
+
+```example Minimum number of meters
+:::given
+A three-phase, four-wire, unbalanced load.
+:::find
+The minimum number of wattmeters to measure its total power.
+:::step Count the wires
+$n = 4$
+:::step Blondel: $n - 1$
+$4 - 1 = 3$
+:::answer
+$\ans{3}$ wattmeters. Two are not enough here: with a neutral, $i_A + i_B + i_C$ is not zero (it equals $i_N$), so the $i_C$ term no longer drops out.
+```
 
 ## How the exam asks it
 
 ```remember
-- Unbalanced star with neutral: each phase is separate; $I_N = I_R + I_Y + I_B$.
-- Without neutral: find the neutral shift voltage first.
-- Wattmeters needed $= $ wires $- 1$ (Blondel).
+- Unbalanced star **with** neutral: each phase is separate, $I_A = V_{AN}/Z_A$; $I_N = I_A + I_B + I_C$ as **phasors**.
+- Unbalanced star **without** neutral: the star point shifts. $V_{N''N} = \dfrac{\sum V_{kN}Y_k}{\sum Y_k}$ (Millman). Load voltage $V_{AN''} = V_{AN} - V_{N''N}$.
+- The heavy phase (small $Z$) pulls N'' towards itself and gets **less** voltage; the light phases get **more**.
+- One phase open, no neutral, other two equal: each gets $\sqrt3V_{ph}/2 = 0.866V_{ph}$; the open gap sees $1.5V_{ph}$.
+- No shift when $\sum V_{kN}Y_k = 0$ (balanced load, or special unequal loads).
+- Unbalanced delta: each phase gets its line voltage; line currents by KCL; they still add to zero.
+- Static sequence indicator (C on A, lamps on B, C, $X_C = R$): the lamp on the phase **after** A is bright (1.5 $V_{ph}$), the other dim (0.4 $V_{ph}$).
+- $n$-phase: spacing $360^\circ/n$, $V_L = 2V_{ph}\sin(180^\circ/n)$. **Two-phase: 90° apart**; balanced two-phase power is constant; the common wire carries $\sqrt2I$.
+- Wattmeters needed $=$ wires $- 1$ (Blondel): 3 for 3-phase 4-wire, 2 for 3-phase 3-wire. A **balanced** load needs only 1 (line to neutral, or to an artificial star), reading × 3.
 ```
 
-**Typical GATE-style question:** To measure power in a three-phase four-wire unbalanced system, the minimum number of wattmeters is (A) 1 (B) 2 (C) 3 (D) 4. Answer: (C).
+```watchout
+- Add neutral currents as **phasors**, never as plain numbers.
+- The $\tan\phi$ formula of the two-wattmeter method needs a **balanced** load; $P = W_1 + W_2$ does not.
+- "Balanced two-phase" means **90°** apart, not 120° or 180°.
+```
+
+**Typical GATE-style question:** To measure power in a three-phase four-wire unbalanced system, the minimum number of wattmeters is (A) 1 (B) 2 (C) 3 (D) 4. Answer: (C), by Blondel''s theorem ($4 - 1 = 3$).
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec11-unbalanced') AND cs.slug = 'main'), 'ec11-star-star', '<svg xmlns="http://www.w3.org/2000/svg" width="640" viewBox="0 0 640 295">
+<polyline points="110.0,150.0 116.0,140.0 104.0,130.0 116.0,120.0 104.0,110.0 116.0,100.0 104.0,90.0 116.0,80.0 110.0,70.0" fill="none" stroke="#e5484d" stroke-width="1.6" stroke-linejoin="round"/><circle cx="110.0" cy="70.0" r="3.5" fill="currentColor"/>
+<polyline points="110.0,150.0 115.7,160.2 130.3,154.8 133.0,170.2 147.6,164.8 150.3,180.2 165.0,174.8 167.6,190.2 179.3,190.0" fill="none" stroke="#d9822b" stroke-width="1.6" stroke-linejoin="round"/><circle cx="179.3" cy="190.0" r="3.5" fill="currentColor"/>
+<polyline points="110.0,150.0 98.3,149.8 95.7,165.2 81.0,159.8 78.4,175.2 63.7,169.8 61.0,185.2 46.4,179.8 40.7,190.0" fill="none" stroke="#2f6bff" stroke-width="1.6" stroke-linejoin="round"/><circle cx="40.7" cy="190.0" r="3.5" fill="currentColor"/>
+<circle cx="110.0" cy="150.0" r="4" fill="currentColor"/><text x="98.0" y="152.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-weight="bold">N</text>
+<line x1="520.0" y1="150.0" x2="520.0" y2="134.0" stroke="currentColor" stroke-width="1.6"/><polyline points="520.0,134.0 526.0,129.2 514.0,124.4 526.0,119.6 514.0,114.8 526.0,110.0 514.0,105.2 526.0,100.4 514.0,95.6 526.0,90.8 520.0,86.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><line x1="520.0" y1="86.0" x2="520.0" y2="70.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="520.0" y1="150.0" x2="509.0" y2="158.0" stroke="currentColor" stroke-width="1.6"/><polyline points="509.0,158.0 502.2,155.5 505.9,167.7 495.6,160.3 499.3,172.5 489.0,165.1 492.7,177.3 482.4,169.9 486.1,182.1 475.8,174.7 476.0,182.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><line x1="476.0" y1="182.0" x2="465.0" y2="190.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="520.0" y1="150.0" x2="531.0" y2="158.0" stroke="currentColor" stroke-width="1.6"/><polyline points="531.0,158.0 530.8,165.3 541.1,157.9 537.4,170.1 547.7,162.7 544.0,174.9 554.3,167.5 550.6,179.7 560.9,172.3 557.2,184.5 564.0,182.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><line x1="564.0" y1="182.0" x2="575.0" y2="190.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="520.0" cy="150.0" r="4" fill="currentColor"/><text x="530.0" y="136.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="bold">N''</text>
+<text x="540.0" y="105.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-style="italic">Z<tspan font-size="9" dy="4">A</tspan></text>
+<text x="560.0" y="160.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-style="italic">Z<tspan font-size="9" dy="4">C</tspan></text>
+<text x="458.4" y="160.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#d9822b" font-style="italic">Z<tspan font-size="9" dy="4">B</tspan></text>
+<line x1="110.0" y1="70.0" x2="520.0" y2="70.0" stroke="currentColor" stroke-width="1.6"/><line x1="520.0" y1="70.0" x2="520.0" y2="70.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="179.3" y1="190.0" x2="179.3" y2="210.0" stroke="currentColor" stroke-width="1.6"/><line x1="179.3" y1="210.0" x2="465.0" y2="210.0" stroke="currentColor" stroke-width="1.6"/><line x1="465.0" y1="210.0" x2="465.0" y2="190.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="40.7" y1="190.0" x2="40.7" y2="250.0" stroke="currentColor" stroke-width="1.6"/><line x1="40.7" y1="250.0" x2="575.0" y2="250.0" stroke="currentColor" stroke-width="1.6"/><line x1="575.0" y1="250.0" x2="575.0" y2="190.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="110.0" y1="150.0" x2="300.0" y2="150.0" stroke="#8a8f98" stroke-width="1.8" stroke-dasharray="7 4"/><line x1="300.0" y1="150.0" x2="505.0" y2="150.0" stroke="#8a8f98" stroke-width="1.8" stroke-dasharray="7 4"/>
+<line x1="364.0" y1="150.0" x2="362.0" y2="150.0" stroke="#1f9d55" stroke-width="2.0"/><polygon points="353.0,150.0 362.0,145.9 362.0,154.1" fill="#1f9d55"/>
+<text x="348.7" y="136.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-style="italic">I<tspan font-size="9" dy="4">N</tspan></text>
+<text x="300.0" y="166.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">neutral wire (4-wire system)</text>
+<text x="300.0" y="181.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">take it away: 3-wire system</text>
+<line x1="286.0" y1="70.0" x2="288.0" y2="70.0" stroke="#e5484d" stroke-width="2.0"/><polygon points="297.0,70.0 288.0,74.0 288.0,66.0" fill="#e5484d"/>
+<text x="289.2" y="56.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-style="italic">I<tspan font-size="9" dy="4">A</tspan></text>
+<line x1="286.0" y1="210.0" x2="288.0" y2="210.0" stroke="#d9822b" stroke-width="2.0"/><polygon points="297.0,210.0 288.0,214.1 288.0,205.9" fill="#d9822b"/>
+<text x="289.2" y="196.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#d9822b" font-style="italic">I<tspan font-size="9" dy="4">B</tspan></text>
+<line x1="286.0" y1="250.0" x2="288.0" y2="250.0" stroke="#2f6bff" stroke-width="2.0"/><polygon points="297.0,250.0 288.0,254.1 288.0,245.9" fill="#2f6bff"/>
+<text x="289.2" y="236.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-style="italic">I<tspan font-size="9" dy="4">C</tspan></text>
+<text x="110.0" y="280.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">balanced source</text>
+<text x="520.0" y="280.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">unbalanced star load</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec11-unbalanced') AND cs.slug = 'main'), 'ec11-neutral-current', '<svg xmlns="http://www.w3.org/2000/svg" width="600" viewBox="0 0 600 230">
+<line x1="60.0" y1="150.0" x2="211.0" y2="150.0" stroke="#e5484d" stroke-width="2.6"/><polygon points="220.0,150.0 211.0,154.1 211.0,145.9" fill="#e5484d"/>
+<text x="226.0" y="138.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">I<tspan font-size="9" dy="4">A</tspan><tspan dy="-4"> = 10 A at 0°</tspan></text>
+<line x1="220.0" y1="150.0" x2="184.5" y2="211.5" stroke="#d9822b" stroke-width="2.6"/><polygon points="180.0,219.3 181.0,209.5 188.0,213.5" fill="#d9822b"/>
+<text x="210.0" y="194.6" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#d9822b">I<tspan font-size="9" dy="4">B</tspan><tspan dy="-4"> = 5 A at −120°</tspan></text>
+<line x1="180.0" y1="219.3" x2="104.5" y2="88.5" stroke="#2f6bff" stroke-width="2.6"/><polygon points="100.0,80.7 108.0,86.5 101.0,90.5" fill="#2f6bff"/>
+<text x="148.0" y="102.7" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">I<tspan font-size="9" dy="4">C</tspan><tspan dy="-4"> = 10 A at 120°</tspan></text>
+<line x1="60.0" y1="150.0" x2="95.5" y2="88.5" stroke="#1f9d55" stroke-width="3.0"/><polygon points="100.0,80.7 99.0,90.5 92.0,86.5" fill="#1f9d55"/>
+<text x="20.0" y="64.7" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">I<tspan font-size="9" dy="4">N</tspan><tspan dy="-4"> = sum = 5 A at 60°</tspan></text>
+<circle cx="60.0" cy="150.0" r="3.5" fill="currentColor"/>
+<text x="330.0" y="60.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="bold">put the three currents head to tail</text>
+<text x="330.0" y="84.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">balanced: the path closes, sum = 0</text>
+<text x="330.0" y="108.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">unbalanced: a gap is left</text>
+<text x="330.0" y="132.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">the neutral wire carries that gap</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec11-unbalanced') AND cs.slug = 'main'), 'ec11-neutral-shift', '<svg xmlns="http://www.w3.org/2000/svg" width="680" viewBox="0 0 680 300">
+<polygon points="270.0,150.0 105.0,245.3 105.0,54.7" stroke="#8a8f98" stroke-width="1.2" fill="none"/>
+<line x1="160.0" y1="150.0" x2="270.0" y2="150.0" stroke="#8a8f98" stroke-width="1.1" stroke-dasharray="4 3"/>
+<circle cx="270.0" cy="150.0" r="4" fill="#e5484d"/>
+<line x1="160.0" y1="150.0" x2="105.0" y2="245.3" stroke="#8a8f98" stroke-width="1.1" stroke-dasharray="4 3"/>
+<circle cx="105.0" cy="245.3" r="4" fill="#d9822b"/>
+<line x1="160.0" y1="150.0" x2="105.0" y2="54.7" stroke="#8a8f98" stroke-width="1.1" stroke-dasharray="4 3"/>
+<circle cx="105.0" cy="54.7" r="4" fill="#2f6bff"/>
+<text x="282.0" y="150.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">A</text>
+<text x="97.0" y="259.3" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">B</text>
+<text x="97.0" y="40.7" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">C</text>
+<line x1="187.5" y1="150.0" x2="270.0" y2="150.0" stroke="#1f9d55" stroke-width="2.2"/>
+<line x1="187.5" y1="150.0" x2="105.0" y2="245.3" stroke="#1f9d55" stroke-width="2.2"/>
+<line x1="187.5" y1="150.0" x2="105.0" y2="54.7" stroke="#1f9d55" stroke-width="2.2"/>
+<line x1="160.0" y1="150.0" x2="179.5" y2="150.0" stroke="#8e4ec6" stroke-width="2.0"/><polygon points="187.5,150.0 179.5,153.6 179.5,146.4" fill="#8e4ec6"/>
+<circle cx="160.0" cy="150.0" r="4" fill="currentColor"/><text x="154.0" y="164.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-weight="bold">N</text>
+<circle cx="187.5" cy="150.0" r="5" fill="#1f9d55"/><text x="181.5" y="134.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">N''</text>
+<text x="238.0" y="136.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">75 V</text>
+<text x="150.0" y="220.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">114.6 V</text>
+<text x="180.0" y="80.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">114.6 V</text>
+<text x="72.1" y="22.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="bold">Z<tspan font-size="9" dy="4">A</tspan><tspan dy="-4"> = 10 Ω, Z</tspan><tspan font-size="9" dy="4">B</tspan><tspan dy="-4"> = Z</tspan><tspan font-size="9" dy="4">C</tspan><tspan dy="-4"> = 20 Ω</tspan></text>
+<text x="160.0" y="275.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">N'' is pulled towards the heavy phase A</text>
+<text x="360.0" y="70.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">grey dashed: source phase voltages (100 V)</text>
+<text x="360.0" y="94.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">green: voltages across the load phases</text>
+<text x="360.0" y="118.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">purple: neutral shift V<tspan font-size="9" dy="4">N''N</tspan><tspan dy="-4"> = 25 V</tspan></text>
+<text x="360.0" y="142.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor"></text>
+<text x="360.0" y="166.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="bold">no neutral wire: N'' is free to move</text>
+<text x="360.0" y="190.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">it settles where the three load</text>
+<text x="360.0" y="214.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">currents add to zero (KCL at N'')</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec11-unbalanced') AND cs.slug = 'main'), 'ec11-open-phase', '<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 300">
+<polygon points="280.0,150.0 115.0,245.3 115.0,54.7" stroke="#8a8f98" stroke-width="1.2" fill="none"/>
+<line x1="170.0" y1="150.0" x2="280.0" y2="150.0" stroke="#8a8f98" stroke-width="1.1" stroke-dasharray="4 3"/>
+<circle cx="280.0" cy="150.0" r="4" fill="#e5484d"/>
+<line x1="170.0" y1="150.0" x2="115.0" y2="245.3" stroke="#8a8f98" stroke-width="1.1" stroke-dasharray="4 3"/>
+<circle cx="115.0" cy="245.3" r="4" fill="#d9822b"/>
+<line x1="170.0" y1="150.0" x2="115.0" y2="54.7" stroke="#8a8f98" stroke-width="1.1" stroke-dasharray="4 3"/>
+<circle cx="115.0" cy="54.7" r="4" fill="#2f6bff"/>
+<text x="292.0" y="150.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">A</text>
+<text x="107.0" y="259.3" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">B</text>
+<text x="107.0" y="40.7" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">C</text>
+<line x1="197.5" y1="197.6" x2="280.0" y2="150.0" stroke="#1f9d55" stroke-width="2.2"/>
+<line x1="197.5" y1="197.6" x2="115.0" y2="245.3" stroke="#1f9d55" stroke-width="2.2"/>
+<line x1="197.5" y1="197.6" x2="115.0" y2="54.7" stroke="#1f9d55" stroke-width="2.2"/>
+<line x1="170.0" y1="150.0" x2="193.5" y2="190.7" stroke="#8e4ec6" stroke-width="2.0"/><polygon points="197.5,197.6 190.4,192.5 196.6,188.9" fill="#8e4ec6"/>
+<circle cx="170.0" cy="150.0" r="4" fill="currentColor"/><text x="164.0" y="164.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-weight="bold">N</text>
+<circle cx="197.5" cy="197.6" r="5" fill="#1f9d55"/><text x="191.5" y="181.6" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">N''</text>
+<text x="240.0" y="162.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">86.6 V</text>
+<text x="126.0" y="212.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">86.6 V</text>
+<text x="118.0" y="136.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">150 V</text>
+<text x="51.9" y="22.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="bold">phase C open, Z<tspan font-size="9" dy="4">A</tspan><tspan dy="-4"> = Z</tspan><tspan font-size="9" dy="4">B</tspan><tspan dy="-4">, no neutral</tspan></text>
+<text x="170.0" y="275.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">N'' sits at the middle of line AB</text>
+<text x="370.0" y="70.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="bold">Z<tspan font-size="9" dy="4">A</tspan><tspan dy="-4"> and Z</tspan><tspan font-size="9" dy="4">B</tspan><tspan dy="-4"> are now in series</tspan></text>
+<text x="370.0" y="94.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">across the line voltage V<tspan font-size="9" dy="4">AB</tspan><tspan dy="-4"> = 173.2 V</tspan></text>
+<text x="370.0" y="118.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">equal Z: each gets half = 86.6 V</text>
+<text x="370.0" y="142.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor"></text>
+<text x="370.0" y="166.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">not 100 V: the star point has moved</text>
+<text x="370.0" y="190.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">the open gap in phase C sees 150 V</text>
+</svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec11-unbalanced') AND cs.slug = 'main'), 'ec11-delta-circuit', '<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 340">
+<line x1="330.0" y1="60.0" x2="363.0" y2="117.0" stroke="currentColor" stroke-width="1.6"/><polyline points="363.0,117.0 362.2,127.6 377.0,129.2 371.0,142.8 385.8,144.4 379.8,158.0 394.6,159.6 388.6,173.2 403.4,174.8 397.4,188.4 407.0,193.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><line x1="407.0" y1="193.0" x2="440.0" y2="250.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="440.0" y1="250.0" x2="374.0" y2="250.0" stroke="currentColor" stroke-width="1.6"/><polyline points="374.0,250.0 365.2,244.0 356.4,256.0 347.6,244.0 338.8,256.0 330.0,244.0 321.2,256.0 312.4,244.0 303.6,256.0 294.8,244.0 286.0,250.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><line x1="286.0" y1="250.0" x2="220.0" y2="250.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="220.0" y1="250.0" x2="253.0" y2="193.0" stroke="currentColor" stroke-width="1.6"/><polyline points="253.0,193.0 262.6,188.4 256.6,174.8 271.4,173.2 265.4,159.6 280.2,158.0 274.2,144.4 289.0,142.8 283.0,129.2 297.8,127.6 297.0,117.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><line x1="297.0" y1="117.0" x2="330.0" y2="60.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="330.0" cy="60.0" r="4" fill="currentColor"/>
+<circle cx="440.0" cy="250.0" r="4" fill="currentColor"/>
+<circle cx="220.0" cy="250.0" r="4" fill="currentColor"/>
+<text x="340.0" y="48.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">A</text>
+<text x="456.0" y="244.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">B</text>
+<text x="216.0" y="232.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">C</text>
+<line x1="390.0" y1="119.7" x2="413.6" y2="160.4" stroke="#8e4ec6" stroke-width="2.0"/><polygon points="418.1,168.2 410.1,162.4 417.1,158.4" fill="#8e4ec6"/><text x="416.1" y="135.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6" font-style="italic">I<tspan font-size="9" dy="4">AB</tspan></text>
+<line x1="358.0" y1="272.0" x2="311.0" y2="272.0" stroke="#8e4ec6" stroke-width="2.0"/><polygon points="302.0,272.0 311.0,267.9 311.0,276.1" fill="#8e4ec6"/><text x="321.1" y="288.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6" font-style="italic">I<tspan font-size="9" dy="4">BC</tspan></text>
+<line x1="241.9" y1="168.2" x2="265.5" y2="127.5" stroke="#8e4ec6" stroke-width="2.0"/><polygon points="270.0,119.7 269.0,129.6 262.0,125.5" fill="#8e4ec6"/><text x="223.1" y="135.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6" font-style="italic">I<tspan font-size="9" dy="4">CA</tspan></text>
+<line x1="40.0" y1="60.0" x2="330.0" y2="60.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="40.0" y1="250.0" x2="220.0" y2="250.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="40.0" y1="315.0" x2="440.0" y2="315.0" stroke="currentColor" stroke-width="1.6"/><line x1="440.0" y1="315.0" x2="440.0" y2="250.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="111.0" y1="60.0" x2="113.0" y2="60.0" stroke="#e5484d" stroke-width="2.0"/><polygon points="122.0,60.0 113.0,64.0 113.0,56.0" fill="#e5484d"/>
+<text x="113.7" y="44.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-style="italic">I<tspan font-size="9" dy="4">A</tspan></text>
+<line x1="111.0" y1="250.0" x2="113.0" y2="250.0" stroke="#2f6bff" stroke-width="2.0"/><polygon points="122.0,250.0 113.0,254.1 113.0,245.9" fill="#2f6bff"/>
+<text x="113.7" y="234.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-style="italic">I<tspan font-size="9" dy="4">C</tspan></text>
+<line x1="111.0" y1="315.0" x2="113.0" y2="315.0" stroke="#d9822b" stroke-width="2.0"/><polygon points="122.0,315.0 113.0,319.1 113.0,310.9" fill="#d9822b"/>
+<text x="113.7" y="299.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#d9822b" font-style="italic">I<tspan font-size="9" dy="4">B</tspan></text>
+<text x="20.0" y="60.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">A</text>
+<text x="20.0" y="250.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">C</text>
+<text x="20.0" y="315.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">B</text>
+<text x="480.0" y="60.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="bold">each load sits right across</text>
+<text x="480.0" y="84.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="bold">two lines:</text>
+<text x="480.0" y="108.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">phase voltage = line voltage</text>
+<text x="480.0" y="132.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor"></text>
+<text x="480.0" y="156.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="bold">KCL at corner A:</text>
+<text x="480.0" y="180.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">I<tspan font-size="9" dy="4">A</tspan><tspan dy="-4"> + I</tspan><tspan font-size="9" dy="4">CA</tspan><tspan dy="-4"> = I</tspan><tspan font-size="9" dy="4">AB</tspan></text>
+<text x="480.0" y="204.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">so I<tspan font-size="9" dy="4">A</tspan><tspan dy="-4"> = I</tspan><tspan font-size="9" dy="4">AB</tspan><tspan dy="-4"> − I</tspan><tspan font-size="9" dy="4">CA</tspan></text>
+</svg>
+', 5) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec11-unbalanced') AND cs.slug = 'main'), 'ec11-seq-indicator', '<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 320">
+<text x="28.0" y="60.0" font-size="14" text-anchor="end" dominant-baseline="middle" fill="#e5484d" font-weight="bold">A</text>
+<line x1="36.0" y1="60.0" x2="120.0" y2="60.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="28.0" y="130.0" font-size="14" text-anchor="end" dominant-baseline="middle" fill="#d9822b" font-weight="bold">B</text>
+<line x1="36.0" y1="130.0" x2="120.0" y2="130.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="28.0" y="200.0" font-size="14" text-anchor="end" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">C</text>
+<line x1="36.0" y1="200.0" x2="120.0" y2="200.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="120.0" y1="60.0" x2="160.0" y2="60.0" stroke="currentColor" stroke-width="1.6"/><line x1="162.0" y1="48.0" x2="162.0" y2="72.0" stroke="currentColor" stroke-width="2"/><line x1="172.0" y1="48.0" x2="172.0" y2="72.0" stroke="currentColor" stroke-width="2"/><line x1="174.0" y1="60.0" x2="250.0" y2="60.0" stroke="currentColor" stroke-width="1.6"/><line x1="250.0" y1="60.0" x2="250.0" y2="240.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="120.0" y1="130.0" x2="168.0" y2="130.0" stroke="currentColor" stroke-width="1.6"/><circle cx="180.0" cy="130.0" r="11.0" stroke="currentColor" stroke-width="1.6" fill="none"/><line x1="172.3" y1="122.3" x2="187.7" y2="137.7" stroke="currentColor" stroke-width="1.6"/><line x1="172.3" y1="137.7" x2="187.7" y2="122.3" stroke="currentColor" stroke-width="1.6"/><line x1="192.0" y1="130.0" x2="250.0" y2="130.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="120.0" y1="200.0" x2="168.0" y2="200.0" stroke="currentColor" stroke-width="1.6"/><circle cx="180.0" cy="200.0" r="11.0" stroke="currentColor" stroke-width="1.6" fill="none"/><line x1="172.3" y1="192.3" x2="187.7" y2="207.7" stroke="currentColor" stroke-width="1.6"/><line x1="172.3" y1="207.7" x2="187.7" y2="192.3" stroke="currentColor" stroke-width="1.6"/><line x1="192.0" y1="200.0" x2="250.0" y2="200.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="250.0" cy="130.0" r="3.5" fill="currentColor"/><circle cx="250.0" cy="200.0" r="3.5" fill="currentColor"/>
+<line x1="250.0" y1="240.0" x2="250.0" y2="240.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="258.0" y="240.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">n'' (floating star point)</text>
+<text x="167.0" y="38.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">capacitor</text>
+<text x="180.0" y="108.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">lamp</text>
+<text x="180.0" y="178.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">lamp</text>
+<text x="77.1" y="280.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">X<tspan font-size="9" dy="4">C</tspan><tspan dy="-4"> = R of each lamp</tspan></text>
+<polygon points="600.0,140.0 450.0,226.6 450.0,53.4" stroke="#8a8f98" stroke-width="1.2" fill="none"/>
+<line x1="500.0" y1="140.0" x2="600.0" y2="140.0" stroke="#8a8f98" stroke-width="1.1" stroke-dasharray="4 3"/>
+<circle cx="600.0" cy="140.0" r="4" fill="#e5484d"/>
+<line x1="500.0" y1="140.0" x2="450.0" y2="226.6" stroke="#8a8f98" stroke-width="1.1" stroke-dasharray="4 3"/>
+<circle cx="450.0" cy="226.6" r="4" fill="#d9822b"/>
+<line x1="500.0" y1="140.0" x2="450.0" y2="53.4" stroke="#8a8f98" stroke-width="1.1" stroke-dasharray="4 3"/>
+<circle cx="450.0" cy="53.4" r="4" fill="#2f6bff"/>
+<text x="612.0" y="140.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">A</text>
+<text x="442.0" y="240.6" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">B</text>
+<text x="442.0" y="39.4" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">C</text>
+<line x1="480.0" y1="80.0" x2="600.0" y2="140.0" stroke="#1f9d55" stroke-width="2.2"/>
+<line x1="480.0" y1="80.0" x2="450.0" y2="226.6" stroke="#1f9d55" stroke-width="2.2"/>
+<line x1="480.0" y1="80.0" x2="450.0" y2="53.4" stroke="#1f9d55" stroke-width="2.2"/>
+<line x1="500.0" y1="140.0" x2="482.5" y2="87.6" stroke="#8e4ec6" stroke-width="2.0"/><polygon points="480.0,80.0 485.9,86.5 479.1,88.7" fill="#8e4ec6"/>
+<circle cx="500.0" cy="140.0" r="4" fill="currentColor"/><text x="494.0" y="154.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-weight="bold">N</text>
+<circle cx="480.0" cy="80.0" r="5" fill="#1f9d55"/><text x="474.0" y="64.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">N''</text>
+<text x="481.2" y="222.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#d9822b">B lamp: 1.50 V<tspan font-size="9" dy="4">ph</tspan><tspan dy="-4">, bright</tspan></text>
+<text x="321.3" y="110.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">C lamp: 0.40 V<tspan font-size="9" dy="4">ph</tspan><tspan dy="-4">, dim</tspan></text>
+<text x="500.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">where n'' goes (sequence ABC)</text>
+<text x="500.0" y="256.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">the lamp on the phase after</text>
+<text x="500.0" y="272.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">the capacitor phase glows bright</text>
+</svg>
+', 6) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec11-unbalanced') AND cs.slug = 'main'), 'ec11-n-phase', '<svg xmlns="http://www.w3.org/2000/svg" width="720" viewBox="0 0 720 270">
+<line x1="130.0" y1="150.0" x2="130.0" y2="74.0" stroke="#e5484d" stroke-width="2.0"/><polygon points="130.0,65.0 134.1,74.0 126.0,74.0" fill="#e5484d"/>
+<line x1="130.0" y1="150.0" x2="195.8" y2="188.0" stroke="#2f6bff" stroke-width="2.0"/><polygon points="203.6,192.5 193.8,191.5 197.8,184.5" fill="#2f6bff"/>
+<line x1="130.0" y1="150.0" x2="64.2" y2="188.0" stroke="#2f6bff" stroke-width="2.0"/><polygon points="56.4,192.5 62.2,184.5 66.2,191.5" fill="#2f6bff"/>
+<line x1="130.0" y1="65.0" x2="203.6" y2="192.5" stroke="#1f9d55" stroke-width="3.0"/>
+<path d="M 130.0 131.3 A 18.7 18.7 0 0 1 146.2 159.3" stroke="#8e4ec6" stroke-width="1.6" fill="none"/>
+<text x="156.5" y="134.7" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">120°</text>
+<text x="176.8" y="116.8" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">line</text>
+<text x="52.0" y="26.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="bold">3-phase: line = √3 V<tspan font-size="9" dy="4">ph</tspan></text>
+<line x1="380.0" y1="150.0" x2="380.0" y2="74.0" stroke="#e5484d" stroke-width="2.0"/><polygon points="380.0,65.0 384.1,74.0 375.9,74.0" fill="#e5484d"/>
+<line x1="380.0" y1="150.0" x2="445.8" y2="112.0" stroke="#2f6bff" stroke-width="2.0"/><polygon points="453.6,107.5 447.8,115.5 443.8,108.5" fill="#2f6bff"/>
+<line x1="380.0" y1="150.0" x2="445.8" y2="188.0" stroke="#2f6bff" stroke-width="2.0"/><polygon points="453.6,192.5 443.8,191.5 447.8,184.5" fill="#2f6bff"/>
+<line x1="380.0" y1="150.0" x2="380.0" y2="226.0" stroke="#2f6bff" stroke-width="2.0"/><polygon points="380.0,235.0 375.9,226.0 384.1,226.0" fill="#2f6bff"/>
+<line x1="380.0" y1="150.0" x2="314.2" y2="188.0" stroke="#2f6bff" stroke-width="2.0"/><polygon points="306.4,192.5 312.2,184.5 316.2,191.5" fill="#2f6bff"/>
+<line x1="380.0" y1="150.0" x2="314.2" y2="112.0" stroke="#2f6bff" stroke-width="2.0"/><polygon points="306.4,107.5 316.2,108.5 312.2,115.5" fill="#2f6bff"/>
+<line x1="380.0" y1="65.0" x2="453.6" y2="107.5" stroke="#1f9d55" stroke-width="3.0"/>
+<path d="M 380.0 131.3 A 18.7 18.7 0 0 1 396.2 140.7" stroke="#8e4ec6" stroke-width="1.6" fill="none"/>
+<text x="395.3" y="123.5" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">60°</text>
+<text x="426.8" y="74.2" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">line</text>
+<text x="312.9" y="26.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="bold">6-phase: line = V<tspan font-size="9" dy="4">ph</tspan></text>
+<text x="520.0" y="90.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">n arrows, each V<tspan font-size="9" dy="4">ph</tspan><tspan dy="-4"> long,</tspan></text>
+<text x="520.0" y="114.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">360°/n apart</text>
+<text x="520.0" y="138.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">line voltage = the chord</text>
+<text x="520.0" y="162.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">between two tips</text>
+<text x="520.0" y="186.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">= 2 V<tspan font-size="9" dy="4">ph</tspan><tspan dy="-4"> sin(180°/n)</tspan></text>
+</svg>
+', 7) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec11-unbalanced') AND cs.slug = 'main'), 'ec11-two-phase', '<svg xmlns="http://www.w3.org/2000/svg" width="680" viewBox="0 0 680 245">
+<line x1="40.0" y1="115.0" x2="350.0" y2="115.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="352.0,115.0 346.0,112.0 346.0,118.0" fill="currentColor"/>
+<line x1="40.0" y1="190.0" x2="40.0" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="40.0,30.0 37.0,36.0 43.0,36.0" fill="currentColor"/>
+<text x="350.0" y="145.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">ωt</text>
+<polyline points="40.0,115.0 42.5,112.0 45.0,109.0 47.5,106.0 50.0,103.0 52.5,100.1 55.0,97.2 57.5,94.3 60.0,91.5 62.5,88.8 65.0,86.2 67.5,83.6 70.0,81.1 72.5,78.7 75.0,76.4 77.5,74.2 80.0,72.1 82.5,70.2 85.0,68.3 87.5,66.6 90.0,65.0 92.5,63.6 95.0,62.3 97.5,61.1 100.0,60.1 102.5,59.3 105.0,58.6 107.5,58.0 110.0,57.6 112.5,57.4 115.0,57.3 117.5,57.4 120.0,57.6 122.5,58.0 125.0,58.6 127.5,59.3 130.0,60.1 132.5,61.1 135.0,62.3 137.5,63.6 140.0,65.0 142.5,66.6 145.0,68.3 147.5,70.2 150.0,72.1 152.5,74.2 155.0,76.4 157.5,78.7 160.0,81.1 162.5,83.6 165.0,86.2 167.5,88.8 170.0,91.5 172.5,94.3 175.0,97.2 177.5,100.1 180.0,103.0 182.5,106.0 185.0,109.0 187.5,112.0 190.0,115.0 192.5,118.0 195.0,121.0 197.5,124.0 200.0,127.0 202.5,129.9 205.0,132.8 207.5,135.7 210.0,138.5 212.5,141.2 215.0,143.8 217.5,146.4 220.0,148.9 222.5,151.3 225.0,153.6 227.5,155.8 230.0,157.9 232.5,159.8 235.0,161.7 237.5,163.4 240.0,165.0 242.5,166.4 245.0,167.7 247.5,168.9 250.0,169.9 252.5,170.7 255.0,171.4 257.5,172.0 260.0,172.4 262.5,172.6 265.0,172.7 267.5,172.6 270.0,172.4 272.5,172.0 275.0,171.4 277.5,170.7 280.0,169.9 282.5,168.9 285.0,167.7 287.5,166.4 290.0,165.0 292.5,163.4 295.0,161.7 297.5,159.8 300.0,157.9 302.5,155.8 305.0,153.6 307.5,151.3 310.0,148.9 312.5,146.4 315.0,143.8 317.5,141.2 320.0,138.5 322.5,135.7 325.0,132.8 327.5,129.9 330.0,127.0 332.5,124.0 335.0,121.0 337.5,118.0 340.0,115.0" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="40.0,57.3 42.5,57.4 45.0,57.6 47.5,58.0 50.0,58.6 52.5,59.3 55.0,60.1 57.5,61.1 60.0,62.3 62.5,63.6 65.0,65.0 67.5,66.6 70.0,68.3 72.5,70.2 75.0,72.1 77.5,74.2 80.0,76.4 82.5,78.7 85.0,81.1 87.5,83.6 90.0,86.2 92.5,88.8 95.0,91.5 97.5,94.3 100.0,97.2 102.5,100.1 105.0,103.0 107.5,106.0 110.0,109.0 112.5,112.0 115.0,115.0 117.5,118.0 120.0,121.0 122.5,124.0 125.0,127.0 127.5,129.9 130.0,132.8 132.5,135.7 135.0,138.5 137.5,141.2 140.0,143.8 142.5,146.4 145.0,148.9 147.5,151.3 150.0,153.6 152.5,155.8 155.0,157.9 157.5,159.8 160.0,161.7 162.5,163.4 165.0,165.0 167.5,166.4 170.0,167.7 172.5,168.9 175.0,169.9 177.5,170.7 180.0,171.4 182.5,172.0 185.0,172.4 187.5,172.6 190.0,172.7 192.5,172.6 195.0,172.4 197.5,172.0 200.0,171.4 202.5,170.7 205.0,169.9 207.5,168.9 210.0,167.7 212.5,166.4 215.0,165.0 217.5,163.4 220.0,161.7 222.5,159.8 225.0,157.9 227.5,155.8 230.0,153.6 232.5,151.3 235.0,148.9 237.5,146.4 240.0,143.8 242.5,141.2 245.0,138.5 247.5,135.7 250.0,132.8 252.5,129.9 255.0,127.0 257.5,124.0 260.0,121.0 262.5,118.0 265.0,115.0 267.5,112.0 270.0,109.0 272.5,106.0 275.0,103.0 277.5,100.1 280.0,97.2 282.5,94.3 285.0,91.5 287.5,88.8 290.0,86.2 292.5,83.6 295.0,81.1 297.5,78.7 300.0,76.4 302.5,74.2 305.0,72.1 307.5,70.2 310.0,68.3 312.5,66.6 315.0,65.0 317.5,63.6 320.0,62.3 322.5,61.1 325.0,60.1 327.5,59.3 330.0,58.6 332.5,58.0 335.0,57.6 337.5,57.4 340.0,57.3" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="123.3" y="45.3" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-style="italic">v<tspan font-size="9" dy="4">a</tspan><tspan dy="-4"> = V</tspan><tspan font-size="9" dy="4">m</tspan><tspan dy="-4"> sin ωt</tspan></text>
+<text x="219.2" y="51.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-style="italic">v<tspan font-size="9" dy="4">b</tspan><tspan dy="-4"> = V</tspan><tspan font-size="9" dy="4">m</tspan><tspan dy="-4"> cos ωt</tspan></text>
+<line x1="115.0" y1="112.0" x2="115.0" y2="118.0" stroke="currentColor" stroke-width="1.6"/><text x="115.0" y="128.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">90°</text>
+<line x1="190.0" y1="112.0" x2="190.0" y2="118.0" stroke="currentColor" stroke-width="1.6"/><text x="190.0" y="128.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">180°</text>
+<line x1="265.0" y1="112.0" x2="265.0" y2="118.0" stroke="currentColor" stroke-width="1.6"/><text x="265.0" y="128.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">270°</text>
+<line x1="340.0" y1="112.0" x2="340.0" y2="118.0" stroke="currentColor" stroke-width="1.6"/><text x="340.0" y="128.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">360°</text>
+<text x="190.0" y="225.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">two equal waves, 90° apart</text>
+<line x1="470.0" y1="150.0" x2="551.0" y2="150.0" stroke="#e5484d" stroke-width="2.4"/><polygon points="560.0,150.0 551.0,154.1 551.0,145.9" fill="#e5484d"/><text x="559.7" y="164.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-style="italic">I<tspan font-size="9" dy="4">a</tspan></text>
+<line x1="470.0" y1="150.0" x2="470.0" y2="69.0" stroke="#2f6bff" stroke-width="2.4"/><polygon points="470.0,60.0 474.1,69.0 465.9,69.0" fill="#2f6bff"/><text x="441.5" y="64.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-style="italic">I<tspan font-size="9" dy="4">b</tspan></text>
+<line x1="560.0" y1="150.0" x2="560.0" y2="69.0" stroke="#2f6bff" stroke-width="1.4" stroke-dasharray="6 4"/><polygon points="560.0,60.0 564.0,69.0 556.0,69.0" fill="#2f6bff"/>
+<line x1="470.0" y1="150.0" x2="553.6" y2="66.4" stroke="#1f9d55" stroke-width="3.0"/><polygon points="560.0,60.0 556.5,69.2 550.8,63.5" fill="#1f9d55"/>
+<text x="568.0" y="54.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">I<tspan font-size="9" dy="4">a</tspan><tspan dy="-4"> + I</tspan><tspan font-size="9" dy="4">b</tspan><tspan dy="-4"> = √2 I</tspan></text>
+<polyline points="484.0,150.0 484.0,136.0 470.0,136.0" fill="none" stroke="#8a8f98" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="462.0" y="166.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">90° apart</text>
+<text x="490.0" y="225.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">3-wire: the common wire carries √2 × I</text>
+</svg>
+', 8) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 -- questions
   SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec1-power-energy';
