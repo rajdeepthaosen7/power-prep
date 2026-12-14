@@ -194,4 +194,6 @@ INSERT INTO site_update_link(update_key, pos, kind, label, context, href) VALUES
   ('2026-12-14-electric-circuits-rewrite', 22, 'pr', 'Content PR #58', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/58'),
   ('2026-12-14-electric-circuits-rewrite', 23, 'pr', 'Content PR #59', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/59'),
   ('2026-12-14-electric-circuits-rewrite', 24, 'pr', 'Content PR #60', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/60'),
-  ('2026-12-14-whats-new', 1, 'page', 'What''s new', '', '/updates');
+  ('2026-12-14-whats-new', 1, 'page', 'What''s new', '', '/updates'),
+  ('2026-12-14-whats-new', 2, 'pr', 'Content PR #61', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/61'),
+  ('2026-12-14-whats-new', 3, 'pr', 'Site PR #5', '', 'https://github.com/rajdeepthaosen7/power-prep-web/pull/5');
