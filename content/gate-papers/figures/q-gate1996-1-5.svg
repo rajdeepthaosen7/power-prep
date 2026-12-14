@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" viewBox="0 0 380 150">
+<line x1="20.0" y1="80.0" x2="330.0" y2="80.0" stroke="currentColor" stroke-width="1.3"/><polygon points="330.0,80.0 324.5,82.4 324.5,77.6" fill="currentColor"/>
+<line x1="170.0" y1="140.0" x2="170.0" y2="15.0" stroke="currentColor" stroke-width="1.3"/><polygon points="170.0,15.0 172.4,20.5 167.6,20.5" fill="currentColor"/>
+<text x="176.0" y="18.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">x(t)</text>
+<text x="334.0" y="84.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">t (ms)</text>
+<path d="M 50 110 L 50 50 L 110 50 L 110 110 L 170 110 L 170 50 L 230 50 L 230 110 L 290 110 L 290 50" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="50.0" y="126.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−4</text>
+<text x="110.0" y="126.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−2</text>
+<text x="230.0" y="126.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<text x="290.0" y="126.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4</text>
+<text x="175.0" y="96.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">0</text>
+</svg>
