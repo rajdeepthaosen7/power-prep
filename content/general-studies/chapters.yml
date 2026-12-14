@@ -100,11 +100,17 @@ chapters:
     name: General knowledge
     sort: 7
     part: GK
-    description: Important days, awards and their fields, books, Constitution basics, abbreviations; science facts, capitals, operations and sports.
+    description: Important days, awards and their fields, Constitution basics, abbreviations; science facts, capitals, operations and sports; books and authors, firsts and nicknames; inventions, discoveries, instruments and units; dances, theatre and national symbols; computer basics; everyday science, space and environment; abbreviations and who's who.
     dir: 07-static-gk
     topics:
-      - {slug: gs-st-days-awards, name: "Days, awards, books and abbreviations", note: 01-days-awards-books.md}
+      - {slug: gs-st-days-awards, name: "Days, awards, Constitution and abbreviations", note: 01-days-awards-books.md}
       - {slug: gs-st-science, name: "Science, world and sports", note: 02-science-world.md}
+      - {slug: gs-st-books, name: "Books, authors, firsts and nicknames", note: 03-books-authors-firsts.md}
+      - {slug: gs-st-inventions, name: "Inventions, discoveries, instruments and units", note: 04-inventions-instruments.md}
+      - {slug: gs-st-culture, name: "Dances, theatre, symbols and music", note: 05-india-culture.md}
+      - {slug: gs-st-computer, name: "Computer basics", note: 06-computer-basics.md}
+      - {slug: gs-st-everyday-science, name: "Everyday science, space and environment", note: 07-everyday-science.md}
+      - {slug: gs-st-abbrev, name: "Abbreviations and who's who", note: 08-abbreviations-whos-who.md}
   - slug: current-affairs-2026
     name: Current affairs 2026
     sort: 8

@@ -15,7 +15,7 @@ INSERT INTO chapter(subject_id, name, slug, sort_order, description, part) VALUE
 INSERT INTO chapter(subject_id, name, slug, sort_order, description, part) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), 'Numerical aptitude', 'aptitude-arithmetic', 4, 'Speed, distance and time (relative speed, trains, boats, races, late/early); percentages, profit and discount, ratio, averages, ages, mixtures; time and work, pipes, simple and compound interest; divisibility, clocks, calendars and areas.', 'Aptitude and reasoning') ON CONFLICT (subject_id, slug) DO UPDATE SET name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, description = EXCLUDED.description, part = EXCLUDED.part, updated_at = now();
 INSERT INTO chapter(subject_id, name, slug, sort_order, description, part) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), 'Reasoning', 'reasoning', 5, 'Number and letter series, analogies, coding, meaningful order; directions, shadows, blood relations, seating; cubes, dice and counting figures; statement and conclusion, assumptions, syllogisms and verbal deduction.', 'Aptitude and reasoning') ON CONFLICT (subject_id, slug) DO UPDATE SET name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, description = EXCLUDED.description, part = EXCLUDED.part, updated_at = now();
 INSERT INTO chapter(subject_id, name, slug, sort_order, description, part) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), 'Assam GK', 'assam-gk', 6, 'Full notes on Assam''s history from ancient Kamarupa to today (Ahoms, Burmese invasions, British rule, freedom struggle, after 1947); Assamese literature, Jnanpith winners, sobriquets; Sankardeva, satras and culture; state schemes; rivers, national parks and sanctuaries; Assam current affairs January-November 2026.', 'GK') ON CONFLICT (subject_id, slug) DO UPDATE SET name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, description = EXCLUDED.description, part = EXCLUDED.part, updated_at = now();
-INSERT INTO chapter(subject_id, name, slug, sort_order, description, part) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), 'General knowledge', 'static-gk', 7, 'Important days, awards and their fields, books, Constitution basics, abbreviations; science facts, capitals, operations and sports.', 'GK') ON CONFLICT (subject_id, slug) DO UPDATE SET name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, description = EXCLUDED.description, part = EXCLUDED.part, updated_at = now();
+INSERT INTO chapter(subject_id, name, slug, sort_order, description, part) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), 'General knowledge', 'static-gk', 7, 'Important days, awards and their fields, Constitution basics, abbreviations; science facts, capitals, operations and sports; books and authors, firsts and nicknames; inventions, discoveries, instruments and units; dances, theatre and national symbols; computer basics; everyday science, space and environment; abbreviations and who''s who.', 'GK') ON CONFLICT (subject_id, slug) DO UPDATE SET name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, description = EXCLUDED.description, part = EXCLUDED.part, updated_at = now();
 INSERT INTO chapter(subject_id, name, slug, sort_order, description, part) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), 'Current affairs 2026', 'current-affairs-2026', 8, 'National and international current affairs of 2026 for the January 2027 exams; who holds which post, big events and the Budget 2026-27; power-sector figures, records and schemes; space, science and defence; summits and new leaders; awards, books and sports.', 'GK') ON CONFLICT (subject_id, slug) DO UPDATE SET name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, description = EXCLUDED.description, part = EXCLUDED.part, updated_at = now();
 -- topics
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'emotional-intelligence'), 'Emotions and the emotional brain', 'gs-ei-brain', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
@@ -66,8 +66,14 @@ INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELEC
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'assam-gk'), 'Current affairs 2026: economy, infrastructure and energy', 'gs-as-ca-economy', 19) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'assam-gk'), 'Current affairs 2026: environment and wildlife', 'gs-as-ca-environment', 20) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'assam-gk'), 'Current affairs 2026: culture, people, awards and sports', 'gs-as-ca-culture', 21) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
-INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'static-gk'), 'Days, awards, books and abbreviations', 'gs-st-days-awards', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'static-gk'), 'Days, awards, Constitution and abbreviations', 'gs-st-days-awards', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'static-gk'), 'Science, world and sports', 'gs-st-science', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'static-gk'), 'Books, authors, firsts and nicknames', 'gs-st-books', 3) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'static-gk'), 'Inventions, discoveries, instruments and units', 'gs-st-inventions', 4) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'static-gk'), 'Dances, theatre, symbols and music', 'gs-st-culture', 5) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'static-gk'), 'Computer basics', 'gs-st-computer', 6) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'static-gk'), 'Everyday science, space and environment', 'gs-st-everyday-science', 7) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'static-gk'), 'Abbreviations and who''s who', 'gs-st-abbrev', 8) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'current-affairs-2026'), 'India: posts, events and Budget 2026-27', 'gs-ca-india', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'current-affairs-2026'), 'Power and energy news 2026', 'gs-ca-power', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'current-affairs-2026'), 'Space, science and defence 2026', 'gs-ca-science', 3) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
@@ -14656,7 +14662,7 @@ Pradip Baruah (founder-editor of *Prantik*), violinist **Minoti Khaund**, footba
 - Others: Birdie Boro (table tennis, All India Police Games), Avantika Das (wushu), Assam''s junior girls won the national football championship (Tier 2).
 ```
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-st-days-awards'), 1, 'Days, awards, books and abbreviations', 'Static GK is the one part of Paper II where thinking does not help and memory does. The good news is that the same facts come back year after year. Read the tables a little at a time, more than once, rather than all at once.
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-st-days-awards'), 1, 'Days, awards, Constitution and abbreviations', 'Static GK is the one part of Paper II where thinking does not help and memory does. The good news is that the same facts come back year after year. Read the tables a little at a time, more than once, rather than all at once.
 
 ## Important days
 
@@ -14721,6 +14727,8 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 
 ## Abbreviations often asked
 
+(The full lists, with power-sector short forms and headquarters, are in the lesson "Abbreviations and who''s who".)
+
 **GPT** (ChatGPT) = **Generative Pre-trained Transformer**; ISRO = Indian Space Research Organisation; NITI = National Institution for Transforming India; SEBI = Securities and Exchange Board of India; UPI = Unified Payments Interface; GST = Goods and Services Tax; WHO = World Health Organization; NATO = North Atlantic Treaty Organization; BRICS = Brazil, Russia, India, China, South Africa, joined by Egypt, Ethiopia, Iran and the UAE (2024) and Indonesia (January 2025); OPEC = Organization of the Petroleum Exporting Countries; LIGO = Laser Interferometer Gravitational-wave Observatory.
 
 ## How the exam asks it
@@ -14784,6 +14792,629 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ```
 
 **Typical APSC question:** The capital of Kazakhstan is (A) Tashkent (B) Bishkek (C) Astana (D) Ashgabat. Answer: (C)
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-st-books'), 1, 'Books, authors, firsts and nicknames', '"Who wrote this book?" and "who was the first to…?" are the two oldest GK questions in every state exam. The lists below are the ones that come back again and again. Read them a few rows at a time; link each book to **one picture** of its author.
+
+## Old Indian classics
+
+| Book | Author | One line to remember |
+|---|---|---|
+| *Arthashastra* | **Kautilya** (Chanakya) | statecraft, Mauryan times |
+| *Indica* | **Megasthenes** | Greek envoy at Chandragupta Maurya''s court |
+| *Abhijnanashakuntalam*, *Meghaduta* | **Kalidasa** | Sanskrit poet, Gupta age |
+| *Mudrarakshasa* | Vishakhadatta | play on Chanakya''s plans |
+| *Harshacharita* | **Banabhatta** | life of King Harsha |
+| *Rajatarangini* | **Kalhana** | history of Kashmir (12th century) |
+| *Gita Govinda* | **Jayadeva** | Radha–Krishna songs |
+| *Ashtadhyayi* | **Panini** | Sanskrit grammar |
+| *Aryabhatiya* | **Aryabhata** | mathematics and astronomy |
+| *Kitab-ul-Hind* | **Al-Biruni** | India in the 11th century |
+| *Baburnama* (*Tuzuk-i-Baburi*) | **Babur** | his own memoir, in Turkish |
+| *Akbarnama*, *Ain-i-Akbari* | **Abul Fazl** | Akbar''s reign |
+| *Ramcharitmanas* | **Tulsidas** | Ramayana in Awadhi |
+
+## Books of the freedom struggle and after
+
+| Book | Author |
+|---|---|
+| *Anandamath* (has "Vande Mataram") | **Bankim Chandra Chattopadhyay** |
+| *Gitanjali* (Nobel 1913) | **Rabindranath Tagore** |
+| *Hind Swaraj*, *My Experiments with Truth* | **M. K. Gandhi** |
+| *Poverty and Un-British Rule in India* (drain theory) | **Dadabhai Naoroji** |
+| *The Discovery of India*, *Glimpses of World History* | **Jawaharlal Nehru** |
+| *India Wins Freedom* | **Maulana Abul Kalam Azad** |
+| *Annihilation of Caste* | **B. R. Ambedkar** |
+| *Gita Rahasya* | **Bal Gangadhar Tilak** |
+| *Wings of Fire* | **A. P. J. Abdul Kalam** |
+| *Godan*, *Gaban* | **Munshi Premchand** (Hindi) |
+| *Devdas* | **Sarat Chandra Chattopadhyay** |
+
+## Modern books often asked
+
+| Book | Author |
+|---|---|
+| *The God of Small Things* (Booker 1997) | **Arundhati Roy** |
+| *Midnight''s Children* (Booker 1981) | **Salman Rushdie** |
+| *The White Tiger* (Booker 2008) | **Aravind Adiga** |
+| *The Inheritance of Loss* (Booker 2006) | **Kiran Desai** |
+| *Malgudi Days*, *The Guide* | **R. K. Narayan** |
+| *A Suitable Boy* | **Vikram Seth** |
+| *Train to Pakistan* | **Khushwant Singh** |
+| *The Argumentative Indian*, *Idea of Justice* | **Amartya Sen** |
+| *Heart Lamp* (International Booker 2025) | **Banu Mushtaq** (Kannada; translated by Deepa Bhasthi) |
+| *Tomb of Sand* (International Booker 2022) | **Geetanjali Shree** (Hindi; translated by Daisy Rockwell) |
+| *Harry Potter* series | **J. K. Rowling** |
+| *Das Kapital* | **Karl Marx** |
+| *The Origin of Species* | **Charles Darwin** |
+| *Hamlet*, *Macbeth* | **William Shakespeare** |
+| *War and Peace* | **Leo Tolstoy** (he never won a Nobel) |
+
+```remember
+**Assam''s books:** *Kirtan Ghosha* — **Sankardeva**; *Nam Ghosha* — **Madhavdeva**; *Mrityunjay* (Jnanpith 1979) — **Birendra Kumar Bhattacharya**. Assam''s other two Jnanpith winners are **Mamoni Raisom Goswami** (2000) and **Nilmani Phookan** (2021). (Full list in the Assam GK chapter.)
+```
+
+```watchout
+**Two Chattopadhyays:** **Bankim** Chandra wrote *Anandamath*; **Sarat** Chandra wrote *Devdas*. And *Gitanjali* is Tagore''s, not Sarojini Naidu''s (her book is *The Golden Threshold*).
+```
+
+## Firsts in India
+
+| First | Person |
+|---|---|
+| President | **Dr Rajendra Prasad** |
+| Vice-President | **S. Radhakrishnan** |
+| Prime Minister | **Jawaharlal Nehru** |
+| Woman Prime Minister | **Indira Gandhi** |
+| Woman President | **Pratibha Patil** |
+| Tribal woman President | **Droupadi Murmu** |
+| Governor-General of free India | **Lord Mountbatten**; first Indian: **C. Rajagopalachari** |
+| Woman Governor | **Sarojini Naidu** (Uttar Pradesh) |
+| Woman Chief Minister | **Sucheta Kripalani** (Uttar Pradesh) |
+| Chief Election Commissioner | **Sukumar Sen** |
+| Indian Nobel laureate | **Rabindranath Tagore** (Literature, 1913) |
+| Indian in space | **Rakesh Sharma** (1984) |
+| Indian on the ISS | **Shubhanshu Shukla** (Axiom-4, 2025) |
+| Woman IPS officer | **Kiran Bedi** |
+| Woman to climb Everest | **Bachendri Pal** (1984) |
+| Individual Olympic gold | **Abhinav Bindra** (shooting, 2008) |
+| Bharat Ratna (1954) | C. Rajagopalachari, S. Radhakrishnan, C. V. Raman |
+
+```remember
+**Firsts from the Northeast:** first Assamese to get the Bharat Ratna — **Gopinath Bordoloi** (1999, posthumous); also **Bhupen Hazarika** (2019). First Asian Games gold from Assam — **Bhogeswar Baruah** (1966).
+```
+
+## Famous nicknames (sobriquets)
+
+| Nickname | Person |
+|---|---|
+| Iron Man of India | **Sardar Vallabhbhai Patel** |
+| Nightingale of India | **Sarojini Naidu** |
+| Missile Man of India | **A. P. J. Abdul Kalam** |
+| Netaji | **Subhas Chandra Bose** |
+| Lokmanya | **Bal Gangadhar Tilak** |
+| Grand Old Man of India | **Dadabhai Naoroji** |
+| Frontier Gandhi | **Khan Abdul Ghaffar Khan** |
+| Flying Sikh | **Milkha Singh** |
+| Payyoli Express | **P. T. Usha** |
+| Dhing Express | **Hima Das** |
+| Lokapriya | **Gopinath Bordoloi** |
+| Sudhakantha | **Bhupen Hazarika** |
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-st-inventions'), 1, 'Inventions, discoveries, instruments and units', 'As an engineer you already know many of these from your subjects. That is an advantage: for each invention, think **what problem it solved**, and the inventor''s name sticks better.
+
+## Inventions
+
+| Invention | Inventor | Year |
+|---|---|---|
+| Printing press (movable type) | **Johannes Gutenberg** | about 1440 |
+| Telescope (used for astronomy) | **Galileo Galilei** | 1609 |
+| Steam engine (improved) | **James Watt** | 1769 |
+| Electric battery | **Alessandro Volta** | 1800 |
+| Dynamo (electromagnetic induction) | **Michael Faraday** | 1831 |
+| Telegraph code | **Samuel Morse** | 1830s |
+| Telephone | **Alexander Graham Bell** | 1876 |
+| Electric bulb (practical) | **Thomas Edison** | 1879 |
+| AC induction motor | **Nikola Tesla** | 1888 |
+| Radio (wireless telegraphy) | **Guglielmo Marconi** | 1895 |
+| Aeroplane | **Wright brothers** | 1903 |
+| Television | **John Logie Baird** | 1926 |
+| Transistor | **Bardeen, Brattain and Shockley** | 1947 |
+| World Wide Web | **Tim Berners-Lee** | 1989 |
+| Dynamite | **Alfred Nobel** | 1867 |
+| Diesel engine | **Rudolf Diesel** | 1890s |
+| Crescograph (measures plant growth) | **J. C. Bose** | 1900s |
+
+```remember
+**India''s engineering link:** **J. C. Bose** also worked on **radio waves (microwaves)** in the 1890s, before Marconi''s radio. The IEEE counts him among the fathers of radio science.
+```
+
+## Discoveries
+
+| Discovery | Scientist |
+|---|---|
+| Gravitation, laws of motion | **Isaac Newton** |
+| Electron | **J. J. Thomson** (1897) |
+| Proton (nucleus) | **Ernest Rutherford** |
+| Neutron | **James Chadwick** (1932) |
+| Radioactivity | **Henri Becquerel**; radium and polonium — **Marie Curie** |
+| X-rays | **Wilhelm Röntgen** (1895) |
+| Theory of relativity, photoelectric effect | **Albert Einstein** |
+| Raman effect (28 Feb 1928) | **C. V. Raman** (Nobel 1930) |
+| Penicillin | **Alexander Fleming** (1928) |
+| Vaccination (smallpox) | **Edward Jenner** |
+| Rabies vaccine, pasteurisation | **Louis Pasteur** |
+| Blood groups | **Karl Landsteiner** |
+| DNA double helix | **Watson and Crick** (1953) |
+| Cell | **Robert Hooke** |
+| Bose–Einstein statistics (boson) | **S. N. Bose** |
+| Chandrasekhar limit (stars) | **S. Chandrasekhar** |
+
+## Scientific instruments
+
+| Instrument | Measures |
+|---|---|
+| **Ammeter / Voltmeter** | current / voltage |
+| **Galvanometer** | small currents |
+| **Barometer** | air pressure |
+| **Hygrometer** | humidity |
+| **Anemometer** | wind speed |
+| **Seismograph** | earthquakes |
+| **Lactometer** | purity (density) of milk |
+| **Hydrometer** | density of liquids |
+| **Pyrometer** | very high temperatures |
+| **Sphygmomanometer** | blood pressure |
+| **Altimeter** | height (aircraft) |
+| **Odometer** | distance a vehicle travels |
+| **Tachometer** | rotation speed (rpm) |
+| **Ondometer** | frequency of electromagnetic waves |
+| **Audiometer** | hearing |
+| **SONAR** | objects under water (by sound) |
+| **RADAR** | objects far away (by radio waves) |
+
+```watchout
+**Hygro**meter = humidity, **hydro**meter = liquid density. **Pyro**meter = high temperature. A **lactometer** checks milk only by its density, so watered milk shows up but fat content does not.
+```
+
+## Units
+
+| Quantity | SI unit | Remember |
+|---|---|---|
+| Force | **newton** | |
+| Energy, work | **joule** | 1 kWh = 3.6 MJ |
+| Power | **watt** | 1 HP ≈ 746 W |
+| Pressure | **pascal** | 1 atm ≈ 1.013 × 10⁵ Pa |
+| Frequency | **hertz** | |
+| Charge | **coulomb** | |
+| Magnetic flux | **weber** | |
+| Magnetic flux density | **tesla** | 1 T = 1 Wb/m² |
+| Inductance | **henry** | |
+| Capacitance | **farad** | |
+| Luminous intensity | **candela** | one of the 7 base units |
+| Amount of substance | **mole** | one of the 7 base units |
+| Sea distance | **nautical mile** | 1,852 m |
+| Distance in space | **light-year** | a distance, not a time |
+
+```remember
+**The 7 SI base units:** metre, kilogram, second, **ampere**, kelvin, **mole**, **candela**. All the others (newton, joule, volt…) are built from these.
+```
+
+## "Father of …"
+
+| Title | Person |
+|---|---|
+| Father of the Indian Constitution | **B. R. Ambedkar** |
+| Father of the Green Revolution in India | **M. S. Swaminathan** |
+| Father of the White Revolution (Operation Flood) | **Verghese Kurien** |
+| Father of the Indian space programme | **Vikram Sarabhai** |
+| Father of India''s nuclear programme | **Homi J. Bhabha** |
+| Father of Indian cinema | **Dadasaheb Phalke** |
+| Father of medicine | **Hippocrates** |
+| Father of geometry | **Euclid** |
+| Father of the computer | **Charles Babbage** |
+| Father of electricity (most often named) | **Michael Faraday** |
+| Father of the atomic bomb | **J. Robert Oppenheimer** |
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-st-culture'), 1, 'Dances, theatre, symbols and music', 'Culture questions are usually **"match the dance/theatre/festival with its state"**. APSC''s 2023 paper had a six-pair match of folk theatres. Learn them in pairs and keep Assam''s own forms firmly in mind; they are the easy marks.
+
+## Classical dances (recognised by the Sangeet Natak Akademi)
+
+| Dance | State |
+|---|---|
+| **Sattriya** | **Assam** (recognised in **2000**; created by **Sankardeva**) |
+| Bharatanatyam | Tamil Nadu |
+| Kathakali, Mohiniyattam | Kerala |
+| Kuchipudi | Andhra Pradesh |
+| Odissi | Odisha |
+| Manipuri | Manipur |
+| Kathak | Uttar Pradesh (north India) |
+
+```remember
+There are **8 classical dances**. Kerala has **two** (Kathakali and Mohiniyattam). Sattriya was the **last** to be added (2000).
+
+The Ministry of Culture''s list also has **Chhau**, making **9**; if an option says 9, check whether Chhau is counted.
+```
+
+## Folk theatre
+
+| Folk theatre | State |
+|---|---|
+| **Bhaona** | **Assam** (*Ankiya Naat* of Sankardeva) |
+| Tamasha | Maharashtra |
+| Therukoothu | Tamil Nadu |
+| Theyyam | Kerala |
+| Jatra | West Bengal (and Odisha) |
+| Dashavatar | Goa and Konkan |
+| Yakshagana | Karnataka |
+| Nautanki | Uttar Pradesh |
+| Bhavai | Gujarat |
+| Swang | Haryana |
+
+## Folk dances
+
+| Folk dance | State |
+|---|---|
+| **Bihu**, **Bagurumba** (Bodo), Jhumur (tea tribes) | **Assam** |
+| Bhangra, Giddha | Punjab |
+| Garba, Dandiya | Gujarat |
+| Ghoomar | Rajasthan |
+| Lavani | Maharashtra |
+| Chhau | Odisha, Jharkhand, West Bengal |
+| Cheraw (bamboo dance) | Mizoram |
+| Hojagiri | Tripura |
+| Wangala | Meghalaya (Garo) |
+
+## National symbols
+
+| Symbol | What |
+|---|---|
+| National emblem | Lion Capital of **Ashoka** at **Sarnath**; motto *Satyameva Jayate* (from the **Mundaka Upanishad**) |
+| National anthem | *Jana Gana Mana* (Tagore), adopted **24 January 1950**; about **52 seconds** |
+| National song | *Vande Mataram* (Bankim Chandra) |
+| National animal / bird | **Tiger** / **Peacock** |
+| National aquatic animal | **Ganges river dolphin** |
+| National heritage animal | **Elephant** |
+| National tree / fruit / flower | **Banyan** / **Mango** / **Lotus** |
+| National calendar | **Saka** calendar |
+| National river | **Ganga** |
+
+```remember
+**Assam''s state symbols:** animal **one-horned rhinoceros**; bird **white-winged wood duck** (*Deo hanh*); flower **Kopou** (foxtail orchid); tree **Hollong**.
+```
+
+## Famous musicians and their instruments
+
+| Instrument | Musician |
+|---|---|
+| Sitar | **Pt Ravi Shankar** |
+| Shehnai | **Ustad Bismillah Khan** (Bharat Ratna 2001) |
+| Tabla | **Ustad Zakir Hussain** |
+| Sarod | **Ustad Amjad Ali Khan** |
+| Santoor | **Pt Shivkumar Sharma** |
+| Flute | **Pt Hariprasad Chaurasia** |
+| Violin (Carnatic) | **L. Subramaniam**, **N. Rajam** (Hindustani) |
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-st-computer'), 1, 'Computer basics', '**APDCL''s 2023 GK part had 7 computer questions** (SIM, control unit, frame, sentinel, 1''s complement, Murray code, data-flow method). As a software engineer you know most of this already; the job is to learn the **exam''s exact words**, because the options are often all "true-sounding".
+
+## Parts of a computer
+
+| Part | What it does |
+|---|---|
+| **CPU** (Central Processing Unit) | the "brain"; has the **ALU**, the **Control Unit** and registers |
+| **ALU** (Arithmetic Logic Unit) | does arithmetic (+, −) and logic (AND, OR, compare) |
+| **Control Unit (CU)** | **reads and interprets the program''s instructions** and sends control signals to the other parts |
+| **Registers** | tiny, fastest memory inside the CPU |
+| **Cache** | fast memory between CPU and RAM |
+| **RAM** | main memory, **volatile** (lost when power goes) |
+| **ROM** | **non-volatile**; holds the start-up program (BIOS/firmware) |
+| Secondary storage | hard disk, SSD, pen drive: large, slow, non-volatile |
+
+```remember
+**Speed order (fastest first):** registers > cache > RAM > SSD > hard disk. **Size order** is the reverse.
+```
+
+## Number systems and codes
+
+| Item | Key fact |
+|---|---|
+| **Bit** | one binary digit (0 or 1) |
+| **Nibble / Byte** | 4 bits / **8 bits** |
+| 1 KB | **1,024 bytes** (2¹⁰) |
+| **1''s complement** | flip every bit: 1''s complement of **10** is **01**; of 1011 is 0100 |
+| **2''s complement** | 1''s complement **+ 1**; used for negative numbers |
+| **ASCII** | **7-bit** code (128 characters); extended ASCII 8-bit |
+| **Unicode** | covers all scripts, including Assamese and Bengali |
+| **BCD** | each decimal digit in 4 bits |
+| **Baudot / Murray code** | **5-bit** code used by **teleprinters** |
+| **Gray code** | only **one bit changes** between neighbours |
+
+## Networks
+
+| Term | Meaning |
+|---|---|
+| **LAN / MAN / WAN** | network in a building / a city / across countries |
+| **Frame** | one packet on a **data link** (layer 2) |
+| **Packet** | unit at the **network** layer (layer 3) |
+| **OSI model** | **7 layers**: physical, data link, network, transport, session, presentation, application |
+| **IP address** | IPv4 is **32 bits**; IPv6 is **128 bits** |
+| **Router / Switch** | joins networks (layer 3) / joins devices in one network (layer 2) |
+| **Modem** | **mo**dulator–**dem**odulator: digital ↔ analog |
+| **HTTP / HTTPS** | web pages / web pages with encryption |
+| **SMTP** | sending email |
+| **DNS** | turns names like *example.com* into IP addresses |
+| **Bandwidth** | data per second, in bits per second (bps) |
+
+```remember
+**"Packet" vs "frame":** at the data link layer the unit is called a **frame**; at the network layer, a **packet**; at the transport layer, a **segment**. APDCL 2023 asked "one packet on a data link is called" → **frame**.
+```
+
+## Words that look alike
+
+| Term | Meaning |
+|---|---|
+| **Sentinel** | a special value that marks an important state, such as the **end of the data** (for example, −1 to stop input) |
+| **Flag** | a bit that is set to show that some condition has happened |
+| **Data flow diagram (DFD)** | a picture method to **record and analyse** how data moves through an existing or planned system |
+| **Flowchart** | a picture of the steps of one program |
+| **Compiler** | translates the **whole** program at once |
+| **Interpreter** | translates and runs **one line at a time** |
+| **Assembler** | assembly language → machine code |
+| **Firmware** | software stored in ROM |
+| **Malware** | harmful software: **virus** (needs a host file), **worm** (spreads by itself), **trojan** (looks useful), **ransomware** (locks files for money) |
+| **Phishing** | fake messages that trick you into giving passwords |
+
+## Abbreviations
+
+| Short form | Full form |
+|---|---|
+| **SIM** | **Subscriber Identity Module** |
+| **GPS** | Global Positioning System |
+| **USB** | Universal Serial Bus |
+| **URL** | Uniform Resource Locator |
+| **HTML** | HyperText Markup Language |
+| **PDF** | Portable Document Format |
+| **OTP** | One-Time Password |
+| **Wi-Fi** | wireless LAN (IEEE **802.11**) |
+| **AI / ML** | Artificial Intelligence / Machine Learning |
+| **GPT** | Generative Pre-trained Transformer |
+| **IoT** | Internet of Things |
+| **CAPTCHA** | Completely Automated Public Turing test to tell Computers and Humans Apart |
+
+```watchout
+**RAM is volatile, ROM is not.** And a **byte** is 8 bits, not 4 (4 bits is a **nibble**). Easy marks lost to a hurried read.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-st-everyday-science'), 1, 'Everyday science, space and environment', '**This lesson is built from the APDCL 2023 GK part.** Of its 25 GK questions, about 13 were science, space and environment, and most were "identify the correct statement" questions. Each heading below matches a kind of question APDCL actually asked; the facts around it are the ones a setter would pick for the next paper.
+
+## Chemistry in daily life
+
+### Iron and its forms
+
+| Form | Carbon | What it is like |
+|---|---|---|
+| **Wrought iron** | **lowest** (under about 0.1%) | **purest** commercial iron; soft, tough, can be forged |
+| Steel | about 0.1–1.5% | strong; most used |
+| **Cast iron** | 2–4% | hard but **brittle** |
+| **Pig iron** | about 4% | iron straight from the blast furnace |
+| Stainless steel | steel + **chromium** (+ nickel) | does not rust |
+
+```remember
+APDCL 2023: "The purest form of iron is" → **wrought iron**. The more carbon, the harder and more brittle the iron.
+```
+
+### Alloys
+
+| Alloy | Made of | Use |
+|---|---|---|
+| **Galinstan** | **gallium + indium + tin** | **liquid at room temperature**; non-toxic replacement for mercury in thermometers |
+| Brass | copper + **zinc** | fittings, utensils |
+| Bronze | copper + **tin** | statues, medals |
+| Solder | tin + lead | joining wires |
+| German silver | copper + zinc + **nickel** (no silver) | utensils, cutlery |
+| Duralumin | aluminium + copper + magnesium + manganese | aircraft bodies |
+| **Nichrome** | nickel + chromium | **heating elements** (high resistance) |
+| Amalgam | **mercury** + another metal | dental fillings |
+
+```watchout
+**Galinstan** sounds like a place (APDCL''s options included a province of Pakistan and the capital of Tajikistan). It is **Ga + In + Sn**, and the "n" in the name is from **stannum**, tin. Thallium is not in it.
+```
+
+### Hard water
+
+| Type | Caused by | Removed by |
+|---|---|---|
+| **Temporary hardness** | **bicarbonates** of calcium and magnesium | **boiling**, or adding lime (Clark''s method) |
+| **Permanent hardness** | **sulphates and chlorides** of calcium and magnesium | washing soda, **ion exchange** (zeolite or resin) |
+
+Hard water means water with a lot of dissolved **calcium and magnesium**. Soap does not lather well in it, and it leaves scale in boilers, which is why power plants **demineralise** (DM) their boiler water.
+
+### Sugars and acids in food
+
+| Sugar | Found in |
+|---|---|
+| **Lactose** | **milk** (broken down by the enzyme **lactase**) |
+| Sucrose | cane sugar |
+| Fructose | fruits, honey (sweetest natural sugar) |
+| Glucose | blood sugar |
+| Maltose | malt (germinating grain) |
+
+**Lactose intolerance** means the body cannot digest lactose, usually because it makes too little **lactase**. Lactose is a **sugar**, not a fat.
+
+| Acid | Found in |
+|---|---|
+| Citric acid | lemon, orange |
+| Acetic acid | vinegar |
+| **Lactic acid** | curd, sour milk |
+| Tartaric acid | tamarind, grapes |
+| **Formic acid** | ant and bee stings |
+| Oxalic acid | tomato, spinach |
+| Malic acid | apple |
+| Hydrochloric acid | our stomach |
+
+## Physics, space and great scientists
+
+| Fact | Detail |
+|---|---|
+| **Raman effect** | **inelastic** scattering of light (photons) by matter: the scattered light has a **changed** wavelength. Found by **C. V. Raman**, 28 February 1928 (Nobel 1930). **Rayleigh** scattering is the **elastic** kind, and it makes the sky blue |
+| **Boson** | particle that obeys **Bose–Einstein statistics**; the word was coined by **Paul Dirac** and named after **Satyendra Nath Bose** (not J. C. Bose). Particles that obey Fermi–Dirac statistics are **fermions**, after Enrico Fermi |
+| Higgs boson | found at **CERN** in 2012 |
+| **Near-Earth Objects** | **asteroids, comets and meteoroids** pushed by planets'' gravity into orbits that come close to Earth |
+| **Srinivasa Ramanujan** (1887–1920) | **mathematician**; Fellow of the Royal Society (1918); his birthday, **22 December**, is National Mathematics Day; **1729** is the Hardy–Ramanujan number |
+
+## India''s missions and technology
+
+| Item | What to remember |
+|---|---|
+| **Chandrayaan-2** (2019) | orbiter + **Vikram** (lander) + **Pragyan** (rover); the lander crashed. Chandrayaan-3 (2023) used the same names and landed |
+| **Kanchan armour** | armour of the **Arjun** main battle tank, developed in **India** by DRDO''s lab in **Kanchanbagh, Hyderabad** (hence the name) |
+| **Samudrayaan** | India''s **manned ocean mission** under the Deep Ocean Mission; the submersible **Matsya 6000** will take **3 people to 6,000 m**; run by the **National Institute of Ocean Technology (NIOT), Chennai** |
+| First **3-D printed post office** | **Bengaluru** (Cambridge Layout), opened August 2023 |
+| **Purabi honey** | launched on **World Bee Day (20 May) 2023** by **WAMUL** (West Assam Milk Producers'' Cooperative Union, maker of **Purabi** dairy products) |
+
+## Environment
+
+| Topic | Key facts |
+|---|---|
+| **Ozone layer** | in the **lower stratosphere** (about 15–35 km); blocks the Sun''s **ultraviolet** rays. The **ozone hole over Antarctica** was reported in **1985**. Destroyed by **CFCs, halons, carbon tetrachloride**. Measured in **Dobson units** |
+| Montreal Protocol (1987) | phases out ozone-depleting substances; **Kigali Amendment** (2016) adds **HFCs**. World Ozone Day: **16 September** |
+| **Kyoto Protocol** (1997, in force 2005) | binding cuts for developed countries; three market tools: **emissions (carbon) trading**, Clean Development Mechanism, Joint Implementation |
+| Paris Agreement (2015) | keep warming well below 2 °C, try for 1.5 °C |
+| **Biomass** | a **renewable** source that can still be **exhausted** if used faster than it grows. Coal, petroleum and kerosene are non-renewable |
+| **Allelopathy** | one plant gives out **chemicals (toxins) that stop another from growing**. Examples: Parthenium (congress grass), eucalyptus, black walnut |
+
+```remember
+**Ways species affect each other:** mutualism (both gain), commensalism (one gains, other unaffected), parasitism (one gains, other harmed), amensalism (one harmed, other unaffected; allelopathy is an example), competition (both lose), predation (one eats the other).
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-st-abbrev'), 1, 'Abbreviations and who''s who', '**Abbreviations and "who''s who" are asked in every power-exam GK part.** APGCL 2023 asked what GPT stands for; APDCL asked the full form of SIM; AEGCL and APGCL asked who headed ISRO and about the new posts of the year. This lesson keeps the lists a power engineer should know, starting with your own sector.
+
+## Power sector abbreviations
+
+| Short form | Full form |
+|---|---|
+| **APDCL** | Assam Power Distribution Company Limited |
+| **AEGCL** | Assam Electricity Grid Corporation Limited |
+| **APGCL** | Assam Power Generation Corporation Limited |
+| **AERC** | Assam Electricity Regulatory Commission |
+| **CEA** | Central Electricity Authority |
+| **CERC** | Central Electricity Regulatory Commission |
+| **NTPC** | National Thermal Power Corporation (now NTPC Ltd) |
+| **NHPC** | National Hydroelectric Power Corporation |
+| **NEEPCO** | North Eastern Electric Power Corporation (headquarters **Shillong**) |
+| **PGCIL** | Power Grid Corporation of India Limited |
+| **Grid-India** | Grid Controller of India (earlier **POSOCO**); runs the load despatch centres |
+| **BEE** | Bureau of Energy Efficiency (star labels, **PAT**: Perform, Achieve and Trade) |
+| **SECI** | Solar Energy Corporation of India |
+| **IREDA** | Indian Renewable Energy Development Agency |
+| **PFC / REC** | Power Finance Corporation / REC Ltd (Rural Electrification Corporation) |
+| **RDSS** | Revamped Distribution Sector Scheme |
+| **UDAY** | Ujwal DISCOM Assurance Yojana |
+| **AT&C** | Aggregate Technical and Commercial (losses) |
+| **SCADA** | Supervisory Control and Data Acquisition |
+| **HVDC / FACTS** | High Voltage Direct Current / Flexible AC Transmission Systems |
+
+## Economy and banking
+
+| Short form | Full form |
+|---|---|
+| GDP / GVA | Gross Domestic Product / Gross Value Added |
+| CPI / WPI | Consumer Price Index / Wholesale Price Index |
+| GST | Goods and Services Tax |
+| FDI / FPI | Foreign Direct Investment / Foreign Portfolio Investment |
+| NPA | Non-Performing Asset |
+| CRR / SLR | Cash Reserve Ratio / Statutory Liquidity Ratio |
+| SEBI | Securities and Exchange Board of India |
+| NABARD | National Bank for Agriculture and Rural Development |
+| SIDBI | Small Industries Development Bank of India |
+| MUDRA | Micro Units Development and Refinance Agency |
+| UPI / NPCI | Unified Payments Interface / National Payments Corporation of India |
+| IMF | International Monetary Fund |
+
+## Science, technology and health
+
+| Short form | Full form |
+|---|---|
+| ISRO | Indian Space Research Organisation |
+| DRDO | Defence Research and Development Organisation |
+| BARC | Bhabha Atomic Research Centre |
+| CSIR | Council of Scientific and Industrial Research |
+| PSLV / GSLV | Polar / Geosynchronous Satellite Launch Vehicle |
+| NASA | National Aeronautics and Space Administration |
+| CERN | European Organization for Nuclear Research (French initials) |
+| LASER | Light Amplification by Stimulated Emission of Radiation |
+| RADAR | Radio Detection And Ranging |
+| SONAR | Sound Navigation And Ranging |
+| LED / LCD | Light Emitting Diode / Liquid Crystal Display |
+| CNG / LPG | Compressed Natural Gas / Liquefied Petroleum Gas |
+| DNA / RNA | Deoxyribonucleic Acid / Ribonucleic Acid |
+| HIV / AIDS | Human Immunodeficiency Virus / Acquired Immune Deficiency Syndrome |
+| GPT | Generative Pre-trained Transformer |
+| SIM | Subscriber Identity Module |
+
+## Government and international groups
+
+| Short form | Full form |
+|---|---|
+| NITI Aayog | National Institution for Transforming India |
+| CAG | Comptroller and Auditor General |
+| UPSC / APSC | Union / Assam Public Service Commission |
+| CBI / NIA | Central Bureau of Investigation / National Investigation Agency |
+| NDRF | National Disaster Response Force |
+| ASEAN | Association of Southeast Asian Nations |
+| SAARC | South Asian Association for Regional Cooperation |
+| BIMSTEC | Bay of Bengal Initiative for Multi-Sectoral Technical and Economic Cooperation |
+| QUAD | Quadrilateral Security Dialogue (India, USA, Japan, Australia) |
+| ISA | International Solar Alliance |
+| IUCN | International Union for Conservation of Nature |
+| UNESCO | United Nations Educational, Scientific and Cultural Organization |
+
+## Who''s who: organisations and their headquarters
+
+| Organisation | Headquarters |
+|---|---|
+| United Nations, UNICEF, UNDP | **New York** |
+| WHO, WTO, ILO, Red Cross (ICRC), UNHCR | **Geneva** |
+| IMF, World Bank | **Washington DC** |
+| UNESCO, OECD, International Energy Agency (IEA) | **Paris** |
+| IAEA, OPEC | **Vienna** |
+| FAO | **Rome** |
+| UNEP | **Nairobi** |
+| International Court of Justice | **The Hague** |
+| IRENA (renewable energy agency) | **Abu Dhabi** |
+| **International Solar Alliance** | **Gurugram** (India) |
+| ASEAN / SAARC / **BIMSTEC** | Jakarta / Kathmandu / **Dhaka** |
+| NATO, European Union | Brussels |
+| African Union | Addis Ababa |
+| Asian Development Bank | Manila |
+| New Development Bank (BRICS) / AIIB | Shanghai / Beijing |
+| IUCN, WWF | Gland (Switzerland) |
+
+| Indian body | Where |
+|---|---|
+| ISRO | Bengaluru |
+| BARC | Mumbai (Trombay) |
+| NIOT | Chennai |
+| Central Power Research Institute (CPRI) | Bengaluru |
+| NEEPCO | Shillong |
+| Oil India Ltd | Duliajan (Assam) |
+| Digboi refinery | Assam; **India''s oldest working refinery (1901)** |
+
+## Who''s who: people in office
+
+The full table with dates is in the **Current affairs 2026** chapter, lesson "India: posts, events and Budget 2026-27". The ones most often asked:
+
+| Post | Person (December 2026) |
+|---|---|
+| President | Droupadi Murmu |
+| Vice-President | C. P. Radhakrishnan |
+| Chief Justice of India | Surya Kant |
+| Chief Election Commissioner | Gyanesh Kumar |
+| RBI Governor | Sanjay Malhotra |
+| ISRO Chairman | **V. Narayanan** (since January 2025; S. Somanath before him) |
+| Union Power Minister | **Manohar Lal** (since June 2024) |
+
+```watchout
+**People change, posts don''t.** Learn the **post and the year**, not only the name. APGCL 2023 asked whether S. Somanath was ISRO chairman; for a 2027 paper the answer is V. Narayanan. Re-check this table a week before the exam.
+```
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-ca-india'), 1, 'India: posts, events and Budget 2026-27', 'APSC asks current affairs from the **12 months before the exam**. The 2023 GS papers asked about things that happened in 2023 itself (Operation Kaveri, lithium in Reasi, India''s Oscar entry, the new ISRO chairman). So for the January 2027 exams, **2026 is the year to know**. This lesson covers India: who holds which post, the big laws and events, and the Budget.
 
@@ -55720,7 +56351,7 @@ Which are correct?
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-days-awards');
   SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-days-awards';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-culture';
   SELECT id INTO qid FROM question WHERE content_key = 'aegcl-gs-2023-61';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -55748,7 +56379,7 @@ Which are correct?
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '5 4 1 6 2 3', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-days-awards');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-culture');
   SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-days-awards';
   SELECT id INTO qid FROM question WHERE content_key = 'aegcl-gs-2023-64';
@@ -55818,7 +56449,7 @@ Which are correct?
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-days-awards');
   SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-science';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-inventions';
   SELECT id INTO qid FROM question WHERE content_key = 'aegcl-gs-2023-70';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -55846,7 +56477,7 @@ Which are correct?
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Enrico Fermi', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-science');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-inventions');
   SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-science';
   SELECT id INTO qid FROM question WHERE content_key = 'aegcl-gs-2023-71';
@@ -55916,7 +56547,7 @@ Which are correct?
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-science');
   SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-days-awards';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-books';
   SELECT id INTO qid FROM question WHERE content_key = 'apgcl-gs-2023-87';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -55944,7 +56575,7 @@ Which are correct?
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Both (i) and (ii) are false', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-days-awards');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-books');
   SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-days-awards';
   SELECT id INTO qid FROM question WHERE content_key = 'apgcl-gs-2023-89';
@@ -56006,7 +56637,7 @@ Which are correct?
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-days-awards');
   SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-days-awards';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-abbrev';
   SELECT id INTO qid FROM question WHERE content_key = 'apgcl-gs-2023-92';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -56034,7 +56665,7 @@ Which are correct?
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Generative Pre-trained Transformer', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-days-awards');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-abbrev');
   SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-science';
   SELECT id INTO qid FROM question WHERE content_key = 'apgcl-gs-2023-93';
@@ -56206,7 +56837,7 @@ Which are correct?
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-days-awards');
   SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-science';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-computer';
   SELECT id INTO qid FROM question WHERE content_key = 'apdcl-gs-2023-17';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -56244,9 +56875,9 @@ IV. A SIM card is an integrated circuit.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'All statements are correct', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-science');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-computer');
   SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-science';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-computer';
   SELECT id INTO qid FROM question WHERE content_key = 'apdcl-gs-2023-18';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -56278,9 +56909,9 @@ IV. A SIM card is an integrated circuit.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'data transmission', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-science');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-computer');
   SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-science';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-computer';
   SELECT id INTO qid FROM question WHERE content_key = 'apdcl-gs-2023-19';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -56308,9 +56939,9 @@ IV. A SIM card is an integrated circuit.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Input', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-science');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-computer');
   SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-science';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-computer';
   SELECT id INTO qid FROM question WHERE content_key = 'apdcl-gs-2023-20';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -56342,9 +56973,9 @@ IV. A SIM card is an integrated circuit.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'path', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-science');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-computer');
   SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-science';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-computer';
   SELECT id INTO qid FROM question WHERE content_key = 'apdcl-gs-2023-21';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -56372,9 +57003,9 @@ IV. A SIM card is an integrated circuit.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'SIO', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-science');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-computer');
   SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-science';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-computer';
   SELECT id INTO qid FROM question WHERE content_key = 'apdcl-gs-2023-22';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -56406,9 +57037,9 @@ IV. A SIM card is an integrated circuit.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '01', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-science');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-computer');
   SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-science';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-computer';
   SELECT id INTO qid FROM question WHERE content_key = 'apdcl-gs-2023-23';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -56436,9 +57067,9 @@ IV. A SIM card is an integrated circuit.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '4', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-science');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-computer');
   SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-science';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-everyday-science';
   SELECT id INTO qid FROM question WHERE content_key = 'apdcl-gs-2023-25';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -56466,9 +57097,9 @@ IV. A SIM card is an integrated circuit.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Coal', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-science');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-everyday-science');
   SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-science';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-everyday-science';
   SELECT id INTO qid FROM question WHERE content_key = 'apdcl-gs-2023-26';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -56496,9 +57127,9 @@ IV. A SIM card is an integrated circuit.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'By suppressing the reproduction, one species might stifle the expansion of another', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-science');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-everyday-science');
   SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-science';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-everyday-science';
   SELECT id INTO qid FROM question WHERE content_key = 'apdcl-gs-2023-27';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -56530,9 +57161,9 @@ IV. A SIM card is an integrated circuit.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'None of the above', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-science');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-everyday-science');
   SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-science';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-everyday-science';
   SELECT id INTO qid FROM question WHERE content_key = 'apdcl-gs-2023-28';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -56560,9 +57191,9 @@ IV. A SIM card is an integrated circuit.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'All of the above', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-science');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-everyday-science');
   SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-science';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-everyday-science';
   SELECT id INTO qid FROM question WHERE content_key = 'apdcl-gs-2023-29';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -56590,9 +57221,9 @@ IV. A SIM card is an integrated circuit.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'It is an alloy made from gallium, indium and thallium metal and is used in making computer parts', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-science');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-everyday-science');
   SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-science';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-everyday-science';
   SELECT id INTO qid FROM question WHERE content_key = 'apdcl-gs-2023-30';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -56624,9 +57255,9 @@ IV. A SIM card is an integrated circuit.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'None of the above', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-science');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-everyday-science');
   SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-science';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-everyday-science';
   SELECT id INTO qid FROM question WHERE content_key = 'apdcl-gs-2023-31';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -56664,9 +57295,9 @@ IV. Lactose intolerance is usually caused by the deficiency of an enzyme in the 
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'II, III and IV', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-science');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-everyday-science');
   SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-science';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-everyday-science';
   SELECT id INTO qid FROM question WHERE content_key = 'apdcl-gs-2023-32';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -56698,9 +57329,9 @@ IV. Lactose intolerance is usually caused by the deficiency of an enzyme in the 
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Srinivasa Ramanujan, FRS (1887–1920) worked in the field of Medicine.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-science');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-everyday-science');
   SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-science';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-everyday-science';
   SELECT id INTO qid FROM question WHERE content_key = 'apdcl-gs-2023-33';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -56738,9 +57369,9 @@ IV. The term ''boson'' was named after Jagadish Chandra Bose.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'I, II and IV', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-science');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-everyday-science');
   SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-science';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-everyday-science';
   SELECT id INTO qid FROM question WHERE content_key = 'apdcl-gs-2023-34';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -56768,9 +57399,9 @@ IV. The term ''boson'' was named after Jagadish Chandra Bose.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'In the Chandrayaan-2 mission, Vikram was the orbiter.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-science');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-everyday-science');
   SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-science';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-everyday-science';
   SELECT id INTO qid FROM question WHERE content_key = 'apdcl-gs-2023-35';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -56798,9 +57429,9 @@ IV. The term ''boson'' was named after Jagadish Chandra Bose.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'The Kanchan armour of the main battle tank Arjun was developed by India.', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-science');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-everyday-science');
   SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-science';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-everyday-science';
   SELECT id INTO qid FROM question WHERE content_key = 'apdcl-gs-2023-36';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -56828,9 +57459,9 @@ IV. The term ''boson'' was named after Jagadish Chandra Bose.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Raman effect is the inelastic scattering between two neutrons.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-science');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-everyday-science');
   SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-science';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-everyday-science';
   SELECT id INTO qid FROM question WHERE content_key = 'apdcl-gs-2023-37';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -56868,9 +57499,9 @@ IV. Matsya 6000 is a part of the India''s manned ocean mission.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'II, III and IV', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-science');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-everyday-science');
   SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-science';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-everyday-science';
   SELECT id INTO qid FROM question WHERE content_key = 'apdcl-gs-2023-38';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -56898,9 +57529,9 @@ IV. Matsya 6000 is a part of the India''s manned ocean mission.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'India''s first 3-D printed post office is located at Chennai.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-science');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-everyday-science');
   SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-science';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-everyday-science';
   SELECT id INTO qid FROM question WHERE content_key = 'apdcl-gs-2023-39';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -56942,9 +57573,9 @@ IV. Chlorofluorocarbons (CFCs), halons, carbon tetrachloride, etc. are ozone dep
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'All statements are correct', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-science');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-everyday-science');
   SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-science';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-everyday-science';
   SELECT id INTO qid FROM question WHERE content_key = 'apdcl-gs-2023-40';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -56972,9 +57603,9 @@ IV. Chlorofluorocarbons (CFCs), halons, carbon tetrachloride, etc. are ozone dep
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Water hardness is generally the amount of dissolved minerals, mainly sodium chloride.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-science');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-everyday-science');
   SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-science';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-everyday-science';
   SELECT id INTO qid FROM question WHERE content_key = 'apdcl-gs-2023-41';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -57002,7 +57633,3810 @@ IV. Chlorofluorocarbons (CFCs), halons, carbon tetrachloride, etc. are ozone dep
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'The purest form of iron is pig iron.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-everyday-science');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-days-awards';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-001';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'National Science Day is celebrated on 28 February because on that day in 1928:', 'National Science Day is celebrated on 28 February because on that day in 1928:
+', '**Idea:** **28 February 1928** — C. V. Raman announced the **Raman effect** (Nobel 1930).
+
+**Also remember:** **11 May** is National Technology Day (Pokhran II, 1998).
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-001', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'National Science Day is celebrated on 28 February because on that day in 1928:'), stem_md = 'National Science Day is celebrated on 28 February because on that day in 1928:
+', solution_md = '**Idea:** **28 February 1928** — C. V. Raman announced the **Raman effect** (Nobel 1930).
+
+**Also remember:** **11 May** is National Technology Day (Pokhran II, 1998).
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-001', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'India tested its first atom bomb', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'C. V. Raman announced the Raman effect', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Homi Bhabha set up TIFR', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'ISRO was founded', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-days-awards');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-days-awards';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-002';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'World Environment Day falls on:', 'World Environment Day falls on:
+', '**Idea:** **5 June**. 22 April is Earth Day, 21 June Yoga Day, 22 March World Water Day.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-002', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'World Environment Day falls on:'), stem_md = 'World Environment Day falls on:
+', solution_md = '**Idea:** **5 June**. 22 April is Earth Day, 21 June Yoga Day, 22 March World Water Day.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-002', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '5 June', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '22 April', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '21 June', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '22 March', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-days-awards');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-days-awards';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-003';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Vijay Diwas (16 December) marks:', 'Vijay Diwas (16 December) marks:
+', '**Idea:** **16 December 1971**, the end of the Bangladesh war. **Kargil Vijay Diwas** is **26 July**.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-003', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Vijay Diwas (16 December) marks:'), stem_md = 'Vijay Diwas (16 December) marks:
+', solution_md = '**Idea:** **16 December 1971**, the end of the Bangladesh war. **Kargil Vijay Diwas** is **26 July**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-003', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'India''s win in the Kargil war', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'The end of the 1965 war', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'The liberation of Goa', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'The surrender of Pakistan''s army at Dhaka in 1971', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-days-awards');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-days-awards';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-004';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Which day is celebrated in Assam on 24 November?', 'Which day is celebrated in Assam on 24 November?
+', '**Idea:** **24 November** — **Lachit Divas** (Lachit Barphukan, hero of Saraighat). **2 December** is **Asom Divas** (Sukaphaa Divas).
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-004', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which day is celebrated in Assam on 24 November?'), stem_md = 'Which day is celebrated in Assam on 24 November?
+', solution_md = '**Idea:** **24 November** — **Lachit Divas** (Lachit Barphukan, hero of Saraighat). **2 December** is **Asom Divas** (Sukaphaa Divas).
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-004', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Bihu', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Sankardeva Tithi', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Lachit Divas', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Asom Divas', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-days-awards');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-days-awards';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-005';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'World Children''s Day (20 November) recalls the UN Convention on the Rights of the Child, adopted in:', 'World Children''s Day (20 November) recalls the UN Convention on the Rights of the Child, adopted in:
+', '**Idea:** the UN **Declaration** of the Rights of the Child came in **1959**; the **Convention**, in **1989**, both on 20 November. India''s own Children''s Day is **14 November** (Nehru''s birthday).
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-005', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'World Children''s Day (20 November) recalls the UN Convention on the Rights of the Child, adopted in:'), stem_md = 'World Children''s Day (20 November) recalls the UN Convention on the Rights of the Child, adopted in:
+', solution_md = '**Idea:** the UN **Declaration** of the Rights of the Child came in **1959**; the **Convention**, in **1989**, both on 20 November. India''s own Children''s Day is **14 November** (Nehru''s birthday).
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-005', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '2000', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '1989', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '1959', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '1948', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-days-awards');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-days-awards';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-006';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The Fields Medal is given for:', 'The Fields Medal is given for:
+', '**Idea:** **Fields Medal** — mathematics, to people **under 40**, every **4 years**. The **Abel Prize** is also for mathematics.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-006', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Fields Medal is given for:'), stem_md = 'The Fields Medal is given for:
+', solution_md = '**Idea:** **Fields Medal** — mathematics, to people **under 40**, every **4 years**. The **Abel Prize** is also for mathematics.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-006', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Mathematics', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Physics', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Journalism', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Science fiction', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-days-awards');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-days-awards';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-007';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The Hugo Award is given for:', 'The Hugo Award is given for:
+', '**Idea:** **Hugo** — science fiction. **Turing Award** — computer science. **Booker** — fiction in English. **Pulitzer** — journalism (USA).
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-007', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Hugo Award is given for:'), stem_md = 'The Hugo Award is given for:
+', solution_md = '**Idea:** **Hugo** — science fiction. **Turing Award** — computer science. **Booker** — fiction in English. **Pulitzer** — journalism (USA).
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-007', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Investigative journalism', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Computer science', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Fiction in English from any country', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Science-fiction writing', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-days-awards');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-days-awards';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-008';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Who among these never won the Nobel Prize for Literature?', 'Who among these never won the Nobel Prize for Literature?
+', '**Idea:** **Tolstoy** was nominated but **never won**. Tagore (1913), Churchill (1953), Hemingway (1954) did.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-008', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Who among these never won the Nobel Prize for Literature?'), stem_md = 'Who among these never won the Nobel Prize for Literature?
+', solution_md = '**Idea:** **Tolstoy** was nominated but **never won**. Tagore (1913), Churchill (1953), Hemingway (1954) did.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-008', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Winston Churchill', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Ernest Hemingway', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Leo Tolstoy', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Rabindranath Tagore', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-days-awards');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-days-awards';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-009';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Which award is called ''Asia''s Nobel Prize''?', 'Which award is called ''Asia''s Nobel Prize''?
+', '**Idea:** the **Ramon Magsaysay Award** (Philippines) honours public service, leadership and governance in Asia.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-009', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which award is called ''Asia''s Nobel Prize''?'), stem_md = 'Which award is called ''Asia''s Nobel Prize''?
+', solution_md = '**Idea:** the **Ramon Magsaysay Award** (Philippines) honours public service, leadership and governance in Asia.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-009', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Gandhi Peace Prize', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Ramon Magsaysay Award', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Fukuoka Prize', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Bharat Ratna', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-days-awards');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-days-awards';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-010';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The original Constitution of India had:', 'The original Constitution of India had:
+', '**Idea:** at the start: **395 articles, 22 parts, 8 schedules**. Today there are about 470 articles and **12 schedules**.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-010', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The original Constitution of India had:'), stem_md = 'The original Constitution of India had:
+', solution_md = '**Idea:** at the start: **395 articles, 22 parts, 8 schedules**. Today there are about 470 articles and **12 schedules**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-010', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '395 articles, 22 parts and 8 schedules', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '448 articles, 25 parts and 12 schedules', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '395 articles, 25 parts and 12 schedules', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '370 articles, 22 parts and 8 schedules', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-days-awards');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-days-awards';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-011';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The UN Sustainable Development Goals (2015) have:', 'The UN Sustainable Development Goals (2015) have:
+', '**Idea:** **17 goals, 169 targets**, for **Agenda 2030**. The older **Millennium Development Goals** (2000) had **8 goals**.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-011', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The UN Sustainable Development Goals (2015) have:'), stem_md = 'The UN Sustainable Development Goals (2015) have:
+', solution_md = '**Idea:** **17 goals, 169 targets**, for **Agenda 2030**. The older **Millennium Development Goals** (2000) had **8 goals**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-011', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '8 goals and 21 targets', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '17 goals and 186 targets', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '15 goals and 169 targets', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '17 goals and 169 targets', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-days-awards');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-days-awards';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-012';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Which of these countries is NOT a member of BRICS?', 'Which of these countries is NOT a member of BRICS?
+', '**Idea:** BRICS = Brazil, Russia, India, China, South Africa, plus **Egypt, Ethiopia, Iran, UAE** (2024) and **Indonesia** (January 2025). **Türkiye** has applied but is **not a member**.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-012', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of these countries is NOT a member of BRICS?'), stem_md = 'Which of these countries is NOT a member of BRICS?
+', solution_md = '**Idea:** BRICS = Brazil, Russia, India, China, South Africa, plus **Egypt, Ethiopia, Iran, UAE** (2024) and **Indonesia** (January 2025). **Türkiye** has applied but is **not a member**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-012', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Ethiopia', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Iran', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Türkiye', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Indonesia', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-days-awards');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-days-awards';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-013';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'In ''ChatGPT'', GPT stands for:', 'In ''ChatGPT'', GPT stands for:
+', '**Idea:** **Generative Pre-trained Transformer**. APGCL asked this in 2023.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-013', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In ''ChatGPT'', GPT stands for:'), stem_md = 'In ''ChatGPT'', GPT stands for:
+', solution_md = '**Idea:** **Generative Pre-trained Transformer**. APGCL asked this in 2023.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-013', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Global Pre-trained Translator', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Generative Pre-trained Transformer', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'General Purpose Technology', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Generative Programmed Text', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-days-awards');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-science';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-014';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The part of the Sun that we see in daylight is the:', 'The part of the Sun that we see in daylight is the:
+', '**Idea:** we see the **photosphere**. The **corona** shows only in a **total solar eclipse**.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-014', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The part of the Sun that we see in daylight is the:'), stem_md = 'The part of the Sun that we see in daylight is the:
+', solution_md = '**Idea:** we see the **photosphere**. The **corona** shows only in a **total solar eclipse**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-014', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Photosphere', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Corona', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Chromosphere', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Core', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-science');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-science';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-015';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Which COVID-19 vaccine is an mRNA vaccine?', 'Which COVID-19 vaccine is an mRNA vaccine?
+', '**Idea:** mRNA vaccines: **Pfizer-BioNTech** and **Moderna**. Covishield and Sputnik V use a **viral vector**; Covaxin uses **inactivated virus**.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-015', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which COVID-19 vaccine is an mRNA vaccine?'), stem_md = 'Which COVID-19 vaccine is an mRNA vaccine?
+', solution_md = '**Idea:** mRNA vaccines: **Pfizer-BioNTech** and **Moderna**. Covishield and Sputnik V use a **viral vector**; Covaxin uses **inactivated virus**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-015', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Covishield', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Covaxin', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Sputnik V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Moderna', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-science');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-science';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-016';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'In 2023 the Geological Survey of India found lithium (inferred 5.9 million tonnes) at:', 'In 2023 the Geological Survey of India found lithium (inferred 5.9 million tonnes) at:
+', '**Idea:** GSI''s find is at **Reasi (J&K)**, February 2023. Degana (Rajasthan) was in the news, but GSI called those reports **baseless**.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-016', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In 2023 the Geological Survey of India found lithium (inferred 5.9 million tonnes) at:'), stem_md = 'In 2023 the Geological Survey of India found lithium (inferred 5.9 million tonnes) at:
+', solution_md = '**Idea:** GSI''s find is at **Reasi (J&K)**, February 2023. Degana (Rajasthan) was in the news, but GSI called those reports **baseless**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-016', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Kolar, Karnataka', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Singhbhum, Jharkhand', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Salal-Haimana, Reasi, Jammu and Kashmir', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Degana, Rajasthan', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-science');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-science';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-017';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Which was the first Indian city with 24×7 drink-from-tap water?', 'Which was the first Indian city with 24×7 drink-from-tap water?
+', '**Idea:** **Puri** (Odisha), under the **Drink from Tap** mission.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-017', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which was the first Indian city with 24×7 drink-from-tap water?'), stem_md = 'Which was the first Indian city with 24×7 drink-from-tap water?
+', solution_md = '**Idea:** **Puri** (Odisha), under the **Drink from Tap** mission.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-017', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Bhubaneswar', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Puri', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Indore', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Surat', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-science');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-science';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-018';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', '23 August is now National Space Day because on that day in 2023:', '23 August is now National Space Day because on that day in 2023:
+', '**Idea:** **Chandrayaan-3**''s Vikram lander touched down near the **lunar south pole** on **23 August 2023**.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-018', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), '23 August is now National Space Day because on that day in 2023:'), stem_md = '23 August is now National Space Day because on that day in 2023:
+', solution_md = '**Idea:** **Chandrayaan-3**''s Vikram lander touched down near the **lunar south pole** on **23 August 2023**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-018', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Chandrayaan-3 landed near the Moon''s south pole', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Aditya-L1 was launched', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Gaganyaan''s first test flight flew', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Mangalyaan reached Mars', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-science');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-science';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-019';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Operation Kaveri (2023) evacuated Indians from:', 'Operation Kaveri (2023) evacuated Indians from:
+', '**Idea:** **Kaveri** — Sudan (2023). **Ganga** — Ukraine (2022). **Ajay** — Israel (2023). **Dost** — help to Türkiye and Syria after earthquakes.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-019', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Operation Kaveri (2023) evacuated Indians from:'), stem_md = 'Operation Kaveri (2023) evacuated Indians from:
+', solution_md = '**Idea:** **Kaveri** — Sudan (2023). **Ganga** — Ukraine (2022). **Ajay** — Israel (2023). **Dost** — help to Türkiye and Syria after earthquakes.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-019', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Ukraine', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Israel', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Yemen', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Sudan', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-science');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-science';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-020';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Operation Sindoor (May 2025) was:', 'Operation Sindoor (May 2025) was:
+', '**Idea:** **Operation Sindoor**, May 2025, after the **Pahalgam** terror attack.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-020', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Operation Sindoor (May 2025) was:'), stem_md = 'Operation Sindoor (May 2025) was:
+', solution_md = '**Idea:** **Operation Sindoor**, May 2025, after the **Pahalgam** terror attack.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-020', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Flood relief in Assam', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Help to Myanmar after an earthquake', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'India''s strikes on terror camps in Pakistan and PoK after the Pahalgam attack', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'The evacuation of Indians from Iran', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-science');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-science';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-021';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'What is the capital of Turkmenistan?', 'What is the capital of Turkmenistan?
+', '**Idea:** Kazakhstan — **Astana**; Uzbekistan — **Tashkent**; Turkmenistan — **Ashgabat**; Kyrgyzstan — **Bishkek**; Tajikistan — **Dushanbe**; Azerbaijan — **Baku**.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-021', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'What is the capital of Turkmenistan?'), stem_md = 'What is the capital of Turkmenistan?
+', solution_md = '**Idea:** Kazakhstan — **Astana**; Uzbekistan — **Tashkent**; Turkmenistan — **Ashgabat**; Kyrgyzstan — **Bishkek**; Tajikistan — **Dushanbe**; Azerbaijan — **Baku**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-021', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Dushanbe', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Ashgabat', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Tashkent', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Bishkek', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-science');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-science';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-022';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'What is the capital of Myanmar?', 'What is the capital of Myanmar?
+', '**Idea:** **Naypyidaw** since 2006. **Yangon** (Rangoon) is the old capital. Thimphu is Bhutan''s capital.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-022', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'What is the capital of Myanmar?'), stem_md = 'What is the capital of Myanmar?
+', solution_md = '**Idea:** **Naypyidaw** since 2006. **Yangon** (Rangoon) is the old capital. Thimphu is Bhutan''s capital.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-022', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Naypyidaw', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Yangon', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Mandalay', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Thimphu', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-science');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-science';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-023';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Who is known as ''the father of the atomic bomb'' and quoted the Bhagavad Gita after the first test?', 'Who is known as ''the father of the atomic bomb'' and quoted the Bhagavad Gita after the first test?
+', '**Idea:** **Oppenheimer** led the **Manhattan Project** and recalled the Gita: "Now I am become Death, the destroyer of worlds."
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-023', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Who is known as ''the father of the atomic bomb'' and quoted the Bhagavad Gita after the first test?'), stem_md = 'Who is known as ''the father of the atomic bomb'' and quoted the Bhagavad Gita after the first test?
+', solution_md = '**Idea:** **Oppenheimer** led the **Manhattan Project** and recalled the Gita: "Now I am become Death, the destroyer of worlds."
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-023', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Albert Einstein', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Enrico Fermi', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Niels Bohr', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'J. Robert Oppenheimer', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-science');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-science';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-024';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Which Assamese boxer won an Olympic bronze medal (Tokyo 2020)?', 'Which Assamese boxer won an Olympic bronze medal (Tokyo 2020)?
+', '**Idea:** **Lovlina Borgohain** (welterweight bronze). **Hima Das** is the ''Dhing Express'' (athletics); Shiva Thapa is also a boxer; Ashmita Chaliha plays badminton.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-024', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which Assamese boxer won an Olympic bronze medal (Tokyo 2020)?'), stem_md = 'Which Assamese boxer won an Olympic bronze medal (Tokyo 2020)?
+', solution_md = '**Idea:** **Lovlina Borgohain** (welterweight bronze). **Hima Das** is the ''Dhing Express'' (athletics); Shiva Thapa is also a boxer; Ashmita Chaliha plays badminton.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-024', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Shiva Thapa', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Ashmita Chaliha', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Lovlina Borgohain', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Hima Das', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-science');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-science';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-025';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'India''s annual cultural festival SARANG is held in:', 'India''s annual cultural festival SARANG is held in:
+', '**Idea:** **SARANG** (''love'' in Korean) — the Festival of India in **South Korea**.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-025', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'India''s annual cultural festival SARANG is held in:'), stem_md = 'India''s annual cultural festival SARANG is held in:
+', solution_md = '**Idea:** **SARANG** (''love'' in Korean) — the Festival of India in **South Korea**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-025', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Indonesia', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'South Korea', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Japan', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Russia', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-science');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-books';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-026';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Who wrote the Arthashastra?', 'Who wrote the Arthashastra?
+', '**Idea:** **Kautilya** (Chanakya), Mauryan statecraft. **Megasthenes** wrote *Indica*; **Banabhatta** *Harshacharita*; **Kalhana** *Rajatarangini*.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-026', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Who wrote the Arthashastra?'), stem_md = 'Who wrote the Arthashastra?
+', solution_md = '**Idea:** **Kautilya** (Chanakya), Mauryan statecraft. **Megasthenes** wrote *Indica*; **Banabhatta** *Harshacharita*; **Kalhana** *Rajatarangini*.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-026', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Kautilya', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Megasthenes', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Banabhatta', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Kalhana', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-books');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-books';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-027';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Rajatarangini, a 12th-century history of Kashmir, was written by:', 'Rajatarangini, a 12th-century history of Kashmir, was written by:
+', '**Idea:** **Kalhana**. Jayadeva wrote *Gita Govinda*; Al-Biruni *Kitab-ul-Hind*; Vishakhadatta *Mudrarakshasa*.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-027', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Rajatarangini, a 12th-century history of Kashmir, was written by:'), stem_md = 'Rajatarangini, a 12th-century history of Kashmir, was written by:
+', solution_md = '**Idea:** **Kalhana**. Jayadeva wrote *Gita Govinda*; Al-Biruni *Kitab-ul-Hind*; Vishakhadatta *Mudrarakshasa*.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-027', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Jayadeva', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Al-Biruni', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Vishakhadatta', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Kalhana', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-books');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-books';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-028';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Which book is Babur''s own memoir?', 'Which book is Babur''s own memoir?
+', '**Idea:** **Babur** wrote the *Baburnama* in **Turkish**. *Akbarnama* and *Ain-i-Akbari* are by **Abul Fazl**.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-028', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which book is Babur''s own memoir?'), stem_md = 'Which book is Babur''s own memoir?
+', solution_md = '**Idea:** **Babur** wrote the *Baburnama* in **Turkish**. *Akbarnama* and *Ain-i-Akbari* are by **Abul Fazl**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-028', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Ain-i-Akbari', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Humayun-nama', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Baburnama (Tuzuk-i-Baburi)', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Akbarnama', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-books');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-books';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-029';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', '''Vande Mataram'' first appeared in which novel?', '''Vande Mataram'' first appeared in which novel?
+', '**Idea:** *Anandamath* by **Bankim Chandra Chattopadhyay**. *Devdas* is by **Sarat** Chandra Chattopadhyay.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-029', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), '''Vande Mataram'' first appeared in which novel?'), stem_md = '''Vande Mataram'' first appeared in which novel?
+', solution_md = '**Idea:** *Anandamath* by **Bankim Chandra Chattopadhyay**. *Devdas* is by **Sarat** Chandra Chattopadhyay.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-029', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Godan', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Anandamath', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Devdas', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Gitanjali', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-books');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-books';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-030';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', '''Poverty and Un-British Rule in India'', which set out the drain theory, was written by:', '''Poverty and Un-British Rule in India'', which set out the drain theory, was written by:
+', '**Idea:** **Dadabhai Naoroji**, the ''Grand Old Man of India''. (R. C. Dutt wrote *The Economic History of India*, also on the drain.)
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-030', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), '''Poverty and Un-British Rule in India'', which set out the drain theory, was written by:'), stem_md = '''Poverty and Un-British Rule in India'', which set out the drain theory, was written by:
+', solution_md = '**Idea:** **Dadabhai Naoroji**, the ''Grand Old Man of India''. (R. C. Dutt wrote *The Economic History of India*, also on the drain.)
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-030', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Dadabhai Naoroji', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'R. C. Dutt', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Bal Gangadhar Tilak', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Gopal Krishna Gokhale', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-books');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-books';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-031';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', '''India Wins Freedom'' is the autobiography of:', '''India Wins Freedom'' is the autobiography of:
+', '**Idea:** **Maulana Azad**. Nehru wrote *The Discovery of India* and *Glimpses of World History*.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-031', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), '''India Wins Freedom'' is the autobiography of:'), stem_md = '''India Wins Freedom'' is the autobiography of:
+', solution_md = '**Idea:** **Maulana Azad**. Nehru wrote *The Discovery of India* and *Glimpses of World History*.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-031', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Jawaharlal Nehru', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Sardar Patel', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Rajendra Prasad', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Maulana Abul Kalam Azad', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-books');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-books';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-032';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Which book won the International Booker Prize 2025?', 'Which book won the International Booker Prize 2025?
+', '**Idea:** *Heart Lamp* (Kannada stories), translated by **Deepa Bhasthi**. *Tomb of Sand* won the International Booker in **2022**.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-032', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which book won the International Booker Prize 2025?'), stem_md = 'Which book won the International Booker Prize 2025?
+', solution_md = '**Idea:** *Heart Lamp* (Kannada stories), translated by **Deepa Bhasthi**. *Tomb of Sand* won the International Booker in **2022**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-032', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'The God of Small Things by Arundhati Roy', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'The White Tiger by Aravind Adiga', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Heart Lamp by Banu Mushtaq', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Tomb of Sand by Geetanjali Shree', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-books');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-books';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-033';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Which pair is correctly matched?', 'Which pair is correctly matched?
+', '**Idea:** *The Inheritance of Loss* — **Kiran Desai** (Booker 2006). *Midnight''s Children* — Rushdie; *A Suitable Boy* — Vikram Seth; *The Guide* — R. K. Narayan.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-033', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which pair is correctly matched?'), stem_md = 'Which pair is correctly matched?
+', solution_md = '**Idea:** *The Inheritance of Loss* — **Kiran Desai** (Booker 2006). *Midnight''s Children* — Rushdie; *A Suitable Boy* — Vikram Seth; *The Guide* — R. K. Narayan.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-033', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'The Guide — Khushwant Singh', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'The Inheritance of Loss — Kiran Desai', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Midnight''s Children — Vikram Seth', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'A Suitable Boy — Salman Rushdie', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-books');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-books';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-034';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Kirtan Ghosha was written by:', 'Kirtan Ghosha was written by:
+', '**Idea:** **Sankardeva** wrote *Kirtan Ghosha*; his disciple **Madhavdeva** wrote *Nam Ghosha*.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-034', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Kirtan Ghosha was written by:'), stem_md = 'Kirtan Ghosha was written by:
+', solution_md = '**Idea:** **Sankardeva** wrote *Kirtan Ghosha*; his disciple **Madhavdeva** wrote *Nam Ghosha*.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-034', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Srimanta Sankardeva', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Madhavdeva', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Lakshminath Bezbaroa', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Jyoti Prasad Agarwala', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-books');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-books';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-035';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Which Assamese writer won the Jnanpith Award in 1979 for ''Mrityunjay''?', 'Which Assamese writer won the Jnanpith Award in 1979 for ''Mrityunjay''?
+', '**Idea:** **Birendra Kumar Bhattacharya** (1979). The other Assamese winners: **Mamoni Raisom Goswami** (2000) and **Nilmani Phookan** (2021).
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-035', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which Assamese writer won the Jnanpith Award in 1979 for ''Mrityunjay''?'), stem_md = 'Which Assamese writer won the Jnanpith Award in 1979 for ''Mrityunjay''?
+', solution_md = '**Idea:** **Birendra Kumar Bhattacharya** (1979). The other Assamese winners: **Mamoni Raisom Goswami** (2000) and **Nilmani Phookan** (2021).
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-035', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Mamoni Raisom Goswami', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Nilmani Phookan', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Homen Borgohain', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Birendra Kumar Bhattacharya', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-books');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-books';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-036';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Which statement is correct?', 'Which statement is correct?
+', '**Idea:** **Bible** — best-selling book; **Harry Potter** — best-selling series. Tolstoy never won a Nobel; *Gitanjali* is Tagore''s.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-036', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which statement is correct?'), stem_md = 'Which statement is correct?
+', solution_md = '**Idea:** **Bible** — best-selling book; **Harry Potter** — best-selling series. Tolstoy never won a Nobel; *Gitanjali* is Tagore''s.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-036', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Leo Tolstoy won the Nobel Prize for War and Peace', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Gitanjali was written by Sarojini Naidu', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'The Bible is the best-selling book of all time', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'The Lord of the Rings is the best-selling book series', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-books');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-books';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-037';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Who was the first Chief Election Commissioner of India?', 'Who was the first Chief Election Commissioner of India?
+', '**Idea:** **Sukumar Sen** ran the first general election (1951-52). **T. N. Seshan** is famous for reforms in the 1990s.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-037', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Who was the first Chief Election Commissioner of India?'), stem_md = 'Who was the first Chief Election Commissioner of India?
+', solution_md = '**Idea:** **Sukumar Sen** ran the first general election (1951-52). **T. N. Seshan** is famous for reforms in the 1990s.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-037', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'B. N. Rau', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Sukumar Sen', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'T. N. Seshan', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'S. Radhakrishnan', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-books');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-books';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-038';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Who was the first woman Chief Minister in India?', 'Who was the first woman Chief Minister in India?
+', '**Idea:** **Sucheta Kripalani** (Uttar Pradesh, 1963). **Sarojini Naidu** was the first woman **Governor** (also UP).
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-038', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Who was the first woman Chief Minister in India?'), stem_md = 'Who was the first woman Chief Minister in India?
+', solution_md = '**Idea:** **Sucheta Kripalani** (Uttar Pradesh, 1963). **Sarojini Naidu** was the first woman **Governor** (also UP).
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-038', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Sucheta Kripalani', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Sarojini Naidu', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Indira Gandhi', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Nandini Satpathy', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-books');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-books';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-039';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Who was the first Indian to go to the International Space Station?', 'Who was the first Indian to go to the International Space Station?
+', '**Idea:** **Shubhanshu Shukla**, on **Axiom-4** in 2025. **Rakesh Sharma** was the first Indian in space (1984), on a Soviet craft, before the ISS existed.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-039', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Who was the first Indian to go to the International Space Station?'), stem_md = 'Who was the first Indian to go to the International Space Station?
+', solution_md = '**Idea:** **Shubhanshu Shukla**, on **Axiom-4** in 2025. **Rakesh Sharma** was the first Indian in space (1984), on a Soviet craft, before the ISS existed.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-039', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Rakesh Sharma', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Kalpana Chawla', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Sunita Williams', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Shubhanshu Shukla', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-books');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-books';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-040';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Who was the first Indian to win an individual Olympic gold medal?', 'Who was the first Indian to win an individual Olympic gold medal?
+', '**Idea:** **Abhinav Bindra**, 10 m air rifle, **Beijing 2008**. Neeraj Chopra''s gold came in 2021 (javelin).
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-040', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Who was the first Indian to win an individual Olympic gold medal?'), stem_md = 'Who was the first Indian to win an individual Olympic gold medal?
+', solution_md = '**Idea:** **Abhinav Bindra**, 10 m air rifle, **Beijing 2008**. Neeraj Chopra''s gold came in 2021 (javelin).
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-040', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Milkha Singh', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'K. D. Jadhav', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Abhinav Bindra', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Neeraj Chopra', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-books');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-books';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-041';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Who was the first Assamese to receive the Bharat Ratna?', 'Who was the first Assamese to receive the Bharat Ratna?
+', '**Idea:** **Gopinath Bordoloi**, 1999 (posthumous). **Bhupen Hazarika** got it in 2019.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-041', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Who was the first Assamese to receive the Bharat Ratna?'), stem_md = 'Who was the first Assamese to receive the Bharat Ratna?
+', solution_md = '**Idea:** **Gopinath Bordoloi**, 1999 (posthumous). **Bhupen Hazarika** got it in 2019.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-041', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Tarun Gogoi', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Gopinath Bordoloi', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Bhupen Hazarika', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Lachit Barphukan', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-books');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-books';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-042';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Who is called the ''Iron Man of India''?', 'Who is called the ''Iron Man of India''?
+', '**Idea:** **Sardar Patel**, who joined the princely states to India.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-042', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Who is called the ''Iron Man of India''?'), stem_md = 'Who is called the ''Iron Man of India''?
+', solution_md = '**Idea:** **Sardar Patel**, who joined the princely states to India.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-042', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Sardar Vallabhbhai Patel', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Bal Gangadhar Tilak', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Subhas Chandra Bose', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Lal Bahadur Shastri', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-books');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-books';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-043';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Match the nickname with the person: ''Sudhakantha''', 'Match the nickname with the person: ''Sudhakantha''
+', '**Idea:** **Sudhakantha** — **Bhupen Hazarika**. **Lokapriya** — **Gopinath Bordoloi**. Jyoti Prasad is **Rupkonwar**; Bishnu Rabha is **Kalaguru**.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-043', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Match the nickname with the person: ''Sudhakantha'''), stem_md = 'Match the nickname with the person: ''Sudhakantha''
+', solution_md = '**Idea:** **Sudhakantha** — **Bhupen Hazarika**. **Lokapriya** — **Gopinath Bordoloi**. Jyoti Prasad is **Rupkonwar**; Bishnu Rabha is **Kalaguru**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-043', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Gopinath Bordoloi', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Jyoti Prasad Agarwala', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Bishnu Prasad Rabha', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Bhupen Hazarika', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-books');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-books';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-044';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', '''Frontier Gandhi'' was:', '''Frontier Gandhi'' was:
+', '**Idea:** **Khan Abdul Ghaffar Khan** of the North-West Frontier, who led the **Khudai Khidmatgar**.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-044', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), '''Frontier Gandhi'' was:'), stem_md = '''Frontier Gandhi'' was:
+', solution_md = '**Idea:** **Khan Abdul Ghaffar Khan** of the North-West Frontier, who led the **Khudai Khidmatgar**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-044', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Dr Zakir Husain', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Abdul Qayyum Khan', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Khan Abdul Ghaffar Khan', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Maulana Azad', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-books');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-inventions';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-045';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Who invented the telephone?', 'Who invented the telephone?
+', '**Idea:** **Bell**, 1876. Edison — practical bulb; Marconi — radio; Morse — telegraph code.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-045', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Who invented the telephone?'), stem_md = 'Who invented the telephone?
+', solution_md = '**Idea:** **Bell**, 1876. Edison — practical bulb; Marconi — radio; Morse — telegraph code.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-045', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Samuel Morse', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Alexander Graham Bell', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Thomas Edison', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Guglielmo Marconi', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-inventions');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-inventions';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-046';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The AC induction motor was invented by:', 'The AC induction motor was invented by:
+', '**Idea:** **Tesla**, 1888. **Faraday** found electromagnetic induction and built the first dynamo (1831).
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-046', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The AC induction motor was invented by:'), stem_md = 'The AC induction motor was invented by:
+', solution_md = '**Idea:** **Tesla**, 1888. **Faraday** found electromagnetic induction and built the first dynamo (1831).
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-046', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Nikola Tesla', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Michael Faraday', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Thomas Edison', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'James Watt', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-inventions');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-inventions';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-047';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Which Indian scientist invented the crescograph?', 'Which Indian scientist invented the crescograph?
+', '**Idea:** **Jagadish Chandra Bose**; the crescograph measures **plant growth**. He also worked on **radio waves** in the 1890s.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-047', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which Indian scientist invented the crescograph?'), stem_md = 'Which Indian scientist invented the crescograph?
+', solution_md = '**Idea:** **Jagadish Chandra Bose**; the crescograph measures **plant growth**. He also worked on **radio waves** in the 1890s.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-047', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'C. V. Raman', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'S. N. Bose', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Meghnad Saha', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'J. C. Bose', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-inventions');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-inventions';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-048';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The transistor was invented in 1947 by:', 'The transistor was invented in 1947 by:
+', '**Idea:** **Bardeen, Brattain and Shockley** at Bell Labs (Nobel 1956). **Kilby and Noyce** made the integrated circuit.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-048', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The transistor was invented in 1947 by:'), stem_md = 'The transistor was invented in 1947 by:
+', solution_md = '**Idea:** **Bardeen, Brattain and Shockley** at Bell Labs (Nobel 1956). **Kilby and Noyce** made the integrated circuit.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-048', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'The Wright brothers', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Kilby and Noyce', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Bardeen, Brattain and Shockley', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Watson and Crick', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-inventions');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-inventions';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-049';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Who invented the World Wide Web?', 'Who invented the World Wide Web?
+', '**Idea:** **Tim Berners-Lee**, 1989, at CERN. **Vint Cerf** co-designed **TCP/IP** (the internet''s rules).
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-049', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Who invented the World Wide Web?'), stem_md = 'Who invented the World Wide Web?
+', solution_md = '**Idea:** **Tim Berners-Lee**, 1989, at CERN. **Vint Cerf** co-designed **TCP/IP** (the internet''s rules).
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-049', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Bill Gates', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Tim Berners-Lee', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Vint Cerf', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Charles Babbage', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-inventions');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-inventions';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-050';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The neutron was discovered by:', 'The neutron was discovered by:
+', '**Idea:** **Chadwick**, 1932. Electron — **J. J. Thomson** (1897). Nucleus and proton — **Rutherford**.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-050', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The neutron was discovered by:'), stem_md = 'The neutron was discovered by:
+', solution_md = '**Idea:** **Chadwick**, 1932. Electron — **J. J. Thomson** (1897). Nucleus and proton — **Rutherford**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-050', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'James Chadwick', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'J. J. Thomson', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Ernest Rutherford', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Niels Bohr', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-inventions');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-inventions';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-051';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'X-rays were discovered by:', 'X-rays were discovered by:
+', '**Idea:** **Röntgen**, 1895 (first Nobel in Physics, 1901). **Becquerel** found radioactivity.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-051', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'X-rays were discovered by:'), stem_md = 'X-rays were discovered by:
+', solution_md = '**Idea:** **Röntgen**, 1895 (first Nobel in Physics, 1901). **Becquerel** found radioactivity.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-051', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Henri Becquerel', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Marie Curie', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Max Planck', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Wilhelm Röntgen', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-inventions');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-inventions';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-052';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Penicillin was discovered by:', 'Penicillin was discovered by:
+', '**Idea:** **Fleming**, 1928. **Jenner** — smallpox vaccine; **Pasteur** — rabies vaccine and pasteurisation.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-052', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Penicillin was discovered by:'), stem_md = 'Penicillin was discovered by:
+', solution_md = '**Idea:** **Fleming**, 1928. **Jenner** — smallpox vaccine; **Pasteur** — rabies vaccine and pasteurisation.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-052', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Edward Jenner', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Robert Koch', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Alexander Fleming', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Louis Pasteur', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-inventions');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-inventions';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-053';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Blood groups were discovered by:', 'Blood groups were discovered by:
+', '**Idea:** **Landsteiner** (A, B, O). **Harvey** described blood circulation; **Hooke** named the cell.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-053', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Blood groups were discovered by:'), stem_md = 'Blood groups were discovered by:
+', solution_md = '**Idea:** **Landsteiner** (A, B, O). **Harvey** described blood circulation; **Hooke** named the cell.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-053', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Gregor Mendel', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Karl Landsteiner', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'William Harvey', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Robert Hooke', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-inventions');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-inventions';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-054';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'A hygrometer measures:', 'A hygrometer measures:
+', '**Idea:** **hygro**meter — humidity. **Hydro**meter — liquid density. **Anemo**meter — wind speed. **Pyro**meter — high temperature.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-054', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A hygrometer measures:'), stem_md = 'A hygrometer measures:
+', solution_md = '**Idea:** **hygro**meter — humidity. **Hydro**meter — liquid density. **Anemo**meter — wind speed. **Pyro**meter — high temperature.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-054', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Humidity', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Density of liquids', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Wind speed', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Very high temperatures', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-inventions');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-inventions';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-055';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'A lactometer tests milk by measuring its:', 'A lactometer tests milk by measuring its:
+', '**Idea:** the lactometer reads **density**, so it shows added water, but it **cannot** tell the fat content.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-055', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A lactometer tests milk by measuring its:'), stem_md = 'A lactometer tests milk by measuring its:
+', solution_md = '**Idea:** the lactometer reads **density**, so it shows added water, but it **cannot** tell the fat content.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-055', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Fat content', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Acidity', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Temperature', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Density', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-inventions');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-inventions';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-056';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Which instrument measures the rotation speed (rpm) of a shaft?', 'Which instrument measures the rotation speed (rpm) of a shaft?
+', '**Idea:** **tachometer** — rpm. **Odometer** — distance. **Ondometer** — frequency of electromagnetic waves. **Altimeter** — height.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-056', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which instrument measures the rotation speed (rpm) of a shaft?'), stem_md = 'Which instrument measures the rotation speed (rpm) of a shaft?
+', solution_md = '**Idea:** **tachometer** — rpm. **Odometer** — distance. **Ondometer** — frequency of electromagnetic waves. **Altimeter** — height.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-056', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Ondometer', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Altimeter', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Tachometer', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Odometer', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-inventions');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-inventions';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-057';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'A sphygmomanometer measures:', 'A sphygmomanometer measures:
+', '**Idea:** **blood pressure**. An **audiometer** tests hearing; a **stethoscope** lets you hear the heart.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-057', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A sphygmomanometer measures:'), stem_md = 'A sphygmomanometer measures:
+', solution_md = '**Idea:** **blood pressure**. An **audiometer** tests hearing; a **stethoscope** lets you hear the heart.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-057', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Blood sugar', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Blood pressure', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Hearing', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Heartbeat sounds', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-inventions');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-inventions';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-058';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Which is NOT one of the seven SI base units?', 'Which is NOT one of the seven SI base units?
+', '**Idea:** the 7 base units: metre, kilogram, second, **ampere**, kelvin, **mole**, **candela**. The **volt** is a **derived** unit.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-058', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which is NOT one of the seven SI base units?'), stem_md = 'Which is NOT one of the seven SI base units?
+', solution_md = '**Idea:** the 7 base units: metre, kilogram, second, **ampere**, kelvin, **mole**, **candela**. The **volt** is a **derived** unit.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-058', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Volt', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Candela', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Mole', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Ampere', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-inventions');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-inventions';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-059';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', '1 tesla is equal to:', '1 tesla is equal to:
+', '**Idea:** tesla = flux density = **Wb/m²**. (1 J/C is a **volt**.)
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-059', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), '1 tesla is equal to:'), stem_md = '1 tesla is equal to:
+', solution_md = '**Idea:** tesla = flux density = **Wb/m²**. (1 J/C is a **volt**.)
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-059', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '1 weber per metre', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '1 henry per ampere', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '1 joule per coulomb', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '1 weber per square metre', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-inventions');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-inventions';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-060';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'A light-year is a unit of:', 'A light-year is a unit of:
+', '**Idea:** the **distance** light travels in one year, about **9.46 × 10¹⁵ m**.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-060', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A light-year is a unit of:'), stem_md = 'A light-year is a unit of:
+', solution_md = '**Idea:** the **distance** light travels in one year, about **9.46 × 10¹⁵ m**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-060', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Speed', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Brightness', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Distance', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Time', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-inventions');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-inventions';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-061';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'One nautical mile is equal to:', 'One nautical mile is equal to:
+', '**Idea:** **1,852 m**. A land (statute) mile is about **1,609 m**; 1,760 is the number of **yards** in a mile.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-061', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'One nautical mile is equal to:'), stem_md = 'One nautical mile is equal to:
+', solution_md = '**Idea:** **1,852 m**. A land (statute) mile is about **1,609 m**; 1,760 is the number of **yards** in a mile.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-061', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '1,760 metres', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '1,852 metres', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '1,609 metres', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '1,000 metres', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-inventions');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-inventions';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-062';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Who is known as the father of India''s space programme?', 'Who is known as the father of India''s space programme?
+', '**Idea:** **Vikram Sarabhai** set up ISRO''s beginnings. **Homi Bhabha** — nuclear programme.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-062', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Who is known as the father of India''s space programme?'), stem_md = 'Who is known as the father of India''s space programme?
+', solution_md = '**Idea:** **Vikram Sarabhai** set up ISRO''s beginnings. **Homi Bhabha** — nuclear programme.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-062', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Vikram Sarabhai', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Homi J. Bhabha', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'A. P. J. Abdul Kalam', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Satish Dhawan', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-inventions');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-inventions';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-063';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Who is called the father of the White Revolution (Operation Flood)?', 'Who is called the father of the White Revolution (Operation Flood)?
+', '**Idea:** **Verghese Kurien** (Amul). **M. S. Swaminathan** — Green Revolution in India.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-063', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Who is called the father of the White Revolution (Operation Flood)?'), stem_md = 'Who is called the father of the White Revolution (Operation Flood)?
+', solution_md = '**Idea:** **Verghese Kurien** (Amul). **M. S. Swaminathan** — Green Revolution in India.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-063', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'M. S. Swaminathan', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Norman Borlaug', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Tribhuvandas Patel', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Verghese Kurien', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-inventions');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-culture';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-064';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Sattriya, a classical dance, belongs to:', 'Sattriya, a classical dance, belongs to:
+', '**Idea:** **Sattriya** of **Assam**, started by **Sankardeva**, recognised as classical in **2000**.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-064', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Sattriya, a classical dance, belongs to:'), stem_md = 'Sattriya, a classical dance, belongs to:
+', solution_md = '**Idea:** **Sattriya** of **Assam**, started by **Sankardeva**, recognised as classical in **2000**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-064', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Odisha', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Kerala', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Assam', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Manipur', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-culture');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-culture';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-065';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Which state has two classical dance forms recognised by the Sangeet Natak Akademi?', 'Which state has two classical dance forms recognised by the Sangeet Natak Akademi?
+', '**Idea:** **Kerala** — **Kathakali** and **Mohiniyattam**.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-065', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which state has two classical dance forms recognised by the Sangeet Natak Akademi?'), stem_md = 'Which state has two classical dance forms recognised by the Sangeet Natak Akademi?
+', solution_md = '**Idea:** **Kerala** — **Kathakali** and **Mohiniyattam**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-065', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Assam', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Kerala', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Tamil Nadu', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Odisha', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-culture');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-culture';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-066';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'How many classical dances does the Sangeet Natak Akademi recognise?', 'How many classical dances does the Sangeet Natak Akademi recognise?
+', '**Idea:** **8**. The Ministry of Culture also counts **Chhau**, which makes **9**.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-066', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'How many classical dances does the Sangeet Natak Akademi recognise?'), stem_md = 'How many classical dances does the Sangeet Natak Akademi recognise?
+', solution_md = '**Idea:** **8**. The Ministry of Culture also counts **Chhau**, which makes **9**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-066', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '8', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '6', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '7', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '10', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-culture');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-culture';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-067';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Kuchipudi is the classical dance of:', 'Kuchipudi is the classical dance of:
+', '**Idea:** **Kuchipudi** — Andhra Pradesh. Bharatanatyam — Tamil Nadu; Odissi — Odisha.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-067', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Kuchipudi is the classical dance of:'), stem_md = 'Kuchipudi is the classical dance of:
+', solution_md = '**Idea:** **Kuchipudi** — Andhra Pradesh. Bharatanatyam — Tamil Nadu; Odissi — Odisha.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-067', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Karnataka', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Tamil Nadu', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Odisha', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Andhra Pradesh', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-culture');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-culture';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-068';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Bhaona, the traditional theatre form, belongs to:', 'Bhaona, the traditional theatre form, belongs to:
+', '**Idea:** **Bhaona** — the staging of Sankardeva''s **Ankiya Naat**. Jatra — West Bengal; Dashavatar — Goa; Therukoothu — Tamil Nadu.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-068', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Bhaona, the traditional theatre form, belongs to:'), stem_md = 'Bhaona, the traditional theatre form, belongs to:
+', solution_md = '**Idea:** **Bhaona** — the staging of Sankardeva''s **Ankiya Naat**. Jatra — West Bengal; Dashavatar — Goa; Therukoothu — Tamil Nadu.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-068', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Goa', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Tamil Nadu', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Assam', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'West Bengal', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-culture');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-culture';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-069';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Match: Yakshagana is the folk theatre of:', 'Match: Yakshagana is the folk theatre of:
+', '**Idea:** **Yakshagana** — Karnataka. Tamasha — Maharashtra; Theyyam — Kerala; Nautanki — Uttar Pradesh.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-069', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Match: Yakshagana is the folk theatre of:'), stem_md = 'Match: Yakshagana is the folk theatre of:
+', solution_md = '**Idea:** **Yakshagana** — Karnataka. Tamasha — Maharashtra; Theyyam — Kerala; Nautanki — Uttar Pradesh.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-069', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Uttar Pradesh', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Karnataka', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Maharashtra', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Kerala', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-culture');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-culture';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-070';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Tamasha is a folk theatre of:', 'Tamasha is a folk theatre of:
+', '**Idea:** **Tamasha** — Maharashtra. Bhavai — Gujarat; Swang — Haryana.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-070', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Tamasha is a folk theatre of:'), stem_md = 'Tamasha is a folk theatre of:
+', solution_md = '**Idea:** **Tamasha** — Maharashtra. Bhavai — Gujarat; Swang — Haryana.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-070', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Maharashtra', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Gujarat', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Haryana', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Rajasthan', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-culture');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-culture';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-071';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Bagurumba is a folk dance of which community of Assam?', 'Bagurumba is a folk dance of which community of Assam?
+', '**Idea:** **Bagurumba** — **Bodo**. **Jhumur** — tea tribes.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-071', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Bagurumba is a folk dance of which community of Assam?'), stem_md = 'Bagurumba is a folk dance of which community of Assam?
+', solution_md = '**Idea:** **Bagurumba** — **Bodo**. **Jhumur** — tea tribes.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-071', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Mising', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Karbi', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Tea tribes', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Bodo', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-culture');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-culture';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-072';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Cheraw, the bamboo dance, is from:', 'Cheraw, the bamboo dance, is from:
+', '**Idea:** **Cheraw** — Mizoram. **Hojagiri** — Tripura; **Wangala** — Meghalaya (Garo).
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-072', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Cheraw, the bamboo dance, is from:'), stem_md = 'Cheraw, the bamboo dance, is from:
+', solution_md = '**Idea:** **Cheraw** — Mizoram. **Hojagiri** — Tripura; **Wangala** — Meghalaya (Garo).
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-072', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Meghalaya', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Nagaland', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Mizoram', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Tripura', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-culture');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-culture';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-073';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'India''s national motto ''Satyameva Jayate'' is taken from the:', 'India''s national motto ''Satyameva Jayate'' is taken from the:
+', '**Idea:** **Mundaka Upanishad**. The emblem itself is Ashoka''s **Lion Capital at Sarnath**.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-073', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'India''s national motto ''Satyameva Jayate'' is taken from the:'), stem_md = 'India''s national motto ''Satyameva Jayate'' is taken from the:
+', solution_md = '**Idea:** **Mundaka Upanishad**. The emblem itself is Ashoka''s **Lion Capital at Sarnath**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-073', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Arthashastra', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Mundaka Upanishad', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Rig Veda', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Bhagavad Gita', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-culture');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-culture';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-074';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The national anthem was adopted by the Constituent Assembly on:', 'The national anthem was adopted by the Constituent Assembly on:
+', '**Idea:** **24 January 1950**, two days before the Constitution came into force. It takes about **52 seconds**.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-074', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The national anthem was adopted by the Constituent Assembly on:'), stem_md = 'The national anthem was adopted by the Constituent Assembly on:
+', solution_md = '**Idea:** **24 January 1950**, two days before the Constitution came into force. It takes about **52 seconds**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-074', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '24 January 1950', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '26 January 1950', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '15 August 1947', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '26 November 1949', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-culture');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-culture';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-075';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'India''s national aquatic animal is the:', 'India''s national aquatic animal is the:
+', '**Idea:** the **Ganges river dolphin** (in Assam it is the *xihu*). The **elephant** is the national heritage animal.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-075', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'India''s national aquatic animal is the:'), stem_md = 'India''s national aquatic animal is the:
+', solution_md = '**Idea:** the **Ganges river dolphin** (in Assam it is the *xihu*). The **elephant** is the national heritage animal.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-075', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Olive ridley turtle', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Mahseer', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Dugong', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Ganges river dolphin', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-culture');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-culture';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-076';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The state bird of Assam is the:', 'The state bird of Assam is the:
+', '**Idea:** **white-winged wood duck** (*Deo hanh*). State animal: **one-horned rhino**; flower: **Kopou**; tree: **Hollong**.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-076', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The state bird of Assam is the:'), stem_md = 'The state bird of Assam is the:
+', solution_md = '**Idea:** **white-winged wood duck** (*Deo hanh*). State animal: **one-horned rhino**; flower: **Kopou**; tree: **Hollong**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-076', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Bengal florican', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Peacock', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'White-winged wood duck', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Great Indian hornbill', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-culture');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-culture';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-077';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Ustad Bismillah Khan is linked with the:', 'Ustad Bismillah Khan is linked with the:
+', '**Idea:** **Bismillah Khan** — shehnai (Bharat Ratna 2001). Amjad Ali Khan — sarod; Zakir Hussain — tabla; Shivkumar Sharma — santoor.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-077', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Ustad Bismillah Khan is linked with the:'), stem_md = 'Ustad Bismillah Khan is linked with the:
+', solution_md = '**Idea:** **Bismillah Khan** — shehnai (Bharat Ratna 2001). Amjad Ali Khan — sarod; Zakir Hussain — tabla; Shivkumar Sharma — santoor.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-077', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Santoor', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Shehnai', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Sarod', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Tabla', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-culture');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-culture';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-078';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Pt Hariprasad Chaurasia is famous for playing the:', 'Pt Hariprasad Chaurasia is famous for playing the:
+', '**Idea:** **Hariprasad Chaurasia** — bansuri (flute). **Ravi Shankar** — sitar.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-078', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Pt Hariprasad Chaurasia is famous for playing the:'), stem_md = 'Pt Hariprasad Chaurasia is famous for playing the:
+', solution_md = '**Idea:** **Hariprasad Chaurasia** — bansuri (flute). **Ravi Shankar** — sitar.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-078', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Flute', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Sitar', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Violin', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Santoor', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-culture');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-computer';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-079';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Which part of the CPU reads and interprets a program''s instructions and sends control signals?', 'Which part of the CPU reads and interprets a program''s instructions and sends control signals?
+', '**Idea:** the **control unit**. The **ALU** does the arithmetic and logic; registers and cache only store data.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-079', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which part of the CPU reads and interprets a program''s instructions and sends control signals?'), stem_md = 'Which part of the CPU reads and interprets a program''s instructions and sends control signals?
+', solution_md = '**Idea:** the **control unit**. The **ALU** does the arithmetic and logic; registers and cache only store data.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-079', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'ALU', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Cache', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Register', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Control unit', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-computer');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-computer';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-080';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Which memory loses its contents when the power is switched off?', 'Which memory loses its contents when the power is switched off?
+', '**Idea:** **RAM is volatile**. ROM, hard disks and SSDs keep their data.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-080', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which memory loses its contents when the power is switched off?'), stem_md = 'Which memory loses its contents when the power is switched off?
+', solution_md = '**Idea:** **RAM is volatile**. ROM, hard disks and SSDs keep their data.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-080', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Hard disk', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'SSD', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'RAM', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'ROM', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-computer');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-computer';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-081';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Arrange from fastest to slowest:', 'Arrange from fastest to slowest:
+', '**Idea:** **registers > cache > RAM > disk**. Size goes the other way.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-081', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Arrange from fastest to slowest:'), stem_md = 'Arrange from fastest to slowest:
+', solution_md = '**Idea:** **registers > cache > RAM > disk**. Size goes the other way.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-081', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Registers, RAM, cache, hard disk', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Registers, cache, RAM, hard disk', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Cache, registers, RAM, hard disk', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'RAM, cache, registers, hard disk', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-computer');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-computer';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-082';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'How many bits make a byte?', 'How many bits make a byte?
+', '**Idea:** **8 bits = 1 byte**. **4 bits = 1 nibble**.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-082', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'How many bits make a byte?'), stem_md = 'How many bits make a byte?
+', solution_md = '**Idea:** **8 bits = 1 byte**. **4 bits = 1 nibble**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-082', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '8', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '4', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '16', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '2', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-computer');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-computer';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-083';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', '1 kilobyte (KB) in computing is:', '1 kilobyte (KB) in computing is:
+', '**Idea:** **2¹⁰ = 1,024 bytes**.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-083', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), '1 kilobyte (KB) in computing is:'), stem_md = '1 kilobyte (KB) in computing is:
+', solution_md = '**Idea:** **2¹⁰ = 1,024 bytes**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-083', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '1,000 bytes', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '1,000 bits', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '1,024 bits', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '1,024 bytes', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-computer');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-computer';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-084';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The 1''s complement of 1011 is:', 'The 1''s complement of 1011 is:
+', '**Idea:** flip every bit: 1→0, 0→1, so **1011 → 0100**. The **2''s complement** adds 1: **0101**.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-084', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The 1''s complement of 1011 is:'), stem_md = 'The 1''s complement of 1011 is:
+', solution_md = '**Idea:** flip every bit: 1→0, 0→1, so **1011 → 0100**. The **2''s complement** adds 1: **0101**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-084', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '1100', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '1011', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '0100', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0101', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-computer');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-computer';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-085';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The 2''s complement of a binary number is:', 'The 2''s complement of a binary number is:
+', '**Idea:** 2''s complement = **1''s complement + 1**. Computers use it to store **negative numbers**.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-085', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The 2''s complement of a binary number is:'), stem_md = 'The 2''s complement of a binary number is:
+', solution_md = '**Idea:** 2''s complement = **1''s complement + 1**. Computers use it to store **negative numbers**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-085', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'The number with its last bit flipped', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Its 1''s complement plus 1', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Its 1''s complement minus 1', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'The number shifted left by one place', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-computer');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-computer';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-086';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The Murray (Baudot) code used in teleprinters uses how many bits for each character?', 'The Murray (Baudot) code used in teleprinters uses how many bits for each character?
+', '**Idea:** **5 bits**. **ASCII** uses **7 bits** (128 characters).
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-086', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Murray (Baudot) code used in teleprinters uses how many bits for each character?'), stem_md = 'The Murray (Baudot) code used in teleprinters uses how many bits for each character?
+', solution_md = '**Idea:** **5 bits**. **ASCII** uses **7 bits** (128 characters).
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-086', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '5', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '7', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '8', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '4', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-computer');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-computer';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-087';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'In which code does only one bit change between two neighbouring values?', 'In which code does only one bit change between two neighbouring values?
+', '**Idea:** **Gray code**; used in rotary encoders so a reading is never badly wrong. **BCD** writes each decimal digit in 4 bits.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-087', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In which code does only one bit change between two neighbouring values?'), stem_md = 'In which code does only one bit change between two neighbouring values?
+', solution_md = '**Idea:** **Gray code**; used in rotary encoders so a reading is never badly wrong. **BCD** writes each decimal digit in 4 bits.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-087', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'BCD', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'ASCII', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Excess-3 code', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Gray code', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-computer');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-computer';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-088';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The unit of data at the data link layer is called a:', 'The unit of data at the data link layer is called a:
+', '**Idea:** data link layer — **frame**; network layer — **packet**; transport layer — **segment**; physical layer — **bit**.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-088', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The unit of data at the data link layer is called a:'), stem_md = 'The unit of data at the data link layer is called a:
+', solution_md = '**Idea:** data link layer — **frame**; network layer — **packet**; transport layer — **segment**; physical layer — **bit**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-088', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Segment', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Bit', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Frame', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Packet', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-computer');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-computer';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-089';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'How many layers does the OSI model have?', 'How many layers does the OSI model have?
+', '**Idea:** **7**: physical, data link, network, transport, session, presentation, application. (TCP/IP is usually drawn with 4.)
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-089', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'How many layers does the OSI model have?'), stem_md = 'How many layers does the OSI model have?
+', solution_md = '**Idea:** **7**: physical, data link, network, transport, session, presentation, application. (TCP/IP is usually drawn with 4.)
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-089', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '6', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '7', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '4', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '5', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-computer');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-computer';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-090';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'An IPv6 address is how many bits long?', 'An IPv6 address is how many bits long?
+', '**Idea:** **IPv6 = 128 bits**; **IPv4 = 32 bits**.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-090', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'An IPv6 address is how many bits long?'), stem_md = 'An IPv6 address is how many bits long?
+', solution_md = '**Idea:** **IPv6 = 128 bits**; **IPv4 = 32 bits**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-090', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '128', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '32', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '64', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '256', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-computer');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-computer';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-091';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'A device that turns digital signals into analog signals and back is a:', 'A device that turns digital signals into analog signals and back is a:
+', '**Idea:** **mo**dulator–**dem**odulator. A **router** joins networks; a **switch** joins devices in one network.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-091', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A device that turns digital signals into analog signals and back is a:'), stem_md = 'A device that turns digital signals into analog signals and back is a:
+', solution_md = '**Idea:** **mo**dulator–**dem**odulator. A **router** joins networks; a **switch** joins devices in one network.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-091', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Router', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Switch', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Repeater', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Modem', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-computer');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-computer';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-092';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'What does DNS do?', 'What does DNS do?
+', '**Idea:** **DNS** (Domain Name System) looks up the IP address for a name. **SMTP** sends email; **HTTPS** encrypts web pages.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-092', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'What does DNS do?'), stem_md = 'What does DNS do?
+', solution_md = '**Idea:** **DNS** (Domain Name System) looks up the IP address for a name. **SMTP** sends email; **HTTPS** encrypts web pages.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-092', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Encrypts web pages', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Assigns MAC addresses to network cards', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Turns website names into IP addresses', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Sends email', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-computer');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-computer';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-093';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'A special value placed at the end of data to show that the input is over (for example, −1) is called a:', 'A special value placed at the end of data to show that the input is over (for example, −1) is called a:
+', '**Idea:** a **sentinel** marks an important state, such as the end of the data. A **flag** is a bit set when some condition happens.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-093', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A special value placed at the end of data to show that the input is over (for example, −1) is called a:'), stem_md = 'A special value placed at the end of data to show that the input is over (for example, −1) is called a:
+', solution_md = '**Idea:** a **sentinel** marks an important state, such as the end of the data. A **flag** is a bit set when some condition happens.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-093', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Parity bit', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Sentinel', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Flag', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Pointer', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-computer');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-computer';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-094';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Which picture method records and analyses how data moves through an existing or planned system?', 'Which picture method records and analyses how data moves through an existing or planned system?
+', '**Idea:** a **data flow diagram (DFD)**. A **flowchart** shows the steps of one program.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-094', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which picture method records and analyses how data moves through an existing or planned system?'), stem_md = 'Which picture method records and analyses how data moves through an existing or planned system?
+', solution_md = '**Idea:** a **data flow diagram (DFD)**. A **flowchart** shows the steps of one program.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-094', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Data flow diagram', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Flowchart', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Gantt chart', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Pie chart', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-computer');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-computer';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-095';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'A program that translates the whole source program at once is a:', 'A program that translates the whole source program at once is a:
+', '**Idea:** **compiler** — whole program; **interpreter** — one line at a time; **assembler** — assembly language to machine code.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-095', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A program that translates the whole source program at once is a:'), stem_md = 'A program that translates the whole source program at once is a:
+', solution_md = '**Idea:** **compiler** — whole program; **interpreter** — one line at a time; **assembler** — assembly language to machine code.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-095', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Interpreter', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Assembler', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Loader', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Compiler', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-computer');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-computer';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-096';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Malware that spreads by itself across a network, without attaching to a file, is a:', 'Malware that spreads by itself across a network, without attaching to a file, is a:
+', '**Idea:** a **worm** spreads on its own. A **virus** needs a host file; a **trojan** pretends to be useful software.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-096', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Malware that spreads by itself across a network, without attaching to a file, is a:'), stem_md = 'Malware that spreads by itself across a network, without attaching to a file, is a:
+', solution_md = '**Idea:** a **worm** spreads on its own. A **virus** needs a host file; a **trojan** pretends to be useful software.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-096', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Trojan', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Spyware', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Worm', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Virus', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-computer');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-computer';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-097';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'SIM in a mobile phone stands for:', 'SIM in a mobile phone stands for:
+', '**Idea:** **Subscriber Identity Module**. APDCL asked this in 2023.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-097', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'SIM in a mobile phone stands for:'), stem_md = 'SIM in a mobile phone stands for:
+', solution_md = '**Idea:** **Subscriber Identity Module**. APDCL asked this in 2023.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-097', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Secure Identity Module', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Subscriber Identity Module', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'System Information Module', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Subscriber Integrated Memory', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-computer');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-everyday-science';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-098';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Which form of iron has the least carbon and is the purest commercial iron?', 'Which form of iron has the least carbon and is the purest commercial iron?
+', '**Idea:** **wrought iron** (under about 0.1% carbon). Cast iron has 2–4% and is brittle; pig iron, straight from the blast furnace, about 4%.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-098', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which form of iron has the least carbon and is the purest commercial iron?'), stem_md = 'Which form of iron has the least carbon and is the purest commercial iron?
+', solution_md = '**Idea:** **wrought iron** (under about 0.1% carbon). Cast iron has 2–4% and is brittle; pig iron, straight from the blast furnace, about 4%.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-098', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Wrought iron', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Cast iron', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Pig iron', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Steel', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-everyday-science');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-everyday-science';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-099';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Galinstan, an alloy that stays liquid at room temperature, is made of:', 'Galinstan, an alloy that stays liquid at room temperature, is made of:
+', '**Idea:** **Ga + In + Sn** (''stan'' from *stannum*, tin). It replaces mercury in some thermometers.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-099', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Galinstan, an alloy that stays liquid at room temperature, is made of:'), stem_md = 'Galinstan, an alloy that stays liquid at room temperature, is made of:
+', solution_md = '**Idea:** **Ga + In + Sn** (''stan'' from *stannum*, tin). It replaces mercury in some thermometers.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-099', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Gallium, indium and thallium', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Gallium, iron and tin', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Germanium, indium and tin', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Gallium, indium and tin', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-everyday-science');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-everyday-science';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-100';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Which alloy is used for the heating elements of electric heaters and irons?', 'Which alloy is used for the heating elements of electric heaters and irons?
+', '**Idea:** **nichrome** (nickel + chromium) has high resistance and does not oxidise easily when hot.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-100', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which alloy is used for the heating elements of electric heaters and irons?'), stem_md = 'Which alloy is used for the heating elements of electric heaters and irons?
+', solution_md = '**Idea:** **nichrome** (nickel + chromium) has high resistance and does not oxidise easily when hot.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-100', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Solder', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'German silver', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Nichrome', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Duralumin', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-everyday-science');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-everyday-science';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-101';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Bronze is an alloy of copper and:', 'Bronze is an alloy of copper and:
+', '**Idea:** bronze = copper + **tin**. Brass = copper + **zinc**. German silver = copper + zinc + nickel (no silver).
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-101', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Bronze is an alloy of copper and:'), stem_md = 'Bronze is an alloy of copper and:
+', solution_md = '**Idea:** bronze = copper + **tin**. Brass = copper + **zinc**. German silver = copper + zinc + nickel (no silver).
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-101', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Lead', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Tin', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Zinc', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Nickel', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-everyday-science');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-everyday-science';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-102';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Temporary hardness of water is caused by:', 'Temporary hardness of water is caused by:
+', '**Idea:** **bicarbonates** → temporary, removed by **boiling**. Sulphates and chlorides → permanent, removed by washing soda or ion exchange.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-102', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Temporary hardness of water is caused by:'), stem_md = 'Temporary hardness of water is caused by:
+', solution_md = '**Idea:** **bicarbonates** → temporary, removed by **boiling**. Sulphates and chlorides → permanent, removed by washing soda or ion exchange.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-102', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Bicarbonates of calcium and magnesium', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Sulphates of calcium and magnesium', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Chlorides of sodium and potassium', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Dissolved iron and zinc', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-everyday-science');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-everyday-science';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-103';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Lactose intolerance is usually caused by a shortage of which enzyme?', 'Lactose intolerance is usually caused by a shortage of which enzyme?
+', '**Idea:** **lactase** breaks down **lactose**, the **sugar** in milk. Lactose is a sugar, not a fat.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-103', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Lactose intolerance is usually caused by a shortage of which enzyme?'), stem_md = 'Lactose intolerance is usually caused by a shortage of which enzyme?
+', solution_md = '**Idea:** **lactase** breaks down **lactose**, the **sugar** in milk. Lactose is a sugar, not a fat.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-103', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Lipase', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Amylase', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Pepsin', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Lactase', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-everyday-science');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-everyday-science';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-104';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Which acid is present in curd?', 'Which acid is present in curd?
+', '**Idea:** curd — **lactic**; lemon — citric; tamarind — tartaric; vinegar — acetic; ant sting — formic.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-104', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which acid is present in curd?'), stem_md = 'Which acid is present in curd?
+', solution_md = '**Idea:** curd — **lactic**; lemon — citric; tamarind — tartaric; vinegar — acetic; ant sting — formic.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-104', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Tartaric acid', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Acetic acid', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Lactic acid', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Citric acid', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-everyday-science');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-everyday-science';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-105';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The Raman effect is:', 'The Raman effect is:
+', '**Idea:** in the Raman effect the scattered light **changes wavelength** (inelastic). **Rayleigh** scattering is elastic and makes the sky blue.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-105', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Raman effect is:'), stem_md = 'The Raman effect is:
+', solution_md = '**Idea:** in the Raman effect the scattered light **changes wavelength** (inelastic). **Rayleigh** scattering is elastic and makes the sky blue.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-105', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Bending of light around an obstacle', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Inelastic scattering of light by matter', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Elastic scattering of light by matter', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Total internal reflection of light', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-everyday-science');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-everyday-science';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-106';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The word ''boson'' was coined by Paul Dirac in honour of:', 'The word ''boson'' was coined by Paul Dirac in honour of:
+', '**Idea:** **S. N. Bose** (Bose–Einstein statistics). Particles obeying Fermi–Dirac statistics are **fermions**, after Enrico Fermi.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-106', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The word ''boson'' was coined by Paul Dirac in honour of:'), stem_md = 'The word ''boson'' was coined by Paul Dirac in honour of:
+', solution_md = '**Idea:** **S. N. Bose** (Bose–Einstein statistics). Particles obeying Fermi–Dirac statistics are **fermions**, after Enrico Fermi.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-106', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Satyendra Nath Bose', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Jagadish Chandra Bose', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Subhas Chandra Bose', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Ananda Mohan Bose', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-everyday-science');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-everyday-science';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-107';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Srinivasa Ramanujan''s birthday, 22 December, is celebrated as:', 'Srinivasa Ramanujan''s birthday, 22 December, is celebrated as:
+', '**Idea:** **22 December** — National Mathematics Day. Ramanujan (1887–1920) was a **mathematician**, FRS 1918.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-107', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Srinivasa Ramanujan''s birthday, 22 December, is celebrated as:'), stem_md = 'Srinivasa Ramanujan''s birthday, 22 December, is celebrated as:
+', solution_md = '**Idea:** **22 December** — National Mathematics Day. Ramanujan (1887–1920) was a **mathematician**, FRS 1918.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-107', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'National Science Day', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Teachers'' Day', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'National Technology Day', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'National Mathematics Day', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-everyday-science');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-everyday-science';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-108';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'In the Chandrayaan-2 mission, which was the rover?', 'In the Chandrayaan-2 mission, which was the rover?
+', '**Idea:** **Vikram** = lander, **Pragyan** = rover, plus an orbiter. Chandrayaan-3 used the same names.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-108', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In the Chandrayaan-2 mission, which was the rover?'), stem_md = 'In the Chandrayaan-2 mission, which was the rover?
+', solution_md = '**Idea:** **Vikram** = lander, **Pragyan** = rover, plus an orbiter. Chandrayaan-3 used the same names.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-108', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Aditya', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Mangalyaan', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Pragyan', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Vikram', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-everyday-science');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-everyday-science';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-109';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Matsya 6000, the submersible of India''s manned ocean mission Samudrayaan, is built to take:', 'Matsya 6000, the submersible of India''s manned ocean mission Samudrayaan, is built to take:
+', '**Idea:** **3 people to 6,000 m**, under the **Deep Ocean Mission**, by **NIOT, Chennai**.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-109', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Matsya 6000, the submersible of India''s manned ocean mission Samudrayaan, is built to take:'), stem_md = 'Matsya 6000, the submersible of India''s manned ocean mission Samudrayaan, is built to take:
+', solution_md = '**Idea:** **3 people to 6,000 m**, under the **Deep Ocean Mission**, by **NIOT, Chennai**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-109', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '3 people to 600 m', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '3 people to 6,000 m', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '6 people to 3,000 m', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '1 person to 6,000 m', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-everyday-science');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-everyday-science';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-110';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The Kanchan armour of the Arjun tank gets its name from:', 'The Kanchan armour of the Arjun tank gets its name from:
+', '**Idea:** developed in **India** by DRDO''s lab at **Kanchanbagh, Hyderabad**.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-110', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Kanchan armour of the Arjun tank gets its name from:'), stem_md = 'The Kanchan armour of the Arjun tank gets its name from:
+', solution_md = '**Idea:** developed in **India** by DRDO''s lab at **Kanchanbagh, Hyderabad**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-110', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Kanchanbagh, Hyderabad, where DRDO''s lab developed it', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'The Kanchenjunga peak', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'A Russian design bureau', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Its gold-coloured paint', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-everyday-science');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-everyday-science';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-111';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Where is India''s first 3-D printed post office?', 'Where is India''s first 3-D printed post office?
+', '**Idea:** **Cambridge Layout, Bengaluru**, opened August 2023.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-111', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Where is India''s first 3-D printed post office?'), stem_md = 'Where is India''s first 3-D printed post office?
+', solution_md = '**Idea:** **Cambridge Layout, Bengaluru**, opened August 2023.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-111', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Chennai', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'New Delhi', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Hyderabad', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Bengaluru', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-everyday-science');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-everyday-science';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-112';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Purabi honey was launched on World Bee Day 2023 by:', 'Purabi honey was launched on World Bee Day 2023 by:
+', '**Idea:** **WAMUL** sells under the **Purabi** brand. World Bee Day is **20 May**.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-112', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Purabi honey was launched on World Bee Day 2023 by:'), stem_md = 'Purabi honey was launched on World Bee Day 2023 by:
+', solution_md = '**Idea:** **WAMUL** sells under the **Purabi** brand. World Bee Day is **20 May**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-112', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Assam Agricultural University', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'NAFED', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'WAMUL, the West Assam milk union', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Amul', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-everyday-science');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-everyday-science';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-113';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The ozone hole over Antarctica was first reported in:', 'The ozone hole over Antarctica was first reported in:
+', '**Idea:** **1985** (British Antarctic Survey). The **Montreal Protocol** followed in **1987**; World Ozone Day is **16 September**.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-113', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The ozone hole over Antarctica was first reported in:'), stem_md = 'The ozone hole over Antarctica was first reported in:
+', solution_md = '**Idea:** **1985** (British Antarctic Survey). The **Montreal Protocol** followed in **1987**; World Ozone Day is **16 September**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-113', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '2005', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '1985', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '1974', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '1992', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-everyday-science');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-everyday-science';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-114';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Which treaty amendment added HFCs to the phase-out list of the Montreal Protocol?', 'Which treaty amendment added HFCs to the phase-out list of the Montreal Protocol?
+', '**Idea:** the **Kigali Amendment**, 2016. HFCs do not harm ozone but are strong greenhouse gases.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-114', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which treaty amendment added HFCs to the phase-out list of the Montreal Protocol?'), stem_md = 'Which treaty amendment added HFCs to the phase-out list of the Montreal Protocol?
+', solution_md = '**Idea:** the **Kigali Amendment**, 2016. HFCs do not harm ozone but are strong greenhouse gases.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-114', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Kigali Amendment (2016)', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Kyoto Protocol (1997)', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Paris Agreement (2015)', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Doha Amendment (2012)', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-everyday-science');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-everyday-science';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-115';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Which of these is a renewable energy resource that can still be exhausted?', 'Which of these is a renewable energy resource that can still be exhausted?
+', '**Idea:** **biomass** grows again, but runs out if used faster than it grows. Coal, petroleum and gas are non-renewable.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-115', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of these is a renewable energy resource that can still be exhausted?'), stem_md = 'Which of these is a renewable energy resource that can still be exhausted?
+', solution_md = '**Idea:** **biomass** grows again, but runs out if used faster than it grows. Coal, petroleum and gas are non-renewable.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-115', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Coal', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Petroleum', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Natural gas', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Biomass', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-everyday-science');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-everyday-science';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-116';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'When one plant releases chemicals that stop other plants from growing near it, this is called:', 'When one plant releases chemicals that stop other plants from growing near it, this is called:
+', '**Idea:** **allelopathy**, a kind of **amensalism** (one harmed, the other unaffected). Example: Parthenium.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-116', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'When one plant releases chemicals that stop other plants from growing near it, this is called:'), stem_md = 'When one plant releases chemicals that stop other plants from growing near it, this is called:
+', solution_md = '**Idea:** **allelopathy**, a kind of **amensalism** (one harmed, the other unaffected). Example: Parthenium.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-116', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Mutualism', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Symbiosis', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Allelopathy', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Commensalism', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-everyday-science');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-everyday-science';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-117';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Which is NOT one of the three market mechanisms of the Kyoto Protocol?', 'Which is NOT one of the three market mechanisms of the Kyoto Protocol?
+', '**Idea:** Kyoto''s three tools: **emissions trading, CDM, Joint Implementation**. Net-zero pledges belong to the Paris era.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-117', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which is NOT one of the three market mechanisms of the Kyoto Protocol?'), stem_md = 'Which is NOT one of the three market mechanisms of the Kyoto Protocol?
+', solution_md = '**Idea:** Kyoto''s three tools: **emissions trading, CDM, Joint Implementation**. Net-zero pledges belong to the Paris era.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-117', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Joint Implementation', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Net zero pledges', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Emissions (carbon) trading', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Clean Development Mechanism', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-everyday-science');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-abbrev';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-118';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'In the power sector, AT&C losses stands for:', 'In the power sector, AT&C losses stands for:
+', '**Idea:** **Aggregate Technical and Commercial** — technical losses plus theft and unpaid bills.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-118', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In the power sector, AT&C losses stands for:'), stem_md = 'In the power sector, AT&C losses stands for:
+', solution_md = '**Idea:** **Aggregate Technical and Commercial** — technical losses plus theft and unpaid bills.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-118', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Aggregate Technical and Commercial losses', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Average Transmission and Conversion losses', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Annual Technical and Capital losses', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Aggregate Transformer and Cable losses', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-abbrev');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-abbrev';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-119';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Grid-India, which runs India''s load despatch centres, was earlier called:', 'Grid-India, which runs India''s load despatch centres, was earlier called:
+', '**Idea:** **POSOCO** (Power System Operation Corporation) became **Grid Controller of India** (Grid-India). **PGCIL** owns the transmission lines.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-119', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Grid-India, which runs India''s load despatch centres, was earlier called:'), stem_md = 'Grid-India, which runs India''s load despatch centres, was earlier called:
+', solution_md = '**Idea:** **POSOCO** (Power System Operation Corporation) became **Grid Controller of India** (Grid-India). **PGCIL** owns the transmission lines.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-119', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'PGCIL', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'CEA', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'NLDC Ltd', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'POSOCO', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-abbrev');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-abbrev';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-120';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'RDSS, the scheme for distribution companies, stands for:', 'RDSS, the scheme for distribution companies, stands for:
+', '**Idea:** **Revamped Distribution Sector Scheme** (smart meters, loss reduction). **UDAY** = Ujwal DISCOM Assurance Yojana.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-120', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'RDSS, the scheme for distribution companies, stands for:'), stem_md = 'RDSS, the scheme for distribution companies, stands for:
+', solution_md = '**Idea:** **Revamped Distribution Sector Scheme** (smart meters, loss reduction). **UDAY** = Ujwal DISCOM Assurance Yojana.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-120', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Reformed DISCOM Subsidy Scheme', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Regional Distribution Smart Scheme', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Revamped Distribution Sector Scheme', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Rural Distribution Support Scheme', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-abbrev');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-abbrev';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-121';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Where is the headquarters of NEEPCO?', 'Where is the headquarters of NEEPCO?
+', '**Idea:** **NEEPCO** — North Eastern Electric Power Corporation, **Shillong**.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-121', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Where is the headquarters of NEEPCO?'), stem_md = 'Where is the headquarters of NEEPCO?
+', solution_md = '**Idea:** **NEEPCO** — North Eastern Electric Power Corporation, **Shillong**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-121', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Kolkata', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Shillong', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Guwahati', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Itanagar', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-abbrev');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-abbrev';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-122';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'PAT, a scheme of the Bureau of Energy Efficiency, stands for:', 'PAT, a scheme of the Bureau of Energy Efficiency, stands for:
+', '**Idea:** **Perform, Achieve and Trade**: industries that beat their energy targets earn certificates they can sell.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-122', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'PAT, a scheme of the Bureau of Energy Efficiency, stands for:'), stem_md = 'PAT, a scheme of the Bureau of Energy Efficiency, stands for:
+', solution_md = '**Idea:** **Perform, Achieve and Trade**: industries that beat their energy targets earn certificates they can sell.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-122', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Perform, Achieve and Trade', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Power Audit and Tariff', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Plan, Act and Track', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Peak Avoidance Tariff', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-abbrev');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-abbrev';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-123';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'LASER stands for:', 'LASER stands for:
+', '**Idea:** **Stimulated** emission is the key word. RADAR = Radio Detection And Ranging; SONAR = Sound Navigation And Ranging.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-123', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'LASER stands for:'), stem_md = 'LASER stands for:
+', solution_md = '**Idea:** **Stimulated** emission is the key word. RADAR = Radio Detection And Ranging; SONAR = Sound Navigation And Ranging.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-123', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Light Absorption by Stimulated Emission of Rays', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Long Amplified Signal Emitted by Radiation', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Light Amplification by Spontaneous Emission of Radiation', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Light Amplification by Stimulated Emission of Radiation', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-abbrev');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-abbrev';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-124';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'MUDRA, in the MUDRA loan scheme, stands for:', 'MUDRA, in the MUDRA loan scheme, stands for:
+', '**Idea:** **Micro Units Development and Refinance Agency**.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-124', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'MUDRA, in the MUDRA loan scheme, stands for:'), stem_md = 'MUDRA, in the MUDRA loan scheme, stands for:
+', solution_md = '**Idea:** **Micro Units Development and Refinance Agency**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-124', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Monetary Unit for Development of Rural Areas', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Micro Units Direct Refinance Agency', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Micro Units Development and Refinance Agency', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Micro Unit Development and Rural Assistance', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-abbrev');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-abbrev';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-125';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Where is the headquarters of the International Solar Alliance?', 'Where is the headquarters of the International Solar Alliance?
+', '**Idea:** **ISA — Gurugram**. **IRENA — Abu Dhabi**. **IEA — Paris**.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-125', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Where is the headquarters of the International Solar Alliance?'), stem_md = 'Where is the headquarters of the International Solar Alliance?
+', solution_md = '**Idea:** **ISA — Gurugram**. **IRENA — Abu Dhabi**. **IEA — Paris**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-125', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'New York, USA', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Gurugram, India', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Paris, France', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Abu Dhabi, UAE', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-abbrev');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-abbrev';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-126';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Which pair of organisation and headquarters is correct?', 'Which pair of organisation and headquarters is correct?
+', '**Idea:** **IAEA and OPEC — Vienna**. FAO — Rome; UNEP — Nairobi; UNESCO — Paris.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-126', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which pair of organisation and headquarters is correct?'), stem_md = 'Which pair of organisation and headquarters is correct?
+', solution_md = '**Idea:** **IAEA and OPEC — Vienna**. FAO — Rome; UNEP — Nairobi; UNESCO — Paris.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-126', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'IAEA — Vienna', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'FAO — Geneva', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'UNEP — New York', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'UNESCO — Rome', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-abbrev');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-abbrev';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-127';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The BIMSTEC secretariat is in:', 'The BIMSTEC secretariat is in:
+', '**Idea:** BIMSTEC — **Dhaka**; SAARC — Kathmandu; ASEAN — Jakarta.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-127', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The BIMSTEC secretariat is in:'), stem_md = 'The BIMSTEC secretariat is in:
+', solution_md = '**Idea:** BIMSTEC — **Dhaka**; SAARC — Kathmandu; ASEAN — Jakarta.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-127', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Kathmandu', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Jakarta', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Colombo', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Dhaka', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-abbrev');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-abbrev';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-128';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'India''s oldest working oil refinery (1901) is at:', 'India''s oldest working oil refinery (1901) is at:
+', '**Idea:** **Digboi**. Oil India Ltd has its headquarters at **Duliajan**.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-128', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'India''s oldest working oil refinery (1901) is at:'), stem_md = 'India''s oldest working oil refinery (1901) is at:
+', solution_md = '**Idea:** **Digboi**. Oil India Ltd has its headquarters at **Duliajan**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-128', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Barauni, Bihar', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Mumbai, Maharashtra', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Digboi, Assam', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Numaligarh, Assam', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-abbrev');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-abbrev';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-129';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Who is the Chairman of ISRO (December 2026)?', 'Who is the Chairman of ISRO (December 2026)?
+', '**Idea:** **V. Narayanan** since **January 2025**. S. Somanath (2022–25) was chairman at the time of Chandrayaan-3.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-129', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Who is the Chairman of ISRO (December 2026)?'), stem_md = 'Who is the Chairman of ISRO (December 2026)?
+', solution_md = '**Idea:** **V. Narayanan** since **January 2025**. S. Somanath (2022–25) was chairman at the time of Chandrayaan-3.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-129', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'A. S. Kiran Kumar', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'V. Narayanan', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'S. Somanath', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'K. Sivan', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-abbrev');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-abbrev';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-130';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Who is the Union Minister of Power (December 2026)?', 'Who is the Union Minister of Power (December 2026)?
+', '**Idea:** **Manohar Lal** since June 2024. **R. K. Singh** was Power Minister before him. Pralhad Joshi holds New and Renewable Energy.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-130', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Who is the Union Minister of Power (December 2026)?'), stem_md = 'Who is the Union Minister of Power (December 2026)?
+', solution_md = '**Idea:** **Manohar Lal** since June 2024. **R. K. Singh** was Power Minister before him. Pralhad Joshi holds New and Renewable Energy.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-130', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Manohar Lal', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'R. K. Singh', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Piyush Goyal', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Pralhad Joshi', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-abbrev');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-abbrev';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsst-p-131';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'CERC regulates electricity tariffs of:', 'CERC regulates electricity tariffs of:
+', '**Idea:** **CERC** — central and inter-state matters. **AERC** — Assam''s own tariffs. Nuclear safety is the **AERB**''s job.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-131', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'CERC regulates electricity tariffs of:'), stem_md = 'CERC regulates electricity tariffs of:
+', solution_md = '**Idea:** **CERC** — central and inter-state matters. **AERC** — Assam''s own tariffs. Nuclear safety is the **AERB**''s job.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-131', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Only Assam''s distribution companies', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Coal mines', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Nuclear power plants'' safety', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Central generating companies and inter-state transmission', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-abbrev');
   SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ca-india';
   SELECT id INTO qid FROM question WHERE content_key = 'gsca-p-001';
@@ -59736,97 +64170,136 @@ IV. Chlorofluorocarbons (CFCs), halons, carbon tetrachloride, etc. are ozone dep
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ca-sports');
 -- mock tests
-INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-english-grammar-mock-pyq', 'English grammar: APSC questions', 'CHAPTER', 40, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'english-grammar'), 'PYQ', 'All 79 APSC 2023 GS questions of this chapter, asked the APSC way.', 1) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-emotional-intelligence-mock-pyq', 'Emotional intelligence: APSC questions', 'CHAPTER', 21, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'emotional-intelligence'), 'PYQ', 'All 42 APSC 2023 GS questions of this chapter in the portal, asked the APSC way.', 1) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
+DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'gs-emotional-intelligence-mock-pyq');
+INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'gs-emotional-intelligence-mock-pyq'), v.pos, qq.id, NULL FROM (VALUES (1, 'apgcl-gs-2023-51'), (2, 'apgcl-gs-2023-52'), (3, 'apgcl-gs-2023-53'), (4, 'apgcl-gs-2023-54'), (5, 'apgcl-gs-2023-55'), (6, 'apgcl-gs-2023-56'), (7, 'apgcl-gs-2023-57'), (8, 'apgcl-gs-2023-58'), (9, 'apgcl-gs-2023-59'), (10, 'apgcl-gs-2023-60'), (11, 'apgcl-gs-2023-61'), (12, 'apgcl-gs-2023-62'), (13, 'apgcl-gs-2023-63'), (14, 'apgcl-gs-2023-64'), (15, 'apgcl-gs-2023-65'), (16, 'apgcl-gs-2023-66'), (17, 'apgcl-gs-2023-67'), (18, 'apgcl-gs-2023-68'), (19, 'apgcl-gs-2023-70'), (20, 'apgcl-gs-2023-71'), (21, 'apgcl-gs-2023-72'), (22, 'apgcl-gs-2023-75'), (23, 'aegcl-gs-2023-26'), (24, 'aegcl-gs-2023-27'), (25, 'aegcl-gs-2023-30'), (26, 'aegcl-gs-2023-31'), (27, 'aegcl-gs-2023-32'), (28, 'aegcl-gs-2023-33'), (29, 'aegcl-gs-2023-34'), (30, 'aegcl-gs-2023-35'), (31, 'aegcl-gs-2023-36'), (32, 'aegcl-gs-2023-37'), (33, 'aegcl-gs-2023-38'), (34, 'aegcl-gs-2023-39'), (35, 'aegcl-gs-2023-40'), (36, 'aegcl-gs-2023-41'), (37, 'aegcl-gs-2023-42'), (38, 'aegcl-gs-2023-43'), (39, 'aegcl-gs-2023-44'), (40, 'aegcl-gs-2023-46'), (41, 'aegcl-gs-2023-48'), (42, 'aegcl-gs-2023-49')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
+INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-emotional-intelligence-mock-fresh', 'Emotional intelligence: practice set', 'CHAPTER', 32, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'emotional-intelligence'), 'FRESH', 'Our 64 questions: every idea of the nine lessons at least once, each with a short explanation.', 2) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
+DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'gs-emotional-intelligence-mock-fresh');
+INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'gs-emotional-intelligence-mock-fresh'), v.pos, qq.id, NULL FROM (VALUES (1, 'gsei-p-001'), (2, 'gsei-p-002'), (3, 'gsei-p-003'), (4, 'gsei-p-004'), (5, 'gsei-p-005'), (6, 'gsei-p-006'), (7, 'gsei-p-007'), (8, 'gsei-p-008'), (9, 'gsei-p-009'), (10, 'gsei-p-010'), (11, 'gsei-p-011'), (12, 'gsei-p-012'), (13, 'gsei-p-013'), (14, 'gsei-p-014'), (15, 'gsei-p-015'), (16, 'gsei-p-016'), (17, 'gsei-p-017'), (18, 'gsei-p-018'), (19, 'gsei-p-019'), (20, 'gsei-p-020'), (21, 'gsei-p-021'), (22, 'gsei-p-022'), (23, 'gsei-p-023'), (24, 'gsei-p-024'), (25, 'gsei-p-025'), (26, 'gsei-p-026'), (27, 'gsei-p-027'), (28, 'gsei-p-028'), (29, 'gsei-p-029'), (30, 'gsei-p-030'), (31, 'gsei-p-031'), (32, 'gsei-p-032'), (33, 'gsei-p-033'), (34, 'gsei-p-034'), (35, 'gsei-p-035'), (36, 'gsei-p-036'), (37, 'gsei-p-037'), (38, 'gsei-p-038'), (39, 'gsei-p-039'), (40, 'gsei-p-040'), (41, 'gsei-p-041'), (42, 'gsei-p-042'), (43, 'gsei-p-043'), (44, 'gsei-p-044'), (45, 'gsei-p-045'), (46, 'gsei-p-046'), (47, 'gsei-p-047'), (48, 'gsei-p-048'), (49, 'gsei-p-049'), (50, 'gsei-p-050'), (51, 'gsei-p-051'), (52, 'gsei-p-052'), (53, 'gsei-p-053'), (54, 'gsei-p-054'), (55, 'gsei-p-055'), (56, 'gsei-p-056'), (57, 'gsei-p-057'), (58, 'gsei-p-058'), (59, 'gsei-p-059'), (60, 'gsei-p-060'), (61, 'gsei-p-061'), (62, 'gsei-p-062'), (63, 'gsei-p-063'), (64, 'gsei-p-064')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
+INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-emotional-intelligence-mock-mix', 'Emotional intelligence: mixed, 25 questions', 'CHAPTER', 13, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'emotional-intelligence'), 'MIX', 'One 25-question block, the size of this part in the APGCL and AEGCL paper: 13 exam questions and 12 of ours, every lesson of the chapter, at APSC pace.', 3) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
+DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'gs-emotional-intelligence-mock-mix');
+INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'gs-emotional-intelligence-mock-mix'), v.pos, qq.id, NULL FROM (VALUES (1, 'gsei-p-042'), (2, 'gsei-p-027'), (3, 'apgcl-gs-2023-53'), (4, 'apgcl-gs-2023-54'), (5, 'gsei-p-054'), (6, 'apgcl-gs-2023-71'), (7, 'gsei-p-003'), (8, 'apgcl-gs-2023-60'), (9, 'apgcl-gs-2023-66'), (10, 'gsei-p-056'), (11, 'gsei-p-036'), (12, 'gsei-p-046'), (13, 'aegcl-gs-2023-42'), (14, 'aegcl-gs-2023-48'), (15, 'aegcl-gs-2023-38'), (16, 'aegcl-gs-2023-35'), (17, 'apgcl-gs-2023-62'), (18, 'gsei-p-005'), (19, 'gsei-p-062'), (20, 'gsei-p-029'), (21, 'gsei-p-010'), (22, 'gsei-p-022'), (23, 'aegcl-gs-2023-37'), (24, 'aegcl-gs-2023-30'), (25, 'aegcl-gs-2023-36')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
+INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-english-grammar-mock-pyq', 'English grammar: APSC questions', 'CHAPTER', 40, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'english-grammar'), 'PYQ', 'All 79 APSC 2023 GS questions of this chapter, asked the APSC way.', 4) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'gs-english-grammar-mock-pyq');
 INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'gs-english-grammar-mock-pyq'), v.pos, qq.id, NULL FROM (VALUES (1, 'apgcl-gs-2023-1'), (2, 'apgcl-gs-2023-2'), (3, 'apgcl-gs-2023-3'), (4, 'apgcl-gs-2023-4'), (5, 'apgcl-gs-2023-5'), (6, 'apgcl-gs-2023-6'), (7, 'apgcl-gs-2023-7'), (8, 'apgcl-gs-2023-8'), (9, 'apgcl-gs-2023-9'), (10, 'apgcl-gs-2023-10'), (11, 'apgcl-gs-2023-11'), (12, 'apgcl-gs-2023-12'), (13, 'apgcl-gs-2023-13'), (14, 'apgcl-gs-2023-14'), (15, 'apgcl-gs-2023-15'), (16, 'apgcl-gs-2023-23'), (17, 'aegcl-gs-2023-93'), (18, 'aegcl-gs-2023-94'), (19, 'aegcl-gs-2023-96'), (20, 'aegcl-gs-2023-97'), (21, 'aegcl-gs-2023-98'), (22, 'aegcl-gs-2023-99'), (23, 'aegcl-gs-2023-100'), (24, 'apdcl-gs-2023-1'), (25, 'apdcl-gs-2023-2'), (26, 'apdcl-gs-2023-3'), (27, 'apdcl-gs-2023-4'), (28, 'apdcl-gs-2023-5'), (29, 'apdcl-gs-2023-6'), (30, 'apdcl-gs-2023-7'), (31, 'apdcl-gs-2023-8'), (32, 'apdcl-gs-2023-9'), (33, 'apdcl-gs-2023-10'), (34, 'apdcl-gs-2023-11'), (35, 'apdcl-gs-2023-12'), (36, 'apdcl-gs-2023-13'), (37, 'apdcl-gs-2023-14'), (38, 'apdcl-gs-2023-15'), (39, 'apdcl-gs-2023-16'), (40, 'apdcl-gs-2023-50'), (41, 'apdcl-gs-2023-51'), (42, 'apdcl-gs-2023-52'), (43, 'apdcl-gs-2023-53'), (44, 'apdcl-gs-2023-54'), (45, 'apdcl-gs-2023-55'), (46, 'apdcl-gs-2023-56'), (47, 'apdcl-gs-2023-57'), (48, 'apdcl-gs-2023-58'), (49, 'apdcl-gs-2023-59'), (50, 'apdcl-gs-2023-60'), (51, 'apdcl-gs-2023-61'), (52, 'apdcl-gs-2023-62'), (53, 'apdcl-gs-2023-63'), (54, 'apdcl-gs-2023-64'), (55, 'apdcl-gs-2023-65'), (56, 'apdcl-gs-2023-66'), (57, 'apdcl-gs-2023-67'), (58, 'apdcl-gs-2023-71'), (59, 'apdcl-gs-2023-72'), (60, 'apdcl-gs-2023-73'), (61, 'apdcl-gs-2023-74'), (62, 'apdcl-gs-2023-75'), (63, 'apdcl-gs-2023-76'), (64, 'apdcl-gs-2023-77'), (65, 'apdcl-gs-2023-78'), (66, 'apdcl-gs-2023-79'), (67, 'apdcl-gs-2023-80'), (68, 'apdcl-gs-2023-81'), (69, 'apdcl-gs-2023-82'), (70, 'apdcl-gs-2023-83'), (71, 'apdcl-gs-2023-84'), (72, 'apdcl-gs-2023-89'), (73, 'apdcl-gs-2023-90'), (74, 'apdcl-gs-2023-91'), (75, 'apdcl-gs-2023-92'), (76, 'apdcl-gs-2023-93'), (77, 'apdcl-gs-2023-94'), (78, 'apdcl-gs-2023-95'), (79, 'apdcl-gs-2023-96')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
-INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-english-grammar-mock-fresh', 'English grammar: practice set', 'CHAPTER', 47, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'english-grammar'), 'FRESH', 'Our 94 questions: every concept of the chapter at least once, each with a short explanation.', 2) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-english-grammar-mock-fresh', 'English grammar: practice set', 'CHAPTER', 47, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'english-grammar'), 'FRESH', 'Our 94 questions: every concept of the chapter at least once, each with a short explanation.', 5) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'gs-english-grammar-mock-fresh');
 INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'gs-english-grammar-mock-fresh'), v.pos, qq.id, NULL FROM (VALUES (1, 'gse-p-090'), (2, 'gse-p-080'), (3, 'gse-p-087'), (4, 'gse-p-027'), (5, 'gse-p-009'), (6, 'gse-p-049'), (7, 'gse-p-014'), (8, 'gse-p-075'), (9, 'gse-p-076'), (10, 'gse-p-022'), (11, 'gse-p-033'), (12, 'gse-p-094'), (13, 'gse-p-051'), (14, 'gse-p-016'), (15, 'gse-p-026'), (16, 'gse-p-086'), (17, 'gse-p-083'), (18, 'gse-p-034'), (19, 'gse-p-055'), (20, 'gse-p-091'), (21, 'gse-p-035'), (22, 'gse-p-068'), (23, 'gse-p-031'), (24, 'gse-p-060'), (25, 'gse-p-005'), (26, 'gse-p-006'), (27, 'gse-p-042'), (28, 'gse-p-088'), (29, 'gse-p-082'), (30, 'gse-p-063'), (31, 'gse-p-045'), (32, 'gse-p-025'), (33, 'gse-p-092'), (34, 'gse-p-081'), (35, 'gse-p-008'), (36, 'gse-p-013'), (37, 'gse-p-077'), (38, 'gse-p-053'), (39, 'gse-p-067'), (40, 'gse-p-015'), (41, 'gse-p-012'), (42, 'gse-p-052'), (43, 'gse-p-085'), (44, 'gse-p-070'), (45, 'gse-p-057'), (46, 'gse-p-004'), (47, 'gse-p-011'), (48, 'gse-p-007'), (49, 'gse-p-061'), (50, 'gse-p-064'), (51, 'gse-p-038'), (52, 'gse-p-018'), (53, 'gse-p-048'), (54, 'gse-p-056'), (55, 'gse-p-019'), (56, 'gse-p-023'), (57, 'gse-p-074'), (58, 'gse-p-054'), (59, 'gse-p-047'), (60, 'gse-p-079'), (61, 'gse-p-093'), (62, 'gse-p-036'), (63, 'gse-p-002'), (64, 'gse-p-073'), (65, 'gse-p-032'), (66, 'gse-p-084'), (67, 'gse-p-030'), (68, 'gse-p-089'), (69, 'gse-p-071'), (70, 'gse-p-043'), (71, 'gse-p-024'), (72, 'gse-p-039'), (73, 'gse-p-066'), (74, 'gse-p-028'), (75, 'gse-p-010'), (76, 'gse-p-017'), (77, 'gse-p-040'), (78, 'gse-p-029'), (79, 'gse-p-046'), (80, 'gse-p-037'), (81, 'gse-p-041'), (82, 'gse-p-001'), (83, 'gse-p-078'), (84, 'gse-p-058'), (85, 'gse-p-020'), (86, 'gse-p-021'), (87, 'gse-p-003'), (88, 'gse-p-062'), (89, 'gse-p-050'), (90, 'gse-p-069'), (91, 'gse-p-072'), (92, 'gse-p-044'), (93, 'gse-p-059'), (94, 'gse-p-065')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
-INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-english-vocabulary-mock-pyq', 'English vocabulary: APSC questions', 'CHAPTER', 23, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'english-vocabulary'), 'PYQ', 'All 45 APSC 2023 GS questions of this chapter, asked the APSC way.', 3) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-english-vocabulary-mock-pyq', 'English vocabulary: APSC questions', 'CHAPTER', 23, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'english-vocabulary'), 'PYQ', 'All 45 APSC 2023 GS questions of this chapter, asked the APSC way.', 6) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'gs-english-vocabulary-mock-pyq');
 INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'gs-english-vocabulary-mock-pyq'), v.pos, qq.id, NULL FROM (VALUES (1, 'apgcl-gs-2023-16'), (2, 'apgcl-gs-2023-17'), (3, 'apgcl-gs-2023-18'), (4, 'apgcl-gs-2023-19'), (5, 'apgcl-gs-2023-20'), (6, 'apgcl-gs-2023-21'), (7, 'apgcl-gs-2023-22'), (8, 'apgcl-gs-2023-24'), (9, 'apgcl-gs-2023-25'), (10, 'aegcl-gs-2023-76'), (11, 'aegcl-gs-2023-77'), (12, 'aegcl-gs-2023-78'), (13, 'aegcl-gs-2023-79'), (14, 'aegcl-gs-2023-80'), (15, 'aegcl-gs-2023-81'), (16, 'aegcl-gs-2023-82'), (17, 'aegcl-gs-2023-83'), (18, 'aegcl-gs-2023-84'), (19, 'aegcl-gs-2023-85'), (20, 'aegcl-gs-2023-86'), (21, 'aegcl-gs-2023-87'), (22, 'aegcl-gs-2023-88'), (23, 'aegcl-gs-2023-89'), (24, 'aegcl-gs-2023-90'), (25, 'aegcl-gs-2023-91'), (26, 'aegcl-gs-2023-92'), (27, 'apdcl-gs-2023-42'), (28, 'apdcl-gs-2023-43'), (29, 'apdcl-gs-2023-44'), (30, 'apdcl-gs-2023-45'), (31, 'apdcl-gs-2023-46'), (32, 'apdcl-gs-2023-47'), (33, 'apdcl-gs-2023-48'), (34, 'apdcl-gs-2023-49'), (35, 'apdcl-gs-2023-68'), (36, 'apdcl-gs-2023-69'), (37, 'apdcl-gs-2023-70'), (38, 'apdcl-gs-2023-85'), (39, 'apdcl-gs-2023-86'), (40, 'apdcl-gs-2023-87'), (41, 'apdcl-gs-2023-88'), (42, 'apdcl-gs-2023-97'), (43, 'apdcl-gs-2023-98'), (44, 'apdcl-gs-2023-99'), (45, 'apdcl-gs-2023-100')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
-INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-english-vocabulary-mock-fresh', 'English vocabulary: practice set', 'CHAPTER', 26, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'english-vocabulary'), 'FRESH', 'Our 52 questions: every concept of the chapter at least once, each with a short explanation.', 4) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-english-vocabulary-mock-fresh', 'English vocabulary: practice set', 'CHAPTER', 26, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'english-vocabulary'), 'FRESH', 'Our 52 questions: every concept of the chapter at least once, each with a short explanation.', 7) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'gs-english-vocabulary-mock-fresh');
 INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'gs-english-vocabulary-mock-fresh'), v.pos, qq.id, NULL FROM (VALUES (1, 'gsv-p-046'), (2, 'gsv-p-004'), (3, 'gsv-p-041'), (4, 'gsv-p-045'), (5, 'gsv-p-016'), (6, 'gsv-p-003'), (7, 'gsv-p-027'), (8, 'gsv-p-042'), (9, 'gsv-p-024'), (10, 'gsv-p-052'), (11, 'gsv-p-050'), (12, 'gsv-p-007'), (13, 'gsv-p-032'), (14, 'gsv-p-012'), (15, 'gsv-p-034'), (16, 'gsv-p-040'), (17, 'gsv-p-028'), (18, 'gsv-p-048'), (19, 'gsv-p-049'), (20, 'gsv-p-008'), (21, 'gsv-p-013'), (22, 'gsv-p-026'), (23, 'gsv-p-044'), (24, 'gsv-p-037'), (25, 'gsv-p-051'), (26, 'gsv-p-006'), (27, 'gsv-p-018'), (28, 'gsv-p-038'), (29, 'gsv-p-043'), (30, 'gsv-p-047'), (31, 'gsv-p-017'), (32, 'gsv-p-014'), (33, 'gsv-p-005'), (34, 'gsv-p-009'), (35, 'gsv-p-020'), (36, 'gsv-p-015'), (37, 'gsv-p-023'), (38, 'gsv-p-019'), (39, 'gsv-p-021'), (40, 'gsv-p-001'), (41, 'gsv-p-039'), (42, 'gsv-p-029'), (43, 'gsv-p-010'), (44, 'gsv-p-011'), (45, 'gsv-p-002'), (46, 'gsv-p-031'), (47, 'gsv-p-025'), (48, 'gsv-p-035'), (49, 'gsv-p-036'), (50, 'gsv-p-022'), (51, 'gsv-p-030'), (52, 'gsv-p-033')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
-INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-aptitude-arithmetic-mock-pyq', 'Numerical aptitude: APSC questions', 'CHAPTER', 20, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'aptitude-arithmetic'), 'PYQ', 'All 11 APSC 2023 GS questions of this chapter in the portal, asked the APSC way.', 5) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-aptitude-arithmetic-mock-pyq', 'Numerical aptitude: APSC questions', 'CHAPTER', 20, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'aptitude-arithmetic'), 'PYQ', 'All 11 APSC 2023 GS questions of this chapter in the portal, asked the APSC way.', 8) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'gs-aptitude-arithmetic-mock-pyq');
 INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'gs-aptitude-arithmetic-mock-pyq'), v.pos, qq.id, NULL FROM (VALUES (1, 'aegcl-gs-2023-1'), (2, 'aegcl-gs-2023-2'), (3, 'aegcl-gs-2023-3'), (4, 'aegcl-gs-2023-4'), (5, 'aegcl-gs-2023-5'), (6, 'apgcl-gs-2023-26'), (7, 'apgcl-gs-2023-27'), (8, 'apgcl-gs-2023-28'), (9, 'apgcl-gs-2023-29'), (10, 'apgcl-gs-2023-30'), (11, 'apgcl-gs-2023-46')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
-INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-aptitude-arithmetic-mock-fresh', 'Numerical aptitude: practice set', 'CHAPTER', 103, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'aptitude-arithmetic'), 'FRESH', 'Our 65 questions: every idea of the chapter at least once, each with a short explanation.', 6) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-aptitude-arithmetic-mock-fresh', 'Numerical aptitude: practice set', 'CHAPTER', 103, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'aptitude-arithmetic'), 'FRESH', 'Our 65 questions: every idea of the chapter at least once, each with a short explanation.', 9) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'gs-aptitude-arithmetic-mock-fresh');
 INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'gs-aptitude-arithmetic-mock-fresh'), v.pos, qq.id, NULL FROM (VALUES (1, 'gsa-p-050'), (2, 'gsa-p-027'), (3, 'gsa-p-064'), (4, 'gsa-p-044'), (5, 'gsa-p-011'), (6, 'gsa-p-061'), (7, 'gsa-p-009'), (8, 'gsa-p-028'), (9, 'gsa-p-049'), (10, 'gsa-p-023'), (11, 'gsa-p-020'), (12, 'gsa-p-016'), (13, 'gsa-p-039'), (14, 'gsa-p-021'), (15, 'gsa-p-052'), (16, 'gsa-p-057'), (17, 'gsa-p-034'), (18, 'gsa-p-041'), (19, 'gsa-p-065'), (20, 'gsa-p-047'), (21, 'gsa-p-002'), (22, 'gsa-p-005'), (23, 'gsa-p-038'), (24, 'gsa-p-040'), (25, 'gsa-p-012'), (26, 'gsa-p-001'), (27, 'gsa-p-037'), (28, 'gsa-p-015'), (29, 'gsa-p-006'), (30, 'gsa-p-036'), (31, 'gsa-p-003'), (32, 'gsa-p-058'), (33, 'gsa-p-042'), (34, 'gsa-p-062'), (35, 'gsa-p-014'), (36, 'gsa-p-046'), (37, 'gsa-p-008'), (38, 'gsa-p-029'), (39, 'gsa-p-022'), (40, 'gsa-p-010'), (41, 'gsa-p-013'), (42, 'gsa-p-048'), (43, 'gsa-p-053'), (44, 'gsa-p-018'), (45, 'gsa-p-026'), (46, 'gsa-p-004'), (47, 'gsa-p-051'), (48, 'gsa-p-043'), (49, 'gsa-p-055'), (50, 'gsa-p-063'), (51, 'gsa-p-045'), (52, 'gsa-p-019'), (53, 'gsa-p-056'), (54, 'gsa-p-060'), (55, 'gsa-p-007'), (56, 'gsa-p-033'), (57, 'gsa-p-054'), (58, 'gsa-p-059'), (59, 'gsa-p-035'), (60, 'gsa-p-025'), (61, 'gsa-p-032'), (62, 'gsa-p-031'), (63, 'gsa-p-024'), (64, 'gsa-p-017'), (65, 'gsa-p-030')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
-INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-aptitude-arithmetic-mock-mix', 'Numerical aptitude: mixed, 25 questions', 'CHAPTER', 27, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'aptitude-arithmetic'), 'MIX', 'One 25-question block, the size of this part in the APSC paper: 11 exam questions and 14 of ours, every topic of the chapter, at APSC pace.', 7) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-aptitude-arithmetic-mock-mix', 'Numerical aptitude: mixed, 25 questions', 'CHAPTER', 27, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'aptitude-arithmetic'), 'MIX', 'One 25-question block, the size of this part in the APSC paper: 11 exam questions and 14 of ours, every topic of the chapter, at APSC pace.', 10) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'gs-aptitude-arithmetic-mock-mix');
 INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'gs-aptitude-arithmetic-mock-mix'), v.pos, qq.id, NULL FROM (VALUES (1, 'apgcl-gs-2023-30'), (2, 'gsa-p-026'), (3, 'aegcl-gs-2023-2'), (4, 'aegcl-gs-2023-1'), (5, 'aegcl-gs-2023-4'), (6, 'gsa-p-050'), (7, 'gsa-p-035'), (8, 'apgcl-gs-2023-26'), (9, 'gsa-p-045'), (10, 'aegcl-gs-2023-3'), (11, 'apgcl-gs-2023-46'), (12, 'apgcl-gs-2023-29'), (13, 'gsa-p-054'), (14, 'apgcl-gs-2023-28'), (15, 'gsa-p-060'), (16, 'gsa-p-012'), (17, 'apgcl-gs-2023-27'), (18, 'gsa-p-023'), (19, 'gsa-p-003'), (20, 'gsa-p-056'), (21, 'gsa-p-018'), (22, 'aegcl-gs-2023-5'), (23, 'gsa-p-007'), (24, 'gsa-p-044'), (25, 'gsa-p-028')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
-INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-reasoning-mock-pyq', 'Reasoning: APSC questions', 'CHAPTER', 42, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'reasoning'), 'PYQ', 'All 32 APSC 2023 GS questions of this chapter in the portal, asked the APSC way.', 8) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-reasoning-mock-pyq', 'Reasoning: APSC questions', 'CHAPTER', 42, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'reasoning'), 'PYQ', 'All 32 APSC 2023 GS questions of this chapter in the portal, asked the APSC way.', 11) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'gs-reasoning-mock-pyq');
 INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'gs-reasoning-mock-pyq'), v.pos, qq.id, NULL FROM (VALUES (1, 'aegcl-gs-2023-6'), (2, 'aegcl-gs-2023-8'), (3, 'aegcl-gs-2023-9'), (4, 'aegcl-gs-2023-10'), (5, 'aegcl-gs-2023-11'), (6, 'aegcl-gs-2023-12'), (7, 'aegcl-gs-2023-13'), (8, 'aegcl-gs-2023-14'), (9, 'aegcl-gs-2023-16'), (10, 'aegcl-gs-2023-17'), (11, 'aegcl-gs-2023-19'), (12, 'aegcl-gs-2023-20'), (13, 'aegcl-gs-2023-21'), (14, 'aegcl-gs-2023-22'), (15, 'aegcl-gs-2023-23'), (16, 'aegcl-gs-2023-24'), (17, 'aegcl-gs-2023-25'), (18, 'apgcl-gs-2023-31'), (19, 'apgcl-gs-2023-33'), (20, 'apgcl-gs-2023-34'), (21, 'apgcl-gs-2023-35'), (22, 'apgcl-gs-2023-36'), (23, 'apgcl-gs-2023-37'), (24, 'apgcl-gs-2023-38'), (25, 'apgcl-gs-2023-39'), (26, 'apgcl-gs-2023-40'), (27, 'apgcl-gs-2023-41'), (28, 'apgcl-gs-2023-42'), (29, 'apgcl-gs-2023-44'), (30, 'apgcl-gs-2023-45'), (31, 'apgcl-gs-2023-47'), (32, 'apgcl-gs-2023-48')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
-INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-reasoning-mock-fresh', 'Reasoning: practice set', 'CHAPTER', 31, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'reasoning'), 'FRESH', 'Our 61 questions: every idea of the chapter at least once, each with a short explanation.', 9) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-reasoning-mock-fresh', 'Reasoning: practice set', 'CHAPTER', 31, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'reasoning'), 'FRESH', 'Our 61 questions: every idea of the chapter at least once, each with a short explanation.', 12) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'gs-reasoning-mock-fresh');
 INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'gs-reasoning-mock-fresh'), v.pos, qq.id, NULL FROM (VALUES (1, 'gsr-p-002'), (2, 'gsr-p-053'), (3, 'gsr-p-035'), (4, 'gsr-p-045'), (5, 'gsr-p-001'), (6, 'gsr-p-054'), (7, 'gsr-p-010'), (8, 'gsr-p-050'), (9, 'gsr-p-047'), (10, 'gsr-p-006'), (11, 'gsr-p-034'), (12, 'gsr-p-030'), (13, 'gsr-p-023'), (14, 'gsr-p-012'), (15, 'gsr-p-027'), (16, 'gsr-p-060'), (17, 'gsr-p-024'), (18, 'gsr-p-005'), (19, 'gsr-p-008'), (20, 'gsr-p-019'), (21, 'gsr-p-025'), (22, 'gsr-p-018'), (23, 'gsr-p-003'), (24, 'gsr-p-061'), (25, 'gsr-p-037'), (26, 'gsr-p-009'), (27, 'gsr-p-022'), (28, 'gsr-p-044'), (29, 'gsr-p-039'), (30, 'gsr-p-036'), (31, 'gsr-p-020'), (32, 'gsr-p-031'), (33, 'gsr-p-026'), (34, 'gsr-p-007'), (35, 'gsr-p-014'), (36, 'gsr-p-028'), (37, 'gsr-p-040'), (38, 'gsr-p-013'), (39, 'gsr-p-049'), (40, 'gsr-p-033'), (41, 'gsr-p-021'), (42, 'gsr-p-048'), (43, 'gsr-p-042'), (44, 'gsr-p-029'), (45, 'gsr-p-046'), (46, 'gsr-p-055'), (47, 'gsr-p-017'), (48, 'gsr-p-015'), (49, 'gsr-p-043'), (50, 'gsr-p-059'), (51, 'gsr-p-004'), (52, 'gsr-p-056'), (53, 'gsr-p-057'), (54, 'gsr-p-032'), (55, 'gsr-p-038'), (56, 'gsr-p-052'), (57, 'gsr-p-011'), (58, 'gsr-p-051'), (59, 'gsr-p-058'), (60, 'gsr-p-041'), (61, 'gsr-p-016')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
-INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-reasoning-mock-mix', 'Reasoning: mixed, 25 questions', 'CHAPTER', 17, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'reasoning'), 'MIX', 'One 25-question block, the size of this part in the APSC paper: 12 exam questions and 13 of ours, every topic of the chapter, at APSC pace.', 10) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-reasoning-mock-mix', 'Reasoning: mixed, 25 questions', 'CHAPTER', 17, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'reasoning'), 'MIX', 'One 25-question block, the size of this part in the APSC paper: 12 exam questions and 13 of ours, every topic of the chapter, at APSC pace.', 13) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'gs-reasoning-mock-mix');
 INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'gs-reasoning-mock-mix'), v.pos, qq.id, NULL FROM (VALUES (1, 'apgcl-gs-2023-44'), (2, 'aegcl-gs-2023-13'), (3, 'aegcl-gs-2023-21'), (4, 'gsr-p-001'), (5, 'aegcl-gs-2023-16'), (6, 'apgcl-gs-2023-38'), (7, 'gsr-p-034'), (8, 'apgcl-gs-2023-47'), (9, 'aegcl-gs-2023-25'), (10, 'apgcl-gs-2023-34'), (11, 'gsr-p-004'), (12, 'gsr-p-049'), (13, 'aegcl-gs-2023-11'), (14, 'aegcl-gs-2023-6'), (15, 'aegcl-gs-2023-24'), (16, 'apgcl-gs-2023-35'), (17, 'gsr-p-059'), (18, 'gsr-p-060'), (19, 'gsr-p-039'), (20, 'gsr-p-037'), (21, 'gsr-p-009'), (22, 'gsr-p-025'), (23, 'gsr-p-052'), (24, 'gsr-p-041'), (25, 'gsr-p-006')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
-INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-assam-h01-fresh', 'Assam GK test: Ancient Assam: sources, names, legends and the three dynasties', 'CHAPTER', 23, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'assam-gk'), 'FRESH', '46 questions, one or more on every fact of this topic, with a few on earlier topics. Our own questions in APSC style.', 11) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-assam-h01-fresh', 'Assam GK test: Ancient Assam: sources, names, legends and the three dynasties', 'CHAPTER', 23, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'assam-gk'), 'FRESH', '46 questions, one or more on every fact of this topic, with a few on earlier topics. Our own questions in APSC style.', 14) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'gs-assam-h01-fresh');
 INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'gs-assam-h01-fresh'), v.pos, qq.id, NULL FROM (VALUES (1, 'asst-h01-001'), (2, 'asst-h01-002'), (3, 'asst-h01-003'), (4, 'asst-h01-004'), (5, 'asst-h01-005'), (6, 'asst-h01-006'), (7, 'asst-h01-007'), (8, 'asst-h01-008'), (9, 'asst-h01-009'), (10, 'asst-h01-010'), (11, 'asst-h01-011'), (12, 'asst-h01-012'), (13, 'asst-h01-013'), (14, 'asst-h01-014'), (15, 'asst-h01-015'), (16, 'asst-h01-016'), (17, 'asst-h01-017'), (18, 'asst-h01-018'), (19, 'asst-h01-019'), (20, 'asst-h01-020'), (21, 'asst-h01-021'), (22, 'asst-h01-022'), (23, 'asst-h01-023'), (24, 'asst-h01-024'), (25, 'asst-h01-025'), (26, 'asst-h01-026'), (27, 'asst-h01-027'), (28, 'asst-h01-028'), (29, 'asst-h01-029'), (30, 'asst-h01-030'), (31, 'asst-h01-031'), (32, 'asst-h01-032'), (33, 'asst-h01-033'), (34, 'asst-h01-034'), (35, 'asst-h01-035'), (36, 'asst-h01-036'), (37, 'asst-h01-037'), (38, 'asst-h01-038'), (39, 'asst-h01-039'), (40, 'asst-h01-040'), (41, 'asst-h01-041'), (42, 'asst-h01-042'), (43, 'asst-h01-043'), (44, 'asst-h01-044'), (45, 'asst-h01-045'), (46, 'asst-h01-046')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
-INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-assam-h02-fresh', 'Assam GK test: Ancient Assam: how Kamarupa was run and how people lived', 'CHAPTER', 19, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'assam-gk'), 'FRESH', '37 questions, one or more on every fact of this topic, with a few on earlier topics. Our own questions in APSC style.', 12) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-assam-h02-fresh', 'Assam GK test: Ancient Assam: how Kamarupa was run and how people lived', 'CHAPTER', 19, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'assam-gk'), 'FRESH', '37 questions, one or more on every fact of this topic, with a few on earlier topics. Our own questions in APSC style.', 15) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'gs-assam-h02-fresh');
 INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'gs-assam-h02-fresh'), v.pos, qq.id, NULL FROM (VALUES (1, 'asst-h02-001'), (2, 'asst-h02-002'), (3, 'asst-h02-003'), (4, 'asst-h02-004'), (5, 'asst-h02-005'), (6, 'asst-h02-006'), (7, 'asst-h02-007'), (8, 'asst-h02-008'), (9, 'asst-h02-009'), (10, 'asst-h02-010'), (11, 'asst-h02-011'), (12, 'asst-h02-012'), (13, 'asst-h02-013'), (14, 'asst-h02-014'), (15, 'asst-h02-015'), (16, 'asst-h02-016'), (17, 'asst-h02-017'), (18, 'asst-h02-018'), (19, 'asst-h02-019'), (20, 'asst-h02-020'), (21, 'asst-h02-021'), (22, 'asst-h02-022'), (23, 'asst-h02-023'), (24, 'asst-h02-024'), (25, 'asst-h02-025'), (26, 'asst-h02-026'), (27, 'asst-h02-027'), (28, 'asst-h02-028'), (29, 'asst-h02-029'), (30, 'asst-h02-030'), (31, 'asst-h02-031'), (32, 'asst-h02-032'), (33, 'asst-h02-033'), (34, 'asst-h02-034'), (35, 'asst-h02-035'), (36, 'asst-h02-036'), (37, 'asst-h02-037')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
-INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-assam-h03-fresh', 'Assam GK test: Medieval Assam begins: Buranjis, Bhuyans and the Turko-Afghan invasions', 'CHAPTER', 20, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'assam-gk'), 'FRESH', '39 questions, one or more on every fact of this topic, with a few on earlier topics. Our own questions in APSC style.', 13) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-assam-h03-fresh', 'Assam GK test: Medieval Assam begins: Buranjis, Bhuyans and the Turko-Afghan invasions', 'CHAPTER', 20, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'assam-gk'), 'FRESH', '39 questions, one or more on every fact of this topic, with a few on earlier topics. Our own questions in APSC style.', 16) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'gs-assam-h03-fresh');
 INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'gs-assam-h03-fresh'), v.pos, qq.id, NULL FROM (VALUES (1, 'asst-h03-001'), (2, 'asst-h03-002'), (3, 'asst-h03-003'), (4, 'asst-h03-004'), (5, 'asst-h03-005'), (6, 'asst-h03-006'), (7, 'asst-h03-007'), (8, 'asst-h03-008'), (9, 'asst-h03-009'), (10, 'asst-h03-010'), (11, 'asst-h03-011'), (12, 'asst-h03-012'), (13, 'asst-h03-013'), (14, 'asst-h03-014'), (15, 'asst-h03-015'), (16, 'asst-h03-016'), (17, 'asst-h03-017'), (18, 'asst-h03-018'), (19, 'asst-h03-019'), (20, 'asst-h03-020'), (21, 'asst-h03-021'), (22, 'asst-h03-022'), (23, 'asst-h03-023'), (24, 'asst-h03-024'), (25, 'asst-h03-025'), (26, 'asst-h03-026'), (27, 'asst-h03-027'), (28, 'asst-h03-028'), (29, 'asst-h03-029'), (30, 'asst-h03-030'), (31, 'asst-h03-031'), (32, 'asst-h03-032'), (33, 'asst-h03-033'), (34, 'asst-h03-034'), (35, 'asst-h03-035'), (36, 'asst-h03-036'), (37, 'asst-h03-037'), (38, 'asst-h03-038'), (39, 'asst-h03-039')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
-INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-assam-h04-fresh', 'Assam GK test: Medieval kingdoms: Chutiya, Kachari and Koch', 'CHAPTER', 18, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'assam-gk'), 'FRESH', '36 questions, one or more on every fact of this topic, with a few on earlier topics. Our own questions in APSC style.', 14) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-assam-h04-fresh', 'Assam GK test: Medieval kingdoms: Chutiya, Kachari and Koch', 'CHAPTER', 18, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'assam-gk'), 'FRESH', '36 questions, one or more on every fact of this topic, with a few on earlier topics. Our own questions in APSC style.', 17) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'gs-assam-h04-fresh');
 INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'gs-assam-h04-fresh'), v.pos, qq.id, NULL FROM (VALUES (1, 'asst-h04-001'), (2, 'asst-h04-002'), (3, 'asst-h04-003'), (4, 'asst-h04-004'), (5, 'asst-h04-005'), (6, 'asst-h04-006'), (7, 'asst-h04-007'), (8, 'asst-h04-008'), (9, 'asst-h04-009'), (10, 'asst-h04-010'), (11, 'asst-h04-011'), (12, 'asst-h04-012'), (13, 'asst-h04-013'), (14, 'asst-h04-014'), (15, 'asst-h04-015'), (16, 'asst-h04-016'), (17, 'asst-h04-017'), (18, 'asst-h04-018'), (19, 'asst-h04-019'), (20, 'asst-h04-020'), (21, 'asst-h04-021'), (22, 'asst-h04-022'), (23, 'asst-h04-023'), (24, 'asst-h04-024'), (25, 'asst-h04-025'), (26, 'asst-h04-026'), (27, 'asst-h04-027'), (28, 'asst-h04-028'), (29, 'asst-h04-029'), (30, 'asst-h04-030'), (31, 'asst-h04-031'), (32, 'asst-h04-032'), (33, 'asst-h04-033'), (34, 'asst-h04-034'), (35, 'asst-h04-035'), (36, 'asst-h04-036')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
-INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-assam-h05-fresh', 'Assam GK test: The Ahoms rise: Sukapha to Mir Jumla (1228–1663)', 'CHAPTER', 26, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'assam-gk'), 'FRESH', '51 questions, one or more on every fact of this topic, with a few on earlier topics. Our own questions in APSC style.', 15) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-assam-h05-fresh', 'Assam GK test: The Ahoms rise: Sukapha to Mir Jumla (1228–1663)', 'CHAPTER', 26, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'assam-gk'), 'FRESH', '51 questions, one or more on every fact of this topic, with a few on earlier topics. Our own questions in APSC style.', 18) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'gs-assam-h05-fresh');
 INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'gs-assam-h05-fresh'), v.pos, qq.id, NULL FROM (VALUES (1, 'asst-h05-001'), (2, 'asst-h05-002'), (3, 'asst-h05-003'), (4, 'asst-h05-004'), (5, 'asst-h05-005'), (6, 'asst-h05-006'), (7, 'asst-h05-007'), (8, 'asst-h05-008'), (9, 'asst-h05-009'), (10, 'asst-h05-010'), (11, 'asst-h05-011'), (12, 'asst-h05-012'), (13, 'asst-h05-013'), (14, 'asst-h05-014'), (15, 'asst-h05-015'), (16, 'asst-h05-016'), (17, 'asst-h05-017'), (18, 'asst-h05-018'), (19, 'asst-h05-019'), (20, 'asst-h05-020'), (21, 'asst-h05-021'), (22, 'asst-h05-022'), (23, 'asst-h05-023'), (24, 'asst-h05-024'), (25, 'asst-h05-025'), (26, 'asst-h05-026'), (27, 'asst-h05-027'), (28, 'asst-h05-028'), (29, 'asst-h05-029'), (30, 'asst-h05-030'), (31, 'asst-h05-031'), (32, 'asst-h05-032'), (33, 'asst-h05-033'), (34, 'asst-h05-034'), (35, 'asst-h05-035'), (36, 'asst-h05-036'), (37, 'asst-h05-037'), (38, 'asst-h05-038'), (39, 'asst-h05-039'), (40, 'asst-h05-040'), (41, 'asst-h05-041'), (42, 'asst-h05-042'), (43, 'asst-h05-043'), (44, 'asst-h05-044'), (45, 'asst-h05-045'), (46, 'asst-h05-046'), (47, 'asst-h05-047'), (48, 'asst-h05-048'), (49, 'asst-h05-049'), (50, 'asst-h05-050'), (51, 'asst-h05-051')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
-INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-assam-h06-fresh', 'Assam GK test: Saraighat, the golden age and the Moamoria revolt (1663–1795)', 'CHAPTER', 25, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'assam-gk'), 'FRESH', '49 questions, one or more on every fact of this topic, with a few on earlier topics. Our own questions in APSC style.', 16) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-assam-h06-fresh', 'Assam GK test: Saraighat, the golden age and the Moamoria revolt (1663–1795)', 'CHAPTER', 25, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'assam-gk'), 'FRESH', '49 questions, one or more on every fact of this topic, with a few on earlier topics. Our own questions in APSC style.', 19) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'gs-assam-h06-fresh');
 INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'gs-assam-h06-fresh'), v.pos, qq.id, NULL FROM (VALUES (1, 'asst-h06-001'), (2, 'asst-h06-002'), (3, 'asst-h06-003'), (4, 'asst-h06-004'), (5, 'asst-h06-005'), (6, 'asst-h06-006'), (7, 'asst-h06-007'), (8, 'asst-h06-008'), (9, 'asst-h06-009'), (10, 'asst-h06-010'), (11, 'asst-h06-011'), (12, 'asst-h06-012'), (13, 'asst-h06-013'), (14, 'asst-h06-014'), (15, 'asst-h06-015'), (16, 'asst-h06-016'), (17, 'asst-h06-017'), (18, 'asst-h06-018'), (19, 'asst-h06-019'), (20, 'asst-h06-020'), (21, 'asst-h06-021'), (22, 'asst-h06-022'), (23, 'asst-h06-023'), (24, 'asst-h06-024'), (25, 'asst-h06-025'), (26, 'asst-h06-026'), (27, 'asst-h06-027'), (28, 'asst-h06-028'), (29, 'asst-h06-029'), (30, 'asst-h06-030'), (31, 'asst-h06-031'), (32, 'asst-h06-032'), (33, 'asst-h06-033'), (34, 'asst-h06-034'), (35, 'asst-h06-035'), (36, 'asst-h06-036'), (37, 'asst-h06-037'), (38, 'asst-h06-038'), (39, 'asst-h06-039'), (40, 'asst-h06-040'), (41, 'asst-h06-041'), (42, 'asst-h06-042'), (43, 'asst-h06-043'), (44, 'asst-h06-044'), (45, 'asst-h06-045'), (46, 'asst-h06-046'), (47, 'asst-h06-047'), (48, 'asst-h06-048'), (49, 'asst-h06-049')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
-INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-assam-h07-fresh', 'Assam GK test: Fall of the Ahoms and the Burmese invasions (1795–1826)', 'CHAPTER', 25, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'assam-gk'), 'FRESH', '49 questions, one or more on every fact of this topic, with a few on earlier topics. Our own questions in APSC style.', 17) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-assam-h07-fresh', 'Assam GK test: Fall of the Ahoms and the Burmese invasions (1795–1826)', 'CHAPTER', 25, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'assam-gk'), 'FRESH', '49 questions, one or more on every fact of this topic, with a few on earlier topics. Our own questions in APSC style.', 20) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'gs-assam-h07-fresh');
 INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'gs-assam-h07-fresh'), v.pos, qq.id, NULL FROM (VALUES (1, 'asst-h07-001'), (2, 'asst-h07-002'), (3, 'asst-h07-003'), (4, 'asst-h07-004'), (5, 'asst-h07-005'), (6, 'asst-h07-006'), (7, 'asst-h07-007'), (8, 'asst-h07-008'), (9, 'asst-h07-009'), (10, 'asst-h07-010'), (11, 'asst-h07-011'), (12, 'asst-h07-012'), (13, 'asst-h07-013'), (14, 'asst-h07-014'), (15, 'asst-h07-015'), (16, 'asst-h07-016'), (17, 'asst-h07-017'), (18, 'asst-h07-018'), (19, 'asst-h07-019'), (20, 'asst-h07-020'), (21, 'asst-h07-021'), (22, 'asst-h07-022'), (23, 'asst-h07-023'), (24, 'asst-h07-024'), (25, 'asst-h07-025'), (26, 'asst-h07-026'), (27, 'asst-h07-027'), (28, 'asst-h07-028'), (29, 'asst-h07-029'), (30, 'asst-h07-030'), (31, 'asst-h07-031'), (32, 'asst-h07-032'), (33, 'asst-h07-033'), (34, 'asst-h07-034'), (35, 'asst-h07-035'), (36, 'asst-h07-036'), (37, 'asst-h07-037'), (38, 'asst-h07-038'), (39, 'asst-h07-039'), (40, 'asst-h07-040'), (41, 'asst-h07-041'), (42, 'asst-h07-042'), (43, 'asst-h07-043'), (44, 'asst-h07-044'), (45, 'asst-h07-045'), (46, 'asst-h07-046'), (47, 'asst-h07-047'), (48, 'asst-h07-048'), (49, 'asst-h07-049')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
-INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-assam-h08-fresh', 'Assam GK test: Treaty of Yandabo and early British rule (1823–1854)', 'CHAPTER', 27, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'assam-gk'), 'FRESH', '53 questions, one or more on every fact of this topic, with a few on earlier topics. Our own questions in APSC style.', 18) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-assam-h08-fresh', 'Assam GK test: Treaty of Yandabo and early British rule (1823–1854)', 'CHAPTER', 27, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'assam-gk'), 'FRESH', '53 questions, one or more on every fact of this topic, with a few on earlier topics. Our own questions in APSC style.', 21) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'gs-assam-h08-fresh');
 INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'gs-assam-h08-fresh'), v.pos, qq.id, NULL FROM (VALUES (1, 'asst-h08-001'), (2, 'asst-h08-002'), (3, 'asst-h08-003'), (4, 'asst-h08-004'), (5, 'asst-h08-005'), (6, 'asst-h08-006'), (7, 'asst-h08-007'), (8, 'asst-h08-008'), (9, 'asst-h08-009'), (10, 'asst-h08-010'), (11, 'asst-h08-011'), (12, 'asst-h08-012'), (13, 'asst-h08-013'), (14, 'asst-h08-014'), (15, 'asst-h08-015'), (16, 'asst-h08-016'), (17, 'asst-h08-017'), (18, 'asst-h08-018'), (19, 'asst-h08-019'), (20, 'asst-h08-020'), (21, 'asst-h08-021'), (22, 'asst-h08-022'), (23, 'asst-h08-023'), (24, 'asst-h08-024'), (25, 'asst-h08-025'), (26, 'asst-h08-026'), (27, 'asst-h08-027'), (28, 'asst-h08-028'), (29, 'asst-h08-029'), (30, 'asst-h08-030'), (31, 'asst-h08-031'), (32, 'asst-h08-032'), (33, 'asst-h08-033'), (34, 'asst-h08-034'), (35, 'asst-h08-035'), (36, 'asst-h08-036'), (37, 'asst-h08-037'), (38, 'asst-h08-038'), (39, 'asst-h08-039'), (40, 'asst-h08-040'), (41, 'asst-h08-041'), (42, 'asst-h08-042'), (43, 'asst-h08-043'), (44, 'asst-h08-044'), (45, 'asst-h08-045'), (46, 'asst-h08-046'), (47, 'asst-h08-047'), (48, 'asst-h08-048'), (49, 'asst-h08-049'), (50, 'asst-h08-050'), (51, 'asst-h08-051'), (52, 'asst-h08-052'), (53, 'asst-h08-053')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
-INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-assam-h09-fresh', 'Assam GK test: Tea, 1857, peasant risings and the Assamese awakening (1823–1905)', 'CHAPTER', 25, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'assam-gk'), 'FRESH', '49 questions, one or more on every fact of this topic, with a few on earlier topics. Our own questions in APSC style.', 19) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-assam-h09-fresh', 'Assam GK test: Tea, 1857, peasant risings and the Assamese awakening (1823–1905)', 'CHAPTER', 25, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'assam-gk'), 'FRESH', '49 questions, one or more on every fact of this topic, with a few on earlier topics. Our own questions in APSC style.', 22) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'gs-assam-h09-fresh');
 INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'gs-assam-h09-fresh'), v.pos, qq.id, NULL FROM (VALUES (1, 'asst-h09-001'), (2, 'asst-h09-002'), (3, 'asst-h09-003'), (4, 'asst-h09-004'), (5, 'asst-h09-005'), (6, 'asst-h09-006'), (7, 'asst-h09-007'), (8, 'asst-h09-008'), (9, 'asst-h09-009'), (10, 'asst-h09-010'), (11, 'asst-h09-011'), (12, 'asst-h09-012'), (13, 'asst-h09-013'), (14, 'asst-h09-014'), (15, 'asst-h09-015'), (16, 'asst-h09-016'), (17, 'asst-h09-017'), (18, 'asst-h09-018'), (19, 'asst-h09-019'), (20, 'asst-h09-020'), (21, 'asst-h09-021'), (22, 'asst-h09-022'), (23, 'asst-h09-023'), (24, 'asst-h09-024'), (25, 'asst-h09-025'), (26, 'asst-h09-026'), (27, 'asst-h09-027'), (28, 'asst-h09-028'), (29, 'asst-h09-029'), (30, 'asst-h09-030'), (31, 'asst-h09-031'), (32, 'asst-h09-032'), (33, 'asst-h09-033'), (34, 'asst-h09-034'), (35, 'asst-h09-035'), (36, 'asst-h09-036'), (37, 'asst-h09-037'), (38, 'asst-h09-038'), (39, 'asst-h09-039'), (40, 'asst-h09-040'), (41, 'asst-h09-041'), (42, 'asst-h09-042'), (43, 'asst-h09-043'), (44, 'asst-h09-044'), (45, 'asst-h09-045'), (46, 'asst-h09-046'), (47, 'asst-h09-047'), (48, 'asst-h09-048'), (49, 'asst-h09-049')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
-INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-assam-h10-fresh', 'Assam GK test: Assam in the freedom struggle (1905–1947)', 'CHAPTER', 25, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'assam-gk'), 'FRESH', '50 questions, one or more on every fact of this topic, with a few on earlier topics. Our own questions in APSC style.', 20) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-assam-h10-fresh', 'Assam GK test: Assam in the freedom struggle (1905–1947)', 'CHAPTER', 25, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'assam-gk'), 'FRESH', '50 questions, one or more on every fact of this topic, with a few on earlier topics. Our own questions in APSC style.', 23) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'gs-assam-h10-fresh');
 INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'gs-assam-h10-fresh'), v.pos, qq.id, NULL FROM (VALUES (1, 'asst-h10-001'), (2, 'asst-h10-002'), (3, 'asst-h10-003'), (4, 'asst-h10-004'), (5, 'asst-h10-005'), (6, 'asst-h10-006'), (7, 'asst-h10-007'), (8, 'asst-h10-008'), (9, 'asst-h10-009'), (10, 'asst-h10-010'), (11, 'asst-h10-011'), (12, 'asst-h10-012'), (13, 'asst-h10-013'), (14, 'asst-h10-014'), (15, 'asst-h10-015'), (16, 'asst-h10-016'), (17, 'asst-h10-017'), (18, 'asst-h10-018'), (19, 'asst-h10-019'), (20, 'asst-h10-020'), (21, 'asst-h10-021'), (22, 'asst-h10-022'), (23, 'asst-h10-023'), (24, 'asst-h10-024'), (25, 'asst-h10-025'), (26, 'asst-h10-026'), (27, 'asst-h10-027'), (28, 'asst-h10-028'), (29, 'asst-h10-029'), (30, 'asst-h10-030'), (31, 'asst-h10-031'), (32, 'asst-h10-032'), (33, 'asst-h10-033'), (34, 'asst-h10-034'), (35, 'asst-h10-035'), (36, 'asst-h10-036'), (37, 'asst-h10-037'), (38, 'asst-h10-038'), (39, 'asst-h10-039'), (40, 'asst-h10-040'), (41, 'asst-h10-041'), (42, 'asst-h10-042'), (43, 'asst-h10-043'), (44, 'asst-h10-044'), (45, 'asst-h10-045'), (46, 'asst-h10-046'), (47, 'asst-h10-047'), (48, 'asst-h10-048'), (49, 'asst-h10-049'), (50, 'asst-h10-050')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
-INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-assam-h11-fresh', 'Assam GK test: Assam after 1947: new states, language, the Assam Movement and Bodoland', 'CHAPTER', 22, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'assam-gk'), 'FRESH', '44 questions, one or more on every fact of this topic, with a few on earlier topics. Our own questions in APSC style.', 21) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-assam-h11-fresh', 'Assam GK test: Assam after 1947: new states, language, the Assam Movement and Bodoland', 'CHAPTER', 22, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'assam-gk'), 'FRESH', '44 questions, one or more on every fact of this topic, with a few on earlier topics. Our own questions in APSC style.', 24) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'gs-assam-h11-fresh');
 INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'gs-assam-h11-fresh'), v.pos, qq.id, NULL FROM (VALUES (1, 'asst-h11-001'), (2, 'asst-h11-002'), (3, 'asst-h11-003'), (4, 'asst-h11-004'), (5, 'asst-h11-005'), (6, 'asst-h11-006'), (7, 'asst-h11-007'), (8, 'asst-h11-008'), (9, 'asst-h11-009'), (10, 'asst-h11-010'), (11, 'asst-h11-011'), (12, 'asst-h11-012'), (13, 'asst-h11-013'), (14, 'asst-h11-014'), (15, 'asst-h11-015'), (16, 'asst-h11-016'), (17, 'asst-h11-017'), (18, 'asst-h11-018'), (19, 'asst-h11-019'), (20, 'asst-h11-020'), (21, 'asst-h11-021'), (22, 'asst-h11-022'), (23, 'asst-h11-023'), (24, 'asst-h11-024'), (25, 'asst-h11-025'), (26, 'asst-h11-026'), (27, 'asst-h11-027'), (28, 'asst-h11-028'), (29, 'asst-h11-029'), (30, 'asst-h11-030'), (31, 'asst-h11-031'), (32, 'asst-h11-032'), (33, 'asst-h11-033'), (34, 'asst-h11-034'), (35, 'asst-h11-035'), (36, 'asst-h11-036'), (37, 'asst-h11-037'), (38, 'asst-h11-038'), (39, 'asst-h11-039'), (40, 'asst-h11-040'), (41, 'asst-h11-041'), (42, 'asst-h11-042'), (43, 'asst-h11-043'), (44, 'asst-h11-044')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
-INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-assam-c01-fresh', 'Assam GK test: Assamese literature: from the Charyapadas to the Jnanpith', 'CHAPTER', 25, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'assam-gk'), 'FRESH', '50 questions, one or more on every fact of this topic, with a few on earlier topics. Our own questions in APSC style.', 22) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-assam-c01-fresh', 'Assam GK test: Assamese literature: from the Charyapadas to the Jnanpith', 'CHAPTER', 25, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'assam-gk'), 'FRESH', '50 questions, one or more on every fact of this topic, with a few on earlier topics. Our own questions in APSC style.', 25) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'gs-assam-c01-fresh');
 INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'gs-assam-c01-fresh'), v.pos, qq.id, NULL FROM (VALUES (1, 'asst-c01-001'), (2, 'asst-c01-002'), (3, 'asst-c01-003'), (4, 'asst-c01-004'), (5, 'asst-c01-005'), (6, 'asst-c01-006'), (7, 'asst-c01-007'), (8, 'asst-c01-008'), (9, 'asst-c01-009'), (10, 'asst-c01-010'), (11, 'asst-c01-011'), (12, 'asst-c01-012'), (13, 'asst-c01-013'), (14, 'asst-c01-014'), (15, 'asst-c01-015'), (16, 'asst-c01-016'), (17, 'asst-c01-017'), (18, 'asst-c01-018'), (19, 'asst-c01-019'), (20, 'asst-c01-020'), (21, 'asst-c01-021'), (22, 'asst-c01-022'), (23, 'asst-c01-023'), (24, 'asst-c01-024'), (25, 'asst-c01-025'), (26, 'asst-c01-026'), (27, 'asst-c01-027'), (28, 'asst-c01-028'), (29, 'asst-c01-029'), (30, 'asst-c01-030'), (31, 'asst-c01-031'), (32, 'asst-c01-032'), (33, 'asst-c01-033'), (34, 'asst-c01-034'), (35, 'asst-c01-035'), (36, 'asst-c01-036'), (37, 'asst-c01-037'), (38, 'asst-c01-038'), (39, 'asst-c01-039'), (40, 'asst-c01-040'), (41, 'asst-c01-041'), (42, 'asst-c01-042'), (43, 'asst-c01-043'), (44, 'asst-c01-044'), (45, 'asst-c01-045'), (46, 'asst-c01-046'), (47, 'asst-c01-047'), (48, 'asst-c01-048'), (49, 'asst-c01-049'), (50, 'asst-c01-050')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
-INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-assam-c02-fresh', 'Assam GK test: Sankardeva, the Satras and the living culture of Assam', 'CHAPTER', 22, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'assam-gk'), 'FRESH', '44 questions, one or more on every fact of this topic, with a few on earlier topics. Our own questions in APSC style.', 23) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-assam-c02-fresh', 'Assam GK test: Sankardeva, the Satras and the living culture of Assam', 'CHAPTER', 22, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'assam-gk'), 'FRESH', '44 questions, one or more on every fact of this topic, with a few on earlier topics. Our own questions in APSC style.', 26) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'gs-assam-c02-fresh');
 INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'gs-assam-c02-fresh'), v.pos, qq.id, NULL FROM (VALUES (1, 'asst-c02-001'), (2, 'asst-c02-002'), (3, 'asst-c02-003'), (4, 'asst-c02-004'), (5, 'asst-c02-005'), (6, 'asst-c02-006'), (7, 'asst-c02-007'), (8, 'asst-c02-008'), (9, 'asst-c02-009'), (10, 'asst-c02-010'), (11, 'asst-c02-011'), (12, 'asst-c02-012'), (13, 'asst-c02-013'), (14, 'asst-c02-014'), (15, 'asst-c02-015'), (16, 'asst-c02-016'), (17, 'asst-c02-017'), (18, 'asst-c02-018'), (19, 'asst-c02-019'), (20, 'asst-c02-020'), (21, 'asst-c02-021'), (22, 'asst-c02-022'), (23, 'asst-c02-023'), (24, 'asst-c02-024'), (25, 'asst-c02-025'), (26, 'asst-c02-026'), (27, 'asst-c02-027'), (28, 'asst-c02-028'), (29, 'asst-c02-029'), (30, 'asst-c02-030'), (31, 'asst-c02-031'), (32, 'asst-c02-032'), (33, 'asst-c02-033'), (34, 'asst-c02-034'), (35, 'asst-c02-035'), (36, 'asst-c02-036'), (37, 'asst-c02-037'), (38, 'asst-c02-038'), (39, 'asst-c02-039'), (40, 'asst-c02-040'), (41, 'asst-c02-041'), (42, 'asst-c02-042'), (43, 'asst-c02-043'), (44, 'asst-c02-044')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
-INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-assam-s01-fresh', 'Assam GK test: Assam''s flagship schemes: Orunodoi, Nijut Moina, MMUA and more', 'CHAPTER', 25, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'assam-gk'), 'FRESH', '50 questions, one or more on every fact of this topic, with a few on earlier topics. Our own questions in APSC style.', 24) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-assam-s01-fresh', 'Assam GK test: Assam''s flagship schemes: Orunodoi, Nijut Moina, MMUA and more', 'CHAPTER', 25, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'assam-gk'), 'FRESH', '50 questions, one or more on every fact of this topic, with a few on earlier topics. Our own questions in APSC style.', 27) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'gs-assam-s01-fresh');
 INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'gs-assam-s01-fresh'), v.pos, qq.id, NULL FROM (VALUES (1, 'asst-s01-001'), (2, 'asst-s01-002'), (3, 'asst-s01-003'), (4, 'asst-s01-004'), (5, 'asst-s01-005'), (6, 'asst-s01-006'), (7, 'asst-s01-007'), (8, 'asst-s01-008'), (9, 'asst-s01-009'), (10, 'asst-s01-010'), (11, 'asst-s01-011'), (12, 'asst-s01-012'), (13, 'asst-s01-013'), (14, 'asst-s01-014'), (15, 'asst-s01-015'), (16, 'asst-s01-016'), (17, 'asst-s01-017'), (18, 'asst-s01-018'), (19, 'asst-s01-019'), (20, 'asst-s01-020'), (21, 'asst-s01-021'), (22, 'asst-s01-022'), (23, 'asst-s01-023'), (24, 'asst-s01-024'), (25, 'asst-s01-025'), (26, 'asst-s01-026'), (27, 'asst-s01-027'), (28, 'asst-s01-028'), (29, 'asst-s01-029'), (30, 'asst-s01-030'), (31, 'asst-s01-031'), (32, 'asst-s01-032'), (33, 'asst-s01-033'), (34, 'asst-s01-034'), (35, 'asst-s01-035'), (36, 'asst-s01-036'), (37, 'asst-s01-037'), (38, 'asst-s01-038'), (39, 'asst-s01-039'), (40, 'asst-s01-040'), (41, 'asst-s01-041'), (42, 'asst-s01-042'), (43, 'asst-s01-043'), (44, 'asst-s01-044'), (45, 'asst-s01-045'), (46, 'asst-s01-046'), (47, 'asst-s01-047'), (48, 'asst-s01-048'), (49, 'asst-s01-049'), (50, 'asst-s01-050')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
-INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-ca26-india-fresh', 'Current affairs test: India: posts, events and Budget 2026-27', 'CHAPTER', 8, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'current-affairs-2026'), 'FRESH', '16 questions, one or more on every fact of this lesson. Our own questions in APSC style.', 25) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-static-gk-mock-pyq', 'General knowledge: APSC questions', 'CHAPTER', 23, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'static-gk'), 'PYQ', 'All 45 APSC 2023 GS questions of this chapter, asked the APSC way.', 28) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
+DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'gs-static-gk-mock-pyq');
+INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'gs-static-gk-mock-pyq'), v.pos, qq.id, NULL FROM (VALUES (1, 'aegcl-gs-2023-51'), (2, 'aegcl-gs-2023-52'), (3, 'aegcl-gs-2023-54'), (4, 'aegcl-gs-2023-55'), (5, 'aegcl-gs-2023-57'), (6, 'aegcl-gs-2023-60'), (7, 'aegcl-gs-2023-61'), (8, 'aegcl-gs-2023-64'), (9, 'aegcl-gs-2023-67'), (10, 'aegcl-gs-2023-70'), (11, 'aegcl-gs-2023-71'), (12, 'aegcl-gs-2023-75'), (13, 'apgcl-gs-2023-87'), (14, 'apgcl-gs-2023-89'), (15, 'apgcl-gs-2023-90'), (16, 'apgcl-gs-2023-92'), (17, 'apgcl-gs-2023-93'), (18, 'apgcl-gs-2023-95'), (19, 'apgcl-gs-2023-96'), (20, 'apgcl-gs-2023-97'), (21, 'apgcl-gs-2023-98'), (22, 'apdcl-gs-2023-17'), (23, 'apdcl-gs-2023-18'), (24, 'apdcl-gs-2023-19'), (25, 'apdcl-gs-2023-20'), (26, 'apdcl-gs-2023-21'), (27, 'apdcl-gs-2023-22'), (28, 'apdcl-gs-2023-23'), (29, 'apdcl-gs-2023-25'), (30, 'apdcl-gs-2023-26'), (31, 'apdcl-gs-2023-27'), (32, 'apdcl-gs-2023-28'), (33, 'apdcl-gs-2023-29'), (34, 'apdcl-gs-2023-30'), (35, 'apdcl-gs-2023-31'), (36, 'apdcl-gs-2023-32'), (37, 'apdcl-gs-2023-33'), (38, 'apdcl-gs-2023-34'), (39, 'apdcl-gs-2023-35'), (40, 'apdcl-gs-2023-36'), (41, 'apdcl-gs-2023-37'), (42, 'apdcl-gs-2023-38'), (43, 'apdcl-gs-2023-39'), (44, 'apdcl-gs-2023-40'), (45, 'apdcl-gs-2023-41')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
+INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-static-gk-days-fresh', 'General knowledge test: Days, awards, Constitution and abbreviations', 'CHAPTER', 7, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'static-gk'), 'FRESH', '13 questions, one or more on every fact of this lesson. Our own questions in APSC style.', 29) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
+DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'gs-static-gk-days-fresh');
+INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'gs-static-gk-days-fresh'), v.pos, qq.id, NULL FROM (VALUES (1, 'gsst-p-001'), (2, 'gsst-p-002'), (3, 'gsst-p-003'), (4, 'gsst-p-004'), (5, 'gsst-p-005'), (6, 'gsst-p-006'), (7, 'gsst-p-007'), (8, 'gsst-p-008'), (9, 'gsst-p-009'), (10, 'gsst-p-010'), (11, 'gsst-p-011'), (12, 'gsst-p-012'), (13, 'gsst-p-013')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
+INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-static-gk-science-fresh', 'General knowledge test: Science, world and sports', 'CHAPTER', 6, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'static-gk'), 'FRESH', '12 questions, one or more on every fact of this lesson. Our own questions in APSC style.', 30) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
+DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'gs-static-gk-science-fresh');
+INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'gs-static-gk-science-fresh'), v.pos, qq.id, NULL FROM (VALUES (1, 'gsst-p-014'), (2, 'gsst-p-015'), (3, 'gsst-p-016'), (4, 'gsst-p-017'), (5, 'gsst-p-018'), (6, 'gsst-p-019'), (7, 'gsst-p-020'), (8, 'gsst-p-021'), (9, 'gsst-p-022'), (10, 'gsst-p-023'), (11, 'gsst-p-024'), (12, 'gsst-p-025')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
+INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-static-gk-books-fresh', 'General knowledge test: Books, authors, firsts and nicknames', 'CHAPTER', 10, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'static-gk'), 'FRESH', '19 questions, one or more on every fact of this lesson. Our own questions in APSC style.', 31) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
+DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'gs-static-gk-books-fresh');
+INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'gs-static-gk-books-fresh'), v.pos, qq.id, NULL FROM (VALUES (1, 'gsst-p-026'), (2, 'gsst-p-027'), (3, 'gsst-p-028'), (4, 'gsst-p-029'), (5, 'gsst-p-030'), (6, 'gsst-p-031'), (7, 'gsst-p-032'), (8, 'gsst-p-033'), (9, 'gsst-p-034'), (10, 'gsst-p-035'), (11, 'gsst-p-036'), (12, 'gsst-p-037'), (13, 'gsst-p-038'), (14, 'gsst-p-039'), (15, 'gsst-p-040'), (16, 'gsst-p-041'), (17, 'gsst-p-042'), (18, 'gsst-p-043'), (19, 'gsst-p-044')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
+INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-static-gk-inventions-fresh', 'General knowledge test: Inventions, discoveries, instruments and units', 'CHAPTER', 10, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'static-gk'), 'FRESH', '19 questions, one or more on every fact of this lesson. Our own questions in APSC style.', 32) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
+DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'gs-static-gk-inventions-fresh');
+INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'gs-static-gk-inventions-fresh'), v.pos, qq.id, NULL FROM (VALUES (1, 'gsst-p-045'), (2, 'gsst-p-046'), (3, 'gsst-p-047'), (4, 'gsst-p-048'), (5, 'gsst-p-049'), (6, 'gsst-p-050'), (7, 'gsst-p-051'), (8, 'gsst-p-052'), (9, 'gsst-p-053'), (10, 'gsst-p-054'), (11, 'gsst-p-055'), (12, 'gsst-p-056'), (13, 'gsst-p-057'), (14, 'gsst-p-058'), (15, 'gsst-p-059'), (16, 'gsst-p-060'), (17, 'gsst-p-061'), (18, 'gsst-p-062'), (19, 'gsst-p-063')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
+INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-static-gk-culture-fresh', 'General knowledge test: Dances, theatre, symbols and music', 'CHAPTER', 8, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'static-gk'), 'FRESH', '15 questions, one or more on every fact of this lesson. Our own questions in APSC style.', 33) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
+DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'gs-static-gk-culture-fresh');
+INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'gs-static-gk-culture-fresh'), v.pos, qq.id, NULL FROM (VALUES (1, 'gsst-p-064'), (2, 'gsst-p-065'), (3, 'gsst-p-066'), (4, 'gsst-p-067'), (5, 'gsst-p-068'), (6, 'gsst-p-069'), (7, 'gsst-p-070'), (8, 'gsst-p-071'), (9, 'gsst-p-072'), (10, 'gsst-p-073'), (11, 'gsst-p-074'), (12, 'gsst-p-075'), (13, 'gsst-p-076'), (14, 'gsst-p-077'), (15, 'gsst-p-078')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
+INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-static-gk-computer-fresh', 'General knowledge test: Computer basics', 'CHAPTER', 10, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'static-gk'), 'FRESH', '19 questions, one or more on every fact of this lesson. Our own questions in APSC style.', 34) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
+DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'gs-static-gk-computer-fresh');
+INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'gs-static-gk-computer-fresh'), v.pos, qq.id, NULL FROM (VALUES (1, 'gsst-p-079'), (2, 'gsst-p-080'), (3, 'gsst-p-081'), (4, 'gsst-p-082'), (5, 'gsst-p-083'), (6, 'gsst-p-084'), (7, 'gsst-p-085'), (8, 'gsst-p-086'), (9, 'gsst-p-087'), (10, 'gsst-p-088'), (11, 'gsst-p-089'), (12, 'gsst-p-090'), (13, 'gsst-p-091'), (14, 'gsst-p-092'), (15, 'gsst-p-093'), (16, 'gsst-p-094'), (17, 'gsst-p-095'), (18, 'gsst-p-096'), (19, 'gsst-p-097')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
+INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-static-gk-everyday-science-fresh', 'General knowledge test: Everyday science, space and environment', 'CHAPTER', 10, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'static-gk'), 'FRESH', '20 questions, one or more on every fact of this lesson. Our own questions in APSC style.', 35) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
+DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'gs-static-gk-everyday-science-fresh');
+INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'gs-static-gk-everyday-science-fresh'), v.pos, qq.id, NULL FROM (VALUES (1, 'gsst-p-098'), (2, 'gsst-p-099'), (3, 'gsst-p-100'), (4, 'gsst-p-101'), (5, 'gsst-p-102'), (6, 'gsst-p-103'), (7, 'gsst-p-104'), (8, 'gsst-p-105'), (9, 'gsst-p-106'), (10, 'gsst-p-107'), (11, 'gsst-p-108'), (12, 'gsst-p-109'), (13, 'gsst-p-110'), (14, 'gsst-p-111'), (15, 'gsst-p-112'), (16, 'gsst-p-113'), (17, 'gsst-p-114'), (18, 'gsst-p-115'), (19, 'gsst-p-116'), (20, 'gsst-p-117')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
+INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-static-gk-abbrev-fresh', 'General knowledge test: Abbreviations and who''s who', 'CHAPTER', 7, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'static-gk'), 'FRESH', '14 questions, one or more on every fact of this lesson. Our own questions in APSC style.', 36) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
+DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'gs-static-gk-abbrev-fresh');
+INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'gs-static-gk-abbrev-fresh'), v.pos, qq.id, NULL FROM (VALUES (1, 'gsst-p-118'), (2, 'gsst-p-119'), (3, 'gsst-p-120'), (4, 'gsst-p-121'), (5, 'gsst-p-122'), (6, 'gsst-p-123'), (7, 'gsst-p-124'), (8, 'gsst-p-125'), (9, 'gsst-p-126'), (10, 'gsst-p-127'), (11, 'gsst-p-128'), (12, 'gsst-p-129'), (13, 'gsst-p-130'), (14, 'gsst-p-131')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
+INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-static-gk-mix', 'General knowledge: 25 questions at APSC pace', 'CHAPTER', 13, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'static-gk'), 'MIX', 'One 25-question block from all eight lessons, APSC 2023 questions and ours mixed.', 37) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
+DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'gs-static-gk-mix');
+INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'gs-static-gk-mix'), v.pos, qq.id, NULL FROM (VALUES (1, 'gsst-p-001'), (2, 'aegcl-gs-2023-51'), (3, 'gsst-p-002'), (4, 'aegcl-gs-2023-57'), (5, 'gsst-p-014'), (6, 'aegcl-gs-2023-67'), (7, 'gsst-p-015'), (8, 'apgcl-gs-2023-87'), (9, 'gsst-p-026'), (10, 'apgcl-gs-2023-93'), (11, 'gsst-p-027'), (12, 'apgcl-gs-2023-98'), (13, 'gsst-p-045'), (14, 'apdcl-gs-2023-20'), (15, 'gsst-p-046'), (16, 'apdcl-gs-2023-25'), (17, 'gsst-p-064'), (18, 'apdcl-gs-2023-29'), (19, 'gsst-p-065'), (20, 'apdcl-gs-2023-33'), (21, 'gsst-p-079'), (22, 'gsst-p-080'), (23, 'gsst-p-098'), (24, 'gsst-p-099'), (25, 'gsst-p-118')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
+INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-ca26-india-fresh', 'Current affairs test: India: posts, events and Budget 2026-27', 'CHAPTER', 8, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'current-affairs-2026'), 'FRESH', '16 questions, one or more on every fact of this lesson. Our own questions in APSC style.', 38) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'gs-ca26-india-fresh');
 INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'gs-ca26-india-fresh'), v.pos, qq.id, NULL FROM (VALUES (1, 'gsca-p-001'), (2, 'gsca-p-002'), (3, 'gsca-p-003'), (4, 'gsca-p-004'), (5, 'gsca-p-005'), (6, 'gsca-p-006'), (7, 'gsca-p-007'), (8, 'gsca-p-008'), (9, 'gsca-p-009'), (10, 'gsca-p-010'), (11, 'gsca-p-011'), (12, 'gsca-p-012'), (13, 'gsca-p-013'), (14, 'gsca-p-014'), (15, 'gsca-p-015'), (16, 'gsca-p-016')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
-INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-ca26-power-fresh', 'Current affairs test: Power and energy news 2026', 'CHAPTER', 9, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'current-affairs-2026'), 'FRESH', '17 questions, one or more on every fact of this lesson. Our own questions in APSC style.', 26) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-ca26-power-fresh', 'Current affairs test: Power and energy news 2026', 'CHAPTER', 9, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'current-affairs-2026'), 'FRESH', '17 questions, one or more on every fact of this lesson. Our own questions in APSC style.', 39) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'gs-ca26-power-fresh');
 INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'gs-ca26-power-fresh'), v.pos, qq.id, NULL FROM (VALUES (1, 'gsca-p-017'), (2, 'gsca-p-018'), (3, 'gsca-p-019'), (4, 'gsca-p-020'), (5, 'gsca-p-021'), (6, 'gsca-p-022'), (7, 'gsca-p-023'), (8, 'gsca-p-024'), (9, 'gsca-p-025'), (10, 'gsca-p-026'), (11, 'gsca-p-027'), (12, 'gsca-p-028'), (13, 'gsca-p-029'), (14, 'gsca-p-030'), (15, 'gsca-p-031'), (16, 'gsca-p-032'), (17, 'gsca-p-033')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
-INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-ca26-science-fresh', 'Current affairs test: Space, science and defence 2026', 'CHAPTER', 7, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'current-affairs-2026'), 'FRESH', '14 questions, one or more on every fact of this lesson. Our own questions in APSC style.', 27) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-ca26-science-fresh', 'Current affairs test: Space, science and defence 2026', 'CHAPTER', 7, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'current-affairs-2026'), 'FRESH', '14 questions, one or more on every fact of this lesson. Our own questions in APSC style.', 40) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'gs-ca26-science-fresh');
 INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'gs-ca26-science-fresh'), v.pos, qq.id, NULL FROM (VALUES (1, 'gsca-p-034'), (2, 'gsca-p-035'), (3, 'gsca-p-036'), (4, 'gsca-p-037'), (5, 'gsca-p-038'), (6, 'gsca-p-039'), (7, 'gsca-p-040'), (8, 'gsca-p-041'), (9, 'gsca-p-042'), (10, 'gsca-p-043'), (11, 'gsca-p-044'), (12, 'gsca-p-045'), (13, 'gsca-p-046'), (14, 'gsca-p-047')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
-INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-ca26-world-fresh', 'Current affairs test: World: summits and leaders 2026', 'CHAPTER', 8, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'current-affairs-2026'), 'FRESH', '15 questions, one or more on every fact of this lesson. Our own questions in APSC style.', 28) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-ca26-world-fresh', 'Current affairs test: World: summits and leaders 2026', 'CHAPTER', 8, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'current-affairs-2026'), 'FRESH', '15 questions, one or more on every fact of this lesson. Our own questions in APSC style.', 41) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'gs-ca26-world-fresh');
 INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'gs-ca26-world-fresh'), v.pos, qq.id, NULL FROM (VALUES (1, 'gsca-p-048'), (2, 'gsca-p-049'), (3, 'gsca-p-050'), (4, 'gsca-p-051'), (5, 'gsca-p-052'), (6, 'gsca-p-053'), (7, 'gsca-p-054'), (8, 'gsca-p-055'), (9, 'gsca-p-056'), (10, 'gsca-p-057'), (11, 'gsca-p-058'), (12, 'gsca-p-059'), (13, 'gsca-p-060'), (14, 'gsca-p-061'), (15, 'gsca-p-062')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
-INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-ca26-awards-fresh', 'Current affairs test: Awards and books 2026', 'CHAPTER', 8, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'current-affairs-2026'), 'FRESH', '15 questions, one or more on every fact of this lesson. Our own questions in APSC style.', 29) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-ca26-awards-fresh', 'Current affairs test: Awards and books 2026', 'CHAPTER', 8, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'current-affairs-2026'), 'FRESH', '15 questions, one or more on every fact of this lesson. Our own questions in APSC style.', 42) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'gs-ca26-awards-fresh');
 INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'gs-ca26-awards-fresh'), v.pos, qq.id, NULL FROM (VALUES (1, 'gsca-p-063'), (2, 'gsca-p-064'), (3, 'gsca-p-065'), (4, 'gsca-p-066'), (5, 'gsca-p-067'), (6, 'gsca-p-068'), (7, 'gsca-p-069'), (8, 'gsca-p-070'), (9, 'gsca-p-071'), (10, 'gsca-p-072'), (11, 'gsca-p-073'), (12, 'gsca-p-074'), (13, 'gsca-p-075'), (14, 'gsca-p-076'), (15, 'gsca-p-077')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
-INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-ca26-sports-fresh', 'Current affairs test: Sports 2026', 'CHAPTER', 8, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'current-affairs-2026'), 'FRESH', '15 questions, one or more on every fact of this lesson. Our own questions in APSC style.', 30) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-ca26-sports-fresh', 'Current affairs test: Sports 2026', 'CHAPTER', 8, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'current-affairs-2026'), 'FRESH', '15 questions, one or more on every fact of this lesson. Our own questions in APSC style.', 43) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'gs-ca26-sports-fresh');
 INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'gs-ca26-sports-fresh'), v.pos, qq.id, NULL FROM (VALUES (1, 'gsca-p-078'), (2, 'gsca-p-079'), (3, 'gsca-p-080'), (4, 'gsca-p-081'), (5, 'gsca-p-082'), (6, 'gsca-p-083'), (7, 'gsca-p-084'), (8, 'gsca-p-085'), (9, 'gsca-p-086'), (10, 'gsca-p-087'), (11, 'gsca-p-088'), (12, 'gsca-p-089'), (13, 'gsca-p-090'), (14, 'gsca-p-091'), (15, 'gsca-p-092')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
-INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-ca26-mix', 'Current affairs 2026: 25-question round', 'CHAPTER', 13, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'current-affairs-2026'), 'MIX', 'One 25-question block at APSC pace, from all six lessons, with more power-sector questions as a power exam would ask.', 31) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-ca26-mix', 'Current affairs 2026: 25-question round', 'CHAPTER', 13, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'current-affairs-2026'), 'MIX', 'One 25-question block at APSC pace, from all six lessons, with more power-sector questions as a power exam would ask.', 44) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'gs-ca26-mix');
 INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'gs-ca26-mix'), v.pos, qq.id, NULL FROM (VALUES (1, 'gsca-p-017'), (2, 'gsca-p-019'), (3, 'gsca-p-022'), (4, 'gsca-p-025'), (5, 'gsca-p-028'), (6, 'gsca-p-031'), (7, 'gsca-p-001'), (8, 'gsca-p-004'), (9, 'gsca-p-007'), (10, 'gsca-p-010'), (11, 'gsca-p-013'), (12, 'gsca-p-048'), (13, 'gsca-p-051'), (14, 'gsca-p-055'), (15, 'gsca-p-059'), (16, 'gsca-p-063'), (17, 'gsca-p-066'), (18, 'gsca-p-070'), (19, 'gsca-p-074'), (20, 'gsca-p-078'), (21, 'gsca-p-083'), (22, 'gsca-p-088'), (23, 'gsca-p-034'), (24, 'gsca-p-038'), (25, 'gsca-p-043')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
 -- whole past papers
@@ -59839,6 +64312,16 @@ INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELEC
 INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-paper-aegcl-2023', 'AEGCL AM 2023, Paper II (GS), full paper', 'PYQ_PAPER', 104, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), NULL, 'PYQ', 'The whole paper in its own order: 86 questions in 104 minutes, +1 / -0.25. 14 of its 100 questions are not in the portal yet: Q7, Q15, Q18, Q28, Q29, Q45, Q47, Q50, Q53, Q58, Q62, Q68, Q69, Q95.', 1003) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = NULL, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'gs-paper-aegcl-2023');
 INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'gs-paper-aegcl-2023'), v.pos, qq.id, v.sec FROM (VALUES (1, 'aegcl-gs-2023-1', 'Aptitude and reasoning'), (2, 'aegcl-gs-2023-2', 'Aptitude and reasoning'), (3, 'aegcl-gs-2023-3', 'Aptitude and reasoning'), (4, 'aegcl-gs-2023-4', 'Aptitude and reasoning'), (5, 'aegcl-gs-2023-5', 'Aptitude and reasoning'), (6, 'aegcl-gs-2023-6', 'Aptitude and reasoning'), (7, 'aegcl-gs-2023-8', 'Aptitude and reasoning'), (8, 'aegcl-gs-2023-9', 'Aptitude and reasoning'), (9, 'aegcl-gs-2023-10', 'Aptitude and reasoning'), (10, 'aegcl-gs-2023-11', 'Aptitude and reasoning'), (11, 'aegcl-gs-2023-12', 'Aptitude and reasoning'), (12, 'aegcl-gs-2023-13', 'Aptitude and reasoning'), (13, 'aegcl-gs-2023-14', 'Aptitude and reasoning'), (14, 'aegcl-gs-2023-16', 'Aptitude and reasoning'), (15, 'aegcl-gs-2023-17', 'Aptitude and reasoning'), (16, 'aegcl-gs-2023-19', 'Aptitude and reasoning'), (17, 'aegcl-gs-2023-20', 'Aptitude and reasoning'), (18, 'aegcl-gs-2023-21', 'Aptitude and reasoning'), (19, 'aegcl-gs-2023-22', 'Aptitude and reasoning'), (20, 'aegcl-gs-2023-23', 'Aptitude and reasoning'), (21, 'aegcl-gs-2023-24', 'Aptitude and reasoning'), (22, 'aegcl-gs-2023-25', 'Aptitude and reasoning'), (23, 'aegcl-gs-2023-26', 'Emotional intelligence'), (24, 'aegcl-gs-2023-27', 'Emotional intelligence'), (25, 'aegcl-gs-2023-30', 'Emotional intelligence'), (26, 'aegcl-gs-2023-31', 'Emotional intelligence'), (27, 'aegcl-gs-2023-32', 'Emotional intelligence'), (28, 'aegcl-gs-2023-33', 'Emotional intelligence'), (29, 'aegcl-gs-2023-34', 'Emotional intelligence'), (30, 'aegcl-gs-2023-35', 'Emotional intelligence'), (31, 'aegcl-gs-2023-36', 'Emotional intelligence'), (32, 'aegcl-gs-2023-37', 'Emotional intelligence'), (33, 'aegcl-gs-2023-38', 'Emotional intelligence'), (34, 'aegcl-gs-2023-39', 'Emotional intelligence'), (35, 'aegcl-gs-2023-40', 'Emotional intelligence'), (36, 'aegcl-gs-2023-41', 'Emotional intelligence'), (37, 'aegcl-gs-2023-42', 'Emotional intelligence'), (38, 'aegcl-gs-2023-43', 'Emotional intelligence'), (39, 'aegcl-gs-2023-44', 'Emotional intelligence'), (40, 'aegcl-gs-2023-46', 'Emotional intelligence'), (41, 'aegcl-gs-2023-48', 'Emotional intelligence'), (42, 'aegcl-gs-2023-49', 'Emotional intelligence'), (43, 'aegcl-gs-2023-51', 'GK'), (44, 'aegcl-gs-2023-52', 'GK'), (45, 'aegcl-gs-2023-54', 'GK'), (46, 'aegcl-gs-2023-55', 'GK'), (47, 'aegcl-gs-2023-56', 'GK'), (48, 'aegcl-gs-2023-57', 'GK'), (49, 'aegcl-gs-2023-59', 'GK'), (50, 'aegcl-gs-2023-60', 'GK'), (51, 'aegcl-gs-2023-61', 'GK'), (52, 'aegcl-gs-2023-63', 'GK'), (53, 'aegcl-gs-2023-64', 'GK'), (54, 'aegcl-gs-2023-65', 'GK'), (55, 'aegcl-gs-2023-66', 'GK'), (56, 'aegcl-gs-2023-67', 'GK'), (57, 'aegcl-gs-2023-70', 'GK'), (58, 'aegcl-gs-2023-71', 'GK'), (59, 'aegcl-gs-2023-72', 'GK'), (60, 'aegcl-gs-2023-73', 'GK'), (61, 'aegcl-gs-2023-74', 'GK'), (62, 'aegcl-gs-2023-75', 'GK'), (63, 'aegcl-gs-2023-76', 'English'), (64, 'aegcl-gs-2023-77', 'English'), (65, 'aegcl-gs-2023-78', 'English'), (66, 'aegcl-gs-2023-79', 'English'), (67, 'aegcl-gs-2023-80', 'English'), (68, 'aegcl-gs-2023-81', 'English'), (69, 'aegcl-gs-2023-82', 'English'), (70, 'aegcl-gs-2023-83', 'English'), (71, 'aegcl-gs-2023-84', 'English'), (72, 'aegcl-gs-2023-85', 'English'), (73, 'aegcl-gs-2023-86', 'English'), (74, 'aegcl-gs-2023-87', 'English'), (75, 'aegcl-gs-2023-88', 'English'), (76, 'aegcl-gs-2023-89', 'English'), (77, 'aegcl-gs-2023-90', 'English'), (78, 'aegcl-gs-2023-91', 'English'), (79, 'aegcl-gs-2023-92', 'English'), (80, 'aegcl-gs-2023-93', 'English'), (81, 'aegcl-gs-2023-94', 'English'), (82, 'aegcl-gs-2023-96', 'English'), (83, 'aegcl-gs-2023-97', 'English'), (84, 'aegcl-gs-2023-98', 'English'), (85, 'aegcl-gs-2023-99', 'English'), (86, 'aegcl-gs-2023-100', 'English')) AS v(pos, k, sec) JOIN question qq ON qq.content_key = v.k;
+-- full mocks in an exam's own pattern
+INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-model-apgcl', 'APGCL AM Paper II (GS): full mock', 'MOCK', 120, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), NULL, 'MIX', '100 questions in APGCL''s own 2023 order and parts, 2 hours, +1 / -0.25. 44 are real APSC questions from the other 2023 papers and 56 are ours; none is from APGCL''s own 2023 paper, so it stays fresh.', 2001) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = NULL, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
+DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'gs-model-apgcl');
+INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'gs-model-apgcl'), v.pos, qq.id, v.sec FROM (VALUES (1, 'apdcl-gs-2023-12', 'English'), (2, 'gse-p-014', 'English'), (3, 'apdcl-gs-2023-63', 'English'), (4, 'gse-p-020', 'English'), (5, 'apdcl-gs-2023-15', 'English'), (6, 'apdcl-gs-2023-52', 'English'), (7, 'gse-p-047', 'English'), (8, 'apdcl-gs-2023-9', 'English'), (9, 'apdcl-gs-2023-95', 'English'), (10, 'gse-p-051', 'English'), (11, 'gse-p-053', 'English'), (12, 'apdcl-gs-2023-60', 'English'), (13, 'apdcl-gs-2023-74', 'English'), (14, 'gse-p-079', 'English'), (15, 'apdcl-gs-2023-82', 'English'), (16, 'gse-p-094', 'English'), (17, 'aegcl-gs-2023-81', 'English'), (18, 'aegcl-gs-2023-76', 'English'), (19, 'gsv-p-016', 'English'), (20, 'gsv-p-012', 'English'), (21, 'aegcl-gs-2023-86', 'English'), (22, 'apdcl-gs-2023-68', 'English'), (23, 'gsv-p-048', 'English'), (24, 'gsv-p-045', 'English'), (25, 'gsv-p-033', 'English'), (26, 'aegcl-gs-2023-2', 'Aptitude and reasoning'), (27, 'aegcl-gs-2023-5', 'Aptitude and reasoning'), (28, 'aegcl-gs-2023-1', 'Aptitude and reasoning'), (29, 'aegcl-gs-2023-3', 'Aptitude and reasoning'), (30, 'gsa-p-002', 'Aptitude and reasoning'), (31, 'gsa-p-023', 'Aptitude and reasoning'), (32, 'gsa-p-037', 'Aptitude and reasoning'), (33, 'gsa-p-056', 'Aptitude and reasoning'), (34, 'aegcl-gs-2023-12', 'Aptitude and reasoning'), (35, 'aegcl-gs-2023-9', 'Aptitude and reasoning'), (36, 'aegcl-gs-2023-25', 'Aptitude and reasoning'), (37, 'aegcl-gs-2023-10', 'Aptitude and reasoning'), (38, 'aegcl-gs-2023-11', 'Aptitude and reasoning'), (39, 'gsr-p-016', 'Aptitude and reasoning'), (40, 'gsr-p-013', 'Aptitude and reasoning'), (41, 'gsr-p-008', 'Aptitude and reasoning'), (42, 'gsr-p-024', 'Aptitude and reasoning'), (43, 'gsr-p-021', 'Aptitude and reasoning'), (44, 'aegcl-gs-2023-19', 'Aptitude and reasoning'), (45, 'aegcl-gs-2023-22', 'Aptitude and reasoning'), (46, 'aegcl-gs-2023-21', 'Aptitude and reasoning'), (47, 'gsr-p-027', 'Aptitude and reasoning'), (48, 'gsr-p-042', 'Aptitude and reasoning'), (49, 'gsr-p-026', 'Aptitude and reasoning'), (50, 'gsr-p-047', 'Aptitude and reasoning'), (51, 'aegcl-gs-2023-46', 'Emotional intelligence'), (52, 'aegcl-gs-2023-44', 'Emotional intelligence'), (53, 'aegcl-gs-2023-34', 'Emotional intelligence'), (54, 'gsei-p-008', 'Emotional intelligence'), (55, 'gsei-p-005', 'Emotional intelligence'), (56, 'aegcl-gs-2023-32', 'Emotional intelligence'), (57, 'gsei-p-010', 'Emotional intelligence'), (58, 'gsei-p-014', 'Emotional intelligence'), (59, 'aegcl-gs-2023-39', 'Emotional intelligence'), (60, 'aegcl-gs-2023-49', 'Emotional intelligence'), (61, 'gsei-p-020', 'Emotional intelligence'), (62, 'gsei-p-017', 'Emotional intelligence'), (63, 'aegcl-gs-2023-36', 'Emotional intelligence'), (64, 'gsei-p-028', 'Emotional intelligence'), (65, 'gsei-p-036', 'Emotional intelligence'), (66, 'gsei-p-038', 'Emotional intelligence'), (67, 'aegcl-gs-2023-38', 'Emotional intelligence'), (68, 'aegcl-gs-2023-37', 'Emotional intelligence'), (69, 'aegcl-gs-2023-42', 'Emotional intelligence'), (70, 'gsei-p-044', 'Emotional intelligence'), (71, 'gsei-p-042', 'Emotional intelligence'), (72, 'aegcl-gs-2023-30', 'Emotional intelligence'), (73, 'aegcl-gs-2023-48', 'Emotional intelligence'), (74, 'gsei-p-052', 'Emotional intelligence'), (75, 'gsei-p-058', 'Emotional intelligence'), (76, 'aegcl-gs-2023-64', 'GK'), (77, 'gsst-p-001', 'GK'), (78, 'aegcl-gs-2023-54', 'GK'), (79, 'aegcl-gs-2023-71', 'GK'), (80, 'gsst-p-038', 'GK'), (81, 'gsst-p-050', 'GK'), (82, 'gsst-p-073', 'GK'), (83, 'apdcl-gs-2023-21', 'GK'), (84, 'apdcl-gs-2023-31', 'GK'), (85, 'apdcl-gs-2023-27', 'GK'), (86, 'gsst-p-115', 'GK'), (87, 'gsst-p-122', 'GK'), (88, 'asst-h01-010', 'GK'), (89, 'asst-h02-019', 'GK'), (90, 'asst-h03-018', 'GK'), (91, 'asst-h04-028', 'GK'), (92, 'asst-h05-043', 'GK'), (93, 'aegcl-gs-2023-63', 'GK'), (94, 'asst-h07-019', 'GK'), (95, 'asst-h08-009', 'GK'), (96, 'gsca-p-003', 'GK'), (97, 'gsca-p-022', 'GK'), (98, 'gsca-p-045', 'GK'), (99, 'gsca-p-059', 'GK'), (100, 'gsca-p-074', 'GK')) AS v(pos, k, sec) JOIN question qq ON qq.content_key = v.k;
+INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-model-aegcl', 'AEGCL AM Paper II (GS): full mock', 'MOCK', 120, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), NULL, 'MIX', '100 questions in AEGCL''s own 2023 order and parts, 2 hours, +1 / -0.25. 44 are real APSC questions from the other 2023 papers and 56 are ours; none is from AEGCL''s own 2023 paper, so it stays fresh.', 2002) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = NULL, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
+DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'gs-model-aegcl');
+INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'gs-model-aegcl'), v.pos, qq.id, v.sec FROM (VALUES (1, 'apgcl-gs-2023-26', 'Aptitude and reasoning'), (2, 'apgcl-gs-2023-27', 'Aptitude and reasoning'), (3, 'apgcl-gs-2023-30', 'Aptitude and reasoning'), (4, 'gsa-p-004', 'Aptitude and reasoning'), (5, 'gsa-p-015', 'Aptitude and reasoning'), (6, 'gsa-p-034', 'Aptitude and reasoning'), (7, 'apgcl-gs-2023-46', 'Aptitude and reasoning'), (8, 'apgcl-gs-2023-36', 'Aptitude and reasoning'), (9, 'apgcl-gs-2023-40', 'Aptitude and reasoning'), (10, 'apgcl-gs-2023-38', 'Aptitude and reasoning'), (11, 'apgcl-gs-2023-37', 'Aptitude and reasoning'), (12, 'apgcl-gs-2023-34', 'Aptitude and reasoning'), (13, 'apgcl-gs-2023-33', 'Aptitude and reasoning'), (14, 'gsr-p-018', 'Aptitude and reasoning'), (15, 'gsr-p-014', 'Aptitude and reasoning'), (16, 'gsr-p-003', 'Aptitude and reasoning'), (17, 'gsr-p-017', 'Aptitude and reasoning'), (18, 'gsr-p-010', 'Aptitude and reasoning'), (19, 'apgcl-gs-2023-45', 'Aptitude and reasoning'), (20, 'apgcl-gs-2023-44', 'Aptitude and reasoning'), (21, 'apgcl-gs-2023-42', 'Aptitude and reasoning'), (22, 'gsr-p-036', 'Aptitude and reasoning'), (23, 'gsr-p-025', 'Aptitude and reasoning'), (24, 'gsr-p-032', 'Aptitude and reasoning'), (25, 'gsr-p-050', 'Aptitude and reasoning'), (26, 'apgcl-gs-2023-54', 'Emotional intelligence'), (27, 'apgcl-gs-2023-51', 'Emotional intelligence'), (28, 'gsei-p-004', 'Emotional intelligence'), (29, 'gsei-p-001', 'Emotional intelligence'), (30, 'gsei-p-002', 'Emotional intelligence'), (31, 'apgcl-gs-2023-61', 'Emotional intelligence'), (32, 'apgcl-gs-2023-62', 'Emotional intelligence'), (33, 'gsei-p-011', 'Emotional intelligence'), (34, 'apgcl-gs-2023-52', 'Emotional intelligence'), (35, 'apgcl-gs-2023-55', 'Emotional intelligence'), (36, 'gsei-p-024', 'Emotional intelligence'), (37, 'gsei-p-025', 'Emotional intelligence'), (38, 'apgcl-gs-2023-71', 'Emotional intelligence'), (39, 'gsei-p-027', 'Emotional intelligence'), (40, 'apgcl-gs-2023-66', 'Emotional intelligence'), (41, 'gsei-p-035', 'Emotional intelligence'), (42, 'apgcl-gs-2023-59', 'Emotional intelligence'), (43, 'apgcl-gs-2023-63', 'Emotional intelligence'), (44, 'apgcl-gs-2023-68', 'Emotional intelligence'), (45, 'gsei-p-045', 'Emotional intelligence'), (46, 'gsei-p-039', 'Emotional intelligence'), (47, 'gsei-p-049', 'Emotional intelligence'), (48, 'apgcl-gs-2023-72', 'Emotional intelligence'), (49, 'gsei-p-057', 'Emotional intelligence'), (50, 'gsei-p-063', 'Emotional intelligence'), (51, 'apgcl-gs-2023-98', 'GK'), (52, 'gsst-p-003', 'GK'), (53, 'apgcl-gs-2023-95', 'GK'), (54, 'apgcl-gs-2023-93', 'GK'), (55, 'gsst-p-028', 'GK'), (56, 'gsst-p-062', 'GK'), (57, 'gsst-p-067', 'GK'), (58, 'apdcl-gs-2023-20', 'GK'), (59, 'apdcl-gs-2023-39', 'GK'), (60, 'apdcl-gs-2023-37', 'GK'), (61, 'gsst-p-108', 'GK'), (62, 'gsst-p-126', 'GK'), (63, 'asst-h01-013', 'GK'), (64, 'asst-h02-022', 'GK'), (65, 'asst-h03-019', 'GK'), (66, 'asst-h04-027', 'GK'), (67, 'asst-h05-020', 'GK'), (68, 'asst-h06-020', 'GK'), (69, 'asst-h07-026', 'GK'), (70, 'asst-h08-005', 'GK'), (71, 'gsca-p-007', 'GK'), (72, 'gsca-p-027', 'GK'), (73, 'gsca-p-042', 'GK'), (74, 'gsca-p-055', 'GK'), (75, 'gsca-p-068', 'GK'), (76, 'apdcl-gs-2023-16', 'English'), (77, 'apdcl-gs-2023-65', 'English'), (78, 'apdcl-gs-2023-55', 'English'), (79, 'gse-p-039', 'English'), (80, 'apdcl-gs-2023-56', 'English'), (81, 'apdcl-gs-2023-92', 'English'), (82, 'gse-p-065', 'English'), (83, 'gse-p-085', 'English'), (84, 'apdcl-gs-2023-49', 'English'), (85, 'apdcl-gs-2023-44', 'English'), (86, 'apgcl-gs-2023-16', 'English'), (87, 'apdcl-gs-2023-47', 'English'), (88, 'gsv-p-001', 'English'), (89, 'gsv-p-006', 'English'), (90, 'gsv-p-008', 'English'), (91, 'gsv-p-013', 'English'), (92, 'apdcl-gs-2023-98', 'English'), (93, 'apgcl-gs-2023-25', 'English'), (94, 'apdcl-gs-2023-100', 'English'), (95, 'apdcl-gs-2023-99', 'English'), (96, 'gsv-p-031', 'English'), (97, 'gsv-p-030', 'English'), (98, 'gsv-p-052', 'English'), (99, 'gsv-p-036', 'English'), (100, 'gsv-p-039', 'English')) AS v(pos, k, sec) JOIN question qq ON qq.content_key = v.k;
+INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-model-apdcl', 'APDCL AM Paper II (GS): full mock', 'MOCK', 120, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), NULL, 'MIX', '100 questions in APDCL''s own 2023 order and parts, 2 hours, +1 / -0.25. 41 are real APSC questions from the other 2023 papers and 59 are ours; none is from APDCL''s own 2023 paper, so it stays fresh.', 2003) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = NULL, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
+DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'gs-model-apdcl');
+INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'gs-model-apdcl'), v.pos, qq.id, v.sec FROM (VALUES (1, 'gsv-p-047', 'English'), (2, 'aegcl-gs-2023-84', 'English'), (3, 'gse-p-073', 'English'), (4, 'gse-p-086', 'English'), (5, 'gsv-p-022', 'English'), (6, 'gse-p-063', 'English'), (7, 'gsv-p-003', 'English'), (8, 'apgcl-gs-2023-4', 'English'), (9, 'gse-p-089', 'English'), (10, 'gse-p-019', 'English'), (11, 'aegcl-gs-2023-99', 'English'), (12, 'apgcl-gs-2023-11', 'English'), (13, 'gse-p-032', 'English'), (14, 'apgcl-gs-2023-5', 'English'), (15, 'gse-p-049', 'English'), (16, 'gsv-p-049', 'English'), (17, 'apgcl-gs-2023-90', 'GK'), (18, 'aegcl-gs-2023-60', 'GK'), (19, 'aegcl-gs-2023-57', 'GK'), (20, 'aegcl-gs-2023-52', 'GK'), (21, 'gsst-p-014', 'GK'), (22, 'apgcl-gs-2023-87', 'GK'), (23, 'aegcl-gs-2023-70', 'GK'), (24, 'aegcl-gs-2023-61', 'GK'), (25, 'gsst-p-082', 'GK'), (26, 'gsst-p-080', 'GK'), (27, 'gsst-p-105', 'GK'), (28, 'gsst-p-112', 'GK'), (29, 'gsst-p-114', 'GK'), (30, 'gsst-p-102', 'GK'), (31, 'apgcl-gs-2023-92', 'GK'), (32, 'asst-h01-026', 'GK'), (33, 'asst-h02-014', 'GK'), (34, 'asst-h03-020', 'GK'), (35, 'asst-h04-018', 'GK'), (36, 'asst-h05-035', 'GK'), (37, 'gsca-p-013', 'GK'), (38, 'gsca-p-020', 'GK'), (39, 'gsca-p-044', 'GK'), (40, 'gsca-p-049', 'GK'), (41, 'gsca-p-071', 'GK'), (42, 'apgcl-gs-2023-22', 'English'), (43, 'apgcl-gs-2023-1', 'English'), (44, 'aegcl-gs-2023-79', 'English'), (45, 'gse-p-059', 'English'), (46, 'aegcl-gs-2023-94', 'English'), (47, 'apgcl-gs-2023-23', 'English'), (48, 'gse-p-092', 'English'), (49, 'gse-p-056', 'English'), (50, 'apgcl-gs-2023-13', 'English'), (51, 'aegcl-gs-2023-91', 'English'), (52, 'gse-p-046', 'English'), (53, 'gse-p-052', 'English'), (54, 'gse-p-004', 'English'), (55, 'gse-p-050', 'English'), (56, 'gse-p-091', 'English'), (57, 'gse-p-078', 'English'), (58, 'apgcl-gs-2023-6', 'English'), (59, 'apgcl-gs-2023-9', 'English'), (60, 'gse-p-062', 'English'), (61, 'aegcl-gs-2023-97', 'English'), (62, 'aegcl-gs-2023-100', 'English'), (63, 'apgcl-gs-2023-12', 'English'), (64, 'aegcl-gs-2023-96', 'English'), (65, 'gse-p-043', 'English'), (66, 'apgcl-gs-2023-19', 'English'), (67, 'gse-p-030', 'English'), (68, 'gse-p-060', 'English'), (69, 'gse-p-054', 'English'), (70, 'aegcl-gs-2023-88', 'English'), (71, 'gse-p-058', 'English'), (72, 'apgcl-gs-2023-21', 'English'), (73, 'apgcl-gs-2023-15', 'English'), (74, 'gse-p-093', 'English'), (75, 'gsv-p-035', 'English'), (76, 'gse-p-061', 'English'), (77, 'gsv-p-026', 'English'), (78, 'aegcl-gs-2023-98', 'English'), (79, 'gsv-p-019', 'English'), (80, 'gse-p-022', 'English'), (81, 'apgcl-gs-2023-17', 'English'), (82, 'gse-p-044', 'English'), (83, 'aegcl-gs-2023-80', 'English'), (84, 'gsv-p-017', 'English'), (85, 'apgcl-gs-2023-14', 'English'), (86, 'apgcl-gs-2023-3', 'English'), (87, 'apgcl-gs-2023-10', 'English'), (88, 'gse-p-088', 'English'), (89, 'gse-p-067', 'English'), (90, 'gse-p-057', 'English'), (91, 'gse-p-076', 'English'), (92, 'gse-p-055', 'English'), (93, 'apgcl-gs-2023-2', 'English'), (94, 'gse-p-002', 'English'), (95, 'gsv-p-044', 'English'), (96, 'apgcl-gs-2023-8', 'English'), (97, 'aegcl-gs-2023-77', 'English'), (98, 'gse-p-064', 'English'), (99, 'apgcl-gs-2023-7', 'English'), (100, 'aegcl-gs-2023-93', 'English')) AS v(pos, k, sec) JOIN question qq ON qq.content_key = v.k;
 -- fixes
 -- clean-up
 DELETE FROM question_link l WHERE NOT EXISTS (SELECT 1 FROM question_source qs WHERE qs.question_id = l.gate_question_id) OR NOT EXISTS (SELECT 1 FROM question_source qs WHERE qs.question_id = l.state_question_id);

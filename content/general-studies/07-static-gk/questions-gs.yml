@@ -155,7 +155,7 @@
   solution: |
     **Idea:** **17 goals, 169 targets** (2015).
 - key: aegcl-gs-2023-61
-  topic: gs-st-days-awards
+  topic: gs-st-culture
   sources:
   - code: AEGCLGS-2023
     q: '61'
@@ -234,7 +234,7 @@
 
     **Also remember:** now 12 schedules.
 - key: aegcl-gs-2023-70
-  topic: gs-st-science
+  topic: gs-st-inventions
   sources:
   - code: AEGCLGS-2023
     q: '70'
@@ -313,7 +313,7 @@
 
     **Also remember:** Sinovac: inactivated virus; Sputnik: viral vector; Novavax: protein.
 - key: apgcl-gs-2023-87
-  topic: gs-st-days-awards
+  topic: gs-st-books
   sources:
   - code: APGCLGS-2023
     q: '87'
@@ -388,7 +388,7 @@
   solution: |
     **Idea:** Magsaysay – public service; Fields – maths; Pulitzer – journalism; Hugo – (science-fiction) novels and stories → **3 1 4 2**.
 - key: apgcl-gs-2023-92
-  topic: gs-st-days-awards
+  topic: gs-st-abbrev
   sources:
   - code: APGCLGS-2023
     q: '92'
@@ -548,7 +548,7 @@
 
     **Also remember:** Kargil Vijay Diwas: 26 July.
 - key: apdcl-gs-2023-17
-  topic: gs-st-science
+  topic: gs-st-computer
   sources:
   - code: APDCLGS-2023
     q: '17'
@@ -578,7 +578,7 @@
   solution: |
     **Idea:** all four are true. **SIM = Subscriber Identity Module**; it is a **smart card** carrying an **integrated circuit** (chip) that stores the IMSI number and keys which tie the phone to one subscriber on one mobile network.
 - key: apdcl-gs-2023-18
-  topic: gs-st-science
+  topic: gs-st-computer
   sources:
   - code: APDCLGS-2023
     q: '18'
@@ -605,7 +605,7 @@
 
     **Also remember:** data capture = collecting data; data processing = working on it; data transmission = sending it.
 - key: apdcl-gs-2023-19
-  topic: gs-st-science
+  topic: gs-st-computer
   sources:
   - code: APDCLGS-2023
     q: '19'
@@ -630,7 +630,7 @@
   solution: |
     **Idea:** the **control unit** (part of the CPU) fetches and interprets (decodes) each instruction and sends the control signals that start the operation. The ALU (logic unit) does the arithmetic and logic.
 - key: apdcl-gs-2023-20
-  topic: gs-st-science
+  topic: gs-st-computer
   sources:
   - code: APDCLGS-2023
     q: '20'
@@ -657,7 +657,7 @@
 
     **Also remember:** network layer = packet, transport layer = segment, physical layer = bits.
 - key: apdcl-gs-2023-21
-  topic: gs-st-science
+  topic: gs-st-computer
   sources:
   - code: APDCLGS-2023
     q: '21'
@@ -682,7 +682,7 @@
   solution: |
     **Idea:** a **sentinel** (flag value) is a special datum that marks a state, such as the end of input (e.g. -1 or 9999 to stop a loop).
 - key: apdcl-gs-2023-22
-  topic: gs-st-science
+  topic: gs-st-computer
   sources:
   - code: APDCLGS-2023
     q: '22'
@@ -709,7 +709,7 @@
 
     **Also remember:** 2's complement = 1's complement + 1.
 - key: apdcl-gs-2023-23
-  topic: gs-st-science
+  topic: gs-st-computer
   sources:
   - code: APDCLGS-2023
     q: '23'
@@ -734,7 +734,7 @@
   solution: |
     **Idea:** the **Murray code** (Baudot-Murray, International Telegraph Alphabet No. 2) used for teleprinters is a **5-bit code**: 2^5 = 32 combinations, with letter/figure shift keys for more characters.
 - key: apdcl-gs-2023-25
-  topic: gs-st-science
+  topic: gs-st-everyday-science
   sources:
   - code: APDCLGS-2023
     q: '25'
@@ -759,7 +759,7 @@
   solution: |
     **Idea:** **biomass** (wood, crop waste, dung) is renewable because it regrows, yet it can be **exhausted** if used faster than it is replaced. Kerosene, petroleum and coal are fossil fuels: non-renewable.
 - key: apdcl-gs-2023-26
-  topic: gs-st-science
+  topic: gs-st-everyday-science
   sources:
   - code: APDCLGS-2023
     q: '26'
@@ -784,7 +784,7 @@
   solution: |
     **Idea:** **allelopathy** = one plant releases chemicals (allelochemicals, toxins) that **inhibit the growth of another**. Example: juglone from the black walnut tree.
 - key: apdcl-gs-2023-27
-  topic: gs-st-science
+  topic: gs-st-everyday-science
   sources:
   - code: APDCLGS-2023
     q: '27'
@@ -811,7 +811,7 @@
 
     **Also remember:** Kyoto's other market tools: Clean Development Mechanism (CDM) and Joint Implementation.
 - key: apdcl-gs-2023-28
-  topic: gs-st-science
+  topic: gs-st-everyday-science
   sources:
   - code: APDCLGS-2023
     q: '28'
@@ -836,7 +836,7 @@
   solution: |
     **Idea:** Near-Earth Objects are mainly **asteroids and comets**; small ones (meteoroids) are also tracked. APSC's key: **All of the above**.
 - key: apdcl-gs-2023-29
-  topic: gs-st-science
+  topic: gs-st-everyday-science
   sources:
   - code: APDCLGS-2023
     q: '29'
@@ -861,7 +861,7 @@
   solution: |
     **Idea:** **Galinstan** = **gal**lium + **in**dium + **stan**num (tin). It is **liquid at room temperature** (melts about -19 °C) and replaces toxic mercury in thermometers.
 - key: apdcl-gs-2023-30
-  topic: gs-st-science
+  topic: gs-st-everyday-science
   sources:
   - code: APDCLGS-2023
     q: '30'
@@ -888,7 +888,7 @@
 
     **Also remember:** World Bee Day is 20 May (birthday of Anton Janša, Slovenian beekeeping pioneer).
 - key: apdcl-gs-2023-31
-  topic: gs-st-science
+  topic: gs-st-everyday-science
   sources:
   - code: APDCLGS-2023
     q: '31'
@@ -918,7 +918,7 @@
   solution: |
     **Idea:** lactose is the **sugar** of milk (a disaccharide), not a fat, so II is false. Lactose intolerance = the body cannot digest lactose (III), usually because the enzyme **lactase** is lacking (IV). So **I, III and IV**.
 - key: apdcl-gs-2023-32
-  topic: gs-st-science
+  topic: gs-st-everyday-science
   sources:
   - code: APDCLGS-2023
     q: '32'
@@ -945,7 +945,7 @@
 
     **Also remember:** National Mathematics Day = 22 December, his birthday.
 - key: apdcl-gs-2023-33
-  topic: gs-st-science
+  topic: gs-st-everyday-science
   sources:
   - code: APDCLGS-2023
     q: '33'
@@ -975,7 +975,7 @@
   solution: |
     **Idea:** particles obeying Bose-Einstein statistics are **bosons** (I). The word was coined by **Paul Dirac** (II) in honour of **Satyendra Nath Bose** (III). Jagadish Chandra Bose is a different scientist (radio waves, plant physiology). So **I, II and III**.
 - key: apdcl-gs-2023-34
-  topic: gs-st-science
+  topic: gs-st-everyday-science
   sources:
   - code: APDCLGS-2023
     q: '34'
@@ -1000,7 +1000,7 @@
   solution: |
     **Idea:** in Chandrayaan-2 (2019) and Chandrayaan-3 (2023), **Vikram was the lander and Pragyan the rover**; the orbiter was a separate module.
 - key: apdcl-gs-2023-35
-  topic: gs-st-science
+  topic: gs-st-everyday-science
   sources:
   - code: APDCLGS-2023
     q: '35'
@@ -1025,7 +1025,7 @@
   solution: |
     **Idea:** **Kanchan armour** was developed in **India** by DRDO's Defence Metallurgical Research Laboratory (DMRL), Hyderabad; it is named after Kanchanbagh, where DMRL is.
 - key: apdcl-gs-2023-36
-  topic: gs-st-science
+  topic: gs-st-everyday-science
   sources:
   - code: APDCLGS-2023
     q: '36'
@@ -1050,7 +1050,7 @@
   solution: |
     **Idea:** the **Raman effect** is the **inelastic scattering of light (photons) by matter**: the scattered light has a slightly changed wavelength. Discovered by C.V. Raman on 28 February 1928 (National Science Day); Nobel Prize 1930.
 - key: apdcl-gs-2023-37
-  topic: gs-st-science
+  topic: gs-st-everyday-science
   sources:
   - code: APDCLGS-2023
     q: '37'
@@ -1080,7 +1080,7 @@
   solution: |
     **Idea:** India's manned ocean mission is **Samudrayaan** (II), under the Deep Ocean Mission, run by the **National Institute of Ocean Technology, Chennai** (III), using the submersible **Matsya 6000** to reach 6,000 m depth (IV). *Mahasagaryaan* is not a real name. So **II, III and IV**.
 - key: apdcl-gs-2023-38
-  topic: gs-st-science
+  topic: gs-st-everyday-science
   sources:
   - code: APDCLGS-2023
     q: '38'
@@ -1105,7 +1105,7 @@
   solution: |
     **Idea:** India's first **3-D printed post office** opened in **Bengaluru** (Cambridge Layout, Ulsoor) in August 2023, built by L&T with IIT Madras.
 - key: apdcl-gs-2023-39
-  topic: gs-st-science
+  topic: gs-st-everyday-science
   sources:
   - code: APDCLGS-2023
     q: '39'
@@ -1137,7 +1137,7 @@
 
     **Watch out:** statement III really describes the discovery of the ozone *hole* (Farman, Gardiner and Shanklin, 1985); the ozone *layer* itself was found in 1913 by Fabry and Buisson.
 - key: apdcl-gs-2023-40
-  topic: gs-st-science
+  topic: gs-st-everyday-science
   sources:
   - code: APDCLGS-2023
     q: '40'
@@ -1162,7 +1162,7 @@
   solution: |
     **Idea:** hardness of water comes mainly from dissolved **calcium and magnesium** salts (bicarbonates give temporary hardness; chlorides and sulphates give permanent hardness).
 - key: apdcl-gs-2023-41
-  topic: gs-st-science
+  topic: gs-st-everyday-science
   sources:
   - code: APDCLGS-2023
     q: '41'

@@ -1,0 +1,255 @@
+# Tests for the general knowledge chapter.
+#   pyq   - every APSC 2023 GS question of this chapter, asked the APSC way.
+#   fresh - one test per lesson, our own questions only (the count follows the lesson).
+#   mix   - one 25-question block like the GK part of Paper II: exam questions and ours, all lessons.
+- code: gs-static-gk-mock-pyq
+  title: 'General knowledge: APSC questions'
+  variant: PYQ
+  description: All 45 APSC 2023 GS questions of this chapter, asked the APSC way.
+  questions:
+  - aegcl-gs-2023-51
+  - aegcl-gs-2023-52
+  - aegcl-gs-2023-54
+  - aegcl-gs-2023-55
+  - aegcl-gs-2023-57
+  - aegcl-gs-2023-60
+  - aegcl-gs-2023-61
+  - aegcl-gs-2023-64
+  - aegcl-gs-2023-67
+  - aegcl-gs-2023-70
+  - aegcl-gs-2023-71
+  - aegcl-gs-2023-75
+  - apgcl-gs-2023-87
+  - apgcl-gs-2023-89
+  - apgcl-gs-2023-90
+  - apgcl-gs-2023-92
+  - apgcl-gs-2023-93
+  - apgcl-gs-2023-95
+  - apgcl-gs-2023-96
+  - apgcl-gs-2023-97
+  - apgcl-gs-2023-98
+  - apdcl-gs-2023-17
+  - apdcl-gs-2023-18
+  - apdcl-gs-2023-19
+  - apdcl-gs-2023-20
+  - apdcl-gs-2023-21
+  - apdcl-gs-2023-22
+  - apdcl-gs-2023-23
+  - apdcl-gs-2023-25
+  - apdcl-gs-2023-26
+  - apdcl-gs-2023-27
+  - apdcl-gs-2023-28
+  - apdcl-gs-2023-29
+  - apdcl-gs-2023-30
+  - apdcl-gs-2023-31
+  - apdcl-gs-2023-32
+  - apdcl-gs-2023-33
+  - apdcl-gs-2023-34
+  - apdcl-gs-2023-35
+  - apdcl-gs-2023-36
+  - apdcl-gs-2023-37
+  - apdcl-gs-2023-38
+  - apdcl-gs-2023-39
+  - apdcl-gs-2023-40
+  - apdcl-gs-2023-41
+- code: gs-static-gk-days-fresh
+  title: 'General knowledge test: Days, awards, Constitution and abbreviations'
+  variant: FRESH
+  description: 13 questions, one or more on every fact of this lesson. Our own questions in APSC style.
+  questions:
+  - gsst-p-001
+  - gsst-p-002
+  - gsst-p-003
+  - gsst-p-004
+  - gsst-p-005
+  - gsst-p-006
+  - gsst-p-007
+  - gsst-p-008
+  - gsst-p-009
+  - gsst-p-010
+  - gsst-p-011
+  - gsst-p-012
+  - gsst-p-013
+- code: gs-static-gk-science-fresh
+  title: 'General knowledge test: Science, world and sports'
+  variant: FRESH
+  description: 12 questions, one or more on every fact of this lesson. Our own questions in APSC style.
+  questions:
+  - gsst-p-014
+  - gsst-p-015
+  - gsst-p-016
+  - gsst-p-017
+  - gsst-p-018
+  - gsst-p-019
+  - gsst-p-020
+  - gsst-p-021
+  - gsst-p-022
+  - gsst-p-023
+  - gsst-p-024
+  - gsst-p-025
+- code: gs-static-gk-books-fresh
+  title: 'General knowledge test: Books, authors, firsts and nicknames'
+  variant: FRESH
+  description: 19 questions, one or more on every fact of this lesson. Our own questions in APSC style.
+  questions:
+  - gsst-p-026
+  - gsst-p-027
+  - gsst-p-028
+  - gsst-p-029
+  - gsst-p-030
+  - gsst-p-031
+  - gsst-p-032
+  - gsst-p-033
+  - gsst-p-034
+  - gsst-p-035
+  - gsst-p-036
+  - gsst-p-037
+  - gsst-p-038
+  - gsst-p-039
+  - gsst-p-040
+  - gsst-p-041
+  - gsst-p-042
+  - gsst-p-043
+  - gsst-p-044
+- code: gs-static-gk-inventions-fresh
+  title: 'General knowledge test: Inventions, discoveries, instruments and units'
+  variant: FRESH
+  description: 19 questions, one or more on every fact of this lesson. Our own questions in APSC style.
+  questions:
+  - gsst-p-045
+  - gsst-p-046
+  - gsst-p-047
+  - gsst-p-048
+  - gsst-p-049
+  - gsst-p-050
+  - gsst-p-051
+  - gsst-p-052
+  - gsst-p-053
+  - gsst-p-054
+  - gsst-p-055
+  - gsst-p-056
+  - gsst-p-057
+  - gsst-p-058
+  - gsst-p-059
+  - gsst-p-060
+  - gsst-p-061
+  - gsst-p-062
+  - gsst-p-063
+- code: gs-static-gk-culture-fresh
+  title: 'General knowledge test: Dances, theatre, symbols and music'
+  variant: FRESH
+  description: 15 questions, one or more on every fact of this lesson. Our own questions in APSC style.
+  questions:
+  - gsst-p-064
+  - gsst-p-065
+  - gsst-p-066
+  - gsst-p-067
+  - gsst-p-068
+  - gsst-p-069
+  - gsst-p-070
+  - gsst-p-071
+  - gsst-p-072
+  - gsst-p-073
+  - gsst-p-074
+  - gsst-p-075
+  - gsst-p-076
+  - gsst-p-077
+  - gsst-p-078
+- code: gs-static-gk-computer-fresh
+  title: 'General knowledge test: Computer basics'
+  variant: FRESH
+  description: 19 questions, one or more on every fact of this lesson. Our own questions in APSC style.
+  questions:
+  - gsst-p-079
+  - gsst-p-080
+  - gsst-p-081
+  - gsst-p-082
+  - gsst-p-083
+  - gsst-p-084
+  - gsst-p-085
+  - gsst-p-086
+  - gsst-p-087
+  - gsst-p-088
+  - gsst-p-089
+  - gsst-p-090
+  - gsst-p-091
+  - gsst-p-092
+  - gsst-p-093
+  - gsst-p-094
+  - gsst-p-095
+  - gsst-p-096
+  - gsst-p-097
+- code: gs-static-gk-everyday-science-fresh
+  title: 'General knowledge test: Everyday science, space and environment'
+  variant: FRESH
+  description: 20 questions, one or more on every fact of this lesson. Our own questions in APSC style.
+  questions:
+  - gsst-p-098
+  - gsst-p-099
+  - gsst-p-100
+  - gsst-p-101
+  - gsst-p-102
+  - gsst-p-103
+  - gsst-p-104
+  - gsst-p-105
+  - gsst-p-106
+  - gsst-p-107
+  - gsst-p-108
+  - gsst-p-109
+  - gsst-p-110
+  - gsst-p-111
+  - gsst-p-112
+  - gsst-p-113
+  - gsst-p-114
+  - gsst-p-115
+  - gsst-p-116
+  - gsst-p-117
+- code: gs-static-gk-abbrev-fresh
+  title: 'General knowledge test: Abbreviations and who''s who'
+  variant: FRESH
+  description: 14 questions, one or more on every fact of this lesson. Our own questions in APSC style.
+  questions:
+  - gsst-p-118
+  - gsst-p-119
+  - gsst-p-120
+  - gsst-p-121
+  - gsst-p-122
+  - gsst-p-123
+  - gsst-p-124
+  - gsst-p-125
+  - gsst-p-126
+  - gsst-p-127
+  - gsst-p-128
+  - gsst-p-129
+  - gsst-p-130
+  - gsst-p-131
+- code: gs-static-gk-mix
+  title: 'General knowledge: 25 questions at APSC pace'
+  variant: MIX
+  description: One 25-question block from all eight lessons, APSC 2023 questions and ours mixed.
+  questions:
+  - gsst-p-001
+  - aegcl-gs-2023-51
+  - gsst-p-002
+  - aegcl-gs-2023-57
+  - gsst-p-014
+  - aegcl-gs-2023-67
+  - gsst-p-015
+  - apgcl-gs-2023-87
+  - gsst-p-026
+  - apgcl-gs-2023-93
+  - gsst-p-027
+  - apgcl-gs-2023-98
+  - gsst-p-045
+  - apdcl-gs-2023-20
+  - gsst-p-046
+  - apdcl-gs-2023-25
+  - gsst-p-064
+  - apdcl-gs-2023-29
+  - gsst-p-065
+  - apdcl-gs-2023-33
+  - gsst-p-079
+  - gsst-p-080
+  - gsst-p-098
+  - gsst-p-099
+  - gsst-p-118
