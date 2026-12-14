@@ -52,6 +52,12 @@ public class BoardService {
 
     // ---- the board ----
 
+    /** The cards a content page links back to (see {@link BoardView.ItemCard}); read only, makes no cards. */
+    public List<BoardView.ItemCard> cardsFor(long uid, String item) {
+        RefCode code = RefCode.parse(item).orElseThrow(() -> new BadRequestException("item must be like C14, T57, Q482 or M8"));
+        return repo.cardsFor(uid, code);
+    }
+
     @Transactional
     public BoardView.Board board(long uid) {
         LocalDate today = today();

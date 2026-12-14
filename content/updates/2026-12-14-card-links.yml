@@ -1,0 +1,10 @@
+title: Board cards and chapters now link both ways
+lines:
+  - A card shows what it is about under its title, with a button that opens the chapter and a list of the chapter's topics.
+  - Every chapter and topic page shows its card on your study board, with a link back to it.
+  - In the list and on the board, a click on a label shows only cards with that label.
+links:
+  - page: /board?view=list
+    label: Study board
+prs: [79]
+web_prs: [21]
