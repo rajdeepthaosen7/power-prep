@@ -2,7 +2,7 @@
 -- Upsert keeps the first deploy time of an entry that gives no `deployed` time.
 DELETE FROM site_update_line;
 DELETE FROM site_update_link;
-DELETE FROM site_update WHERE key NOT IN ('2026-12-12-8085-and-revision-round', '2026-12-12-apdcl-gs-2023', '2026-12-12-assam-current-affairs', '2026-12-12-duplicates-removed', '2026-12-12-gs-fact-fixes', '2026-12-12-maths-book', '2026-12-13-asked-before', '2026-12-13-control-systems-rewrite', '2026-12-13-figures-drawn', '2026-12-13-power-systems-rewrite', '2026-12-13-progress-in-profile-menu', '2026-12-13-signals-systems-rewrite', '2026-12-14-assam-gk-full-notes', '2026-12-14-bank-listed-old-gate', '2026-12-14-board-statuses-labels', '2026-12-14-board-weeks-exams', '2026-12-14-card-links', '2026-12-14-electric-circuits-rewrite', '2026-12-14-electrical-machines-rewrite', '2026-12-14-exam-strategy', '2026-12-14-gate-2006-old-questions', '2026-12-14-gitlab-menu', '2026-12-14-gs-aptitude-reasoning', '2026-12-14-gs-current-affairs', '2026-12-14-gs-ei-notes', '2026-12-14-gs-english-notes', '2026-12-14-gs-english-practice', '2026-12-14-gs-page', '2026-12-14-gs-static-gk-pyq', '2026-12-14-gs-static-gk', '2026-12-14-item-numbers', '2026-12-14-new-look', '2026-12-14-pe-exam-map', '2026-12-14-progress-tabs', '2026-12-14-question-bank-data', '2026-12-14-question-bank-page', '2026-12-14-search', '2026-12-14-strategy-gate-bhel', '2026-12-14-study-board', '2026-12-14-whats-new');
+DELETE FROM site_update WHERE key NOT IN ('2026-12-12-8085-and-revision-round', '2026-12-12-apdcl-gs-2023', '2026-12-12-assam-current-affairs', '2026-12-12-duplicates-removed', '2026-12-12-gs-fact-fixes', '2026-12-12-maths-book', '2026-12-13-asked-before', '2026-12-13-control-systems-rewrite', '2026-12-13-figures-drawn', '2026-12-13-power-systems-rewrite', '2026-12-13-progress-in-profile-menu', '2026-12-13-signals-systems-rewrite', '2026-12-14-assam-gk-full-notes', '2026-12-14-bank-listed-old-gate', '2026-12-14-board-statuses-labels', '2026-12-14-board-weeks-exams', '2026-12-14-card-links', '2026-12-14-electric-circuits-rewrite', '2026-12-14-electrical-machines-rewrite', '2026-12-14-exam-strategy', '2026-12-14-gate-2006-old-questions', '2026-12-14-gitlab-menu', '2026-12-14-gs-aptitude-reasoning', '2026-12-14-gs-current-affairs', '2026-12-14-gs-ei-mocks', '2026-12-14-gs-ei-notes', '2026-12-14-gs-english-notes', '2026-12-14-gs-english-practice', '2026-12-14-gs-full-mocks', '2026-12-14-gs-page', '2026-12-14-gs-static-gk-pyq', '2026-12-14-gs-static-gk', '2026-12-14-item-numbers', '2026-12-14-new-look', '2026-12-14-pe-exam-map', '2026-12-14-progress-tabs', '2026-12-14-question-bank-data', '2026-12-14-question-bank-page', '2026-12-14-search', '2026-12-14-strategy-gate-bhel', '2026-12-14-study-board', '2026-12-14-whats-new');
 INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-12-8085-and-revision-round', COALESCE('2026-12-12 14:10:00+05:30'::timestamptz, now()), 'New 8085 chapter and a Revision round of old GATE questions')
   ON CONFLICT (key) DO UPDATE SET title = EXCLUDED.title, published_at = COALESCE('2026-12-12 14:10:00+05:30'::timestamptz, site_update.published_at);
 INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-12-apdcl-gs-2023', COALESCE('2026-12-12 21:37:00+05:30'::timestamptz, now()), 'Paper II: all 100 APDCL GS 2023 questions')
@@ -51,11 +51,15 @@ INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-14-gs-aptitud
   ON CONFLICT (key) DO UPDATE SET title = EXCLUDED.title, published_at = COALESCE(NULL, site_update.published_at);
 INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-14-gs-current-affairs', COALESCE(NULL, now()), 'Current affairs 2026 for GS Paper II')
   ON CONFLICT (key) DO UPDATE SET title = EXCLUDED.title, published_at = COALESCE(NULL, site_update.published_at);
+INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-14-gs-ei-mocks', COALESCE(NULL, now()), 'Emotional intelligence tests')
+  ON CONFLICT (key) DO UPDATE SET title = EXCLUDED.title, published_at = COALESCE(NULL, site_update.published_at);
 INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-14-gs-ei-notes', COALESCE(NULL, now()), 'Emotional intelligence notes rewritten, now 10 lessons')
   ON CONFLICT (key) DO UPDATE SET title = EXCLUDED.title, published_at = COALESCE(NULL, site_update.published_at);
 INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-14-gs-english-notes', COALESCE(NULL, now()), 'GS English grammar notes completed to the APSC syllabus')
   ON CONFLICT (key) DO UPDATE SET title = EXCLUDED.title, published_at = COALESCE(NULL, site_update.published_at);
 INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-14-gs-english-practice', COALESCE(NULL, now()), 'GS English vocabulary notes completed, and practice sets for grammar and vocabulary')
+  ON CONFLICT (key) DO UPDATE SET title = EXCLUDED.title, published_at = COALESCE(NULL, site_update.published_at);
+INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-14-gs-full-mocks', COALESCE(NULL, now()), 'Full Paper II mocks for APGCL, AEGCL and APDCL')
   ON CONFLICT (key) DO UPDATE SET title = EXCLUDED.title, published_at = COALESCE(NULL, site_update.published_at);
 INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-14-gs-page', COALESCE('2026-12-14 13:15:00+05:30'::timestamptz, now()), 'Paper II (GS) gets its own page, and a roomier phone menu')
   ON CONFLICT (key) DO UPDATE SET title = EXCLUDED.title, published_at = COALESCE('2026-12-14 13:15:00+05:30'::timestamptz, site_update.published_at);
@@ -137,6 +141,7 @@ INSERT INTO site_update_line(update_key, pos, text) VALUES
   ('2026-12-14-gs-aptitude-reasoning', 3, '126 new practice questions with explanations, and three tests per chapter (APSC questions, practice set, and a 25-question mixed block like the real paper).'),
   ('2026-12-14-gs-current-affairs', 1, 'Six new lessons on India and world news of 2026, including a full lesson on power-sector figures, records and schemes.'),
   ('2026-12-14-gs-current-affairs', 2, '92 practice questions with explanations, a test for each lesson, and a 25-question round at APSC pace.'),
+  ('2026-12-14-gs-ei-mocks', 1, 'Three tests for the Emotional intelligence chapter of Paper II - all 42 APSC 2023 questions asked the APSC way, our 64 practice questions as one set, and a 25-question mixed block the size of the EI part in the APGCL and AEGCL paper.'),
   ('2026-12-14-gs-ei-notes', 1, 'Every idea in the Paper II emotional intelligence part is now explained with its reason, worked situation questions and common traps, with 6 new pictures.'),
   ('2026-12-14-gs-ei-notes', 2, 'Four new lessons cover the syllabus items that had no notes, from criticism of EI tests to improving your own EI, plus a one-page revision.'),
   ('2026-12-14-gs-ei-notes', 3, '64 new practice questions cover every lesson.'),
@@ -146,6 +151,8 @@ INSERT INTO site_update_line(update_key, pos, text) VALUES
   ('2026-12-14-gs-english-practice', 1, 'Vocabulary notes now teach word parts and the traps in synonym questions, and every APSC 2023 word, idiom, one-word answer and spelling.'),
   ('2026-12-14-gs-english-practice', 2, '146 new practice questions (94 grammar, 52 vocabulary), each concept at least once, with short explanations.'),
   ('2026-12-14-gs-english-practice', 3, 'Each English chapter now has two tests, all its APSC questions and all its practice questions, plus a one-page vocabulary revision sheet.'),
+  ('2026-12-14-gs-full-mocks', 1, 'Three full 100-question Paper II mocks, one per exam, each in that exam''s own 2023 order of parts (APGCL - English, aptitude and reasoning, emotional intelligence, GK; AEGCL - aptitude and reasoning, emotional intelligence, GK, English; APDCL - 75 English and 25 GK), 2 hours, +1 / -0.25.'),
+  ('2026-12-14-gs-full-mocks', 2, 'About 4 in 10 questions are real APSC 2023 questions from the other two papers and the rest are ours, so none repeats that exam''s own 2023 paper. No question is in two of these mocks.'),
   ('2026-12-14-gs-page', 1, 'The new GS page puts all of Paper II in one place, by APSC part (English, Aptitude and reasoning, Emotional intelligence, GK), with current affairs, the 2023 papers and the GS mocks.'),
   ('2026-12-14-gs-page', 2, 'The APGCL, APDCL and AEGCL 2023 Paper II papers can now be taken as full tests.'),
   ('2026-12-14-gs-page', 3, 'On a phone, the bottom bar has 4 bigger tabs and a More button for the rest.'),
@@ -366,6 +373,9 @@ INSERT INTO site_update_link(update_key, pos, kind, label, context, href) VALUES
   ('2026-12-14-gs-current-affairs', 2, 'lesson', 'New lesson: Power and energy news 2026', 'Paper II: General Studies', '/study/general-studies/c/current-affairs-2026?topic=gs-ca-power'),
   ('2026-12-14-gs-current-affairs', 3, 'pr', 'Content PR #92', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/92'),
   ('2026-12-14-gs-current-affairs', 4, 'pr', 'Site PR #42', '', 'https://github.com/rajdeepthaosen7/power-prep-web/pull/42'),
+  ('2026-12-14-gs-ei-mocks', 1, 'page', 'Mocks: Emotional intelligence tests', '', '/tests'),
+  ('2026-12-14-gs-ei-mocks', 2, 'pr', 'Content PR #97', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/97'),
+  ('2026-12-14-gs-ei-mocks', 3, 'pr', 'Site PR #47', '', 'https://github.com/rajdeepthaosen7/power-prep-web/pull/47'),
   ('2026-12-14-gs-ei-notes', 1, 'chapter', 'Ch 1. Emotional intelligence and psychology', 'Paper II: General Studies', '/study/general-studies/c/emotional-intelligence'),
   ('2026-12-14-gs-ei-notes', 2, 'lesson', 'New lesson: Criticism of EI and how it is measured', 'Paper II: General Studies', '/study/general-studies/c/emotional-intelligence?topic=gs-ei-criticism'),
   ('2026-12-14-gs-ei-notes', 3, 'lesson', 'Short revision page', 'Paper II: General Studies', '/study/general-studies/c/emotional-intelligence?topic=gs-ei-chapter-summary'),
@@ -379,6 +389,9 @@ INSERT INTO site_update_link(update_key, pos, kind, label, context, href) VALUES
   ('2026-12-14-gs-english-practice', 2, 'lesson', 'English vocabulary at a glance', 'Paper II: General Studies', '/study/general-studies/c/english-vocabulary?topic=gs-en-vocab-chapter-summary'),
   ('2026-12-14-gs-english-practice', 3, 'page', 'Mocks: the new English tests', '', '/tests'),
   ('2026-12-14-gs-english-practice', 4, 'pr', 'Content PR #83', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/83'),
+  ('2026-12-14-gs-full-mocks', 1, 'page', 'GS (Paper II): Full Paper II mocks', '', '/gs'),
+  ('2026-12-14-gs-full-mocks', 2, 'pr', 'Content PR #98', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/98'),
+  ('2026-12-14-gs-full-mocks', 3, 'pr', 'Site PR #48', '', 'https://github.com/rajdeepthaosen7/power-prep-web/pull/48'),
   ('2026-12-14-gs-page', 1, 'page', 'GS (Paper II)', '', '/gs'),
   ('2026-12-14-gs-page', 2, 'pr', 'Content PR #71', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/71'),
   ('2026-12-14-gs-page', 3, 'pr', 'Site PR #6', '', 'https://github.com/rajdeepthaosen7/power-prep-web/pull/6'),

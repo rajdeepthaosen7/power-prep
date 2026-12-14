@@ -14,3 +14,343 @@ papers:
   - code: gs-paper-aegcl-2023
     source: AEGCLGS-2023
     title: AEGCL AM 2023, Paper II (GS), full paper
+
+# Full Paper II mocks, one per exam, in that exam's own 2023 order of parts (owner's strategy-page plan, 14 Dec 2026).
+# 100 questions, 2 hours, +1 / -0.25, every question's section is its APSC part. Questions: about half real APSC 2023
+# questions from the OTHER two papers, half ours, spread over the lessons by how often APSC asked them; no question is in
+# two of these mocks. Made by a one-off script; edit the lists by hand if a question should change.
+models:
+- code: gs-model-apgcl
+  title: 'APGCL AM Paper II (GS): full mock'
+  sections:
+  - part: English
+    questions:
+    - apdcl-gs-2023-12
+    - gse-p-014
+    - apdcl-gs-2023-63
+    - gse-p-020
+    - apdcl-gs-2023-15
+    - apdcl-gs-2023-52
+    - gse-p-047
+    - apdcl-gs-2023-9
+    - apdcl-gs-2023-95
+    - gse-p-051
+    - gse-p-053
+    - apdcl-gs-2023-60
+    - apdcl-gs-2023-74
+    - gse-p-079
+    - apdcl-gs-2023-82
+    - gse-p-094
+    - aegcl-gs-2023-81
+    - aegcl-gs-2023-76
+    - gsv-p-016
+    - gsv-p-012
+    - aegcl-gs-2023-86
+    - apdcl-gs-2023-68
+    - gsv-p-048
+    - gsv-p-045
+    - gsv-p-033
+  - part: Aptitude and reasoning
+    questions:
+    - aegcl-gs-2023-2
+    - aegcl-gs-2023-5
+    - aegcl-gs-2023-1
+    - aegcl-gs-2023-3
+    - gsa-p-002
+    - gsa-p-023
+    - gsa-p-037
+    - gsa-p-056
+    - aegcl-gs-2023-12
+    - aegcl-gs-2023-9
+    - aegcl-gs-2023-25
+    - aegcl-gs-2023-10
+    - aegcl-gs-2023-11
+    - gsr-p-016
+    - gsr-p-013
+    - gsr-p-008
+    - gsr-p-024
+    - gsr-p-021
+    - aegcl-gs-2023-19
+    - aegcl-gs-2023-22
+    - aegcl-gs-2023-21
+    - gsr-p-027
+    - gsr-p-042
+    - gsr-p-026
+    - gsr-p-047
+  - part: Emotional intelligence
+    questions:
+    - aegcl-gs-2023-46
+    - aegcl-gs-2023-44
+    - aegcl-gs-2023-34
+    - gsei-p-008
+    - gsei-p-005
+    - aegcl-gs-2023-32
+    - gsei-p-010
+    - gsei-p-014
+    - aegcl-gs-2023-39
+    - aegcl-gs-2023-49
+    - gsei-p-020
+    - gsei-p-017
+    - aegcl-gs-2023-36
+    - gsei-p-028
+    - gsei-p-036
+    - gsei-p-038
+    - aegcl-gs-2023-38
+    - aegcl-gs-2023-37
+    - aegcl-gs-2023-42
+    - gsei-p-044
+    - gsei-p-042
+    - aegcl-gs-2023-30
+    - aegcl-gs-2023-48
+    - gsei-p-052
+    - gsei-p-058
+  - part: GK
+    questions:
+    - aegcl-gs-2023-64
+    - gsst-p-001
+    - aegcl-gs-2023-54
+    - aegcl-gs-2023-71
+    - gsst-p-038
+    - gsst-p-050
+    - gsst-p-073
+    - apdcl-gs-2023-21
+    - apdcl-gs-2023-31
+    - apdcl-gs-2023-27
+    - gsst-p-115
+    - gsst-p-122
+    - asst-h01-010
+    - asst-h02-019
+    - asst-h03-018
+    - asst-h04-028
+    - asst-h05-043
+    - aegcl-gs-2023-63
+    - asst-h07-019
+    - asst-h08-009
+    - gsca-p-003
+    - gsca-p-022
+    - gsca-p-045
+    - gsca-p-059
+    - gsca-p-074
+  description: 100 questions in APGCL's own 2023 order and parts, 2 hours, +1 / -0.25. 44 are real APSC questions from the other 2023 papers and 56 are ours; none is from APGCL's own 2023 paper, so it stays fresh.
+- code: gs-model-aegcl
+  title: 'AEGCL AM Paper II (GS): full mock'
+  sections:
+  - part: Aptitude and reasoning
+    questions:
+    - apgcl-gs-2023-26
+    - apgcl-gs-2023-27
+    - apgcl-gs-2023-30
+    - gsa-p-004
+    - gsa-p-015
+    - gsa-p-034
+    - apgcl-gs-2023-46
+    - apgcl-gs-2023-36
+    - apgcl-gs-2023-40
+    - apgcl-gs-2023-38
+    - apgcl-gs-2023-37
+    - apgcl-gs-2023-34
+    - apgcl-gs-2023-33
+    - gsr-p-018
+    - gsr-p-014
+    - gsr-p-003
+    - gsr-p-017
+    - gsr-p-010
+    - apgcl-gs-2023-45
+    - apgcl-gs-2023-44
+    - apgcl-gs-2023-42
+    - gsr-p-036
+    - gsr-p-025
+    - gsr-p-032
+    - gsr-p-050
+  - part: Emotional intelligence
+    questions:
+    - apgcl-gs-2023-54
+    - apgcl-gs-2023-51
+    - gsei-p-004
+    - gsei-p-001
+    - gsei-p-002
+    - apgcl-gs-2023-61
+    - apgcl-gs-2023-62
+    - gsei-p-011
+    - apgcl-gs-2023-52
+    - apgcl-gs-2023-55
+    - gsei-p-024
+    - gsei-p-025
+    - apgcl-gs-2023-71
+    - gsei-p-027
+    - apgcl-gs-2023-66
+    - gsei-p-035
+    - apgcl-gs-2023-59
+    - apgcl-gs-2023-63
+    - apgcl-gs-2023-68
+    - gsei-p-045
+    - gsei-p-039
+    - gsei-p-049
+    - apgcl-gs-2023-72
+    - gsei-p-057
+    - gsei-p-063
+  - part: GK
+    questions:
+    - apgcl-gs-2023-98
+    - gsst-p-003
+    - apgcl-gs-2023-95
+    - apgcl-gs-2023-93
+    - gsst-p-028
+    - gsst-p-062
+    - gsst-p-067
+    - apdcl-gs-2023-20
+    - apdcl-gs-2023-39
+    - apdcl-gs-2023-37
+    - gsst-p-108
+    - gsst-p-126
+    - asst-h01-013
+    - asst-h02-022
+    - asst-h03-019
+    - asst-h04-027
+    - asst-h05-020
+    - asst-h06-020
+    - asst-h07-026
+    - asst-h08-005
+    - gsca-p-007
+    - gsca-p-027
+    - gsca-p-042
+    - gsca-p-055
+    - gsca-p-068
+  - part: English
+    questions:
+    - apdcl-gs-2023-16
+    - apdcl-gs-2023-65
+    - apdcl-gs-2023-55
+    - gse-p-039
+    - apdcl-gs-2023-56
+    - apdcl-gs-2023-92
+    - gse-p-065
+    - gse-p-085
+    - apdcl-gs-2023-49
+    - apdcl-gs-2023-44
+    - apgcl-gs-2023-16
+    - apdcl-gs-2023-47
+    - gsv-p-001
+    - gsv-p-006
+    - gsv-p-008
+    - gsv-p-013
+    - apdcl-gs-2023-98
+    - apgcl-gs-2023-25
+    - apdcl-gs-2023-100
+    - apdcl-gs-2023-99
+    - gsv-p-031
+    - gsv-p-030
+    - gsv-p-052
+    - gsv-p-036
+    - gsv-p-039
+  description: 100 questions in AEGCL's own 2023 order and parts, 2 hours, +1 / -0.25. 44 are real APSC questions from the other 2023 papers and 56 are ours; none is from AEGCL's own 2023 paper, so it stays fresh.
+- code: gs-model-apdcl
+  title: 'APDCL AM Paper II (GS): full mock'
+  sections:
+  - part: English
+    questions:
+    - gsv-p-047
+    - aegcl-gs-2023-84
+    - gse-p-073
+    - gse-p-086
+    - gsv-p-022
+    - gse-p-063
+    - gsv-p-003
+    - apgcl-gs-2023-4
+    - gse-p-089
+    - gse-p-019
+    - aegcl-gs-2023-99
+    - apgcl-gs-2023-11
+    - gse-p-032
+    - apgcl-gs-2023-5
+    - gse-p-049
+    - gsv-p-049
+  - part: GK
+    questions:
+    - apgcl-gs-2023-90
+    - aegcl-gs-2023-60
+    - aegcl-gs-2023-57
+    - aegcl-gs-2023-52
+    - gsst-p-014
+    - apgcl-gs-2023-87
+    - aegcl-gs-2023-70
+    - aegcl-gs-2023-61
+    - gsst-p-082
+    - gsst-p-080
+    - gsst-p-105
+    - gsst-p-112
+    - gsst-p-114
+    - gsst-p-102
+    - apgcl-gs-2023-92
+    - asst-h01-026
+    - asst-h02-014
+    - asst-h03-020
+    - asst-h04-018
+    - asst-h05-035
+    - gsca-p-013
+    - gsca-p-020
+    - gsca-p-044
+    - gsca-p-049
+    - gsca-p-071
+  - part: English
+    questions:
+    - apgcl-gs-2023-22
+    - apgcl-gs-2023-1
+    - aegcl-gs-2023-79
+    - gse-p-059
+    - aegcl-gs-2023-94
+    - apgcl-gs-2023-23
+    - gse-p-092
+    - gse-p-056
+    - apgcl-gs-2023-13
+    - aegcl-gs-2023-91
+    - gse-p-046
+    - gse-p-052
+    - gse-p-004
+    - gse-p-050
+    - gse-p-091
+    - gse-p-078
+    - apgcl-gs-2023-6
+    - apgcl-gs-2023-9
+    - gse-p-062
+    - aegcl-gs-2023-97
+    - aegcl-gs-2023-100
+    - apgcl-gs-2023-12
+    - aegcl-gs-2023-96
+    - gse-p-043
+    - apgcl-gs-2023-19
+    - gse-p-030
+    - gse-p-060
+    - gse-p-054
+    - aegcl-gs-2023-88
+    - gse-p-058
+    - apgcl-gs-2023-21
+    - apgcl-gs-2023-15
+    - gse-p-093
+    - gsv-p-035
+    - gse-p-061
+    - gsv-p-026
+    - aegcl-gs-2023-98
+    - gsv-p-019
+    - gse-p-022
+    - apgcl-gs-2023-17
+    - gse-p-044
+    - aegcl-gs-2023-80
+    - gsv-p-017
+    - apgcl-gs-2023-14
+    - apgcl-gs-2023-3
+    - apgcl-gs-2023-10
+    - gse-p-088
+    - gse-p-067
+    - gse-p-057
+    - gse-p-076
+    - gse-p-055
+    - apgcl-gs-2023-2
+    - gse-p-002
+    - gsv-p-044
+    - apgcl-gs-2023-8
+    - aegcl-gs-2023-77
+    - gse-p-064
+    - apgcl-gs-2023-7
+    - aegcl-gs-2023-93
+  description: 100 questions in APDCL's own 2023 order and parts, 2 hours, +1 / -0.25. 41 are real APSC questions from the other 2023 papers and 59 are ours; none is from APDCL's own 2023 paper, so it stays fresh.
