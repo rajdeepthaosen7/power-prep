@@ -22,13 +22,16 @@ chapters:
     name: English grammar and sentence skills
     sort: 2
     part: English
-    description: Agreement and tenses, conditionals and mood, voice and narration, prepositions and phrasal verbs; sentence completion, improvement, error spotting and rearranging.
+    description: Agreement and tenses, conditionals and mood, voice and narration, prepositions and phrasal verbs; sentence completion, improvement, error spotting, rearranging and transformation; nouns, articles, pronouns and confusing words; comprehension, cloze, instructions, verbal deduction and word groups.
     dir: 02-english-grammar
     topics:
       - {slug: gs-en-agreement-tense, name: "Subject-verb agreement and tenses", note: 01-agreement-tense.md}
       - {slug: gs-en-conditionals, name: "Conditionals, question tags, voice and narration", note: 02-conditionals-mood.md}
       - {slug: gs-en-prepositions, name: "Prepositions, phrasal verbs and fixed phrases", note: 03-prepositions-phrasal.md}
       - {slug: gs-en-sentence, name: "Completion, improvement, error spotting, rearranging", note: 04-sentence-skills.md}
+      - {slug: gs-en-parts, name: "Nouns, articles, pronouns, conjunctions and confusing words", note: 05-nouns-articles-pronouns.md}
+      - {slug: gs-en-reading, name: "Comprehension, cloze, instructions, verbal deduction and word groups", note: 06-comprehension-cloze.md}
+      - {slug: gs-en-grammar-chapter-summary, name: "English grammar at a glance", note: 07-chapter-summary.md}
   - slug: english-vocabulary
     name: English vocabulary
     sort: 3

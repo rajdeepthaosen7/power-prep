@@ -325,7 +325,7 @@
 
     **Also remember:** inverted 'Had you…' = 'If you had…'.
 - key: apgcl-gs-2023-13
-  topic: gs-en-conditionals
+  topic: gs-en-parts
   sources:
   - code: APGCLGS-2023
     q: '13'
@@ -379,7 +379,7 @@
 
     **Also remember:** other fixed phrases: one of the + plural noun; too… to.
 - key: apgcl-gs-2023-15
-  topic: gs-en-conditionals
+  topic: gs-en-parts
   sources:
   - code: APGCLGS-2023
     q: '15'
@@ -707,7 +707,7 @@
 
     **Trap:** *has been working* is for an action continuing up to *now*; the sentence is in the past (*felt*).
 - key: apdcl-gs-2023-4
-  topic: gs-en-sentence
+  topic: gs-en-parts
   sources:
   - code: APDCLGS-2023
     q: '4'
@@ -1562,7 +1562,7 @@
   solution: |
     **Idea:** in the passive of a *who* question, *who* becomes **by whom**, with question order (auxiliary before subject): *By whom was she taught to dance?*
 - key: apdcl-gs-2023-71
-  topic: gs-en-sentence
+  topic: gs-en-prepositions
   sources:
   - code: APDCLGS-2023
     q: '71'
@@ -1589,7 +1589,7 @@
   solution: |
     **Idea:** *fight* takes the fire as a direct object: **fighting the fire**. *Fighting against* is used for causes or people (*fight against injustice*). APSC marks part (C).
 - key: apdcl-gs-2023-72
-  topic: gs-en-sentence
+  topic: gs-en-parts
   sources:
   - code: APDCLGS-2023
     q: '72'
@@ -1616,7 +1616,7 @@
   solution: |
     **Idea:** *intense* begins with a vowel sound, so the article is **an**: *an intense industrialization programme*.
 - key: apdcl-gs-2023-73
-  topic: gs-en-sentence
+  topic: gs-en-parts
   sources:
   - code: APDCLGS-2023
     q: '73'
@@ -1643,7 +1643,7 @@
   solution: |
     **Idea:** after a noun of time, the relative word is **when**: *At a time when most firms were finding it difficult ...* So the error is in (A).
 - key: apdcl-gs-2023-74
-  topic: gs-en-sentence
+  topic: gs-en-parts
   sources:
   - code: APDCLGS-2023
     q: '74'
@@ -1670,7 +1670,7 @@
   solution: |
     **Idea:** *invite* is a verb; the noun is **invitation**: *He sent me twenty invitations.* (*Invites* as a noun is informal.)
 - key: apdcl-gs-2023-75
-  topic: gs-en-sentence
+  topic: gs-en-parts
   sources:
   - code: APDCLGS-2023
     q: '75'
@@ -1697,7 +1697,7 @@
   solution: |
     **Idea:** *say* does not take a person as its object; **tell** does: *people telling him what to do*.
 - key: apdcl-gs-2023-76
-  topic: gs-en-sentence
+  topic: gs-en-parts
   sources:
   - code: APDCLGS-2023
     q: '76'
@@ -1724,7 +1724,7 @@
   solution: |
     **Idea:** **so that** expresses purpose (*He left early so that he could catch the bus*). Here the cold is a **result**, so the sentence needs **so** or **and so**: *He hadn't taken any warm clothes with him, so he felt cold.*
 - key: apdcl-gs-2023-77
-  topic: gs-en-sentence
+  topic: gs-en-reading
   sources:
   - code: APDCLGS-2023
     q: '77'
@@ -1753,7 +1753,7 @@
 
     **Also remember:** the passage is from A.K. Ramanujan's essay on Indian folklore: *Folklore pervades childhood and families ... as the symbolic language of the non-literate parts of the people. Wherever people live, folklore grows; new jokes, proverbs, rhymes, tales and songs circulate in the oral tradition.* Read the whole passage once before filling any blank.
 - key: apdcl-gs-2023-78
-  topic: gs-en-sentence
+  topic: gs-en-reading
   sources:
   - code: APDCLGS-2023
     q: '78'
@@ -1782,7 +1782,7 @@
 
     **Also remember:** the passage is from A.K. Ramanujan's essay on Indian folklore: *Folklore pervades childhood and families ... as the symbolic language of the non-literate parts of the people. Wherever people live, folklore grows; new jokes, proverbs, rhymes, tales and songs circulate in the oral tradition.* Read the whole passage once before filling any blank.
 - key: apdcl-gs-2023-79
-  topic: gs-en-sentence
+  topic: gs-en-reading
   sources:
   - code: APDCLGS-2023
     q: '79'
@@ -1813,7 +1813,7 @@
 
     **Also remember:** the passage is from A.K. Ramanujan's essay on Indian folklore: *Folklore pervades childhood and families ... as the symbolic language of the non-literate parts of the people. Wherever people live, folklore grows; new jokes, proverbs, rhymes, tales and songs circulate in the oral tradition.* Read the whole passage once before filling any blank.
 - key: apdcl-gs-2023-80
-  topic: gs-en-sentence
+  topic: gs-en-reading
   sources:
   - code: APDCLGS-2023
     q: '80'
@@ -1842,7 +1842,7 @@
 
     **Also remember:** the passage is from A.K. Ramanujan's essay on Indian folklore: *Folklore pervades childhood and families ... as the symbolic language of the non-literate parts of the people. Wherever people live, folklore grows; new jokes, proverbs, rhymes, tales and songs circulate in the oral tradition.* Read the whole passage once before filling any blank.
 - key: apdcl-gs-2023-81
-  topic: gs-en-sentence
+  topic: gs-en-reading
   sources:
   - code: APDCLGS-2023
     q: '81'
@@ -1871,7 +1871,7 @@
 
     **Also remember:** the passage is from A.K. Ramanujan's essay on Indian folklore: *Folklore pervades childhood and families ... as the symbolic language of the non-literate parts of the people. Wherever people live, folklore grows; new jokes, proverbs, rhymes, tales and songs circulate in the oral tradition.* Read the whole passage once before filling any blank.
 - key: apdcl-gs-2023-82
-  topic: gs-en-sentence
+  topic: gs-en-reading
   sources:
   - code: APDCLGS-2023
     q: '82'
@@ -1900,7 +1900,7 @@
 
     **Also remember:** the passage is from A.K. Ramanujan's essay on Indian folklore: *Folklore pervades childhood and families ... as the symbolic language of the non-literate parts of the people. Wherever people live, folklore grows; new jokes, proverbs, rhymes, tales and songs circulate in the oral tradition.* Read the whole passage once before filling any blank.
 - key: apdcl-gs-2023-83
-  topic: gs-en-sentence
+  topic: gs-en-reading
   sources:
   - code: APDCLGS-2023
     q: '83'
@@ -1929,7 +1929,7 @@
 
     **Also remember:** the passage is from A.K. Ramanujan's essay on Indian folklore: *Folklore pervades childhood and families ... as the symbolic language of the non-literate parts of the people. Wherever people live, folklore grows; new jokes, proverbs, rhymes, tales and songs circulate in the oral tradition.* Read the whole passage once before filling any blank.
 - key: apdcl-gs-2023-84
-  topic: gs-en-sentence
+  topic: gs-en-reading
   sources:
   - code: APDCLGS-2023
     q: '84'
