@@ -14,3 +14,4 @@ Each doubt is one `##` section with the date.
 ## Index
 | Date | Subject | Doubt |
 |------|---------|-------|
+| 14 Dec 2026 | [Power Systems](power-systems.md) | Step wave hitting a reactor: voltage at first instant (GATE 2010 Q16 / APGCL 2023 Q96) |
