@@ -94,26 +94,11 @@ def fig_rc():
     write("ec5-rc", svg(640, 275, "\n".join(o)))
 
 
-def fig_lc():
-    o = []
-    hdr = ["element", "at t = 0+ (just after switching)", "at t = ∞ (DC steady state)"]
-    xs = [70, 270, 490]
-    for x, h in zip(xs, hdr):
-        o.append(ctext(x, 24, h, "currentColor", 12, italic=False, weight="bold"))
-    o.append(line(20, 38, 620, 38, 'stroke="currentColor" stroke-width="1"'))
-    rows = [("C (uncharged)", "short circuit", "open circuit"), ("C (charged to V0)", "voltage source V0", "open circuit"),
-            ("L (no current)", "open circuit", "short circuit"), ("L (carrying I0)", "current source I0", "short circuit")]
-    for i, (a, b, c) in enumerate(rows):
-        y = 64 + i * 30
-        o.append(ctext(xs[0], y, a, "currentColor", 12, italic=False))
-        o.append(ctext(xs[1], y, b, BLUE, 12, italic=False))
-        o.append(ctext(xs[2], y, c, GREEN, 12, italic=False))
-    o.append(line(20, 182, 620, 182, 'stroke="currentColor" stroke-width="1"'))
-    o.append(ctext(320, 204, "why: capacitor voltage and inductor current cannot jump", "currentColor", 12, italic=False))
-    write("ec5-lc", svg(640, 220, "\n".join(o)))
+# The other concept figures (Dec 2026 rewrite, including the picture version of ec5-lc) live in build_figures_2.py.
+from build_figures_2 import NEW_FIGS  # noqa: E402
 
-
-FIGS = {"ec5-rc": fig_rc, "ec5-lc": fig_lc}
+FIGS = {"ec5-rc": fig_rc}
+FIGS.update(NEW_FIGS)
 
 
 if __name__ == "__main__":

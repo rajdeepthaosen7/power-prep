@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" viewBox="0 0 640 270">
+<line x1="60.0" y1="200.0" x2="300.0" y2="200.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="302.0,200.0 296.0,197.0 296.0,203.0" fill="currentColor"/>
+<line x1="60.0" y1="200.0" x2="60.0" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="60.0,30.0 57.0,36.0 63.0,36.0" fill="currentColor"/>
+<text x="66.0" y="32.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">x</text>
+<text x="308.0" y="200.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">t</text>
+<polyline points="60.0,172.2 61.9,168.3 63.8,164.6 65.8,161.1 67.7,157.6 69.6,154.3 71.5,151.1 73.4,148.0 75.3,145.0 77.2,142.1 79.2,139.3 81.1,136.6 83.0,134.0 84.9,131.5 86.8,129.1 88.8,126.7 90.7,124.4 92.6,122.3 94.5,120.1 96.4,118.1 98.3,116.1 100.2,114.2 102.2,112.4 104.1,110.6 106.0,108.9 107.9,107.3 109.8,105.7 111.8,104.1 113.7,102.6 115.6,101.2 117.5,99.8 119.4,98.5 121.3,97.2 123.2,95.9 125.2,94.7 127.1,93.6 129.0,92.4 130.9,91.4 132.8,90.3 134.8,89.3 136.7,88.3 138.6,87.4 140.5,86.5 142.4,85.6 144.3,84.7 146.2,83.9 148.2,83.1 150.1,82.4 152.0,81.6 153.9,80.9 155.8,80.2 157.8,79.5 159.7,78.9 161.6,78.3 163.5,77.7 165.4,77.1 167.3,76.5 169.2,76.0 171.2,75.5 173.1,75.0 175.0,74.5 176.9,74.0 178.8,73.6 180.8,73.1 182.7,72.7 184.6,72.3 186.5,71.9 188.4,71.5 190.3,71.2 192.2,70.8 194.2,70.5 196.1,70.1 198.0,69.8 199.9,69.5 201.8,69.2 203.8,68.9 205.7,68.7 207.6,68.4 209.5,68.1 211.4,67.9 213.3,67.6 215.2,67.4 217.2,67.2 219.1,67.0 221.0,66.8 222.9,66.6 224.8,66.4 226.8,66.2 228.7,66.0 230.6,65.8 232.5,65.6 234.4,65.5 236.3,65.3 238.2,65.2 240.2,65.0 242.1,64.9 244.0,64.7 245.9,64.6 247.8,64.5 249.8,64.4 251.7,64.2 253.6,64.1 255.5,64.0 257.4,63.9 259.3,63.8 261.2,63.7 263.2,63.6 265.1,63.5 267.0,63.4 268.9,63.3 270.8,63.2 272.8,63.2 274.7,63.1 276.6,63.0 278.5,62.9 280.4,62.9 282.3,62.8 284.2,62.7 286.2,62.7 288.1,62.6 290.0,62.5" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="60.0" y1="60.9" x2="290.0" y2="60.9" stroke="#1f9d55" stroke-width="1.3" stroke-dasharray="5 4"/>
+<text x="290.0" y="72.9" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#1f9d55">x(∞)</text>
+<circle cx="60.0" cy="172.2" r="4" fill="#8e4ec6"/>
+<text x="68.0" y="184.2" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">x(0+)</text>
+<line x1="60.0" y1="172.2" x2="114.8" y2="60.9" stroke="#d9822b" stroke-width="1.6" stroke-dasharray="6 3"/>
+<line x1="114.8" y1="200.0" x2="114.8" y2="60.9" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="114.8" y="215.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">τ</text>
+<circle cx="114.8" cy="101.8" r="4" fill="#2f6bff"/>
+<text x="122.8" y="115.8" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">63.2 % of the gap covered</text>
+<text x="175.0" y="22.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">rising: x(0+) below x(∞)</text>
+<line x1="380.0" y1="200.0" x2="620.0" y2="200.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="622.0,200.0 616.0,197.0 616.0,203.0" fill="currentColor"/>
+<line x1="380.0" y1="200.0" x2="380.0" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="380.0,30.0 377.0,36.0 383.0,36.0" fill="currentColor"/>
+<text x="386.0" y="32.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">x</text>
+<text x="628.0" y="200.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">t</text>
+<polyline points="380.0,60.9 381.9,64.5 383.8,67.9 385.8,71.3 387.7,74.5 389.6,77.6 391.5,80.6 393.4,83.5 395.3,86.4 397.2,89.1 399.2,91.7 401.1,94.2 403.0,96.7 404.9,99.0 406.8,101.3 408.8,103.5 410.7,105.6 412.6,107.7 414.5,109.6 416.4,111.6 418.3,113.4 420.2,115.2 422.2,116.9 424.1,118.6 426.0,120.2 427.9,121.7 429.8,123.2 431.8,124.7 433.7,126.1 435.6,127.4 437.5,128.7 439.4,130.0 441.3,131.2 443.2,132.3 445.2,133.5 447.1,134.6 449.0,135.6 450.9,136.6 452.8,137.6 454.8,138.6 456.7,139.5 458.6,140.4 460.5,141.2 462.4,142.1 464.3,142.8 466.2,143.6 468.2,144.4 470.1,145.1 472.0,145.8 473.9,146.4 475.8,147.1 477.8,147.7 479.7,148.3 481.6,148.9 483.5,149.5 485.4,150.0 487.3,150.5 489.2,151.0 491.2,151.5 493.1,152.0 495.0,152.4 496.9,152.9 498.8,153.3 500.8,153.7 502.7,154.1 504.6,154.5 506.5,154.9 508.4,155.2 510.3,155.6 512.2,155.9 514.2,156.2 516.1,156.5 518.0,156.8 519.9,157.1 521.8,157.4 523.8,157.7 525.7,157.9 527.6,158.2 529.5,158.4 531.4,158.6 533.3,158.9 535.2,159.1 537.2,159.3 539.1,159.5 541.0,159.7 542.9,159.9 544.8,160.1 546.8,160.3 548.7,160.4 550.6,160.6 552.5,160.7 554.4,160.9 556.3,161.0 558.2,161.2 560.2,161.3 562.1,161.5 564.0,161.6 565.9,161.7 567.8,161.8 569.8,162.0 571.7,162.1 573.6,162.2 575.5,162.3 577.4,162.4 579.3,162.5 581.2,162.6 583.2,162.7 585.1,162.8 587.0,162.8 588.9,162.9 590.8,163.0 592.8,163.1 594.7,163.1 596.6,163.2 598.5,163.3 600.4,163.4 602.3,163.4 604.2,163.5 606.2,163.5 608.1,163.6 610.0,163.7" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="380.0" y1="165.2" x2="610.0" y2="165.2" stroke="#1f9d55" stroke-width="1.3" stroke-dasharray="5 4"/>
+<text x="610.0" y="153.2" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#1f9d55">x(∞)</text>
+<circle cx="380.0" cy="60.9" r="4" fill="#8e4ec6"/>
+<text x="388.0" y="48.9" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">x(0+)</text>
+<line x1="380.0" y1="60.9" x2="434.8" y2="165.2" stroke="#d9822b" stroke-width="1.6" stroke-dasharray="6 3"/>
+<line x1="434.8" y1="200.0" x2="434.8" y2="165.2" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="434.8" y="215.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">τ</text>
+<circle cx="434.8" cy="126.8" r="4" fill="#2f6bff"/>
+<text x="442.8" y="112.8" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">63.2 % of the gap covered</text>
+<text x="495.0" y="22.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">falling: x(0+) above x(∞)</text>
+<text x="320.0" y="238.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">orange: if x kept its starting speed, it would reach x(∞) in exactly one τ</text>
+<text x="320.0" y="256.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">x(t) = x(∞) + [x(0+) − x(∞)] e^(−t/τ)</text>
+</svg>

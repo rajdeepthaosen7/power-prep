@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" viewBox="0 0 640 330">
+<line x1="60.0" y1="130.0" x2="270.0" y2="130.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="272.0,130.0 266.0,127.0 266.0,133.0" fill="currentColor"/>
+<line x1="60.0" y1="130.0" x2="60.0" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="60.0,30.0 57.0,36.0 63.0,36.0" fill="currentColor"/>
+<text x="66.0" y="32.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">vC</text>
+<polyline points="60.0,130.0 110.0,130.0 110.0,55.0 260.0,55.0" fill="none" stroke="#e5484d" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="160.0" y="22.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">a sudden jump in vC ...</text>
+<line x1="60.0" y1="255.0" x2="270.0" y2="255.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="272.0,255.0 266.0,252.0 266.0,258.0" fill="currentColor"/>
+<line x1="60.0" y1="255.0" x2="60.0" y2="167.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="60.0,165.0 57.0,171.0 63.0,171.0" fill="currentColor"/>
+<text x="66.0" y="167.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">iC</text>
+<line x1="110.0" y1="255.0" x2="110.0" y2="180.7" stroke="#e5484d" stroke-width="2.4"/><polygon points="110.0,171.7 114.0,180.7 106.0,180.7" fill="#e5484d"/>
+<text x="120.0" y="195.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">infinite spike</text>
+<text x="160.0" y="290.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">... needs infinite current (iC = C dvC/dt): impossible</text>
+<line x1="380.0" y1="130.0" x2="590.0" y2="130.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="592.0,130.0 586.0,127.0 586.0,133.0" fill="currentColor"/>
+<line x1="380.0" y1="130.0" x2="380.0" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="380.0,30.0 377.0,36.0 383.0,36.0" fill="currentColor"/>
+<text x="386.0" y="32.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">vC</text>
+<polyline points="380.0,130.0 430.0,130.0 430.0,130.0 431.2,126.0 432.5,122.2 433.8,118.6 435.0,115.2 436.2,112.0 437.5,108.9 438.8,106.0 440.0,103.3 441.2,100.7 442.5,98.3 443.8,96.0 445.0,93.8 446.2,91.7 447.5,89.7 448.8,87.9 450.0,86.1 451.2,84.4 452.5,82.9 453.8,81.4 455.0,80.0 456.2,78.6 457.5,77.4 458.8,76.2 460.0,75.0 461.2,74.0 462.5,72.9 463.8,72.0 465.0,71.1 466.2,70.2 467.5,69.4 468.8,68.6 470.0,67.9 471.2,67.2 472.5,66.6 473.8,65.9 475.0,65.4 476.2,64.8 477.5,64.3 478.8,63.8 480.0,63.3 481.2,62.9 482.5,62.4 483.8,62.0 485.0,61.7 486.2,61.3 487.5,61.0 488.8,60.7 490.0,60.4 491.2,60.1 492.5,59.8 493.8,59.5 495.0,59.3 496.2,59.1 497.5,58.8 498.8,58.6 500.0,58.4 501.2,58.3 502.5,58.1 503.8,57.9 505.0,57.8 506.2,57.6 507.5,57.5 508.8,57.3 510.0,57.2 511.2,57.1 512.5,57.0 513.8,56.9 515.0,56.8 516.2,56.7 517.5,56.6 518.8,56.5 520.0,56.4 521.2,56.4 522.5,56.3 523.8,56.2 525.0,56.1 526.2,56.1 527.5,56.0 528.8,56.0 530.0,55.9 531.2,55.9 532.5,55.8 533.8,55.8 535.0,55.7 536.2,55.7 537.5,55.7 538.8,55.6 540.0,55.6 541.2,55.6 542.5,55.5 543.8,55.5 545.0,55.5 546.2,55.5 547.5,55.4 548.8,55.4 550.0,55.4 551.2,55.4 552.5,55.3 553.8,55.3 555.0,55.3 556.2,55.3 557.5,55.3 558.8,55.3 560.0,55.2 561.2,55.2 562.5,55.2 563.8,55.2 565.0,55.2 566.2,55.2 567.5,55.2 568.8,55.2 570.0,55.2 571.2,55.1 572.5,55.1 573.8,55.1 575.0,55.1 576.2,55.1 577.5,55.1 578.8,55.1 580.0,55.1" fill="none" stroke="#1f9d55" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="480.0" y="22.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">a real circuit: vC bends smoothly ...</text>
+<line x1="380.0" y1="255.0" x2="590.0" y2="255.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="592.0,255.0 586.0,252.0 586.0,258.0" fill="currentColor"/>
+<line x1="380.0" y1="255.0" x2="380.0" y2="167.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="380.0,165.0 377.0,171.0 383.0,171.0" fill="currentColor"/>
+<text x="386.0" y="167.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">iC</text>
+<polyline points="380.0,255.0 430.0,255.0 430.0,195.0 430.0,195.0 431.2,198.2 432.5,201.2 433.8,204.1 435.0,206.8 436.2,209.4 437.5,211.9 438.8,214.2 440.0,216.4 441.2,218.4 442.5,220.4 443.8,222.2 445.0,224.0 446.2,225.6 447.5,227.2 448.8,228.7 450.0,230.1 451.2,231.4 452.5,232.7 453.8,233.9 455.0,235.0 456.2,236.1 457.5,237.1 458.8,238.1 460.0,239.0 461.2,239.8 462.5,240.6 463.8,241.4 465.0,242.1 466.2,242.8 467.5,243.5 468.8,244.1 470.0,244.7 471.2,245.2 472.5,245.8 473.8,246.2 475.0,246.7 476.2,247.2 477.5,247.6 478.8,248.0 480.0,248.4 481.2,248.7 482.5,249.0 483.8,249.4 485.0,249.7 486.2,250.0 487.5,250.2 488.8,250.5 490.0,250.7 491.2,250.9 492.5,251.2 493.8,251.4 495.0,251.6 496.2,251.7 497.5,251.9 498.8,252.1 500.0,252.2 501.2,252.4 502.5,252.5 503.8,252.7 505.0,252.8 506.2,252.9 507.5,253.0 508.8,253.1 510.0,253.2 511.2,253.3 512.5,253.4 513.8,253.5 515.0,253.6 516.2,253.7 517.5,253.7 518.8,253.8 520.0,253.9 521.2,253.9 522.5,254.0 523.8,254.0 525.0,254.1 526.2,254.1 527.5,254.2 528.8,254.2 530.0,254.3 531.2,254.3 532.5,254.3 533.8,254.4 535.0,254.4 536.2,254.4 537.5,254.5 538.8,254.5 540.0,254.5 541.2,254.6 542.5,254.6 543.8,254.6 545.0,254.6 546.2,254.6 547.5,254.7 548.8,254.7 550.0,254.7 551.2,254.7 552.5,254.7 553.8,254.7 555.0,254.8 556.2,254.8 557.5,254.8 558.8,254.8 560.0,254.8 561.2,254.8 562.5,254.8 563.8,254.8 565.0,254.8 566.2,254.9 567.5,254.9 568.8,254.9 570.0,254.9 571.2,254.9 572.5,254.9 573.8,254.9 575.0,254.9 576.2,254.9 577.5,254.9 578.8,254.9 580.0,254.9" fill="none" stroke="#1f9d55" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="440.0" y="191.7" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">finite jump</text>
+<text x="480.0" y="290.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">... while iC may jump to a finite value</text>
+<text x="282.0" y="130.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">t</text>
+<text x="282.0" y="255.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">t</text>
+<text x="602.0" y="130.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">t</text>
+<text x="602.0" y="255.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">t</text>
+<line x1="320.0" y1="20.0" x2="320.0" y2="300.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="320.0" y="318.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">The same for an inductor: swap vC for iL and iC for vL (vL = L diL/dt).</text>
+</svg>
