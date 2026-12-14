@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" viewBox="0 0 660 330">
+<text x="330.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Stator resistance or reactance starter (one phase shown)</text>
+<text x="40.0" y="92.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6" font-weight="600">supply V</text>
+<line x1="40.0" y1="110.0" x2="170.0" y2="110.0" stroke="currentColor" stroke-width="1.6"/>
+<path d="M 170.0 110.0 a 12.0 12.0 0 0 1 24.0 0 a 12.0 12.0 0 0 1 24.0 0 a 12.0 12.0 0 0 1 24.0 0 a 12.0 12.0 0 0 1 24.0 0 a 12.0 12.0 0 0 1 24.0 0 " stroke="#d9822b" stroke-width="1.6" fill="none"/>
+<text x="230.0" y="136.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="600">series reactor</text>
+<line x1="290.0" y1="110.0" x2="440.0" y2="110.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="150.0" y1="110.0" x2="150.0" y2="60.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="150.0" y1="60.0" x2="210.0" y2="60.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="210.0" cy="60.0" r="2.6" fill="currentColor"/>
+<circle cx="250.0" cy="60.0" r="2.6" fill="currentColor"/>
+<line x1="210.0" y1="60.0" x2="247.0" y2="49.0" stroke="currentColor" stroke-width="1.8"/>
+<text x="230.0" y="40.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">run: shorts it out</text>
+<line x1="250.0" y1="60.0" x2="310.0" y2="60.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="310.0" y1="60.0" x2="310.0" y2="110.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="150.0" cy="110.0" r="3" fill="currentColor"/>
+<circle cx="310.0" cy="110.0" r="3" fill="currentColor"/>
+<line x1="60.0" y1="126.0" x2="112.0" y2="126.0" stroke="#2f6bff" stroke-width="2.4"/><polygon points="120.0,126.0 112.0,129.6 112.0,122.4" fill="#2f6bff"/>
+<text x="90.0" y="144.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">line current</text>
+<line x1="340.0" y1="126.0" x2="392.0" y2="126.0" stroke="#2f6bff" stroke-width="2.4"/><polygon points="400.0,126.0 392.0,129.6 392.0,122.4" fill="#2f6bff"/>
+<text x="370.0" y="144.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">motor current</text>
+<text x="220.0" y="172.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">one series path: both are the SAME current = x I(DOL)</text>
+<line x1="440.0" y1="110.0" x2="440.0" y2="150.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="440.0" cy="180.0" r="30.0" stroke="currentColor" stroke-width="1.8" fill="none"/><text x="440.0" y="180.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">M 3~</text>
+<text x="480.0" y="180.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6" font-weight="600">motor voltage = x V</text>
+<line x1="440.0" y1="210.0" x2="440.0" y2="240.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="40.0" y1="240.0" x2="440.0" y2="240.0" stroke="currentColor" stroke-width="1.6"/>
+<rect x="60.0" y="262.0" width="540.0" height="56.0" rx="6" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.07"/>
+<text x="330.0" y="278.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">torque = x² T(DOL), line current = x I(DOL)</text>
+<text x="330.0" y="300.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">torque per line ampere = x² / x = x of DOL: the poorest of all starters</text>
+</svg>

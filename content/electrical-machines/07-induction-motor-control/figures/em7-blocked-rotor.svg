@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" viewBox="0 0 840 300">
+<text x="200.0" y="26.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(a) Running, slip 0.04</text>
+<circle cx="45.0" cy="145.0" r="18.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<path d="M 36 145 q 4.5 -8 9 0 t 9 0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<line x1="45.0" y1="80.0" x2="45.0" y2="127.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="45.0" y1="163.0" x2="45.0" y2="210.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="16.0" y="145.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="600">V</text>
+<line x1="45.0" y1="80.0" x2="80.0" y2="80.0" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="80.0,80.0 85.6,86.0 91.2,74.0 96.9,86.0 102.5,74.0 108.1,86.0 113.8,74.0 119.4,86.0 125.0,80.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="102.0" y="60.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">R1</text>
+<line x1="125.0" y1="80.0" x2="140.0" y2="80.0" stroke="currentColor" stroke-width="1.6"/>
+<path d="M 140.0 80.0 a 8.3 8.3 0 0 1 16.7 0 a 8.3 8.3 0 0 1 16.7 0 a 8.3 8.3 0 0 1 16.7 0 " stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="165.0" y="60.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">X1</text>
+<line x1="190.0" y1="80.0" x2="205.0" y2="80.0" stroke="currentColor" stroke-width="1.6"/>
+<path d="M 205.0 80.0 a 8.3 8.3 0 0 1 16.7 0 a 8.3 8.3 0 0 1 16.7 0 a 8.3 8.3 0 0 1 16.7 0 " stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="230.0" y="60.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">X2'</text>
+<line x1="255.0" y1="80.0" x2="320.0" y2="80.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="320.0" y1="80.0" x2="320.0" y2="95.0" stroke="currentColor" stroke-width="1.6"/>
+<rect x="305.0" y="95.0" width="30.0" height="100.0" rx="0" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.15"/>
+<line x1="320.0" y1="195.0" x2="320.0" y2="210.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="343.0" y="145.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#d9822b" font-weight="600">R2'/s = 25 R2'</text>
+<line x1="45.0" y1="210.0" x2="320.0" y2="210.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="255.0" y1="98.0" x2="292.0" y2="98.0" stroke="#2f6bff" stroke-width="1.8"/><polygon points="300.0,98.0 292.0,101.6 292.0,94.4" fill="#2f6bff"/>
+<text x="200.0" y="120.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">I = rated</text>
+<text x="200.0" y="236.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">large: it stands for the shaft load</text>
+<text x="620.0" y="26.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(b) At the instant of start, slip 1</text>
+<circle cx="465.0" cy="145.0" r="18.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<path d="M 456 145 q 4.5 -8 9 0 t 9 0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<line x1="465.0" y1="80.0" x2="465.0" y2="127.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="465.0" y1="163.0" x2="465.0" y2="210.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="436.0" y="145.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="600">V</text>
+<line x1="465.0" y1="80.0" x2="500.0" y2="80.0" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="500.0,80.0 505.6,86.0 511.2,74.0 516.9,86.0 522.5,74.0 528.1,86.0 533.8,74.0 539.4,86.0 545.0,80.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="522.0" y="60.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">R1</text>
+<line x1="545.0" y1="80.0" x2="560.0" y2="80.0" stroke="currentColor" stroke-width="1.6"/>
+<path d="M 560.0 80.0 a 8.3 8.3 0 0 1 16.7 0 a 8.3 8.3 0 0 1 16.7 0 a 8.3 8.3 0 0 1 16.7 0 " stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="585.0" y="60.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">X1</text>
+<line x1="610.0" y1="80.0" x2="625.0" y2="80.0" stroke="currentColor" stroke-width="1.6"/>
+<path d="M 625.0 80.0 a 8.3 8.3 0 0 1 16.7 0 a 8.3 8.3 0 0 1 16.7 0 a 8.3 8.3 0 0 1 16.7 0 " stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="650.0" y="60.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">X2'</text>
+<line x1="675.0" y1="80.0" x2="740.0" y2="80.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="740.0" y1="80.0" x2="740.0" y2="130.0" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="740.0,130.0 746.0,135.0 734.0,140.0 746.0,145.0 734.0,150.0 746.0,155.0 740.0,160.0" fill="none" stroke="#d9822b" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="740.0" y1="160.0" x2="740.0" y2="210.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="763.0" y="145.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#d9822b" font-weight="600">R2'/s = R2'</text>
+<line x1="465.0" y1="210.0" x2="740.0" y2="210.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="675.0" y1="98.0" x2="709.0" y2="98.0" stroke="#2f6bff" stroke-width="5.0"/><polygon points="720.0,98.0 709.0,103.0 709.0,93.0" fill="#2f6bff"/>
+<text x="620.0" y="120.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">I about 6 × rated</text>
+<text x="620.0" y="236.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">tiny: the load part is a short circuit</text>
+<text x="420.0" y="266.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">At start only the small leakage impedances limit the current: a transformer with its secondary shorted.</text>
+<text x="420.0" y="285.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">(Magnetising branch left out: it carries little current and does not change the story.)</text>
+</svg>

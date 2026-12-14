@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" viewBox="0 0 620 318">
+<line x1="80.0" y1="250.0" x2="550.0" y2="250.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="552.0,250.0 546.0,247.0 546.0,253.0" fill="currentColor"/>
+<line x1="80.0" y1="250.0" x2="80.0" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="80.0,30.0 77.0,36.0 83.0,36.0" fill="currentColor"/>
+<text x="550.0" y="280.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">f ÷ rated</text>
+<text x="86.0" y="32.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">V ÷ rated</text>
+<line x1="80.0" y1="250.0" x2="448.0" y2="67.4" stroke="#8a8f98" stroke-width="1.6" stroke-dasharray="6 4"/>
+<polyline points="80.0,228.1 172.0,191.6 448.0,67.4 529.0,67.4" fill="none" stroke="#8e4ec6" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="300.8" y="173.3" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">pure V/f line</text>
+<text x="94.7" y="209.8" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6" font-weight="600">boost</text>
+<line x1="87.4" y1="250.0" x2="87.4" y2="234.1" stroke="#e5484d" stroke-width="1.6"/><polygon points="87.4,228.1 90.1,234.1 84.7,234.1" fill="#e5484d"/>
+<text x="282.4" y="94.8" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#8e4ec6" font-weight="600">the drive's real V-f setting</text>
+<line x1="448.0" y1="250.0" x2="448.0" y2="67.4" stroke="#8a8f98" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="448.0" y="264.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<text x="310.0" y="305.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">At low f, V is small but the stator drop I1·R1 is not: extra volts make up for it.</text>
+</svg>
