@@ -2,7 +2,7 @@
 -- Upsert keeps the first deploy time of an entry that gives no `deployed` time.
 DELETE FROM site_update_line;
 DELETE FROM site_update_link;
-DELETE FROM site_update WHERE key NOT IN ('2026-12-12-8085-and-revision-round', '2026-12-12-apdcl-gs-2023', '2026-12-12-assam-current-affairs', '2026-12-12-duplicates-removed', '2026-12-12-gs-fact-fixes', '2026-12-12-maths-book', '2026-12-13-asked-before', '2026-12-13-control-systems-rewrite', '2026-12-13-figures-drawn', '2026-12-13-power-systems-rewrite', '2026-12-13-progress-in-profile-menu', '2026-12-13-signals-systems-rewrite', '2026-12-14-assam-gk-full-notes', '2026-12-14-bank-listed-old-gate', '2026-12-14-board-statuses-labels', '2026-12-14-board-weeks-exams', '2026-12-14-card-links', '2026-12-14-electric-circuits-rewrite', '2026-12-14-electrical-machines-rewrite', '2026-12-14-exam-strategy', '2026-12-14-gitlab-menu', '2026-12-14-gs-aptitude-reasoning', '2026-12-14-gs-current-affairs', '2026-12-14-gs-ei-notes', '2026-12-14-gs-english-notes', '2026-12-14-gs-english-practice', '2026-12-14-gs-page', '2026-12-14-item-numbers', '2026-12-14-new-look', '2026-12-14-pe-exam-map', '2026-12-14-progress-tabs', '2026-12-14-question-bank-data', '2026-12-14-question-bank-page', '2026-12-14-search', '2026-12-14-strategy-gate-bhel', '2026-12-14-study-board', '2026-12-14-whats-new');
+DELETE FROM site_update WHERE key NOT IN ('2026-12-12-8085-and-revision-round', '2026-12-12-apdcl-gs-2023', '2026-12-12-assam-current-affairs', '2026-12-12-duplicates-removed', '2026-12-12-gs-fact-fixes', '2026-12-12-maths-book', '2026-12-13-asked-before', '2026-12-13-control-systems-rewrite', '2026-12-13-figures-drawn', '2026-12-13-power-systems-rewrite', '2026-12-13-progress-in-profile-menu', '2026-12-13-signals-systems-rewrite', '2026-12-14-assam-gk-full-notes', '2026-12-14-bank-listed-old-gate', '2026-12-14-board-statuses-labels', '2026-12-14-board-weeks-exams', '2026-12-14-card-links', '2026-12-14-electric-circuits-rewrite', '2026-12-14-electrical-machines-rewrite', '2026-12-14-exam-strategy', '2026-12-14-gate-2006-old-questions', '2026-12-14-gitlab-menu', '2026-12-14-gs-aptitude-reasoning', '2026-12-14-gs-current-affairs', '2026-12-14-gs-ei-notes', '2026-12-14-gs-english-notes', '2026-12-14-gs-english-practice', '2026-12-14-gs-page', '2026-12-14-item-numbers', '2026-12-14-new-look', '2026-12-14-pe-exam-map', '2026-12-14-progress-tabs', '2026-12-14-question-bank-data', '2026-12-14-question-bank-page', '2026-12-14-search', '2026-12-14-strategy-gate-bhel', '2026-12-14-study-board', '2026-12-14-whats-new');
 INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-12-8085-and-revision-round', COALESCE('2026-12-12 14:10:00+05:30'::timestamptz, now()), 'New 8085 chapter and a Revision round of old GATE questions')
   ON CONFLICT (key) DO UPDATE SET title = EXCLUDED.title, published_at = COALESCE('2026-12-12 14:10:00+05:30'::timestamptz, site_update.published_at);
 INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-12-apdcl-gs-2023', COALESCE('2026-12-12 21:37:00+05:30'::timestamptz, now()), 'Paper II: all 100 APDCL GS 2023 questions')
@@ -42,6 +42,8 @@ INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-14-electric-c
 INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-14-electrical-machines-rewrite', COALESCE(NULL, now()), 'Electrical Machines notes rewritten, all 9 chapters')
   ON CONFLICT (key) DO UPDATE SET title = EXCLUDED.title, published_at = COALESCE(NULL, site_update.published_at);
 INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-14-exam-strategy', COALESCE(NULL, now()), 'Exam strategy page for APGCL, AEGCL and APDCL')
+  ON CONFLICT (key) DO UPDATE SET title = EXCLUDED.title, published_at = COALESCE(NULL, site_update.published_at);
+INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-14-gate-2006-old-questions', COALESCE(NULL, now()), 'GATE 2006 old questions written, and a self-updating question bank')
   ON CONFLICT (key) DO UPDATE SET title = EXCLUDED.title, published_at = COALESCE(NULL, site_update.published_at);
 INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-14-gitlab-menu', COALESCE(NULL, now()), 'A new left menu for the whole site')
   ON CONFLICT (key) DO UPDATE SET title = EXCLUDED.title, published_at = COALESCE(NULL, site_update.published_at);
@@ -121,6 +123,9 @@ INSERT INTO site_update_line(update_key, pos, text) VALUES
   ('2026-12-14-electrical-machines-rewrite', 1, 'Every result is now worked out step by step, with 173 new pictures, everyday comparisons and more worked examples.'),
   ('2026-12-14-exam-strategy', 1, 'A new Exam strategy page has one tab for each power exam, with Paper I and Paper II side by side.'),
   ('2026-12-14-exam-strategy', 2, 'Each tab shows what the 2023 paper asked per subject, what pays most for your time, and what the portal has or still lacks.'),
+  ('2026-12-14-gate-2006-old-questions', 1, '21 more GATE 2006 questions are written with answers and full working, 14 of them with their figures drawn.'),
+  ('2026-12-14-gate-2006-old-questions', 2, 'Two of them (a line integral and a dice question) are in the Engineering Maths book.'),
+  ('2026-12-14-gate-2006-old-questions', 3, 'The Question bank now drops a question from its missing list as soon as it is written.'),
   ('2026-12-14-gitlab-menu', 1, 'Every page now has a menu on the left, like GitLab. Fold it to icons with the button at its foot.'),
   ('2026-12-14-gitlab-menu', 2, 'On a phone, the menu button at the top opens the same menu.'),
   ('2026-12-14-gs-aptitude-reasoning', 1, 'Numerical aptitude now has four full lessons that show why every shortcut works, including new ones on time and work, interest, clocks, calendars and areas.'),
@@ -337,6 +342,9 @@ INSERT INTO site_update_link(update_key, pos, kind, label, context, href) VALUES
   ('2026-12-14-exam-strategy', 1, 'page', 'Exam strategy', '', '/strategy'),
   ('2026-12-14-exam-strategy', 2, 'pr', 'Content PR #87', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/87'),
   ('2026-12-14-exam-strategy', 3, 'pr', 'Site PR #38', '', 'https://github.com/rajdeepthaosen7/power-prep-web/pull/38'),
+  ('2026-12-14-gate-2006-old-questions', 1, 'page', 'Question bank', '', '/bank'),
+  ('2026-12-14-gate-2006-old-questions', 2, 'lesson', 'Line integrals', 'Maths book', '/study/engineering-maths/c/vector-calculus?topic=vec-line-integrals'),
+  ('2026-12-14-gate-2006-old-questions', 3, 'lesson', 'Counting and basic probability', 'Maths book', '/study/engineering-maths/c/probability-statistics?topic=prob-counting-basics'),
   ('2026-12-14-gitlab-menu', 1, 'page', 'Study board', '', '/board'),
   ('2026-12-14-gitlab-menu', 2, 'pr', 'Site PR #18', '', 'https://github.com/rajdeepthaosen7/power-prep-web/pull/18'),
   ('2026-12-14-gitlab-menu', 3, 'pr', 'Site PR #19', '', 'https://github.com/rajdeepthaosen7/power-prep-web/pull/19'),

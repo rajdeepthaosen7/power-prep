@@ -12,14 +12,15 @@ import org.flywaydb.core.Flyway;
 import org.junit.jupiter.api.Test;
 
 /**
- * Content check for content/bank/bank.yml: a gap must not name a question that is now written (delete the gap
- * when a question is written), and a GATE gap must fit its paper's marks. Like PaperTotalsCheckTest it runs all
+ * Content check for content/bank/bank.yml: a gap must fit its paper's marks. (A gap whose question is now written
+ * is allowed: the bank ignores it, so writing a question updates the bank by itself. Deleting the line is tidy but
+ * not required.) Like PaperTotalsCheckTest it runs all
  * migrations on an EMPTY database named by PP_CHECK_DB_URL, and is skipped when that is not set.
  */
 class BankCheckTest {
 
     @Test
-    void gapsAreStillGaps() throws Exception {
+    void gapsFitTheirPapers() throws Exception {
         String url = System.getenv("PP_CHECK_DB_URL");
         assumeTrue(url != null && !url.isBlank(), "PP_CHECK_DB_URL not set: content check skipped");
         String user = System.getenv().getOrDefault("PP_CHECK_DB_USER", "postgres");
@@ -30,12 +31,11 @@ class BankCheckTest {
         try (Connection c = DriverManager.getConnection(url, user, password)) {
             List<String> problems = new ArrayList<>();
             try (ResultSet rs = c.createStatement().executeQuery("""
-                    SELECT s.code || ' ' || g.q_no || ': ' || CASE WHEN q.status = 'READY' THEN 'written now, delete the gap'
-                                                               ELSE 'marks differ from the portal' END
+                    SELECT s.code || ' ' || g.q_no || ': marks differ from the portal'
                     FROM bank_gap g JOIN source s ON s.id = g.source_id
                     JOIN question_source qs ON qs.source_id = g.source_id AND qs.q_no = g.q_no
                     JOIN question q ON q.id = qs.question_id
-                    WHERE q.status = 'READY' OR qs.marks IS DISTINCT FROM g.marks
+                    WHERE qs.marks IS DISTINCT FROM g.marks
                     ORDER BY s.code, g.q_no""")) {
                 while (rs.next()) problems.add(rs.getString(1));
             }

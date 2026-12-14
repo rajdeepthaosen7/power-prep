@@ -10,6 +10,7 @@ INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-1995', 'GATE', '
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-1998', 'GATE', 'GATE', 1998, 'GATE EE 1998') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2002', 'GATE', 'GATE', 2002, 'GATE EE 2002') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2005', 'GATE', 'GATE', 2005, 'GATE EE 2005') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2006', 'GATE', 'GATE', 2006, 'GATE EE 2006') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2007', 'GATE', 'GATE', 2007, 'GATE EE 2007') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2008', 'GATE', 'GATE', 2008, 'GATE EE 2008') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2009', 'GATE', 'GATE', 2009, 'GATE EE 2009') ON CONFLICT (code) DO NOTHING;
@@ -9715,6 +9716,54 @@ Official key: 1.
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('cal-algebra-tools');
   SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'prob-counting-basics';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2006-27';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2006', '27')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Two fair dice are rolled and the sum $r$ of the numbers turned up is considered', 'Two fair dice are rolled and the sum $r$ of the numbers turned up is considered
+', '**Idea:** there are $6 \times 6 = 36$ equally likely outcomes. Count the ways to get each sum, then check each option. For "given that" (conditional) chances, count only inside the given group. See *Counting and basic probability* and *Conditional probability*.
+
+**Steps:**
+- Ways to get each sum: 2→1, 3→2, 4→3, 5→4, 6→5, 7→6, 8→5, 9→4, 10→3, 11→2, 12→1.
+- (A): $r > 6$ means sums 7 to 12: $6 + 5 + 4 + 3 + 2 + 1 = 21$ ways, so $21/36 = 7/12$, not $1/6$. False.
+- (B): $r$ is 3, 6, 9 or 12: $2 + 5 + 4 + 1 = 12$ ways, so $12/36 = 1/3$, not $5/6$. False.
+- (C): $r/4$ is an integer when $r$ is 4, 8 or 12: $3 + 5 + 1 = 9$ ways. Of these, $r = 8$ is 5 ways. So the chance is $5/9$. True. **(C)**.
+- (D): $r/5$ is an integer when $r$ is 5 or 10. Then $r$ can never be 6, so the chance is 0, not $1/18$. False.
+
+**Trap:** in (C), dividing by all 36 outcomes gives $5/36$. "Given that $r/4$ is an integer" shrinks the outcomes to those 9 cases first.
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2006-27', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Two fair dice are rolled and the sum $r$ of the numbers turned up is considered'), stem_md = 'Two fair dice are rolled and the sum $r$ of the numbers turned up is considered
+', solution_md = '**Idea:** there are $6 \times 6 = 36$ equally likely outcomes. Count the ways to get each sum, then check each option. For "given that" (conditional) chances, count only inside the given group. See *Counting and basic probability* and *Conditional probability*.
+
+**Steps:**
+- Ways to get each sum: 2→1, 3→2, 4→3, 5→4, 6→5, 7→6, 8→5, 9→4, 10→3, 11→2, 12→1.
+- (A): $r > 6$ means sums 7 to 12: $6 + 5 + 4 + 3 + 2 + 1 = 21$ ways, so $21/36 = 7/12$, not $1/6$. False.
+- (B): $r$ is 3, 6, 9 or 12: $2 + 5 + 4 + 1 = 12$ ways, so $12/36 = 1/3$, not $5/6$. False.
+- (C): $r/4$ is an integer when $r$ is 4, 8 or 12: $3 + 5 + 1 = 9$ ways. Of these, $r = 8$ is 5 ways. So the chance is $5/9$. True. **(C)**.
+- (D): $r/5$ is an integer when $r$ is 5 or 10. Then $r$ can never be 6, so the chance is 0, not $1/18$. False.
+
+**Trap:** in (C), dividing by all 36 outcomes gives $5/36$. "Given that $r/4$ is an integer" shrinks the outcomes to those 9 cases first.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2006-27', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2006'), '27', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('27');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\Pr(r > 6) = \tfrac{1}{6}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\Pr(r/3 \text{ is an integer}) = \tfrac{5}{6}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\Pr(r = 8 \mid r/4 \text{ is an integer}) = \tfrac{5}{9}$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\Pr(r = 6 \mid r/5 \text{ is an integer}) = \tfrac{1}{18}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('prob-counting-basics');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'prob-counting-basics';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2007-54';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -11454,6 +11503,54 @@ Official key: A.
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('vec-divergence-curl');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'vec-line-integrals';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2006-24';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2006', '24')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A surface $S(x, y) = 2x + 5y - 3$ is integrated once over a path consisting of the points that satisfy $(x + 1)^2 + (y - 1)^2 = \sqrt{2}$. The integral...', 'A surface $S(x, y) = 2x + 5y - 3$ is integrated once over a path consisting of the points that satisfy $(x + 1)^2 + (y - 1)^2 = \sqrt{2}$. The integral evaluates to
+', '**Idea:** the path is a circle with centre $(-1, 1)$. Going once round a circle, a straight-line (linear) function like $S$ averages out to its value at the centre, because each point is balanced by the opposite point. So the integral is $S(\text{centre}) \times (\text{length of the circle})$. See *Line integrals*.
+
+**Steps:**
+- Radius: $r^2 = \sqrt{2}$, so $r = 2^{1/4}$. Put $x = -1 + r\cos\theta$, $y = 1 + r\sin\theta$, and $ds = r\,d\theta$.
+- Then $S = 2(-1 + r\cos\theta) + 5(1 + r\sin\theta) - 3 = 0 + 2r\cos\theta + 5r\sin\theta$.
+- The constant part is $S(-1, 1) = -2 + 5 - 3 = 0$.
+- $\int_0^{2\pi} (2r\cos\theta + 5r\sin\theta)\,r\,d\theta = 0$, since $\cos\theta$ and $\sin\theta$ each add up to zero over a full turn.
+- So the integral is 0. **(D)**.
+
+**Trap:** the publisher''s answer list gives (A). Every non-zero option assumes $S$ is not zero at the centre, but $2(-1) + 5(1) - 3 = 0$, so nothing is left after the $\cos$ and $\sin$ parts cancel.
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2006-24', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A surface $S(x, y) = 2x + 5y - 3$ is integrated once over a path consisting of the points that satisfy $(x + 1)^2 + (y - 1)^2 = \sqrt{2}$. The integral...'), stem_md = 'A surface $S(x, y) = 2x + 5y - 3$ is integrated once over a path consisting of the points that satisfy $(x + 1)^2 + (y - 1)^2 = \sqrt{2}$. The integral evaluates to
+', solution_md = '**Idea:** the path is a circle with centre $(-1, 1)$. Going once round a circle, a straight-line (linear) function like $S$ averages out to its value at the centre, because each point is balanced by the opposite point. So the integral is $S(\text{centre}) \times (\text{length of the circle})$. See *Line integrals*.
+
+**Steps:**
+- Radius: $r^2 = \sqrt{2}$, so $r = 2^{1/4}$. Put $x = -1 + r\cos\theta$, $y = 1 + r\sin\theta$, and $ds = r\,d\theta$.
+- Then $S = 2(-1 + r\cos\theta) + 5(1 + r\sin\theta) - 3 = 0 + 2r\cos\theta + 5r\sin\theta$.
+- The constant part is $S(-1, 1) = -2 + 5 - 3 = 0$.
+- $\int_0^{2\pi} (2r\cos\theta + 5r\sin\theta)\,r\,d\theta = 0$, since $\cos\theta$ and $\sin\theta$ each add up to zero over a full turn.
+- So the integral is 0. **(D)**.
+
+**Trap:** the publisher''s answer list gives (A). Every non-zero option assumes $S$ is not zero at the centre, but $2(-1) + 5(1) - 3 = 0$, so nothing is left after the $\cos$ and $\sin$ parts cancel.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2006-24', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2006'), '24', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('24');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$17\sqrt{2}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$17/\sqrt{2}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\sqrt{2}/17$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('vec-line-integrals');
   SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'vec-line-integrals';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2013-24';

@@ -1,10 +1,37 @@
 # Probability PYQs, part 1: counting and basic probability, conditional probability, random variables (Dec 2026).
-# GATE EE 2007-2026. Exam questions keep their original wording.
+# GATE EE 2006-2026. Exam questions keep their original wording.
 # status: OFFICIAL_KEY = agrees with the official key printed in our copy of the paper;
 # UNVERIFIED = solved by us and checked by calculation (no official key in our copy of that paper).
 # GATE 2016 S1-Q26 moved here from content/gate-papers/2016-set1.yml (same key), now that its chapter is written.
+# GATE 2006 Q27 added Dec 2026 (it was left out of content/gate-papers/2006.yml).
 
 # ---------------- Counting and basic probability ----------------
+
+- key: gate-2006-27
+  topic: prob-counting-basics
+  sources: [{code: GATE-2006, q: "27", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    Two fair dice are rolled and the sum $r$ of the numbers turned up is considered
+  options:
+    - {label: A, md: '$\Pr(r > 6) = \tfrac{1}{6}$'}
+    - {label: B, md: '$\Pr(r/3 \text{ is an integer}) = \tfrac{5}{6}$'}
+    - {label: C, md: '$\Pr(r = 8 \mid r/4 \text{ is an integer}) = \tfrac{5}{9}$', correct: true}
+    - {label: D, md: '$\Pr(r = 6 \mid r/5 \text{ is an integer}) = \tfrac{1}{18}$'}
+  solution: |
+    **Idea:** there are $6 \times 6 = 36$ equally likely outcomes. Count the ways to get each sum, then check each option. For "given that" (conditional) chances, count only inside the given group. See *Counting and basic probability* and *Conditional probability*.
+
+    **Steps:**
+    - Ways to get each sum: 2→1, 3→2, 4→3, 5→4, 6→5, 7→6, 8→5, 9→4, 10→3, 11→2, 12→1.
+    - (A): $r > 6$ means sums 7 to 12: $6 + 5 + 4 + 3 + 2 + 1 = 21$ ways, so $21/36 = 7/12$, not $1/6$. False.
+    - (B): $r$ is 3, 6, 9 or 12: $2 + 5 + 4 + 1 = 12$ ways, so $12/36 = 1/3$, not $5/6$. False.
+    - (C): $r/4$ is an integer when $r$ is 4, 8 or 12: $3 + 5 + 1 = 9$ ways. Of these, $r = 8$ is 5 ways. So the chance is $5/9$. True. **(C)**.
+    - (D): $r/5$ is an integer when $r$ is 5 or 10. Then $r$ can never be 6, so the chance is 0, not $1/18$. False.
+
+    **Trap:** in (C), dividing by all 36 outcomes gives $5/36$. "Given that $r/4$ is an integer" shrinks the outcomes to those 9 cases first.
 
 - key: gate-2007-54
   topic: prob-counting-basics
