@@ -1,0 +1,9 @@
+title: A new left menu for the whole site
+lines:
+  - Every page now has a menu on the left, like GitLab. Fold it to icons with the button at its foot.
+  - On a phone, the menu button at the top opens the same menu.
+links:
+  - page: /board
+    label: Study board
+prs: []
+web_prs: [18, 19, 20]

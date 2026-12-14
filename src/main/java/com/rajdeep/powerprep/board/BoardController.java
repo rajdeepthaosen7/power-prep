@@ -30,6 +30,12 @@ public class BoardController {
         return board.board(user.requireId());
     }
 
+    /** {@code GET /api/board/for?item=C14}: the cards a chapter, topic, question or mock page links back to. */
+    @GetMapping("/for")
+    public List<BoardView.ItemCard> cardsFor(@RequestParam String item, CurrentUser user) {
+        return board.cardsFor(user.requireId(), item);
+    }
+
     @GetMapping("/cards/{num}")
     public BoardView.CardDetail card(@PathVariable int num, CurrentUser user) {
         return board.card(user.requireId(), num);
