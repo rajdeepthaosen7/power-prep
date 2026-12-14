@@ -1,0 +1,11 @@
+title: New 8085 chapter and a Revision round of old GATE questions
+deployed: 2026-12-12 14:10
+lines:
+  - The 8085 microprocessor now has its own chapter in Study, with notes, figures and 28 past questions.
+  - The Crash course has a new Revision round with 6 mocks for 31 Dec to 2 Jan. Together they hold all 231 one-mark questions from GATE EE 1992-2006 and the 10 one-mark 8085 questions, every subject mixed.
+links:
+  - chapter: 8085-microprocessor/the-8085
+  - page: /crash
+    label: Crash course, Revision round
+prs: [1]
+web_prs: [1]

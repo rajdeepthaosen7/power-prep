@@ -1,0 +1,24 @@
+title: Power Systems notes rewritten, all 17 chapters
+deployed: 2026-12-13 11:32
+lines:
+  - Every chapter now shows where each formula comes from, step by step, instead of asking you to remember it.
+  - New figures and everyday comparisons in every chapter. Questions and answers did not change.
+links:
+  - chapter: power-systems/generation-economics
+  - chapter: power-systems/overhead-lines-insulators
+  - chapter: power-systems/cables-grounding
+  - chapter: power-systems/distribution
+  - chapter: power-systems/line-parameters
+  - chapter: power-systems/line-performance
+  - chapter: power-systems/power-flow-compensation
+  - chapter: power-systems/per-unit
+  - chapter: power-systems/load-flow
+  - chapter: power-systems/economic-dispatch
+  - chapter: power-systems/load-frequency-control
+  - chapter: power-systems/stability
+  - chapter: power-systems/symmetrical-faults
+  - chapter: power-systems/unsymmetrical-faults
+  - chapter: power-systems/protection
+  - chapter: power-systems/circuit-breakers
+  - chapter: power-systems/hvdc-facts
+prs: [19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35]

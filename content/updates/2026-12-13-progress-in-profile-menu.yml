@@ -1,0 +1,8 @@
+title: Progress moved into the profile menu
+deployed: 2026-12-13 09:26
+lines:
+  - Progress (dashboard and syllabus) now opens from your picture at the top right, so the top bar has more room.
+links:
+  - page: /dashboard
+    label: Progress
+web_prs: [3]

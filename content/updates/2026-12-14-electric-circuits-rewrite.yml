@@ -1,0 +1,22 @@
+title: Electric Circuits notes rewritten, all 11 chapters
+deployed: 2026-12-14 11:00
+lines:
+  - Every result is now worked out step by step, with 211 new pictures.
+  - Two new lessons, on mesh analysis (chapter 3) and two-port conversions and interconnections (chapter 10).
+links:
+  - lesson: electric-circuits/node-mesh/ec3-mesh
+    label: "New lesson: Mesh analysis"
+  - lesson: electric-circuits/two-port/ec10-conversions
+    label: "New lesson: Conversions and interconnections"
+  - chapter: electric-circuits/circuit-elements
+  - chapter: electric-circuits/basic-laws
+  - chapter: electric-circuits/node-mesh
+  - chapter: electric-circuits/theorems
+  - chapter: electric-circuits/transients
+  - chapter: electric-circuits/sinusoidal-steady-state
+  - chapter: electric-circuits/resonance
+  - chapter: electric-circuits/ac-power
+  - chapter: electric-circuits/coupled-circuits
+  - chapter: electric-circuits/two-port
+  - chapter: electric-circuits/three-phase
+prs: [50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60]

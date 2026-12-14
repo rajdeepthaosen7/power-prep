@@ -1,0 +1,7 @@
+title: A What's new page and a bell for updates
+lines:
+  - The bell at the top right now shows how many site updates you have not seen yet.
+  - The What's new page lists every update, newest first, with links to the chapters and lessons that changed.
+links:
+  - page: /updates
+    label: What's new

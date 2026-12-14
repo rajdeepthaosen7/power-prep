@@ -1,0 +1,13 @@
+title: "Paper II: Assam current affairs, Jan to Nov 2026"
+deployed: 2026-12-12 20:01
+lines:
+  - Four new lessons in Assam GK, read from the 11 monthly magazines (Jan to Nov 2026).
+  - 66 new practice questions on them, and a new crash mock with all 66.
+links:
+  - lesson: general-studies/assam-gk/gs-as-ca-polity
+  - lesson: general-studies/assam-gk/gs-as-ca-economy
+  - lesson: general-studies/assam-gk/gs-as-ca-environment
+  - lesson: general-studies/assam-gk/gs-as-ca-culture
+  - page: /crash
+    label: Crash course
+prs: [10]

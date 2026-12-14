@@ -1,0 +1,9 @@
+title: Questions now show where they were asked before
+deployed: 2026-12-13 00:48
+lines:
+  - 45 questions now show their earlier source too, such as SSC JE, state AE papers, GATE EC or GATE EE.
+  - Five APSC 2023 questions now also count in their GATE paper.
+links:
+  - page: /pyq
+    label: PYQ
+prs: [18]
