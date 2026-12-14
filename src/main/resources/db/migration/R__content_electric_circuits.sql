@@ -12377,48 +12377,223 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="320.0" y="338.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">The offset starts equal to Im and dies away with τ = L/R.</text>
 </svg>
 ', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec6-phasors'), 1, 'Phasors and impedance', 'In an AC circuit everything wiggles: voltage and current rise and fall fifty times a second. Writing the sine curves out every time would be slow.
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec6-phasors'), 1, 'Phasors and impedance', '## The story of this chapter
 
-A phasor is a shortcut. Since every voltage and current in the circuit has the same frequency, we only need two numbers for each one: how big (the rms value) and how far ahead or behind it is (the angle). Draw it as an arrow, and AC problems become simple arithmetic with arrows.
+The supply in your house is AC: the voltage rises, falls, turns negative and comes back, 50 times every second. In Chapter 5 we switched sources on and watched the **transient**, the short "settling down" part. This chapter is about what is left after the settling is over, the **sinusoidal steady state**: the circuit has been running for a long time, and every voltage and current just keeps repeating.
 
-## Sinusoids and their values
+Two questions drive the whole chapter:
+
+1. **Why do engineers love the sine wave so much?** (Answer: it is the only wave that keeps its shape when it passes through R, L and C.)
+2. **How can we avoid solving differential equations again and again?** (Answer: phasors. They turn calculus into the ordinary arithmetic of Chapters 2 to 4.)
+
+## Describing a sinusoid
+
+A sinusoidal voltage is written
+
+$$v(t) = V_m\sin(\omega t + \theta)$$
+
+Every symbol, in plain words:
+- $V_m$ = **peak value** (amplitude), the highest the wave reaches, in volts. Our 230 V mains has $V_m \approx 325$ V.
+- $f$ = **frequency**, the number of full cycles per second, in hertz (Hz). Mains: $f = 50$ Hz.
+- $T = 1/f$ = **time period**, the time for one cycle, in seconds. Mains: $T = 1/50 = 20$ ms.
+- $\omega = 2\pi f$ = **angular frequency**, in radians per second. One cycle is one full turn ($2\pi$ radians), done $f$ times a second. Mains: $\omega = 2\pi\times50 = 314$ rad/s.
+- $\theta$ = **phase angle**, in degrees or radians. It tells where the wave stands at $t = 0$, that is, how far it is shifted along the time axis.
+
+**Lead and lag.** Take two waves of the **same frequency**. The one that reaches its peak **first** is said to **lead**; the other **lags**. In $v = V_m\sin(\omega t + 30^\circ)$ and $i = I_m\sin(\omega t - 20^\circ)$, the voltage is 30° ahead of the zero mark and the current is 20° behind it, so $v$ leads $i$ by $30^\circ - (-20^\circ) = 50^\circ$.
+
+You can compare angles this way **only** when both waves are written as the same function (both sines or both cosines) with a positive amplitude. Use these to convert:
 
 ```formula
-$v(t) = V_m\sin(\omega t + \theta)$, $\omega = 2\pi f$.
+$$\sin x = \cos(x - 90^\circ), \qquad \cos x = \sin(x + 90^\circ), \qquad -\cos x = \cos(x \pm 180^\circ)$$
+```
+
+(Check the first one at $x = 90^\circ$: left side $\sin 90^\circ = 1$, right side $\cos 0^\circ = 1$ ✓.)
+
+## Why the sine wave keeps its shape
+
+Look at what each element does to its current:
+- **Resistor:** $v = Ri$. It only multiplies by a number. The shape stays.
+- **Inductor:** $v = L\,\dfrac{di}{dt}$. It **differentiates** the current.
+- **Capacitor:** $i = C\,\dfrac{dv}{dt}$, so $v = \dfrac1C\displaystyle\int i\,dt$. It **integrates** the current.
+
+Now the special property. The derivative of $\sin\omega t$ is $\omega\cos\omega t$, and $\cos\omega t$ is **the same sine wave, only shifted 90° earlier**. The integral of $\sin\omega t$ is $-\dfrac{1}{\omega}\cos\omega t$, again the same wave, shifted 90° later. So differentiating or integrating a sinusoid gives back a sinusoid of the **same frequency**; only its size and its position change.
+
+No other wave does this. Feed a **triangle** current into an inductor: the slope of a triangle is constant on each side, so the voltage is a **square** wave. The shape is destroyed.
+
+![A sine through an inductor stays a sine (only shifted and scaled); a triangle becomes a square](fig:ec6-shape-keeps)
+
+There is one more piece. KVL and KCL **add** voltages and currents. Is the sum of two sinusoids of the same frequency still a sinusoid? Yes: $A\cos\omega t + B\sin\omega t$ can always be written as $M\cos(\omega t - \alpha)$ with $M = \sqrt{A^2 + B^2}$ and $\tan\alpha = B/A$ (we will see why in one line with arrows below).
+
+```remember
+In a circuit of R, L and C driven by one sinusoidal source, after the transient has died, **every voltage and every current is a sinusoid of the source frequency**. Only two things differ from one quantity to the next: its **size** and its **phase angle**.
+```
+
+That is the key to the whole chapter. Since the frequency is known and the same everywhere, we only need to carry **two numbers** for each quantity.
+
+## RMS and average values: what "230 V" means
+
+The peak of the mains is 325 V, yet we call it "230 V". Why?
+
+**The idea: equal heating.** A heater does not care whether the current is AC or DC; it cares how much heat it gets. So we ask: **what steady DC current would heat the same resistor just as much?** That DC value is the **rms** (root mean square) value of the AC.
+
+**Derivation.** Let $i = I_m\sin\omega t$ flow in a resistor $R$.
+
+1. Power at each instant: $p = i^2R = I_m^2R\sin^2\omega t$.
+2. Use $\sin^2 x = \dfrac{1 - \cos 2x}{2}$: $\;p = \dfrac{I_m^2R}{2} - \dfrac{I_m^2R}{2}\cos 2\omega t$.
+3. Over a full cycle, the $\cos 2\omega t$ part is above zero as much as it is below, so its average is zero. Average power $= \dfrac{I_m^2R}{2}$.
+4. A DC current $I$ gives $I^2R$. Set equal: $I^2R = \dfrac{I_m^2R}{2}$, so $I = \dfrac{I_m}{\sqrt2}$.
+
+The name tells the recipe: **square** the wave, take the **mean** (average) of the square, then take the square **root**. For a sine, the mean of the square is exactly half the peak squared.
+
+![The square of a sine swings between 0 and Vm²; its mean is Vm²/2, so the rms value is Vm/√2](fig:ec6-rms)
+
+**Average value.** Over a full cycle a sine averages to zero (the negative half cancels the positive half). So for a sine we take the average over **one half cycle**:
+
+$$V_{avg} = \frac{1}{\pi}\int_0^{\pi}V_m\sin x\,dx = \frac{V_m}{\pi}\Big[-\cos x\Big]_0^{\pi} = \frac{V_m}{\pi}\big(1 - (-1)\big) = \frac{2V_m}{\pi}$$
+
+(This is the value a rectifier-type meter responds to.) Two ratios describe the shape of a wave:
+- **Form factor** $= \dfrac{V_{rms}}{V_{avg}} = \dfrac{V_m/\sqrt2}{2V_m/\pi} = \dfrac{\pi}{2\sqrt2} = 1.11$
+- **Peak (crest) factor** $= \dfrac{V_m}{V_{rms}} = \sqrt2 = 1.414$
+
+```formula
+$v(t) = V_m\sin(\omega t + \theta)$, $\omega = 2\pi f$, $T = 1/f$.
 - **RMS value:** $V = \dfrac{V_m}{\sqrt2} = 0.707V_m$
 - **Average (over a half cycle):** $V_{avg} = \dfrac{2V_m}{\pi} = 0.637V_m$
 - **Form factor** $= \dfrac{V_{rms}}{V_{avg}} = 1.11$; **peak (crest) factor** $= \dfrac{V_m}{V_{rms}} = 1.414$
 - $\dfrac{V_{avg}}{V_{rms}} = \dfrac{2\sqrt2}{\pi} = 0.9$
 ```
 
-## Phasors
+```example The mains in numbers
+230 V, 50 Hz mains.
+:::given $\given{V = 230\ \text{V (rms)}},\ \given{f = 50\ \text{Hz}}$
+:::find $\find{V_m}$, $\find{V_{avg}}$, $\find{\omega}$
+:::step Peak $= \sqrt2\times$ rms
+$V_m = 1.414\times230 = 325\ \text{V}$
+:::step Half-cycle average $= 0.637\times$ peak
+$V_{avg} = 0.637\times325 = 207\ \text{V}$
+:::step Angular frequency
+$\omega = 2\times3.1416\times50 = 314\ \text{rad/s}$
+:::answer $\ans{V_m = 325\ \text{V},\ V_{avg} = 207\ \text{V},\ \omega = 314\ \text{rad/s}}$. Sense check: $207/230 = 0.9$, the average-to-rms ratio ✓.
+```
+
+## The rotating arrow: where phasors come from
+
+Picture an arrow of length $V_m$ pinned at the centre of a clock face, turning **anticlockwise** at a steady $\omega$ radians per second. At $t = 0$ it points at angle $\theta$. At time $t$ it points at angle $\omega t + \theta$.
+
+Now shine a light from above and look at the arrow''s **shadow on the horizontal axis**. The shadow''s length is $V_m\cos(\omega t + \theta)$. As the arrow turns, the shadow grows, shrinks, goes negative and comes back: it traces out exactly our cosine wave.
+
+![A rotating arrow and its shadow: the shadow traces the cosine wave](fig:ec6-rotating)
+
+So **a sinusoid is the shadow of a rotating arrow**. Now use what we found above: in steady state **every** quantity in the circuit has the same $\omega$. So all their arrows turn together, like the spokes of one wheel. The angles **between** the arrows never change. Take a photograph at $t = 0$: the frozen picture shows every arrow''s length and angle, which is everything except $\omega$, and $\omega$ we already know. That frozen picture is a **phasor diagram**, and each frozen arrow is a **phasor**.
+
+It also settles the "sum of sinusoids" question. Two arrows turning together add (tip to tail) into a third arrow that turns with them. The shadow of the sum is the sum of the shadows. So the sum of two same-frequency sinusoids is another sinusoid at that frequency, whose phasor is the arrow sum.
+
+### Putting the arrow into numbers: Euler''s formula
+
+To calculate with arrows we use **complex numbers**. Engineers write $j = \sqrt{-1}$ (the letter $i$ is taken by current). A complex number $a + jb$ is a point, or an arrow from the origin, in a plane: $a$ is how far it goes **across** (real axis), $b$ how far it goes **up** (imaginary axis).
+
+The same arrow can be given by its **length** $r$ and its **angle** $\phi$, written $r\angle\phi$ (polar form). The right triangle with sides $a$ and $b$ gives
+
+$$r = \sqrt{a^2 + b^2}, \qquad \phi = \tan^{-1}\frac{b}{a}, \qquad a = r\cos\phi, \qquad b = r\sin\phi$$
+
+(For $a < 0$ the arrow is in the left half, so add 180° to the calculator''s angle.)
+
+**Euler''s formula** joins the two forms: $e^{j\phi} = \cos\phi + j\sin\phi$. It is an arrow of length 1 at angle $\phi$. So $r\angle\phi$ is just short for $re^{j\phi}$. From $e^{j\alpha}e^{j\beta} = e^{j(\alpha + \beta)}$ come the rules we use all the time:
+- **Multiply:** multiply the lengths, **add** the angles. **Divide:** divide the lengths, **subtract** the angles.
+- **Add or subtract:** use the $a + jb$ form (add the across parts and the up parts separately).
+- **Multiplying by $j$** $= 1\angle90^\circ$ turns an arrow **90° forward** (anticlockwise) without changing its length. Multiplying by $-j$ turns it 90° back. And $\dfrac1j = -j$.
+
+Now the rotating arrow is $V_me^{j(\omega t + \theta)} = \big(V_me^{j\theta}\big)\,e^{j\omega t}$, and its shadow is its real part:
+
+$$v(t) = V_m\cos(\omega t + \theta) = \text{Re}\big\{V_me^{j\theta}\cdot e^{j\omega t}\big\}$$
+
+The factor $e^{j\omega t}$ is the turning, the same for everyone. The fixed part $V_me^{j\theta}$ is the photograph. That fixed complex number is the phasor.
 
 ```definition
 **Phasor:** a complex number that carries the **rms magnitude** and the **phase angle** of a sinusoid of known frequency: $v(t) = V_m\cos(\omega t + \theta) \ \leftrightarrow\ \mathbf V = \dfrac{V_m}{\sqrt2}\angle\theta$.
 Always write both quantities as the **same** function (both cosines or both sines) before comparing angles.
 ```
 
+Two notes on this definition:
+- Phasors in this portal (and in power questions) use the **rms** length, because rms is what meters read and what power formulas need. Some books use the peak length. Ratios such as $\mathbf V/\mathbf I$ come out the same either way; only power changes by a factor of 2. Read the question.
+- Taking **sine** as the reference instead of cosine also works, as long as **every** quantity in the problem uses the same one.
+
 ```formula
 Useful conversions: $\sin\theta = \cos(\theta - 90^\circ)$, $\cos\theta = \sin(\theta + 90^\circ)$.
 Rectangular ↔ polar: $a + jb = r\angle\phi$, $r = \sqrt{a^2 + b^2}$, $\phi = \tan^{-1}(b/a)$.
+Multiply: lengths multiply, angles add. Divide: lengths divide, angles subtract. $j = 1\angle90^\circ$.
 ```
 
-```example Writing a current phasor
-:::given
-$v = 100\sqrt2\cos(100\pi t)$ V (reference), $i = 10\sqrt2\sin(100\pi t + 45^\circ)$ A.
-:::find
-Current phasor.
-:::step Change sine to cosine: $\sin(\theta + 45^\circ) = \cos(\theta + 45^\circ - 90^\circ)$
-$\cos(\theta - 45^\circ)$
-:::step RMS magnitude $= 10\sqrt2/\sqrt2$
-$10$ A
-:::answer
-**$\mathbf I = 10\angle-45^\circ$ A** (current lags by 45°: an R–L load).
+```example Writing a current phasor (GATE 2011)
+:::given $\given{v = 100\sqrt2\cos(100\pi t)}$ V (reference), $\given{i = 10\sqrt2\sin(100\pi t + 45^\circ)}$ A
+:::find The current phasor $\find{\mathbf I}$
+:::step Voltage is a cosine, so turn the current into a cosine: $\sin x = \cos(x - 90^\circ)$
+$\sin(100\pi t + 45^\circ) = \cos(100\pi t + 45^\circ - 90^\circ)$
+:::step Simplify the angle
+$\cos(100\pi t - 45^\circ)$
+:::step RMS magnitude $=$ peak $\div\sqrt2$
+$10\sqrt2/\sqrt2 = 10\ \text{A}$
+:::answer $\ans{\mathbf I = 10\angle-45^\circ\ \text{A}}$. The current lags the voltage by 45°, so the load is R–L. Trap: forgetting the −90° gives $+45^\circ$; forgetting rms gives $10\sqrt2$.
 ```
+
+```example Adding two voltages with arrows
+Two voltages in series: $v_1 = 100\sqrt2\cos\omega t$ and $v_2 = 100\sqrt2\cos(\omega t - 90^\circ)$.
+:::given $\given{\mathbf V_1 = 100\angle0^\circ}$, $\given{\mathbf V_2 = 100\angle-90^\circ}$ (rms)
+:::find The total $\find{v = v_1 + v_2}$
+:::step Rectangular form of each
+$\mathbf V_1 = 100 + j0, \quad \mathbf V_2 = 0 - j100$
+:::step Add across parts and up parts
+$\mathbf V = 100 - j100$
+:::step Length
+$\sqrt{100^2 + 100^2} = 100\sqrt2 = 141.4\ \text{V}$
+:::step Angle
+$\tan^{-1}(-100/100) = -45^\circ$
+:::step Back to time: peak $= 141.4\times\sqrt2$
+$v = 200\cos(\omega t - 45^\circ)\ \text{V}$
+:::answer $\ans{\mathbf V = 141.4\angle-45^\circ\ \text{V}}$. A meter on the pair reads 141.4 V, **not** 100 + 100 = 200 V: the two are 90° apart.
+```
+
+## Why $d/dt$ becomes $j\omega$
+
+This is the step that removes calculus. Write a current as the shadow of its turning arrow, $i = \text{Re}\{\mathbf I_p e^{j\omega t}\}$, where $\mathbf I_p$ is its (peak) phasor. Differentiate. Only $e^{j\omega t}$ depends on time, and $\dfrac{d}{dt}e^{j\omega t} = j\omega\,e^{j\omega t}$:
+
+$$\frac{di}{dt} = \text{Re}\big\{(j\omega\,\mathbf I_p)\,e^{j\omega t}\big\}$$
+
+So the phasor of $\dfrac{di}{dt}$ is $j\omega$ times the phasor of $i$. In the same way, the phasor of $\displaystyle\int i\,dt$ is the phasor of $i$ **divided by** $j\omega$.
+
+**Check it the slow way.** Take $i = I_m\cos\omega t$ (phasor angle 0°). Then $\dfrac{di}{dt} = -\omega I_m\sin\omega t = \omega I_m\cos(\omega t + 90^\circ)$. The size became $\omega$ times bigger and the angle moved 90° forward. Multiplying by $j\omega = \omega\angle90^\circ$ does exactly that ✓.
+
+```remember
+- Differentiating a sinusoid = multiplying its phasor by $j\omega$ (size × ω, angle + 90°).
+- Integrating = dividing by $j\omega$ (size ÷ ω, angle − 90°).
+- So a differential equation in time becomes an **algebraic** equation in phasors.
+```
+
+## Impedance of R, L and C
+
+```definition
+**Impedance** $\mathbf Z = \dfrac{\mathbf V}{\mathbf I}$: the ratio of the voltage phasor to the current phasor of an element or a network, in ohms (Ω). It is the AC version of resistance. Its length $|\mathbf Z| = V/I$ tells how much the element opposes current; its angle tells by how much the voltage **leads** the current. Impedance is a complex number but **not** a phasor: it does not stand for any wave.
+```
+
+Now apply the $j\omega$ rule to each element.
+
+**Resistor.** $v = Ri$ gives $\mathbf V = R\,\mathbf I$, so $\mathbf Z_R = R$. Angle 0°: voltage and current **in phase**.
+
+**Inductor.** $v = L\,\dfrac{di}{dt}$ gives $\mathbf V = L\cdot j\omega\,\mathbf I$, so
+
+$$\mathbf Z_L = j\omega L = jX_L, \qquad X_L = \omega L = 2\pi fL\ \ (\Omega)$$
+
+The $j$ means the voltage is 90° **ahead** of the current, so the **current lags by 90°**. Physical sense: an inductor fights any change of current, and a faster wave changes faster, so the opposition grows with frequency. At DC ($f = 0$) $X_L = 0$: a plain wire. Number: 0.1 H at 50 Hz gives $X_L = 314\times0.1 = 31.4$ Ω.
+
+**Capacitor.** $i = C\,\dfrac{dv}{dt}$ gives $\mathbf I = j\omega C\,\mathbf V$, so
+
+$$\mathbf Z_C = \frac{1}{j\omega C} = \frac{-j}{\omega C} = -jX_C, \qquad X_C = \frac{1}{\omega C} = \frac{1}{2\pi fC}\ \ (\Omega)$$
+
+The $-j$ means the voltage is 90° **behind** the current, so the **current leads by 90°**. Physical sense: a capacitor passes current only while its voltage is changing; a faster wave changes faster, so more current flows and the opposition **falls** with frequency. At DC it blocks completely (open circuit). Number: 100 µF at 50 Hz gives $X_C = \dfrac{1}{314\times100\times10^{-6}} = 31.8$ Ω.
+
+$X_L$ and $X_C$ are called **reactances**. Like resistance they are in ohms, but they store energy and give it back instead of turning it into heat (lesson 2).
 
 ![How current sits against voltage in R, L and C](fig:ec6-phasors)
-
-## Impedance
 
 ```formula
 | Element | Impedance | Voltage vs current |
@@ -12432,55 +12607,340 @@ Series: $Z = Z_1 + Z_2 + \ldots$; parallel: $\dfrac1Z = \dfrac1{Z_1} + \dfrac1{Z
 ```remember
 - $X_L \propto f$ (inductor: short at DC, open at very high $f$).
 - $X_C \propto \dfrac1f$ (capacitor: open at DC, short at very high $f$). Halving $f$ **doubles** $X_C$.
+- Memory aid: **ELI the ICE man**: in L, voltage (E) comes before current (I); in C, current (I) comes before voltage (E).
 - All DC circuit laws (KVL, KCL, Thevenin, superposition) work with phasors and impedances.
 ```
 
-```example Total impedance from currents
-:::given
-$\mathbf V = 3 + j4$ V across two parallel impedances with currents $1 + j1$ A and $0.2 - j0.6$ A.
-:::find
-Total impedance.
-:::step Total current
-$\mathbf I = 1.2 + j0.4$ A
-:::step $Z = \mathbf V/\mathbf I$: multiply top and bottom by $1.2 - j0.4$
-$\dfrac{(3 + j4)(1.2 - j0.4)}{1.44 + 0.16}$
-:::step Numerator: $3.6 - j1.2 + j4.8 + 1.6$
-$5.2 + j3.6$
-:::step Divide by 1.6
-$3.25 + j2.25$ Ω
-:::answer
-**$Z = 3.25 + j2.25$ Ω.**
+```example Capacitive reactance when the frequency changes
+A capacitor offers 5 Ω at 50 Hz. The frequency is lowered to 25 Hz.
+:::given $\given{X_{C1} = 5\ \Omega}$ at $\given{f_1 = 50\ \text{Hz}}$; $\given{f_2 = 25\ \text{Hz}}$
+:::find $\find{X_{C2}}$
+:::step $X_C = 1/(2\pi fC)$, so $X_C\times f$ stays the same
+$X_{C2} = X_{C1}\times\dfrac{f_1}{f_2}$
+:::step Put in numbers
+$X_{C2} = 5\times\dfrac{50}{25} = 5\times2$
+:::answer $\ans{X_{C2} = 10\ \Omega}$. Lower frequency, slower change, less current, more opposition ✓. Trap: an inductor would go the other way (2.5 Ω).
 ```
 
-```example Capacitor loading a signal generator
-:::given
-Source with internal resistance 50 Ω at 1 kHz; open-circuit 10 V p-p; with a capacitor across it, 8 V p-p.
-:::find
-Capacitance.
-:::step Divider (phasor): $\dfrac{X_C}{\sqrt{50^2 + X_C^2}} = 0.8$; square both sides
-$X_C^2 = 0.64(2500 + X_C^2)$
-:::step $0.36X_C^2 = 1600$
-$X_C = 66.67$ Ω
-:::step $C = \dfrac{1}{2\pi fX_C} = \dfrac{1}{2\pi\times1000\times66.67}$
-$2.39\times10^{-6}$ F
-:::answer
-**C = 2.39 µF.**
+## Series and parallel impedances; admittance
+
+**Series.** The same current $\mathbf I$ flows through every part. By KVL the voltages add: $\mathbf V = \mathbf Z_1\mathbf I + \mathbf Z_2\mathbf I = (\mathbf Z_1 + \mathbf Z_2)\,\mathbf I$. So impedances in series **add**, exactly like resistances. For R, L and C in series:
+
+$$\mathbf Z = R + j\Big(\omega L - \frac{1}{\omega C}\Big) = R + jX, \qquad |\mathbf Z| = \sqrt{R^2 + X^2}, \qquad \phi = \tan^{-1}\frac{X}{R}$$
+
+$X = X_L - X_C$ is the **net reactance**. If $X > 0$ the circuit is **inductive** (current lags); if $X < 0$ it is **capacitive** (current leads); if $X = 0$ the two reactances cancel, which is **resonance** (Chapter 7).
+
+**Parallel.** The same voltage $\mathbf V$ sits across every branch. By KCL the currents add: $\mathbf I = \dfrac{\mathbf V}{\mathbf Z_1} + \dfrac{\mathbf V}{\mathbf Z_2}$. So $\dfrac{1}{\mathbf Z} = \dfrac{1}{\mathbf Z_1} + \dfrac{1}{\mathbf Z_2}$, and for two branches $\mathbf Z = \dfrac{\mathbf Z_1\mathbf Z_2}{\mathbf Z_1 + \mathbf Z_2}$.
+
+Adding the reciprocals gets tiring, so we give the reciprocal its own name.
+
+```definition
+**Admittance** $\mathbf Y = \dfrac{1}{\mathbf Z} = \dfrac{\mathbf I}{\mathbf V}$, in siemens (S): how easily the element lets current through. Write $\mathbf Y = G + jB$:
+- $G$ = **conductance** (S), the real part;
+- $B$ = **susceptance** (S), the imaginary part.
+Admittances in **parallel add**: $\mathbf Y = \mathbf Y_1 + \mathbf Y_2 + \ldots$
+Single elements: $\mathbf Y_R = \dfrac1R$, $\mathbf Y_L = \dfrac{1}{j\omega L} = -\dfrac{j}{\omega L}$, $\mathbf Y_C = j\omega C$.
+```
+
+**Trap: $G$ is not simply $1/R$.** For $\mathbf Z = R + jX$, multiply top and bottom by the conjugate $R - jX$ (this is how we divide by a complex number):
+
+$$\mathbf Y = \frac{1}{R + jX} = \frac{R - jX}{(R + jX)(R - jX)} = \frac{R - jX}{R^2 + X^2} \quad\Rightarrow\quad G = \frac{R}{R^2 + X^2},\ \ B = \frac{-X}{R^2 + X^2}$$
+
+$G = 1/R$ only when $X = 0$.
+
+```example Admittance of a coil
+A coil has $\mathbf Z = 3 + j4\ \Omega$.
+:::given $\given{R = 3\ \Omega},\ \given{X = 4\ \Omega}$
+:::find $\find{\mathbf Y = G + jB}$
+:::step $R^2 + X^2$
+$9 + 16 = 25$
+:::step $G = R/25$
+$3/25 = 0.12\ \text{S}$
+:::step $B = -X/25$
+$-4/25 = -0.16\ \text{S}$
+:::answer $\ans{\mathbf Y = 0.12 - j0.16\ \text{S}}$. Check: $|\mathbf Y| = \sqrt{0.0144 + 0.0256} = 0.2 = 1/|\mathbf Z| = 1/5$ ✓. Note $G = 0.12 \ne 1/3$.
+```
+
+```example Total impedance from branch currents (APDCL 2023)
+A voltage $(3 + j4)$ V is applied across two parallel impedances. The branch currents are $(1 + j1)$ A and $(0.2 - j0.6)$ A.
+:::given $\given{\mathbf V = 3 + j4\ \text{V}}$, $\given{\mathbf I_1 = 1 + j1}$, $\given{\mathbf I_2 = 0.2 - j0.6}$ A
+:::find Total impedance $\find{\mathbf Z}$
+:::step KCL: add the branch currents (across parts, then up parts)
+$\mathbf I = (1 + 0.2) + j(1 - 0.6) = 1.2 + j0.4\ \text{A}$
+:::step $\mathbf Z = \mathbf V/\mathbf I$: multiply top and bottom by the conjugate $1.2 - j0.4$
+$\dfrac{(3 + j4)(1.2 - j0.4)}{(1.2)^2 + (0.4)^2}$
+:::step Denominator
+$1.44 + 0.16 = 1.6$
+:::step Numerator, term by term: $3\times1.2$, $3\times(-j0.4)$, $j4\times1.2$, $j4\times(-j0.4)$
+$3.6 - j1.2 + j4.8 + 1.6$
+:::step Collect
+$5.2 + j3.6$
+:::step Divide by 1.6
+$3.25 + j2.25\ \Omega$
+:::answer $\ans{\mathbf Z = 3.25 + j2.25\ \Omega}$. Sense check: $|\mathbf V| = 5$ V, $|\mathbf I| = 1.265$ A, $5/1.265 = 3.95$, and $\sqrt{3.25^2 + 2.25^2} = 3.95$ ✓. Trap: adding the impedances of the branches instead of their currents.
+```
+
+## Phasor diagrams of RL, RC and RLC circuits
+
+A phasor diagram is the photograph of all the arrows. Start with the quantity that is **common** to all parts: in a series circuit that is the current, so draw $\mathbf I$ along the reference (pointing right). Then draw each part''s voltage from the impedance rules:
+- $\mathbf V_R = R\mathbf I$ points **along** $\mathbf I$;
+- $\mathbf V_L = jX_L\mathbf I$ points **90° ahead** (straight up);
+- $\mathbf V_C = -jX_C\mathbf I$ points **90° behind** (straight down).
+
+The supply voltage is their arrow sum (KVL).
+
+![Series RL, RC and RLC: the current is the reference, and the supply voltage is the arrow sum of the part voltages](fig:ec6-series-diagrams)
+
+Read the three pictures:
+- **RL:** $\mathbf V_R$ and $\mathbf V_L$ are at right angles, so they form a right triangle with $\mathbf V$ as the long side: $V = \sqrt{V_R^2 + V_L^2}$. The current lags $\mathbf V$ by $\phi = \tan^{-1}(X_L/R)$.
+- **RC:** the same triangle drawn downwards. The current **leads** $\mathbf V$ by $\tan^{-1}(X_C/R)$.
+- **RLC:** $\mathbf V_L$ and $\mathbf V_C$ point in **opposite** directions, so they partly cancel. Only their difference $V_L - V_C$ adds to $V_R$ at right angles: $V = \sqrt{V_R^2 + (V_L - V_C)^2}$. That is why $V_L$ (or $V_C$) **alone can be bigger than the supply voltage**, which looks impossible until you see the arrows.
+
+Divide every side of the voltage triangle by $I$ and you get the **impedance triangle**: sides $R$, $X$ and $|\mathbf Z|$, with the same angle $\phi$. Lesson 2 multiplies it by $I^2$ to get the power triangle.
+
+**Parallel circuits** are drawn the other way round. Now the **voltage** is common, so $\mathbf V$ is the reference, and each branch current is drawn from it: $\mathbf I_R$ along $\mathbf V$, $\mathbf I_L$ 90° **behind**, $\mathbf I_C$ 90° **ahead**. The supply current is their arrow sum: $I = \sqrt{I_R^2 + (I_C - I_L)^2}$.
+
+![Parallel RLC: the voltage is the reference; the branch currents add as arrows](fig:ec6-parallel-diagram)
+
+```watchout
+Voltages across R and C (or L) do **not** add arithmetically: they are 90° apart. Use $V = \sqrt{V_R^2 + (V_L - V_C)^2}$ in a series circuit. In the same way, branch currents in parallel add as arrows: $I = \sqrt{I_R^2 + (I_C - I_L)^2}$.
+```
+
+```example Series RLC: the part voltages
+A series circuit has $R = 30\ \Omega$, $X_L = 80\ \Omega$, $X_C = 40\ \Omega$ across a 100 V (rms) supply.
+:::given $\given{R = 30},\ \given{X_L = 80},\ \given{X_C = 40}\ \Omega$; $\given{V = 100\ \text{V}}$
+:::find $\find{I}$, the angle $\find{\phi}$, and the voltage across each part
+:::step Net reactance $X = X_L - X_C$
+$80 - 40 = 40\ \Omega$ (inductive)
+:::step $|\mathbf Z| = \sqrt{R^2 + X^2}$
+$\sqrt{900 + 1600} = \sqrt{2500} = 50\ \Omega$
+:::step $I = V/|\mathbf Z|$
+$100/50 = 2\ \text{A}$
+:::step $\phi = \tan^{-1}(X/R)$
+$\tan^{-1}(40/30) = 53.13^\circ$ (current lags)
+:::step $V_R = IR$
+$2\times30 = 60\ \text{V}$
+:::step $V_L = IX_L$
+$2\times80 = 160\ \text{V}$
+:::step $V_C = IX_C$
+$2\times40 = 80\ \text{V}$
+:::answer $\ans{I = 2\ \text{A lagging by } 53.13^\circ;\ V_R = 60,\ V_L = 160,\ V_C = 80\ \text{V}}$. Check with arrows: $\sqrt{60^2 + (160 - 80)^2} = \sqrt{3600 + 6400} = 100$ V ✓. The inductor has 160 V across it on a 100 V supply; adding the readings ($60 + 160 + 80 = 300$ V) is wrong.
+```
+
+```example Capacitor loading a signal generator (GATE 2021)
+A generator with 50 Ω internal resistance gives 10 V peak-to-peak at 1 kHz on open circuit. A capacitor connected across its terminals brings this down to 8 V peak-to-peak. Find $C$.
+:::given $\given{R = 50\ \Omega}$, $\given{f = 1\ \text{kHz}}$, open-circuit $\given{10\ \text{V}}$, loaded $\given{8\ \text{V}}$ (both p-p)
+:::find $\find{C}$
+:::step Picture: the 50 Ω and the capacitor form a divider; the capacitor voltage is the output. Ratio of sizes:
+$\dfrac{X_C}{|R - jX_C|} = \dfrac{8}{10} = 0.8$
+:::step $|R - jX_C| = \sqrt{50^2 + X_C^2}$ (arrows at right angles), so
+$X_C = 0.8\sqrt{2500 + X_C^2}$
+:::step Square both sides
+$X_C^2 = 0.64(2500 + X_C^2) = 1600 + 0.64X_C^2$
+:::step Bring the $X_C^2$ terms together
+$0.36X_C^2 = 1600$
+:::step Divide and take the root
+$X_C^2 = 4444.4,\quad X_C = 66.67\ \Omega$
+:::step $C = \dfrac{1}{2\pi fX_C} = \dfrac{1}{2\times3.1416\times1000\times66.67}$
+$\dfrac{1}{418\,900} = 2.39\times10^{-6}\ \text{F}$
+:::answer $\ans{C = 2.39\ \mu\text{F}}$. Trap: an ordinary divider $X_C/(50 + X_C) = 0.8$ gives $X_C = 200\ \Omega$, which is wrong because R and C are 90° apart. Peak-to-peak or rms does not matter here: only the ratio is used.
+```
+
+## KCL, KVL, node, mesh and Thevenin with phasors
+
+**Why the DC methods still work.** KCL says $i_1 + i_2 + i_3 = 0$ at a node at **every** instant. Each current is the shadow of its arrow, so the shadow of the arrow sum $(\mathbf I_1 + \mathbf I_2 + \mathbf I_3)e^{j\omega t}$ is zero at every instant. A turning arrow whose shadow is **always** zero must have zero length (otherwise, a quarter turn later, it would cast a shadow). So $\mathbf I_1 + \mathbf I_2 + \mathbf I_3 = 0$: **KCL holds for phasors**. KVL follows the same way, and $\mathbf V = \mathbf Z\mathbf I$ is Ohm''s law for each element.
+
+Every method of Chapters 2 to 4 is built from only these three facts. So dividers, node and mesh analysis, source transformation, superposition, Thevenin and Norton all carry over unchanged, with $\mathbf Z$ in place of $R$ and complex arithmetic in place of real arithmetic.
+
+```formula
+**Recipe for any AC steady-state problem:**
+1. Write every source as a phasor (same function, rms, angle).
+2. Replace $R \to R$, $L \to j\omega L$, $C \to \dfrac{1}{j\omega C}$.
+3. Solve exactly as a DC circuit (KCL, KVL, node, mesh, Thevenin), with complex numbers.
+4. If needed, go back to time: $\mathbf I = I\angle\alpha \ \to\ i(t) = \sqrt2\,I\cos(\omega t + \alpha)$.
+```
+
+We now solve **one circuit with two methods**, so you can see they agree. A 10 V (rms, 0°) source feeds node $a$ through a 2 Ω resistor. From node $a$ to the bottom wire there are a capacitor of $-j4\ \Omega$ and a 4 Ω load resistor, in parallel.
+
+![The worked circuit: a 10∠0° V source, 2 Ω in series, and −j4 Ω in parallel with 4 Ω](fig:ec6-node-circuit)
+
+```example Node voltage method
+:::given $\given{\mathbf V_s = 10\angle0^\circ\ \text{V}}$; $\given{2\ \Omega}$ series; $\given{-j4\ \Omega}$ and $\given{4\ \Omega}$ from node $a$ to the reference
+:::find The node voltage $\find{\mathbf V_a}$
+:::step KCL at node $a$: currents leaving through the three branches add to zero
+$\dfrac{\mathbf V_a - 10}{2} + \dfrac{\mathbf V_a}{-j4} + \dfrac{\mathbf V_a}{4} = 0$
+:::step Use $\dfrac{1}{-j} = j$, so $\dfrac{\mathbf V_a}{-j4} = \dfrac{j\mathbf V_a}{4}$; multiply every term by 4
+$2(\mathbf V_a - 10) + j\mathbf V_a + \mathbf V_a = 0$
+:::step Collect the $\mathbf V_a$ terms
+$(3 + j)\mathbf V_a = 20$
+:::step Divide: multiply top and bottom by $3 - j$
+$\mathbf V_a = \dfrac{20(3 - j)}{9 + 1} = \dfrac{60 - j20}{10}$
+:::step Simplify
+$\mathbf V_a = 6 - j2\ \text{V}$
+:::step Polar form: $\sqrt{36 + 4}$, $\tan^{-1}(-2/6)$
+$6.32\angle-18.4^\circ\ \text{V}$
+:::answer $\ans{\mathbf V_a = 6 - j2 = 6.32\angle-18.4^\circ\ \text{V}}$. Sense check: smaller than 10 V and lagging a little, as a divider with a capacitor should be ✓.
+```
+
+Suppose we want to study the **load** (the 4 Ω) for many values. Thevenin''s theorem replaces everything else by one source $\mathbf V_{th}$ in series with one impedance $\mathbf Z_{th}$, exactly as in Chapter 4.
+
+![Thevenin step by step: remove the load, find the open-circuit voltage, kill the source to find Zth, then reconnect](fig:ec6-thevenin-steps)
+
+```example Thevenin equivalent
+:::given The node-method circuit; the 4 Ω is the load
+:::find $\find{\mathbf V_{th}}$, $\find{\mathbf Z_{th}}$, then $\mathbf V_a$ again
+:::step Remove the load. Open-circuit voltage = divider of 2 Ω and $-j4$
+$\mathbf V_{th} = 10\times\dfrac{-j4}{2 - j4}$
+:::step Multiply top and bottom by $2 + j4$; denominator $4 + 16 = 20$
+$\dfrac{-j40(2 + j4)}{20} = \dfrac{-j80 + 160}{20}$
+:::step Simplify
+$\mathbf V_{th} = 8 - j4\ \text{V}$
+:::step Kill the source (short it): 2 Ω in parallel with $-j4$
+$\mathbf Z_{th} = \dfrac{2\times(-j4)}{2 - j4} = \dfrac{-j8(2 + j4)}{20}$
+:::step Multiply out: $-j8\times2 = -j16$, $-j8\times j4 = +32$
+$\mathbf Z_{th} = \dfrac{32 - j16}{20} = 1.6 - j0.8\ \Omega$
+:::step Reconnect 4 Ω: divider $\mathbf V_a = \mathbf V_{th}\times\dfrac{4}{\mathbf Z_{th} + 4}$
+$\dfrac{(8 - j4)\times4}{5.6 - j0.8} = \dfrac{32 - j16}{5.6 - j0.8}$
+:::step Multiply top and bottom by $5.6 + j0.8$; denominator $31.36 + 0.64 = 32$
+$\text{top} = 179.2 + j25.6 - j89.6 + 12.8 = 192 - j64$
+:::step Divide by 32
+$\mathbf V_a = 6 - j2\ \text{V}$
+:::answer $\ans{\mathbf V_{th} = 8 - j4\ \text{V},\ \ \mathbf Z_{th} = 1.6 - j0.8\ \Omega}$, and $\mathbf V_a = 6 - j2$ V, the same as the node method ✓. Lesson 2 uses this Thevenin circuit for maximum power transfer.
+```
+
+Now a two-loop circuit for the mesh method. A 10 V source drives mesh 1 through 2 Ω; an inductor of $j2\ \Omega$ is shared by the two meshes; mesh 2 also has a capacitor of $-j2\ \Omega$ and a 2 Ω load.
+
+![Mesh example: two meshes sharing the j2 Ω inductor](fig:ec6-mesh-circuit)
+
+```example Mesh current method
+:::given $\given{\mathbf V_s = 10\angle0^\circ}$ V; mesh 1: $\given{2\ \Omega}$ and shared $\given{j2\ \Omega}$; mesh 2: shared $\given{j2}$, $\given{-j2\ \Omega}$, $\given{2\ \Omega}$
+:::find Mesh currents $\find{\mathbf I_1}$, $\find{\mathbf I_2}$ (both clockwise)
+:::step KVL mesh 1: own impedances × $\mathbf I_1$, minus shared × $\mathbf I_2$
+$(2 + j2)\mathbf I_1 - j2\,\mathbf I_2 = 10$
+:::step KVL mesh 2 (no source): own impedances $j2 - j2 + 2 = 2$
+$-j2\,\mathbf I_1 + 2\,\mathbf I_2 = 0$
+:::step From mesh 2
+$\mathbf I_2 = j\,\mathbf I_1$
+:::step Put into mesh 1: $-j2\times j\mathbf I_1 = +2\mathbf I_1$
+$(2 + j2 + 2)\mathbf I_1 = (4 + j2)\mathbf I_1 = 10$
+:::step Divide: multiply top and bottom by $4 - j2$; denominator $16 + 4 = 20$
+$\mathbf I_1 = \dfrac{10(4 - j2)}{20} = 2 - j1\ \text{A}$
+:::step $\mathbf I_2 = j(2 - j1)$
+$\mathbf I_2 = j2 + 1 = 1 + j2\ \text{A}$
+:::answer $\ans{\mathbf I_1 = 2 - j1 = 2.24\angle-26.6^\circ\ \text{A},\ \ \mathbf I_2 = 1 + j2 = 2.24\angle63.4^\circ\ \text{A}}$. Check: the shared inductor carries $\mathbf I_1 - \mathbf I_2 = 1 - j3$, so its voltage is $j2(1 - j3) = 6 + j2$ V. The same voltage must push $\mathbf I_2$ through $2 - j2$: $(2 - j2)(1 + j2) = 2 + j4 - j2 + 4 = 6 + j2$ ✓.
 ```
 
 ```watchout
-Voltages across R and C (or L) do **not** add arithmetically: they are 90° apart. Use $V = \sqrt{V_R^2 + (V_L - V_C)^2}$ in a series circuit.
+- Phasors of **different frequencies** cannot be added: each has its own $e^{j\omega t}$. With two sources at different frequencies, use superposition: solve each one separately (its own $X_L$ and $X_C$), go back to time functions, and add those.
+- A DC source in an AC circuit is a source with $\omega = 0$: there an inductor is a short and a capacitor is an open.
+- Keep one reference function (all cosines or all sines) for the whole problem.
 ```
 
 ## How the exam asks it
 
 ```remember
-- RMS $= 0.707V_m$; average (half cycle) $= 0.637V_m$; form factor 1.11; crest factor 1.414.
+- RMS $= 0.707V_m$; average (half cycle) $= 0.637V_m$; form factor 1.11; crest factor 1.414; average/rms $= 0.9$.
+- Phasor $=$ rms length and angle of a cosine (convert sines first: $\sin x = \cos(x - 90^\circ)$).
+- $d/dt \to j\omega$; $\int dt \to 1/(j\omega)$.
 - R: in phase; L: I lags 90°; C: I leads 90°.
-- $Z = R + j(X_L - X_C)$, $X_L = \omega L$, $X_C = 1/(\omega C)$.
+- $Z = R + j(X_L - X_C)$, $X_L = \omega L$, $X_C = 1/(\omega C)$; $Y = 1/Z = G + jB$, and $G = R/(R^2 + X^2)$, not $1/R$.
+- Series voltages and parallel currents add as arrows: $V = \sqrt{V_R^2 + (V_L - V_C)^2}$.
+- KCL, KVL, node, mesh, Thevenin all work with phasors and impedances.
 ```
 
 **Typical GATE-style question:** A sinusoid has a peak value of 100 V. Its rms value is (A) 63.7 V (B) 70.7 V (C) 100 V (D) 141.4 V. Answer: (B).
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec6-phasors') AND cs.slug = 'main'), 'ec6-shape-keeps', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 300">
+<text x="150.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">sine in, sine out</text>
+<line x1="20.0" y1="85.0" x2="290.0" y2="85.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="292.0,85.0 286.0,82.0 286.0,88.0" fill="currentColor"/>
+<line x1="20.0" y1="130.0" x2="20.0" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="20.0,30.0 17.0,36.0 23.0,36.0" fill="currentColor"/>
+<text x="290.0" y="115.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">t</text>
+<polyline points="20.0,85.0 22.2,81.1 24.3,77.2 26.5,73.4 28.7,69.7 30.8,66.2 33.0,63.0 35.2,59.9 37.3,57.1 39.5,54.7 41.7,52.5 43.8,50.7 46.0,49.3 48.2,48.3 50.3,47.7 52.5,47.5 54.7,47.7 56.8,48.3 59.0,49.3 61.2,50.7 63.3,52.5 65.5,54.7 67.7,57.1 69.8,59.9 72.0,63.0 74.2,66.2 76.3,69.7 78.5,73.4 80.7,77.2 82.8,81.1 85.0,85.0 87.2,88.9 89.3,92.8 91.5,96.6 93.7,100.3 95.8,103.8 98.0,107.0 100.2,110.1 102.3,112.9 104.5,115.3 106.7,117.5 108.8,119.3 111.0,120.7 113.2,121.7 115.3,122.3 117.5,122.5 119.7,122.3 121.8,121.7 124.0,120.7 126.2,119.3 128.3,117.5 130.5,115.3 132.7,112.9 134.8,110.1 137.0,107.0 139.2,103.8 141.3,100.3 143.5,96.6 145.7,92.8 147.8,88.9 150.0,85.0 152.2,81.1 154.3,77.2 156.5,73.4 158.7,69.7 160.8,66.3 163.0,63.0 165.2,59.9 167.3,57.1 169.5,54.7 171.7,52.5 173.8,50.7 176.0,49.3 178.2,48.3 180.3,47.7 182.5,47.5 184.7,47.7 186.8,48.3 189.0,49.3 191.2,50.7 193.3,52.5 195.5,54.7 197.7,57.1 199.8,59.9 202.0,63.0 204.2,66.2 206.3,69.7 208.5,73.4 210.7,77.2 212.8,81.1 215.0,85.0 217.2,88.9 219.3,92.8 221.5,96.6 223.7,100.3 225.8,103.7 228.0,107.0 230.2,110.1 232.3,112.9 234.5,115.3 236.7,117.5 238.8,119.3 241.0,120.7 243.2,121.7 245.3,122.3 247.5,122.5 249.7,122.3 251.8,121.7 254.0,120.7 256.2,119.3 258.3,117.5 260.5,115.3 262.7,112.9 264.8,110.1 267.0,107.0 269.2,103.8 271.3,100.3 273.5,96.6 275.7,92.8 277.8,88.9 280.0,85.0" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="26.0" y="36.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">current: a sine</text>
+<line x1="20.0" y1="220.0" x2="290.0" y2="220.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="292.0,220.0 286.0,217.0 286.0,223.0" fill="currentColor"/>
+<line x1="20.0" y1="265.0" x2="20.0" y2="167.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="20.0,165.0 17.0,171.0 23.0,171.0" fill="currentColor"/>
+<text x="290.0" y="250.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">t</text>
+<polyline points="20.0,186.2 20.6,186.3 21.3,186.3 21.9,186.4 22.6,186.5 23.2,186.7 23.9,186.8 24.6,187.1 25.2,187.3 25.9,187.6 26.5,187.9 27.1,188.2 27.8,188.6 28.5,189.0 29.1,189.5 29.8,189.9 30.4,190.4 31.1,190.9 31.7,191.5 32.4,192.1 33.0,192.7 33.6,193.3 34.3,194.0 35.0,194.7 35.6,195.4 36.2,196.1 36.9,196.9 37.5,197.7 38.2,198.5 38.8,199.3 39.5,200.2 40.1,201.0 40.8,201.9 41.5,202.8 42.1,203.7 42.8,204.7 43.4,205.6 44.0,206.6 44.7,207.6 45.4,208.6 46.0,209.6 46.6,210.6 47.3,211.6 48.0,212.6 48.6,213.7 49.2,214.7 49.9,215.8 50.5,216.8 51.2,217.9 51.8,218.9 52.5,220.0 53.1,221.1 53.8,222.1 54.5,223.2 55.1,224.2 55.8,225.3 56.4,226.3 57.0,227.4 57.7,228.4 58.4,229.4 59.0,230.4 59.6,231.4 60.3,232.4 61.0,233.4 61.6,234.4 62.2,235.3 62.9,236.3 63.6,237.2 64.2,238.1 64.8,239.0 65.5,239.8 66.2,240.7 66.8,241.5 67.4,242.3 68.1,243.1 68.8,243.9 69.4,244.6 70.1,245.3 70.7,246.0 71.3,246.7 72.0,247.3 72.7,247.9 73.3,248.5 73.9,249.1 74.6,249.6 75.2,250.1 75.9,250.5 76.5,251.0 77.2,251.4 77.8,251.8 78.5,252.1 79.2,252.4 79.8,252.7 80.5,252.9 81.1,253.2 81.8,253.3 82.4,253.5 83.0,253.6 83.7,253.7 84.3,253.7 85.0,253.8 85.7,253.7 86.3,253.7 87.0,253.6 87.6,253.5 88.2,253.3 88.9,253.2 89.5,252.9 90.2,252.7 90.9,252.4 91.5,252.1 92.2,251.8 92.8,251.4 93.4,251.0 94.1,250.5 94.8,250.1 95.4,249.6 96.0,249.1 96.7,248.5 97.3,247.9 98.0,247.3 98.6,246.7 99.3,246.0 100.0,245.3 100.6,244.6 101.2,243.9 101.9,243.1 102.5,242.3 103.2,241.5 103.9,240.7 104.5,239.8 105.2,239.0 105.8,238.1 106.5,237.2 107.1,236.3 107.8,235.3 108.4,234.4 109.1,233.4 109.7,232.4 110.3,231.4 111.0,230.4 111.6,229.4 112.3,228.4 113.0,227.4 113.6,226.3 114.2,225.3 114.9,224.2 115.5,223.2 116.2,222.1 116.8,221.1 117.5,220.0 118.2,218.9 118.8,217.9 119.5,216.8 120.1,215.8 120.8,214.7 121.4,213.7 122.0,212.6 122.7,211.6 123.4,210.6 124.0,209.6 124.7,208.6 125.3,207.6 125.9,206.6 126.6,205.6 127.2,204.7 127.9,203.7 128.6,202.8 129.2,201.9 129.8,201.0 130.5,200.2 131.1,199.3 131.8,198.5 132.4,197.7 133.1,196.9 133.8,196.1 134.4,195.4 135.1,194.7 135.7,194.0 136.4,193.3 137.0,192.7 137.7,192.1 138.3,191.5 138.9,190.9 139.6,190.4 140.2,189.9 140.9,189.5 141.6,189.0 142.2,188.6 142.8,188.2 143.5,187.9 144.1,187.6 144.8,187.3 145.4,187.1 146.1,186.8 146.8,186.7 147.4,186.5 148.1,186.4 148.7,186.3 149.3,186.3 150.0,186.2 150.6,186.3 151.3,186.3 151.9,186.4 152.6,186.5 153.2,186.7 153.9,186.8 154.5,187.1 155.2,187.3 155.8,187.6 156.5,187.9 157.2,188.2 157.8,188.6 158.4,189.0 159.1,189.5 159.8,189.9 160.4,190.4 161.0,190.9 161.7,191.5 162.3,192.1 163.0,192.7 163.7,193.3 164.3,194.0 164.9,194.7 165.6,195.4 166.2,196.1 166.9,196.9 167.6,197.7 168.2,198.5 168.8,199.3 169.5,200.2 170.2,201.0 170.8,201.9 171.5,202.8 172.1,203.7 172.8,204.7 173.4,205.6 174.1,206.6 174.7,207.6 175.3,208.6 176.0,209.6 176.7,210.6 177.3,211.6 178.0,212.6 178.6,213.7 179.2,214.7 179.9,215.8 180.6,216.8 181.2,217.9 181.9,218.9 182.5,220.0 183.1,221.1 183.8,222.1 184.4,223.2 185.1,224.2 185.8,225.3 186.4,226.3 187.0,227.4 187.7,228.4 188.3,229.4 189.0,230.4 189.7,231.4 190.3,232.4 190.9,233.4 191.6,234.4 192.2,235.3 192.9,236.3 193.5,237.2 194.2,238.1 194.8,239.0 195.5,239.8 196.2,240.7 196.8,241.5 197.4,242.3 198.1,243.1 198.8,243.9 199.4,244.6 200.1,245.3 200.7,246.0 201.3,246.7 202.0,247.3 202.7,247.9 203.3,248.5 204.0,249.1 204.6,249.6 205.2,250.1 205.9,250.5 206.6,251.0 207.2,251.4 207.8,251.8 208.5,252.1 209.2,252.4 209.8,252.7 210.5,252.9 211.1,253.2 211.8,253.3 212.4,253.5 213.1,253.6 213.7,253.7 214.4,253.7 215.0,253.8 215.6,253.7 216.3,253.7 216.9,253.6 217.6,253.5 218.2,253.3 218.9,253.2 219.5,252.9 220.2,252.7 220.8,252.4 221.5,252.1 222.2,251.8 222.8,251.4 223.4,251.0 224.1,250.5 224.8,250.1 225.4,249.6 226.0,249.1 226.7,248.5 227.3,247.9 228.0,247.3 228.7,246.7 229.3,246.0 229.9,245.3 230.6,244.6 231.2,243.9 231.9,243.1 232.6,242.3 233.2,241.5 233.8,240.7 234.5,239.8 235.2,239.0 235.8,238.1 236.5,237.2 237.1,236.3 237.8,235.3 238.4,234.4 239.1,233.4 239.7,232.4 240.3,231.4 241.0,230.4 241.7,229.4 242.3,228.4 243.0,227.4 243.6,226.3 244.2,225.3 244.9,224.2 245.6,223.2 246.2,222.1 246.9,221.1 247.5,220.0 248.1,218.9 248.8,217.9 249.4,216.8 250.1,215.8 250.8,214.7 251.4,213.7 252.0,212.6 252.7,211.6 253.3,210.6 254.0,209.6 254.7,208.6 255.3,207.6 255.9,206.6 256.6,205.6 257.2,204.7 257.9,203.7 258.5,202.8 259.2,201.9 259.9,201.0 260.5,200.2 261.1,199.3 261.8,198.5 262.4,197.7 263.1,196.9 263.8,196.1 264.4,195.4 265.1,194.7 265.7,194.0 266.4,193.3 267.0,192.7 267.6,192.1 268.3,191.5 269.0,190.9 269.6,190.4 270.2,189.9 270.9,189.5 271.6,189.0 272.2,188.6 272.9,188.2 273.5,187.9 274.1,187.6 274.8,187.3 275.5,187.1 276.1,186.8 276.8,186.7 277.4,186.5 278.1,186.4 278.7,186.3 279.4,186.3 280.0,186.2" fill="none" stroke="#1f9d55" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="26.0" y="171.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">voltage: still a sine (90° earlier)</text>
+<line x1="150.0" y1="145.0" x2="150.0" y2="158.0" stroke="currentColor" stroke-width="1.6"/><polygon points="150.0,165.0 146.8,158.0 153.2,158.0" fill="currentColor"/>
+<text x="160.0" y="155.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">through an inductor: v = L di/dt</text>
+<text x="500.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">triangle in, square out</text>
+<line x1="370.0" y1="85.0" x2="640.0" y2="85.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="642.0,85.0 636.0,82.0 636.0,88.0" fill="currentColor"/>
+<line x1="370.0" y1="130.0" x2="370.0" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="370.0,30.0 367.0,36.0 373.0,36.0" fill="currentColor"/>
+<text x="640.0" y="115.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">t</text>
+<polyline points="370.0,122.5 372.2,120.0 374.3,117.5 376.5,115.0 378.7,112.5 380.8,110.0 383.0,107.5 385.2,105.0 387.3,102.5 389.5,100.0 391.7,97.5 393.8,95.0 396.0,92.5 398.2,90.0 400.3,87.5 402.5,85.0 404.7,82.5 406.8,80.0 409.0,77.5 411.2,75.0 413.3,72.5 415.5,70.0 417.7,67.5 419.8,65.0 422.0,62.5 424.2,60.0 426.3,57.5 428.5,55.0 430.7,52.5 432.8,50.0 435.0,47.5 437.2,50.0 439.3,52.5 441.5,55.0 443.7,57.5 445.8,60.0 448.0,62.5 450.2,65.0 452.3,67.5 454.5,70.0 456.7,72.5 458.8,75.0 461.0,77.5 463.2,80.0 465.3,82.5 467.5,85.0 469.7,87.5 471.8,90.0 474.0,92.5 476.2,95.0 478.3,97.5 480.5,100.0 482.7,102.5 484.8,105.0 487.0,107.5 489.2,110.0 491.3,112.5 493.5,115.0 495.7,117.5 497.8,120.0 500.0,122.5 502.2,120.0 504.3,117.5 506.5,115.0 508.7,112.5 510.8,110.0 513.0,107.5 515.2,105.0 517.3,102.5 519.5,100.0 521.7,97.5 523.8,95.0 526.0,92.5 528.2,90.0 530.3,87.5 532.5,85.0 534.7,82.5 536.8,80.0 539.0,77.5 541.2,75.0 543.3,72.5 545.5,70.0 547.7,67.5 549.8,65.0 552.0,62.5 554.2,60.0 556.3,57.5 558.5,55.0 560.7,52.5 562.8,50.0 565.0,47.5 567.2,50.0 569.3,52.5 571.5,55.0 573.7,57.5 575.8,60.0 578.0,62.5 580.2,65.0 582.3,67.5 584.5,70.0 586.7,72.5 588.8,75.0 591.0,77.5 593.2,80.0 595.3,82.5 597.5,85.0 599.7,87.5 601.8,90.0 604.0,92.5 606.2,95.0 608.3,97.5 610.5,100.0 612.7,102.5 614.8,105.0 617.0,107.5 619.2,110.0 621.3,112.5 623.5,115.0 625.7,117.5 627.8,120.0 630.0,122.5" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="376.0" y="36.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">current: a triangle</text>
+<line x1="370.0" y1="220.0" x2="640.0" y2="220.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="642.0,220.0 636.0,217.0 636.0,223.0" fill="currentColor"/>
+<line x1="370.0" y1="265.0" x2="370.0" y2="167.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="370.0,165.0 367.0,171.0 373.0,171.0" fill="currentColor"/>
+<text x="640.0" y="250.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">t</text>
+<polyline points="370.0,186.2 370.6,186.2 371.3,186.2 371.9,186.2 372.6,186.2 373.2,186.2 373.9,186.2 374.6,186.2 375.2,186.2 375.9,186.2 376.5,186.2 377.1,186.2 377.8,186.2 378.4,186.2 379.1,186.2 379.8,186.2 380.4,186.2 381.1,186.2 381.7,186.2 382.4,186.2 383.0,186.2 383.6,186.2 384.3,186.2 384.9,186.2 385.6,186.2 386.2,186.2 386.9,186.2 387.6,186.2 388.2,186.2 388.9,186.2 389.5,186.2 390.1,186.2 390.8,186.2 391.4,186.2 392.1,186.2 392.8,186.2 393.4,186.2 394.1,186.2 394.7,186.2 395.4,186.2 396.0,186.2 396.6,186.2 397.3,186.2 397.9,186.2 398.6,186.2 399.2,186.2 399.9,186.2 400.6,186.2 401.2,186.2 401.9,186.2 402.5,186.2 403.1,186.2 403.8,186.2 404.4,186.2 405.1,186.2 405.8,186.2 406.4,186.2 407.1,186.2 407.7,186.2 408.4,186.2 409.0,186.2 409.6,186.2 410.3,186.2 410.9,186.2 411.6,186.2 412.2,186.2 412.9,186.2 413.6,186.2 414.2,186.2 414.9,186.2 415.5,186.2 416.1,186.2 416.8,186.2 417.4,186.2 418.1,186.2 418.8,186.2 419.4,186.2 420.1,186.2 420.7,186.2 421.4,186.2 422.0,186.2 422.6,186.2 423.3,186.2 423.9,186.2 424.6,186.2 425.2,186.2 425.9,186.2 426.6,186.2 427.2,186.2 427.9,186.2 428.5,186.2 429.1,186.2 429.8,186.2 430.4,186.2 431.1,186.2 431.8,186.2 432.4,186.2 433.1,186.2 433.7,186.2 434.4,186.2 435.0,253.8 435.6,253.8 436.3,253.8 436.9,253.8 437.6,253.8 438.2,253.8 438.9,253.8 439.6,253.8 440.2,253.8 440.9,253.8 441.5,253.8 442.1,253.8 442.8,253.8 443.4,253.8 444.1,253.8 444.8,253.8 445.4,253.8 446.1,253.8 446.7,253.8 447.4,253.8 448.0,253.8 448.6,253.8 449.3,253.8 449.9,253.8 450.6,253.8 451.2,253.8 451.9,253.8 452.6,253.8 453.2,253.8 453.9,253.8 454.5,253.8 455.1,253.8 455.8,253.8 456.4,253.8 457.1,253.8 457.8,253.8 458.4,253.8 459.1,253.8 459.7,253.8 460.4,253.8 461.0,253.8 461.6,253.8 462.3,253.8 462.9,253.8 463.6,253.8 464.2,253.8 464.9,253.8 465.6,253.8 466.2,253.8 466.9,253.8 467.5,253.8 468.1,253.8 468.8,253.8 469.4,253.8 470.1,253.8 470.8,253.8 471.4,253.8 472.1,253.8 472.7,253.8 473.4,253.8 474.0,253.8 474.6,253.8 475.3,253.8 475.9,253.8 476.6,253.8 477.2,253.8 477.9,253.8 478.6,253.8 479.2,253.8 479.9,253.8 480.5,253.8 481.1,253.8 481.8,253.8 482.4,253.8 483.1,253.8 483.8,253.8 484.4,253.8 485.1,253.8 485.7,253.8 486.4,253.8 487.0,253.8 487.6,253.8 488.3,253.8 488.9,253.8 489.6,253.8 490.2,253.8 490.9,253.8 491.6,253.8 492.2,253.8 492.9,253.8 493.5,253.8 494.1,253.8 494.8,253.8 495.4,253.8 496.1,253.8 496.8,253.8 497.4,253.8 498.1,253.8 498.7,253.8 499.4,253.8 500.0,186.2 500.6,186.2 501.3,186.2 501.9,186.2 502.6,186.2 503.2,186.2 503.9,186.2 504.5,186.2 505.2,186.2 505.9,186.2 506.5,186.2 507.1,186.2 507.8,186.2 508.4,186.2 509.1,186.2 509.8,186.2 510.4,186.2 511.0,186.2 511.7,186.2 512.4,186.2 513.0,186.2 513.6,186.2 514.3,186.2 515.0,186.2 515.6,186.2 516.2,186.2 516.9,186.2 517.5,186.2 518.2,186.2 518.9,186.2 519.5,186.2 520.1,186.2 520.8,186.2 521.5,186.2 522.1,186.2 522.8,186.2 523.4,186.2 524.0,186.2 524.7,186.2 525.4,186.2 526.0,186.2 526.6,186.2 527.3,186.2 528.0,186.2 528.6,186.2 529.2,186.2 529.9,186.2 530.5,186.2 531.2,186.2 531.9,186.2 532.5,186.2 533.1,186.2 533.8,186.2 534.5,186.2 535.1,186.2 535.8,186.2 536.4,186.2 537.0,186.2 537.7,186.2 538.4,186.2 539.0,186.2 539.6,186.2 540.3,186.2 541.0,186.2 541.6,186.2 542.2,186.2 542.9,186.2 543.5,186.2 544.2,186.2 544.9,186.2 545.5,186.2 546.1,186.2 546.8,186.2 547.5,186.2 548.1,186.2 548.8,186.2 549.4,186.2 550.0,186.2 550.7,186.2 551.4,186.2 552.0,186.2 552.6,186.2 553.3,186.2 554.0,186.2 554.6,186.2 555.2,186.2 555.9,186.2 556.5,186.2 557.2,186.2 557.9,186.2 558.5,186.2 559.1,186.2 559.8,186.2 560.5,186.2 561.1,186.2 561.8,186.2 562.4,186.2 563.0,186.2 563.7,186.2 564.4,186.2 565.0,253.8 565.6,253.8 566.3,253.8 567.0,253.8 567.6,253.8 568.2,253.8 568.9,253.8 569.5,253.8 570.2,253.8 570.9,253.8 571.5,253.8 572.1,253.8 572.8,253.8 573.5,253.8 574.1,253.8 574.8,253.8 575.4,253.8 576.0,253.8 576.7,253.8 577.4,253.8 578.0,253.8 578.6,253.8 579.3,253.8 580.0,253.8 580.6,253.8 581.2,253.8 581.9,253.8 582.5,253.8 583.2,253.8 583.9,253.8 584.5,253.8 585.1,253.8 585.8,253.8 586.5,253.8 587.1,253.8 587.8,253.8 588.4,253.8 589.0,253.8 589.7,253.8 590.4,253.8 591.0,253.8 591.6,253.8 592.3,253.8 593.0,253.8 593.6,253.8 594.2,253.8 594.9,253.8 595.5,253.8 596.2,253.8 596.9,253.8 597.5,253.8 598.1,253.8 598.8,253.8 599.5,253.8 600.1,253.8 600.8,253.8 601.4,253.8 602.0,253.8 602.7,253.8 603.4,253.8 604.0,253.8 604.6,253.8 605.3,253.8 606.0,253.8 606.6,253.8 607.2,253.8 607.9,253.8 608.5,253.8 609.2,253.8 609.9,253.8 610.5,253.8 611.1,253.8 611.8,253.8 612.5,253.8 613.1,253.8 613.8,253.8 614.4,253.8 615.0,253.8 615.7,253.8 616.4,253.8 617.0,253.8 617.6,253.8 618.3,253.8 619.0,253.8 619.6,253.8 620.2,253.8 620.9,253.8 621.5,253.8 622.2,253.8 622.9,253.8 623.5,253.8 624.1,253.8 624.8,253.8 625.5,253.8 626.1,253.8 626.8,253.8 627.4,253.8 628.0,253.8 628.7,253.8 629.4,253.8 630.0,186.2" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="376.0" y="171.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">voltage: a square (shape lost)</text>
+<line x1="500.0" y1="145.0" x2="500.0" y2="158.0" stroke="currentColor" stroke-width="1.6"/><polygon points="500.0,165.0 496.9,158.0 503.1,158.0" fill="currentColor"/>
+<text x="510.0" y="155.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">through an inductor: v = L di/dt</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec6-phasors') AND cs.slug = 'main'), 'ec6-rms', '<svg xmlns="http://www.w3.org/2000/svg" width="720" viewBox="0 0 720 280">
+<line x1="50.0" y1="142.4" x2="540.0" y2="142.4" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="542.0,142.4 536.0,139.4 536.0,145.4" fill="currentColor"/>
+<line x1="50.0" y1="250.0" x2="50.0" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="50.0,20.0 47.0,26.0 53.0,26.0" fill="currentColor"/>
+<text x="540.0" y="172.4" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">ωt</text>
+<polyline points="50.0,142.4 54.0,137.3 58.0,132.2 62.0,127.1 66.0,122.1 70.0,117.1 74.0,112.2 78.0,107.4 82.0,102.7 86.0,98.1 90.0,93.6 94.0,89.2 98.0,85.0 102.0,80.9 106.0,77.0 110.0,73.3 114.0,69.8 118.0,66.5 122.0,63.3 126.0,60.4 130.0,57.8 134.0,55.3 138.0,53.1 142.0,51.2 146.0,49.5 150.0,48.0 154.0,46.8 158.0,45.9 162.0,45.2 166.0,44.8 170.0,44.7 174.0,44.8 178.0,45.2 182.0,45.9 186.0,46.8 190.0,48.0 194.0,49.5 198.0,51.2 202.0,53.1 206.0,55.3 210.0,57.8 214.0,60.4 218.0,63.3 222.0,66.5 226.0,69.8 230.0,73.3 234.0,77.0 238.0,80.9 242.0,85.0 246.0,89.2 250.0,93.6 254.0,98.1 258.0,102.7 262.0,107.4 266.0,112.2 270.0,117.1 274.0,122.1 278.0,127.1 282.0,132.2 286.0,137.3 290.0,142.4 294.0,147.6 298.0,152.7 302.0,157.7 306.0,162.8 310.0,167.8 314.0,172.7 318.0,177.5 322.0,182.2 326.0,186.8 330.0,191.3 334.0,195.7 338.0,199.9 342.0,204.0 346.0,207.9 350.0,211.6 354.0,215.1 358.0,218.4 362.0,221.5 366.0,224.4 370.0,227.1 374.0,229.6 378.0,231.8 382.0,233.7 386.0,235.4 390.0,236.9 394.0,238.1 398.0,239.0 402.0,239.7 406.0,240.1 410.0,240.2 414.0,240.1 418.0,239.7 422.0,239.0 426.0,238.1 430.0,236.9 434.0,235.4 438.0,233.7 442.0,231.8 446.0,229.6 450.0,227.1 454.0,224.4 458.0,221.5 462.0,218.4 466.0,215.1 470.0,211.6 474.0,207.9 478.0,204.0 482.0,199.9 486.0,195.7 490.0,191.3 494.0,186.8 498.0,182.2 502.0,177.5 506.0,172.7 510.0,167.8 514.0,162.8 518.0,157.7 522.0,152.7 526.0,147.6 530.0,142.4" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="50.0,142.4 54.0,142.2 58.0,141.4 62.0,140.1 66.0,138.2 70.0,135.9 74.0,133.1 78.0,129.9 82.0,126.3 86.0,122.3 90.0,118.0 94.0,113.4 98.0,108.7 102.0,103.7 106.0,98.7 110.0,93.6 114.0,88.4 118.0,83.4 122.0,78.4 126.0,73.7 130.0,69.1 134.0,64.8 138.0,60.8 142.0,57.2 146.0,54.0 150.0,51.2 154.0,48.9 158.0,47.1 162.0,45.7 166.0,44.9 170.0,44.7 174.0,44.9 178.0,45.7 182.0,47.1 186.0,48.9 190.0,51.2 194.0,54.0 198.0,57.2 202.0,60.8 206.0,64.8 210.0,69.1 214.0,73.7 218.0,78.4 222.0,83.4 226.0,88.4 230.0,93.6 234.0,98.7 238.0,103.7 242.0,108.7 246.0,113.4 250.0,118.0 254.0,122.3 258.0,126.3 262.0,129.9 266.0,133.1 270.0,135.9 274.0,138.2 278.0,140.1 282.0,141.4 286.0,142.2 290.0,142.4 294.0,142.2 298.0,141.4 302.0,140.1 306.0,138.2 310.0,135.9 314.0,133.1 318.0,129.9 322.0,126.3 326.0,122.3 330.0,118.0 334.0,113.4 338.0,108.7 342.0,103.7 346.0,98.7 350.0,93.6 354.0,88.4 358.0,83.4 362.0,78.4 366.0,73.7 370.0,69.1 374.0,64.8 378.0,60.8 382.0,57.2 386.0,54.0 390.0,51.2 394.0,48.9 398.0,47.1 402.0,45.7 406.0,44.9 410.0,44.7 414.0,44.9 418.0,45.7 422.0,47.1 426.0,48.9 430.0,51.2 434.0,54.0 438.0,57.2 442.0,60.8 446.0,64.8 450.0,69.1 454.0,73.7 458.0,78.4 462.0,83.4 466.0,88.4 470.0,93.6 474.0,98.7 478.0,103.7 482.0,108.7 486.0,113.4 490.0,118.0 494.0,122.3 498.0,126.3 502.0,129.9 506.0,133.1 510.0,135.9 514.0,138.2 518.0,140.1 522.0,141.4 526.0,142.2 530.0,142.4" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="50.0" y1="93.6" x2="530.0" y2="93.6" stroke="#1f9d55" stroke-width="1.6" stroke-dasharray="6 4"/>
+<line x1="50.0" y1="73.3" x2="530.0" y2="73.3" stroke="#8e4ec6" stroke-width="1.4" stroke-dasharray="3 3"/>
+<text x="44.0" y="44.7" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">Vm</text>
+<text x="44.0" y="240.2" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">−Vm</text>
+<line x1="47.0" y1="44.7" x2="53.0" y2="44.7" stroke="currentColor" stroke-width="1.6"/>
+<line x1="47.0" y1="240.2" x2="53.0" y2="240.2" stroke="currentColor" stroke-width="1.6"/>
+<text x="355.6" y="225.6" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">v = Vm sin ωt</text>
+<text x="173.9" y="36.8" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">v² (never negative)</text>
+<text x="552.0" y="65.3" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">rms = Vm/√2 = 0.707 Vm</text>
+<text x="552.0" y="101.6" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">mean of v² = Vm²/2</text>
+<text x="552.0" y="122.9" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">(the red hills fill the gaps</text>
+<text x="552.0" y="137.9" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">below the green line exactly)</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec6-phasors') AND cs.slug = 'main'), 'ec6-rotating', '<svg xmlns="http://www.w3.org/2000/svg" width="620" viewBox="0 0 620 455">
+<line x1="60.0" y1="125.0" x2="280.0" y2="125.0" stroke="currentColor" stroke-width="1.0"/>
+<line x1="170.0" y1="20.0" x2="170.0" y2="225.0" stroke="currentColor" stroke-width="1.0" stroke-dasharray="3 3"/>
+<circle cx="170.0" cy="125.0" r="85.0" stroke="#8a8f98" stroke-width="1.0" fill="none" stroke-dasharray="4 4"/>
+<line x1="170.0" y1="125.0" x2="218.9" y2="66.8" stroke="#2f6bff" stroke-width="2.6"/><polygon points="224.6,59.9 222.0,69.4 215.7,64.2" fill="#2f6bff"/>
+<text x="232.6" y="51.9" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">length Vm</text>
+<line x1="224.6" y1="59.9" x2="224.6" y2="125.0" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 3"/>
+<line x1="170.0" y1="128.0" x2="224.6" y2="128.0" stroke="#e5484d" stroke-width="4"/>
+<text x="197.3" y="143.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">shadow</text>
+<path d="M 200.0 125.0 A 30 30 0 0 0 189.3 102.0" stroke="currentColor" stroke-width="1.3" fill="none"/>
+<text x="230.6" y="113.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">ωt + θ</text>
+<path d="M 203.2 33.8 A 97 97 0 0 0 136.8 33.8" stroke="#8a8f98" stroke-width="1.3" fill="none"/>
+<line x1="139.7" y1="33.1" x2="140.3" y2="32.8" stroke="#8a8f98" stroke-width="1.3"/><polygon points="133.7,35.1 139.3,29.9 141.3,35.8" fill="#8a8f98"/>
+<text x="170.0" y="10.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">turns anticlockwise at ω rad/s</text>
+<line x1="170.0" y1="244.0" x2="170.0" y2="440.0" stroke="currentColor" stroke-width="1.0"/>
+<polygon points="170.0,444.0 167.0,438.0 173.0,438.0" fill="currentColor"/>
+<text x="178.0" y="442.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">time</text>
+<polyline points="224.6,250.0 219.4,251.5 213.8,253.0 207.9,254.5 201.8,256.0 195.6,257.5 189.1,259.0 182.6,260.5 175.9,262.0 169.3,263.5 162.6,265.0 156.0,266.5 149.4,268.0 143.0,269.5 136.8,271.0 130.8,272.5 125.0,274.0 119.4,275.5 114.2,277.0 109.4,278.5 104.9,280.0 100.8,281.5 97.1,283.0 93.9,284.5 91.2,286.0 88.9,287.5 87.2,289.0 85.9,290.5 85.2,292.0 85.0,293.5 85.3,295.0 86.2,296.5 87.5,298.0 89.4,299.5 91.8,301.0 94.6,302.5 97.9,304.0 101.7,305.5 105.8,307.0 110.4,308.5 115.4,310.0 120.6,311.5 126.2,313.0 132.1,314.5 138.2,316.0 144.4,317.5 150.9,319.0 157.4,320.5 164.1,322.0 170.7,323.5 177.4,325.0 184.0,326.5 190.6,328.0 197.0,329.5 203.2,331.0 209.2,332.5 215.0,334.0 220.6,335.5 225.8,337.0 230.6,338.5 235.1,340.0 239.2,341.5 242.9,343.0 246.1,344.5 248.8,346.0 251.1,347.5 252.8,349.0 254.1,350.5 254.8,352.0 255.0,353.5 254.7,355.0 253.8,356.5 252.5,358.0 250.6,359.5 248.2,361.0 245.4,362.5 242.1,364.0 238.3,365.5 234.2,367.0 229.6,368.5 224.6,370.0 219.4,371.5 213.8,373.0 207.9,374.5 201.8,376.0 195.6,377.5 189.1,379.0 182.6,380.5 175.9,382.0 169.3,383.5 162.6,385.0 156.0,386.5 149.4,388.0 143.0,389.5 136.8,391.0 130.8,392.5 125.0,394.0 119.4,395.5 114.2,397.0 109.4,398.5 104.9,400.0 100.8,401.5 97.1,403.0 93.9,404.5 91.2,406.0 88.9,407.5 87.2,409.0 85.9,410.5 85.2,412.0 85.0,413.5 85.3,415.0 86.2,416.5 87.5,418.0 89.4,419.5 91.8,421.0 94.6,422.5 97.9,424.0 101.7,425.5 105.8,427.0 110.4,428.5 115.4,430.0" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="224.6" y1="131.0" x2="224.6" y2="250.0" stroke="#e5484d" stroke-width="1.0" stroke-dasharray="3 3"/>
+<text x="330.0" y="70.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">The arrow turns; its shadow on the</text>
+<text x="330.0" y="88.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">horizontal axis is Vm cos(ωt + θ).</text>
+<text x="330.0" y="124.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">Plot the shadow as time goes on</text>
+<text x="330.0" y="142.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">(downwards here): it traces the</text>
+<text x="330.0" y="160.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">cosine wave in red.</text>
+<text x="330.0" y="210.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">All arrows of one circuit turn at the</text>
+<text x="330.0" y="228.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">same ω, so the angles between them</text>
+<text x="330.0" y="246.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">never change. A photo at t = 0</text>
+<text x="330.0" y="264.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="600">is the phasor diagram.</text>
+<text x="330.0" y="300.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">phasor = Vm e^(jθ), written with the</text>
+<text x="330.0" y="318.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">rms length: V = Vm/√2 at angle θ</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec6-phasors') AND cs.slug = 'main'), 'ec6-phasors', '<svg xmlns="http://www.w3.org/2000/svg" width="680" viewBox="0 0 680 265">
 <line x1="40.0" y1="130.0" x2="190.0" y2="130.0" stroke="currentColor" stroke-width="0.8" stroke-dasharray="3 3"/>
 <line x1="110.0" y1="130.0" x2="176.0" y2="130.0" stroke="#2f6bff" stroke-width="2.4"/><polygon points="185.0,130.0 176.0,134.1 176.0,126.0" fill="#2f6bff"/>
@@ -12505,45 +12965,329 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="570.0" y="220.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">I leads V by 90°</text>
 <text x="340.0" y="250.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">memory aid: ELI the ICE man (E before I in L; I before E in C)</text>
 </svg>
-', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec6-power'), 1, 'AC power and power factor', 'With AC, voltage times current does not give the real power. Part of the current just flows into an inductor or a capacitor and back again each cycle, doing no useful work. Power factor tells you how much of the current is really working.
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec6-phasors') AND cs.slug = 'main'), 'ec6-series-diagrams', '<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 300">
+<text x="115.0" y="10.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">series RL</text>
+<line x1="30.0" y1="140.0" x2="171.0" y2="140.0" stroke="#1f9d55" stroke-width="2.0"/><polygon points="180.0,140.0 171.0,144.1 171.0,135.9" fill="#1f9d55"/>
+<text x="184.0" y="154.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">I</text>
+<line x1="30.0" y1="140.0" x2="101.0" y2="140.0" stroke="#d9822b" stroke-width="2.6"/><polygon points="110.0,140.0 101.0,144.1 101.0,135.9" fill="#d9822b"/>
+<text x="80.0" y="156.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">VR</text>
+<line x1="110.0" y1="140.0" x2="110.0" y2="59.0" stroke="#8e4ec6" stroke-width="2.4"/><polygon points="110.0,50.0 114.0,59.0 106.0,59.0" fill="#8e4ec6"/>
+<text x="118.0" y="95.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">VL</text>
+<line x1="30.0" y1="140.0" x2="104.0" y2="56.7" stroke="#e5484d" stroke-width="2.6"/><polygon points="110.0,50.0 107.0,59.4 101.0,54.0" fill="#e5484d"/>
+<path d="M 60.0 140.0 A 30 30 0 0 0 49.9 117.6" stroke="currentColor" stroke-width="1.3" fill="none"/>
+<text x="66.0" y="130.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">φ</text>
+<text x="56.0" y="83.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#e5484d">V</text>
+<text x="345.0" y="10.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">series RC</text>
+<line x1="260.0" y1="140.0" x2="401.0" y2="140.0" stroke="#1f9d55" stroke-width="2.0"/><polygon points="410.0,140.0 401.0,144.1 401.0,135.9" fill="#1f9d55"/>
+<text x="414.0" y="154.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">I</text>
+<line x1="260.0" y1="140.0" x2="331.0" y2="140.0" stroke="#d9822b" stroke-width="2.6"/><polygon points="340.0,140.0 331.0,144.1 331.0,135.9" fill="#d9822b"/>
+<text x="310.0" y="128.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">VR</text>
+<line x1="340.0" y1="140.0" x2="340.0" y2="221.0" stroke="#0f9d9a" stroke-width="2.4"/><polygon points="340.0,230.0 335.9,221.0 344.1,221.0" fill="#0f9d9a"/>
+<text x="348.0" y="185.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#0f9d9a">VC</text>
+<line x1="260.0" y1="140.0" x2="334.0" y2="223.3" stroke="#e5484d" stroke-width="2.6"/><polygon points="340.0,230.0 331.0,226.0 337.0,220.6" fill="#e5484d"/>
+<path d="M 279.9 162.4 A 30 30 0 0 0 290.0 140.0" stroke="currentColor" stroke-width="1.3" fill="none"/>
+<text x="296.0" y="152.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">φ</text>
+<text x="286.0" y="197.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#e5484d">V</text>
+<text x="575.0" y="10.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">series RLC (VL &gt; VC)</text>
+<line x1="490.0" y1="140.0" x2="631.0" y2="140.0" stroke="#1f9d55" stroke-width="2.0"/><polygon points="640.0,140.0 631.0,144.1 631.0,135.9" fill="#1f9d55"/>
+<text x="644.0" y="154.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">I</text>
+<line x1="490.0" y1="140.0" x2="561.0" y2="140.0" stroke="#d9822b" stroke-width="2.6"/><polygon points="570.0,140.0 561.0,144.1 561.0,135.9" fill="#d9822b"/>
+<text x="540.0" y="156.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">VR</text>
+<line x1="570.0" y1="140.0" x2="570.0" y2="34.0" stroke="#8e4ec6" stroke-width="2.4"/><polygon points="570.0,25.0 574.0,34.0 566.0,34.0" fill="#8e4ec6"/>
+<text x="562.0" y="43.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#8e4ec6">VL</text>
+<line x1="570.0" y1="25.0" x2="584.0" y2="25.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="584.0" y1="25.0" x2="584.0" y2="71.0" stroke="#0f9d9a" stroke-width="2.4"/><polygon points="584.0,80.0 580.0,71.0 588.0,71.0" fill="#0f9d9a"/>
+<text x="592.0" y="62.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#0f9d9a">VC</text>
+<line x1="490.0" y1="140.0" x2="562.8" y2="85.4" stroke="#e5484d" stroke-width="2.6"/><polygon points="570.0,80.0 565.2,88.6 560.4,82.2" fill="#e5484d"/>
+<path d="M 520.0 140.0 A 30 30 0 0 0 514.0 122.0" stroke="currentColor" stroke-width="1.3" fill="none"/>
+<text x="526.0" y="130.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">φ</text>
+<text x="516.0" y="98.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#e5484d">V</text>
+<text x="115.0" y="262.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">I lags V by φ = tan⁻¹(XL/R)</text>
+<text x="345.0" y="262.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">I leads V by tan⁻¹(XC/R)</text>
+<text x="575.0" y="262.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">VL and VC partly cancel:</text>
+<text x="575.0" y="280.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">V = √(VR² + (VL − VC)²)</text>
+</svg>
+', 5) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec6-phasors') AND cs.slug = 'main'), 'ec6-parallel-diagram', '<svg xmlns="http://www.w3.org/2000/svg" width="740" viewBox="0 0 740 250">
+<circle cx="50.0" cy="120.0" r="18.0" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M 41.0 120.0 q 4.5 -8 9 0 t 9 0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<line x1="50.0" y1="50.0" x2="50.0" y2="102.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="50.0" y1="138.0" x2="50.0" y2="190.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="50.0" y1="50.0" x2="290.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="50.0" y1="190.0" x2="290.0" y2="190.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="26.0" y="120.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">V</text>
+<line x1="130.0" y1="50.0" x2="130.0" y2="95.0" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="130.0,95.0 136.0,99.2 124.0,103.3 136.0,107.5 124.0,111.7 136.0,115.8 124.0,120.0 136.0,124.2 124.0,128.3 136.0,132.5 124.0,136.7 136.0,140.8 130.0,145.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="130.0" y1="145.0" x2="130.0" y2="190.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="130.0" y1="62.0" x2="130.0" y2="77.0" stroke="#d9822b" stroke-width="1.8"/><polygon points="130.0,84.0 126.8,77.0 133.2,77.0" fill="#d9822b"/>
+<text x="138.0" y="72.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#d9822b">IR</text>
+<text x="146.0" y="120.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">R</text>
+<line x1="210.0" y1="50.0" x2="210.0" y2="95.0" stroke="currentColor" stroke-width="1.6"/>
+<path d="M 210.0 95.0 a 6.2 6.2 0 0 1 0 12.5 a 6.2 6.2 0 0 1 0 12.5 a 6.2 6.2 0 0 1 0 12.5 a 6.2 6.2 0 0 1 0 12.5 " stroke="currentColor" stroke-width="1.6" fill="none"/>
+<line x1="210.0" y1="145.0" x2="210.0" y2="190.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="210.0" y1="62.0" x2="210.0" y2="77.0" stroke="#8e4ec6" stroke-width="1.8"/><polygon points="210.0,84.0 206.8,77.0 213.2,77.0" fill="#8e4ec6"/>
+<text x="218.0" y="72.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">IL</text>
+<text x="226.0" y="120.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">L</text>
+<line x1="290.0" y1="50.0" x2="290.0" y2="115.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="278.0" y1="115.0" x2="302.0" y2="115.0" stroke="currentColor" stroke-width="2"/><line x1="278.0" y1="125.0" x2="302.0" y2="125.0" stroke="currentColor" stroke-width="2"/>
+<line x1="290.0" y1="125.0" x2="290.0" y2="190.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="290.0" y1="62.0" x2="290.0" y2="77.0" stroke="#0f9d9a" stroke-width="1.8"/><polygon points="290.0,84.0 286.9,77.0 293.1,77.0" fill="#0f9d9a"/>
+<text x="298.0" y="72.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#0f9d9a">IC</text>
+<text x="306.0" y="120.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">C</text>
+<circle cx="130.0" cy="50.0" r="3.5" fill="currentColor"/>
+<circle cx="210.0" cy="50.0" r="3.5" fill="currentColor"/>
+<circle cx="130.0" cy="190.0" r="3.5" fill="currentColor"/>
+<circle cx="210.0" cy="190.0" r="3.5" fill="currentColor"/>
+<line x1="380.0" y1="140.0" x2="621.0" y2="140.0" stroke="#2f6bff" stroke-width="2.0"/><polygon points="630.0,140.0 621.0,144.1 621.0,135.9" fill="#2f6bff"/>
+<text x="634.0" y="154.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">V (reference)</text>
+<line x1="380.0" y1="140.0" x2="511.0" y2="140.0" stroke="#d9822b" stroke-width="2.6"/><polygon points="520.0,140.0 511.0,144.1 511.0,135.9" fill="#d9822b"/>
+<text x="450.0" y="156.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">IR</text>
+<line x1="520.0" y1="140.0" x2="520.0" y2="49.0" stroke="#0f9d9a" stroke-width="2.4"/><polygon points="520.0,40.0 524.0,49.0 516.0,49.0" fill="#0f9d9a"/>
+<text x="512.0" y="65.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#0f9d9a">IC (90° ahead)</text>
+<line x1="534.0" y1="40.0" x2="534.0" y2="91.0" stroke="#8e4ec6" stroke-width="2.4"/><polygon points="534.0,100.0 530.0,91.0 538.0,91.0" fill="#8e4ec6"/>
+<line x1="520.0" y1="40.0" x2="534.0" y2="40.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="542.0" y="110.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">IL (90° behind)</text>
+<line x1="380.0" y1="140.0" x2="525.3" y2="102.3" stroke="#e5484d" stroke-width="2.6"/><polygon points="534.0,100.0 526.3,106.2 524.3,98.3" fill="#e5484d"/>
+<text x="440.0" y="106.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">I</text>
+<text x="510.0" y="215.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">I = √(IR² + (IC − IL)²)</text>
+<text x="510.0" y="233.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">here IC &gt; IL, so I leads V</text>
+</svg>
+', 6) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec6-phasors') AND cs.slug = 'main'), 'ec6-node-circuit', '<svg width="399" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" viewBox="-83.764 -123.80000000000001 346.742 151.43999999999997"><circle cx="0" cy="-46.8" r="18" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><path d="M 0.0,-0.0 L 0,-28.8 L 0,-28.8 M 0,-64.8 L 0,-64.8 L 0,-93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 9.000000000000002,-46.800000000000004 L 8.25,-48.663 L 7.5,-50.4 L 6.75,-51.891 L 6,-53.035 L 5.25,-53.755 L 4.5,-54 L 3.75,-53.755 L 3,-53.035 L 2.25,-51.891 L 1.5,-50.4 L 0.75,-48.663 L 0,-46.8 L -0.75,-44.937 L -1.5,-43.2 L -2.25,-41.709 L -3,-40.565 L -3.75,-39.845 L -4.5,-39.6 L -5.25,-39.845 L -6,-40.565 L -6.75,-41.709 L -7.5,-43.2 L -8.25,-44.937 L -9,-46.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 5.731347020009614e-15,-93.60000000000001 L 28.8,-93.6 L 31.8,-102.6 L 37.8,-84.6 L 43.8,-102.6 L 49.8,-84.6 L 55.8,-102.6 L 61.8,-84.6 L 64.8,-93.6 L 93.6,-93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 93.60000000000001,-93.60000000000001 L 93.6,-50.04 M 102.6,-50.04 L 84.6,-50.04 M 102.6,-43.56 L 84.6,-43.56 M 93.6,-43.56 L 93.6,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 93.6,-1.5987211554602254e-14 L 46.8,-0 L 0,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 93.60000000000001,-93.60000000000001 L 140.4,-93.6 L 187.2,-93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 187.20000000000002,-93.60000000000001 L 187.2,-64.8 L 196.2,-61.8 L 178.2,-55.8 L 196.2,-49.8 L 178.2,-43.8 L 196.2,-37.8 L 178.2,-31.8 L 187.2,-28.8 L 187.2,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 187.2,-0.0 L 140.4,-0 L 93.6,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 93.6,-1.5987211554602254e-14 L 93.6,14.4 L 84.6,14.4 L 102.6,14.4 M 87.3,18.72 L 99.9,18.72 M 91.8,23.04 L 95.4,23.04" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><text x="-21.599999999999994" y="-59.800000000000004" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="-21.599999999999994" dy="13">10 V at 0°</tspan></text><text x="46.80000000000001" y="-119.2" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="46.80000000000001" dy="13">2 Ω</tspan></text><text x="106.19999999999999" y="-59.80000000000001" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="106.19999999999999" dy="13">−j4 Ω</tspan></text><text x="199.79999999999998" y="-59.800000000000004" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="199.79999999999998" dy="13">4 Ω (load)</tspan></text><circle cx="93.6" cy="-93.6" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="93.60000000000001" y="-112.89999999999999" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="93.60000000000001" dy="13">a</tspan></text><circle cx="93.6" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /></svg>
+', 7) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec6-phasors') AND cs.slug = 'main'), 'ec6-thevenin-steps', '<svg width="960" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" viewBox="-83.764 -123.80000000000001 834.98 167.3"><circle cx="0" cy="-46.8" r="18" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="619.2" cy="-46.8" r="18" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><path d="M 0.0,-0.0 L 0,-28.8 L 0,-28.8 M 0,-64.8 L 0,-64.8 L 0,-93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 9.000000000000002,-46.800000000000004 L 8.25,-48.663 L 7.5,-50.4 L 6.75,-51.891 L 6,-53.035 L 5.25,-53.755 L 4.5,-54 L 3.75,-53.755 L 3,-53.035 L 2.25,-51.891 L 1.5,-50.4 L 0.75,-48.663 L 0,-46.8 L -0.75,-44.937 L -1.5,-43.2 L -2.25,-41.709 L -3,-40.565 L -3.75,-39.845 L -4.5,-39.6 L -5.25,-39.845 L -6,-40.565 L -6.75,-41.709 L -7.5,-43.2 L -8.25,-44.937 L -9,-46.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 5.731347020009614e-15,-93.60000000000001 L 28.8,-93.6 L 31.8,-102.6 L 37.8,-84.6 L 43.8,-102.6 L 49.8,-84.6 L 55.8,-102.6 L 61.8,-84.6 L 64.8,-93.6 L 93.6,-93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 93.60000000000001,-93.60000000000001 L 93.6,-50.04 M 102.6,-50.04 L 84.6,-50.04 M 102.6,-43.56 L 84.6,-43.56 M 93.6,-43.56 L 93.6,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 93.6,-1.5987211554602254e-14 L 46.8,-0 L 0,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 93.60000000000001,-93.60000000000001 L 118.8,-93.6 L 144,-93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 93.6,-1.5987211554602254e-14 L 118.8,-0 L 144,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 331.2,-0.0 L 331.2,-46.8 L 331.2,-93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 331.2,-93.60000000000001 L 360,-93.6 L 363,-102.6 L 369,-84.6 L 375,-102.6 L 381,-84.6 L 387,-102.6 L 393,-84.6 L 396,-93.6 L 424.8,-93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 424.79999999999995,-93.60000000000001 L 424.8,-50.04 M 433.8,-50.04 L 415.8,-50.04 M 433.8,-43.56 L 415.8,-43.56 M 424.8,-43.56 L 424.8,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 424.79999999999995,-1.5987211554602254e-14 L 378,-0 L 331.2,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 424.79999999999995,-93.60000000000001 L 450,-93.6 L 475.2,-93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 424.79999999999995,-1.5987211554602254e-14 L 450,-0 L 475.2,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 619.1999999999999,-0.0 L 619.2,-28.8 L 619.2,-28.8 M 619.2,-64.8 L 619.2,-64.8 L 619.2,-93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 628.1999999999999,-46.800000000000004 L 627.45,-48.663 L 626.7,-50.4 L 625.95,-51.891 L 625.2,-53.035 L 624.45,-53.755 L 623.7,-54 L 622.95,-53.755 L 622.2,-53.035 L 621.45,-51.891 L 620.7,-50.4 L 619.95,-48.663 L 619.2,-46.8 L 618.45,-44.937 L 617.7,-43.2 L 616.95,-41.709 L 616.2,-40.565 L 615.45,-39.845 L 614.7,-39.6 L 613.95,-39.845 L 613.2,-40.565 L 612.45,-41.709 L 611.7,-43.2 L 610.95,-44.937 L 610.2,-46.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 619.1999999999999,-93.60000000000001 L 648,-93.6 L 648,-102.6 L 684,-102.6 L 684,-84.6 L 648,-84.6 L 648,-93.6 M 684,-93.6 L 712.8,-93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 712.8000000000001,-93.60000000000001 L 712.8,-64.8 L 721.8,-61.8 L 703.8,-55.8 L 721.8,-49.8 L 703.8,-43.8 L 721.8,-37.8 L 703.8,-31.8 L 712.8,-28.8 L 712.8,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 712.8000000000001,-0.0 L 666,-0 L 619.2,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><text x="-21.599999999999994" y="-59.800000000000004" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="-21.599999999999994" dy="13">10 V at 0°</tspan></text><text x="46.80000000000001" y="-119.2" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="46.80000000000001" dy="13">2 Ω</tspan></text><text x="106.19999999999999" y="-59.80000000000001" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="106.19999999999999" dy="13">−j4</tspan></text><text x="153.0" y="-63.40000000000001" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="153.0" dy="13">Vth</tspan></text><text x="75.60000000000001" y="19.4" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="75.60000000000001" dy="13">1. remove load: Vth = 8 − j4 V</tspan></text><text x="378.0" y="-119.2" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="378.0" dy="13">2 Ω</tspan></text><text x="437.4" y="-59.80000000000001" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="437.4" dy="13">−j4</tspan></text><text x="484.2" y="-63.40000000000001" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="484.2" dy="13">Zth</tspan></text><text x="327.59999999999997" y="-63.400000000000006" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="327.59999999999997" dy="13">source shorted</tspan></text><text x="406.79999999999995" y="19.4" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="406.79999999999995" dy="13">2. kill source: Zth = 1.6 − j0.8 Ω</tspan></text><text x="597.5999999999999" y="-59.800000000000004" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="597.5999999999999" dy="13">8 − j4 V</tspan></text><text x="666.0" y="-119.2" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="666.0" dy="13">1.6 − j0.8 Ω</tspan></text><text x="725.4000000000001" y="-59.800000000000004" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="725.4000000000001" dy="13">4 Ω</tspan></text><text x="662.4" y="19.4" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="662.4" dy="13">3. reconnect: Va = 6 − j2 V</tspan></text><circle cx="93.6" cy="-93.6" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="93.6" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="144" cy="-93.6" r="2.7" style="stroke:currentColor;fill:white;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="144" cy="-0" r="2.7" style="stroke:currentColor;fill:white;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="424.8" cy="-93.6" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="424.8" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="475.2" cy="-93.6" r="2.7" style="stroke:currentColor;fill:white;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="475.2" cy="-0" r="2.7" style="stroke:currentColor;fill:white;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="712.8" cy="-93.6" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /></svg>
+', 8) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec6-phasors') AND cs.slug = 'main'), 'ec6-mesh-circuit', '<svg width="399" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" viewBox="-83.764 -123.80000000000001 346.74199999999996 131.10000000000002"><circle cx="0" cy="-46.8" r="18" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><path d="M 0.0,-0.0 L 0,-28.8 L 0,-28.8 M 0,-64.8 L 0,-64.8 L 0,-93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 9.000000000000002,-46.800000000000004 L 8.25,-48.663 L 7.5,-50.4 L 6.75,-51.891 L 6,-53.035 L 5.25,-53.755 L 4.5,-54 L 3.75,-53.755 L 3,-53.035 L 2.25,-51.891 L 1.5,-50.4 L 0.75,-48.663 L 0,-46.8 L -0.75,-44.937 L -1.5,-43.2 L -2.25,-41.709 L -3,-40.565 L -3.75,-39.845 L -4.5,-39.6 L -5.25,-39.845 L -6,-40.565 L -6.75,-41.709 L -7.5,-43.2 L -8.25,-44.937 L -9,-46.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 5.731347020009614e-15,-93.60000000000001 L 28.8,-93.6 L 31.8,-102.6 L 37.8,-84.6 L 43.8,-102.6 L 49.8,-84.6 L 55.8,-102.6 L 61.8,-84.6 L 64.8,-93.6 L 93.6,-93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 93.60000000000001,-93.60000000000001 L 93.6,-64.8 L 95.063,-64.767 L 96.564,-64.666 L 98.072,-64.496 L 99.555,-64.258 L 100.982,-63.954 L 102.322,-63.586 L 103.547,-63.16 L 104.633,-62.68 L 105.554,-62.155 L 106.293,-61.592 L 106.834,-61 L 107.165,-60.388 L 107.279,-59.766 L 107.174,-59.143 L 106.852,-58.531 L 106.32,-57.937 L 105.589,-57.373 L 104.675,-56.846 L 103.596,-56.365 L 102.376,-55.936 L 101.04,-55.566 L 99.616,-55.259 L 98.135,-55.018 L 96.627,-54.845 L 95.125,-54.741 L 93.66,-54.706 L 92.263,-54.735 L 90.963,-54.826 L 89.788,-54.974 L 88.762,-55.172 L 87.908,-55.412 L 87.243,-55.688 L 86.781,-55.989 L 86.532,-56.307 L 86.501,-56.631 L 86.689,-56.951 L 87.092,-57.258 L 87.701,-57.542 L 88.504,-57.794 L 89.483,-58.005 L 90.619,-58.167 L 91.886,-58.275 L 93.259,-58.322 L 94.708,-58.305 L 96.203,-58.22 L 97.712,-58.067 L 99.204,-57.845 L 100.647,-57.556 L 102.01,-57.203 L 103.266,-56.79 L 104.387,-56.323 L 105.349,-55.809 L 106.134,-55.254 L 106.723,-54.668 L 107.105,-54.06 L 107.271,-53.439 L 107.219,-52.816 L 106.949,-52.2 L 106.466,-51.601 L 105.781,-51.029 L 104.909,-50.492 L 103.868,-49.999 L 102.68,-49.557 L 101.369,-49.173 L 99.964,-48.85 L 98.493,-48.593 L 96.989,-48.404 L 95.483,-48.284 L 94.006,-48.232 L 92.59,-48.246 L 91.264,-48.323 L 90.057,-48.457 L 88.993,-48.644 L 88.096,-48.875 L 87.384,-49.143 L 86.873,-49.439 L 86.572,-49.754 L 86.489,-50.077 L 86.624,-50.399 L 86.976,-50.71 L 87.537,-51 L 88.295,-51.26 L 89.234,-51.482 L 90.334,-51.656 L 91.572,-51.778 L 92.922,-51.84 L 94.355,-51.838 L 95.842,-51.77 L 97.351,-51.633 L 98.85,-51.428 L 100.307,-51.155 L 101.692,-50.817 L 102.976,-50.418 L 104.132,-49.963 L 105.134,-49.459 L 105.963,-48.914 L 106.6,-48.334 L 107.033,-47.73 L 107.252,-47.112 L 107.252,-46.488 L 107.033,-45.87 L 106.6,-45.266 L 105.963,-44.686 L 105.134,-44.141 L 104.132,-43.637 L 102.976,-43.182 L 101.692,-42.783 L 100.307,-42.445 L 98.85,-42.172 L 97.351,-41.967 L 95.842,-41.83 L 94.355,-41.762 L 92.922,-41.76 L 91.572,-41.822 L 90.334,-41.944 L 89.234,-42.118 L 88.295,-42.34 L 87.537,-42.6 L 86.976,-42.89 L 86.624,-43.201 L 86.489,-43.523 L 86.572,-43.846 L 86.873,-44.161 L 87.384,-44.457 L 88.096,-44.725 L 88.993,-44.956 L 90.057,-45.143 L 91.264,-45.277 L 92.59,-45.354 L 94.006,-45.368 L 95.483,-45.316 L 96.989,-45.196 L 98.493,-45.007 L 99.964,-44.75 L 101.369,-44.427 L 102.68,-44.043 L 103.868,-43.601 L 104.909,-43.108 L 105.781,-42.571 L 106.466,-41.999 L 106.949,-41.4 L 107.219,-40.784 L 107.271,-40.161 L 107.105,-39.54 L 106.723,-38.932 L 106.134,-38.346 L 105.349,-37.791 L 104.387,-37.277 L 103.266,-36.81 L 102.01,-36.397 L 100.647,-36.044 L 99.204,-35.755 L 97.712,-35.533 L 96.203,-35.38 L 94.708,-35.295 L 93.259,-35.278 L 91.886,-35.325 L 90.619,-35.433 L 89.483,-35.595 L 88.504,-35.806 L 87.701,-36.058 L 87.092,-36.342 L 86.689,-36.649 L 86.501,-36.969 L 86.532,-37.293 L 86.781,-37.611 L 87.243,-37.912 L 87.908,-38.188 L 88.762,-38.428 L 89.788,-38.626 L 90.963,-38.774 L 92.263,-38.865 L 93.66,-38.894 L 95.125,-38.859 L 96.627,-38.755 L 98.135,-38.582 L 99.616,-38.341 L 101.04,-38.034 L 102.376,-37.664 L 103.596,-37.235 L 104.675,-36.754 L 105.589,-36.227 L 106.32,-35.663 L 106.852,-35.069 L 107.174,-34.457 L 107.279,-33.834 L 107.165,-33.212 L 106.834,-32.6 L 106.293,-32.008 L 105.554,-31.445 L 104.633,-30.92 L 103.547,-30.44 L 102.322,-30.014 L 100.982,-29.646 L 99.555,-29.342 L 98.072,-29.104 L 96.564,-28.934 L 95.063,-28.833 L 93.6,-28.8 L 93.6,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 93.60000000000008,-0.0 L 46.8,-0 L 0,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 93.60000000000001,-93.60000000000001 L 137.16,-93.6 M 137.16,-102.6 L 137.16,-84.6 M 143.64,-102.6 L 143.64,-84.6 M 143.64,-93.6 L 187.2,-93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 187.2,-93.60000000000001 L 187.2,-64.8 L 196.2,-61.8 L 178.2,-55.8 L 196.2,-49.8 L 178.2,-43.8 L 196.2,-37.8 L 178.2,-31.8 L 187.2,-28.8 L 187.2,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 187.19999999999993,-0.0 L 140.4,-0 L 93.6,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><text x="-21.599999999999994" y="-59.800000000000004" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="-21.599999999999994" dy="13">10 V at 0°</tspan></text><text x="46.80000000000001" y="-119.2" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="46.80000000000001" dy="13">2 Ω</tspan></text><text x="82.88852947561061" y="-59.800000000000004" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="82.88852947561061" dy="13">j2 Ω</tspan></text><text x="140.4" y="-119.2" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="140.4" dy="13">−j2 Ω</tspan></text><text x="199.79999999999995" y="-59.800000000000004" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="199.79999999999995" dy="13">2 Ω (load)</tspan></text><text x="43.199999999999996" y="-56.199999999999996" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="43.199999999999996" dy="13">I1 ↻</tspan></text><text x="138.6" y="-56.199999999999996" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="138.6" dy="13">I2 ↻</tspan></text><circle cx="93.6" cy="-93.6" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="93.6" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /></svg>
+', 9) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec6-power'), 1, 'AC power and power factor', '## Why AC power needs a new idea
 
-## Power in AC circuits
+With DC, power is simple: $P = VI$. A 230 V DC heater taking 5 A uses 1150 W, every second the same.
 
-For $\mathbf V = V\angle\theta_v$ and $\mathbf I = I\angle\theta_i$ (rms), with $\phi = \theta_v - \theta_i$:
+With AC, voltage times current does **not** give the real power. The voltage and the current both rise and fall, and in most loads they are **not in step**. Part of the current just flows into an inductor or a capacitor and back again each cycle, like water sloshing in and out of a tank, doing no useful work. To understand this we first look at the power at each instant, then average it. **Power factor** will tell us how much of the current is really working.
+
+Chapter 8 goes deeper into complex power; this lesson builds every idea you need for the exam from the ground up.
+
+## Instantaneous power: multiply the two waves
+
+Let a load have voltage and current (lesson 1)
+
+$$v = V_m\cos(\omega t + \theta_v), \qquad i = I_m\cos(\omega t + \theta_i)$$
+
+where $\theta_v$ and $\theta_i$ are their phase angles. The power at any instant is $p = v\,i$ (watts), exactly as in DC. So
+
+$$p = V_mI_m\cos(\omega t + \theta_v)\cos(\omega t + \theta_i)$$
+
+**The product-to-sum identity.** Write down two well-known expansions:
+
+$$\cos(A + B) = \cos A\cos B - \sin A\sin B, \qquad \cos(A - B) = \cos A\cos B + \sin A\sin B$$
+
+Add them: the $\sin A\sin B$ terms cancel, leaving $\cos(A + B) + \cos(A - B) = 2\cos A\cos B$. So
+
+$$\cos A\cos B = \tfrac12\big[\cos(A - B) + \cos(A + B)\big]$$
+
+Put $A = \omega t + \theta_v$ and $B = \omega t + \theta_i$. Then $A - B = \theta_v - \theta_i$ (the $\omega t$ cancels!) and $A + B = 2\omega t + \theta_v + \theta_i$:
+
+$$p = \frac{V_mI_m}{2}\cos(\theta_v - \theta_i) + \frac{V_mI_m}{2}\cos(2\omega t + \theta_v + \theta_i)$$
+
+Look at the two terms:
+1. The first term has **no $t$ in it**. It is a constant.
+2. The second term is a wave at **twice** the supply frequency ($2\omega$). Over one cycle it is above zero as long as it is below, so its **average is zero**.
+
+So the average power is just the first term. Call $\phi = \theta_v - \theta_i$, the angle by which the voltage leads the current. With rms values $V = V_m/\sqrt2$ and $I = I_m/\sqrt2$, we have $\dfrac{V_mI_m}{2} = \dfrac{V_m}{\sqrt2}\cdot\dfrac{I_m}{\sqrt2} = VI$.
 
 ```formula
-- **Active (real) power:** $P = VI\cos\phi$ (W) — the power actually used.
-- **Reactive power:** $Q = VI\sin\phi$ (VAR) — positive for inductive (lagging) loads.
-- **Apparent power:** $S = VI$ (VA).
+$$p(t) = \frac{V_mI_m}{2}\cos(\theta_v - \theta_i) + \frac{V_mI_m}{2}\cos(2\omega t + \theta_v + \theta_i)$$
+The second term averages to zero, so
+$$P = \frac{V_mI_m}{2}\cos\phi = V_{rms}I_{rms}\cos\phi, \qquad \phi = \theta_v - \theta_i$$
+```
+
+![v, i and p = v·i for a lagging load: p swings at twice the frequency around its average P, and dips below zero for part of each cycle](fig:ec6-power-wave)
+
+**What a negative $p$ means.** For a short time in each half cycle, $v$ and $i$ have opposite signs, so $p < 0$: the load is **sending energy back** to the source. That energy was stored in the load''s magnetic field (or electric field) a moment earlier. It is like a child on a swing: you push, the swing stores energy, and part of it comes back to your hands on the return.
+
+```example Power from the time functions
+$v = 200\cos(\omega t + 30^\circ)$ V and $i = 10\cos(\omega t - 30^\circ)$ A.
+:::given $\given{V_m = 200\ \text{V}},\ \given{\theta_v = 30^\circ}$; $\given{I_m = 10\ \text{A}},\ \given{\theta_i = -30^\circ}$
+:::find Average power $\find{P}$, and the largest and smallest $p$
+:::step $\phi = \theta_v - \theta_i$
+$30^\circ - (-30^\circ) = 60^\circ$
+:::step $\dfrac{V_mI_m}{2}$
+$\dfrac{200\times10}{2} = 1000$
+:::step $P = 1000\cos60^\circ$
+$1000\times0.5 = 500\ \text{W}$
+:::step $p = 500 + 1000\cos(2\omega t + 0^\circ)$; largest when the cosine is $+1$
+$500 + 1000 = 1500\ \text{W}$
+:::step Smallest when the cosine is $-1$
+$500 - 1000 = -500\ \text{W}$
+:::answer $\ans{P = 500\ \text{W}}$; $p$ swings between 1500 W and −500 W. For part of each cycle the load returns energy to the source. Trap: $V_mI_m/2 = 1000$ is the apparent power, not the real power.
+```
+
+## The three special cases: R, L and C alone
+
+**Pure resistor** ($\phi = 0$). $p = VI\big(1 + \cos 2\omega t\big)$ (taking $\theta_v = \theta_i = 0$). It swings between 0 and $2VI$ and **never goes negative**: a resistor only takes energy, never gives it back. $P = VI = I^2R = V^2/R$.
+
+**Pure inductor** ($\phi = +90^\circ$). $\cos\phi = 0$, so $P = 0$. The power $p$ is a pure double-frequency wave, half positive and half negative. For a quarter cycle the current rises and the inductor stores energy $\tfrac12Li^2$ in its magnetic field; for the next quarter the current falls and all of it comes back.
+
+**Pure capacitor** ($\phi = -90^\circ$). Again $P = 0$, with energy $\tfrac12Cv^2$ stored in the electric field and returned. The capacitor''s swing is exactly **opposite** to the inductor''s: when one is storing, the other is giving back. Keep that in mind for power factor correction.
+
+![p(t) for a pure R, a pure L and a pure C: only the resistor has a non-zero average](fig:ec6-power-rlc)
+
+```remember
+- Only resistors absorb real (average) power: $P = I_{rms}^2R$.
+- Inductors and capacitors absorb **zero** average power; they only borrow energy and return it twice every cycle.
+- So in any circuit, total $P$ = sum of $I^2R$ over all resistors.
+```
+
+```example Power into an impedance
+A current of 5 A (rms) flows through $\mathbf Z = 6 + j8\ \Omega$.
+:::given $\given{I = 5\ \text{A}}$, $\given{R = 6\ \Omega}$, $\given{X = 8\ \Omega}$
+:::find Real power $\find{P}$
+:::step Only the resistive part takes average power: $P = I^2R$
+$5^2\times6 = 25\times6$
+:::step Multiply
+$150\ \text{W}$
+:::answer $\ans{P = 150\ \text{W}}$. Check the long way: $|\mathbf Z| = 10\ \Omega$, $V = 5\times10 = 50$ V, $\cos\phi = R/|\mathbf Z| = 0.6$, $P = 50\times5\times0.6 = 150$ W ✓.
+```
+
+## Splitting the current: real, reactive and apparent power
+
+Draw the phasors with $\mathbf V$ as the reference. For a lagging load the current $\mathbf I$ is $\phi$ behind it. Split $\mathbf I$ into two pieces at right angles:
+- $I\cos\phi$, **in step with** $\mathbf V$: the **active (working) component**;
+- $I\sin\phi$, **90° behind** $\mathbf V$: the **reactive component**.
+
+![The current split into a working part in step with V and a reactive part at 90°](fig:ec6-current-split)
+
+The working part behaves like a resistor''s current, so it carries all the average power: $V\times I\cos\phi = P$. The reactive part behaves like an inductor''s current: it carries no average power, only energy that goes to and fro.
+
+We can see both parts inside $p(t)$. Let $\alpha = \omega t + \theta_v$. Since $\theta_v + \theta_i = 2\theta_v - \phi$, the angle of the second term is $2\omega t + \theta_v + \theta_i = 2\alpha - \phi$. Expand $\cos(2\alpha - \phi) = \cos2\alpha\cos\phi + \sin2\alpha\sin\phi$ and collect:
+
+$$p = \underbrace{VI\cos\phi\,(1 + \cos2\alpha)}_{\text{never negative; average } VI\cos\phi} + \underbrace{VI\sin\phi\,\sin2\alpha}_{\text{to and fro; average } 0,\ \text{peak } VI\sin\phi}$$
+
+The first part is a one-way flow, like the resistor''s. The second part is pure sloshing, and the **peak** of that sloshing is $VI\sin\phi$. That peak is what we call reactive power: it measures how much energy keeps going back and forth, even though none of it is used up.
+
+```formula
+- **Active (real) power:** $P = VI\cos\phi$ (W): the power actually used.
+- **Reactive power:** $Q = VI\sin\phi$ (VAR, volt-ampere reactive): positive for inductive (lagging) loads.
+- **Apparent power:** $S = VI$ (VA): simply rms volts × rms amps.
 - **Complex power:** $\mathbf S = \mathbf V\mathbf I^* = P + jQ$
 - **Power triangle:** $S^2 = P^2 + Q^2$, power factor $\cos\phi = P/S$.
 ```
 
-```example Current from P and Q
-:::given
-200 V rms source supplies 600 W and 800 VAR.
-:::find
-Current and power factor.
-:::step $S = \sqrt{600^2 + 800^2}$
-$1000$ VA
-:::step $I = S/V$
-$5$ A
-:::step $\cos\phi = P/S$
-$0.6$
-:::answer
-**5 A at power factor 0.6 (lagging, since Q > 0).**
-```
+**Why $S^2 = P^2 + Q^2$.** Square and add: $P^2 + Q^2 = V^2I^2(\cos^2\phi + \sin^2\phi) = V^2I^2 = S^2$. So $P$, $Q$ and $S$ form a right triangle, the **power triangle**, with angle $\phi$.
 
-```remember
-- Only resistors absorb $P$; inductors absorb $Q$ (+), capacitors supply $Q$ (−).
-- **Power factor correction:** add a shunt capacitor to supply part of the load''s reactive power. Capacitor needed: $Q_C = P(\tan\phi_1 - \tan\phi_2)$.
-- Low power factor → more current for the same power → more losses and bigger equipment.
-```
+**Why apparent power matters.** Machines (transformers, generators, cables) are rated in **kVA**, not kW. The heating of a winding depends on the **current**, and the insulation depends on the **voltage**, whatever the power factor. A 10 kVA transformer can safely give 10 kW at unity power factor, but only 6 kW at 0.6.
+
+**Power factor.** $\cos\phi = P/S$, the fraction of the volt-amperes that does work. It is called **lagging** when the current is behind the voltage (inductive load, $Q > 0$) and **leading** when the current is ahead (capacitive load, $Q < 0$).
+
+**Where the triangle comes from.** For a series load $R + jX$ carrying current $I$: $P = I^2R$, $Q = I^2X$, $S = I^2|\mathbf Z|$. So the power triangle is the impedance triangle of lesson 1 with every side multiplied by $I^2$. Same shape, same angle.
 
 ![The impedance triangle; scale it by I² and it becomes the power triangle](fig:ec6-triangle)
 
-## Three-phase power (balanced)
+**Complex power, a first look.** Why the conjugate $\mathbf I^*$ in $\mathbf S = \mathbf V\mathbf I^*$? We want the angle **difference** $\theta_v - \theta_i$. The conjugate flips the sign of the current''s angle, and multiplying adds angles: $V\angle\theta_v\times I\angle(-\theta_i) = VI\angle(\theta_v - \theta_i) = VI\cos\phi + jVI\sin\phi = P + jQ$. One multiplication gives both powers. (Chapter 8 uses this a lot.)
+
+```remember
+- Only R absorbs $P$; inductors absorb $Q$ (+, equal to $I^2X_L$), capacitors supply $Q$ (−, equal to $I^2X_C$).
+- **Conservation:** total $P$ = sum of all $P$''s; total $Q$ = sum of all $Q$''s (with signs). Total $S$ is **not** the sum of the $S$''s.
+- $P = S\cos\phi$, $Q = S\sin\phi$, $S = \sqrt{P^2 + Q^2}$.
+```
+
+```example A load at 0.8 power factor
+A load draws 10 A at 230 V with a power factor of 0.8 lagging.
+:::given $\given{V = 230\ \text{V}},\ \given{I = 10\ \text{A}},\ \given{\cos\phi = 0.8}$ lagging
+:::find $\find{S}$, $\find{P}$, $\find{Q}$
+:::step $S = VI$
+$230\times10 = 2300\ \text{VA}$
+:::step $P = S\cos\phi$
+$2300\times0.8 = 1840\ \text{W}$
+:::step $\sin\phi = \sqrt{1 - 0.8^2} = \sqrt{0.36}$
+$0.6$
+:::step $Q = S\sin\phi$
+$2300\times0.6 = 1380\ \text{VAR}$
+:::answer $\ans{S = 2300\ \text{VA},\ P = 1840\ \text{W},\ Q = 1380\ \text{VAR}}$ (inductive). Check: $\sqrt{1840^2 + 1380^2} = 2300$ ✓. In a multiple-choice question all three numbers appear as options; the real power is 1840 W.
+```
+
+```example Current from P and Q
+A 200 V (rms) source supplies 600 W and 800 VAR.
+:::given $\given{V = 200\ \text{V}},\ \given{P = 600\ \text{W}},\ \given{Q = 800\ \text{VAR}}$
+:::find Current $\find{I}$ and power factor
+:::step $S = \sqrt{P^2 + Q^2} = \sqrt{360\,000 + 640\,000}$
+$\sqrt{1\,000\,000} = 1000\ \text{VA}$
+:::step $I = S/V$
+$1000/200 = 5\ \text{A}$
+:::step $\cos\phi = P/S$
+$600/1000 = 0.6$
+:::answer $\ans{I = 5\ \text{A at pf } 0.6\ \text{lagging}}$ (lagging since $Q > 0$). Trap: $(600 + 800)/200 = 7$ A adds $P$ and $Q$ as if they were in step; they are at right angles.
+```
+
+## Why a low power factor is bad, and how to correct it
+
+For a fixed real power $P$ at voltage $V$, the current is $I = \dfrac{P}{V\cos\phi}$. A lower $\cos\phi$ means **more current for the same useful power**. A 10 kW load on 230 V takes 43.5 A at unity pf but 72.5 A at pf 0.6. That extra current:
+- heats every cable and winding on the way: loss $= I^2R$ grows as $1/\cos^2\phi$;
+- needs bigger cables, transformers and generators (rated in kVA);
+- causes a bigger voltage drop in the supply lines.
+
+**The fix: a capacitor across the load.** The load''s inductance needs reactive power $Q$ every cycle. A capacitor''s energy swing is exactly opposite to an inductor''s, so a capacitor placed **in parallel** with the load hands that energy to the load and takes it back, locally. The sloshing then happens between the load and the capacitor, and no longer through the supply lines. The real power $P$ does not change at all.
+
+Why in **parallel** and not in series? A parallel capacitor sits across the same voltage, so the load still sees its normal voltage and works exactly as before; only the line current changes.
+
+**How big a capacitor?** Keep $P$ fixed. From the power triangle, $Q = P\tan\phi$. Before correction the source supplies $Q_1 = P\tan\phi_1$; we want only $Q_2 = P\tan\phi_2$. The capacitor must supply the difference:
+
+$$Q_C = P(\tan\phi_1 - \tan\phi_2)$$
+
+A capacitor on voltage $V$ takes current $V/X_C = V\omega C$, so it supplies $Q_C = V\times V\omega C = \omega CV^2$. Hence $C = \dfrac{Q_C}{\omega V^2}$.
+
+![Power factor correction: the capacitor supplies part of Q, so the triangle gets flatter while P stays the same](fig:ec6-pf-correction)
+
+```remember
+- **Power factor correction:** add a shunt capacitor to supply part of the load''s reactive power. Capacitor needed: $Q_C = P(\tan\phi_1 - \tan\phi_2)$, and $C = \dfrac{Q_C}{\omega V^2}$.
+- Low power factor → more current for the same power → more losses and bigger equipment.
+- $P$ does not change; only $Q$ (and so $S$ and $I$) fall.
+```
+
+```example Improving 0.6 to 0.9
+A 10 kW load works at pf 0.6 lagging on 230 V, 50 Hz. Find the capacitor that raises the pf to 0.9 lagging, and the line current before and after.
+:::given $\given{P = 10\ \text{kW}},\ \given{\cos\phi_1 = 0.6},\ \given{\cos\phi_2 = 0.9},\ \given{V = 230\ \text{V}},\ \given{f = 50\ \text{Hz}}$
+:::find $\find{Q_C}$, $\find{C}$, $\find{I_1}$, $\find{I_2}$
+:::step $\tan\phi_1$: for pf 0.6, $\sin\phi_1 = 0.8$
+$\tan\phi_1 = 0.8/0.6 = 1.333$
+:::step $\tan\phi_2$: for pf 0.9, $\sin\phi_2 = \sqrt{1 - 0.81} = 0.436$
+$\tan\phi_2 = 0.436/0.9 = 0.484$
+:::step $Q_C = P(\tan\phi_1 - \tan\phi_2)$
+$10\times(1.333 - 0.484) = 10\times0.849 = 8.49\ \text{kVAR}$
+:::step $\omega V^2 = 314.16\times230^2 = 314.16\times52\,900$
+$1.662\times10^{7}$
+:::step $C = Q_C/(\omega V^2)$
+$8490/(1.662\times10^7) = 5.11\times10^{-4}\ \text{F}$
+:::step $I_1 = P/(V\cos\phi_1)$
+$10\,000/(230\times0.6) = 10\,000/138 = 72.5\ \text{A}$
+:::step $I_2 = P/(V\cos\phi_2)$
+$10\,000/(230\times0.9) = 10\,000/207 = 48.3\ \text{A}$
+:::answer $\ans{Q_C = 8.49\ \text{kVAR},\ C \approx 511\ \mu\text{F}}$; the line current falls from 72.5 A to 48.3 A for the same 10 kW. Line losses fall to $(48.3/72.5)^2 = 0.44$ of before.
+```
+
+## Balanced three-phase power: a first look
+
+A three-phase supply is three single-phase voltages of equal size, 120° apart, feeding three equal loads (Chapter 11 does it fully). Each phase is an ordinary single-phase circuit, so each takes $V_{ph}I_{ph}\cos\phi$, and the total is three times that:
+
+$$P = 3V_{ph}I_{ph}\cos\phi$$
+
+where $V_{ph}$ and $I_{ph}$ are the **phase** voltage and current (across and through one load), and $\phi$ is the angle between them, the load impedance angle.
+
+But we usually measure **line** quantities ($V_L$ between two lines, $I_L$ in a line). How are they related?
+
+**Star (Y).** Each line connects straight to one load, so $I_L = I_{ph}$. The voltage between lines A and B is $\mathbf V_{AB} = \mathbf V_{AN} - \mathbf V_{BN}$: the difference of two arrows of length $V_{ph}$, 120° apart. Subtracting $\mathbf V_{BN}$ is adding $-\mathbf V_{BN}$, which points at 60° from $\mathbf V_{AN}$. Two equal arrows 60° apart add along their bisector, each contributing $V_{ph}\cos30^\circ$ along it:
+
+$$V_L = 2V_{ph}\cos30^\circ = 2V_{ph}\times\frac{\sqrt3}{2} = \sqrt3\,V_{ph}$$
+
+![Line voltage in star: the difference of two phase voltages 120° apart is √3 times longer](fig:ec6-star-vl)
+
+**Delta (Δ).** Each load sits directly between two lines, so $V_L = V_{ph}$. Each line current is the difference of two phase currents 120° apart, and the same geometry gives $I_L = \sqrt3\,I_{ph}$.
+
+Put either pair into $3V_{ph}I_{ph}$:
+- Star: $3\times\dfrac{V_L}{\sqrt3}\times I_L = \sqrt3V_LI_L$.
+- Delta: $3\times V_L\times\dfrac{I_L}{\sqrt3} = \sqrt3V_LI_L$.
+
+The same formula for both. And there is a bonus: the double-frequency terms of the three phases are $2\times120^\circ = 240^\circ$ apart, so they add to zero. **The total instantaneous power of a balanced three-phase load is constant**, $3V_{ph}I_{ph}\cos\phi$, with no pulsing. That is why three-phase motors run smoothly.
 
 ```formula
 $$P = 3V_{ph}I_{ph}\cos\phi = \sqrt3V_LI_L\cos\phi$$
@@ -12553,40 +13297,243 @@ $\phi$ is the angle between **phase** voltage and **phase** current (the load im
 - Same three resistors: power in **delta = 3 ×** power in star (same supply).
 ```
 
-## Maximum power transfer (AC)
+**Why delta takes three times the power.** With the same resistors $R$ on the same line voltage: in star each resistor sees $V_L/\sqrt3$, so $P_Y = 3\times\dfrac{(V_L/\sqrt3)^2}{R} = \dfrac{V_L^2}{R}$. In delta each sees the full $V_L$, so $P_\Delta = \dfrac{3V_L^2}{R}$. The ratio is 3.
+
+```example Line current of a three-phase motor
+A balanced three-phase load takes 10 kW at pf 0.8 from a 400 V (line) supply.
+:::given $\given{P = 10\,000\ \text{W}},\ \given{V_L = 400\ \text{V}},\ \given{\cos\phi = 0.8}$
+:::find Line current $\find{I_L}$
+:::step $I_L = \dfrac{P}{\sqrt3V_L\cos\phi}$; denominator
+$1.732\times400\times0.8 = 554.3$
+:::step Divide
+$10\,000/554.3 = 18.0\ \text{A}$
+:::answer $\ans{I_L = 18.0\ \text{A}}$. Trap: using $3V_LI_L\cos\phi$ gives 10.4 A (wrong); $\sqrt3V_LI_L$ without $\cos\phi$ is the apparent power (12.5 kVA here).
+```
+
+```example Star or delta?
+Three 40 Ω resistors on a 400 V three-phase supply.
+:::given $\given{R = 40\ \Omega}$ each, $\given{V_L = 400\ \text{V}}$
+:::find Total power in star and in delta
+:::step Star: each resistor gets $400/\sqrt3$
+$230.9\ \text{V}$
+:::step Star: $P_Y = 3\times230.9^2/40 = 3\times53\,333/40$
+$3\times1333 = 4000\ \text{W}$
+:::step Delta: each resistor gets 400 V; $P_\Delta = 3\times400^2/40$
+$3\times4000 = 12\,000\ \text{W}$
+:::answer $\ans{P_Y = 4\ \text{kW},\ P_\Delta = 12\ \text{kW}}$: delta takes 3 times as much ✓. This is why a star-delta starter starts a motor in star (less current and torque), then switches to delta.
+```
+
+## Maximum power transfer in AC
+
+In Chapter 4 a DC source with internal resistance $R_s$ gave the most power to a load $R_L = R_s$. Now the source is the Thevenin equivalent $\mathbf V_{th}$ with $\mathbf Z_{th} = R_{th} + jX_{th}$, and the load is $\mathbf Z_L = R_L + jX_L$.
+
+![An AC source with internal impedance Zth feeding a load ZL; the best load cancels the reactance and matches the resistance](fig:ec6-ac-maxpower)
+
+**Derivation.** The current is $\mathbf I = \dfrac{\mathbf V_{th}}{(R_{th} + R_L) + j(X_{th} + X_L)}$, so its size is
+
+$$I = \frac{|\mathbf V_{th}|}{\sqrt{(R_{th} + R_L)^2 + (X_{th} + X_L)^2}}$$
+
+Only the load''s **resistance** takes real power: $P = I^2R_L$.
+
+$$P = \frac{|\mathbf V_{th}|^2R_L}{(R_{th} + R_L)^2 + (X_{th} + X_L)^2}$$
+
+Choose the two load values one at a time:
+1. **The reactance.** $X_L$ appears only in the bottom, inside a square. The bottom is smallest (so $P$ largest) when that square is zero: $X_L = -X_{th}$. The load''s reactance **cancels** the source''s (an inductive source needs a capacitive load).
+2. **The resistance.** With the reactances gone, $P = \dfrac{|\mathbf V_{th}|^2R_L}{(R_{th} + R_L)^2}$, which is the DC problem of Chapter 4, so $R_L = R_{th}$.
+
+Together, $\mathbf Z_L = R_{th} - jX_{th} = \mathbf Z_{th}^*$, the **complex conjugate**. Then the current is $|\mathbf V_{th}|/(2R_{th})$ and
+
+$$P_{max} = \Big(\frac{|\mathbf V_{th}|}{2R_{th}}\Big)^2R_{th} = \frac{|\mathbf V_{th}|^2}{4R_{th}}$$
+
+**If only a pure resistance is allowed** ($X_L = 0$), we cannot cancel $X_{th}$. Set $dP/dR_L = 0$ for $P = \dfrac{|\mathbf V_{th}|^2R_L}{(R_{th} + R_L)^2 + X_{th}^2}$:
+
+$$(R_{th} + R_L)^2 + X_{th}^2 - 2R_L(R_{th} + R_L) = 0 \ \Rightarrow\ R_{th}^2 + X_{th}^2 - R_L^2 = 0 \ \Rightarrow\ R_L = \sqrt{R_{th}^2 + X_{th}^2} = |\mathbf Z_{th}|$$
 
 ```formula
 Load gets maximum power when $Z_L = Z_{th}^*$ (conjugate match): $$P_{max} = \frac{|V_{th}|^2}{4R_{th}}$$
 If only a resistive load is allowed: $R_L = |Z_{th}|$.
+At the conjugate match the efficiency is only 50 %: the source''s $R_{th}$ wastes as much as the load gets.
+```
+
+```example Best load for the lesson-1 circuit
+Lesson 1 found $\mathbf V_{th} = 8 - j4$ V and $\mathbf Z_{th} = 1.6 - j0.8\ \Omega$. Its 4 Ω load took 10 W.
+:::given $\given{\mathbf V_{th} = 8 - j4\ \text{V}}$, $\given{\mathbf Z_{th} = 1.6 - j0.8\ \Omega}$
+:::find The best load $\find{\mathbf Z_L}$ and $\find{P_{max}}$; the best pure resistance and its power
+:::step $|\mathbf V_{th}|^2 = 8^2 + 4^2$
+$64 + 16 = 80$
+:::step Conjugate match
+$\mathbf Z_L = 1.6 + j0.8\ \Omega$
+:::step $P_{max} = 80/(4\times1.6)$
+$80/6.4 = 12.5\ \text{W}$
+:::step Pure resistance: $R_L = |\mathbf Z_{th}| = \sqrt{1.6^2 + 0.8^2} = \sqrt{2.56 + 0.64}$
+$\sqrt{3.2} = 1.79\ \Omega$
+:::step Its power: bottom $= (1.6 + 1.79)^2 + 0.8^2 = 11.49 + 0.64$
+$12.13$
+:::step $P = 80\times1.79/12.13$
+$143.1/12.13 = 11.8\ \text{W}$
+:::answer $\ans{\mathbf Z_L = 1.6 + j0.8\ \Omega,\ P_{max} = 12.5\ \text{W}}$; the best pure resistance (1.79 Ω) gets 11.8 W, and the 4 Ω got 10 W. The order 12.5 > 11.8 > 10 makes sense: the conjugate load is the best possible ✓.
 ```
 
 ## Lamps in series
 
+Lamp problems test one idea: **a lamp''s rating gives its resistance**. A lamp marked "60 W, 230 V" takes 60 W when it has 230 V across it, so from $P = V^2/R$:
+
+$$R = \frac{V_{rated}^2}{P_{rated}}$$
+
+A **higher**-wattage lamp (same rated voltage) has a **lower** resistance. (We take $R$ as constant; a real filament''s resistance changes with temperature, but exam questions ignore that.)
+
+- **In parallel**, each lamp gets the full voltage, so each gives its rated power: the higher-wattage lamp is brighter.
+- **In series**, the **same current** flows in both. With the same $I$, power $I^2R$ is larger in the **larger** $R$. So the **lower**-wattage lamp glows brighter, the opposite of what most people guess.
+
+![Two lamps in series share one current, so the higher-resistance (lower-watt) lamp glows brighter; a choke drops the extra voltage without wasting power](fig:ec6-lamps)
+
 ```example 40 W and 60 W bulbs in series
-:::given
-Two bulbs rated 40 W and 60 W (same rated voltage $V$) connected in series across $V$.
-:::find
-Which is brighter, and the total power.
+:::given Two bulbs rated $\given{40\ \text{W}}$ and $\given{60\ \text{W}}$ (same rated voltage $V$) connected in series across $V$.
+:::find Which is brighter, and the total power.
 :::step Resistances $R = V^2/P$
-$R_{40} = \dfrac{V^2}{40}$, $R_{60} = \dfrac{V^2}{60}$ → $R_{40}$ is larger
+$R_{40} = \dfrac{V^2}{40}$, $R_{60} = \dfrac{V^2}{60}$, so $R_{40}$ is larger
 :::step Same current in series: power $I^2R$ is larger in the larger $R$
 40 W bulb brighter
-:::step Total power $= \dfrac{V^2}{R_{40} + R_{60}} = \dfrac{1}{1/40 + 1/60}$ W
-$24$ W
-:::answer
-**The 40 W bulb glows brighter; together they take only 24 W.**
+:::step Total power $= \dfrac{V^2}{R_{40} + R_{60}} = \dfrac{V^2}{V^2/40 + V^2/60}$; the $V^2$ cancels
+$\dfrac{1}{1/40 + 1/60}$
+:::step $\dfrac1{40} + \dfrac1{60} = \dfrac{3}{120} + \dfrac{2}{120} = \dfrac{5}{120}$
+$\dfrac{120}{5} = 24\ \text{W}$
+:::answer $\ans{\text{The 40 W bulb glows brighter; together they take only 24 W.}}$ In general $P_{total} = \dfrac{P_1P_2}{P_1 + P_2}$ for two lamps of the same rated voltage in series on that voltage. Sense check: the total is less than either rating ✓. (Split: the 40 W lamp gets $24\times\tfrac{60}{100} = 14.4$ W, the 60 W lamp 9.6 W.)
+```
+
+```example Which lamp fuses?
+A 100 W, 220 V lamp and a 25 W, 220 V lamp are connected in series across 440 V.
+:::given $\given{100\ \text{W}, 220\ \text{V}}$ and $\given{25\ \text{W}, 220\ \text{V}}$; supply $\given{440\ \text{V}}$
+:::find The voltage across each lamp
+:::step $R_{100} = 220^2/100 = 48\,400/100$
+$484\ \Omega$
+:::step $R_{25} = 48\,400/25$
+$1936\ \Omega$
+:::step $I = 440/(484 + 1936) = 440/2420$
+$0.182\ \text{A}$
+:::step $V_{100} = 0.182\times484$
+$88\ \text{V}$
+:::step $V_{25} = 0.182\times1936$
+$352\ \text{V}$
+:::answer $\ans{\text{The 25 W lamp gets 352 V (far above its 220 V) and fuses}}$; then the circuit opens and both go dark. Two equal lamps would share 440 V equally and be safe; unequal lamps share it in the ratio of their resistances.
+```
+
+**A lamp on a higher AC voltage.** To run a lamp on a supply higher than its rating, put something in series to take the extra voltage. A resistor would work but wastes power as heat. An inductor (a "choke") or a capacitor takes voltage **without** taking real power. But remember lesson 1: the lamp''s voltage and the choke''s voltage are 90° apart, so they add as arrows, not as plain numbers.
+
+```example A choke for a 100 V lamp on 230 V
+A lamp rated 100 V, 60 W is to run on 230 V, 50 Hz mains with a pure inductor in series.
+:::given Lamp $\given{100\ \text{V}, 60\ \text{W}}$; supply $\given{230\ \text{V}, 50\ \text{Hz}}$
+:::find $\find{L}$, and the power a series resistor would waste instead
+:::step Lamp current $I = P/V$
+$60/100 = 0.6\ \text{A}$
+:::step Lamp and choke voltages are at right angles: $V_L = \sqrt{230^2 - 100^2}$
+$\sqrt{52\,900 - 10\,000} = \sqrt{42\,900} = 207.1\ \text{V}$
+:::step $X_L = V_L/I$
+$207.1/0.6 = 345.2\ \Omega$
+:::step $L = X_L/(2\pi f) = 345.2/314.16$
+$1.10\ \text{H}$
+:::step With a resistor instead, it must drop $230 - 100 = 130$ V (in step with the lamp)
+$130\times0.6 = 78\ \text{W wasted}$
+:::answer $\ans{L \approx 1.10\ \text{H}}$. The choke needs 207 V, not 130 V, because its voltage is at 90° to the lamp''s; but it wastes no power, while a resistor would waste 78 W, more than the lamp itself uses.
 ```
 
 ## How the exam asks it
 
 ```remember
-- $P = VI\cos\phi$, $Q = VI\sin\phi$, $S = VI$; $S^2 = P^2 + Q^2$.
-- Only R takes real power; L and C take reactive power.
-- Three-phase: $P = \sqrt3 V_LI_L\cos\phi$.
+- $p(t) = VI\cos\phi + VI\cos(2\omega t + \theta_v + \theta_i)$: constant + double frequency; average $P = VI\cos\phi$.
+- $P = VI\cos\phi$, $Q = VI\sin\phi$, $S = VI$; $S^2 = P^2 + Q^2$; pf $= \cos\phi = P/S$.
+- Only R takes real power; L and C take reactive power ($Q_L > 0$, $Q_C < 0$).
+- Power factor correction: shunt capacitor, $Q_C = P(\tan\phi_1 - \tan\phi_2)$; $P$ unchanged.
+- Three-phase: $P = \sqrt3 V_LI_L\cos\phi$; same resistors: delta = 3 × star.
+- AC maximum power: $Z_L = Z_{th}^*$, $P_{max} = |V_{th}|^2/(4R_{th})$; resistive load only: $R_L = |Z_{th}|$.
+- Lamps: $R = V^2/P$; in series the lower-watt lamp is brighter; total $= P_1P_2/(P_1 + P_2)$.
+```
+
+```watchout
+- $\phi$ is the angle **between** voltage and current, $\theta_v - \theta_i$, not the angle of either one alone.
+- $P$ and $Q$ are at right angles: never add them to get $S$.
+- In three-phase, $\phi$ is the **phase** angle (load angle), not the angle between line voltage and line current.
+- With **peak** phasors, $P = \tfrac12V_mI_m\cos\phi$ and $P_{max} = |V_{th}|^2/(8R_{th})$: the factor of 2 is easy to lose.
 ```
 
 **Typical GATE-style question:** A load draws 10 A at 230 V with a power factor of 0.8 lagging. The real power is (A) 2300 W (B) 1840 W (C) 1380 W (D) 2875 W. Answer: (B).
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec6-power') AND cs.slug = 'main'), 'ec6-power-wave', '<svg xmlns="http://www.w3.org/2000/svg" width="760" viewBox="0 0 760 298">
+<line x1="50.0" y1="145.0" x2="580.0" y2="145.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="582.0,145.0 576.0,142.0 576.0,148.0" fill="currentColor"/>
+<line x1="50.0" y1="260.0" x2="50.0" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="50.0,20.0 47.0,26.0 53.0,26.0" fill="currentColor"/>
+<text x="580.0" y="175.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">ωt</text>
+<polygon points="155.3,145.0 155.3,146.4 156.6,147.8 157.9,149.1 159.2,150.4 160.5,151.7 161.8,152.9 163.1,154.0 164.4,155.2 165.7,156.2 167.0,157.3 168.3,158.2 169.6,159.2 170.9,160.0 172.2,160.8 173.5,161.6 174.8,162.3 176.1,162.9 177.4,163.5 178.7,164.0 180.0,164.5 181.3,164.9 182.6,165.2 183.9,165.5 185.2,165.7 186.5,165.8 187.8,165.9 189.1,165.9 190.4,165.9 191.7,165.7 193.0,165.6 194.3,165.3 195.6,165.0 196.9,164.6 198.2,164.2 199.5,163.7 200.8,163.1 202.1,162.5 203.4,161.8 204.7,161.1 206.0,160.3 207.3,159.5 208.6,158.6 209.9,157.6 211.2,156.6 212.5,155.5 213.8,154.4 215.1,153.3 216.4,152.1 217.7,150.8 219.0,149.5 220.3,148.2 221.6,146.9 222.9,145.5 222.9,145.0" stroke="#e5484d" stroke-width="0.5" fill="#e5484d" fill-opacity="0.25"/>
+<polygon points="363.3,145.0 363.3,146.4 364.6,147.8 365.9,149.1 367.2,150.4 368.5,151.7 369.8,152.9 371.1,154.0 372.4,155.2 373.7,156.2 375.0,157.3 376.3,158.2 377.6,159.2 378.9,160.0 380.2,160.8 381.5,161.6 382.8,162.3 384.1,162.9 385.4,163.5 386.7,164.0 388.0,164.5 389.3,164.9 390.6,165.2 391.9,165.5 393.2,165.7 394.5,165.8 395.8,165.9 397.1,165.9 398.4,165.9 399.7,165.7 401.0,165.6 402.3,165.3 403.6,165.0 404.9,164.6 406.2,164.2 407.5,163.7 408.8,163.1 410.1,162.5 411.4,161.8 412.7,161.1 414.0,160.3 415.3,159.5 416.6,158.6 417.9,157.6 419.2,156.6 420.5,155.5 421.8,154.4 423.1,153.3 424.4,152.1 425.7,150.8 427.0,149.5 428.3,148.2 429.6,146.9 430.9,145.5 430.9,145.0" stroke="#e5484d" stroke-width="0.5" fill="#e5484d" fill-opacity="0.25"/>
+<polyline points="50.0,40.5 54.3,40.7 58.7,41.3 63.0,42.5 67.3,44.0 71.7,46.0 76.0,48.4 80.3,51.2 84.7,54.5 89.0,58.1 93.3,62.1 97.7,66.4 102.0,71.1 106.3,76.1 110.7,81.4 115.0,86.9 119.3,92.7 123.7,98.8 128.0,105.0 132.3,111.4 136.7,117.9 141.0,124.6 145.3,131.4 149.7,138.2 154.0,145.0 158.3,151.8 162.7,158.6 167.0,165.4 171.3,172.1 175.7,178.6 180.0,185.0 184.3,191.2 188.7,197.3 193.0,203.1 197.3,208.6 201.7,213.9 206.0,218.9 210.3,223.6 214.7,227.9 219.0,231.9 223.3,235.5 227.7,238.8 232.0,241.6 236.3,244.0 240.7,246.0 245.0,247.5 249.3,248.7 253.7,249.3 258.0,249.5 262.3,249.3 266.7,248.7 271.0,247.5 275.3,246.0 279.7,244.0 284.0,241.6 288.3,238.8 292.7,235.5 297.0,231.9 301.3,227.9 305.7,223.6 310.0,218.9 314.3,213.9 318.7,208.6 323.0,203.1 327.3,197.3 331.7,191.2 336.0,185.0 340.3,178.6 344.7,172.1 349.0,165.4 353.3,158.6 357.7,151.8 362.0,145.0 366.3,138.2 370.7,131.4 375.0,124.6 379.3,117.9 383.7,111.4 388.0,105.0 392.3,98.8 396.7,92.7 401.0,86.9 405.3,81.4 409.7,76.1 414.0,71.1 418.3,66.4 422.7,62.1 427.0,58.1 431.3,54.5 435.7,51.2 440.0,48.4 444.3,46.0 448.7,44.0 453.0,42.5 457.3,41.3 461.7,40.7 466.0,40.5 470.3,40.7 474.7,41.3 479.0,42.5 483.3,44.0 487.7,46.0 492.0,48.4 496.3,51.2 500.7,54.5 505.0,58.1 509.3,62.1 513.7,66.4 518.0,71.1 522.3,76.1 526.7,81.4 531.0,86.9 535.3,92.7 539.7,98.8 544.0,105.0 548.3,111.4 552.7,117.9 557.0,124.6 561.3,131.4 565.7,138.2 570.0,145.0" fill="none" stroke="#2f6bff" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="50.0,103.2 54.3,98.5 58.7,94.1 63.0,89.9 67.3,85.9 71.7,82.1 76.0,78.6 80.3,75.5 84.7,72.6 89.0,70.0 93.3,67.7 97.7,65.8 102.0,64.2 106.3,63.0 110.7,62.1 115.0,61.5 119.3,61.4 123.7,61.5 128.0,62.1 132.3,63.0 136.7,64.2 141.0,65.8 145.3,67.7 149.7,70.0 154.0,72.6 158.3,75.5 162.7,78.6 167.0,82.1 171.3,85.9 175.7,89.9 180.0,94.1 184.3,98.5 188.7,103.2 193.0,108.0 197.3,113.0 201.7,118.1 206.0,123.4 210.3,128.7 214.7,134.1 219.0,139.5 223.3,145.0 227.7,150.5 232.0,155.9 236.3,161.3 240.7,166.6 245.0,171.9 249.3,177.0 253.7,182.0 258.0,186.8 262.3,191.5 266.7,195.9 271.0,200.1 275.3,204.1 279.7,207.9 284.0,211.4 288.3,214.5 292.7,217.4 297.0,220.0 301.3,222.3 305.7,224.2 310.0,225.8 314.3,227.0 318.7,227.9 323.0,228.5 327.3,228.6 331.7,228.5 336.0,227.9 340.3,227.0 344.7,225.8 349.0,224.2 353.3,222.3 357.7,220.0 362.0,217.4 366.3,214.5 370.7,211.4 375.0,207.9 379.3,204.1 383.7,200.1 388.0,195.9 392.3,191.5 396.7,186.8 401.0,182.0 405.3,177.0 409.7,171.9 414.0,166.6 418.3,161.3 422.7,155.9 427.0,150.5 431.3,145.0 435.7,139.5 440.0,134.1 444.3,128.7 448.7,123.4 453.0,118.1 457.3,113.0 461.7,108.0 466.0,103.2 470.3,98.5 474.7,94.1 479.0,89.9 483.3,85.9 487.7,82.1 492.0,78.6 496.3,75.5 500.7,72.6 505.0,70.0 509.3,67.7 513.7,65.8 518.0,64.2 522.3,63.0 526.7,62.1 531.0,61.5 535.3,61.4 539.7,61.5 544.0,62.1 548.3,63.0 552.7,64.2 557.0,65.8 561.3,67.7 565.7,70.0 570.0,72.6" fill="none" stroke="#d9822b" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="50.0,103.2 51.7,101.3 53.5,99.5 55.2,97.8 56.9,96.1 58.7,94.5 60.4,93.0 62.1,91.6 63.9,90.3 65.6,89.0 67.3,87.9 69.1,86.8 70.8,85.9 72.5,85.1 74.3,84.3 76.0,83.7 77.7,83.2 79.5,82.8 81.2,82.5 82.9,82.3 84.7,82.3 86.4,82.3 88.1,82.5 89.9,82.8 91.6,83.2 93.3,83.7 95.1,84.3 96.8,85.1 98.5,85.9 100.3,86.8 102.0,87.9 103.7,89.0 105.5,90.3 107.2,91.6 108.9,93.0 110.7,94.5 112.4,96.1 114.1,97.8 115.9,99.5 117.6,101.3 119.3,103.2 121.1,105.1 122.8,107.1 124.5,109.1 126.3,111.2 128.0,113.3 129.7,115.4 131.5,117.5 133.2,119.7 134.9,121.9 136.7,124.1 138.4,126.3 140.1,128.5 141.9,130.6 143.6,132.8 145.3,134.9 147.1,137.0 148.8,139.1 150.5,141.1 152.3,143.1 154.0,145.0 155.7,146.9 157.5,148.7 159.2,150.4 160.9,152.1 162.7,153.7 164.4,155.2 166.1,156.6 167.9,157.9 169.6,159.2 171.3,160.3 173.1,161.4 174.8,162.3 176.5,163.1 178.3,163.9 180.0,164.5 181.7,165.0 183.5,165.4 185.2,165.7 186.9,165.9 188.7,165.9 190.4,165.9 192.1,165.7 193.9,165.4 195.6,165.0 197.3,164.5 199.1,163.9 200.8,163.1 202.5,162.3 204.3,161.4 206.0,160.3 207.7,159.2 209.5,157.9 211.2,156.6 212.9,155.2 214.7,153.7 216.4,152.1 218.1,150.4 219.9,148.7 221.6,146.9 223.3,145.0 225.1,143.1 226.8,141.1 228.5,139.1 230.3,137.0 232.0,134.9 233.7,132.8 235.5,130.6 237.2,128.5 238.9,126.3 240.7,124.1 242.4,121.9 244.1,119.7 245.9,117.5 247.6,115.4 249.3,113.3 251.1,111.2 252.8,109.1 254.5,107.1 256.3,105.1 258.0,103.2 259.7,101.3 261.5,99.5 263.2,97.8 264.9,96.1 266.7,94.5 268.4,93.0 270.1,91.6 271.9,90.3 273.6,89.0 275.3,87.9 277.1,86.8 278.8,85.9 280.5,85.1 282.3,84.3 284.0,83.7 285.7,83.2 287.5,82.8 289.2,82.5 290.9,82.3 292.7,82.3 294.4,82.3 296.1,82.5 297.9,82.8 299.6,83.2 301.3,83.7 303.1,84.3 304.8,85.1 306.5,85.9 308.3,86.8 310.0,87.9 311.7,89.0 313.5,90.3 315.2,91.6 316.9,93.0 318.7,94.5 320.4,96.1 322.1,97.8 323.9,99.5 325.6,101.3 327.3,103.2 329.1,105.1 330.8,107.1 332.5,109.1 334.3,111.2 336.0,113.3 337.7,115.4 339.5,117.5 341.2,119.7 342.9,121.9 344.7,124.1 346.4,126.3 348.1,128.5 349.9,130.6 351.6,132.8 353.3,134.9 355.1,137.0 356.8,139.1 358.5,141.1 360.3,143.1 362.0,145.0 363.7,146.9 365.5,148.7 367.2,150.4 368.9,152.1 370.7,153.7 372.4,155.2 374.1,156.6 375.9,157.9 377.6,159.2 379.3,160.3 381.1,161.4 382.8,162.3 384.5,163.1 386.3,163.9 388.0,164.5 389.7,165.0 391.5,165.4 393.2,165.7 394.9,165.9 396.7,165.9 398.4,165.9 400.1,165.7 401.9,165.4 403.6,165.0 405.3,164.5 407.1,163.9 408.8,163.1 410.5,162.3 412.3,161.4 414.0,160.3 415.7,159.2 417.5,157.9 419.2,156.6 420.9,155.2 422.7,153.7 424.4,152.1 426.1,150.4 427.9,148.7 429.6,146.9 431.3,145.0 433.1,143.1 434.8,141.1 436.5,139.1 438.3,137.0 440.0,134.9 441.7,132.8 443.5,130.6 445.2,128.5 446.9,126.3 448.7,124.1 450.4,121.9 452.1,119.7 453.9,117.5 455.6,115.4 457.3,113.3 459.1,111.2 460.8,109.1 462.5,107.1 464.3,105.1 466.0,103.2 467.7,101.3 469.5,99.5 471.2,97.8 472.9,96.1 474.7,94.5 476.4,93.0 478.1,91.6 479.9,90.3 481.6,89.0 483.3,87.9 485.1,86.8 486.8,85.9 488.5,85.1 490.3,84.3 492.0,83.7 493.7,83.2 495.5,82.8 497.2,82.5 498.9,82.3 500.7,82.3 502.4,82.3 504.1,82.5 505.9,82.8 507.6,83.2 509.3,83.7 511.1,84.3 512.8,85.1 514.5,85.9 516.3,86.8 518.0,87.9 519.7,89.0 521.5,90.3 523.2,91.6 524.9,93.0 526.7,94.5 528.4,96.1 530.1,97.8 531.9,99.5 533.6,101.3 535.3,103.2 537.1,105.1 538.8,107.1 540.5,109.1 542.3,111.2 544.0,113.3 545.7,115.4 547.5,117.5 549.2,119.7 550.9,121.9 552.7,124.1 554.4,126.3 556.1,128.5 557.9,130.6 559.6,132.8 561.3,134.9 563.1,137.0 564.8,139.1 566.5,141.1 568.3,143.1 570.0,145.0" fill="none" stroke="#8e4ec6" stroke-width="2.8" stroke-linejoin="round"/>
+<line x1="50.0" y1="124.1" x2="570.0" y2="124.1" stroke="#1f9d55" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="594.0" y="45.7" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">v</text>
+<text x="594.0" y="66.6" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#d9822b">i (lags v by φ = 60°)</text>
+<text x="594.0" y="92.7" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">p = v·i</text>
+<text x="594.0" y="113.6" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">average P = VI cos φ</text>
+<text x="594.0" y="171.1" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">shaded: p &lt; 0,</text>
+<text x="594.0" y="187.1" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">energy goes back</text>
+<text x="594.0" y="203.1" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">to the source</text>
+<text x="258.0" y="282.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">p repeats twice for every one cycle of v</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec6-power') AND cs.slug = 'main'), 'ec6-power-rlc', '<svg xmlns="http://www.w3.org/2000/svg" width="710" viewBox="0 0 710 252">
+<text x="120.0" y="16.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">pure R (φ = 0)</text>
+<line x1="25.0" y1="111.0" x2="225.0" y2="111.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="227.0,111.0 221.0,108.0 221.0,114.0" fill="currentColor"/>
+<line x1="25.0" y1="186.0" x2="25.0" y2="28.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="25.0,26.0 22.0,32.0 28.0,32.0" fill="currentColor"/>
+<text x="225.0" y="141.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">ωt</text>
+<polyline points="25.0,42.8 26.6,42.9 28.2,43.2 29.8,43.7 31.3,44.3 32.9,45.1 34.5,46.2 36.1,47.3 37.7,48.7 39.2,50.2 40.8,52.0 42.4,53.8 44.0,55.8 45.6,58.0 47.2,60.3 48.8,62.8 50.3,65.4 51.9,68.1 53.5,70.9 55.1,73.9 56.7,76.9 58.2,80.0 59.8,83.3 61.4,86.6 63.0,89.9 64.6,93.4 66.2,96.8 67.8,100.3 69.3,103.9 70.9,107.4 72.5,111.0 74.1,114.6 75.7,118.1 77.2,121.7 78.8,125.2 80.4,128.6 82.0,132.1 83.6,135.4 85.2,138.7 86.8,142.0 88.3,145.1 89.9,148.1 91.5,151.1 93.1,153.9 94.7,156.6 96.2,159.2 97.8,161.7 99.4,164.0 101.0,166.2 102.6,168.2 104.2,170.0 105.8,171.8 107.3,173.3 108.9,174.7 110.5,175.8 112.1,176.9 113.7,177.7 115.2,178.3 116.8,178.8 118.4,179.1 120.0,179.2 121.6,179.1 123.2,178.8 124.8,178.3 126.3,177.7 127.9,176.9 129.5,175.8 131.1,174.7 132.7,173.3 134.2,171.8 135.8,170.0 137.4,168.2 139.0,166.2 140.6,164.0 142.2,161.7 143.8,159.2 145.3,156.6 146.9,153.9 148.5,151.1 150.1,148.1 151.7,145.1 153.2,142.0 154.8,138.7 156.4,135.4 158.0,132.1 159.6,128.6 161.2,125.2 162.8,121.7 164.3,118.1 165.9,114.6 167.5,111.0 169.1,107.4 170.7,103.9 172.2,100.3 173.8,96.8 175.4,93.4 177.0,89.9 178.6,86.6 180.2,83.3 181.8,80.0 183.3,76.9 184.9,73.9 186.5,70.9 188.1,68.1 189.7,65.4 191.2,62.8 192.8,60.3 194.4,58.0 196.0,55.8 197.6,53.8 199.2,52.0 200.8,50.2 202.3,48.7 203.9,47.3 205.5,46.2 207.1,45.1 208.7,44.3 210.2,43.7 211.8,43.2 213.4,42.9 215.0,42.8" fill="none" stroke="#2f6bff" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="25.0,59.9 26.6,59.9 28.2,60.1 29.8,60.5 31.3,61.0 32.9,61.6 34.5,62.4 36.1,63.3 37.7,64.3 39.2,65.4 40.8,66.7 42.4,68.1 44.0,69.6 45.6,71.3 47.2,73.0 48.8,74.8 50.3,76.8 51.9,78.8 53.5,80.9 55.1,83.1 56.7,85.4 58.2,87.8 59.8,90.2 61.4,92.7 63.0,95.2 64.6,97.8 66.2,100.4 67.8,103.0 69.3,105.7 70.9,108.3 72.5,111.0 74.1,113.7 75.7,116.3 77.2,119.0 78.8,121.6 80.4,124.2 82.0,126.8 83.6,129.3 85.2,131.8 86.8,134.2 88.3,136.6 89.9,138.9 91.5,141.1 93.1,143.2 94.7,145.2 96.2,147.2 97.8,149.0 99.4,150.7 101.0,152.4 102.6,153.9 104.2,155.3 105.8,156.6 107.3,157.7 108.9,158.7 110.5,159.6 112.1,160.4 113.7,161.0 115.2,161.5 116.8,161.9 118.4,162.1 120.0,162.1 121.6,162.1 123.2,161.9 124.8,161.5 126.3,161.0 127.9,160.4 129.5,159.6 131.1,158.7 132.7,157.7 134.2,156.6 135.8,155.3 137.4,153.9 139.0,152.4 140.6,150.7 142.2,149.0 143.8,147.2 145.3,145.2 146.9,143.2 148.5,141.1 150.1,138.9 151.7,136.6 153.2,134.2 154.8,131.8 156.4,129.3 158.0,126.8 159.6,124.2 161.2,121.6 162.8,119.0 164.3,116.3 165.9,113.7 167.5,111.0 169.1,108.3 170.7,105.7 172.2,103.0 173.8,100.4 175.4,97.8 177.0,95.2 178.6,92.7 180.2,90.2 181.8,87.8 183.3,85.4 184.9,83.1 186.5,80.9 188.1,78.8 189.7,76.8 191.2,74.8 192.8,73.0 194.4,71.3 196.0,69.6 197.6,68.1 199.2,66.7 200.8,65.4 202.3,64.3 203.9,63.3 205.5,62.4 207.1,61.6 208.7,61.0 210.2,60.5 211.8,60.1 213.4,59.9 215.0,59.9" fill="none" stroke="#d9822b" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="25.0,59.9 26.6,60.0 28.2,60.4 29.8,61.1 31.3,62.1 32.9,63.3 34.5,64.7 36.1,66.4 37.7,68.3 39.2,70.4 40.8,72.6 42.4,75.0 44.0,77.5 45.6,80.1 47.2,82.8 48.8,85.4 50.3,88.1 51.9,90.7 53.5,93.3 55.1,95.8 56.7,98.2 58.2,100.5 59.8,102.5 61.4,104.4 63.0,106.1 64.6,107.6 66.2,108.8 67.8,109.7 69.3,110.4 70.9,110.9 72.5,111.0 74.1,110.9 75.7,110.4 77.2,109.7 78.8,108.8 80.4,107.6 82.0,106.1 83.6,104.4 85.2,102.5 86.8,100.5 88.3,98.2 89.9,95.8 91.5,93.3 93.1,90.7 94.7,88.1 96.2,85.4 97.8,82.8 99.4,80.1 101.0,77.5 102.6,75.0 104.2,72.6 105.8,70.4 107.3,68.3 108.9,66.4 110.5,64.7 112.1,63.3 113.7,62.1 115.2,61.1 116.8,60.4 118.4,60.0 120.0,59.9 121.6,60.0 123.2,60.4 124.8,61.1 126.3,62.1 127.9,63.3 129.5,64.7 131.1,66.4 132.7,68.3 134.2,70.4 135.8,72.6 137.4,75.0 139.0,77.5 140.6,80.1 142.2,82.8 143.8,85.4 145.3,88.1 146.9,90.7 148.5,93.3 150.1,95.8 151.7,98.2 153.2,100.5 154.8,102.5 156.4,104.4 158.0,106.1 159.6,107.6 161.2,108.8 162.8,109.7 164.3,110.4 165.9,110.9 167.5,111.0 169.1,110.9 170.7,110.4 172.2,109.7 173.8,108.8 175.4,107.6 177.0,106.1 178.6,104.4 180.2,102.5 181.8,100.5 183.3,98.2 184.9,95.8 186.5,93.3 188.1,90.7 189.7,88.1 191.2,85.4 192.8,82.8 194.4,80.1 196.0,77.5 197.6,75.0 199.2,72.6 200.8,70.4 202.3,68.3 203.9,66.4 205.5,64.7 207.1,63.3 208.7,62.1 210.2,61.1 211.8,60.4 213.4,60.0 215.0,59.9" fill="none" stroke="#8e4ec6" stroke-width="2.6" stroke-linejoin="round"/>
+<line x1="25.0" y1="85.4" x2="215.0" y2="85.4" stroke="#1f9d55" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="120.0" y="212.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">average = VI</text>
+<text x="355.0" y="16.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">pure L (φ = 90°, i lags)</text>
+<line x1="260.0" y1="111.0" x2="460.0" y2="111.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="462.0,111.0 456.0,108.0 456.0,114.0" fill="currentColor"/>
+<line x1="260.0" y1="186.0" x2="260.0" y2="28.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="260.0,26.0 257.0,32.0 263.0,32.0" fill="currentColor"/>
+<text x="460.0" y="141.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">ωt</text>
+<polyline points="260.0,42.8 261.6,42.9 263.2,43.2 264.8,43.7 266.3,44.3 267.9,45.1 269.5,46.2 271.1,47.3 272.7,48.7 274.2,50.2 275.8,52.0 277.4,53.8 279.0,55.8 280.6,58.0 282.2,60.3 283.8,62.8 285.3,65.4 286.9,68.1 288.5,70.9 290.1,73.9 291.7,76.9 293.2,80.0 294.8,83.3 296.4,86.6 298.0,89.9 299.6,93.4 301.2,96.8 302.8,100.3 304.3,103.9 305.9,107.4 307.5,111.0 309.1,114.6 310.7,118.1 312.2,121.7 313.8,125.2 315.4,128.6 317.0,132.1 318.6,135.4 320.2,138.7 321.8,142.0 323.3,145.1 324.9,148.1 326.5,151.1 328.1,153.9 329.7,156.6 331.2,159.2 332.8,161.7 334.4,164.0 336.0,166.2 337.6,168.2 339.2,170.0 340.8,171.8 342.3,173.3 343.9,174.7 345.5,175.8 347.1,176.9 348.7,177.7 350.2,178.3 351.8,178.8 353.4,179.1 355.0,179.2 356.6,179.1 358.2,178.8 359.8,178.3 361.3,177.7 362.9,176.9 364.5,175.8 366.1,174.7 367.7,173.3 369.2,171.8 370.8,170.0 372.4,168.2 374.0,166.2 375.6,164.0 377.2,161.7 378.8,159.2 380.3,156.6 381.9,153.9 383.5,151.1 385.1,148.1 386.7,145.1 388.2,142.0 389.8,138.7 391.4,135.4 393.0,132.1 394.6,128.6 396.2,125.2 397.8,121.7 399.3,118.1 400.9,114.6 402.5,111.0 404.1,107.4 405.7,103.9 407.2,100.3 408.8,96.8 410.4,93.4 412.0,89.9 413.6,86.6 415.2,83.3 416.8,80.0 418.3,76.9 419.9,73.9 421.5,70.9 423.1,68.1 424.7,65.4 426.2,62.8 427.8,60.3 429.4,58.0 431.0,55.8 432.6,53.8 434.2,52.0 435.8,50.2 437.3,48.7 438.9,47.3 440.5,46.2 442.1,45.1 443.7,44.3 445.2,43.7 446.8,43.2 448.4,42.9 450.0,42.8" fill="none" stroke="#2f6bff" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="260.0,111.0 261.6,108.3 263.2,105.7 264.8,103.0 266.3,100.4 267.9,97.8 269.5,95.2 271.1,92.7 272.7,90.2 274.2,87.8 275.8,85.4 277.4,83.1 279.0,80.9 280.6,78.8 282.2,76.8 283.8,74.8 285.3,73.0 286.9,71.3 288.5,69.6 290.1,68.1 291.7,66.7 293.2,65.4 294.8,64.3 296.4,63.3 298.0,62.4 299.6,61.6 301.2,61.0 302.8,60.5 304.3,60.1 305.9,59.9 307.5,59.9 309.1,59.9 310.7,60.1 312.2,60.5 313.8,61.0 315.4,61.6 317.0,62.4 318.6,63.3 320.2,64.3 321.8,65.4 323.3,66.7 324.9,68.1 326.5,69.6 328.1,71.3 329.7,73.0 331.2,74.8 332.8,76.8 334.4,78.8 336.0,80.9 337.6,83.1 339.2,85.4 340.8,87.8 342.3,90.2 343.9,92.7 345.5,95.2 347.1,97.8 348.7,100.4 350.2,103.0 351.8,105.7 353.4,108.3 355.0,111.0 356.6,113.7 358.2,116.3 359.8,119.0 361.3,121.6 362.9,124.2 364.5,126.8 366.1,129.3 367.7,131.8 369.2,134.2 370.8,136.6 372.4,138.9 374.0,141.1 375.6,143.2 377.2,145.2 378.8,147.2 380.3,149.0 381.9,150.7 383.5,152.4 385.1,153.9 386.7,155.3 388.2,156.6 389.8,157.7 391.4,158.7 393.0,159.6 394.6,160.4 396.2,161.0 397.8,161.5 399.3,161.9 400.9,162.1 402.5,162.1 404.1,162.1 405.7,161.9 407.2,161.5 408.8,161.0 410.4,160.4 412.0,159.6 413.6,158.7 415.2,157.7 416.8,156.6 418.3,155.3 419.9,153.9 421.5,152.4 423.1,150.7 424.7,149.0 426.2,147.2 427.8,145.2 429.4,143.2 431.0,141.1 432.6,138.9 434.2,136.6 435.8,134.2 437.3,131.8 438.9,129.3 440.5,126.8 442.1,124.2 443.7,121.6 445.2,119.0 446.8,116.3 448.4,113.7 450.0,111.0" fill="none" stroke="#d9822b" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="260.0,111.0 261.6,108.3 263.2,105.7 264.8,103.1 266.3,100.6 267.9,98.2 269.5,96.0 271.1,93.9 272.7,92.0 274.2,90.3 275.8,88.9 277.4,87.6 279.0,86.7 280.6,86.0 282.2,85.6 283.8,85.4 285.3,85.6 286.9,86.0 288.5,86.7 290.1,87.6 291.7,88.9 293.2,90.3 294.8,92.0 296.4,93.9 298.0,96.0 299.6,98.2 301.2,100.6 302.8,103.1 304.3,105.7 305.9,108.3 307.5,111.0 309.1,113.7 310.7,116.3 312.2,118.9 313.8,121.4 315.4,123.8 317.0,126.0 318.6,128.1 320.2,130.0 321.8,131.7 323.3,133.1 324.9,134.4 326.5,135.3 328.1,136.0 329.7,136.4 331.2,136.6 332.8,136.4 334.4,136.0 336.0,135.3 337.6,134.4 339.2,133.1 340.8,131.7 342.3,130.0 343.9,128.1 345.5,126.0 347.1,123.8 348.7,121.4 350.2,118.9 351.8,116.3 353.4,113.7 355.0,111.0 356.6,108.3 358.2,105.7 359.8,103.1 361.3,100.6 362.9,98.2 364.5,96.0 366.1,93.9 367.7,92.0 369.2,90.3 370.8,88.9 372.4,87.6 374.0,86.7 375.6,86.0 377.2,85.6 378.8,85.4 380.3,85.6 381.9,86.0 383.5,86.7 385.1,87.6 386.7,88.9 388.2,90.3 389.8,92.0 391.4,93.9 393.0,96.0 394.6,98.2 396.2,100.6 397.8,103.1 399.3,105.7 400.9,108.3 402.5,111.0 404.1,113.7 405.7,116.3 407.2,118.9 408.8,121.4 410.4,123.8 412.0,126.0 413.6,128.1 415.2,130.0 416.8,131.7 418.3,133.1 419.9,134.4 421.5,135.3 423.1,136.0 424.7,136.4 426.2,136.6 427.8,136.4 429.4,136.0 431.0,135.3 432.6,134.4 434.2,133.1 435.8,131.7 437.3,130.0 438.9,128.1 440.5,126.0 442.1,123.8 443.7,121.4 445.2,118.9 446.8,116.3 448.4,113.7 450.0,111.0" fill="none" stroke="#8e4ec6" stroke-width="2.6" stroke-linejoin="round"/>
+<line x1="260.0" y1="111.0" x2="450.0" y2="111.0" stroke="#1f9d55" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="355.0" y="212.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">average = 0</text>
+<text x="590.0" y="16.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">pure C (φ = −90°, i leads)</text>
+<line x1="495.0" y1="111.0" x2="695.0" y2="111.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="697.0,111.0 691.0,108.0 691.0,114.0" fill="currentColor"/>
+<line x1="495.0" y1="186.0" x2="495.0" y2="28.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="495.0,26.0 492.0,32.0 498.0,32.0" fill="currentColor"/>
+<text x="695.0" y="141.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">ωt</text>
+<polyline points="495.0,42.8 496.6,42.9 498.2,43.2 499.8,43.7 501.3,44.3 502.9,45.1 504.5,46.2 506.1,47.3 507.7,48.7 509.2,50.2 510.8,52.0 512.4,53.8 514.0,55.8 515.6,58.0 517.2,60.3 518.8,62.8 520.3,65.4 521.9,68.1 523.5,70.9 525.1,73.9 526.7,76.9 528.2,80.0 529.8,83.3 531.4,86.6 533.0,89.9 534.6,93.4 536.2,96.8 537.8,100.3 539.3,103.9 540.9,107.4 542.5,111.0 544.1,114.6 545.7,118.1 547.2,121.7 548.8,125.2 550.4,128.6 552.0,132.1 553.6,135.4 555.2,138.7 556.8,142.0 558.3,145.1 559.9,148.1 561.5,151.1 563.1,153.9 564.7,156.6 566.2,159.2 567.8,161.7 569.4,164.0 571.0,166.2 572.6,168.2 574.2,170.0 575.8,171.8 577.3,173.3 578.9,174.7 580.5,175.8 582.1,176.9 583.7,177.7 585.2,178.3 586.8,178.8 588.4,179.1 590.0,179.2 591.6,179.1 593.2,178.8 594.8,178.3 596.3,177.7 597.9,176.9 599.5,175.8 601.1,174.7 602.7,173.3 604.2,171.8 605.8,170.0 607.4,168.2 609.0,166.2 610.6,164.0 612.2,161.7 613.8,159.2 615.3,156.6 616.9,153.9 618.5,151.1 620.1,148.1 621.7,145.1 623.2,142.0 624.8,138.7 626.4,135.4 628.0,132.1 629.6,128.6 631.2,125.2 632.8,121.7 634.3,118.1 635.9,114.6 637.5,111.0 639.1,107.4 640.7,103.9 642.2,100.3 643.8,96.8 645.4,93.4 647.0,89.9 648.6,86.6 650.2,83.3 651.8,80.0 653.3,76.9 654.9,73.9 656.5,70.9 658.1,68.1 659.7,65.4 661.2,62.8 662.8,60.3 664.4,58.0 666.0,55.8 667.6,53.8 669.2,52.0 670.8,50.2 672.3,48.7 673.9,47.3 675.5,46.2 677.1,45.1 678.7,44.3 680.2,43.7 681.8,43.2 683.4,42.9 685.0,42.8" fill="none" stroke="#2f6bff" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="495.0,111.0 496.6,113.7 498.2,116.3 499.8,119.0 501.3,121.6 502.9,124.2 504.5,126.8 506.1,129.3 507.7,131.8 509.2,134.2 510.8,136.6 512.4,138.9 514.0,141.1 515.6,143.2 517.2,145.2 518.8,147.2 520.3,149.0 521.9,150.7 523.5,152.4 525.1,153.9 526.7,155.3 528.2,156.6 529.8,157.7 531.4,158.7 533.0,159.6 534.6,160.4 536.2,161.0 537.8,161.5 539.3,161.9 540.9,162.1 542.5,162.1 544.1,162.1 545.7,161.9 547.2,161.5 548.8,161.0 550.4,160.4 552.0,159.6 553.6,158.7 555.2,157.7 556.8,156.6 558.3,155.3 559.9,153.9 561.5,152.4 563.1,150.7 564.7,149.0 566.2,147.2 567.8,145.2 569.4,143.2 571.0,141.1 572.6,138.9 574.2,136.6 575.8,134.2 577.3,131.8 578.9,129.3 580.5,126.8 582.1,124.2 583.7,121.6 585.2,119.0 586.8,116.3 588.4,113.7 590.0,111.0 591.6,108.3 593.2,105.7 594.8,103.0 596.3,100.4 597.9,97.8 599.5,95.2 601.1,92.7 602.7,90.2 604.2,87.8 605.8,85.4 607.4,83.1 609.0,80.9 610.6,78.8 612.2,76.8 613.8,74.8 615.3,73.0 616.9,71.3 618.5,69.6 620.1,68.1 621.7,66.7 623.2,65.4 624.8,64.3 626.4,63.3 628.0,62.4 629.6,61.6 631.2,61.0 632.8,60.5 634.3,60.1 635.9,59.9 637.5,59.9 639.1,59.9 640.7,60.1 642.2,60.5 643.8,61.0 645.4,61.6 647.0,62.4 648.6,63.3 650.2,64.3 651.8,65.4 653.3,66.7 654.9,68.1 656.5,69.6 658.1,71.3 659.7,73.0 661.2,74.8 662.8,76.8 664.4,78.8 666.0,80.9 667.6,83.1 669.2,85.4 670.8,87.8 672.3,90.2 673.9,92.7 675.5,95.2 677.1,97.8 678.7,100.4 680.2,103.0 681.8,105.7 683.4,108.3 685.0,111.0" fill="none" stroke="#d9822b" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="495.0,111.0 496.6,113.7 498.2,116.3 499.8,118.9 501.3,121.4 502.9,123.8 504.5,126.0 506.1,128.1 507.7,130.0 509.2,131.7 510.8,133.1 512.4,134.4 514.0,135.3 515.6,136.0 517.2,136.4 518.8,136.6 520.3,136.4 521.9,136.0 523.5,135.3 525.1,134.4 526.7,133.1 528.2,131.7 529.8,130.0 531.4,128.1 533.0,126.0 534.6,123.8 536.2,121.4 537.8,118.9 539.3,116.3 540.9,113.7 542.5,111.0 544.1,108.3 545.7,105.7 547.2,103.1 548.8,100.6 550.4,98.2 552.0,96.0 553.6,93.9 555.2,92.0 556.8,90.3 558.3,88.9 559.9,87.6 561.5,86.7 563.1,86.0 564.7,85.6 566.2,85.4 567.8,85.6 569.4,86.0 571.0,86.7 572.6,87.6 574.2,88.9 575.8,90.3 577.3,92.0 578.9,93.9 580.5,96.0 582.1,98.2 583.7,100.6 585.2,103.1 586.8,105.7 588.4,108.3 590.0,111.0 591.6,113.7 593.2,116.3 594.8,118.9 596.3,121.4 597.9,123.8 599.5,126.0 601.1,128.1 602.7,130.0 604.2,131.7 605.8,133.1 607.4,134.4 609.0,135.3 610.6,136.0 612.2,136.4 613.8,136.6 615.3,136.4 616.9,136.0 618.5,135.3 620.1,134.4 621.7,133.1 623.2,131.7 624.8,130.0 626.4,128.1 628.0,126.0 629.6,123.8 631.2,121.4 632.8,118.9 634.3,116.3 635.9,113.7 637.5,111.0 639.1,108.3 640.7,105.7 642.2,103.1 643.8,100.6 645.4,98.2 647.0,96.0 648.6,93.9 650.2,92.0 651.8,90.3 653.3,88.9 654.9,87.6 656.5,86.7 658.1,86.0 659.7,85.6 661.2,85.4 662.8,85.6 664.4,86.0 666.0,86.7 667.6,87.6 669.2,88.9 670.8,90.3 672.3,92.0 673.9,93.9 675.5,96.0 677.1,98.2 678.7,100.6 680.2,103.1 681.8,105.7 683.4,108.3 685.0,111.0" fill="none" stroke="#8e4ec6" stroke-width="2.6" stroke-linejoin="round"/>
+<line x1="495.0" y1="111.0" x2="685.0" y2="111.0" stroke="#1f9d55" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="590.0" y="212.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">average = 0</text>
+<text x="352.0" y="238.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">blue v, orange i, purple p = v·i; dashed green = average power</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec6-power') AND cs.slug = 'main'), 'ec6-current-split', '<svg xmlns="http://www.w3.org/2000/svg" width="640" viewBox="0 0 640 275">
+<line x1="70.0" y1="70.0" x2="391.0" y2="70.0" stroke="#2f6bff" stroke-width="2.4"/><polygon points="400.0,70.0 391.0,74.0 391.0,66.0" fill="#2f6bff"/>
+<text x="404.0" y="70.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">V (reference)</text>
+<line x1="70.0" y1="70.0" x2="231.6" y2="205.6" stroke="#e5484d" stroke-width="2.6"/><polygon points="238.5,211.4 229.0,208.7 234.2,202.5" fill="#e5484d"/>
+<text x="246.5" y="217.4" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">I</text>
+<line x1="238.5" y1="211.4" x2="238.5" y2="70.0" stroke="#8a8f98" stroke-width="1.2" stroke-dasharray="4 3"/>
+<line x1="70.0" y1="74.0" x2="229.5" y2="74.0" stroke="#1f9d55" stroke-width="3.0"/><polygon points="238.5,74.0 229.5,78.0 229.5,70.0" fill="#1f9d55"/>
+<text x="154.3" y="58.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">I cos φ: in step with V (working part)</text>
+<line x1="256.5" y1="70.0" x2="256.5" y2="202.4" stroke="#d9822b" stroke-width="3.0"/><polygon points="256.5,211.4 252.5,202.4 260.6,202.4" fill="#d9822b"/>
+<text x="264.5" y="140.7" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#d9822b">I sin φ: 90° behind V</text>
+<text x="264.5" y="156.7" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#d9822b">(reactive part)</text>
+<path d="M 108.3 102.1 A 50 50 0 0 0 120.0 70.0" stroke="currentColor" stroke-width="1.3" fill="none"/>
+<text x="128.0" y="88.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">φ</text>
+<text x="300.0" y="236.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Multiply each part by V:</text>
+<text x="300.0" y="256.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">P = VI cos φ (W);  Q = VI sin φ (VAR);  S = VI (VA)</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec6-power') AND cs.slug = 'main'), 'ec6-triangle', '<svg xmlns="http://www.w3.org/2000/svg" width="680" viewBox="0 0 680 230">
 <polygon points="80,200 300,200 300,70" stroke="currentColor" fill="#2f6bff" fill-opacity="0.08" stroke-width="2"/>
 <text x="190.0" y="218.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">R (ohms)</text>
@@ -12600,7 +13547,132 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="530.0" y="140.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">R → P (W), X → Q (VAR), Z → S (VA)</text>
 <text x="530.0" y="162.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">the same shape is the power triangle</text>
 </svg>
-', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec6-power') AND cs.slug = 'main'), 'ec6-pf-correction', '<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 305">
+<polygon points="60.0,275.0 360.0,275.0 360.0,55.0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.06"/>
+<polygon points="60.0,275.0 360.0,275.0 360.0,195.1" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.12"/>
+<text x="210.0" y="291.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">P (unchanged)</text>
+<line x1="386.0" y1="195.1" x2="386.0" y2="64.0" stroke="#0f9d9a" stroke-width="2.4"/><polygon points="386.0,55.0 390.1,64.0 381.9,64.0" fill="#0f9d9a"/>
+<text x="394.0" y="125.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#0f9d9a">QC = P(tan φ1 − tan φ2)</text>
+<text x="394.0" y="141.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#0f9d9a">supplied by the capacitor</text>
+<text x="370.0" y="235.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">Q2</text>
+<text x="352.0" y="116.6" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#e5484d">Q1</text>
+<text x="190.0" y="143.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#e5484d">S1 (before)</text>
+<text x="250.0" y="237.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">S2 (after)</text>
+<path d="M 130.0 275.0 A 70 70 0 0 0 116.4 233.6" stroke="#e5484d" stroke-width="1.3" fill="none"/>
+<path d="M 110.0 275.0 A 50 50 0 0 0 108.3 262.1" stroke="#1f9d55" stroke-width="1.3" fill="none"/>
+<text x="136.0" y="241.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">φ1</text>
+<text x="116.0" y="265.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">φ2</text>
+<text x="360.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Same P, smaller Q, so smaller S and a smaller line current</text>
+</svg>
+', 5) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec6-power') AND cs.slug = 'main'), 'ec6-star-vl', '<svg xmlns="http://www.w3.org/2000/svg" width="800" viewBox="0 0 800 300">
+<line x1="200.0" y1="170.0" x2="311.0" y2="170.0" stroke="#2f6bff" stroke-width="2.4"/><polygon points="320.0,170.0 311.0,174.1 311.0,165.9" fill="#2f6bff"/>
+<text x="326.0" y="184.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">VAN</text>
+<line x1="200.0" y1="170.0" x2="144.5" y2="266.1" stroke="#2f6bff" stroke-width="2.4"/><polygon points="140.0,273.9 141.0,264.1 148.0,268.2" fill="#2f6bff"/>
+<text x="134.0" y="281.9" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">VBN</text>
+<line x1="200.0" y1="170.0" x2="144.5" y2="73.9" stroke="#8a8f98" stroke-width="1.6"/><polygon points="140.0,66.1 148.0,71.8 141.0,75.9" fill="#8a8f98"/>
+<text x="134.0" y="60.1" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">VCN</text>
+<line x1="200.0" y1="170.0" x2="255.5" y2="73.9" stroke="#d9822b" stroke-width="2.0" stroke-dasharray="6 4"/><polygon points="260.0,66.1 259.0,75.9 252.0,71.8" fill="#d9822b"/>
+<text x="252.0" y="60.1" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#d9822b">−VBN</text>
+<line x1="320.0" y1="170.0" x2="380.0" y2="66.1" stroke="#d9822b" stroke-width="1.2" stroke-dasharray="4 3"/>
+<line x1="260.0" y1="66.1" x2="380.0" y2="66.1" stroke="#8a8f98" stroke-width="1.0" stroke-dasharray="4 3"/>
+<line x1="200.0" y1="170.0" x2="372.2" y2="70.6" stroke="#e5484d" stroke-width="2.8"/><polygon points="380.0,66.1 374.2,74.1 370.2,67.1" fill="#e5484d"/>
+<text x="388.0" y="62.1" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">VAB = VAN − VBN</text>
+<path d="M 240.0 170.0 A 40 40 0 0 0 234.6 150.0" stroke="currentColor" stroke-width="1.3" fill="none"/>
+<text x="246.0" y="158.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">30°</text>
+<path d="M 222.5 157.0 A 26 26 0 0 0 213.0 147.5" stroke="currentColor" stroke-width="1.3" fill="none"/>
+<text x="218.0" y="134.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">30°</text>
+<text x="560.0" y="60.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">Each phase arrow has length Vph.</text>
+<text x="560.0" y="80.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">−VBN is 60° from VAN.</text>
+<text x="560.0" y="100.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">Each adds Vph cos 30° along</text>
+<text x="560.0" y="120.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">the red diagonal:</text>
+<text x="560.0" y="146.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="600">VL = 2 Vph cos 30° = √3 Vph</text>
+<text x="560.0" y="176.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">VAB leads VAN by 30°.</text>
+</svg>
+', 6) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec6-power') AND cs.slug = 'main'), 'ec6-ac-maxpower', '<svg xmlns="http://www.w3.org/2000/svg" width="720" viewBox="0 0 720 230">
+<circle cx="60.0" cy="120.0" r="18.0" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M 51.0 120.0 q 4.5 -8 9 0 t 9 0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="30.0" y="120.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">Vth</text>
+<line x1="60.0" y1="60.0" x2="60.0" y2="102.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="60.0" y1="138.0" x2="60.0" y2="180.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="60.0" y1="60.0" x2="110.0" y2="60.0" stroke="currentColor" stroke-width="1.6"/>
+<rect x="110.0" y="44.0" width="140.0" height="32.0" rx="6" stroke="#d9822b" stroke-width="1.6" fill="none"/>
+<text x="180.0" y="60.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Rth + jXth</text>
+<line x1="250.0" y1="60.0" x2="330.0" y2="60.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="60.0" y1="180.0" x2="330.0" y2="180.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="330.0" cy="60.0" r="3.5" fill="currentColor"/>
+<circle cx="330.0" cy="180.0" r="3.5" fill="currentColor"/>
+<rect x="90.0" y="30.0" width="190.0" height="170.0" rx="8" stroke="#8a8f98" stroke-width="1.6" fill="none" stroke-dasharray="5 4"/>
+<text x="185.0" y="215.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">the rest of the circuit (Thevenin)</text>
+<line x1="330.0" y1="60.0" x2="400.0" y2="60.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="330.0" y1="180.0" x2="400.0" y2="180.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="400.0" y1="60.0" x2="400.0" y2="98.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="400.0" y1="142.0" x2="400.0" y2="180.0" stroke="currentColor" stroke-width="1.6"/>
+<rect x="355.0" y="98.0" width="90.0" height="44.0" rx="6" stroke="#1f9d55" stroke-width="1.6" fill="none"/>
+<text x="400.0" y="120.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">RL + jXL</text>
+<text x="400.0" y="215.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">load</text>
+<line x1="290.0" y1="48.0" x2="313.0" y2="48.0" stroke="#e5484d" stroke-width="1.8"/><polygon points="320.0,48.0 313.0,51.1 313.0,44.9" fill="#e5484d"/>
+<text x="305.0" y="34.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">I</text>
+<text x="480.0" y="60.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="600">Step 1: cancel the reactance</text>
+<text x="480.0" y="78.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">XL = −Xth  (smallest bottom)</text>
+<text x="480.0" y="110.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="600">Step 2: match the resistance</text>
+<text x="480.0" y="128.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">RL = Rth  (the DC result)</text>
+<text x="480.0" y="162.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="600">ZL = Zth*  (conjugate)</text>
+<text x="480.0" y="182.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">Pmax = |Vth|² / (4 Rth)</text>
+</svg>
+', 7) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec6-power') AND cs.slug = 'main'), 'ec6-lamps', '<svg xmlns="http://www.w3.org/2000/svg" width="770" viewBox="0 0 770 225">
+<text x="170.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">40 W and 60 W lamps in series</text>
+<circle cx="40.0" cy="115.0" r="18.0" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M 31.0 115.0 q 4.5 -8 9 0 t 9 0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="14.0" y="115.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">V</text>
+<line x1="40.0" y1="60.0" x2="40.0" y2="97.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="40.0" y1="133.0" x2="40.0" y2="170.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="40.0" y1="60.0" x2="110.0" y2="60.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="130.0" cy="60.0" r="26.0" stroke="#d9822b" stroke-width="0.5" fill="#d9822b" fill-opacity="0.22"/>
+<circle cx="130.0" cy="60.0" r="14.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<line x1="120.2" y1="50.2" x2="139.8" y2="69.8" stroke="currentColor" stroke-width="1.4"/>
+<line x1="120.2" y1="69.8" x2="139.8" y2="50.2" stroke="currentColor" stroke-width="1.4"/>
+<line x1="144.0" y1="60.0" x2="220.0" y2="60.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="240.0" cy="60.0" r="18.0" stroke="#d9822b" stroke-width="0.5" fill="#d9822b" fill-opacity="0.22"/>
+<circle cx="240.0" cy="60.0" r="14.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<line x1="230.2" y1="50.2" x2="249.8" y2="69.8" stroke="currentColor" stroke-width="1.4"/>
+<line x1="230.2" y1="69.8" x2="249.8" y2="50.2" stroke="currentColor" stroke-width="1.4"/>
+<line x1="254.0" y1="60.0" x2="300.0" y2="60.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="300.0" y1="60.0" x2="300.0" y2="170.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="40.0" y1="170.0" x2="300.0" y2="170.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="130.0" y="96.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">40 W: R = V²/40</text>
+<text x="130.0" y="111.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">(larger R) brighter</text>
+<text x="240.0" y="96.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">60 W: R = V²/60</text>
+<text x="240.0" y="111.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(smaller R) dimmer</text>
+<text x="170.0" y="192.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">same current I in both, so P = I²R is bigger in the bigger R</text>
+<text x="170.0" y="210.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">total = 40×60/(40+60) = 24 W</text>
+<text x="530.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">100 V, 60 W lamp + choke on 230 V</text>
+<circle cx="400.0" cy="115.0" r="18.0" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M 391.0 115.0 q 4.5 -8 9 0 t 9 0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="376.0" y="115.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">230 V</text>
+<line x1="400.0" y1="60.0" x2="400.0" y2="97.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="400.0" y1="133.0" x2="400.0" y2="170.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="400.0" y1="60.0" x2="450.0" y2="60.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="464.0" cy="60.0" r="20.0" stroke="#d9822b" stroke-width="0.5" fill="#d9822b" fill-opacity="0.22"/>
+<circle cx="464.0" cy="60.0" r="14.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<line x1="454.2" y1="50.2" x2="473.8" y2="69.8" stroke="currentColor" stroke-width="1.4"/>
+<line x1="454.2" y1="69.8" x2="473.8" y2="50.2" stroke="currentColor" stroke-width="1.4"/>
+<line x1="478.0" y1="60.0" x2="510.0" y2="60.0" stroke="currentColor" stroke-width="1.6"/>
+<path d="M 510.0 60.0 a 7.5 7.5 0 0 1 15.0 0 a 7.5 7.5 0 0 1 15.0 0 a 7.5 7.5 0 0 1 15.0 0 a 7.5 7.5 0 0 1 15.0 0 " stroke="currentColor" stroke-width="1.6" fill="none"/>
+<line x1="570.0" y1="60.0" x2="590.0" y2="60.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="590.0" y1="60.0" x2="590.0" y2="170.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="400.0" y1="170.0" x2="590.0" y2="170.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="464.0" y="90.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">100 V</text>
+<text x="540.0" y="90.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">207 V</text>
+<line x1="620.0" y1="175.0" x2="671.0" y2="175.0" stroke="#d9822b" stroke-width="2.4"/><polygon points="680.0,175.0 671.0,179.1 671.0,170.9" fill="#d9822b"/>
+<text x="650.0" y="189.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">100 (lamp)</text>
+<line x1="680.0" y1="175.0" x2="680.0" y2="60.0" stroke="#8e4ec6" stroke-width="2.4"/><polygon points="680.0,51.0 684.0,60.0 676.0,60.0" fill="#8e4ec6"/>
+<text x="686.0" y="115.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">207 (choke)</text>
+<line x1="620.0" y1="175.0" x2="676.1" y2="59.1" stroke="#e5484d" stroke-width="2.4"/><polygon points="680.0,51.0 679.7,60.9 672.4,57.3" fill="#e5484d"/>
+<text x="640.0" y="95.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#e5484d">230</text>
+<text x="500.0" y="210.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">√(230² − 100²) = 207 V, not 130 V</text>
+</svg>
+', 8) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec7-series'), 1, 'Series resonance', 'Push a swing at just the right rhythm and it goes higher and higher. A circuit with L and C has a rhythm of its own too. At one frequency the inductor''s push and the capacitor''s push cancel exactly, only R is left, and the current is as large as it can be. That is resonance, and it is how a radio picks one station out of many.
 
 ## Series RLC circuit

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" viewBox="0 0 720 230">
+<circle cx="60.0" cy="120.0" r="18.0" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M 51.0 120.0 q 4.5 -8 9 0 t 9 0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="30.0" y="120.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">Vth</text>
+<line x1="60.0" y1="60.0" x2="60.0" y2="102.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="60.0" y1="138.0" x2="60.0" y2="180.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="60.0" y1="60.0" x2="110.0" y2="60.0" stroke="currentColor" stroke-width="1.6"/>
+<rect x="110.0" y="44.0" width="140.0" height="32.0" rx="6" stroke="#d9822b" stroke-width="1.6" fill="none"/>
+<text x="180.0" y="60.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Rth + jXth</text>
+<line x1="250.0" y1="60.0" x2="330.0" y2="60.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="60.0" y1="180.0" x2="330.0" y2="180.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="330.0" cy="60.0" r="3.5" fill="currentColor"/>
+<circle cx="330.0" cy="180.0" r="3.5" fill="currentColor"/>
+<rect x="90.0" y="30.0" width="190.0" height="170.0" rx="8" stroke="#8a8f98" stroke-width="1.6" fill="none" stroke-dasharray="5 4"/>
+<text x="185.0" y="215.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">the rest of the circuit (Thevenin)</text>
+<line x1="330.0" y1="60.0" x2="400.0" y2="60.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="330.0" y1="180.0" x2="400.0" y2="180.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="400.0" y1="60.0" x2="400.0" y2="98.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="400.0" y1="142.0" x2="400.0" y2="180.0" stroke="currentColor" stroke-width="1.6"/>
+<rect x="355.0" y="98.0" width="90.0" height="44.0" rx="6" stroke="#1f9d55" stroke-width="1.6" fill="none"/>
+<text x="400.0" y="120.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">RL + jXL</text>
+<text x="400.0" y="215.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">load</text>
+<line x1="290.0" y1="48.0" x2="313.0" y2="48.0" stroke="#e5484d" stroke-width="1.8"/><polygon points="320.0,48.0 313.0,51.1 313.0,44.9" fill="#e5484d"/>
+<text x="305.0" y="34.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">I</text>
+<text x="480.0" y="60.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="600">Step 1: cancel the reactance</text>
+<text x="480.0" y="78.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">XL = −Xth  (smallest bottom)</text>
+<text x="480.0" y="110.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="600">Step 2: match the resistance</text>
+<text x="480.0" y="128.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">RL = Rth  (the DC result)</text>
+<text x="480.0" y="162.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="600">ZL = Zth*  (conjugate)</text>
+<text x="480.0" y="182.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">Pmax = |Vth|² / (4 Rth)</text>
+</svg>
