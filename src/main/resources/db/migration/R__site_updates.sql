@@ -441,6 +441,7 @@ INSERT INTO site_update_link(update_key, pos, kind, label, context, href) VALUES
   ('2026-12-14-pe-ch1-full', 3, 'pr', 'Site PR #44', '', 'https://github.com/rajdeepthaosen7/power-prep-web/pull/44'),
   ('2026-12-14-pe-ch1-full', 4, 'pr', 'Site PR #46', '', 'https://github.com/rajdeepthaosen7/power-prep-web/pull/46'),
   ('2026-12-14-pe-ch2-full', 1, 'chapter', 'Ch 2. Diode rectifiers', 'Power Electronics', '/study/power-electronics/c/diode-rectifiers'),
+  ('2026-12-14-pe-ch2-full', 2, 'pr', 'Content PR #102', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/102'),
   ('2026-12-14-pe-exam-map', 1, 'lesson', 'Start here: what the exams ask in Power Electronics', 'Power Electronics', '/study/power-electronics/c/power-devices?topic=pe1-exam-map'),
   ('2026-12-14-pe-exam-map', 2, 'pr', 'Content PR #93', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/93'),
   ('2026-12-14-progress-tabs', 1, 'page', 'Progress, Paper I', '', '/dashboard'),
