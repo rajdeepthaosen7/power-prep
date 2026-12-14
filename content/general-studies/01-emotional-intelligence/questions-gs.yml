@@ -28,7 +28,7 @@
 
     **Also remember:** freeze = going still; fawn = appeasing.
 - key: apgcl-gs-2023-52
-  topic: gs-ei-models
+  topic: gs-ei-trait-mixed
   sources:
   - code: APGCLGS-2023
     q: '52'
@@ -55,7 +55,7 @@
 
     **Also remember:** ability model = pure abilities (MSCEIT); trait model = self-perceived traits (Petrides).
 - key: apgcl-gs-2023-53
-  topic: gs-ei-models
+  topic: gs-ei-trait-mixed
   sources:
   - code: APGCLGS-2023
     q: '53'
@@ -111,7 +111,7 @@
 
     **Also remember:** amygdala hijack = emotion takes over before thinking.
 - key: apgcl-gs-2023-55
-  topic: gs-ei-models
+  topic: gs-ei-trait-mixed
   sources:
   - code: APGCLGS-2023
     q: '55'
@@ -437,7 +437,7 @@
 
     **Also remember:** aggression and humility are not Big Five traits (humility is in the HEXACO model).
 - key: apgcl-gs-2023-67
-  topic: gs-ei-models
+  topic: gs-ei-trait-mixed
   sources:
   - code: APGCLGS-2023
     q: '67'
@@ -518,7 +518,7 @@
 
     **Also remember:** dissociative fugue = sudden travel with memory loss (now part of dissociative amnesia).
 - key: apgcl-gs-2023-71
-  topic: gs-ei-intelligence
+  topic: gs-ei-criticism
   sources:
   - code: APGCLGS-2023
     q: '71'
@@ -655,7 +655,7 @@
 
     **Also remember:** Triune brain = reptilian + limbic + neocortex.
 - key: aegcl-gs-2023-30
-  topic: gs-ei-work
+  topic: gs-ei-relationships
   sources:
   - code: AEGCLGS-2023
     q: '30'
@@ -790,7 +790,7 @@
 
     **Also remember:** cognitive dissonance = discomfort from holding two conflicting beliefs.
 - key: aegcl-gs-2023-35
-  topic: gs-ei-models
+  topic: gs-ei-trait-mixed
   sources:
   - code: AEGCLGS-2023
     q: '35'
@@ -813,11 +813,13 @@
   - label: D
     md: Effective listening, open mindedness and wisdom
   solution: |
-    **Idea:** Genos competencies include **authenticity, self-management, positive influence** (with self-awareness, awareness of others, emotional reasoning, inspiring performance).
+    **Idea:** The Genos model has six competencies: emotional self-awareness, awareness of others, **authenticity**, emotional reasoning, **self-management** and **positive influence** (called inspiring performance in the leadership version).
 
-    **Also remember:** Genos = the workplace EI model.
+    **Trap:** empathy, optimism, resilience and listening sound like EI words, but they are not Genos competency names.
+
+    **Also remember:** Genos (Palmer and Stough, Swinburne University) = the workplace EI model.
 - key: aegcl-gs-2023-36
-  topic: gs-ei-intelligence
+  topic: gs-ei-criticism
   sources:
   - code: AEGCLGS-2023
     q: '36'
@@ -900,7 +902,7 @@
 
     **Also remember:** histrionic = attention-seeking; avoidant = shy, fears criticism; dependent = needs to be cared for.
 - key: aegcl-gs-2023-39
-  topic: gs-ei-models
+  topic: gs-ei-trait-mixed
   sources:
   - code: AEGCLGS-2023
     q: '39'
@@ -954,7 +956,7 @@
 
     **Also remember:** social skill = managing emotions in relationships.
 - key: aegcl-gs-2023-41
-  topic: gs-ei-models
+  topic: gs-ei-trait-mixed
   sources:
   - code: AEGCLGS-2023
     q: '41'
@@ -1118,7 +1120,7 @@
 
     **Also remember:** adding sadism gives the 'Dark Tetrad'.
 - key: aegcl-gs-2023-49
-  topic: gs-ei-models
+  topic: gs-ei-trait-mixed
   sources:
   - code: AEGCLGS-2023
     q: '49'
