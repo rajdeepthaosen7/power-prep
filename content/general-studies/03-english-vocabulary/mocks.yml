@@ -1,0 +1,111 @@
+# Chapter mocks (APSC format: 4-option MCQs, +1 / -0.25). The number of questions follows coverage, not a fixed count:
+#   pyq   - every APSC exam question of this chapter in the portal.
+#   (order of the fresh mock is mixed on purpose, like a real paper)
+#   fresh - only our own questions (practice-gs.yml), at least one for every concept of the chapter.
+- code: gs-english-vocabulary-mock-pyq
+  title: 'English vocabulary: APSC questions'
+  variant: PYQ
+  description: All 45 APSC 2023 GS questions of this chapter, asked the APSC way.
+  questions:
+  - apgcl-gs-2023-16
+  - apgcl-gs-2023-17
+  - apgcl-gs-2023-18
+  - apgcl-gs-2023-19
+  - apgcl-gs-2023-20
+  - apgcl-gs-2023-21
+  - apgcl-gs-2023-22
+  - apgcl-gs-2023-24
+  - apgcl-gs-2023-25
+  - aegcl-gs-2023-76
+  - aegcl-gs-2023-77
+  - aegcl-gs-2023-78
+  - aegcl-gs-2023-79
+  - aegcl-gs-2023-80
+  - aegcl-gs-2023-81
+  - aegcl-gs-2023-82
+  - aegcl-gs-2023-83
+  - aegcl-gs-2023-84
+  - aegcl-gs-2023-85
+  - aegcl-gs-2023-86
+  - aegcl-gs-2023-87
+  - aegcl-gs-2023-88
+  - aegcl-gs-2023-89
+  - aegcl-gs-2023-90
+  - aegcl-gs-2023-91
+  - aegcl-gs-2023-92
+  - apdcl-gs-2023-42
+  - apdcl-gs-2023-43
+  - apdcl-gs-2023-44
+  - apdcl-gs-2023-45
+  - apdcl-gs-2023-46
+  - apdcl-gs-2023-47
+  - apdcl-gs-2023-48
+  - apdcl-gs-2023-49
+  - apdcl-gs-2023-68
+  - apdcl-gs-2023-69
+  - apdcl-gs-2023-70
+  - apdcl-gs-2023-85
+  - apdcl-gs-2023-86
+  - apdcl-gs-2023-87
+  - apdcl-gs-2023-88
+  - apdcl-gs-2023-97
+  - apdcl-gs-2023-98
+  - apdcl-gs-2023-99
+  - apdcl-gs-2023-100
+- code: gs-english-vocabulary-mock-fresh
+  title: 'English vocabulary: practice set'
+  variant: FRESH
+  description: 'Our 52 questions: every concept of the chapter at least once, each with a short explanation.'
+  questions:
+  - gsv-p-046
+  - gsv-p-004
+  - gsv-p-041
+  - gsv-p-045
+  - gsv-p-016
+  - gsv-p-003
+  - gsv-p-027
+  - gsv-p-042
+  - gsv-p-024
+  - gsv-p-052
+  - gsv-p-050
+  - gsv-p-007
+  - gsv-p-032
+  - gsv-p-012
+  - gsv-p-034
+  - gsv-p-040
+  - gsv-p-028
+  - gsv-p-048
+  - gsv-p-049
+  - gsv-p-008
+  - gsv-p-013
+  - gsv-p-026
+  - gsv-p-044
+  - gsv-p-037
+  - gsv-p-051
+  - gsv-p-006
+  - gsv-p-018
+  - gsv-p-038
+  - gsv-p-043
+  - gsv-p-047
+  - gsv-p-017
+  - gsv-p-014
+  - gsv-p-005
+  - gsv-p-009
+  - gsv-p-020
+  - gsv-p-015
+  - gsv-p-023
+  - gsv-p-019
+  - gsv-p-021
+  - gsv-p-001
+  - gsv-p-039
+  - gsv-p-029
+  - gsv-p-010
+  - gsv-p-011
+  - gsv-p-002
+  - gsv-p-031
+  - gsv-p-025
+  - gsv-p-035
+  - gsv-p-036
+  - gsv-p-022
+  - gsv-p-030
+  - gsv-p-033

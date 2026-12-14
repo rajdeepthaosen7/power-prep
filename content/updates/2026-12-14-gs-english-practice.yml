@@ -1,0 +1,11 @@
+title: GS English vocabulary notes completed, and practice sets for grammar and vocabulary
+lines:
+  - Vocabulary notes now teach word parts and the traps in synonym questions, and every APSC 2023 word, idiom, one-word answer and spelling.
+  - 146 new practice questions (94 grammar, 52 vocabulary), each concept at least once, with short explanations.
+  - Each English chapter now has two tests, all its APSC questions and all its practice questions, plus a one-page vocabulary revision sheet.
+links:
+  - chapter: general-studies/english-vocabulary
+  - lesson: general-studies/english-vocabulary/gs-en-vocab-chapter-summary
+  - page: /tests
+    label: "Mocks: the new English tests"
+prs: [83]

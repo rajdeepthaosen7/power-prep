@@ -1,0 +1,1058 @@
+# Our own APSC-style MCQs for GS English vocabulary (Paper II): word parts, traps, every 2023 APSC word
+# family, idioms, one-word substitution, collective nouns and spelling rules. Shown only in tests.
+- key: gsv-p-001
+  topic: gs-en-words
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Select the synonym of: Benevolent
+  options:
+  - label: A
+    md: Cruel
+  - label: B
+    md: Kind
+    correct: true
+  - label: C
+    md: Wealthy
+  - label: D
+    md: Lazy
+  solution: |
+    **Idea:** *bene* = good + *vol* = wish: wishing good to others, kind.
+
+    **Trap:** *Malevolent* (wishing harm) is its antonym.
+- key: gsv-p-002
+  topic: gs-en-words
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Select the synonym of: Omnipotent
+  options:
+  - label: A
+    md: All-knowing
+  - label: B
+    md: All-powerful
+    correct: true
+  - label: C
+    md: Present everywhere
+  - label: D
+    md: Eats everything
+  solution: |
+    **Idea:** *omni* = all + *potent* = powerful.
+
+    **Trap:** All-knowing is *omniscient*; everywhere is *omnipresent*.
+- key: gsv-p-003
+  topic: gs-en-words
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Select the synonym of: Verify
+  options:
+  - label: A
+    md: Confirm
+    correct: true
+  - label: B
+    md: Deny
+  - label: C
+    md: Doubt
+  - label: D
+    md: Change
+  solution: |
+    **Idea:** *ver* = true + *ify* = make: make sure something is true.
+- key: gsv-p-004
+  topic: gs-en-words
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Select the synonym of: Amiable
+  options:
+  - label: A
+    md: Angry
+  - label: B
+    md: Friendly
+    correct: true
+  - label: C
+    md: Silent
+  - label: D
+    md: Proud
+  solution: |
+    **Idea:** *ami* = friend (as in *amicable*).
+- key: gsv-p-005
+  topic: gs-en-words
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Select the synonym of: Vital
+  options:
+  - label: A
+    md: Minor
+  - label: B
+    md: Lively
+  - label: C
+    md: Essential
+    correct: true
+  - label: D
+    md: Weak
+  solution: |
+    **Idea:** *vit* = life: so important that life depends on it, essential.
+- key: gsv-p-006
+  topic: gs-en-words
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Select the synonym of: Impeccable
+  options:
+  - label: A
+    md: Faulty
+  - label: B
+    md: Flawless
+    correct: true
+  - label: C
+    md: Rough
+  - label: D
+    md: Doubtful
+  solution: |
+    **Idea:** *im* = not + *pecc* = fault: without any fault.
+- key: gsv-p-007
+  topic: gs-en-words
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Select the synonym of: Penitent
+  options:
+  - label: A
+    md: Proud
+  - label: B
+    md: Repentant
+    correct: true
+  - label: C
+    md: Careless
+  - label: D
+    md: Angry
+  solution: |
+    **Idea:** *pen* = regret, punishment: feeling sorry for wrongdoing.
+
+    **Trap:** *Pertinent* (relevant) looks similar.
+- key: gsv-p-008
+  topic: gs-en-words
+  type: MCQ
+  nature: THEORY
+  difficulty: 3
+  status: REVIEWED
+  stem: |
+    Select the synonym of: Monticule
+  options:
+  - label: A
+    md: A small hill
+    correct: true
+  - label: B
+    md: A small bridge
+  - label: C
+    md: A small coin
+  - label: D
+    md: A small temple
+  solution: |
+    **Idea:** *mont* = hill + *-cule* = small.
+- key: gsv-p-009
+  topic: gs-en-words
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Select the synonym of: Conjecture
+  options:
+  - label: A
+    md: Proof
+  - label: B
+    md: Guess
+    correct: true
+  - label: C
+    md: Rule
+  - label: D
+    md: Report
+  solution: |
+    **Idea:** A conclusion formed without full proof: a guess.
+- key: gsv-p-010
+  topic: gs-en-words
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Select the synonym of: Glean
+  options:
+  - label: A
+    md: Scatter
+  - label: B
+    md: Collect gradually
+    correct: true
+  - label: C
+    md: Hide
+  - label: D
+    md: Polish
+  solution: |
+    **Idea:** To glean is to gather bit by bit (first used for grain left after harvest).
+- key: gsv-p-011
+  topic: gs-en-words
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Select the synonym of: Obstacle
+  options:
+  - label: A
+    md: Barrier
+    correct: true
+  - label: B
+    md: Bridge
+  - label: C
+    md: Support
+  - label: D
+    md: Shortcut
+  solution: |
+    **Idea:** Something standing in the way.
+- key: gsv-p-012
+  topic: gs-en-words
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Select the synonym of: Ephemeral
+  options:
+  - label: A
+    md: Permanent
+  - label: B
+    md: Short-lived
+    correct: true
+  - label: C
+    md: Heavenly
+  - label: D
+    md: Ancient
+  solution: |
+    **Idea:** *hemera* = day: lasting only a day, short-lived.
+- key: gsv-p-013
+  topic: gs-en-words
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Select the synonym of: Gregarious
+  options:
+  - label: A
+    md: Sociable
+    correct: true
+  - label: B
+    md: Shy
+  - label: C
+    md: Greedy
+  - label: D
+    md: Gloomy
+  solution: |
+    **Idea:** *greg* = flock: liking to be in a group.
+- key: gsv-p-014
+  topic: gs-en-words
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Select the antonym of: Rancid
+  options:
+  - label: A
+    md: Stale
+  - label: B
+    md: Rotten
+  - label: C
+    md: Fresh
+    correct: true
+  - label: D
+    md: Sour
+  solution: |
+    **Idea:** Rancid = stale and bad-smelling; the opposite is fresh.
+
+    **Trap:** *Stale* and *Rotten* are synonyms placed in an antonym question.
+- key: gsv-p-015
+  topic: gs-en-words
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Select the antonym of: Cessation
+  options:
+  - label: A
+    md: Pause
+  - label: B
+    md: Commencement
+    correct: true
+  - label: C
+    md: Interruption
+  - label: D
+    md: Ending
+  solution: |
+    **Idea:** Cessation = stopping; the exact opposite of stopping is starting: commencement.
+
+    **Trap:** *Ending* is a synonym; *Pause* and *Interruption* are only short stops.
+- key: gsv-p-016
+  topic: gs-en-words
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Select the antonym of: Amicable
+  options:
+  - label: A
+    md: Friendly
+  - label: B
+    md: Cordial
+  - label: C
+    md: Hostile
+    correct: true
+  - label: D
+    md: Peaceful
+  solution: |
+    **Idea:** Amicable = friendly; opposite = hostile.
+- key: gsv-p-017
+  topic: gs-en-words
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Select the antonym of: Feasible
+  options:
+  - label: A
+    md: Practical
+  - label: B
+    md: Possible
+  - label: C
+    md: Unviable
+    correct: true
+  - label: D
+    md: Simple
+  solution: |
+    **Idea:** Feasible = can be done; unviable = cannot work.
+- key: gsv-p-018
+  topic: gs-en-words
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Select the antonym of: Defy
+  options:
+  - label: A
+    md: Resist
+  - label: B
+    md: Challenge
+  - label: C
+    md: Obey
+    correct: true
+  - label: D
+    md: Refuse
+  solution: |
+    **Idea:** Defy = openly refuse to obey; opposite = obey (submit).
+- key: gsv-p-019
+  topic: gs-en-words
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Select the antonym of: Nepotism
+  options:
+  - label: A
+    md: Favouritism
+  - label: B
+    md: Impartiality
+    correct: true
+  - label: C
+    md: Corruption
+  - label: D
+    md: Bias
+  solution: |
+    **Idea:** Nepotism = favouring relatives; opposite = treating all equally, impartiality.
+- key: gsv-p-020
+  topic: gs-en-words
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Select the antonym of: Burgeoning
+  options:
+  - label: A
+    md: Growing
+  - label: B
+    md: Flourishing
+  - label: C
+    md: Dwindling
+    correct: true
+  - label: D
+    md: Spreading
+  solution: |
+    **Idea:** Burgeoning = growing fast; dwindling = becoming smaller gradually.
+- key: gsv-p-021
+  topic: gs-en-words
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Select the antonym of: Ameliorate
+  options:
+  - label: A
+    md: Improve
+  - label: B
+    md: Worsen
+    correct: true
+  - label: C
+    md: Help
+  - label: D
+    md: Ease
+  solution: |
+    **Idea:** *melior* = better: ameliorate = make better; opposite = worsen.
+- key: gsv-p-022
+  topic: gs-en-words
+  type: MCQ
+  nature: THEORY
+  difficulty: 3
+  status: REVIEWED
+  stem: |
+    Select the antonym of: Consanguinity
+  options:
+  - label: A
+    md: Kinship
+  - label: B
+    md: Estrangement
+    correct: true
+  - label: C
+    md: Relation
+  - label: D
+    md: Affection
+  solution: |
+    **Idea:** *con* + *sanguis* (blood): blood relationship. Opposite = being cut off from others, estrangement.
+- key: gsv-p-023
+  topic: gs-en-words
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Select the antonym of: Veracity
+  options:
+  - label: A
+    md: Truth
+  - label: B
+    md: Honesty
+  - label: C
+    md: Falsehood
+    correct: true
+  - label: D
+    md: Accuracy
+  solution: |
+    **Idea:** *ver* = true: veracity = truthfulness; opposite = falsehood.
+
+    **Trap:** *Voracity* (greed) looks similar.
+- key: gsv-p-024
+  topic: gs-en-words
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Select the antonym of: Lucid
+  options:
+  - label: A
+    md: Clear
+  - label: B
+    md: Obscure
+    correct: true
+  - label: C
+    md: Bright
+  - label: D
+    md: Simple
+  solution: |
+    **Idea:** *luc* = light: lucid = clear; opposite = obscure (unclear).
+- key: gsv-p-025
+  topic: gs-en-words
+  type: MCQ
+  nature: THEORY
+  difficulty: 3
+  status: REVIEWED
+  stem: |
+    Choose the word that cannot be the answer for the antonym of the noun 'Stupor' because it is the wrong part of speech:
+  options:
+  - label: A
+    md: Vigour
+  - label: B
+    md: Energy
+  - label: C
+    md: Alertness
+  - label: D
+    md: Active
+    correct: true
+  solution: |
+    **Idea:** The answer must be the same part of speech as the question word. *Stupor* is a noun; *Active* is an adjective.
+- key: gsv-p-026
+  topic: gs-en-idioms
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Meaning of the idiom: A white elephant
+  options:
+  - label: A
+    md: A rare animal
+  - label: B
+    md: A costly but useless possession
+    correct: true
+  - label: C
+    md: A powerful leader
+  - label: D
+    md: A peaceful person
+  solution: |
+    **Idea:** Kings of Siam are said to have given white elephants, sacred and costly to keep, to people they disliked.
+- key: gsv-p-027
+  topic: gs-en-idioms
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Meaning of the idiom: To bury the hatchet
+  options:
+  - label: A
+    md: To hide a weapon
+  - label: B
+    md: To make peace
+    correct: true
+  - label: C
+    md: To start a fight
+  - label: D
+    md: To dig a pit
+  solution: |
+    **Idea:** A hatchet (axe) buried = weapons put away: make peace.
+
+    **Trap:** The literal option *To hide a weapon*.
+- key: gsv-p-028
+  topic: gs-en-idioms
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Meaning of the idiom: Once in a blue moon
+  options:
+  - label: A
+    md: Every month
+  - label: B
+    md: Very rarely
+    correct: true
+  - label: C
+    md: At night
+  - label: D
+    md: Very often
+  solution: |
+    **Idea:** A 'blue moon' is a rare extra full moon: very rarely.
+- key: gsv-p-029
+  topic: gs-en-idioms
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Meaning of the idiom: To have an axe to grind
+  options:
+  - label: A
+    md: To work very hard
+  - label: B
+    md: To have a selfish motive
+    correct: true
+  - label: C
+    md: To be very angry
+  - label: D
+    md: To cut wood
+  solution: |
+    **Idea:** From a story of a man who flattered a boy into turning the grindstone to sharpen his own axe.
+- key: gsv-p-030
+  topic: gs-en-idioms
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Meaning of the idiom: To save one's face
+  options:
+  - label: A
+    md: To wash one's face
+  - label: B
+    md: To avoid disgrace
+    correct: true
+  - label: C
+    md: To hide from others
+  - label: D
+    md: To speak plainly
+  solution: |
+    **Idea:** *Face* = reputation: to avoid being shamed.
+- key: gsv-p-031
+  topic: gs-en-idioms
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Meaning of the idiom: To nail one's colours to the mast
+  options:
+  - label: A
+    md: To refuse to admit defeat
+    correct: true
+  - label: B
+    md: To decorate a ship
+  - label: C
+    md: To change sides
+  - label: D
+    md: To give up easily
+  solution: |
+    **Idea:** A flag nailed to the mast cannot be lowered to surrender.
+- key: gsv-p-032
+  topic: gs-en-idioms
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Meaning of the idiom: To show the white feather
+  options:
+  - label: A
+    md: To show courage
+  - label: B
+    md: To show cowardice
+    correct: true
+  - label: C
+    md: To surrender peacefully
+  - label: D
+    md: To show purity
+  solution: |
+    **Idea:** In cock-fighting, a bird with a white tail feather was thought to be a poor fighter.
+- key: gsv-p-033
+  topic: gs-en-idioms
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Meaning of the idiom: To make both ends meet
+  options:
+  - label: A
+    md: To tie a rope
+  - label: B
+    md: To live within one's income
+    correct: true
+  - label: C
+    md: To finish a job
+  - label: D
+    md: To meet two friends
+  solution: |
+    **Idea:** The two ends are income and spending.
+- key: gsv-p-034
+  topic: gs-en-idioms
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Meaning of the idiom: Hobson's choice
+  options:
+  - label: A
+    md: A wide choice
+  - label: B
+    md: No real choice
+    correct: true
+  - label: C
+    md: A wise choice
+  - label: D
+    md: A last-minute choice
+  solution: |
+    **Idea:** Hobson let customers take only the horse nearest the door, or none.
+- key: gsv-p-035
+  topic: gs-en-idioms
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    One word for: Killing of one's brother
+  options:
+  - label: A
+    md: Patricide
+  - label: B
+    md: Fratricide
+    correct: true
+  - label: C
+    md: Regicide
+  - label: D
+    md: Homicide
+  solution: |
+    **Idea:** *frater* = brother + *-cide* = killing.
+- key: gsv-p-036
+  topic: gs-en-idioms
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    One word for: Rule by a small group of people
+  options:
+  - label: A
+    md: Monarchy
+  - label: B
+    md: Democracy
+  - label: C
+    md: Oligarchy
+    correct: true
+  - label: D
+    md: Anarchy
+  solution: |
+    **Idea:** *oligo* = few + *-archy* = rule.
+- key: gsv-p-037
+  topic: gs-en-idioms
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    One word for: Fear of closed spaces
+  options:
+  - label: A
+    md: Acrophobia
+  - label: B
+    md: Hydrophobia
+  - label: C
+    md: Claustrophobia
+    correct: true
+  - label: D
+    md: Xenophobia
+  solution: |
+    **Idea:** *claustrum* = closed place + *phobia* = fear.
+- key: gsv-p-038
+  topic: gs-en-idioms
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    One word for: People who watch a match
+  options:
+  - label: A
+    md: Audience
+  - label: B
+    md: Spectators
+    correct: true
+  - label: C
+    md: Congregation
+  - label: D
+    md: Mob
+  solution: |
+    **Idea:** *spect* = look: spectators watch. An audience mainly listens; a congregation prays; a mob is violent.
+- key: gsv-p-039
+  topic: gs-en-idioms
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    One word for: A person who comes into a foreign country to live there
+  options:
+  - label: A
+    md: Emigrant
+  - label: B
+    md: Immigrant
+    correct: true
+  - label: C
+    md: Exodus
+  - label: D
+    md: Tourist
+  solution: |
+    **Idea:** *im* = into: an immigrant comes into a country; an emigrant leaves his own.
+- key: gsv-p-040
+  topic: gs-en-idioms
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    One word for: Use of two opposite words together, as in 'deafening silence'
+  options:
+  - label: A
+    md: Simile
+  - label: B
+    md: Pun
+  - label: C
+    md: Oxymoron
+    correct: true
+  - label: D
+    md: Alliteration
+  solution: |
+    **Idea:** Two contradicting words side by side is an oxymoron.
+- key: gsv-p-041
+  topic: gs-en-idioms
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    One word for: A place where birds are kept
+  options:
+  - label: A
+    md: Apiary
+  - label: B
+    md: Aviary
+    correct: true
+  - label: C
+    md: Granary
+  - label: D
+    md: Armoury
+  solution: |
+    **Idea:** *avis* = bird. *Apiary* is for bees.
+- key: gsv-p-042
+  topic: gs-en-idioms
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    One word for: A person who cannot be corrected
+  options:
+  - label: A
+    md: Incorrigible
+    correct: true
+  - label: B
+    md: Invincible
+  - label: C
+    md: Illegible
+  - label: D
+    md: Indelible
+  solution: |
+    **Idea:** *in* = not + *corrigible* = correctable.
+- key: gsv-p-043
+  topic: gs-en-idioms
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Fill in the blank: A ___ of soldiers marched past the gate.
+  options:
+  - label: A
+    md: troupe
+  - label: B
+    md: troop
+    correct: true
+  - label: C
+    md: team
+  - label: D
+    md: crew
+  solution: |
+    **Idea:** *troop* = soldiers; *troupe* = performers.
+- key: gsv-p-044
+  topic: gs-en-idioms
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Fill in the blank: A ___ of wolves attacked the sheep.
+  options:
+  - label: A
+    md: flock
+  - label: B
+    md: herd
+  - label: C
+    md: pack
+    correct: true
+  - label: D
+    md: swarm
+  solution: |
+    **Idea:** Wolves hunt in a *pack*.
+
+    **Trap:** *flock* is for sheep and birds.
+- key: gsv-p-045
+  topic: gs-en-idioms
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Which collective noun is NOT correct?
+  options:
+  - label: A
+    md: A fleet of ships
+  - label: B
+    md: A crew of sailors
+  - label: C
+    md: A swarm of lions
+    correct: true
+  - label: D
+    md: A bench of judges
+  solution: |
+    **Idea:** Lions form a *pride*; *swarm* is for bees and insects.
+- key: gsv-p-046
+  topic: gs-en-idioms
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Choose the correctly spelt word:
+  options:
+  - label: A
+    md: Accomodate
+  - label: B
+    md: Acommodate
+  - label: C
+    md: Accommodate
+    correct: true
+  - label: D
+    md: Acomodate
+  solution: |
+    **Idea:** Double *c* and double *m*: ac-com-mo-date.
+- key: gsv-p-047
+  topic: gs-en-idioms
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Choose the correctly spelt word:
+  options:
+  - label: A
+    md: Occurence
+  - label: B
+    md: Occurrence
+    correct: true
+  - label: C
+    md: Ocurrence
+  - label: D
+    md: Occurrance
+  solution: |
+    **Idea:** *occur* has the stress on the last syllable, so the *r* doubles: occurrence.
+- key: gsv-p-048
+  topic: gs-en-idioms
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Choose the correctly spelt word:
+  options:
+  - label: A
+    md: Recieve
+  - label: B
+    md: Receive
+    correct: true
+  - label: C
+    md: Riceive
+  - label: D
+    md: Receeve
+  solution: |
+    **Idea:** *i before e, except after c*: receive.
+- key: gsv-p-049
+  topic: gs-en-idioms
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Choose the correctly spelt word:
+  options:
+  - label: A
+    md: Harrass
+  - label: B
+    md: Harass
+    correct: true
+  - label: C
+    md: Haras
+  - label: D
+    md: Harasse
+  solution: |
+    **Idea:** One *r*, double *s*: harass.
+- key: gsv-p-050
+  topic: gs-en-idioms
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Choose the correctly spelt word:
+  options:
+  - label: A
+    md: Embarass
+  - label: B
+    md: Embarrass
+    correct: true
+  - label: C
+    md: Embaras
+  - label: D
+    md: Embarras
+  solution: |
+    **Idea:** Double *r* and double *s*: embarrass.
+- key: gsv-p-051
+  topic: gs-en-idioms
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Choose the correctly spelt word:
+  options:
+  - label: A
+    md: Fahrenheit
+    correct: true
+  - label: B
+    md: Farenheit
+  - label: C
+    md: Fahrenhiet
+  - label: D
+    md: Fahrenhite
+  solution: |
+    **Idea:** Named after Daniel Fahrenheit: *Fahr-en-heit*.
+- key: gsv-p-052
+  topic: gs-en-idioms
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Choose the correctly spelt word:
+  options:
+  - label: A
+    md: Mischievious
+  - label: B
+    md: Mischievous
+    correct: true
+  - label: C
+    md: Mischevous
+  - label: D
+    md: Mischeivous
+  solution: |
+    **Idea:** There is no extra *i* before *-ous*: mis-chie-vous.

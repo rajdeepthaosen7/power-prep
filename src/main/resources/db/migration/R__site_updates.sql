@@ -2,7 +2,7 @@
 -- Upsert keeps the first deploy time of an entry that gives no `deployed` time.
 DELETE FROM site_update_line;
 DELETE FROM site_update_link;
-DELETE FROM site_update WHERE key NOT IN ('2026-12-12-8085-and-revision-round', '2026-12-12-apdcl-gs-2023', '2026-12-12-assam-current-affairs', '2026-12-12-duplicates-removed', '2026-12-12-gs-fact-fixes', '2026-12-12-maths-book', '2026-12-13-asked-before', '2026-12-13-control-systems-rewrite', '2026-12-13-figures-drawn', '2026-12-13-power-systems-rewrite', '2026-12-13-progress-in-profile-menu', '2026-12-13-signals-systems-rewrite', '2026-12-14-assam-gk-full-notes', '2026-12-14-board-statuses-labels', '2026-12-14-board-weeks-exams', '2026-12-14-card-links', '2026-12-14-electric-circuits-rewrite', '2026-12-14-electrical-machines-rewrite', '2026-12-14-gitlab-menu', '2026-12-14-gs-ei-notes', '2026-12-14-gs-english-notes', '2026-12-14-gs-page', '2026-12-14-item-numbers', '2026-12-14-new-look', '2026-12-14-progress-tabs', '2026-12-14-study-board', '2026-12-14-whats-new');
+DELETE FROM site_update WHERE key NOT IN ('2026-12-12-8085-and-revision-round', '2026-12-12-apdcl-gs-2023', '2026-12-12-assam-current-affairs', '2026-12-12-duplicates-removed', '2026-12-12-gs-fact-fixes', '2026-12-12-maths-book', '2026-12-13-asked-before', '2026-12-13-control-systems-rewrite', '2026-12-13-figures-drawn', '2026-12-13-power-systems-rewrite', '2026-12-13-progress-in-profile-menu', '2026-12-13-signals-systems-rewrite', '2026-12-14-assam-gk-full-notes', '2026-12-14-board-statuses-labels', '2026-12-14-board-weeks-exams', '2026-12-14-card-links', '2026-12-14-electric-circuits-rewrite', '2026-12-14-electrical-machines-rewrite', '2026-12-14-gitlab-menu', '2026-12-14-gs-ei-notes', '2026-12-14-gs-english-notes', '2026-12-14-gs-english-practice', '2026-12-14-gs-page', '2026-12-14-item-numbers', '2026-12-14-new-look', '2026-12-14-progress-tabs', '2026-12-14-study-board', '2026-12-14-whats-new');
 INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-12-8085-and-revision-round', COALESCE('2026-12-12 14:10:00+05:30'::timestamptz, now()), 'New 8085 chapter and a Revision round of old GATE questions')
   ON CONFLICT (key) DO UPDATE SET title = EXCLUDED.title, published_at = COALESCE('2026-12-12 14:10:00+05:30'::timestamptz, site_update.published_at);
 INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-12-apdcl-gs-2023', COALESCE('2026-12-12 21:37:00+05:30'::timestamptz, now()), 'Paper II: all 100 APDCL GS 2023 questions')
@@ -44,6 +44,8 @@ INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-14-gitlab-men
 INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-14-gs-ei-notes', COALESCE(NULL, now()), 'Emotional intelligence notes rewritten, now 10 lessons')
   ON CONFLICT (key) DO UPDATE SET title = EXCLUDED.title, published_at = COALESCE(NULL, site_update.published_at);
 INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-14-gs-english-notes', COALESCE(NULL, now()), 'GS English grammar notes completed to the APSC syllabus')
+  ON CONFLICT (key) DO UPDATE SET title = EXCLUDED.title, published_at = COALESCE(NULL, site_update.published_at);
+INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-14-gs-english-practice', COALESCE(NULL, now()), 'GS English vocabulary notes completed, and practice sets for grammar and vocabulary')
   ON CONFLICT (key) DO UPDATE SET title = EXCLUDED.title, published_at = COALESCE(NULL, site_update.published_at);
 INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-14-gs-page', COALESCE('2026-12-14 13:15:00+05:30'::timestamptz, now()), 'Paper II (GS) gets its own page, and a roomier phone menu')
   ON CONFLICT (key) DO UPDATE SET title = EXCLUDED.title, published_at = COALESCE('2026-12-14 13:15:00+05:30'::timestamptz, site_update.published_at);
@@ -105,6 +107,9 @@ INSERT INTO site_update_line(update_key, pos, text) VALUES
   ('2026-12-14-gs-english-notes', 1, 'Every rule used by an APSC 2023 English question is now taught, with the reason behind it.'),
   ('2026-12-14-gs-english-notes', 2, 'New lessons on articles, pronouns and confusing words, and on comprehension, cloze, instructions and verbal deduction.'),
   ('2026-12-14-gs-english-notes', 3, 'A one-page revision sheet for the chapter, and a corrected rule on "fight a fire".'),
+  ('2026-12-14-gs-english-practice', 1, 'Vocabulary notes now teach word parts and the traps in synonym questions, and every APSC 2023 word, idiom, one-word answer and spelling.'),
+  ('2026-12-14-gs-english-practice', 2, '146 new practice questions (94 grammar, 52 vocabulary), each concept at least once, with short explanations.'),
+  ('2026-12-14-gs-english-practice', 3, 'Each English chapter now has two tests, all its APSC questions and all its practice questions, plus a one-page vocabulary revision sheet.'),
   ('2026-12-14-gs-page', 1, 'The new GS page puts all of Paper II in one place, by APSC part (English, Aptitude and reasoning, Emotional intelligence, GK), with current affairs, the 2023 papers and the GS mocks.'),
   ('2026-12-14-gs-page', 2, 'The APGCL, APDCL and AEGCL 2023 Paper II papers can now be taken as full tests.'),
   ('2026-12-14-gs-page', 3, 'On a phone, the bottom bar has 4 bigger tabs and a More button for the rest.'),
@@ -301,6 +306,10 @@ INSERT INTO site_update_link(update_key, pos, kind, label, context, href) VALUES
   ('2026-12-14-gs-english-notes', 3, 'lesson', 'New lesson: Comprehension, cloze and verbal deduction', 'Paper II: General Studies', '/study/general-studies/c/english-grammar?topic=gs-en-reading'),
   ('2026-12-14-gs-english-notes', 4, 'lesson', 'English grammar at a glance', 'Paper II: General Studies', '/study/general-studies/c/english-grammar?topic=gs-en-grammar-chapter-summary'),
   ('2026-12-14-gs-english-notes', 5, 'pr', 'Content PR #81', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/81'),
+  ('2026-12-14-gs-english-practice', 1, 'chapter', 'Ch 3. English vocabulary', 'Paper II: General Studies', '/study/general-studies/c/english-vocabulary'),
+  ('2026-12-14-gs-english-practice', 2, 'lesson', 'English vocabulary at a glance', 'Paper II: General Studies', '/study/general-studies/c/english-vocabulary?topic=gs-en-vocab-chapter-summary'),
+  ('2026-12-14-gs-english-practice', 3, 'page', 'Mocks: the new English tests', '', '/tests'),
+  ('2026-12-14-gs-english-practice', 4, 'pr', 'Content PR #83', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/83'),
   ('2026-12-14-gs-page', 1, 'page', 'GS (Paper II)', '', '/gs'),
   ('2026-12-14-gs-page', 2, 'pr', 'Content PR #71', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/71'),
   ('2026-12-14-gs-page', 3, 'pr', 'Site PR #6', '', 'https://github.com/rajdeepthaosen7/power-prep-web/pull/6'),

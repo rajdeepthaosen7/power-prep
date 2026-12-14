@@ -41,11 +41,12 @@ chapters:
     name: English vocabulary
     sort: 3
     part: English
-    description: Synonyms and antonyms (APSC word list), idioms, one-word substitutions, collective nouns and spellings.
+    description: Word parts (prefixes, roots, suffixes) and the traps in synonym and antonym questions; every APSC word with its meaning; idioms with their stories, one-word substitutions by root, collective nouns and spelling rules.
     dir: 03-english-vocabulary
     topics:
       - {slug: gs-en-words, name: "Synonyms and antonyms", note: 01-synonyms-antonyms.md}
       - {slug: gs-en-idioms, name: "Idioms, one-word substitution, collective nouns, spellings", note: 02-idioms-one-word.md}
+      - {slug: gs-en-vocab-chapter-summary, name: "English vocabulary at a glance", note: 03-chapter-summary.md}
   - slug: aptitude-arithmetic
     name: Numerical aptitude
     sort: 4
