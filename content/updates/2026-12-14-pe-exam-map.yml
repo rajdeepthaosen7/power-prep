@@ -1,0 +1,8 @@
+title: "Power Electronics: what the exams ask, topic by topic"
+lines:
+  - A new first lesson counts every Power Electronics question in GATE EE 1992-2026 and ten APSC electrical papers, topic by topic.
+  - It shows which topics give the most marks and what to study first.
+links:
+  - lesson: power-electronics/power-devices/pe1-exam-map
+    label: "Start here: what the exams ask in Power Electronics"
+prs: []
