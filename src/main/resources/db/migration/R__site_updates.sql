@@ -362,6 +362,8 @@ INSERT INTO site_update_link(update_key, pos, kind, label, context, href) VALUES
   ('2026-12-14-gs-current-affairs', 3, 'pr', 'Content PR #92', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/92'),
   ('2026-12-14-gs-current-affairs', 4, 'pr', 'Site PR #42', '', 'https://github.com/rajdeepthaosen7/power-prep-web/pull/42'),
   ('2026-12-14-gs-ei-mocks', 1, 'page', 'Mocks: Emotional intelligence tests', '', '/tests'),
+  ('2026-12-14-gs-ei-mocks', 2, 'pr', 'Content PR #97', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/97'),
+  ('2026-12-14-gs-ei-mocks', 3, 'pr', 'Site PR #47', '', 'https://github.com/rajdeepthaosen7/power-prep-web/pull/47'),
   ('2026-12-14-gs-ei-notes', 1, 'chapter', 'Ch 1. Emotional intelligence and psychology', 'Paper II: General Studies', '/study/general-studies/c/emotional-intelligence'),
   ('2026-12-14-gs-ei-notes', 2, 'lesson', 'New lesson: Criticism of EI and how it is measured', 'Paper II: General Studies', '/study/general-studies/c/emotional-intelligence?topic=gs-ei-criticism'),
   ('2026-12-14-gs-ei-notes', 3, 'lesson', 'Short revision page', 'Paper II: General Studies', '/study/general-studies/c/emotional-intelligence?topic=gs-ei-chapter-summary'),

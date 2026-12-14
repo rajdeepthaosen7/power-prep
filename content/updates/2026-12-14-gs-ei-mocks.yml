@@ -4,5 +4,5 @@ lines:
 links:
   - page: /tests
     label: "Mocks: Emotional intelligence tests"
-prs: []
-web_prs: []
+prs: [97]
+web_prs: [47]
