@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" viewBox="0 0 640 282">
+<line x1="50.0" y1="200.0" x2="280.0" y2="200.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="282.0,200.0 276.0,197.0 276.0,203.0" fill="currentColor"/>
+<line x1="50.0" y1="200.0" x2="50.0" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="50.0,20.0 47.0,26.0 53.0,26.0" fill="currentColor"/>
+<text x="280.0" y="230.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">v</text>
+<text x="56.0" y="22.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">i</text>
+<polyline points="50.0,200.0 259.0,38.5" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="138.0" y1="200.0" x2="138.0" y2="132.0" stroke="currentColor" stroke-width="1.6" stroke-dasharray="4 3"/>
+<line x1="50.0" y1="132.0" x2="138.0" y2="132.0" stroke="currentColor" stroke-width="1.6" stroke-dasharray="4 3"/>
+<circle cx="138.0" cy="132.0" r="4" fill="#2f6bff"/>
+<text x="138.0" y="214.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">v1</text>
+<line x1="226.0" y1="200.0" x2="226.0" y2="64.0" stroke="currentColor" stroke-width="1.6" stroke-dasharray="4 3"/>
+<line x1="50.0" y1="64.0" x2="226.0" y2="64.0" stroke="currentColor" stroke-width="1.6" stroke-dasharray="4 3"/>
+<circle cx="226.0" cy="64.0" r="4" fill="#2f6bff"/>
+<text x="226.0" y="214.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2 v1</text>
+<text x="44.0" y="132.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">i1</text>
+<text x="44.0" y="64.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">2 i1</text>
+<text x="160.0" y="250.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">resistor: a straight line through 0</text>
+<text x="160.0" y="268.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">double v → double i</text>
+<line x1="370.0" y1="200.0" x2="600.0" y2="200.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="602.0,200.0 596.0,197.0 596.0,203.0" fill="currentColor"/>
+<line x1="370.0" y1="200.0" x2="370.0" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="370.0,20.0 367.0,26.0 373.0,26.0" fill="currentColor"/>
+<text x="600.0" y="230.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">v</text>
+<text x="376.0" y="22.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">i</text>
+<polyline points="370.0,200.0 371.2,200.0 372.3,200.0 373.5,200.0 374.7,200.0 375.8,200.0 377.0,200.0 378.2,200.0 379.4,200.0 380.5,200.0 381.7,200.0 382.9,200.0 384.0,200.0 385.2,200.0 386.4,200.0 387.5,200.0 388.7,200.0 389.9,200.0 391.0,200.0 392.2,200.0 393.4,200.0 394.5,200.0 395.7,200.0 396.9,200.0 398.1,200.0 399.2,200.0 400.4,200.0 401.6,200.0 402.7,200.0 403.9,200.0 405.1,200.0 406.2,200.0 407.4,200.0 408.6,200.0 409.7,200.0 410.9,200.0 412.1,200.0 413.2,200.0 414.4,200.0 415.6,200.0 416.8,199.9 417.9,199.9 419.1,199.9 420.3,199.9 421.4,199.9 422.6,199.9 423.8,199.9 424.9,199.9 426.1,199.9 427.3,199.9 428.4,199.9 429.6,199.9 430.8,199.9 431.9,199.9 433.1,199.9 434.3,199.9 435.4,199.8 436.6,199.8 437.8,199.8 439.0,199.8 440.1,199.8 441.3,199.8 442.5,199.8 443.6,199.7 444.8,199.7 446.0,199.7 447.1,199.7 448.3,199.7 449.5,199.6 450.6,199.6 451.8,199.6 453.0,199.6 454.1,199.5 455.3,199.5 456.5,199.5 457.7,199.4 458.8,199.4 460.0,199.4 461.2,199.3 462.3,199.3 463.5,199.2 464.7,199.2 465.8,199.1 467.0,199.0 468.2,199.0 469.3,198.9 470.5,198.8 471.7,198.7 472.9,198.6 474.0,198.6 475.2,198.5 476.4,198.4 477.5,198.2 478.7,198.1 479.9,198.0 481.0,197.8 482.2,197.7 483.4,197.5 484.5,197.4 485.7,197.2 486.9,197.0 488.0,196.8 489.2,196.6 490.4,196.3 491.6,196.1 492.7,195.8 493.9,195.5 495.1,195.2 496.2,194.9 497.4,194.5 498.6,194.2 499.7,193.8 500.9,193.3 502.1,192.9 503.2,192.4 504.4,191.9 505.6,191.3 506.7,190.7 507.9,190.1 509.1,189.4 510.2,188.7 511.4,187.9 512.6,187.1 513.8,186.2 514.9,185.2 516.1,184.2 517.3,183.1 518.4,182.0 519.6,180.7 520.8,179.4 521.9,178.0 523.1,176.5 524.3,174.8 525.4,173.1 526.6,171.3 527.8,169.3 529.0,167.2 530.1,164.9 531.3,162.5 532.5,160.0 533.6,157.2 534.8,154.3 536.0,151.1 537.1,147.8 538.3,144.2 539.5,140.4 540.6,136.3 541.8,131.9 543.0,127.2 544.1,122.2 545.3,116.9 546.5,111.2 547.6,105.1 548.8,98.5 550.0,91.6 551.2,84.1 552.3,76.2 553.5,67.7 554.7,58.6 555.8,48.9 557.0,38.5" fill="none" stroke="#e5484d" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="458.0" y1="200.0" x2="458.0" y2="199.4" stroke="currentColor" stroke-width="1.6" stroke-dasharray="4 3"/>
+<circle cx="458.0" cy="199.4" r="4" fill="#e5484d"/>
+<text x="458.0" y="214.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">v1</text>
+<line x1="546.0" y1="200.0" x2="546.0" y2="113.6" stroke="currentColor" stroke-width="1.6" stroke-dasharray="4 3"/>
+<circle cx="546.0" cy="113.6" r="4" fill="#e5484d"/>
+<text x="546.0" y="214.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2 v1</text>
+<text x="538.0" y="113.6" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#e5484d">far more than double</text>
+<text x="480.0" y="250.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">diode: a curve</text>
+<text x="480.0" y="268.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">double v → NOT double i</text>
+</svg>
