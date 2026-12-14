@@ -35,3 +35,32 @@ You cannot be "in the middle of owning" a farm. Either you own it or you don't. 
 ### 4. Why it is asked
 "Stative verb in -ing" is one of the most common error-spotting traps in SSC / state PSC English.
 Quick rule for the exam: if the verb is *own, have (possession), know, belong, believe, like, contain*, the -ing option is wrong.
+
+## 14 Dec 2026: "the cycle which he bought yesterday" (Q3348), rechecked
+
+**Question** (APGCL 2023 Paper II Q8; portal Q3348):
+Improve the underlined part: The thief stole the cycle **which he bought yesterday**.
+(A) that he bought yesterday (B) that he was bought yesterday (C) that he has bought yesterday (D) that he had bought yesterday
+
+**Answer: (D) that he had bought yesterday**, verified (official APSC key). Recheck result: answer and solution are right.
+Same underline problem as Q3347: from the options, the underlined part is "which he bought yesterday".
+
+### 1. Simple picture
+Two things happened in the past, one after the other: first the cycle was **bought**, then it was **stolen**.
+English marks the **earlier** of two past actions with **had + 3rd form**: *had bought*. The later one stays simple past: *stole*.
+Timeline: ... bought (had bought) → stole → now.
+
+### 2. Deeper
+- **Past perfect** = *had* + past participle (V3). Use: an action that finished **before another past action**.
+  *When I reached the station, the train **had left**.* (leaving came first)
+- Here "stole" is already in the past, and the buying happened before it, so *had bought*.
+- **which → that**: in a defining clause (it tells you *which* cycle), *that* is the preferred word. Every option uses *that*, so this is not what decides the answer.
+
+### 3. Why the other options are wrong
+- **(A) that he bought yesterday**: simple past is common in everyday speech, but it does not show which came first; the exam wants the "earlier past" rule.
+- **(B) that he was bought yesterday**: passive voice: it says *he* was bought. Nonsense.
+- **(C) that he has bought yesterday**: **present perfect never goes with a finished time word** like *yesterday, last year, in 2020*. Rule: *has/have + V3* cannot take *yesterday*.
+
+### 4. Why it is asked
+Tense sequence ("two past actions, the earlier one takes had + V3") and "present perfect + yesterday = wrong" are two of the most common error-spotting rules.
+Quick check in the exam: see two past events, so look for the *had* option; see *yesterday* or *ago*, so cross out *has/have*.

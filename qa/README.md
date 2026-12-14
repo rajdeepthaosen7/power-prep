@@ -18,3 +18,4 @@ Each doubt is one `##` section with the date.
 | 14 Dec 2026 | [Power Systems](power-systems.md) | Reflection coefficient of a matched line (Q2719, GATE 1998 Q1.4) |
 | 14 Dec 2026 | [Power Systems](power-systems.md) | Why two overhead lines at a junction are in parallel (Q2722, GATE 2003 Q52) |
 | 14 Dec 2026 | [General Studies](general.md) | Stative verbs: "who are owning a farm" (Q3347, APGCL 2023 Paper II Q5), recheck |
+| 14 Dec 2026 | [General Studies](general.md) | Past perfect: "the cycle which he bought yesterday" (Q3348, APGCL 2023 Paper II Q8), recheck |
