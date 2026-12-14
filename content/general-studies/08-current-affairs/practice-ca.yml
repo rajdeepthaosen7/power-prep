@@ -1,0 +1,1875 @@
+# Our own APSC-style MCQs on national and international current affairs of 2026 (Paper II GK).
+# Facts checked against official releases (PIB, MoSPI, ISRO) and major news reports; figures carry their dates in the notes.
+# Every fact of the six lessons that APSC is likely to ask appears at least once. Shown only in tests.
+- key: gsca-p-001
+  topic: gs-ca-india
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Who became the Chief Justice of India on 24 November 2025?
+  options:
+  - label: A
+    md: Vikram Nath
+  - label: B
+    md: Surya Kant
+    correct: true
+  - label: C
+    md: B. R. Gavai
+  - label: D
+    md: Sanjiv Khanna
+  solution: |
+    **Idea:** **Justice Surya Kant** is the **53rd CJI**. B. R. Gavai was the 52nd, Sanjiv Khanna the 51st.
+- key: gsca-p-002
+  topic: gs-ca-india
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Who is the Vice-President of India (as of December 2026)?
+  options:
+  - label: A
+    md: C. P. Radhakrishnan
+    correct: true
+  - label: B
+    md: Jagdeep Dhankhar
+  - label: C
+    md: Om Birla
+  - label: D
+    md: Harivansh Narayan Singh
+  solution: |
+    **Idea:** **C. P. Radhakrishnan** took office on **12 September 2025**. The Vice-President is also the Chairman of the Rajya Sabha.
+
+    **Trap:** Om Birla is the Lok Sabha **Speaker**.
+- key: gsca-p-003
+  topic: gs-ca-india
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Who took over as Chief of Defence Staff (CDS) on 31 May 2026?
+  options:
+  - label: A
+    md: Anil Chauhan
+  - label: B
+    md: Upendra Dwivedi
+  - label: C
+    md: Dhiraj Seth
+  - label: D
+    md: N. S. Raja Subramani
+    correct: true
+  solution: |
+    **Idea:** **N. S. Raja Subramani** became CDS on 31 May 2026. **Gen Dhiraj Seth** became **Army Chief** on 30 June 2026.
+- key: gsca-p-004
+  topic: gs-ca-india
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Who became the first woman Director General of the Geological Survey of India (July 2026)?
+  options:
+  - label: A
+    md: Ritu Karidhal
+  - label: B
+    md: Tessy Thomas
+  - label: C
+    md: Varsha Ashok Aglawe
+    correct: true
+  - label: D
+    md: Nigar Shaji
+  solution: |
+    **Idea:** **Varsha Ashok Aglawe** took charge on 31 July 2026.
+
+    **Also remember:** Nigar Shaji, Ritu Karidhal and Tessy Thomas are known for ISRO and DRDO missions.
+- key: gsca-p-005
+  topic: gs-ca-india
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The India–European Union Free Trade Agreement was concluded in:
+  options:
+  - label: A
+    md: December 2025
+  - label: B
+    md: January 2026
+    correct: true
+  - label: C
+    md: April 2026
+  - label: D
+    md: September 2026
+  solution: |
+    **Idea:** talks begun in **2007** ended in **January 2026** (27 January).
+
+    **Also remember:** the **India–New Zealand FTA** was signed in **April 2026**.
+- key: gsca-p-006
+  topic: gs-ca-india
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Where was the AI Impact Summit of February 2026 held?
+  options:
+  - label: A
+    md: Bharat Mandapam, New Delhi
+    correct: true
+  - label: B
+    md: Yashobhoomi, New Delhi
+  - label: C
+    md: Mahatma Mandir, Gandhinagar
+  - label: D
+    md: Jio World Centre, Mumbai
+  solution: |
+    **Idea:** the **AI Impact Summit** (16–20 February 2026) at **Bharat Mandapam** was the first global AI summit in the Global South. Its three sutras: **People, Planet, Progress**.
+- key: gsca-p-007
+  topic: gs-ca-india
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The new GDP series released by MoSPI in February 2026 uses which base year?
+  options:
+  - label: A
+    md: 2011-12
+  - label: B
+    md: 2017-18
+  - label: C
+    md: 2024-25
+  - label: D
+    md: 2022-23
+    correct: true
+  solution: |
+    **Idea:** the base year moved from **2011-12** to **2022-23**; growth for 2025-26 was put at **7.6%**.
+
+    **Why it matters:** a new base year brings in new data so the economy is measured as it is today.
+- key: gsca-p-008
+  topic: gs-ca-india
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Which law replaced MGNREGA from 1 July 2026?
+  options:
+  - label: A
+    md: Deen Dayal Rozgar Act, 2026
+  - label: B
+    md: Gramin Rozgar Suraksha Act, 2026
+  - label: C
+    md: VB-G RAM G Act, 2025
+    correct: true
+  - label: D
+    md: PM-VIKAS Act, 2025
+  solution: |
+    **Idea:** the **Viksit Bharat – Guarantee for Rozgar and Ajeevika Mission (Gramin) Act, 2025** (VB-G RAM G) promises **125 days** of rural work a year; MGNREGA promised **100**.
+- key: gsca-p-009
+  topic: gs-ca-india
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Which Indian site became a UNESCO World Heritage Site in July 2026?
+  options:
+  - label: A
+    md: Sanchi
+  - label: B
+    md: Sarnath
+    correct: true
+  - label: C
+    md: Bodh Gaya
+  - label: D
+    md: Nalanda
+  solution: |
+    **Idea:** **Sarnath** (near Varanasi, Uttar Pradesh), where the Buddha gave his **first sermon**, was listed on 25 July 2026.
+
+    **Trap:** Bodh Gaya (2002), Nalanda (2016) and Sanchi (1989) were listed earlier.
+- key: gsca-p-010
+  topic: gs-ca-india
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The Constitution (131st Amendment) Bill of April 2026, which failed in Parliament, was about:
+  options:
+  - label: A
+    md: raising the number of Lok Sabha seats through delimitation
+    correct: true
+  - label: B
+    md: one nation, one election
+  - label: C
+    md: reservation for women in legislatures
+  - label: D
+    md: a new All India Judicial Service
+  solution: |
+    **Idea:** it proposed raising Lok Sabha seats from **543 to 850**. It failed to get the **special majority** (two-thirds of those voting) on **17 April 2026**.
+- key: gsca-p-011
+  topic: gs-ca-india
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    In the Union Budget 2026-27, the fiscal deficit target is:
+  options:
+  - label: A
+    md: 4.4% of GDP
+  - label: B
+    md: 4.9% of GDP
+  - label: C
+    md: 3.0% of GDP
+  - label: D
+    md: 4.3% of GDP
+    correct: true
+  solution: |
+    **Idea:** **4.3%** for **2026-27**; the revised figure for 2025-26 is **4.4%**.
+
+    **Also remember:** central debt is to fall to **50 ± 1% of GDP by 2030-31**.
+- key: gsca-p-012
+  topic: gs-ca-india
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    From which date does the Income Tax Act, 2025 replace the Income-tax Act, 1961?
+  options:
+  - label: A
+    md: 1 July 2026
+  - label: B
+    md: 1 April 2027
+  - label: C
+    md: 1 April 2026
+    correct: true
+  - label: D
+    md: 1 February 2026
+  solution: |
+    **Idea:** the new **Income Tax Act, 2025** came into force on **1 April 2026**, the start of financial year 2026-27.
+- key: gsca-p-013
+  topic: gs-ca-india
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Budget 2026-27 announced 'rare earth corridors' in which group of states?
+  options:
+  - label: A
+    md: Jharkhand, Chhattisgarh, Madhya Pradesh and Bihar
+  - label: B
+    md: Odisha, Kerala, Andhra Pradesh and Tamil Nadu
+    correct: true
+  - label: C
+    md: Assam, Meghalaya, Odisha and Jharkhand
+  - label: D
+    md: Gujarat, Rajasthan, Karnataka and Goa
+  solution: |
+    **Idea:** rare earths come mostly from **beach sand (monazite)**, so the corridors are in the coastal states **Odisha, Kerala, Andhra Pradesh and Tamil Nadu**.
+- key: gsca-p-014
+  topic: gs-ca-india
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    What is the capital spending (capex) in the Union Budget 2026-27?
+  options:
+  - label: A
+    md: ₹12.2 lakh crore
+    correct: true
+  - label: B
+    md: ₹11.2 lakh crore
+  - label: C
+    md: ₹53.5 lakh crore
+  - label: D
+    md: ₹10 lakh crore
+  solution: |
+    **Idea:** capex **₹12.2 lakh crore**; total spending **₹53.5 lakh crore**.
+- key: gsca-p-015
+  topic: gs-ca-india
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    On 30 March 2026, the Union Home Minister declared the end of:
+  options:
+  - label: A
+    md: AFSPA in all of the Northeast
+  - label: B
+    md: the Bodo insurgency
+  - label: C
+    md: the Kuki–Meitei conflict
+  - label: D
+    md: the Naxal (Left-wing extremist) insurgency
+    correct: true
+  solution: |
+    **Idea:** **Amit Shah** had set **31 March 2026** as the deadline to end Naxalism, and declared it met on 30 March 2026.
+- key: gsca-p-016
+  topic: gs-ca-india
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Noida International Airport, inaugurated in March 2026, is at:
+  options:
+  - label: A
+    md: Navi Mumbai, Maharashtra
+  - label: B
+    md: Mopa, Goa
+  - label: C
+    md: Jewar, Uttar Pradesh
+    correct: true
+  - label: D
+    md: Hindon, Uttar Pradesh
+  solution: |
+    **Idea:** **Noida International Airport** is at **Jewar** (Gautam Buddh Nagar) and was inaugurated on **28 March 2026**.
+- key: gsca-p-017
+  topic: gs-ca-power
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    India's total installed power capacity in mid-2026 was about:
+  options:
+  - label: A
+    md: 800 GW
+  - label: B
+    md: 552 GW
+    correct: true
+  - label: C
+    md: 249 GW
+  - label: D
+    md: 425 GW
+  solution: |
+    **Idea:** about **552 GW** in July 2026 (about 560 GW by October). It was **249 GW** in 2014.
+- key: gsca-p-018
+  topic: gs-ca-power
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    India reached 50% of its installed power capacity from non-fossil sources:
+  options:
+  - label: A
+    md: in 2025, five years ahead of its 2030 target
+    correct: true
+  - label: B
+    md: in 2030, exactly on target
+  - label: C
+    md: in 2022, eight years ahead of target
+  - label: D
+    md: not yet; it is about 35%
+  solution: |
+    **Idea:** the **NDC** target was 50% non-fossil **capacity by 2030**; India reached it in **2025**. By July 2026 it was about **54–55%**.
+- key: gsca-p-019
+  topic: gs-ca-power
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Which statement about India's electricity in 2026 is correct?
+  options:
+  - label: A
+    md: More than half of the electricity generated comes from renewables
+  - label: B
+    md: Coal plants are less than a quarter of the capacity
+  - label: C
+    md: Nuclear is the second-largest source of capacity
+  - label: D
+    md: More than half of the installed capacity is non-fossil, but coal still produces most of the electricity
+    correct: true
+  solution: |
+    **Idea:** **capacity is not generation**. Solar works only by day and wind only when it blows, so **coal** still generates most units.
+
+    **Trap:** nuclear is only about **8.8 GW**, far below solar, coal, wind and hydro.
+- key: gsca-p-020
+  topic: gs-ca-power
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    India's all-time peak electricity demand, set in May 2026, was about:
+  options:
+  - label: A
+    md: 250 GW
+  - label: B
+    md: 458 GW
+  - label: C
+    md: 270.8 GW
+    correct: true
+  - label: D
+    md: 242.5 GW
+  solution: |
+    **Idea:** **270.8 GW** in May 2026. The peak of 2025-26 was **242.49 GW**; **458 GW** is the peak expected by **2031-32**.
+- key: gsca-p-021
+  topic: gs-ca-power
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    India's installed solar capacity in October 2026 was about:
+  options:
+  - label: A
+    md: 280 GW
+  - label: B
+    md: 175 GW
+    correct: true
+  - label: C
+    md: 75 GW
+  - label: D
+    md: 59 GW
+  solution: |
+    **Idea:** about **175 GW** (only 2.8 GW in 2014). **59 GW** is wind; **75 GW** was the solar output at one moment in the July 2026 record.
+- key: gsca-p-022
+  topic: gs-ca-power
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The Prototype Fast Breeder Reactor that reached first criticality on 6 April 2026 is at:
+  options:
+  - label: A
+    md: Kalpakkam, Tamil Nadu
+    correct: true
+  - label: B
+    md: Kudankulam, Tamil Nadu
+  - label: C
+    md: Tarapur, Maharashtra
+  - label: D
+    md: Rawatbhata, Rajasthan
+  solution: |
+    **Idea:** the **500 MWe PFBR** at **Kalpakkam**, built by **BHAVINI**, starts **stage 2** of India's three-stage nuclear programme.
+
+    **Trap:** Kudankulam has Russian VVER reactors; Tarapur has India's oldest reactors (1969).
+- key: gsca-p-023
+  topic: gs-ca-power
+  type: MCQ
+  nature: THEORY
+  difficulty: 3
+  status: REVIEWED
+  stem: |
+    Stage 3 of India's three-stage nuclear power programme is based on:
+  options:
+  - label: A
+    md: natural uranium
+  - label: B
+    md: enriched uranium
+  - label: C
+    md: plutonium in fast breeders
+  - label: D
+    md: thorium
+    correct: true
+  solution: |
+    **Idea:** stage 1 — natural uranium in **PHWRs**; stage 2 — **fast breeders** using plutonium (PFBR); stage 3 — **thorium**, which India has in large amounts (monazite sand).
+- key: gsca-p-024
+  topic: gs-ca-power
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The SHANTI Act, 2025 is about:
+  options:
+  - label: A
+    md: green hydrogen hubs
+  - label: B
+    md: coal gasification
+  - label: C
+    md: opening nuclear power to private companies
+    correct: true
+  - label: D
+    md: free rooftop solar for homes
+  solution: |
+    **Idea:** the **SHANTI Act** lets **private companies** take part in nuclear power, caps operator liability at **300 million SDR** and gives the **AERB** statutory status.
+- key: gsca-p-025
+  topic: gs-ca-power
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Under the Nuclear Energy Mission, India aims for how much nuclear power capacity by 2047?
+  options:
+  - label: A
+    md: 500 GW
+  - label: B
+    md: 100 GW
+    correct: true
+  - label: C
+    md: 22 GW
+  - label: D
+    md: 50 GW
+  solution: |
+    **Idea:** **100 GW by 2047**, with **₹20,000 crore** for **Small Modular Reactors (SMRs)** and at least 5 SMRs working by 2033. Today it is about 8.8 GW.
+
+    **Trap:** **500 GW** is the 2030 non-fossil target.
+- key: gsca-p-026
+  topic: gs-ca-power
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    PM Surya Ghar: Muft Bijli Yojana aims to put rooftop solar on:
+  options:
+  - label: A
+    md: 1 crore homes
+    correct: true
+  - label: B
+    md: 10 lakh homes
+  - label: C
+    md: 5 crore homes
+  - label: D
+    md: all government buildings
+  solution: |
+    **Idea:** **1 crore homes**, up to **300 units free** a month, ₹75,021 crore (launched February 2024). About 65 lakh homes were covered by November 2026.
+- key: gsca-p-027
+  topic: gs-ca-power
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The PM Surya Sarovar Yojana (July 2026) supports:
+  options:
+  - label: A
+    md: solar pumps for farmers
+  - label: B
+    md: solar street lights in villages
+  - label: C
+    md: solar power for railway stations
+  - label: D
+    md: floating solar plants with battery storage
+    correct: true
+  solution: |
+    **Idea:** **floating solar** on water bodies: **5,000 MW** plus **10,000 MWh** of storage, ₹5,070 crore.
+- key: gsca-p-028
+  topic: gs-ca-power
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    All-India AT&C losses of power distribution companies in 2024-25 were about:
+  options:
+  - label: A
+    md: 8%
+  - label: B
+    md: 30%
+  - label: C
+    md: 15%
+    correct: true
+  - label: D
+    md: 22.6%
+  solution: |
+    **Idea:** **AT&C** (aggregate technical and commercial) losses fell from **22.62% (2013-14)** to **15.04% (2024-25)**, helped by **RDSS** and smart meters. Discoms together made a profit of **₹2,701 crore**.
+- key: gsca-p-029
+  topic: gs-ca-power
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    India's first indigenous hydrogen fuel-cell train ran in 2026 between:
+  options:
+  - label: A
+    md: Mumbai and Pune
+  - label: B
+    md: Jind and Sonipat
+    correct: true
+  - label: C
+    md: Delhi and Agra
+  - label: D
+    md: Kalka and Shimla
+  solution: |
+    **Idea:** the train ran on the **Jind–Sonipat** line in **Haryana** in July 2026.
+- key: gsca-p-030
+  topic: gs-ca-power
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The National Green Hydrogen Mission targets how much green hydrogen production a year by 2030?
+  options:
+  - label: A
+    md: 5 million tonnes
+    correct: true
+  - label: B
+    md: 1 million tonnes
+  - label: C
+    md: 50 million tonnes
+  - label: D
+    md: 500 GW
+  solution: |
+    **Idea:** **5 million tonnes a year by 2030**, with an outlay of **₹19,744 crore**.
+- key: gsca-p-031
+  topic: gs-ca-power
+  type: MCQ
+  nature: THEORY
+  difficulty: 3
+  status: REVIEWED
+  stem: |
+    India's coal production crossed which mark in 2025-26?
+  options:
+  - label: A
+    md: 500 million tonnes
+  - label: B
+    md: 2 billion tonnes
+  - label: C
+    md: 750 million tonnes
+  - label: D
+    md: 1 billion tonnes (about 1,040 million tonnes)
+    correct: true
+  solution: |
+    **Idea:** about **1,040 million tonnes** in 2025-26, while coal imports for power plants **fell 27.4%**.
+- key: gsca-p-032
+  topic: gs-ca-power
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    In 2025-26 India added a record power capacity of about 64.7 GW. How much of it was renewable?
+  options:
+  - label: A
+    md: About 64.7 GW (all of it)
+  - label: B
+    md: About 35 GW
+  - label: C
+    md: About 50.9 GW
+    correct: true
+  - label: D
+    md: About 20 GW
+  solution: |
+    **Idea:** **64,695 MW** added in all, of which **50,905 MW** renewable — about four-fifths.
+- key: gsca-p-033
+  topic: gs-ca-power
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    What is RDSS in India's power sector?
+  options:
+  - label: A
+    md: Regional Discom Support System
+  - label: B
+    md: Revamped Distribution Sector Scheme
+    correct: true
+  - label: C
+    md: Rural Distribution Solar Scheme
+  - label: D
+    md: Renewable Development and Storage Scheme
+  solution: |
+    **Idea:** **RDSS** (₹3.03 lakh crore) funds **smart meters** and better lines to cut discom losses.
+- key: gsca-p-034
+  topic: gs-ca-science
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Which Indian company launched Vikram-1, India's first private rocket to reach orbit, in July 2026?
+  options:
+  - label: A
+    md: Skyroot Aerospace
+    correct: true
+  - label: B
+    md: Agnikul Cosmos
+  - label: C
+    md: Pixxel
+  - label: D
+    md: Dhruva Space
+  solution: |
+    **Idea:** **Skyroot Aerospace** (Hyderabad). Its **Vikram-S** (2022) was only sub-orbital; **Vikram-1** (18 July 2026) reached **orbit**.
+
+    **Trap:** Agnikul flew **Agnibaan SOrTeD** (sub-orbital) in 2024.
+- key: gsca-p-035
+  topic: gs-ca-science
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The PSLV-C62 launch of January 2026, which failed, was carrying:
+  options:
+  - label: A
+    md: Chandrayaan-4
+  - label: B
+    md: Gaganyaan G1
+  - label: C
+    md: NVS-03
+  - label: D
+    md: EOS-N1 'Anvesha' and 15 other satellites
+    correct: true
+  solution: |
+    **Idea:** **PSLV-C62** (12 January 2026) failed to reach orbit with **EOS-N1 Anvesha** and 15 small satellites.
+- key: gsca-p-036
+  topic: gs-ca-science
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    NVS-03, launched on GSLV-F18 in October 2026, belongs to which system?
+  options:
+  - label: A
+    md: INSAT weather series
+  - label: B
+    md: Cartosat mapping series
+  - label: C
+    md: NavIC, India's navigation system
+    correct: true
+  - label: D
+    md: GAGAN, India's air-navigation aid
+  solution: |
+    **Idea:** **NVS** satellites are the second generation of **NavIC**. NVS-03 carries an **Indian-made atomic clock**.
+- key: gsca-p-037
+  topic: gs-ca-science
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    What is Vyommitra?
+  options:
+  - label: A
+    md: An ISRO launch pad
+  - label: B
+    md: A half-humanoid robot for the first uncrewed Gaganyaan flight
+    correct: true
+  - label: C
+    md: India's space station module
+  - label: D
+    md: A lunar rover
+  solution: |
+    **Idea:** **Vyommitra** will fly on **Gaganyaan G1**, which has slipped to **2027**.
+- key: gsca-p-038
+  topic: gs-ca-science
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Artemis II, launched on 1 April 2026, was:
+  options:
+  - label: A
+    md: NASA's first crewed flight around the Moon since 1972
+    correct: true
+  - label: B
+    md: the first landing of a woman on the Moon
+  - label: C
+    md: a Chinese lunar sample mission
+  - label: D
+    md: an uncrewed test of the Orion capsule
+  solution: |
+    **Idea:** four astronauts flew **around the Moon** and back; it did **not** land. The last crewed Moon flight was **Apollo 17 (1972)**.
+
+    **Trap:** the uncrewed Orion test was **Artemis I (2022)**.
+- key: gsca-p-039
+  topic: gs-ca-science
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    In November 2026, Voyager 1 reached a distance of about one light-day from Earth. This means:
+  options:
+  - label: A
+    md: it is one day's travel from the Sun
+  - label: B
+    md: it has crossed the Sun's light
+  - label: C
+    md: it orbits once a day
+  - label: D
+    md: light from it takes about 24 hours to reach Earth
+    correct: true
+  solution: |
+    **Idea:** a **light-day** is the distance light covers in **24 hours** (about 26 billion km). Voyager 1 (1977) is the farthest human-made object.
+- key: gsca-p-040
+  topic: gs-ca-science
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    BioE3 policy of India stands for Biotechnology for:
+  options:
+  - label: A
+    md: Economy, Energy and Exports
+  - label: B
+    md: Environment, Ecology and Evolution
+  - label: C
+    md: Economy, Environment and Employment
+    correct: true
+  - label: D
+    md: Energy, Education and Equity
+  solution: |
+    **Idea:** **BioE3 = Biotechnology for Economy, Environment and Employment**.
+- key: gsca-p-041
+  topic: gs-ca-science
+  type: MCQ
+  nature: THEORY
+  difficulty: 3
+  status: REVIEWED
+  stem: |
+    The Bharatiya Vayuyan Adhiniyam, 2024, under which the Bharatiya Vayuyan Niyam 2026 were made, replaced:
+  options:
+  - label: A
+    md: the Indian Telegraph Act, 1885
+  - label: B
+    md: the Aircraft Act, 1934
+    correct: true
+  - label: C
+    md: the Carriage by Air Act, 1972
+  - label: D
+    md: the Airports Authority of India Act, 1994
+  solution: |
+    **Idea:** the **Bharatiya Vayuyan Adhiniyam, 2024** replaced the colonial **Aircraft Act, 1934**.
+- key: gsca-p-042
+  topic: gs-ca-science
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    A '2+2 dialogue', such as the India–Japan 2+2, is a meeting of:
+  options:
+  - label: A
+    md: the foreign and defence ministers of both countries
+    correct: true
+  - label: B
+    md: two Prime Ministers and two Presidents
+  - label: C
+    md: two army and two navy chiefs
+  - label: D
+    md: two rounds of trade talks
+  solution: |
+    **Idea:** **two ministers from each side** — foreign and defence — meet together.
+- key: gsca-p-043
+  topic: gs-ca-science
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Who became the Chief of the Army Staff on 30 June 2026?
+  options:
+  - label: A
+    md: Gen Upendra Dwivedi
+  - label: B
+    md: Gen Manoj Pande
+  - label: C
+    md: Gen N. S. Raja Subramani
+  - label: D
+    md: Gen Dhiraj Seth
+    correct: true
+  solution: |
+    **Idea:** **Gen Dhiraj Seth** took over the Army on 30 June 2026; **N. S. Raja Subramani** became **CDS** on 31 May 2026.
+- key: gsca-p-044
+  topic: gs-ca-science
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    COP31, the UN climate conference of November 2026, was held at:
+  options:
+  - label: A
+    md: Baku, Azerbaijan
+  - label: B
+    md: Bonn, Germany
+  - label: C
+    md: Antalya, Türkiye
+    correct: true
+  - label: D
+    md: Belém, Brazil
+  solution: |
+    **Idea:** **COP31, Antalya** (9–20 November 2026). **COP30** was at **Belém** (2025), **COP29** at **Baku** (2024). **Bonn** is the UNFCCC headquarters.
+- key: gsca-p-045
+  topic: gs-ca-science
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The Ebola outbreak in the news in 2026 was in:
+  options:
+  - label: A
+    md: Kenya's coast only
+  - label: B
+    md: the Democratic Republic of the Congo
+    correct: true
+  - label: C
+    md: Brazil
+  - label: D
+    md: Indonesia
+  solution: |
+    **Idea:** the **DRC** had an Ebola outbreak of the **Bundibugyo** strain.
+- key: gsca-p-046
+  topic: gs-ca-science
+  type: MCQ
+  nature: THEORY
+  difficulty: 3
+  status: REVIEWED
+  stem: |
+    The 2026 Nobel Prize in Medicine was given for optogenetics. Optogenetics means:
+  options:
+  - label: A
+    md: controlling selected nerve cells with light
+    correct: true
+  - label: B
+    md: editing genes with CRISPR
+  - label: C
+    md: growing organs from stem cells
+  - label: D
+    md: making vaccines from mRNA
+  solution: |
+    **Idea:** proteins that react to **light** are put into chosen brain cells so they can be switched **on or off with light**. Winners: **Deisseroth, Hegemann, Nagel**.
+- key: gsca-p-047
+  topic: gs-ca-science
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    In March 2026, India saw its first court-permitted case of:
+  options:
+  - label: A
+    md: surrogacy by a single man
+  - label: B
+    md: same-sex marriage registration
+  - label: C
+    md: organ donation by a minor
+  - label: D
+    md: passive euthanasia
+    correct: true
+  solution: |
+    **Idea:** the Supreme Court allowed **passive euthanasia** in principle in **2018** (Common Cause case); the first actual permitted case was **Harish Rana** in March 2026.
+- key: gsca-p-048
+  topic: gs-ca-world
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Which city hosted the 18th BRICS Summit in September 2026?
+  options:
+  - label: A
+    md: Kazan
+  - label: B
+    md: Johannesburg
+  - label: C
+    md: New Delhi
+    correct: true
+  - label: D
+    md: Rio de Janeiro
+  solution: |
+    **Idea:** **New Delhi (Bharat Mandapam)**, 12–13 September 2026, under India's chair.
+
+    **Also remember:** Rio (2025), Kazan (2024), Johannesburg (2023).
+- key: gsca-p-049
+  topic: gs-ca-world
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The theme of India's BRICS chair in 2026 spells out B-R-I-C-S. It is 'Building for':
+  options:
+  - label: A
+    md: Rights, Infrastructure, Culture and Science
+  - label: B
+    md: Resilience, Innovation, Cooperation and Sustainability
+    correct: true
+  - label: C
+    md: Reform, Inclusion, Climate and Security
+  - label: D
+    md: Recovery, Investment, Connectivity and Solidarity
+  solution: |
+    **Idea:** **B**uilding for **R**esilience, **I**nnovation, **C**ooperation and **S**ustainability. 2026 was BRICS's **20th year** (BRIC began in 2006).
+- key: gsca-p-050
+  topic: gs-ca-world
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Where was the 52nd G7 Summit (June 2026) held?
+  options:
+  - label: A
+    md: Évian, France
+    correct: true
+  - label: B
+    md: Kananaskis, Canada
+  - label: C
+    md: Apulia, Italy
+  - label: D
+    md: Hiroshima, Japan
+  solution: |
+    **Idea:** **Évian-les-Bains, France**, 15–17 June 2026.
+
+    **Also remember:** Kananaskis (2025), Apulia (2024), Hiroshima (2023).
+- key: gsca-p-051
+  topic: gs-ca-world
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The 26th SCO Summit (2026), held in the SCO's 25th year, was at:
+  options:
+  - label: A
+    md: Tianjin, China
+  - label: B
+    md: Astana, Kazakhstan
+  - label: C
+    md: Dushanbe, Tajikistan
+  - label: D
+    md: Bishkek, Kyrgyzstan
+    correct: true
+  solution: |
+    **Idea:** **Bishkek**, 31 August–1 September 2026. The SCO was founded in **2001** in Shanghai; its secretariat is in **Beijing**.
+- key: gsca-p-052
+  topic: gs-ca-world
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The WTO's 14th Ministerial Conference (MC14) was held in March 2026 at:
+  options:
+  - label: A
+    md: Geneva, Switzerland
+  - label: B
+    md: Nairobi, Kenya
+  - label: C
+    md: Yaoundé, Cameroon
+    correct: true
+  - label: D
+    md: Abu Dhabi, UAE
+  solution: |
+    **Idea:** **MC14 at Yaoundé** (26–30 March 2026). MC13 was at **Abu Dhabi** (2024).
+- key: gsca-p-053
+  topic: gs-ca-world
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Who was sworn in as Prime Minister of Bangladesh on 17 February 2026?
+  options:
+  - label: A
+    md: Mirza Fakhrul Islam Alamgir
+  - label: B
+    md: Tarique Rahman
+    correct: true
+  - label: C
+    md: Muhammad Yunus
+  - label: D
+    md: Khaleda Zia
+  solution: |
+    **Idea:** the **BNP** won a landslide and **Tarique Rahman** became PM. **Muhammad Yunus** had led the interim government since 2024.
+- key: gsca-p-054
+  topic: gs-ca-world
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Balendra Shah, sworn in as Nepal's youngest Prime Minister in March 2026, was earlier:
+  options:
+  - label: A
+    md: Mayor of Kathmandu
+    correct: true
+  - label: B
+    md: Nepal's army chief
+  - label: C
+    md: Speaker of Nepal's House of Representatives
+  - label: D
+    md: Governor of Nepal Rastra Bank
+  solution: |
+    **Idea:** **Balen Shah**, 35, of the **Rastriya Swatantra Party**, was **Mayor of Kathmandu** before he became PM on 27 March 2026.
+- key: gsca-p-055
+  topic: gs-ca-world
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Who was named Iran's Supreme Leader on 8 March 2026?
+  options:
+  - label: A
+    md: Masoud Pezeshkian
+  - label: B
+    md: Ebrahim Raisi
+  - label: C
+    md: Abbas Araghchi
+  - label: D
+    md: Mojtaba Khamenei
+    correct: true
+  solution: |
+    **Idea:** after **Ali Khamenei** was killed in the US–Israel strikes, his son **Mojtaba Khamenei** was named Supreme Leader.
+
+    **Trap:** Pezeshkian is the **President**; Araghchi is the foreign minister.
+- key: gsca-p-056
+  topic: gs-ca-world
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Who is the President of the 81st session of the UN General Assembly (2026-27)?
+  options:
+  - label: A
+    md: Philemon Yang of Cameroon
+  - label: B
+    md: Dennis Francis of Trinidad and Tobago
+  - label: C
+    md: Khalilur Rahman of Bangladesh
+    correct: true
+  - label: D
+    md: Annalena Baerbock of Germany
+  solution: |
+    **Idea:** **Khalilur Rahman** (Bangladesh). **Annalena Baerbock** presided over the **80th** session (2025-26).
+- key: gsca-p-057
+  topic: gs-ca-world
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    In January 2026, US forces captured the leader of which country?
+  options:
+  - label: A
+    md: Iran (Masoud Pezeshkian)
+  - label: B
+    md: Venezuela (Nicolás Maduro)
+    correct: true
+  - label: C
+    md: Cuba (Miguel Díaz-Canel)
+  - label: D
+    md: Nicaragua (Daniel Ortega)
+  solution: |
+    **Idea:** **Nicolás Maduro** of **Venezuela** was captured on **3 January 2026**.
+- key: gsca-p-058
+  topic: gs-ca-world
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The 56th World Economic Forum annual meeting (January 2026) was held at:
+  options:
+  - label: A
+    md: Davos, Switzerland
+    correct: true
+  - label: B
+    md: Geneva, Switzerland
+  - label: C
+    md: Tianjin, China
+  - label: D
+    md: Riyadh, Saudi Arabia
+  solution: |
+    **Idea:** **Davos**, 19–23 January 2026, theme **"A Spirit of Dialogue"**.
+- key: gsca-p-059
+  topic: gs-ca-world
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Which country held the chair of ASEAN in 2026 and hosted the 48th ASEAN Summit at Cebu?
+  options:
+  - label: A
+    md: Malaysia
+  - label: B
+    md: Vietnam
+  - label: C
+    md: Indonesia
+  - label: D
+    md: Philippines
+    correct: true
+  solution: |
+    **Idea:** the **Philippines** chaired ASEAN in 2026; the **East Asia Summit** was also held there. ASEAN's secretariat is in **Jakarta**.
+- key: gsca-p-060
+  topic: gs-ca-world
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Where will the 21st G20 Summit (14–15 December 2026) be held?
+  options:
+  - label: A
+    md: New Delhi, India
+  - label: B
+    md: Rio de Janeiro, Brazil
+  - label: C
+    md: Miami (Doral), USA
+    correct: true
+  - label: D
+    md: Johannesburg, South Africa
+  solution: |
+    **Idea:** the **USA** holds the G20 chair in 2026. **Johannesburg** hosted in **2025**, **Rio** in **2024**, **New Delhi** in **2023**.
+- key: gsca-p-061
+  topic: gs-ca-world
+  type: MCQ
+  nature: THEORY
+  difficulty: 3
+  status: REVIEWED
+  stem: |
+    Consider: (1) the AI Impact Summit of February 2026 adopted a New Delhi Declaration; (2) the BRICS Summit of September 2026 adopted a New Delhi Declaration. Which is/are correct?
+  options:
+  - label: A
+    md: Neither 1 nor 2
+  - label: B
+    md: Both 1 and 2
+    correct: true
+  - label: C
+    md: 1 only
+  - label: D
+    md: 2 only
+  solution: |
+    **Idea:** **both** adopted a **New Delhi Declaration** in 2026. (The G20 New Delhi Declaration was in 2023.)
+- key: gsca-p-062
+  topic: gs-ca-world
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The headquarters of the New Development Bank (the 'BRICS bank') is in:
+  options:
+  - label: A
+    md: Shanghai
+    correct: true
+  - label: B
+    md: New Delhi
+  - label: C
+    md: Moscow
+  - label: D
+    md: Johannesburg
+  solution: |
+    **Idea:** **Shanghai**. Its first project in the Northeast was the **Kumar Bhaskar Varma Setu**, Guwahati.
+- key: gsca-p-063
+  topic: gs-ca-awards
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    How many Padma Vibhushan awards were announced in 2026?
+  options:
+  - label: A
+    md: '7'
+  - label: B
+    md: '13'
+  - label: C
+    md: '3'
+  - label: D
+    md: '5'
+    correct: true
+  solution: |
+    **Idea:** **131** Padma awards: **5 Padma Vibhushan**, **13 Padma Bhushan**, **113 Padma Shri**.
+- key: gsca-p-064
+  topic: gs-ca-awards
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Which film actor received the Padma Vibhushan in 2026 (posthumously)?
+  options:
+  - label: A
+    md: Amitabh Bachchan
+  - label: B
+    md: Mithun Chakraborty
+  - label: C
+    md: Dharmendra
+    correct: true
+  - label: D
+    md: Mammootty
+  solution: |
+    **Idea:** **Dharmendra** got the **Padma Vibhushan** after his death. **Mammootty** got the **Padma Bhushan**.
+- key: gsca-p-065
+  topic: gs-ca-awards
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The 60th Jnanpith Award (for 2025) went to R. Vairamuthu, who writes in:
+  options:
+  - label: A
+    md: Telugu
+  - label: B
+    md: Tamil
+    correct: true
+  - label: C
+    md: Kannada
+  - label: D
+    md: Malayalam
+  solution: |
+    **Idea:** **R. Vairamuthu** is a **Tamil** poet and film lyricist. Jnanpith is India's highest literature award.
+- key: gsca-p-066
+  topic: gs-ca-awards
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Who was named for the Dadasaheb Phalke Award (for 2024) in September 2026?
+  options:
+  - label: A
+    md: Anant Nag
+    correct: true
+  - label: B
+    md: Mithun Chakraborty
+  - label: C
+    md: Mohanlal
+  - label: D
+    md: Waheeda Rehman
+  solution: |
+    **Idea:** Kannada actor **Anant Nag**.
+
+    **Trap:** Mohanlal (2023), Mithun Chakraborty (2022) and Waheeda Rehman (2021) got it earlier.
+- key: gsca-p-067
+  topic: gs-ca-awards
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Which film won best feature film at the 72nd National Film Awards?
+  options:
+  - label: A
+    md: 12th Fail
+  - label: B
+    md: Laapataa Ladies
+  - label: C
+    md: Attam
+  - label: D
+    md: Article 370
+    correct: true
+  solution: |
+    **Idea:** **_Article 370_**. Best actor shared by **Mammootty** and **Kartik Aaryan**; best actress **Yami Gautam**.
+- key: gsca-p-068
+  topic: gs-ca-awards
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The 2026 Nobel Prize in Literature went to Anne Carson, a poet from:
+  options:
+  - label: A
+    md: Australia
+  - label: B
+    md: South Africa
+  - label: C
+    md: Canada
+    correct: true
+  - label: D
+    md: United Kingdom
+  solution: |
+    **Idea:** **Anne Carson**, **Canadian** poet and classicist.
+- key: gsca-p-069
+  topic: gs-ca-awards
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The 2026 Nobel Peace Prize went to Navi Pillay. She is best known as:
+  options:
+  - label: A
+    md: head of the World Health Organization
+  - label: B
+    md: a former UN High Commissioner for Human Rights
+    correct: true
+  - label: C
+    md: founder of a microcredit bank
+  - label: D
+    md: a climate activist from the Pacific
+  solution: |
+    **Idea:** **Navi Pillay**, a South African judge, was **UN High Commissioner for Human Rights** (2008–2014).
+- key: gsca-p-070
+  topic: gs-ca-awards
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The 2026 Nobel Prize in Physics (Francis Halzen) is linked to:
+  options:
+  - label: A
+    md: the IceCube neutrino observatory at the South Pole
+    correct: true
+  - label: B
+    md: the James Webb Space Telescope
+  - label: C
+    md: the Large Hadron Collider
+  - label: D
+    md: gravitational-wave detectors
+  solution: |
+    **Idea:** **IceCube** uses a cubic kilometre of Antarctic ice to catch **neutrinos** from space.
+- key: gsca-p-071
+  topic: gs-ca-awards
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Which film won Best Picture at the 98th Academy Awards (March 2026)?
+  options:
+  - label: A
+    md: Sinners
+  - label: B
+    md: Hamnet
+  - label: C
+    md: Sentimental Value
+  - label: D
+    md: One Battle After Another
+    correct: true
+  solution: |
+    **Idea:** **_One Battle After Another_** (director **Paul Thomas Anderson**). *Sentimental Value* (Norway) won **best international film**.
+- key: gsca-p-072
+  topic: gs-ca-awards
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Which film won both Best Animated Feature and Best Original Song ('Golden') at the 2026 Oscars?
+  options:
+  - label: A
+    md: Zootopia 2
+  - label: B
+    md: Elio
+  - label: C
+    md: KPop Demon Hunters
+    correct: true
+  - label: D
+    md: Inside Out 2
+  solution: |
+    **Idea:** **_KPop Demon Hunters_** won both.
+- key: gsca-p-073
+  topic: gs-ca-awards
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The Booker Prize 2026 was won by:
+  options:
+  - label: A
+    md: David Szalay for Flesh
+  - label: B
+    md: M. John Harrison for The End of Everything
+    correct: true
+  - label: C
+    md: Yáng Shuāng-zǐ for Taiwan Travelogue
+  - label: D
+    md: Banu Mushtaq for Heart Lamp
+  solution: |
+    **Idea:** **M. John Harrison**, *The End of Everything*. **Yáng Shuāng-zǐ** won the **International Booker** 2026; Banu Mushtaq (2025, International Booker) and David Szalay (2025, Booker) are earlier winners.
+- key: gsca-p-074
+  topic: gs-ca-awards
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The International Booker Prize differs from the Booker Prize because it is given to:
+  options:
+  - label: A
+    md: a book translated into English
+    correct: true
+  - label: B
+    md: a non-fiction book
+  - label: C
+    md: a first novel
+  - label: D
+    md: a book of poetry
+  solution: |
+    **Idea:** **International Booker** — fiction **translated into English**, prize shared with the translator. **Booker** — a novel **written in English**.
+- key: gsca-p-075
+  topic: gs-ca-awards
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The Ramon Magsaysay Award, often called 'Asia's Nobel Prize', is presented in:
+  options:
+  - label: A
+    md: Stockholm, Sweden
+  - label: B
+    md: Singapore
+  - label: C
+    md: Bangkok, Thailand
+  - label: D
+    md: Manila, Philippines
+    correct: true
+  solution: |
+    **Idea:** **Manila**. 2026 winners: **Tommy Koh** (Singapore), **Bo Kyi** (Myanmar), **Runa Khan** (Bangladesh).
+- key: gsca-p-076
+  topic: gs-ca-awards
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The Abel Prize 2026 (Gerd Faltings) is given in which field?
+  options:
+  - label: A
+    md: Economics
+  - label: B
+    md: Physics
+  - label: C
+    md: Mathematics
+    correct: true
+  - label: D
+    md: Computing
+  solution: |
+    **Idea:** the **Abel Prize** is the 'Nobel of **maths**'. The **Turing Award** is for computing.
+- key: gsca-p-077
+  topic: gs-ca-awards
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Was the Bharat Ratna given in 2026?
+  options:
+  - label: A
+    md: Yes, to five people
+  - label: B
+    md: No, no one received it in 2026
+    correct: true
+  - label: C
+    md: Yes, to two people
+  - label: D
+    md: Yes, to one person posthumously
+  solution: |
+    **Idea:** **no Bharat Ratna** was announced in 2026. The last were in **2024** (five, including Karpoori Thakur and L. K. Advani).
+- key: gsca-p-078
+  topic: gs-ca-sports
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Whom did India beat in the final of the Men's T20 World Cup 2026?
+  options:
+  - label: A
+    md: New Zealand
+    correct: true
+  - label: B
+    md: South Africa
+  - label: C
+    md: Australia
+  - label: D
+    md: England
+  solution: |
+    **Idea:** India beat **New Zealand by 96 runs** on 8 March 2026. India beat South Africa in the **2024** final.
+- key: gsca-p-079
+  topic: gs-ca-sports
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    With the 2026 win, how many Men's T20 World Cup titles has India won?
+  options:
+  - label: A
+    md: '2'
+  - label: B
+    md: '4'
+  - label: C
+    md: '1'
+  - label: D
+    md: '3'
+    correct: true
+  solution: |
+    **Idea:** **2007, 2024 and 2026** — three titles, and the first team to win it twice in a row.
+- key: gsca-p-080
+  topic: gs-ca-sports
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Which team won the IPL 2026?
+  options:
+  - label: A
+    md: Chennai Super Kings
+  - label: B
+    md: Punjab Kings
+  - label: C
+    md: Royal Challengers Bengaluru
+    correct: true
+  - label: D
+    md: Mumbai Indians
+  solution: |
+    **Idea:** **RCB** won its **second title in a row** (first in 2025). RCB also won the **WPL 2026**.
+- key: gsca-p-081
+  topic: gs-ca-sports
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Which team won the Ranji Trophy for the first time in 2025-26?
+  options:
+  - label: A
+    md: Vidarbha
+  - label: B
+    md: Jammu and Kashmir
+    correct: true
+  - label: C
+    md: Assam
+  - label: D
+    md: Kerala
+  solution: |
+    **Idea:** **Jammu and Kashmir** won its **first** Ranji title.
+- key: gsca-p-082
+  topic: gs-ca-sports
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Who won the FIFA World Cup 2026?
+  options:
+  - label: A
+    md: Spain
+    correct: true
+  - label: B
+    md: Argentina
+  - label: C
+    md: France
+  - label: D
+    md: Brazil
+  solution: |
+    **Idea:** **Spain** beat **Argentina 1–0** after extra time in the final (19 July 2026). Spain's second title (first: 2010).
+- key: gsca-p-083
+  topic: gs-ca-sports
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Who won the Golden Boot at the FIFA World Cup 2026, becoming the first player to win it twice?
+  options:
+  - label: A
+    md: Lionel Messi
+  - label: B
+    md: Harry Kane
+  - label: C
+    md: Lamine Yamal
+  - label: D
+    md: Kylian Mbappé
+    correct: true
+  solution: |
+    **Idea:** **Mbappé** scored **10 goals** (he also won it in 2022). **Rodri** won the **Golden Ball**.
+- key: gsca-p-084
+  topic: gs-ca-sports
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The FIFA World Cup 2026 was the first with how many teams?
+  options:
+  - label: A
+    md: '40'
+  - label: B
+    md: '64'
+  - label: C
+    md: '48'
+    correct: true
+  - label: D
+    md: '32'
+  solution: |
+    **Idea:** **48 teams**, hosted by the **USA, Canada and Mexico**.
+- key: gsca-p-085
+  topic: gs-ca-sports
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Where were the 2026 Commonwealth Games held?
+  options:
+  - label: A
+    md: Victoria, Canada
+  - label: B
+    md: Glasgow, Scotland
+    correct: true
+  - label: C
+    md: Birmingham, England
+  - label: D
+    md: Gold Coast, Australia
+  solution: |
+    **Idea:** **Glasgow**, 23 July–2 August 2026. India won **39 medals (13 gold)** and came **4th**.
+
+    **Also remember:** **Ahmedabad** will host the **2030** Games.
+- key: gsca-p-086
+  topic: gs-ca-sports
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The 2026 Asian Games were held in:
+  options:
+  - label: A
+    md: Aichi–Nagoya, Japan
+    correct: true
+  - label: B
+    md: Hangzhou, China
+  - label: C
+    md: Jakarta–Palembang, Indonesia
+  - label: D
+    md: Doha, Qatar
+  solution: |
+    **Idea:** **Aichi–Nagoya**, 19 September–4 October 2026. India: **85 medals (21 gold)**. Hangzhou hosted in 2023.
+- key: gsca-p-087
+  topic: gs-ca-sports
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    How many medals did India win at the 2026 Winter Olympics in Milan–Cortina?
+  options:
+  - label: A
+    md: One bronze
+  - label: B
+    md: Two medals
+  - label: C
+    md: One gold
+  - label: D
+    md: None
+    correct: true
+  solution: |
+    **Idea:** India has **never won a Winter Olympic medal**, and 2026 was no different.
+- key: gsca-p-088
+  topic: gs-ca-sports
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Which Indian chess player won the Women's Candidates tournament in 2026?
+  options:
+  - label: A
+    md: Divya Deshmukh
+  - label: B
+    md: Harika Dronavalli
+  - label: C
+    md: R. Vaishali
+    correct: true
+  - label: D
+    md: Koneru Humpy
+  solution: |
+    **Idea:** **R. Vaishali** won and earned a shot at the women's world title. She is the sister of **R. Praggnanandhaa**.
+- key: gsca-p-089
+  topic: gs-ca-sports
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    D. Gukesh's challenger for the World Chess Championship is:
+  options:
+  - label: A
+    md: Magnus Carlsen
+  - label: B
+    md: Javokhir Sindarov
+    correct: true
+  - label: C
+    md: Ding Liren
+  - label: D
+    md: Fabiano Caruana
+  solution: |
+    **Idea:** **Javokhir Sindarov** of **Uzbekistan**. Gukesh beat **Ding Liren** in December 2024 to become champion.
+- key: gsca-p-090
+  topic: gs-ca-sports
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Which Indian city will host the World Athletics Indoor Championships 2028?
+  options:
+  - label: A
+    md: Bhubaneswar
+    correct: true
+  - label: B
+    md: Ahmedabad
+  - label: C
+    md: New Delhi
+  - label: D
+    md: Guwahati
+  solution: |
+    **Idea:** **Bhubaneswar** (Odisha). **Ahmedabad** has the **2030 Commonwealth Games**.
+- key: gsca-p-091
+  topic: gs-ca-sports
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Which club won the Indian Super League (ISL) for the first time in 2026?
+  options:
+  - label: A
+    md: Mohun Bagan Super Giant
+  - label: B
+    md: NorthEast United
+  - label: C
+    md: Bengaluru FC
+  - label: D
+    md: East Bengal
+    correct: true
+  solution: |
+    **Idea:** **East Bengal**, its **first** ISL title. **Services** won the **Santosh Trophy**.
+- key: gsca-p-092
+  topic: gs-ca-sports
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    In 2026, India's Under-19 team won the U-19 Cricket World Cup. How many U-19 titles does India now have?
+  options:
+  - label: A
+    md: '4'
+  - label: B
+    md: '3'
+  - label: C
+    md: '6'
+    correct: true
+  - label: D
+    md: '5'
+  solution: |
+    **Idea:** India has won the U-19 World Cup **six** times, the most of any team.
