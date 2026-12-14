@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="770" viewBox="0 0 770 225">
+<text x="170.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">40 W and 60 W lamps in series</text>
+<circle cx="40.0" cy="115.0" r="18.0" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M 31.0 115.0 q 4.5 -8 9 0 t 9 0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="14.0" y="115.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">V</text>
+<line x1="40.0" y1="60.0" x2="40.0" y2="97.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="40.0" y1="133.0" x2="40.0" y2="170.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="40.0" y1="60.0" x2="110.0" y2="60.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="130.0" cy="60.0" r="26.0" stroke="#d9822b" stroke-width="0.5" fill="#d9822b" fill-opacity="0.22"/>
+<circle cx="130.0" cy="60.0" r="14.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<line x1="120.2" y1="50.2" x2="139.8" y2="69.8" stroke="currentColor" stroke-width="1.4"/>
+<line x1="120.2" y1="69.8" x2="139.8" y2="50.2" stroke="currentColor" stroke-width="1.4"/>
+<line x1="144.0" y1="60.0" x2="220.0" y2="60.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="240.0" cy="60.0" r="18.0" stroke="#d9822b" stroke-width="0.5" fill="#d9822b" fill-opacity="0.22"/>
+<circle cx="240.0" cy="60.0" r="14.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<line x1="230.2" y1="50.2" x2="249.8" y2="69.8" stroke="currentColor" stroke-width="1.4"/>
+<line x1="230.2" y1="69.8" x2="249.8" y2="50.2" stroke="currentColor" stroke-width="1.4"/>
+<line x1="254.0" y1="60.0" x2="300.0" y2="60.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="300.0" y1="60.0" x2="300.0" y2="170.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="40.0" y1="170.0" x2="300.0" y2="170.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="130.0" y="96.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">40 W: R = V²/40</text>
+<text x="130.0" y="111.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">(larger R) brighter</text>
+<text x="240.0" y="96.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">60 W: R = V²/60</text>
+<text x="240.0" y="111.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(smaller R) dimmer</text>
+<text x="170.0" y="192.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">same current I in both, so P = I²R is bigger in the bigger R</text>
+<text x="170.0" y="210.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">total = 40×60/(40+60) = 24 W</text>
+<text x="530.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">100 V, 60 W lamp + choke on 230 V</text>
+<circle cx="400.0" cy="115.0" r="18.0" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M 391.0 115.0 q 4.5 -8 9 0 t 9 0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="376.0" y="115.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">230 V</text>
+<line x1="400.0" y1="60.0" x2="400.0" y2="97.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="400.0" y1="133.0" x2="400.0" y2="170.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="400.0" y1="60.0" x2="450.0" y2="60.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="464.0" cy="60.0" r="20.0" stroke="#d9822b" stroke-width="0.5" fill="#d9822b" fill-opacity="0.22"/>
+<circle cx="464.0" cy="60.0" r="14.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<line x1="454.2" y1="50.2" x2="473.8" y2="69.8" stroke="currentColor" stroke-width="1.4"/>
+<line x1="454.2" y1="69.8" x2="473.8" y2="50.2" stroke="currentColor" stroke-width="1.4"/>
+<line x1="478.0" y1="60.0" x2="510.0" y2="60.0" stroke="currentColor" stroke-width="1.6"/>
+<path d="M 510.0 60.0 a 7.5 7.5 0 0 1 15.0 0 a 7.5 7.5 0 0 1 15.0 0 a 7.5 7.5 0 0 1 15.0 0 a 7.5 7.5 0 0 1 15.0 0 " stroke="currentColor" stroke-width="1.6" fill="none"/>
+<line x1="570.0" y1="60.0" x2="590.0" y2="60.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="590.0" y1="60.0" x2="590.0" y2="170.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="400.0" y1="170.0" x2="590.0" y2="170.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="464.0" y="90.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">100 V</text>
+<text x="540.0" y="90.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">207 V</text>
+<line x1="620.0" y1="175.0" x2="671.0" y2="175.0" stroke="#d9822b" stroke-width="2.4"/><polygon points="680.0,175.0 671.0,179.1 671.0,170.9" fill="#d9822b"/>
+<text x="650.0" y="189.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">100 (lamp)</text>
+<line x1="680.0" y1="175.0" x2="680.0" y2="60.0" stroke="#8e4ec6" stroke-width="2.4"/><polygon points="680.0,51.0 684.0,60.0 676.0,60.0" fill="#8e4ec6"/>
+<text x="686.0" y="115.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">207 (choke)</text>
+<line x1="620.0" y1="175.0" x2="676.1" y2="59.1" stroke="#e5484d" stroke-width="2.4"/><polygon points="680.0,51.0 679.7,60.9 672.4,57.3" fill="#e5484d"/>
+<text x="640.0" y="95.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#e5484d">230</text>
+<text x="500.0" y="210.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">√(230² − 100²) = 207 V, not 130 V</text>
+</svg>

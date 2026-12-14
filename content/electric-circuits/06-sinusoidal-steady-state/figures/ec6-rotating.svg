@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" viewBox="0 0 620 455">
+<line x1="60.0" y1="125.0" x2="280.0" y2="125.0" stroke="currentColor" stroke-width="1.0"/>
+<line x1="170.0" y1="20.0" x2="170.0" y2="225.0" stroke="currentColor" stroke-width="1.0" stroke-dasharray="3 3"/>
+<circle cx="170.0" cy="125.0" r="85.0" stroke="#8a8f98" stroke-width="1.0" fill="none" stroke-dasharray="4 4"/>
+<line x1="170.0" y1="125.0" x2="218.9" y2="66.8" stroke="#2f6bff" stroke-width="2.6"/><polygon points="224.6,59.9 222.0,69.4 215.7,64.2" fill="#2f6bff"/>
+<text x="232.6" y="51.9" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">length Vm</text>
+<line x1="224.6" y1="59.9" x2="224.6" y2="125.0" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 3"/>
+<line x1="170.0" y1="128.0" x2="224.6" y2="128.0" stroke="#e5484d" stroke-width="4"/>
+<text x="197.3" y="143.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">shadow</text>
+<path d="M 200.0 125.0 A 30 30 0 0 0 189.3 102.0" stroke="currentColor" stroke-width="1.3" fill="none"/>
+<text x="230.6" y="113.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">ωt + θ</text>
+<path d="M 203.2 33.8 A 97 97 0 0 0 136.8 33.8" stroke="#8a8f98" stroke-width="1.3" fill="none"/>
+<line x1="139.7" y1="33.1" x2="140.3" y2="32.8" stroke="#8a8f98" stroke-width="1.3"/><polygon points="133.7,35.1 139.3,29.9 141.3,35.8" fill="#8a8f98"/>
+<text x="170.0" y="10.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">turns anticlockwise at ω rad/s</text>
+<line x1="170.0" y1="244.0" x2="170.0" y2="440.0" stroke="currentColor" stroke-width="1.0"/>
+<polygon points="170.0,444.0 167.0,438.0 173.0,438.0" fill="currentColor"/>
+<text x="178.0" y="442.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">time</text>
+<polyline points="224.6,250.0 219.4,251.5 213.8,253.0 207.9,254.5 201.8,256.0 195.6,257.5 189.1,259.0 182.6,260.5 175.9,262.0 169.3,263.5 162.6,265.0 156.0,266.5 149.4,268.0 143.0,269.5 136.8,271.0 130.8,272.5 125.0,274.0 119.4,275.5 114.2,277.0 109.4,278.5 104.9,280.0 100.8,281.5 97.1,283.0 93.9,284.5 91.2,286.0 88.9,287.5 87.2,289.0 85.9,290.5 85.2,292.0 85.0,293.5 85.3,295.0 86.2,296.5 87.5,298.0 89.4,299.5 91.8,301.0 94.6,302.5 97.9,304.0 101.7,305.5 105.8,307.0 110.4,308.5 115.4,310.0 120.6,311.5 126.2,313.0 132.1,314.5 138.2,316.0 144.4,317.5 150.9,319.0 157.4,320.5 164.1,322.0 170.7,323.5 177.4,325.0 184.0,326.5 190.6,328.0 197.0,329.5 203.2,331.0 209.2,332.5 215.0,334.0 220.6,335.5 225.8,337.0 230.6,338.5 235.1,340.0 239.2,341.5 242.9,343.0 246.1,344.5 248.8,346.0 251.1,347.5 252.8,349.0 254.1,350.5 254.8,352.0 255.0,353.5 254.7,355.0 253.8,356.5 252.5,358.0 250.6,359.5 248.2,361.0 245.4,362.5 242.1,364.0 238.3,365.5 234.2,367.0 229.6,368.5 224.6,370.0 219.4,371.5 213.8,373.0 207.9,374.5 201.8,376.0 195.6,377.5 189.1,379.0 182.6,380.5 175.9,382.0 169.3,383.5 162.6,385.0 156.0,386.5 149.4,388.0 143.0,389.5 136.8,391.0 130.8,392.5 125.0,394.0 119.4,395.5 114.2,397.0 109.4,398.5 104.9,400.0 100.8,401.5 97.1,403.0 93.9,404.5 91.2,406.0 88.9,407.5 87.2,409.0 85.9,410.5 85.2,412.0 85.0,413.5 85.3,415.0 86.2,416.5 87.5,418.0 89.4,419.5 91.8,421.0 94.6,422.5 97.9,424.0 101.7,425.5 105.8,427.0 110.4,428.5 115.4,430.0" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="224.6" y1="131.0" x2="224.6" y2="250.0" stroke="#e5484d" stroke-width="1.0" stroke-dasharray="3 3"/>
+<text x="330.0" y="70.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">The arrow turns; its shadow on the</text>
+<text x="330.0" y="88.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">horizontal axis is Vm cos(ωt + θ).</text>
+<text x="330.0" y="124.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">Plot the shadow as time goes on</text>
+<text x="330.0" y="142.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">(downwards here): it traces the</text>
+<text x="330.0" y="160.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">cosine wave in red.</text>
+<text x="330.0" y="210.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">All arrows of one circuit turn at the</text>
+<text x="330.0" y="228.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">same ω, so the angles between them</text>
+<text x="330.0" y="246.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">never change. A photo at t = 0</text>
+<text x="330.0" y="264.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="600">is the phasor diagram.</text>
+<text x="330.0" y="300.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">phasor = Vm e^(jθ), written with the</text>
+<text x="330.0" y="318.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">rms length: V = Vm/√2 at angle θ</text>
+</svg>
