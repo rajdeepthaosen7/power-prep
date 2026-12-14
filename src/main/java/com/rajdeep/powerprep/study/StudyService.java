@@ -60,7 +60,7 @@ public class StudyService {
             // still unwritten GATE skeleton rows), so it is left out of the chapter
             .filter(t -> !t.sections().isEmpty() || !t.questions().isEmpty())
             .toList();
-        return new ChapterDetail(c.id(), c.slug(), c.name(), c.description(), c.sortOrder(), c.subjectName(), topics,
+        return new ChapterDetail(c.id(), c.slug(), c.name(), c.description(), c.sortOrder(), c.subjectName(), c.part(), topics,
             user.isSignedIn() ? revision.progressOf(user.id(), c.id()) : null,
             study.figuresOfChapter(c.id()));
     }

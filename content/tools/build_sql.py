@@ -163,6 +163,12 @@ def main(subject):
     # ---- chapters and topics ----
     out.append("\n-- chapters")
     for ch in plan["chapters"]:
+        if ch.get("part"):  # a named part of the paper (Paper II GS); other subjects leave it out and keep part NULL
+            out.append(
+                f"INSERT INTO chapter(subject_id, name, slug, sort_order, description, part) VALUES ({S}, {q(ch['name'])}, {q(ch['slug'])}, "
+                f"{ch['sort']}, {q(ch.get('description'))}, {q(ch['part'])}) ON CONFLICT (subject_id, slug) DO UPDATE SET name = EXCLUDED.name, "
+                f"sort_order = EXCLUDED.sort_order, description = EXCLUDED.description, part = EXCLUDED.part, updated_at = now();")
+            continue
         out.append(
             f"INSERT INTO chapter(subject_id, name, slug, sort_order, description) VALUES ({S}, {q(ch['name'])}, {q(ch['slug'])}, "
             f"{ch['sort']}, {q(ch.get('description'))}) ON CONFLICT (subject_id, slug) DO UPDATE SET name = EXCLUDED.name, "
@@ -314,6 +320,45 @@ def main(subject):
         rows = ", ".join(f"({pos}, {q(k)})" for pos, k in enumerate(keys, 1))
         out.append(f"INSERT INTO test_question(test_id, position, question_id, section) SELECT {T}, v.pos, qq.id, NULL "
                    f"FROM (VALUES {rows}) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;")
+
+    # ---- whole past papers as tests (content/<subject>/papers.yml; Paper II GS) ----
+    pf = os.path.join(base, "papers.yml")
+    papers = (yaml.safe_load(open(pf, encoding="utf-8")) or {}).get("papers", []) if os.path.exists(pf) else []
+    if papers:
+        out.append("\n-- whole past papers")
+    part_of = {ch["slug"]: ch.get("part") for ch in plan["chapters"]}
+    for n, p in enumerate(papers, 1):
+        by_no = {}
+        for it in questions:
+            for s in it["sources"]:
+                if s["code"] == p["source"]:
+                    no = int(s["q"])
+                    assert no not in by_no, f"paper {p['code']}: Q{no} written twice ({by_no.get(no, {}).get('key')}, {it['key']})"
+                    by_no[no] = it
+        assert by_no, f"paper {p['code']}: no question has source {p['source']}"
+        for it in by_no.values():
+            assert it["type"] == "MCQ", f"paper {p['code']}: {it['key']} is not an MCQ"
+        total = p.get("total", 100)
+        missing = [k for k in range(1, total + 1) if k not in by_no]
+        minutes = max(1, math.ceil(len(by_no) * 1.2 - 1e-9))  # APSC: 100 questions in 2 hours
+        desc = f"The whole paper in its own order: {len(by_no)} questions in {minutes} minutes, +1 / -0.25."
+        if missing:
+            desc += (f" {len(missing)} of its {total} questions are not in the portal yet: "
+                     + ", ".join(f"Q{k}" for k in missing) + ".")
+        out.append(
+            f"INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) "
+            f"VALUES ({q(p['code'])}, {q(p['title'])}, 'PYQ_PAPER', {minutes}, 1, 0.25, 'PUBLISHED', {S}, NULL, 'PYQ', {q(desc)}, {1000 + n}) "
+            f"ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, "
+            f"marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, "
+            f"subject_id = EXCLUDED.subject_id, chapter_id = NULL, variant = EXCLUDED.variant, description = EXCLUDED.description, "
+            f"sort_order = EXCLUDED.sort_order, updated_at = now();")
+        T = f"(SELECT id FROM test WHERE code = {q(p['code'])})"
+        out.append(f"DELETE FROM test_question WHERE test_id = {T};")
+        rows = ", ".join(f"({pos}, {q(by_no[k]['key'])}, {q(part_of.get(chapter_of_topic.get(by_no[k]['topic'])))})"
+                         for pos, k in enumerate(sorted(by_no), 1))
+        out.append(f"INSERT INTO test_question(test_id, position, question_id, section) SELECT {T}, v.pos, qq.id, v.sec "
+                   f"FROM (VALUES {rows}) AS v(pos, k, sec) JOIN question qq ON qq.content_key = v.k;")
+        print(f"paper {p['code']}: {len(by_no)} questions, {minutes} min, missing {missing}")
 
     # ---- one-off fixes of earlier tagging ----
     out.append("\n-- fixes")
