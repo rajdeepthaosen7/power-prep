@@ -109,11 +109,12 @@ def fig_circuit():
 
 def fig_bh():
     ts = [i/100*6 for i in range(101)]
-    iron = [(h, 1.6*math.tanh(h/1.2)) for h in ts]
+    iron = [(h, 1.6*math.tanh((h/1.4)**1.6)) for h in ts]
     air = [(h, 0.045*h) for h in ts]
     a = plot([iron], dashed=[air], xmax=6.3, ymin=0, ymax=1.9, w=640, h=300, xlabel="H", ylabel="B", left=50,
-             notes=[(0.35, 0.65, "straight part: μ high", "start"), (1.75, 1.32, "knee", "start"),
-                    (3.4, 1.72, "saturation: μ falls", "start"), (3.6, 0.36, "air (dashed): B = μ0 H, a straight line", "start")])
+             notes=[(0.6, 0.12, "foot: B rises slowly", "start"), (1.55, 0.8, "straight part: μ high", "start"),
+                    (2.45, 1.38, "knee", "start"), (3.4, 1.74, "saturation: μ falls", "start"),
+                    (3.6, 0.36, "air (dashed): B = μ0 H, a straight line", "start")])
     write("em1-bh", svg(690, 310, a))
 
 

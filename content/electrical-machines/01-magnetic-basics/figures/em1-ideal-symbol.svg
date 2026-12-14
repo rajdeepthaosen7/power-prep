@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 290">
+<circle cx="60.0" cy="150.0" r="18.0" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M 51.0 150.0 q 4.5 -8 9 0 t 9 0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="34.0" y="150.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">V1</text>
+<line x1="60.0" y1="132.0" x2="60.0" y2="70.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="60.0" y1="168.0" x2="60.0" y2="230.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="60.0" y1="70.0" x2="200.0" y2="70.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="60.0" y1="230.0" x2="200.0" y2="230.0" stroke="currentColor" stroke-width="1.6"/>
+<path d="M 200.0 90.0 a 12.0 12.0 0 0 1 0 24.0 a 12.0 12.0 0 0 1 0 24.0 a 12.0 12.0 0 0 1 0 24.0 a 12.0 12.0 0 0 1 0 24.0 a 12.0 12.0 0 0 1 0 24.0 " stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<line x1="200.0" y1="70.0" x2="200.0" y2="90.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="200.0" y1="210.0" x2="200.0" y2="230.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="232.0" y1="80.0" x2="232.0" y2="220.0" stroke="currentColor" stroke-width="2"/>
+<line x1="242.0" y1="80.0" x2="242.0" y2="220.0" stroke="currentColor" stroke-width="2"/>
+<path d="M 274 90 a 12 12 0 0 0 0 24 a 12 12 0 0 0 0 24 a 12 12 0 0 0 0 24 a 12 12 0 0 0 0 24 a 12 12 0 0 0 0 24" stroke="#e5484d" stroke-width="1.6" fill="none"/>
+<line x1="274.0" y1="70.0" x2="274.0" y2="90.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="274.0" y1="210.0" x2="274.0" y2="230.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="190.0" cy="92.0" r="4" fill="currentColor"/>
+<circle cx="286.0" cy="92.0" r="4" fill="currentColor"/>
+<line x1="274.0" y1="70.0" x2="420.0" y2="70.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="274.0" y1="230.0" x2="420.0" y2="230.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="420.0" y1="70.0" x2="420.0" y2="110.0" stroke="currentColor" stroke-width="1.6"/>
+<rect x="405.0" y="110.0" width="30.0" height="80.0" rx="0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<line x1="420.0" y1="190.0" x2="420.0" y2="230.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="445.0" y="150.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">load Z</text>
+<line x1="110.0" y1="70.0" x2="141.0" y2="70.0" stroke="#2f6bff" stroke-width="2"/><polygon points="150.0,70.0 141.0,74.0 141.0,66.0" fill="#2f6bff"/>
+<text x="130.0" y="56.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">I1 (into the dot)</text>
+<line x1="320.0" y1="70.0" x2="351.0" y2="70.0" stroke="#e5484d" stroke-width="2"/><polygon points="360.0,70.0 351.0,74.0 351.0,66.0" fill="#e5484d"/>
+<text x="345.0" y="56.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">I2 (out of the dot)</text>
+<text x="200.0" y="250.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">N1</text>
+<text x="274.0" y="250.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">N2</text>
+<text x="237.0" y="270.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">a = N1 : N2</text>
+<text x="380.0" y="110.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="380.0" y="200.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<text x="380.0" y="155.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">V2</text>
+<text x="540.0" y="80.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">V1 / V2 = N1 / N2 = a</text>
+<text x="540.0" y="102.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">I1 / I2 = N2 / N1 = 1/a</text>
+<text x="540.0" y="124.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">V1 I1 = V2 I2</text>
+</svg>

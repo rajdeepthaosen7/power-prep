@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" viewBox="0 0 680 330">
+<path d="M 120 40 H 360 V 190 H 300 V 100 H 180 V 190 H 120 Z" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.3"/>
+<ellipse cx="150.0" cy="115.0" rx="26" ry="6" stroke="#2f6bff" fill="none" stroke-width="1.8"/>
+<ellipse cx="150.0" cy="130.0" rx="26" ry="6" stroke="#2f6bff" fill="none" stroke-width="1.8"/>
+<ellipse cx="150.0" cy="145.0" rx="26" ry="6" stroke="#2f6bff" fill="none" stroke-width="1.8"/>
+<ellipse cx="150.0" cy="160.0" rx="26" ry="6" stroke="#2f6bff" fill="none" stroke-width="1.8"/>
+<ellipse cx="330.0" cy="115.0" rx="26" ry="6" stroke="#2f6bff" fill="none" stroke-width="1.8"/>
+<ellipse cx="330.0" cy="130.0" rx="26" ry="6" stroke="#2f6bff" fill="none" stroke-width="1.8"/>
+<ellipse cx="330.0" cy="145.0" rx="26" ry="6" stroke="#2f6bff" fill="none" stroke-width="1.8"/>
+<ellipse cx="330.0" cy="160.0" rx="26" ry="6" stroke="#2f6bff" fill="none" stroke-width="1.8"/>
+<rect x="110.0" y="216.0" width="260.0" height="50.0" rx="0" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.3"/>
+<text x="240.0" y="241.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">armature (movable)</text>
+<rect x="120.0" y="190.0" width="60.0" height="26.0" rx="0" stroke="#e5484d" stroke-width="1" fill="#e5484d" fill-opacity="0.15"/>
+<line x1="128.0" y1="192.0" x2="128.0" y2="214.0" stroke="#1f9d55" stroke-width="1.4"/>
+<line x1="143.0" y1="192.0" x2="143.0" y2="214.0" stroke="#1f9d55" stroke-width="1.4"/>
+<line x1="158.0" y1="192.0" x2="158.0" y2="214.0" stroke="#1f9d55" stroke-width="1.4"/>
+<line x1="173.0" y1="192.0" x2="173.0" y2="214.0" stroke="#1f9d55" stroke-width="1.4"/>
+<rect x="300.0" y="190.0" width="60.0" height="26.0" rx="0" stroke="#e5484d" stroke-width="1" fill="#e5484d" fill-opacity="0.15"/>
+<line x1="308.0" y1="192.0" x2="308.0" y2="214.0" stroke="#1f9d55" stroke-width="1.4"/>
+<line x1="323.0" y1="192.0" x2="323.0" y2="214.0" stroke="#1f9d55" stroke-width="1.4"/>
+<line x1="338.0" y1="192.0" x2="338.0" y2="214.0" stroke="#1f9d55" stroke-width="1.4"/>
+<line x1="353.0" y1="192.0" x2="353.0" y2="214.0" stroke="#1f9d55" stroke-width="1.4"/>
+<text x="102.0" y="203.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#e5484d">gap x</text>
+<line x1="240.0" y1="306.0" x2="240.0" y2="280.0" stroke="#d9822b" stroke-width="2.6"/><polygon points="240.0,271.0 244.1,280.0 235.9,280.0" fill="#d9822b"/>
+<text x="250.0" y="302.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#d9822b">F (pull)</text>
+<rect x="110.0" y="208.0" width="260.0" height="50.0" rx="0" stroke="#d9822b" stroke-width="1" fill="none" stroke-dasharray="4 3"/>
+<text x="382.0" y="208.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#d9822b">moved up by dx</text>
+<text x="440.0" y="60.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">Close each gap by a tiny dx:</text>
+<text x="440.0" y="78.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">gap volume lost = A dx</text>
+<text x="440.0" y="96.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">energy released = (B²/2μ0) A dx</text>
+<text x="440.0" y="114.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">work done = F dx</text>
+<text x="440.0" y="150.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#d9822b">So F = B²A/(2μ0) per pole face.</text>
+<text x="440.0" y="168.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#d9822b">Two faces: add the two forces.</text>
+</svg>

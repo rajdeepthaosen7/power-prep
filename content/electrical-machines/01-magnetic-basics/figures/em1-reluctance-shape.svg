@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" viewBox="0 0 680 340">
+<text x="30.0" y="55.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">reference bar: length l, area A, iron</text>
+<rect x="290.0" y="40.0" width="120.0" height="30.0" rx="0" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.35"/>
+<line x1="296.0" y1="55.0" x2="395.0" y2="55.0" stroke="#1f9d55" stroke-width="1.8"/><polygon points="404.0,55.0 395.0,59.0 395.0,51.0" fill="#1f9d55"/>
+<text x="426.0" y="55.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">reluctance S</text>
+<text x="30.0" y="115.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">twice as long</text>
+<rect x="290.0" y="100.0" width="240.0" height="30.0" rx="0" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.35"/>
+<line x1="296.0" y1="115.0" x2="515.0" y2="115.0" stroke="#1f9d55" stroke-width="1.8"/><polygon points="524.0,115.0 515.0,119.0 515.0,111.0" fill="#1f9d55"/>
+<text x="546.0" y="115.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">reluctance 2S</text>
+<text x="30.0" y="190.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">twice the area</text>
+<rect x="290.0" y="160.0" width="120.0" height="60.0" rx="0" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.35"/>
+<line x1="296.0" y1="190.0" x2="395.0" y2="190.0" stroke="#1f9d55" stroke-width="1.8"/><polygon points="404.0,190.0 395.0,194.1 395.0,185.9" fill="#1f9d55"/>
+<text x="426.0" y="190.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">reluctance S/2</text>
+<text x="30.0" y="265.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">same size, but air (μr = 1)</text>
+<rect x="290.0" y="250.0" width="120.0" height="30.0" rx="0" stroke="currentColor" stroke-width="1.6" fill="#9ad0ff" fill-opacity="0.35"/>
+<line x1="296.0" y1="265.0" x2="395.0" y2="265.0" stroke="#1f9d55" stroke-width="1.8"/><polygon points="404.0,265.0 395.0,269.1 395.0,260.9" fill="#1f9d55"/>
+<text x="426.0" y="265.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">reluctance 2000 S (iron μr = 2000)</text>
+<text x="340.0" y="320.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">S = l ÷ (μ0 μr A): longer path, more opposition; fatter path or better material, less opposition</text>
+</svg>

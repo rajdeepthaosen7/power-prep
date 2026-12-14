@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 185">
+<rect x="20.0" y="40.0" width="150.0" height="80.0" rx="6" stroke="#d9822b" stroke-width="1.6" fill="none"/>
+<text x="95.0" y="65.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1. load switched on</text>
+<text x="95.0" y="80.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">I2 flows; N2 I2 pushes</text>
+<text x="95.0" y="95.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">against the core flux</text>
+<line x1="170.0" y1="80.0" x2="181.0" y2="80.0" stroke="currentColor" stroke-width="1.6"/><polygon points="188.0,80.0 181.0,83.2 181.0,76.8" fill="currentColor"/>
+<rect x="188.0" y="40.0" width="150.0" height="80.0" rx="6" stroke="#e5484d" stroke-width="1.6" fill="none"/>
+<text x="263.0" y="65.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2. flux tries to fall</text>
+<text x="263.0" y="80.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">so E1 falls a hair</text>
+<text x="263.0" y="95.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">below V1</text>
+<line x1="338.0" y1="80.0" x2="349.0" y2="80.0" stroke="currentColor" stroke-width="1.6"/><polygon points="356.0,80.0 349.0,83.2 349.0,76.8" fill="currentColor"/>
+<rect x="356.0" y="40.0" width="150.0" height="80.0" rx="6" stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<text x="431.0" y="65.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3. V1 − E1 &gt; 0</text>
+<text x="431.0" y="80.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">drives extra primary</text>
+<text x="431.0" y="95.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">current I1'</text>
+<line x1="506.0" y1="80.0" x2="517.0" y2="80.0" stroke="currentColor" stroke-width="1.6"/><polygon points="524.0,80.0 517.0,83.2 517.0,76.8" fill="currentColor"/>
+<rect x="524.0" y="40.0" width="150.0" height="80.0" rx="6" stroke="#1f9d55" stroke-width="1.6" fill="none"/>
+<text x="599.0" y="65.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4. balance</text>
+<text x="599.0" y="80.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">N1 I1' = N2 I2: flux</text>
+<text x="599.0" y="95.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">back to its old value</text>
+<text x="350.0" y="150.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">The flux is fixed by V1 (Φm = V1 / 4.44fN1). Whatever the secondary takes, the primary must cancel at once.</text>
+<text x="350.0" y="168.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Ideal core (zero reluctance): net ampere-turns must be zero, so N1 I1 = N2 I2 exactly.</text>
+</svg>

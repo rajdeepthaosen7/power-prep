@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" viewBox="0 0 680 335">
+<text x="150.0" y="24.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(a) A straight wire</text>
+<circle cx="150.0" cy="165.0" r="9.0" stroke="#2f6bff" stroke-width="1.6" fill="none"/><circle cx="150.0" cy="165.0" r="2.6" fill="#2f6bff"/>
+<circle cx="150.0" cy="165.0" r="32.0" stroke="#1f9d55" stroke-width="1.5" fill="none"/>
+<polygon points="150.0,133.0 159.0,128.9 159.0,137.1" fill="#1f9d55"/>
+<polygon points="150.0,197.0 141.0,201.1 141.0,192.9" fill="#1f9d55"/>
+<circle cx="150.0" cy="165.0" r="58.0" stroke="#1f9d55" stroke-width="1.5" fill="none"/>
+<polygon points="150.0,107.0 159.0,103.0 159.0,111.0" fill="#1f9d55"/>
+<polygon points="150.0,223.0 141.0,227.1 141.0,218.9" fill="#1f9d55"/>
+<circle cx="150.0" cy="165.0" r="88.0" stroke="#1f9d55" stroke-width="1.5" fill="none"/>
+<polygon points="150.0,77.0 159.0,73.0 159.0,81.0" fill="#1f9d55"/>
+<polygon points="150.0,253.0 141.0,257.1 141.0,248.9" fill="#1f9d55"/>
+<text x="150.0" y="285.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">current out of the page (dot):</text>
+<text x="150.0" y="300.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">field lines are circles, anticlockwise</text>
+<text x="150.0" y="318.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">(thumb along I, fingers curl along the field)</text>
+<text x="460.0" y="24.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(b) A coil (cut along its axis)</text>
+<circle cx="378.0" cy="120.0" r="8.0" stroke="#2f6bff" stroke-width="1.6" fill="none"/><circle cx="378.0" cy="120.0" r="2.6" fill="#2f6bff"/>
+<circle cx="378.0" cy="210.0" r="8.0" stroke="#2f6bff" stroke-width="1.6" fill="none"/><line x1="373.0" y1="205.0" x2="383.0" y2="215.0" stroke="#2f6bff" stroke-width="1.5"/><line x1="373.0" y1="215.0" x2="383.0" y2="205.0" stroke="#2f6bff" stroke-width="1.5"/>
+<circle cx="411.0" cy="120.0" r="8.0" stroke="#2f6bff" stroke-width="1.6" fill="none"/><circle cx="411.0" cy="120.0" r="2.6" fill="#2f6bff"/>
+<circle cx="411.0" cy="210.0" r="8.0" stroke="#2f6bff" stroke-width="1.6" fill="none"/><line x1="406.0" y1="205.0" x2="416.0" y2="215.0" stroke="#2f6bff" stroke-width="1.5"/><line x1="406.0" y1="215.0" x2="416.0" y2="205.0" stroke="#2f6bff" stroke-width="1.5"/>
+<circle cx="444.0" cy="120.0" r="8.0" stroke="#2f6bff" stroke-width="1.6" fill="none"/><circle cx="444.0" cy="120.0" r="2.6" fill="#2f6bff"/>
+<circle cx="444.0" cy="210.0" r="8.0" stroke="#2f6bff" stroke-width="1.6" fill="none"/><line x1="439.0" y1="205.0" x2="449.0" y2="215.0" stroke="#2f6bff" stroke-width="1.5"/><line x1="439.0" y1="215.0" x2="449.0" y2="205.0" stroke="#2f6bff" stroke-width="1.5"/>
+<circle cx="477.0" cy="120.0" r="8.0" stroke="#2f6bff" stroke-width="1.6" fill="none"/><circle cx="477.0" cy="120.0" r="2.6" fill="#2f6bff"/>
+<circle cx="477.0" cy="210.0" r="8.0" stroke="#2f6bff" stroke-width="1.6" fill="none"/><line x1="472.0" y1="205.0" x2="482.0" y2="215.0" stroke="#2f6bff" stroke-width="1.5"/><line x1="472.0" y1="215.0" x2="482.0" y2="205.0" stroke="#2f6bff" stroke-width="1.5"/>
+<circle cx="510.0" cy="120.0" r="8.0" stroke="#2f6bff" stroke-width="1.6" fill="none"/><circle cx="510.0" cy="120.0" r="2.6" fill="#2f6bff"/>
+<circle cx="510.0" cy="210.0" r="8.0" stroke="#2f6bff" stroke-width="1.6" fill="none"/><line x1="505.0" y1="205.0" x2="515.0" y2="215.0" stroke="#2f6bff" stroke-width="1.5"/><line x1="505.0" y1="215.0" x2="515.0" y2="205.0" stroke="#2f6bff" stroke-width="1.5"/>
+<circle cx="543.0" cy="120.0" r="8.0" stroke="#2f6bff" stroke-width="1.6" fill="none"/><circle cx="543.0" cy="120.0" r="2.6" fill="#2f6bff"/>
+<circle cx="543.0" cy="210.0" r="8.0" stroke="#2f6bff" stroke-width="1.6" fill="none"/><line x1="538.0" y1="205.0" x2="548.0" y2="215.0" stroke="#2f6bff" stroke-width="1.5"/><line x1="538.0" y1="215.0" x2="548.0" y2="205.0" stroke="#2f6bff" stroke-width="1.5"/>
+<line x1="340.0" y1="145.0" x2="580.0" y2="145.0" stroke="#1f9d55" stroke-width="1.5"/>
+<polygon points="530.0,145.0 521.0,149.1 521.0,140.9" fill="#1f9d55"/>
+<line x1="340.0" y1="165.0" x2="580.0" y2="165.0" stroke="#1f9d55" stroke-width="1.5"/>
+<polygon points="530.0,165.0 521.0,169.1 521.0,160.9" fill="#1f9d55"/>
+<line x1="340.0" y1="185.0" x2="580.0" y2="185.0" stroke="#1f9d55" stroke-width="1.5"/>
+<polygon points="530.0,185.0 521.0,189.1 521.0,180.9" fill="#1f9d55"/>
+<path d="M 580.0 145.0 C 670.0 50.0 250.0 50.0 340.0 145.0" stroke="#1f9d55" stroke-width="1.5" fill="none"/>
+<polygon points="450.1,73.9 459.1,69.8 459.1,77.9" fill="#1f9d55"/>
+<path d="M 580.0 185.0 C 670.0 280.0 250.0 280.0 340.0 185.0" stroke="#1f9d55" stroke-width="1.5" fill="none"/>
+<polygon points="450.1,256.1 459.1,252.1 459.1,260.2" fill="#1f9d55"/>
+<text x="596.0" y="165.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">N</text>
+<text x="324.0" y="165.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">S</text>
+<text x="460.0" y="285.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">top wires: current out; bottom wires: current in</text>
+<text x="460.0" y="300.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">inside the coil the field is strong and straight</text>
+<text x="460.0" y="318.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">right-hand grip: fingers along the current, thumb points to N</text>
+</svg>

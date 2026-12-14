@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" viewBox="0 0 720 290">
+<path d="M 140 60 H 420 V 250 H 140 Z M 174 94 V 216 H 386 V 94 Z" fill="#8a8f98" fill-opacity="0.25" fill-rule="evenodd" stroke="currentColor" stroke-width="1.6"/>
+<ellipse cx="157.0" cy="115.0" rx="30" ry="6" stroke="#2f6bff" fill="none" stroke-width="1.8"/>
+<ellipse cx="157.0" cy="130.0" rx="30" ry="6" stroke="#2f6bff" fill="none" stroke-width="1.8"/>
+<ellipse cx="157.0" cy="145.0" rx="30" ry="6" stroke="#2f6bff" fill="none" stroke-width="1.8"/>
+<ellipse cx="157.0" cy="160.0" rx="30" ry="6" stroke="#2f6bff" fill="none" stroke-width="1.8"/>
+<ellipse cx="157.0" cy="175.0" rx="30" ry="6" stroke="#2f6bff" fill="none" stroke-width="1.8"/>
+<ellipse cx="157.0" cy="190.0" rx="30" ry="6" stroke="#2f6bff" fill="none" stroke-width="1.8"/>
+<ellipse cx="403.0" cy="120.0" rx="30" ry="6" stroke="#e5484d" fill="none" stroke-width="1.8"/>
+<ellipse cx="403.0" cy="138.0" rx="30" ry="6" stroke="#e5484d" fill="none" stroke-width="1.8"/>
+<ellipse cx="403.0" cy="156.0" rx="30" ry="6" stroke="#e5484d" fill="none" stroke-width="1.8"/>
+<ellipse cx="403.0" cy="174.0" rx="30" ry="6" stroke="#e5484d" fill="none" stroke-width="1.8"/>
+<text x="157.0" y="270.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">coil 1: N1 turns, current i1</text>
+<text x="403.0" y="270.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">coil 2: N2 turns</text>
+<rect x="157.0" y="77.0" width="246.0" height="156.0" rx="0" stroke="#1f9d55" stroke-width="1.5" fill="none" stroke-dasharray="6 4"/>
+<polygon points="280.0,77.0 271.0,81.0 271.0,73.0" fill="#1f9d55"/>
+<polygon points="280.0,233.0 289.0,228.9 289.0,237.1" fill="#1f9d55"/>
+<text x="280.0" y="110.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">Φ = N1 i1 ÷ S</text>
+<path d="M 157.0 110.0 C 70.0 100.0 70.0 210.0 157.0 200.0" stroke="#d9822b" stroke-width="1.5" fill="none" stroke-dasharray="4 3"/>
+<polygon points="91.9,158.0 87.8,149.0 95.9,149.0" fill="#d9822b"/>
+<text x="90.0" y="230.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">leakage (k &lt; 1)</text>
+<text x="470.0" y="80.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">Coil 1 links its own flux N1 times:</text>
+<text x="470.0" y="97.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">L1 = N1Φ ÷ i1 = N1² ÷ S</text>
+<text x="470.0" y="135.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">The same flux links coil 2 N2 times:</text>
+<text x="470.0" y="152.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">M = N2Φ ÷ i1 = N1N2 ÷ S</text>
+<text x="470.0" y="190.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">No leakage: M² = L1 L2, k = 1</text>
+</svg>

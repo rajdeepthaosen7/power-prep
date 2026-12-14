@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" viewBox="0 0 680 325">
+<text x="170.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(a) solid core</text>
+<rect x="60.0" y="45.0" width="220.0" height="180.0" rx="0" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.3"/>
+<line x1="81.0" y1="66.0" x2="89.0" y2="74.0" stroke="#1f9d55" stroke-width="1.2"/>
+<line x1="81.0" y1="74.0" x2="89.0" y2="66.0" stroke="#1f9d55" stroke-width="1.2"/>
+<line x1="81.0" y1="110.0" x2="89.0" y2="118.0" stroke="#1f9d55" stroke-width="1.2"/>
+<line x1="81.0" y1="118.0" x2="89.0" y2="110.0" stroke="#1f9d55" stroke-width="1.2"/>
+<line x1="81.0" y1="154.0" x2="89.0" y2="162.0" stroke="#1f9d55" stroke-width="1.2"/>
+<line x1="81.0" y1="162.0" x2="89.0" y2="154.0" stroke="#1f9d55" stroke-width="1.2"/>
+<line x1="81.0" y1="198.0" x2="89.0" y2="206.0" stroke="#1f9d55" stroke-width="1.2"/>
+<line x1="81.0" y1="206.0" x2="89.0" y2="198.0" stroke="#1f9d55" stroke-width="1.2"/>
+<line x1="123.0" y1="66.0" x2="131.0" y2="74.0" stroke="#1f9d55" stroke-width="1.2"/>
+<line x1="123.0" y1="74.0" x2="131.0" y2="66.0" stroke="#1f9d55" stroke-width="1.2"/>
+<line x1="123.0" y1="110.0" x2="131.0" y2="118.0" stroke="#1f9d55" stroke-width="1.2"/>
+<line x1="123.0" y1="118.0" x2="131.0" y2="110.0" stroke="#1f9d55" stroke-width="1.2"/>
+<line x1="123.0" y1="154.0" x2="131.0" y2="162.0" stroke="#1f9d55" stroke-width="1.2"/>
+<line x1="123.0" y1="162.0" x2="131.0" y2="154.0" stroke="#1f9d55" stroke-width="1.2"/>
+<line x1="123.0" y1="198.0" x2="131.0" y2="206.0" stroke="#1f9d55" stroke-width="1.2"/>
+<line x1="123.0" y1="206.0" x2="131.0" y2="198.0" stroke="#1f9d55" stroke-width="1.2"/>
+<line x1="165.0" y1="66.0" x2="173.0" y2="74.0" stroke="#1f9d55" stroke-width="1.2"/>
+<line x1="165.0" y1="74.0" x2="173.0" y2="66.0" stroke="#1f9d55" stroke-width="1.2"/>
+<line x1="165.0" y1="110.0" x2="173.0" y2="118.0" stroke="#1f9d55" stroke-width="1.2"/>
+<line x1="165.0" y1="118.0" x2="173.0" y2="110.0" stroke="#1f9d55" stroke-width="1.2"/>
+<line x1="165.0" y1="154.0" x2="173.0" y2="162.0" stroke="#1f9d55" stroke-width="1.2"/>
+<line x1="165.0" y1="162.0" x2="173.0" y2="154.0" stroke="#1f9d55" stroke-width="1.2"/>
+<line x1="165.0" y1="198.0" x2="173.0" y2="206.0" stroke="#1f9d55" stroke-width="1.2"/>
+<line x1="165.0" y1="206.0" x2="173.0" y2="198.0" stroke="#1f9d55" stroke-width="1.2"/>
+<line x1="207.0" y1="66.0" x2="215.0" y2="74.0" stroke="#1f9d55" stroke-width="1.2"/>
+<line x1="207.0" y1="74.0" x2="215.0" y2="66.0" stroke="#1f9d55" stroke-width="1.2"/>
+<line x1="207.0" y1="110.0" x2="215.0" y2="118.0" stroke="#1f9d55" stroke-width="1.2"/>
+<line x1="207.0" y1="118.0" x2="215.0" y2="110.0" stroke="#1f9d55" stroke-width="1.2"/>
+<line x1="207.0" y1="154.0" x2="215.0" y2="162.0" stroke="#1f9d55" stroke-width="1.2"/>
+<line x1="207.0" y1="162.0" x2="215.0" y2="154.0" stroke="#1f9d55" stroke-width="1.2"/>
+<line x1="207.0" y1="198.0" x2="215.0" y2="206.0" stroke="#1f9d55" stroke-width="1.2"/>
+<line x1="207.0" y1="206.0" x2="215.0" y2="198.0" stroke="#1f9d55" stroke-width="1.2"/>
+<line x1="249.0" y1="66.0" x2="257.0" y2="74.0" stroke="#1f9d55" stroke-width="1.2"/>
+<line x1="249.0" y1="74.0" x2="257.0" y2="66.0" stroke="#1f9d55" stroke-width="1.2"/>
+<line x1="249.0" y1="110.0" x2="257.0" y2="118.0" stroke="#1f9d55" stroke-width="1.2"/>
+<line x1="249.0" y1="118.0" x2="257.0" y2="110.0" stroke="#1f9d55" stroke-width="1.2"/>
+<line x1="249.0" y1="154.0" x2="257.0" y2="162.0" stroke="#1f9d55" stroke-width="1.2"/>
+<line x1="249.0" y1="162.0" x2="257.0" y2="154.0" stroke="#1f9d55" stroke-width="1.2"/>
+<line x1="249.0" y1="198.0" x2="257.0" y2="206.0" stroke="#1f9d55" stroke-width="1.2"/>
+<line x1="249.0" y1="206.0" x2="257.0" y2="198.0" stroke="#1f9d55" stroke-width="1.2"/>
+<rect x="80.0" y="62.0" width="180.0" height="146.0" rx="30" stroke="#e5484d" stroke-width="2.4" fill="none"/>
+<polygon points="170.0,62.0 160.0,66.5 160.0,57.5" fill="#e5484d"/>
+<polygon points="170.0,208.0 180.0,203.5 180.0,212.5" fill="#e5484d"/>
+<text x="170.0" y="250.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">one big eddy loop: it encloses much</text>
+<text x="170.0" y="265.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">flux (big emf) through a wide path</text>
+<text x="170.0" y="280.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(low resistance): large current, large loss</text>
+<text x="510.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(b) laminated core</text>
+<rect x="400.0" y="45.0" width="32.7" height="180.0" rx="0" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.3"/>
+<rect x="406.0" y="62.0" width="20.7" height="146.0" rx="6" stroke="#e5484d" stroke-width="1.6" fill="none"/>
+<line x1="412.8" y1="86.5" x2="419.8" y2="93.5" stroke="#1f9d55" stroke-width="1.1"/>
+<line x1="412.8" y1="93.5" x2="419.8" y2="86.5" stroke="#1f9d55" stroke-width="1.1"/>
+<line x1="412.8" y1="131.5" x2="419.8" y2="138.5" stroke="#1f9d55" stroke-width="1.1"/>
+<line x1="412.8" y1="138.5" x2="419.8" y2="131.5" stroke="#1f9d55" stroke-width="1.1"/>
+<line x1="412.8" y1="176.5" x2="419.8" y2="183.5" stroke="#1f9d55" stroke-width="1.1"/>
+<line x1="412.8" y1="183.5" x2="419.8" y2="176.5" stroke="#1f9d55" stroke-width="1.1"/>
+<rect x="436.7" y="45.0" width="32.7" height="180.0" rx="0" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.3"/>
+<rect x="442.7" y="62.0" width="20.7" height="146.0" rx="6" stroke="#e5484d" stroke-width="1.6" fill="none"/>
+<line x1="449.5" y1="86.5" x2="456.5" y2="93.5" stroke="#1f9d55" stroke-width="1.1"/>
+<line x1="449.5" y1="93.5" x2="456.5" y2="86.5" stroke="#1f9d55" stroke-width="1.1"/>
+<line x1="449.5" y1="131.5" x2="456.5" y2="138.5" stroke="#1f9d55" stroke-width="1.1"/>
+<line x1="449.5" y1="138.5" x2="456.5" y2="131.5" stroke="#1f9d55" stroke-width="1.1"/>
+<line x1="449.5" y1="176.5" x2="456.5" y2="183.5" stroke="#1f9d55" stroke-width="1.1"/>
+<line x1="449.5" y1="183.5" x2="456.5" y2="176.5" stroke="#1f9d55" stroke-width="1.1"/>
+<rect x="473.3" y="45.0" width="32.7" height="180.0" rx="0" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.3"/>
+<rect x="479.3" y="62.0" width="20.7" height="146.0" rx="6" stroke="#e5484d" stroke-width="1.6" fill="none"/>
+<line x1="486.2" y1="86.5" x2="493.2" y2="93.5" stroke="#1f9d55" stroke-width="1.1"/>
+<line x1="486.2" y1="93.5" x2="493.2" y2="86.5" stroke="#1f9d55" stroke-width="1.1"/>
+<line x1="486.2" y1="131.5" x2="493.2" y2="138.5" stroke="#1f9d55" stroke-width="1.1"/>
+<line x1="486.2" y1="138.5" x2="493.2" y2="131.5" stroke="#1f9d55" stroke-width="1.1"/>
+<line x1="486.2" y1="176.5" x2="493.2" y2="183.5" stroke="#1f9d55" stroke-width="1.1"/>
+<line x1="486.2" y1="183.5" x2="493.2" y2="176.5" stroke="#1f9d55" stroke-width="1.1"/>
+<rect x="510.0" y="45.0" width="32.7" height="180.0" rx="0" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.3"/>
+<rect x="516.0" y="62.0" width="20.7" height="146.0" rx="6" stroke="#e5484d" stroke-width="1.6" fill="none"/>
+<line x1="522.8" y1="86.5" x2="529.8" y2="93.5" stroke="#1f9d55" stroke-width="1.1"/>
+<line x1="522.8" y1="93.5" x2="529.8" y2="86.5" stroke="#1f9d55" stroke-width="1.1"/>
+<line x1="522.8" y1="131.5" x2="529.8" y2="138.5" stroke="#1f9d55" stroke-width="1.1"/>
+<line x1="522.8" y1="138.5" x2="529.8" y2="131.5" stroke="#1f9d55" stroke-width="1.1"/>
+<line x1="522.8" y1="176.5" x2="529.8" y2="183.5" stroke="#1f9d55" stroke-width="1.1"/>
+<line x1="522.8" y1="183.5" x2="529.8" y2="176.5" stroke="#1f9d55" stroke-width="1.1"/>
+<rect x="546.7" y="45.0" width="32.7" height="180.0" rx="0" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.3"/>
+<rect x="552.7" y="62.0" width="20.7" height="146.0" rx="6" stroke="#e5484d" stroke-width="1.6" fill="none"/>
+<line x1="559.5" y1="86.5" x2="566.5" y2="93.5" stroke="#1f9d55" stroke-width="1.1"/>
+<line x1="559.5" y1="93.5" x2="566.5" y2="86.5" stroke="#1f9d55" stroke-width="1.1"/>
+<line x1="559.5" y1="131.5" x2="566.5" y2="138.5" stroke="#1f9d55" stroke-width="1.1"/>
+<line x1="559.5" y1="138.5" x2="566.5" y2="131.5" stroke="#1f9d55" stroke-width="1.1"/>
+<line x1="559.5" y1="176.5" x2="566.5" y2="183.5" stroke="#1f9d55" stroke-width="1.1"/>
+<line x1="559.5" y1="183.5" x2="566.5" y2="176.5" stroke="#1f9d55" stroke-width="1.1"/>
+<rect x="583.3" y="45.0" width="32.7" height="180.0" rx="0" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.3"/>
+<rect x="589.3" y="62.0" width="20.7" height="146.0" rx="6" stroke="#e5484d" stroke-width="1.6" fill="none"/>
+<line x1="596.2" y1="86.5" x2="603.2" y2="93.5" stroke="#1f9d55" stroke-width="1.1"/>
+<line x1="596.2" y1="93.5" x2="603.2" y2="86.5" stroke="#1f9d55" stroke-width="1.1"/>
+<line x1="596.2" y1="131.5" x2="603.2" y2="138.5" stroke="#1f9d55" stroke-width="1.1"/>
+<line x1="596.2" y1="138.5" x2="603.2" y2="131.5" stroke="#1f9d55" stroke-width="1.1"/>
+<line x1="596.2" y1="176.5" x2="603.2" y2="183.5" stroke="#1f9d55" stroke-width="1.1"/>
+<line x1="596.2" y1="183.5" x2="603.2" y2="176.5" stroke="#1f9d55" stroke-width="1.1"/>
+<line x1="434.7" y1="45.0" x2="434.7" y2="225.0" stroke="#d9822b" stroke-width="2"/>
+<line x1="471.3" y1="45.0" x2="471.3" y2="225.0" stroke="#d9822b" stroke-width="2"/>
+<line x1="508.0" y1="45.0" x2="508.0" y2="225.0" stroke="#d9822b" stroke-width="2"/>
+<line x1="544.7" y1="45.0" x2="544.7" y2="225.0" stroke="#d9822b" stroke-width="2"/>
+<line x1="581.3" y1="45.0" x2="581.3" y2="225.0" stroke="#d9822b" stroke-width="2"/>
+<text x="510.0" y="250.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">thin sheets, insulated (orange): each</text>
+<text x="510.0" y="265.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">loop encloses little flux and has a narrow,</text>
+<text x="510.0" y="280.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">long path: small currents, small loss</text>
+<text x="340.0" y="310.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">Flux (green crosses) goes into the page in both cores.</text>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 210">
+<rect x="20.0" y="20.0" width="660.0" height="150.0" rx="6" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="30.0" y="42.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="600">what changes</text>
+<text x="230.0" y="42.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="600">Bm</text>
+<text x="360.0" y="42.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="600">hysteresis Ph</text>
+<text x="520.0" y="42.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="600">eddy Pe</text>
+<line x1="20.0" y1="56.0" x2="680.0" y2="56.0" stroke="#8a8f98" stroke-width="1"/>
+<text x="30.0" y="82.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">V up, f same</text>
+<text x="230.0" y="82.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">up as V</text>
+<text x="360.0" y="82.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">up as V^1.6</text>
+<text x="520.0" y="82.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">up as V²</text>
+<text x="30.0" y="114.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">f up, V same</text>
+<text x="230.0" y="114.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">down as 1/f</text>
+<text x="360.0" y="114.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">down (f^−0.6)</text>
+<text x="520.0" y="114.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">no change</text>
+<text x="30.0" y="146.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">V and f up together</text>
+<text x="230.0" y="146.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">same</text>
+<text x="360.0" y="146.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">up as f</text>
+<text x="520.0" y="146.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">up as f²</text>
+<text x="350.0" y="195.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">All from two lines: Bm is proportional to V/f;  Ph = η Bm^1.6 f V;  Pe = Ke Bm² f² t² V.</text>
+</svg>

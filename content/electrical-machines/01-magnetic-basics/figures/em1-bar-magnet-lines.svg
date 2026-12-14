@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" viewBox="0 0 760 375">
+<rect x="260.0" y="159.0" width="80.0" height="32.0" rx="0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.35"/>
+<rect x="340.0" y="159.0" width="80.0" height="32.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.35"/>
+<text x="300.0" y="175.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">N</text>
+<text x="380.0" y="175.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">S</text>
+<path d="M 260.0 171.0 C 205.0 130.0 475.0 130.0 420.0 171.0" stroke="#1f9d55" stroke-width="1.6" fill="none"/>
+<polygon points="346.4,140.3 337.4,144.3 337.4,136.2" fill="#1f9d55"/>
+<path d="M 260.0 179.0 C 205.0 220.0 475.0 220.0 420.0 179.0" stroke="#1f9d55" stroke-width="1.6" fill="none"/>
+<polygon points="346.4,209.7 337.4,213.8 337.4,205.7" fill="#1f9d55"/>
+<path d="M 260.0 167.0 C 180.0 95.0 500.0 95.0 420.0 167.0" stroke="#1f9d55" stroke-width="1.6" fill="none"/>
+<polygon points="347.2,113.1 338.2,117.1 338.2,109.0" fill="#1f9d55"/>
+<path d="M 260.0 183.0 C 180.0 255.0 500.0 255.0 420.0 183.0" stroke="#1f9d55" stroke-width="1.6" fill="none"/>
+<polygon points="347.2,236.9 338.2,241.0 338.2,232.9" fill="#1f9d55"/>
+<path d="M 260.0 164.0 C 155.0 55.0 525.0 55.0 420.0 164.0" stroke="#1f9d55" stroke-width="1.6" fill="none"/>
+<polygon points="347.9,82.4 338.9,86.4 338.9,78.3" fill="#1f9d55"/>
+<path d="M 260.0 186.0 C 155.0 295.0 525.0 295.0 420.0 186.0" stroke="#1f9d55" stroke-width="1.6" fill="none"/>
+<polygon points="347.9,267.6 338.9,271.7 338.9,263.6" fill="#1f9d55"/>
+<path d="M 260.0 161.0 C 130.0 15.0 550.0 15.0 420.0 161.0" stroke="#1f9d55" stroke-width="1.6" fill="none"/>
+<polygon points="348.7,51.7 339.7,55.7 339.7,47.6" fill="#1f9d55"/>
+<path d="M 260.0 189.0 C 130.0 335.0 550.0 335.0 420.0 189.0" stroke="#1f9d55" stroke-width="1.6" fill="none"/>
+<polygon points="348.7,298.3 339.7,302.4 339.7,294.3" fill="#1f9d55"/>
+<line x1="200.0" y1="175.0" x2="260.0" y2="175.0" stroke="#1f9d55" stroke-width="1.6"/>
+<polygon points="205.0,175.0 214.0,170.9 214.0,179.1" fill="#1f9d55"/>
+<line x1="420.0" y1="175.0" x2="480.0" y2="175.0" stroke="#1f9d55" stroke-width="1.6"/>
+<polygon points="430.0,175.0 439.0,170.9 439.0,179.1" fill="#1f9d55"/>
+<line x1="412.0" y1="175.0" x2="268.0" y2="175.0" stroke="#1f9d55" stroke-width="1.4" stroke-dasharray="5 3"/>
+<polygon points="318.0,175.0 326.0,171.4 326.0,178.6" fill="#1f9d55"/>
+<line x1="560.0" y1="250.0" x2="431.2" y2="182.3" stroke="#8a8f98" stroke-width="1.1"/><polygon points="425.0,179.0 432.7,179.5 429.7,185.0" fill="#8a8f98"/>
+<text x="565.0" y="258.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">dashed, inside the magnet:</text>
+<text x="565.0" y="273.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">the line returns from S to N</text>
+<text x="110.0" y="40.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">lines crowded near the poles:</text>
+<text x="110.0" y="55.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">strong field</text>
+<text x="560.0" y="40.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">lines spread out far away:</text>
+<text x="560.0" y="55.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">weak field</text>
+<text x="340.0" y="345.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Outside, every line leaves N and enters S; inside it returns from S to N. So each line is a closed loop,</text>
+<text x="340.0" y="362.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">and no two lines ever cross.</text>
+</svg>

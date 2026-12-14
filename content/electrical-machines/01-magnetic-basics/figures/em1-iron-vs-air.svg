@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" viewBox="0 0 680 350">
+<path d="M 275 160 A 105 105 0 1 0 65 160 A 105 105 0 1 0 275 160 Z M 235 160 A 65 65 0 1 0 105 160 A 65 65 0 1 0 235 160 Z" fill="#c8a165" fill-opacity="0.25" fill-rule="evenodd" stroke="currentColor" stroke-width="1.6"/>
+<line x1="118.0" y1="190.0" x2="73.9" y2="215.5" stroke="#2f6bff" stroke-width="2.2"/>
+<line x1="125.4" y1="200.1" x2="87.5" y2="234.3" stroke="#2f6bff" stroke-width="2.2"/>
+<line x1="134.7" y1="208.5" x2="104.8" y2="249.8" stroke="#2f6bff" stroke-width="2.2"/>
+<line x1="145.6" y1="214.8" x2="124.9" y2="261.4" stroke="#2f6bff" stroke-width="2.2"/>
+<line x1="157.5" y1="218.7" x2="146.9" y2="268.6" stroke="#2f6bff" stroke-width="2.2"/>
+<line x1="170.0" y1="220.0" x2="170.0" y2="271.0" stroke="#2f6bff" stroke-width="2.2"/>
+<line x1="182.5" y1="218.7" x2="193.1" y2="268.6" stroke="#2f6bff" stroke-width="2.2"/>
+<line x1="194.4" y1="214.8" x2="215.1" y2="261.4" stroke="#2f6bff" stroke-width="2.2"/>
+<line x1="205.3" y1="208.5" x2="235.2" y2="249.8" stroke="#2f6bff" stroke-width="2.2"/>
+<line x1="214.6" y1="200.1" x2="252.5" y2="234.3" stroke="#2f6bff" stroke-width="2.2"/>
+<circle cx="170.0" cy="160.0" r="85.0" stroke="#8a8f98" stroke-width="1.4" fill="none" stroke-dasharray="5 4"/>
+<polygon points="243.6,117.5 235.6,111.7 242.6,107.7" fill="#8a8f98"/>
+<text x="170.0" y="30.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">wooden ring (μr = 1)</text>
+<path d="M 615 160 A 105 105 0 1 0 405 160 A 105 105 0 1 0 615 160 Z M 575 160 A 65 65 0 1 0 445 160 A 65 65 0 1 0 575 160 Z" fill="#8a8f98" fill-opacity="0.25" fill-rule="evenodd" stroke="currentColor" stroke-width="1.6"/>
+<line x1="458.0" y1="190.0" x2="413.9" y2="215.5" stroke="#2f6bff" stroke-width="2.2"/>
+<line x1="465.4" y1="200.1" x2="427.5" y2="234.3" stroke="#2f6bff" stroke-width="2.2"/>
+<line x1="474.7" y1="208.5" x2="444.8" y2="249.8" stroke="#2f6bff" stroke-width="2.2"/>
+<line x1="485.6" y1="214.8" x2="464.9" y2="261.4" stroke="#2f6bff" stroke-width="2.2"/>
+<line x1="497.5" y1="218.7" x2="486.9" y2="268.6" stroke="#2f6bff" stroke-width="2.2"/>
+<line x1="510.0" y1="220.0" x2="510.0" y2="271.0" stroke="#2f6bff" stroke-width="2.2"/>
+<line x1="522.5" y1="218.7" x2="533.1" y2="268.6" stroke="#2f6bff" stroke-width="2.2"/>
+<line x1="534.4" y1="214.8" x2="555.1" y2="261.4" stroke="#2f6bff" stroke-width="2.2"/>
+<line x1="545.3" y1="208.5" x2="575.2" y2="249.8" stroke="#2f6bff" stroke-width="2.2"/>
+<line x1="554.6" y1="200.1" x2="592.5" y2="234.3" stroke="#2f6bff" stroke-width="2.2"/>
+<circle cx="510.0" cy="160.0" r="70.0" stroke="#1f9d55" stroke-width="1.3" fill="none"/>
+<circle cx="510.0" cy="160.0" r="75.0" stroke="#1f9d55" stroke-width="1.3" fill="none"/>
+<circle cx="510.0" cy="160.0" r="80.0" stroke="#1f9d55" stroke-width="1.3" fill="none"/>
+<circle cx="510.0" cy="160.0" r="85.0" stroke="#1f9d55" stroke-width="1.3" fill="none"/>
+<circle cx="510.0" cy="160.0" r="90.0" stroke="#1f9d55" stroke-width="1.3" fill="none"/>
+<circle cx="510.0" cy="160.0" r="95.0" stroke="#1f9d55" stroke-width="1.3" fill="none"/>
+<circle cx="510.0" cy="160.0" r="100.0" stroke="#1f9d55" stroke-width="1.3" fill="none"/>
+<polygon points="583.6,117.5 575.6,111.7 582.6,107.7" fill="#1f9d55"/>
+<text x="510.0" y="30.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">iron ring (μr = 2000)</text>
+<text x="170.0" y="290.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">same coil, same current, same H:</text>
+<text x="170.0" y="307.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">only a trace of flux</text>
+<text x="510.0" y="290.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">same coil, same current, same H:</text>
+<text x="510.0" y="307.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">2000 times the flux density</text>
+<text x="340.0" y="335.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Permeability μ = how easily a material lets flux through: B = μH</text>
+</svg>
