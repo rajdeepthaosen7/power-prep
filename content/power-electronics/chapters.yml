@@ -13,6 +13,7 @@ chapters:
     description: What power electronics does; the ideal switch and switch quadrants; power diode and reverse recovery; the thyristor (SCR), its characteristics, turn-on, gate circuits, ratings and protection; commutation and turn-off time; power BJT, MOSFET, IGBT, GTO, TRIAC; conduction and switching losses; choosing a device.
     dir: 01-power-devices
     topics:
+      - {slug: pe1-exam-map, name: "Start here: what the exams ask in Power Electronics", note: 00-exam-map.md}
       - {slug: pe1-intro-devices, name: "Power electronics and power switches", note: 01-intro-devices.md}
       - {slug: pe1-power-diode, name: "Power diode and reverse recovery", note: 02-power-diode.md}
       - {slug: pe1-scr, name: "The thyristor (SCR): characteristics and triggering", note: 03-scr.md}
