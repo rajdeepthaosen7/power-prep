@@ -50,15 +50,17 @@ class DashboardServiceTest {
         Clock clock = Clock.fixed(Instant.parse("2026-12-11T20:00:00Z"), ZoneOffset.UTC);
         var repo = new DashboardRepository() {
             LocalDate askedFrom;
+            Scope askedScope;
             public List<PaperRow> papers(long u) { return List.of(); }
-            public List<Dashboard.Subject> subjects(long u) { return List.of(); }
+            public List<Dashboard.Subject> subjects(long u, Scope s) { return List.of(); }
             public List<HeatRowData> heat(long u) { return List.of(); }
-            public List<Dashboard.Day> days(long u, LocalDate from) { askedFrom = from; return List.of(); }
+            public List<Dashboard.Day> days(long u, LocalDate from, Scope s) { askedFrom = from; askedScope = s; return List.of(); }
         };
-        var d = new DashboardService(repo, clock).dashboard(7);
+        var d = new DashboardService(repo, clock).dashboard(7, Scope.PAPER1);
         assertEquals(LocalDate.of(2026, 12, 12), d.calendar().today());
         assertEquals(DayOfWeek.MONDAY, d.calendar().from().getDayOfWeek());
         assertEquals(d.calendar().from(), repo.askedFrom);
         assertEquals(LocalDate.of(2026, 6, 8), d.calendar().from());
+        assertEquals(Scope.PAPER1, repo.askedScope);
     }
 }
