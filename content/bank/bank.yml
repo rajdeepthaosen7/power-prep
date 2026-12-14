@@ -6,6 +6,9 @@
 #   "Not in portal") or its row has a topic but no text (status TAGGED, shows as "Listed, not written").
 #   why: FIGURE, MISPRINT, TWO_ANSWERS, MATHS, CALCULATOR, NOT_IN_COPY, NO_FORM, NO_TOPIC, REPEAT, CHECK, NOT_WRITTEN, UNKNOWN.
 #   reason: plain words, as written in the paper file header (content/gate-papers/<year>.yml) or content/crash/README.md.
+#   topic + summary (optional): the topic slug and a one-line summary in our own words. A gap with them gets its own
+#     question row (status TAGGED), so it has an item number and shows as "Listed, not written". Leave both out when
+#     no topic fits; it then stays "Not in portal".
 # When a gap is written, delete its row here.
 papers:
 - {source: GATE-2007, file: sources-public/gate-ee/GATE_EE_2007.pdf}
@@ -68,200 +71,200 @@ papers:
 - {source: ESE-2025, file: No copy stored, note: Only questions found to match ours are listed.}
 - {source: ESE-2026, file: No copy stored, note: Only questions found to match ours are listed.}
 gaps:
-- {source: GATE-1992, q: '1.1', marks: 1, why: FIGURE, reason: 'The figure, transfer function or numbers are hidden by the watermark in our scan.'}
-- {source: GATE-1992, q: '1.2', marks: 1, why: FIGURE, reason: 'The figure, transfer function or numbers are hidden by the watermark in our scan.'}
-- {source: GATE-1992, q: '1.4', marks: 1, why: FIGURE, reason: 'The figure, transfer function or numbers are hidden by the watermark in our scan.'}
-- {source: GATE-1992, q: '1.5', marks: 1, why: FIGURE, reason: 'The figure, transfer function or numbers are hidden by the watermark in our scan.'}
-- {source: GATE-1992, q: '1.6', marks: 1, why: FIGURE, reason: 'The figure, transfer function or numbers are hidden by the watermark in our scan.'}
-- {source: GATE-1992, q: '1.7', marks: 1, why: FIGURE, reason: 'The figure, transfer function or numbers are hidden by the watermark in our scan.'}
-- {source: GATE-1992, q: '1.12', marks: 1, why: TWO_ANSWERS, reason: 'DC stray field on a moving-iron meter: books differ.'}
-- {source: GATE-1992, q: '1.13', marks: 1, why: FIGURE, reason: 'The figure, transfer function or numbers are hidden by the watermark in our scan.'}
-- {source: GATE-1992, q: '1.16', marks: 1, why: TWO_ANSWERS, reason: Two options (integral and point form of Gauss's law) are both correct.}
-- {source: GATE-1992, q: '1.21', marks: 1, why: TWO_ANSWERS, reason: Options B and C state the same condition.}
-- {source: GATE-1992, q: '1.25', marks: 1, why: FIGURE, reason: 'The figure, transfer function or numbers are hidden by the watermark in our scan.'}
-- {source: GATE-1992, q: '2.1', marks: 1, why: NOT_IN_COPY, reason: 'Short-answer part Q2 of our 1992 copy: not loaded yet.'}
-- {source: GATE-1992, q: '2.2', marks: 1, why: NOT_IN_COPY, reason: 'Short-answer part Q2 of our 1992 copy: not loaded yet.'}
-- {source: GATE-1992, q: '2.4', marks: 1, why: NOT_IN_COPY, reason: 'Short-answer part Q2 of our 1992 copy: not loaded yet.'}
-- {source: GATE-1992, q: '2.6', marks: 1, why: NOT_IN_COPY, reason: 'Short-answer part Q2 of our 1992 copy: not loaded yet.'}
-- {source: GATE-1992, q: '2.7', marks: 1, why: NOT_IN_COPY, reason: 'Short-answer part Q2 of our 1992 copy: not loaded yet.'}
-- {source: GATE-1992, q: '2.8', marks: 1, why: NOT_IN_COPY, reason: 'Short-answer part Q2 of our 1992 copy: not loaded yet.'}
-- {source: GATE-1992, q: '2.9', marks: 1, why: NOT_IN_COPY, reason: 'Short-answer part Q2 of our 1992 copy: not loaded yet.'}
-- {source: GATE-1992, q: '2.10', marks: 1, why: NOT_IN_COPY, reason: 'Short-answer part Q2 of our 1992 copy: not loaded yet.'}
-- {source: GATE-1992, q: '2.11', marks: 1, why: NOT_IN_COPY, reason: 'Short-answer part Q2 of our 1992 copy: not loaded yet.'}
-- {source: GATE-1992, q: '2.12', marks: 1, why: NOT_IN_COPY, reason: 'Short-answer part Q2 of our 1992 copy: not loaded yet.'}
-- {source: GATE-1992, q: '3.1', marks: 1, why: NOT_IN_COPY, reason: 'Matching set Q3 of our 1992 copy: not loaded yet.'}
-- {source: GATE-1992, q: '3.2', marks: 1, why: NOT_IN_COPY, reason: 'Matching set Q3 of our 1992 copy: not loaded yet.'}
-- {source: GATE-1992, q: '3.3', marks: 1, why: NOT_IN_COPY, reason: 'Matching set Q3 of our 1992 copy: not loaded yet.'}
-- {source: GATE-1993, q: '6.7', marks: 1, why: TWO_ANSWERS, reason: More than one answer is correct (the publisher list itself gives two or three).}
-- {source: GATE-1993, q: '6.12', marks: 1, why: MISPRINT, reason: 'The correct value, 2.4 mΩ, is not among the printed options.'}
-- {source: GATE-1993, q: '6.15', marks: 1, why: TWO_ANSWERS, reason: More than one answer is correct (the publisher list itself gives two or three).}
-- {source: GATE-1993, q: '6.17', marks: 1, why: TWO_ANSWERS, reason: More than one answer is correct (the publisher list itself gives two or three).}
-- {source: GATE-1993, q: '6.19', marks: 1, why: TWO_ANSWERS, reason: Two options are true or can be argued.}
-- {source: GATE-1993, q: '6.21', marks: 1, why: TWO_ANSWERS, reason: Two options are true or can be argued.}
-- {source: GATE-1993, q: '6.24', marks: 1, why: TWO_ANSWERS, reason: Two options are true or can be argued.}
-- {source: GATE-1994, q: '1.1', marks: 1, why: FIGURE, reason: The figure or drawn options cannot be read safely in our copy.}
-- {source: GATE-1994, q: '1.8', marks: 1, why: MISPRINT, reason: 'Our copy prints 350 kV, which gives none of the options (they fit 360 kV).'}
-- {source: GATE-1994, q: '1.11', marks: 1, why: FIGURE, reason: The figure or drawn options cannot be read safely in our copy.}
-- {source: GATE-1994, q: '1.12', marks: 1, why: MATHS, reason: 'Engineering maths: not yet written in the maths book.'}
-- {source: GATE-1994, q: '1.13', marks: 1, why: MATHS, reason: 'Engineering maths: not yet written in the maths book.'}
-- {source: GATE-1994, q: '1.15', marks: 1, why: FIGURE, reason: The figure or drawn options cannot be read safely in our copy.}
-- {source: GATE-1994, q: '1.20', marks: 1, why: FIGURE, reason: The figure or drawn options cannot be read safely in our copy.}
-- {source: GATE-1994, q: '2.1', marks: 1, why: NO_FORM, reason: 'True/false with a written reason: no single-answer form.'}
-- {source: GATE-1994, q: '2.2', marks: 1, why: NO_FORM, reason: 'True/false with a written reason: no single-answer form.'}
-- {source: GATE-1994, q: '2.3', marks: 1, why: NO_FORM, reason: 'True/false with a written reason: no single-answer form.'}
-- {source: GATE-1994, q: '2.4', marks: 1, why: NO_FORM, reason: 'True/false with a written reason: no single-answer form.'}
-- {source: GATE-1994, q: '2.5', marks: 1, why: NO_FORM, reason: 'True/false with a written reason: no single-answer form.'}
-- {source: GATE-1994, q: '2.6', marks: 1, why: NO_FORM, reason: 'True/false with a written reason: no single-answer form.'}
-- {source: GATE-1994, q: '2.7', marks: 1, why: NO_FORM, reason: 'True/false with a written reason: no single-answer form.'}
-- {source: GATE-1994, q: '2.8', marks: 1, why: NO_FORM, reason: 'True/false with a written reason: no single-answer form.'}
+- {source: GATE-1992, q: '1.1', marks: 1, why: FIGURE, reason: 'The figure, transfer function or numbers are hidden by the watermark in our scan.', topic: ec2-bridges-symmetry, summary: 'Lamp fed through a resistor bridge: effect on the lamp when the switch closes'}
+- {source: GATE-1992, q: '1.2', marks: 1, why: FIGURE, reason: 'The figure, transfer function or numbers are hidden by the watermark in our scan.', topic: ec2-series-parallel, summary: 'Current I in a ladder of 1 ohm resistors fed by 5 V'}
+- {source: GATE-1992, q: '1.4', marks: 1, why: FIGURE, reason: 'The figure, transfer function or numbers are hidden by the watermark in our scan.', topic: ct5-nyquist, summary: 'Nyquist plot of G(s) = 1/((s-1)(s+2)(s+3)): encirclements of the origin'}
+- {source: GATE-1992, q: '1.5', marks: 1, why: FIGURE, reason: 'The figure, transfer function or numbers are hidden by the watermark in our scan.', topic: ct1-block-diagrams, summary: 'Overall transfer function of a block diagram with blocks G and H'}
+- {source: GATE-1992, q: '1.6', marks: 1, why: FIGURE, reason: 'The figure, transfer function or numbers are hidden by the watermark in our scan.', topic: ct4-rules, summary: 'Which sketches are valid root loci for positive K'}
+- {source: GATE-1992, q: '1.7', marks: 1, why: FIGURE, reason: 'The figure, transfer function or numbers are hidden by the watermark in our scan.', topic: ct2-steady-state-error, summary: 'Values of a that give zero steady-state error for a step input'}
+- {source: GATE-1992, q: '1.12', marks: 1, why: TWO_ANSWERS, reason: 'DC stray field on a moving-iron meter: books differ.', topic: me1-moving-iron, summary: 'Unshielded moving-iron voltmeter on AC with a stray DC field: effect on the reading'}
+- {source: GATE-1992, q: '1.13', marks: 1, why: FIGURE, reason: 'The figure, transfer function or numbers are hidden by the watermark in our scan.', topic: me1-errors, summary: 'Voltmeter-ammeter method with plus-minus errors: maximum error in the measured resistance'}
+- {source: GATE-1992, q: '1.16', marks: 1, why: TWO_ANSWERS, reason: Two options (integral and point form of Gauss's law) are both correct., topic: ef1-gauss, summary: 'Which equation states Gauss''s law in a homogeneous isotropic medium'}
+- {source: GATE-1992, q: '1.21', marks: 1, why: TWO_ANSWERS, reason: Options B and C state the same condition., topic: em4-parallel, summary: 'Two transformers of different kVA share load in proportion to rating when'}
+- {source: GATE-1992, q: '1.25', marks: 1, why: FIGURE, reason: 'The figure, transfer function or numbers are hidden by the watermark in our scan.', topic: ec5-second-order, summary: 'L-C circuit with a diode and switch: steady-state capacitor voltage'}
+- {source: GATE-1992, q: '2.1', marks: 1, why: NOT_IN_COPY, reason: 'Short-answer part Q2 of our 1992 copy: not loaded yet.', topic: ec11-unbalanced, summary: 'Thevenin equivalent: rms voltage across a 100 ohm resistor switched into a 3-phase circuit'}
+- {source: GATE-1992, q: '2.2', marks: 1, why: NOT_IN_COPY, reason: 'Short-answer part Q2 of our 1992 copy: not loaded yet.', topic: ec9-mutual, summary: 'Equivalent inductance of coupled coils between terminals A and B'}
+- {source: GATE-1992, q: '2.4', marks: 1, why: NOT_IN_COPY, reason: 'Short-answer part Q2 of our 1992 copy: not loaded yet.', topic: ct3-routh, summary: 'Range of K for which a feedback system is asymptotically stable'}
+- {source: GATE-1992, q: '2.6', marks: 1, why: NOT_IN_COPY, reason: 'Short-answer part Q2 of our 1992 copy: not loaded yet.', topic: ad5-zener, summary: '5 V Zener regulator needing 10 mA minimum: maximum load current and Zener power rating'}
+- {source: GATE-1992, q: '2.7', marks: 1, why: NOT_IN_COPY, reason: 'Short-answer part Q2 of our 1992 copy: not loaded yet.', topic: ad7-circuits, summary: 'Op-amp analog computer circuit: find the coefficients of its differential equation'}
+- {source: GATE-1992, q: '2.8', marks: 1, why: NOT_IN_COPY, reason: 'Short-answer part Q2 of our 1992 copy: not loaded yet.', topic: me5-digital, summary: 'Dual-slope DVM: total conversion time for a 1 V input'}
+- {source: GATE-1992, q: '2.9', marks: 1, why: NOT_IN_COPY, reason: 'Short-answer part Q2 of our 1992 copy: not loaded yet.', topic: ef1-potential, summary: 'Electric field magnitude from the potential phi = 2x sqrt(y) at x = 1 m, y = 1 m'}
+- {source: GATE-1992, q: '2.10', marks: 1, why: NOT_IN_COPY, reason: 'Short-answer part Q2 of our 1992 copy: not loaded yet.', topic: em2-motor, summary: 'Separately excited DC motor: torque at a different armature current'}
+- {source: GATE-1992, q: '2.11', marks: 1, why: NOT_IN_COPY, reason: 'Short-answer part Q2 of our 1992 copy: not loaded yet.', topic: load-flow-bus-classification-76, summary: 'Load flow: quantities specified at a voltage-controlled bus'}
+- {source: GATE-1992, q: '2.12', marks: 1, why: NOT_IN_COPY, reason: 'Short-answer part Q2 of our 1992 copy: not loaded yet.', topic: pe3-half-wave, summary: 'Thyristor battery charger with a large inductor: firing half-cycle and delay angle'}
+- {source: GATE-1992, q: '3.1', marks: 1, why: NOT_IN_COPY, reason: 'Matching set Q3 of our 1992 copy: not loaded yet.', topic: sg5-inverse, summary: 'Matching: transfer functions with their impulse responses'}
+- {source: GATE-1992, q: '3.2', marks: 1, why: NOT_IN_COPY, reason: 'Matching set Q3 of our 1992 copy: not loaded yet.', topic: em8-regulation, summary: 'Matching: load characteristics of an isolated alternator with excitation and pf conditions'}
+- {source: GATE-1992, q: '3.3', marks: 1, why: NOT_IN_COPY, reason: 'Matching set Q3 of our 1992 copy: not loaded yet.', topic: ps15-basics, summary: 'Matching: circuit breaker, lightning arrester, governor, exciter with their functions'}
+- {source: GATE-1993, q: '6.7', marks: 1, why: TWO_ANSWERS, reason: More than one answer is correct (the publisher list itself gives two or three)., topic: ad7-filters-oscillators, summary: 'Wien bridge oscillator: which statements are true about R, C, frequency and op-amp gain'}
+- {source: GATE-1993, q: '6.12', marks: 1, why: MISPRINT, reason: 'The correct value, 2.4 mΩ, is not among the printed options.', topic: me6-transducers, summary: 'Metal strain gauge (gauge factor 2, 120 ohm): change in resistance for a strain of 1e-5'}
+- {source: GATE-1993, q: '6.15', marks: 1, why: TWO_ANSWERS, reason: More than one answer is correct (the publisher list itself gives two or three)., topic: em2-motor-types, summary: 'Long-shunt cumulative compound motor: effect of shunting the series field'}
+- {source: GATE-1993, q: '6.17', marks: 1, why: TWO_ANSWERS, reason: More than one answer is correct (the publisher list itself gives two or three)., topic: em9-v-curves, summary: 'Synchronous motor at 0.8 pf lagging: effect of raising the field current on pf and current'}
+- {source: GATE-1993, q: '6.19', marks: 1, why: TWO_ANSWERS, reason: Two options are true or can be argued., topic: ps5-gmd, summary: 'Horizontal line conductors rearranged as an equilateral triangle: effect on L, C and surge impedance loading'}
+- {source: GATE-1993, q: '6.21', marks: 1, why: TWO_ANSWERS, reason: Two options are true or can be argued., topic: ps12-improvement, summary: 'Ways to improve the transient stability of a power system'}
+- {source: GATE-1993, q: '6.24', marks: 1, why: TWO_ANSWERS, reason: Two options are true or can be argued., topic: pe3-converters, summary: 'Line-commutated converter in inverter mode: real and reactive power flow'}
+- {source: GATE-1994, q: '1.1', marks: 1, why: FIGURE, reason: The figure or drawn options cannot be read safely in our copy., topic: ec3-graph, summary: 'DC network and its graph: which edges form a proper tree'}
+- {source: GATE-1994, q: '1.8', marks: 1, why: MISPRINT, reason: 'Our copy prints 350 kV, which gives none of the options (they fit 360 kV).', topic: ps7-compensation, summary: 'Shunt reactor rated 50 MVAR at 400 kV used at 350 kV: reactive power absorbed'}
+- {source: GATE-1994, q: '1.11', marks: 1, why: FIGURE, reason: The figure or drawn options cannot be read safely in our copy., topic: ct6-lead-lag, summary: 'Pole-zero plot of a phase-lead compensator'}
+- {source: GATE-1994, q: '1.12', marks: 1, why: MATHS, reason: 'Engineering maths: not yet written in the maths book.', topic: la-rank-equations, summary: 'Rank of a 5 x 7 matrix with every entry -1'}
+- {source: GATE-1994, q: '1.13', marks: 1, why: MATHS, reason: 'Engineering maths: not yet written in the maths book.', topic: la-eigenvalues, summary: 'Eigenvalues of the matrix [a 1; a 1]'}
+- {source: GATE-1994, q: '1.15', marks: 1, why: FIGURE, reason: The figure or drawn options cannot be read safely in our copy., topic: me5-cro, summary: 'Lissajous pattern on a CRO: ratio fx : fy'}
+- {source: GATE-1994, q: '1.20', marks: 1, why: FIGURE, reason: The figure or drawn options cannot be read safely in our copy., topic: pe2-single-phase, summary: 'Diode rectifier output waveform: which type of load it shows'}
+- {source: GATE-1994, q: '2.1', marks: 1, why: NO_FORM, reason: 'True/false with a written reason: no single-answer form.', topic: ec4-superposition, summary: 'True or false: superposition does not hold for a network with time-varying resistors'}
+- {source: GATE-1994, q: '2.2', marks: 1, why: NO_FORM, reason: 'True/false with a written reason: no single-answer form.', topic: ef1-del-operator, summary: 'True or false: in an electrostatic field curl E = 0'}
+- {source: GATE-1994, q: '2.3', marks: 1, why: NO_FORM, reason: 'True/false with a written reason: no single-answer form.', topic: ef4-faraday, summary: 'True or false: static magnetic fields induce currents in closed conducting loops'}
+- {source: GATE-1994, q: '2.4', marks: 1, why: NO_FORM, reason: 'True/false with a written reason: no single-answer form.', topic: em6-single-phase, summary: 'True or false: a 3-phase induction motor driving a pump stops if one line is disconnected'}
+- {source: GATE-1994, q: '2.5', marks: 1, why: NO_FORM, reason: 'True/false with a written reason: no single-answer form.', topic: ps14-faults, summary: 'True or false: 3-phase fault MVA is always higher than single-line-to-ground fault MVA'}
+- {source: GATE-1994, q: '2.6', marks: 1, why: NO_FORM, reason: 'True/false with a written reason: no single-answer form.', topic: ps6-medium-line, summary: 'True or false: a 400 kV line has more charging current than a 220 kV line of the same length'}
+- {source: GATE-1994, q: '2.7', marks: 1, why: NO_FORM, reason: 'True/false with a written reason: no single-answer form.', topic: ct3-stability, summary: 'True or false: a closed loop system is stable if its transfer function T(s) is stable'}
+- {source: GATE-1994, q: '2.8', marks: 1, why: NO_FORM, reason: 'True/false with a written reason: no single-answer form.', topic: la-orthogonal-vectors, summary: 'True or false: two linearly independent vectors in a plane cannot be collinear'}
 - {source: GATE-1994, q: '2.9', marks: 1, why: NO_FORM, reason: 'True/false with a written reason: no single-answer form.'}
-- {source: GATE-1994, q: '2.10', marks: 1, why: NO_FORM, reason: 'True/false with a written reason: no single-answer form.'}
-- {source: GATE-1994, q: '2.11', marks: 1, why: NO_FORM, reason: 'True/false with a written reason: no single-answer form.'}
-- {source: GATE-1994, q: '2.12', marks: 1, why: NO_FORM, reason: 'True/false with a written reason: no single-answer form.'}
-- {source: GATE-1994, q: '2.13', marks: 1, why: NO_FORM, reason: 'True/false with a written reason: no single-answer form.'}
-- {source: GATE-1994, q: '2.14', marks: 1, why: NO_FORM, reason: 'True/false with a written reason: no single-answer form.'}
-- {source: GATE-1994, q: '2.15', marks: 1, why: NO_FORM, reason: 'True/false with a written reason: no single-answer form.'}
-- {source: GATE-1994, q: '3.1', marks: 1, why: FIGURE, reason: The figure or drawn options cannot be read safely in our copy.}
-- {source: GATE-1994, q: '3.3', marks: 1, why: TWO_ANSWERS, reason: 'Matching with drawings, or more than one item fits.'}
-- {source: GATE-1994, q: '3.4', marks: 1, why: TWO_ANSWERS, reason: 'Matching with drawings, or more than one item fits.'}
-- {source: GATE-1994, q: '3.5', marks: 1, why: TWO_ANSWERS, reason: 'Matching with drawings, or more than one item fits.'}
-- {source: GATE-1994, q: '4.9', marks: 1, why: MATHS, reason: 'Engineering maths: not yet written in the maths book.'}
-- {source: GATE-1994, q: '4.11', marks: 1, why: MATHS, reason: 'Engineering maths: not yet written in the maths book.'}
-- {source: GATE-1994, q: '4.15', marks: 1, why: MISPRINT, reason: Where the grounded resistor connects is unclear in our copy.}
-- {source: GATE-1995, q: '1.10', marks: 1, why: MISPRINT, reason: The angle symbols are garbled in our copy.}
-- {source: GATE-1995, q: '2.5', marks: 1, why: FIGURE, reason: Needs the figure.}
-- {source: GATE-1995, q: '2.6', marks: 1, why: MISPRINT, reason: 'C is printed as 100 mF, which gives an odd Q (likely 100 μF; cannot check).'}
-- {source: GATE-1995, q: '2.12', marks: 1, why: MISPRINT, reason: Wording garbled in our copy.}
-- {source: GATE-1995, q: '2.16', marks: 1, why: FIGURE, reason: Needs the figure.}
-- {source: GATE-1995, q: '2.20', marks: 1, why: MISPRINT, reason: 'Complement bars lost, so the J and K connections are unclear.'}
-- {source: GATE-1995, q: '2.21', marks: 1, why: FIGURE, reason: Needs the figure.}
-- {source: GATE-1995, q: '2.25', marks: 1, why: FIGURE, reason: Needs the figure.}
-- {source: GATE-1995, q: '3.1', marks: 1, why: FIGURE, reason: Matching with drawings.}
-- {source: GATE-1995, q: '3.2', marks: 1, why: FIGURE, reason: Matching with drawings.}
-- {source: GATE-1995, q: '3.4', marks: 1, why: TWO_ANSWERS, reason: Two items can be argued for 'Anderson bridge'.}
-- {source: GATE-1995, q: '3.5', marks: 1, why: FIGURE, reason: Matching with drawings.}
-- {source: GATE-1996, q: '1.5', marks: 1, why: FIGURE, reason: The figure or drawn options cannot be read safely in our copy.}
-- {source: GATE-1996, q: '1.6', marks: 1, why: FIGURE, reason: The figure or drawn options cannot be read safely in our copy.}
-- {source: GATE-1996, q: '1.9', marks: 1, why: FIGURE, reason: The figure or drawn options cannot be read safely in our copy.}
-- {source: GATE-1996, q: '1.15', marks: 1, why: TWO_ANSWERS, reason: Two options can be argued (Dy and Yd banks of the same vector group can also run in parallel).}
-- {source: GATE-1996, q: '1.16', marks: 1, why: TWO_ANSWERS, reason: Pole pitch in slots or in coil sides gives different options.}
-- {source: GATE-1996, q: '1.19', marks: 1, why: FIGURE, reason: The figure or drawn options cannot be read safely in our copy.}
-- {source: GATE-1996, q: '1.25', marks: 1, why: NO_TOPIC, reason: Stepper motors had no topic when the paper was loaded.}
-- {source: GATE-1996, q: '1.31', marks: 1, why: TWO_ANSWERS, reason: 'More than one option can be argued, and no official key exists.'}
-- {source: GATE-1996, q: '1.33', marks: 1, why: TWO_ANSWERS, reason: 'More than one option can be argued, and no official key exists.'}
-- {source: GATE-1996, q: '1.41', marks: 1, why: TWO_ANSWERS, reason: '''Across the supply'' and ''across the load'' are both used for the pressure coil.'}
-- {source: GATE-1996, q: '1.45', marks: 1, why: FIGURE, reason: The figure or drawn options cannot be read safely in our copy.}
-- {source: GATE-1996, q: '1.47', marks: 1, why: FIGURE, reason: The figure or drawn options cannot be read safely in our copy.}
-- {source: GATE-1996, q: '1.48', marks: 1, why: FIGURE, reason: The figure or drawn options cannot be read safely in our copy.}
-- {source: GATE-1996, q: '3.1', marks: 1, why: FIGURE, reason: 'Matching sets (Q3): not loaded.'}
-- {source: GATE-1996, q: '3.2', marks: 1, why: FIGURE, reason: 'Matching sets (Q3): not loaded.'}
-- {source: GATE-1996, q: '3.3', marks: 1, why: FIGURE, reason: 'Matching sets (Q3): not loaded.'}
-- {source: GATE-1996, q: '3.4', marks: 1, why: FIGURE, reason: 'Matching sets (Q3): not loaded.'}
-- {source: GATE-1996, q: '3.5', marks: 1, why: FIGURE, reason: 'Matching sets (Q3): not loaded.'}
-- {source: GATE-1996, q: '2.4', marks: 2, why: MISPRINT, reason: An item is missing from the list in our copy.}
+- {source: GATE-1994, q: '2.10', marks: 1, why: NO_FORM, reason: 'True/false with a written reason: no single-answer form.', topic: me1-errors, summary: 'True or false: a precise measurement guarantees accuracy'}
+- {source: GATE-1994, q: '2.11', marks: 1, why: NO_FORM, reason: 'True/false with a written reason: no single-answer form.', topic: me6-transducers, summary: 'True or false: a piezo-electric pick-up is an active transducer'}
+- {source: GATE-1994, q: '2.12', marks: 1, why: NO_FORM, reason: 'True/false with a written reason: no single-answer form.', topic: ad7-filters-oscillators, summary: 'True or false: an R-C oscillator uses a positive feedback amplifier with loop gain slightly less than unity'}
+- {source: GATE-1994, q: '2.13', marks: 1, why: NO_FORM, reason: 'True/false with a written reason: no single-answer form.', topic: ad7-circuits, summary: 'True or false: an analog comparator output is always in positive or negative saturation'}
+- {source: GATE-1994, q: '2.14', marks: 1, why: NO_FORM, reason: 'True/false with a written reason: no single-answer form.', topic: pe5-single-phase, summary: 'True or false: a line-commutated inverter changes dc voltage to ac voltage'}
+- {source: GATE-1994, q: '2.15', marks: 1, why: NO_FORM, reason: 'True/false with a written reason: no single-answer form.', topic: pe2-three-phase, summary: 'True or false: a six-pulse double-star rectifier gives the same output as a three-phase half-wave rectifier'}
+- {source: GATE-1994, q: '3.1', marks: 1, why: FIGURE, reason: The figure or drawn options cannot be read safely in our copy., topic: sg1-basic-signals, summary: 'Matching: ramp and step waveforms with their mathematical expressions'}
+- {source: GATE-1994, q: '3.3', marks: 1, why: TWO_ANSWERS, reason: 'Matching with drawings, or more than one item fits.', topic: ct5-nyquist, summary: 'Matching: polar plots with their transfer functions'}
+- {source: GATE-1994, q: '3.4', marks: 1, why: TWO_ANSWERS, reason: 'Matching with drawings, or more than one item fits.', topic: ad6-bjt, summary: 'Matching: faults in a two-stage transistor amplifier with their effect on the output'}
+- {source: GATE-1994, q: '3.5', marks: 1, why: TWO_ANSWERS, reason: 'Matching with drawings, or more than one item fits.', topic: pe1-commutation, summary: 'Matching: commutation, V-curves, freewheeling diode and overlap with loads and machines'}
+- {source: GATE-1994, q: '4.9', marks: 1, why: MATHS, reason: 'Engineering maths: not yet written in the maths book.', topic: cal-algebra-tools, summary: 'Number of positive real roots of s^3 - 2s + 2 = 0'}
+- {source: GATE-1994, q: '4.11', marks: 1, why: MATHS, reason: 'Engineering maths: not yet written in the maths book.', topic: la-rank-equations, summary: 'Number of linearly independent solutions of a homogeneous 3 x 3 system'}
+- {source: GATE-1994, q: '4.15', marks: 1, why: MISPRINT, reason: Where the grounded resistor connects is unclear in our copy., topic: ad7-circuits, summary: 'Non-inverting op-amp summer with V1 = 2 V and V2 = -1 V: output voltage'}
+- {source: GATE-1995, q: '1.10', marks: 1, why: MISPRINT, reason: The angle symbols are garbled in our copy., topic: synchronous-machines-salient-pole-two-reaction-296, summary: 'Synchronous motor at leading pf: angle by which the air-gap excitation mmf lags the armature mmf'}
+- {source: GATE-1995, q: '2.5', marks: 1, why: FIGURE, reason: Needs the figure., topic: ec6-phasors, summary: 'Transfer function e0/e1 of an R-L-C circuit from the figure'}
+- {source: GATE-1995, q: '2.6', marks: 1, why: MISPRINT, reason: 'C is printed as 100 mF, which gives an odd Q (likely 100 μF; cannot check).', topic: ec7-series, summary: 'Series R-L-C (R = 10 ohm, L = 0.01 H, C = 100 mF): Q factor at resonance'}
+- {source: GATE-1995, q: '2.12', marks: 1, why: MISPRINT, reason: Wording garbled in our copy., topic: load-flow-bus-classification-76, summary: 'Load flow: when a voltage-controlled (PV) bus is treated as a load bus'}
+- {source: GATE-1995, q: '2.16', marks: 1, why: FIGURE, reason: Needs the figure., topic: ec6-phasors, summary: 'Parallel AC circuit: ammeters A2 = 12 A and A3 = 9 A, find the reading of A1'}
+- {source: GATE-1995, q: '2.20', marks: 1, why: MISPRINT, reason: 'Complement bars lost, so the J and K connections are unclear.', topic: ad3-flip-flops, summary: 'J-K flip-flop with J tied to Q'' and K to Q, 1 MHz clock: find the output frequency'}
+- {source: GATE-1995, q: '2.21', marks: 1, why: FIGURE, reason: Needs the figure., topic: me5-cro, summary: 'CRO in X-Y mode shows a figure 8; X input is 1 kHz: find the Y input frequency'}
+- {source: GATE-1995, q: '2.25', marks: 1, why: FIGURE, reason: Needs the figure., topic: pe1-scr, summary: 'Two 500 A thyristors share a load through series resistors; y carries 120 A: find the current in x'}
+- {source: GATE-1995, q: '3.1', marks: 1, why: FIGURE, reason: Matching with drawings., topic: ct2-second-order, summary: 'Matching: root locations of second-order systems with their unit step responses'}
+- {source: GATE-1995, q: '3.2', marks: 1, why: FIGURE, reason: Matching with drawings., topic: em6-equivalent-torque, summary: 'Matching: motor characteristic curves (induction motor, dc series motor) with their names'}
+- {source: GATE-1995, q: '3.4', marks: 1, why: TWO_ANSWERS, reason: Two items can be argued for 'Anderson bridge'., topic: me2-ac-bridges, summary: 'Matching: bridges (Wien, Maxwell, Schering, Anderson, Blumlein) with their uses'}
+- {source: GATE-1995, q: '3.5', marks: 1, why: FIGURE, reason: Matching with drawings., topic: pe3-single-phase, summary: 'Matching: converter output waveforms with converter circuits'}
+- {source: GATE-1996, q: '1.5', marks: 1, why: FIGURE, reason: The figure or drawn options cannot be read safely in our copy., topic: sg3-series, summary: 'Periodic rectangular signal with a 4 ms period: frequency of its fifth harmonic'}
+- {source: GATE-1996, q: '1.6', marks: 1, why: FIGURE, reason: The figure or drawn options cannot be read safely in our copy., topic: ec1-power-energy, summary: 'Element X absorbs the same power at two different currents: find the other current'}
+- {source: GATE-1996, q: '1.9', marks: 1, why: FIGURE, reason: The figure or drawn options cannot be read safely in our copy., topic: ec4-thevenin-norton, summary: 'Network with a given v-i line at terminals A, B and a 6 mH inductor: time constant'}
+- {source: GATE-1996, q: '1.15', marks: 1, why: TWO_ANSWERS, reason: Two options can be argued (Dy and Yd banks of the same vector group can also run in parallel)., topic: em4-parallel, summary: 'Three-phase transformer connections that can be run in parallel'}
+- {source: GATE-1996, q: '1.16', marks: 1, why: TWO_ANSWERS, reason: Pole pitch in slots or in coil sides gives different options., topic: em2-windings-emf, summary: 'Pole pitch of a 4-pole generator with 16 coils and a two-layer lap winding'}
+- {source: GATE-1996, q: '1.19', marks: 1, why: FIGURE, reason: The figure or drawn options cannot be read safely in our copy., topic: em8-regulation, summary: 'Curve showing how the synchronous reactance varies with field current'}
+- {source: GATE-1996, q: '1.25', marks: 1, why: NO_TOPIC, reason: Stepper motors had no topic when the paper was loaded., topic: special-machines-stepper-motor-189, summary: 'Motor best suited for a computer printer drive'}
+- {source: GATE-1996, q: '1.31', marks: 1, why: TWO_ANSWERS, reason: 'More than one option can be argued, and no official key exists.', topic: pe4-commutation, summary: 'Type of commutation giving the best performance in a thyristor DC chopper'}
+- {source: GATE-1996, q: '1.33', marks: 1, why: TWO_ANSWERS, reason: 'More than one option can be argued, and no official key exists.', topic: ps12-equal-area, summary: 'Rotor swinging from A to B and settling at C on the power-angle curve: where the speed is synchronous'}
+- {source: GATE-1996, q: '1.41', marks: 1, why: TWO_ANSWERS, reason: '''Across the supply'' and ''across the load'' are both used for the pressure coil.', topic: me3-wattmeter, summary: 'How the moving coil of a dynamometer wattmeter is connected'}
+- {source: GATE-1996, q: '1.45', marks: 1, why: FIGURE, reason: The figure or drawn options cannot be read safely in our copy., topic: ad7-circuits, summary: 'Non-inverting op-amp summer with -2 V and (2 + sin 100t) V inputs: output voltage'}
+- {source: GATE-1996, q: '1.47', marks: 1, why: FIGURE, reason: The figure or drawn options cannot be read safely in our copy., topic: ad7-circuits, summary: 'Inverting op-amp amplifier: gain when switch S1 across a feedback resistor is closed'}
+- {source: GATE-1996, q: '1.48', marks: 1, why: FIGURE, reason: The figure or drawn options cannot be read safely in our copy., topic: ad1-logic-gates, summary: 'Boolean output of an XOR-type gate followed by a gate with input C'}
+- {source: GATE-1996, q: '3.1', marks: 1, why: FIGURE, reason: 'Matching sets (Q3): not loaded.', topic: ec10-parameters, summary: 'Matching: reciprocity, passivity and symmetry of a two-port with z and h conditions'}
+- {source: GATE-1996, q: '3.2', marks: 1, why: FIGURE, reason: 'Matching sets (Q3): not loaded.', topic: em6-equivalent-torque, summary: 'Matching: 3-phase induction motor curves of efficiency, current and power factor'}
+- {source: GATE-1996, q: '3.3', marks: 1, why: FIGURE, reason: 'Matching sets (Q3): not loaded.', topic: ps7-power-flow, summary: 'Matching: two synchronous machines at 0.95 at 10 degrees and 1.0 at 0 degrees: real and reactive power, pf'}
+- {source: GATE-1996, q: '3.4', marks: 1, why: FIGURE, reason: 'Matching sets (Q3): not loaded.', topic: mp1-instructions, summary: 'Matching: 8085 ANA, XRA, CMP effect on the accumulator and the CY and AC flags'}
+- {source: GATE-1996, q: '3.5', marks: 1, why: FIGURE, reason: 'Matching sets (Q3): not loaded.', topic: me5-cro, summary: 'Matching: Lissajous patterns with the vertical-input frequency for a 100 Hz horizontal input'}
+- {source: GATE-1996, q: '2.4', marks: 2, why: MISPRINT, reason: An item is missing from the list in our copy., topic: em2-generators, summary: 'Factors that cause the terminal voltage of a DC shunt generator to fall'}
 - {source: GATE-1997, q: '1.3', marks: 1, why: REPEAT, reason: Taken out as a repeat of a question already in a chapter (our copy's numbering for 1.1 and 1.3 is unclear).}
-- {source: GATE-1997, q: '1.16', marks: 1, why: MATHS, reason: 'Engineering maths: not yet written in the maths book.'}
-- {source: GATE-1997, q: '1.25', marks: 1, why: MISPRINT, reason: Options misprinted in our copy (they repeat those of 1.24).}
-- {source: GATE-1997, q: '2.2', marks: 2, why: FIGURE, reason: The figure or drawn options cannot be read safely in our copy.}
-- {source: GATE-1997, q: '2.4', marks: 2, why: FIGURE, reason: The figure or drawn options cannot be read safely in our copy.}
-- {source: GATE-1997, q: '2.6', marks: 2, why: FIGURE, reason: The figure or drawn options cannot be read safely in our copy.}
-- {source: GATE-1997, q: '2.9', marks: 2, why: FIGURE, reason: The figure or drawn options cannot be read safely in our copy.}
-- {source: GATE-1997, q: '2.10', marks: 2, why: FIGURE, reason: The figure or drawn options cannot be read safely in our copy.}
-- {source: GATE-1997, q: '2.11', marks: 2, why: FIGURE, reason: The figure or drawn options cannot be read safely in our copy.}
-- {source: GATE-1997, q: '2.13', marks: 2, why: FIGURE, reason: The figure or drawn options cannot be read safely in our copy.}
-- {source: GATE-1997, q: '2.14', marks: 2, why: FIGURE, reason: The figure or drawn options cannot be read safely in our copy.}
-- {source: GATE-1997, q: '2.18', marks: 2, why: TWO_ANSWERS, reason: Whether 'conductors' means armature or compensating conductors changes the answer.}
+- {source: GATE-1997, q: '1.16', marks: 1, why: MATHS, reason: 'Engineering maths: not yet written in the maths book.', topic: la-determinants-inverse, summary: 'A square matrix is called singular if its determinant is zero'}
+- {source: GATE-1997, q: '1.25', marks: 1, why: MISPRINT, reason: Options misprinted in our copy (they repeat those of 1.24)., topic: ps5-gmd, summary: 'What bundled conductors in a transmission line are used to improve'}
+- {source: GATE-1997, q: '2.2', marks: 2, why: FIGURE, reason: The figure or drawn options cannot be read safely in our copy., topic: ec4-thevenin-norton, summary: 'Norton equivalent current source and resistance at terminals A, B of a circuit'}
+- {source: GATE-1997, q: '2.4', marks: 2, why: FIGURE, reason: The figure or drawn options cannot be read safely in our copy., topic: ec2-kirchhoffs-laws, summary: 'Values of E and I in a resistive ladder circuit with a known 3 A branch current'}
+- {source: GATE-1997, q: '2.6', marks: 2, why: FIGURE, reason: The figure or drawn options cannot be read safely in our copy., topic: ef2-capacitance, summary: 'Capacitance of two square conducting plates with two dielectric layers'}
+- {source: GATE-1997, q: '2.9', marks: 2, why: FIGURE, reason: The figure or drawn options cannot be read safely in our copy., topic: me1-errors, summary: 'Voltmeter-ammeter method: R from 100 V and 1 A, and the percentage error from instrument resistance'}
+- {source: GATE-1997, q: '2.10', marks: 2, why: FIGURE, reason: The figure or drawn options cannot be read safely in our copy., topic: me3-wattmeter-errors, summary: 'Wattmeter reading and power in the load for a circuit with the pressure coil across the supply'}
+- {source: GATE-1997, q: '2.11', marks: 2, why: FIGURE, reason: The figure or drawn options cannot be read safely in our copy., topic: me1-range-extension, summary: 'Capacitor divider for high voltage: minimum voltmeter resistance for 1 percent error and the reading'}
+- {source: GATE-1997, q: '2.13', marks: 2, why: FIGURE, reason: The figure or drawn options cannot be read safely in our copy., topic: ad7-circuits, summary: 'Op-amp circuit with diodes: voltage across R for a 4 sin 10t input'}
+- {source: GATE-1997, q: '2.14', marks: 2, why: FIGURE, reason: The figure or drawn options cannot be read safely in our copy., topic: mp1-interfacing, summary: 'Range of addresses that selects the memory chip through a decoder'}
+- {source: GATE-1997, q: '2.18', marks: 2, why: TWO_ANSWERS, reason: Whether 'conductors' means armature or compensating conductors changes the answer., topic: em2-armature-reaction, summary: 'Compensating winding of a 10-pole DC generator: conductors per pole face needed'}
 - {source: GATE-1997, q: '2.22', marks: 2, why: UNKNOWN, reason: 'Not loaded, and no reason was written down when the paper was loaded. Needs a look.'}
-- {source: GATE-1998, q: '2.1', marks: 2, why: MISPRINT, reason: With the source polarities printed in our copy no option is right.}
-- {source: GATE-1998, q: '2.2', marks: 2, why: FIGURE, reason: The dot marks of the coupled coils cannot be read.}
-- {source: GATE-1998, q: '2.15', marks: 2, why: MATHS, reason: 'Engineering maths: not yet written in the maths book.'}
-- {source: GATE-1998, q: '2.16', marks: 2, why: MATHS, reason: 'Engineering maths: not yet written in the maths book.'}
-- {source: GATE-1998, q: '2.17', marks: 2, why: MISPRINT, reason: With the printed resistor values no option is right.}
-- {source: GATE-1999, q: '1.5', marks: 1, why: FIGURE, reason: Options are symbols.}
-- {source: GATE-1999, q: '1.8', marks: 1, why: TWO_ANSWERS, reason: 'More than one option can be argued, and no official key exists.'}
-- {source: GATE-1999, q: '1.12', marks: 1, why: FIGURE, reason: The figure is unclear in our copy.}
-- {source: GATE-1999, q: '1.24', marks: 1, why: TWO_ANSWERS, reason: 'More than one option can be argued, and no official key exists.'}
-- {source: GATE-1999, q: '2.6', marks: 2, why: MISPRINT, reason: Complement bars lost in our copy.}
-- {source: GATE-1999, q: '2.7', marks: 2, why: TWO_ANSWERS, reason: 'Options (b) and (c) have the same magnitude plot, so the Bode plot cannot pick one.'}
-- {source: GATE-1999, q: '2.9', marks: 2, why: TWO_ANSWERS, reason: '''Voltage drop'' can be read three ways, giving different options.'}
-- {source: GATE-2000, q: '1.19', marks: 1, why: MISPRINT, reason: Two options are printed the same in our copy.}
-- {source: GATE-2000, q: '2.6', marks: 2, why: MISPRINT, reason: The emitter resistor's value is missing from the figure.}
-- {source: GATE-2001, q: '1.8', marks: 1, why: FIGURE, reason: The magnetization curves cannot be told apart in our copy.}
-- {source: GATE-2001, q: '1.21', marks: 1, why: FIGURE, reason: MUX input 3 is not shown.}
-- {source: GATE-2001, q: '2.4', marks: 2, why: MISPRINT, reason: The options are garbled in our copy.}
-- {source: GATE-2001, q: '2.11', marks: 2, why: MISPRINT, reason: With the given data no option fits.}
-- {source: GATE-2001, q: '2.12', marks: 2, why: TWO_ANSWERS, reason: 'P1 and P3 come out equal, so the figure in our copy does not settle one answer.'}
-- {source: GATE-2002, q: '1.2', marks: 1, why: FIGURE, reason: 'Figure that words cannot carry safely, or options that are drawings: left out for now.'}
-- {source: GATE-2002, q: '1.9', marks: 1, why: FIGURE, reason: 'Figure that words cannot carry safely, or options that are drawings: left out for now.'}
-- {source: GATE-2002, q: '1.12', marks: 1, why: FIGURE, reason: 'Figure that words cannot carry safely, or options that are drawings: left out for now.'}
-- {source: GATE-2002, q: '1.13', marks: 1, why: FIGURE, reason: 'Figure that words cannot carry safely, or options that are drawings: left out for now.'}
-- {source: GATE-2002, q: '1.18', marks: 1, why: FIGURE, reason: 'Figure that words cannot carry safely, or options that are drawings: left out for now.'}
-- {source: GATE-2002, q: '2.10', marks: 2, why: FIGURE, reason: 'Figure that words cannot carry safely, or options that are drawings: left out for now.'}
-- {source: GATE-2002, q: '2.11', marks: 2, why: FIGURE, reason: 'Figure that words cannot carry safely, or options that are drawings: left out for now.'}
-- {source: GATE-2002, q: '2.16', marks: 2, why: FIGURE, reason: 'Figure that words cannot carry safely, or options that are drawings: left out for now.'}
-- {source: GATE-2002, q: '2.18', marks: 2, why: FIGURE, reason: 'Figure that words cannot carry safely, or options that are drawings: left out for now.'}
-- {source: GATE-2002, q: '2.22', marks: 2, why: FIGURE, reason: 'Figure that words cannot carry safely, or options that are drawings: left out for now.'}
-- {source: GATE-2002, q: '2.23', marks: 2, why: FIGURE, reason: 'Figure that words cannot carry safely, or options that are drawings: left out for now.'}
-- {source: GATE-2002, q: '2.24', marks: 2, why: FIGURE, reason: 'Figure that words cannot carry safely, or options that are drawings: left out for now.'}
-- {source: GATE-2003, q: '9', marks: 1, why: FIGURE, reason: The figure does not show whether P and Q are at the same field current.}
-- {source: GATE-2003, q: '19', marks: 1, why: MISPRINT, reason: Complement bars lost in our copy.}
-- {source: GATE-2003, q: '28', marks: 1, why: FIGURE, reason: Options are drawings.}
-- {source: GATE-2003, q: '31', marks: 2, why: MISPRINT, reason: The source frequency is not given.}
-- {source: GATE-2003, q: '32', marks: 2, why: FIGURE, reason: Circuit too involved to describe safely in words.}
-- {source: GATE-2003, q: '34', marks: 2, why: FIGURE, reason: Circuit too involved to describe safely in words.}
-- {source: GATE-2003, q: '36', marks: 2, why: FIGURE, reason: Circuit too involved to describe safely in words.}
-- {source: GATE-2003, q: '37', marks: 2, why: FIGURE, reason: Circuit too involved to describe safely in words.}
-- {source: GATE-2003, q: '41', marks: 2, why: FIGURE, reason: Options are drawings.}
-- {source: GATE-2003, q: '43', marks: 2, why: FIGURE, reason: Circuit too involved to describe safely in words.}
-- {source: GATE-2003, q: '46', marks: 2, why: UNKNOWN, reason: 'Not loaded, and no reason was written down when the paper was loaded. Needs a look.'}
-- {source: GATE-2003, q: '63', marks: 2, why: FIGURE, reason: Circuit too involved to describe safely in words.}
-- {source: GATE-2003, q: '66', marks: 2, why: MISPRINT, reason: Complement bars lost in our copy.}
-- {source: GATE-2003, q: '67', marks: 2, why: FIGURE, reason: Circuit too involved to describe safely in words.}
-- {source: GATE-2003, q: '68', marks: 2, why: MISPRINT, reason: Complement bars lost in our copy.}
-- {source: GATE-2003, q: '69', marks: 2, why: MISPRINT, reason: No option is right with the printed numbers.}
-- {source: GATE-2003, q: '73', marks: 2, why: MISPRINT, reason: The printed options lost their minus signs.}
-- {source: GATE-2003, q: '79', marks: 2, why: MISPRINT, reason: No option is right with the printed numbers.}
-- {source: GATE-2003, q: '84', marks: 2, why: FIGURE, reason: Options are drawings.}
-- {source: GATE-2003, q: '85', marks: 2, why: FIGURE, reason: Circuit too involved to describe safely in words.}
-- {source: GATE-2003, q: '86', marks: 2, why: FIGURE, reason: Options are drawings.}
-- {source: GATE-2004, q: '12', marks: 1, why: FIGURE, reason: 'The figure shows no source voltages, so the sequence cannot be read from it.'}
-- {source: GATE-2004, q: '68', marks: 2, why: FIGURE, reason: The options are waveform drawings.}
-- {source: GATE-2004, q: '70', marks: 2, why: MISPRINT, reason: '8085 program: as printed the loop never ends with any option''s value.'}
-- {source: GATE-2005, q: '10', marks: 1, why: MATHS, reason: 'Engineering maths: not yet written in the maths book.'}
-- {source: GATE-2005, q: '11', marks: 1, why: MATHS, reason: 'Engineering maths: not yet written in the maths book.'}
-- {source: GATE-2005, q: '12', marks: 1, why: MATHS, reason: 'Engineering maths: not yet written in the maths book.'}
-- {source: GATE-2005, q: '43', marks: 2, why: MATHS, reason: 'Engineering maths: not yet written in the maths book.'}
-- {source: GATE-2005, q: '44', marks: 2, why: MATHS, reason: 'Engineering maths: not yet written in the maths book.'}
-- {source: GATE-2005, q: '45', marks: 2, why: MATHS, reason: 'Engineering maths: not yet written in the maths book.'}
-- {source: GATE-2005, q: '46', marks: 2, why: MATHS, reason: 'Engineering maths: not yet written in the maths book.'}
-- {source: GATE-2005, q: '73', marks: 2, why: FIGURE, reason: Both the waveforms and the four option circuits are drawings.}
-- {source: GATE-2006, q: '4', marks: 1, why: FIGURE, reason: The figure or drawn options cannot be read safely in our copy.}
-- {source: GATE-2006, q: '13', marks: 1, why: MISPRINT, reason: Options are misprinted 3x3 matrices.}
+- {source: GATE-1998, q: '2.1', marks: 2, why: MISPRINT, reason: With the source polarities printed in our copy no option is right., topic: ec4-thevenin-norton, summary: 'Thevenin equivalent of a two-source resistive circuit seen from terminals A, B'}
+- {source: GATE-1998, q: '2.2', marks: 2, why: FIGURE, reason: The dot marks of the coupled coils cannot be read., topic: ec9-mutual, summary: 'Effective inductance of coupled coils between terminals A and B'}
+- {source: GATE-1998, q: '2.15', marks: 2, why: MATHS, reason: 'Engineering maths: not yet written in the maths book.', topic: la-determinants-inverse, summary: 'Inverse of a 3x3 matrix'}
+- {source: GATE-1998, q: '2.16', marks: 2, why: MATHS, reason: 'Engineering maths: not yet written in the maths book.', topic: nm-integration, summary: 'Integral of 1/x from 1 to 2 by Simpson''s rule with h = 0.25'}
+- {source: GATE-1998, q: '2.17', marks: 2, why: MISPRINT, reason: With the printed resistor values no option is right., topic: me1-range-extension, summary: 'Multimeter input attenuator: voltage at M for full-scale deflection on another range'}
+- {source: GATE-1999, q: '1.5', marks: 1, why: FIGURE, reason: Options are symbols., topic: ad6-mosfet-feedback, summary: 'Symbol of an enhancement-type n-channel MOSFET'}
+- {source: GATE-1999, q: '1.8', marks: 1, why: TWO_ANSWERS, reason: 'More than one option can be argued, and no official key exists.', topic: em8-regulation, summary: 'Why a higher synchronous reactance is preferred in modern alternators'}
+- {source: GATE-1999, q: '1.12', marks: 1, why: FIGURE, reason: The figure is unclear in our copy., topic: ec6-phasors, summary: 'Current in an AC circuit with two sources (100 V and 200 V, 50 Hz) and a 20 ohm resistor'}
+- {source: GATE-1999, q: '1.24', marks: 1, why: TWO_ANSWERS, reason: 'More than one option can be argued, and no official key exists.', topic: pe5-three-phase, summary: 'Purpose of PWM switching in a three-phase inverter'}
+- {source: GATE-1999, q: '2.6', marks: 2, why: MISPRINT, reason: Complement bars lost in our copy., topic: ad1-boolean-algebra, summary: 'Simplify a Boolean function f of x and y'}
+- {source: GATE-1999, q: '2.7', marks: 2, why: TWO_ANSWERS, reason: 'Options (b) and (c) have the same magnitude plot, so the Bode plot cannot pick one.', topic: ct5-bode, summary: 'Transfer function matching a Bode magnitude plot (6 dB per octave)'}
+- {source: GATE-1999, q: '2.9', marks: 2, why: TWO_ANSWERS, reason: '''Voltage drop'' can be read three ways, giving different options.', topic: ps4-design, summary: 'Voltage drop in a single-phase AC distributor feeding two loads'}
+- {source: GATE-2000, q: '1.19', marks: 1, why: MISPRINT, reason: Two options are printed the same in our copy., topic: pe5-three-phase, summary: 'Harmonics introduced by triangular PWM in a three-phase BJT voltage source inverter'}
+- {source: GATE-2000, q: '2.6', marks: 2, why: MISPRINT, reason: The emitter resistor's value is missing from the figure., topic: ad6-bjt, summary: 'Base current of a biased BJT (beta = 50) from the circuit'}
+- {source: GATE-2001, q: '1.8', marks: 1, why: FIGURE, reason: The magnetization curves cannot be told apart in our copy., topic: em8-regulation, summary: 'Alternator magnetization curves: which curve is for rated current at 0.8 pf leading'}
+- {source: GATE-2001, q: '1.21', marks: 1, why: FIGURE, reason: MUX input 3 is not shown., topic: ad2-mux, summary: 'Output of a 4-to-1 MUX with inputs tied to logic levels'}
+- {source: GATE-2001, q: '2.4', marks: 2, why: MISPRINT, reason: The options are garbled in our copy., topic: ef1-potential, summary: 'Electric field from the potential V = 50x^2 + 50y^2 + 50z^2 at (1, -1, 1)'}
+- {source: GATE-2001, q: '2.11', marks: 2, why: MISPRINT, reason: With the given data no option fits., topic: ps13-generator, summary: 'Initial rms fault current of an alternator feeding a 400 MW resistive load (per unit)'}
+- {source: GATE-2001, q: '2.12', marks: 2, why: TWO_ANSWERS, reason: 'P1 and P3 come out equal, so the figure in our copy does not settle one answer.', topic: ps7-compensation, summary: 'Line with a series capacitor at mid-point: where the line voltage is highest'}
+- {source: GATE-2002, q: '1.2', marks: 1, why: FIGURE, reason: 'Figure that words cannot carry safely, or options that are drawings: left out for now.', topic: sg3-series, summary: 'Fourier series of a square wave from the figure'}
+- {source: GATE-2002, q: '1.9', marks: 1, why: FIGURE, reason: 'Figure that words cannot carry safely, or options that are drawings: left out for now.', topic: em4-connections, summary: 'Voltmeter reading across a three-winding 400/200/200 V transformer connection'}
+- {source: GATE-2002, q: '1.12', marks: 1, why: FIGURE, reason: 'Figure that words cannot carry safely, or options that are drawings: left out for now.', topic: ad5-zener, summary: 'Peak output voltage of a Zener diode and diode clipper with a 10 sin wt input'}
+- {source: GATE-2002, q: '1.13', marks: 1, why: FIGURE, reason: 'Figure that words cannot carry safely, or options that are drawings: left out for now.', topic: me3-three-phase, summary: 'Two-wattmeter readings for a balanced 3-phase load of 5 at 60 degrees ohm per phase'}
+- {source: GATE-2002, q: '1.18', marks: 1, why: FIGURE, reason: 'Figure that words cannot carry safely, or options that are drawings: left out for now.', topic: ps15-distance, summary: 'Zone 2 time settings of distance relays R1 and R2 on adjacent lines'}
+- {source: GATE-2002, q: '2.10', marks: 2, why: FIGURE, reason: 'Figure that words cannot carry safely, or options that are drawings: left out for now.', topic: ad1-logic-gates, summary: 'Boolean expression for the output Y of a gate circuit with inputs P, Q, R, S'}
+- {source: GATE-2002, q: '2.11', marks: 2, why: FIGURE, reason: 'Figure that words cannot carry safely, or options that are drawings: left out for now.', topic: ec9-mutual, summary: 'Coupled coils with v and i in phase: coupling coefficient K and the dot position'}
+- {source: GATE-2002, q: '2.16', marks: 2, why: FIGURE, reason: 'Figure that words cannot carry safely, or options that are drawings: left out for now.', topic: ps14-sequence-impedances, summary: 'Thevenin zero-sequence impedance at bus B for a generator-transformer-feeder system'}
+- {source: GATE-2002, q: '2.18', marks: 2, why: FIGURE, reason: 'Figure that words cannot carry safely, or options that are drawings: left out for now.', topic: ct4-rules, summary: 'Root locus plot of a unity feedback system G(s) with poles at the origin'}
+- {source: GATE-2002, q: '2.22', marks: 2, why: FIGURE, reason: 'Figure that words cannot carry safely, or options that are drawings: left out for now.', topic: pe4-buck-boost, summary: 'Output voltage of a chopper circuit from the figure'}
+- {source: GATE-2002, q: '2.23', marks: 2, why: FIGURE, reason: 'Figure that words cannot carry safely, or options that are drawings: left out for now.', topic: pe5-single-phase, summary: 'RMS value of the pole-to-pole voltage of a single-phase inverter with phase-shifted poles'}
+- {source: GATE-2002, q: '2.24', marks: 2, why: FIGURE, reason: 'Figure that words cannot carry safely, or options that are drawings: left out for now.', topic: ec5-second-order, summary: 'Steady-state capacitor voltage after closing a switch in an R-L-C circuit'}
+- {source: GATE-2003, q: '9', marks: 1, why: FIGURE, reason: The figure does not show whether P and Q are at the same field current., topic: em8-regulation, summary: 'Synchronous generator OCC and ZPF curves: what the vertical distance PQ represents'}
+- {source: GATE-2003, q: '19', marks: 1, why: MISPRINT, reason: Complement bars lost in our copy., topic: ad2-mux, summary: '4-to-1 MUX realising the sum of a 1-bit full adder: inputs I0 to I3'}
+- {source: GATE-2003, q: '28', marks: 1, why: FIGURE, reason: Options are drawings., topic: pe1-transistors, summary: 'ON and OFF states of a power MOSFET with body diode on the VDS-IS plane'}
+- {source: GATE-2003, q: '31', marks: 2, why: MISPRINT, reason: The source frequency is not given., topic: ec6-phasors, summary: 'Series circuit where VL and VC are twice VR: find the coil inductance'}
+- {source: GATE-2003, q: '32', marks: 2, why: FIGURE, reason: Circuit too involved to describe safely in words., topic: ec2-kirchhoffs-laws, summary: 'Potential difference between points P and Q in a DC circuit'}
+- {source: GATE-2003, q: '34', marks: 2, why: FIGURE, reason: Circuit too involved to describe safely in words., topic: ec3-mesh, summary: 'Find R in a DC circuit with 100 V and 40 V sources and known branch currents'}
+- {source: GATE-2003, q: '36', marks: 2, why: FIGURE, reason: Circuit too involved to describe safely in words., topic: ec5-initial-final, summary: 'Inductor voltage at t = 0+ after a switch closes in an R-L-C circuit'}
+- {source: GATE-2003, q: '37', marks: 2, why: FIGURE, reason: Circuit too involved to describe safely in words., topic: ec10-parameters, summary: 'h-parameter h12 of a resistive two-port network'}
+- {source: GATE-2003, q: '41', marks: 2, why: FIGURE, reason: Options are drawings., topic: em3-principle, summary: 'Phasor diagram of an ideal single-phase transformer with turns ratio 2'}
+- {source: GATE-2003, q: '43', marks: 2, why: FIGURE, reason: Circuit too involved to describe safely in words., topic: em4-connections, summary: 'Delta-star 11 kV/415 V distribution transformer with two switches: effect on voltages'}
+- {source: GATE-2003, q: '46', marks: 2, why: UNKNOWN, reason: 'Not loaded, and no reason was written down when the paper was loaded. Needs a look.', topic: em5-energy, summary: 'Torque between sinusoidal stator and rotor mmfs at space angle delta in a 2-pole machine'}
+- {source: GATE-2003, q: '63', marks: 2, why: FIGURE, reason: Circuit too involved to describe safely in words., topic: ad5-diode-circuits, summary: 'Maximum and minimum output of a diode clipper circuit with a 10 sin wt input'}
+- {source: GATE-2003, q: '66', marks: 2, why: MISPRINT, reason: Complement bars lost in our copy., topic: ad1-k-maps, summary: 'Simplify a five-term Boolean expression in X, Y, Z'}
+- {source: GATE-2003, q: '67', marks: 2, why: FIGURE, reason: Circuit too involved to describe safely in words., topic: ad3-counters, summary: 'Shift register loaded with 1010: clock pulses until the pattern repeats'}
+- {source: GATE-2003, q: '68', marks: 2, why: MISPRINT, reason: Complement bars lost in our copy., topic: ad3-flip-flops, summary: 'Implement an X-Y flip-flop (characteristic table given) with a J-K flip-flop'}
+- {source: GATE-2003, q: '69', marks: 2, why: MISPRINT, reason: No option is right with the printed numbers., topic: mp1-interfacing, summary: 'Size of a memory system of 8 chips with 12 address and 4 data lines'}
+- {source: GATE-2003, q: '73', marks: 2, why: MISPRINT, reason: The printed options lost their minus signs., topic: ct3-stability, summary: 'Roots of the closed-loop characteristic equation of a feedback system'}
+- {source: GATE-2003, q: '79', marks: 2, why: MISPRINT, reason: No option is right with the printed numbers., topic: me1-pmmc, summary: 'Series resistance of a rectifier-type AC voltmeter for full scale at 100 V rms'}
+- {source: GATE-2003, q: '84', marks: 2, why: FIGURE, reason: Options are drawings., topic: me5-cro, summary: 'Matching: phase difference with the Lissajous figure on a CRO'}
+- {source: GATE-2003, q: '85', marks: 2, why: FIGURE, reason: Circuit too involved to describe safely in words., topic: ad6-bjt, summary: 'Operating point (VCE, IC) of a transistor with beta = 10'}
+- {source: GATE-2003, q: '86', marks: 2, why: FIGURE, reason: Options are drawings., topic: pe3-single-phase, summary: 'Output voltage wave shape of a half-controlled single-phase converter at 30 degrees'}
+- {source: GATE-2004, q: '12', marks: 1, why: FIGURE, reason: 'The figure shows no source voltages, so the sequence cannot be read from it.', topic: ec11-balanced, summary: 'Phase sequence of a 3-phase system from the figure'}
+- {source: GATE-2004, q: '68', marks: 2, why: FIGURE, reason: The options are waveform drawings., topic: ad3-flip-flops, summary: 'Output waveform of a J-K flip-flop clock-modifying circuit'}
+- {source: GATE-2004, q: '70', marks: 2, why: MISPRINT, reason: '8085 program: as printed the loop never ends with any option''s value.', topic: mp1-instructions, summary: '8085 program with RLC and JNZ: number of instruction cycles from START to HALT'}
+- {source: GATE-2005, q: '10', marks: 1, why: MATHS, reason: 'Engineering maths: not yet written in the maths book.', topic: prob-conditional-bayes, summary: 'Which statement about two random events P and Q is true'}
+- {source: GATE-2005, q: '11', marks: 1, why: MATHS, reason: 'Engineering maths: not yet written in the maths book.', topic: cal-definite-integrals, summary: 'Value of an improper integral S'}
+- {source: GATE-2005, q: '12', marks: 1, why: MATHS, reason: 'Engineering maths: not yet written in the maths book.', topic: de-first-order-linear, summary: 'Solution of dx/dt = -3x with x(0) = x0'}
+- {source: GATE-2005, q: '43', marks: 2, why: MATHS, reason: 'Engineering maths: not yet written in the maths book.', topic: prob-conditional-bayes, summary: 'Coin tossed three times, first is a head: probability of exactly two heads'}
+- {source: GATE-2005, q: '44', marks: 2, why: MATHS, reason: 'Engineering maths: not yet written in the maths book.', topic: cal-maxima-minima, summary: 'Where f(x) = x^2 e^-x has its maximum'}
+- {source: GATE-2005, q: '45', marks: 2, why: MATHS, reason: 'Engineering maths: not yet written in the maths book.', topic: vec-gradient, summary: 'Magnitude of the gradient of u = x^2/2 + y^2/3 at (1, 3)'}
+- {source: GATE-2005, q: '46', marks: 2, why: MATHS, reason: 'Engineering maths: not yet written in the maths book.', topic: de-constant-coefficients, summary: 'Limit as t tends to infinity of the solution of x'''' + 3x'' + 2x = 5'}
+- {source: GATE-2005, q: '73', marks: 2, why: FIGURE, reason: Both the waveforms and the four option circuits are drawings., topic: ad3-flip-flops, summary: 'Circuit that produces a given output Q from inputs X1 and X2'}
+- {source: GATE-2006, q: '4', marks: 1, why: FIGURE, reason: The figure or drawn options cannot be read safely in our copy., topic: em1-magnetic-circuit, summary: 'Three windings on a three-limbed core connected in series: total inductance'}
+- {source: GATE-2006, q: '13', marks: 1, why: MISPRINT, reason: Options are misprinted 3x3 matrices., topic: ct7-model, summary: 'Matrix A of the state-space form for H(s) = 3(s - 2)/(4s^2 - 2s + 1)'}
 - {source: GATE-2006, q: '14', marks: 1, why: CHECK, reason: 'A chapter question was once labelled 2006 Q14; it is really Q10, so Q14 still has to be checked and written.'}
-- {source: GATE-2006, q: '17', marks: 1, why: FIGURE, reason: The figure or drawn options cannot be read safely in our copy.}
-- {source: GATE-2006, q: '19', marks: 1, why: FIGURE, reason: The figure or drawn options cannot be read safely in our copy.}
-- {source: GATE-2006, q: '22', marks: 2, why: MATHS, reason: Engineering maths (not in the APSC Paper I syllabus); some have no correct option in this copy.}
-- {source: GATE-2006, q: '23', marks: 2, why: MISPRINT, reason: Wording unclear in this copy.}
-- {source: GATE-2006, q: '24', marks: 2, why: MATHS, reason: Engineering maths (not in the APSC Paper I syllabus); some have no correct option in this copy.}
-- {source: GATE-2006, q: '26', marks: 2, why: MISPRINT, reason: Wording unclear in this copy.}
-- {source: GATE-2006, q: '27', marks: 2, why: MATHS, reason: Engineering maths (not in the APSC Paper I syllabus); some have no correct option in this copy.}
-- {source: GATE-2006, q: '28', marks: 2, why: FIGURE, reason: The figure or drawn options cannot be read safely in our copy.}
-- {source: GATE-2006, q: '29', marks: 2, why: FIGURE, reason: The figure or drawn options cannot be read safely in our copy.}
-- {source: GATE-2006, q: '30', marks: 2, why: FIGURE, reason: The figure or drawn options cannot be read safely in our copy.}
-- {source: GATE-2006, q: '32', marks: 2, why: FIGURE, reason: The figure or drawn options cannot be read safely in our copy.}
-- {source: GATE-2006, q: '48', marks: 2, why: FIGURE, reason: The figure or drawn options cannot be read safely in our copy.}
-- {source: GATE-2006, q: '49', marks: 2, why: FIGURE, reason: The figure or drawn options cannot be read safely in our copy.}
-- {source: GATE-2006, q: '52', marks: 2, why: FIGURE, reason: The figure or drawn options cannot be read safely in our copy.}
-- {source: GATE-2006, q: '57', marks: 2, why: FIGURE, reason: The figure or drawn options cannot be read safely in our copy.}
-- {source: GATE-2006, q: '58', marks: 2, why: TWO_ANSWERS, reason: 'The numbers give ''active region'', but the common answer is ''saturation'': left out until checked.'}
-- {source: GATE-2006, q: '59', marks: 2, why: FIGURE, reason: The figure or drawn options cannot be read safely in our copy.}
-- {source: GATE-2006, q: '61', marks: 2, why: FIGURE, reason: The figure or drawn options cannot be read safely in our copy.}
-- {source: GATE-2006, q: '68', marks: 2, why: TWO_ANSWERS, reason: Which 'reverse biased' period is meant is unclear.}
-- {source: GATE-2006, q: '69', marks: 2, why: MISPRINT, reason: The printed battery resistance does not give any option.}
-- {source: GATE-2006, q: '72', marks: 2, why: MISPRINT, reason: The connection type is cut off in this copy.}
-- {source: GATE-2006, q: '76', marks: 2, why: MATHS, reason: Engineering maths (not in the APSC Paper I syllabus); some have no correct option in this copy.}
-- {source: GATE-2006, q: '77', marks: 2, why: MATHS, reason: Engineering maths (not in the APSC Paper I syllabus); some have no correct option in this copy.}
-- {source: GATE-2006, q: '85', marks: 2, why: FIGURE, reason: Needs the duty ratio from the figure.}
+- {source: GATE-2006, q: '17', marks: 1, why: FIGURE, reason: The figure or drawn options cannot be read safely in our copy., topic: ad5-diode-circuits, summary: 'On and off states of three ideal diodes in a circuit with a 10 V source and a 5 A source'}
+- {source: GATE-2006, q: '19', marks: 1, why: FIGURE, reason: The figure or drawn options cannot be read safely in our copy., topic: ad5-diode-circuits, summary: 'Waveform at point P of an op-amp clamper circuit for a sinusoidal input'}
+- {source: GATE-2006, q: '22', marks: 2, why: MATHS, reason: Engineering maths (not in the APSC Paper I syllabus); some have no correct option in this copy., topic: cal-multiple-integrals, summary: 'Which integral expression equals the volume of a cone'}
+- {source: GATE-2006, q: '23', marks: 2, why: MISPRINT, reason: Wording unclear in this copy., topic: sg7-transform, summary: 'Which discrete-time signal is orthogonal to a given z-transform pair'}
+- {source: GATE-2006, q: '24', marks: 2, why: MATHS, reason: Engineering maths (not in the APSC Paper I syllabus); some have no correct option in this copy., topic: vec-line-integrals, summary: 'Integral of 2x + 5y - 3 along a circular path of radius root 2'}
+- {source: GATE-2006, q: '26', marks: 2, why: MISPRINT, reason: Wording unclear in this copy., topic: sg2-causality-stability, summary: 'Properties of the running integrator y(t) = integral of x up to t'}
+- {source: GATE-2006, q: '27', marks: 2, why: MATHS, reason: Engineering maths (not in the APSC Paper I syllabus); some have no correct option in this copy., topic: prob-counting-basics, summary: 'Two fair dice: probabilities about the sum r'}
+- {source: GATE-2006, q: '28', marks: 2, why: FIGURE, reason: The figure or drawn options cannot be read safely in our copy., topic: ec4-dependent, summary: 'Ideal amplifier model: output voltage, input and output impedance'}
+- {source: GATE-2006, q: '29', marks: 2, why: FIGURE, reason: The figure or drawn options cannot be read safely in our copy., topic: ec3-mesh, summary: 'DC steady state of an RLC network with a current source and a voltage source: currents and voltage'}
+- {source: GATE-2006, q: '30', marks: 2, why: FIGURE, reason: The figure or drawn options cannot be read safely in our copy., topic: ec10-parameters, summary: 'Which two-port parameters and matrix describe a given simple network'}
+- {source: GATE-2006, q: '32', marks: 2, why: FIGURE, reason: The figure or drawn options cannot be read safely in our copy., topic: ec7-series, summary: 'Phasor diagram of a circuit fed at its resonant frequency'}
+- {source: GATE-2006, q: '48', marks: 2, why: FIGURE, reason: The figure or drawn options cannot be read safely in our copy., topic: ct5-bode, summary: 'Bode magnitude plot of 10^4(1 + jw)/((10 + jw)(100 + jw)^2)'}
+- {source: GATE-2006, q: '49', marks: 2, why: FIGURE, reason: The figure or drawn options cannot be read safely in our copy., topic: ct4-rules, summary: 'Root locus of (s^2 - 4)(s + 1) + K(s - 1) = 0'}
+- {source: GATE-2006, q: '52', marks: 2, why: FIGURE, reason: The figure or drawn options cannot be read safely in our copy., topic: ct5-nyquist, summary: 'Which Nyquist plots of the loop transfer function give a stable closed loop'}
+- {source: GATE-2006, q: '57', marks: 2, why: FIGURE, reason: The figure or drawn options cannot be read safely in our copy., topic: ad5-diode-circuits, summary: 'Transfer characteristic of a two-diode clipper with 10 V and 5 V sources'}
+- {source: GATE-2006, q: '58', marks: 2, why: TWO_ANSWERS, reason: 'The numbers give ''active region'', but the common answer is ''saturation'': left out until checked.', topic: ad6-bjt, summary: 'Operating region of a BJT with beta 30 for a +5 V input'}
+- {source: GATE-2006, q: '59', marks: 2, why: FIGURE, reason: The figure or drawn options cannot be read safely in our copy., topic: ad7-filters-oscillators, summary: 'Voltage waveform at point P of an op-amp relaxation oscillator'}
+- {source: GATE-2006, q: '61', marks: 2, why: FIGURE, reason: The figure or drawn options cannot be read safely in our copy., topic: ad4-converters, summary: 'Possible cause of a wrong staircase output from a 3-bit counter and R-2R DAC'}
+- {source: GATE-2006, q: '68', marks: 2, why: TWO_ANSWERS, reason: Which 'reverse biased' period is meant is unclear., topic: pe3-three-phase, summary: 'Period for which each thyristor is reverse biased in a 3-phase bridge fed from a solar cell'}
+- {source: GATE-2006, q: '69', marks: 2, why: MISPRINT, reason: The printed battery resistance does not give any option., topic: pe3-single-phase, summary: 'Average battery charging current of a single-phase SCR bridge when one SCR is open circuited'}
+- {source: GATE-2006, q: '72', marks: 2, why: MISPRINT, reason: The connection type is cut off in this copy., topic: em5-windings, summary: 'Line-to-line induced emf for a three-phase connection of a 4-pole, 48-slot alternator'}
+- {source: GATE-2006, q: '76', marks: 2, why: MATHS, reason: Engineering maths (not in the APSC Paper I syllabus); some have no correct option in this copy., topic: la-rank-equations, summary: 'An orthogonal set of vectors with the same span as three given vectors'}
+- {source: GATE-2006, q: '77', marks: 2, why: MATHS, reason: Engineering maths (not in the APSC Paper I syllabus); some have no correct option in this copy., topic: la-rank-equations, summary: 'A vector that is linearly dependent on the given set of vectors'}
+- {source: GATE-2006, q: '85', marks: 2, why: FIGURE, reason: Needs the duty ratio from the figure., topic: pe4-commutation, summary: 'Average output voltage of a voltage-commutated chopper (duty ratio from the figure)'}
 - {source: GATE-2007, q: '6', marks: 1, why: NOT_WRITTEN, reason: 'Listed with its topic, but no study round has written it yet (most need a figure drawn).'}
 - {source: GATE-2008, q: '13', marks: 1, why: NOT_WRITTEN, reason: 'Listed with its topic, but no study round has written it yet (most need a figure drawn).'}
 - {source: GATE-2008, q: '14', marks: 1, why: NOT_WRITTEN, reason: 'Listed with its topic, but no study round has written it yet (most need a figure drawn).'}
