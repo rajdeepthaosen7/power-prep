@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" viewBox="0 0 760 280">
+<line x1="50.0" y1="70.0" x2="50.0" y2="128.0" stroke="currentColor" stroke-width="1.6"/><circle cx="50.0" cy="150.0" r="20.0" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M 41.0 150.0 q 4.5 -8 9 0 t 9 0" stroke="currentColor" stroke-width="1.6" fill="none"/><line x1="50.0" y1="172.0" x2="50.0" y2="230.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="24.0" y="150.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff" font-style="italic">V</text>
+<line x1="50.0" y1="70.0" x2="310.0" y2="70.0" stroke="currentColor" stroke-width="1.6"/><line x1="50.0" y1="230.0" x2="310.0" y2="230.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="75.0" y1="70.0" x2="121.0" y2="70.0" stroke="#e5484d" stroke-width="1.8"/><polygon points="130.0,70.0 121.0,74.0 121.0,66.0" fill="#e5484d"/>
+<text x="105.0" y="54.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">line current (smaller after)</text>
+<circle cx="190.0" cy="70.0" r="3.5" fill="currentColor"/><circle cx="190.0" cy="230.0" r="3.5" fill="currentColor"/>
+<line x1="190.0" y1="70.0" x2="190.0" y2="145.0" stroke="currentColor" stroke-width="1.6"/><line x1="178.0" y1="145.0" x2="202.0" y2="145.0" stroke="currentColor" stroke-width="2"/><line x1="178.0" y1="155.0" x2="202.0" y2="155.0" stroke="currentColor" stroke-width="2"/><line x1="190.0" y1="155.0" x2="190.0" y2="230.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="172.0" y="150.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#d9822b" font-style="italic">C</text>
+<text x="190.0" y="252.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">added capacitor</text>
+<rect x="278.0" y="105.0" width="64.0" height="90.0" rx="6" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="310.0" y="135.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">load</text>
+<text x="310.0" y="150.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">R + jX</text>
+<text x="310.0" y="165.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">P, φ1</text>
+<line x1="310.0" y1="70.0" x2="310.0" y2="105.0" stroke="currentColor" stroke-width="1.6"/><line x1="310.0" y1="195.0" x2="310.0" y2="230.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="310.0" y="252.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">load unchanged</text>
+<polygon points="430.0,255.0 605.0,255.0 605.0,46.4" stroke="currentColor" stroke-width="1.2" fill="#8a8f98" fill-opacity="0.08"/>
+<polygon points="430.0,255.0 605.0,255.0 605.0,173.4" stroke="currentColor" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.15"/>
+<line x1="430.0" y1="255.0" x2="599.2" y2="53.3" stroke="#8a8f98" stroke-width="1.8" stroke-dasharray="6 4"/><polygon points="605.0,46.4 602.3,55.9 596.1,50.7" fill="#8a8f98"/>
+<line x1="430.0" y1="255.0" x2="596.8" y2="177.2" stroke="#2f6bff" stroke-width="2.4"/><polygon points="605.0,173.4 598.6,180.9 595.1,173.5" fill="#2f6bff"/>
+<line x1="611.0" y1="173.4" x2="611.0" y2="46.4" stroke="#d9822b" stroke-width="5"/>
+<text x="621.0" y="101.9" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#d9822b" font-weight="bold">QC taken off</text>
+<text x="621.0" y="117.9" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#d9822b">by the capacitor</text>
+<text x="621.0" y="214.2" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">Q2 = P tan φ2</text>
+<text x="621.0" y="48.4" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">Q1 = P tan φ1</text>
+<text x="517.5" y="271.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">P (unchanged)</text>
+<text x="488.0" y="136.7" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">S1 before</text>
+<text x="599.0" y="225.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">S2 after</text>
+<path d="M485,255 A55,55 0 0,0 465.4,212.9" stroke="currentColor" stroke-width="1.1" fill="none"/>
+<path d="M512,255 A82,82 0 0,0 504.3,220.3" stroke="currentColor" stroke-width="1.1" fill="none"/>
+<text x="482.1" y="211.3" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">φ1</text>
+<text x="523.3" y="236.9" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">φ2</text>
+</svg>
