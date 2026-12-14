@@ -470,6 +470,7 @@ INSERT INTO site_update_link(update_key, pos, kind, label, context, href) VALUES
   ('2026-12-14-study-board', 3, 'pr', 'Content PR #76', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/76'),
   ('2026-12-14-study-board', 4, 'pr', 'Site PR #11', '', 'https://github.com/rajdeepthaosen7/power-prep-web/pull/11'),
   ('2026-12-14-underlined-english', 1, 'lesson', 'English grammar: agreement and tense', 'Paper II: General Studies', '/study/general-studies/c/english-grammar?topic=gs-en-agreement-tense'),
+  ('2026-12-14-underlined-english', 2, 'pr', 'Content PR #103', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/103'),
   ('2026-12-14-whats-new', 1, 'page', 'What''s new', '', '/updates'),
   ('2026-12-14-whats-new', 2, 'pr', 'Content PR #61', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/61'),
   ('2026-12-14-whats-new', 3, 'pr', 'Site PR #5', '', 'https://github.com/rajdeepthaosen7/power-prep-web/pull/5');
