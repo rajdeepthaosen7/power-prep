@@ -110,7 +110,38 @@ def pe2():
     write("pe2-rect", svg(660, 245, "\n".join(o)))
 
 
-FIGS = {"pe2-rect": pe2}
+def pe2_diode_l():
+    xs = rng(0, 4, 400)
+    sup = [(x, math.sin(PI * x)) for x in xs]
+    cur = [(x, 1 - math.cos(PI * x)) for x in xs]
+    g, X, Y = cplot([(sup, "currentColor", True), (cur, RED, False)],
+                    xmax=4, ymin=-1.3, ymax=2.3, w=560, h=220, ox=0, oy=30, xlabel="ωt", label_origin=False,
+                    xticks=[(1, "π"), (2, "2π"), (3, "3π"), (4, "4π")], guides=[((0, 1), (4, 1))])
+    o = [g, ctext(280, 18, "diode + pure inductor: iL = (Vm/ωL)(1 − cos ωt)", RED, 13, italic=False),
+         ctext(X(1), Y(2) - 12, "peak 2Vm/ωL at ωt = π", RED, 12, italic=False),
+         ctext(X(2.0), Y(1) - 12, "average Vm/ωL", "currentColor", 12, italic=False),
+         ctext(280, 262, "dashed: supply voltage. The current touches zero only at 0, 2π, 4π and never goes negative,", "currentColor", 12, italic=False),
+         ctext(280, 278, "so the diode never gets a chance to turn off: it conducts for the whole 360°.", "currentColor", 12, italic=False)]
+    write("pe2-diode-l", svg(570, 290, "\n".join(o)))
+
+
+def pe2_battery():
+    xs = rng(0, 2, 300)
+    e = 0.5
+    t1 = math.asin(e) / PI
+    sup = [(x, math.sin(PI * x)) for x in xs]
+    cur = [(x, max(0.0, math.sin(PI * x) - e)) for x in xs]
+    g, X, Y = cplot([(sup, "currentColor", True), ([(0, e), (2, e)], GREEN, False), (cur, BLUE, False)],
+                    xmax=2, ymin=-1.2, ymax=1.3, w=520, h=220, ox=0, oy=30, xlabel="ωt", label_origin=False,
+                    xticks=[(t1, "θ1"), (1 - t1, "π − θ1"), (2, "2π")])
+    o = [g, ctext(260, 18, "charging a battery E through a diode and a resistor R", "currentColor", 13, italic=False),
+         ctext(X(1.55), Y(e) - 12, "battery voltage E", GREEN, 12, italic=False),
+         ctext(X(0.42), Y(-0.6), "i = (Vm sin ωt − E)/R", BLUE, 12, italic=False),
+         ctext(260, 262, "The diode conducts only while the supply is above E: from θ1 = sin⁻¹(E/Vm) to π − θ1.", "currentColor", 12, italic=False)]
+    write("pe2-battery", svg(530, 275, "\n".join(o)))
+
+
+FIGS = {"pe2-rect": pe2, "pe2-diode-l": pe2_diode_l, "pe2-battery": pe2_battery}
 
 
 if __name__ == "__main__":
