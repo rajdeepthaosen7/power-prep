@@ -229,6 +229,7 @@ INSERT INTO site_update_link(update_key, pos, kind, label, context, href) VALUES
   ('2026-12-14-assam-gk-full-notes', 1, 'chapter', 'Ch 6. Assam GK', 'Paper II: General Studies', '/study/general-studies/c/assam-gk'),
   ('2026-12-14-assam-gk-full-notes', 2, 'lesson', 'Start here: Ancient Assam', 'Paper II: General Studies', '/study/general-studies/c/assam-gk?topic=gs-as-anc-sources'),
   ('2026-12-14-assam-gk-full-notes', 3, 'lesson', 'New lesson: Assamese literature', 'Paper II: General Studies', '/study/general-studies/c/assam-gk?topic=gs-as-literature'),
+  ('2026-12-14-assam-gk-full-notes', 4, 'pr', 'Content PR #84', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/84'),
   ('2026-12-14-board-statuses-labels', 1, 'page', 'Study board', '', '/board'),
   ('2026-12-14-board-statuses-labels', 2, 'page', 'Labels', '', '/board/labels'),
   ('2026-12-14-board-statuses-labels', 3, 'page', 'Statuses', '', '/board/statuses'),
