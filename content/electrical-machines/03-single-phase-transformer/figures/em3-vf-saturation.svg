@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" viewBox="0 0 660 350">
+<line x1="70.0" y1="270.0" x2="540.0" y2="270.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="542.0,270.0 536.0,267.0 536.0,273.0" fill="currentColor"/>
+<line x1="70.0" y1="270.0" x2="70.0" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="70.0,30.0 67.0,36.0 73.0,36.0" fill="currentColor"/>
+<text x="540.0" y="300.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">magnetising current (peak)</text>
+<text x="76.0" y="32.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">flux φ</text>
+<polyline points="70.0,270.0 73.8,261.6 77.7,253.2 81.5,244.9 85.3,236.7 89.2,228.6 93.0,220.5 96.8,212.7 100.7,205.0 104.5,197.5 108.3,190.2 112.2,183.1 116.0,176.3 119.8,169.7 123.7,163.3 127.5,157.2 131.3,151.4 135.2,145.8 139.0,140.4 142.8,135.4 146.7,130.6 150.5,126.0 154.3,121.7 158.2,117.6 162.0,113.7 165.8,110.1 169.7,106.6 173.5,103.4 177.3,100.4 181.2,97.6 185.0,94.9 188.8,92.5 192.7,90.1 196.5,88.0 200.3,86.0 204.2,84.1 208.0,82.3 211.8,80.7 215.7,79.2 219.5,77.8 223.3,76.4 227.2,75.2 231.0,74.1 234.8,73.0 238.7,72.1 242.5,71.2 246.3,70.3 250.2,69.6 254.0,68.8 257.8,68.2 261.7,67.6 265.5,67.0 269.3,66.5 273.2,66.0 277.0,65.5 280.8,65.1 284.7,64.7 288.5,64.3 292.3,64.0 296.2,63.7 300.0,63.4 303.8,63.2 307.7,62.9 311.5,62.7 315.3,62.5 319.2,62.3 323.0,62.1 326.8,62.0 330.7,61.8 334.5,61.7 338.3,61.5 342.2,61.4 346.0,61.3 349.8,61.2 353.7,61.1 357.5,61.0 361.3,61.0 365.2,60.9 369.0,60.8 372.8,60.8 376.7,60.7 380.5,60.6 384.3,60.6 388.2,60.5 392.0,60.5 395.8,60.5 399.7,60.4 403.5,60.4 407.3,60.4 411.2,60.3 415.0,60.3 418.8,60.3 422.7,60.3 426.5,60.2 430.3,60.2 434.2,60.2 438.0,60.2 441.8,60.2 445.7,60.2 449.5,60.2 453.3,60.1 457.2,60.1 461.0,60.1 464.8,60.1 468.7,60.1 472.5,60.1 476.3,60.1 480.2,60.1 484.0,60.1 487.8,60.1 491.7,60.1 495.5,60.1 499.3,60.1 503.2,60.0 507.0,60.0 510.8,60.0 514.7,60.0 518.5,60.0 522.3,60.0 526.2,60.0 530.0,60.0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="70.0" y1="100.0" x2="177.9" y2="100.0" stroke="#1f9d55" stroke-width="1.2" stroke-dasharray="5 4"/>
+<line x1="177.9" y1="100.0" x2="177.9" y2="270.0" stroke="#1f9d55" stroke-width="1.2" stroke-dasharray="5 4"/>
+<circle cx="177.9" cy="100.0" r="4" fill="#1f9d55"/>
+<text x="191.9" y="116.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">normal V/f: φm just below the knee</text>
+<line x1="70.0" y1="66.0" x2="272.9" y2="66.0" stroke="#e5484d" stroke-width="1.2" stroke-dasharray="5 4"/>
+<line x1="272.9" y1="66.0" x2="272.9" y2="270.0" stroke="#e5484d" stroke-width="1.2" stroke-dasharray="5 4"/>
+<circle cx="272.9" cy="66.0" r="4" fill="#e5484d"/>
+<text x="286.9" y="52.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">V/f raised by 20 %: φm deep in saturation</text>
+<text x="177.9" y="286.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">small</text>
+<text x="272.9" y="286.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">about twice as big</text>
+<text x="320.0" y="336.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">20 % more flux needs about twice the peak current (in a real core often more): the iron is saturating.</text>
+</svg>

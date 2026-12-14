@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" viewBox="0 0 800 290">
+<line x1="60.0" y1="70.0" x2="291.0" y2="70.0" stroke="#e5484d" stroke-width="1.6" stroke-dasharray="6 4"/><polygon points="300.0,70.0 291.0,74.0 291.0,66.0" fill="#e5484d"/>
+<text x="306.0" y="70.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-style="italic">V₀</text>
+<line x1="60.0" y1="70.0" x2="97.0" y2="70.0" stroke="#1f9d55" stroke-width="3"/><polygon points="106.0,70.0 97.0,74.0 97.0,66.0" fill="#1f9d55"/>
+<text x="84.0" y="56.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-style="italic">Iw</text>
+<line x1="106.0" y1="70.0" x2="106.0" y2="211.0" stroke="#2f6bff" stroke-width="3"/><polygon points="106.0,220.0 102.0,211.0 110.0,211.0" fill="#2f6bff"/>
+<text x="116.0" y="150.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-style="italic">Iμ</text>
+<line x1="60.0" y1="70.0" x2="103.4" y2="211.4" stroke="currentColor" stroke-width="2.4"/><polygon points="106.0,220.0 99.5,212.6 107.2,210.2" fill="currentColor"/>
+<text x="54.0" y="160.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">I₀</text>
+<polyline points="100.0,70.0 99.9,72.1 99.8,74.2 99.5,76.3 99.1,78.4 98.6,80.5 98.0,82.5 97.3,84.5 96.5,86.5 95.5,88.4 94.5,90.2 93.4,92.0 92.2,93.8 90.9,95.5 89.5,97.1 88.0,98.6 86.4,100.0 84.8,101.4 83.1,102.7 81.3,103.8 79.5,104.9 77.6,105.9 75.7,106.8 73.7,107.6 71.7,108.2" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="88.0" y="98.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">φ₀</text>
+<text x="260.0" y="140.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">cos φ₀ = W₀ / (V₀I₀)</text>
+<text x="260.0" y="158.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Iw = I₀ cos φ₀,  Iμ = I₀ sin φ₀</text>
+<text x="260.0" y="176.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">R₀ = V₀ / Iw,  X₀ = V₀ / Iμ</text>
+<text x="200.0" y="270.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(a) OC test: split I₀ into its two parts</text>
+<line x1="500.0" y1="210.0" x2="680.0" y2="210.0" stroke="#1f9d55" stroke-width="3"/>
+<text x="590.0" y="226.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">Req = Wsc / Isc²</text>
+<line x1="680.0" y1="210.0" x2="680.0" y2="80.0" stroke="#e5484d" stroke-width="3"/>
+<text x="690.0" y="145.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">Xeq</text>
+<line x1="500.0" y1="210.0" x2="680.0" y2="80.0" stroke="#8e4ec6" stroke-width="3"/>
+<text x="570.0" y="126.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#8e4ec6">Zeq = Vsc / Isc</text>
+<polyline points="540.0,210.0 540.0,209.0 539.9,207.9 539.9,206.9 539.8,205.8 539.7,204.8 539.5,203.8 539.3,202.7 539.1,201.7 538.9,200.7 538.6,199.7 538.4,198.7 538.1,197.7 537.7,196.7 537.4,195.7 537.0,194.8 536.6,193.8 536.1,192.9 535.7,191.9 535.2,191.0 534.7,190.1 534.2,189.2 533.6,188.3 533.0,187.4 532.4,186.6" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="552.0" y="198.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">θ</text>
+<text x="600.0" y="40.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Xeq = √(Zeq² − Req²)</text>
+<text x="600.0" y="270.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(b) SC test: the impedance triangle</text>
+</svg>
