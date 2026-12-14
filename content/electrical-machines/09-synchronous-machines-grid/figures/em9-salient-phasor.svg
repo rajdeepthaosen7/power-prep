@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" viewBox="0 0 720 345">
+<line x1="40.0" y1="120.0" x2="505.5" y2="120.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="509.5" y="134.0" font-size="11.5" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">q-axis (along E)</text>
+<line x1="60.0" y1="50.0" x2="60.0" y2="330.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="66.0" y="44.0" font-size="11.5" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">d-axis</text>
+<line x1="60.0" y1="120.0" x2="456.0" y2="120.0" stroke="#8e4ec6" stroke-width="2.6"/><polygon points="465.0,120.0 456.0,124.0 456.0,116.0" fill="#8e4ec6"/>
+<text x="473.0" y="122.0" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6" font-style="italic">E</text>
+<line x1="60.0" y1="120.0" x2="273.8" y2="269.7" stroke="currentColor" stroke-width="2.4"/><polygon points="281.2,274.9 271.5,273.0 276.1,266.4" fill="currentColor"/>
+<text x="275.2" y="290.9" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">V</text>
+<line x1="281.2" y1="274.9" x2="281.2" y2="129.0" stroke="#e5484d" stroke-width="2.4"/><polygon points="281.2,120.0 285.2,129.0 277.1,129.0" fill="#e5484d"/>
+<line x1="281.2" y1="113.0" x2="456.0" y2="113.0" stroke="#d9822b" stroke-width="2.4"/><polygon points="465.0,113.0 456.0,117.0 456.0,109.0" fill="#d9822b"/>
+<rect x="281.2" y="120.0" width="9.0" height="9.0" rx="0" stroke="currentColor" stroke-width="1" fill="none"/>
+<text x="293.2" y="189.4" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">Xq Iq = V sin δ</text>
+<text x="293.2" y="206.4" font-size="11.5" text-anchor="start" dominant-baseline="middle" fill="#e5484d">(drop of the q-part of I)</text>
+<text x="373.1" y="96.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">Xd Id = E − V cos δ</text>
+<text x="170.6" y="106.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">V cos δ</text>
+<path d="M 117.3 160.2 A 70 70 0 0 0 130.0 120.0" stroke="#8e4ec6" fill="none" stroke-width="1.8"/>
+<text x="140.3" y="144.6" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-style="italic">δ</text>
+<text x="360.0" y="318.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Walk from V's tip to E's tip in two straight steps: first straight up to E's line, then along it.</text>
+<text x="360.0" y="334.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Each step is a current part times its own reactance: Xq for the q-part, Xd for the d-part.</text>
+</svg>
