@@ -168,3 +168,6 @@ by writing the questions in chapter YAML with their GATE `sources`.
 - The API issues its own 30-day token; roles and status are read from the DB on every request.
 - API env (Lambda, from SSM `/power-prep/*` via deploy/aws/setup.sh): DATABASE_URL, DB_USER, DB_PASSWORD, GOOGLE_CLIENT_ID, ADMIN_EMAIL, JWT_SECRET, CONTENT_REQUIRES_APPROVAL.
 - Progress is tracked per account.
+
+## Doubts Q&A
+Doubt-clearing sessions (no code) follow `qa/CLAUDE.md` and log every answer in `qa/`.

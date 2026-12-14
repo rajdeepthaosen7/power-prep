@@ -120,7 +120,7 @@
   difficulty: 1
   status: OFFICIAL_KEY
   stem: |
-    Improve the underlined part: Rita and Ravi are staying with some friends who are owning a farm.
+    Improve the underlined part (shown in bold): Rita and Ravi are staying with some friends who **are owning** a farm.
   options:
   - label: A
     md: will be owning
@@ -147,7 +147,7 @@
   difficulty: 1
   status: OFFICIAL_KEY
   stem: |
-    Improve the underlined part: He would surely assist me if I had requested him to do so.
+    Improve the underlined part (shown in bold): He **would surely assist me** if I had requested him to do so.
   options:
   - label: A
     md: would have surely assisted me
@@ -174,7 +174,7 @@
   difficulty: 1
   status: OFFICIAL_KEY
   stem: |
-    Improve the underlined part: As soon as Gautam arrived in home, he knew that something was wrong.
+    Improve the underlined part (shown in bold): As soon as Gautam **arrived in home**, he knew that something was wrong.
   options:
   - label: A
     md: arrived by home
@@ -201,7 +201,7 @@
   difficulty: 1
   status: OFFICIAL_KEY
   stem: |
-    Improve the underlined part: The thief stole the cycle which he bought yesterday.
+    Improve the underlined part (shown in bold): The thief stole the cycle **which he bought yesterday**.
   options:
   - label: A
     md: that he bought yesterday
