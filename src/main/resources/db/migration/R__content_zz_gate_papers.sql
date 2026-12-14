@@ -479,6 +479,196 @@ that tends
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'protection of induction motors', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   tid := NULL; subj := NULL; qid := NULL;
+  SELECT id INTO qid FROM question WHERE content_key = 'gate1992-q2.8';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-1992', '2.8')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'me5-digital' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1992-q2.8: unknown topic me5-digital'; END IF;
+  IF qid IS NULL THEN
+    IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1992-q2.8: no skeleton row, give a topic'; END IF;
+    INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'In a dual slope integrating type digital voltmeter, the first integration is carried out for 10 periods of the supply frequency of 50 Hz. If the reference...', 'In a dual slope integrating type digital voltmeter, the first integration is carried out for 10 periods of the
+supply frequency of 50 Hz. If the reference voltage used is 2 V, the total conversion time for an input of 1 V is
+______ s
+', '**Idea used:** a dual slope DVM first integrates the input for a fixed time $T_1$, then integrates the reference
+(of opposite sign) until the output is back to zero. That second time is $T_2 = T_1 \dfrac{V_{in}}{V_{ref}}$.
+
+1. One period at 50 Hz is 20 ms, so $T_1 = 10 \times 20$ ms $= 0.2$ s.
+2. $T_2 = 0.2 \times \dfrac{1}{2} = 0.1$ s.
+3. Total conversion time $= T_1 + T_2 = 0.2 + 0.1 = 0.3$ s.
+4. 0.2 s (only $T_1$) and 0.1 s (only $T_2$) are the traps.
+
+**Answer: 0.3 s.**
+', 'READY', 'NAT', 0.3, 0.3, 2, 'REVIEWED', 'gate1992-q2.8', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In a dual slope integrating type digital voltmeter, the first integration is carried out for 10 periods of the supply frequency of 50 Hz. If the reference...'), stem_md = 'In a dual slope integrating type digital voltmeter, the first integration is carried out for 10 periods of the
+supply frequency of 50 Hz. If the reference voltage used is 2 V, the total conversion time for an input of 1 V is
+______ s
+', solution_md = '**Idea used:** a dual slope DVM first integrates the input for a fixed time $T_1$, then integrates the reference
+(of opposite sign) until the output is back to zero. That second time is $T_2 = T_1 \dfrac{V_{in}}{V_{ref}}$.
+
+1. One period at 50 Hz is 20 ms, so $T_1 = 10 \times 20$ ms $= 0.2$ s.
+2. $T_2 = 0.2 \times \dfrac{1}{2} = 0.1$ s.
+3. Total conversion time $= T_1 + T_2 = 0.2 + 0.1 = 0.3$ s.
+4. 0.2 s (only $T_1$) and 0.1 s (only $T_2$) are the traps.
+
+**Answer: 0.3 s.**
+', status = 'READY', answer_type = 'NAT', nat_min = 0.3, nat_max = 0.3, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1992-q2.8', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1992'), '2.8', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0.2', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '0.1', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '0.3', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0.4', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  tid := NULL; subj := NULL; qid := NULL;
+  SELECT id INTO qid FROM question WHERE content_key = 'gate1992-q2.9';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-1992', '2.9')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ef1-potential' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1992-q2.9: unknown topic ef1-potential'; END IF;
+  IF qid IS NULL THEN
+    IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1992-q2.9: no skeleton row, give a topic'; END IF;
+    INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'An electrostatic potential is given by $\phi = 2x\sqrt{y}$ volts in the rectangular co-ordinate system. The magnitude of the electric field at $x = 1$ m, $y...', 'An electrostatic potential is given by $\phi = 2x\sqrt{y}$ volts in the rectangular co-ordinate system. The
+magnitude of the electric field at $x = 1$ m, $y = 1$ m is ______ V/m
+', '**Idea used:** the electric field is minus the gradient of the potential, $\vec E = -\nabla \phi$.
+
+1. $\dfrac{\partial \phi}{\partial x} = 2\sqrt{y} = 2$ at $y = 1$.
+2. $\dfrac{\partial \phi}{\partial y} = 2x \cdot \dfrac{1}{2\sqrt{y}} = \dfrac{x}{\sqrt{y}} = 1$ at $x = 1$, $y = 1$.
+3. So $\vec E = -(2\,\hat a_x + 1\,\hat a_y)$ and $|\vec E| = \sqrt{2^2 + 1^2} = \sqrt 5 \approx 2.236$ V/m.
+4. Adding the two parts as plain numbers gives 3, which is the trap.
+
+**Answer: about 2.236 V/m.**
+', 'READY', 'NAT', 2.23, 2.24, 1, 'REVIEWED', 'gate1992-q2.9', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'An electrostatic potential is given by $\phi = 2x\sqrt{y}$ volts in the rectangular co-ordinate system. The magnitude of the electric field at $x = 1$ m, $y...'), stem_md = 'An electrostatic potential is given by $\phi = 2x\sqrt{y}$ volts in the rectangular co-ordinate system. The
+magnitude of the electric field at $x = 1$ m, $y = 1$ m is ______ V/m
+', solution_md = '**Idea used:** the electric field is minus the gradient of the potential, $\vec E = -\nabla \phi$.
+
+1. $\dfrac{\partial \phi}{\partial x} = 2\sqrt{y} = 2$ at $y = 1$.
+2. $\dfrac{\partial \phi}{\partial y} = 2x \cdot \dfrac{1}{2\sqrt{y}} = \dfrac{x}{\sqrt{y}} = 1$ at $x = 1$, $y = 1$.
+3. So $\vec E = -(2\,\hat a_x + 1\,\hat a_y)$ and $|\vec E| = \sqrt{2^2 + 1^2} = \sqrt 5 \approx 2.236$ V/m.
+4. Adding the two parts as plain numbers gives 3, which is the trap.
+
+**Answer: about 2.236 V/m.**
+', status = 'READY', answer_type = 'NAT', nat_min = 2.23, nat_max = 2.24, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1992-q2.9', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1992'), '2.9', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '2', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '3', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '1', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '2.236', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  tid := NULL; subj := NULL; qid := NULL;
+  SELECT id INTO qid FROM question WHERE content_key = 'gate1992-q2.10';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-1992', '2.10')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'em2-motor' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1992-q2.10: unknown topic em2-motor'; END IF;
+  IF qid IS NULL THEN
+    IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1992-q2.10: no skeleton row, give a topic'; END IF;
+    INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'A separately excited dc motor has an armature resistance of 0.5 ohm. It runs off a 250 V dc supply drawing an armature current of 20 A at 1,500 rpm. The...', 'A separately excited dc motor has an armature resistance of 0.5 ohm. It runs off a 250 V dc supply drawing an
+armature current of 20 A at 1,500 rpm. The torque developed for an armature current of 10 A will be ______ N m
+for the same field current.
+', '**Idea used:** with the same field current, the flux is the same, so the torque is $T = K\phi\, I_a$: it is
+simply proportional to the armature current.
+
+1. Back emf at 20 A: $E_b = V - I_a R_a = 250 - 20 \times 0.5 = 240$ V.
+2. Speed: $\omega = \dfrac{2\pi \times 1500}{60} = 157.08$ rad/s.
+3. $K\phi = \dfrac{E_b}{\omega} = \dfrac{240}{157.08} = 1.528$ V s/rad (the same as N m/A).
+4. At 10 A: $T = 1.528 \times 10 = 15.28$ N m.
+5. Using 250 V in place of $E_b$ gives 15.92 N m, which is the trap. 30.56 N m is the torque at 20 A.
+
+**Note:** the first digit of "20 A" is under the watermark in our scan; 20 A is the value this well-known
+question uses.
+
+**Answer: about 15.28 N m.**
+', 'READY', 'NAT', 15.2, 15.4, 2, 'REVIEWED', 'gate1992-q2.10', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A separately excited dc motor has an armature resistance of 0.5 ohm. It runs off a 250 V dc supply drawing an armature current of 20 A at 1,500 rpm. The...'), stem_md = 'A separately excited dc motor has an armature resistance of 0.5 ohm. It runs off a 250 V dc supply drawing an
+armature current of 20 A at 1,500 rpm. The torque developed for an armature current of 10 A will be ______ N m
+for the same field current.
+', solution_md = '**Idea used:** with the same field current, the flux is the same, so the torque is $T = K\phi\, I_a$: it is
+simply proportional to the armature current.
+
+1. Back emf at 20 A: $E_b = V - I_a R_a = 250 - 20 \times 0.5 = 240$ V.
+2. Speed: $\omega = \dfrac{2\pi \times 1500}{60} = 157.08$ rad/s.
+3. $K\phi = \dfrac{E_b}{\omega} = \dfrac{240}{157.08} = 1.528$ V s/rad (the same as N m/A).
+4. At 10 A: $T = 1.528 \times 10 = 15.28$ N m.
+5. Using 250 V in place of $E_b$ gives 15.92 N m, which is the trap. 30.56 N m is the torque at 20 A.
+
+**Note:** the first digit of "20 A" is under the watermark in our scan; 20 A is the value this well-known
+question uses.
+
+**Answer: about 15.28 N m.**
+', status = 'READY', answer_type = 'NAT', nat_min = 15.2, nat_max = 15.4, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1992-q2.10', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1992'), '2.10', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '15.92', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '15.28', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '30.56', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '7.64', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  tid := NULL; subj := NULL; qid := NULL;
+  SELECT id INTO qid FROM question WHERE content_key = 'gate1992-q2.11';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-1992', '2.11')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'load-flow-bus-classification-76' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1992-q2.11: unknown topic load-flow-bus-classification-76'; END IF;
+  IF qid IS NULL THEN
+    IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1992-q2.11: no skeleton row, give a topic'; END IF;
+    INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'In load flow studies of a power system, the quantities specified at a voltage-controlled bus are and (The paper gave no options; these four are ours.)', 'In load flow studies of a power system, the quantities specified at a voltage-controlled bus are ______ and ______
+(The paper gave no options; these four are ours.)
+', '**Idea used:** each bus has four quantities ($P$, $Q$, $|V|$, $\delta$); two are given and two are found.
+
+1. A voltage-controlled (PV, generator) bus: the turbine sets $P$ and the exciter holds $|V|$. $Q$ and $\delta$ are found.
+2. A load (PQ) bus has $P$ and $Q$ given (option A).
+3. The slack bus has $|V|$ and $\delta$ given (option B).
+
+**Answer: (C).**
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1992-q2.11', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In load flow studies of a power system, the quantities specified at a voltage-controlled bus are and (The paper gave no options; these four are ours.)'), stem_md = 'In load flow studies of a power system, the quantities specified at a voltage-controlled bus are ______ and ______
+(The paper gave no options; these four are ours.)
+', solution_md = '**Idea used:** each bus has four quantities ($P$, $Q$, $|V|$, $\delta$); two are given and two are found.
+
+1. A voltage-controlled (PV, generator) bus: the turbine sets $P$ and the exciter holds $|V|$. $Q$ and $\delta$ are found.
+2. A load (PQ) bus has $P$ and $Q$ given (option A).
+3. The slack bus has $|V|$ and $\delta$ given (option B).
+
+**Answer: (C).**
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1992-q2.11', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1992'), '2.11', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'real power $P$ and reactive power $Q$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'voltage magnitude $|V|$ and phase angle $\delta$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'real power $P$ and voltage magnitude $|V|$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'reactive power $Q$ and phase angle $\delta$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate1993-q6.1';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -1161,6 +1351,97 @@ current relays will be required at locations
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'increases, reaches a maximum at 50% duty ratio and then decreases', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'keeps on increasing as the duty ratio is increased', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  tid := NULL; subj := NULL; qid := NULL;
+  SELECT id INTO qid FROM question WHERE content_key = 'gate1994-q1.1';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-1994', '1.1')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ec3-graph' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1994-q1.1: unknown topic ec3-graph'; END IF;
+  IF qid IS NULL THEN
+    IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1994-q1.1: no skeleton row, give a topic'; END IF;
+    INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'The dc network shown has nodes a, b, c on top and d at the bottom. Resistors join a-b, b-c and a-c, a voltage source joins a-d, and current sources join b-d...', 'The dc network shown has nodes a, b, c on top and d at the bottom. Resistors join a-b, b-c and a-c, a voltage
+source joins a-d, and current sources join b-d and c-d. Which set of branches can be chosen as a proper tree?
+
+![The network (left) and its graph (right): resistors ab, bc and ac on top, a voltage source from a to d, current sources from b to d and from c to d](fig:q-gate1994-1-1)
+', '**Idea used:** a **proper tree** is a tree that puts every voltage source in a twig (tree branch) and every current
+source in a link. A voltage source fixes the voltage between its two nodes, which is what twigs carry; a current
+source fixes a branch current, which is what links carry.
+
+1. The graph has 4 nodes, so a tree has $4 - 1 = 3$ twigs and touches every node with no loop.
+2. The voltage source ad must be a twig. So (B) and (D) are out.
+3. The current sources bd and cd must be links. So (B), (C) and (D) are out.
+4. (A) ab, bc, ad: it reaches a, b, c, d, has no loop, holds the voltage source and leaves bd and cd as links.
+
+**Answer: (A).**
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1994-q1.1', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The dc network shown has nodes a, b, c on top and d at the bottom. Resistors join a-b, b-c and a-c, a voltage source joins a-d, and current sources join b-d...'), stem_md = 'The dc network shown has nodes a, b, c on top and d at the bottom. Resistors join a-b, b-c and a-c, a voltage
+source joins a-d, and current sources join b-d and c-d. Which set of branches can be chosen as a proper tree?
+
+![The network (left) and its graph (right): resistors ab, bc and ac on top, a voltage source from a to d, current sources from b to d and from c to d](fig:q-gate1994-1-1)
+', solution_md = '**Idea used:** a **proper tree** is a tree that puts every voltage source in a twig (tree branch) and every current
+source in a link. A voltage source fixes the voltage between its two nodes, which is what twigs carry; a current
+source fixes a branch current, which is what links carry.
+
+1. The graph has 4 nodes, so a tree has $4 - 1 = 3$ twigs and touches every node with no loop.
+2. The voltage source ad must be a twig. So (B) and (D) are out.
+3. The current sources bd and cd must be links. So (B), (C) and (D) are out.
+4. (A) ab, bc, ad: it reaches a, b, c, d, has no loop, holds the voltage source and leaves bd and cd as links.
+
+**Answer: (A).**
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1994-q1.1', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1994'), '1.1', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'ab, bc, ad', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'ab, bd, cd', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'ac, bd, ad', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'ab, ac, cd', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate1994-1-1', '<svg xmlns="http://www.w3.org/2000/svg" width="520" viewBox="0 0 520 200">
+<path d="M 30 50 Q 120 -5 210 50" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="100.0,23.0 104.0,23.0 107.2,28.0 113.6,18.0 120.0,28.0 126.4,18.0 132.8,28.0 136.0,23.0 140.0,23.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="30.0,50.0 52.5,50.0 57.0,55.0 66.0,45.0 75.0,55.0 84.0,45.0 93.0,55.0 97.5,50.0 120.0,50.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="120.0,50.0 142.5,50.0 147.0,55.0 156.0,45.0 165.0,55.0 174.0,45.0 183.0,55.0 187.5,50.0 210.0,50.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="30.0" cy="50.0" r="3" fill="currentColor"/>
+<circle cx="120.0" cy="50.0" r="3" fill="currentColor"/>
+<circle cx="210.0" cy="50.0" r="3" fill="currentColor"/>
+<text x="20.0" y="54.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">a</text>
+<text x="120.0" y="40.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">b</text>
+<text x="220.0" y="54.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">c</text>
+<line x1="30.0" y1="50.0" x2="50.0" y2="90.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="60" cy="110" r="15" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="60.0" y="106.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="60.0" y="122.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<line x1="70.0" y1="122.0" x2="120.0" y2="170.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="120.0" y1="50.0" x2="120.0" y2="95.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="120" cy="110" r="15" fill="none" stroke="currentColor" stroke-width="1.5"/><line x1="120.0" y1="119.0" x2="120.0" y2="100.2" stroke="currentColor" stroke-width="1.3"/><polygon points="120.0,100.2 122.4,105.7 117.6,105.7" fill="currentColor"/>
+<line x1="120.0" y1="125.0" x2="120.0" y2="170.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="210.0" y1="50.0" x2="190.0" y2="90.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="180" cy="110" r="15" fill="none" stroke="currentColor" stroke-width="1.5"/><line x1="180.0" y1="119.0" x2="180.0" y2="100.2" stroke="currentColor" stroke-width="1.3"/><polygon points="180.0,100.2 182.4,105.7 177.6,105.7" fill="currentColor"/>
+<line x1="170.0" y1="122.0" x2="120.0" y2="170.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="120.0" cy="170.0" r="3" fill="currentColor"/>
+<text x="120.0" y="188.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">d</text>
+<path d="M 310 50 Q 400 -5 490 50" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="310.0" y1="50.0" x2="490.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="310.0" y1="50.0" x2="400.0" y2="170.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="400.0" y1="50.0" x2="400.0" y2="170.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="490.0" y1="50.0" x2="400.0" y2="170.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="310.0" cy="50.0" r="3" fill="currentColor"/>
+<text x="300.0" y="54.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">a</text>
+<circle cx="400.0" cy="50.0" r="3" fill="currentColor"/>
+<text x="400.0" y="40.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">b</text>
+<circle cx="490.0" cy="50.0" r="3" fill="currentColor"/>
+<text x="500.0" y="54.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">c</text>
+<circle cx="400.0" cy="170.0" r="3" fill="currentColor"/>
+<text x="400.0" y="188.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">d</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate1994-q1.2';
   IF qid IS NULL THEN
