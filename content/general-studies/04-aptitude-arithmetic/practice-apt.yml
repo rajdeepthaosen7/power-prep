@@ -163,7 +163,7 @@
   difficulty: 2
   status: REVIEWED
   stem: |
-    Walking at 4 km/h, Mina reaches school 10 minutes late. Walking at 5 km/h, she is 5 minutes early. How far is the school?
+    Walking at 4 km/h, Mina reaches school 10 minutes late. Walking at 5 km/h, Mina is 5 minutes early. How far is the school?
   options:
   - label: A
     md: 6 km

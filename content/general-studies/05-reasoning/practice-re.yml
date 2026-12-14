@@ -205,21 +205,21 @@
   difficulty: 2
   status: REVIEWED
   stem: |
-    EGIK : FILO :: FHJL : ?
+    BDFH : CFIL :: DFHJ : ?
   options:
   - label: A
-    md: GJMP
+    md: EHKN
     correct: true
   - label: B
-    md: GIKM
+    md: EGKN
   - label: C
-    md: GJNP
+    md: EHJN
   - label: D
-    md: GKMP
+    md: FHKN
   solution: |
-    **Idea:** The letters move +1, +2, +3, +4.
+    **Idea:** In the first pair the letters move +1, +2, +3, +4 (B→C, D→F, F→I, H→L).
 
-    **Steps:** F+1 = G, H+2 = J, J+3 = M, L+4 = P.
+    **Steps:** D+1 = E, F+2 = H, H+3 = K, J+4 = N.
 - key: gsr-p-011
   topic: gs-re-series
   type: MCQ
@@ -337,21 +337,21 @@
   difficulty: 1
   status: REVIEWED
   stem: |
-    If NOIDA is written as OPJEB, how is DELHI written in that code?
+    If ASSAM is written as BTTBN, how is DISPUR written in that code?
   options:
   - label: A
-    md: CDKGH
+    md: CHROTQ
   - label: B
-    md: EGMIJ
+    md: EJSQVS
   - label: C
-    md: EFMIJ
+    md: EJTQVS
     correct: true
   - label: D
-    md: EFNIJ
+    md: EJTQVT
   solution: |
-    **Idea:** Each letter moves one step forward (N→O, O→P, …).
+    **Idea:** Each letter moves one step forward (A→B, S→T, M→N).
 
-    **Steps:** D→E, E→F, L→M, H→I, I→J: EFMIJ.
+    **Steps:** D→E, I→J, S→T, P→Q, U→V, R→S: EJTQVS.
 - key: gsr-p-017
   topic: gs-re-series
   type: MCQ
@@ -381,21 +381,21 @@
   difficulty: 1
   status: REVIEWED
   stem: |
-    If PLUMBER is written as REBMULP, which word is written as LABREV?
+    If TEACHER is written as REHCAET, which word is written as YTISREVINU?
   options:
   - label: A
-    md: VERBAL
+    md: UNIVERSITY
     correct: true
   - label: B
-    md: LABOUR
+    md: UNIVERSAL
   - label: C
-    md: REVEAL
+    md: DIVERSITY
   - label: D
-    md: VERBOSE
+    md: UNIVERSE
   solution: |
     **Idea:** The code writes the word backwards.
 
-    **Steps:** LABREV read backwards is VERBAL.
+    **Steps:** YTISREVINU read backwards is UNIVERSITY.
 - key: gsr-p-019
   topic: gs-re-series
   type: MCQ
@@ -559,7 +559,7 @@
   difficulty: 1
   status: REVIEWED
   stem: |
-    Rita walks 5 km east, turns left and walks 3 km, then turns left again and walks 5 km. Where is she now from her starting point?
+    Rita walks 5 km east, turns left and walks 3 km, then turns left again and walks 5 km. Where is Rita now from the starting point?
   options:
   - label: A
     md: 3 km north
@@ -573,7 +573,7 @@
   solution: |
     **Idea:** Draw it with north up. Left from east is north; left from north is west.
 
-    **Steps:** The 5 km east and 5 km west cancel; she is 3 km north of the start.
+    **Steps:** The 5 km east and 5 km west cancel; Rita is 3 km north of the start.
 - key: gsr-p-027
   topic: gs-re-directions
   type: MCQ
@@ -603,7 +603,7 @@
   difficulty: 2
   status: REVIEWED
   stem: |
-    One morning after sunrise, Arun stands facing a pole. The pole's shadow falls exactly to his right. Which direction is he facing?
+    One morning after sunrise, Arun stands facing a pole. The pole's shadow falls exactly to Arun's right. Which direction is Arun facing?
   options:
   - label: A
     md: East
@@ -617,7 +617,7 @@
   solution: |
     **Idea:** In the morning the Sun is in the east, so shadows fall to the **west**.
 
-    **Steps:** West is on his right only when he faces south.
+    **Steps:** West is on your right only when you face south.
 - key: gsr-p-029
   topic: gs-re-directions
   type: MCQ
@@ -625,7 +625,7 @@
   difficulty: 2
   status: REVIEWED
   stem: |
-    In the evening, two friends stand back to back. The shadow of the first falls straight in front of him. Which way is the second friend facing?
+    In the evening, two friends stand back to back. The shadow of the first friend falls straight in front of that friend. Which way is the second friend facing?
   options:
   - label: A
     md: South
@@ -639,7 +639,7 @@
   solution: |
     **Idea:** In the evening the Sun is in the west, so shadows fall to the **east**.
 
-    **Steps:** The first friend faces east (his shadow is in front). Standing back to back, the second faces west.
+    **Steps:** The first friend faces east (the shadow is in front). Standing back to back, the second faces west.
 - key: gsr-p-030
   topic: gs-re-directions
   type: MCQ
@@ -683,7 +683,7 @@
   solution: |
     **Idea:** Meena's mother's only son is Meena's brother.
 
-    **Steps:** The boy is her brother's son: her **nephew**.
+    **Steps:** The boy is Meena's brother's son: Meena's **nephew**.
 - key: gsr-p-032
   topic: gs-re-directions
   type: MCQ
@@ -691,21 +691,21 @@
   difficulty: 2
   status: REVIEWED
   stem: |
-    A man says, "I have no brother or sister, but that man's father is my father's son." Whose photograph is he looking at?
+    Pointing to a girl, Kamal says, "I am my mother's only son. Her mother is my mother's only daughter." How is the girl related to Kamal?
   options:
   - label: A
-    md: His father's
+    md: Daughter
   - label: B
-    md: His nephew's
+    md: Cousin
   - label: C
-    md: His son's
+    md: Niece
     correct: true
   - label: D
-    md: His own
+    md: Sister
   solution: |
-    **Idea:** With no brothers, "my father's son" is the speaker himself.
+    **Idea:** The only daughter of Kamal's mother is Kamal's sister (Kamal says he is the only son).
 
-    **Steps:** So "that man's father is me": the man is his **son**.
+    **Steps:** The girl's mother is Kamal's sister, so the girl is Kamal's **niece**.
 - key: gsr-p-033
   topic: gs-re-directions
   type: MCQ
@@ -793,7 +793,7 @@
   solution: |
     **Idea:** Facing the centre, the person on your immediate left is the next seat **clockwise** (seen from above).
 
-    **Steps:** Seats N, E, S, W clockwise. A at N, B at S (opposite). Facing the centre, A's left is the next seat clockwise: C at E. D takes W. B (at S) faces north; his left is the next seat clockwise from S, which is W: **D**.
+    **Steps:** Seats N, E, S, W clockwise. A at N, B at S (opposite). Facing the centre, A's left is the next seat clockwise: C at E. D takes W. B (at S) faces north; B's left is the next seat clockwise from S, which is W: **D**.
 - key: gsr-p-037
   topic: gs-re-directions
   type: MCQ

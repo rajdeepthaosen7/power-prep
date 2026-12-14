@@ -27442,13 +27442,13 @@ A lady''s man
   IF qid IS NULL THEN
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'NUMERICAL', 'Walking at 4 km/h, Mina reaches school 10 minutes late. Walking at 5 km/h, she is 5 minutes early. How far is the school?', 'Walking at 4 km/h, Mina reaches school 10 minutes late. Walking at 5 km/h, she is 5 minutes early. How far is the school?
+    VALUES (subj, tid, 'NUMERICAL', 'Walking at 4 km/h, Mina reaches school 10 minutes late. Walking at 5 km/h, Mina is 5 minutes early. How far is the school?', 'Walking at 4 km/h, Mina reaches school 10 minutes late. Walking at 5 km/h, Mina is 5 minutes early. How far is the school?
 ', '**Idea:** The two times differ by 10 + 5 = 15 minutes = $\frac14$ h.
 
 **Steps:** $\dfrac d4 - \dfrac d5 = \dfrac14$ → $\dfrac{d}{20} = \dfrac14$ → $d = 5$ km.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsa-p-008', 'PRACTICE') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Walking at 4 km/h, Mina reaches school 10 minutes late. Walking at 5 km/h, she is 5 minutes early. How far is the school?'), stem_md = 'Walking at 4 km/h, Mina reaches school 10 minutes late. Walking at 5 km/h, she is 5 minutes early. How far is the school?
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Walking at 4 km/h, Mina reaches school 10 minutes late. Walking at 5 km/h, Mina is 5 minutes early. How far is the school?'), stem_md = 'Walking at 4 km/h, Mina reaches school 10 minutes late. Walking at 5 km/h, Mina is 5 minutes early. How far is the school?
 ', solution_md = '**Idea:** The two times differ by 10 + 5 = 15 minutes = $\frac14$ h.
 
 **Steps:** $\dfrac d4 - \dfrac d5 = \dfrac14$ → $\dfrac{d}{20} = \dfrac14$ → $d = 5$ km.
@@ -30665,24 +30665,24 @@ A lady''s man
   IF qid IS NULL THEN
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', 'EGIK : FILO :: FHJL : ?', 'EGIK : FILO :: FHJL : ?
-', '**Idea:** The letters move +1, +2, +3, +4.
+    VALUES (subj, tid, 'THEORY', 'BDFH : CFIL :: DFHJ : ?', 'BDFH : CFIL :: DFHJ : ?
+', '**Idea:** In the first pair the letters move +1, +2, +3, +4 (B→C, D→F, F→I, H→L).
 
-**Steps:** F+1 = G, H+2 = J, J+3 = M, L+4 = P.
+**Steps:** D+1 = E, F+2 = H, H+3 = K, J+4 = N.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsr-p-010', 'PRACTICE') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'EGIK : FILO :: FHJL : ?'), stem_md = 'EGIK : FILO :: FHJL : ?
-', solution_md = '**Idea:** The letters move +1, +2, +3, +4.
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'BDFH : CFIL :: DFHJ : ?'), stem_md = 'BDFH : CFIL :: DFHJ : ?
+', solution_md = '**Idea:** In the first pair the letters move +1, +2, +3, +4 (B→C, D→F, F→I, H→L).
 
-**Steps:** F+1 = G, H+2 = J, J+3 = M, L+4 = P.
+**Steps:** D+1 = E, F+2 = H, H+3 = K, J+4 = N.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsr-p-010', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'GJMP', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'GIKM', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'GJNP', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'GKMP', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'EHKN', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'EGKN', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'EHJN', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'FHKN', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-re-series');
@@ -30863,24 +30863,24 @@ A lady''s man
   IF qid IS NULL THEN
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', 'If NOIDA is written as OPJEB, how is DELHI written in that code?', 'If NOIDA is written as OPJEB, how is DELHI written in that code?
-', '**Idea:** Each letter moves one step forward (N→O, O→P, …).
+    VALUES (subj, tid, 'THEORY', 'If ASSAM is written as BTTBN, how is DISPUR written in that code?', 'If ASSAM is written as BTTBN, how is DISPUR written in that code?
+', '**Idea:** Each letter moves one step forward (A→B, S→T, M→N).
 
-**Steps:** D→E, E→F, L→M, H→I, I→J: EFMIJ.
+**Steps:** D→E, I→J, S→T, P→Q, U→V, R→S: EJTQVS.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsr-p-016', 'PRACTICE') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'If NOIDA is written as OPJEB, how is DELHI written in that code?'), stem_md = 'If NOIDA is written as OPJEB, how is DELHI written in that code?
-', solution_md = '**Idea:** Each letter moves one step forward (N→O, O→P, …).
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'If ASSAM is written as BTTBN, how is DISPUR written in that code?'), stem_md = 'If ASSAM is written as BTTBN, how is DISPUR written in that code?
+', solution_md = '**Idea:** Each letter moves one step forward (A→B, S→T, M→N).
 
-**Steps:** D→E, E→F, L→M, H→I, I→J: EFMIJ.
+**Steps:** D→E, I→J, S→T, P→Q, U→V, R→S: EJTQVS.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsr-p-016', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'CDKGH', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'EGMIJ', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'EFMIJ', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'EFNIJ', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'CHROTQ', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'EJSQVS', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'EJTQVS', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'EJTQVT', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-re-series');
@@ -30929,24 +30929,24 @@ A lady''s man
   IF qid IS NULL THEN
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', 'If PLUMBER is written as REBMULP, which word is written as LABREV?', 'If PLUMBER is written as REBMULP, which word is written as LABREV?
+    VALUES (subj, tid, 'THEORY', 'If TEACHER is written as REHCAET, which word is written as YTISREVINU?', 'If TEACHER is written as REHCAET, which word is written as YTISREVINU?
 ', '**Idea:** The code writes the word backwards.
 
-**Steps:** LABREV read backwards is VERBAL.
+**Steps:** YTISREVINU read backwards is UNIVERSITY.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsr-p-018', 'PRACTICE') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'If PLUMBER is written as REBMULP, which word is written as LABREV?'), stem_md = 'If PLUMBER is written as REBMULP, which word is written as LABREV?
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'If TEACHER is written as REHCAET, which word is written as YTISREVINU?'), stem_md = 'If TEACHER is written as REHCAET, which word is written as YTISREVINU?
 ', solution_md = '**Idea:** The code writes the word backwards.
 
-**Steps:** LABREV read backwards is VERBAL.
+**Steps:** YTISREVINU read backwards is UNIVERSITY.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsr-p-018', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'VERBAL', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'LABOUR', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'REVEAL', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'VERBOSE', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'UNIVERSITY', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'UNIVERSAL', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'DIVERSITY', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'UNIVERSE', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-re-series');
@@ -31197,16 +31197,16 @@ A lady''s man
   IF qid IS NULL THEN
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', 'Rita walks 5 km east, turns left and walks 3 km, then turns left again and walks 5 km. Where is she now from her starting point?', 'Rita walks 5 km east, turns left and walks 3 km, then turns left again and walks 5 km. Where is she now from her starting point?
+    VALUES (subj, tid, 'THEORY', 'Rita walks 5 km east, turns left and walks 3 km, then turns left again and walks 5 km. Where is Rita now from the starting point?', 'Rita walks 5 km east, turns left and walks 3 km, then turns left again and walks 5 km. Where is Rita now from the starting point?
 ', '**Idea:** Draw it with north up. Left from east is north; left from north is west.
 
-**Steps:** The 5 km east and 5 km west cancel; she is 3 km north of the start.
+**Steps:** The 5 km east and 5 km west cancel; Rita is 3 km north of the start.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsr-p-026', 'PRACTICE') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Rita walks 5 km east, turns left and walks 3 km, then turns left again and walks 5 km. Where is she now from her starting point?'), stem_md = 'Rita walks 5 km east, turns left and walks 3 km, then turns left again and walks 5 km. Where is she now from her starting point?
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Rita walks 5 km east, turns left and walks 3 km, then turns left again and walks 5 km. Where is Rita now from the starting point?'), stem_md = 'Rita walks 5 km east, turns left and walks 3 km, then turns left again and walks 5 km. Where is Rita now from the starting point?
 ', solution_md = '**Idea:** Draw it with north up. Left from east is north; left from north is west.
 
-**Steps:** The 5 km east and 5 km west cancel; she is 3 km north of the start.
+**Steps:** The 5 km east and 5 km west cancel; Rita is 3 km north of the start.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsr-p-026', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
@@ -31263,16 +31263,16 @@ A lady''s man
   IF qid IS NULL THEN
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', 'One morning after sunrise, Arun stands facing a pole. The pole''s shadow falls exactly to his right. Which direction is he facing?', 'One morning after sunrise, Arun stands facing a pole. The pole''s shadow falls exactly to his right. Which direction is he facing?
+    VALUES (subj, tid, 'THEORY', 'One morning after sunrise, Arun stands facing a pole. The pole''s shadow falls exactly to Arun''s right. Which direction is Arun facing?', 'One morning after sunrise, Arun stands facing a pole. The pole''s shadow falls exactly to Arun''s right. Which direction is Arun facing?
 ', '**Idea:** In the morning the Sun is in the east, so shadows fall to the **west**.
 
-**Steps:** West is on his right only when he faces south.
+**Steps:** West is on your right only when you face south.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsr-p-028', 'PRACTICE') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'One morning after sunrise, Arun stands facing a pole. The pole''s shadow falls exactly to his right. Which direction is he facing?'), stem_md = 'One morning after sunrise, Arun stands facing a pole. The pole''s shadow falls exactly to his right. Which direction is he facing?
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'One morning after sunrise, Arun stands facing a pole. The pole''s shadow falls exactly to Arun''s right. Which direction is Arun facing?'), stem_md = 'One morning after sunrise, Arun stands facing a pole. The pole''s shadow falls exactly to Arun''s right. Which direction is Arun facing?
 ', solution_md = '**Idea:** In the morning the Sun is in the east, so shadows fall to the **west**.
 
-**Steps:** West is on his right only when he faces south.
+**Steps:** West is on your right only when you face south.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsr-p-028', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
@@ -31296,16 +31296,16 @@ A lady''s man
   IF qid IS NULL THEN
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', 'In the evening, two friends stand back to back. The shadow of the first falls straight in front of him. Which way is the second friend facing?', 'In the evening, two friends stand back to back. The shadow of the first falls straight in front of him. Which way is the second friend facing?
+    VALUES (subj, tid, 'THEORY', 'In the evening, two friends stand back to back. The shadow of the first friend falls straight in front of that friend. Which way is the second friend facing?', 'In the evening, two friends stand back to back. The shadow of the first friend falls straight in front of that friend. Which way is the second friend facing?
 ', '**Idea:** In the evening the Sun is in the west, so shadows fall to the **east**.
 
-**Steps:** The first friend faces east (his shadow is in front). Standing back to back, the second faces west.
+**Steps:** The first friend faces east (the shadow is in front). Standing back to back, the second faces west.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsr-p-029', 'PRACTICE') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In the evening, two friends stand back to back. The shadow of the first falls straight in front of him. Which way is the second friend facing?'), stem_md = 'In the evening, two friends stand back to back. The shadow of the first falls straight in front of him. Which way is the second friend facing?
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In the evening, two friends stand back to back. The shadow of the first friend falls straight in front of that friend. Which way is the second friend facing?'), stem_md = 'In the evening, two friends stand back to back. The shadow of the first friend falls straight in front of that friend. Which way is the second friend facing?
 ', solution_md = '**Idea:** In the evening the Sun is in the west, so shadows fall to the **east**.
 
-**Steps:** The first friend faces east (his shadow is in front). Standing back to back, the second faces west.
+**Steps:** The first friend faces east (the shadow is in front). Standing back to back, the second faces west.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsr-p-029', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
@@ -31365,13 +31365,13 @@ A lady''s man
     VALUES (subj, tid, 'THEORY', 'Pointing to a boy, Meena says, "He is the son of my mother''s only son." How is the boy related to Meena?', 'Pointing to a boy, Meena says, "He is the son of my mother''s only son." How is the boy related to Meena?
 ', '**Idea:** Meena''s mother''s only son is Meena''s brother.
 
-**Steps:** The boy is her brother''s son: her **nephew**.
+**Steps:** The boy is Meena''s brother''s son: Meena''s **nephew**.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsr-p-031', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Pointing to a boy, Meena says, "He is the son of my mother''s only son." How is the boy related to Meena?'), stem_md = 'Pointing to a boy, Meena says, "He is the son of my mother''s only son." How is the boy related to Meena?
 ', solution_md = '**Idea:** Meena''s mother''s only son is Meena''s brother.
 
-**Steps:** The boy is her brother''s son: her **nephew**.
+**Steps:** The boy is Meena''s brother''s son: Meena''s **nephew**.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsr-p-031', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
@@ -31395,24 +31395,24 @@ A lady''s man
   IF qid IS NULL THEN
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', 'A man says, "I have no brother or sister, but that man''s father is my father''s son." Whose photograph is he looking at?', 'A man says, "I have no brother or sister, but that man''s father is my father''s son." Whose photograph is he looking at?
-', '**Idea:** With no brothers, "my father''s son" is the speaker himself.
+    VALUES (subj, tid, 'THEORY', 'Pointing to a girl, Kamal says, "I am my mother''s only son. Her mother is my mother''s only daughter." How is the girl related to Kamal?', 'Pointing to a girl, Kamal says, "I am my mother''s only son. Her mother is my mother''s only daughter." How is the girl related to Kamal?
+', '**Idea:** The only daughter of Kamal''s mother is Kamal''s sister (Kamal says he is the only son).
 
-**Steps:** So "that man''s father is me": the man is his **son**.
+**Steps:** The girl''s mother is Kamal''s sister, so the girl is Kamal''s **niece**.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsr-p-032', 'PRACTICE') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A man says, "I have no brother or sister, but that man''s father is my father''s son." Whose photograph is he looking at?'), stem_md = 'A man says, "I have no brother or sister, but that man''s father is my father''s son." Whose photograph is he looking at?
-', solution_md = '**Idea:** With no brothers, "my father''s son" is the speaker himself.
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Pointing to a girl, Kamal says, "I am my mother''s only son. Her mother is my mother''s only daughter." How is the girl related to Kamal?'), stem_md = 'Pointing to a girl, Kamal says, "I am my mother''s only son. Her mother is my mother''s only daughter." How is the girl related to Kamal?
+', solution_md = '**Idea:** The only daughter of Kamal''s mother is Kamal''s sister (Kamal says he is the only son).
 
-**Steps:** So "that man''s father is me": the man is his **son**.
+**Steps:** The girl''s mother is Kamal''s sister, so the girl is Kamal''s **niece**.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsr-p-032', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'His father''s', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'His nephew''s', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'His son''s', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'His own', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Daughter', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Cousin', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Niece', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Sister', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-re-directions');
@@ -31530,13 +31530,13 @@ A lady''s man
     VALUES (subj, tid, 'THEORY', 'Four friends A, B, C and D sit round a square table, one on each side, facing the centre. A is opposite B. C is to the immediate left of A. Who is to the...', 'Four friends A, B, C and D sit round a square table, one on each side, facing the centre. A is opposite B. C is to the immediate left of A. Who is to the immediate left of B?
 ', '**Idea:** Facing the centre, the person on your immediate left is the next seat **clockwise** (seen from above).
 
-**Steps:** Seats N, E, S, W clockwise. A at N, B at S (opposite). Facing the centre, A''s left is the next seat clockwise: C at E. D takes W. B (at S) faces north; his left is the next seat clockwise from S, which is W: **D**.
+**Steps:** Seats N, E, S, W clockwise. A at N, B at S (opposite). Facing the centre, A''s left is the next seat clockwise: C at E. D takes W. B (at S) faces north; B''s left is the next seat clockwise from S, which is W: **D**.
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gsr-p-036', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Four friends A, B, C and D sit round a square table, one on each side, facing the centre. A is opposite B. C is to the immediate left of A. Who is to the...'), stem_md = 'Four friends A, B, C and D sit round a square table, one on each side, facing the centre. A is opposite B. C is to the immediate left of A. Who is to the immediate left of B?
 ', solution_md = '**Idea:** Facing the centre, the person on your immediate left is the next seat **clockwise** (seen from above).
 
-**Steps:** Seats N, E, S, W clockwise. A at N, B at S (opposite). Facing the centre, A''s left is the next seat clockwise: C at E. D takes W. B (at S) faces north; his left is the next seat clockwise from S, which is W: **D**.
+**Steps:** Seats N, E, S, W clockwise. A at N, B at S (opposite). Facing the centre, A''s left is the next seat clockwise: C at E. D takes W. B (at S) faces north; B''s left is the next seat clockwise from S, which is W: **D**.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'gsr-p-036', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
