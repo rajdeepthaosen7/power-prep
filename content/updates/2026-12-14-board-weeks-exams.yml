@@ -1,0 +1,10 @@
+title: Weeks and Exams on the study board
+lines:
+  - "Board now has Weeks and Exams views next to Board and List."
+  - "Weeks shows what you planned and finished each week, and what carried on."
+  - "Exams shows how much is left for each exam, your pace, whether you finish in time, and a burndown chart."
+links:
+  - page: /board?view=exams
+    label: Exams view
+prs: [77]
+web_prs: [12]
