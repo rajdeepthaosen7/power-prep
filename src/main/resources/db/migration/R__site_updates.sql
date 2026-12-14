@@ -367,6 +367,7 @@ INSERT INTO site_update_link(update_key, pos, kind, label, context, href) VALUES
   ('2026-12-14-new-look', 4, 'pr', 'Site PR #23', '', 'https://github.com/rajdeepthaosen7/power-prep-web/pull/23'),
   ('2026-12-14-new-look', 5, 'pr', 'Site PR #24', '', 'https://github.com/rajdeepthaosen7/power-prep-web/pull/24'),
   ('2026-12-14-pe-exam-map', 1, 'lesson', 'Start here: what the exams ask in Power Electronics', 'Power Electronics', '/study/power-electronics/c/power-devices?topic=pe1-exam-map'),
+  ('2026-12-14-pe-exam-map', 2, 'pr', 'Content PR #93', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/93'),
   ('2026-12-14-progress-tabs', 1, 'page', 'Progress, Paper I', '', '/dashboard'),
   ('2026-12-14-progress-tabs', 2, 'page', 'Progress, Paper II', '', '/dashboard/gs'),
   ('2026-12-14-progress-tabs', 3, 'pr', 'Content PR #72', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/72'),
