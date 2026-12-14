@@ -360,6 +360,39 @@ def main(subject):
                    f"FROM (VALUES {rows}) AS v(pos, k, sec) JOIN question qq ON qq.content_key = v.k;")
         print(f"paper {p['code']}: {len(by_no)} questions, {minutes} min, missing {missing}")
 
+    # ---- full Paper II mocks, one per exam (content/<subject>/papers.yml "models") ----
+    models = (yaml.safe_load(open(pf, encoding="utf-8")) or {}).get("models", []) if os.path.exists(pf) else []
+    if models:
+        out.append("\n-- full mocks in an exam's own pattern")
+    parts = {ch.get("part") for ch in plan["chapters"]}
+    seen = set()
+    for n, m in enumerate(models, 1):
+        rows_l = []
+        for sec in m["sections"]:
+            assert sec["part"] in parts, f"model {m['code']}: unknown part {sec['part']}"
+            for k in sec["questions"]:
+                it = by_key.get(k)
+                assert it, f"model {m['code']}: unknown question {k}"
+                assert it["type"] == "MCQ", f"model {m['code']}: {k} is not an MCQ"
+                assert part_of.get(chapter_of_topic.get(it["topic"])) == sec["part"], f"model {m['code']}: {k} is not a {sec['part']} question"
+                assert k not in seen, f"model {m['code']}: {k} is already in another full mock"
+                seen.add(k)
+                rows_l.append((k, sec["part"]))
+        minutes = max(1, math.ceil(len(rows_l) * 1.2 - 1e-9))  # APSC: 100 questions in 2 hours
+        out.append(
+            f"INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) "
+            f"VALUES ({q(m['code'])}, {q(m['title'])}, 'MOCK', {minutes}, 1, 0.25, 'PUBLISHED', {S}, NULL, 'MIX', {q(m.get('description'))}, {2000 + n}) "
+            f"ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, "
+            f"marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, "
+            f"subject_id = EXCLUDED.subject_id, chapter_id = NULL, variant = EXCLUDED.variant, description = EXCLUDED.description, "
+            f"sort_order = EXCLUDED.sort_order, updated_at = now();")
+        T = f"(SELECT id FROM test WHERE code = {q(m['code'])})"
+        out.append(f"DELETE FROM test_question WHERE test_id = {T};")
+        rows = ", ".join(f"({pos}, {q(k)}, {q(sec)})" for pos, (k, sec) in enumerate(rows_l, 1))
+        out.append(f"INSERT INTO test_question(test_id, position, question_id, section) SELECT {T}, v.pos, qq.id, v.sec "
+                   f"FROM (VALUES {rows}) AS v(pos, k, sec) JOIN question qq ON qq.content_key = v.k;")
+        print(f"full mock {m['code']}: {len(rows_l)} questions, {minutes} min")
+
     # ---- one-off fixes of earlier tagging ----
     out.append("\n-- fixes")
     for fx in plan.get("fixes", []):
