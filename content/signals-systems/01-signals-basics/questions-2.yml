@@ -3,7 +3,7 @@
 
 - key: apgcl-2023-5
   topic: sg1-average-rms
-  sources: [{code: APGCL-2023, q: "5", primary: true}, {code: GATE-2004, q: "37", marks: 1, primary: false}]
+  sources: [{code: APGCL-2023, q: "5", primary: true}, {code: GATE-2004, q: "37", marks: 2, primary: false}]
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
