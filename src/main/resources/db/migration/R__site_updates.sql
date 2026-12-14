@@ -2,7 +2,7 @@
 -- Upsert keeps the first deploy time of an entry that gives no `deployed` time.
 DELETE FROM site_update_line;
 DELETE FROM site_update_link;
-DELETE FROM site_update WHERE key NOT IN ('2026-12-12-8085-and-revision-round', '2026-12-12-apdcl-gs-2023', '2026-12-12-assam-current-affairs', '2026-12-12-duplicates-removed', '2026-12-12-gs-fact-fixes', '2026-12-12-maths-book', '2026-12-13-asked-before', '2026-12-13-control-systems-rewrite', '2026-12-13-figures-drawn', '2026-12-13-power-systems-rewrite', '2026-12-13-progress-in-profile-menu', '2026-12-13-signals-systems-rewrite', '2026-12-14-electric-circuits-rewrite', '2026-12-14-electrical-machines-rewrite', '2026-12-14-gs-page', '2026-12-14-whats-new');
+DELETE FROM site_update WHERE key NOT IN ('2026-12-12-8085-and-revision-round', '2026-12-12-apdcl-gs-2023', '2026-12-12-assam-current-affairs', '2026-12-12-duplicates-removed', '2026-12-12-gs-fact-fixes', '2026-12-12-maths-book', '2026-12-13-asked-before', '2026-12-13-control-systems-rewrite', '2026-12-13-figures-drawn', '2026-12-13-power-systems-rewrite', '2026-12-13-progress-in-profile-menu', '2026-12-13-signals-systems-rewrite', '2026-12-14-electric-circuits-rewrite', '2026-12-14-electrical-machines-rewrite', '2026-12-14-gs-page', '2026-12-14-item-numbers', '2026-12-14-progress-tabs', '2026-12-14-whats-new');
 INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-12-8085-and-revision-round', COALESCE('2026-12-12 14:10:00+05:30'::timestamptz, now()), 'New 8085 chapter and a Revision round of old GATE questions')
   ON CONFLICT (key) DO UPDATE SET title = EXCLUDED.title, published_at = COALESCE('2026-12-12 14:10:00+05:30'::timestamptz, site_update.published_at);
 INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-12-apdcl-gs-2023', COALESCE('2026-12-12 21:37:00+05:30'::timestamptz, now()), 'Paper II: all 100 APDCL GS 2023 questions')
@@ -33,6 +33,10 @@ INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-14-electrical
   ON CONFLICT (key) DO UPDATE SET title = EXCLUDED.title, published_at = COALESCE(NULL, site_update.published_at);
 INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-14-gs-page', COALESCE('2026-12-14 13:15:00+05:30'::timestamptz, now()), 'Paper II (GS) gets its own page, and a roomier phone menu')
   ON CONFLICT (key) DO UPDATE SET title = EXCLUDED.title, published_at = COALESCE('2026-12-14 13:15:00+05:30'::timestamptz, site_update.published_at);
+INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-14-item-numbers', COALESCE('2026-12-14 13:45:00+05:30'::timestamptz, now()), 'Every chapter, topic, question and mock has its own number')
+  ON CONFLICT (key) DO UPDATE SET title = EXCLUDED.title, published_at = COALESCE('2026-12-14 13:45:00+05:30'::timestamptz, site_update.published_at);
+INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-14-progress-tabs', COALESCE('2026-12-14 13:30:00+05:30'::timestamptz, now()), 'Progress has separate tabs for Paper I and Paper II')
+  ON CONFLICT (key) DO UPDATE SET title = EXCLUDED.title, published_at = COALESCE('2026-12-14 13:30:00+05:30'::timestamptz, site_update.published_at);
 INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-14-whats-new', COALESCE(NULL, now()), 'A What''s new page and a bell for updates')
   ON CONFLICT (key) DO UPDATE SET title = EXCLUDED.title, published_at = COALESCE(NULL, site_update.published_at);
 INSERT INTO site_update_line(update_key, pos, text) VALUES
@@ -64,6 +68,10 @@ INSERT INTO site_update_line(update_key, pos, text) VALUES
   ('2026-12-14-gs-page', 1, 'The new GS page puts all of Paper II in one place, by APSC part (English, Aptitude and reasoning, Emotional intelligence, GK), with current affairs, the 2023 papers and the GS mocks.'),
   ('2026-12-14-gs-page', 2, 'The APGCL, APDCL and AEGCL 2023 Paper II papers can now be taken as full tests.'),
   ('2026-12-14-gs-page', 3, 'On a phone, the bottom bar has 4 bigger tabs and a More button for the rest.'),
+  ('2026-12-14-item-numbers', 1, 'Each one shows a small grey tag like C14, T57, Q482 or M8. The number never changes.'),
+  ('2026-12-14-item-numbers', 2, 'The button next to the tag copies a short link that always opens that item.'),
+  ('2026-12-14-progress-tabs', 1, 'Progress now has three tabs. Paper I is the electrical part, Paper II is GS by its four APSC parts, and Syllabus is the topic list.'),
+  ('2026-12-14-progress-tabs', 2, 'The Paper II tab shows past questions solved in each part, your accuracy, a rough likely score and your GS tests.'),
   ('2026-12-14-whats-new', 1, 'The bell at the top right now shows how many site updates you have not seen yet.'),
   ('2026-12-14-whats-new', 2, 'The What''s new page lists every update, newest first, with links to the chapters and lessons that changed.');
 INSERT INTO site_update_link(update_key, pos, kind, label, context, href) VALUES
@@ -224,6 +232,14 @@ INSERT INTO site_update_link(update_key, pos, kind, label, context, href) VALUES
   ('2026-12-14-gs-page', 2, 'pr', 'Content PR #71', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/71'),
   ('2026-12-14-gs-page', 3, 'pr', 'Site PR #6', '', 'https://github.com/rajdeepthaosen7/power-prep-web/pull/6'),
   ('2026-12-14-gs-page', 4, 'pr', 'Site PR #7', '', 'https://github.com/rajdeepthaosen7/power-prep-web/pull/7'),
+  ('2026-12-14-item-numbers', 1, 'pr', 'Content PR #73', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/73'),
+  ('2026-12-14-item-numbers', 2, 'pr', 'Site PR #9', '', 'https://github.com/rajdeepthaosen7/power-prep-web/pull/9'),
+  ('2026-12-14-progress-tabs', 1, 'page', 'Progress, Paper I', '', '/dashboard'),
+  ('2026-12-14-progress-tabs', 2, 'page', 'Progress, Paper II', '', '/dashboard/gs'),
+  ('2026-12-14-progress-tabs', 3, 'pr', 'Content PR #72', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/72'),
+  ('2026-12-14-progress-tabs', 4, 'pr', 'Content PR #74', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/74'),
+  ('2026-12-14-progress-tabs', 5, 'pr', 'Site PR #8', '', 'https://github.com/rajdeepthaosen7/power-prep-web/pull/8'),
+  ('2026-12-14-progress-tabs', 6, 'pr', 'Site PR #10', '', 'https://github.com/rajdeepthaosen7/power-prep-web/pull/10'),
   ('2026-12-14-whats-new', 1, 'page', 'What''s new', '', '/updates'),
   ('2026-12-14-whats-new', 2, 'pr', 'Content PR #61', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/61'),
   ('2026-12-14-whats-new', 3, 'pr', 'Site PR #5', '', 'https://github.com/rajdeepthaosen7/power-prep-web/pull/5');

@@ -19,15 +19,16 @@ public record Paper2Progress(Summary summary, List<Part> parts, List<WeakTopic> 
                           Mock bestMock, BigDecimal likely) {}
 
     /**
-     * One APSC part (English, Aptitude and reasoning, Emotional intelligence, GK). written = questions on the site;
-     * likely = this part's share of the rough score, out of 25, or null with fewer than {@link Paper2Service#MIN_ANSWERS}
+     * One APSC part (English, Aptitude and reasoning, Emotional intelligence, GK). written = all questions on the site
+     * (past and practice, such as the current affairs questions); pastWritten / pastAnswered = the past APSC questions
+     * only, which is what the summary's pyqWritten / pyqSolved add up; likely = this part's share of the rough score, out of 25, or null with fewer than {@link Paper2Service#MIN_ANSWERS}
      * answers; lastMock = this part's questions in the latest GS test that had any.
      */
-    public record Part(String name, int chapters, int studied, int written, int answered, int correct, int wrong,
-                       BigDecimal likely, PartMock lastMock, List<Chapter> chapterRows) {}
+    public record Part(String name, int chapters, int studied, int written, int answered, int pastWritten,
+                       int pastAnswered, int correct, int wrong, BigDecimal likely, PartMock lastMock, List<Chapter> chapterRows) {}
 
     public record Chapter(String slug, String name, boolean studied, boolean revised, int written, int answered,
-                          int correct, int wrong) {}
+                          int pastWritten, int pastAnswered, int correct, int wrong) {}
 
     /** total = this part's questions in that test; score uses the test's own marking. */
     public record PartMock(String code, String title, Instant at, int total, int correct, int wrong, BigDecimal score) {}
