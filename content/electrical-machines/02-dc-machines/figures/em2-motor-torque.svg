@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" viewBox="0 0 720 316">
+<rect x="58.0" y="90.0" width="36.0" height="140.0" rx="5" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.22"/><text x="76.0" y="160.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">N</text>
+<rect x="306.0" y="90.0" width="36.0" height="140.0" rx="5" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.22"/><text x="324.0" y="160.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">S</text>
+<line x1="96.0" y1="110.0" x2="304.0" y2="110.0" stroke="#2f6bff" stroke-width="0.8" stroke-dasharray="4 4"/>
+<line x1="96.0" y1="142.0" x2="304.0" y2="142.0" stroke="#2f6bff" stroke-width="0.8" stroke-dasharray="4 4"/>
+<line x1="96.0" y1="178.0" x2="304.0" y2="178.0" stroke="#2f6bff" stroke-width="0.8" stroke-dasharray="4 4"/>
+<line x1="96.0" y1="210.0" x2="304.0" y2="210.0" stroke="#2f6bff" stroke-width="0.8" stroke-dasharray="4 4"/>
+<circle cx="200.0" cy="160.0" r="82.0" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.12"/>
+<circle cx="150.5" cy="110.5" r="6.0" stroke="currentColor" stroke-width="1.3" fill="none"/><line x1="146.8" y1="106.8" x2="154.2" y2="114.2" stroke="currentColor" stroke-width="1.3"/><line x1="146.8" y1="114.2" x2="154.2" y2="106.8" stroke="currentColor" stroke-width="1.3"/>
+<line x1="128.5" y1="98.5" x2="128.5" y2="117.5" stroke="#e5484d" stroke-width="2"/><polygon points="128.5,124.5 125.4,117.5 131.7,117.5" fill="#e5484d"/>
+<circle cx="134.2" cy="136.1" r="6.0" stroke="currentColor" stroke-width="1.3" fill="none"/><line x1="130.5" y1="132.3" x2="137.9" y2="139.8" stroke="currentColor" stroke-width="1.3"/><line x1="130.5" y1="139.8" x2="137.9" y2="132.3" stroke="currentColor" stroke-width="1.3"/>
+<line x1="112.2" y1="124.1" x2="112.2" y2="143.1" stroke="#e5484d" stroke-width="2"/><polygon points="112.2,150.1 109.1,143.1 115.4,143.1" fill="#e5484d"/>
+<circle cx="130.0" cy="160.0" r="6.0" stroke="currentColor" stroke-width="1.3" fill="none"/><line x1="126.3" y1="156.3" x2="133.7" y2="163.7" stroke="currentColor" stroke-width="1.3"/><line x1="126.3" y1="163.7" x2="133.7" y2="156.3" stroke="currentColor" stroke-width="1.3"/>
+<line x1="108.0" y1="148.0" x2="108.0" y2="167.0" stroke="#e5484d" stroke-width="2"/><polygon points="108.0,174.0 104.8,167.0 111.2,167.0" fill="#e5484d"/>
+<circle cx="134.2" cy="183.9" r="6.0" stroke="currentColor" stroke-width="1.3" fill="none"/><line x1="130.5" y1="180.2" x2="137.9" y2="187.7" stroke="currentColor" stroke-width="1.3"/><line x1="130.5" y1="187.7" x2="137.9" y2="180.2" stroke="currentColor" stroke-width="1.3"/>
+<line x1="112.2" y1="171.9" x2="112.2" y2="190.9" stroke="#e5484d" stroke-width="2"/><polygon points="112.2,197.9 109.1,190.9 115.4,190.9" fill="#e5484d"/>
+<circle cx="150.5" cy="209.5" r="6.0" stroke="currentColor" stroke-width="1.3" fill="none"/><line x1="146.8" y1="205.8" x2="154.2" y2="213.2" stroke="currentColor" stroke-width="1.3"/><line x1="146.8" y1="213.2" x2="154.2" y2="205.8" stroke="currentColor" stroke-width="1.3"/>
+<line x1="128.5" y1="197.5" x2="128.5" y2="216.5" stroke="#e5484d" stroke-width="2"/><polygon points="128.5,223.5 125.4,216.5 131.7,216.5" fill="#e5484d"/>
+<circle cx="249.5" cy="110.5" r="6.0" stroke="currentColor" stroke-width="1.3" fill="none"/><circle cx="249.5" cy="110.5" r="1.8" fill="currentColor"/>
+<line x1="271.5" y1="122.5" x2="271.5" y2="103.5" stroke="#e5484d" stroke-width="2"/><polygon points="271.5,96.5 274.6,103.5 268.3,103.5" fill="#e5484d"/>
+<circle cx="265.8" cy="136.1" r="6.0" stroke="currentColor" stroke-width="1.3" fill="none"/><circle cx="265.8" cy="136.1" r="1.8" fill="currentColor"/>
+<line x1="287.8" y1="148.1" x2="287.8" y2="129.1" stroke="#e5484d" stroke-width="2"/><polygon points="287.8,122.1 290.9,129.1 284.6,129.1" fill="#e5484d"/>
+<circle cx="270.0" cy="160.0" r="6.0" stroke="currentColor" stroke-width="1.3" fill="none"/><circle cx="270.0" cy="160.0" r="1.8" fill="currentColor"/>
+<line x1="292.0" y1="172.0" x2="292.0" y2="153.0" stroke="#e5484d" stroke-width="2"/><polygon points="292.0,146.0 295.1,153.0 288.9,153.0" fill="#e5484d"/>
+<circle cx="265.8" cy="183.9" r="6.0" stroke="currentColor" stroke-width="1.3" fill="none"/><circle cx="265.8" cy="183.9" r="1.8" fill="currentColor"/>
+<line x1="287.8" y1="195.9" x2="287.8" y2="176.9" stroke="#e5484d" stroke-width="2"/><polygon points="287.8,169.9 290.9,176.9 284.6,176.9" fill="#e5484d"/>
+<circle cx="249.5" cy="209.5" r="6.0" stroke="currentColor" stroke-width="1.3" fill="none"/><circle cx="249.5" cy="209.5" r="1.8" fill="currentColor"/>
+<line x1="271.5" y1="221.5" x2="271.5" y2="202.5" stroke="#e5484d" stroke-width="2"/><polygon points="271.5,195.5 274.6,202.5 268.3,202.5" fill="#e5484d"/>
+<polyline points="220.0,125.4 215.0,122.9 209.7,121.2 204.2,120.2 198.6,120.0 193.1,120.6 187.6,122.0 182.5,124.0 177.6,126.8 173.2,130.3 169.4,134.3 166.1,138.8 163.5,143.7 161.5,149.0 160.4,154.4 160.0,160.0 160.4,165.6 161.5,171.0 163.5,176.3 166.1,181.2 169.4,185.7 173.2,189.7 177.6,193.2 182.5,196.0 187.6,198.0 193.1,199.4 198.6,200.0 204.2,199.8 209.7,198.8 215.0,197.1 220.0,194.6" fill="none" stroke="#1f9d55" stroke-width="2.4" stroke-linejoin="round"/><line x1="209.7" y1="198.8" x2="212.6" y2="197.6" stroke="#1f9d55" stroke-width="2.4"/><polygon points="220.0,194.6 213.9,201.0 211.2,194.3" fill="#1f9d55"/>
+<text x="200.0" y="260.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">the armature turns anticlockwise</text>
+<text x="420.0" y="60.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">Under N: current into the page,</text>
+<text x="420.0" y="76.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">force (red) DOWN.</text>
+<text x="420.0" y="110.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">Under S: the commutator has reversed</text>
+<text x="420.0" y="126.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">the current (out of the page), and the</text>
+<text x="420.0" y="142.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">field is reversed too: force UP.</text>
+<text x="420.0" y="178.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">Down on the left + up on the right:</text>
+<text x="420.0" y="194.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">every force turns the armature</text>
+<text x="420.0" y="210.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">the same way. Their sum is the torque.</text>
+<text x="200.0" y="300.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Field (blue) runs from N to S.  Fleming's left-hand rule.</text>
+</svg>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="770" viewBox="0 0 770 282">
+<text x="10.0" y="34.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">Generator: we drive the shaft</text>
+<rect x="10.0" y="48.0" width="132.0" height="52.0" rx="6" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.15"/>
+<text x="76.0" y="66.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">engine turns</text>
+<text x="76.0" y="81.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">the shaft</text>
+<line x1="143.0" y1="74.0" x2="154.0" y2="74.0" stroke="currentColor" stroke-width="1.6"/><polygon points="161.0,74.0 154.0,77.2 154.0,70.8" fill="currentColor"/>
+<rect x="162.0" y="48.0" width="132.0" height="52.0" rx="6" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.15"/>
+<text x="228.0" y="66.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">conductors cut</text>
+<text x="228.0" y="81.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">flux: emf E</text>
+<line x1="295.0" y1="74.0" x2="306.0" y2="74.0" stroke="currentColor" stroke-width="1.6"/><polygon points="313.0,74.0 306.0,77.2 306.0,70.8" fill="currentColor"/>
+<rect x="314.0" y="48.0" width="132.0" height="52.0" rx="6" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.15"/>
+<text x="380.0" y="66.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">load connected:</text>
+<text x="380.0" y="81.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">current Ia flows</text>
+<line x1="447.0" y1="74.0" x2="458.0" y2="74.0" stroke="currentColor" stroke-width="1.6"/><polygon points="465.0,74.0 458.0,77.2 458.0,70.8" fill="currentColor"/>
+<rect x="466.0" y="48.0" width="132.0" height="52.0" rx="6" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.15"/>
+<text x="532.0" y="66.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Ia in the field:</text>
+<text x="532.0" y="81.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">force F = BIl</text>
+<line x1="599.0" y1="74.0" x2="610.0" y2="74.0" stroke="currentColor" stroke-width="1.6"/><polygon points="617.0,74.0 610.0,77.2 610.0,70.8" fill="currentColor"/>
+<rect x="618.0" y="48.0" width="132.0" height="52.0" rx="6" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.15"/>
+<text x="684.0" y="66.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">F opposes rotation:</text>
+<text x="684.0" y="81.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">engine must push</text>
+<text x="684.0" y="116.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">Lenz's law</text>
+<text x="10.0" y="152.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#d9822b" font-weight="bold">Motor: we feed a current</text>
+<rect x="10.0" y="166.0" width="132.0" height="52.0" rx="6" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.15"/>
+<text x="76.0" y="184.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">supply pushes</text>
+<text x="76.0" y="199.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">current Ia</text>
+<line x1="143.0" y1="192.0" x2="154.0" y2="192.0" stroke="currentColor" stroke-width="1.6"/><polygon points="161.0,192.0 154.0,195.2 154.0,188.8" fill="currentColor"/>
+<rect x="162.0" y="166.0" width="132.0" height="52.0" rx="6" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.15"/>
+<text x="228.0" y="184.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Ia in the field:</text>
+<text x="228.0" y="199.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">force, torque</text>
+<line x1="295.0" y1="192.0" x2="306.0" y2="192.0" stroke="currentColor" stroke-width="1.6"/><polygon points="313.0,192.0 306.0,195.2 306.0,188.8" fill="currentColor"/>
+<rect x="314.0" y="166.0" width="132.0" height="52.0" rx="6" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.15"/>
+<text x="380.0" y="184.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">armature</text>
+<text x="380.0" y="199.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">turns</text>
+<line x1="447.0" y1="192.0" x2="458.0" y2="192.0" stroke="currentColor" stroke-width="1.6"/><polygon points="465.0,192.0 458.0,195.2 458.0,188.8" fill="currentColor"/>
+<rect x="466.0" y="166.0" width="132.0" height="52.0" rx="6" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.15"/>
+<text x="532.0" y="184.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">conductors cut</text>
+<text x="532.0" y="199.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">flux: emf Eb</text>
+<line x1="599.0" y1="192.0" x2="610.0" y2="192.0" stroke="currentColor" stroke-width="1.6"/><polygon points="617.0,192.0 610.0,195.2 610.0,188.8" fill="currentColor"/>
+<rect x="618.0" y="166.0" width="132.0" height="52.0" rx="6" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.15"/>
+<text x="684.0" y="184.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Eb opposes V:</text>
+<text x="684.0" y="199.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">supply must push</text>
+<text x="684.0" y="234.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">Lenz's law</text>
+<text x="380.0" y="270.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Both laws act in every running machine. The opposing effect is how energy changes form.</text>
+</svg>

@@ -3,4 +3,5 @@ lines:
   - Every result is now worked out step by step, with 173 new pictures, everyday comparisons and more worked examples.
 links:
   - chapter: electrical-machines/magnetic-basics
-prs: [62]
+  - chapter: electrical-machines/dc-machines
+prs: [62, 63]

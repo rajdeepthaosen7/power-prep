@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" viewBox="0 0 800 262">
+<text x="125.0" y="14.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">(a) Armature resistance</text>
+<line x1="40.0" y1="210.0" x2="230.0" y2="210.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="232.0,210.0 226.0,207.0 226.0,213.0" fill="currentColor"/>
+<line x1="40.0" y1="210.0" x2="40.0" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="40.0,30.0 37.0,36.0 43.0,36.0" fill="currentColor"/>
+<text x="230.0" y="240.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">T</text>
+<text x="46.0" y="32.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">speed</text>
+<line x1="168.6" y1="210.0" x2="168.6" y2="44.5" stroke="#8a8f98" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="168.6" y="223.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">rated T</text>
+<polyline points="40.0,120.5 213.6,129.0" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="40.0,120.5 213.6,150.7" fill="none" stroke="#d9822b" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="217.4" y="150.7" font-size="10" text-anchor="start" dominant-baseline="middle" fill="#d9822b">more R</text>
+<polyline points="40.0,120.5 213.6,174.9" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="217.4" y="174.9" font-size="10" text-anchor="start" dominant-baseline="middle" fill="#e5484d">even more R</text>
+<text x="125.0" y="246.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">same no-load speed, steeper</text>
+<text x="370.0" y="14.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">(b) Armature voltage</text>
+<line x1="285.0" y1="210.0" x2="475.0" y2="210.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="477.0,210.0 471.0,207.0 471.0,213.0" fill="currentColor"/>
+<line x1="285.0" y1="210.0" x2="285.0" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="285.0,30.0 282.0,36.0 288.0,36.0" fill="currentColor"/>
+<text x="475.0" y="240.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">T</text>
+<text x="291.0" y="32.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">speed</text>
+<line x1="413.6" y1="210.0" x2="413.6" y2="44.5" stroke="#8a8f98" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="413.6" y="223.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">rated T</text>
+<polyline points="285.0,120.5 458.6,129.0" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="462.4" y="129.0" font-size="10" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">full V</text>
+<polyline points="285.0,147.4 458.6,155.8" fill="none" stroke="#d9822b" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="462.4" y="155.8" font-size="10" text-anchor="start" dominant-baseline="middle" fill="#d9822b">lower V</text>
+<polyline points="285.0,174.2 458.6,182.7" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="462.4" y="182.7" font-size="10" text-anchor="start" dominant-baseline="middle" fill="#e5484d">lower still</text>
+<text x="370.0" y="246.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">parallel lines: slope unchanged</text>
+<text x="615.0" y="14.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">(c) Field weakening</text>
+<line x1="530.0" y1="210.0" x2="720.0" y2="210.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="722.0,210.0 716.0,207.0 716.0,213.0" fill="currentColor"/>
+<line x1="530.0" y1="210.0" x2="530.0" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="530.0,30.0 527.0,36.0 533.0,36.0" fill="currentColor"/>
+<text x="720.0" y="240.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">T</text>
+<text x="536.0" y="32.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">speed</text>
+<line x1="658.6" y1="210.0" x2="658.6" y2="44.5" stroke="#8a8f98" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="658.6" y="223.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">rated T</text>
+<polyline points="530.0,120.5 703.6,129.0" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="707.4" y="129.0" font-size="10" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">full field</text>
+<polyline points="530.0,89.2 703.6,104.9" fill="none" stroke="#d9822b" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="707.4" y="104.9" font-size="10" text-anchor="start" dominant-baseline="middle" fill="#d9822b">weaker</text>
+<polyline points="530.0,57.9 703.6,84.5" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="707.4" y="84.5" font-size="10" text-anchor="start" dominant-baseline="middle" fill="#e5484d">weaker still</text>
+<text x="615.0" y="246.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">higher speed, steeper line</text>
+</svg>
