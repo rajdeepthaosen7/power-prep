@@ -1,0 +1,1945 @@
+# Our own APSC-style MCQs on static GK for Paper II (days, awards, books, firsts, inventions,
+# instruments, units, culture and computer basics). Every fact of the six lessons that APSC is likely
+# to ask appears at least once. Shown only in tests.
+- key: gsst-p-001
+  topic: gs-st-days-awards
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    National Science Day is celebrated on 28 February because on that day in 1928:
+  options:
+  - label: A
+    md: India tested its first atom bomb
+  - label: B
+    md: C. V. Raman announced the Raman effect
+    correct: true
+  - label: C
+    md: Homi Bhabha set up TIFR
+  - label: D
+    md: ISRO was founded
+  solution: |
+    **Idea:** **28 February 1928** — C. V. Raman announced the **Raman effect** (Nobel 1930).
+
+    **Also remember:** **11 May** is National Technology Day (Pokhran II, 1998).
+- key: gsst-p-002
+  topic: gs-st-days-awards
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    World Environment Day falls on:
+  options:
+  - label: A
+    md: 5 June
+    correct: true
+  - label: B
+    md: 22 April
+  - label: C
+    md: 21 June
+  - label: D
+    md: 22 March
+  solution: |
+    **Idea:** **5 June**. 22 April is Earth Day, 21 June Yoga Day, 22 March World Water Day.
+- key: gsst-p-003
+  topic: gs-st-days-awards
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Vijay Diwas (16 December) marks:
+  options:
+  - label: A
+    md: India's win in the Kargil war
+  - label: B
+    md: The end of the 1965 war
+  - label: C
+    md: The liberation of Goa
+  - label: D
+    md: The surrender of Pakistan's army at Dhaka in 1971
+    correct: true
+  solution: |
+    **Idea:** **16 December 1971**, the end of the Bangladesh war. **Kargil Vijay Diwas** is **26 July**.
+- key: gsst-p-004
+  topic: gs-st-days-awards
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Which day is celebrated in Assam on 24 November?
+  options:
+  - label: A
+    md: Bihu
+  - label: B
+    md: Sankardeva Tithi
+  - label: C
+    md: Lachit Divas
+    correct: true
+  - label: D
+    md: Asom Divas
+  solution: |
+    **Idea:** **24 November** — **Lachit Divas** (Lachit Barphukan, hero of Saraighat). **2 December** is **Asom Divas** (Sukaphaa Divas).
+- key: gsst-p-005
+  topic: gs-st-days-awards
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    World Children's Day (20 November) recalls the UN Convention on the Rights of the Child, adopted in:
+  options:
+  - label: A
+    md: '2000'
+  - label: B
+    md: '1989'
+    correct: true
+  - label: C
+    md: '1959'
+  - label: D
+    md: '1948'
+  solution: |
+    **Idea:** the UN **Declaration** of the Rights of the Child came in **1959**; the **Convention**, in **1989**, both on 20 November. India's own Children's Day is **14 November** (Nehru's birthday).
+- key: gsst-p-006
+  topic: gs-st-days-awards
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The Fields Medal is given for:
+  options:
+  - label: A
+    md: Mathematics
+    correct: true
+  - label: B
+    md: Physics
+  - label: C
+    md: Journalism
+  - label: D
+    md: Science fiction
+  solution: |
+    **Idea:** **Fields Medal** — mathematics, to people **under 40**, every **4 years**. The **Abel Prize** is also for mathematics.
+- key: gsst-p-007
+  topic: gs-st-days-awards
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The Hugo Award is given for:
+  options:
+  - label: A
+    md: Investigative journalism
+  - label: B
+    md: Computer science
+  - label: C
+    md: Fiction in English from any country
+  - label: D
+    md: Science-fiction writing
+    correct: true
+  solution: |
+    **Idea:** **Hugo** — science fiction. **Turing Award** — computer science. **Booker** — fiction in English. **Pulitzer** — journalism (USA).
+- key: gsst-p-008
+  topic: gs-st-days-awards
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Who among these never won the Nobel Prize for Literature?
+  options:
+  - label: A
+    md: Winston Churchill
+  - label: B
+    md: Ernest Hemingway
+  - label: C
+    md: Leo Tolstoy
+    correct: true
+  - label: D
+    md: Rabindranath Tagore
+  solution: |
+    **Idea:** **Tolstoy** was nominated but **never won**. Tagore (1913), Churchill (1953), Hemingway (1954) did.
+- key: gsst-p-009
+  topic: gs-st-days-awards
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Which award is called 'Asia's Nobel Prize'?
+  options:
+  - label: A
+    md: Gandhi Peace Prize
+  - label: B
+    md: Ramon Magsaysay Award
+    correct: true
+  - label: C
+    md: Fukuoka Prize
+  - label: D
+    md: Bharat Ratna
+  solution: |
+    **Idea:** the **Ramon Magsaysay Award** (Philippines) honours public service, leadership and governance in Asia.
+- key: gsst-p-010
+  topic: gs-st-days-awards
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The original Constitution of India had:
+  options:
+  - label: A
+    md: 395 articles, 22 parts and 8 schedules
+    correct: true
+  - label: B
+    md: 448 articles, 25 parts and 12 schedules
+  - label: C
+    md: 395 articles, 25 parts and 12 schedules
+  - label: D
+    md: 370 articles, 22 parts and 8 schedules
+  solution: |
+    **Idea:** at the start: **395 articles, 22 parts, 8 schedules**. Today there are about 470 articles and **12 schedules**.
+- key: gsst-p-011
+  topic: gs-st-days-awards
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The UN Sustainable Development Goals (2015) have:
+  options:
+  - label: A
+    md: 8 goals and 21 targets
+  - label: B
+    md: 17 goals and 186 targets
+  - label: C
+    md: 15 goals and 169 targets
+  - label: D
+    md: 17 goals and 169 targets
+    correct: true
+  solution: |
+    **Idea:** **17 goals, 169 targets**, for **Agenda 2030**. The older **Millennium Development Goals** (2000) had **8 goals**.
+- key: gsst-p-012
+  topic: gs-st-days-awards
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Which of these countries is NOT a member of BRICS?
+  options:
+  - label: A
+    md: Ethiopia
+  - label: B
+    md: Iran
+  - label: C
+    md: Türkiye
+    correct: true
+  - label: D
+    md: Indonesia
+  solution: |
+    **Idea:** BRICS = Brazil, Russia, India, China, South Africa, plus **Egypt, Ethiopia, Iran, UAE** (2024) and **Indonesia** (January 2025). **Türkiye** has applied but is **not a member**.
+- key: gsst-p-013
+  topic: gs-st-days-awards
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    In 'ChatGPT', GPT stands for:
+  options:
+  - label: A
+    md: Global Pre-trained Translator
+  - label: B
+    md: Generative Pre-trained Transformer
+    correct: true
+  - label: C
+    md: General Purpose Technology
+  - label: D
+    md: Generative Programmed Text
+  solution: |
+    **Idea:** **Generative Pre-trained Transformer**. APGCL asked this in 2023.
+- key: gsst-p-014
+  topic: gs-st-science
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The part of the Sun that we see in daylight is the:
+  options:
+  - label: A
+    md: Photosphere
+    correct: true
+  - label: B
+    md: Corona
+  - label: C
+    md: Chromosphere
+  - label: D
+    md: Core
+  solution: |
+    **Idea:** we see the **photosphere**. The **corona** shows only in a **total solar eclipse**.
+- key: gsst-p-015
+  topic: gs-st-science
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Which COVID-19 vaccine is an mRNA vaccine?
+  options:
+  - label: A
+    md: Covishield
+  - label: B
+    md: Covaxin
+  - label: C
+    md: Sputnik V
+  - label: D
+    md: Moderna
+    correct: true
+  solution: |
+    **Idea:** mRNA vaccines: **Pfizer-BioNTech** and **Moderna**. Covishield and Sputnik V use a **viral vector**; Covaxin uses **inactivated virus**.
+- key: gsst-p-016
+  topic: gs-st-science
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    In 2023 the Geological Survey of India found lithium (inferred 5.9 million tonnes) at:
+  options:
+  - label: A
+    md: Kolar, Karnataka
+  - label: B
+    md: Singhbhum, Jharkhand
+  - label: C
+    md: Salal-Haimana, Reasi, Jammu and Kashmir
+    correct: true
+  - label: D
+    md: Degana, Rajasthan
+  solution: |
+    **Idea:** GSI's find is at **Reasi (J&K)**, February 2023. Degana (Rajasthan) was in the news, but GSI called those reports **baseless**.
+- key: gsst-p-017
+  topic: gs-st-science
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Which was the first Indian city with 24×7 drink-from-tap water?
+  options:
+  - label: A
+    md: Bhubaneswar
+  - label: B
+    md: Puri
+    correct: true
+  - label: C
+    md: Indore
+  - label: D
+    md: Surat
+  solution: |
+    **Idea:** **Puri** (Odisha), under the **Drink from Tap** mission.
+- key: gsst-p-018
+  topic: gs-st-science
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    23 August is now National Space Day because on that day in 2023:
+  options:
+  - label: A
+    md: Chandrayaan-3 landed near the Moon's south pole
+    correct: true
+  - label: B
+    md: Aditya-L1 was launched
+  - label: C
+    md: Gaganyaan's first test flight flew
+  - label: D
+    md: Mangalyaan reached Mars
+  solution: |
+    **Idea:** **Chandrayaan-3**'s Vikram lander touched down near the **lunar south pole** on **23 August 2023**.
+- key: gsst-p-019
+  topic: gs-st-science
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Operation Kaveri (2023) evacuated Indians from:
+  options:
+  - label: A
+    md: Ukraine
+  - label: B
+    md: Israel
+  - label: C
+    md: Yemen
+  - label: D
+    md: Sudan
+    correct: true
+  solution: |
+    **Idea:** **Kaveri** — Sudan (2023). **Ganga** — Ukraine (2022). **Ajay** — Israel (2023). **Dost** — help to Türkiye and Syria after earthquakes.
+- key: gsst-p-020
+  topic: gs-st-science
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Operation Sindoor (May 2025) was:
+  options:
+  - label: A
+    md: Flood relief in Assam
+  - label: B
+    md: Help to Myanmar after an earthquake
+  - label: C
+    md: India's strikes on terror camps in Pakistan and PoK after the Pahalgam attack
+    correct: true
+  - label: D
+    md: The evacuation of Indians from Iran
+  solution: |
+    **Idea:** **Operation Sindoor**, May 2025, after the **Pahalgam** terror attack.
+- key: gsst-p-021
+  topic: gs-st-science
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    What is the capital of Turkmenistan?
+  options:
+  - label: A
+    md: Dushanbe
+  - label: B
+    md: Ashgabat
+    correct: true
+  - label: C
+    md: Tashkent
+  - label: D
+    md: Bishkek
+  solution: |
+    **Idea:** Kazakhstan — **Astana**; Uzbekistan — **Tashkent**; Turkmenistan — **Ashgabat**; Kyrgyzstan — **Bishkek**; Tajikistan — **Dushanbe**; Azerbaijan — **Baku**.
+- key: gsst-p-022
+  topic: gs-st-science
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    What is the capital of Myanmar?
+  options:
+  - label: A
+    md: Naypyidaw
+    correct: true
+  - label: B
+    md: Yangon
+  - label: C
+    md: Mandalay
+  - label: D
+    md: Thimphu
+  solution: |
+    **Idea:** **Naypyidaw** since 2006. **Yangon** (Rangoon) is the old capital. Thimphu is Bhutan's capital.
+- key: gsst-p-023
+  topic: gs-st-science
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Who is known as 'the father of the atomic bomb' and quoted the Bhagavad Gita after the first test?
+  options:
+  - label: A
+    md: Albert Einstein
+  - label: B
+    md: Enrico Fermi
+  - label: C
+    md: Niels Bohr
+  - label: D
+    md: J. Robert Oppenheimer
+    correct: true
+  solution: |
+    **Idea:** **Oppenheimer** led the **Manhattan Project** and recalled the Gita: "Now I am become Death, the destroyer of worlds."
+- key: gsst-p-024
+  topic: gs-st-science
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Which Assamese boxer won an Olympic bronze medal (Tokyo 2020)?
+  options:
+  - label: A
+    md: Shiva Thapa
+  - label: B
+    md: Ashmita Chaliha
+  - label: C
+    md: Lovlina Borgohain
+    correct: true
+  - label: D
+    md: Hima Das
+  solution: |
+    **Idea:** **Lovlina Borgohain** (welterweight bronze). **Hima Das** is the 'Dhing Express' (athletics); Shiva Thapa is also a boxer; Ashmita Chaliha plays badminton.
+- key: gsst-p-025
+  topic: gs-st-science
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    India's annual cultural festival SARANG is held in:
+  options:
+  - label: A
+    md: Indonesia
+  - label: B
+    md: South Korea
+    correct: true
+  - label: C
+    md: Japan
+  - label: D
+    md: Russia
+  solution: |
+    **Idea:** **SARANG** ('love' in Korean) — the Festival of India in **South Korea**.
+- key: gsst-p-026
+  topic: gs-st-books
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Who wrote the Arthashastra?
+  options:
+  - label: A
+    md: Kautilya
+    correct: true
+  - label: B
+    md: Megasthenes
+  - label: C
+    md: Banabhatta
+  - label: D
+    md: Kalhana
+  solution: |
+    **Idea:** **Kautilya** (Chanakya), Mauryan statecraft. **Megasthenes** wrote *Indica*; **Banabhatta** *Harshacharita*; **Kalhana** *Rajatarangini*.
+- key: gsst-p-027
+  topic: gs-st-books
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Rajatarangini, a 12th-century history of Kashmir, was written by:
+  options:
+  - label: A
+    md: Jayadeva
+  - label: B
+    md: Al-Biruni
+  - label: C
+    md: Vishakhadatta
+  - label: D
+    md: Kalhana
+    correct: true
+  solution: |
+    **Idea:** **Kalhana**. Jayadeva wrote *Gita Govinda*; Al-Biruni *Kitab-ul-Hind*; Vishakhadatta *Mudrarakshasa*.
+- key: gsst-p-028
+  topic: gs-st-books
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Which book is Babur's own memoir?
+  options:
+  - label: A
+    md: Ain-i-Akbari
+  - label: B
+    md: Humayun-nama
+  - label: C
+    md: Baburnama (Tuzuk-i-Baburi)
+    correct: true
+  - label: D
+    md: Akbarnama
+  solution: |
+    **Idea:** **Babur** wrote the *Baburnama* in **Turkish**. *Akbarnama* and *Ain-i-Akbari* are by **Abul Fazl**.
+- key: gsst-p-029
+  topic: gs-st-books
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    'Vande Mataram' first appeared in which novel?
+  options:
+  - label: A
+    md: Godan
+  - label: B
+    md: Anandamath
+    correct: true
+  - label: C
+    md: Devdas
+  - label: D
+    md: Gitanjali
+  solution: |
+    **Idea:** *Anandamath* by **Bankim Chandra Chattopadhyay**. *Devdas* is by **Sarat** Chandra Chattopadhyay.
+- key: gsst-p-030
+  topic: gs-st-books
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    'Poverty and Un-British Rule in India', which set out the drain theory, was written by:
+  options:
+  - label: A
+    md: Dadabhai Naoroji
+    correct: true
+  - label: B
+    md: R. C. Dutt
+  - label: C
+    md: Bal Gangadhar Tilak
+  - label: D
+    md: Gopal Krishna Gokhale
+  solution: |
+    **Idea:** **Dadabhai Naoroji**, the 'Grand Old Man of India'. (R. C. Dutt wrote *The Economic History of India*, also on the drain.)
+- key: gsst-p-031
+  topic: gs-st-books
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    'India Wins Freedom' is the autobiography of:
+  options:
+  - label: A
+    md: Jawaharlal Nehru
+  - label: B
+    md: Sardar Patel
+  - label: C
+    md: Rajendra Prasad
+  - label: D
+    md: Maulana Abul Kalam Azad
+    correct: true
+  solution: |
+    **Idea:** **Maulana Azad**. Nehru wrote *The Discovery of India* and *Glimpses of World History*.
+- key: gsst-p-032
+  topic: gs-st-books
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Which book won the International Booker Prize 2025?
+  options:
+  - label: A
+    md: The God of Small Things by Arundhati Roy
+  - label: B
+    md: The White Tiger by Aravind Adiga
+  - label: C
+    md: Heart Lamp by Banu Mushtaq
+    correct: true
+  - label: D
+    md: Tomb of Sand by Geetanjali Shree
+  solution: |
+    **Idea:** *Heart Lamp* (Kannada stories), translated by **Deepa Bhasthi**. *Tomb of Sand* won the International Booker in **2022**.
+- key: gsst-p-033
+  topic: gs-st-books
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Which pair is correctly matched?
+  options:
+  - label: A
+    md: The Guide — Khushwant Singh
+  - label: B
+    md: The Inheritance of Loss — Kiran Desai
+    correct: true
+  - label: C
+    md: Midnight's Children — Vikram Seth
+  - label: D
+    md: A Suitable Boy — Salman Rushdie
+  solution: |
+    **Idea:** *The Inheritance of Loss* — **Kiran Desai** (Booker 2006). *Midnight's Children* — Rushdie; *A Suitable Boy* — Vikram Seth; *The Guide* — R. K. Narayan.
+- key: gsst-p-034
+  topic: gs-st-books
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Kirtan Ghosha was written by:
+  options:
+  - label: A
+    md: Srimanta Sankardeva
+    correct: true
+  - label: B
+    md: Madhavdeva
+  - label: C
+    md: Lakshminath Bezbaroa
+  - label: D
+    md: Jyoti Prasad Agarwala
+  solution: |
+    **Idea:** **Sankardeva** wrote *Kirtan Ghosha*; his disciple **Madhavdeva** wrote *Nam Ghosha*.
+- key: gsst-p-035
+  topic: gs-st-books
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Which Assamese writer won the Jnanpith Award in 1979 for 'Mrityunjay'?
+  options:
+  - label: A
+    md: Mamoni Raisom Goswami
+  - label: B
+    md: Nilmani Phookan
+  - label: C
+    md: Homen Borgohain
+  - label: D
+    md: Birendra Kumar Bhattacharya
+    correct: true
+  solution: |
+    **Idea:** **Birendra Kumar Bhattacharya** (1979). The other Assamese winners: **Mamoni Raisom Goswami** (2000) and **Nilmani Phookan** (2021).
+- key: gsst-p-036
+  topic: gs-st-books
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Which statement is correct?
+  options:
+  - label: A
+    md: Leo Tolstoy won the Nobel Prize for War and Peace
+  - label: B
+    md: Gitanjali was written by Sarojini Naidu
+  - label: C
+    md: The Bible is the best-selling book of all time
+    correct: true
+  - label: D
+    md: The Lord of the Rings is the best-selling book series
+  solution: |
+    **Idea:** **Bible** — best-selling book; **Harry Potter** — best-selling series. Tolstoy never won a Nobel; *Gitanjali* is Tagore's.
+- key: gsst-p-037
+  topic: gs-st-books
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Who was the first Chief Election Commissioner of India?
+  options:
+  - label: A
+    md: B. N. Rau
+  - label: B
+    md: Sukumar Sen
+    correct: true
+  - label: C
+    md: T. N. Seshan
+  - label: D
+    md: S. Radhakrishnan
+  solution: |
+    **Idea:** **Sukumar Sen** ran the first general election (1951-52). **T. N. Seshan** is famous for reforms in the 1990s.
+- key: gsst-p-038
+  topic: gs-st-books
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Who was the first woman Chief Minister in India?
+  options:
+  - label: A
+    md: Sucheta Kripalani
+    correct: true
+  - label: B
+    md: Sarojini Naidu
+  - label: C
+    md: Indira Gandhi
+  - label: D
+    md: Nandini Satpathy
+  solution: |
+    **Idea:** **Sucheta Kripalani** (Uttar Pradesh, 1963). **Sarojini Naidu** was the first woman **Governor** (also UP).
+- key: gsst-p-039
+  topic: gs-st-books
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Who was the first Indian to go to the International Space Station?
+  options:
+  - label: A
+    md: Rakesh Sharma
+  - label: B
+    md: Kalpana Chawla
+  - label: C
+    md: Sunita Williams
+  - label: D
+    md: Shubhanshu Shukla
+    correct: true
+  solution: |
+    **Idea:** **Shubhanshu Shukla**, on **Axiom-4** in 2025. **Rakesh Sharma** was the first Indian in space (1984), on a Soviet craft, before the ISS existed.
+- key: gsst-p-040
+  topic: gs-st-books
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Who was the first Indian to win an individual Olympic gold medal?
+  options:
+  - label: A
+    md: Milkha Singh
+  - label: B
+    md: K. D. Jadhav
+  - label: C
+    md: Abhinav Bindra
+    correct: true
+  - label: D
+    md: Neeraj Chopra
+  solution: |
+    **Idea:** **Abhinav Bindra**, 10 m air rifle, **Beijing 2008**. Neeraj Chopra's gold came in 2021 (javelin).
+- key: gsst-p-041
+  topic: gs-st-books
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Who was the first Assamese to receive the Bharat Ratna?
+  options:
+  - label: A
+    md: Tarun Gogoi
+  - label: B
+    md: Gopinath Bordoloi
+    correct: true
+  - label: C
+    md: Bhupen Hazarika
+  - label: D
+    md: Lachit Barphukan
+  solution: |
+    **Idea:** **Gopinath Bordoloi**, 1999 (posthumous). **Bhupen Hazarika** got it in 2019.
+- key: gsst-p-042
+  topic: gs-st-books
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Who is called the 'Iron Man of India'?
+  options:
+  - label: A
+    md: Sardar Vallabhbhai Patel
+    correct: true
+  - label: B
+    md: Bal Gangadhar Tilak
+  - label: C
+    md: Subhas Chandra Bose
+  - label: D
+    md: Lal Bahadur Shastri
+  solution: |
+    **Idea:** **Sardar Patel**, who joined the princely states to India.
+- key: gsst-p-043
+  topic: gs-st-books
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Match the nickname with the person: 'Sudhakantha'
+  options:
+  - label: A
+    md: Gopinath Bordoloi
+  - label: B
+    md: Jyoti Prasad Agarwala
+  - label: C
+    md: Bishnu Prasad Rabha
+  - label: D
+    md: Bhupen Hazarika
+    correct: true
+  solution: |
+    **Idea:** **Sudhakantha** — **Bhupen Hazarika**. **Lokapriya** — **Gopinath Bordoloi**. Jyoti Prasad is **Rupkonwar**; Bishnu Rabha is **Kalaguru**.
+- key: gsst-p-044
+  topic: gs-st-books
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    'Frontier Gandhi' was:
+  options:
+  - label: A
+    md: Dr Zakir Husain
+  - label: B
+    md: Abdul Qayyum Khan
+  - label: C
+    md: Khan Abdul Ghaffar Khan
+    correct: true
+  - label: D
+    md: Maulana Azad
+  solution: |
+    **Idea:** **Khan Abdul Ghaffar Khan** of the North-West Frontier, who led the **Khudai Khidmatgar**.
+- key: gsst-p-045
+  topic: gs-st-inventions
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Who invented the telephone?
+  options:
+  - label: A
+    md: Samuel Morse
+  - label: B
+    md: Alexander Graham Bell
+    correct: true
+  - label: C
+    md: Thomas Edison
+  - label: D
+    md: Guglielmo Marconi
+  solution: |
+    **Idea:** **Bell**, 1876. Edison — practical bulb; Marconi — radio; Morse — telegraph code.
+- key: gsst-p-046
+  topic: gs-st-inventions
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The AC induction motor was invented by:
+  options:
+  - label: A
+    md: Nikola Tesla
+    correct: true
+  - label: B
+    md: Michael Faraday
+  - label: C
+    md: Thomas Edison
+  - label: D
+    md: James Watt
+  solution: |
+    **Idea:** **Tesla**, 1888. **Faraday** found electromagnetic induction and built the first dynamo (1831).
+- key: gsst-p-047
+  topic: gs-st-inventions
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Which Indian scientist invented the crescograph?
+  options:
+  - label: A
+    md: C. V. Raman
+  - label: B
+    md: S. N. Bose
+  - label: C
+    md: Meghnad Saha
+  - label: D
+    md: J. C. Bose
+    correct: true
+  solution: |
+    **Idea:** **Jagadish Chandra Bose**; the crescograph measures **plant growth**. He also worked on **radio waves** in the 1890s.
+- key: gsst-p-048
+  topic: gs-st-inventions
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The transistor was invented in 1947 by:
+  options:
+  - label: A
+    md: The Wright brothers
+  - label: B
+    md: Kilby and Noyce
+  - label: C
+    md: Bardeen, Brattain and Shockley
+    correct: true
+  - label: D
+    md: Watson and Crick
+  solution: |
+    **Idea:** **Bardeen, Brattain and Shockley** at Bell Labs (Nobel 1956). **Kilby and Noyce** made the integrated circuit.
+- key: gsst-p-049
+  topic: gs-st-inventions
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Who invented the World Wide Web?
+  options:
+  - label: A
+    md: Bill Gates
+  - label: B
+    md: Tim Berners-Lee
+    correct: true
+  - label: C
+    md: Vint Cerf
+  - label: D
+    md: Charles Babbage
+  solution: |
+    **Idea:** **Tim Berners-Lee**, 1989, at CERN. **Vint Cerf** co-designed **TCP/IP** (the internet's rules).
+- key: gsst-p-050
+  topic: gs-st-inventions
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The neutron was discovered by:
+  options:
+  - label: A
+    md: James Chadwick
+    correct: true
+  - label: B
+    md: J. J. Thomson
+  - label: C
+    md: Ernest Rutherford
+  - label: D
+    md: Niels Bohr
+  solution: |
+    **Idea:** **Chadwick**, 1932. Electron — **J. J. Thomson** (1897). Nucleus and proton — **Rutherford**.
+- key: gsst-p-051
+  topic: gs-st-inventions
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    X-rays were discovered by:
+  options:
+  - label: A
+    md: Henri Becquerel
+  - label: B
+    md: Marie Curie
+  - label: C
+    md: Max Planck
+  - label: D
+    md: Wilhelm Röntgen
+    correct: true
+  solution: |
+    **Idea:** **Röntgen**, 1895 (first Nobel in Physics, 1901). **Becquerel** found radioactivity.
+- key: gsst-p-052
+  topic: gs-st-inventions
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Penicillin was discovered by:
+  options:
+  - label: A
+    md: Edward Jenner
+  - label: B
+    md: Robert Koch
+  - label: C
+    md: Alexander Fleming
+    correct: true
+  - label: D
+    md: Louis Pasteur
+  solution: |
+    **Idea:** **Fleming**, 1928. **Jenner** — smallpox vaccine; **Pasteur** — rabies vaccine and pasteurisation.
+- key: gsst-p-053
+  topic: gs-st-inventions
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Blood groups were discovered by:
+  options:
+  - label: A
+    md: Gregor Mendel
+  - label: B
+    md: Karl Landsteiner
+    correct: true
+  - label: C
+    md: William Harvey
+  - label: D
+    md: Robert Hooke
+  solution: |
+    **Idea:** **Landsteiner** (A, B, O). **Harvey** described blood circulation; **Hooke** named the cell.
+- key: gsst-p-054
+  topic: gs-st-inventions
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    A hygrometer measures:
+  options:
+  - label: A
+    md: Humidity
+    correct: true
+  - label: B
+    md: Density of liquids
+  - label: C
+    md: Wind speed
+  - label: D
+    md: Very high temperatures
+  solution: |
+    **Idea:** **hygro**meter — humidity. **Hydro**meter — liquid density. **Anemo**meter — wind speed. **Pyro**meter — high temperature.
+- key: gsst-p-055
+  topic: gs-st-inventions
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    A lactometer tests milk by measuring its:
+  options:
+  - label: A
+    md: Fat content
+  - label: B
+    md: Acidity
+  - label: C
+    md: Temperature
+  - label: D
+    md: Density
+    correct: true
+  solution: |
+    **Idea:** the lactometer reads **density**, so it shows added water, but it **cannot** tell the fat content.
+- key: gsst-p-056
+  topic: gs-st-inventions
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Which instrument measures the rotation speed (rpm) of a shaft?
+  options:
+  - label: A
+    md: Ondometer
+  - label: B
+    md: Altimeter
+  - label: C
+    md: Tachometer
+    correct: true
+  - label: D
+    md: Odometer
+  solution: |
+    **Idea:** **tachometer** — rpm. **Odometer** — distance. **Ondometer** — frequency of electromagnetic waves. **Altimeter** — height.
+- key: gsst-p-057
+  topic: gs-st-inventions
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    A sphygmomanometer measures:
+  options:
+  - label: A
+    md: Blood sugar
+  - label: B
+    md: Blood pressure
+    correct: true
+  - label: C
+    md: Hearing
+  - label: D
+    md: Heartbeat sounds
+  solution: |
+    **Idea:** **blood pressure**. An **audiometer** tests hearing; a **stethoscope** lets you hear the heart.
+- key: gsst-p-058
+  topic: gs-st-inventions
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Which is NOT one of the seven SI base units?
+  options:
+  - label: A
+    md: Volt
+    correct: true
+  - label: B
+    md: Candela
+  - label: C
+    md: Mole
+  - label: D
+    md: Ampere
+  solution: |
+    **Idea:** the 7 base units: metre, kilogram, second, **ampere**, kelvin, **mole**, **candela**. The **volt** is a **derived** unit.
+- key: gsst-p-059
+  topic: gs-st-inventions
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    1 tesla is equal to:
+  options:
+  - label: A
+    md: 1 weber per metre
+  - label: B
+    md: 1 henry per ampere
+  - label: C
+    md: 1 joule per coulomb
+  - label: D
+    md: 1 weber per square metre
+    correct: true
+  solution: |
+    **Idea:** tesla = flux density = **Wb/m²**. (1 J/C is a **volt**.)
+- key: gsst-p-060
+  topic: gs-st-inventions
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    A light-year is a unit of:
+  options:
+  - label: A
+    md: Speed
+  - label: B
+    md: Brightness
+  - label: C
+    md: Distance
+    correct: true
+  - label: D
+    md: Time
+  solution: |
+    **Idea:** the **distance** light travels in one year, about **9.46 × 10¹⁵ m**.
+- key: gsst-p-061
+  topic: gs-st-inventions
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    One nautical mile is equal to:
+  options:
+  - label: A
+    md: 1,760 metres
+  - label: B
+    md: 1,852 metres
+    correct: true
+  - label: C
+    md: 1,609 metres
+  - label: D
+    md: 1,000 metres
+  solution: |
+    **Idea:** **1,852 m**. A land (statute) mile is about **1,609 m**; 1,760 is the number of **yards** in a mile.
+- key: gsst-p-062
+  topic: gs-st-inventions
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Who is known as the father of India's space programme?
+  options:
+  - label: A
+    md: Vikram Sarabhai
+    correct: true
+  - label: B
+    md: Homi J. Bhabha
+  - label: C
+    md: A. P. J. Abdul Kalam
+  - label: D
+    md: Satish Dhawan
+  solution: |
+    **Idea:** **Vikram Sarabhai** set up ISRO's beginnings. **Homi Bhabha** — nuclear programme.
+- key: gsst-p-063
+  topic: gs-st-inventions
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Who is called the father of the White Revolution (Operation Flood)?
+  options:
+  - label: A
+    md: M. S. Swaminathan
+  - label: B
+    md: Norman Borlaug
+  - label: C
+    md: Tribhuvandas Patel
+  - label: D
+    md: Verghese Kurien
+    correct: true
+  solution: |
+    **Idea:** **Verghese Kurien** (Amul). **M. S. Swaminathan** — Green Revolution in India.
+- key: gsst-p-064
+  topic: gs-st-culture
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Sattriya, a classical dance, belongs to:
+  options:
+  - label: A
+    md: Odisha
+  - label: B
+    md: Kerala
+  - label: C
+    md: Assam
+    correct: true
+  - label: D
+    md: Manipur
+  solution: |
+    **Idea:** **Sattriya** of **Assam**, started by **Sankardeva**, recognised as classical in **2000**.
+- key: gsst-p-065
+  topic: gs-st-culture
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Which state has two classical dance forms recognised by the Sangeet Natak Akademi?
+  options:
+  - label: A
+    md: Assam
+  - label: B
+    md: Kerala
+    correct: true
+  - label: C
+    md: Tamil Nadu
+  - label: D
+    md: Odisha
+  solution: |
+    **Idea:** **Kerala** — **Kathakali** and **Mohiniyattam**.
+- key: gsst-p-066
+  topic: gs-st-culture
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    How many classical dances does the Sangeet Natak Akademi recognise?
+  options:
+  - label: A
+    md: '8'
+    correct: true
+  - label: B
+    md: '6'
+  - label: C
+    md: '7'
+  - label: D
+    md: '10'
+  solution: |
+    **Idea:** **8**. The Ministry of Culture also counts **Chhau**, which makes **9**.
+- key: gsst-p-067
+  topic: gs-st-culture
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Kuchipudi is the classical dance of:
+  options:
+  - label: A
+    md: Karnataka
+  - label: B
+    md: Tamil Nadu
+  - label: C
+    md: Odisha
+  - label: D
+    md: Andhra Pradesh
+    correct: true
+  solution: |
+    **Idea:** **Kuchipudi** — Andhra Pradesh. Bharatanatyam — Tamil Nadu; Odissi — Odisha.
+- key: gsst-p-068
+  topic: gs-st-culture
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Bhaona, the traditional theatre form, belongs to:
+  options:
+  - label: A
+    md: Goa
+  - label: B
+    md: Tamil Nadu
+  - label: C
+    md: Assam
+    correct: true
+  - label: D
+    md: West Bengal
+  solution: |
+    **Idea:** **Bhaona** — the staging of Sankardeva's **Ankiya Naat**. Jatra — West Bengal; Dashavatar — Goa; Therukoothu — Tamil Nadu.
+- key: gsst-p-069
+  topic: gs-st-culture
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Match: Yakshagana is the folk theatre of:
+  options:
+  - label: A
+    md: Uttar Pradesh
+  - label: B
+    md: Karnataka
+    correct: true
+  - label: C
+    md: Maharashtra
+  - label: D
+    md: Kerala
+  solution: |
+    **Idea:** **Yakshagana** — Karnataka. Tamasha — Maharashtra; Theyyam — Kerala; Nautanki — Uttar Pradesh.
+- key: gsst-p-070
+  topic: gs-st-culture
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Tamasha is a folk theatre of:
+  options:
+  - label: A
+    md: Maharashtra
+    correct: true
+  - label: B
+    md: Gujarat
+  - label: C
+    md: Haryana
+  - label: D
+    md: Rajasthan
+  solution: |
+    **Idea:** **Tamasha** — Maharashtra. Bhavai — Gujarat; Swang — Haryana.
+- key: gsst-p-071
+  topic: gs-st-culture
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Bagurumba is a folk dance of which community of Assam?
+  options:
+  - label: A
+    md: Mising
+  - label: B
+    md: Karbi
+  - label: C
+    md: Tea tribes
+  - label: D
+    md: Bodo
+    correct: true
+  solution: |
+    **Idea:** **Bagurumba** — **Bodo**. **Jhumur** — tea tribes.
+- key: gsst-p-072
+  topic: gs-st-culture
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Cheraw, the bamboo dance, is from:
+  options:
+  - label: A
+    md: Meghalaya
+  - label: B
+    md: Nagaland
+  - label: C
+    md: Mizoram
+    correct: true
+  - label: D
+    md: Tripura
+  solution: |
+    **Idea:** **Cheraw** — Mizoram. **Hojagiri** — Tripura; **Wangala** — Meghalaya (Garo).
+- key: gsst-p-073
+  topic: gs-st-culture
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    India's national motto 'Satyameva Jayate' is taken from the:
+  options:
+  - label: A
+    md: Arthashastra
+  - label: B
+    md: Mundaka Upanishad
+    correct: true
+  - label: C
+    md: Rig Veda
+  - label: D
+    md: Bhagavad Gita
+  solution: |
+    **Idea:** **Mundaka Upanishad**. The emblem itself is Ashoka's **Lion Capital at Sarnath**.
+- key: gsst-p-074
+  topic: gs-st-culture
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The national anthem was adopted by the Constituent Assembly on:
+  options:
+  - label: A
+    md: 24 January 1950
+    correct: true
+  - label: B
+    md: 26 January 1950
+  - label: C
+    md: 15 August 1947
+  - label: D
+    md: 26 November 1949
+  solution: |
+    **Idea:** **24 January 1950**, two days before the Constitution came into force. It takes about **52 seconds**.
+- key: gsst-p-075
+  topic: gs-st-culture
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    India's national aquatic animal is the:
+  options:
+  - label: A
+    md: Olive ridley turtle
+  - label: B
+    md: Mahseer
+  - label: C
+    md: Dugong
+  - label: D
+    md: Ganges river dolphin
+    correct: true
+  solution: |
+    **Idea:** the **Ganges river dolphin** (in Assam it is the *xihu*). The **elephant** is the national heritage animal.
+- key: gsst-p-076
+  topic: gs-st-culture
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The state bird of Assam is the:
+  options:
+  - label: A
+    md: Bengal florican
+  - label: B
+    md: Peacock
+  - label: C
+    md: White-winged wood duck
+    correct: true
+  - label: D
+    md: Great Indian hornbill
+  solution: |
+    **Idea:** **white-winged wood duck** (*Deo hanh*). State animal: **one-horned rhino**; flower: **Kopou**; tree: **Hollong**.
+- key: gsst-p-077
+  topic: gs-st-culture
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Ustad Bismillah Khan is linked with the:
+  options:
+  - label: A
+    md: Santoor
+  - label: B
+    md: Shehnai
+    correct: true
+  - label: C
+    md: Sarod
+  - label: D
+    md: Tabla
+  solution: |
+    **Idea:** **Bismillah Khan** — shehnai (Bharat Ratna 2001). Amjad Ali Khan — sarod; Zakir Hussain — tabla; Shivkumar Sharma — santoor.
+- key: gsst-p-078
+  topic: gs-st-culture
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Pt Hariprasad Chaurasia is famous for playing the:
+  options:
+  - label: A
+    md: Flute
+    correct: true
+  - label: B
+    md: Sitar
+  - label: C
+    md: Violin
+  - label: D
+    md: Santoor
+  solution: |
+    **Idea:** **Hariprasad Chaurasia** — bansuri (flute). **Ravi Shankar** — sitar.
+- key: gsst-p-079
+  topic: gs-st-computer
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Which part of the CPU reads and interprets a program's instructions and sends control signals?
+  options:
+  - label: A
+    md: ALU
+  - label: B
+    md: Cache
+  - label: C
+    md: Register
+  - label: D
+    md: Control unit
+    correct: true
+  solution: |
+    **Idea:** the **control unit**. The **ALU** does the arithmetic and logic; registers and cache only store data.
+- key: gsst-p-080
+  topic: gs-st-computer
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Which memory loses its contents when the power is switched off?
+  options:
+  - label: A
+    md: Hard disk
+  - label: B
+    md: SSD
+  - label: C
+    md: RAM
+    correct: true
+  - label: D
+    md: ROM
+  solution: |
+    **Idea:** **RAM is volatile**. ROM, hard disks and SSDs keep their data.
+- key: gsst-p-081
+  topic: gs-st-computer
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Arrange from fastest to slowest:
+  options:
+  - label: A
+    md: Registers, RAM, cache, hard disk
+  - label: B
+    md: Registers, cache, RAM, hard disk
+    correct: true
+  - label: C
+    md: Cache, registers, RAM, hard disk
+  - label: D
+    md: RAM, cache, registers, hard disk
+  solution: |
+    **Idea:** **registers > cache > RAM > disk**. Size goes the other way.
+- key: gsst-p-082
+  topic: gs-st-computer
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    How many bits make a byte?
+  options:
+  - label: A
+    md: '8'
+    correct: true
+  - label: B
+    md: '4'
+  - label: C
+    md: '16'
+  - label: D
+    md: '2'
+  solution: |
+    **Idea:** **8 bits = 1 byte**. **4 bits = 1 nibble**.
+- key: gsst-p-083
+  topic: gs-st-computer
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    1 kilobyte (KB) in computing is:
+  options:
+  - label: A
+    md: 1,000 bytes
+  - label: B
+    md: 1,000 bits
+  - label: C
+    md: 1,024 bits
+  - label: D
+    md: 1,024 bytes
+    correct: true
+  solution: |
+    **Idea:** **2¹⁰ = 1,024 bytes**.
+- key: gsst-p-084
+  topic: gs-st-computer
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The 1's complement of 1011 is:
+  options:
+  - label: A
+    md: '1100'
+  - label: B
+    md: '1011'
+  - label: C
+    md: '0100'
+    correct: true
+  - label: D
+    md: '0101'
+  solution: |
+    **Idea:** flip every bit: 1→0, 0→1, so **1011 → 0100**. The **2's complement** adds 1: **0101**.
+- key: gsst-p-085
+  topic: gs-st-computer
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The 2's complement of a binary number is:
+  options:
+  - label: A
+    md: The number with its last bit flipped
+  - label: B
+    md: Its 1's complement plus 1
+    correct: true
+  - label: C
+    md: Its 1's complement minus 1
+  - label: D
+    md: The number shifted left by one place
+  solution: |
+    **Idea:** 2's complement = **1's complement + 1**. Computers use it to store **negative numbers**.
+- key: gsst-p-086
+  topic: gs-st-computer
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The Murray (Baudot) code used in teleprinters uses how many bits for each character?
+  options:
+  - label: A
+    md: '5'
+    correct: true
+  - label: B
+    md: '7'
+  - label: C
+    md: '8'
+  - label: D
+    md: '4'
+  solution: |
+    **Idea:** **5 bits**. **ASCII** uses **7 bits** (128 characters).
+- key: gsst-p-087
+  topic: gs-st-computer
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    In which code does only one bit change between two neighbouring values?
+  options:
+  - label: A
+    md: BCD
+  - label: B
+    md: ASCII
+  - label: C
+    md: Excess-3 code
+  - label: D
+    md: Gray code
+    correct: true
+  solution: |
+    **Idea:** **Gray code**; used in rotary encoders so a reading is never badly wrong. **BCD** writes each decimal digit in 4 bits.
+- key: gsst-p-088
+  topic: gs-st-computer
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The unit of data at the data link layer is called a:
+  options:
+  - label: A
+    md: Segment
+  - label: B
+    md: Bit
+  - label: C
+    md: Frame
+    correct: true
+  - label: D
+    md: Packet
+  solution: |
+    **Idea:** data link layer — **frame**; network layer — **packet**; transport layer — **segment**; physical layer — **bit**.
+- key: gsst-p-089
+  topic: gs-st-computer
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    How many layers does the OSI model have?
+  options:
+  - label: A
+    md: '6'
+  - label: B
+    md: '7'
+    correct: true
+  - label: C
+    md: '4'
+  - label: D
+    md: '5'
+  solution: |
+    **Idea:** **7**: physical, data link, network, transport, session, presentation, application. (TCP/IP is usually drawn with 4.)
+- key: gsst-p-090
+  topic: gs-st-computer
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    An IPv6 address is how many bits long?
+  options:
+  - label: A
+    md: '128'
+    correct: true
+  - label: B
+    md: '32'
+  - label: C
+    md: '64'
+  - label: D
+    md: '256'
+  solution: |
+    **Idea:** **IPv6 = 128 bits**; **IPv4 = 32 bits**.
+- key: gsst-p-091
+  topic: gs-st-computer
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    A device that turns digital signals into analog signals and back is a:
+  options:
+  - label: A
+    md: Router
+  - label: B
+    md: Switch
+  - label: C
+    md: Repeater
+  - label: D
+    md: Modem
+    correct: true
+  solution: |
+    **Idea:** **mo**dulator–**dem**odulator. A **router** joins networks; a **switch** joins devices in one network.
+- key: gsst-p-092
+  topic: gs-st-computer
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    What does DNS do?
+  options:
+  - label: A
+    md: Encrypts web pages
+  - label: B
+    md: Assigns MAC addresses to network cards
+  - label: C
+    md: Turns website names into IP addresses
+    correct: true
+  - label: D
+    md: Sends email
+  solution: |
+    **Idea:** **DNS** (Domain Name System) looks up the IP address for a name. **SMTP** sends email; **HTTPS** encrypts web pages.
+- key: gsst-p-093
+  topic: gs-st-computer
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    A special value placed at the end of data to show that the input is over (for example, −1) is called a:
+  options:
+  - label: A
+    md: Parity bit
+  - label: B
+    md: Sentinel
+    correct: true
+  - label: C
+    md: Flag
+  - label: D
+    md: Pointer
+  solution: |
+    **Idea:** a **sentinel** marks an important state, such as the end of the data. A **flag** is a bit set when some condition happens.
+- key: gsst-p-094
+  topic: gs-st-computer
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Which picture method records and analyses how data moves through an existing or planned system?
+  options:
+  - label: A
+    md: Data flow diagram
+    correct: true
+  - label: B
+    md: Flowchart
+  - label: C
+    md: Gantt chart
+  - label: D
+    md: Pie chart
+  solution: |
+    **Idea:** a **data flow diagram (DFD)**. A **flowchart** shows the steps of one program.
+- key: gsst-p-095
+  topic: gs-st-computer
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    A program that translates the whole source program at once is a:
+  options:
+  - label: A
+    md: Interpreter
+  - label: B
+    md: Assembler
+  - label: C
+    md: Loader
+  - label: D
+    md: Compiler
+    correct: true
+  solution: |
+    **Idea:** **compiler** — whole program; **interpreter** — one line at a time; **assembler** — assembly language to machine code.
+- key: gsst-p-096
+  topic: gs-st-computer
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Malware that spreads by itself across a network, without attaching to a file, is a:
+  options:
+  - label: A
+    md: Trojan
+  - label: B
+    md: Spyware
+  - label: C
+    md: Worm
+    correct: true
+  - label: D
+    md: Virus
+  solution: |
+    **Idea:** a **worm** spreads on its own. A **virus** needs a host file; a **trojan** pretends to be useful software.
+- key: gsst-p-097
+  topic: gs-st-computer
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    SIM in a mobile phone stands for:
+  options:
+  - label: A
+    md: Secure Identity Module
+  - label: B
+    md: Subscriber Identity Module
+    correct: true
+  - label: C
+    md: System Information Module
+  - label: D
+    md: Subscriber Integrated Memory
+  solution: |
+    **Idea:** **Subscriber Identity Module**. APDCL asked this in 2023.
