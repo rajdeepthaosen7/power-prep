@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" viewBox="0 0 760 360">
+<circle cx="190.0" cy="150.0" r="95.0" stroke="currentColor" stroke-width="1.4" fill="none"/>
+<circle cx="190.0" cy="72.0" r="15.0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.25"/>
+<text x="190.0" y="72.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">N</text>
+<circle cx="190.0" cy="228.0" r="15.0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.25"/>
+<text x="190.0" y="228.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">S</text>
+<path d="M 186.0 34.1 A 116 116 0 1 1 169.9 35.8" stroke="#8e4ec6" stroke-width="2.2" fill="none"/>
+<line x1="161.9" y1="37.4" x2="161.1" y2="37.6" stroke="#8e4ec6" stroke-width="2.2"/><polygon points="169.9,35.8 161.9,41.6 160.2,33.7" fill="#8e4ec6"/>
+<text x="190.0" y="275.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(a) 2 poles (1 pair)</text>
+<text x="190.0" y="296.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">in one cycle, N comes back to N:</text>
+<text x="190.0" y="311.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">1 full turn per cycle</text>
+<circle cx="560.0" cy="150.0" r="95.0" stroke="currentColor" stroke-width="1.4" fill="none"/>
+<circle cx="560.0" cy="72.0" r="15.0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.25"/>
+<text x="560.0" y="72.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">N</text>
+<circle cx="638.0" cy="150.0" r="15.0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.25"/>
+<text x="638.0" y="150.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">S</text>
+<circle cx="560.0" cy="228.0" r="15.0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.25"/>
+<text x="560.0" y="228.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">N</text>
+<circle cx="482.0" cy="150.0" r="15.0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.25"/>
+<text x="482.0" y="150.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">S</text>
+<path d="M 560.0 34.0 A 116 116 0 0 1 572.1 265.4" stroke="#8e4ec6" stroke-width="2.2" fill="none"/>
+<line x1="580.1" y1="264.2" x2="581.0" y2="264.1" stroke="#8e4ec6" stroke-width="2.2"/><polygon points="572.1,265.4 580.5,260.1 581.6,268.1" fill="#8e4ec6"/>
+<text x="560.0" y="275.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(b) 4 poles (2 pairs)</text>
+<text x="560.0" y="296.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">in one cycle, N moves on to the next N:</text>
+<text x="560.0" y="311.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">only half a turn per cycle</text>
+<text x="375.0" y="345.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">turns per second = f ÷ (number of pole pairs) = f ÷ (P/2) = 2f/P,  so rpm = 60 × 2f/P = 120f/P</text>
+</svg>

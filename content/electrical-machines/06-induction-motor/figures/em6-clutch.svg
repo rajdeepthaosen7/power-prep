@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" viewBox="0 0 840 290">
+<line x1="40.0" y1="170.0" x2="250.0" y2="170.0" stroke="currentColor" stroke-width="5"/>
+<rect x="250.0" y="90.0" width="25.0" height="160.0" rx="3" stroke="#8e4ec6" stroke-width="1.6" fill="#8e4ec6" fill-opacity="0.35"/>
+<rect x="285.0" y="90.0" width="25.0" height="160.0" rx="3" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.35"/>
+<line x1="310.0" y1="170.0" x2="520.0" y2="170.0" stroke="currentColor" stroke-width="5"/>
+<path d="M 122.0 148.0 A 18 26 0 1 0 156.0 146.0" stroke="#8e4ec6" stroke-width="2" fill="none"/>
+<line x1="148.0" y1="142.0" x2="151.1" y2="143.9" stroke="#8e4ec6" stroke-width="2"/><polygon points="158.0,148.0 149.3,147.0 153.0,140.8" fill="#8e4ec6"/>
+<text x="140.0" y="120.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="600">ωs</text>
+<path d="M 402.0 148.0 A 18 26 0 1 0 436.0 146.0" stroke="#1f9d55" stroke-width="2" fill="none"/>
+<line x1="428.0" y1="142.0" x2="431.1" y2="143.9" stroke="#1f9d55" stroke-width="2"/><polygon points="438.0,148.0 429.3,147.0 433.0,140.8" fill="#1f9d55"/>
+<text x="420.0" y="120.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">ω (slower)</text>
+<path d="M 270 78 q 5 -8 0 -16 q -5 -8 0 -16" stroke="#e5484d" stroke-width="1.6" fill="none"/>
+<path d="M 280 78 q 5 -8 0 -16 q -5 -8 0 -16" stroke="#e5484d" stroke-width="1.6" fill="none"/>
+<path d="M 290 78 q 5 -8 0 -16 q -5 -8 0 -16" stroke="#e5484d" stroke-width="1.6" fill="none"/>
+<text x="280.0" y="20.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">heat = T(ωs − ω)</text>
+<text x="140.0" y="230.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">field side (air gap)</text>
+<text x="140.0" y="245.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">torque T at speed ωs</text>
+<text x="140.0" y="260.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">power in = Pg = Tωs</text>
+<text x="420.0" y="230.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">rotor side (shaft)</text>
+<text x="420.0" y="245.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">the same torque T at ω</text>
+<text x="420.0" y="260.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">power out = Pm = Tω</text>
+<text x="690.0" y="100.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A slipping clutch passes the full</text>
+<text x="690.0" y="115.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">torque, but the speed drops.</text>
+<text x="690.0" y="130.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Lost power = T(ωs − ω)</text>
+<text x="690.0" y="145.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">= T × s × ωs = s × Pg</text>
+<text x="690.0" y="160.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">In the motor this heat appears</text>
+<text x="690.0" y="175.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">in the rotor bars:</text>
+<text x="690.0" y="190.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">rotor copper loss = sPg.</text>
+</svg>

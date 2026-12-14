@@ -7,4 +7,5 @@ links:
   - chapter: electrical-machines/single-phase-transformer
   - chapter: electrical-machines/three-phase-transformers
   - chapter: electrical-machines/energy-conversion-windings
-prs: [62, 63, 64, 65, 66]
+  - chapter: electrical-machines/induction-motor
+prs: [62, 63, 64, 65, 66, 67]
