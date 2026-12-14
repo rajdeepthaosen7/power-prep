@@ -12,18 +12,33 @@ public final class BoardView {
     private BoardView() {}
 
     /** GET /api/board: everything the Board and List views need. week = this week's Monday (India time). */
-    public record Board(LocalDate today, LocalDate week, List<Card> cards, List<Label> labels, List<Milestone> milestones) {}
+    public record Board(LocalDate today, LocalDate week, List<Card> cards, List<Label> labels, List<Milestone> milestones,
+                        List<Status> statuses) {}
 
     /**
-     * One card in a column or a list row. kind: CHAPTER (a chapter's own card, moves by itself), MOCK (a "take this
+     * A status (a board column), in category order then position. category is one of the five fixed states;
+     * defaultStatus = the status a card gets when it moves into that category by itself. cards = how many cards have it.
+     */
+    public record Status(long id, String name, String color, String category, int position, boolean defaultStatus,
+                         String description, int cards) {}
+
+    /**
+     * One card in a column or a list row. milestones: the exams it counts for, soonest first; milestone is the first
+     * of them (kept for older pages). kind: CHAPTER (a chapter's own card, moves by itself), MOCK (a "take this
      * mock" card, moves to Done when the mock is finished) or null (your own card). blockedBy: numbers of open cards
      * that block this one.
      */
-    public record Card(int num, String title, String state, String priority, int weight, LocalDate iteration,
-                       int carriedOver, String milestone, LocalDate dueDate, String itemCode, String kind,
-                       List<Long> labelIds, List<Integer> blockedBy, int comments, Instant doneAt, Instant updatedAt) {}
+    public record Card(int num, String title, String state, Long status, String priority, int weight, LocalDate iteration,
+                       int carriedOver, String milestone, List<String> milestones, LocalDate dueDate, String itemCode,
+                       String kind, List<Long> labelIds, List<Integer> blockedBy, int comments, Instant doneAt,
+                       Instant updatedAt) {}
 
-    public record Label(long id, String name, String color, int openCards) {}
+    /**
+     * priority: the place of a starred label in the priority order (1 first), null when not starred. archived labels
+     * stay on their cards but are left out of the label picker. scope: the part before {@code ::}, or null.
+     */
+    public record Label(long id, String name, String color, String description, Integer priority, boolean archived,
+                        String scope, int openCards, int cards) {}
 
     /** daysLeft is negative after the exam. */
     public record Milestone(long id, String code, String title, LocalDate dueDate, long daysLeft, boolean closed,

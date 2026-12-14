@@ -23,6 +23,8 @@ public class BoardRepository {
     private static final long LOCK_BASE = 0x426F617264L << 24;
     private static final String STATE_ORDER = "ARRAY['BACKLOG','TODO','DOING','REVISING','DONE']";
     private static final String PRIORITY_ORDER = "ARRAY['URGENT','HIGH','MEDIUM','LOW']";
+    /** The name of a category's default status (params :uid and :cat). */
+    private static final String DEFAULT_NAME = "(SELECT name FROM board_status WHERE user_id = :uid AND category = :cat AND is_default)";
 
     private final JdbcClient jdbc;
 
@@ -30,12 +32,15 @@ public class BoardRepository {
 
     /** Card row with its database id, for the service. */
     record CardRow(long id, int num, String title, String bodyMd, String state, String priority, int weight,
-                   LocalDate iteration, Long milestoneId, LocalDate dueDate, String itemCode, Integer chapterId,
-                   Integer testId) {}
+                   LocalDate iteration, LocalDate dueDate, String itemCode, Integer chapterId, Integer testId,
+                   Long statusId) {}
+
+    record StatusRow(long id, String name, String color, String category, int position, boolean isDefault,
+                     String description) {}
 
     record MilestoneRow(long id, String code, String title, LocalDate dueDate, boolean closed) {}
 
-    record LabelRow(long id, String name, String color) {}
+    record LabelRow(long id, String name, String color, String description, Integer priority, boolean archived) {}
 
     record ChapterLine(long cardId, int chapterId) {}
 
@@ -57,16 +62,33 @@ public class BoardRepository {
             .param("uid", userId).param("name", name).param("color", color).query(Long.class).single();
     }
 
+    /** The five statuses every board starts with, one default per category. */
+    void insertDefaultStatuses(long userId) {
+        jdbc.sql("""
+                INSERT INTO board_status(user_id, name, color, category, position, is_default)
+                SELECT :uid, s.name, s.color, s.category, 0, TRUE
+                FROM (VALUES ('Backlog', 'gray', 'BACKLOG'), ('To do', 'blue', 'TODO'), ('Doing', 'amber', 'DOING'),
+                             ('Revising', 'purple', 'REVISING'), ('Done', 'green', 'DONE')) AS s(name, color, category)
+                ON CONFLICT DO NOTHING""")
+            .param("uid", userId).update();
+        jdbc.sql("""
+                UPDATE board_card b SET status_id = s.id FROM board_status s
+                WHERE b.user_id = :uid AND b.status_id IS NULL AND s.user_id = :uid AND s.category = b.state AND s.is_default""")
+            .param("uid", userId).update();
+    }
+
     // ---- syncing: chapter cards and cards that move by themselves ----
 
     /** Which sync steps have work to do, checked in one round trip so an up-to-date board costs one query. */
-    record Pending(boolean empty, boolean chapters, boolean studied, boolean mixed, boolean mocks, boolean carry) {}
+    record Pending(boolean empty, boolean statuses, boolean chapters, boolean studied, boolean mixed, boolean mocks,
+                   boolean carry) {}
 
     Pending pending(long userId, LocalDate week) {
         return jdbc.sql("""
                 SELECT NOT EXISTS (SELECT 1 FROM board_card WHERE user_id = :uid)
                          AND NOT EXISTS (SELECT 1 FROM board_label WHERE user_id = :uid)
                          AND NOT EXISTS (SELECT 1 FROM board_milestone WHERE user_id = :uid) AS empty,
+                       NOT EXISTS (SELECT 1 FROM board_status WHERE user_id = :uid) AS statuses,
                        EXISTS (SELECT 1 FROM chapter c
                                WHERE EXISTS (SELECT 1 FROM concept_section cs JOIN topic t ON t.id = cs.topic_id
                                              WHERE t.chapter_id = c.id AND cs.status = 'PUBLISHED')
@@ -98,13 +120,13 @@ public class BoardRepository {
                                 WHERE t.chapter_id = c.id AND cs.status = 'PUBLISHED')
                     AND NOT EXISTS (SELECT 1 FROM board_card b WHERE b.user_id = :uid AND b.chapter_id = c.id)),
                 base AS (SELECT coalesce(max(num), 0) AS n FROM board_card WHERE user_id = :uid)
-                INSERT INTO board_card(user_id, num, title, state, priority, weight, milestone_id, item_code, chapter_id)
+                INSERT INTO board_card(user_id, num, title, state, priority, weight, item_code, chapter_id, status_id)
                 SELECT :uid, base.n + row_number() OVER (ORDER BY ch.ssort, ch.sslug, ch.csort, ch.id),
                        left(CASE ch.sslug WHEN :gs THEN 'GS' WHEN :maths THEN 'Maths' ELSE ch.sname END || ': ' || ch.name, 200), 'BACKLOG',
                        CASE WHEN m.due_date = CAST(:nextDue AS date) AND m.due_date - CAST(:today AS date) BETWEEN 0 AND :high
                             THEN 'HIGH' ELSE 'MEDIUM' END,
                        CASE WHEN ch.apsc = 0 THEN 1 WHEN ch.apsc <= 2 THEN 2 WHEN ch.apsc <= 5 THEN 3 WHEN ch.apsc <= 9 THEN 4 ELSE 5 END,
-                       m.id, CASE WHEN ch.num IS NOT NULL THEN 'C' || ch.num END, ch.id
+                       CASE WHEN ch.num IS NOT NULL THEN 'C' || ch.num END, ch.id, (SELECT id FROM board_status WHERE user_id = :uid AND category = 'BACKLOG' AND is_default)
                 FROM ch CROSS JOIN base
                 LEFT JOIN board_milestone m ON m.user_id = :uid AND m.closed_at IS NULL
                      AND upper(m.code) = CASE WHEN ch.sslug = :maths THEN 'GATE' ELSE 'APGCL' END
@@ -114,6 +136,16 @@ public class BoardRepository {
             .query(Rows.of(ChapterLine.class)).list();
         if (made.isEmpty()) return 0;
         Long[] ids = made.stream().map(ChapterLine::cardId).toArray(Long[]::new);
+        // The exams each new card counts for (BoardRules.milestonesFor), where the user still has them open.
+        jdbc.sql("""
+                INSERT INTO board_card_milestone(card_id, milestone_id)
+                SELECT b.id, m.id FROM board_card b JOIN chapter c ON c.id = b.chapter_id JOIN subject s ON s.id = c.subject_id
+                JOIN board_milestone m ON m.user_id = :uid AND m.closed_at IS NULL
+                     AND upper(m.code) = ANY(CASE s.slug WHEN :maths THEN ARRAY['GATE'] WHEN :gs THEN ARRAY['APGCL']
+                                                         ELSE ARRAY['APGCL', 'BHEL', 'GATE'] END)
+                WHERE b.id = ANY(:ids)
+                ON CONFLICT DO NOTHING""")
+            .param("uid", userId).param("ids", ids).param("gs", BoardRules.GS_SLUG).param("maths", BoardRules.MATHS_SLUG).update();
         // A label for each Paper I subject (GS and Maths have their own paper labels), then the subject and paper
         // labels on each new card (if the user still has them).
         jdbc.sql("""
@@ -132,8 +164,8 @@ public class BoardRepository {
                 ON CONFLICT DO NOTHING""")
             .param("uid", userId).param("ids", ids).param("gs", BoardRules.GS_SLUG).param("maths", BoardRules.MATHS_SLUG)
             .param("p1", BoardRules.PAPER_1).param("p2", BoardRules.PAPER_2).param("mathsLabel", BoardRules.MATHS).update();
-        jdbc.sql("INSERT INTO board_event(card_id, kind, to_value, auto) SELECT unnest(:ids), 'CREATED', 'BACKLOG', TRUE")
-            .param("ids", ids).update();
+        jdbc.sql("INSERT INTO board_event(card_id, kind, to_value, auto) SELECT unnest(:ids), 'CREATED', " + DEFAULT_NAME + ", TRUE")
+            .param("ids", ids).param("uid", userId).param("cat", "BACKLOG").update();
         return made.size();
     }
 
@@ -141,16 +173,18 @@ public class BoardRepository {
     int moveStudiedChapters(long userId) {
         return jdbc.sql("""
                 WITH hit AS (
-                  SELECT b.id, b.state, greatest(coalesce(cp.studied_at, now()), b.created_at) AS at
+                  SELECT b.id, b.state, b.status_id, greatest(coalesce(cp.studied_at, now()), b.created_at) AS at
                   FROM board_card b JOIN chapter_progress cp ON cp.user_id = b.user_id AND cp.chapter_id = b.chapter_id
                   WHERE b.user_id = :uid AND NOT b.auto_studied
                   FOR UPDATE OF b),
                 upd AS (
                   UPDATE board_card b SET auto_studied = TRUE,
-                         state = CASE WHEN hit.state IN ('BACKLOG', 'TODO', 'DOING') THEN 'REVISING' ELSE b.state END
+                         state = CASE WHEN hit.state IN ('BACKLOG', 'TODO', 'DOING') THEN 'REVISING' ELSE b.state END,
+                         status_id = CASE WHEN hit.state IN ('BACKLOG', 'TODO', 'DOING') THEN (SELECT id FROM board_status WHERE user_id = :uid AND category = 'REVISING' AND is_default) ELSE b.status_id END
                   FROM hit WHERE b.id = hit.id RETURNING b.id)
                 INSERT INTO board_event(card_id, at, kind, from_value, to_value, auto, note)
-                SELECT hit.id, hit.at, 'STATE', hit.state, 'REVISING', TRUE, 'Marked studied'
+                SELECT hit.id, hit.at, 'STATUS', (SELECT name FROM board_status WHERE id = hit.status_id),
+                       (SELECT name FROM board_status WHERE user_id = :uid AND category = 'REVISING' AND is_default), TRUE, 'Marked studied'
                 FROM hit JOIN upd ON upd.id = hit.id WHERE hit.state IN ('BACKLOG', 'TODO', 'DOING')""")
             .param("uid", userId).update();
     }
@@ -159,7 +193,7 @@ public class BoardRepository {
     int moveMixedPassed(long userId) {
         return jdbc.sql("""
                 WITH hit AS (
-                  SELECT DISTINCT ON (b.id) b.id, b.state, greatest(ta.submitted_at, b.created_at) AS at,
+                  SELECT DISTINCT ON (b.id) b.id, b.state, b.status_id, greatest(ta.submitted_at, b.created_at) AS at,
                          round(ta.score / ta.max_score * 100) AS pct
                   FROM board_card b JOIN test t ON t.chapter_id = b.chapter_id AND t.variant = 'MIX'
                   JOIN test_attempt ta ON ta.test_id = t.id AND ta.user_id = b.user_id AND ta.status = 'SUBMITTED'
@@ -167,10 +201,12 @@ public class BoardRepository {
                   WHERE b.user_id = :uid AND NOT b.auto_done AND ta.score / ta.max_score * 100 >= :pct
                   ORDER BY b.id, ta.submitted_at),
                 upd AS (
-                  UPDATE board_card b SET auto_done = TRUE, state = 'DONE', done_at = coalesce(b.done_at, hit.at)
+                  UPDATE board_card b SET auto_done = TRUE, state = 'DONE', done_at = coalesce(b.done_at, hit.at),
+                         status_id = CASE WHEN hit.state <> 'DONE' THEN (SELECT id FROM board_status WHERE user_id = :uid AND category = 'DONE' AND is_default) ELSE b.status_id END
                   FROM hit WHERE b.id = hit.id RETURNING b.id)
                 INSERT INTO board_event(card_id, at, kind, from_value, to_value, auto, note)
-                SELECT hit.id, hit.at, 'STATE', hit.state, 'DONE', TRUE, 'Mixed mock ' || hit.pct || '%'
+                SELECT hit.id, hit.at, 'STATUS', (SELECT name FROM board_status WHERE id = hit.status_id),
+                       (SELECT name FROM board_status WHERE user_id = :uid AND category = 'DONE' AND is_default), TRUE, 'Mixed mock ' || hit.pct || '%'
                 FROM hit JOIN upd ON upd.id = hit.id WHERE hit.state <> 'DONE'""")
             .param("uid", userId).param("pct", BoardRules.MIXED_DONE_PCT).update();
     }
@@ -179,17 +215,19 @@ public class BoardRepository {
     int moveFinishedMocks(long userId) {
         return jdbc.sql("""
                 WITH hit AS (
-                  SELECT DISTINCT ON (b.id) b.id, b.state, ta.submitted_at AS at, trim_scale(ta.score) AS score,
+                  SELECT DISTINCT ON (b.id) b.id, b.state, b.status_id, ta.submitted_at AS at, trim_scale(ta.score) AS score,
                          trim_scale(ta.max_score) AS max_score
                   FROM board_card b JOIN test_attempt ta ON ta.test_id = b.test_id AND ta.user_id = b.user_id
                        AND ta.status = 'SUBMITTED' AND ta.submitted_at >= b.created_at
                   WHERE b.user_id = :uid AND NOT b.auto_done AND b.chapter_id IS NULL
                   ORDER BY b.id, ta.submitted_at),
                 upd AS (
-                  UPDATE board_card b SET auto_done = TRUE, state = 'DONE', done_at = coalesce(b.done_at, hit.at)
+                  UPDATE board_card b SET auto_done = TRUE, state = 'DONE', done_at = coalesce(b.done_at, hit.at),
+                         status_id = CASE WHEN hit.state <> 'DONE' THEN (SELECT id FROM board_status WHERE user_id = :uid AND category = 'DONE' AND is_default) ELSE b.status_id END
                   FROM hit WHERE b.id = hit.id RETURNING b.id)
                 INSERT INTO board_event(card_id, at, kind, from_value, to_value, auto, note)
-                SELECT hit.id, hit.at, 'STATE', hit.state, 'DONE', TRUE,
+                SELECT hit.id, hit.at, 'STATUS', (SELECT name FROM board_status WHERE id = hit.status_id),
+                       (SELECT name FROM board_status WHERE user_id = :uid AND category = 'DONE' AND is_default), TRUE,
                        'Mock finished' || CASE WHEN hit.score IS NOT NULL THEN ', score ' || hit.score || ' of ' || hit.max_score ELSE '' END
                 FROM hit JOIN upd ON upd.id = hit.id WHERE hit.state <> 'DONE'""")
             .param("uid", userId).update();
@@ -223,41 +261,51 @@ public class BoardRepository {
     }
 
     private static final String CARD_SELECT = """
-            SELECT b.num, b.title, b.state, b.priority, b.weight, b.iteration, b.carried_over, m.code AS milestone,
+            SELECT b.num, b.title, b.state, b.status_id AS status, b.priority, b.weight, b.iteration, b.carried_over,
+                   (SELECT array_agg(m.code ORDER BY m.due_date, m.id) FROM board_card_milestone cm
+                      JOIN board_milestone m ON m.id = cm.milestone_id WHERE cm.card_id = b.id) AS milestones,
                    b.due_date, b.item_code,
                    CASE WHEN b.chapter_id IS NOT NULL THEN 'CHAPTER' WHEN b.test_id IS NOT NULL THEN 'MOCK' END AS kind,
                    (SELECT array_agg(cl.label_id ORDER BY cl.label_id) FROM board_card_label cl WHERE cl.card_id = b.id) AS label_ids,
                    (SELECT array_agg(f.num ORDER BY f.num) FROM board_card_link l JOIN board_card f ON f.id = l.from_card
                      WHERE l.to_card = b.id AND l.kind = 'BLOCKS' AND f.state <> 'DONE') AS blocked_by,
                    (SELECT count(*) FROM board_comment c WHERE c.card_id = b.id) AS comments, b.done_at, b.updated_at
-            FROM board_card b LEFT JOIN board_milestone m ON m.id = b.milestone_id""";
+            FROM board_card b""";
 
     private static final RowMapper<BoardView.Card> CARD = (rs, i) -> new BoardView.Card(
-        rs.getInt("num"), rs.getString("title"), rs.getString("state"), rs.getString("priority"), rs.getInt("weight"),
-        rs.getObject("iteration", LocalDate.class), rs.getInt("carried_over"), rs.getString("milestone"),
-        rs.getObject("due_date", LocalDate.class), rs.getString("item_code"), rs.getString("kind"),
+        rs.getInt("num"), rs.getString("title"), rs.getString("state"), (Long) rs.getObject("status", Long.class),
+        rs.getString("priority"), rs.getInt("weight"),
+        rs.getObject("iteration", LocalDate.class), rs.getInt("carried_over"), first(strings(rs.getArray("milestones"))),
+        strings(rs.getArray("milestones")), rs.getObject("due_date", LocalDate.class), rs.getString("item_code"), rs.getString("kind"),
         longs(rs.getArray("label_ids")), ints(rs.getArray("blocked_by")), rs.getInt("comments"),
         instant(rs, "done_at"), instant(rs, "updated_at"));
 
     Optional<CardRow> cardRow(long userId, int num) {
         return jdbc.sql("""
-                SELECT id, num, title, body_md, state, priority, weight, iteration, milestone_id, due_date, item_code,
-                       chapter_id, test_id
+                SELECT id, num, title, body_md, state, priority, weight, iteration, due_date, item_code,
+                       chapter_id, test_id, status_id
                 FROM board_card WHERE user_id = :uid AND num = :num""")
             .param("uid", userId).param("num", num).query(Rows.of(CardRow.class)).optional();
     }
 
+    /** Starred labels first in their priority order, then the rest by name. */
     List<BoardView.Label> labels(long userId) {
         return jdbc.sql("""
-                SELECT l.id, l.name, l.color, count(b.id) FILTER (WHERE b.state <> 'DONE') AS open_cards
+                SELECT l.id, l.name, l.color, l.description, l.priority, l.archived_at IS NOT NULL AS archived,
+                       count(b.id) FILTER (WHERE b.state <> 'DONE') AS open_cards, count(b.id) AS cards
                 FROM board_label l LEFT JOIN board_card_label cl ON cl.label_id = l.id
                 LEFT JOIN board_card b ON b.id = cl.card_id
-                WHERE l.user_id = :uid GROUP BY l.id ORDER BY lower(l.name)""")
-            .param("uid", userId).query(Rows.of(BoardView.Label.class)).list();
+                WHERE l.user_id = :uid GROUP BY l.id ORDER BY l.priority NULLS LAST, lower(l.name)""")
+            .param("uid", userId).query((rs, i) -> new BoardView.Label(rs.getLong("id"), rs.getString("name"),
+                rs.getString("color"), rs.getString("description"), (Integer) rs.getObject("priority", Integer.class),
+                rs.getBoolean("archived"), BoardRules.scopeOf(rs.getString("name")), rs.getInt("open_cards"),
+                rs.getInt("cards"))).list();
     }
 
     List<LabelRow> labelRows(long userId) {
-        return jdbc.sql("SELECT id, name, color FROM board_label WHERE user_id = :uid ORDER BY lower(name)")
+        return jdbc.sql("""
+                SELECT id, name, color, description, priority, archived_at IS NOT NULL AS archived
+                FROM board_label WHERE user_id = :uid ORDER BY priority NULLS LAST, lower(name)""")
             .param("uid", userId).query(Rows.of(LabelRow.class)).list();
     }
 
@@ -276,7 +324,8 @@ public class BoardRepository {
                    m.closed_at IS NOT NULL AS closed, count(b.id) AS cards,
                    count(b.id) FILTER (WHERE b.state = 'DONE') AS done_cards, coalesce(sum(b.weight), 0) AS weight,
                    coalesce(sum(b.weight) FILTER (WHERE b.state = 'DONE'), 0) AS done_weight
-            FROM board_milestone m LEFT JOIN board_card b ON b.milestone_id = m.id""";
+            FROM board_milestone m LEFT JOIN board_card_milestone cm ON cm.milestone_id = m.id
+            LEFT JOIN board_card b ON b.id = cm.card_id""";
 
     List<MilestoneRow> milestoneRows(long userId) {
         return jdbc.sql("SELECT id, code, title, due_date, closed_at IS NOT NULL AS closed FROM board_milestone WHERE user_id = :uid ORDER BY due_date")
@@ -370,7 +419,9 @@ public class BoardRepository {
 
     /** The day (India time) the milestone's first card was made, or null when it has none. */
     LocalDate firstCardDay(long milestoneId) {
-        return jdbc.sql("SELECT min((created_at AT TIME ZONE 'Asia/Kolkata')::date) FROM board_card WHERE milestone_id = :mid")
+        return jdbc.sql("""
+                SELECT min((b.created_at AT TIME ZONE 'Asia/Kolkata')::date)
+                FROM board_card b JOIN board_card_milestone cm ON cm.card_id = b.id WHERE cm.milestone_id = :mid""")
             .param("mid", milestoneId).query(LocalDate.class).optional().orElse(null);
     }
 
@@ -387,8 +438,8 @@ public class BoardRepository {
     List<Integer> leftOn(long milestoneId, List<LocalDate> days) {
         if (days.isEmpty()) return List.of();
         return jdbc.sql("""
-                SELECT (SELECT coalesce(sum(b.weight), 0) FROM board_card b
-                        WHERE b.milestone_id = :mid AND (b.created_at AT TIME ZONE 'Asia/Kolkata')::date <= d.day
+                SELECT (SELECT coalesce(sum(b.weight), 0) FROM board_card b JOIN board_card_milestone cm ON cm.card_id = b.id
+                        WHERE cm.milestone_id = :mid AND (b.created_at AT TIME ZONE 'Asia/Kolkata')::date <= d.day
                           AND NOT (b.state = 'DONE' AND (b.done_at AT TIME ZONE 'Asia/Kolkata')::date <= d.day))::int
                 FROM unnest(CAST(:days AS date[])) WITH ORDINALITY AS d(day, i) ORDER BY d.i""")
             .param("mid", milestoneId).param("days", days.stream().map(LocalDate::toString).toArray(String[]::new)).query(Integer.class).list();
@@ -402,29 +453,30 @@ public class BoardRepository {
     }
 
     long insertCard(long userId, int num, String title, String body, String state, String priority, int weight,
-                    LocalDate iteration, Long milestoneId, LocalDate due, String itemCode, Integer testId) {
+                    LocalDate iteration, LocalDate due, String itemCode, Integer testId, Long statusId) {
         return jdbc.sql("""
-                INSERT INTO board_card(user_id, num, title, body_md, state, priority, weight, iteration, milestone_id,
-                                       due_date, item_code, test_id, done_at)
-                VALUES (:uid, :num, :title, :body, :state, :priority, :weight, :iteration, :ms, :due, :item, :test,
+                INSERT INTO board_card(user_id, num, title, body_md, state, priority, weight, iteration,
+                                       due_date, item_code, test_id, status_id, done_at)
+                VALUES (:uid, :num, :title, :body, :state, :priority, :weight, :iteration, :due, :item, :test, :status,
                         CASE WHEN :state = 'DONE' THEN now() END)
                 RETURNING id""")
             .param("uid", userId).param("num", num).param("title", title).param("body", body).param("state", state)
-            .param("priority", priority).param("weight", weight).param("iteration", iteration).param("ms", milestoneId)
-            .param("due", due).param("item", itemCode).param("test", testId).query(Long.class).single();
+            .param("priority", priority).param("weight", weight).param("iteration", iteration)
+            .param("due", due).param("item", itemCode).param("test", testId).param("status", statusId)
+            .query(Long.class).single();
     }
 
     void updateCard(CardRow c) {
         jdbc.sql("""
                 UPDATE board_card SET title = :title, body_md = :body, state = :state, priority = :priority,
-                       weight = :weight, iteration = :iteration, milestone_id = :ms, due_date = :due, item_code = :item,
-                       test_id = :test,
+                       weight = :weight, iteration = :iteration, due_date = :due, item_code = :item,
+                       test_id = :test, status_id = :status,
                        done_at = CASE WHEN :state <> 'DONE' THEN NULL WHEN state = 'DONE' THEN done_at ELSE now() END,
                        carried_over = CASE WHEN iteration IS DISTINCT FROM CAST(:iteration AS date) THEN 0 ELSE carried_over END
                 WHERE id = :id""")
             .param("id", c.id()).param("title", c.title()).param("body", c.bodyMd()).param("state", c.state())
             .param("priority", c.priority()).param("weight", c.weight()).param("iteration", c.iteration())
-            .param("ms", c.milestoneId()).param("due", c.dueDate()).param("item", c.itemCode()).param("test", c.testId())
+            .param("due", c.dueDate()).param("item", c.itemCode()).param("test", c.testId()).param("status", c.statusId())
             .update();
     }
 
@@ -441,6 +493,19 @@ public class BoardRepository {
         jdbc.sql(on ? "INSERT INTO board_card_label(card_id, label_id) VALUES (:c, :l) ON CONFLICT DO NOTHING"
                     : "DELETE FROM board_card_label WHERE card_id = :c AND label_id = :l")
             .param("c", cardId).param("l", labelId).update();
+    }
+
+    List<Long> milestoneIdsOf(long cardId) {
+        return jdbc.sql("""
+                SELECT cm.milestone_id FROM board_card_milestone cm JOIN board_milestone m ON m.id = cm.milestone_id
+                WHERE cm.card_id = :id ORDER BY m.due_date, m.id""")
+            .param("id", cardId).query(Long.class).list();
+    }
+
+    void setMilestone(long cardId, long milestoneId, boolean on) {
+        jdbc.sql(on ? "INSERT INTO board_card_milestone(card_id, milestone_id) VALUES (:c, :m) ON CONFLICT DO NOTHING"
+                    : "DELETE FROM board_card_milestone WHERE card_id = :c AND milestone_id = :m")
+            .param("c", cardId).param("m", milestoneId).update();
     }
 
     void event(long cardId, String kind, String from, String to, boolean auto, String note) {
@@ -508,7 +573,9 @@ public class BoardRepository {
     }
 
     Optional<LabelRow> labelRow(long userId, long id) {
-        return jdbc.sql("SELECT id, name, color FROM board_label WHERE user_id = :uid AND id = :id").param("uid", userId)
+        return jdbc.sql("""
+                SELECT id, name, color, description, priority, archived_at IS NOT NULL AS archived
+                FROM board_label WHERE user_id = :uid AND id = :id""").param("uid", userId)
             .param("id", id).query(Rows.of(LabelRow.class)).optional();
     }
 
@@ -517,9 +584,22 @@ public class BoardRepository {
             .param("uid", userId).param("n", name).param("id", exceptId).query(Boolean.class).single();
     }
 
-    void updateLabel(long id, String name, String color) {
-        jdbc.sql("UPDATE board_label SET name = :n, color = :c WHERE id = :id").param("id", id).param("n", name)
-            .param("c", color).update();
+    void updateLabel(long id, String name, String color, String description, boolean archived) {
+        jdbc.sql("""
+                UPDATE board_label SET name = :n, color = :c, description = :d,
+                       archived_at = CASE WHEN :a THEN coalesce(archived_at, now()) END WHERE id = :id""")
+            .param("id", id).param("n", name).param("c", color).param("d", description).param("a", archived).update();
+    }
+
+    /** Sets the priority order of the starred labels: the given ids get 1, 2, 3 ...; every other label none. */
+    void setLabelPriorities(long userId, List<Long> starredInOrder) {
+        jdbc.sql("""
+                UPDATE board_label l SET priority = o.i
+                FROM (SELECT l2.id, s.i FROM board_label l2
+                      LEFT JOIN unnest(CAST(:ids AS bigint[])) WITH ORDINALITY AS s(id, i) ON s.id = l2.id
+                      WHERE l2.user_id = :uid) o
+                WHERE l.id = o.id AND l.priority IS DISTINCT FROM o.i""")
+            .param("uid", userId).param("ids", starredInOrder.toArray(Long[]::new)).update();
     }
 
     void deleteLabel(long id) {
@@ -538,12 +618,89 @@ public class BoardRepository {
             .param("id", id).param("code", code).param("title", title).param("due", due).param("closed", closed).update();
     }
 
+    // ---- statuses ----
+
+    /** In category order (Backlog ... Done), then position. */
+    List<BoardView.Status> statuses(long userId) {
+        return jdbc.sql("""
+                SELECT s.id, s.name, s.color, s.category, s.position, s.is_default AS default_status, s.description,
+                       (SELECT count(*) FROM board_card b WHERE b.status_id = s.id) AS cards
+                FROM board_status s WHERE s.user_id = :uid
+                ORDER BY array_position(""" + STATE_ORDER + """
+                , s.category), s.position, s.id""")
+            .param("uid", userId).query(Rows.of(BoardView.Status.class)).list();
+    }
+
+    List<StatusRow> statusRows(long userId) {
+        return jdbc.sql("""
+                SELECT id, name, color, category, position, is_default, description FROM board_status WHERE user_id = :uid
+                ORDER BY array_position(""" + STATE_ORDER + """
+                , category), position, id""")
+            .param("uid", userId).query(Rows.of(StatusRow.class)).list();
+    }
+
+    long insertStatus(long userId, String name, String color, String category, String description) {
+        return jdbc.sql("""
+                INSERT INTO board_status(user_id, name, color, category, description, position)
+                VALUES (:uid, :name, :color, :cat, :d,
+                        (SELECT coalesce(max(position), -1) + 1 FROM board_status WHERE user_id = :uid AND category = :cat))
+                RETURNING id""")
+            .param("uid", userId).param("name", name).param("color", color).param("cat", category).param("d", description)
+            .query(Long.class).single();
+    }
+
+    void updateStatus(long id, String name, String color, String category, String description) {
+        jdbc.sql("UPDATE board_status SET name = :n, color = :c, category = :cat, description = :d WHERE id = :id")
+            .param("id", id).param("n", name).param("c", color).param("cat", category).param("d", description).update();
+    }
+
+    /** Sets the order of statuses inside one category (positions 0, 1, 2 ...). */
+    void orderStatuses(List<Long> idsInOrder) {
+        for (int i = 0; i < idsInOrder.size(); i++)
+            jdbc.sql("UPDATE board_status SET position = :p WHERE id = :id").param("p", i).param("id", idsInOrder.get(i)).update();
+    }
+
+    void makeDefaultStatus(long userId, long id, String category) {
+        jdbc.sql("UPDATE board_status SET is_default = FALSE WHERE user_id = :uid AND category = :cat AND is_default AND id <> :id")
+            .param("uid", userId).param("cat", category).param("id", id).update();
+        jdbc.sql("UPDATE board_status SET is_default = TRUE WHERE id = :id").param("id", id).update();
+    }
+
+    /** Moves every card of one status to another (and its category), as the site does before a status is deleted. */
+    int moveCardsToStatus(long fromId, long toId, String category) {
+        return jdbc.sql("""
+                UPDATE board_card SET status_id = :to, state = :cat,
+                       done_at = CASE WHEN :cat <> 'DONE' THEN NULL WHEN state = 'DONE' THEN done_at ELSE now() END
+                WHERE status_id = :from""")
+            .param("from", fromId).param("to", toId).param("cat", category).update();
+    }
+
+    /** After a status moves to another category, its cards follow. */
+    void setCategoryOfCards(long statusId, String category) {
+        jdbc.sql("""
+                UPDATE board_card SET state = :cat,
+                       done_at = CASE WHEN :cat <> 'DONE' THEN NULL WHEN state = 'DONE' THEN done_at ELSE now() END
+                WHERE status_id = :id AND state <> :cat""")
+            .param("id", statusId).param("cat", category).update();
+    }
+
+    void deleteStatus(long id) {
+        jdbc.sql("DELETE FROM board_status WHERE id = :id").param("id", id).update();
+    }
+
     // ---- helpers ----
 
     private static List<Long> longs(Array a) throws SQLException {
         if (a == null) return List.of();
         return Arrays.stream((Object[]) a.getArray()).map(o -> ((Number) o).longValue()).toList();
     }
+
+    private static List<String> strings(Array a) throws SQLException {
+        if (a == null) return List.of();
+        return Arrays.stream((Object[]) a.getArray()).map(String::valueOf).toList();
+    }
+
+    private static String first(List<String> l) { return l.isEmpty() ? null : l.getFirst(); }
 
     private static List<Integer> ints(Array a) throws SQLException {
         if (a == null) return List.of();

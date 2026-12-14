@@ -1,8 +1,10 @@
 package com.rajdeep.powerprep.board;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 
 import java.time.LocalDate;
+import java.util.List;
 import org.junit.jupiter.api.Test;
 
 class BoardRulesTest {
@@ -53,7 +55,16 @@ class BoardRulesTest {
         assertEquals("Paper II", BoardRules.paperLabel("general-studies"));
         assertEquals("Maths", BoardRules.paperLabel("engineering-maths"));
         assertEquals("Paper I", BoardRules.paperLabel("power-systems"));
-        assertEquals("GATE", BoardRules.milestoneFor("engineering-maths"));
-        assertEquals("APGCL", BoardRules.milestoneFor("general-studies"));
+        assertEquals(List.of("GATE"), BoardRules.milestonesFor("engineering-maths"));
+        assertEquals(List.of("APGCL"), BoardRules.milestonesFor("general-studies"));
+        assertEquals(List.of("APGCL", "BHEL", "GATE"), BoardRules.milestonesFor("power-systems"));
+    }
+
+    @Test
+    void scopedLabelsHaveAScope() {
+        assertEquals("topic", BoardRules.scopeOf("Topic::Machines"));
+        assertEquals("a::b", BoardRules.scopeOf("a::b::c"));
+        assertNull(BoardRules.scopeOf("Weak"));
+        assertNull(BoardRules.scopeOf("::x"));
     }
 }
