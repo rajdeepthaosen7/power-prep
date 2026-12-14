@@ -1,0 +1,11 @@
+title: Paper II (GS) gets its own page, and a roomier phone menu
+deployed: 2026-12-14 13:15
+lines:
+  - The new GS page puts all of Paper II in one place, by APSC part (English, Aptitude and reasoning, Emotional intelligence, GK), with current affairs, the 2023 papers and the GS mocks.
+  - The APGCL, APDCL and AEGCL 2023 Paper II papers can now be taken as full tests.
+  - On a phone, the bottom bar has 4 bigger tabs and a More button for the rest.
+links:
+  - page: /gs
+    label: GS (Paper II)
+prs: [71]
+web_prs: [6, 7]

@@ -27,17 +27,22 @@ public class DashboardService {
         this.clock = clock;
     }
 
-    public Dashboard dashboard(long userId) {
-        LocalDate today = LocalDate.now(clock.withZone(INDIA));
-        LocalDate from = today.minusWeeks(CALENDAR_WEEKS).with(DayOfWeek.MONDAY);
+    public Dashboard dashboard(long userId, Scope scope) {
+        LocalDate today = today(clock);
+        LocalDate from = calendarStart(today);
         // Four independent reads at the same time: one trip to the database instead of four.
         var papers = start(() -> repo.papers(userId));
-        var subjects = start(() -> repo.subjects(userId));
+        var subjects = start(() -> repo.subjects(userId, scope));
         var heat = start(() -> repo.heat(userId));
-        var days = start(() -> repo.days(userId, from));
+        var days = start(() -> repo.days(userId, from, scope));
         return new Dashboard(papers(await(papers)), await(subjects), heat(await(heat)),
             new Dashboard.Calendar(from, today, await(days)));
     }
+
+    static LocalDate today(Clock clock) { return LocalDate.now(clock.withZone(INDIA)); }
+
+    /** The Monday that starts the study-days calendar. */
+    static LocalDate calendarStart(LocalDate today) { return today.minusWeeks(CALENDAR_WEEKS).with(DayOfWeek.MONDAY); }
 
     static List<Dashboard.Paper> papers(List<DashboardRepository.PaperRow> rows) {
         return rows.stream().map(r -> new Dashboard.Paper(r.source(), r.year(), r.setCode(), label(r),

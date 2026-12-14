@@ -34,7 +34,7 @@ class JdbcDashboardRepository implements DashboardRepository {
     }
 
     @Override
-    public List<Dashboard.Subject> subjects(long userId) {
+    public List<Dashboard.Subject> subjects(long userId, Scope scope) {
         return jdbc.sql("""
                 WITH latest AS (
                   SELECT DISTINCT ON (question_id) question_id, is_correct, self_mark
@@ -66,10 +66,12 @@ class JdbcDashboardRepository implements DashboardRepository {
                 FROM subject sub
                 LEFT JOIN qq ON qq.subject_id = sub.id
                 LEFT JOIN progress pr ON pr.subject_id = sub.id
+                WHERE :scope = 'ALL' OR (sub.slug = :gs) = (:scope = 'PAPER2')
                 GROUP BY sub.id, sub.slug, sub.name, sub.sort_order
                 HAVING count(*) FILTER (WHERE qq.ready) > 0
                 ORDER BY sub.sort_order""")
-            .param("uid", userId).query(Rows.of(Dashboard.Subject.class)).list();
+            .param("uid", userId).param("scope", scope.name()).param("gs", Scope.GS_SLUG)
+            .query(Rows.of(Dashboard.Subject.class)).list();
     }
 
     @Override
@@ -95,22 +97,30 @@ class JdbcDashboardRepository implements DashboardRepository {
     }
 
     @Override
-    public List<Dashboard.Day> days(long userId, LocalDate from) {
+    public List<Dashboard.Day> days(long userId, LocalDate from, Scope scope) {
         return jdbc.sql("""
-                WITH ev AS (
-                  SELECT (attempted_at AT TIME ZONE 'Asia/Kolkata')::date AS d, question_id, 1 AS answers,
-                         CASE WHEN is_correct THEN 1 ELSE 0 END AS correct, coalesce(time_ms, 0) AS ms, 0 AS studied, 0 AS revisions
-                  FROM attempt WHERE user_id = :uid AND attempted_at >= (:from::date AT TIME ZONE 'Asia/Kolkata')
+                WITH inscope AS (  -- subjects counted in this scope
+                  SELECT id FROM subject WHERE :scope = 'ALL' OR (slug = :gs) = (:scope = 'PAPER2')),
+                ev AS (
+                  SELECT (a.attempted_at AT TIME ZONE 'Asia/Kolkata')::date AS d, a.question_id, 1 AS answers,
+                         CASE WHEN a.is_correct THEN 1 ELSE 0 END AS correct, coalesce(a.time_ms, 0) AS ms, 0 AS studied, 0 AS revisions
+                  FROM attempt a JOIN question q ON q.id = a.question_id
+                  WHERE a.user_id = :uid AND a.attempted_at >= (:from::date AT TIME ZONE 'Asia/Kolkata')
+                    AND q.subject_id IN (SELECT id FROM inscope)
                   UNION ALL
-                  SELECT (studied_at AT TIME ZONE 'Asia/Kolkata')::date, NULL, 0, 0, 0, 1, 0
-                  FROM chapter_progress WHERE user_id = :uid AND studied_at >= (:from::date AT TIME ZONE 'Asia/Kolkata')
+                  SELECT (cp.studied_at AT TIME ZONE 'Asia/Kolkata')::date, NULL, 0, 0, 0, 1, 0
+                  FROM chapter_progress cp JOIN chapter c ON c.id = cp.chapter_id
+                  WHERE cp.user_id = :uid AND cp.studied_at >= (:from::date AT TIME ZONE 'Asia/Kolkata')
+                    AND c.subject_id IN (SELECT id FROM inscope)
                   UNION ALL
                   SELECT (r AT TIME ZONE 'Asia/Kolkata')::date, NULL, 0, 0, 0, 0, 1
-                  FROM chapter_progress, unnest(ARRAY[rev1_at, rev2_at, rev3_at]) AS r
-                  WHERE user_id = :uid AND r >= (:from::date AT TIME ZONE 'Asia/Kolkata'))
+                  FROM chapter_progress cp JOIN chapter c ON c.id = cp.chapter_id, unnest(ARRAY[cp.rev1_at, cp.rev2_at, cp.rev3_at]) AS r
+                  WHERE cp.user_id = :uid AND r >= (:from::date AT TIME ZONE 'Asia/Kolkata')
+                    AND c.subject_id IN (SELECT id FROM inscope))
                 SELECT d AS date, count(DISTINCT question_id) AS questions, sum(answers) AS answers, sum(correct) AS correct,
                        round(sum(ms) / 60000.0) AS minutes, sum(studied) AS chapters_studied, sum(revisions) AS revisions
                 FROM ev GROUP BY d ORDER BY d""")
-            .param("uid", userId).param("from", from).query(Rows.of(Dashboard.Day.class)).list();
+            .param("uid", userId).param("from", from).param("scope", scope.name()).param("gs", Scope.GS_SLUG)
+            .query(Rows.of(Dashboard.Day.class)).list();
     }
 }
