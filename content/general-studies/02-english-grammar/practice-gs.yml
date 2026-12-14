@@ -1,0 +1,1908 @@
+# Our own APSC-style MCQs for GS English grammar (Paper II). Every concept taught in the seven lessons
+# appears at least once; the count follows coverage, not a fixed number. Shown only in tests.
+- key: gse-p-001
+  topic: gs-en-agreement-tense
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Choose the correct verb: The quality of the mangoes ___ not good this year.
+  options:
+  - label: A
+    md: are
+  - label: B
+    md: were
+  - label: C
+    md: is
+    correct: true
+  - label: D
+    md: have been
+  solution: |
+    **Idea:** The real subject is *quality* (singular). *of the mangoes* is a phrase in between and does not change the verb.
+
+    **Trap:** *mangoes* is next to the blank, so *are* looks right.
+- key: gse-p-002
+  topic: gs-en-agreement-tense
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Choose the correct verb: The captain, along with his players, ___ been invited to the function.
+  options:
+  - label: A
+    md: have
+  - label: B
+    md: has
+    correct: true
+  - label: C
+    md: are
+  - label: D
+    md: were
+  solution: |
+    **Idea:** *along with, as well as, with, together with* do not join subjects; the verb follows the first subject, *the captain* (singular).
+
+    **Trap:** Reading it as *captain and players*.
+- key: gse-p-003
+  topic: gs-en-agreement-tense
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Choose the correct verb: Either the manager or his assistants ___ responsible for the loss.
+  options:
+  - label: A
+    md: is
+  - label: B
+    md: was
+  - label: C
+    md: are
+    correct: true
+  - label: D
+    md: has been
+  solution: |
+    **Idea:** With *either … or* the verb agrees with the **nearer** subject: *assistants* (plural).
+- key: gse-p-004
+  topic: gs-en-agreement-tense
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Choose the correct verb: A number of students ___ absent today.
+  options:
+  - label: A
+    md: is
+  - label: B
+    md: are
+    correct: true
+  - label: C
+    md: was
+  - label: D
+    md: has been
+  solution: |
+    **Idea:** *A number of* = many, so it takes a plural verb. (*The number of students **is** forty* is singular.)
+- key: gse-p-005
+  topic: gs-en-agreement-tense
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Choose the correct option: He is one of those writers who ___ won the award twice.
+  options:
+  - label: A
+    md: has
+  - label: B
+    md: have
+    correct: true
+  - label: C
+    md: is having
+  - label: D
+    md: was having
+  solution: |
+    **Idea:** *who* stands for *writers* (plural), the noun just before it, so the verb is plural: *have*.
+
+    **Trap:** Matching the verb with *one*.
+- key: gse-p-006
+  topic: gs-en-agreement-tense
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Choose the correct verb: The news of his victory ___ spread quickly.
+  options:
+  - label: A
+    md: have
+  - label: B
+    md: were
+  - label: C
+    md: has
+    correct: true
+  - label: D
+    md: are
+  solution: |
+    **Idea:** *News* looks plural but is an uncountable, singular noun.
+- key: gse-p-007
+  topic: gs-en-agreement-tense
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Find the part with the error: I have seen (A) / this film (B) / last Sunday (C) / No error (D).
+  options:
+  - label: A
+    md: I have seen
+    correct: true
+  - label: B
+    md: this film
+  - label: C
+    md: last Sunday
+  - label: D
+    md: No error
+  solution: |
+    **Idea:** *last Sunday* is a finished past time, so the simple past is needed: *I saw this film last Sunday*. The present perfect never takes a finished time.
+
+    **Trap:** Marking (C) because the time word looks odd.
+- key: gse-p-008
+  topic: gs-en-agreement-tense
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Complete the sentence: When I reached the station, the train ___.
+  options:
+  - label: A
+    md: already left
+  - label: B
+    md: has already left
+  - label: C
+    md: had already left
+    correct: true
+  - label: D
+    md: was already leaving
+  solution: |
+    **Idea:** Of two past actions, the earlier one takes the **past perfect**: the train left first, then I reached.
+- key: gse-p-009
+  topic: gs-en-agreement-tense
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Complete the sentence: She has been living in Guwahati ___ 2019.
+  options:
+  - label: A
+    md: for
+  - label: B
+    md: since
+    correct: true
+  - label: C
+    md: from
+  - label: D
+    md: by
+  solution: |
+    **Idea:** *since* + a point of time (2019); *for* + a length of time (seven years).
+- key: gse-p-010
+  topic: gs-en-agreement-tense
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Complete the sentence: By the time the doctor arrived, the patient ___ for two hours.
+  options:
+  - label: A
+    md: waited
+  - label: B
+    md: has been waiting
+  - label: C
+    md: had been waiting
+    correct: true
+  - label: D
+    md: was waiting
+  solution: |
+    **Idea:** An action that went on for a length of time **up to** a past moment takes the past perfect continuous.
+- key: gse-p-011
+  topic: gs-en-agreement-tense
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Find the part with the error: I will call you (A) / when he will come (B) / back from office (C) / No error (D).
+  options:
+  - label: A
+    md: I will call you
+  - label: B
+    md: when he will come
+    correct: true
+  - label: C
+    md: back from office
+  - label: D
+    md: No error
+  solution: |
+    **Idea:** No *will* in a time clause after *when, if, before, as soon as*: *when he comes back*.
+- key: gse-p-012
+  topic: gs-en-agreement-tense
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Find the part with the error: He did not (A) / went to the market (B) / yesterday (C) / No error (D).
+  options:
+  - label: A
+    md: He did not
+  - label: B
+    md: went to the market
+    correct: true
+  - label: C
+    md: yesterday
+  - label: D
+    md: No error
+  solution: |
+    **Idea:** *did* already shows the past, so the main verb stays in V1: *did not go*.
+- key: gse-p-013
+  topic: gs-en-agreement-tense
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Find the part with the error: I am knowing (A) / the answer to this question (B) / very well (C) / No error (D).
+  options:
+  - label: A
+    md: I am knowing
+    correct: true
+  - label: B
+    md: the answer to this question
+  - label: C
+    md: very well
+  - label: D
+    md: No error
+  solution: |
+    **Idea:** *know* is a stative verb (a state of mind, not an action), so it is not used in the -ing form: *I know*.
+- key: gse-p-014
+  topic: gs-en-agreement-tense
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Choose the correct form: The snake ___ the farmer before anyone could help.
+  options:
+  - label: A
+    md: has bit
+  - label: B
+    md: had bitten
+    correct: true
+  - label: C
+    md: had bit
+  - label: D
+    md: was bitten
+  solution: |
+    **Idea:** Past perfect = had + V3; the V3 of *bite* is *bitten*.
+
+    **Trap:** *bit* is the past (V2), not the V3.
+- key: gse-p-015
+  topic: gs-en-agreement-tense
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Choose the correct option: She ___ on the bed because she was tired.
+  options:
+  - label: A
+    md: laid
+  - label: B
+    md: lied
+  - label: C
+    md: lay
+    correct: true
+  - label: D
+    md: layed
+  solution: |
+    **Idea:** *lie* (rest) has the past **lay**; *lay* (put something down) has the past *laid*; *lied* is the past of *lie* = tell a lie.
+- key: gse-p-016
+  topic: gs-en-agreement-tense
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Choose the correct option: He is used to ___ late at night.
+  options:
+  - label: A
+    md: work
+  - label: B
+    md: working
+    correct: true
+  - label: C
+    md: worked
+  - label: D
+    md: be working
+  solution: |
+    **Idea:** In *be used to*, *to* is a preposition, so the verb takes -ing. (*He used to work* = he worked in the past.)
+- key: gse-p-017
+  topic: gs-en-agreement-tense
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Choose the correct option: The new scheme aims ___ jobs for young people.
+  options:
+  - label: A
+    md: at to create
+  - label: B
+    md: to creating
+  - label: C
+    md: at creating
+    correct: true
+  - label: D
+    md: for create
+  solution: |
+    **Idea:** *aim at* + V-ing or *aim to* + V1. Only *at creating* follows one of the two patterns.
+- key: gse-p-018
+  topic: gs-en-conditionals
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Complete the sentence: If it rains tomorrow, we ___ the match.
+  options:
+  - label: A
+    md: would cancel
+  - label: B
+    md: will cancel
+    correct: true
+  - label: C
+    md: had cancelled
+  - label: D
+    md: cancelled
+  solution: |
+    **Idea:** A real, possible future: *if* + present, main clause *will* + V1.
+- key: gse-p-019
+  topic: gs-en-conditionals
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Complete the sentence: If I ___ you, I would accept the offer.
+  options:
+  - label: A
+    md: am
+  - label: B
+    md: was being
+  - label: C
+    md: were
+    correct: true
+  - label: D
+    md: had been
+  solution: |
+    **Idea:** An unreal present takes the past subjunctive *were* for every subject.
+- key: gse-p-020
+  topic: gs-en-conditionals
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Complete the sentence: If he had worked harder, he ___.
+  options:
+  - label: A
+    md: will pass
+  - label: B
+    md: would pass
+  - label: C
+    md: would have passed
+    correct: true
+  - label: D
+    md: had passed
+  solution: |
+    **Idea:** Unreal past: *if* + had + V3, main clause *would have* + V3.
+- key: gse-p-021
+  topic: gs-en-conditionals
+  type: MCQ
+  nature: THEORY
+  difficulty: 3
+  status: REVIEWED
+  stem: |
+    Choose the sentence with the same meaning as: If I had known about the meeting, I would have come.
+  options:
+  - label: A
+    md: Had I known about the meeting, I would have come.
+    correct: true
+  - label: B
+    md: Did I know about the meeting, I would come.
+  - label: C
+    md: Have I known about the meeting, I would have come.
+  - label: D
+    md: Knowing about the meeting, I would come.
+  solution: |
+    **Idea:** Drop *if* and put *had* before the subject: an inverted conditional with the same meaning.
+- key: gse-p-022
+  topic: gs-en-conditionals
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Complete the sentence: I wish I ___ the answer yesterday.
+  options:
+  - label: A
+    md: know
+  - label: B
+    md: knew
+  - label: C
+    md: had known
+    correct: true
+  - label: D
+    md: would know
+  solution: |
+    **Idea:** A wish about the past takes *had* + V3.
+- key: gse-p-023
+  topic: gs-en-conditionals
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Find the part with the error: Unless you do not (A) / work hard (B) / you will not pass (C) / No error (D).
+  options:
+  - label: A
+    md: Unless you do not
+    correct: true
+  - label: B
+    md: work hard
+  - label: C
+    md: you will not pass
+  - label: D
+    md: No error
+  solution: |
+    **Idea:** *Unless* already means *if not*, so another *not* is wrong: *Unless you work hard*.
+- key: gse-p-024
+  topic: gs-en-conditionals
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Choose the correct question tag: Let's go for a walk, ___?
+  options:
+  - label: A
+    md: shall we
+    correct: true
+  - label: B
+    md: will we
+  - label: C
+    md: don't we
+  - label: D
+    md: won't you
+  solution: |
+    **Idea:** *Let's* (= let us, a suggestion) always takes the tag *shall we*.
+- key: gse-p-025
+  topic: gs-en-conditionals
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Choose the correct question tag: I am your friend, ___?
+  options:
+  - label: A
+    md: am I
+  - label: B
+    md: aren't I
+    correct: true
+  - label: C
+    md: isn't it
+  - label: D
+    md: don't I
+  solution: |
+    **Idea:** A positive statement takes a negative tag. The negative tag of *I am* is *aren't I* (very formal: *am I not*).
+
+    **Trap:** *am I* is positive, so it cannot follow a positive statement.
+- key: gse-p-026
+  topic: gs-en-conditionals
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Choose the correct question tag: Nobody came to the party, ___?
+  options:
+  - label: A
+    md: did he
+  - label: B
+    md: didn't they
+  - label: C
+    md: did they
+    correct: true
+  - label: D
+    md: didn't he
+  solution: |
+    **Idea:** *Nobody* is negative, so the tag is positive; *nobody, everyone, someone* take *they* in the tag.
+- key: gse-p-027
+  topic: gs-en-conditionals
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Change into passive: They are building a new bridge.
+  options:
+  - label: A
+    md: A new bridge is built by them.
+  - label: B
+    md: A new bridge is being built by them.
+    correct: true
+  - label: C
+    md: A new bridge has been built by them.
+  - label: D
+    md: A new bridge was being built by them.
+  solution: |
+    **Idea:** Present continuous passive = is/are **being** + V3.
+- key: gse-p-028
+  topic: gs-en-conditionals
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Change into passive: You must finish the work today.
+  options:
+  - label: A
+    md: The work must finish today.
+  - label: B
+    md: The work must be finished by you today.
+    correct: true
+  - label: C
+    md: The work must have finished today.
+  - label: D
+    md: The work is finished by you today.
+  solution: |
+    **Idea:** Modal passive = modal + **be** + V3.
+- key: gse-p-029
+  topic: gs-en-conditionals
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Change into passive: Who wrote this letter?
+  options:
+  - label: A
+    md: Who was this letter written?
+  - label: B
+    md: By whom was this letter written?
+    correct: true
+  - label: C
+    md: By whom this letter was written?
+  - label: D
+    md: Whom wrote this letter?
+  solution: |
+    **Idea:** *Who* becomes *By whom*, and the question keeps question order: *was this letter written*.
+- key: gse-p-030
+  topic: gs-en-conditionals
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Change into passive: Open the door.
+  options:
+  - label: A
+    md: The door is opened.
+  - label: B
+    md: Let the door be opened.
+    correct: true
+  - label: C
+    md: The door be opened.
+  - label: D
+    md: Let open the door.
+  solution: |
+    **Idea:** An order becomes *Let* + object + *be* + V3.
+- key: gse-p-031
+  topic: gs-en-conditionals
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Change into indirect speech: He said, "I am tired."
+  options:
+  - label: A
+    md: He said that I am tired.
+  - label: B
+    md: He said that he is tired.
+  - label: C
+    md: He said that he was tired.
+    correct: true
+  - label: D
+    md: He told that he was tired.
+  solution: |
+    **Idea:** With a past reporting verb, *am* moves one step back to *was*, and *I* becomes *he*.
+
+    **Trap:** *told* needs a person after it (*told me*).
+- key: gse-p-032
+  topic: gs-en-conditionals
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Change into indirect speech: She said to me, "Where do you live?"
+  options:
+  - label: A
+    md: She asked me where did I live.
+  - label: B
+    md: She asked me where I lived.
+    correct: true
+  - label: C
+    md: She asked me where do I live.
+  - label: D
+    md: She said me where I lived.
+  solution: |
+    **Idea:** A question becomes a statement order in indirect speech (*where I lived*), *said to* becomes *asked*, and the tense moves back.
+- key: gse-p-033
+  topic: gs-en-conditionals
+  type: MCQ
+  nature: THEORY
+  difficulty: 3
+  status: REVIEWED
+  stem: |
+    Change into indirect speech: The teacher said, "The earth moves round the sun."
+  options:
+  - label: A
+    md: The teacher said that the earth moved round the sun.
+  - label: B
+    md: The teacher said that the earth moves round the sun.
+    correct: true
+  - label: C
+    md: The teacher said that the earth had moved round the sun.
+  - label: D
+    md: The teacher told that the earth moves round the sun.
+  solution: |
+    **Idea:** A universal truth keeps its present tense even after a past reporting verb.
+- key: gse-p-034
+  topic: gs-en-prepositions
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Fill in the blank: The meeting will start ___ 10 a.m. ___ Monday.
+  options:
+  - label: A
+    md: on, at
+  - label: B
+    md: at, on
+    correct: true
+  - label: C
+    md: in, on
+  - label: D
+    md: at, in
+  solution: |
+    **Idea:** *at* a clock time (a point); *on* a day.
+- key: gse-p-035
+  topic: gs-en-prepositions
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Find the part with the error: We reached (A) / at the station (B) / just in time (C) / No error (D).
+  options:
+  - label: A
+    md: We reached
+  - label: B
+    md: at the station
+    correct: true
+  - label: C
+    md: just in time
+  - label: D
+    md: No error
+  solution: |
+    **Idea:** *reach* takes its object directly: *reached the station*. (*arrived at the station* is right.)
+- key: gse-p-036
+  topic: gs-en-prepositions
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Fill in the blank: Divide the sweets ___ the four children.
+  options:
+  - label: A
+    md: between
+  - label: B
+    md: among
+    correct: true
+  - label: C
+    md: with
+  - label: D
+    md: in
+  solution: |
+    **Idea:** *between* two; *among* more than two.
+- key: gse-p-037
+  topic: gs-en-prepositions
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Fill in the blank: ___ English, she speaks Hindi and Assamese.
+  options:
+  - label: A
+    md: Beside
+  - label: B
+    md: Besides
+    correct: true
+  - label: C
+    md: Except
+  - label: D
+    md: Without
+  solution: |
+    **Idea:** *besides* = in addition to; *beside* = next to.
+- key: gse-p-038
+  topic: gs-en-prepositions
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Fill in the blank: The teacher was angry ___ the boy for his rude reply.
+  options:
+  - label: A
+    md: at
+  - label: B
+    md: with
+    correct: true
+  - label: C
+    md: 'on'
+  - label: D
+    md: to
+  solution: |
+    **Idea:** *angry with* a person; *angry at* a thing or an act.
+- key: gse-p-039
+  topic: gs-en-prepositions
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Fill in the blank: This road is familiar ___ me, but I am not familiar ___ the area beyond the river.
+  options:
+  - label: A
+    md: with, to
+  - label: B
+    md: to, with
+    correct: true
+  - label: C
+    md: to, to
+  - label: D
+    md: with, with
+  solution: |
+    **Idea:** A thing is *familiar to* a person; a person is *familiar with* a thing.
+- key: gse-p-040
+  topic: gs-en-prepositions
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Fill in the blank: Many people died ___ malaria in the village last year.
+  options:
+  - label: A
+    md: from
+  - label: B
+    md: by
+  - label: C
+    md: of
+    correct: true
+  - label: D
+    md: with
+  solution: |
+    **Idea:** *die of* a disease; *die from* a wound or an outside cause.
+- key: gse-p-041
+  topic: gs-en-prepositions
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Fill in the blank: She is senior ___ me by three years.
+  options:
+  - label: A
+    md: than
+  - label: B
+    md: to
+    correct: true
+  - label: C
+    md: from
+  - label: D
+    md: over
+  solution: |
+    **Idea:** *senior, junior, superior, inferior, prior* come from Latin and take *to*, never *than*.
+- key: gse-p-042
+  topic: gs-en-prepositions
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Find the part with the error: We discussed about (A) / the new syllabus (B) / in the staff meeting (C) / No error (D).
+  options:
+  - label: A
+    md: We discussed about
+    correct: true
+  - label: B
+    md: the new syllabus
+  - label: C
+    md: in the staff meeting
+  - label: D
+    md: No error
+  solution: |
+    **Idea:** *discuss* takes its object directly: *We discussed the new syllabus*.
+- key: gse-p-043
+  topic: gs-en-prepositions
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Find the part with the error: The firemen fought against (A) / the fire (B) / for six hours (C) / No error (D).
+  options:
+  - label: A
+    md: The firemen fought against
+    correct: true
+  - label: B
+    md: the fire
+  - label: C
+    md: for six hours
+  - label: D
+    md: No error
+  solution: |
+    **Idea:** We *fight a fire* directly; *fight against* is for an evil or an enemy we oppose (*fight against corruption*).
+- key: gse-p-044
+  topic: gs-en-prepositions
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Choose the phrasal verb meaning 'postpone': The match was ___ because of rain.
+  options:
+  - label: A
+    md: put out
+  - label: B
+    md: put off
+    correct: true
+  - label: C
+    md: put by
+  - label: D
+    md: put up
+  solution: |
+    **Idea:** *put off* = postpone; *put out* = extinguish; *put by* = save; *put up* = stay or raise.
+- key: gse-p-045
+  topic: gs-en-prepositions
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Choose the phrasal verb: I cannot ___ his rude behaviour any longer.
+  options:
+  - label: A
+    md: put up with
+    correct: true
+  - label: B
+    md: put off
+  - label: C
+    md: put by
+  - label: D
+    md: put in
+  solution: |
+    **Idea:** *put up with* = tolerate.
+- key: gse-p-046
+  topic: gs-en-prepositions
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Choose the phrasal verb: The enemy finally ___ and the fort was captured.
+  options:
+  - label: A
+    md: gave away
+  - label: B
+    md: gave in
+    correct: true
+  - label: C
+    md: gave off
+  - label: D
+    md: gave up on
+  solution: |
+    **Idea:** *give in* = surrender; *give away* = give free or reveal; *give off* = send out a smell or heat.
+- key: gse-p-047
+  topic: gs-en-prepositions
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Choose the phrasal verb: We have ___ sugar; please buy some.
+  options:
+  - label: A
+    md: run into
+  - label: B
+    md: run out of
+    correct: true
+  - label: C
+    md: run over
+  - label: D
+    md: run after
+  solution: |
+    **Idea:** *run out of* = have no more left.
+- key: gse-p-048
+  topic: gs-en-prepositions
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Choose the correct option: Everyone ___ mistakes while learning.
+  options:
+  - label: A
+    md: does
+  - label: B
+    md: makes
+    correct: true
+  - label: C
+    md: takes
+  - label: D
+    md: gives
+  solution: |
+    **Idea:** Collocation: *make a mistake*, *do homework*.
+- key: gse-p-049
+  topic: gs-en-prepositions
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Choose the correct option: The two leaders exchanged ___ on trade and climate.
+  options:
+  - label: A
+    md: opinions
+  - label: B
+    md: words
+  - label: C
+    md: views
+    correct: true
+  - label: D
+    md: thoughts
+  solution: |
+    **Idea:** The fixed pair is *exchange views* (APDCL 2023 used it).
+- key: gse-p-050
+  topic: gs-en-sentence
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Complete the sentence: Although the plan looked simple on paper, it proved ___ in practice.
+  options:
+  - label: A
+    md: easy
+  - label: B
+    md: difficult
+    correct: true
+  - label: C
+    md: useful
+  - label: D
+    md: popular
+  solution: |
+    **Idea:** *Although* signals the opposite of the first part: simple on paper, so difficult in practice.
+- key: gse-p-051
+  topic: gs-en-sentence
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Complete the sentence: Ravi is so ___ that he never spends money even on necessary things.
+  options:
+  - label: A
+    md: generous
+  - label: B
+    md: miserly
+    correct: true
+  - label: C
+    md: careless
+  - label: D
+    md: extravagant
+  solution: |
+    **Idea:** *so … that he never spends money* describes a person who hoards money: *miserly*.
+- key: gse-p-052
+  topic: gs-en-sentence
+  type: MCQ
+  nature: THEORY
+  difficulty: 3
+  status: REVIEWED
+  stem: |
+    Complete the sentence: The scientist's claims were ___, so the committee ___ them.
+  options:
+  - label: A
+    md: baseless, accepted
+  - label: B
+    md: convincing, rejected
+  - label: C
+    md: unproven, questioned
+    correct: true
+  - label: D
+    md: valid, ignored
+  solution: |
+    **Idea:** *so* = result in the same direction: claims that were unproven were naturally questioned.
+
+    **Trap:** Pairs like (convincing, rejected) break the logic of *so*.
+- key: gse-p-053
+  topic: gs-en-sentence
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Improve the bold part: He **made a decision to resign** from the post.
+  options:
+  - label: A
+    md: made a resignation decision
+  - label: B
+    md: decided to resign
+    correct: true
+  - label: C
+    md: took a decision of resigning
+  - label: D
+    md: No improvement
+  solution: |
+    **Idea:** One verb (*decided*) says the same thing more briefly and correctly.
+- key: gse-p-054
+  topic: gs-en-sentence
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Improve the bold part: She **returned back** the book to the library.
+  options:
+  - label: A
+    md: returned
+    correct: true
+  - label: B
+    md: returned again
+  - label: C
+    md: gave back again
+  - label: D
+    md: No improvement
+  solution: |
+    **Idea:** *return* already means *give back*; *back* is an extra word.
+- key: gse-p-055
+  topic: gs-en-sentence
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Improve the bold part: The children **were playing** in the park when it started to rain.
+  options:
+  - label: A
+    md: played
+  - label: B
+    md: have been playing
+  - label: C
+    md: had played
+  - label: D
+    md: No improvement
+    correct: true
+  solution: |
+    **Idea:** A longer action in progress (past continuous) interrupted by a short one (simple past) is correct as written.
+
+    **Trap:** Changing a sentence that is already right.
+- key: gse-p-056
+  topic: gs-en-sentence
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Find the part with the error: She likes reading (A) / to write (B) / and painting (C) / No error (D).
+  options:
+  - label: A
+    md: She likes reading
+  - label: B
+    md: to write
+    correct: true
+  - label: C
+    md: and painting
+  - label: D
+    md: No error
+  solution: |
+    **Idea:** Items joined by *and* must be in the same form (parallel structure): *reading, writing and painting*.
+- key: gse-p-057
+  topic: gs-en-sentence
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Combine using a noun clause: What is his name? I don't know.
+  options:
+  - label: A
+    md: I don't know what is his name.
+  - label: B
+    md: I don't know what his name is.
+    correct: true
+  - label: C
+    md: What his name is, I don't know it.
+  - label: D
+    md: I don't know his name what is.
+  solution: |
+    **Idea:** A question inside a sentence becomes statement order: *what his name is*.
+- key: gse-p-058
+  topic: gs-en-sentence
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Combine using a participle: She finished her work. She went home.
+  options:
+  - label: A
+    md: Finishing her work, she went home.
+  - label: B
+    md: Having finished her work, she went home.
+    correct: true
+  - label: C
+    md: Finished her work, she went home.
+  - label: D
+    md: She went home finished her work.
+  solution: |
+    **Idea:** *Having* + V3 shows the first action was complete before the second.
+- key: gse-p-059
+  topic: gs-en-sentence
+  type: MCQ
+  nature: THEORY
+  difficulty: 3
+  status: REVIEWED
+  stem: |
+    Change to comparative degree: Mount Everest is the highest peak in the world.
+  options:
+  - label: A
+    md: Mount Everest is higher than any peak in the world.
+  - label: B
+    md: Mount Everest is higher than any other peak in the world.
+    correct: true
+  - label: C
+    md: No other peak in the world is as high as Mount Everest.
+  - label: D
+    md: Mount Everest is higher than all peak in the world.
+  solution: |
+    **Idea:** Comparative form keeps *other*: *higher than any other peak*. Without *other*, Everest is compared with itself.
+
+    **Trap:** Option C is the positive degree, not the comparative.
+- key: gse-p-060
+  topic: gs-en-sentence
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Change to negative without changing the meaning: He is always punctual.
+  options:
+  - label: A
+    md: He is not always punctual.
+  - label: B
+    md: He is never late.
+    correct: true
+  - label: C
+    md: He is never punctual.
+  - label: D
+    md: He is not late always.
+  solution: |
+    **Idea:** Put *not/never* in and use the opposite word: always punctual = never late.
+- key: gse-p-061
+  topic: gs-en-sentence
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Change to exclamatory: It is a very beautiful garden.
+  options:
+  - label: A
+    md: What a beautiful garden is it!
+  - label: B
+    md: How a beautiful garden it is!
+  - label: C
+    md: What a beautiful garden it is!
+    correct: true
+  - label: D
+    md: How beautiful garden it is!
+  solution: |
+    **Idea:** *What a* + adjective + noun + subject + verb in statement order.
+- key: gse-p-062
+  topic: gs-en-sentence
+  type: MCQ
+  nature: THEORY
+  difficulty: 3
+  status: REVIEWED
+  stem: |
+    Rearrange: The old man — P: who lived alone / Q: in a small hut / R: near the river / S: was found sick by the villagers
+  options:
+  - label: A
+    md: PQRS
+    correct: true
+  - label: B
+    md: QRPS
+  - label: C
+    md: PSQR
+  - label: D
+    md: SPQR
+  solution: |
+    **Idea:** *who lived alone* must follow *The old man*; then *in a small hut near the river* tells where he lived; the main verb comes last.
+- key: gse-p-063
+  topic: gs-en-sentence
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Choose the correct sentence:
+  options:
+  - label: A
+    md: No sooner did he see the police then he ran away.
+  - label: B
+    md: No sooner he saw the police than he ran away.
+  - label: C
+    md: No sooner did he see the police than he ran away.
+    correct: true
+  - label: D
+    md: No sooner had he saw the police than he ran away.
+  solution: |
+    **Idea:** *No sooner* + inverted verb (*did he see*) … *than*.
+
+    **Trap:** *then* in place of *than*.
+- key: gse-p-064
+  topic: gs-en-sentence
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Change the sentence using 'so … that': He is too weak to walk.
+  options:
+  - label: A
+    md: He is so weak that he can walk.
+  - label: B
+    md: He is so weak that he cannot walk.
+    correct: true
+  - label: C
+    md: He is very weak that he cannot walk.
+  - label: D
+    md: He is so weak to walk.
+  solution: |
+    **Idea:** *too … to* has a negative meaning, so *so … that* needs *cannot*.
+- key: gse-p-065
+  topic: gs-en-parts
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Find the part with the error: She gave me (A) / many useful informations (B) / about the course (C) / No error (D).
+  options:
+  - label: A
+    md: She gave me
+  - label: B
+    md: many useful informations
+    correct: true
+  - label: C
+    md: about the course
+  - label: D
+    md: No error
+  solution: |
+    **Idea:** *information* is uncountable: no plural, and *much/a lot of*, not *many*: *a lot of useful information*.
+- key: gse-p-066
+  topic: gs-en-parts
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Fill in the blank: He is ___ honest officer and ___ university teacher.
+  options:
+  - label: A
+    md: a, an
+  - label: B
+    md: an, a
+    correct: true
+  - label: C
+    md: an, an
+  - label: D
+    md: a, a
+  solution: |
+    **Idea:** *a/an* by **sound**: *honest* begins with a vowel sound (silent h); *university* begins with a 'yoo' (consonant) sound.
+- key: gse-p-067
+  topic: gs-en-parts
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Fill in the blank: She was elected ___ MLA from her constituency.
+  options:
+  - label: A
+    md: a
+  - label: B
+    md: an
+    correct: true
+  - label: C
+    md: the
+  - label: D
+    md: no article
+  solution: |
+    **Idea:** *MLA* is read *em-el-ay*, beginning with a vowel sound, so *an*.
+- key: gse-p-068
+  topic: gs-en-parts
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Fill in the blank: ___ Brahmaputra is one of the largest rivers of India.
+  options:
+  - label: A
+    md: A
+  - label: B
+    md: An
+  - label: C
+    md: The
+    correct: true
+  - label: D
+    md: No article
+  solution: |
+    **Idea:** Names of rivers, seas and mountain ranges take *the*.
+- key: gse-p-069
+  topic: gs-en-parts
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Find the part with the error: My brother goes to the school (A) / every morning (B) / at eight (C) / No error (D).
+  options:
+  - label: A
+    md: My brother goes to the school
+    correct: true
+  - label: B
+    md: every morning
+  - label: C
+    md: at eight
+  - label: D
+    md: No error
+  solution: |
+    **Idea:** *school* used for its main purpose (studying) takes no article: *goes to school*.
+- key: gse-p-070
+  topic: gs-en-parts
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Fill in the blank: This is a secret between you and ___.
+  options:
+  - label: A
+    md: I
+  - label: B
+    md: me
+    correct: true
+  - label: C
+    md: myself
+  - label: D
+    md: mine
+  solution: |
+    **Idea:** After a preposition (*between*), use the object form: *me*.
+- key: gse-p-071
+  topic: gs-en-parts
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Fill in the blank: We enjoyed ___ at the picnic.
+  options:
+  - label: A
+    md: us
+  - label: B
+    md: ours
+  - label: C
+    md: ourselves
+    correct: true
+  - label: D
+    md: ourself
+  solution: |
+    **Idea:** *enjoy* needs an object; when it is the subject itself, use the reflexive: *enjoyed ourselves*.
+- key: gse-p-072
+  topic: gs-en-parts
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Find the part with the error: Keep yourself (A) / quiet (B) / during the exam (C) / No error (D).
+  options:
+  - label: A
+    md: Keep yourself
+    correct: true
+  - label: B
+    md: quiet
+  - label: C
+    md: during the exam
+  - label: D
+    md: No error
+  solution: |
+    **Idea:** *keep, stop, rest, hide* do not take a reflexive here: *Keep quiet*.
+- key: gse-p-073
+  topic: gs-en-parts
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Fill in the blank: Each of the players ___ given a medal.
+  options:
+  - label: A
+    md: were
+  - label: B
+    md: are
+  - label: C
+    md: was
+    correct: true
+  - label: D
+    md: have been
+  solution: |
+    **Idea:** *Each* is singular.
+- key: gse-p-074
+  topic: gs-en-parts
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Fill in the blank: This is the village ___ I was born.
+  options:
+  - label: A
+    md: which
+  - label: B
+    md: where
+    correct: true
+  - label: C
+    md: when
+  - label: D
+    md: whom
+  solution: |
+    **Idea:** For a place, the relative adverb is *where* (= in which).
+- key: gse-p-075
+  topic: gs-en-parts
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Fill in the blank: This is the best book ___ I have ever read.
+  options:
+  - label: A
+    md: which
+  - label: B
+    md: what
+  - label: C
+    md: that
+    correct: true
+  - label: D
+    md: who
+  solution: |
+    **Idea:** After a superlative (*best*), *all, only, nothing*, use *that*.
+- key: gse-p-076
+  topic: gs-en-parts
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Find the part with the error: The flowers (A) / smell sweetly (B) / in the morning (C) / No error (D).
+  options:
+  - label: A
+    md: The flowers
+  - label: B
+    md: smell sweetly
+    correct: true
+  - label: C
+    md: in the morning
+  - label: D
+    md: No error
+  solution: |
+    **Idea:** *smell* here is a linking verb (the flowers are sweet), so it takes the adjective: *smell sweet*.
+- key: gse-p-077
+  topic: gs-en-parts
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Find the part with the error: He drives (A) / very careful (B) / on the highway (C) / No error (D).
+  options:
+  - label: A
+    md: He drives
+  - label: B
+    md: very careful
+    correct: true
+  - label: C
+    md: on the highway
+  - label: D
+    md: No error
+  solution: |
+    **Idea:** *careful* would describe a noun; *drives* is an action verb, so the adverb is needed: *very carefully*.
+- key: gse-p-078
+  topic: gs-en-parts
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Find the part with the error: This book is (A) / more better (B) / than that one (C) / No error (D).
+  options:
+  - label: A
+    md: This book is
+  - label: B
+    md: more better
+    correct: true
+  - label: C
+    md: than that one
+  - label: D
+    md: No error
+  solution: |
+    **Idea:** *better* is already comparative; *more better* is a double comparative.
+- key: gse-p-079
+  topic: gs-en-parts
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Find the part with the error: Although he was ill (A) / but he came (B) / to the office (C) / No error (D).
+  options:
+  - label: A
+    md: Although he was ill
+  - label: B
+    md: but he came
+    correct: true
+  - label: C
+    md: to the office
+  - label: D
+    md: No error
+  solution: |
+    **Idea:** *although* and *but* both show contrast; use only one: *Although he was ill, he came*.
+- key: gse-p-080
+  topic: gs-en-parts
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Fill in the blank: She worked hard ___ she could buy a house.
+  options:
+  - label: A
+    md: so
+  - label: B
+    md: so that
+    correct: true
+  - label: C
+    md: because
+  - label: D
+    md: lest
+  solution: |
+    **Idea:** Buying a house was her **purpose**, so *so that*. (*so* alone shows a result.)
+- key: gse-p-081
+  topic: gs-en-parts
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Fill in the blank: Walk carefully lest you ___ fall.
+  options:
+  - label: A
+    md: will
+  - label: B
+    md: would
+  - label: C
+    md: should
+    correct: true
+  - label: D
+    md: may not
+  solution: |
+    **Idea:** *lest* (for fear that) is followed by *should*, and never by *not*.
+- key: gse-p-082
+  topic: gs-en-parts
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Fill in the blank: He ___ me that he would be late.
+  options:
+  - label: A
+    md: said
+  - label: B
+    md: told
+    correct: true
+  - label: C
+    md: spoke
+  - label: D
+    md: talked
+  solution: |
+    **Idea:** *tell* is followed by the person (*told me*); *say* by the words (*said that*).
+- key: gse-p-083
+  topic: gs-en-parts
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Fill in the blank: Can you ___ me your pen for a minute?
+  options:
+  - label: A
+    md: borrow
+  - label: B
+    md: lend
+    correct: true
+  - label: C
+    md: loan
+  - label: D
+    md: take
+  solution: |
+    **Idea:** *lend* = give for a time; *borrow* = take for a time (*borrow a pen from you*).
+- key: gse-p-084
+  topic: gs-en-parts
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Fill in the blank: Smoking badly ___ health.
+  options:
+  - label: A
+    md: effects
+  - label: B
+    md: affects
+    correct: true
+  - label: C
+    md: effect
+  - label: D
+    md: infects
+  solution: |
+    **Idea:** *affect* is the verb (to influence); *effect* is the noun (a result).
+- key: gse-p-085
+  topic: gs-en-reading
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Read the passage and answer: 'Solar panels turn sunlight into electricity. Their cost has fallen sharply in the last ten years, and many villages that had no grid supply now light their homes with them.' What can be inferred?
+  options:
+  - label: A
+    md: Solar panels work only in villages.
+  - label: B
+    md: Lower costs have helped more people use solar panels.
+    correct: true
+  - label: C
+    md: The grid will soon be closed.
+  - label: D
+    md: Solar power is the cheapest source of all.
+  solution: |
+    **Idea:** An inference must follow from the text: cost fell and more villages now use them, so lower cost helped.
+
+    **Trap:** A, C and D say more than the passage.
+- key: gse-p-086
+  topic: gs-en-reading
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Read the passage and answer: 'The old bridge, though narrow and slow, still carries most of the town's traffic, because the new bypass charges a toll.' The main reason people use the old bridge is that
+  options:
+  - label: A
+    md: it is wider
+  - label: B
+    md: it is faster
+  - label: C
+    md: it is free
+    correct: true
+  - label: D
+    md: it is newer
+  solution: |
+    **Idea:** The passage gives the reason after *because*: the bypass charges a toll, so the old bridge is free.
+- key: gse-p-087
+  topic: gs-en-reading
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Cloze: 'Regular exercise keeps the body fit and the mind ___ (1). Doctors advise at least thirty minutes of walking a day, as it ___ (2) the risk of heart disease.' Choose the word for blank (1).
+  options:
+  - label: A
+    md: fresh
+    correct: true
+  - label: B
+    md: tired
+  - label: C
+    md: heavy
+  - label: D
+    md: empty
+  solution: |
+    **Idea:** Same direction as *keeps the body fit*: a positive word for the mind.
+- key: gse-p-088
+  topic: gs-en-reading
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Cloze: 'Regular exercise keeps the body fit and the mind ___ (1). Doctors advise at least thirty minutes of walking a day, as it ___ (2) the risk of heart disease.' Choose the word for blank (2).
+  options:
+  - label: A
+    md: raises
+  - label: B
+    md: reduces
+    correct: true
+  - label: C
+    md: causes
+  - label: D
+    md: doubles
+  solution: |
+    **Idea:** Doctors advise walking because it is good for you, so it *reduces* the risk.
+- key: gse-p-089
+  topic: gs-en-reading
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    In the word ENGINEER, remove the second and fourth letters, then reverse the result. What do you get?
+  options:
+  - label: A
+    md: REENGE
+    correct: true
+  - label: B
+    md: REENIE
+  - label: C
+    md: REEIGE
+  - label: D
+    md: EREING
+  solution: |
+    **Idea:** ENGINEER → remove N (2nd) and I (4th) → EGNEER → reversed → REENGE.
+
+    **Trap:** Recounting letter positions from the changed word instead of the original.
+- key: gse-p-090
+  topic: gs-en-reading
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Statement: 'All candidates must bring their admit cards to the exam hall.' Conclusion I: A candidate without an admit card may not be allowed in. Conclusion II: The exam is very difficult.
+  options:
+  - label: A
+    md: Only I follows
+    correct: true
+  - label: B
+    md: Only II follows
+  - label: C
+    md: Both follow
+  - label: D
+    md: Neither follows
+  solution: |
+    **Idea:** *must bring* makes I follow; the statement says nothing about difficulty.
+- key: gse-p-091
+  topic: gs-en-reading
+  type: MCQ
+  nature: THEORY
+  difficulty: 3
+  status: REVIEWED
+  stem: |
+    Statements: All pens are books. All books are tables. Conclusions: I. All pens are tables. II. Some tables are pens.
+  options:
+  - label: A
+    md: Only I follows
+  - label: B
+    md: Only II follows
+  - label: C
+    md: Both follow
+    correct: true
+  - label: D
+    md: Neither follows
+  solution: |
+    **Idea:** All pens are inside books, all books inside tables, so all pens are tables (I); and then some tables are pens (II).
+- key: gse-p-092
+  topic: gs-en-reading
+  type: MCQ
+  nature: THEORY
+  difficulty: 3
+  status: REVIEWED
+  stem: |
+    Statements: Some cars are buses. No bus is a train. Conclusions: I. Some cars are not trains. II. No car is a train.
+  options:
+  - label: A
+    md: Only I follows
+    correct: true
+  - label: B
+    md: Only II follows
+  - label: C
+    md: Either I or II follows
+  - label: D
+    md: Neither follows
+  solution: |
+    **Idea:** The cars that are buses cannot be trains, so some cars are not trains (I). Other cars may or may not be trains, so II is not certain.
+- key: gse-p-093
+  topic: gs-en-reading
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Find the odd one out: Brave, Courageous, Fearless, Timid
+  options:
+  - label: A
+    md: Brave
+  - label: B
+    md: Courageous
+  - label: C
+    md: Fearless
+  - label: D
+    md: Timid
+    correct: true
+  solution: |
+    **Idea:** Three words mean *without fear*; *timid* means shy and easily frightened.
+- key: gse-p-094
+  topic: gs-en-reading
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Choose the adjective form of 'decide':
+  options:
+  - label: A
+    md: decision
+  - label: B
+    md: decisive
+    correct: true
+  - label: C
+    md: decisively
+  - label: D
+    md: deciding
+  solution: |
+    **Idea:** decide (verb), decision (noun), decisive (adjective), decisively (adverb).
