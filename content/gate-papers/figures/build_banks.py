@@ -816,6 +816,204 @@ def g2026_27():
     save("q-gate2026-27", svg(400, 225, *g))
 
 
+def _xmark(x, y, s=5):
+    return ln(x - s, y - s, x + s, y + s, w=1.6) + ln(x - s, y + s, x + s, y - s, w=1.6)
+
+
+def _bigdot(x, y):
+    return f'<circle cx="{x}" cy="{y}" r="5" fill="currentColor"/>'
+
+
+@fig("q-gate2009-3", "power-electronics/01-power-devices")
+def g2009_3():
+    """Vs in series with an unknown element (a to b) and a 10 kilo-ohm resistor; graphs of Vs and of the current."""
+    t, b = 40, 150
+    g = [circ(50, 95, 16), label(50, 95, "Vs", size=11), ln(50, t, 50, 79), ln(50, 111, 50, b), ln(50, t, 140, t),
+         odot(140, t), label(140, t - 14, "a", italic=True), box(180, t, 60, 22), label(180, t, "?", size=13), odot(220, t),
+         label(220, t - 14, "b", italic=True), ln(144, t, 150, t), ln(210, t, 216, t), ln(224, t, 300, t), zig(300, t, 300, b),
+         label(312, 95, "R = 10 kΩ", anchor="start", size=12), ln(50, b, 300, b)]
+    # left graph: Vs (volts) against time (ms)
+    ox, oy, sx, sy = 60, 290, 0.5, 5
+    X = lambda ms: ox + ms * sx
+    g += [arrowto(ox, oy, X(430), oy, size=6), arrowto(ox, oy + 80, ox, oy - 85, size=6), label(ox, oy - 95, "Vs (V)", size=12),
+          label(X(430) + 4, oy - 10, "t (ms)", anchor="end", size=11),
+          poly([(X(0), oy), (X(100), oy), (X(100), oy - 10 * sy), (X(200), oy - 10 * sy), (X(200), oy + 10 * sy), (X(300), oy + 10 * sy),
+                (X(300), oy), (X(400), oy)], w=2.2),
+          label(ox - 6, oy - 10 * sy, "10", anchor="end", size=11), label(ox - 6, oy + 10 * sy, "−10", anchor="end", size=11)]
+    for ms in (100, 200, 300):
+        g += [label(X(ms) + (8 if ms == 200 else 0), oy + 16, str(ms), size=10)]
+    # right graph: current (mA) against time (ms)
+    ox, sy = 330, 50
+    X = lambda ms: ox + ms * sx
+    curve = " ".join(f"L {X(200 + k * 3):.1f} {oy + 1.2 * sy * math.exp(-k * 0.45):.1f}" for k in range(1, 14))
+    g += [arrowto(ox, oy, X(430), oy, size=6), arrowto(ox, oy + 80, ox, oy - 85, size=6), label(ox, oy - 95, "i (mA)", size=12),
+          label(X(430) + 4, oy - 10, "t (ms)", anchor="end", size=11),
+          poly([(X(0), oy), (X(100), oy), (X(100), oy - 1 * sy), (X(200), oy - 1 * sy), (X(200), oy + 1.2 * sy)], w=2.2),
+          path(f"M {X(200)} {oy + 1.2 * sy} {curve} L {X(400)} {oy}", w=2.2),
+          label(ox - 6, oy - sy, "1", anchor="end", size=11), label(ox - 6, oy + 1.2 * sy, "−1.2", anchor="end", size=11)]
+    for ms in (100, 200, 300):
+        g += [label(X(ms) + (10 if ms == 200 else 0), oy - 8 if ms == 200 else oy + 16, str(ms), size=10)]
+    save("q-gate2009-3", svg(560, 390, *g))
+
+
+@fig("q-gate2009-46", "power-electronics/01-power-devices")
+def g2009_46():
+    """Top row: (A) diode, (B) thyristor, (C) transistor, (D) transistor with an anti-parallel diode; + at the top, current
+    flows down. Bottom row: i-v planes (I) to (IV) with large dots at the steady operating points."""
+    g = []
+    for x, s in [(60, "(A)"), (180, "(B)"), (300, "(C)"), (420, "(D)")]:
+        g += [label(x - 30, 30, s, size=12), label(x - 14, 22, "+", size=12), label(x - 14, 142, "−", size=12),
+              arrowto(x + (74 if x == 420 else 44), 40, x + (74 if x == 420 else 44), 120, size=6)]
+    g += [ln(60, 20, 60, 60), diode(60, 60, 60, 100, size=11), ln(60, 100, 60, 140)]
+    g += [ln(180, 20, 180, 60), scr(180, 60, 180, 100, size=11), ln(180, 100, 180, 140)]
+    a, p = npn(284, 80)
+    g += [a, ln(p["c"][0], 20, p["c"][0], p["c"][1]), ln(p["e"][0], p["e"][1], p["e"][0], 140)]
+    a, p = npn(404, 80)
+    cx = p["c"][0]
+    g += [a, ln(cx, 20, cx, p["c"][1]), ln(cx, p["e"][1], cx, 140), ln(cx, 40, cx + 26, 40), diode(cx + 26, 120, cx + 26, 40, size=9),
+          ln(cx, 120, cx + 26, 120), dot(cx, 40), dot(cx, 120)]
+    ox, oy, L = [60, 180, 300, 420], 250, 45
+    pts = {"(I)": ["i+", "v+"], "(II)": ["i+", "v+", "i-"], "(III)": ["i+", "v+", "v-"], "(IV)": ["i+", "v-"]}
+    for x, (nm, ps) in zip(ox, pts.items()):
+        g += [arrowto(x - L, oy, x + L + 8, oy, size=6), arrowto(x, oy + L, x, oy - L - 8, size=6), label(x + 6, oy - L - 8, "i", italic=True, anchor="start", size=12),
+              label(x + L + 8, oy + 14, "v", italic=True, size=12), label(x + 24, oy - 30, nm, size=11)]
+        for q in ps:
+            d = {"i+": (x, oy - 32), "i-": (x, oy + 32), "v+": (x + 32, oy), "v-": (x - 32, oy)}[q]
+            g += [_bigdot(*d)]
+    save("q-gate2009-46", svg(510, 310, *g))
+
+
+@fig("q-gate2010-55", "power-electronics/01-power-devices")
+def g2010_55():
+    """100 V source and a thyristor carrying 5 A into a 20 ohm load. Across the thyristor: a switch (closed at t = 0), L = 1 mH
+    and C = 10 uF charged to 100 V with its + plate on the thyristor's cathode side."""
+    t, m, b = 50, 160, 240
+    g = [ln(40, m, 40, 180), battery_v(40, 180, 220), ln(40, 220, 40, b), label(26, 200, "100 V", anchor="end", size=12),
+         ln(40, m, 120, m), dot(120, m), scr(120, m, 260, m, size=12), dot(260, m), ln(260, m, 330, m), zig(330, m, 330, b),
+         label(342, 200, "20 Ω", anchor="start", size=12), ln(40, b, 330, b), arrowto(165, m + 24, 215, m + 24, size=6), label(190, m + 40, "5 A", size=12),
+         ln(120, m, 120, 130), odot(120, 126), switch(120, 126, 120, 84), odot(120, 84), label(108, 105, "t = 0", anchor="end", size=11),
+         ln(120, 80, 120, t), ln(120, t, 150, t), bumps(150, t, 230, n=4), label(190, t - 16, "L = 1 mH", size=12),
+         arrowto(170, t + 14, 210, t + 14, size=5), label(190, t + 26, "i", italic=True, size=12), ln(230, t, 260, t),
+         cap_v(260, t, m), label(276, 98, "C = 10 μF", anchor="start", size=12), label(250, 92, "−", anchor="end", size=13),
+         label(250, 120, "+", anchor="end", size=13), label(276, 118, "100 V", anchor="start", size=12)]
+    save("q-gate2010-55", svg(440, 260, '<g transform="translate(40,0)">', *g, "</g>"))
+
+
+@fig("q-gate2023-55", "power-electronics/01-power-devices")
+def g2023_55():
+    """100 V dc source; thyristor T (anode at the top) in series with a 4 ohm resistor; C = 1 uF in series with L = 4 uH
+    connected across T."""
+    t, k, b = 40, 150, 230
+    g = [ln(40, t, 110, t), dot(110, t), ln(40, t, 40, 110), battery_v(40, 110, 150), ln(40, 150, 40, b), label(26, 130, "100 V", anchor="end", size=12),
+         scr(110, t, 110, k, size=12, gate_side=-1), label(92, 95, "T", italic=True, anchor="end"), dot(110, k), zig(110, k, 110, b),
+         label(122, 190, "4 Ω", anchor="start", size=12), ln(40, b, 110, b), cap_h(110, 210, t), label(160, t - 18, "C = 1 μF", size=12),
+         ln(210, t, 210, 60), coil(210, 60, 130, turns=4, side=1), ln(210, 130, 210, k), ln(210, k, 110, k),
+         label(226, 95, "L = 4 μH", anchor="start", size=12)]
+    save("q-gate2023-55", svg(340, 250, '<g transform="translate(40,0)">', *g, "</g>"))
+
+
+@fig("q-gate2023-26", "power-electronics/01-power-devices")
+def g2023_26():
+    """Four options between P (top) and Q (bottom); in each the IGBT conducts from P to Q and has a diode across it pointing
+    from Q to P. (B) adds a series diode pointing from Q to P; (C) a series diode pointing from P to Q; (D) a series diode
+    from P to Q plus a diode across the whole pair pointing from Q to P."""
+    g = []
+    for i, s in enumerate("ABCD"):
+        a, p = igbt(40 + i * 120, 80)
+        cx = p["c"][0]
+        g += [a, odot(cx, 16), label(cx - 10, 16, "P", anchor="end", size=12), ln(cx, 20, cx, p["c"][1]), ln(cx, 62, cx + 26, 62),
+              diode(cx + 26, 100, cx + 26, 62, size=9), ln(cx, 100, cx + 26, 100), dot(cx, 62), dot(cx, 100),
+              odot(cx, 200), label(cx - 10, 200, "Q", anchor="end", size=12), label(cx, 224, f"({s})", size=12)]
+        e = p["e"][1]
+        if s == "A":
+            g += [ln(cx, e, cx, 196)]
+        elif s == "B":
+            g += [ln(cx, e, cx, 120), diode(cx, 170, cx, 120, size=10), ln(cx, 170, cx, 196)]
+        else:
+            g += [ln(cx, e, cx, 120), diode(cx, 120, cx, 170, size=10), ln(cx, 170, cx, 196)]
+        if s == "D":
+            g += [ln(cx, 36, cx + 52, 36), diode(cx + 52, 184, cx + 52, 36, size=9), ln(cx, 184, cx + 52, 184), dot(cx, 36), dot(cx, 184)]
+    save("q-gate2023-26", svg(510, 235, *g))
+
+
+@fig("q-gate2003-28", "power-electronics/01-power-devices")
+def g2003_28():
+    """MOSFET with its body diode; V_DS across drain and source, I_S out of the source. Below, four V_DS-I_S planes with
+    crosses: A at +I, +V and -V; B at +I, -I and +V; C at +I, -I and -V; D at +V and -V."""
+    a, p = mosfet_bd(110, 70)
+    dx = p["d"][0]
+    g = [a, ln(dx, 14, dx, p["d"][1]), ln(dx, p["s"][1], dx, 126), arrowto(dx + 8, 108, dx + 8, 124, size=5), label(dx + 14, 120, "I_S", anchor="start", size=11),
+         label(dx - 8, 14, "D", anchor="end", size=11), label(dx - 8, 112, "S", anchor="end", size=11), label(p["g"][0] - 4, 70, "G", anchor="end", size=11),
+         arrowto(dx + 60, 120, dx + 60, 20, size=5), label(dx + 66, 70, "V_DS", anchor="start", size=11)]
+    planes = {"Fig. A": ["i+", "v+", "v-"], "Fig. B": ["i+", "i-", "v+"], "Fig. C": ["i+", "i-", "v-"], "Fig. D": ["v+", "v-"]}
+    oy, L = 220, 45
+    for x, (nm, ps) in zip([60, 180, 300, 420], planes.items()):
+        g += [arrowto(x - L, oy, x + L + 8, oy, size=6), arrowto(x, oy + L, x, oy - L - 8, size=6), label(x + 6, oy - L - 8, "I_S", anchor="start", size=11),
+              label(x + L + 8, oy + 14, "V_DS", size=10), label(x, oy + L + 18, nm, size=11)]
+        for q in ps:
+            g += [_xmark(*{"i+": (x, oy - 32), "i-": (x, oy + 32), "v+": (x + 32, oy), "v-": (x - 32, oy)}[q])]
+    save("q-gate2003-28", svg(490, 290, *g))
+
+
+@fig("q-gate1995-2-25", "power-electronics/01-power-devices")
+def g1995_2_25():
+    """Battery E feeds a load through two parallel branches: thyristor x with 0.06 ohm, and thyristor y with 0.05 ohm
+    (y carries 120 A)."""
+    g = [ln(40, 40, 40, 150), battery_v(40, 150, 190), ln(40, 190, 40, 230), label(26, 170, "E", italic=True, anchor="end"),
+         ln(40, 40, 80, 40), scr(80, 40, 150, 40, size=11), label(115, 62, "x", italic=True), ln(150, 40, 190, 40), zig(190, 40, 250, 40),
+         label(220, 22, "0.06 Ω", size=12), ln(250, 40, 300, 40), dot(40, 100), ln(40, 100, 80, 100), scr(80, 100, 150, 100, size=11),
+         label(115, 122, "y", italic=True), ln(150, 100, 190, 100), zig(190, 100, 250, 100), label(220, 82, "0.05 Ω", size=12),
+         ln(250, 100, 300, 100), arrowto(200, 120, 245, 120, size=5), label(222, 136, "120 A", size=12), dot(300, 100),
+         ln(300, 40, 300, 160), box(300, 180, 56, 40), label(300, 180, "LOAD", size=11), ln(300, 200, 300, 230), ln(40, 230, 300, 230)]
+    save("q-gate1995-2-25", svg(350, 250, *g))
+
+
+@fig("q-gate2020-20", "power-electronics/01-power-devices")
+def g2020_20():
+    """Double-pulse test circuit (IGBT on top, the diode D with L_par in series below it, R_load and L_load across the diode
+    branch) and the diode current at turn-off: steady I, then falling through zero at point 2 to a negative peak at point 3,
+    then back to zero at point 4. Point 1 is where the fall starts."""
+    ox, oy = 50, 170
+    g = [arrowto(ox, oy, 420, oy, size=6), arrowto(ox, 300, ox, 30, size=6), label(415, oy + 16, "Time", anchor="end", size=11),
+         label(ox + 8, 34, "Diode current", anchor="start", size=11), poly([(10, 70), (ox, 70), (150, oy), (200, 270), (330, oy)], w=2.2),
+         label(ox + 8, 84, "1", size=12), label(150, oy + 16, "2", size=12), label(200, 288, "3", size=12), label(330, oy - 10, "4", size=12)]
+    # circuit, to the right of the graph
+    x0, top, bot = 470, 40, 260
+    a, p = igbt(x0 + 64, 85)
+    cx = p["c"][0]
+    g += [ln(x0, top, cx, top), ln(x0, top, x0, 130), circ(x0, 150, 16), label(x0, 144, "+", size=11), label(x0, 160, "−", size=11),
+          ln(x0, 166, x0, bot), label(x0 + 20, 200, "V_source", anchor="start", size=11), a, ln(cx, top, cx, p["c"][1]), label(cx + 8, 50, "IGBT", anchor="start", size=11),
+          ln(cx, p["e"][1], cx, 130), dot(cx, 130), coil(cx, 140, 190, turns=3, side=1), ln(cx, 130, cx, 140), label(cx + 14, 165, "L_par", anchor="start", size=11),
+          ln(cx, 190, cx, 205), diode(cx, 240, cx, 205, size=10), label(cx - 14, 222, "D", anchor="end", size=11), ln(cx, 240, cx, bot), ln(x0, bot, 650, bot),
+          ln(cx, 130, 650, 130), zig(650, 130, 650, 180), label(662, 155, "R_load", anchor="start", size=11), coil(650, 190, 240, turns=3, side=1),
+          ln(650, 180, 650, 190), ln(650, 240, 650, bot), label(662, 215, "L_load", anchor="start", size=11)]
+    save("q-gate2020-20", svg(720, 300, *g))
+
+
+@fig("q-gate2026-28", "power-electronics/01-power-devices")
+def g2026_28():
+    """(a) V_DC feeds an inductor L into the drain of a MOSFET (with body diode); a resistor R_f in series with a diode D is
+    across L (D conducts upward, from the drain node to V_DC). Gate driven by v_g through R_g. (b) v_ds after turn-off at t1:
+    three overshoots above V_DC, tallest with R_f = R_1, then R_3, lowest with R_2, all settling to V_DC."""
+    top, dn = 30, 150
+    g = [label(92, top - 10, "V_DC", anchor="start", size=12), ln(100, top, 100, 60), coil(100, 60, 130, turns=4, side=-1), label(84, 95, "L", italic=True, anchor="end"),
+         ln(100, 130, 100, dn), ln(100, 40, 150, 40), zig(150, 40, 150, 85), label(162, 62, "R_f", anchor="start", size=12), diode(150, 135, 150, 90, size=10),
+         ln(150, 85, 150, 90), label(162, 112, "D", anchor="start", size=12), ln(150, 135, 150, dn), ln(100, dn, 150, dn), dot(100, 40), dot(100, dn)]
+    a, p = mosfet_bd(84, 192)
+    g += [a, ln(p["d"][0], dn, p["d"][0], p["d"][1]), gnd(p["s"][0], p["s"][1]), zig(20, 192, p["g"][0], 192), label(4, 178, "v_g", anchor="start", size=12),
+          label(40, 210, "R_g", size=11), label(140, 170, "+", size=12), label(150, 195, "v_ds", anchor="start", size=12), label(140, 222, "−", size=12),
+          label(100, 262, "(a)", size=12)]
+    ox, oy, base = 250, 230, 150
+    g += [arrowto(ox, oy, 600, oy, size=6), arrowto(ox, oy, ox, 20, size=6), label(ox + 6, 22, "v_ds", anchor="start", size=12), label(600, oy + 16, "t", italic=True, size=12),
+          label(594, base - 8, "V_DC", anchor="start", size=11), ln(ox, base, 590, base, dash=True), label(ox - 4, oy + 10, "0", anchor="end", size=11),
+          label(300, oy + 16, "t₀", size=11), label(330, oy + 16, "t₁", size=11), ln(300, oy, 300, oy - 6), ln(330, oy, 330, base - 110)]
+    for peak, tau, nm, ly in [(110, 18, "R_f = R_1", 40), (75, 30, "R_f = R_3", 62), (40, 55, "R_f = R_2", 92)]:
+        pts = " ".join(f"L {330 + k * 4:.1f} {base - peak * math.exp(-k * 4 / tau):.1f}" for k in range(1, 65))
+        g += [path(f"M 330 {base - peak} {pts}", w=1.6), arrowto(470, ly, 340 + 10, base - peak * 0.85 + 4, size=4), label(474, ly, "with " + nm, anchor="start", size=11)]
+    g += [label(420, 262, "(b)", size=12)]
+    save("q-gate2026-28", svg(650, 275, *g))
+
+
 @fig("q-gate2003-38", "electromagnetic-fields/01-vectors-electrostatics")
 def g2003_38():
     """+1 nC charge; Q 20 mm away up and to the right; P 40 mm away to the right."""

@@ -1,6 +1,9 @@
 ## The whole chapter on one page
 
 ### Formulas
+<!-- exam: gate -->
+
+Every formula below is derived in its own lesson; this is the list to revise from.
 
 ```formula
 - Conduction loss: $P = V_0I_{avg} + I_{rms}^2r$; MOSFET: $I_{rms}^2R_{DS(on)}$.
@@ -10,9 +13,13 @@
 - di/dt limit with series L: $V/L$.
 - Gate power with $V_g = kI_g$: $P_g = V_g^2/k$.
 - Series string: $n_s = V/(V_{device}(1 - \text{DRF}))$.
-- Series LC turn-off: conducts for $\pi\sqrt{LC}$.
+- Series LC turn-off: conducts for $\pi\sqrt{LC}$; peak $V\sqrt{C/L}$.
+- LC across a conducting SCR: $i_T = I \mp I_p\sin\omega_0t$, find its first zero.
+- Impulse commutation: $t_c = CV/I$. Complementary: $t_c = RC\ln2$.
 - ODF $= I_B/I_{BS}$.
-- Switching energy: area of $v \times i$; switching loss $= E \times f$.
+- Switching energy: area of $v \times i$; $VIt_s/6$ (both change), $VIt_s/2$ (one fixed); switching loss $= E \times f$.
+- Thermal resistance $= \Delta T/P$.
+- Turn-off overshoot with a freewheeling resistor: $V_{DC} + IR_f$.
 ```
 
 ### One-line facts that are asked again and again
@@ -33,7 +40,11 @@
 - GTO: turned off by a negative gate current; low turn-off gain; current controlled.
 - Only the MOSFET is a majority-carrier device; IGBT, diode, thyristor are minority-carrier devices.
 - Anti-parallel diode across an SCR: turn-off loss falls, turn-off time rises.
-- Uncontrolled switch: diode.
+- Uncontrolled switch: diode. A p-n junction is a unidirectional switch; a thyristor is a controlled switch.
+- BJT switch ON = saturation = both junctions forward biased. MOSFET switch = cut-off and ohmic (linear) region.
+- SMPS (20 to 100 kHz) uses a MOSFET.
+- Forward voltage triggering (breakover) turns the SCR from OFF to ON.
+- Holding current: minimum anode current to keep conducting with zero gate current. Holding ÷ latching is about 0.5.
 ```
 
 ### Traps
@@ -43,5 +54,6 @@
 - Use $I_{rms}^2$, not $I_{avg}^2$, for resistive losses.
 - For the gate resistor, use the **lowest** supply voltage (worst case) so the gate always gets enough current.
 - The gate pulse must last until the anode current reaches the **latching** (not holding) current.
+- MOSFET saturation is the amplifier region; a BJT switch is ON in saturation. Do not mix them up.
 - In a module with an anti-parallel diode, first find **which device carries the current** (its direction decides), then use that device's $V_0$ and $r$.
 ```

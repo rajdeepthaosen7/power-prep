@@ -1,19 +1,46 @@
 ## What power electronics does
 
-**Power electronics** changes electric power from one form to another using semiconductor **switches**: ac to dc (rectifier), dc to dc (chopper), dc to ac (inverter), ac to ac (ac voltage controller, cycloconverter). A phone charger, a UPS, a solar inverter, a locomotive drive and an HVDC terminal are all power electronic converters.
+**Power electronics** changes electric power from one form to another, using semiconductor devices as **switches**. Four changes cover almost every converter:
 
-The key idea: a switch is either fully **ON** (current flows, almost no voltage across it) or fully **OFF** (voltage across it, almost no current). In both states the power in the switch, $v \times i$, is nearly zero. So a converter made of switches can handle kilowatts with very little loss. A transistor used as a variable resistor (as in a linear amplifier) would waste a large part of the power as heat.
+| Change | Converter | Everyday example |
+|---|---|---|
+| ac to dc | **rectifier** | phone charger, battery charger, HVDC sending end |
+| dc to dc | **chopper** (dc-dc converter) | laptop supply, electric car's 12 V system, solar charge controller |
+| dc to ac | **inverter** | UPS, solar inverter, variable-speed motor drive |
+| ac to ac | **ac voltage controller**, **cycloconverter** | fan regulator, light dimmer, soft starter |
+
+All of them work the same way. Switches open and close many times a second, and the load sees only the pieces of the supply that the switches let through. A filter (an inductor or a capacitor) then smooths those pieces.
+
+### Why switches and not a variable resistor
+
+Suppose a 24 V battery must give 12 V to a 5 A load. There are two ways:
+
+1. **Variable resistor (linear regulator).** Put a resistor (or a transistor used as one) in series and let it drop the extra 12 V. Its loss is $12 \times 5 = 60$ W. The load gets $12 \times 5 = 60$ W. Efficiency $= 60/120 = 50\,\%$.
+2. **Switch.** Turn a switch fully ON for half the time and fully OFF for the other half, and smooth the result. The average output is $24 \times \tfrac12 = 12$ V.
+
+Now look at the power **in the switch**, $p = v \times i$:
+- When it is ON, the current flows but the voltage across it is almost zero (about 1 V). So $p \approx 1 \times 5 = 5$ W, and only for half the time: 2.5 W on average.
+- When it is OFF, the full voltage is across it but almost no current flows. So $p \approx 0$.
+
+The switch loses a few watts, where the resistor lost 60 W. **That is the whole reason power electronics exists.** A device that is always either fully ON or fully OFF has either almost no voltage or almost no current, so the product $v \times i$ is always small.
 
 ```definition
 **Ideal switch:**
-- ON: zero voltage drop, any current.
-- OFF: zero leakage current, any voltage.
-- Switches between the two in zero time, with zero power to control it.
+- **ON:** zero voltage drop, carries any current.
+- **OFF:** zero leakage current, blocks any voltage.
+- Changes from one state to the other in **zero time**.
+- Needs **zero power** at its control terminal.
 
-Real devices come close but have an on-state drop, a small leakage, a finite switching time and need some gate (control) power. These cause **conduction losses** and **switching losses**.
+A real device falls short on each point, and each shortfall gives a loss or a limit:
+- on-state drop: **conduction loss**;
+- leakage when off: a small **blocking loss** (usually ignored);
+- finite switching time: **switching loss** (lesson 5);
+- control power: the **drive circuit** must supply it.
 ```
 
 ## Three kinds of switch by control
+
+The question "what turns it ON, and what turns it OFF?" sorts every device into three families. Learn this table first: at least one APSC or GATE question in most years is built on it.
 
 ```remember
 | Kind | Turned ON by | Turned OFF by | Examples |
@@ -23,17 +50,52 @@ Real devices come close but have an on-state drop, a small leakage, a finite swi
 | **Fully controlled** | a gate/base signal | a gate/base signal | BJT, MOSFET, IGBT, GTO |
 ```
 
+Why is the SCR only *semi*-controlled? Lesson 3 shows that once it starts conducting, an inner feedback loop keeps it on by itself. The gate has done its job and has no further say. So the SCR is switched ON by the gate, but OFF only when the circuit brings its current down to (almost) zero.
+
+### Current-controlled and voltage-controlled devices
+
+The second way of sorting asks **what the control terminal needs**:
+
+- A **current-controlled** (current-triggered) device needs a **current** into its control terminal. The BJT needs a steady base current all the time it is on ($I_B \ge I_C/\beta$). The SCR, GTO and TRIAC need a gate **current** pulse to turn on, and the GTO needs a large negative gate current to turn off.
+- A **voltage-controlled** device needs only a **voltage** at its gate. The gate is insulated by a thin oxide layer, so almost no gate current flows. (It behaves like a small capacitor that is charged once.) The MOSFET and IGBT are voltage controlled.
+
+This matters because a voltage-controlled device has a simple, low-power **drive circuit**. A large BJT carrying 100 A with $\beta = 10$ needs a 10 A base current, so its drive circuit is itself a power circuit.
+
+### Majority-carrier and minority-carrier devices
+
+The third way of sorting asks **which charge carriers carry the current**:
+
+- In a **majority-carrier** (unipolar) device, the current is carried by one type of carrier only: the one that is already plentiful in that region (electrons in an n-channel). The power **MOSFET** is the only common example. No carriers of the other type are stored, so nothing has to be swept out when it turns off. As a result it switches **fastest**.
+- In a **minority-carrier** (bipolar) device, both holes and electrons take part. When it conducts, carriers of the "wrong" type are injected into a region and **stored** there. The diode, BJT, thyristor, GTO and **IGBT** (its output part is a bipolar transistor) are of this type.
+
+The stored charge has a good side and a bad side:
+- **Good:** it floods the thick, lightly doped region of a high-voltage device with carriers, so that region's resistance falls sharply while the device conducts. This is called **conductivity modulation**. It gives bipolar devices a **low on-state drop even at high voltage ratings**.
+- **Bad:** at turn-off the stored charge must be removed first, by recombination or by a reverse current. That takes time, so the device **switches more slowly** and loses extra energy.
+
 ```definition
-Two more ways of sorting devices:
-- **Current-controlled** devices need a continuous base or gate **current** to stay on (BJT, and the GTO's turn-off pulse is a large current). **Voltage-controlled** devices need only a gate **voltage**, almost no gate current (MOSFET, IGBT): simple, low-power drive circuits.
-- **Majority-carrier** (unipolar) device: current carried by one type of carrier: the **MOSFET** only. No stored minority charge, so it switches **fastest**. **Minority-carrier** (bipolar) devices: diode, BJT, thyristor, GTO, and the **IGBT** (its output part is bipolar). They have stored charge, so they switch more slowly, but they have a lower on-state drop at high voltage (conductivity modulation).
+- **Current controlled:** BJT, SCR, GTO, TRIAC. **Voltage controlled:** MOSFET, IGBT (and MCT, SIT).
+- **Majority carrier:** MOSFET (and the Schottky diode). **Minority carrier:** diode, BJT, SCR, GTO, IGBT.
+- Majority-carrier devices are fast but have a high drop at high voltage. Minority-carrier devices are slower but have a low drop at high voltage.
 ```
 
 ## Switch quadrants
 
-Draw the switch's current $i$ (into its + terminal) against its voltage $v$. A switch may need to:
-- **carry** current in one or both directions when ON, and
-- **block** voltage of one or both polarities when OFF.
+When designing a converter, first ask two questions about each switch position in the circuit:
+1. When the switch is **ON**, which way must the current flow: one direction, or both?
+2. When the switch is **OFF**, which polarity of voltage must it block: one, or both?
+
+Draw the switch current $i$ (flowing in at terminal P and out at Q) on the vertical axis, and the voltage $v$ (P with respect to Q) on the horizontal axis. Then:
+- the **ON** state of a switch is a stretch of the **vertical axis** ($v \approx 0$, current up or down);
+- the **OFF** state is a stretch of the **horizontal axis** ($i \approx 0$, voltage to the right or left).
+
+Here is each device read this way:
+
+- **Diode.** It conducts forward current (up the vertical axis) and blocks reverse voltage (left on the horizontal axis). It cannot block forward voltage: put forward voltage on it and it simply conducts.
+- **Thyristor (SCR).** It conducts forward current only, and it blocks **both** forward and reverse voltage. (It blocks forward voltage until it gets a gate pulse, and it blocks reverse voltage naturally.) So it is **voltage-bidirectional** and current-unidirectional: a **two-quadrant** switch.
+- **Transistor alone (BJT, IGBT, MOSFET).** It conducts forward current and blocks forward voltage. It blocks reverse voltage poorly: a few volts for a BJT or IGBT, and none for a MOSFET, because its built-in **body diode** conducts in reverse. So it is a one-quadrant switch.
+- **Transistor + series diode** (the diode points the same way as the transistor's current). Forward current flows through both. Forward voltage is blocked by the transistor, reverse voltage by the diode. The result has the same quadrants as an SCR, but it is **fully controlled**. This is the switch of a **current source inverter**.
+- **Transistor + anti-parallel diode** (the diode is across the transistor, pointing the other way). Forward current flows through the transistor, and reverse current through the diode, so current flows in **both** directions. Forward voltage is blocked by the transistor. Reverse voltage forward-biases the diode, so the pair **cannot** block reverse voltage. This is the switch of a **voltage source inverter**, and of every chopper that regenerates.
+- **TRIAC, two SCRs in anti-parallel, or two transistor + series-diode pairs in anti-parallel.** These carry current both ways and block voltage both ways: a **four-quadrant** (ac) switch.
 
 ```remember
 | Switch | ON: carries current | OFF: blocks voltage | Name |
@@ -45,6 +107,8 @@ Draw the switch's current $i$ (into its + terminal) against its voltage $v$. A s
 | Transistor + **anti-parallel** diode | **both** directions | forward only | **current-bidirectional** (voltage source inverter switch) |
 | TRIAC, or two SCRs in anti-parallel | both | both | four-quadrant (ac switch) |
 ```
+
+To check any combination quickly, ask four questions: can it carry forward current, can it carry reverse current, can it block forward voltage, can it block reverse voltage? For each one, trace which element carries the current or blocks the voltage. If some element conducts when a voltage is applied, the combination cannot block that polarity.
 
 ```example Worked example 1: which switch blocks both polarities?
 Four switches: (i) IGBT with an anti-parallel diode, (ii) IGBT with a series diode, (iii) thyristor, (iv) thyristor with an anti-parallel diode. Which can block voltage of either polarity when OFF?
@@ -61,10 +125,69 @@ cannot block reverse
 :::answer $\ans{\text{(ii) and (iii)}}$
 ```
 
+```example Worked example 2: block one polarity, carry both ways
+A switch must block only positive voltage $V$ (P positive) when OFF, but carry current in both directions when ON. Which arrangement works: (a) IGBT alone, (b) IGBT with anti-parallel diode, (c) IGBT with series diode, (d) IGBT with series diode and an extra diode across the pair?
+:::given block $\given{+V}$ only; carry $\given{\pm I}$
+:::find the arrangement
+:::step (a) IGBT alone: no path for reverse current.
+fails
+:::step (b) Forward current flows through the IGBT and reverse current through the diode. Positive voltage is blocked by the IGBT, and the diode is reverse biased by it.
+works
+:::step (c) The series diode stops reverse current.
+fails
+:::step (d) The extra diode across the pair carries the reverse current. Positive voltage is blocked by the IGBT and series diode, and the extra diode is reverse biased by it.
+works
+:::answer $\ans{\text{(b) and (d)}}$. Any arrangement that gives a path for reverse current and blocks positive voltage will do.
+```
+
+## Heat and thermal resistance
+<!-- exam: gate -->
+
+Every watt lost in a device turns into heat in its junction. The heat flows out through the case and the heat sink into the air. A junction that gets too hot (above about 125 to 175 °C for silicon) destroys the device. So the designer must know how hot the junction gets.
+
+Heat flows just as current flows through resistors:
+
+| Electric circuit | Heat flow |
+|---|---|
+| current $I$ (A) | heat flow (power lost) $P$ (W) |
+| voltage difference $V$ (V) | temperature difference $\Delta T$ (°C) |
+| resistance $R = V/I$ (Ω) | **thermal resistance** $\theta = \Delta T/P$ (°C/W) |
+
+So thermal resistance is the **temperature difference divided by the power** flowing through it. A large $\theta$ means a small power heats the junction a lot.
+
+Heat leaves the junction through three "resistors" in series: junction to case ($\theta_{jc}$), case to sink ($\theta_{cs}$) and sink to air ($\theta_{sa}$). They add, just as series resistors do:
+
+```formula
+$$\fx{\theta = \frac{\Delta T}{P}} \qquad (\text{°C/W})$$
+$$T_j = T_a + P\,(\theta_{jc} + \theta_{cs} + \theta_{sa})$$
+- $T_j$ = junction temperature, $T_a$ = ambient (air) temperature, $P$ = average power lost in the device.
+- Thermal resistance between the body (case) and the ambient = (temperature difference from body to ambient) ÷ (average power dissipated).
+```
+
+```example Worked example 3: how hot is the junction?
+A device loses $\given{30\ \text{W}}$. $\theta_{jc} = \given{0.5}$, $\theta_{cs} = \given{0.3}$ and $\theta_{sa} = \given{1.2}$ °C/W. The air is at $\given{40}$ °C. Find the junction temperature.
+:::given $P = 30$ W, the three thermal resistances, $T_a = 40$ °C
+:::find $\find{T_j}$
+:::step Total thermal resistance (series, so add).
+$0.5 + 0.3 + 1.2 = 2.0$ °C/W
+:::step Temperature rise $= P\theta$.
+$30 \times 2.0 = 60$ °C
+:::step Add the air temperature.
+$40 + 60 = 100$ °C
+:::answer $\ans{T_j = 100\ \text{°C}}$. This is safe for a silicon device rated for 125 °C or more.
+```
+
 ## Choosing a device
 
+Each device wins on one thing and loses on another. Two numbers decide the choice: the **power** (voltage × current) and the **switching frequency**.
+
+- **High frequency means many switching events per second.** Each event loses some energy, so the switching loss is (energy per event) × (frequency). Only a fast device, with a small energy per event, can work at hundreds of kHz.
+- **High voltage needs a thick, lightly doped layer.** In a majority-carrier device (the MOSFET) that layer stays highly resistive, so its on-resistance rises very steeply with the voltage rating. In a minority-carrier device, the stored charge lowers that resistance (conductivity modulation), so the drop stays low.
+
+Putting the two together:
+
 ```remember
-- **Highest switching speed**: power **MOSFET** (hundreds of kHz; majority carrier). Use it in low-voltage, high-frequency supplies such as a 100 W, 20 V laptop charger at 200 kHz.
+- **Highest switching speed**: power **MOSFET** (hundreds of kHz; majority carrier). Use it in low-voltage, high-frequency supplies, such as a 100 W, 20 V laptop charger at 200 kHz, and in switched-mode power supplies (SMPS) running at 20 to 100 kHz and above.
 - **IGBT**: medium and high power (hundreds of volts to a few kV), up to about 20–50 kHz: motor drives, inverters, UPS.
 - **Thyristor (SCR)**: highest voltage and current ratings (several kV, several kA), low frequency (mains, 50 Hz), cheap: HVDC, large rectifiers, soft starters.
 - **GTO**: like a thyristor that can also be turned off by a negative gate current; high power, low frequency.
@@ -72,11 +195,44 @@ cannot block reverse
 - Order of speed (fastest first): MOSFET > IGBT > BJT > GTO > SCR. Order of power rating (highest first): SCR > GTO > IGBT > BJT > MOSFET.
 ```
 
+```example Worked example 4: pick the device
+Pick a device for each: (a) a 100 W laptop charger giving 20 V, switching at 200 kHz; (b) a 75 kW motor drive on a 600 V dc link at 8 kHz; (c) a 500 MW HVDC converter valve at 50 Hz.
+:::given three applications
+:::find the best device for each
+:::step (a) Low voltage, very high frequency: switching loss decides.
+power MOSFET
+:::step (b) Medium voltage and power, a few kHz: it needs a low drop and moderate speed.
+IGBT
+:::step (c) Thousands of volts and amperes at mains frequency: the ratings decide, and speed does not matter.
+thyristor (often light-triggered)
+:::answer $\ans{\text{(a) MOSFET, (b) IGBT, (c) thyristor}}$
+```
+
 ## How the exam asks it
 
-- Switches are ON or OFF, so the converter loss is small.
-- Uncontrolled (diode), semi-controlled (SCR, TRIAC), fully controlled (BJT, MOSFET, IGBT, GTO).
-- MOSFET: majority carrier, voltage controlled, fastest. IGBT: MOS input, bipolar output.
-- SCR blocks both polarities and conducts one way; transistor + series diode does the same; transistor + anti-parallel diode conducts both ways.
+### What APSC asks
+<!-- exam: apsc -->
 
-**Typical GATE-style question:** Which of these is a fully controlled device (can be turned on and off from its control terminal)? (A) diode (B) SCR (C) IGBT (D) TRIAC. Answer: (C)
+APSC asks which kind of switch each device is, in one line. Learn the table in *Three kinds of switch by control* and you can answer most of them.
+
+- Switches are fully ON or fully OFF, so $v \times i$ in them is small. That is why converters are efficient.
+- A p-n junction (a diode) is a **unidirectional** switch: it lets current pass one way only, and nobody controls it.
+- A thyristor is a **controlled switch**: the gate decides when it turns on.
+- Uncontrolled: diode. Semi-controlled: SCR, TRIAC. Fully controlled: BJT, MOSFET, IGBT, GTO.
+- Current controlled: BJT, SCR, GTO, TRIAC. Voltage controlled: **MOSFET**, IGBT.
+- Fastest: MOSFET (laptop chargers, SMPS at 20 to 100 kHz and more). Highest power: SCR.
+
+**Typical APSC-style question:** A p-n junction acts as a (A) controlled switch (B) bidirectional switch (C) unidirectional switch (D) none of these. Answer: (C).
+
+### What GATE asks
+<!-- exam: gate -->
+
+GATE draws the switch and asks what it can do, or gives numbers for heat.
+
+- Only the MOSFET is a majority-carrier device; the IGBT, diode and thyristor are minority-carrier devices.
+- Switch quadrants: draw $i$ against $v$. ON = a stretch of the current axis, OFF = a stretch of the voltage axis.
+- SCR, and transistor + series diode: block both polarities, conduct one way (voltage-bidirectional). Transistor + anti-parallel diode: conducts both ways, blocks one polarity (current-bidirectional).
+- To check any combination, trace which element carries each current and which element blocks each voltage.
+- Thermal resistance $= \Delta T / P$; resistances in the heat path add like series resistors.
+
+**Typical GATE-style question:** A switch must block positive voltage only and carry current both ways. Which works: (A) IGBT alone (B) IGBT with an anti-parallel diode (C) IGBT with a series diode (D) SCR? Answer: (B).

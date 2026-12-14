@@ -375,7 +375,7 @@
     - {label: C, md: "75", correct: true}
     - {label: D, md: "90"}
   solution: |
-    **Idea used:** energy $= \int v\,i\,dt$, interval by interval (see *Power transistors: BJT, MOSFET, IGBT, GTO and TRIAC → Switching loss*, Worked example 2, which is this question).
+    **Idea used:** energy $= \int v\,i\,dt$, interval by interval (see *Power transistors: BJT, MOSFET, IGBT, GTO and TRIAC → Switching loss*, Worked example 3, which is this question).
 
     ```example Working
     :::given T1: $\given{600}$ V, $i: 0 \to 150$ A; T2: $v: 600 \to 0$, $\given{100}$ A; each $\given{1\ \mu\text{s}}$
@@ -429,7 +429,7 @@
     - {label: C, md: "7.5 W", correct: true}
     - {label: D, md: "3.8 W"}
   solution: |
-    **Idea used:** loss in a resistance goes with $I_{rms}^2$ (see *Power transistors: BJT, MOSFET, IGBT, GTO and TRIAC → Power MOSFET*, Worked example 1, which is this question).
+    **Idea used:** loss in a resistance goes with $I_{rms}^2$ (see *Power transistors: BJT, MOSFET, IGBT, GTO and TRIAC → Power MOSFET*, Worked example 2, which is this question).
 
     ```example Working
     :::given $\given{10}$ A for half the period, $\given{R = 0.15\ \Omega}$
@@ -591,3 +591,309 @@
     **Idea used:** see *Power transistors: BJT, MOSFET, IGBT, GTO and TRIAC → Power MOSFET*. The MOSFET is the **fastest** power switch, so "slower switching speed" is not one of its limitations. A high on-state drop at high voltage, blocking only one polarity (body diode) and modest voltage ratings are real limitations.
 
     **Answer: (C).** *(Our solution; UPSC key not in the dump.)*
+
+# Added with the full-style rewrite (14 Dec 2026): GATE questions that were listed without text, and APSC non-power papers.
+
+- key: gate-2009-46
+  topic: pe1-intro-devices
+  sources: [{code: GATE-2009, q: "46", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    Match the switch arrangements on the top row to the steady-state V-I characteristics on the lower row. The steady state operating points are shown by large black dots.
+
+    ![Top row: (A) a diode, (B) a thyristor, (C) a transistor, (D) a transistor with a diode in anti-parallel; the voltage is + at the top and the current flows down. Lower row, current i up and voltage v across: (I) dots at positive i and positive v; (II) dots at positive i, negative i and positive v; (III) dots at positive i, positive v and negative v; (IV) dots at positive i and negative v.](fig:q-gate2009-46)
+  options:
+    - {label: A, md: "A-I, B-II, C-III, D-IV"}
+    - {label: B, md: "A-II, B-IV, C-I, D-III"}
+    - {label: C, md: "A-IV, B-III, C-I, D-II", correct: true}
+    - {label: D, md: "A-IV, B-III, C-II, D-I"}
+  solution: |
+    **Idea used:** a dot on the current axis is an ON state, a dot on the voltage axis is an OFF state. Read each device as in *Power electronics and power switches → Switch quadrants*.
+
+    - **Diode (A):** carries forward current, blocks only reverse voltage: $+i$ and $-v$, plot **IV**.
+    - **Thyristor (B):** carries forward current, blocks both polarities: $+i$, $+v$, $-v$, plot **III**.
+    - **Transistor (C):** carries forward current, blocks only forward voltage: $+i$, $+v$, plot **I**.
+    - **Transistor with anti-parallel diode (D):** carries current both ways, blocks only forward voltage: $+i$, $-i$, $+v$, plot **II**.
+
+    **Answer: (C).** *(Our solution; GATE 2009 key not in the dump.)*
+
+- key: gate-2023-26
+  topic: pe1-intro-devices
+  sources: [{code: GATE-2023, q: "26", marks: 1}]
+  type: MSQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    A semiconductor switch needs to block voltage $V$ of only one polarity ($V > 0$) during OFF state as shown in figure (i) and carry current in both directions during ON state as shown in figure (ii). Which of the following switch combination(s) will realize the same?
+
+    Figure (i): the switch between P and Q is OFF with $+V$ at P and $-$ at Q. Figure (ii): the switch is ON and current $I$ flows either way between P and Q.
+
+    ![Four options between P (top) and Q (bottom); in each an IGBT conducts from P to Q and has a diode across it that conducts from Q to P. (A) nothing more. (B) a diode in series that conducts from Q to P. (C) a diode in series that conducts from P to Q. (D) as (C), plus a diode across the whole pair that conducts from Q to P.](fig:q-gate2023-26)
+  options:
+    - {label: A, md: "Arrangement (A)", correct: true}
+    - {label: B, md: "Arrangement (B)"}
+    - {label: C, md: "Arrangement (C)"}
+    - {label: D, md: "Arrangement (D)", correct: true}
+  mcq_options:
+    - {label: A, md: "(A) only"}
+    - {label: B, md: "(A) and (D) only", correct: true}
+    - {label: C, md: "(B) and (C) only"}
+    - {label: D, md: "(C) and (D) only"}
+  solution: |
+    **Idea used:** check each arrangement with four questions: forward current, reverse current, forward voltage, reverse voltage. This is *Power electronics and power switches → Switch quadrants*, Worked example 2, which is this question.
+
+    ```example Working
+    :::given block $\given{+V}$ only (P positive); carry current both ways
+    :::find which arrangements work
+    :::step (A) P to Q current through the IGBT, Q to P current through its diode; $+V$ is blocked by the IGBT.
+    works
+    :::step (B) The series diode conducts only Q to P, so P to Q current cannot flow.
+    fails
+    :::step (C) The series diode conducts only P to Q, so Q to P current cannot flow.
+    fails
+    :::step (D) Q to P current takes the outer diode; P to Q current goes through the IGBT and the series diode; $+V$ reverse-biases the outer diode and is blocked by the IGBT.
+    works
+    :::answer $\ans{\text{(A) and (D)}}$
+    ```
+
+    In (D) the outer diode conducts when the voltage reverses, which is fine: only $+V$ has to be blocked.
+
+    **Answer: (A) and (D).** *(Our solution.)*
+
+- key: jmapgcl-2023-71
+  topic: pe1-intro-devices
+  sources: [{code: JMAPGCL-2023, q: "71", marks: 1, primary: true}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A p-n junction acts as a
+  options:
+    - {label: A, md: "controlled switch"}
+    - {label: B, md: "bidirectional switch"}
+    - {label: C, md: "unidirectional switch", correct: true}
+    - {label: D, md: "None of the above"}
+  solution: |
+    **Idea used:** a p-n junction (a diode) lets current flow one way only and has no control terminal (see *Power electronics and power switches → Three kinds of switch by control*).
+
+    **Trap:** "controlled" needs a gate; "bidirectional" needs current both ways.
+
+    **Answer: (C).** *(Our solution; question number as printed in the scanned paper.)*
+
+- key: jmapgcl-2023-79
+  topic: pe1-intro-devices
+  sources: [{code: JMAPGCL-2023, q: "79", marks: 1, primary: true}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Thyristor is nothing but a/an
+  options:
+    - {label: A, md: "controlled switch", correct: true}
+    - {label: B, md: "controlled transistor"}
+    - {label: C, md: "amplifier with large current rating"}
+    - {label: D, md: "amplifier with higher gain"}
+  solution: |
+    **Idea used:** a thyristor is used only as a switch, never as an amplifier; the gate decides when it turns on (see *Power electronics and power switches → Three kinds of switch by control*).
+
+    **Answer: (A).** *(Our solution; question number as printed in the scanned paper.)*
+
+- key: gate-2009-3
+  topic: pe1-power-diode
+  sources: [{code: GATE-2009, q: "3", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    The following circuit has a source voltage $V_S$ as shown in the graph. The current through the circuit is also shown.
+
+    ![An unknown element between terminals a and b in series with Vs and a 10 kilo-ohm resistor. Vs is 0, then +10 V from 100 ms to 200 ms, then -10 V from 200 ms to 300 ms, then 0. The current is 0, then 1 mA from 100 ms to 200 ms; at 200 ms it jumps to about -1.2 mA and dies away to zero within a few milliseconds.](fig:q-gate2009-3)
+
+    The element connected between a and b could be
+  options:
+    - {label: A, md: "a diode with its anode at a and cathode at b (it conducts from a to b)", correct: true}
+    - {label: B, md: "a capacitor"}
+    - {label: C, md: "a diode with its anode at b and cathode at a (it conducts from b to a)"}
+    - {label: D, md: "a transistor"}
+  solution: |
+    **Idea used:** a short negative current spike just after the voltage reverses, and then blocking, is a diode's reverse recovery (see *Power diode and reverse recovery → What reverse recovery does to the rest of the circuit*).
+
+    - From 100 ms to 200 ms: $+10$ V gives $10/10\text{ k} = 1$ mA, a steady current. The element conducts forward with almost no drop. A capacitor would give only a spike and then zero, so (B) is out.
+    - At 200 ms the voltage reverses. A short negative current flows (the stored charge being swept out) and then the element blocks: zero current for the rest of the $-10$ V. That is a forward-biased diode recovering.
+    - A diode pointing b to a (C) would block the $+10$ V and conduct the $-10$ V steadily, the opposite of the graph.
+
+    **Answer: (A).** *(Our solution; GATE 2009 key not in the dump.)*
+
+- key: gate-2020-20
+  topic: pe1-power-diode
+  sources: [{code: GATE-2020, q: "20", marks: 1}]
+  type: NAT
+  nature: THEORY
+  difficulty: 2
+  status: OFFICIAL_KEY
+  nat: {min: 3, max: 3}
+  stem: |
+    A double pulse measurement for an inductively loaded circuit controlled by the IGBT switch is carried out to evaluate the reverse recovery characteristics of the diode, D, represented approximately as a piecewise linear plot of current vs time at diode turn-off. $L_{par}$ is a parasitic inductance due to the wiring of the circuit, and is in series with the diode. The point on the plot (indicate your choice by entering 1, 2, 3 or 4) at which the IGBT experiences the highest current stress is ________.
+
+    ![Left: the diode current against time. It is steady at I up to point 1, falls in a straight line through zero at point 2, reaches its most negative value at point 3, and rises back to zero at point 4. Right: the test circuit; a dc source feeds the IGBT, below it the parasitic inductance L_par in series with the diode D, and R_load with L_load across the L_par and D branch.](fig:q-gate2020-20)
+  options:
+    - {label: A, md: "1"}
+    - {label: B, md: "2"}
+    - {label: C, md: "3", correct: true}
+    - {label: D, md: "4"}
+  solution: |
+    **Idea used:** when the IGBT turns on, it takes the load current away from the diode, and during recovery it also carries the diode's reverse current (see *Power diode and reverse recovery → What reverse recovery does to the rest of the circuit*).
+
+    ```example Working
+    :::given load current $I$ held steady by $L_{load}$; diode current $i_D$ as plotted
+    :::find the point of highest IGBT current
+    :::step The load current is shared by the two paths at every instant.
+    $i_{IGBT} = I - i_D$
+    :::step $i_{IGBT}$ is largest where $i_D$ is most negative.
+    point 3, the peak reverse recovery current
+    :::answer $\ans{3}$, where $i_{IGBT} = I + I_{RR}$
+    ```
+
+    **Answer: 3.** *(Official GATE 2020 key.)*
+
+- key: gate-2003-28
+  topic: pe1-transistors
+  sources: [{code: GATE-2003, q: "28", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    Fig.Q28 shown a MOSFET with an integral body diode. It is employed as a power switching device in the ON and OFF states through appropriate control. The ON and OFF states of the switch are given on the $V_{DS}$-$I_S$ plane by
+
+    ![A MOSFET with its body diode across drain and source; the current I_S flows out of the source, V_DS is drain to source. Below, four V_DS-I_S planes with crosses: Fig. A at positive I_S, positive V_DS and negative V_DS; Fig. B at positive I_S, negative I_S and positive V_DS; Fig. C at positive I_S, negative I_S and negative V_DS; Fig. D at positive and negative V_DS only.](fig:q-gate2003-28)
+  options:
+    - {label: A, md: "Fig. A"}
+    - {label: B, md: "Fig. B", correct: true}
+    - {label: C, md: "Fig. C"}
+    - {label: D, md: "Fig. D"}
+  solution: |
+    **Idea used:** the body diode lets current flow source to drain, so a MOSFET switch carries current both ways when ON but blocks only positive $V_{DS}$ when OFF (see *Power transistors: BJT, MOSFET, IGBT, GTO and TRIAC → The body diode*).
+
+    - ON: crosses on the current axis, both $+I_S$ and $-I_S$.
+    - OFF: a cross on the **positive** voltage axis only; negative $V_{DS}$ would turn the body diode on.
+
+    Fig. A would need the MOSFET to block reverse voltage (it cannot); Fig. C blocks the wrong polarity; Fig. D has no ON state.
+
+    **Answer: (B).** *(Our solution; GATE 2003 key not in the dump.)*
+
+- key: gate-2026-28
+  topic: pe1-transistors
+  sources: [{code: GATE-2026, q: "28", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    Consider the circuit shown in Figure (a). A gate pulse $v_g$ is applied between time instants $t_0$ and $t_1$. After $t_1$, during the MOSFET turn OFF process, it experiences a voltage overshoot.
+
+    ![Figure (a): V_DC feeds an inductor L into the drain of a MOSFET with body diode; a resistor R_f in series with a diode D is connected across L; the gate is driven by v_g through R_g; v_g is a 15 V pulse from t0 to t1. Figure (b): v_ds is zero until t1, then jumps above V_DC and decays back to V_DC. With R_f = R1 the peak is tallest and dies fastest, with R_f = R3 it is lower, and with R_f = R2 it is the lowest and slowest.](fig:q-gate2026-28)
+
+    Based on the $v_{ds}$ waveforms shown in Figure (b), which one of the following options is correct?
+  options:
+    - {label: A, md: "$R_1 > R_2 > R_3$"}
+    - {label: B, md: "$R_1 > R_3 > R_2$", correct: true}
+    - {label: C, md: "$R_3 > R_2 > R_1$"}
+    - {label: D, md: "$R_2 > R_3 > R_1$"}
+  solution: |
+    **Idea used:** at turn-off the load current moves into the $R_f$-D branch, so $v_{ds} = V_{DC} + IR_f + V_D$; a larger $R_f$ gives a taller overshoot that dies faster ($L/R_f$). This is *Power transistors: BJT, MOSFET, IGBT, GTO and TRIAC → Voltage overshoot at turn-off*, Worked example 4, which is this question.
+
+    Peaks: $R_1$ highest, then $R_3$, then $R_2$. The decay rates agree: $R_1$'s curve falls fastest.
+
+    **Answer: (B).** *(Our solution.)*
+
+- key: forest-2025-85
+  topic: pe1-transistors
+  sources: [{code: FOREST-2025, q: "85", marks: 1, primary: true}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A switched-mode power supply operating at 20 kHz to 100 kHz range uses which of the following as the main switching element?
+  options:
+    - {label: A, md: "Thyristor"}
+    - {label: B, md: "TRIAC"}
+    - {label: C, md: "UJT"}
+    - {label: D, md: "MOSFET", correct: true}
+  solution: |
+    **Idea used:** at tens of kHz only a fast, majority-carrier device keeps switching loss low (see *Power transistors: BJT, MOSFET, IGBT, GTO and TRIAC → Why the MOSFET is the fastest switch*).
+
+    A thyristor and a TRIAC cannot be turned off by the gate and are slow; a UJT is a trigger device, not a power switch.
+
+    **Answer: (D).** *(Our solution; question number as printed in the scanned paper.)*
+
+- key: forest-2025-89
+  topic: pe1-transistors
+  sources: [{code: FOREST-2025, q: "89", marks: 1, primary: true}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    If both the junctions of a BJT are forward biased, then the BJT is in ________ region.
+  options:
+    - {label: A, md: "linear"}
+    - {label: B, md: "breakdown"}
+    - {label: C, md: "cutoff"}
+    - {label: D, md: "saturation", correct: true}
+  solution: |
+    **Idea used:** saturation means both junctions are forward biased; this is the ON state of a BJT switch (see *Power transistors: BJT, MOSFET, IGBT, GTO and TRIAC → The three regions, and which one a switch uses*).
+
+    Linear (active): base-emitter forward, base-collector reverse. Cut-off: both reverse.
+
+    **Answer: (D).** *(Our solution; question number as printed in the scanned paper.)*
+
+- key: jmapgcl-2023-78
+  topic: pe1-transistors
+  sources: [{code: JMAPGCL-2023, q: "78", marks: 1, primary: true}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    A MOSFET is used as a switch, switches between
+  options:
+    - {label: A, md: "cut-off and linear regions", correct: true}
+    - {label: B, md: "cut-off and saturated regions"}
+    - {label: C, md: "linear and saturated regions"}
+    - {label: D, md: "different operating points in a linear region"}
+  solution: |
+    **Idea used:** a MOSFET switch is OFF in cut-off and ON in the ohmic region, where it behaves like a small resistor $R_{DS(on)}$. For a MOSFET this ohmic region is also called the linear region (see *Power transistors: BJT, MOSFET, IGBT, GTO and TRIAC → Which regions a MOSFET switch uses*).
+
+    **Trap:** for a **BJT** the ON state is called saturation, and many question banks copy that word and give (B). For a MOSFET, "saturation" is the region where the drain current stops rising with $V_{DS}$; a switch sitting there would have a large voltage across it and a large loss.
+
+    **Answer: (A).** *(Our solution; some books give (B). Question number as printed in the scanned paper.)*
+
+- key: jmaegcl-2023-85
+  topic: pe1-transistors
+  sources: [{code: JMAEGCL-2023, q: "85", marks: 1, primary: true}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    MOSFET is a
+  options:
+    - {label: A, md: "voltage-controlled device", correct: true}
+    - {label: B, md: "current-controlled device"}
+    - {label: C, md: "passive device"}
+    - {label: D, md: "bipolar device"}
+  solution: |
+    **Idea used:** the gate is insulated by oxide, so the gate-source **voltage** controls the channel and almost no gate current flows (see *Power electronics and power switches → Current-controlled and voltage-controlled devices*).
+
+    A BJT is current controlled and bipolar; a MOSFET is unipolar (majority carriers only).
+
+    **Answer: (A).** *(Our solution; question number as printed in the scanned paper.)*

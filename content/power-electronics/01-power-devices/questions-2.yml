@@ -6,6 +6,7 @@
   sources:
     - {code: GATE-2009, q: "16", marks: 1, primary: true}
     - {code: APDCL-2023, q: "17"}
+    - {code: AEPHE-2024, q: "30"}
   type: MCQ
   nature: THEORY
   difficulty: 1
@@ -26,7 +27,9 @@
 
 - key: gate-2012-24
   topic: pe1-scr
-  sources: [{code: GATE-2012, q: "24", marks: 1}]
+  sources:
+    - {code: GATE-2012, q: "24", marks: 1, primary: true}
+    - {code: FOREST-2025, q: "93"}
   type: MCQ
   nature: THEORY
   difficulty: 1
@@ -41,7 +44,7 @@
   solution: |
     **Idea used:** latching current is about 2 to 3 times the holding current (see *The thyristor (SCR): characteristics and triggering → V-I characteristic*). Ratios of 1 or less are impossible ($I_L > I_H$).
 
-    **Asked before (APSC):** APSC Range Forest Officer paper RF/ELCENG-26 Q93, word for word; APSC AE (PHE) 2024 (paper AE/PHE/EE/II/24) Q32 asks the inverse, the ratio of **holding** to latching current (answer 0.5).
+    **Asked before (APSC):** APSC Range Forest Officer paper RF/ELCENG-26 Q93, word for word; APSC AE (PHE) 2024 (paper AE/PHE/EE/II/24) Q31 asks the inverse, the ratio of **holding** to latching current (answer 0.5).
 
     **Answer: (B).** *(Our solution; the official GATE 2012 key gave marks to all for this question.)*
 
@@ -100,7 +103,7 @@
     - {label: C, md: "25 μF"}
     - {label: D, md: "2.5 μF"}
   solution: |
-    **Idea used:** $i = C_j\,dv/dt$ (see *The thyristor (SCR): characteristics and triggering → Ways of turning an SCR on*, Worked example 1, which is this question).
+    **Idea used:** $i = C_j\,dv/dt$ (see *The thyristor (SCR): characteristics and triggering → Ways of turning an SCR on*, Worked example 2, which is this question).
 
     ```example Working
     :::given $\given{dv/dt = 200 \times 10^6}$ V/s, $\given{i = 5 \times 10^{-3}}$ A
@@ -167,7 +170,7 @@
     - {label: C, md: "6060", correct: true}
     - {label: D, md: "10000"}
   solution: |
-    **Idea used:** at the end of the gate pulse the total anode current must reach the latching current (see *The thyristor (SCR): characteristics and triggering → Latching current and the width of the gate pulse*, Worked example 3, which is this question).
+    **Idea used:** at the end of the gate pulse the total anode current must reach the latching current (see *The thyristor (SCR): characteristics and triggering → Latching current and the width of the gate pulse*, Worked example 4, which is this question).
 
     ```example Working
     :::given $\given{100}$ V; RL branch $\given{500\ \Omega, 0.2\ \text{H}}$; $\given{I_L = 40}$ mA; $\given{50\ \mu\text{s}}$
@@ -324,7 +327,7 @@
     - {label: C, md: "Exact 6 ms"}
     - {label: D, md: "Less than 6 ms"}
   solution: |
-    **Idea used:** $t = LI_L/V$ (see *The thyristor (SCR): characteristics and triggering → Latching current and the width of the gate pulse*, Worked example 2, which is this question).
+    **Idea used:** $t = LI_L/V$ (see *The thyristor (SCR): characteristics and triggering → Latching current and the width of the gate pulse*, Worked example 3, which is this question).
 
     $10 \times 0.08/100 = 8$ ms; the pulse must last longer than that.
 
@@ -364,7 +367,7 @@
     - {label: C, md: "6"}
     - {label: D, md: "5", correct: true}
   solution: |
-    **Idea used:** $n_s = V/(V_{device}(1 - \text{DRF}))$ (see *The thyristor (SCR): characteristics and triggering → SCRs in series and parallel*, Worked example 4, which is this question).
+    **Idea used:** $n_s = V/(V_{device}(1 - \text{DRF}))$ (see *The thyristor (SCR): characteristics and triggering → SCRs in series and parallel*, Worked example 7, which is this question).
 
     ```example Working
     :::given $\given{3000}$ V, $\given{800}$ V each, $\given{25\%}$ derating
@@ -484,7 +487,7 @@
     - {label: C, md: "100 μs", correct: true}
     - {label: D, md: "200 μs"}
   solution: |
-    **Idea used:** series LC: the current is a half sine lasting $\pi\sqrt{LC}$ (see *Turning a thyristor off: commutation → Series LC turn-off (class A): how long does the SCR conduct?*, Worked example 1, which is this question).
+    **Idea used:** series LC: the current is a half sine lasting $\pi\sqrt{LC}$ (see *Turning a thyristor off: commutation → Series LC turn-off (class A): how long does the SCR conduct?*, Worked example 2, which is this question).
 
     ```example Working
     :::given $\given{L = C = 100/\pi}$ (μH and μF)
@@ -499,3 +502,206 @@
     (A) is the gate pulse width; (D) is a full cycle (the SCR cannot carry the reverse half).
 
     **Answer: (C).** *(Our solution; GATE 2013 key not in the dump.)*
+
+# Added with the full-style rewrite (14 Dec 2026): GATE questions that were listed without text, and APSC non-power papers.
+
+- key: gate-1995-2-25
+  topic: pe1-scr
+  sources: [{code: GATE-1995, q: "2.25", marks: 1}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  nat: {min: 99, max: 101}
+  stem: |
+    Figure, show two thyristors each rated 500 A (continuous) sharing a load current. Current through thyristor y is 120 A. The current through thyristor x will be nearly ________ A.
+
+    ![A battery E feeds a load through two parallel paths: thyristor x in series with 0.06 ohm, and thyristor y in series with 0.05 ohm; y carries 120 A.](fig:q-gate1995-2-25)
+  options:
+    - {label: A, md: "100", correct: true}
+    - {label: B, md: "120"}
+    - {label: C, md: "144"}
+    - {label: D, md: "220"}
+  solution: |
+    **Idea used:** the two paths are in parallel, so they have the same voltage across them; with equal thyristor drops, the resistor drops are equal (see *The thyristor (SCR): characteristics and triggering → Equal sharing in parallel*).
+
+    ```example Working
+    :::given $\given{R_x = 0.06\ \Omega}$, $\given{R_y = 0.05\ \Omega}$, $\given{I_y = 120}$ A
+    :::find $I_x$
+    :::step Equal resistor drops.
+    $I_x \times 0.06 = 120 \times 0.05 = 6$ V
+    :::step Solve.
+    $I_x = 6/0.06 = 100$ A
+    :::answer $\ans{100\ \text{A}}$
+    ```
+
+    The larger resistor takes the smaller current. (C) 144 A comes from multiplying the wrong way round.
+
+    **Answer: 100 A.** *(Our solution; GATE 1995 key not in the dump.)*
+
+- key: aephe-2024-31
+  topic: pe1-scr
+  sources: [{code: AEPHE-2024, q: "31", marks: 1, primary: true}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The typical ratio of holding current to latching current in a 20 A thyristor is
+  options:
+    - {label: A, md: "5"}
+    - {label: B, md: "2"}
+    - {label: C, md: "1"}
+    - {label: D, md: "0.5", correct: true}
+  solution: |
+    **Idea used:** latching current is about 2 to 3 times the holding current, so holding ÷ latching is about 0.5 (see *The thyristor (SCR): characteristics and triggering → Latching current and holding current*).
+
+    **Trap:** GATE 2012 Q24 asks the inverse, latching ÷ holding, with answer 2. Read which current is on top.
+
+    **Answer: (D).** *(Our solution.)*
+
+- key: aephe-2024-49
+  topic: pe1-scr
+  sources: [{code: AEPHE-2024, q: "49", marks: 1, primary: true}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    In forward voltage triggering, thyristor
+  options:
+    - {label: A, md: "changes from OFF state to ON state", correct: true}
+    - {label: B, md: "inverts the state"}
+    - {label: C, md: "changes from ON state to OFF state"}
+    - {label: D, md: "state remains the same"}
+  solution: |
+    **Idea used:** raising the forward voltage above the forward breakover voltage breaks down the middle junction, and the SCR turns ON without a gate pulse (see *The thyristor (SCR): characteristics and triggering → Ways of turning an SCR on*). It is one of the ways of turning **on**; it is avoided in practice because it can damage the device.
+
+    **Answer: (A).** *(Our solution.)*
+
+- key: jmaegcl-2023-100
+  topic: pe1-scr
+  sources: [{code: JMAEGCL-2023, q: "100", marks: 1, primary: true}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The minimum value of the anode current in an SCR that is required to sustain conduction in a thyristor with zero gate current is called
+  options:
+    - {label: A, md: "fundamental current"}
+    - {label: B, md: "base current"}
+    - {label: C, md: "holding current", correct: true}
+    - {label: D, md: "latching current"}
+  solution: |
+    **Idea used:** "sustain" (keep going) means holding current; "latching" is the current needed just after turn-on, while the gate pulse is removed (see *The thyristor (SCR): characteristics and triggering → Latching current and holding current*).
+
+    **Answer: (C).** *(Our solution; question number as printed in the scanned paper.)*
+
+- key: gate-1994-3-5
+  topic: pe1-commutation
+  sources: [{code: GATE-1994, q: "3.5", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Match the following:
+
+    | | List I | | List II |
+    |---|---|---|---|
+    | (a) | Commutation | (P) | Resistive load |
+    | (b) | V-curves | (Q) | Inductive load |
+    | (c) | Free wheeling diode | (R) | Capacitive load |
+    | (d) | Overlap | (S) | Interpole |
+    | | | (T) | Source inductance |
+    | | | (U) | Synchronous motor |
+
+    *(The 1994 paper asked for the pairs; the four choices below are ours.)*
+  options:
+    - {label: A, md: "a-S, b-U, c-Q, d-T", correct: true}
+    - {label: B, md: "a-R, b-U, c-P, d-T"}
+    - {label: C, md: "a-S, b-P, c-Q, d-U"}
+    - {label: D, md: "a-R, b-S, c-Q, d-T"}
+  solution: |
+    **Idea used:** this list mixes machines and power electronics (see *Turning a thyristor off: commutation → Natural and forced commutation*).
+
+    - **Commutation → interpole (S):** in a dc machine, interpoles help commutation. (A capacitor also commutates a thyristor, so (R) could be argued, but only one choice gets the other three right.)
+    - **V-curves → synchronous motor (U):** armature current against field current.
+    - **Free wheeling diode → inductive load (Q):** it carries the load current when the supply reverses.
+    - **Overlap → source inductance (T):** the source inductance stops the current moving instantly from one thyristor to the next.
+
+    **Answer: (A).** *(Our solution; the original asked only for the pairs.)*
+
+- key: gate-2010-55
+  topic: pe1-commutation
+  sources: [{code: GATE-2010, q: "55", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    Statement for Linked Answer Questions 54 and 55: the L-C circuit shown has an inductance $L = 1$ mH and a capacitance $C = 10\ \mu$F. The initial current through the inductor is zero, while the initial capacitor voltage is 100 V.
+
+    The L-C circuit of Q54 is used to commutate a thyristor, which is initially carrying a current of 5 A as shown in the figure below. The values and initial conditions of L and C are the same as in Q54. The switch is closed at $t = 0$. If the forward drop is negligible, the time taken for the device to turn off is
+
+    ![A 100 V source feeds a 20 ohm load through a thyristor carrying 5 A. Across the thyristor: a switch closed at t = 0, L = 1 mH and C = 10 microfarad charged to 100 V, with its + plate on the thyristor's cathode side, so its discharge drives current back through the thyristor from cathode to anode.](fig:q-gate2010-55)
+  options:
+    - {label: A, md: "52 μs", correct: true}
+    - {label: B, md: "156 μs"}
+    - {label: C, md: "312 μs"}
+    - {label: D, md: "26 μs"}
+  solution: |
+    **Idea used:** the LC ring flows through the conducting thyristor against the load current; the SCR turns off when $5 - I_p\sin\omega_0t$ first reaches zero. This is *Turning a thyristor off: commutation → An LC circuit across a conducting thyristor (class B)*, Worked example 3, which is this question.
+
+    ```example Working
+    :::given $\given{I = 5}$ A, $\given{L = 1}$ mH, $\given{C = 10\ \mu\text{F}}$, $\given{V_0 = 100}$ V
+    :::find turn-off time
+    :::step Ring.
+    $\omega_0 = 10^4$ rad/s, $I_p = 100\sqrt{10^{-5}/10^{-3}} = 10$ A
+    :::step SCR current.
+    $i_T = 5 - 10\sin(10^4t)$
+    :::step Zero at $\sin(10^4t) = 0.5$.
+    $t = \dfrac{\pi/6}{10^4} = 52.4\ \mu\text{s}$
+    :::answer $\ans{\approx 52\ \mu\text{s}}$
+    ```
+
+    (B) 156 μs is $5\pi/6$ (the second zero); (C) 312 μs is close to a whole half cycle, $\pi/\omega_0 = 314\ \mu$s; (D) is half the right answer.
+
+    **Answer: (A).** *(Our solution; GATE 2010 key not in the dump.)*
+
+- key: gate-2023-55
+  topic: pe1-commutation
+  sources: [{code: GATE-2023, q: "55", marks: 2}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 3
+  status: UNVERIFIED
+  nat: {min: 7.30, max: 7.36}
+  stem: |
+    The circuit shown in the figure has reached steady state with thyristor $T$ in OFF condition. Assume that the latching and holding currents of the thyristor are zero. The thyristor is turned ON at $t = 0$ sec. The duration in microseconds for which the thyristor would conduct, before it turns off, is ________ (Round off to 2 decimal places).
+
+    ![A 100 V source (+ at the top) feeds thyristor T (anode at the top) and then a 4 ohm resistor. C = 1 microfarad in series with L = 4 microhenry is connected across T.](fig:q-gate2023-55)
+  options:
+    - {label: A, md: "1.05"}
+    - {label: B, md: "5.24"}
+    - {label: C, md: "6.28"}
+    - {label: D, md: "7.33", correct: true}
+  solution: |
+    **Idea used:** in steady state with T off, C is charged to 100 V with its + plate on T's anode. When T fires, the ring first **aids** the load current, so the SCR current reaches zero only in the second half cycle. This is *Turning a thyristor off: commutation → An LC circuit across a conducting thyristor (class B)*, Worked example 4, which is this question.
+
+    ```example Working
+    :::given $\given{V = 100}$ V, $\given{R = 4\ \Omega}$, $\given{C = 1\ \mu\text{F}}$, $\given{L = 4\ \mu\text{H}}$
+    :::find conduction time
+    :::step Load current and ring.
+    $I = 25$ A, $\omega_0 = 5 \times 10^5$ rad/s, $I_p = 50$ A
+    :::step SCR current.
+    $i_T = 25 + 50\sin(5 \times 10^5t)$
+    :::step First zero at $\omega_0t = 7\pi/6$.
+    $t = \dfrac{7\pi/6}{5 \times 10^5} = 7.33\ \mu\text{s}$
+    :::answer $\ans{7.33\ \mu\text{s}}$
+    ```
+
+    The trap is taking the first zero of $25 - 50\sin$, which gives $\pi/6$ and 1.05 μs: that assumes the ring opposes the load current from the start.
+
+    **Answer: 7.33 μs.** *(Our solution.)*
