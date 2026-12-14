@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" viewBox="0 0 800 326">
+<text x="400.0" y="24.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">What kind of thing is EI?</text>
+<rect x="30" y="44" width="220" height="150" rx="10" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.08" stroke-width="1.8"/>
+<text x="140.0" y="68.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">ABILITY MODEL</text>
+<text x="140.0" y="98.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Mayer, Salovey, Caruso</text>
+<text x="140.0" y="120.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">EI = mental ability</text>
+<text x="140.0" y="142.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">like IQ</text>
+<line x1="140.0" y1="196.0" x2="140.0" y2="219.0" stroke="#2f6bff" stroke-width="2.2"/><polygon points="140.0,228.0 135.9,219.0 144.1,219.0" fill="#2f6bff"/>
+<rect x="30" y="230" width="220" height="56" rx="10" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.08" stroke-width="1.8"/>
+<text x="140.0" y="248.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">MSCEIT</text>
+<text x="140.0" y="268.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">right and wrong answers</text>
+<rect x="290" y="44" width="220" height="150" rx="10" stroke="#8e4ec6" fill="#8e4ec6" fill-opacity="0.08" stroke-width="1.8"/>
+<text x="400.0" y="68.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="600">TRAIT MODEL</text>
+<text x="400.0" y="98.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">K. V. Petrides</text>
+<text x="400.0" y="120.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">EI = self-perceptions,</text>
+<text x="400.0" y="142.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">part of personality</text>
+<line x1="400.0" y1="196.0" x2="400.0" y2="219.0" stroke="#8e4ec6" stroke-width="2.2"/><polygon points="400.0,228.0 395.9,219.0 404.1,219.0" fill="#8e4ec6"/>
+<rect x="290" y="230" width="220" height="56" rx="10" stroke="#8e4ec6" fill="#8e4ec6" fill-opacity="0.08" stroke-width="1.8"/>
+<text x="400.0" y="248.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="600">TEIQue</text>
+<text x="400.0" y="268.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">self-report</text>
+<rect x="550" y="44" width="220" height="150" rx="10" stroke="#1f9d55" fill="#1f9d55" fill-opacity="0.08" stroke-width="1.8"/>
+<text x="660.0" y="68.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">MIXED MODELS</text>
+<text x="660.0" y="98.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Goleman, Bar-On (and Genos)</text>
+<text x="660.0" y="120.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">EI = abilities +</text>
+<text x="660.0" y="142.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">personality traits</text>
+<line x1="660.0" y1="196.0" x2="660.0" y2="219.0" stroke="#1f9d55" stroke-width="2.2"/><polygon points="660.0,228.0 656.0,219.0 664.0,219.0" fill="#1f9d55"/>
+<rect x="550" y="230" width="220" height="56" rx="10" stroke="#1f9d55" fill="#1f9d55" fill-opacity="0.08" stroke-width="1.8"/>
+<text x="660.0" y="248.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">ESCI, EQ-i, Genos</text>
+<text x="660.0" y="268.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">self-report + 360-degree</text>
+<text x="400.0" y="310.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Quick test: right answers = ability; rate yourself, EI as personality = trait; long mix of skills and traits = mixed</text>
+</svg>

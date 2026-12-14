@@ -10,14 +10,19 @@ chapters:
     name: Emotional intelligence and psychology
     sort: 1
     part: Emotional intelligence
-    description: Emotion, mood and the emotional brain; EI models (ability, trait, mixed, Bar-On, Goleman, Genos); EI at work; intelligence and personality; DSM and disorders.
+    description: Emotion, mood and the emotional brain; ability, trait and mixed EI models (Mayer-Salovey, Petrides, Goleman, Bar-On, Genos); criticism and measures of EI; intelligence and personality; personality disorders and the autism spectrum; EQ in relationships and at work; improving EI.
     dir: 01-emotional-intelligence
     topics:
       - {slug: gs-ei-brain, name: "Emotions and the emotional brain", note: 01-emotions-brain.md}
-      - {slug: gs-ei-models, name: "Models of emotional intelligence", note: 02-ei-models.md}
-      - {slug: gs-ei-work, name: "EI at work and in relationships", note: 03-ei-at-work.md}
-      - {slug: gs-ei-intelligence, name: "Intelligence, personality and tests", note: 04-intelligence-personality.md}
-      - {slug: gs-ei-disorders, name: "DSM and psychological disorders", note: 05-disorders.md}
+      - {slug: gs-ei-models, name: "What EI is, and the ability model", note: 02-ei-models.md}
+      - {slug: gs-ei-trait-mixed, name: "Trait and mixed models: Goleman, Bar-On, Genos", note: 03-trait-mixed-models.md}
+      - {slug: gs-ei-criticism, name: "Criticism of EI and how it is measured", note: 04-criticism-measures.md}
+      - {slug: gs-ei-intelligence, name: "Intelligence, personality and tests", note: 05-intelligence-personality.md}
+      - {slug: gs-ei-disorders, name: "Personality disorders and the autism spectrum", note: 06-disorders.md}
+      - {slug: gs-ei-relationships, name: "EQ and personal relationships", note: 07-relationships.md}
+      - {slug: gs-ei-work, name: "EI at work", note: 08-ei-at-work.md}
+      - {slug: gs-ei-improving, name: "Improving your emotional intelligence", note: 09-improving-ei.md}
+      - {slug: gs-ei-chapter-summary, name: "Short revision: emotional intelligence", note: 10-chapter-summary.md}
   - slug: english-grammar
     name: English grammar and sentence skills
     sort: 2

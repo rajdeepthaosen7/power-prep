@@ -1,0 +1,1062 @@
+# Our own APSC-style MCQs on emotional intelligence (Paper II), written Dec 2026.
+# They cover the ideas of every EI lesson that the 2023 papers did not ask directly. Shown only in tests.
+
+- key: gsei-p-001
+  topic: gs-ei-brain
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Paul Ekman's cross-cultural study of facial expressions identified how many basic emotions?
+  options:
+    - {label: A, md: "Four"}
+    - {label: B, md: "Six", correct: true}
+    - {label: C, md: "Eight"}
+    - {label: D, md: "Ten"}
+  solution: |
+    **Idea:** Ekman found **six** basic emotions recognised from faces everywhere: happiness, sadness, fear, anger, surprise, disgust.
+
+    **Trap:** **Eight** is Plutchik's wheel of primary emotions.
+
+- key: gsei-p-002
+  topic: gs-ei-brain
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    "We feel afraid because we tremble." This view belongs to the
+  options:
+    - {label: A, md: "Cannon–Bard theory"}
+    - {label: B, md: "James–Lange theory", correct: true}
+    - {label: C, md: "Schachter–Singer theory"}
+    - {label: D, md: "Lazarus appraisal theory"}
+  solution: |
+    **Idea:** James–Lange: the **body reacts first**, and the feeling is our noticing of that body change.
+
+    **Also remember:** Cannon–Bard: body and feeling at the same time; Schachter–Singer: arousal plus a label.
+
+- key: gsei-p-003
+  topic: gs-ei-brain
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    According to the Cannon–Bard theory, which brain part sends signals to the body and the cortex at the same time?
+  options:
+    - {label: A, md: "Amygdala"}
+    - {label: B, md: "Hippocampus"}
+    - {label: C, md: "Thalamus", correct: true}
+    - {label: D, md: "Cerebellum"}
+  solution: |
+    **Idea:** Cannon and Bard said the **thalamus** relays the signal to the body and to the cortex together, so body change and feeling happen at once.
+
+- key: gsei-p-004
+  topic: gs-ei-brain
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    In LeDoux's account of the amygdala hijack, the "low road" is the direct path from the
+  options:
+    - {label: A, md: "thalamus to the amygdala", correct: true}
+    - {label: B, md: "neocortex to the amygdala"}
+    - {label: C, md: "amygdala to the hippocampus"}
+    - {label: D, md: "hippocampus to the neocortex"}
+  solution: |
+    **Idea:** The low road goes **thalamus to amygdala** directly: fast but rough. The high road goes through the neocortex: slow but careful.
+
+- key: gsei-p-005
+  topic: gs-ei-brain
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Which part of the brain acts like a "manager" that can calm an emotional alarm before we act?
+  options:
+    - {label: A, md: "Brainstem"}
+    - {label: B, md: "Prefrontal cortex", correct: true}
+    - {label: C, md: "Pineal gland"}
+    - {label: D, md: "Medulla"}
+  solution: |
+    **Idea:** The **prefrontal cortex** (behind the forehead) can check and calm the amygdala's alarm; self-regulation gives it time to act.
+
+- key: gsei-p-006
+  topic: gs-ei-brain
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Hans Selye's General Adaptation Syndrome has three stages in the order
+  options:
+    - {label: A, md: "resistance, alarm, exhaustion"}
+    - {label: B, md: "alarm, resistance, exhaustion", correct: true}
+    - {label: C, md: "alarm, exhaustion, resistance"}
+    - {label: D, md: "exhaustion, alarm, resistance"}
+  solution: |
+    **Idea:** Under long stress the body goes through **alarm** (fight-or-flight), **resistance** (coping on high alert) and **exhaustion** (reserves run out).
+
+    **Also remember:** Selye also coined eustress (good stress) and distress (bad stress).
+
+- key: gsei-p-007
+  topic: gs-ei-brain
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    In Albert Ellis's ABC model, what directly causes the emotional consequence (C)?
+  options:
+    - {label: A, md: "The activating event (A)"}
+    - {label: B, md: "The belief about the event (B)", correct: true}
+    - {label: C, md: "The behaviour of others"}
+    - {label: D, md: "The body's arousal"}
+  solution: |
+    **Idea:** Ellis: it is the **belief** (B) about the event, not the event itself, that causes the emotion. Change B and C changes; this is the basis of reframing.
+
+- key: gsei-p-008
+  topic: gs-ei-brain
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    A smoker who knows smoking causes cancer feels uneasy every time he lights a cigarette. This discomfort is called
+  options:
+    - {label: A, md: "cognitive reframing"}
+    - {label: B, md: "cognitive dissonance", correct: true}
+    - {label: C, md: "categorical thinking"}
+    - {label: D, md: "rationalisation"}
+  solution: |
+    **Idea:** **Cognitive dissonance** (Festinger) is the discomfort of holding two clashing beliefs, or acting against what you believe.
+
+    **Trap:** Reframing is choosing a new view of an event; it removes discomfort rather than describing it.
+
+- key: gsei-p-009
+  topic: gs-ei-brain
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Paul Stoltz's adversity quotient is built on four dimensions known by the letters
+  options:
+    - {label: A, md: "CORE", correct: true}
+    - {label: B, md: "OCEAN"}
+    - {label: C, md: "STOP"}
+    - {label: D, md: "ABC"}
+  solution: |
+    **Idea:** Stoltz's AQ: **C**ontrol, **O**wnership, **R**each, **E**ndurance.
+
+    **Also remember:** OCEAN = Big Five; STOP = a calming method; ABC = Ellis's model.
+
+- key: gsei-p-010
+  topic: gs-ei-models
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The first scientific definition and model of emotional intelligence was given in 1990 by
+  options:
+    - {label: A, md: "Daniel Goleman"}
+    - {label: B, md: "Peter Salovey and John Mayer", correct: true}
+    - {label: C, md: "Reuven Bar-On"}
+    - {label: D, md: "Howard Gardner"}
+  solution: |
+    **Idea:** **Salovey and Mayer (1990)** defined EI scientifically. Goleman made it popular in **1995**.
+
+    **Trap:** Goleman is the famous name, but he came after them.
+
+- key: gsei-p-011
+  topic: gs-ei-models
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The term EQ (emotional quotient) was coined by
+  options:
+    - {label: A, md: "Reuven Bar-On", correct: true}
+    - {label: B, md: "Daniel Goleman"}
+    - {label: C, md: "Edward Thorndike"}
+    - {label: D, md: "K. V. Petrides"}
+  solution: |
+    **Idea:** **Reuven Bar-On** coined EQ (1988) and built the EQ-i test.
+
+- key: gsei-p-012
+  topic: gs-ei-models
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Edward Thorndike's 1920 idea that is an early root of emotional intelligence is
+  options:
+    - {label: A, md: "multiple intelligences"}
+    - {label: B, md: "social intelligence", correct: true}
+    - {label: C, md: "fluid intelligence"}
+    - {label: D, md: "general intelligence (g)"}
+  solution: |
+    **Idea:** Thorndike described **social intelligence**: the ability to understand and manage people.
+
+    **Also remember:** Multiple intelligences = Gardner (1983); g = Spearman.
+
+- key: gsei-p-013
+  topic: gs-ei-models
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Which branch is the highest (most advanced) in Mayer and Salovey's four-branch ability model?
+  options:
+    - {label: A, md: "Perceiving emotions"}
+    - {label: B, md: "Using emotions to facilitate thought"}
+    - {label: C, md: "Understanding emotions"}
+    - {label: D, md: "Managing emotions", correct: true}
+  solution: |
+    **Idea:** **Managing emotions** is the top branch, because it needs perceiving, using and understanding beneath it.
+
+- key: gsei-p-014
+  topic: gs-ei-models
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    In the MSCEIT, comparing a test-taker's answers with those of a large worldwide sample is called
+  options:
+    - {label: A, md: "expert scoring"}
+    - {label: B, md: "consensus scoring", correct: true}
+    - {label: C, md: "self-report scoring"}
+    - {label: D, md: "360-degree scoring"}
+  solution: |
+    **Idea:** **Consensus scoring** marks an answer correct to the extent that most people gave it. Expert scoring compares with emotion researchers.
+
+- key: gsei-p-015
+  topic: gs-ei-models
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    How many branches does the Mayer–Salovey ability model of EI have?
+  options:
+    - {label: A, md: "Three"}
+    - {label: B, md: "Four", correct: true}
+    - {label: C, md: "Five"}
+    - {label: D, md: "Fifteen"}
+  solution: |
+    **Idea:** Four branches: **perceiving, using, understanding, managing** emotions.
+
+    **Trap:** Five = Goleman's components or Bar-On's composites; fifteen = TEIQue facets or EQ-i subscales.
+
+- key: gsei-p-016
+  topic: gs-ei-models
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Noticing that a colleague's smile is forced belongs to which branch of the ability model?
+  options:
+    - {label: A, md: "Perceiving emotions", correct: true}
+    - {label: B, md: "Using emotions"}
+    - {label: C, md: "Understanding emotions"}
+    - {label: D, md: "Managing emotions"}
+  solution: |
+    **Idea:** Reading an emotion in a face is **perceiving** emotions, the base branch.
+
+- key: gsei-p-017
+  topic: gs-ei-trait-mixed
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The trait model of emotional intelligence was proposed by
+  options:
+    - {label: A, md: "John Mayer"}
+    - {label: B, md: "K. V. Petrides", correct: true}
+    - {label: C, md: "Daniel Goleman"}
+    - {label: D, md: "Con Stough"}
+  solution: |
+    **Idea:** **Petrides** proposed trait EI: emotional self-perceptions at the lower levels of personality, measured by the TEIQue.
+
+- key: gsei-p-018
+  topic: gs-ei-trait-mixed
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Trait EI is also called
+  options:
+    - {label: A, md: "emotional self-efficacy", correct: true}
+    - {label: B, md: "emotional alchemy"}
+    - {label: C, md: "emotional labour"}
+    - {label: D, md: "emotional literacy"}
+  solution: |
+    **Idea:** Petrides called it **trait emotional self-efficacy**: your belief in your own emotional abilities.
+
+    **Also remember:** Literacy and alchemy are Cooper and Sawaf's cornerstones; emotional labour is Hochschild's idea.
+
+- key: gsei-p-019
+  topic: gs-ei-trait-mixed
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Which of these is the test of the trait model of EI?
+  options:
+    - {label: A, md: "MSCEIT"}
+    - {label: B, md: "TEIQue", correct: true}
+    - {label: C, md: "ESCI"}
+    - {label: D, md: "Rorschach test"}
+  solution: |
+    **Idea:** The **Trait Emotional Intelligence Questionnaire (TEIQue)** is a self-report test with 15 facets and 4 factors.
+
+- key: gsei-p-020
+  topic: gs-ei-trait-mixed
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The four factors of the TEIQue are
+  options:
+    - {label: A, md: "well-being, self-control, emotionality, sociability", correct: true}
+    - {label: B, md: "perceiving, using, understanding, managing"}
+    - {label: C, md: "literacy, fitness, depth, alchemy"}
+    - {label: D, md: "self-awareness, self-management, social awareness, relationship management"}
+  solution: |
+    **Idea:** TEIQue factors: **well-being, self-control, emotionality, sociability**.
+
+    **Trap:** Option B is the ability model, C is Cooper and Sawaf, D is Goleman's four domains.
+
+- key: gsei-p-021
+  topic: gs-ei-trait-mixed
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Which is NOT one of Goleman's five components of emotional intelligence?
+  options:
+    - {label: A, md: "Self-awareness"}
+    - {label: B, md: "Motivation"}
+    - {label: C, md: "Empathy"}
+    - {label: D, md: "Stress tolerance", correct: true}
+  solution: |
+    **Idea:** Goleman's five: self-awareness, self-regulation, motivation, empathy, social skills. **Stress tolerance** is a Bar-On subscale.
+
+- key: gsei-p-022
+  topic: gs-ei-trait-mixed
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    In Bar-On's EQ-i, "reality testing, flexibility and problem solving" are subscales of the composite scale
+  options:
+    - {label: A, md: "intrapersonal"}
+    - {label: B, md: "adaptability", correct: true}
+    - {label: C, md: "stress management"}
+    - {label: D, md: "general mood"}
+  solution: |
+    **Idea:** The **adaptability** composite has reality testing, flexibility and problem solving.
+
+    **Also remember:** Stress management = stress tolerance, impulse control; general mood = optimism, happiness.
+
+- key: gsei-p-023
+  topic: gs-ei-trait-mixed
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Optimism and happiness are the subscales of which Bar-On composite?
+  options:
+    - {label: A, md: "General mood", correct: true}
+    - {label: B, md: "Interpersonal"}
+    - {label: C, md: "Adaptability"}
+    - {label: D, md: "Intrapersonal"}
+  solution: |
+    **Idea:** **General mood** = optimism + happiness.
+
+- key: gsei-p-024
+  topic: gs-ei-trait-mixed
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The Genos model of emotional intelligence was developed at
+  options:
+    - {label: A, md: "Yale University"}
+    - {label: B, md: "Swinburne University, Australia", correct: true}
+    - {label: C, md: "University College London"}
+    - {label: D, md: "Harvard University"}
+  solution: |
+    **Idea:** Ben Palmer and Con Stough developed Genos at **Swinburne University** in Australia, for the workplace.
+
+    **Also remember:** Yale = Salovey; University College London = Petrides.
+
+- key: gsei-p-025
+  topic: gs-ei-trait-mixed
+  type: MCQ
+  nature: THEORY
+  difficulty: 3
+  status: REVIEWED
+  stem: |
+    In the leadership version of the Genos model, the competency "positive influence" is called
+  options:
+    - {label: A, md: "inspiring performance", correct: true}
+    - {label: B, md: "emotional alchemy"}
+    - {label: C, md: "self-actualization"}
+    - {label: D, md: "relationship management"}
+  solution: |
+    **Idea:** Genos's **positive influence** appears as **inspiring performance** in the leadership version.
+
+- key: gsei-p-026
+  topic: gs-ei-trait-mixed
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Goleman's four domains of EI (with Boyatzis and McKee) are measured mainly by the
+  options:
+    - {label: A, md: "MSCEIT"}
+    - {label: B, md: "ESCI, a 360-degree tool", correct: true}
+    - {label: C, md: "TEIQue"}
+    - {label: D, md: "Thematic Apperception Test"}
+  solution: |
+    **Idea:** Goleman and Boyatzis's **Emotional and Social Competency Inventory (ESCI)** is a 360-degree tool with 12 competencies.
+
+- key: gsei-p-027
+  topic: gs-ei-criticism
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    A test that predicts job performance even after IQ and personality are taken into account is said to have
+  options:
+    - {label: A, md: "internal consistency"}
+    - {label: B, md: "incremental validity", correct: true}
+    - {label: C, md: "test-retest reliability"}
+    - {label: D, md: "face validity"}
+  solution: |
+    **Idea:** **Incremental validity** = predicting something **extra**, beyond what other tests already predict. Critics say EI's incremental validity is small.
+
+- key: gsei-p-028
+  topic: gs-ei-criticism
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    A test cannot be valid unless it is
+  options:
+    - {label: A, md: "reliable", correct: true}
+    - {label: B, md: "projective"}
+    - {label: C, md: "self-report"}
+    - {label: D, md: "standardised by consensus"}
+  solution: |
+    **Idea:** Reliability is **necessary but not sufficient** for validity: if scores jump around randomly, they cannot measure the true thing.
+
+- key: gsei-p-029
+  topic: gs-ei-criticism
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Job applicants rate themselves very high on an EI self-report test. The main problem this shows is
+  options:
+    - {label: A, md: "consensus scoring"}
+    - {label: B, md: "social desirability bias (faking)", correct: true}
+    - {label: C, md: "low inter-rater reliability"}
+    - {label: D, md: "the amygdala hijack"}
+  solution: |
+    **Idea:** Self-reports can be **faked**: people answer in the way that looks good, especially when a job depends on it.
+
+- key: gsei-p-030
+  topic: gs-ei-criticism
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Which criticism is made of the ability (MSCEIT) approach to measuring EI?
+  options:
+    - {label: A, md: "It can easily be faked"}
+    - {label: B, md: "It measures emotional knowledge rather than actual behaviour", correct: true}
+    - {label: C, md: "It has no right or wrong answers"}
+    - {label: D, md: "It uses projective inkblots"}
+  solution: |
+    **Idea:** Knowing the best way to handle a situation is not the same as **doing** it under stress; consensus scoring may also reward conformity.
+
+- key: gsei-p-031
+  topic: gs-ei-criticism
+  type: MCQ
+  nature: THEORY
+  difficulty: 3
+  status: REVIEWED
+  stem: |
+    Edwin Locke (2005) criticised emotional intelligence mainly on the ground that
+  options:
+    - {label: A, md: "it cannot be learned"}
+    - {label: B, md: "it is a skill, not a separate intelligence", correct: true}
+    - {label: C, md: "it is the same as IQ"}
+    - {label: D, md: "it is measured only by projective tests"}
+  solution: |
+    **Idea:** Locke argued EI is an **invalid concept as an intelligence**: handling emotions is a skill applied to one area of life.
+
+- key: gsei-p-032
+  topic: gs-ei-criticism
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    A trait in which a person finds it hard to identify and describe their own feelings is
+  options:
+    - {label: A, md: "alexithymia", correct: true}
+    - {label: B, md: "echolalia"}
+    - {label: C, md: "empathy"}
+    - {label: D, md: "resilience"}
+  solution: |
+    **Idea:** **Alexithymia** means "no words for emotion". It lowers self-report EI scores almost by definition.
+
+    **Trap:** Echolalia = repeating others' words (an autism sign).
+
+- key: gsei-p-033
+  topic: gs-ei-intelligence
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    A 10-year-old child has a mental age of 12. By the ratio formula, the child's IQ is
+  options:
+    - {label: A, md: "83"}
+    - {label: B, md: "100"}
+    - {label: C, md: "120", correct: true}
+    - {label: D, md: "122"}
+  solution: |
+    **Idea:** IQ = mental age ÷ chronological age × 100 = 12 ÷ 10 × 100 = **120**.
+
+- key: gsei-p-034
+  topic: gs-ei-intelligence
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Which kind of intelligence tends to keep rising into later life?
+  options:
+    - {label: A, md: "Fluid intelligence"}
+    - {label: B, md: "Crystallised intelligence", correct: true}
+    - {label: C, md: "Bodily-kinesthetic intelligence"}
+    - {label: D, md: "General intelligence (g)"}
+  solution: |
+    **Idea:** **Crystallised** intelligence (knowledge and skills) keeps growing; **fluid** intelligence (new problem solving) slowly falls after the 20s (Cattell).
+
+- key: gsei-p-035
+  topic: gs-ei-intelligence
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The two-factor theory of intelligence, with a general factor g, was given by
+  options:
+    - {label: A, md: "Charles Spearman", correct: true}
+    - {label: B, md: "Louis Thurstone"}
+    - {label: C, md: "Robert Sternberg"}
+    - {label: D, md: "Howard Gardner"}
+  solution: |
+    **Idea:** **Spearman** (1904): one general factor g plus specific factors s.
+
+    **Also remember:** Thurstone: seven primary abilities; Sternberg: triarchic theory; Gardner: multiple intelligences.
+
+- key: gsei-p-036
+  topic: gs-ei-intelligence
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    In Gardner's theory, the intelligences most closely linked to emotional intelligence are
+  options:
+    - {label: A, md: "linguistic and logical-mathematical"}
+    - {label: B, md: "interpersonal and intrapersonal", correct: true}
+    - {label: C, md: "spatial and musical"}
+    - {label: D, md: "naturalist and bodily-kinesthetic"}
+  solution: |
+    **Idea:** **Interpersonal** (understanding others) and **intrapersonal** (understanding yourself) are the roots of EI.
+
+- key: gsei-p-037
+  topic: gs-ei-intelligence
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    A person who is anxious, moody and easily upset scores high on which Big Five trait?
+  options:
+    - {label: A, md: "Openness"}
+    - {label: B, md: "Conscientiousness"}
+    - {label: C, md: "Agreeableness"}
+    - {label: D, md: "Neuroticism", correct: true}
+  solution: |
+    **Idea:** **Neuroticism** = tendency to anxiety and moodiness. Its opposite is emotional stability.
+
+- key: gsei-p-038
+  topic: gs-ei-intelligence
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The Rorschach inkblot test and the Thematic Apperception Test are examples of
+  options:
+    - {label: A, md: "self-report inventories"}
+    - {label: B, md: "projective tests", correct: true}
+    - {label: C, md: "ability tests of EI"}
+    - {label: D, md: "360-degree ratings"}
+  solution: |
+    **Idea:** Both are **projective tests**: ambiguous pictures bring out hidden motives. They are not used to measure EI.
+
+- key: gsei-p-039
+  topic: gs-ei-disorders
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    In which year was DSM-5, which merged Asperger's syndrome into autism spectrum disorder, published?
+  options:
+    - {label: A, md: "1994"}
+    - {label: B, md: "2000"}
+    - {label: C, md: "2013", correct: true}
+    - {label: D, md: "2022"}
+  solution: |
+    **Idea:** **DSM-5 (2013)** merged autistic disorder, Asperger's and PDD-NOS into one **autism spectrum disorder**.
+
+    **Trap:** 2022 is DSM-5-TR (text revision); 1994 is DSM-IV.
+
+- key: gsei-p-040
+  topic: gs-ei-disorders
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The World Health Organization's classification that corresponds to the DSM is the
+  options:
+    - {label: A, md: "ICD-11", correct: true}
+    - {label: B, md: "MSCEIT"}
+    - {label: C, md: "WAIS"}
+    - {label: D, md: "EQ-i"}
+  solution: |
+    **Idea:** The WHO publishes the **ICD** (International Classification of Diseases); the current one is **ICD-11**.
+
+- key: gsei-p-041
+  topic: gs-ei-disorders
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Repeating words or phrases heard from others, a common sign in autism, is called
+  options:
+    - {label: A, md: "echolalia", correct: true}
+    - {label: B, md: "alexithymia"}
+    - {label: C, md: "dissociation"}
+    - {label: D, md: "catharsis"}
+  solution: |
+    **Idea:** **Echolalia**: repeating others' words, like an echo.
+
+- key: gsei-p-042
+  topic: gs-ei-disorders
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Paranoid, schizoid and schizotypal personality disorders belong to
+  options:
+    - {label: A, md: "Cluster A (odd, eccentric)", correct: true}
+    - {label: B, md: "Cluster B (dramatic, erratic)"}
+    - {label: C, md: "Cluster C (anxious, fearful)"}
+    - {label: D, md: "neurodevelopmental disorders"}
+  solution: |
+    **Idea:** These three form **Cluster A**, described as odd and eccentric.
+
+- key: gsei-p-043
+  topic: gs-ei-disorders
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Someone who avoids people for fear of criticism and rejection, and feels inadequate, most likely shows
+  options:
+    - {label: A, md: "histrionic personality disorder"}
+    - {label: B, md: "avoidant personality disorder", correct: true}
+    - {label: C, md: "antisocial personality disorder"}
+    - {label: D, md: "narcissistic personality disorder"}
+  solution: |
+    **Idea:** **Avoidant** personality disorder (Cluster C): avoids contact for fear of criticism; feels inadequate.
+
+- key: gsei-p-044
+  topic: gs-ei-disorders
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Hallucinations and delusions with loss of contact with reality are features of
+  options:
+    - {label: A, md: "schizoid personality disorder"}
+    - {label: B, md: "schizophrenia", correct: true}
+    - {label: C, md: "obsessive-compulsive personality disorder"}
+    - {label: D, md: "dependent personality disorder"}
+  solution: |
+    **Idea:** **Schizophrenia** is a **psychotic** disorder, not a personality disorder.
+
+    **Trap:** Schizoid personality disorder means detachment, not psychosis.
+
+- key: gsei-p-045
+  topic: gs-ei-disorders
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Under DSM-5, autism spectrum disorder is rated by the level of support needed. How many levels are there?
+  options:
+    - {label: A, md: "Two"}
+    - {label: B, md: "Three", correct: true}
+    - {label: C, md: "Four"}
+    - {label: D, md: "Five"}
+  solution: |
+    **Idea:** Three levels: 1 requiring support, 2 substantial support, 3 very substantial support.
+
+- key: gsei-p-046
+  topic: gs-ei-relationships
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    According to John Gottman, the strongest single predictor of divorce among the "Four Horsemen" is
+  options:
+    - {label: A, md: "criticism"}
+    - {label: B, md: "contempt", correct: true}
+    - {label: C, md: "defensiveness"}
+    - {label: D, md: "stonewalling"}
+  solution: |
+    **Idea:** Gottman found **contempt** (mocking, eye-rolling, acting superior) the strongest predictor.
+
+- key: gsei-p-047
+  topic: gs-ei-relationships
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Going silent and walking away during an argument is what Gottman calls
+  options:
+    - {label: A, md: "stonewalling", correct: true}
+    - {label: B, md: "defensiveness"}
+    - {label: C, md: "criticism"}
+    - {label: D, md: "reframing"}
+  solution: |
+    **Idea:** **Stonewalling** = shutting down. The antidote is a short break to calm down, then returning to the talk.
+
+- key: gsei-p-048
+  topic: gs-ei-relationships
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    In the Johari window, what others know about you but you do not know yourself is the
+  options:
+    - {label: A, md: "open area"}
+    - {label: B, md: "hidden area"}
+    - {label: C, md: "blind area", correct: true}
+    - {label: D, md: "unknown area"}
+  solution: |
+    **Idea:** The **blind** area shrinks when you ask for and accept **feedback**.
+
+- key: gsei-p-049
+  topic: gs-ei-relationships
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    "I feel worried when you come home late without calling." This is an example of
+  options:
+    - {label: A, md: "aggressive communication"}
+    - {label: B, md: "passive communication"}
+    - {label: C, md: "an assertive \"I\" statement", correct: true}
+    - {label: D, md: "stonewalling"}
+  solution: |
+    **Idea:** An **"I" statement** names your feeling and the behaviour without attacking the person: assertive, not aggressive.
+
+- key: gsei-p-050
+  topic: gs-ei-relationships
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Feeling pity for someone from your own position, rather than understanding their feelings from their side, is
+  options:
+    - {label: A, md: "empathy"}
+    - {label: B, md: "sympathy", correct: true}
+    - {label: C, md: "compassion fatigue"}
+    - {label: D, md: "projection"}
+  solution: |
+    **Idea:** **Sympathy** = feeling **for** someone; **empathy** = feeling **with** them, from their point of view.
+
+- key: gsei-p-051
+  topic: gs-ei-work
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The concept of "emotional labour" was introduced by
+  options:
+    - {label: A, md: "Arlie Hochschild", correct: true}
+    - {label: B, md: "Christina Maslach"}
+    - {label: C, md: "Richard Boyatzis"}
+    - {label: D, md: "Delroy Paulhus"}
+  solution: |
+    **Idea:** **Arlie Hochschild** (*The Managed Heart*, 1983): managing feelings as part of the job.
+
+    **Also remember:** Maslach = burnout; Paulhus = Dark Triad; Boyatzis = ESCI and intentional change.
+
+- key: gsei-p-052
+  topic: gs-ei-work
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    An employee who forces a smile at an angry customer while feeling irritated inside is doing
+  options:
+    - {label: A, md: "deep acting"}
+    - {label: B, md: "surface acting", correct: true}
+    - {label: C, md: "reframing"}
+    - {label: D, md: "stonewalling"}
+  solution: |
+    **Idea:** **Surface acting** = faking the expected emotion. It leads to stress and burnout more than **deep acting**.
+
+- key: gsei-p-053
+  topic: gs-ei-work
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Which of Goleman's leadership styles is summed up as "People come first"?
+  options:
+    - {label: A, md: "Pacesetting"}
+    - {label: B, md: "Commanding"}
+    - {label: C, md: "Affiliative", correct: true}
+    - {label: D, md: "Visionary"}
+  solution: |
+    **Idea:** **Affiliative** leaders build harmony and heal rifts.
+
+- key: gsei-p-054
+  topic: gs-ei-work
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Which leadership style is most useful in a real crisis but harmful if used every day?
+  options:
+    - {label: A, md: "Coaching"}
+    - {label: B, md: "Democratic"}
+    - {label: C, md: "Commanding", correct: true}
+    - {label: D, md: "Affiliative"}
+  solution: |
+    **Idea:** **Commanding** ("Do what I tell you") gives quick direction in a crisis but damages morale if overused.
+
+- key: gsei-p-055
+  topic: gs-ei-work
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The three signs of burnout described by Christina Maslach are
+  options:
+    - {label: A, md: "alarm, resistance, exhaustion"}
+    - {label: B, md: "emotional exhaustion, depersonalisation, reduced accomplishment", correct: true}
+    - {label: C, md: "criticism, contempt, stonewalling"}
+    - {label: D, md: "control, ownership, reach"}
+  solution: |
+    **Idea:** Burnout = **emotional exhaustion**, **depersonalisation** (cynicism) and **reduced personal accomplishment**.
+
+- key: gsei-p-056
+  topic: gs-ei-work
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Adding everyday sadism to the Dark Triad gives the
+  options:
+    - {label: A, md: "Dark Tetrad", correct: true}
+    - {label: B, md: "Big Five"}
+    - {label: C, md: "Four Horsemen"}
+    - {label: D, md: "Johari window"}
+  solution: |
+    **Idea:** Narcissism + Machiavellianism + psychopathy + sadism = **Dark Tetrad**.
+
+- key: gsei-p-057
+  topic: gs-ei-work
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    In the Thomas–Kilmann model, the conflict style that is high on both your own goals and the other person's goals is
+  options:
+    - {label: A, md: "competing"}
+    - {label: B, md: "avoiding"}
+    - {label: C, md: "compromising"}
+    - {label: D, md: "collaborating", correct: true}
+  solution: |
+    **Idea:** **Collaborating** looks for a solution that fully meets both sides' needs; it needs the most EI.
+
+- key: gsei-p-058
+  topic: gs-ei-improving
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The brain's ability to change its connections with practice, which explains why EI can be improved, is called
+  options:
+    - {label: A, md: "homeostasis"}
+    - {label: B, md: "neuroplasticity", correct: true}
+    - {label: C, md: "dissociation"}
+    - {label: D, md: "catharsis"}
+  solution: |
+    **Idea:** **Neuroplasticity**: repeated practice strengthens new pathways, such as pausing before reacting.
+
+- key: gsei-p-059
+  topic: gs-ei-improving
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Goleman's first step for building emotional intelligence at work is
+  options:
+    - {label: A, md: "a one-day lecture"}
+    - {label: B, md: "assessment, ideally by 360-degree feedback", correct: true}
+    - {label: C, md: "hiring a new team"}
+    - {label: D, md: "a personality test"}
+  solution: |
+    **Idea:** Goleman: **assessment** first, then choose one skill, then practise it with feedback over months.
+
+- key: gsei-p-060
+  topic: gs-ei-improving
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Walter Mischel's marshmallow test studied children's ability to
+  options:
+    - {label: A, md: "recognise faces"}
+    - {label: B, md: "delay gratification", correct: true}
+    - {label: C, md: "solve puzzles quickly"}
+    - {label: D, md: "remember words"}
+  solution: |
+    **Idea:** The **marshmallow test** studied **delay of gratification** (impulse control), which Goleman linked to EI.
+
+- key: gsei-p-061
+  topic: gs-ei-improving
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    "Name it to tame it" refers to which way of calming a strong emotion?
+  options:
+    - {label: A, md: "Ignoring the feeling"}
+    - {label: B, md: "Putting the feeling into words (affect labelling)", correct: true}
+    - {label: C, md: "Venting anger loudly"}
+    - {label: D, md: "Changing the subject"}
+  solution: |
+    **Idea:** **Affect labelling**: naming a feeling precisely calms the amygdala.
+
+- key: gsei-p-062
+  topic: gs-ei-improving
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The state of complete absorption in a task, which Goleman called EI at its best, was described by
+  options:
+    - {label: A, md: "Mihaly Csikszentmihalyi", correct: true}
+    - {label: B, md: "Jon Kabat-Zinn"}
+    - {label: C, md: "Aaron Beck"}
+    - {label: D, md: "Paul Ekman"}
+  solution: |
+    **Idea:** **Csikszentmihalyi** described **flow**: full absorption when challenge matches skill.
+
+    **Also remember:** Kabat-Zinn = mindfulness (MBSR); Beck = CBT; Ekman = basic emotions.
+
+- key: gsei-p-063
+  topic: gs-ei-improving
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Which is NOT one of CASEL's five social and emotional learning competencies?
+  options:
+    - {label: A, md: "Self-awareness"}
+    - {label: B, md: "Responsible decision-making"}
+    - {label: C, md: "Relationship skills"}
+    - {label: D, md: "Logical reasoning", correct: true}
+  solution: |
+    **Idea:** CASEL's five: self-awareness, self-management, social awareness, relationship skills, **responsible decision-making**. Logical reasoning is not one.
+
+- key: gsei-p-064
+  topic: gs-ei-improving
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    In Boyatzis's intentional change theory, the first discovery is the
+  options:
+    - {label: A, md: "real self"}
+    - {label: B, md: "ideal self", correct: true}
+    - {label: C, md: "learning agenda"}
+    - {label: D, md: "feedback loop"}
+  solution: |
+    **Idea:** Change starts with the **ideal self**: a positive vision of who you want to be. Then the real self, a learning agenda, practice, and supportive relationships.

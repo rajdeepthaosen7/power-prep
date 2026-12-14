@@ -9,7 +9,7 @@ INSERT INTO source(code, kind, exam, year, title) VALUES ('AEGCLGS-2023', 'STATE
 INSERT INTO source(code, kind, exam, year, title) VALUES ('APDCLGS-2023', 'STATE', 'APDCLGS', 2023, 'APSC APDCL Assistant Manager 2023, Paper II (General Studies)') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('APGCLGS-2023', 'STATE', 'APGCLGS', 2023, 'APSC APGCL Assistant Manager 2023, Paper II (General Studies)') ON CONFLICT (code) DO NOTHING;
 -- chapters
-INSERT INTO chapter(subject_id, name, slug, sort_order, description, part) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), 'Emotional intelligence and psychology', 'emotional-intelligence', 1, 'Emotion, mood and the emotional brain; EI models (ability, trait, mixed, Bar-On, Goleman, Genos); EI at work; intelligence and personality; DSM and disorders.', 'Emotional intelligence') ON CONFLICT (subject_id, slug) DO UPDATE SET name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, description = EXCLUDED.description, part = EXCLUDED.part, updated_at = now();
+INSERT INTO chapter(subject_id, name, slug, sort_order, description, part) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), 'Emotional intelligence and psychology', 'emotional-intelligence', 1, 'Emotion, mood and the emotional brain; ability, trait and mixed EI models (Mayer-Salovey, Petrides, Goleman, Bar-On, Genos); criticism and measures of EI; intelligence and personality; personality disorders and the autism spectrum; EQ in relationships and at work; improving EI.', 'Emotional intelligence') ON CONFLICT (subject_id, slug) DO UPDATE SET name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, description = EXCLUDED.description, part = EXCLUDED.part, updated_at = now();
 INSERT INTO chapter(subject_id, name, slug, sort_order, description, part) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), 'English grammar and sentence skills', 'english-grammar', 2, 'Agreement and tenses, conditionals and mood, voice and narration, prepositions and phrasal verbs; sentence completion, improvement, error spotting, rearranging and transformation; nouns, articles, pronouns and confusing words; comprehension, cloze, instructions, verbal deduction and word groups.', 'English') ON CONFLICT (subject_id, slug) DO UPDATE SET name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, description = EXCLUDED.description, part = EXCLUDED.part, updated_at = now();
 INSERT INTO chapter(subject_id, name, slug, sort_order, description, part) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), 'English vocabulary', 'english-vocabulary', 3, 'Synonyms and antonyms (APSC word list), idioms, one-word substitutions, collective nouns and spellings.', 'English') ON CONFLICT (subject_id, slug) DO UPDATE SET name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, description = EXCLUDED.description, part = EXCLUDED.part, updated_at = now();
 INSERT INTO chapter(subject_id, name, slug, sort_order, description, part) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), 'Numerical aptitude', 'aptitude-arithmetic', 4, 'Speed, distance and time (relative speed, races, late/early); percentages, ratio, averages, time and work, interest, clocks and calendars.', 'Aptitude and reasoning') ON CONFLICT (subject_id, slug) DO UPDATE SET name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, description = EXCLUDED.description, part = EXCLUDED.part, updated_at = now();
@@ -18,10 +18,15 @@ INSERT INTO chapter(subject_id, name, slug, sort_order, description, part) VALUE
 INSERT INTO chapter(subject_id, name, slug, sort_order, description, part) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), 'General knowledge', 'static-gk', 7, 'Important days, awards and their fields, books, Constitution basics, abbreviations; science facts, capitals, operations and sports.', 'GK') ON CONFLICT (subject_id, slug) DO UPDATE SET name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, description = EXCLUDED.description, part = EXCLUDED.part, updated_at = now();
 -- topics
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'emotional-intelligence'), 'Emotions and the emotional brain', 'gs-ei-brain', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
-INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'emotional-intelligence'), 'Models of emotional intelligence', 'gs-ei-models', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
-INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'emotional-intelligence'), 'EI at work and in relationships', 'gs-ei-work', 3) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
-INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'emotional-intelligence'), 'Intelligence, personality and tests', 'gs-ei-intelligence', 4) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
-INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'emotional-intelligence'), 'DSM and psychological disorders', 'gs-ei-disorders', 5) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'emotional-intelligence'), 'What EI is, and the ability model', 'gs-ei-models', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'emotional-intelligence'), 'Trait and mixed models: Goleman, Bar-On, Genos', 'gs-ei-trait-mixed', 3) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'emotional-intelligence'), 'Criticism of EI and how it is measured', 'gs-ei-criticism', 4) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'emotional-intelligence'), 'Intelligence, personality and tests', 'gs-ei-intelligence', 5) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'emotional-intelligence'), 'Personality disorders and the autism spectrum', 'gs-ei-disorders', 6) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'emotional-intelligence'), 'EQ and personal relationships', 'gs-ei-relationships', 7) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'emotional-intelligence'), 'EI at work', 'gs-ei-work', 8) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'emotional-intelligence'), 'Improving your emotional intelligence', 'gs-ei-improving', 9) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'emotional-intelligence'), 'Short revision: emotional intelligence', 'gs-ei-chapter-summary', 10) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'english-grammar'), 'Subject-verb agreement and tenses', 'gs-en-agreement-tense', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'english-grammar'), 'Conditionals, question tags, voice and narration', 'gs-en-conditionals', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'english-grammar'), 'Prepositions, phrasal verbs and fixed phrases', 'gs-en-prepositions', 3) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
@@ -61,134 +66,667 @@ INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELEC
 -- notes
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-ei-brain'), 1, 'Emotions and the emotional brain', '## Why this chapter matters
 
-The 2026 Paper II syllabus has a block called **General Aptitude and Emotional Intelligence**. In 2023, APGCL asked **25** questions and AEGCL **25** questions on emotional intelligence and basic psychology. The facts are few and fixed, so this is the best marks-per-hour block of Paper II.
+The 2026 Paper II syllabus has a block called **General Aptitude and Emotional Intelligence**. In 2023, APGCL asked **25** questions and AEGCL asked **25** questions on emotional intelligence and basic psychology. That is a quarter of the paper.
 
-## Emotion, feeling, mood
+The good news: this part has no calculation. The questions test whether you understand a small set of ideas and the names attached to them. If you understand **why** each idea is true, you can answer even a question you have never seen, because the wrong options usually break the idea in an obvious way.
 
-```definition
-- **Emotion:** a short, strong reaction to something that has just happened (fear when a dog barks). It has a clear cause and lasts seconds to minutes.
-- **Feeling:** your private, conscious experience of an emotion ("I feel scared").
-- **Mood:** a **low-intensity** state that **lasts longer** (hours or days) and often has **no clear immediate cause** ("I''ve been low all week").
-- **Affect:** the umbrella word for all of these.
-```
+This first lesson builds the base for everything else: what an emotion is, where it happens in the brain and body, and how a feeling can be changed by changing a thought. Emotional intelligence is simply the skill of handling all this well.
+
+## What is an emotion?
+
+Imagine you are walking home at night and a dog suddenly barks behind you. In one or two seconds, four things happen:
+
+1. **Your mind judges the event:** "Danger!" Psychologists call this judgement an **appraisal**.
+2. **Your body changes:** your heart beats fast, you breathe quickly, your muscles tighten.
+3. **You feel something inside:** fear.
+4. **You act or show it:** you jump, your eyes open wide, maybe you run.
+
+An **emotion** is this whole package: a short, strong reaction to something that has just happened, with a mind part, a body part, a feeling part and an action part. Because it has a clear cause, it also has a clear end: once you see the dog is behind a gate, the fear fades in seconds or minutes.
+
+Why do we have emotions at all? **Charles Darwin** (*The Expression of the Emotions in Man and Animals*, 1872) argued that emotions helped animals survive: fear makes you escape, anger makes you defend, disgust stops you eating rotten food. An emotion is the body''s fast, ready-made answer to a common life problem.
+
+### Emotion, feeling, mood, affect, temperament
+
+These words sound alike, and APSC tests the difference. The difference is about **how strong, how long, and whether there is a clear cause**.
+
+| Word | What it is | How long | Clear cause? | Example |
+|---|---|---|---|---|
+| **Emotion** | short, strong reaction with body changes | seconds to minutes | yes | fear when the dog barks |
+| **Feeling** | your private, conscious experience of the emotion | as long as you notice it | yes | "I feel scared" |
+| **Mood** | **low-intensity** background state | **hours or days** | often **no clear immediate cause** | "I''ve been low all week" |
+| **Affect** | the umbrella word for all of the above | any | any | "positive affect" = all pleasant states |
+| **Temperament** | your inborn, lifelong tendency to react | years, a lifetime | not an event at all | a baby who is calm by nature |
 
 ```remember
-Question pattern: "lower intensity, lasts longer, not tied to an immediate cause" → **mood**.
+APSC (AEGCL 2023 Q31) quoted: "lower intensity, generally last for longer periods, may not be associated with an immediate cause". All three clues point to **mood**. An emotion is the opposite on all three: strong, short, with a cause.
 ```
+
+```example Which word fits?
+Riya has felt dull and irritable for three days. She cannot say why; nothing bad happened. Is this an emotion or a mood?
+:::given
+Low strength ("dull"), long time (three days), no clear cause.
+:::find
+Emotion, feeling, mood or affect.
+:::step Check strength
+Low, so not an emotion.
+:::step Check time
+Days, so not an emotion.
+:::step Check cause
+None she can name. This is the textbook sign of a mood.
+:::answer
+**Mood.** If she had suddenly felt angry when her phone was stolen, that would be an **emotion** (strong, short, clear cause).
+```
+
+### Basic emotions
+
+Are there a few emotions that every human has, like primary colours? Two famous answers:
+
+- **Paul Ekman** studied faces across cultures, including a remote group in Papua New Guinea that had never seen films. People everywhere recognised the same **six basic emotions** from faces: **happiness, sadness, fear, anger, surprise, disgust**. Because even isolated people knew them, these expressions must be inborn, not learned from culture.
+- **Robert Plutchik** drew a **wheel of emotions** with **eight primary emotions**: joy, trust, fear, surprise, sadness, disgust, anger, anticipation. Like colours, they mix: joy + trust = love; anticipation + joy = optimism. Each has a weak and a strong form (annoyance, anger, rage).
+
+```remember
+Ekman: **6** basic emotions, from **faces**. Plutchik: **8** primary emotions on a **wheel**, which **blend** into others.
+```
+
+## Which comes first: the body or the feeling?
+
+When the dog barks, do you tremble **because** you are afraid, or are you afraid **because** you tremble? Four theories answer this. Wrong options in APSC questions often use these names (AEGCL 2023 Q41 offered "James and Lange"), so know them.
+
+| Theory | Its claim in one line | Order |
+|---|---|---|
+| **James–Lange** (William James, Carl Lange, 1880s) | the body reacts first; the feeling **is** our noticing of the body change. "We feel afraid because we tremble." | event, body, feeling |
+| **Cannon–Bard** (Walter Cannon, Philip Bard, 1920s) | body change and feeling happen **at the same time**; the **thalamus** sends signals to both together | event, thalamus, then body **and** feeling together |
+| **Schachter–Singer two-factor** (1962) | you feel general arousal, then you **look for a label** from the situation; emotion = arousal + label | event, arousal, label, feeling |
+| **Lazarus appraisal** (Richard Lazarus) | your **judgement** of the event decides the emotion | event, appraisal, emotion |
+
+Why does Cannon disagree with James? Cannon noticed that the body changes for fear, anger and excitement are almost the same (fast heart, sweating). If the feeling were only "noticing the body", we could not tell these emotions apart. Also, body changes are slow, but feelings come fast. So, he said, the feeling cannot simply wait for the body.
+
+The appraisal idea is the most useful for emotional intelligence: if the emotion depends on how you judge the event, then **changing the judgement changes the emotion**. This is the root of cognitive reframing, later in this lesson.
 
 ## The emotional brain
 
-```definition
-- **Triune brain model (Paul D. MacLean):** three layers — the reptilian brain (brainstem: survival), the **limbic system** (the "emotional brain"), and the neocortex (thinking).
-- **Limbic system:** mainly the **amygdala** and the **hippocampus** (plus thalamus and hypothalamus).
-- **Amygdala:** the emotional alarm. It stores the **emotional flavour** of memories and can trigger a reaction before the thinking brain catches up (Goleman calls this an **amygdala hijack**).
-- **Hippocampus:** stores the **dry facts** of a memory (who, what, where).
-- **Thalamus:** relay station for the senses. **Hypothalamus:** controls hormones, hunger, temperature.
-```
+### The triune brain
+
+**Paul D. MacLean** described the human brain as three brains built one on top of the other during evolution (the **triune brain model**; *triune* means "three in one"):
+
+1. **Reptilian brain** (brainstem and basal ganglia): breathing, heartbeat, survival reflexes. Fast, automatic.
+2. **Paleomammalian brain** = the **limbic system** (MacLean made this name popular in 1952): emotions, memory, bonding. This is the **"emotional brain"**.
+3. **Neomammalian brain** = the **neocortex**: language, planning, logic. The "thinking brain".
+
+Neuroscientists today say the real brain is not so neatly layered. But the model is still used to explain emotion, and APSC asks it.
+
+### Parts of the limbic system
+
+| Part | Job | Easy picture |
+|---|---|---|
+| **Amygdala** (Greek for "almond", its shape) | detects threat; attaches **emotional meaning** to memories; can trigger fear and anger | the **alarm** |
+| **Hippocampus** (Greek for "seahorse") | stores the **facts** of a memory: who, what, where, when | the **record keeper** |
+| **Thalamus** | relay station: passes signals from eyes, ears and skin to the rest of the brain | the **post office** |
+| **Hypothalamus** | controls hormones (through the pituitary), hunger, thirst, body temperature, the stress response | the **thermostat** |
+
+The **pituitary** and **pineal** glands are glands, not the emotional core of the limbic system. That is why the AEGCL 2023 options with "pineal gland" and "pituitary gland" were wrong: the limbic core is the **amygdala and the hippocampus**.
 
 ```remember
-"The hippocampus remembers the dry facts; the **amygdala** retains their emotional flavour" (Goleman).
+Goleman: "The hippocampus remembers the **dry facts**, the **amygdala** retains the **emotional flavour** that goes with those facts." Example: you remember that your friend''s wedding was in Tezpur (hippocampus), and you also remember how happy you felt there (amygdala).
 ```
 
-## Stress responses
+### The amygdala hijack
 
-```definition
-- **Homeostasis:** the body''s steady **internal environment** (temperature, heart rate, blood sugar). Strong emotion disturbs it.
-- **Walter Cannon** described the **fight-or-flight** response. Later work refined it to **fight, flight, freeze, fawn** (fawn = trying to please the threat).
+Why do we sometimes shout and only later think, "Why did I say that?"
+
+Neuroscientist **Joseph LeDoux** found that a signal from the eyes or ears reaches the thalamus, and from there it takes **two roads**:
+
+- The **low road**: thalamus to **amygdala**, directly. Very fast, but rough: it sees "long thin thing on the path!"
+- The **high road**: thalamus to **neocortex**, then to the amygdala. Slower, but careful: the cortex looks properly and says "It is only a rope."
+
+Because the low road is faster, the amygdala can fire the whole emergency reaction **before** the thinking brain has finished looking. This saves lives with real snakes. But with an insult in a meeting, it makes us react in a way we later regret.
+
+![The low road and the high road: the amygdala can react before the thinking brain has looked properly](fig:gs1-hijack)
+
+**Daniel Goleman** named this an **amygdala hijack**: the emotional brain "hijacks" control from the thinking brain. It has three signs:
+
+1. a **strong** emotional reaction,
+2. that comes **suddenly**, before thinking,
+3. and is often followed by **regret** once the person calms down.
+
+The part of the brain that calms the alarm is the **prefrontal cortex** (just behind the forehead). It acts like a manager that can say "wait". Much of emotional intelligence is about giving this manager enough time to act.
+
+```example Spot the hijack
+In a review meeting, Arjun''s senior points out a mistake in front of everyone. Arjun at once shouts back, "You always pick on me!" and walks out. One hour later he feels embarrassed. What happened, in Goleman''s words?
+:::given
+Sudden, strong reaction; no thought before it; regret afterwards.
+:::find
+The name of this event.
+:::step The three signs
+strong + sudden + regret: all present.
+:::step Which brain part fired first
+The amygdala (low road), before the prefrontal cortex could check.
+:::answer
+An **amygdala hijack**. The EI skill that prevents it is **self-regulation** (lesson 3), and the habit that builds it is the pause in lesson 9.
 ```
 
-## Emotional thinking
+## The body under strong emotion
+
+### Homeostasis
+
+Your body keeps its inside conditions almost constant: temperature near 37 °C, blood sugar, blood pressure, heart rate, the balance of salt and water. This steady **internal environment** is called **homeostasis** (Greek: "staying the same"). The physiologist **Walter Cannon** gave it this name.
+
+A strong emotion pushes the body away from this balance: the heart races, blood pressure rises, stress hormones (adrenaline, cortisol) pour out, digestion stops. That is why the AEGCL 2023 question said that in an emotional upheaval "homeostasis is disturbed". Homeostasis means the **internal body environment**, not thinking, not appearance.
+
+### Fight, flight, freeze, fawn
+
+The same Walter Cannon described the **fight-or-flight response** (1915): when facing a threat, the body gets ready either to **fight** it or to **run** from it. The **sympathetic nervous system** and adrenaline make this happen: more blood to the muscles, faster breathing, wide pupils.
+
+Later work found two more reactions to threat:
+
+- **Freeze:** going still and silent, like a deer in headlights. It helps a prey animal avoid being seen.
+- **Fawn:** trying to **please** or **appease** the threat (agreeing, flattering, giving in), so that it will not hurt you. The therapist **Pete Walker** named this one, from people who grew up with frightening parents.
 
 ```remember
-- The emotional mind is childlike: it sees everything in black and white — **categorical thinking** (Goleman).
-- **Cognitive reframing:** looking at a bad event from a new angle (seeing a break-up as "we were not a match" instead of "I will always be alone").
-- **Resilience** (bouncing back from hardship) is measured by the **adversity quotient (AQ)**.
-- The "quotient" in EQ/IQ simply means a **measured amount** (a score).
+Threat responses after refining Cannon''s work: **fight, flight, freeze, fawn** (APGCL 2023 Q51). Words like *fumble*, *fix* and *forget* are made-up distractors.
+```
+
+### Stress over a long time
+
+**Hans Selye** showed that the body reacts to any long stress in three stages, the **General Adaptation Syndrome (GAS)**:
+
+1. **Alarm:** the fight-or-flight burst.
+2. **Resistance:** the body stays on high alert and copes.
+3. **Exhaustion:** if the stress never ends, the body''s reserves run out, and illness follows.
+
+Selye also gave the words **eustress** (good stress that motivates you, such as an exam you prepared for) and **distress** (bad stress that harms you).
+
+## How the emotional mind thinks
+
+Goleman describes the emotional mind as having its own "logic", very different from the rational mind:
+
+- **Quick but sloppy:** it acts first and checks later (the low road).
+- **Childlike and categorical:** it sees everything in **black and white**, with no shades of grey. A person is either "completely good" or "completely bad". This is called **categorical thinking**.
+- **Personal:** everything seems to be about me ("they did it to insult me").
+- **Past as present:** if the present situation looks a bit like a painful past one, the emotional mind reacts as if the past is happening again.
+- **Self-confirming:** it ignores facts that do not fit the feeling.
+
+```remember
+"The emotional mind is childlike; it thinks in black and white with no shades of grey." This is **categorical thinking** (AEGCL 2023 Q44). Not "sectional", "compartmental" or "biased" thinking.
+```
+
+## Changing a feeling by changing a thought
+
+Recall the appraisal idea: the emotion depends on how you **judge** the event. Psychologist **Albert Ellis** made this into the **ABC model**:
+
+- **A** = the **Activating** event (the break-up).
+- **B** = your **Belief** about it ("I will always be alone").
+- **C** = the **Consequence**, the emotion (despair).
+
+Most people think A causes C. Ellis said that **B causes C**. Change B, and C changes, even though A stays the same.
+
+**Cognitive reframing** is exactly this: looking at the same event from a new angle, so it means something different to you. It is a core tool of cognitive behavioural therapy (CBT), developed by **Aaron Beck** and Ellis.
+
+Do not confuse it with these:
+
+| Term | Meaning |
+|---|---|
+| **Cognitive reframing** | **choosing a new, more helpful view** of the same event |
+| **Cognitive dissonance** (Leon Festinger) | the **discomfort** of holding two beliefs that clash, or acting against your belief (a smoker who knows smoking kills) |
+| **Rationalisation** | a defence mechanism: inventing a good-sounding reason for something you did for another reason |
+
+```example Sohail''s break-up (AEGCL 2023 Q34)
+Sohail is out of a long relationship and feels he will always be alone. Then he steps back, thinks about the ways he and his partner did not match, and sees the loss differently. What is this?
+:::given
+Same event (the break-up). Old view: "I will always be alone". New view: "We were not a good match".
+:::find
+The name of the process.
+:::step What changed
+Not the event, only his **view** of it (the B in ABC).
+:::step Is there a clash of two beliefs?
+No, so it is not cognitive dissonance.
+:::answer
+**Cognitive reframing.** "Cognitive confluence" and "cognitive pacification" are made-up options.
+```
+
+## Resilience and the "quotients"
+
+**Resilience** is the ability to recover from hardship and **bounce back**, like a spring that returns to shape after being pressed.
+
+**Paul Stoltz** (1997) proposed the **adversity quotient (AQ)** to measure how well a person handles adversity. His four dimensions spell **CORE**:
+
+- **C**ontrol: how much control do I feel I have?
+- **O**wnership: do I take responsibility for improving it?
+- **R**each: do I let the problem spread to other parts of my life?
+- **E**ndurance: how long do I think the problem will last?
+
+### What does "quotient" mean?
+
+A **quotient** is the answer to a division. The first IQ really was a division: **mental age ÷ actual age × 100** (lesson 5). Today, an IQ or an EQ is simply a **score**: a measured **amount** of the ability compared with other people. So in EQ, "quotient" means **an amount** (AEGCL 2023 Q33), not a trait, an ability or a feeling.
+
+| Quotient | Measures | Linked name |
+|---|---|---|
+| **IQ** | intelligence (reasoning, memory, language) | Binet, Stern, Terman |
+| **EQ** | emotional intelligence | Bar-On''s EQ-i gives an EQ score |
+| **AQ** | adversity: resilience | **Paul Stoltz** |
+| **SQ** | spiritual intelligence: meaning and values | Danah Zohar and Ian Marshall |
+
+```watchout
+"Vulnerability quotient" is not a real measure. Resilience goes with the **adversity quotient** (AEGCL 2023 Q46).
 ```
 
 ## How the exam asks it
 
 ```remember
-- Mood: low intensity, lasts long, no clear cause.
-- Amygdala = emotional alarm (amygdala hijack); hippocampus = dry facts.
-- Fight-or-flight: Walter Cannon. Triune brain: Paul MacLean.
+- Mood: low intensity, lasts long, no clear cause. Emotion: strong, short, clear cause.
+- Ekman 6 basic emotions (faces); Plutchik 8 (wheel).
+- James–Lange: body first. Cannon–Bard: together (thalamus). Schachter–Singer: arousal + label.
+- Triune brain: **Paul MacLean**. Limbic core = **amygdala + hippocampus** (with thalamus, hypothalamus).
+- Amygdala = emotional flavour, alarm, hijack. Hippocampus = dry facts.
+- Homeostasis = steady internal body environment (Cannon''s word). Fight-flight: **Walter Cannon**; later fight, flight, freeze, **fawn**.
+- Selye: alarm, resistance, exhaustion; eustress and distress.
+- Emotional mind: categorical (black and white) thinking.
+- Reframing = new view of the same event; dissonance = discomfort of two clashing beliefs (Festinger).
+- Resilience goes with the adversity quotient (Stoltz, CORE). Quotient = an amount.
 ```
-
-**Typical APSC question:** Which part of the brain stores the emotional flavour of a memory? (A) hippocampus (B) amygdala (C) cerebellum (D) medulla. Answer: (B)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-ei-models'), 1, 'Models of emotional intelligence', '## What is emotional intelligence?
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-ei-brain') AND cs.slug = 'main'), 'gs1-hijack', '<svg xmlns="http://www.w3.org/2000/svg" width="800" viewBox="0 0 800 334">
+<rect x="20" y="130" width="120" height="56" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.08" stroke-width="1.8"/>
+<text x="80.0" y="148.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Eyes / ears</text>
+<text x="80.0" y="168.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">snake? rope?</text>
+<rect x="200" y="130" width="120" height="56" rx="10" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.08" stroke-width="1.8"/>
+<text x="260.0" y="148.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">Thalamus</text>
+<text x="260.0" y="168.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">relay station</text>
+<rect x="430" y="30" width="170" height="56" rx="10" stroke="#1f9d55" fill="#1f9d55" fill-opacity="0.08" stroke-width="1.8"/>
+<text x="515.0" y="48.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">Neocortex</text>
+<text x="515.0" y="68.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">looks carefully</text>
+<rect x="430" y="230" width="170" height="56" rx="10" stroke="#e5484d" fill="#e5484d" fill-opacity="0.08" stroke-width="1.8"/>
+<text x="515.0" y="248.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">Amygdala</text>
+<text x="515.0" y="268.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">alarm: fear, anger</text>
+<rect x="650" y="230" width="130" height="56" rx="10" stroke="#d9822b" fill="#d9822b" fill-opacity="0.08" stroke-width="1.8"/>
+<text x="715.0" y="248.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="600">Body reacts</text>
+<text x="715.0" y="268.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">jump, shout</text>
+<line x1="140.0" y1="158.0" x2="189.0" y2="158.0" stroke="currentColor" stroke-width="2.2"/><polygon points="198.0,158.0 189.0,162.1 189.0,153.9" fill="currentColor"/>
+<line x1="320.0" y1="145.0" x2="420.9" y2="67.5" stroke="#1f9d55" stroke-width="2.2"/><polygon points="428.0,62.0 423.3,70.7 418.4,64.3" fill="#1f9d55"/>
+<text x="250.0" y="60.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">HIGH ROAD: slow, accurate</text>
+<line x1="320.0" y1="172.0" x2="420.8" y2="248.6" stroke="#e5484d" stroke-width="3"/><polygon points="428.0,254.0 418.4,251.8 423.3,245.3" fill="#e5484d"/>
+<text x="250.0" y="250.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">LOW ROAD: fast, rough</text>
+<line x1="515.0" y1="86.0" x2="515.0" y2="219.0" stroke="#1f9d55" stroke-width="2.2" stroke-dasharray="6 4"/><polygon points="515.0,228.0 510.9,219.0 519.0,219.0" fill="#1f9d55"/>
+<text x="525.0" y="158.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-style="italic">''it is only a rope'': calms it</text>
+<line x1="600.0" y1="258.0" x2="639.0" y2="258.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="648.0,258.0 639.0,262.1 639.0,253.9" fill="#e5484d"/>
+<text x="400.0" y="318.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Amygdala hijack: the low road fires the body before the high road has finished looking.</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-ei-models'), 1, 'What EI is, and the ability model', '## What is emotional intelligence?
+
+Think of two engineers with the same marks in college. One stays calm when a transformer trips at night, explains the problem kindly to an angry consumer, and gets the linemen to work together. The other knows the theory just as well but shouts, sulks and blames others. The difference is not IQ. It is how well each one handles **emotions**, their own and other people''s. This is **emotional intelligence (EI)**, also called **EQ** when we talk about a score.
 
 ```definition
-**Emotional intelligence (EI, or EQ):** the ability to **perceive, understand, use and manage** emotions in yourself and in others.
-- The term was defined by **Peter Salovey and John Mayer** (1990).
-- **Daniel Goleman** made it famous with his book *Emotional Intelligence* (1995). He called EI the **"sine qua non" (essential condition) of leadership**.
-- EI is **multifactorial** (made of many abilities), and unlike IQ it can be **learned and developed** — a view stressed by **Reuven Bar-On**.
+**Emotional intelligence:** the ability to **perceive, understand, use and manage** emotions in yourself and in others.
 ```
 
-## The three kinds of models
+Why call it "intelligence"? Because, like IQ, it is a way of **processing information** to solve problems. The information is just of a different kind: faces, tones of voice, your own feelings. Mayer later called EI one of the **"hot" intelligences**, because it handles information that matters to us personally (lesson 5).
 
-| Model type | Key people | EI is seen as | How it is measured |
-|---|---|---|---|
-| **Ability model** | **Mayer & Salovey** (with David Caruso) | a set of mental **abilities** | performance tests with **right and wrong answers**: the **MSCEIT** |
-| **Trait model** | **K. V. Petrides** | personality-like **traits** (self-perceptions) | **self-report** questionnaires (TEIQue) |
-| **Mixed model** | **Goleman**, **Bar-On** | abilities **combined with personality traits** | self-report and **360-degree** ratings |
+### Where the idea came from
+
+| Year | Person | Contribution |
+|---|---|---|
+| 1920 | **Edward Thorndike** | "**social intelligence**": the ability to understand and manage people |
+| 1964 | Michael Beldoch | first used the phrase "emotional intelligence" in a paper |
+| 1983 | **Howard Gardner** | *Frames of Mind*: multiple intelligences, including **interpersonal** and **intrapersonal** intelligence (the roots of EI) |
+| 1985 | Wayne Payne | a doctoral thesis on "emotional intelligence" |
+| 1988 | **Reuven Bar-On** | coined **EQ** (emotional quotient) |
+| **1990** | **Peter Salovey and John Mayer** | gave the **first scientific definition and model** of EI |
+| **1995** | **Daniel Goleman** | the best-seller *Emotional Intelligence: Why It Can Matter More Than IQ* made EI famous |
+| 1998 | Daniel Goleman | *Working with Emotional Intelligence* and the Harvard Business Review article "What Makes a Leader?" |
 
 ```remember
-- **MSCEIT** (Mayer–Salovey–Caruso Emotional Intelligence Test): unique because, unlike self-reports, it has **right and wrong answers** (an ability test).
-- The two mixed models: **Bar-On''s model** and **Goleman''s performance model**.
-- Mixed models combine mental ability with **personality traits**.
+- **Salovey and Mayer (1990)** defined EI scientifically.
+- **Goleman (1995)** made it popular. Goleman called EI the **"sine qua non" of leadership** (APGCL 2023 Q62). *Sine qua non* is Latin for "without which, nothing": an **essential condition**. He argued that without EI, a person can have the best training and sharp ideas and still not be a great leader.
+- **Bar-On** coined the term **EQ**.
 ```
 
-## Ability model: the four branches (Mayer & Salovey)
+### Five facts about EI that the exam likes
 
-1. **Perceiving** emotions (reading faces, voices; noticing your own).
-2. **Using** emotions to help thinking.
-3. **Understanding** emotions (how they change and combine).
-4. **Managing** emotions (in yourself and others).
+1. **EI is multifactorial** (APGCL 2023 Q61). It is not one single skill but a group of related abilities: noticing feelings, naming them, calming yourself, reading others, and so on. "Unifactorial" or "a single trait" is wrong.
+2. **EI can be learned and improved.** Most EI writers say that while IQ is fairly fixed, EQ can be developed with practice. AEGCL 2023 Q41 quoted the line "Emotional intelligence is learned. Unlike IQ, which is essentially fixed within narrow parameters at birth, EQ can be developed and enhanced", and APSC''s key credits it to **Glossop and Mitchell**. (Bar-On held the same view, so his name is the trap option.)
+3. **EI is different from IQ, but not opposite to it.** A person can be high in both, low in both, or high in one.
+4. **EI is different from personality.** Personality is how you usually are; EI is how well you handle emotions. Bradberry and Greaves see a complete person as **IQ + EQ + personality** (lesson 3).
+5. **EI is not the same as being nice.** A con man can read emotions very well and use them to cheat. EI is a skill; using it well is a matter of values (lesson 7).
 
-## Goleman''s model (five components, later four domains)
+## Three families of EI models
+
+Researchers agree that EI exists but disagree about **what kind of thing** it is. This gives three families of models. The syllabus names all three, so learn the **logic** that separates them.
+
+| Family | EI is... | Key people | Measured by | Score means |
+|---|---|---|---|---|
+| **Ability model** | a set of **mental abilities**, like IQ | **Mayer and Salovey** (with David Caruso) | **performance test** with **right and wrong answers**: the **MSCEIT** | how well you **can** do it |
+| **Trait model** | a set of **self-perceptions**, part of personality | **K. V. Petrides** | **self-report** questionnaire: the **TEIQue** | how good you **believe** you are |
+| **Mixed model** | **abilities mixed with personality traits** and skills | **Daniel Goleman**, **Reuven Bar-On** | self-report and **360-degree** ratings: **ESCI**, **EQ-i** | a broad profile of how you usually behave |
+
+![The three families of emotional intelligence models and how each is measured](fig:gs1-model-map)
+
+The easy way to tell them apart is to ask **"How is it measured?"**
+
+- If the test is like a maths exam, with **correct answers** set by research, it is the **ability** model.
+- If the person **rates themselves** ("I can usually calm myself down: agree or disagree?"), and EI is treated as part of personality, it is the **trait** model.
+- If the model lists a long mix of skills **and** personality qualities (optimism, motivation, stress tolerance), it is a **mixed** model.
+
+```example Name the model (AEGCL 2023 Q32)
+"Emotional intelligence can be measured using performance assessments that have a criterion of correctness." Which model is this?
+:::given
+Performance assessment; a criterion of correctness (right and wrong answers).
+:::find
+Ability, trait, mixed or competency model.
+:::step Who uses right and wrong answers?
+Only the ability model treats EI like IQ, so it tests EI like IQ: with tasks that have best answers.
+:::step Rule out the others
+Trait model uses self-report (no right answer about how you see yourself). Mixed models mostly use self-report and 360-degree ratings.
+:::answer
+**The ability model.**
+```
+
+The trait and mixed models are taught in detail in lesson 3. The rest of this lesson is the ability model.
+
+## The ability model (Mayer and Salovey)
+
+### The idea
+
+Mayer and Salovey said: if EI is truly an **intelligence**, it must behave like one. That means:
+
+- it should be a set of **abilities** to **reason** with information (here, emotional information);
+- it should be measurable with **problems that have better and worse answers**, not with opinions about yourself;
+- it should be **different from personality** and only partly linked to IQ.
+
+So their 1997 definition: EI is "the ability to perceive accurately, appraise, and express emotion; the ability to access and/or generate feelings when they facilitate thought; the ability to understand emotion and emotional knowledge; and the ability to regulate emotions to promote emotional and intellectual growth".
+
+### The four branches
+
+Their model has **four branches**, arranged from the most basic to the most advanced. Each branch needs the ones below it.
+
+![The four branches of the ability model, from the most basic to the most advanced](fig:gs1-four-branches)
+
+1. **Perceiving emotions** (the base): noticing and naming emotions in faces, voices, pictures, music, and in your own body. Example: seeing that a colleague''s smile is forced.
+2. **Using emotions to help thinking** (facilitating thought): knowing which mood suits which task, and using it. Example: a slightly sad mood helps careful checking of a protection scheme; a happy mood helps brainstorming.
+3. **Understanding emotions:** knowing what causes emotions, how they mix and how they change over time. Example: knowing that irritation, if ignored, can grow into anger, and that frustration plus helplessness can turn into sadness.
+4. **Managing emotions** (the top, the hardest): staying open to feelings and regulating them in yourself and others to reach a good goal. Example: calming a frightened junior during a fault without lying to them.
+
+Why is managing the highest? Because you cannot manage what you cannot see (branch 1), cannot use (branch 2), or do not understand (branch 3). Managing **builds on all three**.
+
+```watchout
+Do not mix the ability model''s four **branches** (perceiving, using, understanding, managing) with Goleman''s five **components** (self-awareness, self-regulation, motivation, empathy, social skills) or with Bar-On''s five **composite scales**. "Motivation" and "empathy" are Goleman''s words, not branch names.
+```
+
+### The MSCEIT
+
+The ability model is measured by the **Mayer–Salovey–Caruso Emotional Intelligence Test (MSCEIT)**, published in 2002. It has **141 items** in **eight tasks**, two tasks for each branch:
+
+| Branch | Two tasks | What you do |
+|---|---|---|
+| Perceiving | **Faces**, **Pictures** | say how much of each emotion a face, landscape or design shows |
+| Using | **Facilitation**, **Sensations** | say which mood helps a task; compare emotions to sensations like colour or temperature |
+| Understanding | **Changes**, **Blends** | say how an emotion grows or changes; which simpler emotions combine to make a complex one |
+| Managing | **Emotion management**, **Emotional relationships** | rate how well each action would work in a story about yourself or about other people |
+
+### How can an emotion question have a "right" answer?
+
+This is what makes the MSCEIT **unique** (APGCL 2023 Q56): unlike self-report tests, it **has right and wrong answers**. But who decides the right answer to "how much anger does this face show"? Two methods:
+
+- **Consensus scoring:** your answer is compared with the answers of a **large worldwide sample** of people. If 70 % of people said the face shows strong anger and you said so too, you score high. The logic: emotions are social signals, so the "correct" reading is the one most people share.
+- **Expert scoring:** your answer is compared with the answers of **emotion researchers**. The two methods give very similar results.
+
+```example Why the MSCEIT is called unique (APGCL 2023 Q56)
+Options: (A) it is a self-report test (B) it has right or wrong answers (C) it measures personality (D) it is given by a peer group. Choose the reason the MSCEIT is unique.
+:::given
+MSCEIT is the ability-model test.
+:::find
+What sets it apart from other EI tests.
+:::step What do other EI tests do?
+EQ-i, TEIQue and Genos ask you to rate yourself or ask others to rate you. Nobody can be "wrong" about a self-rating.
+:::step What does the MSCEIT do?
+Gives tasks with answers scored against consensus or experts.
+:::answer
+**(B) It has right or wrong answers.** Option (A) is the opposite of the truth.
+```
+
+### Strengths and weaknesses of the ability model
+
+| Strengths | Weaknesses |
+|---|---|
+| treats EI as a real intelligence, separate from personality | scores may show emotional **knowledge**, not what you actually **do** under stress (knowing that you should stay calm is not the same as staying calm) |
+| no faking: you cannot simply claim to be good | consensus scoring rewards **agreeing with the majority** (conformity), not necessarily wisdom |
+| links modestly with IQ, as an intelligence should | the "right" answers may suit one culture more than another |
+
+Lesson 4 looks at these criticisms in detail.
+
+## How the exam asks it
 
 ```remember
-Five components: **self-awareness, self-regulation, motivation, empathy, social skills**.
-Later four domains: self-awareness, self-management, social awareness, relationship management.
-Goleman''s three-step way to build your EI: **assessment** → find which skill needs work → **training/practice with feedback**.
+- EI = perceive, understand, use, manage emotions. Defined by **Salovey and Mayer (1990)**; made famous by **Goleman (1995)**; EQ coined by **Bar-On**.
+- Goleman: EI is the **sine qua non** (essential condition) of leadership.
+- EI is **multifactorial** and **can be learned** ("EI is learned... EQ can be developed": Glossop and Mitchell, per APSC key).
+- Three families: **ability** (Mayer, Salovey, Caruso; MSCEIT), **trait** (Petrides; TEIQue), **mixed** (Goleman, Bar-On).
+- Performance test with a criterion of correctness = **ability model**.
+- Four branches: **perceiving, using, understanding, managing** (managing is the highest).
+- MSCEIT: 141 items, 8 tasks, **right and wrong answers**, consensus or expert scoring.
 ```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-ei-models') AND cs.slug = 'main'), 'gs1-model-map', '<svg xmlns="http://www.w3.org/2000/svg" width="800" viewBox="0 0 800 326">
+<text x="400.0" y="24.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">What kind of thing is EI?</text>
+<rect x="30" y="44" width="220" height="150" rx="10" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.08" stroke-width="1.8"/>
+<text x="140.0" y="68.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">ABILITY MODEL</text>
+<text x="140.0" y="98.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Mayer, Salovey, Caruso</text>
+<text x="140.0" y="120.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">EI = mental ability</text>
+<text x="140.0" y="142.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">like IQ</text>
+<line x1="140.0" y1="196.0" x2="140.0" y2="219.0" stroke="#2f6bff" stroke-width="2.2"/><polygon points="140.0,228.0 135.9,219.0 144.1,219.0" fill="#2f6bff"/>
+<rect x="30" y="230" width="220" height="56" rx="10" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.08" stroke-width="1.8"/>
+<text x="140.0" y="248.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">MSCEIT</text>
+<text x="140.0" y="268.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">right and wrong answers</text>
+<rect x="290" y="44" width="220" height="150" rx="10" stroke="#8e4ec6" fill="#8e4ec6" fill-opacity="0.08" stroke-width="1.8"/>
+<text x="400.0" y="68.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="600">TRAIT MODEL</text>
+<text x="400.0" y="98.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">K. V. Petrides</text>
+<text x="400.0" y="120.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">EI = self-perceptions,</text>
+<text x="400.0" y="142.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">part of personality</text>
+<line x1="400.0" y1="196.0" x2="400.0" y2="219.0" stroke="#8e4ec6" stroke-width="2.2"/><polygon points="400.0,228.0 395.9,219.0 404.1,219.0" fill="#8e4ec6"/>
+<rect x="290" y="230" width="220" height="56" rx="10" stroke="#8e4ec6" fill="#8e4ec6" fill-opacity="0.08" stroke-width="1.8"/>
+<text x="400.0" y="248.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="600">TEIQue</text>
+<text x="400.0" y="268.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">self-report</text>
+<rect x="550" y="44" width="220" height="150" rx="10" stroke="#1f9d55" fill="#1f9d55" fill-opacity="0.08" stroke-width="1.8"/>
+<text x="660.0" y="68.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">MIXED MODELS</text>
+<text x="660.0" y="98.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Goleman, Bar-On (and Genos)</text>
+<text x="660.0" y="120.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">EI = abilities +</text>
+<text x="660.0" y="142.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">personality traits</text>
+<line x1="660.0" y1="196.0" x2="660.0" y2="219.0" stroke="#1f9d55" stroke-width="2.2"/><polygon points="660.0,228.0 656.0,219.0 664.0,219.0" fill="#1f9d55"/>
+<rect x="550" y="230" width="220" height="56" rx="10" stroke="#1f9d55" fill="#1f9d55" fill-opacity="0.08" stroke-width="1.8"/>
+<text x="660.0" y="248.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">ESCI, EQ-i, Genos</text>
+<text x="660.0" y="268.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">self-report + 360-degree</text>
+<text x="400.0" y="310.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Quick test: right answers = ability; rate yourself, EI as personality = trait; long mix of skills and traits = mixed</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-ei-models') AND cs.slug = 'main'), 'gs1-four-branches', '<svg xmlns="http://www.w3.org/2000/svg" width="920" viewBox="0 0 920 346">
+<rect x="30" y="250" width="300" height="54" rx="10" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.08" stroke-width="1.8"/>
+<text x="180.0" y="267.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">1. Perceiving emotions</text>
+<text x="180.0" y="287.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">notice and name feelings in faces, voices, yourself</text>
+<rect x="180" y="188" width="300" height="54" rx="10" stroke="#1f9d55" fill="#1f9d55" fill-opacity="0.08" stroke-width="1.8"/>
+<text x="330.0" y="205.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">2. Using emotions</text>
+<text x="330.0" y="225.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">let the right mood help your thinking</text>
+<rect x="330" y="126" width="300" height="54" rx="10" stroke="#d9822b" fill="#d9822b" fill-opacity="0.08" stroke-width="1.8"/>
+<text x="480.0" y="143.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="600">3. Understanding emotions</text>
+<text x="480.0" y="163.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">causes, blends, how feelings change</text>
+<rect x="480" y="64" width="300" height="54" rx="10" stroke="#e5484d" fill="#e5484d" fill-opacity="0.08" stroke-width="1.8"/>
+<text x="630.0" y="81.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">4. Managing emotions</text>
+<text x="630.0" y="101.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">regulate in yourself and others</text>
+<line x1="800.0" y1="300.0" x2="800.0" y2="79.0" stroke="currentColor" stroke-width="2.2"/><polygon points="800.0,70.0 804.0,79.0 796.0,79.0" fill="currentColor"/>
+<text x="812.0" y="180.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">more advanced</text>
+<text x="390.0" y="330.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Each branch needs the ones below it. Managing is the highest branch (Mayer and Salovey).</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-ei-trait-mixed'), 1, 'Trait and mixed models: Goleman, Bar-On, Genos', '## Why two more models?
+
+Lesson 2 gave the ability model: EI as a pure mental ability with right and wrong answers. Many researchers found this too narrow. In real life, what matters is not only whether you **know** the best way to handle anger, but whether you **usually do it**, and whether you **believe** you can. Two other families grew from this:
+
+- the **trait model**: EI is how you **see yourself** emotionally, a part of your personality;
+- the **mixed models**: EI is a broad **mix** of abilities, personality traits, motivation and social skills that together predict success, especially at work.
+
+The syllabus names the trait model, the mixed model, the Bar-On model and the Genos model. All are below.
+
+## The trait model (K. V. Petrides)
+
+### The idea
+
+**Konstantinos Vasily Petrides** (University College London, around 2000-2001) said: emotional experiences are **personal and private**. How intense your fear feels, or how well you think you calm down, cannot be scored "right" or "wrong" by a panel, the way a maths answer can. So, he argued, EI should not be tested like IQ at all.
+
+Instead, **trait EI** is "a constellation of **emotional self-perceptions** located at the **lower levels of personality**". In plain words: trait EI is **your own picture of your emotional abilities**, and it sits inside your personality, next to traits like extraversion.
+
+Petrides also called it **trait emotional self-efficacy**. *Self-efficacy* (a word from Albert Bandura) means your **belief that you can do something**. A person who believes "I can usually calm myself down" acts differently from one who believes "I always lose control", whatever their real ability.
+
+### The TEIQue
+
+Because trait EI is a self-perception, it is measured with **self-report**: the person rates statements about themselves. Petrides''s test is the **Trait Emotional Intelligence Questionnaire (TEIQue)**: **153 items** (short form 30 items; a child form exists). It scores **15 facets**, grouped into **4 factors**:
+
+| Factor | Facets in it (examples) |
+|---|---|
+| **Well-being** | self-esteem, trait happiness, trait optimism |
+| **Self-control** | emotion regulation, impulsiveness (low), stress management |
+| **Emotionality** | emotion perception, emotion expression, relationships, trait empathy |
+| **Sociability** | emotion management (of others), assertiveness, social awareness |
+
+Two more facets, **adaptability** and **self-motivation**, feed the total score but no single factor.
+
+```remember
+Trait model: **Petrides**; EI = **emotional self-perceptions** in **personality**; also called **trait emotional self-efficacy**; measured by **self-report**: the **TEIQue** (15 facets, 4 factors: well-being, self-control, emotionality, sociability). Studies of twins suggest trait EI is partly **inherited** (genetic), like other personality traits.
+```
+
+```watchout
+Trait model and **mixed** model are different families. APGCL 2023 Q67 asked which two models make up the mixed model: the answer is **Bar-On''s model and Goleman''s performance model**. Options that put "trait model" inside the mixed family are wrong.
+```
+
+## Mixed models: the logic
+
+A mixed model says: success with people depends on **many things at once**: emotional abilities, but also optimism, motivation, self-confidence, stress tolerance. So it puts **mental abilities together with personality traits** (APGCL 2023 Q52: mixed models combine mental capacity with **personality traits**). These models are popular in companies because they describe a whole "emotionally competent" employee. They are usually measured with **self-report** and **360-degree ratings** (lesson 8).
+
+The two classic mixed models are **Goleman''s** and **Bar-On''s**.
+
+## Goleman''s performance model
+
+**Daniel Goleman** built his model to explain **performance at work and in leadership**, which is why it is often called the **performance model** or **competency model**.
+
+### Five components (1995, 1998)
 
 ![Goleman''s five components of emotional intelligence](fig:gs1-goleman)
 
-## Bar-On model (EQ-i)
+| Component | Meaning | Signs at work |
+|---|---|---|
+| **1. Self-awareness** | knowing your own emotions, strengths, weak points and values, and how they affect others | honest self-assessment, self-confidence |
+| **2. Self-regulation** | managing your emotions and impulses: thinking before acting | calm under pressure, trustworthiness, comfort with change |
+| **3. Motivation** | a drive to achieve for its own sake, beyond money or status | optimism even after failure, commitment |
+| **4. Empathy** | sensing and understanding others'' feelings and viewpoints | reading the room, serving customers, valuing people from other backgrounds |
+| **5. Social skills** | managing relationships and building networks | persuading, leading teams, handling conflict |
+
+The first three are about **yourself** (personal competence). The last two are about **others** (social competence). Why this order? You cannot regulate a feeling you have not noticed, and you cannot read others well while your own emotions are out of control, so the inner skills come first.
+
+### Four domains (2002, with Boyatzis and McKee)
+
+Later Goleman folded motivation into the others and grouped EI into **four domains** in a 2 × 2 grid:
+
+| | **Recognition** (noticing) | **Regulation** (handling) |
+|---|---|---|
+| **Self** | **Self-awareness** | **Self-management** |
+| **Others** | **Social awareness** | **Relationship management** |
+
+Goleman and **Richard Boyatzis** measure this with the **Emotional and Social Competency Inventory (ESCI)**, a **360-degree** tool with **12 competencies** (for example, emotional self-awareness, emotional self-control, adaptability, achievement orientation, positive outlook, empathy, organisational awareness, influence, coach and mentor, conflict management, teamwork, inspirational leadership).
+
+## The Bar-On model
+
+### The idea
+
+**Reuven Bar-On**, an Israeli psychologist, coined the term **EQ** (1988) and built his model to explain **well-being** and coping with daily demands. His name for it is **emotional-social intelligence (ESI)**: "a cross-section of interrelated emotional and social competencies, skills and facilitators that determine how effectively we understand and express ourselves, understand others and relate with them, and **cope with daily demands**".
+
+He held that EQ is **learnable** and **improves with age** into middle life, and that EQ, with IQ, gives a better picture of a person''s general intelligence.
+
+### The EQ-i
+
+Bar-On''s test is the **Emotional Quotient Inventory (EQ-i, 1997)**: the first published test of EI, **133 items** on a **5-point scale**, self-report. It gives a total **EQ** score and scores on **5 composite scales** and **15 subscales**:
+
+| Composite scale (domain) | Subscales |
+|---|---|
+| **Intrapersonal** | self-regard, emotional self-awareness, assertiveness, independence, self-actualization |
+| **Interpersonal** | empathy, social responsibility, interpersonal relationship |
+| **Stress management** | stress tolerance, impulse control |
+| **Adaptability** | reality testing, flexibility, problem solving |
+| **General mood** | optimism, happiness |
+
+A revised version, the **EQ-i 2.0** (2011), regroups the same ideas as self-perception, self-expression, interpersonal, decision making and stress management. The exam uses the original five.
+
+```example Bar-On''s domains (APGCL 2023 Q55)
+The options were: (A) self-awareness, assertiveness, independence, self-regard, self-actualization (B) stress tolerance, impulse control, optimism, happiness (C) stress management, intra-personal, inter-personal, adaptability, general mood (D) intra-personal, stress tolerance, assertiveness, optimism, empathy. Which are the **domains** of the Bar-On model?
+:::given
+The question asks for **domains** (the big headings), not subscales.
+:::find
+The option that lists the five composite scales.
+:::step Check option A
+These are all subscales of one domain, intrapersonal. They are not the model''s domains.
+:::step Check options B and D
+Both mix subscales from different domains (stress tolerance, optimism, empathy are subscales).
+:::step Check option C
+Exactly the five composite scales of the EQ-i.
+:::answer
+**(C).** APSC''s provisional key gave (A), but (A) lists only the subscales of the intrapersonal domain, so the portal keeps (C).
+```
+
+## The Genos model
+
+### The idea
+
+The **Genos model** was developed by **Ben Palmer and Con Stough** at **Swinburne University** in Australia (around 2001-2002). They studied many EI tests, kept what mattered **at work**, and built a model **specifically for the workplace** (APGCL 2023 Q53). It measures how **often** a person shows emotionally intelligent **behaviour at work**, not abstract ability or personality. The test is the **Genos EI inventory**: **70 items**, available as self-rating, **multi-rater** (360-degree) and recruitment versions.
+
+### The competencies
+
+The present Genos model has **six competencies**:
+
+1. **Emotional self-awareness:** noticing your own emotions at work.
+2. **Awareness of others:** noticing others'' emotions.
+3. **Authenticity:** expressing your feelings openly and honestly, at the right time and place.
+4. **Emotional reasoning:** using emotional information when making decisions.
+5. **Self-management:** managing your own emotions and moods.
+6. **Positive influence:** creating a positive emotional climate in others. In the leadership version this one is called **inspiring performance**.
+
+The original version had **seven** factors (it also had emotional self-control, and used older names). Teaching material often explains each competency as a move **from an unproductive state to a productive one**, for example: reactiveness to self-control, disconnection to presence (self-awareness), insensitivity to empathy (awareness of others), guardedness to authenticity, limitation to expansiveness (reasoning), temperamentality to resilience (self-management), indifference to empowerment (influencing others).
 
 ```remember
-Five composite scales: **intrapersonal, interpersonal, stress management, adaptability, general mood**.
+Genos: **Palmer and Stough**, **Swinburne University** (Australia); built **for the workplace**; competencies include **authenticity, self-management, positive influence** (AEGCL 2023 Q35), with emotional self-awareness, awareness of others and emotional reasoning. Options like "optimism, resilience", "time management, hope" or "listening, wisdom" are not Genos competencies.
 ```
 
-## Genos model
+## Other EI writers the exam names
 
-```definition
-**Genos model** (Ben Palmer, Con Stough): designed **specifically for the workplace**. Seven competencies: emotional self-awareness, awareness of others, **authenticity**, emotional reasoning, **self-management**, **positive influence**, and inspiring performance.
-```
-
-## Other names to know
-
-- **Cooper and Sawaf** (*Executive EQ*): four cornerstones — **emotional literacy, emotional fitness, emotional depth, emotional alchemy**.
-- **Bradberry and Greaves** (*Emotional Intelligence 2.0*): a whole person = **IQ + EQ + personality**.
-- **Howard Gardner** (*Frames of Mind*): multiple intelligences — interpersonal and intrapersonal intelligence are the roots of EI.
+| Writer | Book | Idea to remember |
+|---|---|---|
+| **Robert Cooper and Ayman Sawaf** | *Executive EQ* (1997) | **four cornerstones** of EI for executives: **emotional literacy** (knowing your feelings), **emotional fitness** (trust, resilience), **emotional depth** (commitment, integrity), **emotional alchemy** (using emotions creatively to find opportunities) |
+| **Travis Bradberry and Jean Greaves** | *Emotional Intelligence 2.0* (2009) | a complete person = **IQ + EQ + personality**; IQ and personality are fairly fixed, but EQ can be improved; their four skills match Goleman''s four domains |
+| **Glossop and Mitchell** | EI study material | "EI is learned... EQ can be developed and enhanced" (APSC key for AEGCL 2023 Q41) |
+| **Howard Gardner** | *Frames of Mind* (1983) | interpersonal and intrapersonal intelligence, the roots of EI |
 
 ```watchout
-"Emotional intelligence is the best predictor of success in life" is a popular claim, **not** a scientific description of EI.
+Cooper and Sawaf''s cornerstones are **literacy, fitness, depth, alchemy**. "Hardiness" and "flexibility" are distractors (AEGCL 2023 Q49).
 ```
+
+## All models side by side
+
+| | Ability | Trait | Goleman | Bar-On | Genos |
+|---|---|---|---|---|---|
+| Family | ability | trait | mixed | mixed | mixed (workplace) |
+| EI is | mental ability | self-perception, personality | competencies for performance | emotional-social intelligence for well-being | workplace behaviour |
+| Parts | 4 branches | 15 facets, 4 factors | 5 components or 4 domains | 5 composites, 15 subscales | 6 (originally 7) competencies |
+| Test | MSCEIT | TEIQue | ESCI (360) | EQ-i | Genos EI (70 items) |
+| Scored by | right and wrong answers | self-report | others'' ratings | self-report | self and multi-rater |
 
 ## How the exam asks it
 
 ```remember
-- EI defined by Salovey and Mayer (1990); made famous by Goleman (1995).
-- Ability model → MSCEIT (right and wrong answers). Trait model → Petrides. Mixed → Goleman, Bar-On.
-- Genos model is built for the workplace.
+- Trait model: Petrides, self-perceptions, TEIQue, self-report.
+- Mixed models combine abilities with **personality traits**; the two classic ones: **Bar-On''s** and **Goleman''s performance** model.
+- Goleman: self-awareness, self-regulation, motivation, empathy, social skills; later 4 domains; ESCI (360).
+- Bar-On: coined EQ; EQ-i, 133 items; domains **intrapersonal, interpersonal, stress management, adaptability, general mood**.
+- Genos: Palmer and Stough; **workplace**; authenticity, self-management, positive influence, and more.
+- Cooper and Sawaf: literacy, fitness, depth, alchemy. Bradberry and Greaves: IQ + EQ + **personality**.
 ```
-
-**Typical APSC question:** The EI test that has right and wrong answers, like an ability test, is (A) EQ-i (B) TEIQue (C) MSCEIT (D) 360-degree rating. Answer: (C)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-ei-models') AND cs.slug = 'main'), 'gs1-goleman', '<svg xmlns="http://www.w3.org/2000/svg" width="660" viewBox="0 0 660 322">
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-ei-trait-mixed') AND cs.slug = 'main'), 'gs1-goleman', '<svg xmlns="http://www.w3.org/2000/svg" width="660" viewBox="0 0 660 322">
 <text x="160.0" y="30.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">about YOURSELF</text>
 <text x="500.0" y="30.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">about OTHERS</text>
 <rect x="40" y="50" width="240" height="60" rx="10" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.08" stroke-width="1.8"/>
@@ -210,148 +748,1043 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="330.0" y="310.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">social awareness and relationship management</text>
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-ei-work'), 1, 'EI at work and in relationships', '## EI at work
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-ei-criticism'), 1, 'Criticism of EI and how it is measured', '## Why criticise EI at all?
+
+By 2000, EI was everywhere: in company training, school programmes and job interviews. Some books promised that EQ "matters more than IQ". Scientists then asked hard questions: Is EI really a new thing? Can we measure it properly? Does it predict anything that IQ and personality do not already predict? The syllabus item **"Criticism of the theoretical foundation and measures of assessment of EI"** is about these questions.
+
+To follow the criticism, you first need the two words every test is judged by: **reliability** and **validity**.
+
+## How a test is judged: reliability and validity
+
+### Reliability: does the test give the same result again?
 
 ```definition
-- **Hard skills:** technical, teachable skills (coding, accounting).
-- **Soft skills:** people skills that depend on **EI** — communication, teamwork, empathy, leadership.
-- **Competence:** the **ability** to do a job well (knowledge + skill + attitude put into action).
-- **360-degree rating:** feedback about a person from **everyone around them** — boss, peers, juniors, sometimes customers.
+**Reliability:** the **consistency** of a test. A reliable test gives nearly the same score each time it measures the same thing.
 ```
 
-## Goleman''s six leadership styles
+A bathroom scale that shows 62 kg, then 70 kg, then 55 kg within a minute is **unreliable**: you cannot trust any of its readings. Kinds of reliability:
 
-| Style | One line | Based on |
+| Kind | Checks | Example |
 |---|---|---|
-| **Visionary (authoritative)** | "Come with me" | EI: self-confidence, empathy |
-| **Coaching** | "Try this" | EI: develops people |
-| **Affiliative** | "People come first" | EI: harmony |
-| **Democratic** | "What do you think?" | EI: collaboration |
-| **Pacesetting** | "Do as I do, now" | drive, high standards |
-| **Commanding (coercive)** | "Do what I tell you" | control |
+| **Test-retest** | same score when the same person takes it again later | EQ-i taken in March and in May |
+| **Internal consistency** | items meant to measure one thing agree with each other | all "stress tolerance" items rise and fall together |
+| **Inter-rater** | different judges give the same score | two psychologists scoring the same interview |
 
-The first four build a positive climate and draw most on EI.
-
-## Listening, empathy, sympathy
-
-```remember
-- **Empathy:** feeling **with** someone — understanding their feelings from their point of view. It is the most powerful form of **non-defensive listening**.
-- **Sympathy:** feeling **for** someone (pity, concern) from your own side.
-- Saying "I know how you feel, the same happened to me" turns the talk to yourself — a **comparison**, not empathy.
-- Remembering people''s names and smiling back: social skill — **empathy in action**.
-- Calming someone at the peak of rage is the ultimate test of **social skill** (Goleman).
-```
-
-## Personality at work
+### Validity: does the test measure what it claims?
 
 ```definition
-**Dark Triad:** three harmful traits — **narcissism** (self-love), **Machiavellianism** (manipulation), **psychopathy** (no empathy, impulsive).
+**Validity:** whether a test measures **what it claims to measure**, and whether its scores can be used for the purpose intended.
 ```
 
-```remember
-- EI and **well-being** are positively associated (Zeidner and others): people with higher EI tend to report higher well-being.
-- Assertiveness that wins for yourself without noticing your own style shows weak **perceiving** (self-awareness) of emotions.
+| Kind | Question it asks |
+|---|---|
+| **Content validity** | do the items cover the whole idea? |
+| **Construct validity** | does the test really measure EI, and not something else such as personality or verbal IQ? |
+| **Predictive validity** | do today''s scores predict future results, such as job performance? |
+| **Incremental validity** | does the test predict **anything extra**, beyond what IQ and personality tests already predict? |
+
+### Reliable but not valid
+
+Now the classic exam point (APGCL 2023 Q71). Picture a clock that is always **10 minutes fast**. Every day it shows the same wrong time: it is perfectly **consistent** (reliable), but it does not show the **true** time (not valid).
+
+![Reliability and validity as shots at a target: grouped shots are reliable; only shots grouped on the centre are both reliable and valid](fig:gs1-reliable-valid)
+
+So:
+
+- A test **can be reliable but not valid**: it measures *something* consistently, but the wrong thing. Statement "A standardized test may be reliable but may not be valid" is **correct**.
+- A test **cannot be valid without being reliable**: if the scores jump around randomly, they cannot be measuring the true thing. Reliability is **necessary but not sufficient** for validity.
+
+```example Reliable or valid? (APGCL 2023 Q71)
+"A standardized test may be reliable but may not be valid." Is this correct, incorrect, partly correct, or dependent on the variable?
+:::given
+Reliability = consistency. Validity = measuring the right thing.
+:::find
+Whether consistency can exist without accuracy.
+:::step Think of the fast clock
+Same reading every day (reliable), always wrong (not valid).
+:::step So the statement
+describes a real and common case.
+:::answer
+**Correct (A).** APSC''s provisional key said "incorrect", but in testing this is a standard fact, so the portal keeps (A).
 ```
+
+## How EI is measured
+
+There are three ways, and each has its own weak points.
+
+| Method | Used by | How it works | Main weakness |
+|---|---|---|---|
+| **Ability (performance) test** | MSCEIT | solve emotion problems scored against consensus or experts | measures **knowledge**, not daily behaviour |
+| **Self-report** | EQ-i, TEIQue, Genos self-form | you rate yourself on statements | **faking** and poor **self-knowledge** |
+| **360-degree (multi-rater)** | ESCI, Genos multi-rater | boss, peers, juniors rate you | raters see only part of you; office politics |
+
+```watchout
+EI is **not** measured with **projective tests** (Rorschach inkblots, Thematic Apperception Test). Projective tests show ambiguous pictures to bring out hidden motives, and are a tool of personality and clinical assessment. The statement "personality of children is assessed through self-report, emotional intelligence uses projective techniques" is **incorrect** (AEGCL 2023 Q36).
+```
+
+## Criticism of the measures
+
+### 1. Self-report can be faked
+
+Ask a job applicant "I stay calm under pressure: agree or disagree?" and almost everyone agrees. This is **social desirability bias**: people answer in the way that looks good. Self-report EI scores rise sharply when people are told the test is for a job.
+
+### 2. Self-report needs self-knowledge, which is the very thing being measured
+
+A person with **low** self-awareness may honestly believe they are very empathic. So self-report EI is partly a measure of **self-confidence** or **self-image**, not of real skill. This is a circular problem: to rate your EI correctly, you already need good EI.
+
+### 3. Ability tests measure knowledge, not behaviour
+
+The MSCEIT asks what the **best** way to handle a situation would be. Knowing the answer is not the same as **doing** it when you are tired, angry or hurt. A person can score well and still lose their temper at work.
+
+### 4. Consensus scoring rewards conformity
+
+If the "right" answer is what most people say, then the test rewards thinking **like the majority**. A very sensitive person who sees something most people miss may be marked "wrong". Expert scoring has a similar problem: whose experts, from which culture?
+
+### 5. The different tests hardly agree
+
+The MSCEIT and the EQ-i, both called "EI tests", correlate only weakly with each other. If two thermometers disagreed this much, we would say they are not measuring the same temperature. This shows the word "EI" is being used for **different things**.
+
+## Criticism of the theory
+
+### 1. Is it really an intelligence?
+
+**Edwin Locke** (2005) argued that EI is "an invalid concept": an intelligence is the ability to grasp abstractions, and handling emotions is a **skill** applied in one area of life, not a separate intelligence. Calling everything an "intelligence" (emotional, social, spiritual) makes the word lose its meaning.
+
+### 2. Is it just personality under a new name?
+
+Trait EI and mixed-model scores overlap strongly with the **Big Five** personality traits (lesson 5), especially **low neuroticism** (emotional stability), **extraversion**, **agreeableness** and **conscientiousness**. Critics say much of "EQ" is old personality psychology with a new label. This is a problem of **construct validity**.
+
+### 3. Does it predict anything extra?
+
+Early popular books claimed EQ explained up to 80 % of success in life, or "matters more than IQ". Research found much smaller effects. Once IQ and personality are taken into account, EI adds only a **little** extra prediction of job performance (weak **incremental validity**). It helps more in jobs that need a lot of emotional work, such as customer service and caring jobs.
+
+```watchout
+"EI is the best predictor of success in life" is a **popular claim**, not a scientific finding.
+```
+
+### 4. Mixed models include almost everything
+
+Bar-On''s and Goleman''s lists include optimism, motivation, problem solving, reality testing. Critics (for example, Hans Eysenck about Goleman''s book) said that a concept which includes nearly every good quality explains nothing in particular.
+
+### 5. Misuse in companies
+
+Because EI sounds scientific and useful, some companies use weak EI tests to **hire, reject or promote** people. With fakeable self-reports and weak validity, this can be unfair. EI tests are better used for **development** (training, coaching) than for selection.
+
+## People for whom EI tests can be unfair
+
+Some health conditions change how a person perceives and shows emotion. An EI test score may then reflect the **condition**, not the person''s effort or character.
+
+- **Bipolar disorder** (swings between depression and mania) and **schizophrenia** (a psychotic disorder) can distort how emotions are perceived and reported. A person tested during an episode may score very differently from their usual self.
+- **Autistic people** may read faces and tone differently, or find social conventions hard, though they may feel emotions deeply. Tests built on "typical" emotional reading can mark them low unfairly. Lesson 6 explains autism and the personality disorders in detail.
+- **Alexithymia** (Greek: "no words for emotion") is a trait in which a person finds it hard to **identify and describe** their own feelings. It lowers self-report EI almost by definition.
+
+So an EI test should never be used as a judgement of a person''s worth, and results must be read with care.
+
+## The fair conclusion
+
+Most researchers now agree on a middle view:
+
+- emotional skills are **real** and they **matter**, especially in jobs and relationships with a lot of emotional demand;
+- the **ability** model is the most scientific, the **trait** model is the most reliable to measure, and the **mixed** models are the most popular but the least precise;
+- EI adds something, but it does **not** replace IQ or personality, and the big popular claims were exaggerated.
 
 ## How the exam asks it
 
 ```remember
-- Empathy = feeling with someone; sympathy = feeling for someone.
-- Goleman''s six styles: visionary, coaching, affiliative, democratic, pacesetting, commanding.
-- Dark Triad: narcissism, Machiavellianism, psychopathy.
+- Reliability = consistency (test-retest, internal consistency, inter-rater). Validity = measures what it claims (content, construct, predictive, incremental).
+- **Reliable but not valid is possible** (fast clock); valid but not reliable is not.
+- EI is measured by **ability tests, self-report, 360-degree ratings**; **not** projective tests.
+- Criticisms: self-report faking and poor self-knowledge; ability tests show knowledge not behaviour; consensus scoring rewards conformity; tests disagree; overlap with Big Five; weak extra prediction; misuse in hiring.
+- Locke (2005): EI is a skill, not an intelligence.
+- Bipolar disorder, schizophrenia, autism and alexithymia can make EI test results misleading.
 ```
-
-**Typical APSC question:** A leader who says "People come first" and builds harmony is using which Goleman style? (A) pacesetting (B) commanding (C) affiliative (D) visionary. Answer: (C)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-ei-intelligence'), 1, 'Intelligence, personality and tests', '## Intelligence
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-ei-criticism') AND cs.slug = 'main'), 'gs1-reliable-valid', '<svg xmlns="http://www.w3.org/2000/svg" width="760" viewBox="0 0 760 312">
+<circle cx="130.0" cy="130.0" r="90.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<circle cx="130.0" cy="130.0" r="60.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<circle cx="130.0" cy="130.0" r="30.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<circle cx="130.0" cy="130.0" r="6.0" stroke="currentColor" fill="currentColor"/>
+<circle cx="171.3" cy="84.4" r="5" fill="#d9822b"/>
+<circle cx="173.5" cy="85.2" r="5" fill="#d9822b"/>
+<circle cx="168.9" cy="88.6" r="5" fill="#d9822b"/>
+<circle cx="180.9" cy="94.2" r="5" fill="#d9822b"/>
+<circle cx="178.7" cy="86.1" r="5" fill="#d9822b"/>
+<circle cx="175.5" cy="86.9" r="5" fill="#d9822b"/>
+<circle cx="170.4" cy="84.5" r="5" fill="#d9822b"/>
+<text x="130.0" y="244.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="600">Reliable, not valid</text>
+<text x="130.0" y="264.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">grouped, off-centre</text>
+<circle cx="380.0" cy="130.0" r="90.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<circle cx="380.0" cy="130.0" r="60.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<circle cx="380.0" cy="130.0" r="30.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<circle cx="380.0" cy="130.0" r="6.0" stroke="currentColor" fill="currentColor"/>
+<circle cx="376.0" cy="136.0" r="5" fill="#1f9d55"/>
+<circle cx="384.6" cy="134.3" r="5" fill="#1f9d55"/>
+<circle cx="384.2" cy="125.7" r="5" fill="#1f9d55"/>
+<circle cx="377.3" cy="131.8" r="5" fill="#1f9d55"/>
+<circle cx="383.2" cy="135.0" r="5" fill="#1f9d55"/>
+<circle cx="385.3" cy="124.2" r="5" fill="#1f9d55"/>
+<circle cx="381.5" cy="132.4" r="5" fill="#1f9d55"/>
+<text x="380.0" y="244.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">Valid and reliable</text>
+<text x="380.0" y="264.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">grouped on the centre</text>
+<circle cx="630.0" cy="130.0" r="90.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<circle cx="630.0" cy="130.0" r="60.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<circle cx="630.0" cy="130.0" r="30.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<circle cx="630.0" cy="130.0" r="6.0" stroke="currentColor" fill="currentColor"/>
+<circle cx="630.7" cy="94.6" r="5" fill="#e5484d"/>
+<circle cx="627.1" cy="84.8" r="5" fill="#e5484d"/>
+<circle cx="677.8" cy="170.2" r="5" fill="#e5484d"/>
+<circle cx="635.2" cy="108.0" r="5" fill="#e5484d"/>
+<circle cx="675.0" cy="138.0" r="5" fill="#e5484d"/>
+<circle cx="672.1" cy="168.3" r="5" fill="#e5484d"/>
+<circle cx="630.9" cy="120.5" r="5" fill="#e5484d"/>
+<text x="630.0" y="244.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">Neither</text>
+<text x="630.0" y="264.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">scattered</text>
+<text x="380.0" y="296.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Reliable = shots land together (consistent). Valid = they land on the true centre.</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-ei-intelligence'), 1, 'Intelligence, personality and tests', '## Why study IQ and personality in an EI chapter?
+
+EI was born as a reaction to IQ, and it is constantly compared with personality. You cannot judge the claim "EQ matters more than IQ" or the criticism "EI is just personality" without knowing what IQ and personality are. APSC asked four questions from this lesson in 2023.
+
+## Intelligence and IQ
+
+### What intelligence means
 
 ```definition
-- **IQ (intelligence quotient):** mental age ÷ age × 100 (old formula); now a standard score with mean 100.
-- **Fluid intelligence:** solving new problems (falls with age). **Crystallised intelligence:** knowledge gained (grows with age) — Cattell.
-- **Hot intelligences** (Mayer): those dealing with information of personal and **emotional** significance — emotional, personal and social intelligence. Cool intelligences deal with impersonal information (verbal, maths, spatial).
+**Intelligence:** the general ability to learn from experience, reason, solve new problems and adapt to the world.
 ```
 
-## Gardner''s multiple intelligences (*Frames of Mind*, 1983)
+**Charles Spearman** (1904) noticed that people who do well on one kind of test (say vocabulary) tend to do well on others (say arithmetic). He explained this with one **general intelligence factor, g**, plus specific abilities (**s**) for each task: the **two-factor theory**. **Louis Thurstone** disagreed and found about **seven primary mental abilities** (verbal comprehension, word fluency, number, space, memory, perceptual speed, reasoning).
 
-| Intelligence | Example person |
-|---|---|
-| Linguistic | poet, writer |
-| Logical-mathematical | scientist |
-| Spatial | architect, painter |
-| **Bodily-kinesthetic** | **dancer** (e.g. Mallika Sarabhai), athlete |
-| Musical | singer |
-| Interpersonal | teacher, leader |
-| Intrapersonal | philosopher |
-| Naturalist | botanist |
+### The intelligence quotient
+
+**Alfred Binet** (France, 1905) made the first practical intelligence test, to find children who needed extra help at school. He used **mental age**: the age whose typical child performs the way this child does.
+
+**William Stern** (1912) turned this into a **quotient**, and **Lewis Terman** (Stanford-Binet test, 1916) multiplied by 100:
+
+```formula
+IQ = (mental age ÷ chronological age) × 100
+```
+
+Why it works: a 10-year-old who performs like a typical 12-year-old has IQ = 12 ÷ 10 × 100 = **120**. A child performing exactly at their age gets **100**.
+
+Why it was later changed: for adults, mental age stops rising but chronological age keeps rising, so the formula would make everyone''s IQ fall with age. **David Wechsler** (the WAIS test for adults) replaced it with a **deviation IQ**: your score is compared with others of your own age, with the **average set at 100** and a standard deviation of 15. So today IQ is a **standard score**, an amount compared with others, which is why "quotient" now simply means "an amount" (lesson 1).
+
+```example IQ by the old formula
+A child of 8 years performs like a typical 10-year-old. Find the ratio IQ.
+:::given
+Mental age 10, chronological age 8.
+:::find
+IQ.
+:::step Use IQ = MA ÷ CA × 100
+10 ÷ 8 × 100
+:::answer
+**IQ = 125.**
+```
+
+### Fluid and crystallised intelligence
+
+**Raymond Cattell** (developed with John Horn) split intelligence into two kinds:
+
+| Kind | Meaning | Example | With age |
+|---|---|---|---|
+| **Fluid intelligence (Gf)** | reasoning about **new** problems, without prior knowledge | solving an unfamiliar puzzle | peaks in the 20s, then **falls slowly** |
+| **Crystallised intelligence (Gc)** | **knowledge and skills** gained from learning and experience | vocabulary, general knowledge, how to wire a panel | keeps **rising** well into later life |
+
+A simple picture: fluid intelligence is the engine; crystallised intelligence is the luggage the engine has carried over the years.
+
+### Sternberg''s triarchic theory
+
+**Robert Sternberg** said intelligence has **three** parts: **analytical** (solving problems as in exams), **creative** (dealing with new situations) and **practical** ("street smarts": adapting to everyday life).
+
+### Hot and cool intelligences
+
+**John Mayer** (of the ability model) grouped intelligences by the kind of information they process:
+
+- **Cool intelligences** handle **impersonal** information: words, numbers, shapes (verbal, mathematical, spatial).
+- **Hot intelligences** handle information that is **personally important** to us, tied to our **emotional well-being**: **emotional, personal and social** intelligence.
+
+Why "hot"? Because this information makes us feel something: a rejection, a compliment, a threat to our self-esteem. Processing it well protects our well-being.
+
+```remember
+Hot intelligence processes information pertaining to **emotional well-being** (APGCL 2023 Q65). Emotional intelligence is a hot intelligence.
+```
+
+## Gardner''s multiple intelligences
+
+**Howard Gardner** (Harvard), in *Frames of Mind* (1983), said there is not one intelligence but **several independent ones**. His evidence: brain damage can destroy one ability and leave others intact; some people (savants) are brilliant in one area and weak in others; each ability has its own development path.
+
+| Intelligence | Strong in it | Example |
+|---|---|---|
+| **Linguistic** | words and language | poet, writer, lawyer |
+| **Logical-mathematical** | numbers, logic | scientist, engineer |
+| **Spatial** | pictures and space | architect, painter, pilot |
+| **Bodily-kinesthetic** | control of the **body** and movement | **dancer** (Mallika Sarabhai), athlete, surgeon |
+| **Musical** | rhythm, pitch, melody | singer, composer |
+| **Interpersonal** | understanding **other people** | teacher, leader, counsellor |
+| **Intrapersonal** | understanding **yourself** | philosopher, therapist |
+| **Naturalist** (added 1995) | recognising living things and patterns in nature | botanist, farmer |
+
+Gardner later discussed a possible ninth, **existential** intelligence (big questions of life and death).
+
+Why does Gardner matter to EI? His **interpersonal** and **intrapersonal** intelligences are the roots of emotional intelligence: Salovey and Mayer, and later Goleman, built on them.
+
+```example A dancer''s intelligence (APGCL 2023 Q64)
+According to Gardner''s *Frames of Mind*, which kind of intelligence does a classical dancer like Mallika Sarabhai show?
+:::given
+A dancer controls body movement with great skill and expression.
+:::find
+The matching Gardner intelligence.
+:::step Match the skill
+Fine control of the body = bodily-kinesthetic.
+:::answer
+**Bodily-kinesthetic intelligence.** Musical intelligence is a tempting trap (dance has music), but the dancer''s special skill is the body''s movement.
+```
 
 ## Personality
 
-```remember
-**Big Five (OCEAN):** **O**penness, **C**onscientiousness, **E**xtraversion, **A**greeableness, **N**euroticism.
-- Personality is usually assessed by **self-report** questionnaires; **projective** tests (Rorschach inkblots, TAT) are used for hidden motives — EI is **not** measured with projective tests.
-```
-
-## Tests: reliability and validity
-
 ```definition
-- **Reliability:** the test gives **consistent** results.
-- **Validity:** the test measures **what it claims** to measure.
-A test can be **reliable but not valid** (a clock that is always 10 minutes fast) — but it cannot be valid without being reliable.
+**Personality:** a person''s **stable, typical** pattern of thinking, feeling and behaving, which makes them different from others and stays fairly consistent across situations and years.
 ```
 
-## How the exam asks it
+### The Big Five (OCEAN)
 
-```remember
-- Fluid intelligence falls with age; crystallised grows (Cattell).
-- Gardner: eight intelligences (a dancer shows bodily-kinesthetic).
-- Big Five = OCEAN. Reliable = consistent; valid = measures what it claims.
-```
+The most accepted model of personality has **five broad traits**, found again and again in many languages and cultures (developed by researchers such as Paul Costa and Robert McCrae, and Lewis Goldberg). Each is a scale from low to high:
 
-**Typical APSC question:** A test that gives the same result every time but does not measure what it claims to measure is (A) valid but not reliable (B) reliable but not valid (C) both (D) neither. Answer: (B)
-', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-ei-disorders'), 1, 'DSM and psychological disorders', '## DSM
-
-```definition
-**DSM (Diagnostic and Statistical Manual of Mental Disorders):** published by the **American Psychiatric Association**. Latest edition: **DSM-5-TR** (text revision, 2022). The WHO''s equivalent is the **ICD-11**.
-```
-
-```remember
-- A **disorder** is a medical condition; it may or may not cause a **disability**, depending on severity → **true**.
-```
-
-## Neurodevelopmental disorders (start in childhood)
-
-```remember
-DSM-5 groups **intellectual disability, autism spectrum disorder (ASD), ADHD**, learning and communication disorders as **neurodevelopmental disorders**.
-- **ASD** signs: repetitive movements, **lining up toys**, **echolalia** (repeating words), flipping objects, difficulty with social contact.
-- "**Spectrum**" means symptoms and severity **vary a lot** from person to person (heterogeneity).
-- ASD and intellectual disability are **different** conditions; using the terms interchangeably is **incorrect**.
-```
-
-## Personality disorders: three clusters
-
-| Cluster | Description | Disorders |
+| Trait | High scorer | Low scorer |
 |---|---|---|
-| **A** | **odd, eccentric** | paranoid, schizoid, schizotypal |
-| **B** | **dramatic, emotional, erratic** | antisocial, **borderline**, **histrionic**, narcissistic |
-| **C** | **anxious, fearful** | **avoidant**, **dependent**, obsessive-compulsive |
+| **O**penness to experience | curious, imaginative, likes new ideas | practical, prefers routine |
+| **C**onscientiousness | organised, careful, dependable | careless, spontaneous |
+| **E**xtraversion | outgoing, energetic, talkative | reserved, quiet (introvert) |
+| **A**greeableness | kind, trusting, cooperative | critical, competitive |
+| **N**euroticism | anxious, moody, easily upset | calm, emotionally stable |
 
 ```remember
-- **Borderline personality disorder:** unstable moods and relationships, fear of rejection/abandonment, risky self-damaging acts, chronic emptiness.
-- **Schizophrenia** is a **psychotic** disorder, **not** a personality disorder (do not confuse with schizoid/schizotypal).
-- **Multiple personality disorder** is now called **dissociative identity disorder (DID)**.
-- **OCD** (obsessive-compulsive **disorder**, anxiety-related) differs from obsessive-compulsive **personality** disorder.
+Big Five = **OCEAN**: openness, conscientiousness, extraversion, agreeableness, neuroticism (APGCL 2023 Q66). Words like "introversion", "intelligence", "optimism" or "emotionality" in an option make it wrong.
+```
+
+Link to EI: high trait EI goes with **low neuroticism** and high extraversion, agreeableness and conscientiousness. This overlap is the reason for the criticism "EI is just personality" (lesson 4).
+
+### How personality is measured
+
+| Method | How | Example |
+|---|---|---|
+| **Self-report inventories** | the person answers many statements about themselves | Big Five inventory (NEO-PI), MMPI, Eysenck''s EPQ |
+| **Projective tests** | the person describes **ambiguous** pictures; hidden feelings and motives are "projected" into the answer | **Rorschach inkblot test**, **Thematic Apperception Test (TAT)** |
+| **Observation and interview** | trained people watch behaviour | clinical interview |
+
+```watchout
+Personality (adults and children) is mostly measured by **self-report**. EI is measured by ability tests, self-report and 360-degree ratings. **EI does not use projective techniques**, so the statement that it does is **incorrect** (AEGCL 2023 Q36).
 ```
 
 ## How the exam asks it
 
 ```remember
-- DSM is published by the American Psychiatric Association (latest DSM-5-TR, 2022); WHO uses ICD-11.
-- Cluster A odd, B dramatic, C anxious.
-- Schizophrenia is psychotic, not a personality disorder; multiple personality = DID.
+- Spearman: g factor. Thurstone: 7 primary abilities. Sternberg: analytical, creative, practical.
+- IQ = mental age ÷ chronological age × 100 (Binet''s mental age, Stern''s quotient, Terman''s ×100); Wechsler''s deviation IQ, mean 100.
+- Fluid intelligence (new problems) falls with age; crystallised (knowledge) rises (Cattell).
+- Hot intelligences (emotional, personal, social) deal with **emotional well-being** (Mayer).
+- Gardner, *Frames of Mind* (1983): 8 intelligences; **dancer = bodily-kinesthetic**; interpersonal and intrapersonal are the roots of EI.
+- Big Five = OCEAN. Projective tests: Rorschach, TAT; not used for EI.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-ei-disorders'), 1, 'Personality disorders and the autism spectrum', '## Why disorders are in the EI syllabus
+
+The syllabus item is **"Personality disorders and individuals on the autism spectrum"**. These are the two groups of conditions that most change how a person **perceives, expresses and regulates emotion**, and so how they perform on EI tests and in relationships. APSC asked **11** questions from this lesson in 2023, more than from any other.
+
+A word of care before we start: a diagnosis describes a **pattern** that causes real difficulty. It is not an insult and not a judgement of a person''s worth. Only trained professionals diagnose. Our aim is to understand the terms.
+
+## The DSM: the rule book of diagnosis
+
+```definition
+**DSM** = *Diagnostic and Statistical Manual of Mental Disorders*, published by the **American Psychiatric Association (APA)**. It lists every recognised mental disorder with clear criteria, so that doctors everywhere mean the same thing by the same name.
 ```
 
-**Typical APSC question:** Borderline personality disorder belongs to which cluster? (A) A (B) B (C) C (D) none. Answer: (B)
+| Edition | Year | Note |
+|---|---|---|
+| DSM-I | 1952 | first edition |
+| DSM-III | 1980 | introduced clear checklists of criteria |
+| DSM-IV | 1994 | autism was split into autistic disorder, Asperger''s, PDD-NOS and others |
+| **DSM-5** | **2013** | Roman numerals dropped; these merged into one **autism spectrum disorder** |
+| **DSM-5-TR** | **2022** | **text revision**: the **latest** edition (APGCL 2023 Q57) |
+
+The **World Health Organization''s** equivalent is the **ICD** (*International Classification of Diseases*); the current one is **ICD-11** (in effect from 2022). India''s doctors use both.
+
+```watchout
+The DSM is published by the American **Psychiatric** Association, not the American **Psychological** Association (both are "APA"), and not the WHO (AEGCL 2023 Q37).
+```
+
+## Disorder and disability are not the same
+
+- A **disorder** is a **medical condition**: a pattern of symptoms that a doctor can diagnose.
+- A **disability** is a **limitation in daily life**: difficulty working, studying, moving or living independently.
+
+A disorder **may or may not** cause a disability, depending on how **severe** it is and what support the person has. Mild short-sightedness is a disorder that causes no disability once you wear glasses. So the statement "a disorder is a medical condition that may or may not give rise to a disability depending on its severity" is **true** (APGCL 2023 Q58).
+
+## Neurodevelopmental disorders
+
+```definition
+**Neurodevelopmental disorders:** conditions in which the **development of the brain** differs, so that signs appear **in early childhood**, usually before school age, and affect personal, social, school or work life.
+```
+
+DSM-5 places these in the group (AEGCL 2023 Q42): **intellectual disability**, **autism spectrum disorder (ASD)**, **attention-deficit/hyperactivity disorder (ADHD)**, communication disorders, specific learning disorder (such as dyslexia) and motor disorders (such as tic disorders).
+
+Why are they grouped? Because they share three things: they begin in **development**, they involve how the **brain is wired**, and they often occur **together** (many autistic children also have ADHD or intellectual disability).
+
+## Autism spectrum disorder
+
+### What ASD is
+
+**Autism spectrum disorder** is a lifelong neurodevelopmental condition with **two core features**:
+
+1. **Persistent difficulties in social communication and interaction:** less eye contact, difficulty reading facial expressions and tone, difficulty with back-and-forth conversation, difficulty making friends, difficulty understanding what others think (**theory of mind**: the understanding that other people have their own thoughts and feelings different from yours).
+2. **Restricted, repetitive patterns of behaviour, interests or activities:** for example
+
+| Sign | What it looks like |
+|---|---|
+| **Repetitive motor movements** | hand-flapping, rocking, spinning |
+| **Lining up toys** | arranging objects in rows instead of playing pretend |
+| **Echolalia** | **repeating** words or phrases heard from others ("echo") |
+| **Flipping objects** | turning or flicking things over and over |
+| **Insistence on sameness** | great distress at small changes in routine |
+| **Very intense, narrow interests** | knowing every train timetable |
+| **Sensory differences** | over- or under-reacting to sound, light, touch |
+
+When a question lists repetitive movements, lining up toys, echolalia and flipping objects, the answer is **autism spectrum disorder** (APGCL 2023 Q75).
+
+### Why "spectrum"?
+
+A spectrum is a range, like the colours of a rainbow. Autism shows **very different** pictures in different people: some autistic people do not speak and need support all day; others speak fluently, work as engineers and need little support. The word **spectrum** means this **heterogeneity in the presentation and severity of symptoms** (APGCL 2023 Q60). "Uniform" or "homogeneous" symptoms is exactly wrong.
+
+DSM-5 rates support needs in **three levels**:
+
+- **Level 1:** requiring support.
+- **Level 2:** requiring substantial support.
+- **Level 3:** requiring very substantial support.
+
+### Asperger''s and PDD-NOS
+
+Before 2013 (DSM-IV), the autism family had separate names:
+
+- **Classic autism (autistic disorder):** social, language and behaviour difficulties, often noticed early.
+- **Asperger''s syndrome** (after Hans Asperger): social difficulty and narrow interests, but **no delay in language** or intelligence.
+- **PDD-NOS** (pervasive developmental disorder not otherwise specified): some autistic features that did not fit the other labels.
+
+**DSM-5 (2013) merged these into one diagnosis, autism spectrum disorder**, because doctors could not reliably tell them apart; the differences were differences of degree, which fits the idea of a spectrum.
+
+### Autism is not intellectual disability
+
+```definition
+**Intellectual disability:** significant limits in **intellectual functioning** (reasoning, learning, problem solving; an IQ roughly below 70) **and** in everyday adaptive skills, starting in childhood.
+```
+
+Some autistic people also have intellectual disability; many have average or high intelligence. The two are **separate diagnoses** that can occur together. So using "autism spectrum disorder" and "intellectual disability" as the same thing is **incorrect** (APGCL 2023 Q68).
+
+### Autism and EI tests
+
+Autistic people may feel emotions strongly but read others'' faces and tone differently, or find unwritten social rules hard. EI tests that assume a "typical" way of reading emotion can therefore give them low scores that do not reflect their effort, honesty or kindness (lesson 4). Many autistic adults prefer the term **neurodivergent**: a different way of thinking, not a broken one.
+
+## Personality disorders
+
+```definition
+**Personality disorder:** a **long-lasting, rigid** pattern of inner experience and behaviour that differs markedly from what the person''s culture expects, is **inflexible** across situations, starts by **adolescence or early adulthood**, and causes distress or problems in life.
+```
+
+The key word is **pattern**: not one bad day, but a way of thinking and relating that has lasted for years. DSM-5 lists **ten** personality disorders in **three clusters**. The cluster names describe how the people usually come across to others.
+
+| Cluster | Described as | Disorders | One line each |
+|---|---|---|---|
+| **A** | **odd, eccentric** | **paranoid** | constant distrust and suspicion of others |
+| | | **schizoid** | detached from relationships, little emotion shown |
+| | | **schizotypal** | odd beliefs and behaviour, discomfort in close relationships |
+| **B** | **dramatic, emotional, erratic** | **antisocial** | disregard for others'' rights, lying, no remorse |
+| | | **borderline** | unstable moods, self-image and relationships; fear of abandonment |
+| | | **histrionic** | excessive attention-seeking and dramatic emotion |
+| | | **narcissistic** | grandiose self-importance, need for admiration, lack of empathy |
+| **C** | **anxious, fearful** | **avoidant** | avoids people for fear of criticism or rejection; feels inadequate |
+| | | **dependent** | excessive need to be taken care of; clinging; cannot decide alone |
+| | | **obsessive-compulsive (OCPD)** | perfectionism, orderliness and control at the cost of flexibility |
+
+![The three clusters of personality disorders](fig:gs1-clusters)
+
+```remember
+Memory trick: **A**, **B**, **C** = **W**eird, **W**ild, **W**orried. Cluster A odd (weird), Cluster B dramatic (wild), Cluster C **anxious and fearful** (worried) (APGCL 2023 Q63).
+```
+
+### Borderline personality disorder in detail
+
+Borderline is the disorder APSC described in a story (AEGCL 2023 Q38). Its signs:
+
+- **unstable emotions** with rapid mood changes, often within hours;
+- **intense fear of abandonment** and **rejection**;
+- unstable, intense relationships that swing between admiring and hating a person (black-and-white thinking again);
+- unstable sense of self;
+- **impulsive, risky, self-damaging** actions;
+- **chronic feelings of emptiness**;
+- intense anger; feeling of "falling apart" or losing control under stress.
+
+```example Pooja''s symptoms (AEGCL 2023 Q38)
+Pooja has unstable emotions with frequent mood changes, fears falling apart and losing control, fears rejection, has done dangerous and self-damaging things, and has felt chronically empty for over a year. Dependent, avoidant, borderline or histrionic?
+:::given
+Unstable mood, fear of rejection, self-damaging risk, chronic emptiness, more than a year.
+:::find
+The matching personality disorder.
+:::step Rule out Cluster C
+Dependent (clinging, needs others to decide) and avoidant (avoids people for fear of criticism) do not explain the risky acts or the mood swings.
+:::step Compare the two Cluster B options
+Histrionic is about attention-seeking and dramatic display; it does not centre on emptiness and self-damage.
+:::step Match the key signs
+Instability + fear of abandonment + self-damaging impulsivity + chronic emptiness = borderline.
+:::answer
+**Borderline personality disorder.**
+```
+
+### What is NOT a personality disorder
+
+| Condition | What it is | Why it is not a personality disorder |
+|---|---|---|
+| **Schizophrenia** | a **psychotic** disorder: hallucinations (hearing voices), delusions (false fixed beliefs), disorganised thinking | it involves **loss of contact with reality**, not a personality style (APGCL 2023 Q59) |
+| **Bipolar disorder** | a **mood** disorder: episodes of depression and mania | episodes come and go; personality disorders are steady patterns |
+| **OCD** (obsessive-compulsive **disorder**) | an anxiety-related disorder: unwanted thoughts (obsessions) and repeated acts (compulsions) the person **wishes to stop** | different from **OCPD**, where the person sees their perfectionism as right |
+| **Dissociative identity disorder** | two or more distinct identities in one person | a **dissociative** disorder |
+
+```watchout
+Schizophrenia is a different illness from **schizoid** and **schizotypal** personality disorders, though the names look alike. "Schizo" options are a favourite trap.
+```
+
+```remember
+**Multiple personality disorder** is the old name. Its present name is **dissociative identity disorder (DID)** (APGCL 2023 Q70). "Split personality" is a popular, not a medical, name.
+```
+
+### Personality disorders and EI
+
+Personality disorders often involve weak **self-regulation** (borderline, antisocial), weak **empathy** (narcissistic, antisocial) or fear that blocks social skill (avoidant, dependent). That is why EI training and therapies such as **dialectical behaviour therapy (DBT)**, built for borderline personality disorder, teach the same skills: noticing emotions, tolerating distress and managing relationships. Lesson 7 shows how **borderline** and **histrionic** patterns strain personal relationships.
+
+## How the exam asks it
+
+```remember
+- DSM: **American Psychiatric Association**; latest **DSM-5-TR (2022)**; WHO uses **ICD-11**.
+- A disorder may or may not cause a disability, depending on severity: **true**.
+- Neurodevelopmental: intellectual disability, **ASD**, **ADHD**, learning and communication disorders.
+- ASD signs: repetitive movements, lining up toys, **echolalia**, flipping objects, social difficulty. **Spectrum** = varied presentation and severity. Three levels of support. Asperger''s and PDD-NOS merged into ASD in DSM-5 (2013).
+- ASD and intellectual disability are **not** interchangeable.
+- Clusters: **A odd**, **B dramatic**, **C anxious and fearful**. Borderline: instability, fear of rejection, self-damage, emptiness.
+- Schizophrenia is **psychotic**, not a personality disorder. Multiple personality = **DID**.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-ei-disorders') AND cs.slug = 'main'), 'gs1-clusters', '<svg xmlns="http://www.w3.org/2000/svg" width="800" viewBox="0 0 800 292">
+<rect x="30" y="20" width="220" height="230" rx="10" stroke="#8e4ec6" fill="#8e4ec6" fill-opacity="0.08" stroke-width="1.8"/>
+<text x="140.0" y="46.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="600">CLUSTER A</text>
+<text x="140.0" y="70.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">odd, eccentric</text>
+<line x1="50.0" y1="86.0" x2="230.0" y2="86.0" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="140.0" y="112.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">paranoid</text>
+<text x="140.0" y="142.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">schizoid</text>
+<text x="140.0" y="172.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">schizotypal</text>
+<rect x="290" y="20" width="220" height="230" rx="10" stroke="#e5484d" fill="#e5484d" fill-opacity="0.08" stroke-width="1.8"/>
+<text x="400.0" y="46.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">CLUSTER B</text>
+<text x="400.0" y="70.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">dramatic, emotional, erratic</text>
+<line x1="310.0" y1="86.0" x2="490.0" y2="86.0" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="400.0" y="112.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">antisocial</text>
+<text x="400.0" y="142.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">borderline</text>
+<text x="400.0" y="172.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">histrionic</text>
+<text x="400.0" y="202.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">narcissistic</text>
+<rect x="550" y="20" width="220" height="230" rx="10" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.08" stroke-width="1.8"/>
+<text x="660.0" y="46.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">CLUSTER C</text>
+<text x="660.0" y="70.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">anxious, fearful</text>
+<line x1="570.0" y1="86.0" x2="750.0" y2="86.0" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="660.0" y="112.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">avoidant</text>
+<text x="660.0" y="142.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">dependent</text>
+<text x="660.0" y="172.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">obsessive-compulsive</text>
+<text x="400.0" y="276.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Not personality disorders: schizophrenia (psychotic), bipolar (mood), OCD, dissociative identity disorder</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-ei-relationships'), 1, 'EQ and personal relationships', '## Why EQ decides how relationships go
+
+Most quarrels between friends, couples, parents and children are not about the topic they seem to be about. A fight over who forgot to pay the electricity bill is really about feeling **unheard** or **taken for granted**. People with good EQ can see the feeling under the words, say their own feeling without attacking, and calm things down. That is why the syllabus has an item **"EQ and personal relationships"**.
+
+## Start with yourself: intrapersonal EQ
+
+Your first relationship is with **yourself**. Gardner called this **intrapersonal intelligence**; Bar-On made **intrapersonal** his first composite scale (self-regard, emotional self-awareness, assertiveness, independence, self-actualization).
+
+Why does it come first? Because:
+
+- if you do not notice that you are hurt, you may show it as anger, and your partner reacts to the anger, not the hurt;
+- if you have low self-regard, you may cling to people (fear of losing them) or push them away (fear of being found out);
+- if you cannot calm yourself, every small conflict grows.
+
+So **self-awareness and self-regulation** are the base of every relationship skill, exactly as in Goleman''s order.
+
+## The Johari window: what others see
+
+**Joseph Luft and Harrington Ingham** (1955) drew the **Johari window** (from their first names, Joe + Harry) to show how self-knowledge and trust grow in a relationship:
+
+| | Known to self | Not known to self |
+|---|---|---|
+| **Known to others** | **Open** area (both see it) | **Blind** area (others see, you do not) |
+| **Not known to others** | **Hidden** area (you keep it private) | **Unknown** area (nobody sees it yet) |
+
+Good relationships make the **open** area bigger in two ways: **self-disclosure** (sharing feelings shrinks the hidden area) and **feedback** (listening to how others see you shrinks the blind area). An EI-poor person has a large blind area: "I am not angry!", said loudly.
+
+## Listening: empathy, sympathy and the traps
+
+```definition
+**Empathy:** understanding and sharing another person''s feelings **from their point of view**: feeling **with** them.
+**Sympathy:** feeling **for** someone, such as pity or concern, from **your own** position.
+```
+
+Psychologists speak of three kinds of empathy: **cognitive** (I understand what you feel), **emotional** (I feel some of it with you) and **compassionate** (I am moved to help).
+
+**Non-defensive listening** means listening without preparing a counter-attack or a defence. Goleman calls **empathy** its most powerful form (AEGCL 2023 Q30): when you truly try to see the other person''s view, you stop defending yourself, and they feel heard. Appreciation and encouragement are good, but they come from your side, not from entering theirs.
+
+Common listening traps that **feel** kind but are **not** empathy:
+
+| Trap | Sounds like | Why it fails |
+|---|---|---|
+| **Comparing** | "I know exactly how you feel; the same happened to me..." | turns the talk to **yourself** |
+| **Fixing** | "Just do this and it''ll be fine." | skips the feeling and rushes to advice |
+| **Minimising** | "It''s not a big deal." | tells them their feeling is wrong |
+| **Judging** | "You shouldn''t feel that way." | makes them defend themselves |
+
+Empathic listening sounds like: "That sounds really unfair. You were counting on that transfer." It **names the feeling** and the reason, and lets them continue.
+
+```example Which reply is empathy?
+Your friend says: "I failed the interview again. I''m useless." Choose the most empathic reply: (A) "Don''t worry, you''ll get the next one." (B) "I failed three interviews before I got my job." (C) "You sound really discouraged after working so hard for this." (D) "You should have prepared more."
+:::given
+Four replies: reassurance, comparison, naming the feeling, judgement.
+:::find
+The reply that understands the feeling from his point of view.
+:::step Remove the traps
+(A) minimises, (B) compares, (D) judges.
+:::step Check (C)
+It names his feeling (discouraged) and its reason (hard work). He feels understood.
+:::answer
+**(C).** Reassurance can come later, once he feels heard.
+```
+
+## Saying what you feel: assertiveness
+
+There are three ways to express a need:
+
+| Style | Looks like | Result |
+|---|---|---|
+| **Passive** | stay quiet, give in, hint | resentment builds inside |
+| **Aggressive** | blame, shout, demand | the other person defends or attacks back |
+| **Assertive** | say your feeling and need **clearly and respectfully** | problem gets solved, respect stays |
+
+A simple assertive tool is the **"I" statement**: "**I feel** worried **when** you drive home late without calling, **because** I don''t know if you''re safe. **Could you** text me?" Compare "**You** never think about anyone!" The "you" sentence attacks the person; the "I" sentence describes your feeling and asks for an action.
+
+**Assertiveness** is a Bar-On subscale (intrapersonal). It is not aggression.
+
+## What destroys relationships: Gottman''s Four Horsemen
+
+**John Gottman**, after studying thousands of couples in his "love lab", could predict divorce with high accuracy from four ways of fighting. He called them the **Four Horsemen**:
+
+| Horseman | Means | Antidote |
+|---|---|---|
+| **Criticism** | attacking the person''s character ("You are so lazy") instead of the behaviour | complain gently with an "I" statement about the behaviour |
+| **Contempt** | mocking, eye-rolling, sneering: acting superior. Gottman''s **strongest predictor** of divorce | build a culture of appreciation and respect |
+| **Defensiveness** | making excuses, counter-blaming | accept responsibility for your part |
+| **Stonewalling** | shutting down, going silent, walking away | take a break to calm down (about 20 minutes), then come back |
+
+Notice that each antidote is an EI skill: self-regulation, empathy, honest self-awareness.
+
+Gottman also found that stable couples have about **five positive interactions for every negative one** during conflict (the **5:1 ratio**), and that they respond to each other''s small **"bids"** for attention ("Look at that bird!") instead of ignoring them.
+
+## Compatibility and EQ
+
+Two people can be compatible in different EQ areas:
+
+- **Self-awareness:** both can say what they feel and why.
+- **Self-management:** both can cool down before reacting.
+- **Social awareness:** both notice the other''s mood.
+- **Relationship management:** both can repair after a fight ("I''m sorry I shouted; can we try again?").
+
+When one partner is high in an area and the other low, friction appears there: the high-awareness partner feels lonely ("you never notice when I''m upset"). EQ can be developed, so such gaps can be worked on (lesson 9).
+
+## Charm, charisma and the ethics of EQ
+
+**Charm** (making people feel liked and at ease) and **charisma** (drawing and inspiring people) are partly **EQ skills**: reading what others feel and responding warmly. But EQ itself is **neutral**, like a knife. The same skill can be used to comfort or to **manipulate**.
+
+People high in the **Dark Triad** (narcissism, Machiavellianism, psychopathy; lesson 8) may read emotions well and use this to exploit others: flattery to get favours, guilt-tripping, **gaslighting** (making someone doubt their own memory). So in relationships we must ask not only "How well does this person read me?" but also "**Why** do they use that skill?" Good EQ in a relationship goes with **honest motives**, respect and **consent**.
+
+## When patterns make relationships hard
+
+Some personality patterns (lesson 6) show clearly in relationships:
+
+- **Borderline** pattern: intense fear of abandonment, idealising a partner then suddenly devaluing them, rapid mood swings: an example of **limited self-regulation**.
+- **Histrionic** pattern: constant need for attention, dramatic but shallow emotion, treating relationships as closer than they are.
+- **Dependent** pattern: clinging, cannot make decisions without the partner.
+- **Avoidant** pattern: wants closeness but avoids it for fear of rejection.
+
+Attachment research (**John Bowlby**, then Mary Ainsworth) adds that early bonds with caregivers shape our adult style: **secure**, **anxious**, **avoidant**. Secure attachment goes with higher EQ in relationships.
+
+## How the exam asks it
+
+```remember
+- Intrapersonal EQ (self-awareness, self-regard, self-regulation) is the base of relationships.
+- Johari window (Luft and Ingham): open, blind, hidden, unknown; grow the open area by disclosure and feedback.
+- Empathy = feeling **with**; sympathy = feeling **for**. Empathy is the most powerful form of **non-defensive listening**.
+- Comparing, fixing, minimising and judging are not empathy.
+- Assertive (clear and respectful) is not aggressive; use "I" statements.
+- Gottman''s Four Horsemen: criticism, **contempt** (worst), defensiveness, stonewalling; 5:1 positive to negative.
+- EQ is neutral: charm can serve manipulation (Dark Triad, gaslighting).
+- Borderline and histrionic patterns show limited self-regulation in relationships.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-ei-work'), 1, 'EI at work', '## Why EI matters at work
+
+A power company runs on people as much as on machines: shift teams at a substation, linemen on poles in the rain, engineers meeting angry consumers after a long outage, officers coordinating with contractors and seniors. Goleman''s 1998 study of competency models in many organisations found that, for jobs at all levels, **emotional competencies** mattered more than pure technical skill or IQ in separating **star performers** from average ones, and the gap was widest in **leadership** roles. This lesson covers the syllabus item **"EI in the workplace"**.
+
+## Hard skills, soft skills and competence
+
+```definition
+- **Hard skills:** technical, measurable skills that can be taught and tested: drawing a single-line diagram, relay setting, accounting, coding. They rely mainly on **IQ** and training.
+- **Soft skills:** people skills: communication, teamwork, empathy, conflict handling, leadership, adaptability. They rely much more on **emotional intelligence** (APGCL 2023 Q72).
+- **Competence:** the ability to do a job well: knowledge + skill + attitude, shown in action.
+```
+
+A common saying in HR: hard skills get you the interview; soft skills get you the job and the promotion. The logic: once everyone in a group is technically qualified (all passed the same exam), technical skill no longer separates people. What separates them is how they work **with** people.
+
+Goleman defined an **emotional competence** as "a learned capability based on emotional intelligence that results in outstanding performance at work". The word **learned** matters: competences are built on EI, and both can be developed.
+
+## The 360-degree rating
+
+```definition
+**360-degree rating (multi-rater feedback):** a rating of a person by **everyone around them** in the organisation: the boss above, colleagues beside, juniors below, sometimes customers outside, and the person themselves.
+```
+
+Why "360 degrees"? Because the feedback comes from **all directions**, a full circle (AEGCL 2023 Q43). It is not done "every day of the year" and does not have "360 components".
+
+Why use it for EI? Because self-report can be faked or blind (lesson 4). Your juniors know better than you whether you lose your temper. Goleman and Boyatzis''s **ESCI** and the **Genos** multi-rater form both use it.
+
+![A 360-degree rating gathers feedback from all around the person](fig:gs1-360)
+
+## Goleman''s six leadership styles
+
+In "Leadership That Gets Results" (Harvard Business Review, 2000) and *Primal Leadership* (2002), Goleman described six styles. Each uses different EI competences and suits a different situation.
+
+| Style | In one line | Works best when | EI it draws on | Effect on climate |
+|---|---|---|---|---|
+| **Visionary (authoritative)** | "Come with me." | a new direction is needed | self-confidence, empathy | most strongly **positive** |
+| **Coaching** | "Try this." | helping people grow | developing others, empathy | positive |
+| **Affiliative** | "People come first." | healing rifts, motivating in stress | empathy, building bonds | positive |
+| **Democratic** | "What do you think?" | building agreement, getting ideas | teamwork, communication | positive |
+| **Pacesetting** | "Do as I do, now." | a highly skilled team needs quick results | drive to achieve | often **negative** if overused |
+| **Commanding (coercive)** | "Do what I tell you." | a crisis, a turnaround | drive, self-control | **negative** if overused |
+
+Goleman''s point: the best leaders are not stuck in one style; they **switch** as the situation needs, which itself needs self-awareness and empathy.
+
+```example The right style in a crisis
+A major grid disturbance has blacked out half the district at midnight. Crews are confused and arguing about what to restore first. Which style should the shift-in-charge use for the next hour, and which style later when the team is upset about the night''s mistakes?
+:::given
+First: an emergency needing quick, clear orders. Later: hurt feelings and blame in the team.
+:::find
+A style for each moment.
+:::step During the emergency
+Clear, quick direction is needed: **commanding** works in a real crisis.
+:::step Afterwards
+People feel blamed and tired: **affiliative** (people first) heals the rift; then **coaching** to learn from mistakes.
+:::answer
+**Commanding** in the crisis, **affiliative** afterwards. Using commanding every day would kill morale.
+```
+
+## Social skill at its peak
+
+Goleman wrote: "If the test of social skill is the ability to calm distressing emotions in others, then handling someone at the peak of rage is perhaps the ultimate measure of mastery." This statement is **true** (AEGCL 2023 Q40). Why the "ultimate" test? Because an enraged person is in an amygdala hijack: logic does not reach them. You must first stay calm yourself (self-regulation), then show you understand (empathy), and only then lead them back to reason (social skill). All EI skills are needed at once.
+
+Goleman also notes that small acts like **remembering people''s names**, listening fully and smiling back are **empathy in action**: they tell the other person "you matter".
+
+## Emotional labour
+
+Sociologist **Arlie Hochschild** (*The Managed Heart*, 1983) noticed that flight attendants are paid not only to serve drinks but to **show cheerful emotions** whatever they feel. She called this **emotional labour**: managing your feelings and expressions as **part of the job**. Two ways to do it:
+
+- **Surface acting:** faking the expected emotion (a forced smile) while feeling something else. Over time it leads to stress and **burnout**.
+- **Deep acting:** trying to actually feel the expected emotion, for example by seeing the situation from the customer''s side. Less draining.
+
+**Burnout** (Christina Maslach) has three signs: **emotional exhaustion**, **depersonalisation** (cynicism, treating people as objects) and a feeling of **reduced accomplishment**. Higher EI protects against burnout, because people who understand and regulate their feelings cope with emotional labour better.
+
+```remember
+EI and **well-being** are positively linked (Zeidner and others): people with higher EI tend to report better mental health, life satisfaction and lower stress.
+```
+
+## Conflict at work
+
+The **Thomas-Kilmann** model gives five ways to handle conflict, based on how much you care about your own goal (assertiveness) and about the other''s (cooperativeness):
+
+| Style | Your goal | Their goal | Example |
+|---|---|---|---|
+| **Competing** | high | low | "We do it my way." |
+| **Accommodating** | low | high | "Fine, do it your way." |
+| **Avoiding** | low | low | "Let''s not discuss it." |
+| **Compromising** | medium | medium | "Let''s split the difference." |
+| **Collaborating** | high | high | "Let''s find a way that meets both our needs." |
+
+**Collaborating** needs the most EI: you must understand the other''s real need (empathy) and stay calm long enough to find a solution that works for both.
+
+## Toxic traits at work: the Dark Triad
+
+```definition
+**Dark Triad** (Delroy Paulhus and Kevin Williams, 2002): three socially harmful personality traits:
+- **Narcissism:** grandiose self-love, need for admiration, sense of entitlement.
+- **Machiavellianism** (after Niccolò Machiavelli, *The Prince*): cold **manipulation**, cynicism, "the end justifies the means".
+- **Psychopathy:** lack of empathy and guilt, impulsivity, thrill-seeking.
+```
+
+These traits can be **toxic** in the workplace: taking credit for others'' work, bullying, manipulation, unethical risks (AEGCL 2023 Q48). Adding **everyday sadism** (enjoying others'' pain) gives the **Dark Tetrad**.
+
+```watchout
+Gaslighting, manipulation and aggression are **behaviours**, not the names of the three traits. The Dark Triad is exactly **narcissism, Machiavellianism, psychopathy**.
+```
+
+A person high in the Dark Triad can still score high on some EI measures (reading others), which shows again that EI is a **skill** whose value depends on **motives** (lesson 7).
+
+## EI in teams
+
+Vanessa Druskat and Steven Wolff found that teams, like people, have **group emotional intelligence**: norms of trust, a sense of group identity, and belief in the team''s effectiveness. A team of individually bright people with poor group norms often performs worse than a team of average people who trust one another.
+
+## How the exam asks it
+
+```remember
+- Soft skills rely on **EI**; hard skills on IQ and training.
+- Emotional competence = a **learned** capability based on EI that gives outstanding work performance (Goleman).
+- **360-degree rating** = feedback from **all around** the person (boss, peers, juniors, customers).
+- Goleman''s six styles: visionary, coaching, affiliative, democratic (positive); pacesetting, commanding (negative if overused).
+- Calming someone at the peak of rage = the **ultimate test of social skill** (true).
+- Emotional labour (Hochschild): surface and deep acting; burnout (Maslach).
+- Dark Triad: **narcissism, Machiavellianism, psychopathy**; plus sadism = Dark Tetrad.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-ei-work') AND cs.slug = 'main'), 'gs1-360', '<svg xmlns="http://www.w3.org/2000/svg" width="760" viewBox="0 0 760 412">
+<rect x="310" y="172" width="140" height="56" rx="10" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.08" stroke-width="1.8"/>
+<text x="380.0" y="190.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">The person</text>
+<text x="380.0" y="210.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">also rates self</text>
+<rect x="320" y="26" width="120" height="48" rx="10" stroke="#8e4ec6" fill="#8e4ec6" fill-opacity="0.08" stroke-width="1.8"/>
+<text x="380.0" y="40.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="600">Boss</text>
+<text x="380.0" y="60.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">above</text>
+<line x1="380.0" y1="76.0" x2="380.0" y2="161.0" stroke="#8e4ec6" stroke-width="2.2"/><polygon points="380.0,170.0 375.9,161.0 384.1,161.0" fill="#8e4ec6"/>
+<rect x="320" y="326" width="120" height="48" rx="10" stroke="#1f9d55" fill="#1f9d55" fill-opacity="0.08" stroke-width="1.8"/>
+<text x="380.0" y="340.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">Juniors</text>
+<text x="380.0" y="360.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">below</text>
+<line x1="380.0" y1="324.0" x2="380.0" y2="239.0" stroke="#1f9d55" stroke-width="2.2"/><polygon points="380.0,230.0 384.1,239.0 375.9,239.0" fill="#1f9d55"/>
+<rect x="50" y="176" width="120" height="48" rx="10" stroke="#d9822b" fill="#d9822b" fill-opacity="0.08" stroke-width="1.8"/>
+<text x="110.0" y="190.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="600">Peers</text>
+<text x="110.0" y="210.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">beside</text>
+<line x1="172.0" y1="200.0" x2="299.0" y2="200.0" stroke="#d9822b" stroke-width="2.2"/><polygon points="308.0,200.0 299.0,204.1 299.0,195.9" fill="#d9822b"/>
+<rect x="590" y="176" width="120" height="48" rx="10" stroke="#d9822b" fill="#d9822b" fill-opacity="0.08" stroke-width="1.8"/>
+<text x="650.0" y="190.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="600">Peers</text>
+<text x="650.0" y="210.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">beside</text>
+<line x1="588.0" y1="200.0" x2="461.0" y2="200.0" stroke="#d9822b" stroke-width="2.2"/><polygon points="452.0,200.0 461.0,195.9 461.0,204.1" fill="#d9822b"/>
+<rect x="90" y="56" width="120" height="48" rx="10" stroke="#e5484d" fill="#e5484d" fill-opacity="0.08" stroke-width="1.8"/>
+<text x="150.0" y="70.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">Other teams</text>
+<text x="150.0" y="90.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">outside</text>
+<line x1="190.0" y1="106.0" x2="321.8" y2="166.3" stroke="#e5484d" stroke-width="2.2"/><polygon points="330.0,170.0 320.1,169.9 323.5,162.6" fill="#e5484d"/>
+<rect x="550" y="56" width="120" height="48" rx="10" stroke="#e5484d" fill="#e5484d" fill-opacity="0.08" stroke-width="1.8"/>
+<text x="610.0" y="70.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">Customers</text>
+<text x="610.0" y="90.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">outside</text>
+<line x1="570.0" y1="106.0" x2="438.2" y2="166.3" stroke="#e5484d" stroke-width="2.2"/><polygon points="430.0,170.0 436.5,162.6 439.9,169.9" fill="#e5484d"/>
+<text x="380.0" y="396.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">360-degree rating: feedback from every side of the person, not only from the boss</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-ei-improving'), 1, 'Improving your emotional intelligence', '## Can EI really be improved?
+
+Most EI writers say **yes**, and this is a favourite exam idea ("EI is learned; EQ can be developed and enhanced"). The logic comes from the brain:
+
+- The brain changes with practice: this is **neuroplasticity**. Each time you pause before reacting, the link between the prefrontal cortex (the "manager") and the amygdala (the "alarm") gets a little stronger, like a path in grass that becomes clearer the more it is walked.
+- Emotional habits were **learned** in childhood from parents, school and friends. What was learned can be **relearned**.
+- Bar-On found that EQ scores tend to **rise with age** up to middle life: experience teaches emotional skills.
+
+IQ, in contrast, is fairly stable after childhood, and personality changes only slowly. That is why Bradberry and Greaves say IQ and personality are mostly fixed, while EQ is the part of a person that can grow most.
+
+This lesson covers the syllabus item **"Improving your emotional intelligence"**.
+
+## Goleman''s three steps
+
+Goleman''s practical advice for building EI at work:
+
+1. **Assessment:** find out where you stand, ideally with a **360-degree** rating, because self-report is blind to your blind spots.
+2. **Pick the skill:** choose the one competence that most needs work (for example, listening without interrupting).
+3. **Practise with feedback:** practise it in real situations, many times, over months, with someone who tells you how you did.
+
+Why months? Because emotional habits live in the limbic brain, which learns by **repetition and motivation**, not by reading. A one-day lecture changes knowledge (neocortex) but rarely changes behaviour. Goleman warned that much company EI training fails for this reason.
+
+## Boyatzis''s intentional change theory
+
+**Richard Boyatzis** explained lasting change as five "discoveries":
+
+1. **The ideal self:** who do I want to be? (a vision that motivates)
+2. **The real self:** who am I now? (strengths and gaps, from honest feedback)
+3. **A learning agenda:** a plan to build on strengths and close gaps
+4. **Experimenting and practising** the new behaviour until it becomes natural
+5. **Trusting relationships** that support each step (coaches, mentors, friends)
+
+The key insight: change starts from a positive **dream**, not from a list of faults. People keep working on what excites them.
+
+## Skills by area
+
+Here are the main ways to build each part of EI. Notice they follow Goleman''s four domains.
+
+### 1. Self-awareness
+
+- **Name the emotion precisely.** "I feel bad" is vague; "I feel embarrassed and a little jealous" is precise. Research on **affect labelling** shows that simply **putting a feeling into words** calms the amygdala: "**name it to tame it**". Building a large emotion vocabulary helps.
+- **Notice the body.** Tight jaw, hot face, fast heart are early signs of anger. Catching them early gives you time.
+- **Keep a journal.** Write what happened, what you felt and what you did. Patterns appear ("I always snap on Monday mornings after the review").
+- **Ask for feedback.** Shrink the blind area of the Johari window (lesson 7).
+
+### 2. Self-management
+
+- **Pause before reacting.** An amygdala hijack peaks fast. Wait a few seconds, breathe slowly, or count to ten before you answer. Slow breathing activates the **parasympathetic** ("rest and digest") system, the opposite of fight-or-flight.
+- **The STOP method:** **S**top, **T**ake a breath, **O**bserve what you feel and think, **P**roceed with a choice.
+- **Reframe** (lesson 1): change the belief (B) to change the consequence (C). "My boss is attacking me" becomes "My boss is under pressure from the head office".
+- **Delay gratification.** In **Walter Mischel''s marshmallow test** (Stanford, around 1970), young children could eat one marshmallow now or wait and get two. Children who could wait used tricks like looking away or singing. Goleman used this to show that **impulse control** is a learnable EI skill linked to later success.
+- **Mindfulness.** Paying calm attention to the present moment without judging it. **Jon Kabat-Zinn''s** mindfulness-based stress reduction (MBSR) is the best-known programme. It trains you to observe a feeling instead of being swept away by it.
+
+### 3. Social awareness
+
+- **Listen to understand, not to reply.** Avoid the traps of comparing, fixing, minimising and judging (lesson 7).
+- **Read non-verbal signals:** face, posture, tone, what is *not* said.
+- **Take the other''s view:** before a hard conversation, write down how the situation looks from their side.
+
+### 4. Relationship management
+
+- Use **"I" statements** and assertive (not aggressive) language.
+- **Repair quickly** after a conflict: "I spoke harshly; I''m sorry. Can we try again?"
+- **Give specific, timely praise** and feedback.
+- Practise **collaborating** in conflict (lesson 8).
+
+### Motivation and flow
+
+**Mihaly Csikszentmihalyi** described **flow**: the state of being fully absorbed in a task, when the challenge matches your skill. Goleman saw flow as "emotional intelligence at its best": emotions are not just controlled but fully channelled into the task. Choosing tasks slightly above your current skill, with clear goals, makes flow more likely.
+
+## EI in schools: social and emotional learning
+
+**Social and emotional learning (SEL)** teaches EI skills in schools. The US organisation **CASEL** (Collaborative for Academic, Social, and Emotional Learning, co-founded in 1994 with Goleman''s support) lists **five core competencies**: **self-awareness, self-management, social awareness, relationship skills, responsible decision-making**. In India, the **Happiness Curriculum** of Delhi government schools (2018) and NEP 2020''s focus on socio-emotional learning follow the same idea.
+
+## Worked situation questions
+
+```example The irritating colleague
+Every time Nirmali presents in a meeting, her colleague Bikash interrupts. She feels her face heat up and wants to snap at him. What is the most emotionally intelligent action?
+:::given
+Rising anger (body signs), urge to snap, a repeating pattern.
+:::find
+The response with the best EI.
+:::step In the moment
+Notice the body signs (self-awareness), take a breath and finish her point calmly (self-management).
+:::step After the meeting
+Speak to Bikash privately with an "I" statement: "I feel I lose my flow when I''m interrupted. Could you hold your questions till I finish?" (relationship management).
+:::answer
+**Pause and stay calm in the meeting, then raise it privately and assertively.** Snapping in public (aggressive) and saying nothing for months (passive) are both weak options.
+```
+
+```example A failed exam
+Dipankar fails the APSC prelims by two marks and decides "I''m just not good enough; I''ll never pass." Which EI technique helps most, and what would it sound like?
+:::given
+An event (failed by two marks) and a harsh belief ("never").
+:::find
+A technique and an example of it.
+:::step Spot the problem
+The belief, not the event, is causing despair (Ellis''s ABC).
+:::step Apply reframing
+"I came within two marks. My preparation works; I need to fix the weak sections."
+:::answer
+**Cognitive reframing** (with resilience, Stoltz''s adversity quotient). He keeps the same event but changes its meaning.
+```
+
+```example Choosing the training plan
+A company wants to raise its engineers'' EI. Option P: one-day lecture on EI theory for everyone. Option Q: a 360-degree assessment, then each engineer picks one skill and practises it for three months with a coach. Which works better, and why?
+:::given
+P changes knowledge in a day. Q follows assessment, one skill, practice and feedback.
+:::find
+The better plan with the reason.
+:::step Recall how emotional habits change
+By repetition, motivation and feedback over time (Goleman, Boyatzis).
+:::answer
+**Option Q.** It follows Goleman''s three steps; a lecture alone rarely changes emotional behaviour.
+```
+
+## How the exam asks it
+
+```remember
+- EI can be learned: **neuroplasticity**; EQ rises with age (Bar-On).
+- Goleman''s steps: **assessment**, pick one skill, **practice with feedback** over months.
+- Boyatzis: ideal self, real self, learning agenda, practice, supportive relationships.
+- Name it to tame it (affect labelling); pause and breathe; STOP; reframing; journaling; mindfulness (Kabat-Zinn).
+- Marshmallow test (Mischel): delay of gratification, impulse control.
+- Flow (Csikszentmihalyi): EI at its best.
+- SEL and CASEL''s five competencies: self-awareness, self-management, social awareness, relationship skills, responsible decision-making.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-ei-chapter-summary'), 1, 'Short revision: emotional intelligence', '## Short revision: emotional intelligence in one page
+
+Read the lessons first; this page is for the last days before the exam.
+
+### Emotions and the brain
+
+| Idea | Remember |
+|---|---|
+| Mood | low intensity, long, no clear cause (emotion = strong, short, clear cause) |
+| Basic emotions | Ekman 6 (faces); Plutchik 8 (wheel) |
+| Theories | James–Lange body first; Cannon–Bard together (thalamus); Schachter–Singer arousal + label; Lazarus appraisal |
+| Triune brain | **Paul MacLean**: reptilian, limbic (emotional), neocortex |
+| Limbic core | **amygdala** (emotional flavour, alarm) + **hippocampus** (dry facts) |
+| Amygdala hijack | Goleman''s term; LeDoux''s low road; strong + sudden + regret |
+| Homeostasis | steady **internal body environment** (Cannon) |
+| Threat responses | fight, flight (Cannon), freeze, **fawn** |
+| Selye GAS | alarm, resistance, exhaustion; eustress and distress |
+| Emotional mind | **categorical** (black and white) thinking |
+| Reframing | new view of the same event; ABC model (Ellis) |
+| AQ | adversity quotient, resilience, **Stoltz** (CORE) |
+| Quotient | an **amount** |
+
+### Models of EI
+
+| Model | People | EI is | Test |
+|---|---|---|---|
+| Ability | Mayer, Salovey, Caruso | mental ability; 4 branches: perceive, use, understand, **manage** | **MSCEIT**: right and wrong answers |
+| Trait | **Petrides** | emotional self-perceptions in personality | TEIQue (self-report) |
+| Mixed | **Goleman**, **Bar-On** | abilities + **personality traits** | ESCI (360), EQ-i |
+| Genos | **Palmer, Stough** (Swinburne) | **workplace** behaviour | Genos EI, 70 items |
+
+- EI: Salovey and Mayer **1990**; Goleman **1995**; Goleman: EI is the **sine qua non** of leadership; EI is **multifactorial** and **learned** (Glossop and Mitchell; Bar-On).
+- Goleman: self-awareness, self-regulation, motivation, empathy, social skills; 4 domains.
+- Bar-On (coined EQ): **intrapersonal, interpersonal, stress management, adaptability, general mood**.
+- Genos: authenticity, self-management, **positive influence**, self-awareness, awareness of others, emotional reasoning.
+- Cooper and Sawaf: **literacy, fitness, depth, alchemy**. Bradberry and Greaves: IQ + EQ + **personality**.
+
+### Measures and criticism
+
+- Reliable = consistent; valid = measures what it claims. **Reliable but not valid is possible.**
+- EI is measured by ability tests, self-report, 360-degree ratings; **not projective tests**.
+- Criticisms: faking, poor self-knowledge, knowledge not behaviour, conformity in consensus scoring, overlap with Big Five, little extra prediction, misuse in hiring; Locke: not an intelligence.
+
+### Intelligence and personality
+
+- IQ = MA ÷ CA × 100; fluid falls, crystallised rises (Cattell).
+- **Hot intelligence** = information about **emotional well-being** (Mayer).
+- Gardner, *Frames of Mind*: dancer = **bodily-kinesthetic**.
+- Big Five = **OCEAN**.
+
+### Disorders
+
+- DSM: **American Psychiatric Association**; latest **DSM-5-TR** (2022); WHO: ICD-11.
+- Disorder may or may not cause disability: **true**.
+- Neurodevelopmental: intellectual disability, ASD, ADHD.
+- ASD: repetitive movements, lining up toys, echolalia; **spectrum = varied presentation and severity**; not the same as intellectual disability.
+- Clusters: A odd, B dramatic, **C anxious and fearful**. Borderline: instability, fear of rejection, self-damage, emptiness.
+- **Schizophrenia** is not a personality disorder. Multiple personality = **DID**.
+
+### Relationships, work, improving
+
+- **Empathy** = feeling with; the most powerful **non-defensive listening**. Sympathy = feeling for.
+- Gottman: criticism, **contempt**, defensiveness, stonewalling.
+- **Soft skills** rely on EI. **360-degree** = feedback from all around.
+- Calming someone at the peak of rage = ultimate test of social skill: **true**.
+- Goleman''s six styles: visionary, coaching, affiliative, democratic, pacesetting, commanding.
+- **Dark Triad**: narcissism, Machiavellianism, psychopathy.
+- Improving EI: assessment, one skill, practice with feedback; name it to tame it; pause; reframe; mindfulness.
+
+```watchout
+APSC''s provisional key differs from the portal on two questions: APGCL 2023 **Q55** (Bar-On domains: portal keeps the five composite scales, key says the intrapersonal subscales) and **Q71** (reliable but not valid: portal keeps "correct", key says "incorrect"). Learn the reasoning, and know both answers.
+```
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-en-agreement-tense'), 1, 'Subject-verb agreement and tenses', '## How APSC tests grammar
 
@@ -12540,7 +13973,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-brain');
   SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-models';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-trait-mixed';
   SELECT id INTO qid FROM question WHERE content_key = 'apgcl-gs-2023-52';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -12572,9 +14005,9 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'learned behaviour', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-models');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-trait-mixed');
   SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-models';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-trait-mixed';
   SELECT id INTO qid FROM question WHERE content_key = 'apgcl-gs-2023-53';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -12606,7 +14039,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'The Graham model of EI', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-models');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-trait-mixed');
   SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-brain';
   SELECT id INTO qid FROM question WHERE content_key = 'apgcl-gs-2023-54';
@@ -12646,7 +14079,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-brain');
   SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-models';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-trait-mixed';
   SELECT id INTO qid FROM question WHERE content_key = 'apgcl-gs-2023-55';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -12682,7 +14115,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Intra-personal, stress tolerance, assertiveness, optimism and empathy', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-models');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-trait-mixed');
   SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-models';
   SELECT id INTO qid FROM question WHERE content_key = 'apgcl-gs-2023-56';
@@ -13058,7 +14491,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-intelligence');
   SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-models';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-trait-mixed';
   SELECT id INTO qid FROM question WHERE content_key = 'apgcl-gs-2023-67';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -13090,7 +14523,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'All of the above are incorrect', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-models');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-trait-mixed');
   SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-disorders';
   SELECT id INTO qid FROM question WHERE content_key = 'apgcl-gs-2023-68';
@@ -13160,7 +14593,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-disorders');
   SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-intelligence';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-criticism';
   SELECT id INTO qid FROM question WHERE content_key = 'apgcl-gs-2023-71';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -13196,7 +14629,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'dependent on the variable', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-intelligence');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-criticism');
   SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-work';
   SELECT id INTO qid FROM question WHERE content_key = 'apgcl-gs-2023-72';
@@ -13334,7 +14767,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-brain');
   SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-work';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-relationships';
   SELECT id INTO qid FROM question WHERE content_key = 'aegcl-gs-2023-30';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -13366,7 +14799,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'None of the above', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-work');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-relationships');
   SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-brain';
   SELECT id INTO qid FROM question WHERE content_key = 'aegcl-gs-2023-31';
@@ -13504,7 +14937,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-brain');
   SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-models';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-trait-mixed';
   SELECT id INTO qid FROM question WHERE content_key = 'aegcl-gs-2023-35';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -13516,15 +14949,19 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Three of the following are the core competencies as put forward by the Genos model of emotional intelligence. Identify the correct one.', 'Three of the following are the core competencies as put forward by the Genos model of emotional intelligence. Identify the correct one.
-', '**Idea:** Genos competencies include **authenticity, self-management, positive influence** (with self-awareness, awareness of others, emotional reasoning, inspiring performance).
+', '**Idea:** The Genos model has six competencies: emotional self-awareness, awareness of others, **authenticity**, emotional reasoning, **self-management** and **positive influence** (called inspiring performance in the leadership version).
 
-**Also remember:** Genos = the workplace EI model.
+**Trap:** empathy, optimism, resilience and listening sound like EI words, but they are not Genos competency names.
+
+**Also remember:** Genos (Palmer and Stough, Swinburne University) = the workplace EI model.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-gs-2023-35', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Three of the following are the core competencies as put forward by the Genos model of emotional intelligence. Identify the correct one.'), stem_md = 'Three of the following are the core competencies as put forward by the Genos model of emotional intelligence. Identify the correct one.
-', solution_md = '**Idea:** Genos competencies include **authenticity, self-management, positive influence** (with self-awareness, awareness of others, emotional reasoning, inspiring performance).
+', solution_md = '**Idea:** The Genos model has six competencies: emotional self-awareness, awareness of others, **authenticity**, emotional reasoning, **self-management** and **positive influence** (called inspiring performance in the leadership version).
 
-**Also remember:** Genos = the workplace EI model.
+**Trap:** empathy, optimism, resilience and listening sound like EI words, but they are not Genos competency names.
+
+**Also remember:** Genos (Palmer and Stough, Swinburne University) = the workplace EI model.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-gs-2023-35', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCLGS-2023'), '35', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -13536,9 +14973,9 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Effective listening, open mindedness and wisdom', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-models');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-trait-mixed');
   SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-intelligence';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-criticism';
   SELECT id INTO qid FROM question WHERE content_key = 'aegcl-gs-2023-36';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -13570,7 +15007,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Depends on the assessor', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-intelligence');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-criticism');
   SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-disorders';
   SELECT id INTO qid FROM question WHERE content_key = 'aegcl-gs-2023-37';
@@ -13644,7 +15081,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-disorders');
   SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-models';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-trait-mixed';
   SELECT id INTO qid FROM question WHERE content_key = 'aegcl-gs-2023-39';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -13676,7 +15113,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Problem solving', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-models');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-trait-mixed');
   SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-work';
   SELECT id INTO qid FROM question WHERE content_key = 'aegcl-gs-2023-40';
@@ -13712,7 +15149,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-work');
   SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-models';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-trait-mixed';
   SELECT id INTO qid FROM question WHERE content_key = 'aegcl-gs-2023-41';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -13748,7 +15185,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Reuven Bar-On', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-models');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-trait-mixed');
   SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-disorders';
   SELECT id INTO qid FROM question WHERE content_key = 'aegcl-gs-2023-42';
@@ -13920,7 +15357,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-work');
   SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-models';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-trait-mixed';
   SELECT id INTO qid FROM question WHERE content_key = 'aegcl-gs-2023-49';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -13952,7 +15389,1935 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'emotional alchemy, emotional hardiness, emotional fitness and emotional depth', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-trait-mixed');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-brain';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsei-p-001';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Paul Ekman''s cross-cultural study of facial expressions identified how many basic emotions?', 'Paul Ekman''s cross-cultural study of facial expressions identified how many basic emotions?
+', '**Idea:** Ekman found **six** basic emotions recognised from faces everywhere: happiness, sadness, fear, anger, surprise, disgust.
+
+**Trap:** **Eight** is Plutchik''s wheel of primary emotions.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-001', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Paul Ekman''s cross-cultural study of facial expressions identified how many basic emotions?'), stem_md = 'Paul Ekman''s cross-cultural study of facial expressions identified how many basic emotions?
+', solution_md = '**Idea:** Ekman found **six** basic emotions recognised from faces everywhere: happiness, sadness, fear, anger, surprise, disgust.
+
+**Trap:** **Eight** is Plutchik''s wheel of primary emotions.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-001', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Four', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Six', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Eight', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Ten', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-brain');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-brain';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsei-p-002';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', '"We feel afraid because we tremble." This view belongs to the', '"We feel afraid because we tremble." This view belongs to the
+', '**Idea:** James–Lange: the **body reacts first**, and the feeling is our noticing of that body change.
+
+**Also remember:** Cannon–Bard: body and feeling at the same time; Schachter–Singer: arousal plus a label.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-002', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), '"We feel afraid because we tremble." This view belongs to the'), stem_md = '"We feel afraid because we tremble." This view belongs to the
+', solution_md = '**Idea:** James–Lange: the **body reacts first**, and the feeling is our noticing of that body change.
+
+**Also remember:** Cannon–Bard: body and feeling at the same time; Schachter–Singer: arousal plus a label.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-002', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Cannon–Bard theory', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'James–Lange theory', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Schachter–Singer theory', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Lazarus appraisal theory', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-brain');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-brain';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsei-p-003';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'According to the Cannon–Bard theory, which brain part sends signals to the body and the cortex at the same time?', 'According to the Cannon–Bard theory, which brain part sends signals to the body and the cortex at the same time?
+', '**Idea:** Cannon and Bard said the **thalamus** relays the signal to the body and to the cortex together, so body change and feeling happen at once.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-003', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'According to the Cannon–Bard theory, which brain part sends signals to the body and the cortex at the same time?'), stem_md = 'According to the Cannon–Bard theory, which brain part sends signals to the body and the cortex at the same time?
+', solution_md = '**Idea:** Cannon and Bard said the **thalamus** relays the signal to the body and to the cortex together, so body change and feeling happen at once.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-003', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Amygdala', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Hippocampus', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Thalamus', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Cerebellum', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-brain');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-brain';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsei-p-004';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'In LeDoux''s account of the amygdala hijack, the "low road" is the direct path from the', 'In LeDoux''s account of the amygdala hijack, the "low road" is the direct path from the
+', '**Idea:** The low road goes **thalamus to amygdala** directly: fast but rough. The high road goes through the neocortex: slow but careful.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsei-p-004', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In LeDoux''s account of the amygdala hijack, the "low road" is the direct path from the'), stem_md = 'In LeDoux''s account of the amygdala hijack, the "low road" is the direct path from the
+', solution_md = '**Idea:** The low road goes **thalamus to amygdala** directly: fast but rough. The high road goes through the neocortex: slow but careful.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsei-p-004', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'thalamus to the amygdala', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'neocortex to the amygdala', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'amygdala to the hippocampus', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'hippocampus to the neocortex', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-brain');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-brain';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsei-p-005';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Which part of the brain acts like a "manager" that can calm an emotional alarm before we act?', 'Which part of the brain acts like a "manager" that can calm an emotional alarm before we act?
+', '**Idea:** The **prefrontal cortex** (behind the forehead) can check and calm the amygdala''s alarm; self-regulation gives it time to act.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-005', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which part of the brain acts like a "manager" that can calm an emotional alarm before we act?'), stem_md = 'Which part of the brain acts like a "manager" that can calm an emotional alarm before we act?
+', solution_md = '**Idea:** The **prefrontal cortex** (behind the forehead) can check and calm the amygdala''s alarm; self-regulation gives it time to act.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-005', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Brainstem', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Prefrontal cortex', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Pineal gland', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Medulla', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-brain');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-brain';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsei-p-006';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Hans Selye''s General Adaptation Syndrome has three stages in the order', 'Hans Selye''s General Adaptation Syndrome has three stages in the order
+', '**Idea:** Under long stress the body goes through **alarm** (fight-or-flight), **resistance** (coping on high alert) and **exhaustion** (reserves run out).
+
+**Also remember:** Selye also coined eustress (good stress) and distress (bad stress).
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-006', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Hans Selye''s General Adaptation Syndrome has three stages in the order'), stem_md = 'Hans Selye''s General Adaptation Syndrome has three stages in the order
+', solution_md = '**Idea:** Under long stress the body goes through **alarm** (fight-or-flight), **resistance** (coping on high alert) and **exhaustion** (reserves run out).
+
+**Also remember:** Selye also coined eustress (good stress) and distress (bad stress).
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-006', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'resistance, alarm, exhaustion', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'alarm, resistance, exhaustion', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'alarm, exhaustion, resistance', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'exhaustion, alarm, resistance', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-brain');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-brain';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsei-p-007';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'In Albert Ellis''s ABC model, what directly causes the emotional consequence (C)?', 'In Albert Ellis''s ABC model, what directly causes the emotional consequence (C)?
+', '**Idea:** Ellis: it is the **belief** (B) about the event, not the event itself, that causes the emotion. Change B and C changes; this is the basis of reframing.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsei-p-007', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In Albert Ellis''s ABC model, what directly causes the emotional consequence (C)?'), stem_md = 'In Albert Ellis''s ABC model, what directly causes the emotional consequence (C)?
+', solution_md = '**Idea:** Ellis: it is the **belief** (B) about the event, not the event itself, that causes the emotion. Change B and C changes; this is the basis of reframing.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsei-p-007', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'The activating event (A)', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'The belief about the event (B)', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'The behaviour of others', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'The body''s arousal', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-brain');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-brain';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsei-p-008';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'A smoker who knows smoking causes cancer feels uneasy every time he lights a cigarette. This discomfort is called', 'A smoker who knows smoking causes cancer feels uneasy every time he lights a cigarette. This discomfort is called
+', '**Idea:** **Cognitive dissonance** (Festinger) is the discomfort of holding two clashing beliefs, or acting against what you believe.
+
+**Trap:** Reframing is choosing a new view of an event; it removes discomfort rather than describing it.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-008', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A smoker who knows smoking causes cancer feels uneasy every time he lights a cigarette. This discomfort is called'), stem_md = 'A smoker who knows smoking causes cancer feels uneasy every time he lights a cigarette. This discomfort is called
+', solution_md = '**Idea:** **Cognitive dissonance** (Festinger) is the discomfort of holding two clashing beliefs, or acting against what you believe.
+
+**Trap:** Reframing is choosing a new view of an event; it removes discomfort rather than describing it.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-008', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'cognitive reframing', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'cognitive dissonance', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'categorical thinking', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'rationalisation', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-brain');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-brain';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsei-p-009';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Paul Stoltz''s adversity quotient is built on four dimensions known by the letters', 'Paul Stoltz''s adversity quotient is built on four dimensions known by the letters
+', '**Idea:** Stoltz''s AQ: **C**ontrol, **O**wnership, **R**each, **E**ndurance.
+
+**Also remember:** OCEAN = Big Five; STOP = a calming method; ABC = Ellis''s model.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-009', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Paul Stoltz''s adversity quotient is built on four dimensions known by the letters'), stem_md = 'Paul Stoltz''s adversity quotient is built on four dimensions known by the letters
+', solution_md = '**Idea:** Stoltz''s AQ: **C**ontrol, **O**wnership, **R**each, **E**ndurance.
+
+**Also remember:** OCEAN = Big Five; STOP = a calming method; ABC = Ellis''s model.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-009', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'CORE', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'OCEAN', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'STOP', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'ABC', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-brain');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-models';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsei-p-010';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The first scientific definition and model of emotional intelligence was given in 1990 by', 'The first scientific definition and model of emotional intelligence was given in 1990 by
+', '**Idea:** **Salovey and Mayer (1990)** defined EI scientifically. Goleman made it popular in **1995**.
+
+**Trap:** Goleman is the famous name, but he came after them.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-010', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The first scientific definition and model of emotional intelligence was given in 1990 by'), stem_md = 'The first scientific definition and model of emotional intelligence was given in 1990 by
+', solution_md = '**Idea:** **Salovey and Mayer (1990)** defined EI scientifically. Goleman made it popular in **1995**.
+
+**Trap:** Goleman is the famous name, but he came after them.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-010', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Daniel Goleman', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Peter Salovey and John Mayer', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Reuven Bar-On', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Howard Gardner', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-models');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-models';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsei-p-011';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The term EQ (emotional quotient) was coined by', 'The term EQ (emotional quotient) was coined by
+', '**Idea:** **Reuven Bar-On** coined EQ (1988) and built the EQ-i test.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-011', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The term EQ (emotional quotient) was coined by'), stem_md = 'The term EQ (emotional quotient) was coined by
+', solution_md = '**Idea:** **Reuven Bar-On** coined EQ (1988) and built the EQ-i test.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-011', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Reuven Bar-On', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Daniel Goleman', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Edward Thorndike', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'K. V. Petrides', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-models');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-models';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsei-p-012';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Edward Thorndike''s 1920 idea that is an early root of emotional intelligence is', 'Edward Thorndike''s 1920 idea that is an early root of emotional intelligence is
+', '**Idea:** Thorndike described **social intelligence**: the ability to understand and manage people.
+
+**Also remember:** Multiple intelligences = Gardner (1983); g = Spearman.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-012', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Edward Thorndike''s 1920 idea that is an early root of emotional intelligence is'), stem_md = 'Edward Thorndike''s 1920 idea that is an early root of emotional intelligence is
+', solution_md = '**Idea:** Thorndike described **social intelligence**: the ability to understand and manage people.
+
+**Also remember:** Multiple intelligences = Gardner (1983); g = Spearman.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-012', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'multiple intelligences', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'social intelligence', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'fluid intelligence', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'general intelligence (g)', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-models');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-models';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsei-p-013';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Which branch is the highest (most advanced) in Mayer and Salovey''s four-branch ability model?', 'Which branch is the highest (most advanced) in Mayer and Salovey''s four-branch ability model?
+', '**Idea:** **Managing emotions** is the top branch, because it needs perceiving, using and understanding beneath it.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-013', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which branch is the highest (most advanced) in Mayer and Salovey''s four-branch ability model?'), stem_md = 'Which branch is the highest (most advanced) in Mayer and Salovey''s four-branch ability model?
+', solution_md = '**Idea:** **Managing emotions** is the top branch, because it needs perceiving, using and understanding beneath it.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-013', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Perceiving emotions', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Using emotions to facilitate thought', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Understanding emotions', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Managing emotions', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-models');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-models';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsei-p-014';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'In the MSCEIT, comparing a test-taker''s answers with those of a large worldwide sample is called', 'In the MSCEIT, comparing a test-taker''s answers with those of a large worldwide sample is called
+', '**Idea:** **Consensus scoring** marks an answer correct to the extent that most people gave it. Expert scoring compares with emotion researchers.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsei-p-014', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In the MSCEIT, comparing a test-taker''s answers with those of a large worldwide sample is called'), stem_md = 'In the MSCEIT, comparing a test-taker''s answers with those of a large worldwide sample is called
+', solution_md = '**Idea:** **Consensus scoring** marks an answer correct to the extent that most people gave it. Expert scoring compares with emotion researchers.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsei-p-014', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'expert scoring', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'consensus scoring', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'self-report scoring', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '360-degree scoring', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-models');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-models';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsei-p-015';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'How many branches does the Mayer–Salovey ability model of EI have?', 'How many branches does the Mayer–Salovey ability model of EI have?
+', '**Idea:** Four branches: **perceiving, using, understanding, managing** emotions.
+
+**Trap:** Five = Goleman''s components or Bar-On''s composites; fifteen = TEIQue facets or EQ-i subscales.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-015', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'How many branches does the Mayer–Salovey ability model of EI have?'), stem_md = 'How many branches does the Mayer–Salovey ability model of EI have?
+', solution_md = '**Idea:** Four branches: **perceiving, using, understanding, managing** emotions.
+
+**Trap:** Five = Goleman''s components or Bar-On''s composites; fifteen = TEIQue facets or EQ-i subscales.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-015', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Three', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Four', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Five', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Fifteen', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-models');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-models';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsei-p-016';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Noticing that a colleague''s smile is forced belongs to which branch of the ability model?', 'Noticing that a colleague''s smile is forced belongs to which branch of the ability model?
+', '**Idea:** Reading an emotion in a face is **perceiving** emotions, the base branch.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-016', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Noticing that a colleague''s smile is forced belongs to which branch of the ability model?'), stem_md = 'Noticing that a colleague''s smile is forced belongs to which branch of the ability model?
+', solution_md = '**Idea:** Reading an emotion in a face is **perceiving** emotions, the base branch.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-016', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Perceiving emotions', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Using emotions', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Understanding emotions', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Managing emotions', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-models');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-trait-mixed';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsei-p-017';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The trait model of emotional intelligence was proposed by', 'The trait model of emotional intelligence was proposed by
+', '**Idea:** **Petrides** proposed trait EI: emotional self-perceptions at the lower levels of personality, measured by the TEIQue.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-017', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The trait model of emotional intelligence was proposed by'), stem_md = 'The trait model of emotional intelligence was proposed by
+', solution_md = '**Idea:** **Petrides** proposed trait EI: emotional self-perceptions at the lower levels of personality, measured by the TEIQue.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-017', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'John Mayer', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'K. V. Petrides', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Daniel Goleman', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Con Stough', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-trait-mixed');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-trait-mixed';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsei-p-018';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Trait EI is also called', 'Trait EI is also called
+', '**Idea:** Petrides called it **trait emotional self-efficacy**: your belief in your own emotional abilities.
+
+**Also remember:** Literacy and alchemy are Cooper and Sawaf''s cornerstones; emotional labour is Hochschild''s idea.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsei-p-018', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Trait EI is also called'), stem_md = 'Trait EI is also called
+', solution_md = '**Idea:** Petrides called it **trait emotional self-efficacy**: your belief in your own emotional abilities.
+
+**Also remember:** Literacy and alchemy are Cooper and Sawaf''s cornerstones; emotional labour is Hochschild''s idea.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsei-p-018', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'emotional self-efficacy', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'emotional alchemy', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'emotional labour', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'emotional literacy', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-trait-mixed');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-trait-mixed';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsei-p-019';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Which of these is the test of the trait model of EI?', 'Which of these is the test of the trait model of EI?
+', '**Idea:** The **Trait Emotional Intelligence Questionnaire (TEIQue)** is a self-report test with 15 facets and 4 factors.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-019', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of these is the test of the trait model of EI?'), stem_md = 'Which of these is the test of the trait model of EI?
+', solution_md = '**Idea:** The **Trait Emotional Intelligence Questionnaire (TEIQue)** is a self-report test with 15 facets and 4 factors.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-019', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'MSCEIT', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'TEIQue', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'ESCI', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Rorschach test', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-trait-mixed');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-trait-mixed';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsei-p-020';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The four factors of the TEIQue are', 'The four factors of the TEIQue are
+', '**Idea:** TEIQue factors: **well-being, self-control, emotionality, sociability**.
+
+**Trap:** Option B is the ability model, C is Cooper and Sawaf, D is Goleman''s four domains.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsei-p-020', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The four factors of the TEIQue are'), stem_md = 'The four factors of the TEIQue are
+', solution_md = '**Idea:** TEIQue factors: **well-being, self-control, emotionality, sociability**.
+
+**Trap:** Option B is the ability model, C is Cooper and Sawaf, D is Goleman''s four domains.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsei-p-020', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'well-being, self-control, emotionality, sociability', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'perceiving, using, understanding, managing', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'literacy, fitness, depth, alchemy', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'self-awareness, self-management, social awareness, relationship management', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-trait-mixed');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-trait-mixed';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsei-p-021';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Which is NOT one of Goleman''s five components of emotional intelligence?', 'Which is NOT one of Goleman''s five components of emotional intelligence?
+', '**Idea:** Goleman''s five: self-awareness, self-regulation, motivation, empathy, social skills. **Stress tolerance** is a Bar-On subscale.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-021', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which is NOT one of Goleman''s five components of emotional intelligence?'), stem_md = 'Which is NOT one of Goleman''s five components of emotional intelligence?
+', solution_md = '**Idea:** Goleman''s five: self-awareness, self-regulation, motivation, empathy, social skills. **Stress tolerance** is a Bar-On subscale.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-021', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Self-awareness', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Motivation', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Empathy', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Stress tolerance', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-trait-mixed');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-trait-mixed';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsei-p-022';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'In Bar-On''s EQ-i, "reality testing, flexibility and problem solving" are subscales of the composite scale', 'In Bar-On''s EQ-i, "reality testing, flexibility and problem solving" are subscales of the composite scale
+', '**Idea:** The **adaptability** composite has reality testing, flexibility and problem solving.
+
+**Also remember:** Stress management = stress tolerance, impulse control; general mood = optimism, happiness.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsei-p-022', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In Bar-On''s EQ-i, "reality testing, flexibility and problem solving" are subscales of the composite scale'), stem_md = 'In Bar-On''s EQ-i, "reality testing, flexibility and problem solving" are subscales of the composite scale
+', solution_md = '**Idea:** The **adaptability** composite has reality testing, flexibility and problem solving.
+
+**Also remember:** Stress management = stress tolerance, impulse control; general mood = optimism, happiness.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsei-p-022', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'intrapersonal', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'adaptability', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'stress management', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'general mood', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-trait-mixed');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-trait-mixed';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsei-p-023';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Optimism and happiness are the subscales of which Bar-On composite?', 'Optimism and happiness are the subscales of which Bar-On composite?
+', '**Idea:** **General mood** = optimism + happiness.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-023', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Optimism and happiness are the subscales of which Bar-On composite?'), stem_md = 'Optimism and happiness are the subscales of which Bar-On composite?
+', solution_md = '**Idea:** **General mood** = optimism + happiness.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-023', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'General mood', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Interpersonal', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Adaptability', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Intrapersonal', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-trait-mixed');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-trait-mixed';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsei-p-024';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The Genos model of emotional intelligence was developed at', 'The Genos model of emotional intelligence was developed at
+', '**Idea:** Ben Palmer and Con Stough developed Genos at **Swinburne University** in Australia, for the workplace.
+
+**Also remember:** Yale = Salovey; University College London = Petrides.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsei-p-024', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Genos model of emotional intelligence was developed at'), stem_md = 'The Genos model of emotional intelligence was developed at
+', solution_md = '**Idea:** Ben Palmer and Con Stough developed Genos at **Swinburne University** in Australia, for the workplace.
+
+**Also remember:** Yale = Salovey; University College London = Petrides.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsei-p-024', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Yale University', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Swinburne University, Australia', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'University College London', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Harvard University', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-trait-mixed');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-trait-mixed';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsei-p-025';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'In the leadership version of the Genos model, the competency "positive influence" is called', 'In the leadership version of the Genos model, the competency "positive influence" is called
+', '**Idea:** Genos''s **positive influence** appears as **inspiring performance** in the leadership version.
+', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gsei-p-025', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In the leadership version of the Genos model, the competency "positive influence" is called'), stem_md = 'In the leadership version of the Genos model, the competency "positive influence" is called
+', solution_md = '**Idea:** Genos''s **positive influence** appears as **inspiring performance** in the leadership version.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'gsei-p-025', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'inspiring performance', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'emotional alchemy', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'self-actualization', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'relationship management', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-trait-mixed');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-trait-mixed';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsei-p-026';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Goleman''s four domains of EI (with Boyatzis and McKee) are measured mainly by the', 'Goleman''s four domains of EI (with Boyatzis and McKee) are measured mainly by the
+', '**Idea:** Goleman and Boyatzis''s **Emotional and Social Competency Inventory (ESCI)** is a 360-degree tool with 12 competencies.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsei-p-026', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Goleman''s four domains of EI (with Boyatzis and McKee) are measured mainly by the'), stem_md = 'Goleman''s four domains of EI (with Boyatzis and McKee) are measured mainly by the
+', solution_md = '**Idea:** Goleman and Boyatzis''s **Emotional and Social Competency Inventory (ESCI)** is a 360-degree tool with 12 competencies.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsei-p-026', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'MSCEIT', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'ESCI, a 360-degree tool', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'TEIQue', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Thematic Apperception Test', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-trait-mixed');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-criticism';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsei-p-027';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'A test that predicts job performance even after IQ and personality are taken into account is said to have', 'A test that predicts job performance even after IQ and personality are taken into account is said to have
+', '**Idea:** **Incremental validity** = predicting something **extra**, beyond what other tests already predict. Critics say EI''s incremental validity is small.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsei-p-027', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A test that predicts job performance even after IQ and personality are taken into account is said to have'), stem_md = 'A test that predicts job performance even after IQ and personality are taken into account is said to have
+', solution_md = '**Idea:** **Incremental validity** = predicting something **extra**, beyond what other tests already predict. Critics say EI''s incremental validity is small.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsei-p-027', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'internal consistency', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'incremental validity', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'test-retest reliability', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'face validity', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-criticism');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-criticism';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsei-p-028';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'A test cannot be valid unless it is', 'A test cannot be valid unless it is
+', '**Idea:** Reliability is **necessary but not sufficient** for validity: if scores jump around randomly, they cannot measure the true thing.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-028', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A test cannot be valid unless it is'), stem_md = 'A test cannot be valid unless it is
+', solution_md = '**Idea:** Reliability is **necessary but not sufficient** for validity: if scores jump around randomly, they cannot measure the true thing.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-028', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'reliable', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'projective', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'self-report', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'standardised by consensus', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-criticism');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-criticism';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsei-p-029';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Job applicants rate themselves very high on an EI self-report test. The main problem this shows is', 'Job applicants rate themselves very high on an EI self-report test. The main problem this shows is
+', '**Idea:** Self-reports can be **faked**: people answer in the way that looks good, especially when a job depends on it.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-029', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Job applicants rate themselves very high on an EI self-report test. The main problem this shows is'), stem_md = 'Job applicants rate themselves very high on an EI self-report test. The main problem this shows is
+', solution_md = '**Idea:** Self-reports can be **faked**: people answer in the way that looks good, especially when a job depends on it.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-029', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'consensus scoring', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'social desirability bias (faking)', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'low inter-rater reliability', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'the amygdala hijack', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-criticism');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-criticism';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsei-p-030';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Which criticism is made of the ability (MSCEIT) approach to measuring EI?', 'Which criticism is made of the ability (MSCEIT) approach to measuring EI?
+', '**Idea:** Knowing the best way to handle a situation is not the same as **doing** it under stress; consensus scoring may also reward conformity.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsei-p-030', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which criticism is made of the ability (MSCEIT) approach to measuring EI?'), stem_md = 'Which criticism is made of the ability (MSCEIT) approach to measuring EI?
+', solution_md = '**Idea:** Knowing the best way to handle a situation is not the same as **doing** it under stress; consensus scoring may also reward conformity.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsei-p-030', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'It can easily be faked', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'It measures emotional knowledge rather than actual behaviour', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'It has no right or wrong answers', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'It uses projective inkblots', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-criticism');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-criticism';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsei-p-031';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Edwin Locke (2005) criticised emotional intelligence mainly on the ground that', 'Edwin Locke (2005) criticised emotional intelligence mainly on the ground that
+', '**Idea:** Locke argued EI is an **invalid concept as an intelligence**: handling emotions is a skill applied to one area of life.
+', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gsei-p-031', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Edwin Locke (2005) criticised emotional intelligence mainly on the ground that'), stem_md = 'Edwin Locke (2005) criticised emotional intelligence mainly on the ground that
+', solution_md = '**Idea:** Locke argued EI is an **invalid concept as an intelligence**: handling emotions is a skill applied to one area of life.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'gsei-p-031', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'it cannot be learned', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'it is a skill, not a separate intelligence', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'it is the same as IQ', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'it is measured only by projective tests', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-criticism');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-criticism';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsei-p-032';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'A trait in which a person finds it hard to identify and describe their own feelings is', 'A trait in which a person finds it hard to identify and describe their own feelings is
+', '**Idea:** **Alexithymia** means "no words for emotion". It lowers self-report EI scores almost by definition.
+
+**Trap:** Echolalia = repeating others'' words (an autism sign).
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsei-p-032', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A trait in which a person finds it hard to identify and describe their own feelings is'), stem_md = 'A trait in which a person finds it hard to identify and describe their own feelings is
+', solution_md = '**Idea:** **Alexithymia** means "no words for emotion". It lowers self-report EI scores almost by definition.
+
+**Trap:** Echolalia = repeating others'' words (an autism sign).
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsei-p-032', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'alexithymia', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'echolalia', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'empathy', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'resilience', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-criticism');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-intelligence';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsei-p-033';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'A 10-year-old child has a mental age of 12. By the ratio formula, the child''s IQ is', 'A 10-year-old child has a mental age of 12. By the ratio formula, the child''s IQ is
+', '**Idea:** IQ = mental age ÷ chronological age × 100 = 12 ÷ 10 × 100 = **120**.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-033', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A 10-year-old child has a mental age of 12. By the ratio formula, the child''s IQ is'), stem_md = 'A 10-year-old child has a mental age of 12. By the ratio formula, the child''s IQ is
+', solution_md = '**Idea:** IQ = mental age ÷ chronological age × 100 = 12 ÷ 10 × 100 = **120**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-033', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '83', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '100', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '120', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '122', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-intelligence');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-intelligence';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsei-p-034';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Which kind of intelligence tends to keep rising into later life?', 'Which kind of intelligence tends to keep rising into later life?
+', '**Idea:** **Crystallised** intelligence (knowledge and skills) keeps growing; **fluid** intelligence (new problem solving) slowly falls after the 20s (Cattell).
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-034', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which kind of intelligence tends to keep rising into later life?'), stem_md = 'Which kind of intelligence tends to keep rising into later life?
+', solution_md = '**Idea:** **Crystallised** intelligence (knowledge and skills) keeps growing; **fluid** intelligence (new problem solving) slowly falls after the 20s (Cattell).
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-034', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Fluid intelligence', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Crystallised intelligence', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Bodily-kinesthetic intelligence', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'General intelligence (g)', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-intelligence');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-intelligence';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsei-p-035';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The two-factor theory of intelligence, with a general factor g, was given by', 'The two-factor theory of intelligence, with a general factor g, was given by
+', '**Idea:** **Spearman** (1904): one general factor g plus specific factors s.
+
+**Also remember:** Thurstone: seven primary abilities; Sternberg: triarchic theory; Gardner: multiple intelligences.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-035', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The two-factor theory of intelligence, with a general factor g, was given by'), stem_md = 'The two-factor theory of intelligence, with a general factor g, was given by
+', solution_md = '**Idea:** **Spearman** (1904): one general factor g plus specific factors s.
+
+**Also remember:** Thurstone: seven primary abilities; Sternberg: triarchic theory; Gardner: multiple intelligences.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-035', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Charles Spearman', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Louis Thurstone', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Robert Sternberg', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Howard Gardner', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-intelligence');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-intelligence';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsei-p-036';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'In Gardner''s theory, the intelligences most closely linked to emotional intelligence are', 'In Gardner''s theory, the intelligences most closely linked to emotional intelligence are
+', '**Idea:** **Interpersonal** (understanding others) and **intrapersonal** (understanding yourself) are the roots of EI.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-036', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In Gardner''s theory, the intelligences most closely linked to emotional intelligence are'), stem_md = 'In Gardner''s theory, the intelligences most closely linked to emotional intelligence are
+', solution_md = '**Idea:** **Interpersonal** (understanding others) and **intrapersonal** (understanding yourself) are the roots of EI.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-036', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'linguistic and logical-mathematical', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'interpersonal and intrapersonal', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'spatial and musical', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'naturalist and bodily-kinesthetic', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-intelligence');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-intelligence';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsei-p-037';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'A person who is anxious, moody and easily upset scores high on which Big Five trait?', 'A person who is anxious, moody and easily upset scores high on which Big Five trait?
+', '**Idea:** **Neuroticism** = tendency to anxiety and moodiness. Its opposite is emotional stability.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-037', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A person who is anxious, moody and easily upset scores high on which Big Five trait?'), stem_md = 'A person who is anxious, moody and easily upset scores high on which Big Five trait?
+', solution_md = '**Idea:** **Neuroticism** = tendency to anxiety and moodiness. Its opposite is emotional stability.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-037', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Openness', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Conscientiousness', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Agreeableness', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Neuroticism', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-intelligence');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-intelligence';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsei-p-038';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The Rorschach inkblot test and the Thematic Apperception Test are examples of', 'The Rorschach inkblot test and the Thematic Apperception Test are examples of
+', '**Idea:** Both are **projective tests**: ambiguous pictures bring out hidden motives. They are not used to measure EI.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-038', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Rorschach inkblot test and the Thematic Apperception Test are examples of'), stem_md = 'The Rorschach inkblot test and the Thematic Apperception Test are examples of
+', solution_md = '**Idea:** Both are **projective tests**: ambiguous pictures bring out hidden motives. They are not used to measure EI.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-038', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'self-report inventories', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'projective tests', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'ability tests of EI', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '360-degree ratings', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-intelligence');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-disorders';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsei-p-039';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'In which year was DSM-5, which merged Asperger''s syndrome into autism spectrum disorder, published?', 'In which year was DSM-5, which merged Asperger''s syndrome into autism spectrum disorder, published?
+', '**Idea:** **DSM-5 (2013)** merged autistic disorder, Asperger''s and PDD-NOS into one **autism spectrum disorder**.
+
+**Trap:** 2022 is DSM-5-TR (text revision); 1994 is DSM-IV.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsei-p-039', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In which year was DSM-5, which merged Asperger''s syndrome into autism spectrum disorder, published?'), stem_md = 'In which year was DSM-5, which merged Asperger''s syndrome into autism spectrum disorder, published?
+', solution_md = '**Idea:** **DSM-5 (2013)** merged autistic disorder, Asperger''s and PDD-NOS into one **autism spectrum disorder**.
+
+**Trap:** 2022 is DSM-5-TR (text revision); 1994 is DSM-IV.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsei-p-039', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '1994', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '2000', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '2013', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '2022', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-disorders');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-disorders';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsei-p-040';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The World Health Organization''s classification that corresponds to the DSM is the', 'The World Health Organization''s classification that corresponds to the DSM is the
+', '**Idea:** The WHO publishes the **ICD** (International Classification of Diseases); the current one is **ICD-11**.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-040', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The World Health Organization''s classification that corresponds to the DSM is the'), stem_md = 'The World Health Organization''s classification that corresponds to the DSM is the
+', solution_md = '**Idea:** The WHO publishes the **ICD** (International Classification of Diseases); the current one is **ICD-11**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-040', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'ICD-11', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'MSCEIT', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'WAIS', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'EQ-i', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-disorders');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-disorders';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsei-p-041';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Repeating words or phrases heard from others, a common sign in autism, is called', 'Repeating words or phrases heard from others, a common sign in autism, is called
+', '**Idea:** **Echolalia**: repeating others'' words, like an echo.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-041', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Repeating words or phrases heard from others, a common sign in autism, is called'), stem_md = 'Repeating words or phrases heard from others, a common sign in autism, is called
+', solution_md = '**Idea:** **Echolalia**: repeating others'' words, like an echo.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-041', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'echolalia', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'alexithymia', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'dissociation', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'catharsis', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-disorders');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-disorders';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsei-p-042';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Paranoid, schizoid and schizotypal personality disorders belong to', 'Paranoid, schizoid and schizotypal personality disorders belong to
+', '**Idea:** These three form **Cluster A**, described as odd and eccentric.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-042', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Paranoid, schizoid and schizotypal personality disorders belong to'), stem_md = 'Paranoid, schizoid and schizotypal personality disorders belong to
+', solution_md = '**Idea:** These three form **Cluster A**, described as odd and eccentric.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-042', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Cluster A (odd, eccentric)', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Cluster B (dramatic, erratic)', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Cluster C (anxious, fearful)', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'neurodevelopmental disorders', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-disorders');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-disorders';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsei-p-043';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Someone who avoids people for fear of criticism and rejection, and feels inadequate, most likely shows', 'Someone who avoids people for fear of criticism and rejection, and feels inadequate, most likely shows
+', '**Idea:** **Avoidant** personality disorder (Cluster C): avoids contact for fear of criticism; feels inadequate.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-043', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Someone who avoids people for fear of criticism and rejection, and feels inadequate, most likely shows'), stem_md = 'Someone who avoids people for fear of criticism and rejection, and feels inadequate, most likely shows
+', solution_md = '**Idea:** **Avoidant** personality disorder (Cluster C): avoids contact for fear of criticism; feels inadequate.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-043', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'histrionic personality disorder', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'avoidant personality disorder', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'antisocial personality disorder', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'narcissistic personality disorder', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-disorders');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-disorders';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsei-p-044';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Hallucinations and delusions with loss of contact with reality are features of', 'Hallucinations and delusions with loss of contact with reality are features of
+', '**Idea:** **Schizophrenia** is a **psychotic** disorder, not a personality disorder.
+
+**Trap:** Schizoid personality disorder means detachment, not psychosis.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-044', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Hallucinations and delusions with loss of contact with reality are features of'), stem_md = 'Hallucinations and delusions with loss of contact with reality are features of
+', solution_md = '**Idea:** **Schizophrenia** is a **psychotic** disorder, not a personality disorder.
+
+**Trap:** Schizoid personality disorder means detachment, not psychosis.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-044', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'schizoid personality disorder', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'schizophrenia', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'obsessive-compulsive personality disorder', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'dependent personality disorder', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-disorders');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-disorders';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsei-p-045';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Under DSM-5, autism spectrum disorder is rated by the level of support needed. How many levels are there?', 'Under DSM-5, autism spectrum disorder is rated by the level of support needed. How many levels are there?
+', '**Idea:** Three levels: 1 requiring support, 2 substantial support, 3 very substantial support.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsei-p-045', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Under DSM-5, autism spectrum disorder is rated by the level of support needed. How many levels are there?'), stem_md = 'Under DSM-5, autism spectrum disorder is rated by the level of support needed. How many levels are there?
+', solution_md = '**Idea:** Three levels: 1 requiring support, 2 substantial support, 3 very substantial support.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsei-p-045', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Two', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Three', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Four', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Five', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-disorders');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-relationships';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsei-p-046';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'According to John Gottman, the strongest single predictor of divorce among the "Four Horsemen" is', 'According to John Gottman, the strongest single predictor of divorce among the "Four Horsemen" is
+', '**Idea:** Gottman found **contempt** (mocking, eye-rolling, acting superior) the strongest predictor.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsei-p-046', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'According to John Gottman, the strongest single predictor of divorce among the "Four Horsemen" is'), stem_md = 'According to John Gottman, the strongest single predictor of divorce among the "Four Horsemen" is
+', solution_md = '**Idea:** Gottman found **contempt** (mocking, eye-rolling, acting superior) the strongest predictor.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsei-p-046', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'criticism', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'contempt', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'defensiveness', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'stonewalling', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-relationships');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-relationships';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsei-p-047';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Going silent and walking away during an argument is what Gottman calls', 'Going silent and walking away during an argument is what Gottman calls
+', '**Idea:** **Stonewalling** = shutting down. The antidote is a short break to calm down, then returning to the talk.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-047', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Going silent and walking away during an argument is what Gottman calls'), stem_md = 'Going silent and walking away during an argument is what Gottman calls
+', solution_md = '**Idea:** **Stonewalling** = shutting down. The antidote is a short break to calm down, then returning to the talk.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-047', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'stonewalling', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'defensiveness', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'criticism', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'reframing', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-relationships');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-relationships';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsei-p-048';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'In the Johari window, what others know about you but you do not know yourself is the', 'In the Johari window, what others know about you but you do not know yourself is the
+', '**Idea:** The **blind** area shrinks when you ask for and accept **feedback**.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-048', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In the Johari window, what others know about you but you do not know yourself is the'), stem_md = 'In the Johari window, what others know about you but you do not know yourself is the
+', solution_md = '**Idea:** The **blind** area shrinks when you ask for and accept **feedback**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-048', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'open area', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'hidden area', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'blind area', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'unknown area', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-relationships');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-relationships';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsei-p-049';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', '"I feel worried when you come home late without calling." This is an example of', '"I feel worried when you come home late without calling." This is an example of
+', '**Idea:** An **"I" statement** names your feeling and the behaviour without attacking the person: assertive, not aggressive.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-049', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), '"I feel worried when you come home late without calling." This is an example of'), stem_md = '"I feel worried when you come home late without calling." This is an example of
+', solution_md = '**Idea:** An **"I" statement** names your feeling and the behaviour without attacking the person: assertive, not aggressive.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-049', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'aggressive communication', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'passive communication', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'an assertive "I" statement', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'stonewalling', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-relationships');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-relationships';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsei-p-050';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Feeling pity for someone from your own position, rather than understanding their feelings from their side, is', 'Feeling pity for someone from your own position, rather than understanding their feelings from their side, is
+', '**Idea:** **Sympathy** = feeling **for** someone; **empathy** = feeling **with** them, from their point of view.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-050', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Feeling pity for someone from your own position, rather than understanding their feelings from their side, is'), stem_md = 'Feeling pity for someone from your own position, rather than understanding their feelings from their side, is
+', solution_md = '**Idea:** **Sympathy** = feeling **for** someone; **empathy** = feeling **with** them, from their point of view.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-050', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'empathy', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'sympathy', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'compassion fatigue', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'projection', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-relationships');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-work';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsei-p-051';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The concept of "emotional labour" was introduced by', 'The concept of "emotional labour" was introduced by
+', '**Idea:** **Arlie Hochschild** (*The Managed Heart*, 1983): managing feelings as part of the job.
+
+**Also remember:** Maslach = burnout; Paulhus = Dark Triad; Boyatzis = ESCI and intentional change.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-051', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The concept of "emotional labour" was introduced by'), stem_md = 'The concept of "emotional labour" was introduced by
+', solution_md = '**Idea:** **Arlie Hochschild** (*The Managed Heart*, 1983): managing feelings as part of the job.
+
+**Also remember:** Maslach = burnout; Paulhus = Dark Triad; Boyatzis = ESCI and intentional change.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-051', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Arlie Hochschild', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Christina Maslach', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Richard Boyatzis', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Delroy Paulhus', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-work');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-work';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsei-p-052';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'An employee who forces a smile at an angry customer while feeling irritated inside is doing', 'An employee who forces a smile at an angry customer while feeling irritated inside is doing
+', '**Idea:** **Surface acting** = faking the expected emotion. It leads to stress and burnout more than **deep acting**.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsei-p-052', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'An employee who forces a smile at an angry customer while feeling irritated inside is doing'), stem_md = 'An employee who forces a smile at an angry customer while feeling irritated inside is doing
+', solution_md = '**Idea:** **Surface acting** = faking the expected emotion. It leads to stress and burnout more than **deep acting**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsei-p-052', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'deep acting', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'surface acting', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'reframing', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'stonewalling', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-work');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-work';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsei-p-053';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Which of Goleman''s leadership styles is summed up as "People come first"?', 'Which of Goleman''s leadership styles is summed up as "People come first"?
+', '**Idea:** **Affiliative** leaders build harmony and heal rifts.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-053', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of Goleman''s leadership styles is summed up as "People come first"?'), stem_md = 'Which of Goleman''s leadership styles is summed up as "People come first"?
+', solution_md = '**Idea:** **Affiliative** leaders build harmony and heal rifts.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-053', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Pacesetting', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Commanding', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Affiliative', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Visionary', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-work');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-work';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsei-p-054';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Which leadership style is most useful in a real crisis but harmful if used every day?', 'Which leadership style is most useful in a real crisis but harmful if used every day?
+', '**Idea:** **Commanding** ("Do what I tell you") gives quick direction in a crisis but damages morale if overused.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-054', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which leadership style is most useful in a real crisis but harmful if used every day?'), stem_md = 'Which leadership style is most useful in a real crisis but harmful if used every day?
+', solution_md = '**Idea:** **Commanding** ("Do what I tell you") gives quick direction in a crisis but damages morale if overused.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-054', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Coaching', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Democratic', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Commanding', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Affiliative', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-work');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-work';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsei-p-055';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The three signs of burnout described by Christina Maslach are', 'The three signs of burnout described by Christina Maslach are
+', '**Idea:** Burnout = **emotional exhaustion**, **depersonalisation** (cynicism) and **reduced personal accomplishment**.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsei-p-055', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The three signs of burnout described by Christina Maslach are'), stem_md = 'The three signs of burnout described by Christina Maslach are
+', solution_md = '**Idea:** Burnout = **emotional exhaustion**, **depersonalisation** (cynicism) and **reduced personal accomplishment**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsei-p-055', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'alarm, resistance, exhaustion', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'emotional exhaustion, depersonalisation, reduced accomplishment', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'criticism, contempt, stonewalling', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'control, ownership, reach', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-work');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-work';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsei-p-056';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Adding everyday sadism to the Dark Triad gives the', 'Adding everyday sadism to the Dark Triad gives the
+', '**Idea:** Narcissism + Machiavellianism + psychopathy + sadism = **Dark Tetrad**.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-056', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Adding everyday sadism to the Dark Triad gives the'), stem_md = 'Adding everyday sadism to the Dark Triad gives the
+', solution_md = '**Idea:** Narcissism + Machiavellianism + psychopathy + sadism = **Dark Tetrad**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-056', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Dark Tetrad', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Big Five', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Four Horsemen', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Johari window', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-work');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-work';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsei-p-057';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'In the Thomas–Kilmann model, the conflict style that is high on both your own goals and the other person''s goals is', 'In the Thomas–Kilmann model, the conflict style that is high on both your own goals and the other person''s goals is
+', '**Idea:** **Collaborating** looks for a solution that fully meets both sides'' needs; it needs the most EI.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsei-p-057', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In the Thomas–Kilmann model, the conflict style that is high on both your own goals and the other person''s goals is'), stem_md = 'In the Thomas–Kilmann model, the conflict style that is high on both your own goals and the other person''s goals is
+', solution_md = '**Idea:** **Collaborating** looks for a solution that fully meets both sides'' needs; it needs the most EI.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsei-p-057', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'competing', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'avoiding', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'compromising', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'collaborating', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-work');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-improving';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsei-p-058';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The brain''s ability to change its connections with practice, which explains why EI can be improved, is called', 'The brain''s ability to change its connections with practice, which explains why EI can be improved, is called
+', '**Idea:** **Neuroplasticity**: repeated practice strengthens new pathways, such as pausing before reacting.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-058', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The brain''s ability to change its connections with practice, which explains why EI can be improved, is called'), stem_md = 'The brain''s ability to change its connections with practice, which explains why EI can be improved, is called
+', solution_md = '**Idea:** **Neuroplasticity**: repeated practice strengthens new pathways, such as pausing before reacting.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-058', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'homeostasis', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'neuroplasticity', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'dissociation', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'catharsis', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-improving');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-improving';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsei-p-059';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Goleman''s first step for building emotional intelligence at work is', 'Goleman''s first step for building emotional intelligence at work is
+', '**Idea:** Goleman: **assessment** first, then choose one skill, then practise it with feedback over months.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-059', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Goleman''s first step for building emotional intelligence at work is'), stem_md = 'Goleman''s first step for building emotional intelligence at work is
+', solution_md = '**Idea:** Goleman: **assessment** first, then choose one skill, then practise it with feedback over months.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-059', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'a one-day lecture', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'assessment, ideally by 360-degree feedback', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'hiring a new team', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'a personality test', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-improving');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-improving';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsei-p-060';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Walter Mischel''s marshmallow test studied children''s ability to', 'Walter Mischel''s marshmallow test studied children''s ability to
+', '**Idea:** The **marshmallow test** studied **delay of gratification** (impulse control), which Goleman linked to EI.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-060', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Walter Mischel''s marshmallow test studied children''s ability to'), stem_md = 'Walter Mischel''s marshmallow test studied children''s ability to
+', solution_md = '**Idea:** The **marshmallow test** studied **delay of gratification** (impulse control), which Goleman linked to EI.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-060', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'recognise faces', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'delay gratification', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'solve puzzles quickly', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'remember words', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-improving');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-improving';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsei-p-061';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', '"Name it to tame it" refers to which way of calming a strong emotion?', '"Name it to tame it" refers to which way of calming a strong emotion?
+', '**Idea:** **Affect labelling**: naming a feeling precisely calms the amygdala.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-061', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), '"Name it to tame it" refers to which way of calming a strong emotion?'), stem_md = '"Name it to tame it" refers to which way of calming a strong emotion?
+', solution_md = '**Idea:** **Affect labelling**: naming a feeling precisely calms the amygdala.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-061', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Ignoring the feeling', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Putting the feeling into words (affect labelling)', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Venting anger loudly', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Changing the subject', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-improving');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-improving';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsei-p-062';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The state of complete absorption in a task, which Goleman called EI at its best, was described by', 'The state of complete absorption in a task, which Goleman called EI at its best, was described by
+', '**Idea:** **Csikszentmihalyi** described **flow**: full absorption when challenge matches skill.
+
+**Also remember:** Kabat-Zinn = mindfulness (MBSR); Beck = CBT; Ekman = basic emotions.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-062', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The state of complete absorption in a task, which Goleman called EI at its best, was described by'), stem_md = 'The state of complete absorption in a task, which Goleman called EI at its best, was described by
+', solution_md = '**Idea:** **Csikszentmihalyi** described **flow**: full absorption when challenge matches skill.
+
+**Also remember:** Kabat-Zinn = mindfulness (MBSR); Beck = CBT; Ekman = basic emotions.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-062', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Mihaly Csikszentmihalyi', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Jon Kabat-Zinn', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Aaron Beck', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Paul Ekman', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-improving');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-improving';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsei-p-063';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Which is NOT one of CASEL''s five social and emotional learning competencies?', 'Which is NOT one of CASEL''s five social and emotional learning competencies?
+', '**Idea:** CASEL''s five: self-awareness, self-management, social awareness, relationship skills, **responsible decision-making**. Logical reasoning is not one.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-063', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which is NOT one of CASEL''s five social and emotional learning competencies?'), stem_md = 'Which is NOT one of CASEL''s five social and emotional learning competencies?
+', solution_md = '**Idea:** CASEL''s five: self-awareness, self-management, social awareness, relationship skills, **responsible decision-making**. Logical reasoning is not one.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-063', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Self-awareness', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Responsible decision-making', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Relationship skills', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Logical reasoning', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-improving');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-ei-improving';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsei-p-064';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'In Boyatzis''s intentional change theory, the first discovery is the', 'In Boyatzis''s intentional change theory, the first discovery is the
+', '**Idea:** Change starts with the **ideal self**: a positive vision of who you want to be. Then the real self, a learning agenda, practice, and supportive relationships.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsei-p-064', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In Boyatzis''s intentional change theory, the first discovery is the'), stem_md = 'In Boyatzis''s intentional change theory, the first discovery is the
+', solution_md = '**Idea:** Change starts with the **ideal self**: a positive vision of who you want to be. Then the real self, a learning agenda, practice, and supportive relationships.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsei-p-064', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'real self', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'ideal self', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'learning agenda', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'feedback loop', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-improving');
   SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-en-sentence';
   SELECT id INTO qid FROM question WHERE content_key = 'apgcl-gs-2023-1';
