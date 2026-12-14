@@ -1,5 +1,5 @@
 # Our own APSC-style MCQs on static GK for Paper II (days, awards, books, firsts, inventions,
-# instruments, units, culture and computer basics). Every fact of the six lessons that APSC is likely
+# instruments, units, culture, computer basics, everyday science and abbreviations). Every fact of the eight lessons that APSC is likely
 # to ask appears at least once. Shown only in tests.
 - key: gsst-p-001
   topic: gs-st-days-awards
@@ -1943,3 +1943,683 @@
     md: Subscriber Integrated Memory
   solution: |
     **Idea:** **Subscriber Identity Module**. APDCL asked this in 2023.
+- key: gsst-p-098
+  topic: gs-st-everyday-science
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Which form of iron has the least carbon and is the purest commercial iron?
+  options:
+  - label: A
+    md: Wrought iron
+    correct: true
+  - label: B
+    md: Cast iron
+  - label: C
+    md: Pig iron
+  - label: D
+    md: Steel
+  solution: |
+    **Idea:** **wrought iron** (under about 0.1% carbon). Cast iron has 2–4% and is brittle; pig iron, straight from the blast furnace, about 4%.
+- key: gsst-p-099
+  topic: gs-st-everyday-science
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Galinstan, an alloy that stays liquid at room temperature, is made of:
+  options:
+  - label: A
+    md: Gallium, indium and thallium
+  - label: B
+    md: Gallium, iron and tin
+  - label: C
+    md: Germanium, indium and tin
+  - label: D
+    md: Gallium, indium and tin
+    correct: true
+  solution: |
+    **Idea:** **Ga + In + Sn** ('stan' from *stannum*, tin). It replaces mercury in some thermometers.
+- key: gsst-p-100
+  topic: gs-st-everyday-science
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Which alloy is used for the heating elements of electric heaters and irons?
+  options:
+  - label: A
+    md: Solder
+  - label: B
+    md: German silver
+  - label: C
+    md: Nichrome
+    correct: true
+  - label: D
+    md: Duralumin
+  solution: |
+    **Idea:** **nichrome** (nickel + chromium) has high resistance and does not oxidise easily when hot.
+- key: gsst-p-101
+  topic: gs-st-everyday-science
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Bronze is an alloy of copper and:
+  options:
+  - label: A
+    md: Lead
+  - label: B
+    md: Tin
+    correct: true
+  - label: C
+    md: Zinc
+  - label: D
+    md: Nickel
+  solution: |
+    **Idea:** bronze = copper + **tin**. Brass = copper + **zinc**. German silver = copper + zinc + nickel (no silver).
+- key: gsst-p-102
+  topic: gs-st-everyday-science
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Temporary hardness of water is caused by:
+  options:
+  - label: A
+    md: Bicarbonates of calcium and magnesium
+    correct: true
+  - label: B
+    md: Sulphates of calcium and magnesium
+  - label: C
+    md: Chlorides of sodium and potassium
+  - label: D
+    md: Dissolved iron and zinc
+  solution: |
+    **Idea:** **bicarbonates** → temporary, removed by **boiling**. Sulphates and chlorides → permanent, removed by washing soda or ion exchange.
+- key: gsst-p-103
+  topic: gs-st-everyday-science
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Lactose intolerance is usually caused by a shortage of which enzyme?
+  options:
+  - label: A
+    md: Lipase
+  - label: B
+    md: Amylase
+  - label: C
+    md: Pepsin
+  - label: D
+    md: Lactase
+    correct: true
+  solution: |
+    **Idea:** **lactase** breaks down **lactose**, the **sugar** in milk. Lactose is a sugar, not a fat.
+- key: gsst-p-104
+  topic: gs-st-everyday-science
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Which acid is present in curd?
+  options:
+  - label: A
+    md: Tartaric acid
+  - label: B
+    md: Acetic acid
+  - label: C
+    md: Lactic acid
+    correct: true
+  - label: D
+    md: Citric acid
+  solution: |
+    **Idea:** curd — **lactic**; lemon — citric; tamarind — tartaric; vinegar — acetic; ant sting — formic.
+- key: gsst-p-105
+  topic: gs-st-everyday-science
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The Raman effect is:
+  options:
+  - label: A
+    md: Bending of light around an obstacle
+  - label: B
+    md: Inelastic scattering of light by matter
+    correct: true
+  - label: C
+    md: Elastic scattering of light by matter
+  - label: D
+    md: Total internal reflection of light
+  solution: |
+    **Idea:** in the Raman effect the scattered light **changes wavelength** (inelastic). **Rayleigh** scattering is elastic and makes the sky blue.
+- key: gsst-p-106
+  topic: gs-st-everyday-science
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The word 'boson' was coined by Paul Dirac in honour of:
+  options:
+  - label: A
+    md: Satyendra Nath Bose
+    correct: true
+  - label: B
+    md: Jagadish Chandra Bose
+  - label: C
+    md: Subhas Chandra Bose
+  - label: D
+    md: Ananda Mohan Bose
+  solution: |
+    **Idea:** **S. N. Bose** (Bose–Einstein statistics). Particles obeying Fermi–Dirac statistics are **fermions**, after Enrico Fermi.
+- key: gsst-p-107
+  topic: gs-st-everyday-science
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Srinivasa Ramanujan's birthday, 22 December, is celebrated as:
+  options:
+  - label: A
+    md: National Science Day
+  - label: B
+    md: Teachers' Day
+  - label: C
+    md: National Technology Day
+  - label: D
+    md: National Mathematics Day
+    correct: true
+  solution: |
+    **Idea:** **22 December** — National Mathematics Day. Ramanujan (1887–1920) was a **mathematician**, FRS 1918.
+- key: gsst-p-108
+  topic: gs-st-everyday-science
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    In the Chandrayaan-2 mission, which was the rover?
+  options:
+  - label: A
+    md: Aditya
+  - label: B
+    md: Mangalyaan
+  - label: C
+    md: Pragyan
+    correct: true
+  - label: D
+    md: Vikram
+  solution: |
+    **Idea:** **Vikram** = lander, **Pragyan** = rover, plus an orbiter. Chandrayaan-3 used the same names.
+- key: gsst-p-109
+  topic: gs-st-everyday-science
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Matsya 6000, the submersible of India's manned ocean mission Samudrayaan, is built to take:
+  options:
+  - label: A
+    md: 3 people to 600 m
+  - label: B
+    md: 3 people to 6,000 m
+    correct: true
+  - label: C
+    md: 6 people to 3,000 m
+  - label: D
+    md: 1 person to 6,000 m
+  solution: |
+    **Idea:** **3 people to 6,000 m**, under the **Deep Ocean Mission**, by **NIOT, Chennai**.
+- key: gsst-p-110
+  topic: gs-st-everyday-science
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The Kanchan armour of the Arjun tank gets its name from:
+  options:
+  - label: A
+    md: Kanchanbagh, Hyderabad, where DRDO's lab developed it
+    correct: true
+  - label: B
+    md: The Kanchenjunga peak
+  - label: C
+    md: A Russian design bureau
+  - label: D
+    md: Its gold-coloured paint
+  solution: |
+    **Idea:** developed in **India** by DRDO's lab at **Kanchanbagh, Hyderabad**.
+- key: gsst-p-111
+  topic: gs-st-everyday-science
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Where is India's first 3-D printed post office?
+  options:
+  - label: A
+    md: Chennai
+  - label: B
+    md: New Delhi
+  - label: C
+    md: Hyderabad
+  - label: D
+    md: Bengaluru
+    correct: true
+  solution: |
+    **Idea:** **Cambridge Layout, Bengaluru**, opened August 2023.
+- key: gsst-p-112
+  topic: gs-st-everyday-science
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Purabi honey was launched on World Bee Day 2023 by:
+  options:
+  - label: A
+    md: Assam Agricultural University
+  - label: B
+    md: NAFED
+  - label: C
+    md: WAMUL, the West Assam milk union
+    correct: true
+  - label: D
+    md: Amul
+  solution: |
+    **Idea:** **WAMUL** sells under the **Purabi** brand. World Bee Day is **20 May**.
+- key: gsst-p-113
+  topic: gs-st-everyday-science
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The ozone hole over Antarctica was first reported in:
+  options:
+  - label: A
+    md: '2005'
+  - label: B
+    md: '1985'
+    correct: true
+  - label: C
+    md: '1974'
+  - label: D
+    md: '1992'
+  solution: |
+    **Idea:** **1985** (British Antarctic Survey). The **Montreal Protocol** followed in **1987**; World Ozone Day is **16 September**.
+- key: gsst-p-114
+  topic: gs-st-everyday-science
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Which treaty amendment added HFCs to the phase-out list of the Montreal Protocol?
+  options:
+  - label: A
+    md: Kigali Amendment (2016)
+    correct: true
+  - label: B
+    md: Kyoto Protocol (1997)
+  - label: C
+    md: Paris Agreement (2015)
+  - label: D
+    md: Doha Amendment (2012)
+  solution: |
+    **Idea:** the **Kigali Amendment**, 2016. HFCs do not harm ozone but are strong greenhouse gases.
+- key: gsst-p-115
+  topic: gs-st-everyday-science
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Which of these is a renewable energy resource that can still be exhausted?
+  options:
+  - label: A
+    md: Coal
+  - label: B
+    md: Petroleum
+  - label: C
+    md: Natural gas
+  - label: D
+    md: Biomass
+    correct: true
+  solution: |
+    **Idea:** **biomass** grows again, but runs out if used faster than it grows. Coal, petroleum and gas are non-renewable.
+- key: gsst-p-116
+  topic: gs-st-everyday-science
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    When one plant releases chemicals that stop other plants from growing near it, this is called:
+  options:
+  - label: A
+    md: Mutualism
+  - label: B
+    md: Symbiosis
+  - label: C
+    md: Allelopathy
+    correct: true
+  - label: D
+    md: Commensalism
+  solution: |
+    **Idea:** **allelopathy**, a kind of **amensalism** (one harmed, the other unaffected). Example: Parthenium.
+- key: gsst-p-117
+  topic: gs-st-everyday-science
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Which is NOT one of the three market mechanisms of the Kyoto Protocol?
+  options:
+  - label: A
+    md: Joint Implementation
+  - label: B
+    md: Net zero pledges
+    correct: true
+  - label: C
+    md: Emissions (carbon) trading
+  - label: D
+    md: Clean Development Mechanism
+  solution: |
+    **Idea:** Kyoto's three tools: **emissions trading, CDM, Joint Implementation**. Net-zero pledges belong to the Paris era.
+- key: gsst-p-118
+  topic: gs-st-abbrev
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    In the power sector, AT&C losses stands for:
+  options:
+  - label: A
+    md: Aggregate Technical and Commercial losses
+    correct: true
+  - label: B
+    md: Average Transmission and Conversion losses
+  - label: C
+    md: Annual Technical and Capital losses
+  - label: D
+    md: Aggregate Transformer and Cable losses
+  solution: |
+    **Idea:** **Aggregate Technical and Commercial** — technical losses plus theft and unpaid bills.
+- key: gsst-p-119
+  topic: gs-st-abbrev
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Grid-India, which runs India's load despatch centres, was earlier called:
+  options:
+  - label: A
+    md: PGCIL
+  - label: B
+    md: CEA
+  - label: C
+    md: NLDC Ltd
+  - label: D
+    md: POSOCO
+    correct: true
+  solution: |
+    **Idea:** **POSOCO** (Power System Operation Corporation) became **Grid Controller of India** (Grid-India). **PGCIL** owns the transmission lines.
+- key: gsst-p-120
+  topic: gs-st-abbrev
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    RDSS, the scheme for distribution companies, stands for:
+  options:
+  - label: A
+    md: Reformed DISCOM Subsidy Scheme
+  - label: B
+    md: Regional Distribution Smart Scheme
+  - label: C
+    md: Revamped Distribution Sector Scheme
+    correct: true
+  - label: D
+    md: Rural Distribution Support Scheme
+  solution: |
+    **Idea:** **Revamped Distribution Sector Scheme** (smart meters, loss reduction). **UDAY** = Ujwal DISCOM Assurance Yojana.
+- key: gsst-p-121
+  topic: gs-st-abbrev
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Where is the headquarters of NEEPCO?
+  options:
+  - label: A
+    md: Kolkata
+  - label: B
+    md: Shillong
+    correct: true
+  - label: C
+    md: Guwahati
+  - label: D
+    md: Itanagar
+  solution: |
+    **Idea:** **NEEPCO** — North Eastern Electric Power Corporation, **Shillong**.
+- key: gsst-p-122
+  topic: gs-st-abbrev
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    PAT, a scheme of the Bureau of Energy Efficiency, stands for:
+  options:
+  - label: A
+    md: Perform, Achieve and Trade
+    correct: true
+  - label: B
+    md: Power Audit and Tariff
+  - label: C
+    md: Plan, Act and Track
+  - label: D
+    md: Peak Avoidance Tariff
+  solution: |
+    **Idea:** **Perform, Achieve and Trade**: industries that beat their energy targets earn certificates they can sell.
+- key: gsst-p-123
+  topic: gs-st-abbrev
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    LASER stands for:
+  options:
+  - label: A
+    md: Light Absorption by Stimulated Emission of Rays
+  - label: B
+    md: Long Amplified Signal Emitted by Radiation
+  - label: C
+    md: Light Amplification by Spontaneous Emission of Radiation
+  - label: D
+    md: Light Amplification by Stimulated Emission of Radiation
+    correct: true
+  solution: |
+    **Idea:** **Stimulated** emission is the key word. RADAR = Radio Detection And Ranging; SONAR = Sound Navigation And Ranging.
+- key: gsst-p-124
+  topic: gs-st-abbrev
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    MUDRA, in the MUDRA loan scheme, stands for:
+  options:
+  - label: A
+    md: Monetary Unit for Development of Rural Areas
+  - label: B
+    md: Micro Units Direct Refinance Agency
+  - label: C
+    md: Micro Units Development and Refinance Agency
+    correct: true
+  - label: D
+    md: Micro Unit Development and Rural Assistance
+  solution: |
+    **Idea:** **Micro Units Development and Refinance Agency**.
+- key: gsst-p-125
+  topic: gs-st-abbrev
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Where is the headquarters of the International Solar Alliance?
+  options:
+  - label: A
+    md: New York, USA
+  - label: B
+    md: Gurugram, India
+    correct: true
+  - label: C
+    md: Paris, France
+  - label: D
+    md: Abu Dhabi, UAE
+  solution: |
+    **Idea:** **ISA — Gurugram**. **IRENA — Abu Dhabi**. **IEA — Paris**.
+- key: gsst-p-126
+  topic: gs-st-abbrev
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Which pair of organisation and headquarters is correct?
+  options:
+  - label: A
+    md: IAEA — Vienna
+    correct: true
+  - label: B
+    md: FAO — Geneva
+  - label: C
+    md: UNEP — New York
+  - label: D
+    md: UNESCO — Rome
+  solution: |
+    **Idea:** **IAEA and OPEC — Vienna**. FAO — Rome; UNEP — Nairobi; UNESCO — Paris.
+- key: gsst-p-127
+  topic: gs-st-abbrev
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    The BIMSTEC secretariat is in:
+  options:
+  - label: A
+    md: Kathmandu
+  - label: B
+    md: Jakarta
+  - label: C
+    md: Colombo
+  - label: D
+    md: Dhaka
+    correct: true
+  solution: |
+    **Idea:** BIMSTEC — **Dhaka**; SAARC — Kathmandu; ASEAN — Jakarta.
+- key: gsst-p-128
+  topic: gs-st-abbrev
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    India's oldest working oil refinery (1901) is at:
+  options:
+  - label: A
+    md: Barauni, Bihar
+  - label: B
+    md: Mumbai, Maharashtra
+  - label: C
+    md: Digboi, Assam
+    correct: true
+  - label: D
+    md: Numaligarh, Assam
+  solution: |
+    **Idea:** **Digboi**. Oil India Ltd has its headquarters at **Duliajan**.
+- key: gsst-p-129
+  topic: gs-st-abbrev
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Who is the Chairman of ISRO (December 2026)?
+  options:
+  - label: A
+    md: A. S. Kiran Kumar
+  - label: B
+    md: V. Narayanan
+    correct: true
+  - label: C
+    md: S. Somanath
+  - label: D
+    md: K. Sivan
+  solution: |
+    **Idea:** **V. Narayanan** since **January 2025**. S. Somanath (2022–25) was chairman at the time of Chandrayaan-3.
+- key: gsst-p-130
+  topic: gs-st-abbrev
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Who is the Union Minister of Power (December 2026)?
+  options:
+  - label: A
+    md: Manohar Lal
+    correct: true
+  - label: B
+    md: R. K. Singh
+  - label: C
+    md: Piyush Goyal
+  - label: D
+    md: Pralhad Joshi
+  solution: |
+    **Idea:** **Manohar Lal** since June 2024. **R. K. Singh** was Power Minister before him. Pralhad Joshi holds New and Renewable Energy.
+- key: gsst-p-131
+  topic: gs-st-abbrev
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    CERC regulates electricity tariffs of:
+  options:
+  - label: A
+    md: Only Assam's distribution companies
+  - label: B
+    md: Coal mines
+  - label: C
+    md: Nuclear power plants' safety
+  - label: D
+    md: Central generating companies and inter-state transmission
+    correct: true
+  solution: |
+    **Idea:** **CERC** — central and inter-state matters. **AERC** — Assam's own tariffs. Nuclear safety is the **AERB**'s job.
