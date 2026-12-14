@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" viewBox="0 0 760 312">
+<circle cx="130.0" cy="130.0" r="90.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<circle cx="130.0" cy="130.0" r="60.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<circle cx="130.0" cy="130.0" r="30.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<circle cx="130.0" cy="130.0" r="6.0" stroke="currentColor" fill="currentColor"/>
+<circle cx="171.3" cy="84.4" r="5" fill="#d9822b"/>
+<circle cx="173.5" cy="85.2" r="5" fill="#d9822b"/>
+<circle cx="168.9" cy="88.6" r="5" fill="#d9822b"/>
+<circle cx="180.9" cy="94.2" r="5" fill="#d9822b"/>
+<circle cx="178.7" cy="86.1" r="5" fill="#d9822b"/>
+<circle cx="175.5" cy="86.9" r="5" fill="#d9822b"/>
+<circle cx="170.4" cy="84.5" r="5" fill="#d9822b"/>
+<text x="130.0" y="244.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="600">Reliable, not valid</text>
+<text x="130.0" y="264.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">grouped, off-centre</text>
+<circle cx="380.0" cy="130.0" r="90.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<circle cx="380.0" cy="130.0" r="60.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<circle cx="380.0" cy="130.0" r="30.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<circle cx="380.0" cy="130.0" r="6.0" stroke="currentColor" fill="currentColor"/>
+<circle cx="376.0" cy="136.0" r="5" fill="#1f9d55"/>
+<circle cx="384.6" cy="134.3" r="5" fill="#1f9d55"/>
+<circle cx="384.2" cy="125.7" r="5" fill="#1f9d55"/>
+<circle cx="377.3" cy="131.8" r="5" fill="#1f9d55"/>
+<circle cx="383.2" cy="135.0" r="5" fill="#1f9d55"/>
+<circle cx="385.3" cy="124.2" r="5" fill="#1f9d55"/>
+<circle cx="381.5" cy="132.4" r="5" fill="#1f9d55"/>
+<text x="380.0" y="244.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">Valid and reliable</text>
+<text x="380.0" y="264.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">grouped on the centre</text>
+<circle cx="630.0" cy="130.0" r="90.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<circle cx="630.0" cy="130.0" r="60.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<circle cx="630.0" cy="130.0" r="30.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<circle cx="630.0" cy="130.0" r="6.0" stroke="currentColor" fill="currentColor"/>
+<circle cx="630.7" cy="94.6" r="5" fill="#e5484d"/>
+<circle cx="627.1" cy="84.8" r="5" fill="#e5484d"/>
+<circle cx="677.8" cy="170.2" r="5" fill="#e5484d"/>
+<circle cx="635.2" cy="108.0" r="5" fill="#e5484d"/>
+<circle cx="675.0" cy="138.0" r="5" fill="#e5484d"/>
+<circle cx="672.1" cy="168.3" r="5" fill="#e5484d"/>
+<circle cx="630.9" cy="120.5" r="5" fill="#e5484d"/>
+<text x="630.0" y="244.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">Neither</text>
+<text x="630.0" y="264.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">scattered</text>
+<text x="380.0" y="296.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Reliable = shots land together (consistent). Valid = they land on the true centre.</text>
+</svg>

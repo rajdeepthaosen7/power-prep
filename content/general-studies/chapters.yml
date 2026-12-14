@@ -10,14 +10,19 @@ chapters:
     name: Emotional intelligence and psychology
     sort: 1
     part: Emotional intelligence
-    description: Emotion, mood and the emotional brain; EI models (ability, trait, mixed, Bar-On, Goleman, Genos); EI at work; intelligence and personality; DSM and disorders.
+    description: Emotion, mood and the emotional brain; ability, trait and mixed EI models (Mayer-Salovey, Petrides, Goleman, Bar-On, Genos); criticism and measures of EI; intelligence and personality; personality disorders and the autism spectrum; EQ in relationships and at work; improving EI.
     dir: 01-emotional-intelligence
     topics:
       - {slug: gs-ei-brain, name: "Emotions and the emotional brain", note: 01-emotions-brain.md}
-      - {slug: gs-ei-models, name: "Models of emotional intelligence", note: 02-ei-models.md}
-      - {slug: gs-ei-work, name: "EI at work and in relationships", note: 03-ei-at-work.md}
-      - {slug: gs-ei-intelligence, name: "Intelligence, personality and tests", note: 04-intelligence-personality.md}
-      - {slug: gs-ei-disorders, name: "DSM and psychological disorders", note: 05-disorders.md}
+      - {slug: gs-ei-models, name: "What EI is, and the ability model", note: 02-ei-models.md}
+      - {slug: gs-ei-trait-mixed, name: "Trait and mixed models: Goleman, Bar-On, Genos", note: 03-trait-mixed-models.md}
+      - {slug: gs-ei-criticism, name: "Criticism of EI and how it is measured", note: 04-criticism-measures.md}
+      - {slug: gs-ei-intelligence, name: "Intelligence, personality and tests", note: 05-intelligence-personality.md}
+      - {slug: gs-ei-disorders, name: "Personality disorders and the autism spectrum", note: 06-disorders.md}
+      - {slug: gs-ei-relationships, name: "EQ and personal relationships", note: 07-relationships.md}
+      - {slug: gs-ei-work, name: "EI at work", note: 08-ei-at-work.md}
+      - {slug: gs-ei-improving, name: "Improving your emotional intelligence", note: 09-improving-ei.md}
+      - {slug: gs-ei-chapter-summary, name: "Short revision: emotional intelligence", note: 10-chapter-summary.md}
   - slug: english-grammar
     name: English grammar and sentence skills
     sort: 2
@@ -36,11 +41,12 @@ chapters:
     name: English vocabulary
     sort: 3
     part: English
-    description: Synonyms and antonyms (APSC word list), idioms, one-word substitutions, collective nouns and spellings.
+    description: Word parts (prefixes, roots, suffixes) and the traps in synonym and antonym questions; every APSC word with its meaning; idioms with their stories, one-word substitutions by root, collective nouns and spelling rules.
     dir: 03-english-vocabulary
     topics:
       - {slug: gs-en-words, name: "Synonyms and antonyms", note: 01-synonyms-antonyms.md}
       - {slug: gs-en-idioms, name: "Idioms, one-word substitution, collective nouns, spellings", note: 02-idioms-one-word.md}
+      - {slug: gs-en-vocab-chapter-summary, name: "English vocabulary at a glance", note: 03-chapter-summary.md}
   - slug: aptitude-arithmetic
     name: Numerical aptitude
     sort: 4
@@ -63,12 +69,26 @@ chapters:
     name: Assam GK
     sort: 6
     part: GK
-    description: Ahom kingdom and freedom struggle; Assamese literature, Jnanpith winners, poets' titles; Sankardev and culture; rivers, national parks and sanctuaries; Assam current affairs January-November 2026.
+    description: Full notes on Assam's history from ancient Kamarupa to today (Ahoms, Burmese invasions, British rule, freedom struggle, after 1947); Assamese literature, Jnanpith winners, sobriquets; Sankardeva, satras and culture; state schemes; rivers, national parks and sanctuaries; Assam current affairs January-November 2026.
     dir: 06-assam-gk
     topics:
-      - {slug: gs-as-history, name: "History of Assam", note: 01-history.md}
-      - {slug: gs-as-culture, name: "Literature and culture", note: 02-literature-culture.md}
+      - {slug: gs-as-anc-sources, name: "Ancient Assam: sources, names, legends and the three dynasties", note: h01-ancient-sources-dynasties.md}
+      - {slug: gs-as-anc-admin, name: "Ancient Assam: how Kamarupa was run and how people lived", note: h02-ancient-administration.md}
+      - {slug: gs-as-med-rise, name: "Medieval Assam begins: Buranjis, Bhuyans and the Turko-Afghan invasions", note: h03-medieval-sources-rise.md}
+      - {slug: gs-as-med-kingdoms, name: "Medieval kingdoms: Chutiya, Kachari and Koch", note: h04-chutiya-kachari-koch.md}
+      - {slug: gs-as-ahom-rise, name: "The Ahoms rise: Sukapha to Mir Jumla (1228–1663)", note: h05-ahom-rise-mughal-wars.md}
+      - {slug: gs-as-ahom-golden, name: "Saraighat, the golden age and the Moamoria revolt (1663–1795)", note: h06-saraighat-moamoria.md}
+      - {slug: gs-as-ahom-fall, name: "Fall of the Ahoms and the Burmese invasions (1795–1826)", note: h07-ahom-fall-burmese.md}
+      - {slug: gs-as-british-rule, name: "Treaty of Yandabo and early British rule (1823–1854)", note: h08-yandabo-british-rule.md}
+      - {slug: gs-as-tea-1857, name: "Tea, 1857, peasant risings and the Assamese awakening (1823–1905)", note: h09-tea-1857-awakening.md}
+      - {slug: gs-as-freedom, name: "Assam in the freedom struggle (1905–1947)", note: h10-freedom-struggle.md}
+      - {slug: gs-as-after-1947, name: "Assam after 1947: new states, language, the Assam Movement and Bodoland", note: h11-after-1947.md}
+      - {slug: gs-as-history, name: "History of Assam: one-page revision", note: 01-history.md}
+      - {slug: gs-as-literature, name: "Assamese literature: from the Charyapadas to the Jnanpith", note: c01-assamese-literature.md}
+      - {slug: gs-as-sankardeva, name: "Sankardeva, the Satras and the living culture of Assam", note: c02-sankardeva-satras-culture.md}
+      - {slug: gs-as-culture, name: "Literature and culture: one-page revision", note: 02-literature-culture.md}
       - {slug: gs-as-geography, name: "Geography and wildlife", note: 03-geography-wildlife.md}
+      - {slug: gs-as-schemes, name: "Assam's flagship schemes: Orunodoi, Nijut Moina, MMUA and more", note: s01-flagship-schemes.md}
       - {slug: gs-as-ca-polity, name: "Current affairs 2026: polity, government and schemes", note: 04-ca-polity-schemes.md}
       - {slug: gs-as-ca-economy, name: "Current affairs 2026: economy, infrastructure and energy", note: 05-ca-economy-infrastructure.md}
       - {slug: gs-as-ca-environment, name: "Current affairs 2026: environment and wildlife", note: 06-ca-environment-wildlife.md}

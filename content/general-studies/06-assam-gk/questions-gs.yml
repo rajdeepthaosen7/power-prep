@@ -1,7 +1,7 @@
 # Paper II (GS) crash course (Dec 2026): APSC GS 2023 PYQs of this chapter.
 # Solutions: Idea / Steps / Trap / Also remember. Edit here and re-run content/tools/build_sql.py.
 - key: aegcl-gs-2023-56
-  topic: gs-as-history
+  topic: gs-as-tea-1857
   sources:
   - code: AEGCLGS-2023
     q: '56'
@@ -28,7 +28,7 @@
 
     **Also remember:** 1905: it joined 'Eastern Bengal and Assam' (Partition of Bengal).
 - key: aegcl-gs-2023-59
-  topic: gs-as-history
+  topic: gs-as-freedom
   sources:
   - code: AEGCLGS-2023
     q: '59'
@@ -53,7 +53,7 @@
   solution: |
     **Idea:** **Chandradhar Barua**, Jonaki-era poet, represented Assam ('Other Provinces') at the First Round Table Conference.
 - key: aegcl-gs-2023-63
-  topic: gs-as-history
+  topic: gs-as-ahom-golden
   sources:
   - code: AEGCLGS-2023
     q: '63'
@@ -238,7 +238,7 @@
   solution: |
     **Idea:** Aatmanusandhan – Homen Borgohain; Asimat Jar Heral Seema – Kanchan Baruah; Iyaruingam – Birendra Kumar Bhattacharya; Dhanya Nara Tanu Bhal – Syed Abdul Malik → **2 4 1 3**.
 - key: apgcl-gs-2023-88
-  topic: gs-as-culture
+  topic: gs-as-literature
   sources:
   - code: APGCLGS-2023
     q: '88'
