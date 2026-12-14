@@ -1,0 +1,9 @@
+title: "Power Electronics Chapter 1 rewritten, with APSC, GATE and Full content views"
+lines:
+  - Power semiconductor devices is now written step by step, with every formula worked out and 16 worked examples.
+  - Every APSC and GATE question on the chapter is in it, including 10 old GATE questions with new figures and 11 from the other APSC electrical papers.
+  - Study pages have an APSC / GATE / Full content switch; APSC and GATE show only the parts that exam asks.
+links:
+  - chapter: power-electronics/power-devices
+prs: []
+web_prs: [44, 46]

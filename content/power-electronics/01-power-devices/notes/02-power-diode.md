@@ -47,6 +47,7 @@ $V_0$ is where the line meets the voltage axis. $r$ is the change in voltage div
 $$r = \frac{\Delta V}{\Delta I}$$
 
 ### The loss formula, built up
+<!-- exam: gate -->
 
 The instantaneous power in the diode is voltage times current:
 
@@ -119,6 +120,7 @@ Suppose the diode carries a forward current $I_F$, and the circuit makes the cur
 ```
 
 ### Formulas from the triangle
+<!-- exam: gate -->
 
 Draw the reverse current as a triangle, with base $t_{rr}$ and height $I_{RR}$. Its area is the charge:
 
@@ -166,6 +168,7 @@ $2 \times 25 = 50$ A
 ```
 
 ### What reverse recovery does to the rest of the circuit
+<!-- exam: gate -->
 
 In a chopper or inverter leg, a diode carries the load current while the transistor is off. When the transistor turns on again, it takes the load current away from the diode. But the diode passes through its reverse recovery first, so for a short time:
 - the diode conducts **backwards**, and that reverse current flows through the transistor too;
@@ -204,12 +207,28 @@ $I_1 = 52$ A, $I_2 = 48$ A
 
 ## How the exam asks it
 
-- Power diode: a lightly doped drift layer to block high voltage; conductivity modulation keeps the drop low.
-- Conduction loss $P = V_0I_{avg} + I_{rms}^2r$; find $V_0$ and $r$ from the straight-line graph.
-- Reverse recovery: the current goes negative before the diode blocks. $Q_{RR} = \frac12 I_{RR}t_{rr}$; $I_{RR} = t_{rr}\,di/dt$.
-- During $t_b$ the reverse current falls and the reverse voltage grows: part of the reverse recovery time.
-- A switch that turns on against a recovering diode carries the load current plus $I_{RR}$.
-- Diodes are uncontrolled switches; Schottky diodes are fastest.
+### What APSC asks
+<!-- exam: apsc -->
+
+APSC asks short facts about the diode as a switch.
+
+- A diode is an **uncontrolled** switch: the circuit, not a control signal, turns it on and off.
+- Power diode: a thick, lightly doped drift layer to block high voltage; conductivity modulation keeps the drop low.
+- Reverse recovery: after forward current, the diode conducts **backwards** for a short time $t_{rr}$ before it blocks.
+- Fast-recovery and Schottky diodes are used where switching is fast; the Schottky diode is fastest.
 - Series: resistors and capacitors share the voltage. Parallel: series resistors or inductors share the current.
 
-**Typical GATE-style question:** Reverse recovery charge of a power diode is reduced by (A) using a fast-recovery or Schottky diode (B) increasing forward current (C) increasing di/dt at turn-off with a bigger load (D) heating it. Answer: (A)
+**Typical APSC-style question:** Diodes connected in series share the reverse voltage equally when (A) a resistor is connected across each (B) an inductor is put in series (C) they have no leakage (D) they are cooled. Answer: (A).
+
+### What GATE asks
+<!-- exam: gate -->
+
+GATE turns the diode into numbers and waveforms.
+
+- Conduction loss $P = V_0I_{avg} + I_{rms}^2r$; find $V_0$ and $r$ from the straight-line graph.
+- $Q_{RR} = \frac12 I_{RR}t_{rr}$; $I_{RR} = t_{rr}\,di/dt$ (when the current falls through zero at a steady rate).
+- During $t_b$ the reverse current falls and the reverse voltage grows.
+- A switch that turns on against a recovering diode carries the load current **plus** $I_{RR}$: its highest current is at the peak of the diode's reverse current.
+- A waveform with a short negative current spike after the voltage reverses means a diode (reverse recovery); a capacitor would show spikes at both edges.
+
+**Typical GATE-style question:** Reverse recovery charge of a power diode is reduced by (A) using a fast-recovery or Schottky diode (B) increasing forward current (C) increasing di/dt at turn-off (D) heating it. Answer: (A).

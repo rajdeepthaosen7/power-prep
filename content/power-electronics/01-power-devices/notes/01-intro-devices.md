@@ -141,6 +141,7 @@ works
 ```
 
 ## Heat and thermal resistance
+<!-- exam: gate -->
 
 Every watt lost in a device turns into heat in its junction. The heat flows out through the case and the heat sink into the air. A junction that gets too hot (above about 125 to 175 °C for silicon) destroys the device. So the designer must know how hot the junction gets.
 
@@ -209,12 +210,29 @@ thyristor (often light-triggered)
 
 ## How the exam asks it
 
-- Switches are fully ON or fully OFF, so $v \times i$ in them is small. That is why converters are efficient.
-- Uncontrolled (diode), semi-controlled (SCR, TRIAC), fully controlled (BJT, MOSFET, IGBT, GTO).
-- Current controlled: BJT, SCR, GTO, TRIAC. Voltage controlled: MOSFET, IGBT. "Not a current-triggered device": MOSFET.
-- Only the MOSFET is a majority-carrier device; the IGBT, diode and thyristor are minority-carrier devices.
-- SCR, and transistor + series diode: block both polarities, conduct one way (voltage-bidirectional, two-quadrant). Transistor + anti-parallel diode: conducts both ways, blocks one polarity (current-bidirectional).
-- Thermal resistance $= \Delta T / P$.
-- Fastest: MOSFET (laptop chargers, SMPS). Highest power: SCR.
+### What APSC asks
+<!-- exam: apsc -->
 
-**Typical GATE-style question:** Which of these is a fully controlled device (can be turned on and off from its control terminal)? (A) diode (B) SCR (C) IGBT (D) TRIAC. Answer: (C)
+APSC asks which kind of switch each device is, in one line. Learn the table in *Three kinds of switch by control* and you can answer most of them.
+
+- Switches are fully ON or fully OFF, so $v \times i$ in them is small. That is why converters are efficient.
+- A p-n junction (a diode) is a **unidirectional** switch: it lets current pass one way only, and nobody controls it.
+- A thyristor is a **controlled switch**: the gate decides when it turns on.
+- Uncontrolled: diode. Semi-controlled: SCR, TRIAC. Fully controlled: BJT, MOSFET, IGBT, GTO.
+- Current controlled: BJT, SCR, GTO, TRIAC. Voltage controlled: **MOSFET**, IGBT.
+- Fastest: MOSFET (laptop chargers, SMPS at 20 to 100 kHz and more). Highest power: SCR.
+
+**Typical APSC-style question:** A p-n junction acts as a (A) controlled switch (B) bidirectional switch (C) unidirectional switch (D) none of these. Answer: (C).
+
+### What GATE asks
+<!-- exam: gate -->
+
+GATE draws the switch and asks what it can do, or gives numbers for heat.
+
+- Only the MOSFET is a majority-carrier device; the IGBT, diode and thyristor are minority-carrier devices.
+- Switch quadrants: draw $i$ against $v$. ON = a stretch of the current axis, OFF = a stretch of the voltage axis.
+- SCR, and transistor + series diode: block both polarities, conduct one way (voltage-bidirectional). Transistor + anti-parallel diode: conducts both ways, blocks one polarity (current-bidirectional).
+- To check any combination, trace which element carries each current and which element blocks each voltage.
+- Thermal resistance $= \Delta T / P$; resistances in the heat path add like series resistors.
+
+**Typical GATE-style question:** A switch must block positive voltage only and carry current both ways. Which works: (A) IGBT alone (B) IGBT with an anti-parallel diode (C) IGBT with a series diode (D) SCR? Answer: (B).

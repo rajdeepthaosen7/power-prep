@@ -18,6 +18,9 @@ INSERT INTO source(code, kind, exam, year, title) VALUES ('ESE-2023', 'ESE', 'ES
 INSERT INTO source(code, kind, exam, year, title) VALUES ('ESE-2024', 'ESE', 'ESE', 2024, 'UPSC ESE Prelims 2024, Paper II (Electrical)') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('ESE-2025', 'ESE', 'ESE', 2025, 'UPSC ESE Prelims 2025, Paper II (Electrical)') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('ESE-2026', 'ESE', 'ESE', 2026, 'UPSC ESE Prelims 2026, Paper II (Electrical)') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('FOREST-2025', 'STATE', 'FOREST', 2025, 'APSC Forest Ranger (Electrical) 2025') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-1994', 'GATE', 'GATE', 1994, 'GATE EE 1994') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-1995', 'GATE', 'GATE', 1995, 'GATE EE 1995') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-1997', 'GATE', 'GATE', 1997, 'GATE EE 1997') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-1998', 'GATE', 'GATE', 1998, 'GATE EE 1998') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2000', 'GATE', 'GATE', 2000, 'GATE EE 2000') ON CONFLICT (code) DO NOTHING;
@@ -46,6 +49,7 @@ INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2023', 'GATE', '
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2024', 'GATE', 'GATE', 2024, 'GATE EE 2024') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2025', 'GATE', 'GATE', 2025, 'GATE EE 2025') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2026', 'GATE', 'GATE', 2026, 'GATE EE 2026') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('JMAEGCL-2023', 'STATE', 'JMAEGCL', 2023, 'APSC AEGCL Junior Manager (Electrical) 2023') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('JMAPGCL-2023', 'STATE', 'JMAPGCL', 2023, 'APSC APGCL Junior Manager (Electrical) 2023') ON CONFLICT (code) DO NOTHING;
 -- chapters
 INSERT INTO chapter(subject_id, name, slug, sort_order, description) VALUES ((SELECT id FROM subject WHERE slug = 'power-electronics'), 'Power semiconductor devices', 'power-devices', 1, 'What power electronics does; the ideal switch and switch quadrants; power diode and reverse recovery; the thyristor (SCR), its characteristics, turn-on, gate circuits, ratings and protection; commutation and turn-off time; power BJT, MOSFET, IGBT, GTO, TRIAC; conduction and switching losses; choosing a device.') ON CONFLICT (subject_id, slug) DO UPDATE SET name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, description = EXCLUDED.description, updated_at = now();
@@ -215,20 +219,47 @@ The same facts come back in different words. The AE PHE 2024 and Electrical Insp
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe1-intro-devices'), 1, 'Power electronics and power switches', '## What power electronics does
 
-**Power electronics** changes electric power from one form to another using semiconductor **switches**: ac to dc (rectifier), dc to dc (chopper), dc to ac (inverter), ac to ac (ac voltage controller, cycloconverter). A phone charger, a UPS, a solar inverter, a locomotive drive and an HVDC terminal are all power electronic converters.
+**Power electronics** changes electric power from one form to another, using semiconductor devices as **switches**. Four changes cover almost every converter:
 
-The key idea: a switch is either fully **ON** (current flows, almost no voltage across it) or fully **OFF** (voltage across it, almost no current). In both states the power in the switch, $v \times i$, is nearly zero. So a converter made of switches can handle kilowatts with very little loss. A transistor used as a variable resistor (as in a linear amplifier) would waste a large part of the power as heat.
+| Change | Converter | Everyday example |
+|---|---|---|
+| ac to dc | **rectifier** | phone charger, battery charger, HVDC sending end |
+| dc to dc | **chopper** (dc-dc converter) | laptop supply, electric car''s 12 V system, solar charge controller |
+| dc to ac | **inverter** | UPS, solar inverter, variable-speed motor drive |
+| ac to ac | **ac voltage controller**, **cycloconverter** | fan regulator, light dimmer, soft starter |
+
+All of them work the same way. Switches open and close many times a second, and the load sees only the pieces of the supply that the switches let through. A filter (an inductor or a capacitor) then smooths those pieces.
+
+### Why switches and not a variable resistor
+
+Suppose a 24 V battery must give 12 V to a 5 A load. There are two ways:
+
+1. **Variable resistor (linear regulator).** Put a resistor (or a transistor used as one) in series and let it drop the extra 12 V. Its loss is $12 \times 5 = 60$ W. The load gets $12 \times 5 = 60$ W. Efficiency $= 60/120 = 50\,\%$.
+2. **Switch.** Turn a switch fully ON for half the time and fully OFF for the other half, and smooth the result. The average output is $24 \times \tfrac12 = 12$ V.
+
+Now look at the power **in the switch**, $p = v \times i$:
+- When it is ON, the current flows but the voltage across it is almost zero (about 1 V). So $p \approx 1 \times 5 = 5$ W, and only for half the time: 2.5 W on average.
+- When it is OFF, the full voltage is across it but almost no current flows. So $p \approx 0$.
+
+The switch loses a few watts, where the resistor lost 60 W. **That is the whole reason power electronics exists.** A device that is always either fully ON or fully OFF has either almost no voltage or almost no current, so the product $v \times i$ is always small.
 
 ```definition
 **Ideal switch:**
-- ON: zero voltage drop, any current.
-- OFF: zero leakage current, any voltage.
-- Switches between the two in zero time, with zero power to control it.
+- **ON:** zero voltage drop, carries any current.
+- **OFF:** zero leakage current, blocks any voltage.
+- Changes from one state to the other in **zero time**.
+- Needs **zero power** at its control terminal.
 
-Real devices come close but have an on-state drop, a small leakage, a finite switching time and need some gate (control) power. These cause **conduction losses** and **switching losses**.
+A real device falls short on each point, and each shortfall gives a loss or a limit:
+- on-state drop: **conduction loss**;
+- leakage when off: a small **blocking loss** (usually ignored);
+- finite switching time: **switching loss** (lesson 5);
+- control power: the **drive circuit** must supply it.
 ```
 
 ## Three kinds of switch by control
+
+The question "what turns it ON, and what turns it OFF?" sorts every device into three families. Learn this table first: at least one APSC or GATE question in most years is built on it.
 
 ```remember
 | Kind | Turned ON by | Turned OFF by | Examples |
@@ -238,17 +269,52 @@ Real devices come close but have an on-state drop, a small leakage, a finite swi
 | **Fully controlled** | a gate/base signal | a gate/base signal | BJT, MOSFET, IGBT, GTO |
 ```
 
+Why is the SCR only *semi*-controlled? Lesson 3 shows that once it starts conducting, an inner feedback loop keeps it on by itself. The gate has done its job and has no further say. So the SCR is switched ON by the gate, but OFF only when the circuit brings its current down to (almost) zero.
+
+### Current-controlled and voltage-controlled devices
+
+The second way of sorting asks **what the control terminal needs**:
+
+- A **current-controlled** (current-triggered) device needs a **current** into its control terminal. The BJT needs a steady base current all the time it is on ($I_B \ge I_C/\beta$). The SCR, GTO and TRIAC need a gate **current** pulse to turn on, and the GTO needs a large negative gate current to turn off.
+- A **voltage-controlled** device needs only a **voltage** at its gate. The gate is insulated by a thin oxide layer, so almost no gate current flows. (It behaves like a small capacitor that is charged once.) The MOSFET and IGBT are voltage controlled.
+
+This matters because a voltage-controlled device has a simple, low-power **drive circuit**. A large BJT carrying 100 A with $\beta = 10$ needs a 10 A base current, so its drive circuit is itself a power circuit.
+
+### Majority-carrier and minority-carrier devices
+
+The third way of sorting asks **which charge carriers carry the current**:
+
+- In a **majority-carrier** (unipolar) device, the current is carried by one type of carrier only: the one that is already plentiful in that region (electrons in an n-channel). The power **MOSFET** is the only common example. No carriers of the other type are stored, so nothing has to be swept out when it turns off. As a result it switches **fastest**.
+- In a **minority-carrier** (bipolar) device, both holes and electrons take part. When it conducts, carriers of the "wrong" type are injected into a region and **stored** there. The diode, BJT, thyristor, GTO and **IGBT** (its output part is a bipolar transistor) are of this type.
+
+The stored charge has a good side and a bad side:
+- **Good:** it floods the thick, lightly doped region of a high-voltage device with carriers, so that region''s resistance falls sharply while the device conducts. This is called **conductivity modulation**. It gives bipolar devices a **low on-state drop even at high voltage ratings**.
+- **Bad:** at turn-off the stored charge must be removed first, by recombination or by a reverse current. That takes time, so the device **switches more slowly** and loses extra energy.
+
 ```definition
-Two more ways of sorting devices:
-- **Current-controlled** devices need a continuous base or gate **current** to stay on (BJT, and the GTO''s turn-off pulse is a large current). **Voltage-controlled** devices need only a gate **voltage**, almost no gate current (MOSFET, IGBT): simple, low-power drive circuits.
-- **Majority-carrier** (unipolar) device: current carried by one type of carrier: the **MOSFET** only. No stored minority charge, so it switches **fastest**. **Minority-carrier** (bipolar) devices: diode, BJT, thyristor, GTO, and the **IGBT** (its output part is bipolar). They have stored charge, so they switch more slowly, but they have a lower on-state drop at high voltage (conductivity modulation).
+- **Current controlled:** BJT, SCR, GTO, TRIAC. **Voltage controlled:** MOSFET, IGBT (and MCT, SIT).
+- **Majority carrier:** MOSFET (and the Schottky diode). **Minority carrier:** diode, BJT, SCR, GTO, IGBT.
+- Majority-carrier devices are fast but have a high drop at high voltage. Minority-carrier devices are slower but have a low drop at high voltage.
 ```
 
 ## Switch quadrants
 
-Draw the switch''s current $i$ (into its + terminal) against its voltage $v$. A switch may need to:
-- **carry** current in one or both directions when ON, and
-- **block** voltage of one or both polarities when OFF.
+When designing a converter, first ask two questions about each switch position in the circuit:
+1. When the switch is **ON**, which way must the current flow: one direction, or both?
+2. When the switch is **OFF**, which polarity of voltage must it block: one, or both?
+
+Draw the switch current $i$ (flowing in at terminal P and out at Q) on the vertical axis, and the voltage $v$ (P with respect to Q) on the horizontal axis. Then:
+- the **ON** state of a switch is a stretch of the **vertical axis** ($v \approx 0$, current up or down);
+- the **OFF** state is a stretch of the **horizontal axis** ($i \approx 0$, voltage to the right or left).
+
+Here is each device read this way:
+
+- **Diode.** It conducts forward current (up the vertical axis) and blocks reverse voltage (left on the horizontal axis). It cannot block forward voltage: put forward voltage on it and it simply conducts.
+- **Thyristor (SCR).** It conducts forward current only, and it blocks **both** forward and reverse voltage. (It blocks forward voltage until it gets a gate pulse, and it blocks reverse voltage naturally.) So it is **voltage-bidirectional** and current-unidirectional: a **two-quadrant** switch.
+- **Transistor alone (BJT, IGBT, MOSFET).** It conducts forward current and blocks forward voltage. It blocks reverse voltage poorly: a few volts for a BJT or IGBT, and none for a MOSFET, because its built-in **body diode** conducts in reverse. So it is a one-quadrant switch.
+- **Transistor + series diode** (the diode points the same way as the transistor''s current). Forward current flows through both. Forward voltage is blocked by the transistor, reverse voltage by the diode. The result has the same quadrants as an SCR, but it is **fully controlled**. This is the switch of a **current source inverter**.
+- **Transistor + anti-parallel diode** (the diode is across the transistor, pointing the other way). Forward current flows through the transistor, and reverse current through the diode, so current flows in **both** directions. Forward voltage is blocked by the transistor. Reverse voltage forward-biases the diode, so the pair **cannot** block reverse voltage. This is the switch of a **voltage source inverter**, and of every chopper that regenerates.
+- **TRIAC, two SCRs in anti-parallel, or two transistor + series-diode pairs in anti-parallel.** These carry current both ways and block voltage both ways: a **four-quadrant** (ac) switch.
 
 ```remember
 | Switch | ON: carries current | OFF: blocks voltage | Name |
@@ -260,6 +326,8 @@ Draw the switch''s current $i$ (into its + terminal) against its voltage $v$. A 
 | Transistor + **anti-parallel** diode | **both** directions | forward only | **current-bidirectional** (voltage source inverter switch) |
 | TRIAC, or two SCRs in anti-parallel | both | both | four-quadrant (ac switch) |
 ```
+
+To check any combination quickly, ask four questions: can it carry forward current, can it carry reverse current, can it block forward voltage, can it block reverse voltage? For each one, trace which element carries the current or blocks the voltage. If some element conducts when a voltage is applied, the combination cannot block that polarity.
 
 ```example Worked example 1: which switch blocks both polarities?
 Four switches: (i) IGBT with an anti-parallel diode, (ii) IGBT with a series diode, (iii) thyristor, (iv) thyristor with an anti-parallel diode. Which can block voltage of either polarity when OFF?
@@ -276,10 +344,69 @@ cannot block reverse
 :::answer $\ans{\text{(ii) and (iii)}}$
 ```
 
+```example Worked example 2: block one polarity, carry both ways
+A switch must block only positive voltage $V$ (P positive) when OFF, but carry current in both directions when ON. Which arrangement works: (a) IGBT alone, (b) IGBT with anti-parallel diode, (c) IGBT with series diode, (d) IGBT with series diode and an extra diode across the pair?
+:::given block $\given{+V}$ only; carry $\given{\pm I}$
+:::find the arrangement
+:::step (a) IGBT alone: no path for reverse current.
+fails
+:::step (b) Forward current flows through the IGBT and reverse current through the diode. Positive voltage is blocked by the IGBT, and the diode is reverse biased by it.
+works
+:::step (c) The series diode stops reverse current.
+fails
+:::step (d) The extra diode across the pair carries the reverse current. Positive voltage is blocked by the IGBT and series diode, and the extra diode is reverse biased by it.
+works
+:::answer $\ans{\text{(b) and (d)}}$. Any arrangement that gives a path for reverse current and blocks positive voltage will do.
+```
+
+## Heat and thermal resistance
+<!-- exam: gate -->
+
+Every watt lost in a device turns into heat in its junction. The heat flows out through the case and the heat sink into the air. A junction that gets too hot (above about 125 to 175 °C for silicon) destroys the device. So the designer must know how hot the junction gets.
+
+Heat flows just as current flows through resistors:
+
+| Electric circuit | Heat flow |
+|---|---|
+| current $I$ (A) | heat flow (power lost) $P$ (W) |
+| voltage difference $V$ (V) | temperature difference $\Delta T$ (°C) |
+| resistance $R = V/I$ (Ω) | **thermal resistance** $\theta = \Delta T/P$ (°C/W) |
+
+So thermal resistance is the **temperature difference divided by the power** flowing through it. A large $\theta$ means a small power heats the junction a lot.
+
+Heat leaves the junction through three "resistors" in series: junction to case ($\theta_{jc}$), case to sink ($\theta_{cs}$) and sink to air ($\theta_{sa}$). They add, just as series resistors do:
+
+```formula
+$$\fx{\theta = \frac{\Delta T}{P}} \qquad (\text{°C/W})$$
+$$T_j = T_a + P\,(\theta_{jc} + \theta_{cs} + \theta_{sa})$$
+- $T_j$ = junction temperature, $T_a$ = ambient (air) temperature, $P$ = average power lost in the device.
+- Thermal resistance between the body (case) and the ambient = (temperature difference from body to ambient) ÷ (average power dissipated).
+```
+
+```example Worked example 3: how hot is the junction?
+A device loses $\given{30\ \text{W}}$. $\theta_{jc} = \given{0.5}$, $\theta_{cs} = \given{0.3}$ and $\theta_{sa} = \given{1.2}$ °C/W. The air is at $\given{40}$ °C. Find the junction temperature.
+:::given $P = 30$ W, the three thermal resistances, $T_a = 40$ °C
+:::find $\find{T_j}$
+:::step Total thermal resistance (series, so add).
+$0.5 + 0.3 + 1.2 = 2.0$ °C/W
+:::step Temperature rise $= P\theta$.
+$30 \times 2.0 = 60$ °C
+:::step Add the air temperature.
+$40 + 60 = 100$ °C
+:::answer $\ans{T_j = 100\ \text{°C}}$. This is safe for a silicon device rated for 125 °C or more.
+```
+
 ## Choosing a device
 
+Each device wins on one thing and loses on another. Two numbers decide the choice: the **power** (voltage × current) and the **switching frequency**.
+
+- **High frequency means many switching events per second.** Each event loses some energy, so the switching loss is (energy per event) × (frequency). Only a fast device, with a small energy per event, can work at hundreds of kHz.
+- **High voltage needs a thick, lightly doped layer.** In a majority-carrier device (the MOSFET) that layer stays highly resistive, so its on-resistance rises very steeply with the voltage rating. In a minority-carrier device, the stored charge lowers that resistance (conductivity modulation), so the drop stays low.
+
+Putting the two together:
+
 ```remember
-- **Highest switching speed**: power **MOSFET** (hundreds of kHz; majority carrier). Use it in low-voltage, high-frequency supplies such as a 100 W, 20 V laptop charger at 200 kHz.
+- **Highest switching speed**: power **MOSFET** (hundreds of kHz; majority carrier). Use it in low-voltage, high-frequency supplies, such as a 100 W, 20 V laptop charger at 200 kHz, and in switched-mode power supplies (SMPS) running at 20 to 100 kHz and above.
 - **IGBT**: medium and high power (hundreds of volts to a few kV), up to about 20–50 kHz: motor drives, inverters, UPS.
 - **Thyristor (SCR)**: highest voltage and current ratings (several kV, several kA), low frequency (mains, 50 Hz), cheap: HVDC, large rectifiers, soft starters.
 - **GTO**: like a thyristor that can also be turned off by a negative gate current; high power, low frequency.
@@ -287,36 +414,115 @@ cannot block reverse
 - Order of speed (fastest first): MOSFET > IGBT > BJT > GTO > SCR. Order of power rating (highest first): SCR > GTO > IGBT > BJT > MOSFET.
 ```
 
+```example Worked example 4: pick the device
+Pick a device for each: (a) a 100 W laptop charger giving 20 V, switching at 200 kHz; (b) a 75 kW motor drive on a 600 V dc link at 8 kHz; (c) a 500 MW HVDC converter valve at 50 Hz.
+:::given three applications
+:::find the best device for each
+:::step (a) Low voltage, very high frequency: switching loss decides.
+power MOSFET
+:::step (b) Medium voltage and power, a few kHz: it needs a low drop and moderate speed.
+IGBT
+:::step (c) Thousands of volts and amperes at mains frequency: the ratings decide, and speed does not matter.
+thyristor (often light-triggered)
+:::answer $\ans{\text{(a) MOSFET, (b) IGBT, (c) thyristor}}$
+```
+
 ## How the exam asks it
 
-- Switches are ON or OFF, so the converter loss is small.
-- Uncontrolled (diode), semi-controlled (SCR, TRIAC), fully controlled (BJT, MOSFET, IGBT, GTO).
-- MOSFET: majority carrier, voltage controlled, fastest. IGBT: MOS input, bipolar output.
-- SCR blocks both polarities and conducts one way; transistor + series diode does the same; transistor + anti-parallel diode conducts both ways.
+### What APSC asks
+<!-- exam: apsc -->
 
-**Typical GATE-style question:** Which of these is a fully controlled device (can be turned on and off from its control terminal)? (A) diode (B) SCR (C) IGBT (D) TRIAC. Answer: (C)
+APSC asks which kind of switch each device is, in one line. Learn the table in *Three kinds of switch by control* and you can answer most of them.
+
+- Switches are fully ON or fully OFF, so $v \times i$ in them is small. That is why converters are efficient.
+- A p-n junction (a diode) is a **unidirectional** switch: it lets current pass one way only, and nobody controls it.
+- A thyristor is a **controlled switch**: the gate decides when it turns on.
+- Uncontrolled: diode. Semi-controlled: SCR, TRIAC. Fully controlled: BJT, MOSFET, IGBT, GTO.
+- Current controlled: BJT, SCR, GTO, TRIAC. Voltage controlled: **MOSFET**, IGBT.
+- Fastest: MOSFET (laptop chargers, SMPS at 20 to 100 kHz and more). Highest power: SCR.
+
+**Typical APSC-style question:** A p-n junction acts as a (A) controlled switch (B) bidirectional switch (C) unidirectional switch (D) none of these. Answer: (C).
+
+### What GATE asks
+<!-- exam: gate -->
+
+GATE draws the switch and asks what it can do, or gives numbers for heat.
+
+- Only the MOSFET is a majority-carrier device; the IGBT, diode and thyristor are minority-carrier devices.
+- Switch quadrants: draw $i$ against $v$. ON = a stretch of the current axis, OFF = a stretch of the voltage axis.
+- SCR, and transistor + series diode: block both polarities, conduct one way (voltage-bidirectional). Transistor + anti-parallel diode: conducts both ways, blocks one polarity (current-bidirectional).
+- To check any combination, trace which element carries each current and which element blocks each voltage.
+- Thermal resistance $= \Delta T / P$; resistances in the heat path add like series resistors.
+
+**Typical GATE-style question:** A switch must block positive voltage only and carry current both ways. Which works: (A) IGBT alone (B) IGBT with an anti-parallel diode (C) IGBT with a series diode (D) SCR? Answer: (B).
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe1-power-diode'), 1, 'Power diode and reverse recovery', '## The power diode
 
-A **power diode** is a p-n junction made to carry large currents and block large reverse voltages. To block a high voltage it has a thick, **lightly doped** middle (drift) region between the p and n layers. When it conducts, this region is flooded with carriers from both sides (**conductivity modulation**), so its resistance falls and the on-state drop stays about 0.7–1.5 V even at large current.
+A **power diode** is a p-n junction built to carry large currents and block large reverse voltages. Compare it with the small signal diode in a radio:
+
+| | Signal diode | Power diode |
+|---|---|---|
+| Current | milliamperes | tens to thousands of amperes |
+| Reverse voltage | tens of volts | hundreds to thousands of volts |
+| Structure | p and n layers only | p⁺ layer, a thick **lightly doped n⁻ drift layer**, then an n⁺ layer |
+
+### Why the thick, lightly doped layer?
+
+A reverse voltage is held by the **depletion layer**, the region swept clear of carriers on both sides of the junction. The depletion layer can hold only a certain electric field (volts per metre) before the silicon breaks down. To hold a large voltage without too large a field, the depletion layer must be **wide**. A lightly doped layer has few fixed charges per unit length, so the depletion layer spreads wide into it. That is why every high-voltage device has a thick, lightly doped layer: the higher the voltage rating, the thicker it must be.
+
+### Why the forward drop stays low anyway
+
+A thick, lightly doped layer should have a high resistance, which would mean a large forward drop and a large loss at high current. But when the diode conducts, holes from the p⁺ side and electrons from the n⁺ side pour into the drift layer, far more of them than its own doping provides. The layer''s resistance falls sharply. This is **conductivity modulation**. It keeps the forward drop at about 0.7 to 1.5 V even at hundreds of amperes.
+
+The price is the stored charge: those extra carriers must be removed before the diode can block again. That causes the **reverse recovery** later in this lesson.
 
 ```definition
-- **Forward bias** (anode positive): conducts after the knee voltage (about 0.7 V for silicon).
-- **Reverse bias**: blocks, with only a tiny leakage current, up to the **peak inverse voltage** (PIV) rating; beyond it the diode breaks down.
+- **Forward bias** (anode positive): the diode conducts after the knee voltage (about 0.7 V for silicon).
+- **Reverse bias**: it blocks, with only a tiny leakage current, up to the **peak inverse voltage** (PIV) rating. Beyond it the diode breaks down.
 - A diode is an **uncontrolled** switch: the circuit turns it on and off.
 - Types: general purpose (rectifiers at 50 Hz, slow), fast recovery (choppers, inverters), Schottky (metal–semiconductor, very fast, low drop, low voltage).
 ```
 
+Main ratings on a data sheet:
+- **Average forward current** $I_{F(avg)}$: what it can carry continuously without overheating.
+- **Peak repetitive reverse voltage** $V_{RRM}$ (the PIV): the largest reverse voltage it may block every cycle.
+- **Surge current** $I_{FSM}$: a large current it can survive once, for a cycle or so (for example at switch-on).
+
+The **Schottky diode** is a metal-to-semiconductor junction. Only majority carriers (electrons) carry its current, so it stores no charge and has almost no reverse recovery. Its forward drop is low (about 0.3 to 0.5 V). But its reverse leakage is high and its voltage rating is low (up to about 100 to 200 V). It suits low-voltage, high-frequency supplies.
+
 ## Conduction loss: the straight-line model
 
-The forward characteristic of a power diode (and of other devices in the on state) is drawn as a straight line: no current until a threshold $V_0$, then a slope (resistance) $r$.
+The forward characteristic of a power diode (and of an IGBT or thyristor in the on state) is curved. For loss calculations we replace it by a **straight line**: no current until a threshold voltage $V_0$, and then a straight rise with slope $1/r$. So the on-state voltage is
+
+$$v = V_0 + r\,i$$
+
+where $V_0$ is the threshold (cut-in) voltage and $r$ is the **slope resistance**.
+
+### Finding $V_0$ and $r$ from a graph
+
+$V_0$ is where the line meets the voltage axis. $r$ is the change in voltage divided by the change in current along the line:
+
+$$r = \frac{\Delta V}{\Delta I}$$
+
+### The loss formula, built up
+<!-- exam: gate -->
+
+The instantaneous power in the diode is voltage times current:
+
+$$p = v\,i = (V_0 + r\,i)\,i = V_0\,i + r\,i^2$$
+
+We want the **average** power over a cycle. Take the average of each term:
+- The average of $V_0\,i$ is $V_0$ times the average of $i$, because $V_0$ is a constant. That is $V_0 I_{avg}$.
+- The average of $r\,i^2$ is $r$ times the average of $i^2$. The average of $i^2$ is, by definition, the square of the **rms** current. That is $r I_{rms}^2$.
 
 ```formula
 - On-state voltage: $v = V_0 + r\,i$.
 - Conduction power loss at a steady current $I$: $P = V_0I + I^2r$.
-- For a varying current: $P = V_0I_{avg} + I_{rms}^2\,r$.
-- Slope $r = \dfrac{\Delta V}{\Delta I}$ read from the graph.
+- For a varying current: $\fx{P = V_0I_{avg} + I_{rms}^2\,r}$.
+- Slope $r = \dfrac{\Delta V}{\Delta I}$, read from the graph.
 ```
+
+Remember which current goes where: the threshold part uses the **average** current, and the resistance part uses the **rms** current. Using the average current in the $i^2 r$ part is the most common mistake.
 
 ```example Worked example 1: diode loss from its graph
 The straight-line forward characteristic of a power diode starts at 1.0 V and reaches 50 A at 1.8 V. Find the loss for a steady 15 A.
@@ -334,25 +540,69 @@ $15 + 3.6 = 18.6$ W
 Check: the drop at 15 A is $1 + 15 \times 0.016 = 1.24$ V, and $1.24 \times 15 = 18.6$ W. ✓
 ```
 
+```example Worked example 2: a diode in a half-wave circuit
+A diode with $\given{V_0 = 0.8}$ V and $\given{r = 0.02\ \Omega}$ carries a current that is $\given{20}$ A for half of each period and zero for the other half. Find its average loss.
+:::given $V_0 = 0.8$ V, $r = 0.02\ \Omega$; 20 A for half the time
+:::find $\find{P}$
+:::step Average current: 20 A for half the time.
+$I_{avg} = 20 \times \tfrac12 = 10$ A
+:::step Mean square current: $20^2 = 400$ for half the time.
+$I_{rms}^2 = 400 \times \tfrac12 = 200$
+:::step Threshold part.
+$0.8 \times 10 = 8$ W
+:::step Resistance part.
+$200 \times 0.02 = 4$ W
+:::answer $\ans{P = 12\ \text{W}}$. (Using $I_{avg}^2 = 100$ in the second part would wrongly give 2 W.)
+```
+
 ## Reverse recovery
 
-When a conducting diode is suddenly reverse biased, its current does not stop at zero. The stored charge in the drift region must first be swept out, so a **reverse current** flows for a short time, the **reverse recovery time** $t_{rr}$. During this time the reverse current reaches a peak $I_{RR}$ and then falls to zero while the reverse voltage across the diode builds up.
+Think of a conducting diode as a pipe full of water (the stored carriers). The moment you reverse the pressure, the water in the pipe first flows **backwards** out of the pipe before the pipe is empty and can hold back the new pressure.
+
+The same happens in a diode. When the circuit tries to reverse the current of a conducting diode, the stored carriers in the drift layer flow back out. For a short time the diode **conducts in the reverse direction**, almost like a short circuit, before it can block.
+
+### The current during turn-off, step by step
+
+Suppose the diode carries a forward current $I_F$, and the circuit makes the current fall at a steady rate $di/dt$ (fixed by the circuit''s inductance: $di/dt = V/L$).
+
+1. The current falls in a straight line, through zero, and keeps going **negative**. The diode still behaves like a closed switch, so its voltage stays near zero.
+2. Time $t_a$ after the zero crossing, the stored charge near the junction is used up. The reverse current is now at its **peak**, $I_{RR}$.
+3. From then on the junction starts blocking. The reverse current falls back towards zero over a time $t_b$, and the reverse voltage across the diode grows to the full reverse voltage.
+
+```definition
+- **Reverse recovery time** $t_{rr} = t_a + t_b$: from the instant the current passes zero until the reverse current has died away (to about a quarter of its peak, by the usual definition).
+- $t_a$: storage time (reverse current rising to its peak).
+- $t_b$: the time in which the reverse current **falls** and the reverse voltage across the diode **grows**. It is part of the reverse recovery time.
+- **Softness factor** $S = t_b/t_a$. A "snappy" diode (small $S$) stops its current suddenly, which causes voltage spikes; a "soft" diode (large $S$) is gentler.
+- **Reverse recovery charge** $Q_{RR}$: the charge that flows backwards, which is the area under the reverse-current curve.
+```
+
+### Formulas from the triangle
+<!-- exam: gate -->
+
+Draw the reverse current as a triangle, with base $t_{rr}$ and height $I_{RR}$. Its area is the charge:
+
+$$Q_{RR} = \tfrac12\,I_{RR}\,t_{rr}$$
+
+The rising part has slope $di/dt$ and lasts $t_a$, so $I_{RR} = t_a\,(di/dt)$. Textbook problems often take $t_b$ as very small, so $t_a \approx t_{rr}$ and
+
+$$I_{RR} \approx t_{rr}\,\frac{di}{dt}$$
+
+Put this into the charge formula:
+
+$$Q_{RR} = \tfrac12\left(t_{rr}\frac{di}{dt}\right)t_{rr} = \tfrac12\,t_{rr}^2\,\frac{di}{dt}$$
+
+Turn it round to find $t_{rr}$ from $Q_{RR}$: $t_{rr}^2 = 2Q_{RR}/(di/dt)$. Then $I_{RR} = t_{rr}(di/dt)$ gives $I_{RR} = \sqrt{2Q_{RR}\,di/dt}$.
 
 ```formula
 With the current falling at a constant rate $\dfrac{di}{dt}$ and the reverse current drawn as a triangle:
-- Peak reverse current: $I_{RR} = t_{rr}\dfrac{di}{dt}$ (if the whole $t_{rr}$ is on the rising part; textbook simplification).
-- Stored (recovered) charge = area of the triangle: $Q_{RR} = \tfrac12 I_{RR}\,t_{rr} = \tfrac12\,t_{rr}^2\,\dfrac{di}{dt}$.
+- Peak reverse current: $\fx{I_{RR} = t_{rr}\dfrac{di}{dt}}$ (taking $t_a \approx t_{rr}$, the textbook simplification).
+- Stored (recovered) charge = area of the triangle: $\fx{Q_{RR} = \tfrac12 I_{RR}\,t_{rr} = \tfrac12\,t_{rr}^2\,\dfrac{di}{dt}}$.
 - So $t_{rr} = \sqrt{\dfrac{2Q_{RR}}{di/dt}}$ and $I_{RR} = \sqrt{2Q_{RR}\dfrac{di}{dt}}$.
 ```
 
-```remember
-- Reverse recovery causes extra loss in the diode and a current spike in the switch that turns on against it (the switch must carry the load current **plus** $I_{RR}$).
-- Fast-recovery and Schottky diodes have small $t_{rr}$; Schottky diodes have almost none (majority carriers only).
-- The time during which the reverse current falls and the reverse voltage grows is part of the **reverse recovery time**.
-```
-
-```example Worked example 2: stored charge
-A diode has $t_{rr} = 3\ \mu\text{s}$ and the current falls at $30\ \text{A}/\mu\text{s}$. Find $I_{RR}$ and $Q_{RR}$.
+```example Worked example 3: stored charge
+A diode has $t_{rr} = 3\ \mu\text{s}$, and the current falls at $30\ \text{A}/\mu\text{s}$. Find $I_{RR}$ and $Q_{RR}$.
 :::given $\given{t_{rr} = 3\ \mu\text{s}}$, $\given{di/dt = 30\ \text{A}/\mu\text{s}}$
 :::find $I_{RR}$, $Q_{RR}$
 :::step Peak reverse current.
@@ -362,57 +612,208 @@ $Q_{RR} = \tfrac12 \times 90 \times 3 = 135\ \mu\text{C}$
 :::answer $\ans{I_{RR} = 90\ \text{A},\ Q_{RR} = 135\ \mu\text{C}}$
 ```
 
+```example Worked example 4: recovery time from the stored charge
+A diode''s data sheet gives $\given{Q_{RR} = 50\ \mu\text{C}}$. The circuit makes its current fall at $\given{25\ \text{A}/\mu\text{s}}$. Find $t_{rr}$ and $I_{RR}$.
+:::given $Q_{RR} = 50\ \mu$C, $di/dt = 25$ A/μs
+:::find $\find{t_{rr}}$ and $\find{I_{RR}}$
+:::step $t_{rr}^2 = 2Q_{RR}/(di/dt)$ (μC ÷ A/μs gives μs²).
+$2 \times 50 \div 25 = 4$
+:::step Square root.
+$t_{rr} = 2\ \mu\text{s}$
+:::step $I_{RR} = t_{rr}\,di/dt$.
+$2 \times 25 = 50$ A
+:::answer $\ans{t_{rr} = 2\ \mu\text{s},\ I_{RR} = 50\ \text{A}}$. Check: $\tfrac12 \times 50 \times 2 = 50\ \mu$C. ✓
+```
+
+### What reverse recovery does to the rest of the circuit
+<!-- exam: gate -->
+
+In a chopper or inverter leg, a diode carries the load current while the transistor is off. When the transistor turns on again, it takes the load current away from the diode. But the diode passes through its reverse recovery first, so for a short time:
+- the diode conducts **backwards**, and that reverse current flows through the transistor too;
+- so the transistor carries the **load current plus the diode''s reverse recovery current**.
+
+The transistor''s current is therefore highest at the instant the diode''s reverse current reaches its peak, $I_{RR}$. This is the instant a **double-pulse test** looks for: the first pulse builds up the load current in an inductor, the diode free-wheels it, and the second pulse turns the switch on against the diode. The current peak at that turn-on shows the diode''s $I_{RR}$.
+
+```remember
+- Reverse recovery causes extra loss in the diode, and a current spike in the switch that turns on against it: the switch carries the load current **plus** $I_{RR}$.
+- The switch current is highest at the instant the diode''s reverse current is at its peak.
+- Fast-recovery and Schottky diodes have a small $t_{rr}$; Schottky diodes have almost none (majority carriers only).
+- The time during which the reverse current falls and the reverse voltage grows ($t_b$) is part of the **reverse recovery time**.
+- A device whose current goes negative for a short time after the voltage reverses, and only then blocks, is a diode with reverse recovery.
+```
+
 ## Diodes in series and parallel
 
-- In **series** (for high voltage), equal resistors across each diode share the reverse voltage (static sharing) and capacitors share it during switching (dynamic sharing).
-- In **parallel** (for high current), small series resistors or inductors make them share current, because diodes with a lower drop would otherwise take more.
+One diode may not have a high enough voltage or current rating. Then several are joined.
+
+**In series, for high voltage.** The diodes should share the reverse voltage equally, but they do not: their leakage currents differ. In series, the same leakage current must flow through all of them, so the diode with the **lowest** leakage would take most of the voltage and could break down. The cure is to put an equal **resistor across each diode**, carrying a current much larger than the leakage. Now the resistors set the voltage sharing (**static sharing**). A **capacitor** across each diode shares the voltage during the fast changes of switching (**dynamic sharing**), when different recovery times would upset it.
+
+**In parallel, for high current.** The diode with the lowest forward drop would take most of the current. It heats up, its drop falls further (a diode''s drop falls as it gets hotter), and it takes even more. The cure is a small **series resistor** (or inductor) in each branch, so that the branch currents are set mainly by the resistors.
+
+```example Worked example 5: current sharing with series resistors
+Two diodes in parallel share 100 A. Diode 1 has a drop of 1.0 V and diode 2 a drop of 1.2 V at this current. Each has a $\given{0.05\ \Omega}$ resistor in series. Find each current.
+:::given drops $\given{1.0}$ V and $\given{1.2}$ V; $\given{0.05\ \Omega}$ each; total $\given{100}$ A
+:::find $\find{I_1, I_2}$
+:::step Both branches have the same voltage across them.
+$1.0 + 0.05I_1 = 1.2 + 0.05I_2$
+:::step Simplify.
+$I_1 - I_2 = 0.2/0.05 = 4$ A
+:::step With $I_1 + I_2 = 100$:
+$I_1 = 52$ A, $I_2 = 48$ A
+:::answer $\ans{52\ \text{A and } 48\ \text{A}}$. Without the resistors, nearly all the current would go to diode 1.
+```
 
 ## How the exam asks it
 
-- Power diode: lightly doped drift region; conductivity modulation keeps the drop low.
-- Conduction loss $P = V_0I_{avg} + I_{rms}^2r$.
-- Reverse recovery: $Q_{RR} = \frac12 I_{RR}t_{rr}$; $I_{RR} = t_{rr}\,di/dt$.
-- Diodes are uncontrolled switches; Schottky diodes are fastest.
+### What APSC asks
+<!-- exam: apsc -->
 
-**Typical GATE-style question:** Reverse recovery charge of a power diode is reduced by (A) using a fast-recovery or Schottky diode (B) increasing forward current (C) increasing di/dt at turn-off with a bigger load (D) heating it. Answer: (A)
+APSC asks short facts about the diode as a switch.
+
+- A diode is an **uncontrolled** switch: the circuit, not a control signal, turns it on and off.
+- Power diode: a thick, lightly doped drift layer to block high voltage; conductivity modulation keeps the drop low.
+- Reverse recovery: after forward current, the diode conducts **backwards** for a short time $t_{rr}$ before it blocks.
+- Fast-recovery and Schottky diodes are used where switching is fast; the Schottky diode is fastest.
+- Series: resistors and capacitors share the voltage. Parallel: series resistors or inductors share the current.
+
+**Typical APSC-style question:** Diodes connected in series share the reverse voltage equally when (A) a resistor is connected across each (B) an inductor is put in series (C) they have no leakage (D) they are cooled. Answer: (A).
+
+### What GATE asks
+<!-- exam: gate -->
+
+GATE turns the diode into numbers and waveforms.
+
+- Conduction loss $P = V_0I_{avg} + I_{rms}^2r$; find $V_0$ and $r$ from the straight-line graph.
+- $Q_{RR} = \frac12 I_{RR}t_{rr}$; $I_{RR} = t_{rr}\,di/dt$ (when the current falls through zero at a steady rate).
+- During $t_b$ the reverse current falls and the reverse voltage grows.
+- A switch that turns on against a recovering diode carries the load current **plus** $I_{RR}$: its highest current is at the peak of the diode''s reverse current.
+- A waveform with a short negative current spike after the voltage reverses means a diode (reverse recovery); a capacitor would show spikes at both edges.
+
+**Typical GATE-style question:** Reverse recovery charge of a power diode is reduced by (A) using a fast-recovery or Schottky diode (B) increasing forward current (C) increasing di/dt at turn-off (D) heating it. Answer: (A).
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe1-scr'), 1, 'The thyristor (SCR): characteristics and triggering', '## Structure of the thyristor (SCR)
 
-The **silicon controlled rectifier** (SCR), the most common **thyristor**, is a four-layer **p-n-p-n** device with three terminals: **anode** (A, on the outer p layer), **cathode** (K, on the outer n layer) and **gate** (G, on the inner p layer next to the cathode). The four layers make three junctions; from the anode: $J_1$ (p-n), $J_2$ (n-p, the middle one), $J_3$ (p-n, next to the cathode). (Some books number them from the cathode; the middle junction is $J_2$ either way.)
+Think of a door with a latch. You push it once and it clicks shut and stays shut; pushing the handle again does nothing until someone pulls it from the other side. The **silicon controlled rectifier** (SCR) behaves the same way: one short gate pulse turns it on, and after that the gate has no say. Only the main circuit can turn it off, by bringing its current to zero.
+
+The SCR is the most common member of the **thyristor** family. It is a **four-layer p-n-p-n** device with three terminals:
+
+- **Anode** (A) on the outer p layer,
+- **Cathode** (K) on the outer n layer,
+- **Gate** (G) on the inner p layer, next to the cathode.
+
+Four layers make **three junctions**. Counting from the anode: $J_1$ (p-n), $J_2$ (n-p, the middle one), $J_3$ (p-n, next to the cathode). Some books count from the cathode, so $J_1$ and $J_3$ swap names, but the **middle junction is $J_2$ in every book**.
+
+### Which junction blocks, and when
+
+Apply a voltage and look at each junction as a small diode.
+
+- **Anode positive** (forward voltage): $J_1$ and $J_3$ point the right way and are forward biased, but $J_2$ points the other way and is **reverse biased**. One reverse-biased junction is enough to stop the current, so only a tiny leakage flows. This is the **forward blocking** state.
+- **Anode negative** (reverse voltage): now $J_1$ and $J_3$ are reverse biased and $J_2$ is forward biased. Two junctions block. This is the **reverse blocking** state.
+- **Conducting** (ON): the middle junction $J_2$ has been flooded with carriers and is also forward biased, so **all three junctions are forward biased**. The drop across the whole device is only about 1 to 1.5 V.
 
 ```definition
-- **Forward biased** (A positive with respect to K), no gate signal: $J_1$ and $J_3$ are forward biased but the middle junction $J_2$ is **reverse** biased, so only a small leakage flows: **forward blocking** state.
-- **Reverse biased** (A negative): $J_1$ and $J_3$ are reverse biased: **reverse blocking** state.
-- **Conducting** (ON): **all three junctions are forward biased**; the drop is about 1–1.5 V.
+- SCR: p-n-p-n, three junctions $J_1, J_2, J_3$; gate on the p layer next to the cathode.
+- **Forward blocking**: A positive, no gate pulse; $J_1$, $J_3$ forward biased, **$J_2$ reverse biased**.
+- **Reverse blocking**: A negative; $J_1$, $J_3$ reverse biased.
+- **ON state**: **all three junctions forward biased**; drop about 1 to 1.5 V.
+```
+
+```remember
+Why the thick, lightly doped n layer: like the drift layer of a power diode, it lets the device block thousands of volts. The p layer next to it is also thick, so the SCR can block in both directions.
 ```
 
 ## V-I characteristic
 
-```remember
-- **Forward blocking**: small leakage up to the **forward breakover voltage** $V_{BO}$. If the anode voltage passes $V_{BO}$, the SCR turns on without a gate signal (not a normal way to use it).
-- A **gate current** lowers the breakover voltage: the larger $I_G$, the lower the voltage at which it turns on. With enough gate current it turns on at a small forward voltage, like a diode.
-- **Latching current** $I_L$: the **minimum anode current** that must flow, **while the gate pulse is still there**, for the SCR to stay on after the gate pulse is removed.
-- **Holding current** $I_H$: the **minimum anode current** below which a conducting SCR turns **off**.
-- $I_L > I_H$; typically $I_L$ is **2 to 3 times** $I_H$.
-- Once on, the gate has **no control**: the SCR can be turned ON by the gate but **not OFF**. That is why it is called **semi-controlled**.
-- **Reverse blocking** up to the reverse breakdown voltage; the SCR blocks both polarities when off.
-```
+Draw anode current against anode voltage and follow the device around the graph.
 
 ![SCR V-I characteristic: it blocks both ways until it is triggered, then stays on above the holding current](fig:pe1-scr)
+
+**Step 1, forward blocking.** Raise the anode voltage with no gate current. Only leakage flows, because $J_2$ blocks.
+
+**Step 2, breakover.** At the **forward breakover voltage** $V_{BO}$ the leakage becomes large enough to start the inner feedback (explained in the next section). The device snaps on: the voltage falls to about 1 V and the current is set by the load. Using breakover to turn on is not the normal way and can damage the SCR.
+
+**Step 3, gate current lowers the breakover voltage.** With a gate current $I_G$, the feedback starts at a lower anode voltage. The larger $I_G$, the lower the voltage at which it turns on. With enough gate current the SCR turns on at a small forward voltage, almost like a diode.
+
+**Step 4, ON state.** The SCR now behaves like a diode with about 1 V drop. Removing the gate current changes nothing.
+
+**Step 5, turning off.** Reduce the anode current. Below the **holding current** $I_H$ the feedback can no longer sustain itself, and the SCR returns to forward blocking.
+
+**Step 6, reverse side.** With the anode negative it blocks up to the reverse breakdown voltage, like a reverse-biased diode.
+
+### Latching current and holding current
+
+Two currents are easy to mix up. Both are "minimum anode currents", but at different moments.
+
+- **Latching current** $I_L$: the minimum anode current that must already be flowing **when the gate pulse is removed**, so that the SCR stays on. It is measured at the moment of turn-on.
+- **Holding current** $I_H$: the minimum anode current that keeps an SCR, **already fully on**, from turning off.
+
+Why is $I_L$ larger? Just after the gate pulse, conduction has spread over only a small area near the gate, and the carriers in $J_2$ are still few. More current is needed to make the feedback self-sustaining then than later, when the whole cathode area is conducting and $J_2$ is flooded with carriers. So $I_L > I_H$, typically **$I_L \approx 2$ to $3\,I_H$**.
+
+```remember
+- **Latching current** $I_L$: minimum anode current, reached **while the gate pulse is still there**, for the SCR to stay on after the pulse ends.
+- **Holding current** $I_H$: minimum anode current below which a conducting SCR turns **off**.
+- $I_L > I_H$; usually $I_L \approx 2$ to $3$ times $I_H$.
+- Once on, the gate has **no control**: it can turn the SCR **ON but not OFF**. That is why the SCR is **semi-controlled**.
+- The SCR blocks **both** polarities when off and conducts **one** way: a voltage-bidirectional, current-unidirectional switch.
+```
+
+```example Worked example 1: will it latch?
+An SCR has $I_L = 50$ mA and $I_H = 20$ mA. A gate pulse is applied while a resistive load circuit allows an anode current of 35 mA. Does the SCR stay on after the pulse ends? If it were already conducting 35 mA, would it stay on?
+:::given $\given{I_L = 50}$ mA, $\given{I_H = 20}$ mA, $\given{I_A = 35}$ mA
+:::find state after the pulse; state if already on
+:::step At turn-on, compare with the latching current.
+$35 < 50$: it does **not** latch, and turns off when the gate pulse ends.
+:::step If it were already fully on, compare with the holding current.
+$35 > 20$: it **stays** on.
+:::answer $\ans{\text{Turns off after the pulse; but an SCR already on at 35 mA stays on}}$
+```
 
 ## Ways of turning an SCR on
 
 ```definition
-1. **Gate triggering** (the normal way): a positive gate current pulse between gate and cathode.
-2. **Forward voltage** above $V_{BO}$ (breakover): destructive if repeated.
-3. **dv/dt triggering**: a fast-rising anode voltage charges the capacitance of the reverse-biased junction $J_2$; the charging current $i = C_j\dfrac{dv}{dt}$ acts like a gate current and may turn the SCR on falsely.
-4. **Temperature**: leakage rises with temperature and can turn it on.
-5. **Light** (LASCR): light falling on the junctions makes carriers; used in HVDC valves.
-
-In every method the inner **two-transistor** (p-n-p and n-p-n) loop takes over once the current is large enough: each transistor''s collector current is the other''s base current, a **regenerative** (positive feedback) action that latches the device on.
+1. **Gate triggering** (the normal way): a positive gate current pulse from gate to cathode.
+2. **Forward voltage** above $V_{BO}$ (breakover): not used on purpose; repeated breakover can destroy it.
+3. **dv/dt triggering**: a fast-rising anode voltage pushes a charging current through the capacitance of the blocking junction $J_2$: $i = C_j\,\dfrac{dv}{dt}$. This current acts like a gate current and can turn the SCR on falsely.
+4. **Temperature**: leakage roughly doubles every 8 to 10 °C; enough leakage starts the feedback.
+5. **Light** (LASCR, light-activated SCR): light falling near $J_2$ makes electron-hole pairs, which act as gate current. Used in HVDC valves because the firing signal is a light fibre, perfectly isolated from the high voltage.
 ```
 
-```example Worked example 1: junction capacitance from the dv/dt rating
+All five methods do the same thing in the end: they put enough current into the device to start the **regenerative** action inside it. The next part shows what that action is.
+
+### Why it latches: the two-transistor model
+<!-- exam: gate -->
+
+Cut the p-n-p-n block in two along a slanting line, keeping the middle layers in both halves. You get two transistors:
+
+- $Q_1$: **p-n-p** made of the layers $p_1 n_1 p_2$ (anode is its emitter);
+- $Q_2$: **n-p-n** made of the layers $n_1 p_2 n_2$ (cathode is its emitter).
+
+The collector of each transistor feeds the base of the other. If $Q_2$ draws a little more collector current, that current is the base current of $Q_1$, which then draws more collector current, which is the base current of $Q_2$, and so on round the loop. This is **positive feedback**.
+
+Now write the currents. With common-base gains $\alpha_1$, $\alpha_2$ and leakages $I_{CBO1}$, $I_{CBO2}$:
+
+$$I_{C1} = \alpha_1 I_A + I_{CBO1}, \qquad I_{C2} = \alpha_2 I_K + I_{CBO2}$$
+
+The anode current leaves through the two collectors (the middle junction): $I_A = I_{C1} + I_{C2}$. The cathode current is $I_K = I_A + I_G$. Substitute:
+
+$$I_A = \alpha_1 I_A + I_{CBO1} + \alpha_2 (I_A + I_G) + I_{CBO2}$$
+
+Collect the $I_A$ terms:
+
+$$I_A\,[\,1 - (\alpha_1 + \alpha_2)\,] = \alpha_2 I_G + I_{CBO1} + I_{CBO2}$$
+
+```formula
+$$I_A = \frac{\alpha_2 I_G + I_{CBO1} + I_{CBO2}}{1 - (\alpha_1 + \alpha_2)}$$
+- At small currents the gains $\alpha$ are small, so the denominator is close to 1 and $I_A$ is just leakage: **blocking**.
+- The gains grow with current. When $\alpha_1 + \alpha_2 \to 1$, the denominator $\to 0$ and $I_A$ would become unlimited: the device **turns on**, and the load alone limits the current.
+- Gate current, high voltage (more leakage), dv/dt current, heat and light all raise the current inside, which raises $\alpha_1 + \alpha_2$ towards 1. That is why all of them can turn it on.
+```
+
+```watchout
+Once $\alpha_1 + \alpha_2$ has reached 1, the loop holds itself. Taking away $I_G$ removes only one small term in the top of the fraction: the device stays on. This is the reason a gate pulse can turn the SCR on but not off.
+```
+
+```example Worked example 2: junction capacitance from the dv/dt rating
 A thyristor turns on falsely when $dv/dt$ reaches 200 V/μs. The charging current that turns it on is 5 mA. Find the capacitance of junction $J_2$.
 :::given $\given{dv/dt = 200 \times 10^6\ \text{V/s}}$, $\given{i = 5 \times 10^{-3}}$ A
 :::find $C_j$
@@ -425,14 +826,23 @@ $C_j = 0.025 \times 10^{-9} = 25 \times 10^{-12}$ F
 
 ## Latching current and the width of the gate pulse
 
-In an inductive circuit the anode current rises slowly. The gate pulse must last until the anode current reaches the latching current.
+The gate pulse must not end before the anode current has reached the latching current. With a resistive load the current jumps up at once, so a short pulse is enough. With an **inductive** load the current grows slowly, so the pulse must last longer.
+
+### Pure inductance on a dc supply
+
+When the SCR turns on, the full supply voltage $V$ appears across $L$ (the SCR drop is small):
+
+$$V = L\frac{di}{dt} \quad\Rightarrow\quad i = \frac{V}{L}\,t$$
+
+The current is a straight ramp. It reaches $I_L$ when $\dfrac{V}{L}t = I_L$:
 
 ```formula
-- Pure inductance $L$ on a dc supply $V$: $i = \dfrac{V}{L}t$, so the minimum pulse width is $t = \dfrac{L\,I_L}{V}$.
-- $R$ in series with $L$: $i = \dfrac{V}{R}\left(1 - e^{-tR/L}\right)$; set $i = I_L$ and solve for $t$ (or, for a given pulse, find the largest $R$ or the smallest current branch that gives $I_L$).
+- Pure $L$: $\;t_{min} = \dfrac{L\,I_L}{V}$
+- $R$ in series with $L$: $\;i = \dfrac{V}{R}\left(1 - e^{-tR/L}\right)$; put $i = I_L$ and solve: $\;t_{min} = -\dfrac{L}{R}\ln\!\left(1 - \dfrac{I_L R}{V}\right)$
+- If $\dfrac{V}{R} < I_L$, the final current itself is below the latching current: no pulse width is long enough.
 ```
 
-```example Worked example 2: gate pulse for an inductive load
+```example Worked example 3: gate pulse for an inductive load
 A 100 V dc supply feeds a 10 H inductance through a thyristor whose latching current is 80 mA. Find the minimum gate pulse width.
 :::given $\given{V = 100}$ V, $\given{L = 10}$ H, $\given{I_L = 0.08}$ A
 :::find $t$
@@ -446,7 +856,12 @@ $0.008$ s $= 8$ ms
 A pulse shorter than 8 ms ends before the current reaches 80 mA, and the SCR falls off.
 ```
 
-```example Worked example 3: a parallel resistor helps latching
+### A resistor in parallel helps
+<!-- exam: gate -->
+
+If a pulse is fixed and the inductive branch is too slow, put a resistor in parallel with the load. Its current rises instantly to $V/R$, so the total anode current reaches $I_L$ sooner.
+
+```example Worked example 4: a parallel resistor helps latching
 An SCR feeds two branches in parallel from 100 V dc: 500 Ω in series with 200 mH, and a resistor R. Its latching current is 40 mA and the gate pulse lasts 50 μs. Find the largest R that ensures firing.
 :::given $\given{V = 100}$ V; branch 1: $\given{500\ \Omega}$ + $\given{0.2}$ H; $\given{I_L = 40}$ mA; $\given{t = 50\ \mu\text{s}}$
 :::find maximum $R$
@@ -463,35 +878,104 @@ $0.040 - 0.0235 = 0.0165$ A
 :::step $R = V/i$.
 $100/0.0165 \approx 6060\ \Omega$
 :::answer $\ans{R_{max} \approx 6.06\ \text{k}\Omega}$
+A larger R gives less than 16.5 mA, the total stays below 40 mA when the pulse ends, and the SCR does not latch.
 ```
 
 ## Gate circuit
 
+The gate-to-cathode path is a p-n junction, so it behaves like a diode. Makers give its V-I curve as a band between a **minimum** and a **maximum** curve (devices of the same type differ). Three limits fence the safe area:
+
+- the **maximum gate voltage** $V_{g,max}$ and **maximum gate current** $I_{g,max}$;
+- the **maximum gate power** $P_g = V_g I_g$, a hyperbola on the $V_g$-$I_g$ plane;
+- below a minimum voltage and current, **no device** is guaranteed to fire.
+
+The gate is driven from a source $E_s$ through a resistor $R_s$, so the operating point lies on the **load line** $V_g = E_s - I_g R_s$. A good design puts the load line just below the power hyperbola.
+
+### Working the formulas out
+
+- If the gate characteristic is a straight line through the origin, $V_g = k I_g$, then $P_g = V_g I_g = V_g \cdot \dfrac{V_g}{k} = \dfrac{V_g^2}{k}$.
+- For a **pulse** of duty ratio $\delta$ (on time ÷ period), the average power is $\delta P_{g,peak}$. So a short pulse may have a higher peak power: $P_{g,peak} \le \dfrac{P_{g,avg}}{\delta}$.
+- The gate resistor must give enough gate current even at the **lowest** supply voltage: $R = \dfrac{E_{min} - V_{drops}}{I_G}$.
+
 ```formula
-- The gate–cathode junction behaves like a diode: a gate characteristic lies between minimum and maximum curves; the operating point must stay below the **gate power** curve $V_gI_g = P_g$.
-- If the gate characteristic is a straight line through the origin, $V_g = kI_g$, then $P_g = V_gI_g = V_g^2/k$.
-- A **pulse transformer** is used between the firing circuit and the gate to give **electrical isolation** between the low-voltage control circuit and the high-voltage power circuit.
-- Gate resistor: $R = \dfrac{V_{supply} - \text{drops}}{I_G}$, using the **lowest** supply voltage so the gate current is enough even then.
+- $V_g = kI_g \Rightarrow P_g = V_g^2/k$
+- Pulse firing: $P_{g,peak} \le P_{g,avg}/\delta$
+- Gate resistor (worst case): $R = \dfrac{E_{min} - V_{drops}}{I_G}$
+- **Pulse transformer** between the firing circuit and the gate: **electrical isolation** of the low-voltage control circuit from the high-voltage power circuit. An **opto-coupler** does the same job with light.
+```
+
+```example Worked example 5: gate power with a straight-line characteristic
+The gate characteristic of an SCR is $V_g = 1 + 10 I_g$. The gate is fired by pulses; the average gate power must not exceed 0.5 W and the pulse duty ratio is 0.2. Find the peak gate voltage and current if the gate is driven at the peak power limit, given $V_g \approx 10 I_g$ near the operating point.
+:::given average power $\given{0.5}$ W, $\given{\delta = 0.2}$, $V_g \approx \given{10I_g}$
+:::find $V_g$, $I_g$
+:::step Peak power allowed.
+$P_{peak} = 0.5/0.2 = 2.5$ W
+:::step $P = V_gI_g = 10I_g^2$.
+$10 I_g^2 = 2.5 \Rightarrow I_g^2 = 0.25$
+:::step Gate current.
+$I_g = 0.5$ A
+:::step Gate voltage.
+$V_g \approx 10 \times 0.5 = 5$ V (with the 1 V offset, $V_g = 1 + 5 = 6$ V)
+:::answer $\ans{I_g \approx 0.5\ \text{A},\ V_g \approx 5\ \text{to}\ 6\ \text{V}}$
 ```
 
 ## Turn-on time and protection
 
+### Turn-on time
+
+After the gate pulse starts, the anode current does not jump at once.
+
+- **Delay time** $t_d$: from the gate pulse until the anode current reaches 10 % of its final value. Carriers are being injected near the gate. A **larger gate current shortens the delay time**, because the carriers are injected faster.
+- **Rise time** $t_r$: from 10 % to 90 % of the final current. It depends mostly on the **load** (an inductive load slows the rise), not much on the gate.
+- **Spread time** $t_s$: the conducting area spreads from the gate edge over the whole cathode.
+
+$$t_{on} = t_d + t_r\ (+\,t_s)$$
+
+### di/dt protection: a series inductor
+
+At the start of turn-on only a small area near the gate conducts. If the current rises too fast, all of it crowds into that small area and makes a **hot spot**, which can burn the device. A small inductor $L_s$ in series slows the rise. Right after turn-on almost the whole supply voltage is across $L_s$:
+
+$$V = L_s\frac{di}{dt} \quad\Rightarrow\quad \left(\frac{di}{dt}\right)_{max} = \frac{V}{L_s} \quad\Rightarrow\quad L_s \ge \frac{V}{(di/dt)_{rated}}$$
+
+### dv/dt protection: the RC snubber
+
+A capacitor $C_s$ across the SCR cannot change its voltage instantly, so the anode voltage rises slowly, and $i = C_j\,dv/dt$ stays below the firing level. The series resistor $R_s$ limits the large current the capacitor would dump into the SCR when it turns on.
+
 ```remember
-- Turn-on time = **delay time** + **rise time** (+ spread time). A larger gate current **reduces the delay time**; the rise time depends mainly on the load (inductance) and is not affected much.
-- **di/dt protection**: at turn-on the current starts in a small area near the gate; a very fast rise makes a hot spot. A small **series inductor** limits it: $\left(\dfrac{di}{dt}\right)_{max} = \dfrac{V}{L}$.
-- **dv/dt protection**: an **RC snubber** across the SCR slows the rise of the anode voltage.
-- Overcurrent: fast-acting fuses ($I^2t$ rating). Overvoltage: snubbers, varistors.
+- Turn-on time = delay + rise (+ spread). **Larger gate current → shorter delay time**; rise time hardly changes.
+- **di/dt** → series inductor: $(di/dt)_{max} = V/L_s$.
+- **dv/dt** → RC **snubber** across the SCR.
+- Overcurrent → fast-acting fuse (its $I^2t$ must be **less** than the SCR''s $I^2t$ rating). Overvoltage → snubber, metal-oxide varistor.
+- Heat → heat sink (see *Power electronics and power switches → Heat and thermal resistance*).
+```
+
+```example Worked example 6: size of the di/dt inductor
+An SCR on a 400 V dc supply has a di/dt rating of 50 A/μs. Find the smallest series inductance.
+:::given $\given{V = 400}$ V, $\given{(di/dt)_{max} = 50 \times 10^6}$ A/s
+:::find $L_s$
+:::step $L_s = V/(di/dt)$.
+$\dfrac{400}{50 \times 10^6}$
+:::step Divide.
+$8 \times 10^{-6}$ H
+:::answer $\ans{L_s \ge 8\ \mu\text{H}}$
 ```
 
 ## SCRs in series and parallel
 
+One SCR may not block enough voltage or carry enough current, so several are joined.
+
+- **In series** to block a higher voltage.
+- **In parallel** to carry a larger current.
+
+Devices of the same type are never exactly alike. In series, the one with the smallest leakage takes the largest share of the blocking voltage; in parallel, the one with the smallest on-state drop takes the largest share of the current. So the string cannot be trusted to its full sum, and the devices are **derated**.
+
 ```formula
-- **String efficiency** $= \dfrac{\text{actual rating of the string}}{n \times \text{rating of one device}}$; **derating factor** DRF $= 1 -$ string efficiency.
-- Number in series: $n_s = \dfrac{V_{string}}{V_{device}(1 - \text{DRF})}$.
-- Series SCRs need equalising resistors (static) and RC networks (dynamic); parallel SCRs need current-sharing reactors or resistors.
+- **String efficiency** $= \dfrac{\text{actual rating of the string}}{n \times \text{rating of one device}}$
+- **Derating factor** DRF $= 1 -$ string efficiency.
+- Number in series: $\;n_s = \dfrac{V_{string}}{V_{device}\,(1 - \text{DRF})}$; number in parallel: $\;n_p = \dfrac{I_{string}}{I_{device}\,(1 - \text{DRF})}$, rounded **up**.
 ```
 
-```example Worked example 4: number of SCRs in series
+```example Worked example 7: number of SCRs in series
 A 3 kV, 750 A circuit uses thyristors rated 800 V, 175 A, with a derating of 25 %. How many are needed in series?
 :::given $\given{3000}$ V, $\given{800}$ V each, DRF $\given{0.25}$
 :::find $n_s$
@@ -500,17 +984,70 @@ $800 \times (1 - 0.25) = 800 \times 0.75 = 600$ V
 :::step Number.
 $3000/600 = 5$
 :::answer $\ans{5\ \text{in series}}$
+In parallel: $750 / (175 \times 0.75) = 750/131.25 = 5.7$, so 6 in parallel.
+```
+
+### Equal sharing in a series string
+<!-- exam: gate -->
+
+**Static sharing (off state, steady).** Put an equal resistor $R$ across each SCR. Take the worst case: one SCR has a leakage smaller by $\Delta I_b$ than all the others. Less of the string current goes through it, so more goes through its resistor and it gets the highest voltage $V_{bm}$. The other $n-1$ share the rest, $V_s - V_{bm}$. Writing the resistor currents gives
+
+$$R = \frac{n V_{bm} - V_s}{(n-1)\,\Delta I_b}$$
+
+**Dynamic sharing (during switching).** Each SCR stores a different charge when it turns off. A capacitor $C$ across each SCR soaks up the difference $\Delta Q$ without much change in voltage:
+
+$$C = \frac{(n-1)\,\Delta Q}{n V_{bm} - V_s}$$
+
+The same shape, with $\Delta I_b$ replaced by $\Delta Q$.
+
+### Equal sharing in parallel
+
+Current shares by the on-state drops. Adding a small series resistor to each SCR makes the resistor drops, not the small differences in device drops, set the sharing. With equal device drops, the two branch voltages are equal:
+
+$$I_x R_x = I_y R_y$$
+
+```example Worked example 8: current sharing by series resistors
+Two thyristors x and y share a load. x has 0.06 Ω in series, y has 0.05 Ω in series, and y carries 120 A. Take the thyristor drops as equal. Find the current in x.
+:::given $\given{R_x = 0.06\ \Omega}$, $\given{R_y = 0.05\ \Omega}$, $\given{I_y = 120}$ A
+:::find $I_x$
+:::step Equal branch voltages. $\fx{I_xR_x = I_yR_y}$
+$I_x \times 0.06 = 120 \times 0.05$
+:::step Right side.
+$120 \times 0.05 = 6$ V
+:::step Divide.
+$I_x = 6/0.06 = 100$ A
+:::answer $\ans{I_x = 100\ \text{A}}$
+The larger resistor carries the smaller current.
 ```
 
 ## How the exam asks it
 
-- p-n-p-n, three junctions; ON: all forward biased; forward blocking: middle junction reverse biased.
-- Latching current (to stay on when the gate is removed) > holding current (to keep conducting); ratio about 2–3.
-- Turn-on: gate, breakover voltage, dv/dt ($i = C_j\,dv/dt$), temperature, light. Gate turns it ON, not OFF.
-- Gate pulse width on an L load: $t = LI_L/V$. Pulse transformer: isolation.
-- di/dt: series L; dv/dt: RC snubber.
+### What APSC asks
+<!-- exam: apsc -->
 
-**Typical GATE-style question:** The minimum anode current needed to keep an SCR on just after the gate pulse is removed is the (A) holding current (B) latching current (C) gate current (D) leakage current. Answer: (B); latching current is larger than holding current.
+APSC asks one-line facts about the SCR, and a short number now and then.
+
+- p-n-p-n, three junctions. ON: all three forward biased. Forward blocking: the middle junction $J_2$ reverse biased.
+- Latching current (to stay on when the gate pulse ends) > holding current (to keep conducting); ratio about 2 to 3.
+- Ways to turn on: gate (normal), breakover voltage, dv/dt, temperature, light. The gate turns it ON, not OFF: semi-controlled.
+- Pulse transformer or opto-coupler: isolation. di/dt: series inductor. dv/dt: RC snubber. Overcurrent: fuse.
+- Larger gate current: shorter delay time.
+- String efficiency and derating factor; series for voltage, parallel for current.
+
+**Typical APSC-style question:** The minimum anode current needed to keep an SCR on just after the gate pulse is removed is the (A) holding current (B) latching current (C) gate current (D) leakage current. Answer: (B); latching current is larger than holding current.
+
+### What GATE asks
+<!-- exam: gate -->
+
+GATE turns the same ideas into numbers.
+
+- Gate pulse width on an L or RL load: $t = LI_L/V$, or solve $\frac{V}{R}(1 - e^{-tR/L}) = I_L$; a parallel resistor helps it latch.
+- $i = C_j\,dv/dt$ for false turn-on; $L_s = V/(di/dt)$ for the series inductor.
+- Gate power with $V_g = kI_g$: $P_g = V_g^2/k$; pulse firing allows higher peak power.
+- Two-transistor model: turn-on when $\alpha_1 + \alpha_2 \to 1$.
+- Number in a string, and current sharing by series resistors: $I_xR_x = I_yR_y$.
+
+**Typical GATE-style question:** An SCR feeds a pure 10 H inductor from 100 V dc and has a latching current of 80 mA. The minimum gate pulse width is (A) 0.8 ms (B) 8 ms (C) 80 ms (D) 0.08 ms. Answer: (B).
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe1-scr') AND cs.slug = 'main'), 'pe1-scr', '<svg xmlns="http://www.w3.org/2000/svg" width="640" viewBox="0 0 640 320">
 <line x1="258.2" y1="207.6" x2="470.5" y2="207.6" stroke="currentColor" stroke-width="1.2"/>
@@ -535,20 +1072,50 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe1-commutation'), 1, 'Turning a thyristor off: commutation', '## Why commutation is needed
 
-A conducting SCR cannot be turned off from its gate. To turn it off, its anode current must be brought **below the holding current** and then a **reverse voltage** must be kept across it long enough for the stored charge to recombine. Turning an SCR off is called **commutation**.
+Think of a ball that has rolled into a hollow. A push started it rolling, but no push from the same side will lift it out again: you have to go round and lift it from below. A conducting SCR is like that ball. The gate pulse put it into conduction, and the gate cannot take it out. Something in the **main circuit** must do it.
+
+Why can the gate not turn it off? Recall the two-transistor model of the SCR (lesson 3). Once on, each inner transistor supplies the base current of the other. The gate current is no longer needed, so taking it away changes nothing. The loop only breaks when the anode current falls so low that the two transistors can no longer feed each other: below the **holding current** $I_H$.
+
+Bringing the current to zero is only half the job. Just after the current stops, the middle junction $J_2$ is still full of carriers (stored charge). If a forward voltage came back at once, these carriers would turn the SCR straight on again. So the circuit must also hold a **reverse voltage** across the SCR for a short time, while the carriers recombine and $J_2$ regains its blocking power.
+
+Turning an SCR off in this way is called **commutation**: (1) bring the anode current below $I_H$ (in practice to zero), then (2) keep a reverse voltage on it long enough.
 
 ```definition
-- **Device turn-off time** $t_q$: the time from the instant the anode current reaches zero until the SCR can again block a forward voltage without turning on. It is a property of the SCR (about 10–200 μs).
+- **Commutation**: turning off a conducting thyristor by bringing its anode current below the holding current and then holding a reverse voltage across it.
+- **Device turn-off time** $t_q$: the time from the instant the anode current reaches zero until the SCR can again block a forward voltage without turning on. It is a property of the SCR (about 10 to 200 μs).
 - **Circuit turn-off time** $t_c$: the time **for which the SCR is reverse biased by the commutation circuit** (after its current has become zero). It is a property of the circuit.
-- Satisfactory turn-off needs $t_c > t_q$ (with a safety margin).
+- Reliable turn-off needs $t_c > t_q$ (with a safety margin).
+```
+
+```remember
+The SCR decides $t_q$; the circuit decides $t_c$. If the circuit gives less time than the SCR needs ($t_c < t_q$), the SCR turns on again by itself when the forward voltage returns. This is a **commutation failure**.
+```
+
+```example Worked example 1: is the circuit turn-off time enough?
+An SCR has a turn-off time of 40 μs. A commutation circuit keeps it reverse biased for 25 μs. Will it turn off? What should be done?
+:::given $\given{t_q = 40\ \mu\text{s}}$, $\given{t_c = 25\ \mu\text{s}}$
+:::find whether turn-off succeeds
+:::step Compare.
+$t_c = 25 < t_q = 40$
+:::step The stored charge is not gone when the forward voltage returns.
+the SCR turns on again
+:::answer $\ans{\text{No. Increase } t_c \text{ (larger capacitor) or use a faster SCR}}$
 ```
 
 ## Natural and forced commutation
 
+There are two ways the current can be brought to zero.
+
+**On an ac supply** the supply does it for us. Every half cycle the supply voltage reverses. The current in the SCR falls to zero by itself, and then the reversed supply voltage keeps the SCR reverse biased for the rest of the half cycle. Nothing extra is needed. This is **natural** or **line commutation**.
+
+**On a dc supply** the current never falls to zero by itself, because the supply never reverses. An extra **commutation circuit** (usually a capacitor and an inductor, sometimes an auxiliary SCR) must force the current to zero. This is **forced commutation**.
+
 ```remember
-- **Natural (line) commutation**: on an ac supply the anode current falls to **zero** by itself every half cycle and the supply then applies a reverse voltage. Used in controlled rectifiers, ac voltage controllers, cycloconverters. Natural commutation happens when the **anode current becomes zero** (and reverses the voltage).
+- **Natural (line) commutation**: on an ac supply the anode current falls to **zero** by itself every half cycle, and the supply then applies a reverse voltage. Used in controlled rectifiers, ac voltage controllers and cycloconverters. Natural commutation happens when the **anode current becomes zero**.
 - **Forced commutation**: on a dc supply the current never falls to zero by itself, so an extra **commutation circuit** (capacitor, inductor, auxiliary SCR) forces it to zero. Used in choppers and thyristor inverters. A force-commutated **current source inverter** uses **capacitors** for commutation.
 ```
+
+Books sort commutation circuits into six classes. Learn the names; GATE and APSC both ask which class is which.
 
 ```remember
 | Class | Name | How it works |
@@ -561,17 +1128,34 @@ A conducting SCR cannot be turned off from its gate. To turn it off, its anode c
 | F | Line (natural) commutation | the ac supply |
 ```
 
-## Series LC turn-off (class A): how long does the SCR conduct?
-
-Put an SCR in series with $L$ and $C$ on a dc source $V$, capacitor uncharged. When fired, the current is a half sine:
-
-```formula
-$$i(t) = V\sqrt{\frac{C}{L}}\,\sin\omega_0t,\qquad \omega_0 = \frac{1}{\sqrt{LC}}$$
-- The current returns to zero at $\omega_0t = \pi$, i.e. after $t = \pi\sqrt{LC}$. The SCR then turns off (current cannot reverse through it).
-- Peak current $V\sqrt{C/L}$; the capacitor ends charged to $2V$.
+```watchout
+"Commutation" also means something else in dc machines: reversing the current in a coil as it passes the brushes. There, **interpoles** help commutation. A matching question that mixes machines and power electronics may want this meaning.
 ```
 
-```example Worked example 1: conduction time of a series LC circuit
+## Series LC turn-off (class A): how long does the SCR conduct?
+
+Put an SCR in series with an inductor $L$ and a capacitor $C$ on a dc source $V$, with the capacitor uncharged. Fire the SCR at $t = 0$. What current flows, and for how long?
+
+**Step 1, write the loop equation.** With the SCR on (taken as a short):
+
+$$V = L\frac{di}{dt} + v_C,\qquad v_C = \frac{1}{C}\int_0^t i\,dt$$
+
+**Step 2, differentiate once** to remove the integral ($V$ is constant, so its derivative is zero):
+
+$$0 = L\frac{d^2i}{dt^2} + \frac{i}{C}\quad\Rightarrow\quad \frac{d^2i}{dt^2} = -\omega_0^2\,i,\qquad \omega_0 = \frac{1}{\sqrt{LC}}$$
+
+A quantity whose second derivative is minus a constant times itself is a sine or a cosine: $i = A\sin\omega_0t + B\cos\omega_0t$.
+
+**Step 3, use the starting values.** At $t = 0$ the inductor current is zero, so $B = 0$. Also at $t = 0$ the capacitor is uncharged, so all of $V$ appears across $L$: $L\,di/dt = V$. Since $di/dt = A\omega_0$ at $t = 0$, we get $A = V/(\omega_0L) = V\sqrt{C/L}$.
+
+```formula
+$$i(t) = V\sqrt{\frac{C}{L}}\,\sin\omega_0t,\qquad \omega_0 = \frac{1}{\sqrt{LC}},\qquad v_C = V(1 - \cos\omega_0t)$$
+- The current returns to zero at $\omega_0t = \pi$, after $t = \pi\sqrt{LC}$. It cannot reverse through the SCR, so the SCR turns off.
+- Peak current $V\sqrt{C/L}$; the capacitor ends charged to $2V$.
+- After turn-off the capacitor (at $2V$) is above the supply ($V$), so the SCR sees a reverse voltage of $V$: it is commutated.
+```
+
+```example Worked example 2: conduction time of a series LC circuit
 An SCR in series with $L = \dfrac{100}{\pi}\ \mu\text{H}$ and $C = \dfrac{100}{\pi}\ \mu\text{F}$ is fired once on 15 V dc. The capacitor starts uncharged and the latching and holding currents are zero. How long does it conduct?
 :::given $\given{L = (100/\pi) \times 10^{-6}}$ H, $\given{C = (100/\pi) \times 10^{-6}}$ F
 :::find conduction time
@@ -585,40 +1169,214 @@ $\pi \times \dfrac{100}{\pi} \times 10^{-6} = 100 \times 10^{-6}$ s
 The 10 μs gate pulse and the 15 V do not change the time.
 ```
 
+## An LC circuit across a conducting thyristor (class B)
+<!-- exam: gate -->
+
+Now the SCR is already carrying a steady load current $I$, and a charged capacitor with an inductor is connected **across** it (by closing a switch, or by firing an auxiliary SCR). This is how a resonant-pulse (class B) circuit turns an SCR off.
+
+The key idea: the SCR is (almost) a short, so the LC loop through the SCR is a loop of its own. The ringing current of that loop **adds to or subtracts from** the load current in the SCR.
+
+**Step 1, the ringing current.** A capacitor charged to $V_0$ discharging through $L$ (inductor current zero at the start) gives, by the same working as above,
+
+$$i_{LC} = V_0\sqrt{\frac{C}{L}}\,\sin\omega_0t = I_p\sin\omega_0t$$
+
+**Step 2, its direction through the SCR.** Follow the current out of the capacitor''s **positive** plate. If it enters the SCR at the cathode (against the load current), the SCR current is $I - I_p\sin\omega_0t$. If it enters at the anode, the SCR current is $I + I_p\sin\omega_0t$.
+
+**Step 3, find when the SCR current first reaches zero.**
+
+```formula
+- Ringing opposes the load current: $i_T = I - I_p\sin\omega_0t = 0$ at $\sin\omega_0t = \dfrac{I}{I_p}$ (first time, in the first half cycle).
+- Ringing aids the load current first: $i_T = I + I_p\sin\omega_0t = 0$ at $\sin\omega_0t = -\dfrac{I}{I_p}$, i.e. at $\omega_0t = \pi + \sin^{-1}\dfrac{I}{I_p}$ (in the second half cycle).
+- Turn-off needs $I_p > I$: the ring must be bigger than the load current.
+```
+
+```example Worked example 3: ringing against the load current
+An SCR carries a steady 5 A. A capacitor of 10 μF charged to 100 V, in series with a 1 mH inductor, is switched across it so that its discharge current flows through the SCR from cathode to anode. How long after the switch closes does the SCR turn off?
+:::given $\given{I = 5}$ A, $\given{C = 10\ \mu\text{F}}$, $\given{L = 1}$ mH, $\given{V_0 = 100}$ V
+:::find time to turn off
+:::step Ringing frequency.
+$\omega_0 = 1/\sqrt{10^{-3} \times 10^{-5}} = 1/10^{-4} = 10^4$ rad/s
+:::step Peak ringing current.
+$I_p = 100\sqrt{10^{-5}/10^{-3}} = 100 \times 0.1 = 10$ A
+:::step It opposes the load current.
+$i_T = 5 - 10\sin(10^4t)$
+:::step Zero when $\sin(10^4t) = 0.5$, first at $10^4t = \pi/6$.
+$t = \dfrac{\pi/6}{10^4} = 52.4 \times 10^{-6}$ s
+:::answer $\ans{\approx 52\ \mu\text{s}}$
+```
+
+```example Worked example 4: ringing that first aids the load current
+A 100 V supply feeds a 4 Ω load through a thyristor T. A 1 μF capacitor and a 4 μH inductor in series are connected across T. In steady state with T off, the capacitor is charged to 100 V with its positive plate on T''s anode. T is fired at $t = 0$. How long does it conduct?
+:::given $\given{V = 100}$ V, $\given{R = 4\ \Omega}$, $\given{C = 1\ \mu\text{F}}$, $\given{L = 4\ \mu\text{H}}$
+:::find conduction time
+:::step Load current once T is on.
+$I = 100/4 = 25$ A
+:::step Ringing frequency.
+$\omega_0 = 1/\sqrt{4 \times 10^{-6} \times 10^{-6}} = 1/(2 \times 10^{-6}) = 5 \times 10^5$ rad/s
+:::step Peak ringing current.
+$I_p = 100\sqrt{10^{-6}/(4 \times 10^{-6})} = 100 \times 0.5 = 50$ A
+:::step The capacitor''s positive plate is on the anode, so its discharge first flows anode to cathode: it **aids** the load current.
+$i_T = 25 + 50\sin(5 \times 10^5t)$
+:::step Zero when $\sin\omega_0t = -0.5$; the first time is $\omega_0t = \pi + \pi/6 = 7\pi/6$.
+$t = \dfrac{7\pi/6}{5 \times 10^5} = 7.33 \times 10^{-6}$ s
+:::answer $\ans{7.33\ \mu\text{s}}$
+The resistor does not change the ring: the LC loop closes through T itself.
+```
+
+## Complementary and impulse commutation: the turn-off time
+<!-- exam: gate -->
+
+These two classes keep the SCR reverse biased by a capacitor whose voltage has to swing from $-V$ through zero. The **circuit turn-off time** $t_c$ is how long that swing takes to reach zero.
+
+**Class D, impulse commutation (constant load current).** A capacitor charged to $V$ is put across the main SCR, with its polarity reverse biasing it. The load current $I$ (held steady by an inductive load) now flows through the capacitor instead. A constant current changes a capacitor''s voltage at a steady rate $I/C$. The voltage must fall from $V$ to zero:
+
+$$t_c = \frac{CV}{I}$$
+
+**Class C, complementary commutation (resistive loads).** Two SCRs each feed their own resistor $R$, with a capacitor between their anodes. Firing one SCR puts the capacitor voltage $-V$ across the other. The capacitor then charges through $R$ towards $+V$ with time constant $RC$:
+
+$$v(t) = V - 2Ve^{-t/RC}$$
+
+It crosses zero when $e^{-t/RC} = \tfrac12$:
+
+$$t_c = RC\ln 2 \approx 0.693\,RC$$
+
+```formula
+- Impulse (class D), constant current $I$: $t_c = \dfrac{CV}{I}$, so $C = \dfrac{It_c}{V}$.
+- Complementary (class C), resistive load $R$: $t_c = RC\ln 2$, so $C = \dfrac{t_c}{R\ln 2}$.
+- In both, choose $C$ so that $t_c$ exceeds the SCR''s turn-off time $t_q$ with a margin.
+```
+
+```example Worked example 5: capacitor for complementary commutation
+Two SCRs feed two 10 Ω resistors from a dc supply and commutate each other through a capacitor. Each SCR has a turn-off time of 20 μs. What is the smallest capacitor that works?
+:::given $\given{R = 10\ \Omega}$, $\given{t_q = 20\ \mu\text{s}}$
+:::find smallest $C$
+:::step Set $t_c = t_q$.
+$RC\ln2 = 20 \times 10^{-6}$
+:::step Solve.
+$C = \dfrac{20 \times 10^{-6}}{10 \times 0.693} = 2.89 \times 10^{-6}$ F
+:::answer $\ans{\approx 2.9\ \mu\text{F}}$ (a larger value in practice, for a margin)
+```
+
 ## Anti-parallel diode across a thyristor
 
-If a diode is connected in anti-parallel with an SCR, the reverse voltage across the SCR during turn-off is only the diode''s forward drop (about 1 V). With so little reverse voltage the stored charge is removed slowly: the **turn-off time increases**, but the reverse current and so the **turn-off power loss decrease**.
+If a diode is connected in anti-parallel with an SCR, the reverse voltage across the SCR during turn-off is only the diode''s forward drop (about 1 V). With so little reverse voltage the stored charge is pulled out slowly. So the **turn-off time increases**, but the reverse current, and with it the **turn-off power loss, decrease**.
+
+```remember
+- Anti-parallel diode: reverse voltage on the SCR only about 1 V.
+- Turn-off time goes **up**; turn-off loss goes **down**.
+- Such an SCR (an asymmetric or reverse-conducting thyristor) is used in inverters, where a diode across each switch is needed anyway.
+```
 
 ## How the exam asks it
 
-- Commutation = bringing the current below $I_H$ and holding a reverse voltage.
-- Circuit turn-off time: time the circuit keeps the SCR reverse biased; must exceed the device turn-off time.
-- Natural (line) commutation on ac; forced commutation on dc (classes A–E).
-- Series LC: conducts for $\pi\sqrt{LC}$.
+### What APSC asks
+<!-- exam: apsc -->
 
-**Typical GATE-style question:** For an SCR to turn off reliably, the circuit turn-off time must be (A) less than the SCR turn-off time t_q (B) greater than t_q (C) equal to the turn-on time (D) zero. Answer: (B)
+APSC asks the definitions, almost word for word.
+
+- Commutation = turning a thyristor off: bring its current below $I_H$ and hold a reverse voltage.
+- **Circuit turn-off time**: the time for which the SCR is reverse biased by the commutation circuit. It must be more than the device turn-off time.
+- Natural (line) commutation happens when the anode current becomes zero, on an ac supply. Forced commutation is needed on dc (choppers, inverters).
+- A gate pulse cannot turn a conducting SCR off.
+
+**Typical APSC-style question:** Circuit turn-off time of an SCR is defined as the time (A) taken by the SCR to turn off (B) required for the SCR current to become zero (C) for which the SCR is reverse biased by the commutation circuit (D) for which the SCR is reverse biased to reduce its current below the holding current. Answer: (C).
+
+### What GATE asks
+<!-- exam: gate -->
+
+GATE gives an LC circuit and asks for a time.
+
+- Series LC from an uncharged capacitor: conducts for $\pi\sqrt{LC}$; peak $V\sqrt{C/L}$; capacitor ends at $2V$.
+- LC across a conducting SCR: write $i_T = I \mp I_p\sin\omega_0t$, find the first zero. Check the capacitor''s polarity to choose the sign.
+- Impulse: $t_c = CV/I$. Complementary: $t_c = RC\ln2$.
+- Anti-parallel diode: turn-off time up, turn-off loss down.
+
+**Typical GATE-style question:** An SCR in series with an uncharged 1 μF capacitor and a 1 mH inductor is fired from a dc source. It conducts for about (A) 31.4 μs (B) 99 μs (C) 157 μs (D) 314 μs. Answer: (B); $\pi\sqrt{LC} = \pi \times 31.6\ \mu\text{s} \approx 99\ \mu\text{s}$.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe1-transistors'), 1, 'Power transistors: BJT, MOSFET, IGBT, GTO and TRIAC', '## Power BJT
 
-A power **bipolar junction transistor** is a current-controlled switch: a base current $I_B$ holds it on in **saturation** (drop about 1–2 V). To keep it saturated for a collector current $I_C$ the base current must be at least $I_{BS} = I_C/\beta$.
+The thyristor is a switch you can turn on but not off. Converters that run at thousands of switchings a second need a switch you can turn **off** from its control terminal too. Transistors do that. Think of a tap rather than a door latch: it stays open only while you hold it open, and it closes when you let go.
+
+A power **bipolar junction transistor** (BJT) has three layers (n-p-n for a power BJT) and two junctions: base-emitter and base-collector. A small **base current** $I_B$ controls a large collector current $I_C$. So it is a **current-controlled** switch.
+
+### The three regions, and which one a switch uses
+
+Look at the two junctions, each as a small diode.
+
+- **Cut-off**: both junctions reverse biased. No collector current: the switch is **OFF**.
+- **Active region**: base-emitter forward, base-collector reverse. $I_C = \beta I_B$: the transistor works as an **amplifier**. A switch passes through this region quickly and never stays there, because both $v$ and $i$ are large there and the loss would be huge.
+- **Saturation**: **both junctions forward biased**. The collector current is set by the load, not by $I_B$, and the drop $V_{CE(sat)}$ is small (about 1 to 2 V for a power BJT). The switch is **ON**.
+
+```definition
+- BJT: current controlled; base current holds it on.
+- **Saturation** = both junctions forward biased = switch ON. **Cut-off** = both reverse biased = switch OFF.
+- Active region (base-emitter forward, base-collector reverse) is for amplifiers, not switches.
+```
+
+### How much base current?
+
+To keep the BJT saturated while it carries $I_C$, the base current must be at least $I_{BS} = I_C/\beta$. In practice the drive gives more than this, so that the transistor stays saturated even if $\beta$ is lower than expected (it falls with temperature and current). The ratio is the overdrive factor.
 
 ```formula
 - **Overdrive factor** ODF $= \dfrac{I_B}{I_{BS}}$ (actual base current ÷ the base current just needed for saturation).
-- Forced gain $\beta_f = I_C/I_B$.
-- BJT problems: large continuous base current (power-hungry drive), **second breakdown** (hot spots at high voltage and current), slower switching.
+- Forced gain $\beta_f = I_C/I_B$ (smaller than $\beta$ when overdriven).
+- BJT drawbacks: a large **continuous** base current (power-hungry drive), **second breakdown** (hot spots at high voltage and current that destroy it), and slow turn-off (stored charge from overdrive).
+```
+
+```example Worked example 1: base current and overdrive
+A power BJT with $\beta = 20$ must carry 40 A in saturation. The drive gives 3 A of base current. Find the overdrive factor and the forced gain.
+:::given $\given{\beta = 20}$, $\given{I_C = 40}$ A, $\given{I_B = 3}$ A
+:::find ODF and $\beta_f$
+:::step Base current just needed.
+$I_{BS} = 40/20 = 2$ A
+:::step Overdrive factor.
+$3/2 = 1.5$
+:::step Forced gain.
+$40/3 \approx 13.3$
+:::answer $\ans{\text{ODF} = 1.5,\ \beta_f \approx 13.3}$
 ```
 
 ## Power MOSFET
 
-```definition
-- Voltage controlled: a gate–source voltage above the **threshold** $V_{GS(th)}$ turns it on; the gate is insulated by oxide, so the gate draws almost no current (input resistance very high, currents of the order of nA). Simple, low-power drive.
-- Majority-carrier device: **no stored charge**, so it is the **fastest** power switch (switching in tens of nanoseconds, frequencies of hundreds of kHz).
-- In the ON state the channel behaves like a **resistor** $R_{DS(on)}$: conduction loss $= I_{rms}^2R_{DS(on)}$.
-- An integral **body diode** conducts in the reverse direction (source to drain): the MOSFET cannot block reverse voltage.
-- Limitation: $R_{DS(on)}$ rises steeply with the voltage rating, so high-voltage MOSFETs have a **high on-state drop** and lower power-handling; ratings are modest. MOSFETs have no second breakdown (positive temperature coefficient of resistance helps paralleling).
+A **MOSFET** (metal-oxide-semiconductor field-effect transistor) is controlled by a **voltage**. Its gate is separated from the rest of the device by a thin layer of oxide (glass). So the gate draws almost no current: it is like charging a tiny capacitor. Once the gate voltage $V_{GS}$ is above the **threshold** $V_{GS(th)}$, a conducting channel forms between drain and source.
+
+### Why the MOSFET is the fastest switch
+
+In a BJT, a diode or a thyristor, both electrons and holes carry the current. Holes injected into n material (minority carriers) must be removed before the device can turn off, and that takes time. A MOSFET''s current is carried by **majority carriers only**. There is no stored charge to remove, so it switches in tens of nanoseconds, at hundreds of kHz.
+
+### Which regions a MOSFET switch uses
+
+The MOSFET''s output curves have two main regions above threshold.
+
+- **Ohmic region** (also called the **linear** or triode region): small $V_{DS}$. The channel behaves like a **resistor** $R_{DS(on)}$: current is proportional to voltage. This is the **ON** state of a switch.
+- **Saturation region** (also called the active region): larger $V_{DS}$. The current hardly changes with $V_{DS}$. This is the region an **amplifier** uses.
+- **Cut-off**: $V_{GS}$ below threshold, no channel. This is the **OFF** state.
+
+So a MOSFET switch moves between **cut-off and the ohmic (linear) region**.
+
+```watchout
+The word "saturation" means opposite things in the two transistors. A **BJT** switch is ON in *saturation*. A **MOSFET** switch is ON in the *ohmic (linear)* region, and the MOSFET''s own *saturation* region is the amplifier region. Many question banks copy the BJT answer for the MOSFET by mistake.
 ```
 
-```example Worked example 1: MOSFET conduction loss
+### The body diode
+
+The way a power MOSFET is built leaves a p-n junction between source and drain, pointing from source to drain. This **body diode** is always there. When the drain is made negative, it conducts. So:
+
+- In the **ON** state, current can flow **both ways**: drain to source through the channel, and source to drain through the channel (or the body diode).
+- In the **OFF** state, it blocks only **positive** $V_{DS}$. A negative $V_{DS}$ just turns the body diode on.
+
+On a $V_{DS}$-$I$ plane (current on the vertical axis), the ON state is the **whole current axis** (up and down), and the OFF state is the **positive voltage axis** only. This is the same as a transistor with an anti-parallel diode.
+
+```definition
+- Voltage controlled: a gate-source voltage above the threshold $V_{GS(th)}$ turns it on; the gate is insulated by oxide and draws almost no current (very high input resistance). Simple, low-power drive.
+- Majority-carrier device: **no stored charge**, so it is the **fastest** power switch (tens of nanoseconds, hundreds of kHz). Used in **SMPS** (switched-mode power supplies, 20 kHz to hundreds of kHz).
+- As a switch it moves between **cut-off** (OFF) and the **ohmic (linear)** region (ON).
+- ON state = a **resistor** $R_{DS(on)}$: conduction loss $= I_{rms}^2R_{DS(on)}$.
+- A built-in **body diode** conducts from source to drain: the MOSFET cannot block reverse voltage.
+- Limitation: $R_{DS(on)}$ rises steeply with the voltage rating, so high-voltage MOSFETs have a **high on-state drop** and lower power handling. No second breakdown; $R_{DS(on)}$ rises with temperature, which helps sharing when MOSFETs are paralleled.
+```
+
+```example Worked example 2: MOSFET conduction loss
 A MOSFET with $R_{DS(on)} = 0.15\ \Omega$ carries 10 A for half of each period and zero for the other half. Find the average on-state loss.
 :::given $\given{R = 0.15\ \Omega}$; $\given{10}$ A for half the period
 :::find average loss
@@ -627,16 +1385,18 @@ $I_{rms}^2 = 100 \times \tfrac12 = 50$
 :::step Loss.
 $50 \times 0.15 = 7.5$ W
 :::answer $\ans{7.5\ \text{W}}$
-Using the average current (5 A) would give $25 \times 0.15 = 3.75$ W: wrong, loss in a resistor goes with $I_{rms}^2$.
+Using the average current (5 A) would give $25 \times 0.15 = 3.75$ W: wrong, because loss in a resistor goes with $I_{rms}^2$.
 ```
 
 ## IGBT
 
+The MOSFET is easy to drive but has a high drop at high voltage. The BJT has a low drop but needs a large base current. The **insulated gate bipolar transistor** (IGBT) takes the good half of each: a MOSFET at the input and a bipolar transistor at the output.
+
 ```definition
-The **insulated gate bipolar transistor** has a **MOS gate** (voltage controlled, high input impedance) and a **bipolar** output (low on-state drop by conductivity modulation). So it combines the easy drive of the MOSFET with the low conduction loss of the BJT.
+The IGBT has a **MOS gate** (voltage controlled, high input impedance) and a **bipolar** output (low on-state drop by conductivity modulation). It combines the easy drive of the MOSFET with the low conduction loss of the BJT.
 - No second breakdown problem.
-- Slower than a MOSFET (minority carriers, "tail current" at turn-off); used up to about 20–50 kHz.
-- Preferred for high blocking voltage and lower switching frequency; MOSFET for low voltage and high frequency.
+- Slower than a MOSFET (minority carriers give a "tail current" at turn-off); used up to about 20 to 50 kHz.
+- Preferred for high blocking voltage at lower switching frequency; the MOSFET for low voltage and high frequency.
 - Its on-state characteristic is a threshold $V_0$ plus a slope resistance, like a diode: $P = V_0I + I^2r$.
 - An IGBT conducts only from collector to emitter. In a module with an **anti-parallel diode**, current flowing the other way (emitter to collector) goes through the **diode**, so the diode''s $V_0$ and $r$ decide the loss.
 ```
@@ -644,24 +1404,30 @@ The **insulated gate bipolar transistor** has a **MOS gate** (voltage controlled
 ## GTO, TRIAC and others
 
 ```remember
-- **GTO** (gate turn-off thyristor): turned on by a positive gate pulse, turned off by a **large negative gate current** (turn-off gain $I_A/I_{G,off}$ is **small**, only about 3–5). Asymmetric GTOs have **little reverse blocking**. Current-controlled. No commutation circuit needed.
+- **GTO** (gate turn-off thyristor): turned on by a positive gate pulse, turned off by a **large negative gate current** (turn-off gain $I_A/I_{G,off}$ is **small**, only about 3 to 5). Asymmetric GTOs have **little reverse blocking**. Current controlled. No commutation circuit needed.
 - **TRIAC**: two thyristors in anti-parallel on one chip with one gate; conducts in both directions; ac power control (fans, dimmers). Can carry dc in either direction when gated.
 - **DIAC**: a two-terminal trigger device that conducts both ways after a breakover voltage; used to fire TRIACs.
-- **MCT** (MOS-controlled thyristor) and **SIT** (static induction thyristor/transistor): voltage-controlled.
-- **UJT**: used in simple firing (relaxation oscillator) circuits for SCRs.
+- **MCT** (MOS-controlled thyristor) and **SIT** (static induction thyristor or transistor): voltage controlled.
+- **UJT**: used in simple firing (relaxation oscillator) circuits for SCRs; not a power switch.
 ```
 
 ## Switching loss
 
-During turn-on and turn-off, voltage and current overlap; the energy lost in each transition is the area under $v \times i$ against time.
+During turn-on and turn-off, the voltage and current overlap for a short time; both are large at once. The energy lost in each transition is the area under $v \times i$ against time.
+
+**Why the two formulas.** Take a turn-on of duration $t_s$ from voltage $V$ to current $I$.
+
+- If the current rises from 0 to $I$ while the voltage stays at $V$, and then the voltage falls from $V$ to 0 while the current stays at $I$, each half is a triangle of $v\,i$: energy $\tfrac12VI$ times its own duration. This is what an **inductive load with a freewheeling diode** does (the diode holds the voltage until the switch has taken all the current).
+- If the voltage falls and the current rises together in straight lines over $t_s$ (a **resistive load**), $v\,i = VI\,\tfrac{t}{t_s}(1 - \tfrac{t}{t_s})$, a parabola. Its area is $VIt_s/6$.
 
 ```formula
-- With straight-line changes: energy $E = \displaystyle\int v\,i\,dt$; for a triangle or trapezium use average $v$ × average $i$ × time **within each interval where both change linearly in a known way**.
-- Simple estimate for linear turn-on (or turn-off) of duration $t_s$ against voltage $V$ and current $I$: $E \approx \dfrac{VI\,t_s}{6}$ when both change together, or $\dfrac{VIt_s}{2}$ when one stays fixed while the other changes.
+- Energy $E = \displaystyle\int v\,i\,dt$; for straight-line changes, use average $v$ × average $i$ × time **within each interval where one of them stays constant**.
+- Resistive load, both changing together over $t_s$: $E = \dfrac{VIt_s}{6}$.
+- One fixed while the other changes over $t_s$: $E = \dfrac{VIt_s}{2}$.
 - Switching loss power $= (E_{on} + E_{off}) \times f_{sw}$: it grows with frequency.
 ```
 
-```example Worked example 2: energy in a turn-on transition
+```example Worked example 3: energy in a turn-on transition
 During turn-on of a switch, first the current rises linearly from 0 to 150 A in 1 μs while the voltage stays at 600 V (the extra 50 A above the 100 A load is the diode''s reverse recovery). Then in the next 1 μs the voltage falls linearly from 600 V to 0 while the current is 100 A. Find the energy lost.
 :::given interval 1: $\given{600}$ V, $i: 0 \to 150$ A, $\given{1\ \mu\text{s}}$; interval 2: $v: 600 \to 0$, $\given{100}$ A, $\given{1\ \mu\text{s}}$
 :::find total energy
@@ -674,19 +1440,64 @@ $0.045 + 0.030 = 0.075$ J
 :::answer $\ans{75\ \text{mJ}}$
 ```
 
+### Voltage overshoot at turn-off
+<!-- exam: gate -->
+
+A switch feeding an **inductive** load cannot simply stop the current: the inductor would force a huge voltage ($L\,di/dt$) across the switch. So the inductor is given another path, a **freewheeling** branch across the load (a diode, often with a resistor $R_f$ in series).
+
+At turn-off, the load current $I$ moves into the freewheeling branch. The switch now sees the supply voltage **plus** the drop across that branch:
+
+$$v_{ds} = V_{DC} + IR_f + V_D$$
+
+The current in the branch then dies away with time constant $L/R_f$, and $v_{ds}$ settles back to $V_{DC}$.
+
+- A **larger** $R_f$ gives a **taller** overshoot ($IR_f$ is larger) that dies **faster** ($L/R_f$ is shorter).
+- With $R_f = 0$ (a plain freewheeling diode) the overshoot is only the diode drop.
+
+```example Worked example 4: ranking freewheeling resistors
+A MOSFET drives an inductor that freewheels through a resistor $R_f$ and a diode. Three tests give $v_{ds}$ peaks at turn-off of $V_{DC} + 60$ V with $R_1$, $V_{DC} + 40$ V with $R_3$ and $V_{DC} + 15$ V with $R_2$, at the same load current. Rank the resistors.
+:::given overshoot peaks 60, 40, 15 V above $V_{DC}$
+:::find order of $R_1, R_2, R_3$
+:::step The overshoot is $IR_f$, and $I$ is the same in each test.
+overshoot $\propto R_f$
+:::step Order the peaks.
+$60 > 40 > 15$
+:::answer $\ans{R_1 > R_3 > R_2}$
+The tallest peak also decays fastest, a second check.
+```
+
 ## How the exam asks it
 
-- BJT: current controlled, ODF $= I_B/I_{BS}$, second breakdown.
-- MOSFET: voltage controlled, majority carrier, fastest, acts as a resistor when on, body diode, high drop at high voltage.
-- IGBT: MOS input + bipolar output; no second breakdown; medium frequency.
-- GTO: off by large negative gate current, low turn-off gain. TRIAC: two-way.
-- Switching loss $\propto$ frequency; conduction loss $= V_0I_{avg} + I_{rms}^2r$.
+### What APSC asks
+<!-- exam: apsc -->
 
-**Typical GATE-style question:** The IGBT combines (A) the input of a BJT with the output of a MOSFET (B) the high input impedance of a MOSFET with the low on-state loss of a BJT (C) two SCRs back to back (D) a diode and a capacitor. Answer: (B)
+APSC asks which device does what, in one line.
+
+- BJT: current controlled. ON = **saturation** = **both junctions forward biased**.
+- MOSFET: **voltage controlled**, majority carrier, fastest; used in SMPS at 20 to 100 kHz. As a switch: cut-off and ohmic (linear) region.
+- IGBT: MOSFET input + BJT output; high input impedance; no second breakdown.
+- GTO: turned off by a negative gate current. TRIAC: conducts both ways (fans, dimmers). DIAC fires TRIACs. UJT fires SCRs.
+
+**Typical APSC-style question:** The main switching device of an SMPS working at 20 to 100 kHz is the (A) thyristor (B) TRIAC (C) UJT (D) MOSFET. Answer: (D).
+
+### What GATE asks
+<!-- exam: gate -->
+
+GATE asks for losses, regions on a graph, and waveforms.
+
+- ODF $= I_B/I_{BS}$; MOSFET conduction loss $I_{rms}^2R_{DS(on)}$.
+- MOSFET with body diode on the $V_{DS}$-$I$ plane: ON = current both ways, OFF = positive $V_{DS}$ only.
+- Switching energy = area of $v \times i$; switching loss $= E \times f$.
+- Turn-off overshoot with a freewheeling resistor: peak $= V_{DC} + IR_f$; larger $R_f$, taller and shorter.
+
+**Typical GATE-style question:** The IGBT combines (A) the input of a BJT with the output of a MOSFET (B) the high input impedance of a MOSFET with the low on-state loss of a BJT (C) two SCRs back to back (D) a diode and a capacitor. Answer: (B).
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe1-chapter-summary'), 1, 'Chapter 1 at a glance', '## The whole chapter on one page
 
 ### Formulas
+<!-- exam: gate -->
+
+Every formula below is derived in its own lesson; this is the list to revise from.
 
 ```formula
 - Conduction loss: $P = V_0I_{avg} + I_{rms}^2r$; MOSFET: $I_{rms}^2R_{DS(on)}$.
@@ -696,9 +1507,13 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 - di/dt limit with series L: $V/L$.
 - Gate power with $V_g = kI_g$: $P_g = V_g^2/k$.
 - Series string: $n_s = V/(V_{device}(1 - \text{DRF}))$.
-- Series LC turn-off: conducts for $\pi\sqrt{LC}$.
+- Series LC turn-off: conducts for $\pi\sqrt{LC}$; peak $V\sqrt{C/L}$.
+- LC across a conducting SCR: $i_T = I \mp I_p\sin\omega_0t$, find its first zero.
+- Impulse commutation: $t_c = CV/I$. Complementary: $t_c = RC\ln2$.
 - ODF $= I_B/I_{BS}$.
-- Switching energy: area of $v \times i$; switching loss $= E \times f$.
+- Switching energy: area of $v \times i$; $VIt_s/6$ (both change), $VIt_s/2$ (one fixed); switching loss $= E \times f$.
+- Thermal resistance $= \Delta T/P$.
+- Turn-off overshoot with a freewheeling resistor: $V_{DC} + IR_f$.
 ```
 
 ### One-line facts that are asked again and again
@@ -719,7 +1534,11 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 - GTO: turned off by a negative gate current; low turn-off gain; current controlled.
 - Only the MOSFET is a majority-carrier device; IGBT, diode, thyristor are minority-carrier devices.
 - Anti-parallel diode across an SCR: turn-off loss falls, turn-off time rises.
-- Uncontrolled switch: diode.
+- Uncontrolled switch: diode. A p-n junction is a unidirectional switch; a thyristor is a controlled switch.
+- BJT switch ON = saturation = both junctions forward biased. MOSFET switch = cut-off and ohmic (linear) region.
+- SMPS (20 to 100 kHz) uses a MOSFET.
+- Forward voltage triggering (breakover) turns the SCR from OFF to ON.
+- Holding current: minimum anode current to keep conducting with zero gate current. Holding ÷ latching is about 0.5.
 ```
 
 ### Traps
@@ -729,6 +1548,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 - Use $I_{rms}^2$, not $I_{avg}^2$, for resistive losses.
 - For the gate resistor, use the **lowest** supply voltage (worst case) so the gate always gets enough current.
 - The gate pulse must last until the anode current reaches the **latching** (not holding) current.
+- MOSFET saturation is the amplifier region; a BJT switch is ON in saturation. Do not mix them up.
 - In a module with an anti-parallel diode, first find **which device carries the current** (its direction decides), then use that device''s $V_0$ and $r$.
 ```
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
@@ -3324,7 +4144,7 @@ The trap is using the IGBT: $1 \times 100 + 100^2 \times 0.02 = 300$ W (C); addi
     VALUES (subj, tid, 'NUMERICAL', 'The voltage ($vs$) across and the current ($is$) through a semiconductor switch during a turn-ON transition are shown in figure. The energy dissipated...', 'The voltage ($v_s$) across and the current ($i_s$) through a semiconductor switch during a turn-ON transition are shown in figure. The energy dissipated during the turn-ON transition, in mJ, is _______.
 
 ![vs stays at 600 V for T1 = 1 microsecond while is rises from 0 to 150 A (100 A plus a 50 A overshoot); then vs falls from 600 V to 0 over T2 = 1 microsecond while is stays 100 A](fig:q-gate2016-s1-q45)
-', '**Idea used:** energy $= \int v\,i\,dt$, interval by interval (see *Power transistors: BJT, MOSFET, IGBT, GTO and TRIAC → Switching loss*, Worked example 2, which is this question).
+', '**Idea used:** energy $= \int v\,i\,dt$, interval by interval (see *Power transistors: BJT, MOSFET, IGBT, GTO and TRIAC → Switching loss*, Worked example 3, which is this question).
 
 ```example Working
 :::given T1: $\given{600}$ V, $i: 0 \to 150$ A; T2: $v: 600 \to 0$, $\given{100}$ A; each $\given{1\ \mu\text{s}}$
@@ -3346,7 +4166,7 @@ Watts × microseconds = microjoules. Forgetting the 50 A overshoot gives 60 mJ (
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The voltage ($vs$) across and the current ($is$) through a semiconductor switch during a turn-ON transition are shown in figure. The energy dissipated...'), stem_md = 'The voltage ($v_s$) across and the current ($i_s$) through a semiconductor switch during a turn-ON transition are shown in figure. The energy dissipated during the turn-ON transition, in mJ, is _______.
 
 ![vs stays at 600 V for T1 = 1 microsecond while is rises from 0 to 150 A (100 A plus a 50 A overshoot); then vs falls from 600 V to 0 over T2 = 1 microsecond while is stays 100 A](fig:q-gate2016-s1-q45)
-', solution_md = '**Idea used:** energy $= \int v\,i\,dt$, interval by interval (see *Power transistors: BJT, MOSFET, IGBT, GTO and TRIAC → Switching loss*, Worked example 2, which is this question).
+', solution_md = '**Idea used:** energy $= \int v\,i\,dt$, interval by interval (see *Power transistors: BJT, MOSFET, IGBT, GTO and TRIAC → Switching loss*, Worked example 3, which is this question).
 
 ```example Working
 :::given T1: $\given{600}$ V, $i: 0 \to 150$ A; T2: $v: 600 \to 0$, $\given{100}$ A; each $\given{1\ \mu\text{s}}$
@@ -3463,7 +4283,7 @@ Watts × microseconds = microjoules. Forgetting the 50 A overshoot gives 60 mJ (
     VALUES (subj, tid, 'NUMERICAL', 'A MOSFET rated for 15 A, carries a periodic current as shown in figure. The ON state resistance of the MOSFET is 0.15 Ω. The average ON state loss in the...', 'A MOSFET rated for 15 A, carries a periodic current as shown in figure. The ON state resistance of the MOSFET is 0.15 Ω. The average ON state loss in the MOSFET is
 
 ![A rectangular current of 10 A that flows from omega t = 0 to pi, is zero from pi to 2pi, and repeats.](fig:q-gate2004-85)
-', '**Idea used:** loss in a resistance goes with $I_{rms}^2$ (see *Power transistors: BJT, MOSFET, IGBT, GTO and TRIAC → Power MOSFET*, Worked example 1, which is this question).
+', '**Idea used:** loss in a resistance goes with $I_{rms}^2$ (see *Power transistors: BJT, MOSFET, IGBT, GTO and TRIAC → Power MOSFET*, Worked example 2, which is this question).
 
 ```example Working
 :::given $\given{10}$ A for half the period, $\given{R = 0.15\ \Omega}$
@@ -3483,7 +4303,7 @@ $50 \times 0.15 = 7.5$ W
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A MOSFET rated for 15 A, carries a periodic current as shown in figure. The ON state resistance of the MOSFET is 0.15 Ω. The average ON state loss in the...'), stem_md = 'A MOSFET rated for 15 A, carries a periodic current as shown in figure. The ON state resistance of the MOSFET is 0.15 Ω. The average ON state loss in the MOSFET is
 
 ![A rectangular current of 10 A that flows from omega t = 0 to pi, is zero from pi to 2pi, and repeats.](fig:q-gate2004-85)
-', solution_md = '**Idea used:** loss in a resistance goes with $I_{rms}^2$ (see *Power transistors: BJT, MOSFET, IGBT, GTO and TRIAC → Power MOSFET*, Worked example 1, which is this question).
+', solution_md = '**Idea used:** loss in a resistance goes with $I_{rms}^2$ (see *Power transistors: BJT, MOSFET, IGBT, GTO and TRIAC → Power MOSFET*, Worked example 2, which is this question).
 
 ```example Working
 :::given $\given{10}$ A for half the period, $\given{R = 0.15\ \Omega}$
@@ -3791,12 +4611,969 @@ Which of the above statements is/are correct?
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe1-transistors');
   SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe1-intro-devices';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2009-46';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2009', '46')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Match the switch arrangements on the top row to the steady-state V-I characteristics on the lower row. The steady state operating points are shown by large...', 'Match the switch arrangements on the top row to the steady-state V-I characteristics on the lower row. The steady state operating points are shown by large black dots.
+
+![Top row: (A) a diode, (B) a thyristor, (C) a transistor, (D) a transistor with a diode in anti-parallel; the voltage is + at the top and the current flows down. Lower row, current i up and voltage v across: (I) dots at positive i and positive v; (II) dots at positive i, negative i and positive v; (III) dots at positive i, positive v and negative v; (IV) dots at positive i and negative v.](fig:q-gate2009-46)
+', '**Idea used:** a dot on the current axis is an ON state, a dot on the voltage axis is an OFF state. Read each device as in *Power electronics and power switches → Switch quadrants*.
+
+- **Diode (A):** carries forward current, blocks only reverse voltage: $+i$ and $-v$, plot **IV**.
+- **Thyristor (B):** carries forward current, blocks both polarities: $+i$, $+v$, $-v$, plot **III**.
+- **Transistor (C):** carries forward current, blocks only forward voltage: $+i$, $+v$, plot **I**.
+- **Transistor with anti-parallel diode (D):** carries current both ways, blocks only forward voltage: $+i$, $-i$, $+v$, plot **II**.
+
+**Answer: (C).** *(Our solution; GATE 2009 key not in the dump.)*
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2009-46', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Match the switch arrangements on the top row to the steady-state V-I characteristics on the lower row. The steady state operating points are shown by large...'), stem_md = 'Match the switch arrangements on the top row to the steady-state V-I characteristics on the lower row. The steady state operating points are shown by large black dots.
+
+![Top row: (A) a diode, (B) a thyristor, (C) a transistor, (D) a transistor with a diode in anti-parallel; the voltage is + at the top and the current flows down. Lower row, current i up and voltage v across: (I) dots at positive i and positive v; (II) dots at positive i, negative i and positive v; (III) dots at positive i, positive v and negative v; (IV) dots at positive i and negative v.](fig:q-gate2009-46)
+', solution_md = '**Idea used:** a dot on the current axis is an ON state, a dot on the voltage axis is an OFF state. Read each device as in *Power electronics and power switches → Switch quadrants*.
+
+- **Diode (A):** carries forward current, blocks only reverse voltage: $+i$ and $-v$, plot **IV**.
+- **Thyristor (B):** carries forward current, blocks both polarities: $+i$, $+v$, $-v$, plot **III**.
+- **Transistor (C):** carries forward current, blocks only forward voltage: $+i$, $+v$, plot **I**.
+- **Transistor with anti-parallel diode (D):** carries current both ways, blocks only forward voltage: $+i$, $-i$, $+v$, plot **II**.
+
+**Answer: (C).** *(Our solution; GATE 2009 key not in the dump.)*
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2009-46', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2009'), '46', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('46');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'A-I, B-II, C-III, D-IV', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'A-II, B-IV, C-I, D-III', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'A-IV, B-III, C-I, D-II', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'A-IV, B-III, C-II, D-I', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2009-46', '<svg xmlns="http://www.w3.org/2000/svg" width="510" viewBox="0 0 510 310">
+<text x="30.0" y="30.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(A)</text>
+<text x="46.0" y="22.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="46.0" y="142.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<line x1="104.0" y1="40.0" x2="104.0" y2="120.0" stroke="currentColor" stroke-width="1.3"/><polygon points="104.0,120.0 101.6,114.5 106.4,114.5" fill="currentColor"/>
+<text x="150.0" y="30.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(B)</text>
+<text x="166.0" y="22.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="166.0" y="142.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<line x1="224.0" y1="40.0" x2="224.0" y2="120.0" stroke="currentColor" stroke-width="1.3"/><polygon points="224.0,120.0 221.6,114.5 226.4,114.5" fill="currentColor"/>
+<text x="270.0" y="30.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(C)</text>
+<text x="286.0" y="22.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="286.0" y="142.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<line x1="344.0" y1="40.0" x2="344.0" y2="120.0" stroke="currentColor" stroke-width="1.3"/><polygon points="344.0,120.0 341.6,114.5 346.4,114.5" fill="currentColor"/>
+<text x="390.0" y="30.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(D)</text>
+<text x="406.0" y="22.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="406.0" y="142.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<line x1="494.0" y1="40.0" x2="494.0" y2="120.0" stroke="currentColor" stroke-width="1.3"/><polygon points="494.0,120.0 491.6,114.5 496.4,114.5" fill="currentColor"/>
+<line x1="60.0" y1="20.0" x2="60.0" y2="60.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="60.0" y1="60.0" x2="60.0" y2="73.4" stroke="currentColor" stroke-width="1.5"/>
+<line x1="60.0" y1="86.6" x2="60.0" y2="100.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="52.3,73.4 67.7,73.4 60.0,86.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="52.3" y1="86.6" x2="67.7" y2="86.6" stroke="currentColor" stroke-width="1.8"/>
+<line x1="60.0" y1="100.0" x2="60.0" y2="140.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="180.0" y1="20.0" x2="180.0" y2="60.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="180.0" y1="60.0" x2="180.0" y2="73.4" stroke="currentColor" stroke-width="1.5"/>
+<line x1="180.0" y1="86.6" x2="180.0" y2="100.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="172.3,73.4 187.7,73.4 180.0,86.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="172.3" y1="86.6" x2="187.7" y2="86.6" stroke="currentColor" stroke-width="1.8"/><line x1="172.3" y1="86.6" x2="166.3" y2="92.6" stroke="currentColor" stroke-width="1.5"/>
+<line x1="180.0" y1="100.0" x2="180.0" y2="140.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="284.0" y1="67.0" x2="284.0" y2="93.0" stroke="currentColor" stroke-width="2.2"/>
+<line x1="284.0" y1="80.0" x2="264.0" y2="80.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="284.0" y1="74.0" x2="300.0" y2="64.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="300.0" y1="64.0" x2="300.0" y2="52.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="284.0" y1="86.0" x2="300.0" y2="96.0" stroke="currentColor" stroke-width="1.3"/><polygon points="300.0,96.0 294.1,95.2 296.7,91.0" fill="currentColor"/>
+<line x1="300.0" y1="96.0" x2="300.0" y2="108.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="300.0" y1="20.0" x2="300.0" y2="52.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="300.0" y1="108.0" x2="300.0" y2="140.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="404.0" y1="67.0" x2="404.0" y2="93.0" stroke="currentColor" stroke-width="2.2"/>
+<line x1="404.0" y1="80.0" x2="384.0" y2="80.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="404.0" y1="74.0" x2="420.0" y2="64.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="420.0" y1="64.0" x2="420.0" y2="52.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="404.0" y1="86.0" x2="420.0" y2="96.0" stroke="currentColor" stroke-width="1.3"/><polygon points="420.0,96.0 414.1,95.2 416.7,91.0" fill="currentColor"/>
+<line x1="420.0" y1="96.0" x2="420.0" y2="108.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="420.0" y1="20.0" x2="420.0" y2="52.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="420.0" y1="108.0" x2="420.0" y2="140.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="420.0" y1="40.0" x2="446.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="446.0" y1="120.0" x2="446.0" y2="85.4" stroke="currentColor" stroke-width="1.5"/>
+<line x1="446.0" y1="74.6" x2="446.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="452.3,85.4 439.7,85.4 446.0,74.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="452.3" y1="74.6" x2="439.7" y2="74.6" stroke="currentColor" stroke-width="1.8"/>
+<line x1="420.0" y1="120.0" x2="446.0" y2="120.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="420.0" cy="40.0" r="3" fill="currentColor"/>
+<circle cx="420.0" cy="120.0" r="3" fill="currentColor"/>
+<line x1="15.0" y1="250.0" x2="113.0" y2="250.0" stroke="currentColor" stroke-width="1.3"/><polygon points="113.0,250.0 107.5,252.4 107.5,247.6" fill="currentColor"/>
+<line x1="60.0" y1="295.0" x2="60.0" y2="197.0" stroke="currentColor" stroke-width="1.3"/><polygon points="60.0,197.0 62.4,202.5 57.6,202.5" fill="currentColor"/>
+<text x="66.0" y="197.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">i</text>
+<text x="113.0" y="264.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">v</text>
+<text x="84.0" y="220.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(I)</text>
+<circle cx="60" cy="218" r="5" fill="currentColor"/>
+<circle cx="92" cy="250" r="5" fill="currentColor"/>
+<line x1="135.0" y1="250.0" x2="233.0" y2="250.0" stroke="currentColor" stroke-width="1.3"/><polygon points="233.0,250.0 227.5,252.4 227.5,247.6" fill="currentColor"/>
+<line x1="180.0" y1="295.0" x2="180.0" y2="197.0" stroke="currentColor" stroke-width="1.3"/><polygon points="180.0,197.0 182.4,202.5 177.6,202.5" fill="currentColor"/>
+<text x="186.0" y="197.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">i</text>
+<text x="233.0" y="264.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">v</text>
+<text x="204.0" y="220.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(II)</text>
+<circle cx="180" cy="218" r="5" fill="currentColor"/>
+<circle cx="212" cy="250" r="5" fill="currentColor"/>
+<circle cx="180" cy="282" r="5" fill="currentColor"/>
+<line x1="255.0" y1="250.0" x2="353.0" y2="250.0" stroke="currentColor" stroke-width="1.3"/><polygon points="353.0,250.0 347.5,252.4 347.5,247.6" fill="currentColor"/>
+<line x1="300.0" y1="295.0" x2="300.0" y2="197.0" stroke="currentColor" stroke-width="1.3"/><polygon points="300.0,197.0 302.4,202.5 297.6,202.5" fill="currentColor"/>
+<text x="306.0" y="197.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">i</text>
+<text x="353.0" y="264.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">v</text>
+<text x="324.0" y="220.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(III)</text>
+<circle cx="300" cy="218" r="5" fill="currentColor"/>
+<circle cx="332" cy="250" r="5" fill="currentColor"/>
+<circle cx="268" cy="250" r="5" fill="currentColor"/>
+<line x1="375.0" y1="250.0" x2="473.0" y2="250.0" stroke="currentColor" stroke-width="1.3"/><polygon points="473.0,250.0 467.5,252.4 467.5,247.6" fill="currentColor"/>
+<line x1="420.0" y1="295.0" x2="420.0" y2="197.0" stroke="currentColor" stroke-width="1.3"/><polygon points="420.0,197.0 422.4,202.5 417.6,202.5" fill="currentColor"/>
+<text x="426.0" y="197.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">i</text>
+<text x="473.0" y="264.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">v</text>
+<text x="444.0" y="220.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(IV)</text>
+<circle cx="420" cy="218" r="5" fill="currentColor"/>
+<circle cx="388" cy="250" r="5" fill="currentColor"/>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe1-intro-devices');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe1-intro-devices';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2023-26';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2023', '26')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'A semiconductor switch needs to block voltage $V$ of only one polarity ($V 0$) during OFF state as shown in figure (i) and carry current in both directions...', 'A semiconductor switch needs to block voltage $V$ of only one polarity ($V > 0$) during OFF state as shown in figure (i) and carry current in both directions during ON state as shown in figure (ii). Which of the following switch combination(s) will realize the same?
+
+Figure (i): the switch between P and Q is OFF with $+V$ at P and $-$ at Q. Figure (ii): the switch is ON and current $I$ flows either way between P and Q.
+
+![Four options between P (top) and Q (bottom); in each an IGBT conducts from P to Q and has a diode across it that conducts from Q to P. (A) nothing more. (B) a diode in series that conducts from Q to P. (C) a diode in series that conducts from P to Q. (D) as (C), plus a diode across the whole pair that conducts from Q to P.](fig:q-gate2023-26)
+', '**Idea used:** check each arrangement with four questions: forward current, reverse current, forward voltage, reverse voltage. This is *Power electronics and power switches → Switch quadrants*, Worked example 2, which is this question.
+
+```example Working
+:::given block $\given{+V}$ only (P positive); carry current both ways
+:::find which arrangements work
+:::step (A) P to Q current through the IGBT, Q to P current through its diode; $+V$ is blocked by the IGBT.
+works
+:::step (B) The series diode conducts only Q to P, so P to Q current cannot flow.
+fails
+:::step (C) The series diode conducts only P to Q, so Q to P current cannot flow.
+fails
+:::step (D) Q to P current takes the outer diode; P to Q current goes through the IGBT and the series diode; $+V$ reverse-biases the outer diode and is blocked by the IGBT.
+works
+:::answer $\ans{\text{(A) and (D)}}$
+```
+
+In (D) the outer diode conducts when the voltage reverses, which is fine: only $+V$ has to be blocked.
+
+**Answer: (A) and (D).** *(Our solution.)*
+', 'READY', 'MSQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2023-26', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A semiconductor switch needs to block voltage $V$ of only one polarity ($V 0$) during OFF state as shown in figure (i) and carry current in both directions...'), stem_md = 'A semiconductor switch needs to block voltage $V$ of only one polarity ($V > 0$) during OFF state as shown in figure (i) and carry current in both directions during ON state as shown in figure (ii). Which of the following switch combination(s) will realize the same?
+
+Figure (i): the switch between P and Q is OFF with $+V$ at P and $-$ at Q. Figure (ii): the switch is ON and current $I$ flows either way between P and Q.
+
+![Four options between P (top) and Q (bottom); in each an IGBT conducts from P to Q and has a diode across it that conducts from Q to P. (A) nothing more. (B) a diode in series that conducts from Q to P. (C) a diode in series that conducts from P to Q. (D) as (C), plus a diode across the whole pair that conducts from Q to P.](fig:q-gate2023-26)
+', solution_md = '**Idea used:** check each arrangement with four questions: forward current, reverse current, forward voltage, reverse voltage. This is *Power electronics and power switches → Switch quadrants*, Worked example 2, which is this question.
+
+```example Working
+:::given block $\given{+V}$ only (P positive); carry current both ways
+:::find which arrangements work
+:::step (A) P to Q current through the IGBT, Q to P current through its diode; $+V$ is blocked by the IGBT.
+works
+:::step (B) The series diode conducts only Q to P, so P to Q current cannot flow.
+fails
+:::step (C) The series diode conducts only P to Q, so Q to P current cannot flow.
+fails
+:::step (D) Q to P current takes the outer diode; P to Q current goes through the IGBT and the series diode; $+V$ reverse-biases the outer diode and is blocked by the IGBT.
+works
+:::answer $\ans{\text{(A) and (D)}}$
+```
+
+In (D) the outer diode conducts when the voltage reverses, which is fine: only $+V$ has to be blocked.
+
+**Answer: (A) and (D).** *(Our solution.)*
+', status = 'READY', answer_type = 'MSQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2023-26', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2023'), '26', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('26');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Arrangement (A)', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Arrangement (B)', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Arrangement (C)', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Arrangement (D)', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO question_mcq_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '(A) only', FALSE);
+  INSERT INTO question_mcq_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '(A) and (D) only', TRUE);
+  INSERT INTO question_mcq_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '(B) and (C) only', FALSE);
+  INSERT INTO question_mcq_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '(C) and (D) only', FALSE);
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2023-26', '<svg xmlns="http://www.w3.org/2000/svg" width="510" viewBox="0 0 510 235">
+<line x1="40.0" y1="67.0" x2="40.0" y2="93.0" stroke="currentColor" stroke-width="2.2"/>
+<line x1="34.0" y1="70.0" x2="34.0" y2="90.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="34.0" y1="80.0" x2="18.0" y2="80.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="40.0" y1="74.0" x2="56.0" y2="64.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="56.0" y1="64.0" x2="56.0" y2="52.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="40.0" y1="86.0" x2="56.0" y2="96.0" stroke="currentColor" stroke-width="1.3"/><polygon points="56.0,96.0 50.1,95.2 52.7,91.0" fill="currentColor"/>
+<line x1="56.0" y1="96.0" x2="56.0" y2="108.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="56.0" cy="16.0" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="46.0" y="16.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">P</text>
+<line x1="56.0" y1="20.0" x2="56.0" y2="52.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="56.0" y1="62.0" x2="82.0" y2="62.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="82.0" y1="100.0" x2="82.0" y2="86.4" stroke="currentColor" stroke-width="1.5"/>
+<line x1="82.0" y1="75.6" x2="82.0" y2="62.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="88.3,86.4 75.7,86.4 82.0,75.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="88.3" y1="75.6" x2="75.7" y2="75.6" stroke="currentColor" stroke-width="1.8"/>
+<line x1="56.0" y1="100.0" x2="82.0" y2="100.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="56.0" cy="62.0" r="3" fill="currentColor"/>
+<circle cx="56.0" cy="100.0" r="3" fill="currentColor"/>
+<circle cx="56.0" cy="200.0" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="46.0" y="200.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">Q</text>
+<text x="56.0" y="224.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(A)</text>
+<line x1="56.0" y1="108.0" x2="56.0" y2="196.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="160.0" y1="67.0" x2="160.0" y2="93.0" stroke="currentColor" stroke-width="2.2"/>
+<line x1="154.0" y1="70.0" x2="154.0" y2="90.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="154.0" y1="80.0" x2="138.0" y2="80.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="160.0" y1="74.0" x2="176.0" y2="64.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="176.0" y1="64.0" x2="176.0" y2="52.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="160.0" y1="86.0" x2="176.0" y2="96.0" stroke="currentColor" stroke-width="1.3"/><polygon points="176.0,96.0 170.1,95.2 172.7,91.0" fill="currentColor"/>
+<line x1="176.0" y1="96.0" x2="176.0" y2="108.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="176.0" cy="16.0" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="166.0" y="16.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">P</text>
+<line x1="176.0" y1="20.0" x2="176.0" y2="52.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="176.0" y1="62.0" x2="202.0" y2="62.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="202.0" y1="100.0" x2="202.0" y2="86.4" stroke="currentColor" stroke-width="1.5"/>
+<line x1="202.0" y1="75.6" x2="202.0" y2="62.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="208.3,86.4 195.7,86.4 202.0,75.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="208.3" y1="75.6" x2="195.7" y2="75.6" stroke="currentColor" stroke-width="1.8"/>
+<line x1="176.0" y1="100.0" x2="202.0" y2="100.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="176.0" cy="62.0" r="3" fill="currentColor"/>
+<circle cx="176.0" cy="100.0" r="3" fill="currentColor"/>
+<circle cx="176.0" cy="200.0" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="166.0" y="200.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">Q</text>
+<text x="176.0" y="224.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(B)</text>
+<line x1="176.0" y1="108.0" x2="176.0" y2="120.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="176.0" y1="170.0" x2="176.0" y2="151.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="176.0" y1="139.0" x2="176.0" y2="120.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="183.0,151.0 169.0,151.0 176.0,139.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="183.0" y1="139.0" x2="169.0" y2="139.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="176.0" y1="170.0" x2="176.0" y2="196.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="280.0" y1="67.0" x2="280.0" y2="93.0" stroke="currentColor" stroke-width="2.2"/>
+<line x1="274.0" y1="70.0" x2="274.0" y2="90.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="274.0" y1="80.0" x2="258.0" y2="80.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="280.0" y1="74.0" x2="296.0" y2="64.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="296.0" y1="64.0" x2="296.0" y2="52.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="280.0" y1="86.0" x2="296.0" y2="96.0" stroke="currentColor" stroke-width="1.3"/><polygon points="296.0,96.0 290.1,95.2 292.7,91.0" fill="currentColor"/>
+<line x1="296.0" y1="96.0" x2="296.0" y2="108.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="296.0" cy="16.0" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="286.0" y="16.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">P</text>
+<line x1="296.0" y1="20.0" x2="296.0" y2="52.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="296.0" y1="62.0" x2="322.0" y2="62.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="322.0" y1="100.0" x2="322.0" y2="86.4" stroke="currentColor" stroke-width="1.5"/>
+<line x1="322.0" y1="75.6" x2="322.0" y2="62.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="328.3,86.4 315.7,86.4 322.0,75.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="328.3" y1="75.6" x2="315.7" y2="75.6" stroke="currentColor" stroke-width="1.8"/>
+<line x1="296.0" y1="100.0" x2="322.0" y2="100.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="296.0" cy="62.0" r="3" fill="currentColor"/>
+<circle cx="296.0" cy="100.0" r="3" fill="currentColor"/>
+<circle cx="296.0" cy="200.0" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="286.0" y="200.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">Q</text>
+<text x="296.0" y="224.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(C)</text>
+<line x1="296.0" y1="108.0" x2="296.0" y2="120.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="296.0" y1="120.0" x2="296.0" y2="139.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="296.0" y1="151.0" x2="296.0" y2="170.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="289.0,139.0 303.0,139.0 296.0,151.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="289.0" y1="151.0" x2="303.0" y2="151.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="296.0" y1="170.0" x2="296.0" y2="196.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="400.0" y1="67.0" x2="400.0" y2="93.0" stroke="currentColor" stroke-width="2.2"/>
+<line x1="394.0" y1="70.0" x2="394.0" y2="90.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="394.0" y1="80.0" x2="378.0" y2="80.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="400.0" y1="74.0" x2="416.0" y2="64.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="416.0" y1="64.0" x2="416.0" y2="52.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="400.0" y1="86.0" x2="416.0" y2="96.0" stroke="currentColor" stroke-width="1.3"/><polygon points="416.0,96.0 410.1,95.2 412.7,91.0" fill="currentColor"/>
+<line x1="416.0" y1="96.0" x2="416.0" y2="108.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="416.0" cy="16.0" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="406.0" y="16.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">P</text>
+<line x1="416.0" y1="20.0" x2="416.0" y2="52.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="416.0" y1="62.0" x2="442.0" y2="62.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="442.0" y1="100.0" x2="442.0" y2="86.4" stroke="currentColor" stroke-width="1.5"/>
+<line x1="442.0" y1="75.6" x2="442.0" y2="62.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="448.3,86.4 435.7,86.4 442.0,75.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="448.3" y1="75.6" x2="435.7" y2="75.6" stroke="currentColor" stroke-width="1.8"/>
+<line x1="416.0" y1="100.0" x2="442.0" y2="100.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="416.0" cy="62.0" r="3" fill="currentColor"/>
+<circle cx="416.0" cy="100.0" r="3" fill="currentColor"/>
+<circle cx="416.0" cy="200.0" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="406.0" y="200.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">Q</text>
+<text x="416.0" y="224.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(D)</text>
+<line x1="416.0" y1="108.0" x2="416.0" y2="120.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="416.0" y1="120.0" x2="416.0" y2="139.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="416.0" y1="151.0" x2="416.0" y2="170.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="409.0,139.0 423.0,139.0 416.0,151.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="409.0" y1="151.0" x2="423.0" y2="151.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="416.0" y1="170.0" x2="416.0" y2="196.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="416.0" y1="36.0" x2="468.0" y2="36.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="468.0" y1="184.0" x2="468.0" y2="115.4" stroke="currentColor" stroke-width="1.5"/>
+<line x1="468.0" y1="104.6" x2="468.0" y2="36.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="474.3,115.4 461.7,115.4 468.0,104.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="474.3" y1="104.6" x2="461.7" y2="104.6" stroke="currentColor" stroke-width="1.8"/>
+<line x1="416.0" y1="184.0" x2="468.0" y2="184.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="416.0" cy="36.0" r="3" fill="currentColor"/>
+<circle cx="416.0" cy="184.0" r="3" fill="currentColor"/>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe1-intro-devices');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe1-intro-devices';
+  SELECT id INTO qid FROM question WHERE content_key = 'jmapgcl-2023-71';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('JMAPGCL-2023', '71')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'A p-n junction acts as a', 'A p-n junction acts as a
+', '**Idea used:** a p-n junction (a diode) lets current flow one way only and has no control terminal (see *Power electronics and power switches → Three kinds of switch by control*).
+
+**Trap:** "controlled" needs a gate; "bidirectional" needs current both ways.
+
+**Answer: (C).** *(Our solution; question number as printed in the scanned paper.)*
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmapgcl-2023-71', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A p-n junction acts as a'), stem_md = 'A p-n junction acts as a
+', solution_md = '**Idea used:** a p-n junction (a diode) lets current flow one way only and has no control terminal (see *Power electronics and power switches → Three kinds of switch by control*).
+
+**Trap:** "controlled" needs a gate; "bidirectional" needs current both ways.
+
+**Answer: (C).** *(Our solution; question number as printed in the scanned paper.)*
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmapgcl-2023-71', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '71', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('71');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'controlled switch', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'bidirectional switch', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'unidirectional switch', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'None of the above', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe1-intro-devices');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe1-intro-devices';
+  SELECT id INTO qid FROM question WHERE content_key = 'jmapgcl-2023-79';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('JMAPGCL-2023', '79')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Thyristor is nothing but a/an', 'Thyristor is nothing but a/an
+', '**Idea used:** a thyristor is used only as a switch, never as an amplifier; the gate decides when it turns on (see *Power electronics and power switches → Three kinds of switch by control*).
+
+**Answer: (A).** *(Our solution; question number as printed in the scanned paper.)*
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmapgcl-2023-79', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Thyristor is nothing but a/an'), stem_md = 'Thyristor is nothing but a/an
+', solution_md = '**Idea used:** a thyristor is used only as a switch, never as an amplifier; the gate decides when it turns on (see *Power electronics and power switches → Three kinds of switch by control*).
+
+**Answer: (A).** *(Our solution; question number as printed in the scanned paper.)*
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmapgcl-2023-79', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '79', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('79');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'controlled switch', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'controlled transistor', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'amplifier with large current rating', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'amplifier with higher gain', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe1-intro-devices');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe1-power-diode';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2009-3';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2009', '3')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The following circuit has a source voltage $VS$ as shown in the graph. The current through the circuit is also shown. The element connected between a and b...', 'The following circuit has a source voltage $V_S$ as shown in the graph. The current through the circuit is also shown.
+
+![An unknown element between terminals a and b in series with Vs and a 10 kilo-ohm resistor. Vs is 0, then +10 V from 100 ms to 200 ms, then -10 V from 200 ms to 300 ms, then 0. The current is 0, then 1 mA from 100 ms to 200 ms; at 200 ms it jumps to about -1.2 mA and dies away to zero within a few milliseconds.](fig:q-gate2009-3)
+
+The element connected between a and b could be
+', '**Idea used:** a short negative current spike just after the voltage reverses, and then blocking, is a diode''s reverse recovery (see *Power diode and reverse recovery → What reverse recovery does to the rest of the circuit*).
+
+- From 100 ms to 200 ms: $+10$ V gives $10/10\text{ k} = 1$ mA, a steady current. The element conducts forward with almost no drop. A capacitor would give only a spike and then zero, so (B) is out.
+- At 200 ms the voltage reverses. A short negative current flows (the stored charge being swept out) and then the element blocks: zero current for the rest of the $-10$ V. That is a forward-biased diode recovering.
+- A diode pointing b to a (C) would block the $+10$ V and conduct the $-10$ V steadily, the opposite of the graph.
+
+**Answer: (A).** *(Our solution; GATE 2009 key not in the dump.)*
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2009-3', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The following circuit has a source voltage $VS$ as shown in the graph. The current through the circuit is also shown. The element connected between a and b...'), stem_md = 'The following circuit has a source voltage $V_S$ as shown in the graph. The current through the circuit is also shown.
+
+![An unknown element between terminals a and b in series with Vs and a 10 kilo-ohm resistor. Vs is 0, then +10 V from 100 ms to 200 ms, then -10 V from 200 ms to 300 ms, then 0. The current is 0, then 1 mA from 100 ms to 200 ms; at 200 ms it jumps to about -1.2 mA and dies away to zero within a few milliseconds.](fig:q-gate2009-3)
+
+The element connected between a and b could be
+', solution_md = '**Idea used:** a short negative current spike just after the voltage reverses, and then blocking, is a diode''s reverse recovery (see *Power diode and reverse recovery → What reverse recovery does to the rest of the circuit*).
+
+- From 100 ms to 200 ms: $+10$ V gives $10/10\text{ k} = 1$ mA, a steady current. The element conducts forward with almost no drop. A capacitor would give only a spike and then zero, so (B) is out.
+- At 200 ms the voltage reverses. A short negative current flows (the stored charge being swept out) and then the element blocks: zero current for the rest of the $-10$ V. That is a forward-biased diode recovering.
+- A diode pointing b to a (C) would block the $+10$ V and conduct the $-10$ V steadily, the opposite of the graph.
+
+**Answer: (A).** *(Our solution; GATE 2009 key not in the dump.)*
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2009-3', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2009'), '3', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('3');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'a diode with its anode at a and cathode at b (it conducts from a to b)', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'a capacitor', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'a diode with its anode at b and cathode at a (it conducts from b to a)', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'a transistor', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2009-3', '<svg xmlns="http://www.w3.org/2000/svg" width="560" viewBox="0 0 560 390">
+<circle cx="50" cy="95" r="16" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="50.0" y="95.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Vs</text>
+<line x1="50.0" y1="40.0" x2="50.0" y2="79.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="50.0" y1="111.0" x2="50.0" y2="150.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="50.0" y1="40.0" x2="140.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="140.0" cy="40.0" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="140.0" y="26.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">a</text>
+<rect x="150.0" y="29.0" width="60.0" height="22.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="180.0" y="40.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">?</text>
+<circle cx="220.0" cy="40.0" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="220.0" y="26.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">b</text>
+<line x1="144.0" y1="40.0" x2="150.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="210.0" y1="40.0" x2="216.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="224.0" y1="40.0" x2="300.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="300.0,40.0 300.0,67.5 295.0,72.1 305.0,81.2 295.0,90.4 305.0,99.6 295.0,108.8 305.0,117.9 300.0,122.5 300.0,150.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="312.0" y="95.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">R = 10 kΩ</text>
+<line x1="50.0" y1="150.0" x2="300.0" y2="150.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="60.0" y1="290.0" x2="275.0" y2="290.0" stroke="currentColor" stroke-width="1.3"/><polygon points="275.0,290.0 269.5,292.4 269.5,287.6" fill="currentColor"/>
+<line x1="60.0" y1="370.0" x2="60.0" y2="205.0" stroke="currentColor" stroke-width="1.3"/><polygon points="60.0,205.0 62.4,210.5 57.6,210.5" fill="currentColor"/>
+<text x="60.0" y="195.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Vs (V)</text>
+<text x="279.0" y="280.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">t (ms)</text>
+<polyline points="60.0,290.0 110.0,290.0 110.0,240.0 160.0,240.0 160.0,340.0 210.0,340.0 210.0,290.0 260.0,290.0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="54.0" y="240.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">10</text>
+<text x="54.0" y="340.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">−10</text>
+<text x="110.0" y="306.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">100</text>
+<text x="168.0" y="306.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">200</text>
+<text x="210.0" y="306.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">300</text>
+<line x1="330.0" y1="290.0" x2="545.0" y2="290.0" stroke="currentColor" stroke-width="1.3"/><polygon points="545.0,290.0 539.5,292.4 539.5,287.6" fill="currentColor"/>
+<line x1="330.0" y1="370.0" x2="330.0" y2="205.0" stroke="currentColor" stroke-width="1.3"/><polygon points="330.0,205.0 332.4,210.5 327.6,210.5" fill="currentColor"/>
+<text x="330.0" y="195.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">i (mA)</text>
+<text x="549.0" y="280.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">t (ms)</text>
+<polyline points="330.0,290.0 380.0,290.0 380.0,240.0 430.0,240.0 430.0,350.0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M 430.0 350.0 L 431.5 328.3 L 433.0 314.4 L 434.5 305.6 L 436.0 299.9 L 437.5 296.3 L 439.0 294.0 L 440.5 292.6 L 442.0 291.6 L 443.5 291.0 L 445.0 290.7 L 446.5 290.4 L 448.0 290.3 L 449.5 290.2 L 530.0 290" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="324.0" y="240.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<text x="324.0" y="350.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">−1.2</text>
+<text x="380.0" y="306.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">100</text>
+<text x="440.0" y="282.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">200</text>
+<text x="480.0" y="306.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">300</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe1-power-diode');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe1-power-diode';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2020-20';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2020', '20')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'A double pulse measurement for an inductively loaded circuit controlled by the IGBT switch is carried out to evaluate the reverse recovery characteristics...', 'A double pulse measurement for an inductively loaded circuit controlled by the IGBT switch is carried out to evaluate the reverse recovery characteristics of the diode, D, represented approximately as a piecewise linear plot of current vs time at diode turn-off. $L_{par}$ is a parasitic inductance due to the wiring of the circuit, and is in series with the diode. The point on the plot (indicate your choice by entering 1, 2, 3 or 4) at which the IGBT experiences the highest current stress is ________.
+
+![Left: the diode current against time. It is steady at I up to point 1, falls in a straight line through zero at point 2, reaches its most negative value at point 3, and rises back to zero at point 4. Right: the test circuit; a dc source feeds the IGBT, below it the parasitic inductance L_par in series with the diode D, and R_load with L_load across the L_par and D branch.](fig:q-gate2020-20)
+', '**Idea used:** when the IGBT turns on, it takes the load current away from the diode, and during recovery it also carries the diode''s reverse current (see *Power diode and reverse recovery → What reverse recovery does to the rest of the circuit*).
+
+```example Working
+:::given load current $I$ held steady by $L_{load}$; diode current $i_D$ as plotted
+:::find the point of highest IGBT current
+:::step The load current is shared by the two paths at every instant.
+$i_{IGBT} = I - i_D$
+:::step $i_{IGBT}$ is largest where $i_D$ is most negative.
+point 3, the peak reverse recovery current
+:::answer $\ans{3}$, where $i_{IGBT} = I + I_{RR}$
+```
+
+**Answer: 3.** *(Official GATE 2020 key.)*
+', 'READY', 'NAT', 3, 3, 2, 'OFFICIAL_KEY', 'gate-2020-20', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A double pulse measurement for an inductively loaded circuit controlled by the IGBT switch is carried out to evaluate the reverse recovery characteristics...'), stem_md = 'A double pulse measurement for an inductively loaded circuit controlled by the IGBT switch is carried out to evaluate the reverse recovery characteristics of the diode, D, represented approximately as a piecewise linear plot of current vs time at diode turn-off. $L_{par}$ is a parasitic inductance due to the wiring of the circuit, and is in series with the diode. The point on the plot (indicate your choice by entering 1, 2, 3 or 4) at which the IGBT experiences the highest current stress is ________.
+
+![Left: the diode current against time. It is steady at I up to point 1, falls in a straight line through zero at point 2, reaches its most negative value at point 3, and rises back to zero at point 4. Right: the test circuit; a dc source feeds the IGBT, below it the parasitic inductance L_par in series with the diode D, and R_load with L_load across the L_par and D branch.](fig:q-gate2020-20)
+', solution_md = '**Idea used:** when the IGBT turns on, it takes the load current away from the diode, and during recovery it also carries the diode''s reverse current (see *Power diode and reverse recovery → What reverse recovery does to the rest of the circuit*).
+
+```example Working
+:::given load current $I$ held steady by $L_{load}$; diode current $i_D$ as plotted
+:::find the point of highest IGBT current
+:::step The load current is shared by the two paths at every instant.
+$i_{IGBT} = I - i_D$
+:::step $i_{IGBT}$ is largest where $i_D$ is most negative.
+point 3, the peak reverse recovery current
+:::answer $\ans{3}$, where $i_{IGBT} = I + I_{RR}$
+```
+
+**Answer: 3.** *(Official GATE 2020 key.)*
+', status = 'READY', answer_type = 'NAT', nat_min = 3, nat_max = 3, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2020-20', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2020'), '20', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('20');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '1', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '2', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '3', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '4', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2020-20', '<svg xmlns="http://www.w3.org/2000/svg" width="720" viewBox="0 0 720 300">
+<line x1="50.0" y1="170.0" x2="420.0" y2="170.0" stroke="currentColor" stroke-width="1.3"/><polygon points="420.0,170.0 414.5,172.4 414.5,167.6" fill="currentColor"/>
+<line x1="50.0" y1="300.0" x2="50.0" y2="30.0" stroke="currentColor" stroke-width="1.3"/><polygon points="50.0,30.0 52.4,35.5 47.6,35.5" fill="currentColor"/>
+<text x="415.0" y="186.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">Time</text>
+<text x="58.0" y="34.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">Diode current</text>
+<polyline points="10.0,70.0 50.0,70.0 150.0,170.0 200.0,270.0 330.0,170.0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="58.0" y="84.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<text x="150.0" y="186.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<text x="200.0" y="288.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3</text>
+<text x="330.0" y="160.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4</text>
+<line x1="470.0" y1="40.0" x2="550.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="470.0" y1="40.0" x2="470.0" y2="130.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="470" cy="150" r="16" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="470.0" y="144.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="470.0" y="160.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<line x1="470.0" y1="166.0" x2="470.0" y2="260.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="490.0" y="200.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">V<tspan baseline-shift="sub" font-size="8">source</tspan></text>
+<line x1="534.0" y1="72.0" x2="534.0" y2="98.0" stroke="currentColor" stroke-width="2.2"/>
+<line x1="528.0" y1="75.0" x2="528.0" y2="95.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="528.0" y1="85.0" x2="512.0" y2="85.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="534.0" y1="79.0" x2="550.0" y2="69.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="550.0" y1="69.0" x2="550.0" y2="57.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="534.0" y1="91.0" x2="550.0" y2="101.0" stroke="currentColor" stroke-width="1.3"/><polygon points="550.0,101.0 544.1,100.2 546.7,96.0" fill="currentColor"/>
+<line x1="550.0" y1="101.0" x2="550.0" y2="113.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="550.0" y1="40.0" x2="550.0" y2="57.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="558.0" y="50.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">IGBT</text>
+<line x1="550.0" y1="113.0" x2="550.0" y2="130.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="550.0" cy="130.0" r="3" fill="currentColor"/>
+<path d="M 550 140 C 562 141.7, 562 155.0, 550 156.7 C 562 158.3, 562 171.7, 550 173.3 C 562 175.0, 562 188.3, 550 190.0 " fill="none" stroke="currentColor" stroke-width="1.6"/>
+<line x1="550.0" y1="130.0" x2="550.0" y2="140.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="564.0" y="165.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">L<tspan baseline-shift="sub" font-size="8">par</tspan></text>
+<line x1="550.0" y1="190.0" x2="550.0" y2="205.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="550.0" y1="240.0" x2="550.0" y2="228.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="550.0" y1="216.5" x2="550.0" y2="205.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="557.0,228.5 543.0,228.5 550.0,216.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="557.0" y1="216.5" x2="543.0" y2="216.5" stroke="currentColor" stroke-width="1.8"/>
+<text x="536.0" y="222.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">D</text>
+<line x1="550.0" y1="240.0" x2="550.0" y2="260.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="470.0" y1="260.0" x2="650.0" y2="260.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="550.0" y1="130.0" x2="650.0" y2="130.0" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="650.0,130.0 650.0,142.5 645.0,144.6 655.0,148.8 645.0,152.9 655.0,157.1 645.0,161.2 655.0,165.4 650.0,167.5 650.0,180.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="662.0" y="155.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">R<tspan baseline-shift="sub" font-size="8">load</tspan></text>
+<path d="M 650 190 C 662 191.7, 662 205.0, 650 206.7 C 662 208.3, 662 221.7, 650 223.3 C 662 225.0, 662 238.3, 650 240.0 " fill="none" stroke="currentColor" stroke-width="1.6"/>
+<line x1="650.0" y1="180.0" x2="650.0" y2="190.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="650.0" y1="240.0" x2="650.0" y2="260.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="662.0" y="215.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">L<tspan baseline-shift="sub" font-size="8">load</tspan></text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe1-power-diode');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe1-transistors';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2003-28';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2003', '28')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Fig.Q28 shown a MOSFET with an integral body diode. It is employed as a power switching device in the ON and OFF states through appropriate control. The ON...', 'Fig.Q28 shown a MOSFET with an integral body diode. It is employed as a power switching device in the ON and OFF states through appropriate control. The ON and OFF states of the switch are given on the $V_{DS}$-$I_S$ plane by
+
+![A MOSFET with its body diode across drain and source; the current I_S flows out of the source, V_DS is drain to source. Below, four V_DS-I_S planes with crosses: Fig. A at positive I_S, positive V_DS and negative V_DS; Fig. B at positive I_S, negative I_S and positive V_DS; Fig. C at positive I_S, negative I_S and negative V_DS; Fig. D at positive and negative V_DS only.](fig:q-gate2003-28)
+', '**Idea used:** the body diode lets current flow source to drain, so a MOSFET switch carries current both ways when ON but blocks only positive $V_{DS}$ when OFF (see *Power transistors: BJT, MOSFET, IGBT, GTO and TRIAC → The body diode*).
+
+- ON: crosses on the current axis, both $+I_S$ and $-I_S$.
+- OFF: a cross on the **positive** voltage axis only; negative $V_{DS}$ would turn the body diode on.
+
+Fig. A would need the MOSFET to block reverse voltage (it cannot); Fig. C blocks the wrong polarity; Fig. D has no ON state.
+
+**Answer: (B).** *(Our solution; GATE 2003 key not in the dump.)*
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2003-28', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Fig.Q28 shown a MOSFET with an integral body diode. It is employed as a power switching device in the ON and OFF states through appropriate control. The ON...'), stem_md = 'Fig.Q28 shown a MOSFET with an integral body diode. It is employed as a power switching device in the ON and OFF states through appropriate control. The ON and OFF states of the switch are given on the $V_{DS}$-$I_S$ plane by
+
+![A MOSFET with its body diode across drain and source; the current I_S flows out of the source, V_DS is drain to source. Below, four V_DS-I_S planes with crosses: Fig. A at positive I_S, positive V_DS and negative V_DS; Fig. B at positive I_S, negative I_S and positive V_DS; Fig. C at positive I_S, negative I_S and negative V_DS; Fig. D at positive and negative V_DS only.](fig:q-gate2003-28)
+', solution_md = '**Idea used:** the body diode lets current flow source to drain, so a MOSFET switch carries current both ways when ON but blocks only positive $V_{DS}$ when OFF (see *Power transistors: BJT, MOSFET, IGBT, GTO and TRIAC → The body diode*).
+
+- ON: crosses on the current axis, both $+I_S$ and $-I_S$.
+- OFF: a cross on the **positive** voltage axis only; negative $V_{DS}$ would turn the body diode on.
+
+Fig. A would need the MOSFET to block reverse voltage (it cannot); Fig. C blocks the wrong polarity; Fig. D has no ON state.
+
+**Answer: (B).** *(Our solution; GATE 2003 key not in the dump.)*
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2003-28', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2003'), '28', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('28');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Fig. A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Fig. B', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Fig. C', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Fig. D', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2003-28', '<svg xmlns="http://www.w3.org/2000/svg" width="490" viewBox="0 0 490 290">
+<line x1="110.0" y1="55.0" x2="110.0" y2="85.0" stroke="currentColor" stroke-width="2"/>
+<line x1="104.0" y1="58.0" x2="104.0" y2="82.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="104.0" y1="70.0" x2="84.0" y2="70.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="110.0" y1="60.0" x2="126.0" y2="60.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="126.0" y1="60.0" x2="126.0" y2="44.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="126.0" y1="80.0" x2="126.0" y2="96.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="126.0" y1="80.0" x2="112.0" y2="80.0" stroke="currentColor" stroke-width="1.3"/><polygon points="112.0,80.0 116.6,78.0 116.6,82.0" fill="currentColor"/><line x1="126.0" y1="50.0" x2="148.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/><line x1="148.0" y1="90.0" x2="148.0" y2="75.4" stroke="currentColor" stroke-width="1.5"/>
+<line x1="148.0" y1="64.6" x2="148.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="154.3,75.4 141.7,75.4 148.0,64.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="154.3" y1="64.6" x2="141.7" y2="64.6" stroke="currentColor" stroke-width="1.8"/><line x1="126.0" y1="90.0" x2="148.0" y2="90.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="126.0" y1="14.0" x2="126.0" y2="44.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="126.0" y1="96.0" x2="126.0" y2="126.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="134.0" y1="108.0" x2="134.0" y2="124.0" stroke="currentColor" stroke-width="1.3"/><polygon points="134.0,124.0 132.0,119.4 136.0,119.4" fill="currentColor"/>
+<text x="140.0" y="120.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">I<tspan baseline-shift="sub" font-size="8">S</tspan></text>
+<text x="118.0" y="14.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">D</text>
+<text x="118.0" y="112.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">S</text>
+<text x="80.0" y="70.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">G</text>
+<line x1="186.0" y1="120.0" x2="186.0" y2="20.0" stroke="currentColor" stroke-width="1.3"/><polygon points="186.0,20.0 188.0,24.6 184.0,24.6" fill="currentColor"/>
+<text x="192.0" y="70.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">V<tspan baseline-shift="sub" font-size="8">DS</tspan></text>
+<line x1="15.0" y1="220.0" x2="113.0" y2="220.0" stroke="currentColor" stroke-width="1.3"/><polygon points="113.0,220.0 107.5,222.4 107.5,217.6" fill="currentColor"/>
+<line x1="60.0" y1="265.0" x2="60.0" y2="167.0" stroke="currentColor" stroke-width="1.3"/><polygon points="60.0,167.0 62.4,172.5 57.6,172.5" fill="currentColor"/>
+<text x="66.0" y="167.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">I<tspan baseline-shift="sub" font-size="8">S</tspan></text>
+<text x="113.0" y="234.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">V<tspan baseline-shift="sub" font-size="7">DS</tspan></text>
+<text x="60.0" y="283.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Fig. A</text>
+<line x1="55.0" y1="183.0" x2="65.0" y2="193.0" stroke="currentColor" stroke-width="1.6"/><line x1="55.0" y1="193.0" x2="65.0" y2="183.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="87.0" y1="215.0" x2="97.0" y2="225.0" stroke="currentColor" stroke-width="1.6"/><line x1="87.0" y1="225.0" x2="97.0" y2="215.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="23.0" y1="215.0" x2="33.0" y2="225.0" stroke="currentColor" stroke-width="1.6"/><line x1="23.0" y1="225.0" x2="33.0" y2="215.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="135.0" y1="220.0" x2="233.0" y2="220.0" stroke="currentColor" stroke-width="1.3"/><polygon points="233.0,220.0 227.5,222.4 227.5,217.6" fill="currentColor"/>
+<line x1="180.0" y1="265.0" x2="180.0" y2="167.0" stroke="currentColor" stroke-width="1.3"/><polygon points="180.0,167.0 182.4,172.5 177.6,172.5" fill="currentColor"/>
+<text x="186.0" y="167.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">I<tspan baseline-shift="sub" font-size="8">S</tspan></text>
+<text x="233.0" y="234.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">V<tspan baseline-shift="sub" font-size="7">DS</tspan></text>
+<text x="180.0" y="283.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Fig. B</text>
+<line x1="175.0" y1="183.0" x2="185.0" y2="193.0" stroke="currentColor" stroke-width="1.6"/><line x1="175.0" y1="193.0" x2="185.0" y2="183.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="175.0" y1="247.0" x2="185.0" y2="257.0" stroke="currentColor" stroke-width="1.6"/><line x1="175.0" y1="257.0" x2="185.0" y2="247.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="207.0" y1="215.0" x2="217.0" y2="225.0" stroke="currentColor" stroke-width="1.6"/><line x1="207.0" y1="225.0" x2="217.0" y2="215.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="255.0" y1="220.0" x2="353.0" y2="220.0" stroke="currentColor" stroke-width="1.3"/><polygon points="353.0,220.0 347.5,222.4 347.5,217.6" fill="currentColor"/>
+<line x1="300.0" y1="265.0" x2="300.0" y2="167.0" stroke="currentColor" stroke-width="1.3"/><polygon points="300.0,167.0 302.4,172.5 297.6,172.5" fill="currentColor"/>
+<text x="306.0" y="167.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">I<tspan baseline-shift="sub" font-size="8">S</tspan></text>
+<text x="353.0" y="234.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">V<tspan baseline-shift="sub" font-size="7">DS</tspan></text>
+<text x="300.0" y="283.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Fig. C</text>
+<line x1="295.0" y1="183.0" x2="305.0" y2="193.0" stroke="currentColor" stroke-width="1.6"/><line x1="295.0" y1="193.0" x2="305.0" y2="183.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="295.0" y1="247.0" x2="305.0" y2="257.0" stroke="currentColor" stroke-width="1.6"/><line x1="295.0" y1="257.0" x2="305.0" y2="247.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="263.0" y1="215.0" x2="273.0" y2="225.0" stroke="currentColor" stroke-width="1.6"/><line x1="263.0" y1="225.0" x2="273.0" y2="215.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="375.0" y1="220.0" x2="473.0" y2="220.0" stroke="currentColor" stroke-width="1.3"/><polygon points="473.0,220.0 467.5,222.4 467.5,217.6" fill="currentColor"/>
+<line x1="420.0" y1="265.0" x2="420.0" y2="167.0" stroke="currentColor" stroke-width="1.3"/><polygon points="420.0,167.0 422.4,172.5 417.6,172.5" fill="currentColor"/>
+<text x="426.0" y="167.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">I<tspan baseline-shift="sub" font-size="8">S</tspan></text>
+<text x="473.0" y="234.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">V<tspan baseline-shift="sub" font-size="7">DS</tspan></text>
+<text x="420.0" y="283.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Fig. D</text>
+<line x1="447.0" y1="215.0" x2="457.0" y2="225.0" stroke="currentColor" stroke-width="1.6"/><line x1="447.0" y1="225.0" x2="457.0" y2="215.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="383.0" y1="215.0" x2="393.0" y2="225.0" stroke="currentColor" stroke-width="1.6"/><line x1="383.0" y1="225.0" x2="393.0" y2="215.0" stroke="currentColor" stroke-width="1.6"/>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe1-transistors');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe1-transistors';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2026-28';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2026', '28')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Consider the circuit shown in Figure (a). A gate pulse $vg$ is applied between time instants $t0$ and $t1$. After $t1$, during the MOSFET turn OFF process,...', 'Consider the circuit shown in Figure (a). A gate pulse $v_g$ is applied between time instants $t_0$ and $t_1$. After $t_1$, during the MOSFET turn OFF process, it experiences a voltage overshoot.
+
+![Figure (a): V_DC feeds an inductor L into the drain of a MOSFET with body diode; a resistor R_f in series with a diode D is connected across L; the gate is driven by v_g through R_g; v_g is a 15 V pulse from t0 to t1. Figure (b): v_ds is zero until t1, then jumps above V_DC and decays back to V_DC. With R_f = R1 the peak is tallest and dies fastest, with R_f = R3 it is lower, and with R_f = R2 it is the lowest and slowest.](fig:q-gate2026-28)
+
+Based on the $v_{ds}$ waveforms shown in Figure (b), which one of the following options is correct?
+', '**Idea used:** at turn-off the load current moves into the $R_f$-D branch, so $v_{ds} = V_{DC} + IR_f + V_D$; a larger $R_f$ gives a taller overshoot that dies faster ($L/R_f$). This is *Power transistors: BJT, MOSFET, IGBT, GTO and TRIAC → Voltage overshoot at turn-off*, Worked example 4, which is this question.
+
+Peaks: $R_1$ highest, then $R_3$, then $R_2$. The decay rates agree: $R_1$''s curve falls fastest.
+
+**Answer: (B).** *(Our solution.)*
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2026-28', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider the circuit shown in Figure (a). A gate pulse $vg$ is applied between time instants $t0$ and $t1$. After $t1$, during the MOSFET turn OFF process,...'), stem_md = 'Consider the circuit shown in Figure (a). A gate pulse $v_g$ is applied between time instants $t_0$ and $t_1$. After $t_1$, during the MOSFET turn OFF process, it experiences a voltage overshoot.
+
+![Figure (a): V_DC feeds an inductor L into the drain of a MOSFET with body diode; a resistor R_f in series with a diode D is connected across L; the gate is driven by v_g through R_g; v_g is a 15 V pulse from t0 to t1. Figure (b): v_ds is zero until t1, then jumps above V_DC and decays back to V_DC. With R_f = R1 the peak is tallest and dies fastest, with R_f = R3 it is lower, and with R_f = R2 it is the lowest and slowest.](fig:q-gate2026-28)
+
+Based on the $v_{ds}$ waveforms shown in Figure (b), which one of the following options is correct?
+', solution_md = '**Idea used:** at turn-off the load current moves into the $R_f$-D branch, so $v_{ds} = V_{DC} + IR_f + V_D$; a larger $R_f$ gives a taller overshoot that dies faster ($L/R_f$). This is *Power transistors: BJT, MOSFET, IGBT, GTO and TRIAC → Voltage overshoot at turn-off*, Worked example 4, which is this question.
+
+Peaks: $R_1$ highest, then $R_3$, then $R_2$. The decay rates agree: $R_1$''s curve falls fastest.
+
+**Answer: (B).** *(Our solution.)*
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2026-28', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2026'), '28', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('28');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$R_1 > R_2 > R_3$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$R_1 > R_3 > R_2$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$R_3 > R_2 > R_1$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$R_2 > R_3 > R_1$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2026-28', '<svg xmlns="http://www.w3.org/2000/svg" width="650" viewBox="0 0 650 275">
+<text x="92.0" y="20.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">V<tspan baseline-shift="sub" font-size="9">DC</tspan></text>
+<line x1="100.0" y1="30.0" x2="100.0" y2="60.0" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 100 60 C 88 61.8, 88 75.8, 100 77.5 C 88 79.2, 88 93.2, 100 95.0 C 88 96.8, 88 110.8, 100 112.5 C 88 114.2, 88 128.2, 100 130.0 " fill="none" stroke="currentColor" stroke-width="1.6"/>
+<text x="84.0" y="95.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">L</text>
+<line x1="100.0" y1="130.0" x2="100.0" y2="150.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="100.0" y1="40.0" x2="150.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="150.0,40.0 150.0,51.2 145.0,53.1 155.0,56.9 145.0,60.6 155.0,64.4 145.0,68.1 155.0,71.9 150.0,73.8 150.0,85.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="162.0" y="62.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">R<tspan baseline-shift="sub" font-size="9">f</tspan></text>
+<line x1="150.0" y1="135.0" x2="150.0" y2="118.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="150.0" y1="106.5" x2="150.0" y2="90.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="157.0,118.5 143.0,118.5 150.0,106.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="157.0" y1="106.5" x2="143.0" y2="106.5" stroke="currentColor" stroke-width="1.8"/>
+<line x1="150.0" y1="85.0" x2="150.0" y2="90.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="162.0" y="112.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">D</text>
+<line x1="150.0" y1="135.0" x2="150.0" y2="150.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="100.0" y1="150.0" x2="150.0" y2="150.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="100.0" cy="40.0" r="3" fill="currentColor"/>
+<circle cx="100.0" cy="150.0" r="3" fill="currentColor"/>
+<line x1="84.0" y1="177.0" x2="84.0" y2="207.0" stroke="currentColor" stroke-width="2"/>
+<line x1="78.0" y1="180.0" x2="78.0" y2="204.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="78.0" y1="192.0" x2="58.0" y2="192.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="84.0" y1="182.0" x2="100.0" y2="182.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="100.0" y1="182.0" x2="100.0" y2="166.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="100.0" y1="202.0" x2="100.0" y2="218.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="100.0" y1="202.0" x2="86.0" y2="202.0" stroke="currentColor" stroke-width="1.3"/><polygon points="86.0,202.0 90.6,200.0 90.6,204.0" fill="currentColor"/><line x1="100.0" y1="172.0" x2="122.0" y2="172.0" stroke="currentColor" stroke-width="1.5"/><line x1="122.0" y1="212.0" x2="122.0" y2="197.4" stroke="currentColor" stroke-width="1.5"/>
+<line x1="122.0" y1="186.6" x2="122.0" y2="172.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="128.3,197.4 115.7,197.4 122.0,186.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="128.3" y1="186.6" x2="115.7" y2="186.6" stroke="currentColor" stroke-width="1.8"/><line x1="100.0" y1="212.0" x2="122.0" y2="212.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="100.0" y1="150.0" x2="100.0" y2="166.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="100.0" y1="218.0" x2="100.0" y2="226.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="91.0" y1="226.0" x2="109.0" y2="226.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="94.0" y1="230.0" x2="106.0" y2="230.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="97.0" y1="234.0" x2="103.0" y2="234.0" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="20.0,192.0 29.5,192.0 31.1,197.0 34.2,187.0 37.4,197.0 40.6,187.0 43.8,197.0 46.9,187.0 48.5,192.0 58.0,192.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="4.0" y="178.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">v<tspan baseline-shift="sub" font-size="9">g</tspan></text>
+<text x="40.0" y="210.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">R<tspan baseline-shift="sub" font-size="8">g</tspan></text>
+<text x="140.0" y="170.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="150.0" y="195.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">v<tspan baseline-shift="sub" font-size="9">ds</tspan></text>
+<text x="140.0" y="222.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<text x="100.0" y="262.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(a)</text>
+<line x1="250.0" y1="230.0" x2="600.0" y2="230.0" stroke="currentColor" stroke-width="1.3"/><polygon points="600.0,230.0 594.5,232.4 594.5,227.6" fill="currentColor"/>
+<line x1="250.0" y1="230.0" x2="250.0" y2="20.0" stroke="currentColor" stroke-width="1.3"/><polygon points="250.0,20.0 252.4,25.5 247.6,25.5" fill="currentColor"/>
+<text x="256.0" y="22.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">v<tspan baseline-shift="sub" font-size="9">ds</tspan></text>
+<text x="600.0" y="246.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="594.0" y="142.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">V<tspan baseline-shift="sub" font-size="8">DC</tspan></text>
+<line x1="250.0" y1="150.0" x2="590.0" y2="150.0" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="246.0" y="240.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">0</text>
+<text x="300.0" y="246.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">t₀</text>
+<text x="330.0" y="246.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">t₁</text>
+<line x1="300.0" y1="230.0" x2="300.0" y2="224.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="330.0" y1="230.0" x2="330.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 330 40 L 334.0 61.9 L 338.0 79.5 L 342.0 93.5 L 346.0 104.8 L 350.0 113.8 L 354.0 121.0 L 358.0 126.8 L 362.0 131.4 L 366.0 135.1 L 370.0 138.1 L 374.0 140.5 L 378.0 142.4 L 382.0 143.9 L 386.0 145.1 L 390.0 146.1 L 394.0 146.9 L 398.0 147.5 L 402.0 148.0 L 406.0 148.4 L 410.0 148.7 L 414.0 149.0 L 418.0 149.2 L 422.0 149.3 L 426.0 149.5 L 430.0 149.6 L 434.0 149.7 L 438.0 149.7 L 442.0 149.8 L 446.0 149.8 L 450.0 149.9 L 454.0 149.9 L 458.0 149.9 L 462.0 149.9 L 466.0 149.9 L 470.0 150.0 L 474.0 150.0 L 478.0 150.0 L 482.0 150.0 L 486.0 150.0 L 490.0 150.0 L 494.0 150.0 L 498.0 150.0 L 502.0 150.0 L 506.0 150.0 L 510.0 150.0 L 514.0 150.0 L 518.0 150.0 L 522.0 150.0 L 526.0 150.0 L 530.0 150.0 L 534.0 150.0 L 538.0 150.0 L 542.0 150.0 L 546.0 150.0 L 550.0 150.0 L 554.0 150.0 L 558.0 150.0 L 562.0 150.0 L 566.0 150.0 L 570.0 150.0 L 574.0 150.0 L 578.0 150.0 L 582.0 150.0 L 586.0 150.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="470.0" y1="40.0" x2="350.0" y2="60.5" stroke="currentColor" stroke-width="1.3"/><polygon points="350.0,60.5 353.3,58.3 353.9,61.5" fill="currentColor"/>
+<text x="474.0" y="40.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">with R<tspan baseline-shift="sub" font-size="8">f</tspan> = R<tspan baseline-shift="sub" font-size="8">1</tspan></text>
+<path d="M 330 75 L 334.0 84.4 L 338.0 92.6 L 342.0 99.7 L 346.0 106.0 L 350.0 111.5 L 354.0 116.3 L 358.0 120.5 L 362.0 124.2 L 366.0 127.4 L 370.0 130.2 L 374.0 132.7 L 378.0 134.9 L 382.0 136.7 L 386.0 138.4 L 390.0 139.8 L 394.0 141.1 L 398.0 142.2 L 402.0 143.2 L 406.0 144.0 L 410.0 144.8 L 414.0 145.4 L 418.0 146.0 L 422.0 146.5 L 426.0 146.9 L 430.0 147.3 L 434.0 147.7 L 438.0 148.0 L 442.0 148.2 L 446.0 148.4 L 450.0 148.6 L 454.0 148.8 L 458.0 148.9 L 462.0 149.1 L 466.0 149.2 L 470.0 149.3 L 474.0 149.4 L 478.0 149.5 L 482.0 149.5 L 486.0 149.6 L 490.0 149.6 L 494.0 149.7 L 498.0 149.7 L 502.0 149.8 L 506.0 149.8 L 510.0 149.8 L 514.0 149.8 L 518.0 149.9 L 522.0 149.9 L 526.0 149.9 L 530.0 149.9 L 534.0 149.9 L 538.0 149.9 L 542.0 149.9 L 546.0 149.9 L 550.0 150.0 L 554.0 150.0 L 558.0 150.0 L 562.0 150.0 L 566.0 150.0 L 570.0 150.0 L 574.0 150.0 L 578.0 150.0 L 582.0 150.0 L 586.0 150.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="470.0" y1="62.0" x2="350.0" y2="90.2" stroke="currentColor" stroke-width="1.3"/><polygon points="350.0,90.2 353.2,87.8 353.9,91.0" fill="currentColor"/>
+<text x="474.0" y="62.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">with R<tspan baseline-shift="sub" font-size="8">f</tspan> = R<tspan baseline-shift="sub" font-size="8">3</tspan></text>
+<path d="M 330 110 L 334.0 112.8 L 338.0 115.4 L 342.0 117.8 L 346.0 120.1 L 350.0 122.2 L 354.0 124.1 L 358.0 126.0 L 362.0 127.6 L 366.0 129.2 L 370.0 130.7 L 374.0 132.0 L 378.0 133.3 L 382.0 134.5 L 386.0 135.5 L 390.0 136.6 L 394.0 137.5 L 398.0 138.4 L 402.0 139.2 L 406.0 140.0 L 410.0 140.7 L 414.0 141.3 L 418.0 141.9 L 422.0 142.5 L 426.0 143.0 L 430.0 143.5 L 434.0 144.0 L 438.0 144.4 L 442.0 144.8 L 446.0 145.1 L 450.0 145.5 L 454.0 145.8 L 458.0 146.1 L 462.0 146.4 L 466.0 146.6 L 470.0 146.9 L 474.0 147.1 L 478.0 147.3 L 482.0 147.5 L 486.0 147.7 L 490.0 147.8 L 494.0 148.0 L 498.0 148.1 L 502.0 148.2 L 506.0 148.4 L 510.0 148.5 L 514.0 148.6 L 518.0 148.7 L 522.0 148.8 L 526.0 148.9 L 530.0 148.9 L 534.0 149.0 L 538.0 149.1 L 542.0 149.2 L 546.0 149.2 L 550.0 149.3 L 554.0 149.3 L 558.0 149.4 L 562.0 149.4 L 566.0 149.5 L 570.0 149.5 L 574.0 149.5 L 578.0 149.6 L 582.0 149.6 L 586.0 149.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="470.0" y1="92.0" x2="350.0" y2="120.0" stroke="currentColor" stroke-width="1.3"/><polygon points="350.0,120.0 353.2,117.6 353.9,120.8" fill="currentColor"/>
+<text x="474.0" y="92.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">with R<tspan baseline-shift="sub" font-size="8">f</tspan> = R<tspan baseline-shift="sub" font-size="8">2</tspan></text>
+<text x="420.0" y="262.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(b)</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe1-transistors');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe1-transistors';
+  SELECT id INTO qid FROM question WHERE content_key = 'forest-2025-85';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('FOREST-2025', '85')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'A switched-mode power supply operating at 20 kHz to 100 kHz range uses which of the following as the main switching element?', 'A switched-mode power supply operating at 20 kHz to 100 kHz range uses which of the following as the main switching element?
+', '**Idea used:** at tens of kHz only a fast, majority-carrier device keeps switching loss low (see *Power transistors: BJT, MOSFET, IGBT, GTO and TRIAC → Why the MOSFET is the fastest switch*).
+
+A thyristor and a TRIAC cannot be turned off by the gate and are slow; a UJT is a trigger device, not a power switch.
+
+**Answer: (D).** *(Our solution; question number as printed in the scanned paper.)*
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-85', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A switched-mode power supply operating at 20 kHz to 100 kHz range uses which of the following as the main switching element?'), stem_md = 'A switched-mode power supply operating at 20 kHz to 100 kHz range uses which of the following as the main switching element?
+', solution_md = '**Idea used:** at tens of kHz only a fast, majority-carrier device keeps switching loss low (see *Power transistors: BJT, MOSFET, IGBT, GTO and TRIAC → Why the MOSFET is the fastest switch*).
+
+A thyristor and a TRIAC cannot be turned off by the gate and are slow; a UJT is a trigger device, not a power switch.
+
+**Answer: (D).** *(Our solution; question number as printed in the scanned paper.)*
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-85', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '85', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('85');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Thyristor', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'TRIAC', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'UJT', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'MOSFET', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe1-transistors');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe1-transistors';
+  SELECT id INTO qid FROM question WHERE content_key = 'forest-2025-89';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('FOREST-2025', '89')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'If both the junctions of a BJT are forward biased, then the BJT is in region.', 'If both the junctions of a BJT are forward biased, then the BJT is in ________ region.
+', '**Idea used:** saturation means both junctions are forward biased; this is the ON state of a BJT switch (see *Power transistors: BJT, MOSFET, IGBT, GTO and TRIAC → The three regions, and which one a switch uses*).
+
+Linear (active): base-emitter forward, base-collector reverse. Cut-off: both reverse.
+
+**Answer: (D).** *(Our solution; question number as printed in the scanned paper.)*
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-89', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'If both the junctions of a BJT are forward biased, then the BJT is in region.'), stem_md = 'If both the junctions of a BJT are forward biased, then the BJT is in ________ region.
+', solution_md = '**Idea used:** saturation means both junctions are forward biased; this is the ON state of a BJT switch (see *Power transistors: BJT, MOSFET, IGBT, GTO and TRIAC → The three regions, and which one a switch uses*).
+
+Linear (active): base-emitter forward, base-collector reverse. Cut-off: both reverse.
+
+**Answer: (D).** *(Our solution; question number as printed in the scanned paper.)*
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-89', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '89', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('89');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'linear', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'breakdown', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'cutoff', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'saturation', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe1-transistors');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe1-transistors';
+  SELECT id INTO qid FROM question WHERE content_key = 'jmapgcl-2023-78';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('JMAPGCL-2023', '78')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'A MOSFET is used as a switch, switches between', 'A MOSFET is used as a switch, switches between
+', '**Idea used:** a MOSFET switch is OFF in cut-off and ON in the ohmic region, where it behaves like a small resistor $R_{DS(on)}$. For a MOSFET this ohmic region is also called the linear region (see *Power transistors: BJT, MOSFET, IGBT, GTO and TRIAC → Which regions a MOSFET switch uses*).
+
+**Trap:** for a **BJT** the ON state is called saturation, and many question banks copy that word and give (B). For a MOSFET, "saturation" is the region where the drain current stops rising with $V_{DS}$; a switch sitting there would have a large voltage across it and a large loss.
+
+**Answer: (A).** *(Our solution; some books give (B). Question number as printed in the scanned paper.)*
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'jmapgcl-2023-78', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A MOSFET is used as a switch, switches between'), stem_md = 'A MOSFET is used as a switch, switches between
+', solution_md = '**Idea used:** a MOSFET switch is OFF in cut-off and ON in the ohmic region, where it behaves like a small resistor $R_{DS(on)}$. For a MOSFET this ohmic region is also called the linear region (see *Power transistors: BJT, MOSFET, IGBT, GTO and TRIAC → Which regions a MOSFET switch uses*).
+
+**Trap:** for a **BJT** the ON state is called saturation, and many question banks copy that word and give (B). For a MOSFET, "saturation" is the region where the drain current stops rising with $V_{DS}$; a switch sitting there would have a large voltage across it and a large loss.
+
+**Answer: (A).** *(Our solution; some books give (B). Question number as printed in the scanned paper.)*
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'jmapgcl-2023-78', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '78', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('78');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'cut-off and linear regions', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'cut-off and saturated regions', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'linear and saturated regions', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'different operating points in a linear region', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe1-transistors');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe1-transistors';
+  SELECT id INTO qid FROM question WHERE content_key = 'jmaegcl-2023-85';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('JMAEGCL-2023', '85')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'MOSFET is a', 'MOSFET is a
+', '**Idea used:** the gate is insulated by oxide, so the gate-source **voltage** controls the channel and almost no gate current flows (see *Power electronics and power switches → Current-controlled and voltage-controlled devices*).
+
+A BJT is current controlled and bipolar; a MOSFET is unipolar (majority carriers only).
+
+**Answer: (A).** *(Our solution; question number as printed in the scanned paper.)*
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmaegcl-2023-85', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'MOSFET is a'), stem_md = 'MOSFET is a
+', solution_md = '**Idea used:** the gate is insulated by oxide, so the gate-source **voltage** controls the channel and almost no gate current flows (see *Power electronics and power switches → Current-controlled and voltage-controlled devices*).
+
+A BJT is current controlled and bipolar; a MOSFET is unipolar (majority carriers only).
+
+**Answer: (A).** *(Our solution; question number as printed in the scanned paper.)*
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmaegcl-2023-85', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAEGCL-2023'), '85', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('85');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'voltage-controlled device', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'current-controlled device', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'passive device', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'bipolar device', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe1-transistors');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe1-scr';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2009-16';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2009', '16'), ('APDCL-2023', '17')) AND x.content_key IS NULL
+      WHERE (s.code, qs.q_no) IN (('GATE-2009', '16'), ('APDCL-2023', '17'), ('AEPHE-2024', '30')) AND x.content_key IS NULL
       ORDER BY qs.question_id LIMIT 1;
   END IF;
   IF qid IS NULL THEN
@@ -3820,7 +5597,8 @@ Which of the above statements is/are correct?
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2009'), '16', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '17', qid, NULL, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('16', '17');
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '30', qid, NULL, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('16', '17', '30');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'it can be turned OFF but not ON with a gate pulse', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'it conducts only during one half-cycle of an alternating current wave', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -3835,7 +5613,7 @@ Which of the above statements is/are correct?
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2012', '24')) AND x.content_key IS NULL
+      WHERE (s.code, qs.q_no) IN (('GATE-2012', '24'), ('FOREST-2025', '93')) AND x.content_key IS NULL
       ORDER BY qs.question_id LIMIT 1;
   END IF;
   IF qid IS NULL THEN
@@ -3844,7 +5622,7 @@ Which of the above statements is/are correct?
     VALUES (subj, tid, 'THEORY', 'The typical ratio of latching current to holding current in a 20 A thyristor is', 'The typical ratio of latching current to holding current in a 20 A thyristor is
 ', '**Idea used:** latching current is about 2 to 3 times the holding current (see *The thyristor (SCR): characteristics and triggering → V-I characteristic*). Ratios of 1 or less are impossible ($I_L > I_H$).
 
-**Asked before (APSC):** APSC Range Forest Officer paper RF/ELCENG-26 Q93, word for word; APSC AE (PHE) 2024 (paper AE/PHE/EE/II/24) Q32 asks the inverse, the ratio of **holding** to latching current (answer 0.5).
+**Asked before (APSC):** APSC Range Forest Officer paper RF/ELCENG-26 Q93, word for word; APSC AE (PHE) 2024 (paper AE/PHE/EE/II/24) Q31 asks the inverse, the ratio of **holding** to latching current (answer 0.5).
 
 **Answer: (B).** *(Our solution; the official GATE 2012 key gave marks to all for this question.)*
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2012-24', 'PYQ') RETURNING id INTO qid;
@@ -3852,13 +5630,14 @@ Which of the above statements is/are correct?
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The typical ratio of latching current to holding current in a 20 A thyristor is'), stem_md = 'The typical ratio of latching current to holding current in a 20 A thyristor is
 ', solution_md = '**Idea used:** latching current is about 2 to 3 times the holding current (see *The thyristor (SCR): characteristics and triggering → V-I characteristic*). Ratios of 1 or less are impossible ($I_L > I_H$).
 
-**Asked before (APSC):** APSC Range Forest Officer paper RF/ELCENG-26 Q93, word for word; APSC AE (PHE) 2024 (paper AE/PHE/EE/II/24) Q32 asks the inverse, the ratio of **holding** to latching current (answer 0.5).
+**Asked before (APSC):** APSC Range Forest Officer paper RF/ELCENG-26 Q93, word for word; APSC AE (PHE) 2024 (paper AE/PHE/EE/II/24) Q31 asks the inverse, the ratio of **holding** to latching current (answer 0.5).
 
 **Answer: (B).** *(Our solution; the official GATE 2012 key gave marks to all for this question.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2012-24', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '24', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('24');
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '93', qid, NULL, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('24', '93');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '5.0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '2.0', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -3978,7 +5757,7 @@ Which of the above statements is/are correct?
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A thyristor can be fired with $\dfrac{dv}{dt}$ of 200 V/μs. If the forward breakover current of the device is 5 mA, the value of diffusion capacitance is...', 'A thyristor can be fired with $\dfrac{dv}{dt}$ of 200 V/μs. If the forward breakover current of the device is 5 mA, the value of diffusion capacitance is given by
-', '**Idea used:** $i = C_j\,dv/dt$ (see *The thyristor (SCR): characteristics and triggering → Ways of turning an SCR on*, Worked example 1, which is this question).
+', '**Idea used:** $i = C_j\,dv/dt$ (see *The thyristor (SCR): characteristics and triggering → Ways of turning an SCR on*, Worked example 2, which is this question).
 
 ```example Working
 :::given $\given{dv/dt = 200 \times 10^6}$ V/s, $\given{i = 5 \times 10^{-3}}$ A
@@ -3994,7 +5773,7 @@ $C = \dfrac{5 \times 10^{-3}}{200 \times 10^6} = 25 \times 10^{-12}$ F
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'aegcl-2023-77', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A thyristor can be fired with $\dfrac{dv}{dt}$ of 200 V/μs. If the forward breakover current of the device is 5 mA, the value of diffusion capacitance is...'), stem_md = 'A thyristor can be fired with $\dfrac{dv}{dt}$ of 200 V/μs. If the forward breakover current of the device is 5 mA, the value of diffusion capacitance is given by
-', solution_md = '**Idea used:** $i = C_j\,dv/dt$ (see *The thyristor (SCR): characteristics and triggering → Ways of turning an SCR on*, Worked example 1, which is this question).
+', solution_md = '**Idea used:** $i = C_j\,dv/dt$ (see *The thyristor (SCR): characteristics and triggering → Ways of turning an SCR on*, Worked example 2, which is this question).
 
 ```example Working
 :::given $\given{dv/dt = 200 \times 10^6}$ V/s, $\given{i = 5 \times 10^{-3}}$ A
@@ -4100,7 +5879,7 @@ Note: (D) 0.1 ms is the same time as (A) 100 μs; the printed question has a mis
     VALUES (subj, tid, 'NUMERICAL', 'The SCR in the circuit shown has a latching current of 40 mA. A gate pulse of 50 μs is applied to the SCR. The maximum value of R in Ω to ensure successful...', 'The SCR in the circuit shown has a latching current of 40 mA. A gate pulse of 50 μs is applied to the SCR. The maximum value of R in Ω to ensure successful firing of the SCR is _________.
 
 ![A 100 V dc source, the SCR, and then two branches in parallel back to the source: 500 Ω in series with 200 mH, and R.](fig:q-gate2014-s2-q55)
-', '**Idea used:** at the end of the gate pulse the total anode current must reach the latching current (see *The thyristor (SCR): characteristics and triggering → Latching current and the width of the gate pulse*, Worked example 3, which is this question).
+', '**Idea used:** at the end of the gate pulse the total anode current must reach the latching current (see *The thyristor (SCR): characteristics and triggering → Latching current and the width of the gate pulse*, Worked example 4, which is this question).
 
 ```example Working
 :::given $\given{100}$ V; RL branch $\given{500\ \Omega, 0.2\ \text{H}}$; $\given{I_L = 40}$ mA; $\given{50\ \mu\text{s}}$
@@ -4124,7 +5903,7 @@ $100/0.0165 \approx 6060\ \Omega$
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The SCR in the circuit shown has a latching current of 40 mA. A gate pulse of 50 μs is applied to the SCR. The maximum value of R in Ω to ensure successful...'), stem_md = 'The SCR in the circuit shown has a latching current of 40 mA. A gate pulse of 50 μs is applied to the SCR. The maximum value of R in Ω to ensure successful firing of the SCR is _________.
 
 ![A 100 V dc source, the SCR, and then two branches in parallel back to the source: 500 Ω in series with 200 mH, and R.](fig:q-gate2014-s2-q55)
-', solution_md = '**Idea used:** at the end of the gate pulse the total anode current must reach the latching current (see *The thyristor (SCR): characteristics and triggering → Latching current and the width of the gate pulse*, Worked example 3, which is this question).
+', solution_md = '**Idea used:** at the end of the gate pulse the total anode current must reach the latching current (see *The thyristor (SCR): characteristics and triggering → Latching current and the width of the gate pulse*, Worked example 4, which is this question).
 
 ```example Working
 :::given $\given{100}$ V; RL branch $\given{500\ \Omega, 0.2\ \text{H}}$; $\given{I_L = 40}$ mA; $\given{50\ \mu\text{s}}$
@@ -4543,7 +6322,7 @@ $8/0.01 = 800\ \Omega$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A DC supply of 100 V feeds an inductance of 10 H through a thyristor. What is the minimum width of the gate pulse so that the thyristor is triggered, if the...', 'A DC supply of 100 V feeds an inductance of 10 H through a thyristor. What is the minimum width of the gate pulse so that the thyristor is triggered, if the latching current of thyristor is 80 mA?
-', '**Idea used:** $t = LI_L/V$ (see *The thyristor (SCR): characteristics and triggering → Latching current and the width of the gate pulse*, Worked example 2, which is this question).
+', '**Idea used:** $t = LI_L/V$ (see *The thyristor (SCR): characteristics and triggering → Latching current and the width of the gate pulse*, Worked example 3, which is this question).
 
 $10 \times 0.08/100 = 8$ ms; the pulse must last longer than that.
 
@@ -4551,7 +6330,7 @@ $10 \times 0.08/100 = 8$ ms; the pulse must last longer than that.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2021-109', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A DC supply of 100 V feeds an inductance of 10 H through a thyristor. What is the minimum width of the gate pulse so that the thyristor is triggered, if the...'), stem_md = 'A DC supply of 100 V feeds an inductance of 10 H through a thyristor. What is the minimum width of the gate pulse so that the thyristor is triggered, if the latching current of thyristor is 80 mA?
-', solution_md = '**Idea used:** $t = LI_L/V$ (see *The thyristor (SCR): characteristics and triggering → Latching current and the width of the gate pulse*, Worked example 2, which is this question).
+', solution_md = '**Idea used:** $t = LI_L/V$ (see *The thyristor (SCR): characteristics and triggering → Latching current and the width of the gate pulse*, Worked example 3, which is this question).
 
 $10 \times 0.08/100 = 8$ ms; the pulse must last longer than that.
 
@@ -4615,7 +6394,7 @@ $10 \times 0.08/100 = 8$ ms; the pulse must last longer than that.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A 3 kV, 750 A power electronics circuit has thyristors with 800 V and 175 A rating. If the derating is of 25%, the number of thyristors in series will be', 'A 3 kV, 750 A power electronics circuit has thyristors with 800 V and 175 A rating. If the derating is of 25%, the number of thyristors in series will be
-', '**Idea used:** $n_s = V/(V_{device}(1 - \text{DRF}))$ (see *The thyristor (SCR): characteristics and triggering → SCRs in series and parallel*, Worked example 4, which is this question).
+', '**Idea used:** $n_s = V/(V_{device}(1 - \text{DRF}))$ (see *The thyristor (SCR): characteristics and triggering → SCRs in series and parallel*, Worked example 7, which is this question).
 
 ```example Working
 :::given $\given{3000}$ V, $\given{800}$ V each, $\given{25\%}$ derating
@@ -4631,7 +6410,7 @@ $3000/600 = 5$
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'ese-2025-134', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 3 kV, 750 A power electronics circuit has thyristors with 800 V and 175 A rating. If the derating is of 25%, the number of thyristors in series will be'), stem_md = 'A 3 kV, 750 A power electronics circuit has thyristors with 800 V and 175 A rating. If the derating is of 25%, the number of thyristors in series will be
-', solution_md = '**Idea used:** $n_s = V/(V_{device}(1 - \text{DRF}))$ (see *The thyristor (SCR): characteristics and triggering → SCRs in series and parallel*, Worked example 4, which is this question).
+', solution_md = '**Idea used:** $n_s = V/(V_{device}(1 - \text{DRF}))$ (see *The thyristor (SCR): characteristics and triggering → SCRs in series and parallel*, Worked example 7, which is this question).
 
 ```example Working
 :::given $\given{3000}$ V, $\given{800}$ V each, $\given{25\%}$ derating
@@ -4832,7 +6611,7 @@ $V_g \approx 6.12$ V
     VALUES (subj, tid, 'NUMERICAL', 'Thyristor T in the figure below is initially off and is triggered with a single pulse of width 10 μs. It is given that $L = \left(\dfrac{100}{\pi}\right)$...', 'Thyristor T in the figure below is initially off and is triggered with a single pulse of width 10 μs. It is given that $L = \left(\dfrac{100}{\pi}\right)$ μH and $C = \left(\dfrac{100}{\pi}\right)$ μF. Assuming latching and holding currents of the thyristor are both zero and the initial charge on C is zero, T conducts for
 
 ![A 15 V dc source in series with the thyristor T, the inductor L and the capacitor C.](fig:q-gate2013-44)
-', '**Idea used:** series LC: the current is a half sine lasting $\pi\sqrt{LC}$ (see *Turning a thyristor off: commutation → Series LC turn-off (class A): how long does the SCR conduct?*, Worked example 1, which is this question).
+', '**Idea used:** series LC: the current is a half sine lasting $\pi\sqrt{LC}$ (see *Turning a thyristor off: commutation → Series LC turn-off (class A): how long does the SCR conduct?*, Worked example 2, which is this question).
 
 ```example Working
 :::given $\given{L = C = 100/\pi}$ (μH and μF)
@@ -4852,7 +6631,7 @@ $100\ \mu\text{s}$
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Thyristor T in the figure below is initially off and is triggered with a single pulse of width 10 μs. It is given that $L = \left(\dfrac{100}{\pi}\right)$...'), stem_md = 'Thyristor T in the figure below is initially off and is triggered with a single pulse of width 10 μs. It is given that $L = \left(\dfrac{100}{\pi}\right)$ μH and $C = \left(\dfrac{100}{\pi}\right)$ μF. Assuming latching and holding currents of the thyristor are both zero and the initial charge on C is zero, T conducts for
 
 ![A 15 V dc source in series with the thyristor T, the inductor L and the capacitor C.](fig:q-gate2013-44)
-', solution_md = '**Idea used:** series LC: the current is a half sine lasting $\pi\sqrt{LC}$ (see *Turning a thyristor off: commutation → Series LC turn-off (class A): how long does the SCR conduct?*, Worked example 1, which is this question).
+', solution_md = '**Idea used:** series LC: the current is a half sine lasting $\pi\sqrt{LC}$ (see *Turning a thyristor off: commutation → Series LC turn-off (class A): how long does the SCR conduct?*, Worked example 2, which is this question).
 
 ```example Working
 :::given $\given{L = C = 100/\pi}$ (μH and μF)
@@ -4901,6 +6680,495 @@ $100\ \mu\text{s}$
 <line x1="260.0" y1="109.0" x2="260.0" y2="170.0" stroke="currentColor" stroke-width="1.5"/>
 <text x="276.0" y="105.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">C</text>
 <line x1="40.0" y1="170.0" x2="260.0" y2="170.0" stroke="currentColor" stroke-width="1.5"/>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe1-commutation');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe1-scr';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-1995-2-25';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-1995', '2.25')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Figure, show two thyristors each rated 500 A (continuous) sharing a load current. Current through thyristor y is 120 A. The current through thyristor x will...', 'Figure, show two thyristors each rated 500 A (continuous) sharing a load current. Current through thyristor y is 120 A. The current through thyristor x will be nearly ________ A.
+
+![A battery E feeds a load through two parallel paths: thyristor x in series with 0.06 ohm, and thyristor y in series with 0.05 ohm; y carries 120 A.](fig:q-gate1995-2-25)
+', '**Idea used:** the two paths are in parallel, so they have the same voltage across them; with equal thyristor drops, the resistor drops are equal (see *The thyristor (SCR): characteristics and triggering → Equal sharing in parallel*).
+
+```example Working
+:::given $\given{R_x = 0.06\ \Omega}$, $\given{R_y = 0.05\ \Omega}$, $\given{I_y = 120}$ A
+:::find $I_x$
+:::step Equal resistor drops.
+$I_x \times 0.06 = 120 \times 0.05 = 6$ V
+:::step Solve.
+$I_x = 6/0.06 = 100$ A
+:::answer $\ans{100\ \text{A}}$
+```
+
+The larger resistor takes the smaller current. (C) 144 A comes from multiplying the wrong way round.
+
+**Answer: 100 A.** *(Our solution; GATE 1995 key not in the dump.)*
+', 'READY', 'NAT', 99, 101, 1, 'UNVERIFIED', 'gate-1995-2-25', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Figure, show two thyristors each rated 500 A (continuous) sharing a load current. Current through thyristor y is 120 A. The current through thyristor x will...'), stem_md = 'Figure, show two thyristors each rated 500 A (continuous) sharing a load current. Current through thyristor y is 120 A. The current through thyristor x will be nearly ________ A.
+
+![A battery E feeds a load through two parallel paths: thyristor x in series with 0.06 ohm, and thyristor y in series with 0.05 ohm; y carries 120 A.](fig:q-gate1995-2-25)
+', solution_md = '**Idea used:** the two paths are in parallel, so they have the same voltage across them; with equal thyristor drops, the resistor drops are equal (see *The thyristor (SCR): characteristics and triggering → Equal sharing in parallel*).
+
+```example Working
+:::given $\given{R_x = 0.06\ \Omega}$, $\given{R_y = 0.05\ \Omega}$, $\given{I_y = 120}$ A
+:::find $I_x$
+:::step Equal resistor drops.
+$I_x \times 0.06 = 120 \times 0.05 = 6$ V
+:::step Solve.
+$I_x = 6/0.06 = 100$ A
+:::answer $\ans{100\ \text{A}}$
+```
+
+The larger resistor takes the smaller current. (C) 144 A comes from multiplying the wrong way round.
+
+**Answer: 100 A.** *(Our solution; GATE 1995 key not in the dump.)*
+', status = 'READY', answer_type = 'NAT', nat_min = 99, nat_max = 101, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1995-2-25', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1995'), '2.25', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('2.25');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '100', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '120', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '144', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '220', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate1995-2-25', '<svg xmlns="http://www.w3.org/2000/svg" width="350" viewBox="0 0 350 250">
+<line x1="40.0" y1="40.0" x2="40.0" y2="150.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="40.0" y1="150.0" x2="40.0" y2="166.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="40.0" y1="174.0" x2="40.0" y2="190.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="27.0" y1="166.0" x2="53.0" y2="166.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="33.0" y1="174.0" x2="47.0" y2="174.0" stroke="currentColor" stroke-width="3"/>
+<line x1="40.0" y1="190.0" x2="40.0" y2="230.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="26.0" y="170.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">E</text>
+<line x1="40.0" y1="40.0" x2="80.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="80.0" y1="40.0" x2="108.4" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="121.6" y1="40.0" x2="150.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="108.4,47.7 108.4,32.3 121.6,40.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="121.6" y1="47.7" x2="121.6" y2="32.3" stroke="currentColor" stroke-width="1.8"/><line x1="121.6" y1="47.7" x2="127.6" y2="53.7" stroke="currentColor" stroke-width="1.5"/>
+<text x="115.0" y="62.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">x</text>
+<line x1="150.0" y1="40.0" x2="190.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="190.0,40.0 205.0,40.0 207.5,45.0 212.5,35.0 217.5,45.0 222.5,35.0 227.5,45.0 232.5,35.0 235.0,40.0 250.0,40.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="220.0" y="22.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0.06 Ω</text>
+<line x1="250.0" y1="40.0" x2="300.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="40.0" cy="100.0" r="3" fill="currentColor"/>
+<line x1="40.0" y1="100.0" x2="80.0" y2="100.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="80.0" y1="100.0" x2="108.4" y2="100.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="121.6" y1="100.0" x2="150.0" y2="100.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="108.4,107.7 108.4,92.3 121.6,100.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="121.6" y1="107.7" x2="121.6" y2="92.3" stroke="currentColor" stroke-width="1.8"/><line x1="121.6" y1="107.7" x2="127.6" y2="113.7" stroke="currentColor" stroke-width="1.5"/>
+<text x="115.0" y="122.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">y</text>
+<line x1="150.0" y1="100.0" x2="190.0" y2="100.0" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="190.0,100.0 205.0,100.0 207.5,105.0 212.5,95.0 217.5,105.0 222.5,95.0 227.5,105.0 232.5,95.0 235.0,100.0 250.0,100.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="220.0" y="82.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0.05 Ω</text>
+<line x1="250.0" y1="100.0" x2="300.0" y2="100.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="200.0" y1="120.0" x2="245.0" y2="120.0" stroke="currentColor" stroke-width="1.3"/><polygon points="245.0,120.0 240.4,122.0 240.4,118.0" fill="currentColor"/>
+<text x="222.0" y="136.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">120 A</text>
+<circle cx="300.0" cy="100.0" r="3" fill="currentColor"/>
+<line x1="300.0" y1="40.0" x2="300.0" y2="160.0" stroke="currentColor" stroke-width="1.5"/>
+<rect x="272.0" y="160.0" width="56.0" height="40.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="300.0" y="180.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">LOAD</text>
+<line x1="300.0" y1="200.0" x2="300.0" y2="230.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="40.0" y1="230.0" x2="300.0" y2="230.0" stroke="currentColor" stroke-width="1.5"/>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe1-scr');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe1-scr';
+  SELECT id INTO qid FROM question WHERE content_key = 'aephe-2024-31';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('AEPHE-2024', '31')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The typical ratio of holding current to latching current in a 20 A thyristor is', 'The typical ratio of holding current to latching current in a 20 A thyristor is
+', '**Idea used:** latching current is about 2 to 3 times the holding current, so holding ÷ latching is about 0.5 (see *The thyristor (SCR): characteristics and triggering → Latching current and holding current*).
+
+**Trap:** GATE 2012 Q24 asks the inverse, latching ÷ holding, with answer 2. Read which current is on top.
+
+**Answer: (D).** *(Our solution.)*
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aephe-2024-31', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The typical ratio of holding current to latching current in a 20 A thyristor is'), stem_md = 'The typical ratio of holding current to latching current in a 20 A thyristor is
+', solution_md = '**Idea used:** latching current is about 2 to 3 times the holding current, so holding ÷ latching is about 0.5 (see *The thyristor (SCR): characteristics and triggering → Latching current and holding current*).
+
+**Trap:** GATE 2012 Q24 asks the inverse, latching ÷ holding, with answer 2. Read which current is on top.
+
+**Answer: (D).** *(Our solution.)*
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aephe-2024-31', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '31', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('31');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '5', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '2', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '1', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0.5', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe1-scr');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe1-scr';
+  SELECT id INTO qid FROM question WHERE content_key = 'aephe-2024-49';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('AEPHE-2024', '49')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'In forward voltage triggering, thyristor', 'In forward voltage triggering, thyristor
+', '**Idea used:** raising the forward voltage above the forward breakover voltage breaks down the middle junction, and the SCR turns ON without a gate pulse (see *The thyristor (SCR): characteristics and triggering → Ways of turning an SCR on*). It is one of the ways of turning **on**; it is avoided in practice because it can damage the device.
+
+**Answer: (A).** *(Our solution.)*
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aephe-2024-49', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In forward voltage triggering, thyristor'), stem_md = 'In forward voltage triggering, thyristor
+', solution_md = '**Idea used:** raising the forward voltage above the forward breakover voltage breaks down the middle junction, and the SCR turns ON without a gate pulse (see *The thyristor (SCR): characteristics and triggering → Ways of turning an SCR on*). It is one of the ways of turning **on**; it is avoided in practice because it can damage the device.
+
+**Answer: (A).** *(Our solution.)*
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aephe-2024-49', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '49', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('49');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'changes from OFF state to ON state', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'inverts the state', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'changes from ON state to OFF state', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'state remains the same', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe1-scr');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe1-scr';
+  SELECT id INTO qid FROM question WHERE content_key = 'jmaegcl-2023-100';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('JMAEGCL-2023', '100')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The minimum value of the anode current in an SCR that is required to sustain conduction in a thyristor with zero gate current is called', 'The minimum value of the anode current in an SCR that is required to sustain conduction in a thyristor with zero gate current is called
+', '**Idea used:** "sustain" (keep going) means holding current; "latching" is the current needed just after turn-on, while the gate pulse is removed (see *The thyristor (SCR): characteristics and triggering → Latching current and holding current*).
+
+**Answer: (C).** *(Our solution; question number as printed in the scanned paper.)*
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmaegcl-2023-100', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The minimum value of the anode current in an SCR that is required to sustain conduction in a thyristor with zero gate current is called'), stem_md = 'The minimum value of the anode current in an SCR that is required to sustain conduction in a thyristor with zero gate current is called
+', solution_md = '**Idea used:** "sustain" (keep going) means holding current; "latching" is the current needed just after turn-on, while the gate pulse is removed (see *The thyristor (SCR): characteristics and triggering → Latching current and holding current*).
+
+**Answer: (C).** *(Our solution; question number as printed in the scanned paper.)*
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmaegcl-2023-100', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAEGCL-2023'), '100', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('100');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'fundamental current', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'base current', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'holding current', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'latching current', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe1-scr');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe1-commutation';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-1994-3-5';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-1994', '3.5')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Match the following: | | List I | | List II | |---|---|---|---| | (a) | Commutation | (P) | Resistive load | | (b) | V-curves | (Q) | Inductive load | | (c)...', 'Match the following:
+
+| | List I | | List II |
+|---|---|---|---|
+| (a) | Commutation | (P) | Resistive load |
+| (b) | V-curves | (Q) | Inductive load |
+| (c) | Free wheeling diode | (R) | Capacitive load |
+| (d) | Overlap | (S) | Interpole |
+| | | (T) | Source inductance |
+| | | (U) | Synchronous motor |
+
+*(The 1994 paper asked for the pairs; the four choices below are ours.)*
+', '**Idea used:** this list mixes machines and power electronics (see *Turning a thyristor off: commutation → Natural and forced commutation*).
+
+- **Commutation → interpole (S):** in a dc machine, interpoles help commutation. (A capacitor also commutates a thyristor, so (R) could be argued, but only one choice gets the other three right.)
+- **V-curves → synchronous motor (U):** armature current against field current.
+- **Free wheeling diode → inductive load (Q):** it carries the load current when the supply reverses.
+- **Overlap → source inductance (T):** the source inductance stops the current moving instantly from one thyristor to the next.
+
+**Answer: (A).** *(Our solution; the original asked only for the pairs.)*
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate-1994-3-5', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Match the following: | | List I | | List II | |---|---|---|---| | (a) | Commutation | (P) | Resistive load | | (b) | V-curves | (Q) | Inductive load | | (c)...'), stem_md = 'Match the following:
+
+| | List I | | List II |
+|---|---|---|---|
+| (a) | Commutation | (P) | Resistive load |
+| (b) | V-curves | (Q) | Inductive load |
+| (c) | Free wheeling diode | (R) | Capacitive load |
+| (d) | Overlap | (S) | Interpole |
+| | | (T) | Source inductance |
+| | | (U) | Synchronous motor |
+
+*(The 1994 paper asked for the pairs; the four choices below are ours.)*
+', solution_md = '**Idea used:** this list mixes machines and power electronics (see *Turning a thyristor off: commutation → Natural and forced commutation*).
+
+- **Commutation → interpole (S):** in a dc machine, interpoles help commutation. (A capacitor also commutates a thyristor, so (R) could be argued, but only one choice gets the other three right.)
+- **V-curves → synchronous motor (U):** armature current against field current.
+- **Free wheeling diode → inductive load (Q):** it carries the load current when the supply reverses.
+- **Overlap → source inductance (T):** the source inductance stops the current moving instantly from one thyristor to the next.
+
+**Answer: (A).** *(Our solution; the original asked only for the pairs.)*
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate-1994-3-5', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1994'), '3.5', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('3.5');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'a-S, b-U, c-Q, d-T', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'a-R, b-U, c-P, d-T', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'a-S, b-P, c-Q, d-U', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'a-R, b-S, c-Q, d-T', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe1-commutation');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe1-commutation';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2010-55';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2010', '55')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Statement for Linked Answer Questions 54 and 55: the L-C circuit shown has an inductance $L = 1$ mH and a capacitance $C = 10\ \mu$F. The initial current...', 'Statement for Linked Answer Questions 54 and 55: the L-C circuit shown has an inductance $L = 1$ mH and a capacitance $C = 10\ \mu$F. The initial current through the inductor is zero, while the initial capacitor voltage is 100 V.
+
+The L-C circuit of Q54 is used to commutate a thyristor, which is initially carrying a current of 5 A as shown in the figure below. The values and initial conditions of L and C are the same as in Q54. The switch is closed at $t = 0$. If the forward drop is negligible, the time taken for the device to turn off is
+
+![A 100 V source feeds a 20 ohm load through a thyristor carrying 5 A. Across the thyristor: a switch closed at t = 0, L = 1 mH and C = 10 microfarad charged to 100 V, with its + plate on the thyristor''s cathode side, so its discharge drives current back through the thyristor from cathode to anode.](fig:q-gate2010-55)
+', '**Idea used:** the LC ring flows through the conducting thyristor against the load current; the SCR turns off when $5 - I_p\sin\omega_0t$ first reaches zero. This is *Turning a thyristor off: commutation → An LC circuit across a conducting thyristor (class B)*, Worked example 3, which is this question.
+
+```example Working
+:::given $\given{I = 5}$ A, $\given{L = 1}$ mH, $\given{C = 10\ \mu\text{F}}$, $\given{V_0 = 100}$ V
+:::find turn-off time
+:::step Ring.
+$\omega_0 = 10^4$ rad/s, $I_p = 100\sqrt{10^{-5}/10^{-3}} = 10$ A
+:::step SCR current.
+$i_T = 5 - 10\sin(10^4t)$
+:::step Zero at $\sin(10^4t) = 0.5$.
+$t = \dfrac{\pi/6}{10^4} = 52.4\ \mu\text{s}$
+:::answer $\ans{\approx 52\ \mu\text{s}}$
+```
+
+(B) 156 μs is $5\pi/6$ (the second zero); (C) 312 μs is close to a whole half cycle, $\pi/\omega_0 = 314\ \mu$s; (D) is half the right answer.
+
+**Answer: (A).** *(Our solution; GATE 2010 key not in the dump.)*
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2010-55', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Statement for Linked Answer Questions 54 and 55: the L-C circuit shown has an inductance $L = 1$ mH and a capacitance $C = 10\ \mu$F. The initial current...'), stem_md = 'Statement for Linked Answer Questions 54 and 55: the L-C circuit shown has an inductance $L = 1$ mH and a capacitance $C = 10\ \mu$F. The initial current through the inductor is zero, while the initial capacitor voltage is 100 V.
+
+The L-C circuit of Q54 is used to commutate a thyristor, which is initially carrying a current of 5 A as shown in the figure below. The values and initial conditions of L and C are the same as in Q54. The switch is closed at $t = 0$. If the forward drop is negligible, the time taken for the device to turn off is
+
+![A 100 V source feeds a 20 ohm load through a thyristor carrying 5 A. Across the thyristor: a switch closed at t = 0, L = 1 mH and C = 10 microfarad charged to 100 V, with its + plate on the thyristor''s cathode side, so its discharge drives current back through the thyristor from cathode to anode.](fig:q-gate2010-55)
+', solution_md = '**Idea used:** the LC ring flows through the conducting thyristor against the load current; the SCR turns off when $5 - I_p\sin\omega_0t$ first reaches zero. This is *Turning a thyristor off: commutation → An LC circuit across a conducting thyristor (class B)*, Worked example 3, which is this question.
+
+```example Working
+:::given $\given{I = 5}$ A, $\given{L = 1}$ mH, $\given{C = 10\ \mu\text{F}}$, $\given{V_0 = 100}$ V
+:::find turn-off time
+:::step Ring.
+$\omega_0 = 10^4$ rad/s, $I_p = 100\sqrt{10^{-5}/10^{-3}} = 10$ A
+:::step SCR current.
+$i_T = 5 - 10\sin(10^4t)$
+:::step Zero at $\sin(10^4t) = 0.5$.
+$t = \dfrac{\pi/6}{10^4} = 52.4\ \mu\text{s}$
+:::answer $\ans{\approx 52\ \mu\text{s}}$
+```
+
+(B) 156 μs is $5\pi/6$ (the second zero); (C) 312 μs is close to a whole half cycle, $\pi/\omega_0 = 314\ \mu$s; (D) is half the right answer.
+
+**Answer: (A).** *(Our solution; GATE 2010 key not in the dump.)*
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2010-55', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2010'), '55', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('55');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '52 μs', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '156 μs', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '312 μs', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '26 μs', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2010-55', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 260">
+<g transform="translate(40,0)">
+<line x1="40.0" y1="160.0" x2="40.0" y2="180.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="40.0" y1="180.0" x2="40.0" y2="196.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="40.0" y1="204.0" x2="40.0" y2="220.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="27.0" y1="196.0" x2="53.0" y2="196.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="33.0" y1="204.0" x2="47.0" y2="204.0" stroke="currentColor" stroke-width="3"/>
+<line x1="40.0" y1="220.0" x2="40.0" y2="240.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="26.0" y="200.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">100 V</text>
+<line x1="40.0" y1="160.0" x2="120.0" y2="160.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="120.0" cy="160.0" r="3" fill="currentColor"/>
+<line x1="120.0" y1="160.0" x2="182.8" y2="160.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="197.2" y1="160.0" x2="260.0" y2="160.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="182.8,168.4 182.8,151.6 197.2,160.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="197.2" y1="168.4" x2="197.2" y2="151.6" stroke="currentColor" stroke-width="1.8"/><line x1="197.2" y1="168.4" x2="203.2" y2="174.4" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="260.0" cy="160.0" r="3" fill="currentColor"/>
+<line x1="260.0" y1="160.0" x2="330.0" y2="160.0" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="330.0,160.0 330.0,180.0 325.0,183.3 335.0,190.0 325.0,196.7 335.0,203.3 325.0,210.0 335.0,216.7 330.0,220.0 330.0,240.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="342.0" y="200.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">20 Ω</text>
+<line x1="40.0" y1="240.0" x2="330.0" y2="240.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="165.0" y1="184.0" x2="215.0" y2="184.0" stroke="currentColor" stroke-width="1.3"/><polygon points="215.0,184.0 209.5,186.4 209.5,181.6" fill="currentColor"/>
+<text x="190.0" y="200.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">5 A</text>
+<line x1="120.0" y1="160.0" x2="120.0" y2="130.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="120.0" cy="126.0" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="120.0" cy="126.0" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="120.0" cy="84.0" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<line x1="120.0" y1="123.0" x2="132.0" y2="88.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="120.0" cy="84.0" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="108.0" y="105.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">t = 0</text>
+<line x1="120.0" y1="80.0" x2="120.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="120.0" y1="50.0" x2="150.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 150 50 c 2.0 -9, 18.0 -9, 20.0 0 c 2.0 -9, 18.0 -9, 20.0 0 c 2.0 -9, 18.0 -9, 20.0 0 c 2.0 -9, 18.0 -9, 20.0 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="190.0" y="34.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">L = 1 mH</text>
+<line x1="170.0" y1="64.0" x2="210.0" y2="64.0" stroke="currentColor" stroke-width="1.3"/><polygon points="210.0,64.0 205.4,66.0 205.4,62.0" fill="currentColor"/>
+<text x="190.0" y="76.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">i</text>
+<line x1="230.0" y1="50.0" x2="260.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="260.0" y1="50.0" x2="260.0" y2="101.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="249.0" y1="101.0" x2="271.0" y2="101.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="249.0" y1="109.0" x2="271.0" y2="109.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="260.0" y1="109.0" x2="260.0" y2="160.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="276.0" y="98.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">C = 10 μF</text>
+<text x="250.0" y="92.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">−</text>
+<text x="250.0" y="120.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="276.0" y="118.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">100 V</text>
+</g>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe1-commutation');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe1-commutation';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2023-55';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2023', '55')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The circuit shown in the figure has reached steady state with thyristor $T$ in OFF condition. Assume that the latching and holding currents of the thyristor...', 'The circuit shown in the figure has reached steady state with thyristor $T$ in OFF condition. Assume that the latching and holding currents of the thyristor are zero. The thyristor is turned ON at $t = 0$ sec. The duration in microseconds for which the thyristor would conduct, before it turns off, is ________ (Round off to 2 decimal places).
+
+![A 100 V source (+ at the top) feeds thyristor T (anode at the top) and then a 4 ohm resistor. C = 1 microfarad in series with L = 4 microhenry is connected across T.](fig:q-gate2023-55)
+', '**Idea used:** in steady state with T off, C is charged to 100 V with its + plate on T''s anode. When T fires, the ring first **aids** the load current, so the SCR current reaches zero only in the second half cycle. This is *Turning a thyristor off: commutation → An LC circuit across a conducting thyristor (class B)*, Worked example 4, which is this question.
+
+```example Working
+:::given $\given{V = 100}$ V, $\given{R = 4\ \Omega}$, $\given{C = 1\ \mu\text{F}}$, $\given{L = 4\ \mu\text{H}}$
+:::find conduction time
+:::step Load current and ring.
+$I = 25$ A, $\omega_0 = 5 \times 10^5$ rad/s, $I_p = 50$ A
+:::step SCR current.
+$i_T = 25 + 50\sin(5 \times 10^5t)$
+:::step First zero at $\omega_0t = 7\pi/6$.
+$t = \dfrac{7\pi/6}{5 \times 10^5} = 7.33\ \mu\text{s}$
+:::answer $\ans{7.33\ \mu\text{s}}$
+```
+
+The trap is taking the first zero of $25 - 50\sin$, which gives $\pi/6$ and 1.05 μs: that assumes the ring opposes the load current from the start.
+
+**Answer: 7.33 μs.** *(Our solution.)*
+', 'READY', 'NAT', 7.3, 7.36, 3, 'UNVERIFIED', 'gate-2023-55', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The circuit shown in the figure has reached steady state with thyristor $T$ in OFF condition. Assume that the latching and holding currents of the thyristor...'), stem_md = 'The circuit shown in the figure has reached steady state with thyristor $T$ in OFF condition. Assume that the latching and holding currents of the thyristor are zero. The thyristor is turned ON at $t = 0$ sec. The duration in microseconds for which the thyristor would conduct, before it turns off, is ________ (Round off to 2 decimal places).
+
+![A 100 V source (+ at the top) feeds thyristor T (anode at the top) and then a 4 ohm resistor. C = 1 microfarad in series with L = 4 microhenry is connected across T.](fig:q-gate2023-55)
+', solution_md = '**Idea used:** in steady state with T off, C is charged to 100 V with its + plate on T''s anode. When T fires, the ring first **aids** the load current, so the SCR current reaches zero only in the second half cycle. This is *Turning a thyristor off: commutation → An LC circuit across a conducting thyristor (class B)*, Worked example 4, which is this question.
+
+```example Working
+:::given $\given{V = 100}$ V, $\given{R = 4\ \Omega}$, $\given{C = 1\ \mu\text{F}}$, $\given{L = 4\ \mu\text{H}}$
+:::find conduction time
+:::step Load current and ring.
+$I = 25$ A, $\omega_0 = 5 \times 10^5$ rad/s, $I_p = 50$ A
+:::step SCR current.
+$i_T = 25 + 50\sin(5 \times 10^5t)$
+:::step First zero at $\omega_0t = 7\pi/6$.
+$t = \dfrac{7\pi/6}{5 \times 10^5} = 7.33\ \mu\text{s}$
+:::answer $\ans{7.33\ \mu\text{s}}$
+```
+
+The trap is taking the first zero of $25 - 50\sin$, which gives $\pi/6$ and 1.05 μs: that assumes the ring opposes the load current from the start.
+
+**Answer: 7.33 μs.** *(Our solution.)*
+', status = 'READY', answer_type = 'NAT', nat_min = 7.3, nat_max = 7.36, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'gate-2023-55', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2023'), '55', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('55');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '1.05', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '5.24', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '6.28', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '7.33', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2023-55', '<svg xmlns="http://www.w3.org/2000/svg" width="340" viewBox="0 0 340 250">
+<g transform="translate(40,0)">
+<line x1="40.0" y1="40.0" x2="110.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="110.0" cy="40.0" r="3" fill="currentColor"/>
+<line x1="40.0" y1="40.0" x2="40.0" y2="110.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="40.0" y1="110.0" x2="40.0" y2="126.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="40.0" y1="134.0" x2="40.0" y2="150.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="27.0" y1="126.0" x2="53.0" y2="126.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="33.0" y1="134.0" x2="47.0" y2="134.0" stroke="currentColor" stroke-width="3"/>
+<line x1="40.0" y1="150.0" x2="40.0" y2="230.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="26.0" y="130.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">100 V</text>
+<line x1="110.0" y1="40.0" x2="110.0" y2="87.8" stroke="currentColor" stroke-width="1.5"/>
+<line x1="110.0" y1="102.2" x2="110.0" y2="150.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="101.6,87.8 118.4,87.8 110.0,102.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="101.6" y1="102.2" x2="118.4" y2="102.2" stroke="currentColor" stroke-width="1.8"/><line x1="118.4" y1="102.2" x2="124.4" y2="108.2" stroke="currentColor" stroke-width="1.5"/>
+<text x="92.0" y="95.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">T</text>
+<circle cx="110.0" cy="150.0" r="3" fill="currentColor"/>
+<polyline points="110.0,150.0 110.0,170.0 105.0,173.3 115.0,180.0 105.0,186.7 115.0,193.3 105.0,200.0 115.0,206.7 110.0,210.0 110.0,230.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="122.0" y="190.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">4 Ω</text>
+<line x1="40.0" y1="230.0" x2="110.0" y2="230.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="110.0" y1="40.0" x2="156.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="156.0" y1="29.0" x2="156.0" y2="51.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="164.0" y1="29.0" x2="164.0" y2="51.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="164.0" y1="40.0" x2="210.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="160.0" y="22.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">C = 1 μF</text>
+<line x1="210.0" y1="40.0" x2="210.0" y2="60.0" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 210 60 C 222 61.8, 222 75.8, 210 77.5 C 222 79.2, 222 93.2, 210 95.0 C 222 96.8, 222 110.8, 210 112.5 C 222 114.2, 222 128.2, 210 130.0 " fill="none" stroke="currentColor" stroke-width="1.6"/>
+<line x1="210.0" y1="130.0" x2="210.0" y2="150.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="210.0" y1="150.0" x2="110.0" y2="150.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="226.0" y="95.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">L = 4 μH</text>
+</g>
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
@@ -9513,13 +11781,6 @@ INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELEC
 UPDATE question SET subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics'), topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'dc-dc-choppers-buck-boost-19'), updated_at = now() WHERE id IN (SELECT qs.question_id FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-2007' AND qs.q_no = '60') AND content_key IS NULL AND EXISTS (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'dc-dc-choppers-buck-boost-19');
 UPDATE question SET subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics'), topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'dc-dc-choppers-buck-boost-19'), updated_at = now() WHERE id IN (SELECT qs.question_id FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-2009' AND qs.q_no = '45') AND content_key IS NULL AND EXISTS (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'dc-dc-choppers-buck-boost-19');
 UPDATE question SET subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics'), topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'dc-dc-choppers-buck-boost-19'), updated_at = now() WHERE id IN (SELECT qs.question_id FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-2024' AND qs.q_no = '35') AND content_key IS NULL AND EXISTS (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'dc-dc-choppers-buck-boost-19');
-UPDATE question SET subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics'), topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe1-intro-devices'), updated_at = now() WHERE id IN (SELECT qs.question_id FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-2009' AND qs.q_no = '46') AND content_key IS NULL AND EXISTS (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe1-intro-devices');
-UPDATE question SET subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics'), topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe1-intro-devices'), updated_at = now() WHERE id IN (SELECT qs.question_id FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-2023' AND qs.q_no = '26') AND content_key IS NULL AND EXISTS (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe1-intro-devices');
-UPDATE question SET subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics'), topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe1-power-diode'), updated_at = now() WHERE id IN (SELECT qs.question_id FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-2009' AND qs.q_no = '3') AND content_key IS NULL AND EXISTS (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe1-power-diode');
-UPDATE question SET subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics'), topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe1-power-diode'), updated_at = now() WHERE id IN (SELECT qs.question_id FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-2020' AND qs.q_no = '20') AND content_key IS NULL AND EXISTS (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe1-power-diode');
-UPDATE question SET subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics'), topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe1-commutation'), updated_at = now() WHERE id IN (SELECT qs.question_id FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-2023' AND qs.q_no = '55') AND content_key IS NULL AND EXISTS (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe1-commutation');
-UPDATE question SET subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics'), topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe1-commutation'), updated_at = now() WHERE id IN (SELECT qs.question_id FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-2010' AND qs.q_no = '55') AND content_key IS NULL AND EXISTS (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe1-commutation');
-UPDATE question SET subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics'), topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe1-transistors'), updated_at = now() WHERE id IN (SELECT qs.question_id FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-2026' AND qs.q_no = '28') AND content_key IS NULL AND EXISTS (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe1-transistors');
 -- clean-up
 DELETE FROM question_link l WHERE NOT EXISTS (SELECT 1 FROM question_source qs WHERE qs.question_id = l.gate_question_id) OR NOT EXISTS (SELECT 1 FROM question_source qs WHERE qs.question_id = l.state_question_id);
 DELETE FROM question q WHERE q.origin = 'PYQ' AND NOT EXISTS (SELECT 1 FROM question_source qs WHERE qs.question_id = q.id) AND NOT EXISTS (SELECT 1 FROM attempt a WHERE a.question_id = q.id) AND NOT EXISTS (SELECT 1 FROM user_question_state u WHERE u.question_id = q.id) AND NOT EXISTS (SELECT 1 FROM test_question tq WHERE tq.question_id = q.id);
