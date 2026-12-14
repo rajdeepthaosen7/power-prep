@@ -155,7 +155,7 @@
   solution: |
     **Idea:** **17 goals, 169 targets** (2015).
 - key: aegcl-gs-2023-61
-  topic: gs-st-days-awards
+  topic: gs-st-culture
   sources:
   - code: AEGCLGS-2023
     q: '61'
@@ -234,7 +234,7 @@
 
     **Also remember:** now 12 schedules.
 - key: aegcl-gs-2023-70
-  topic: gs-st-science
+  topic: gs-st-inventions
   sources:
   - code: AEGCLGS-2023
     q: '70'
@@ -313,7 +313,7 @@
 
     **Also remember:** Sinovac: inactivated virus; Sputnik: viral vector; Novavax: protein.
 - key: apgcl-gs-2023-87
-  topic: gs-st-days-awards
+  topic: gs-st-books
   sources:
   - code: APGCLGS-2023
     q: '87'
@@ -548,7 +548,7 @@
 
     **Also remember:** Kargil Vijay Diwas: 26 July.
 - key: apdcl-gs-2023-17
-  topic: gs-st-science
+  topic: gs-st-computer
   sources:
   - code: APDCLGS-2023
     q: '17'
@@ -578,7 +578,7 @@
   solution: |
     **Idea:** all four are true. **SIM = Subscriber Identity Module**; it is a **smart card** carrying an **integrated circuit** (chip) that stores the IMSI number and keys which tie the phone to one subscriber on one mobile network.
 - key: apdcl-gs-2023-18
-  topic: gs-st-science
+  topic: gs-st-computer
   sources:
   - code: APDCLGS-2023
     q: '18'
@@ -605,7 +605,7 @@
 
     **Also remember:** data capture = collecting data; data processing = working on it; data transmission = sending it.
 - key: apdcl-gs-2023-19
-  topic: gs-st-science
+  topic: gs-st-computer
   sources:
   - code: APDCLGS-2023
     q: '19'
@@ -630,7 +630,7 @@
   solution: |
     **Idea:** the **control unit** (part of the CPU) fetches and interprets (decodes) each instruction and sends the control signals that start the operation. The ALU (logic unit) does the arithmetic and logic.
 - key: apdcl-gs-2023-20
-  topic: gs-st-science
+  topic: gs-st-computer
   sources:
   - code: APDCLGS-2023
     q: '20'
@@ -657,7 +657,7 @@
 
     **Also remember:** network layer = packet, transport layer = segment, physical layer = bits.
 - key: apdcl-gs-2023-21
-  topic: gs-st-science
+  topic: gs-st-computer
   sources:
   - code: APDCLGS-2023
     q: '21'
@@ -682,7 +682,7 @@
   solution: |
     **Idea:** a **sentinel** (flag value) is a special datum that marks a state, such as the end of input (e.g. -1 or 9999 to stop a loop).
 - key: apdcl-gs-2023-22
-  topic: gs-st-science
+  topic: gs-st-computer
   sources:
   - code: APDCLGS-2023
     q: '22'
@@ -709,7 +709,7 @@
 
     **Also remember:** 2's complement = 1's complement + 1.
 - key: apdcl-gs-2023-23
-  topic: gs-st-science
+  topic: gs-st-computer
   sources:
   - code: APDCLGS-2023
     q: '23'
