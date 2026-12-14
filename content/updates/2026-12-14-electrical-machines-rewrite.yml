@@ -6,4 +6,5 @@ links:
   - chapter: electrical-machines/dc-machines
   - chapter: electrical-machines/single-phase-transformer
   - chapter: electrical-machines/three-phase-transformers
-prs: [62, 63, 64, 65]
+  - chapter: electrical-machines/energy-conversion-windings
+prs: [62, 63, 64, 65, 66]

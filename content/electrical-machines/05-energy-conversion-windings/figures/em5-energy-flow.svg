@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="830" viewBox="0 0 830 265">
+<rect x="30.0" y="60.0" width="190.0" height="70.0" rx="6" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.15"/>
+<text x="125.0" y="87.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Electrical system</text>
+<text x="125.0" y="103.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(supply: v, i)</text>
+<rect x="320.0" y="60.0" width="190.0" height="70.0" rx="6" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.15"/>
+<text x="415.0" y="87.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Coupling magnetic field</text>
+<text x="415.0" y="103.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">stores energy W_f</text>
+<rect x="610.0" y="60.0" width="190.0" height="70.0" rx="6" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.15"/>
+<text x="705.0" y="87.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Mechanical system</text>
+<text x="705.0" y="103.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(shaft or plunger: F, x)</text>
+<line x1="224.0" y1="95.0" x2="307.0" y2="95.0" stroke="currentColor" stroke-width="2.2"/><polygon points="316.0,95.0 307.0,99.0 307.0,91.0" fill="currentColor"/>
+<line x1="514.0" y1="95.0" x2="597.0" y2="95.0" stroke="currentColor" stroke-width="2.2"/><polygon points="606.0,95.0 597.0,99.0 597.0,91.0" fill="currentColor"/>
+<text x="270.0" y="69.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">dW_e = e i dt</text>
+<text x="270.0" y="83.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">= i dλ</text>
+<text x="560.0" y="69.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">dW_m = F dx</text>
+<text x="560.0" y="83.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">(or T dθ)</text>
+<line x1="125.0" y1="134.0" x2="125.0" y2="171.0" stroke="#e5484d" stroke-width="2"/><polygon points="125.0,180.0 121.0,171.0 129.1,171.0" fill="#e5484d"/>
+<text x="125.0" y="194.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">copper loss i²R</text>
+<line x1="415.0" y1="134.0" x2="415.0" y2="171.0" stroke="#e5484d" stroke-width="2"/><polygon points="415.0,180.0 410.9,171.0 419.1,171.0" fill="#e5484d"/>
+<text x="415.0" y="194.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">core loss (iron)</text>
+<line x1="705.0" y1="134.0" x2="705.0" y2="171.0" stroke="#e5484d" stroke-width="2"/><polygon points="705.0,180.0 701.0,171.0 709.0,171.0" fill="#e5484d"/>
+<text x="705.0" y="194.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">friction and windage</text>
+<text x="415.0" y="230.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Motor: energy flows left to right. Generator: right to left. The field is the go-between.</text>
+<text x="415.0" y="250.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Lossless middle part: dW_e = dW_f + dW_m</text>
+</svg>
