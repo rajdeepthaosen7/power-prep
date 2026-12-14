@@ -97,7 +97,13 @@ BEGIN
     -- Published mocks (never a test that a user made for himself)
     INSERT INTO search_doc (grp, kind, ref_id, num, scope, title, place, body, subject_slug, chapter_slug, test_code,
                             sort, doc)
-    SELECT 'MOCK', 'MOCK', x.id, x.num, search_scope(s.slug), x.title,
+    SELECT 'MOCK', 'MOCK', x.id, x.num,
+           -- a mock with no subject takes the paper most of its questions come from
+           coalesce(CASE WHEN s.id IS NOT NULL THEN search_scope(s.slug) END,
+                    (SELECT search_scope(qs.slug) FROM test_question tq JOIN question q ON q.id = tq.question_id
+                     JOIN topic t ON t.id = q.topic_id JOIN subject qs ON qs.id = coalesce(q.subject_id, t.subject_id)
+                     WHERE tq.test_id = x.id GROUP BY 1 ORDER BY count(*) DESC, 1 LIMIT 1), 'P1'),
+           x.title,
            coalesce(concat_ws(' › ', search_subject_name(s.name), c.name), ''),
            search_plain(x.description), s.slug, c.slug, x.code, coalesce(x.num, 0),
            setweight(to_tsvector('english', x.title), 'A')
