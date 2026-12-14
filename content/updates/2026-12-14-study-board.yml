@@ -1,0 +1,10 @@
+title: A study board, like a GitLab project
+lines:
+  - Every chapter is now a card on Board (in the menu). It moves to Revising when you study the chapter and to Done when you score 85% in its Mixed mock.
+  - Add your own cards with priority, weight, week, labels and exam (%APGCL, %BHEL, %GATE). Unfinished cards move on to the next week by themselves.
+  - In a card or a comment, #12, C14, T57, Q482, M8, ~Weak and %APGCL become links.
+links:
+  - page: /board
+    label: Study board
+prs: [75, 76]
+web_prs: [11]
