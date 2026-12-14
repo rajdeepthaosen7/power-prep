@@ -85,7 +85,8 @@ INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELEC
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electric-circuits'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'basic-laws'), 'Ladder networks', 'ec2-ladders', 7) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electric-circuits'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'basic-laws'), 'Chapter 2 at a glance', 'ec2-chapter-summary', 8) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electric-circuits'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'node-mesh'), 'Network graph and number of equations', 'ec3-graph', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
-INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electric-circuits'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'node-mesh'), 'Nodal and mesh analysis', 'ec3-nodal', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electric-circuits'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'node-mesh'), 'Nodal analysis', 'ec3-nodal', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electric-circuits'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'node-mesh'), 'Mesh analysis', 'ec3-mesh', 3) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'node-mesh'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug IN ('nodal-mesh-kcl-kvl-38', 'network-graph-theory-91');
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electric-circuits'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'theorems'), 'Linearity and superposition', 'ec4-superposition', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electric-circuits'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'theorems'), 'Source transformation and ideal sources', 'ec4-source-transformation', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
@@ -7650,65 +7651,541 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 ', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec2-chapter-summary') AND cs.slug = 'main'), 'c2-star-delta', '<svg width="588" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" viewBox="-17.529999999999998 -189.49999999999994 511.04 203.09999999999994"><path d="M 93.60000000000001,-162.0 L 131.395,-96.586 L 140.689,-98.49 L 128.105,-84.29 L 146.692,-88.1 L 134.108,-73.9 L 152.695,-77.71 L 140.111,-63.51 L 149.405,-65.414 L 187.2,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 187.20000000000002,-0.0 L 111.6,-0 L 108.6,9 L 102.6,-9 L 96.6,9 L 90.6,-9 L 84.6,9 L 78.6,-9 L 75.6,-0 L 0,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,-0.0 L 37.795,-65.414 L 31.503,-72.515 L 50.09,-68.705 L 37.506,-82.905 L 56.094,-79.095 L 43.51,-93.295 L 62.097,-89.485 L 55.805,-96.586 L 93.6,-162" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 381.59999999999997,-57.6 L 381.6,-93.6 L 372.6,-96.6 L 390.6,-102.6 L 372.6,-108.6 L 390.6,-114.6 L 372.6,-120.6 L 390.6,-126.6 L 381.6,-129.6 L 381.6,-165.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 381.59999999999997,-57.6 L 413.07,-38.234 L 420.342,-44.326 L 416.018,-25.852 L 430.562,-38.037 L 426.238,-19.563 L 440.782,-31.748 L 436.458,-13.274 L 443.73,-19.366 L 475.2,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 381.59999999999997,-57.6 L 350.13,-38.234 L 352.292,-28.997 L 337.748,-41.182 L 342.072,-22.707 L 327.528,-34.893 L 331.852,-16.418 L 317.308,-28.603 L 319.47,-19.366 L 288,0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><text x="151.30989992288133" y="-100.30349773322033" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="151.30989992288133" dy="13">Rc</tspan></text><text x="93.60000000000001" y="-25.600000000000012" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="93.60000000000001" dy="13">Ra</tspan></text><text x="35.89010007711867" y="-100.30349773322033" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="35.89010007711867" dy="13">Rb</tspan></text><text x="369.0" y="-124.6" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="369.0" dy="13">R1</tspan></text><text x="435.0036275633706" y="-52.530894790477255" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="435.0036275633706" dy="13">R2</tspan></text><text x="328.19637243662936" y="-52.53089479047724" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="328.19637243662936" dy="13">R3</tspan></text><circle cx="93.6" cy="-162" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="93.60000000000001" y="-181.29999999999998" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="93.60000000000001" dy="13">a</tspan></text><circle cx="187.2" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="193.5" y="-13.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="193.5" dy="13">b</tspan></text><circle cx="0" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="-6.3" y="-13.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="-6.3" dy="13">c</tspan></text><circle cx="381.6" cy="-165.6" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="381.59999999999997" y="-184.89999999999998" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="381.59999999999997" dy="13">a</tspan></text><circle cx="475.2" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="481.5" y="-13.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="481.5" dy="13">b</tspan></text><circle cx="288" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="281.7" y="-13.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="281.7" dy="13">c</tspan></text><circle cx="381.6" cy="-57.6" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /></svg>
 ', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec3-graph'), 1, 'Network graph and number of equations', 'Before writing equations for a circuit, count how many you need. Too few and you can''t solve it; too many and you waste time in an exam with no calculator.
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec3-graph'), 1, 'Network graph and number of equations', '## Count before you write
 
-The trick is to forget what each element is and keep only the shape: dots for nodes, lines for branches. That shape (the graph) tells you exactly how many KCL and KVL equations are independent.
+In Chapter 2 we solved small circuits by joining resistors in series and parallel. Many circuits cannot be reduced that way (a bridge is the classic example). For those we write Kirchhoff''s equations and solve them. Before writing a single equation, a good student asks one question:
 
-## Network graph
+**How many equations do I need, and how many of them are really different?**
 
-To write the right number of equations for any circuit, we look only at its shape: replace every element by a line (**branch**) and every junction by a dot (**node**). This is the **graph** of the network.
+Too few, and the circuit cannot be solved. Too many, and you waste ten minutes in an exam with no calculator, only to find that one equation was the sum of two others.
+
+The answer does not depend on whether an element is a resistor, a capacitor or a source. It depends only on **how the elements are joined**: which element connects which junction. So in this lesson we throw away everything except the joining pattern. What is left is called the **graph** of the circuit. From the graph alone we will find:
+
+- how many independent **KCL** (current) equations a circuit has, and **why**;
+- how many independent **KVL** (voltage) equations it has, and **why**;
+- three matrices (incidence, tie-set, cut-set) that write these equations in a tidy, automatic way;
+- how many different **trees** a graph has.
+
+Lessons 2 and 3 then use these counts to choose between nodal analysis and mesh analysis.
+
+## From circuit to graph
+
+Take any circuit. Do two things:
+
+1. Replace every element (resistor, inductor, capacitor, source) by a plain line. Each line is a **branch**.
+2. Keep every joining point as a dot. Each dot is a **node**.
+
+That drawing is the **graph** of the circuit. Look at the bridge below: five resistors and a source. Its graph has the same four nodes and the same six joins, but no element symbols.
+
+![A bridge circuit (left) and its graph (right): each element becomes one line, each joining point stays a dot](fig:ec3-circuit-to-graph)
+
+A graph can be bent and stretched in any way you like. As long as the same nodes are joined by the same branches, it is the **same graph**. Think of a city''s metro map: the stations and the lines between them matter; the exact shape of the drawing does not.
 
 ```definition
-- **Node:** a point where two or more elements meet. A **junction (essential node)** is where three or more meet.
-- **Branch:** one element (or a series string) between two nodes.
-- **Tree:** a connected sub-graph that touches **all** nodes but forms **no closed loop**. Its branches are **twigs**.
-- **Link (chord):** a branch not in the tree. Adding a link to the tree closes exactly one loop.
+- **Node:** a point where two or more elements meet. All wire joined together without any element between is **one** node, however long it is drawn.
+- **Junction (essential node, principal node):** a node where **three or more** elements meet. A plain corner joining only two elements is not a junction.
+- **Branch:** one element (or a series string of elements) between two nodes. In GATE questions every element, sources included, counts as a branch unless the question says otherwise.
+- **Graph:** the drawing of nodes and branches only. **Connected graph:** you can walk from any node to any other node along branches.
+- **Oriented (directed) graph:** each branch carries an arrow, the reference direction of its current.
+- **Planar graph:** it can be drawn on paper with no two branches crossing.
+- **Degree of a node:** the number of branches that meet at it.
 ```
 
-```formula
-For a connected graph with N nodes and B branches:
-$$\text{Twigs} = N - 1, \qquad \text{Links} = L = B - N + 1$$
-- Independent **node** (KCL) equations $= N - 1$.
-- Independent **loop/mesh** (KVL) equations $= B - N + 1$.
+Two small facts follow at once. Each branch has two ends, so when you add up the degrees of all nodes, every branch is counted twice: **sum of degrees = 2B**. And in a **complete graph**, where every pair of $N$ nodes is joined by exactly one branch, the number of branches is the number of pairs, $B = N(N-1)/2$. Our bridge is a complete graph with $N = 4$: $B = 4\times3/2 = 6$ ✓.
+
+```example Counting nodes, junctions and branches
+:::given
+The bridge circuit in the figure above (five resistors and one voltage source).
+:::find
+Number of nodes, junctions and branches.
+:::step Mark every joining point: the left corner, the top, the right corner, the bottom
+$N = 4$ nodes
+:::step Count elements at each node: node 1 has R1, R4 and the source; node 2 has R1, R2, R3; node 3 has R2, R5 and the source; node 0 has R3, R4, R5
+each node has 3 elements, so all 4 are junctions
+:::step Count the elements, source included
+$B = 5 + 1 = 6$ branches
+:::answer
+$\ans{N = 4}$ nodes, all 4 of them junctions, and $\ans{B = 6}$ branches.
+Sense check: sum of degrees $= 3\times4 = 12 = 2\times6$ ✓. If the drawing had a plain corner in a wire (only two elements meeting), it would be a node but **not** a junction. That is the usual trap in "count the junctions" questions.
 ```
+
+## Trees, twigs and links
+
+Now a key idea. From the graph, pick some branches so that:
+
+- every node is touched (no node is left out),
+- everything picked stays in **one connected piece**, and
+- there is **no closed loop**.
+
+Such a set of branches is called a **tree**. The name fits: a real tree joins all its leaves to the trunk through branches, and no branch ever grows back into another to make a ring.
+
+![Which of these are trees? Only (a) and (b): (c) has a loop and misses node 3, (d) is in two pieces](fig:ec3-tree-test)
+
+```definition
+- **Tree:** a connected sub-graph that touches **all** nodes and has **no closed loop**.
+- **Twig (tree branch):** a branch that is in the chosen tree.
+- **Link (chord):** a branch that is **not** in the tree.
+- **Co-tree:** the set of all links (the "rest" of the graph).
+A graph has many trees; any one of them may be used.
+```
+
+### Why a tree always has N − 1 twigs
+
+Build a tree one twig at a time and watch the nodes.
+
+- Start at any one node. 1 node is reached, 0 twigs used.
+- Add a twig. It must touch the part already built (to stay connected), and its other end must be a **new** node (if both ends were already reached, the twig would close a loop). So every twig brings **exactly one new node**.
+- Keep going until all $N$ nodes are reached. The first node came free; each of the other $N - 1$ nodes cost one twig.
+
+![Growing a tree: each new twig brings exactly one new node](fig:ec3-tree-grow)
+
+So **every tree of a connected graph has exactly $N - 1$ twigs**, whatever its shape. The remaining branches are links:
+
+$$\text{links} = B - (N - 1) = B - N + 1$$
+
+Now add **one** link back to the tree. Both its ends are already joined through the tree, so it closes **exactly one** loop: the link plus the tree path between its two ends. Add another link and it closes another loop, which contains its own new link. So each link stands for one loop.
+
+```formula
+For a connected graph with $N$ nodes and $B$ branches:
+$$\text{Twigs} = N - 1, \qquad \text{Links} = L = B - N + 1$$
+```
+
+![The bridge graph, one tree (blue, 3 twigs) and its links (red dashed, 3 links)](fig:ec3-graph)
+
+## How many equations are really independent?
+
+Let us now answer the question we started with, with reasons.
+
+### KCL: only N − 1 node equations are independent
+
+Write KCL at every one of the $N$ nodes, as "sum of currents leaving = 0". Now add all $N$ equations together. Every branch joins two nodes, so its current **leaves one node** (appears with +) and **enters the other** (appears with −). In the grand total every branch current cancels, and you get $0 = 0$.
+
+That means one of the $N$ equations is just the others added up (with a minus sign): it carries no new information. Throw away the equation of one node, the **reference node**, and $N - 1$ equations remain.
+
+Are these $N - 1$ really all different? Use the tree. If you know the current in every link, KCL fixes every twig current: go to a node at a tip of the tree (where only one twig meets), and that twig''s current is forced by the links there; then move inwards, one node and one twig at a time. Each of the $N - 1$ equations fixes a different twig current, so none of them can be a copy of the others.
+
+### KVL: only B − N + 1 loop equations are independent
+
+Use the same tree, this time for voltages. The twigs touch every node and form no loop, so there is exactly one path along twigs between any two nodes. The twig voltages can therefore be chosen freely: no KVL equation ties them together, because KVL needs a closed loop and the tree has none.
+
+Now each link joins two nodes that are already connected through the tree. KVL around "link + tree path" **fixes** the link''s voltage. There is one such loop per link, and each loop contains a link that no other of these loops has. So these loops give $B - N + 1$ equations that are surely different from one another. Any other loop in the circuit gives an equation that is a combination of these.
+
+### The count checks out
+
+Every branch has one unknown current (once you know its current, the element law, such as $v = iR$, gives its voltage). So we need $B$ equations in all, and indeed
+
+$$\underbrace{(N - 1)}_{\text{KCL}} + \underbrace{(B - N + 1)}_{\text{KVL}} = B$$
+
+```formula
+- Independent **node (KCL)** equations $= N - 1$ = number of twigs.
+- Independent **loop (KVL)** equations $= B - N + 1$ = number of links.
+- In a **planar** graph the number of meshes (windows of the drawing) is also $B - N + 1$.
+```
+
+**Why do the windows match?** Draw a planar graph one branch at a time, starting from a single node. A branch that reaches a new node adds a node but no window (it acts like a twig). A branch that joins two nodes already drawn cuts an existing region into two, adding one window (it acts like a link). So windows = links = $B - N + 1$. (This is Euler''s formula for flat drawings.) Our bridge graph has 3 windows and $6 - 4 + 1 = 3$ ✓.
 
 ```example Branches from nodes and loops
 :::given
-A graph has 8 nodes and 5 independent loops.
+A graph has $\given{N = 8}$ nodes and $\given{5}$ independent loops.
 :::find
-Number of branches.
-:::step $L = B - N + 1$ → $5 = B - 8 + 1$
+$\find{B}$, the number of branches.
+:::step Independent loops = links
+$L = B - N + 1$
+:::step Put in the numbers
+$5 = B - 8 + 1$
+:::step Simplify the right side
+$5 = B - 7$
+:::step Add 7 to both sides
 $B = 12$
-:::step Check: twigs $N - 1$
-$7$ twigs + 5 links = 12 ✓
 :::answer
-**12 branches.**
+$\ans{B = 12}$ branches.
+Check: twigs $= N - 1 = 7$, links $= 5$, total $7 + 5 = 12$ ✓. The usual wrong answer, 13, comes from $B = L + N$, forgetting the "−1".
 ```
+
+```example Links in a circuit
+:::given
+The bridge circuit of the first figure: $N = 4$, $B = 6$ (the source counted as a branch).
+:::find
+Number of twigs, links (chords), node equations and loop equations.
+:::step Twigs
+$N - 1 = 4 - 1 = 3$
+:::step Links
+$B - N + 1 = 6 - 4 + 1 = 3$
+:::answer
+3 twigs and $\ans{3}$ links; 3 independent KCL equations and 3 independent KVL equations.
+Here both counts happen to be 3. Do not mix up the two formulas: with $B = 7$ the links would be 4 while the twigs stay 3.
+```
+
+## Writing the equations by matrices
+
+For a big network, engineers (and computers) write KCL and KVL as matrices. GATE asks about their **size**, their **entries** and simple facts about them, so we build each one on the bridge graph.
+
+First, put an arrow on each branch (the reference direction of its current), number the branches, and choose a tree. For the matrices we use a different tree from the figure above, a "path" tree $1 - 0 - 2 - 3$, because it shows the general case better.
+
+![The oriented bridge graph used for all three matrices; tree T2 is blue, links are red](fig:ec3-oriented)
+
+### 1. The incidence matrix A (which branch touches which node)
+
+Make a table with one **row per node** and one **column per branch**. Fill each cell with:
+
+- $+1$ if the branch arrow **leaves** that node,
+- $-1$ if the branch arrow **enters** that node,
+- $0$ if the branch does not touch that node.
+
+For our graph (columns b1 to b6):
+
+| node | b1 | b2 | b3 | b4 | b5 | b6 |
+|---|---|---|---|---|---|---|
+| 1 | +1 | 0 | 0 | +1 | 0 | +1 |
+| 2 | −1 | +1 | +1 | 0 | 0 | 0 |
+| 3 | 0 | −1 | 0 | 0 | +1 | −1 |
+| 0 | 0 | 0 | −1 | −1 | −1 | 0 |
+
+This full $N\times B$ table is the **complete incidence matrix** $A_a$. Look at any column: a branch leaves one node and enters one node, so every column has exactly one $+1$ and one $-1$, and **every column adds up to zero**. So the four rows add up to a row of zeros: one row is not needed. This is the same "$N$ equations, only $N - 1$ independent" fact, now seen in the table.
+
+Strike out the row of the reference node (node 0). What is left is the **reduced incidence matrix** $A$, of size $(N - 1)\times B$.
+
+Now read one row as an equation. Row 1 says: currents in b1, b4, b6 leave node 1. Multiply each entry by its branch current and add: $I_1 + I_4 + I_6 = 0$. That is exactly KCL at node 1. So all the node equations together are
+
+$$A\,\mathbf I_b = 0$$
+
+where $\mathbf I_b$ is the column of the six branch currents.
+
+### 2. The tie-set matrix B (fundamental loops)
+
+Each link, with the tree path between its ends, makes one loop called a **fundamental loop** or **tie-set**. Give each loop the direction of its own link. Make one **row per link (loop)** and one **column per branch**:
+
+- $+1$ if the branch is in the loop and its arrow **agrees** with the loop direction,
+- $-1$ if it is in the loop and points **against** it,
+- $0$ if it is not in the loop.
+
+![The three fundamental loops of tree T2: each is one link (red) plus the tree path between its ends (blue)](fig:ec3-tiesets)
+
+Take the loop of link b1. Go along b1 from node 1 to node 2. The tree path back from 2 to 1 is $2 \to 0 \to 1$: along b3 (which points $2\to0$, so it agrees: $+1$), then along b4 backwards (b4 points $1\to0$ but we walk $0\to1$: $-1$). Row: $+1, 0, +1, -1, 0, 0$. The other two loops are found the same way (see the figure).
+
+Read the row as KVL: $V_1 + V_3 - V_4 = 0$, that is, "voltage of b1 plus voltage of b3 equals voltage of b4". That must be true: going from node 1 to node 0 directly (b4) or through node 2 (b1 then b3) gives the same voltage. So
+
+$$B\,\mathbf V_b = 0$$
+
+(Books use the letter $B$ both for this matrix and for the number of branches. The sentence always tells you which one is meant.)
+
+The tie-set matrix is $(B - N + 1)\times B$ (one row per link). Notice also: in the **link columns** (b1, b5, b6) each row has a single $+1$ in its own link and $0$ in the others, because each fundamental loop contains only its own link.
+
+**Branch currents from loop currents.** Imagine a current flowing round each fundamental loop ($I_{L1}$, $I_{L5}$, $I_{L6}$). Every branch current is then a sum of these loop currents, and the same matrix, read column by column, gives it: $\mathbf I_b = B^{T}\mathbf I_L$ ($B^T$ is the matrix turned on its side). For example, column b4 has $-1$ in loops b1 and b6, so $I_4 = -I_{L1} - I_{L6}$. This is the idea behind mesh analysis in lesson 3.
+
+### 3. The cut-set matrix Q (fundamental cut-sets)
+
+Remove **one twig** from the tree. The tree falls into two groups of nodes. The branches that run between the two groups form a **cut-set**: cut them all and the graph falls into two pieces. The cut-set made by removing one twig contains that twig and some links, but no other twig. It is called a **fundamental cut-set**, and it takes the direction of its twig.
+
+![The three fundamental cut-sets of tree T2: remove one twig, and the cut-set is every branch joining the two groups of nodes](fig:ec3-cutsets)
+
+Make one **row per twig** and one **column per branch**: $+1$ if the branch crosses the cut in the same direction as the twig, $-1$ if the opposite way, $0$ if it does not cross. For twig b3 ($2\to0$), the two groups are $\{2, 3\}$ and $\{1, 0\}$, and "positive" means from $\{2,3\}$ to $\{1,0\}$. Branches b3 and b5 go that way ($+1$); b1 and b6 come the other way ($-1$). Row: $-1, 0, +1, 0, +1, -1$.
+
+Read it: $-I_1 + I_3 + I_5 - I_6 = 0$, i.e. the total current flowing from the group $\{2,3\}$ to the group $\{1,0\}$ is zero. That is **KCL for a closed surface** (Chapter 2) drawn round one group. So
+
+$$Q\,\mathbf I_b = 0$$
+
+The cut-set matrix is $(N - 1)\times B$ (one row per twig). In the twig columns each row has a single $+1$ (its own twig). And a cut-set that circles just one node is simply that node''s KCL: twig b4''s row, $+1, 0, 0, +1, 0, +1$, is the same as row 1 of $A$.
+
+```formula
+| Matrix | One row per | Size | Equation | Identity part sits in |
+|---|---|---|---|---|
+| Reduced incidence $A$ | node except reference | $(N - 1)\times B$ | KCL: $A\,\mathbf I_b = 0$ | (none in general) |
+| Tie-set $B$ | link (fundamental loop) | $(B - N + 1)\times B$ | KVL: $B\,\mathbf V_b = 0$ | link columns |
+| Cut-set $Q$ | twig (fundamental cut-set) | $(N - 1)\times B$ | KCL: $Q\,\mathbf I_b = 0$ | twig columns |
+Rank of $A$ and of $Q$ $= N - 1$; rank of $B$ $= B - N + 1$. All entries are $+1$, $-1$ or $0$.
+```
+
+One more fact links the last two. A loop that crosses a cut-set going out must cross it again coming back, and the two crossings carry opposite signs, so they cancel: $Q\,B^T = 0$. Check one pair from the figures, the cut of b3 with the loop of b1: $(-1)(+1) + (+1)(+1) = 0$ ✓.
+
+```example Sizes of the matrices
+:::given
+A connected graph has $\given{N = 4}$ nodes and $\given{B = 7}$ branches.
+:::find
+The size of the reduced incidence matrix, the tie-set matrix and the cut-set matrix.
+:::step Rows of A: nodes minus the reference
+$N - 1 = 3$, so $A$ is $3\times7$
+:::step Rows of the tie-set matrix: links
+$B - N + 1 = 7 - 4 + 1 = 4$, so it is $4\times7$
+:::step Rows of the cut-set matrix: twigs
+$N - 1 = 3$, so $Q$ is $3\times7$
+:::answer
+$A$: $\ans{3\times7}$; tie-set: $\ans{4\times7}$; cut-set: $\ans{3\times7}$.
+Check: $3 + 4 = 7$ = number of branches, as it must be (twigs + links = branches).
+```
+
+## How many trees does a graph have?
+
+Sometimes GATE asks for the number of possible trees. Here are three ways, from simplest to most general.
+
+**1. List them (small graphs).** A tree has $N - 1$ twigs. List every way of choosing $N - 1$ branches, then strike out the choices that contain a loop.
+
+**2. A matrix shortcut (any graph).** Multiply the reduced incidence matrix by its own transpose. The result $AA^T$ has a simple pattern: on the diagonal, the **degree** of each node; off the diagonal, **minus the number of branches** joining that pair of nodes. Then
+
+$$\text{number of trees} = \det\left(AA^{T}\right)$$
+
+The proof (the "matrix-tree theorem") is beyond GATE level. Use the result, and check it on a small graph, as below, to trust it.
+
+**3. Complete graph.** When every pair of $N$ nodes is joined by one branch, the count has a closed form (Cayley''s formula): $N^{N-2}$. Check it on a triangle ($N = 3$): its trees are any two of its three sides, so 3 trees, and $3^{3-2} = 3$ ✓.
+
+```example Trees of a triangle with a doubled side
+:::given
+Three nodes 1, 2, 3. Nodes 1 and 2 are joined by **two** branches (a and b); branch c joins 2 and 3; branch d joins 3 and 1. So $N = 3$, $B = 4$.
+:::find
+The number of trees, by listing and by $\det(AA^T)$.
+:::step Each tree has $N - 1 = 2$ twigs. Ways to choose 2 branches out of 4
+$\dfrac{4\times3}{2} = 6$
+:::step Which pair makes a loop? Only a with b (both join 1 and 2)
+$6 - 1 = 5$ trees
+:::step Matrix way: take node 3 as reference. Degree of node 1 (a, b, d) and of node 2 (a, b, c)
+$3$ and $3$
+:::step Branches between nodes 1 and 2
+$2$, so the off-diagonal entry is $-2$
+:::step $AA^T = \begin{bmatrix}3 & -2\\ -2 & 3\end{bmatrix}$; its determinant
+$3\times3 - (-2)\times(-2) = 9 - 4 = 5$
+:::answer
+$\ans{5}$ trees, by both methods ✓.
+```
+
+```example Trees of the bridge graph
+:::given
+The bridge graph: 4 nodes, every pair joined by one branch (a complete graph).
+:::find
+The number of trees.
+:::step Complete graph formula $N^{N-2}$
+$4^{4-2} = 4^2 = 16$
+:::step Check by the matrix: every node has degree 3, every pair has one branch between them
+$AA^T = \begin{bmatrix}3 & -1 & -1\\ -1 & 3 & -1\\ -1 & -1 & 3\end{bmatrix}$
+:::step Expand along the first row: $3(3\times3 - 1) - (-1)(-3 - 1) + (-1)(1 + 3)$
+$3\times8 - 4 - 4$
+:::step Add
+$24 - 8 = 16$
+:::answer
+$\ans{16}$ trees. The two trees drawn in this lesson, the "star" round node 2 and the "path" $1 - 0 - 2 - 3$, are two of these 16.
+```
+
+Two more quick counts, by reasoning alone: a single closed ring of $B$ branches has $B$ trees (remove any one branch and the rest is a tree), and two nodes joined by $k$ parallel branches have $k$ trees (keep any one of them).
 
 ```remember
-- **Planar** graph (can be drawn without crossing): meshes = windows = $B - N + 1$.
-- Choose the method with **fewer** equations: nodal if $N - 1 < B - N + 1$, mesh otherwise.
-- A current source in a branch removes one mesh unknown; a voltage source between a node and reference removes one node unknown.
+- Tree: connected, touches all $N$ nodes, no loop. Twigs $= N - 1$; links (chords) $= B - N + 1$.
+- Independent KCL equations $= N - 1$; independent KVL equations $= B - N + 1$ = links = meshes of a planar graph.
+- Junction = node with three or more elements; a two-element corner is not one.
+- Sum of degrees $= 2B$. Complete graph: $B = N(N-1)/2$ branches and $N^{N-2}$ trees.
+- Number of trees of any graph $= \det(AA^T)$.
+- $A$: $(N - 1)\times B$; tie-set: $(B - N + 1)\times B$; cut-set: $(N - 1)\times B$.
 ```
 
-![A graph, one of its trees, and the links that close the loops](fig:ec3-graph)
+## Which method needs fewer equations?
 
-## Matrices of a graph (brief)
+The counts above already tell you how much work each method of the next two lessons will be:
 
-- **Incidence matrix A** (reduced, $(N-1)\times B$): KCL is $A\mathbf I_b = 0$.
-- **Tie-set matrix B** (links × branches): KVL around each fundamental loop.
-- **Cut-set matrix Q** (twigs × branches): KCL across each fundamental cut-set.
+- **Nodal analysis** (lesson 2) takes the $N - 1$ node voltages as unknowns: $N - 1$ equations.
+- **Mesh analysis** (lesson 3) takes the $B - N + 1$ mesh currents as unknowns: $B - N + 1$ equations. It needs a planar circuit.
+
+Sources make the work even smaller. A voltage source between a node and the reference **fixes** that node''s voltage, so one node unknown disappears. A current source in a branch that belongs to only one mesh **fixes** that mesh current, so one mesh unknown disappears. Choose the method with **fewer** equations left. Lesson 3 practises this choice.
+
+```watchout
+- Twigs are $N - 1$; links are $B - N + 1$. Do not swap them.
+- In "count the junctions" questions, all wire with no element between is one node, and corners joining just two elements do not count.
+- Mesh analysis (windows) needs a planar circuit. The tie-set (fundamental loop) method works for any graph.
+- The number of trees of a complete graph is $N^{N-2}$, not $N^{N-1}$ or $2^N$.
+```
 
 ## How the exam asks it
 
 ```remember
-- Twigs $= N - 1$; links $= B - N + 1$ = independent loop equations.
-- Independent node equations $= N - 1$.
-- Number of possible trees of a complete graph with $n$ nodes $= n^{n-2}$.
+- "Number of links / chords / independent loops / mesh equations": $B - N + 1$.
+- "Number of twigs / tree branches / node equations": $N - 1$.
+- "Size of the reduced incidence or cut-set matrix": $(N - 1)\times B$; "of the tie-set matrix": $(B - N + 1)\times B$.
+- "Number of trees of a complete graph with $n$ nodes": $n^{n-2}$; of any graph: $\det(AA^T)$.
+- "Number of junctions": count only the nodes where three or more elements meet.
 ```
 
-**Typical GATE-style question:** A connected graph has 6 nodes and 10 branches. The number of links is (A) 4 (B) 5 (C) 6 (D) 16. Answer: (B), $10 - 6 + 1$.
+**Typical GATE-style question:** A connected graph has 6 nodes and 10 branches. The number of links is (A) 4 (B) 5 (C) 6 (D) 16. Answer: (B), $10 - 6 + 1 = 5$.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec3-graph') AND cs.slug = 'main'), 'ec3-circuit-to-graph', '<svg width="730" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" viewBox="-92.536 -180.29999999999998 634.646 339.0"><circle cx="-57.6" cy="-46.8" r="18" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><path d="M 0.0,-0.0 L 34.072,-34.072 L 29.829,-42.557 L 46.8,-34.072 L 38.315,-51.043 L 55.285,-42.557 L 46.8,-59.528 L 63.771,-51.043 L 59.528,-59.528 L 93.6,-93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 93.60000000000001,-93.60000000000001 L 127.672,-59.528 L 136.157,-63.771 L 127.672,-46.8 L 144.643,-55.285 L 136.157,-38.315 L 153.128,-46.8 L 144.643,-29.829 L 153.128,-34.072 L 187.2,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 93.60000000000001,-93.60000000000001 L 93.6,-18 L 102.6,-15 L 84.6,-9 L 102.6,-3 L 84.6,3 L 102.6,9 L 84.6,15 L 93.6,18 L 93.6,93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,-0.0 L 34.072,34.072 L 42.557,29.829 L 34.072,46.8 L 51.043,38.315 L 42.557,55.285 L 59.528,46.8 L 51.043,63.771 L 59.528,59.528 L 93.6,93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 93.60000000000001,93.60000000000001 L 127.672,59.528 L 123.429,51.043 L 140.4,59.528 L 131.915,42.557 L 148.885,51.043 L 140.4,34.072 L 157.371,42.557 L 153.128,34.072 L 187.2,0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,-0.0 L -28.8,-0 L -57.6,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M -57.6,-7.053965563088755e-15 L -57.6,-28.8 L -57.6,-28.8 M -57.6,-64.8 L -57.6,-64.8 L -57.6,-93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M -54.0,-37.80000000000001 L -61.2,-37.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M -57.6,-52.20000000000002 L -57.6,-59.4" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M -54.0,-55.80000000000001 L -61.2,-55.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M -57.599999999999994,-93.60000000000001 L -57.6,-126 L -57.6,-158.4" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M -57.599999999999994,-158.4 L 64.8,-158.4 L 187.2,-158.4" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 187.20000000000002,-158.4 L 187.2,-79.2 L 187.2,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 331.2,-0.0 L 378,-46.8 L 424.8,-93.6" style="stroke:#2f6bff;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 424.79999999999995,-93.60000000000001 L 471.6,-46.8 L 518.4,-0" style="stroke:#2f6bff;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 424.79999999999995,-93.60000000000001 L 424.8,-0 L 424.8,93.6" style="stroke:#2f6bff;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 331.2,-0.0 L 378,46.8 L 424.8,93.6" style="stroke:#2f6bff;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 424.79999999999995,93.60000000000001 L 471.6,46.8 L 518.4,-0" style="stroke:#2f6bff;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 331.2,-0.0 L 302.4,-0 L 273.6,-0" style="stroke:#2f6bff;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 273.59999999999997,-7.053965563088755e-15 L 273.6,-79.2 L 273.6,-158.4" style="stroke:#2f6bff;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 273.59999999999997,-158.4 L 396,-158.4 L 518.4,-158.4" style="stroke:#2f6bff;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 518.4,-158.4 L 518.4,-79.2 L 518.4,-0" style="stroke:#2f6bff;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 212.4,-32.4 L 234,-32.4 L 246.6,-32.4" style="stroke:#1f9d55;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 253.6 -32.4 L 246.6 -29.7 L 246.6 -35.1 Z" style="stroke:#1f9d55;fill:#1f9d55;stroke-linecap:butt;stroke-linejoin:miter;" /><text x="37.8904545570495" y="-68.70954544295049" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="37.8904545570495" dy="13">R1</tspan></text><text x="149.30954544295048" y="-68.70954544295051" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="149.30954544295048" dy="13">R2</tspan></text><text x="106.2" y="-13.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="106.2" dy="13">R3</tspan></text><text x="37.8904545570495" y="42.70954544295049" dominant-baseline="hanging" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="37.8904545570495" dy="13">R4</tspan></text><text x="149.30954544295048" y="42.70954544295051" dominant-baseline="hanging" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="149.30954544295048" dy="13">R5</tspan></text><text x="-79.2" y="-59.80000000000001" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="-79.2" dy="13">V</tspan></text><text x="-1.8" y="-27.4" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="-1.8" dy="13">1</tspan></text><text x="97.2" y="134.6" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="97.2" dy="13">circuit: 6 elements, 4 nodes</tspan></text><text x="361.8" y="-77.49116882454314" dominant-baseline="central" fill="#2f6bff" font-size="13" font-family="sans" text-anchor="middle"><tspan x="361.8" dy="13">b1</tspan></text><text x="492.891168824543" y="-72.4" dominant-baseline="central" fill="#2f6bff" font-size="13" font-family="sans" text-anchor="middle"><tspan x="492.891168824543" dy="13">b2</tspan></text><text x="442.79999999999995" y="-9.4" dominant-baseline="central" fill="#2f6bff" font-size="13" font-family="sans" text-anchor="middle"><tspan x="442.79999999999995" dy="13">b3</tspan></text><text x="366.8911688245432" y="46.4" dominant-baseline="central" fill="#2f6bff" font-size="13" font-family="sans" text-anchor="middle"><tspan x="366.8911688245432" dy="13">b4</tspan></text><text x="487.7999999999999" y="41.30883117545686" dominant-baseline="central" fill="#2f6bff" font-size="13" font-family="sans" text-anchor="middle"><tspan x="487.7999999999999" dy="13">b5</tspan></text><text x="428.4" y="-182.20000000000002" dominant-baseline="central" fill="#2f6bff" font-size="13" font-family="sans" text-anchor="middle"><tspan x="428.4" dy="13">b6</tspan></text><text x="329.4" y="-27.4" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="329.4" dy="13">1</tspan></text><text x="428.4" y="134.6" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="428.4" dy="13">graph: B = 6 branches, N = 4 nodes</tspan></text><text x="237.6" y="-67.0" dominant-baseline="central" fill="#1f9d55" font-size="13" font-family="sans" text-anchor="middle"><tspan x="237.6" dy="13">replace</tspan></text><circle cx="0" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="93.6" cy="-93.6" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="93.60000000000001" y="-118.30000000000001" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="93.60000000000001" dy="13">2</tspan></text><circle cx="187.2" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="198.9" y="-13.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="198.9" dy="13">3</tspan></text><circle cx="93.6" cy="93.6" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="93.60000000000001" y="92.30000000000001" dominant-baseline="hanging" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="93.60000000000001" dy="13">0</tspan></text><circle cx="331.2" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="424.8" cy="-93.6" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="424.79999999999995" y="-118.30000000000001" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="424.79999999999995" dy="13">2</tspan></text><circle cx="518.4" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="530.0999999999999" y="-13.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="530.0999999999999" dy="13">3</tspan></text><circle cx="424.8" cy="93.6" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="424.79999999999995" y="92.30000000000001" dominant-baseline="hanging" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="424.79999999999995" dy="13">0</tspan></text></svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec3-graph') AND cs.slug = 'main'), 'ec3-tree-test', '<svg xmlns="http://www.w3.org/2000/svg" width="800" viewBox="0 0 800 252">
+<line x1="30.0" y1="70.0" x2="102.0" y2="70.0" stroke="#2f6bff" stroke-width="3.2"/>
+<line x1="102.0" y1="70.0" x2="174.0" y2="70.0" stroke="#2f6bff" stroke-width="3.2"/>
+<line x1="102.0" y1="70.0" x2="102.0" y2="149.2" stroke="#2f6bff" stroke-width="3.2"/>
+<line x1="30.0" y1="70.0" x2="102.0" y2="149.2" stroke="#8a8a8a" stroke-width="1.2" stroke-dasharray="6 4"/>
+<line x1="174.0" y1="70.0" x2="102.0" y2="149.2" stroke="#8a8a8a" stroke-width="1.2" stroke-dasharray="6 4"/>
+<path d="M30.0,70.0 Q102.0,23.2 174.0,70.0" stroke="#8a8a8a" fill="none" stroke-width="1.2" stroke-dasharray="6 4"/>
+<circle cx="30.0" cy="70.0" r="4.5" fill="currentColor" stroke="none"/>
+<text x="13.0" y="70.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">1</text>
+<circle cx="102.0" cy="70.0" r="4.5" fill="currentColor" stroke="none"/>
+<text x="90.0" y="56.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">2</text>
+<circle cx="174.0" cy="70.0" r="4.5" fill="currentColor" stroke="none"/>
+<text x="191.0" y="70.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">3</text>
+<circle cx="102.0" cy="149.2" r="4.5" fill="currentColor" stroke="none"/>
+<text x="102.0" y="168.2" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">0</text>
+<text x="102.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">(a) a tree</text>
+<text x="102.0" y="190.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">touches all 4 nodes</text>
+<text x="102.0" y="205.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">no closed loop: 3 twigs</text>
+<line x1="230.0" y1="70.0" x2="302.0" y2="70.0" stroke="#8a8a8a" stroke-width="1.2" stroke-dasharray="6 4"/>
+<line x1="302.0" y1="70.0" x2="374.0" y2="70.0" stroke="#2f6bff" stroke-width="3.2"/>
+<line x1="302.0" y1="70.0" x2="302.0" y2="149.2" stroke="#2f6bff" stroke-width="3.2"/>
+<line x1="230.0" y1="70.0" x2="302.0" y2="149.2" stroke="#2f6bff" stroke-width="3.2"/>
+<line x1="374.0" y1="70.0" x2="302.0" y2="149.2" stroke="#8a8a8a" stroke-width="1.2" stroke-dasharray="6 4"/>
+<path d="M230.0,70.0 Q302.0,23.2 374.0,70.0" stroke="#8a8a8a" fill="none" stroke-width="1.2" stroke-dasharray="6 4"/>
+<circle cx="230.0" cy="70.0" r="4.5" fill="currentColor" stroke="none"/>
+<text x="213.0" y="70.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">1</text>
+<circle cx="302.0" cy="70.0" r="4.5" fill="currentColor" stroke="none"/>
+<text x="290.0" y="56.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">2</text>
+<circle cx="374.0" cy="70.0" r="4.5" fill="currentColor" stroke="none"/>
+<text x="391.0" y="70.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">3</text>
+<circle cx="302.0" cy="149.2" r="4.5" fill="currentColor" stroke="none"/>
+<text x="302.0" y="168.2" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">0</text>
+<text x="302.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">(b) also a tree</text>
+<text x="302.0" y="190.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">a different shape,</text>
+<text x="302.0" y="205.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">still 3 twigs</text>
+<line x1="430.0" y1="70.0" x2="502.0" y2="70.0" stroke="#e5484d" stroke-width="3.2"/>
+<line x1="502.0" y1="70.0" x2="574.0" y2="70.0" stroke="#8a8a8a" stroke-width="1.2" stroke-dasharray="6 4"/>
+<line x1="502.0" y1="70.0" x2="502.0" y2="149.2" stroke="#e5484d" stroke-width="3.2"/>
+<line x1="430.0" y1="70.0" x2="502.0" y2="149.2" stroke="#e5484d" stroke-width="3.2"/>
+<line x1="574.0" y1="70.0" x2="502.0" y2="149.2" stroke="#8a8a8a" stroke-width="1.2" stroke-dasharray="6 4"/>
+<path d="M430.0,70.0 Q502.0,23.2 574.0,70.0" stroke="#8a8a8a" fill="none" stroke-width="1.2" stroke-dasharray="6 4"/>
+<circle cx="430.0" cy="70.0" r="4.5" fill="currentColor" stroke="none"/>
+<text x="413.0" y="70.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">1</text>
+<circle cx="502.0" cy="70.0" r="4.5" fill="currentColor" stroke="none"/>
+<text x="490.0" y="56.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">2</text>
+<circle cx="574.0" cy="70.0" r="4.5" fill="currentColor" stroke="none"/>
+<text x="591.0" y="70.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">3</text>
+<circle cx="502.0" cy="149.2" r="4.5" fill="currentColor" stroke="none"/>
+<text x="502.0" y="168.2" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">0</text>
+<text x="502.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">(c) not a tree</text>
+<text x="502.0" y="190.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1-2-0 is a closed loop,</text>
+<text x="502.0" y="205.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">and node 3 is left out</text>
+<line x1="630.0" y1="70.0" x2="702.0" y2="70.0" stroke="#e5484d" stroke-width="3.2"/>
+<line x1="702.0" y1="70.0" x2="774.0" y2="70.0" stroke="#8a8a8a" stroke-width="1.2" stroke-dasharray="6 4"/>
+<line x1="702.0" y1="70.0" x2="702.0" y2="149.2" stroke="#8a8a8a" stroke-width="1.2" stroke-dasharray="6 4"/>
+<line x1="630.0" y1="70.0" x2="702.0" y2="149.2" stroke="#8a8a8a" stroke-width="1.2" stroke-dasharray="6 4"/>
+<line x1="774.0" y1="70.0" x2="702.0" y2="149.2" stroke="#e5484d" stroke-width="3.2"/>
+<path d="M630.0,70.0 Q702.0,23.2 774.0,70.0" stroke="#8a8a8a" fill="none" stroke-width="1.2" stroke-dasharray="6 4"/>
+<circle cx="630.0" cy="70.0" r="4.5" fill="currentColor" stroke="none"/>
+<text x="613.0" y="70.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">1</text>
+<circle cx="702.0" cy="70.0" r="4.5" fill="currentColor" stroke="none"/>
+<text x="690.0" y="56.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">2</text>
+<circle cx="774.0" cy="70.0" r="4.5" fill="currentColor" stroke="none"/>
+<text x="791.0" y="70.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">3</text>
+<circle cx="702.0" cy="149.2" r="4.5" fill="currentColor" stroke="none"/>
+<text x="702.0" y="168.2" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">0</text>
+<text x="702.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">(d) not a tree</text>
+<text x="702.0" y="190.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">two separate pieces:</text>
+<text x="702.0" y="205.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">not connected</text>
+<text x="400.0" y="238.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">thick lines = the branches chosen;  grey dashed = branches left out</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec3-graph') AND cs.slug = 'main'), 'ec3-tree-grow', '<svg xmlns="http://www.w3.org/2000/svg" width="800" viewBox="0 0 800 252">
+<line x1="30.0" y1="70.0" x2="102.0" y2="70.0" stroke="#8a8a8a" stroke-width="1.0" stroke-dasharray="6 4"/>
+<text x="60.2" y="80.1" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">b1</text>
+<line x1="102.0" y1="70.0" x2="174.0" y2="70.0" stroke="#8a8a8a" stroke-width="1.0" stroke-dasharray="6 4"/>
+<text x="143.8" y="80.1" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">b2</text>
+<line x1="102.0" y1="70.0" x2="102.0" y2="149.2" stroke="#8a8a8a" stroke-width="1.0" stroke-dasharray="6 4"/>
+<text x="110.6" y="114.6" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">b3</text>
+<line x1="30.0" y1="70.0" x2="102.0" y2="149.2" stroke="#8a8a8a" stroke-width="1.0" stroke-dasharray="6 4"/>
+<text x="53.8" y="117.5" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">b4</text>
+<line x1="174.0" y1="70.0" x2="102.0" y2="149.2" stroke="#8a8a8a" stroke-width="1.0" stroke-dasharray="6 4"/>
+<text x="150.2" y="117.5" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">b5</text>
+<path d="M30.0,70.0 Q102.0,23.2 174.0,70.0" stroke="#8a8a8a" fill="none" stroke-width="1.0" stroke-dasharray="6 4"/>
+<text x="102.0" y="36.2" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">b6</text>
+<circle cx="30.0" cy="70.0" r="4.5" fill="currentColor" stroke="none"/>
+<text x="13.0" y="70.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">1</text>
+<circle cx="102.0" cy="70.0" r="4.5" fill="currentColor" stroke="none"/>
+<text x="90.0" y="56.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">2</text>
+<circle cx="174.0" cy="70.0" r="4.5" fill="currentColor" stroke="none"/>
+<text x="191.0" y="70.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">3</text>
+<circle cx="102.0" cy="149.2" r="4.5" fill="currentColor" stroke="none"/>
+<text x="102.0" y="168.2" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">0</text>
+<circle cx="102.0" cy="70.0" r="9.0" stroke="#1f9d55" fill="none" stroke-width="2"/>
+<text x="102.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">step 1</text>
+<text x="102.0" y="190.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">start at node 2</text>
+<text x="102.0" y="205.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1 node, 0 twigs</text>
+<line x1="200.0" y1="110.0" x2="216.0" y2="110.0" stroke="#1f9d55" stroke-width="1.8"/><polygon points="224.0,110.0 216.0,113.6 216.0,106.4" fill="#1f9d55"/>
+<line x1="230.0" y1="70.0" x2="302.0" y2="70.0" stroke="#2f6bff" stroke-width="3.2"/>
+<text x="260.2" y="80.1" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">b1</text>
+<line x1="302.0" y1="70.0" x2="374.0" y2="70.0" stroke="#8a8a8a" stroke-width="1.0" stroke-dasharray="6 4"/>
+<text x="343.8" y="80.1" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">b2</text>
+<line x1="302.0" y1="70.0" x2="302.0" y2="149.2" stroke="#8a8a8a" stroke-width="1.0" stroke-dasharray="6 4"/>
+<text x="310.6" y="114.6" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">b3</text>
+<line x1="230.0" y1="70.0" x2="302.0" y2="149.2" stroke="#8a8a8a" stroke-width="1.0" stroke-dasharray="6 4"/>
+<text x="253.8" y="117.5" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">b4</text>
+<line x1="374.0" y1="70.0" x2="302.0" y2="149.2" stroke="#8a8a8a" stroke-width="1.0" stroke-dasharray="6 4"/>
+<text x="350.2" y="117.5" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">b5</text>
+<path d="M230.0,70.0 Q302.0,23.2 374.0,70.0" stroke="#8a8a8a" fill="none" stroke-width="1.0" stroke-dasharray="6 4"/>
+<text x="302.0" y="36.2" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">b6</text>
+<circle cx="230.0" cy="70.0" r="4.5" fill="currentColor" stroke="none"/>
+<text x="213.0" y="70.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">1</text>
+<circle cx="302.0" cy="70.0" r="4.5" fill="currentColor" stroke="none"/>
+<text x="290.0" y="56.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">2</text>
+<circle cx="374.0" cy="70.0" r="4.5" fill="currentColor" stroke="none"/>
+<text x="391.0" y="70.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">3</text>
+<circle cx="302.0" cy="149.2" r="4.5" fill="currentColor" stroke="none"/>
+<text x="302.0" y="168.2" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">0</text>
+<circle cx="230.0" cy="70.0" r="9.0" stroke="#1f9d55" fill="none" stroke-width="2"/>
+<circle cx="302.0" cy="70.0" r="9.0" stroke="#1f9d55" fill="none" stroke-width="2"/>
+<text x="302.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">step 2</text>
+<text x="302.0" y="190.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">add b1: brings node 1</text>
+<text x="302.0" y="205.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2 nodes, 1 twig</text>
+<line x1="400.0" y1="110.0" x2="416.0" y2="110.0" stroke="#1f9d55" stroke-width="1.8"/><polygon points="424.0,110.0 416.0,113.6 416.0,106.4" fill="#1f9d55"/>
+<line x1="430.0" y1="70.0" x2="502.0" y2="70.0" stroke="#2f6bff" stroke-width="3.2"/>
+<text x="460.2" y="80.1" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">b1</text>
+<line x1="502.0" y1="70.0" x2="574.0" y2="70.0" stroke="#2f6bff" stroke-width="3.2"/>
+<text x="543.8" y="80.1" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">b2</text>
+<line x1="502.0" y1="70.0" x2="502.0" y2="149.2" stroke="#8a8a8a" stroke-width="1.0" stroke-dasharray="6 4"/>
+<text x="510.6" y="114.6" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">b3</text>
+<line x1="430.0" y1="70.0" x2="502.0" y2="149.2" stroke="#8a8a8a" stroke-width="1.0" stroke-dasharray="6 4"/>
+<text x="453.8" y="117.5" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">b4</text>
+<line x1="574.0" y1="70.0" x2="502.0" y2="149.2" stroke="#8a8a8a" stroke-width="1.0" stroke-dasharray="6 4"/>
+<text x="550.2" y="117.5" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">b5</text>
+<path d="M430.0,70.0 Q502.0,23.2 574.0,70.0" stroke="#8a8a8a" fill="none" stroke-width="1.0" stroke-dasharray="6 4"/>
+<text x="502.0" y="36.2" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">b6</text>
+<circle cx="430.0" cy="70.0" r="4.5" fill="currentColor" stroke="none"/>
+<text x="413.0" y="70.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">1</text>
+<circle cx="502.0" cy="70.0" r="4.5" fill="currentColor" stroke="none"/>
+<text x="490.0" y="56.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">2</text>
+<circle cx="574.0" cy="70.0" r="4.5" fill="currentColor" stroke="none"/>
+<text x="591.0" y="70.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">3</text>
+<circle cx="502.0" cy="149.2" r="4.5" fill="currentColor" stroke="none"/>
+<text x="502.0" y="168.2" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">0</text>
+<circle cx="430.0" cy="70.0" r="9.0" stroke="#1f9d55" fill="none" stroke-width="2"/>
+<circle cx="502.0" cy="70.0" r="9.0" stroke="#1f9d55" fill="none" stroke-width="2"/>
+<circle cx="574.0" cy="70.0" r="9.0" stroke="#1f9d55" fill="none" stroke-width="2"/>
+<text x="502.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">step 3</text>
+<text x="502.0" y="190.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">add b2: brings node 3</text>
+<text x="502.0" y="205.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3 nodes, 2 twigs</text>
+<line x1="600.0" y1="110.0" x2="616.0" y2="110.0" stroke="#1f9d55" stroke-width="1.8"/><polygon points="624.0,110.0 616.0,113.6 616.0,106.4" fill="#1f9d55"/>
+<line x1="630.0" y1="70.0" x2="702.0" y2="70.0" stroke="#2f6bff" stroke-width="3.2"/>
+<text x="660.2" y="80.1" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">b1</text>
+<line x1="702.0" y1="70.0" x2="774.0" y2="70.0" stroke="#2f6bff" stroke-width="3.2"/>
+<text x="743.8" y="80.1" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">b2</text>
+<line x1="702.0" y1="70.0" x2="702.0" y2="149.2" stroke="#2f6bff" stroke-width="3.2"/>
+<text x="710.6" y="114.6" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">b3</text>
+<line x1="630.0" y1="70.0" x2="702.0" y2="149.2" stroke="#8a8a8a" stroke-width="1.0" stroke-dasharray="6 4"/>
+<text x="653.8" y="117.5" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">b4</text>
+<line x1="774.0" y1="70.0" x2="702.0" y2="149.2" stroke="#8a8a8a" stroke-width="1.0" stroke-dasharray="6 4"/>
+<text x="750.2" y="117.5" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">b5</text>
+<path d="M630.0,70.0 Q702.0,23.2 774.0,70.0" stroke="#8a8a8a" fill="none" stroke-width="1.0" stroke-dasharray="6 4"/>
+<text x="702.0" y="36.2" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="currentColor">b6</text>
+<circle cx="630.0" cy="70.0" r="4.5" fill="currentColor" stroke="none"/>
+<text x="613.0" y="70.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">1</text>
+<circle cx="702.0" cy="70.0" r="4.5" fill="currentColor" stroke="none"/>
+<text x="690.0" y="56.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">2</text>
+<circle cx="774.0" cy="70.0" r="4.5" fill="currentColor" stroke="none"/>
+<text x="791.0" y="70.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">3</text>
+<circle cx="702.0" cy="149.2" r="4.5" fill="currentColor" stroke="none"/>
+<text x="702.0" y="168.2" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">0</text>
+<circle cx="702.0" cy="149.2" r="9.0" stroke="#1f9d55" fill="none" stroke-width="2"/>
+<circle cx="630.0" cy="70.0" r="9.0" stroke="#1f9d55" fill="none" stroke-width="2"/>
+<circle cx="702.0" cy="70.0" r="9.0" stroke="#1f9d55" fill="none" stroke-width="2"/>
+<circle cx="774.0" cy="70.0" r="9.0" stroke="#1f9d55" fill="none" stroke-width="2"/>
+<text x="702.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">step 4</text>
+<text x="702.0" y="190.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">add b3: brings node 0</text>
+<text x="702.0" y="205.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4 nodes, 3 twigs</text>
+<text x="400.0" y="238.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">every twig brings exactly one new node (green ring), so N nodes need N − 1 twigs</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec3-graph') AND cs.slug = 'main'), 'ec3-graph', '<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 305">
 <line x1="60.0" y1="60.0" x2="180.0" y2="60.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
 <line x1="180.0" y1="60.0" x2="300.0" y2="60.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
@@ -7743,84 +8220,938 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="520.0" y="263.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">links (red dashed, B − N + 1 = 3)</text>
 <text x="350.0" y="290.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">each link closes one loop → 3 independent KVL equations; N − 1 = 3 KCL equations</text>
 </svg>
-', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec3-nodal'), 1, 'Nodal and mesh analysis', 'Nodal analysis asks: what is the voltage at each junction? Write KCL at every node except the reference one. Mesh analysis asks: what current goes round each window of the circuit? Write KVL round each mesh.
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec3-graph') AND cs.slug = 'main'), 'ec3-oriented', '<svg xmlns="http://www.w3.org/2000/svg" width="680" viewBox="0 0 680 285">
+<line x1="70.0" y1="95.0" x2="200.0" y2="95.0" stroke="#e5484d" stroke-width="1.8" stroke-dasharray="6 4"/>
+<polygon points="140.0,95.0 131.0,99.0 131.0,91.0" fill="#e5484d"/>
+<text x="124.6" y="113.2" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">b1</text>
+<line x1="200.0" y1="95.0" x2="330.0" y2="95.0" stroke="#2f6bff" stroke-width="3.2"/>
+<polygon points="270.0,95.0 261.0,99.0 261.0,91.0" fill="#2f6bff"/>
+<text x="275.4" y="113.2" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">b2</text>
+<line x1="200.0" y1="95.0" x2="200.0" y2="238.0" stroke="#2f6bff" stroke-width="3.2"/>
+<polygon points="200.0,171.5 195.9,162.5 204.1,162.5" fill="#2f6bff"/>
+<text x="215.6" y="175.6" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">b3</text>
+<line x1="70.0" y1="95.0" x2="200.0" y2="238.0" stroke="#2f6bff" stroke-width="3.2"/>
+<polygon points="138.4,170.2 129.3,166.3 135.3,160.8" fill="#2f6bff"/>
+<text x="112.9" y="180.8" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">b4</text>
+<line x1="330.0" y1="95.0" x2="200.0" y2="238.0" stroke="#e5484d" stroke-width="1.8" stroke-dasharray="6 4"/>
+<polygon points="261.6,170.2 264.7,160.8 270.7,166.3" fill="#e5484d"/>
+<text x="287.1" y="180.8" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">b5</text>
+<path d="M70.0,95.0 Q200.0,10.5 330.0,95.0" stroke="#e5484d" fill="none" stroke-width="1.8" stroke-dasharray="6 4"/>
+<polygon points="205.0,52.8 196.0,56.8 196.0,48.7" fill="#e5484d"/>
+<text x="200.0" y="33.9" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">b6</text>
+<circle cx="70.0" cy="95.0" r="4.5" fill="currentColor" stroke="none"/>
+<text x="53.0" y="95.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">1</text>
+<circle cx="200.0" cy="95.0" r="4.5" fill="currentColor" stroke="none"/>
+<text x="188.0" y="81.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">2</text>
+<circle cx="330.0" cy="95.0" r="4.5" fill="currentColor" stroke="none"/>
+<text x="347.0" y="95.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">3</text>
+<circle cx="200.0" cy="238.0" r="4.5" fill="currentColor" stroke="none"/>
+<text x="200.0" y="257.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">0</text>
+<text x="500.0" y="60.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Directions (the arrow on each branch):</text>
+<text x="470.0" y="90.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">b1: 1 → 2</text>
+<text x="470.0" y="110.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">b2: 2 → 3</text>
+<text x="470.0" y="130.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">b3: 2 → 0</text>
+<text x="565.0" y="90.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">b4: 1 → 0</text>
+<text x="565.0" y="110.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">b5: 3 → 0</text>
+<text x="565.0" y="130.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">b6: 1 → 3</text>
+<text x="510.0" y="175.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">tree T2: twigs b2, b3, b4 (blue)</text>
+<text x="510.0" y="192.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">links: b1, b5, b6 (red dashed)</text>
+<text x="510.0" y="209.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">node 0 = reference</text>
+</svg>
+', 5) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec3-graph') AND cs.slug = 'main'), 'ec3-tiesets', '<svg xmlns="http://www.w3.org/2000/svg" width="760" viewBox="0 0 760 310">
+<line x1="35.0" y1="85.0" x2="130.0" y2="85.0" stroke="#e5484d" stroke-width="3.2"/>
+<polygon points="87.5,85.0 78.5,89.0 78.5,81.0" fill="#e5484d"/>
+<text x="74.9" y="98.3" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">b1</text>
+<line x1="130.0" y1="85.0" x2="225.0" y2="85.0" stroke="#8a8a8a" stroke-width="1.0" stroke-dasharray="6 4"/>
+<polygon points="182.5,85.0 173.5,89.0 173.5,81.0" fill="#8a8a8a"/>
+<text x="185.1" y="98.3" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">b2</text>
+<line x1="130.0" y1="85.0" x2="130.0" y2="189.5" stroke="#2f6bff" stroke-width="3.2"/>
+<polygon points="130.0,142.2 126.0,133.2 134.1,133.2" fill="#2f6bff"/>
+<text x="141.4" y="143.9" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">b3</text>
+<line x1="35.0" y1="85.0" x2="130.0" y2="189.5" stroke="#2f6bff" stroke-width="3.2"/>
+<polygon points="85.9,140.9 76.8,137.0 82.8,131.6" fill="#2f6bff"/>
+<text x="66.3" y="147.7" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">b4</text>
+<line x1="225.0" y1="85.0" x2="130.0" y2="189.5" stroke="#8a8a8a" stroke-width="1.0" stroke-dasharray="6 4"/>
+<polygon points="174.1,140.9 177.2,131.6 183.2,137.0" fill="#8a8a8a"/>
+<text x="193.7" y="147.7" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">b5</text>
+<path d="M35.0,85.0 Q130.0,23.2 225.0,85.0" stroke="#8a8a8a" fill="none" stroke-width="1.0" stroke-dasharray="6 4"/>
+<polygon points="135.0,54.1 126.0,58.2 126.0,50.1" fill="#8a8a8a"/>
+<text x="130.0" y="40.4" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">b6</text>
+<circle cx="35.0" cy="85.0" r="4.5" fill="currentColor" stroke="none"/>
+<text x="18.0" y="85.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">1</text>
+<circle cx="130.0" cy="85.0" r="4.5" fill="currentColor" stroke="none"/>
+<text x="118.0" y="71.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">2</text>
+<circle cx="225.0" cy="85.0" r="4.5" fill="currentColor" stroke="none"/>
+<text x="242.0" y="85.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">3</text>
+<circle cx="130.0" cy="189.5" r="4.5" fill="currentColor" stroke="none"/>
+<text x="130.0" y="208.5" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">0</text>
+<text x="130.0" y="232.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">loop of link b1:</text>
+<text x="130.0" y="248.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">b1, then b3, then b4</text>
+<text x="130.0" y="264.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">row: +1 0 +1 −1 0 0</text>
+<line x1="285.0" y1="85.0" x2="380.0" y2="85.0" stroke="#8a8a8a" stroke-width="1.0" stroke-dasharray="6 4"/>
+<polygon points="337.5,85.0 328.5,89.0 328.5,81.0" fill="#8a8a8a"/>
+<text x="324.9" y="98.3" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">b1</text>
+<line x1="380.0" y1="85.0" x2="475.0" y2="85.0" stroke="#2f6bff" stroke-width="3.2"/>
+<polygon points="432.5,85.0 423.5,89.0 423.5,81.0" fill="#2f6bff"/>
+<text x="435.1" y="98.3" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">b2</text>
+<line x1="380.0" y1="85.0" x2="380.0" y2="189.5" stroke="#2f6bff" stroke-width="3.2"/>
+<polygon points="380.0,142.2 375.9,133.2 384.1,133.2" fill="#2f6bff"/>
+<text x="391.4" y="143.9" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">b3</text>
+<line x1="285.0" y1="85.0" x2="380.0" y2="189.5" stroke="#8a8a8a" stroke-width="1.0" stroke-dasharray="6 4"/>
+<polygon points="335.9,140.9 326.8,137.0 332.8,131.6" fill="#8a8a8a"/>
+<text x="316.4" y="147.7" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">b4</text>
+<line x1="475.0" y1="85.0" x2="380.0" y2="189.5" stroke="#e5484d" stroke-width="3.2"/>
+<polygon points="424.1,140.9 427.2,131.6 433.2,137.0" fill="#e5484d"/>
+<text x="443.6" y="147.7" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">b5</text>
+<path d="M285.0,85.0 Q380.0,23.2 475.0,85.0" stroke="#8a8a8a" fill="none" stroke-width="1.0" stroke-dasharray="6 4"/>
+<polygon points="385.0,54.1 376.0,58.2 376.0,50.1" fill="#8a8a8a"/>
+<text x="380.0" y="40.4" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">b6</text>
+<circle cx="285.0" cy="85.0" r="4.5" fill="currentColor" stroke="none"/>
+<text x="268.0" y="85.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">1</text>
+<circle cx="380.0" cy="85.0" r="4.5" fill="currentColor" stroke="none"/>
+<text x="368.0" y="71.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">2</text>
+<circle cx="475.0" cy="85.0" r="4.5" fill="currentColor" stroke="none"/>
+<text x="492.0" y="85.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">3</text>
+<circle cx="380.0" cy="189.5" r="4.5" fill="currentColor" stroke="none"/>
+<text x="380.0" y="208.5" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">0</text>
+<text x="380.0" y="232.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">loop of link b5:</text>
+<text x="380.0" y="248.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">b5, then b3, then b2</text>
+<text x="380.0" y="264.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">row: 0 +1 −1 0 +1 0</text>
+<line x1="535.0" y1="85.0" x2="630.0" y2="85.0" stroke="#8a8a8a" stroke-width="1.0" stroke-dasharray="6 4"/>
+<polygon points="587.5,85.0 578.5,89.0 578.5,81.0" fill="#8a8a8a"/>
+<text x="574.9" y="98.3" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">b1</text>
+<line x1="630.0" y1="85.0" x2="725.0" y2="85.0" stroke="#2f6bff" stroke-width="3.2"/>
+<polygon points="682.5,85.0 673.5,89.0 673.5,81.0" fill="#2f6bff"/>
+<text x="685.1" y="98.3" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">b2</text>
+<line x1="630.0" y1="85.0" x2="630.0" y2="189.5" stroke="#2f6bff" stroke-width="3.2"/>
+<polygon points="630.0,142.2 626.0,133.2 634.0,133.2" fill="#2f6bff"/>
+<text x="641.4" y="143.9" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">b3</text>
+<line x1="535.0" y1="85.0" x2="630.0" y2="189.5" stroke="#2f6bff" stroke-width="3.2"/>
+<polygon points="585.9,140.9 576.8,137.0 582.8,131.6" fill="#2f6bff"/>
+<text x="566.4" y="147.7" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">b4</text>
+<line x1="725.0" y1="85.0" x2="630.0" y2="189.5" stroke="#8a8a8a" stroke-width="1.0" stroke-dasharray="6 4"/>
+<polygon points="674.1,140.9 677.2,131.6 683.2,137.0" fill="#8a8a8a"/>
+<text x="693.6" y="147.7" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">b5</text>
+<path d="M535.0,85.0 Q630.0,23.2 725.0,85.0" stroke="#e5484d" fill="none" stroke-width="3.2"/>
+<polygon points="635.0,54.1 626.0,58.2 626.0,50.1" fill="#e5484d"/>
+<text x="630.0" y="40.4" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">b6</text>
+<circle cx="535.0" cy="85.0" r="4.5" fill="currentColor" stroke="none"/>
+<text x="518.0" y="85.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">1</text>
+<circle cx="630.0" cy="85.0" r="4.5" fill="currentColor" stroke="none"/>
+<text x="618.0" y="71.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">2</text>
+<circle cx="725.0" cy="85.0" r="4.5" fill="currentColor" stroke="none"/>
+<text x="742.0" y="85.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">3</text>
+<circle cx="630.0" cy="189.5" r="4.5" fill="currentColor" stroke="none"/>
+<text x="630.0" y="208.5" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">0</text>
+<text x="630.0" y="232.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">loop of link b6:</text>
+<text x="630.0" y="248.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">b6, b2, b3, b4</text>
+<text x="630.0" y="264.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">row: 0 −1 +1 −1 0 +1</text>
+<text x="375.0" y="295.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">each loop = one link (red) + the tree path that joins its two ends (blue); the loop runs the way the link points</text>
+</svg>
+', 6) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec3-graph') AND cs.slug = 'main'), 'ec3-cutsets', '<svg xmlns="http://www.w3.org/2000/svg" width="760" viewBox="0 0 760 310">
+<line x1="35.0" y1="85.0" x2="130.0" y2="85.0" stroke="#8a8a8a" stroke-width="1.0" stroke-dasharray="6 4"/>
+<polygon points="87.5,85.0 78.5,89.0 78.5,81.0" fill="#8a8a8a"/>
+<text x="74.9" y="98.3" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">b1</text>
+<line x1="130.0" y1="85.0" x2="225.0" y2="85.0" stroke="#2f6bff" stroke-width="3.2"/>
+<polygon points="182.5,85.0 173.5,89.0 173.5,81.0" fill="#2f6bff"/>
+<text x="185.1" y="98.3" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">b2</text>
+<line x1="130.0" y1="85.0" x2="130.0" y2="189.5" stroke="#8a8a8a" stroke-width="1.0" stroke-dasharray="6 4"/>
+<polygon points="130.0,142.2 126.0,133.2 134.1,133.2" fill="#8a8a8a"/>
+<text x="141.4" y="143.9" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">b3</text>
+<line x1="35.0" y1="85.0" x2="130.0" y2="189.5" stroke="#8a8a8a" stroke-width="1.0" stroke-dasharray="6 4"/>
+<polygon points="85.9,140.9 76.8,137.0 82.8,131.6" fill="#8a8a8a"/>
+<text x="66.3" y="147.7" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">b4</text>
+<line x1="225.0" y1="85.0" x2="130.0" y2="189.5" stroke="#e5484d" stroke-width="3.0"/>
+<polygon points="174.1,140.9 177.2,131.6 183.2,137.0" fill="#e5484d"/>
+<text x="193.7" y="147.7" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">b5</text>
+<path d="M35.0,85.0 Q130.0,23.2 225.0,85.0" stroke="#e5484d" fill="none" stroke-width="3.0"/>
+<polygon points="135.0,54.1 126.0,58.2 126.0,50.1" fill="#e5484d"/>
+<text x="130.0" y="40.4" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">b6</text>
+<circle cx="35.0" cy="85.0" r="4.5" fill="currentColor" stroke="none"/>
+<text x="18.0" y="85.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">1</text>
+<circle cx="130.0" cy="85.0" r="4.5" fill="currentColor" stroke="none"/>
+<text x="118.0" y="71.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">2</text>
+<circle cx="225.0" cy="85.0" r="4.5" fill="currentColor" stroke="none"/>
+<text x="242.0" y="85.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">3</text>
+<circle cx="130.0" cy="189.5" r="4.5" fill="currentColor" stroke="none"/>
+<text x="130.0" y="208.5" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">0</text>
+<circle cx="225.0" cy="85.0" r="28.5" stroke="#1f9d55" fill="#1f9d55" fill-opacity="0.08" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="130.0" y="232.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">cut of twig b2:</text>
+<text x="130.0" y="248.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">b2, b5, b6</text>
+<text x="130.0" y="264.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">row: 0 +1 0 0 −1 +1</text>
+<line x1="285.0" y1="85.0" x2="380.0" y2="85.0" stroke="#e5484d" stroke-width="3.0"/>
+<polygon points="337.5,85.0 328.5,89.0 328.5,81.0" fill="#e5484d"/>
+<text x="324.9" y="98.3" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">b1</text>
+<line x1="380.0" y1="85.0" x2="475.0" y2="85.0" stroke="#8a8a8a" stroke-width="1.0" stroke-dasharray="6 4"/>
+<polygon points="432.5,85.0 423.5,89.0 423.5,81.0" fill="#8a8a8a"/>
+<text x="435.1" y="98.3" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">b2</text>
+<line x1="380.0" y1="85.0" x2="380.0" y2="189.5" stroke="#2f6bff" stroke-width="3.2"/>
+<polygon points="380.0,142.2 375.9,133.2 384.1,133.2" fill="#2f6bff"/>
+<text x="391.4" y="143.9" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">b3</text>
+<line x1="285.0" y1="85.0" x2="380.0" y2="189.5" stroke="#8a8a8a" stroke-width="1.0" stroke-dasharray="6 4"/>
+<polygon points="335.9,140.9 326.8,137.0 332.8,131.6" fill="#8a8a8a"/>
+<text x="316.4" y="147.7" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">b4</text>
+<line x1="475.0" y1="85.0" x2="380.0" y2="189.5" stroke="#e5484d" stroke-width="3.0"/>
+<polygon points="424.1,140.9 427.2,131.6 433.2,137.0" fill="#e5484d"/>
+<text x="443.6" y="147.7" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">b5</text>
+<path d="M285.0,85.0 Q380.0,23.2 475.0,85.0" stroke="#e5484d" fill="none" stroke-width="3.0"/>
+<polygon points="385.0,54.1 376.0,58.2 376.0,50.1" fill="#e5484d"/>
+<text x="380.0" y="40.4" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">b6</text>
+<circle cx="285.0" cy="85.0" r="4.5" fill="currentColor" stroke="none"/>
+<text x="268.0" y="85.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">1</text>
+<circle cx="380.0" cy="85.0" r="4.5" fill="currentColor" stroke="none"/>
+<text x="368.0" y="71.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">2</text>
+<circle cx="475.0" cy="85.0" r="4.5" fill="currentColor" stroke="none"/>
+<text x="492.0" y="85.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">3</text>
+<circle cx="380.0" cy="189.5" r="4.5" fill="currentColor" stroke="none"/>
+<text x="380.0" y="208.5" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">0</text>
+<ellipse cx="332.5" cy="137.2" rx="83.6" ry="14.2" transform="rotate(47.7 332.5 137.2)" stroke="#1f9d55" fill="#1f9d55" fill-opacity="0.08" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="380.0" y="232.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">cut of twig b3:</text>
+<text x="380.0" y="248.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">b3, b1, b5, b6</text>
+<text x="380.0" y="264.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">row: −1 0 +1 0 +1 −1</text>
+<line x1="535.0" y1="85.0" x2="630.0" y2="85.0" stroke="#e5484d" stroke-width="3.0"/>
+<polygon points="587.5,85.0 578.5,89.0 578.5,81.0" fill="#e5484d"/>
+<text x="574.9" y="98.3" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">b1</text>
+<line x1="630.0" y1="85.0" x2="725.0" y2="85.0" stroke="#8a8a8a" stroke-width="1.0" stroke-dasharray="6 4"/>
+<polygon points="682.5,85.0 673.5,89.0 673.5,81.0" fill="#8a8a8a"/>
+<text x="685.1" y="98.3" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">b2</text>
+<line x1="630.0" y1="85.0" x2="630.0" y2="189.5" stroke="#8a8a8a" stroke-width="1.0" stroke-dasharray="6 4"/>
+<polygon points="630.0,142.2 626.0,133.2 634.0,133.2" fill="#8a8a8a"/>
+<text x="641.4" y="143.9" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">b3</text>
+<line x1="535.0" y1="85.0" x2="630.0" y2="189.5" stroke="#2f6bff" stroke-width="3.2"/>
+<polygon points="585.9,140.9 576.8,137.0 582.8,131.6" fill="#2f6bff"/>
+<text x="566.4" y="147.7" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">b4</text>
+<line x1="725.0" y1="85.0" x2="630.0" y2="189.5" stroke="#8a8a8a" stroke-width="1.0" stroke-dasharray="6 4"/>
+<polygon points="674.1,140.9 677.2,131.6 683.2,137.0" fill="#8a8a8a"/>
+<text x="693.6" y="147.7" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">b5</text>
+<path d="M535.0,85.0 Q630.0,23.2 725.0,85.0" stroke="#e5484d" fill="none" stroke-width="3.0"/>
+<polygon points="635.0,54.1 626.0,58.2 626.0,50.1" fill="#e5484d"/>
+<text x="630.0" y="40.4" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">b6</text>
+<circle cx="535.0" cy="85.0" r="4.5" fill="currentColor" stroke="none"/>
+<text x="518.0" y="85.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">1</text>
+<circle cx="630.0" cy="85.0" r="4.5" fill="currentColor" stroke="none"/>
+<text x="618.0" y="71.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">2</text>
+<circle cx="725.0" cy="85.0" r="4.5" fill="currentColor" stroke="none"/>
+<text x="742.0" y="85.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">3</text>
+<circle cx="630.0" cy="189.5" r="4.5" fill="currentColor" stroke="none"/>
+<text x="630.0" y="208.5" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">0</text>
+<circle cx="535.0" cy="85.0" r="28.5" stroke="#1f9d55" fill="#1f9d55" fill-opacity="0.08" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="630.0" y="232.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">cut of twig b4:</text>
+<text x="630.0" y="248.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">b4, b1, b6</text>
+<text x="630.0" y="264.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">row: +1 0 0 +1 0 +1</text>
+<text x="375.0" y="295.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">remove one twig: the tree falls into two groups (one is circled in green); the cut-set is every branch joining the two groups</text>
+</svg>
+', 7) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec3-nodal'), 1, 'Nodal analysis', '## Why we choose node voltages as the unknowns
 
-Both give the same answers. Pick the one that needs fewer equations, and look first for sources that hand you an unknown for free.
+Picture a town''s water supply: several tanks, each at its own height, joined by pipes. Water flows through a pipe from the higher tank to the lower one, and how much flows depends only on the **difference** in height between its two ends and on how narrow the pipe is. If you know the height of every tank, you know the flow in every pipe.
 
-## Nodal analysis
+A circuit is the same. Each node has a **voltage** (its "height"), and the current in a resistor joining two nodes depends only on the **difference** of their voltages:
+
+$$i = \frac{V_a - V_b}{R}\qquad\text{(flowing from } a \text{ to } b)$$
+
+So if we find the voltage of every node, **every** current in the circuit follows from Ohm''s law in one line. That is the whole idea of **nodal analysis**: make the node voltages the unknowns.
+
+Two pleasant surprises come with this choice.
+
+**1. KVL takes care of itself.** Go round any loop, say through nodes 1, 2, 3 and back to 1. The voltages across the branches are $(V_1 - V_2)$, $(V_2 - V_3)$ and $(V_3 - V_1)$. Add them: everything cancels and the sum is zero. So every KVL equation is satisfied automatically, whatever the node voltages are. We never need to write one.
+
+**2. Only N − 1 equations are needed.** Only KCL is left to write. From lesson 1, a circuit with $N$ nodes has exactly $N - 1$ independent KCL equations. And we need only $N - 1$ voltages, because voltage is always measured **from** somewhere: we pick one node as the zero, just as heights are measured from the ground floor.
 
 ```definition
-**Nodal analysis:** choose a reference (ground) node; the unknowns are the other node voltages. Write **KCL** at each non-reference node (sum of currents leaving = 0), with branch currents written as voltage differences over resistances.
+- **Reference node (ground, datum):** one node chosen to be at 0 V. Marked with the ground symbol. Choose the node with the most elements on it (usually the bottom wire), or the node where most voltage sources end.
+- **Node voltage** $V_k$ (volt): the voltage of node $k$ measured from the reference node.
+- **Nodal analysis:** take the $N - 1$ node voltages as the unknowns and write **KCL** at each non-reference node, with every branch current written through node voltages.
 ```
 
-Steps:
-1. Mark the reference node and name the others $V_1, V_2, \ldots$
-2. At each node: $\sum\dfrac{V_n - V_k}{R} + (\text{source currents leaving}) = 0$.
-3. Solve the equations.
+## Writing KCL at a node, step by step
+
+The cleanest way is the **"all currents leaving"** rule. At node $k$, write every branch current as **leaving** the node, and set their sum to zero. A resistor $R$ from node $k$ to node $j$ carries, leaving node $k$,
+
+$$\frac{V_k - V_j}{R}$$
+
+You never have to guess which way the current really flows. If it really flows **into** node $k$, then $V_j > V_k$ and the number simply comes out negative. The same rule written at node $j$ gives $(V_j - V_k)/R$, the same current seen from the other end.
+
+A current source is even easier: its current is given. If its arrow points **away** from the node, it is a current leaving (+); if it points **into** the node, it is a current entering (put it on the right-hand side).
+
+```formula
+**Nodal analysis, the steps**
+1. Choose the reference node (0 V). Name the other node voltages $V_1, V_2, \dots$
+2. At each non-reference node $k$: $\displaystyle\sum_{\text{branches}}\frac{V_k - V_{\text{other end}}}{R} = \sum(\text{source currents entering node } k)$
+3. Solve the $N - 1$ equations. Then any branch current $= (V_a - V_b)/R$.
+```
+
+![Example 1: the reference node is the bottom wire; red arrows show the three currents written as leaving node 1](fig:ec3-nodal-steps)
+
+In the picture, the left end of the 2 Ω resistor sits on the + terminal of the 10 V source, whose − terminal is on the reference wire. So that end is at 10 V, and the current leaving node 1 through the 2 Ω is $(V_1 - 10)/2$.
 
 ```example Two-node circuit
 :::given
-10 V source in series with 2 Ω feeding node 1; 4 Ω from node 1 to ground; 4 Ω from node 1 to node 2; 2 A source into node 2; 4 Ω from node 2 to ground.
+A 10 V source in series with 2 Ω feeds node 1; 4 Ω from node 1 to ground; 4 Ω from node 1 to node 2; a 2 A source into node 2; 4 Ω from node 2 to ground (figure above).
 :::find
-$V_1$ and $V_2$.
-:::step KCL at node 1
+$\find{V_1}$ and $\find{V_2}$.
+:::step KCL at node 1, all currents leaving
 $\dfrac{V_1 - 10}{2} + \dfrac{V_1}{4} + \dfrac{V_1 - V_2}{4} = 0$
+:::step Multiply every term by 4 (the LCM of 2 and 4)
+$2(V_1 - 10) + V_1 + (V_1 - V_2) = 0$
+:::step Open the bracket
+$2V_1 - 20 + V_1 + V_1 - V_2 = 0$
+:::step Collect terms
+$4V_1 - V_2 = 20$ ... (i)
+:::step KCL at node 2: leaving through the two 4 Ω resistors = 2 A entering
+$\dfrac{V_2 - V_1}{4} + \dfrac{V_2}{4} = 2$
 :::step Multiply by 4
-$2V_1 - 20 + V_1 + V_1 - V_2 = 0$ → $4V_1 - V_2 = 20$
-:::step KCL at node 2
-$\dfrac{V_2 - V_1}{4} + \dfrac{V_2}{4} = 2$ → $-V_1 + 2V_2 = 8$
-:::step From the second: $V_1 = 2V_2 - 8$; substitute
-$4(2V_2 - 8) - V_2 = 20$ → $7V_2 = 52$
-:::step Solve
-$V_2 = 7.43$ V, $V_1 = 6.86$ V
+$V_2 - V_1 + V_2 = 8$
+:::step Collect terms
+$-V_1 + 2V_2 = 8$ ... (ii)
+:::step From (ii)
+$V_1 = 2V_2 - 8$
+:::step Put this into (i)
+$4(2V_2 - 8) - V_2 = 20$
+:::step Open the bracket
+$8V_2 - 32 - V_2 = 20$
+:::step Collect
+$7V_2 = 52$
+:::step Divide
+$V_2 = 52/7 = 7.43$ V
+:::step Back into $V_1 = 2V_2 - 8$: $2\times52/7 = 104/7$, and $104/7 - 56/7$
+$V_1 = 48/7 = 6.86$ V
 :::answer
-**$V_1 = 6.86$ V, $V_2 = 7.43$ V.** Check node 2: current in = 2 A; out $= (7.43 - 6.86)/4 + 7.43/4 = 0.14 + 1.86 = 2$ ✓.
+$\ans{V_1 = 6.86\ \text{V}}$, $\ans{V_2 = 7.43\ \text{V}}$.
+Check node 2: 2 A enters; leaving: $(7.43 - 6.86)/4 + 7.43/4 = 0.14 + 1.86 = 2$ A ✓.
+Sense check: $V_2$ is higher than $V_1$ because the 2 A source pumps current into node 2, so the middle 4 Ω carries a small current from node 2 to node 1.
 ```
 
-**Supernode:** a voltage source between two non-reference nodes — enclose both nodes, write one KCL for the pair, plus the source equation $V_a - V_b = V_s$.
+## The "by inspection" method: the conductance matrix
 
-## Mesh analysis
+Write the same KCL with **conductance** instead of resistance. Conductance $G = 1/R$, unit siemens (S): a 4 Ω resistor has $G = 0.25$ S. Then the current leaving node $k$ towards node $j$ is $G(V_k - V_j)$.
 
-```definition
-**Mesh analysis** (planar circuits): assign a clockwise current to each window (mesh); write **KVL** around each mesh. Shared elements carry the difference of the two mesh currents.
+Now look at KCL at node 1 of any circuit and **collect the terms**. Every conductance touching node 1 multiplies $V_1$ (with +). Every conductance going from node 1 to another node $j$ also multiplies $V_j$ (with −). Conductances going to ground only multiply $V_1$, since ground is 0 V. So the equation always has this shape:
+
+$$\big(\text{sum of all } G \text{ touching node 1}\big)V_1 \;-\; \big(G \text{ between 1 and 2}\big)V_2 \;-\;\dots \;=\; \text{source current entering node 1}$$
+
+Do this at every node and stack the equations. For two nodes:
+
+$$\begin{bmatrix}G_{11} & G_{12}\\ G_{21} & G_{22}\end{bmatrix}\begin{bmatrix}V_1\\ V_2\end{bmatrix} = \begin{bmatrix}I_1\\ I_2\end{bmatrix}$$
+
+```formula
+**Nodal equations by inspection** (circuits with independent sources only):
+- $G_{kk}$ (**self-conductance**) $=$ sum of **all** conductances connected to node $k$. Always positive.
+- $G_{kj}$ (**mutual conductance**) $= -$(sum of conductances connected **directly** between nodes $k$ and $j$). Zero if no element joins them.
+- $I_k$ $=$ sum of source currents **entering** node $k$. A voltage source $V_s$ in series with $R$ counts as a current source $V_s/R$ (source transformation, Chapter 2).
+$$[G][V] = [I], \qquad G_{kj} = G_{jk}\ \text{(symmetric)}$$
 ```
 
-```example Two meshes
+**Why is the matrix symmetric?** The resistor between nodes $k$ and $j$ appears in node $k$''s equation as $-G$ times $V_j$, and in node $j$''s equation as $-G$ times $V_k$: the same number in both places. This is true only when the circuit has resistors and independent sources. A **dependent** source breaks the symmetry (we will see it below), and then you must go back to plain KCL.
+
+```example Example 1 again, by inspection
 :::given
-Mesh 1: 10 V source, 2 Ω, shared 3 Ω. Mesh 2: shared 3 Ω, 6 Ω.
+The same circuit: 10 V with 2 Ω into node 1; 4 Ω node 1 to ground; 4 Ω between nodes 1 and 2; 4 Ω node 2 to ground; 2 A into node 2.
 :::find
-Mesh currents.
-:::step KVL mesh 1
-$10 = 2I_1 + 3(I_1 - I_2)$ → $5I_1 - 3I_2 = 10$
-:::step KVL mesh 2
-$0 = 3(I_2 - I_1) + 6I_2$ → $-3I_1 + 9I_2 = 0$ → $I_1 = 3I_2$
-:::step Substitute
-$15I_2 - 3I_2 = 10$ → $I_2 = 0.833$ A
-:::step $I_1 = 3I_2$
-$2.5$ A
+$V_1$, $V_2$ by the conductance matrix and Cramer''s rule.
+:::step $G_{11}$: 2 Ω, 4 Ω, 4 Ω touch node 1
+$0.5 + 0.25 + 0.25 = 1$ S
+:::step $G_{22}$: the two 4 Ω resistors touch node 2
+$0.25 + 0.25 = 0.5$ S
+:::step $G_{12} = G_{21}$: only the middle 4 Ω joins them
+$-0.25$ S
+:::step $I_1$: the 10 V source with 2 Ω acts as a current source entering node 1
+$10/2 = 5$ A
+:::step $I_2$: the 2 A source enters node 2
+$2$ A
+:::step Determinant $\Delta = G_{11}G_{22} - G_{12}G_{21}$
+$1\times0.5 - (-0.25)(-0.25) = 0.5 - 0.0625 = 0.4375$
+:::step Cramer: $V_1 = (I_1G_{22} - G_{12}I_2)/\Delta$
+$(5\times0.5 + 0.25\times2)/0.4375 = 3/0.4375$
+:::step Divide ($0.4375 = 7/16$)
+$V_1 = 3\times16/7 = 48/7 = 6.86$ V
+:::step Cramer: $V_2 = (G_{11}I_2 - G_{21}I_1)/\Delta$
+$(1\times2 + 0.25\times5)/0.4375 = 3.25\times16/7 = 52/7 = 7.43$ V
 :::answer
-**$I_1 = 2.5$ A, $I_2 = 0.833$ A.** Check: source sees $2 + 3\parallel6 = 4$ Ω → $10/4 = 2.5$ A ✓.
+Same answers, $\ans{6.86\ \text{V}}$ and $\ans{7.43\ \text{V}}$, with no algebra: the matrix was written just by looking at the circuit.
+Multiply the first row by 4: $4V_1 - V_2 = 20$, exactly equation (i) of the first method ✓.
 ```
 
-**Supermesh:** a current source shared by two meshes — write KVL around the outer loop of both meshes, plus $I_a - I_b = I_s$.
+The method pays off on bigger circuits, where writing each KCL by hand is slow.
+
+![A three-node circuit; nodes 1 and 3 are not joined directly, so their mutual conductance is zero](fig:ec3-nodal-3node)
+
+```example Three nodes by inspection
+:::given
+9 A into node 1; 1 Ω from each node to ground; 2 Ω between nodes 1 and 2; 2 Ω between nodes 2 and 3; 6 A into node 3 (figure above).
+:::find
+$V_1$, $V_2$, $V_3$.
+:::step Self-conductances: node 1 (1 Ω, 2 Ω), node 2 (2 Ω, 1 Ω, 2 Ω), node 3 (2 Ω, 1 Ω)
+$G_{11} = 1.5,\ G_{22} = 2,\ G_{33} = 1.5$ S
+:::step Mutual: 1-2 and 2-3 have 2 Ω each; 1-3 have nothing
+$G_{12} = G_{23} = -0.5,\ G_{13} = 0$
+:::step Write the three rows
+$1.5V_1 - 0.5V_2 = 9;\quad -0.5V_1 + 2V_2 - 0.5V_3 = 0;\quad -0.5V_2 + 1.5V_3 = 6$
+:::step Multiply each row by 2 to clear the halves
+$3V_1 - V_2 = 18;\quad -V_1 + 4V_2 - V_3 = 0;\quad -V_2 + 3V_3 = 12$
+:::step From row 1 and row 3
+$V_1 = \dfrac{18 + V_2}{3},\quad V_3 = \dfrac{12 + V_2}{3}$
+:::step Put both into row 2, and multiply it by 3
+$-(18 + V_2) + 12V_2 - (12 + V_2) = 0$
+:::step Collect
+$10V_2 - 30 = 0$
+:::step Solve
+$V_2 = 3$ V
+:::step Back-substitute
+$V_1 = 21/3 = 7$ V, $\quad V_3 = 15/3 = 5$ V
+:::answer
+$\ans{V_1 = 7\ \text{V},\ V_2 = 3\ \text{V},\ V_3 = 5\ \text{V}}$.
+Check node 2: in from node 1: $(7 - 3)/2 = 2$ A; in from node 3: $(5 - 3)/2 = 1$ A; out to ground: $3/1 = 3$ A; $2 + 1 = 3$ ✓.
+```
+
+## Voltage sources in nodal analysis
+
+A current source fits nodal analysis perfectly: its current goes straight into KCL. A voltage source is awkward, because it fixes a **voltage**, and the current through an ideal voltage source can be anything the rest of the circuit demands (Chapter 1). There are three cases.
+
+**Case 1: a voltage source in series with a resistor.** Treat the pair as one branch. If the far end of the resistor sits on the + side of a source $V_s$ that goes to ground, the branch current leaving node $k$ is $(V_k - V_s)/R$, as in Example 1. Or convert the pair to a current source $V_s/R$.
+
+**Case 2: a voltage source between a node and the reference.** Then that node''s voltage is **known**: it equals the source voltage (with its sign). One unknown is gone and one equation is saved. Do **not** write KCL at that node.
+
+```example A node fixed by a source
+:::given
+A 12 V source (+ at top) connects node 1 to ground directly. 2 Ω from node 1 to node 2; two 4 Ω resistors from node 2 to ground.
+:::find
+$V_2$.
+:::step Node 1 is fixed by the source
+$V_1 = 12$ V (no equation needed)
+:::step KCL at node 2, all leaving
+$\dfrac{V_2 - 12}{2} + \dfrac{V_2}{4} + \dfrac{V_2}{4} = 0$
+:::step Multiply by 4
+$2V_2 - 24 + V_2 + V_2 = 0$
+:::step Collect
+$4V_2 = 24$
+:::answer
+$\ans{V_2 = 6\ \text{V}}$, from **one** equation. Sense check: the two 4 Ω in parallel make 2 Ω, equal to the series 2 Ω, so the 12 V divides equally ✓.
+```
+
+**Case 3: a voltage source between two non-reference nodes.** This needs a new idea, the **supernode**.
+
+## The supernode: why and how
+
+Look at the circuit below. Between nodes 1 and 2 sits an ideal 4 V source. Try writing KCL at node 1: the current through the source, call it $i$, must be written down, but it is not $(V_1 - V_2)/R$, since the source has no resistance. $i$ is a **new unknown**. KCL at node 2 also contains this same $i$.
+
+![A voltage source between two non-reference nodes; the dashed box (the supernode) encloses both nodes and the source](fig:ec3-supernode)
+
+**Way 1 (honest but long).** Keep $i$ as an extra unknown. Then there are three unknowns ($V_1$, $V_2$, $i$) and three equations: KCL at node 1, KCL at node 2, and the source equation $V_1 - V_2 = 4$.
+
+**Way 2 (the supernode).** Notice that $i$ **leaves** node 1 and **enters** node 2. So if you **add** the two KCL equations, $i$ appears once with + and once with −, and cancels. What is left is KCL for the closed surface drawn round both nodes and the source (Chapter 2: KCL holds for any closed surface). The unknown current never crosses that surface, so it never appears. This surface is the **supernode**.
+
+So we need just two equations for the two unknowns:
+1. **KCL for the supernode**: all currents leaving the box = all currents entering it.
+2. **The source equation**: $V_1 - V_2 = 4$ (the + terminal is at node 1).
+
+It is like a pump between two tanks inside one building: you do not know how fast the pump runs, but you do know the total water entering the building must equal the total leaving it, and you know the pump keeps one tank exactly 4 m above the other.
+
+```formula
+**Supernode** (voltage source $V_s$ between non-reference nodes $a$ (+) and $b$):
+1. KCL for the closed surface round $a$, $b$ and the source: $\sum(\text{currents leaving the supernode}) = \sum(\text{source currents entering it})$
+2. Constraint: $V_a - V_b = V_s$
+The source current does not appear. Each voltage source removes one KCL equation.
+```
+
+```example A supernode
+:::given
+6 A into node 1; 2 Ω from node 1 to ground; a 4 V source from node 1 (+) to node 2; 2 Ω from node 2 to ground (figure above).
+:::find
+$V_1$, $V_2$ and the current $i$ through the 4 V source.
+:::step Constraint from the source
+$V_1 = V_2 + 4$
+:::step KCL for the supernode: 6 A enters; the two 2 Ω resistors carry current out
+$6 = \dfrac{V_1}{2} + \dfrac{V_2}{2}$
+:::step Multiply by 2
+$12 = V_1 + V_2$
+:::step Put in $V_1 = V_2 + 4$
+$12 = V_2 + 4 + V_2 = 2V_2 + 4$
+:::step Solve
+$2V_2 = 8$, so $V_2 = 4$ V
+:::step Then
+$V_1 = 4 + 4 = 8$ V
+:::step Now $i$, from plain KCL at node 1 alone: 6 A in, $V_1/2$ down, $i$ out through the source
+$i = 6 - 8/2 = 6 - 4 = 2$ A (from node 1 to node 2)
+:::answer
+$\ans{V_1 = 8\ \text{V},\ V_2 = 4\ \text{V},\ i = 2\ \text{A}}$.
+Check node 2: 2 A arrives through the source, $V_2/2 = 2$ A leaves through its resistor ✓.
+```
+
+```watchout
+- Inside a supernode, an element **in parallel** with the voltage source (say a resistor straight across it) carries a current that never crosses the boundary. It does not appear in the supernode KCL. Its current is simply $V_s/R$.
+- A voltage source **with a series resistor** is just a branch, not a supernode.
+- If one end of the source is the reference node, it is not a supernode at all: the other node''s voltage is simply known (Case 2).
+- Never write KCL at node 1 alone with the source current treated as zero.
+```
+
+## Dependent sources
+
+A dependent source (Chapter 1) is a source whose value is set by some other voltage or current in the circuit. The method does not change. Two extra moves:
+
+1. While writing KCL, treat the dependent source as if it were an ordinary source of value, say, $4I$.
+2. Then write the **controlling quantity** ($I$ here) in terms of the node voltages, and put it in. This adds no new unknown.
+
+![A current-controlled voltage source 4I, where I is the current in the 2 Ω resistor](fig:ec3-nodal-dep)
+
+```example Nodal with a dependent voltage source
+:::given
+A 12 V source feeds node X through 2 Ω; $I$ is the current in this 2 Ω, flowing towards X. A 1 A source pushes current up into X. From X, a 3 Ω resistor goes to a dependent source $4I$ (+ at top) whose other end is ground (figure above).
+:::find
+$\find{I}$ and $V_X$.
+:::step Write the controlling current through the node voltage
+$I = \dfrac{12 - V_X}{2}$, so $V_X = 12 - 2I$
+:::step The top of the dependent source is at $4I$. Current leaving X through 3 Ω
+$\dfrac{V_X - 4I}{3}$
+:::step KCL at X: current in = current out
+$I + 1 = \dfrac{V_X - 4I}{3}$
+:::step Multiply by 3
+$3I + 3 = V_X - 4I$
+:::step Put in $V_X = 12 - 2I$
+$3I + 3 = 12 - 2I - 4I$
+:::step Collect
+$3I + 6I = 12 - 3$, so $9I = 9$
+:::step Solve
+$I = 1$ A, $\ V_X = 12 - 2\times1 = 10$ V
+:::answer
+$\ans{I = 1\ \text{A}}$, $V_X = 10$ V.
+Check: the 3 Ω carries $(10 - 4)/3 = 2$ A out of X, and $1 + 1 = 2$ A comes in ✓. Forgetting the 1 A source is the usual slip; it gives a wrong $I$.
+```
+
+### Why the matrix is no longer symmetric
+
+Take a dependent **current** source and watch what happens to the "by inspection" pattern.
+
+```example A dependent current source spoils the symmetry
+:::given
+6 A into node 1; 2 Ω from node 1 to ground; 2 Ω between nodes 1 and 2; 4 Ω from node 2 to ground; and a dependent current source of $0.125V_1$ that draws current out of node 2 to ground.
+:::find
+$V_1$, $V_2$, and the matrix form.
+:::step KCL at node 1: 6 A in
+$6 = \dfrac{V_1}{2} + \dfrac{V_1 - V_2}{2}$
+:::step Multiply by 2
+$12 = 2V_1 - V_2$ ... (i)
+:::step KCL at node 2: all leaving, the dependent source included
+$\dfrac{V_2 - V_1}{2} + \dfrac{V_2}{4} + 0.125V_1 = 0$
+:::step Multiply by 8
+$4V_2 - 4V_1 + 2V_2 + V_1 = 0$
+:::step Collect
+$-3V_1 + 6V_2 = 0$, so $V_1 = 2V_2$
+:::step Into (i)
+$12 = 4V_2 - V_2 = 3V_2$, so $V_2 = 4$ V, $V_1 = 8$ V
+:::step Matrix form (rows before multiplying)
+$\begin{bmatrix}1 & -0.5\\ -0.375 & 0.75\end{bmatrix}\begin{bmatrix}V_1\\V_2\end{bmatrix} = \begin{bmatrix}6\\0\end{bmatrix}$
+:::answer
+$\ans{V_1 = 8\ \text{V},\ V_2 = 4\ \text{V}}$.
+The off-diagonal entries are $-0.5$ and $-0.375$: **not equal**. The $0.125V_1$ term moved into row 2 only. So with dependent sources, write plain KCL (or write the matrix for the resistors and then add the dependent terms by hand).
+Check node 2: in from node 1: $(8 - 4)/2 = 2$ A; out: $4/4 = 1$ A plus the dependent source''s $0.125\times8 = 1$ A ✓.
+```
+
+A typical exam twist asks for the value of a dependent source''s gain that makes some voltage zero. The trick: **put the given condition in first**; the circuit then becomes much simpler.
+
+```example Find the gain that makes a node voltage zero
+:::given
+An 8 V source feeds node $V_x$ through 1 Ω. 2 Ω from $V_x$ to ground; 2 Ω from $V_x$ to node $V_y$; a 1 A source into $V_y$; from $V_y$ a 4 Ω resistor to a dependent source $\beta V_x$ (+ at top) whose other end is ground.
+:::find
+$\find{\beta}$ that makes $V_y = 0$.
+:::step Put $V_y = 0$ first. KCL at $V_x$: current in through 1 Ω = currents out through the two 2 Ω
+$\dfrac{8 - V_x}{1} = \dfrac{V_x}{2} + \dfrac{V_x - 0}{2}$
+:::step The right side is $V_x/2 + V_x/2$
+$8 - V_x = V_x$
+:::step Solve
+$V_x = 4$ V
+:::step Current into $V_y$ from the 2 Ω: $(4 - 0)/2$; plus the 1 A source
+$2 + 1 = 3$ A
+:::step All of it must leave through the 4 Ω to the dependent source
+$\dfrac{0 - \beta V_x}{4} = 3$
+:::step Put $V_x = 4$
+$\dfrac{-4\beta}{4} = 3$, so $-\beta = 3$
+:::answer
+$\ans{\beta = -3}$.
+Sense check: to pull 3 A **out** of a node at 0 V, the far end of the 4 Ω must sit **below** zero: $\beta V_x = -12$ V ✓. A sign slip gives $+3$, the usual wrong option.
+```
+
+## Doing it fast without a calculator
+
+- **Clear fractions first.** Multiply each node equation by the LCM of its resistances before collecting terms. (Example 1: multiply by 4.)
+- **Look for free unknowns.** Every voltage source tied to the reference fixes a node voltage. Every supernode saves an equation.
+- **Use Cramer''s rule for two unknowns.** $V_1 = (I_1G_{22} - G_{12}I_2)/\Delta$ with $\Delta = G_{11}G_{22} - G_{12}^2$.
+- **Check with one KCL** at a node you did not use, or with power balance.
 
 ```remember
-- Dependent sources: write the source in terms of the unknowns, then proceed normally (one extra relation).
-- Nodal suits circuits with many parallel branches and current sources; mesh suits series loops with voltage sources.
-- Calculator-free tip: multiply each equation by the LCM of the resistances first.
+- Nodal analysis: unknowns are the $N - 1$ node voltages; write KCL only; KVL is automatic.
+- Current leaving node $k$ through $R$ to node $j$: $(V_k - V_j)/R$.
+- By inspection: $G_{kk}$ = sum of conductances at node $k$; $G_{kj} = -$(conductance between $k$ and $j$); $I_k$ = source current entering node $k$. Symmetric only without dependent sources.
+- Voltage source to reference: node voltage known, one equation fewer.
+- Voltage source between two non-reference nodes: supernode = KCL round both nodes + $V_a - V_b = V_s$.
+- Dependent source: write it like a normal source, then express its controlling variable in node voltages.
+- Nodal suits circuits with many parallel branches and current sources.
 ```
 
 ## How the exam asks it
 
 ```remember
-- Nodal: $N - 1$ equations; a voltage source to reference fixes a node voltage.
-- Mesh: $B - N + 1$ equations (planar only); a current source on the outer edge fixes a mesh current.
-- A source between two non-reference nodes: use a supernode (KCL round both).
+- "Number of nodal equations": $(N - 1)$ minus the number of voltage sources (each, to ground or as a supernode, removes one).
+- "Find a node voltage or a current" with one or two non-reference nodes: write KCL, clear fractions, solve.
+- "Value of a dependent-source gain for a given condition": put the condition in first.
+- "Current through a voltage source": find the node voltages first, then KCL at one end of the source.
 ```
 
-**Typical GATE-style question:** A planar circuit has 5 nodes and 8 branches. Mesh analysis needs (A) 3 equations (B) 4 equations (C) 5 equations (D) 8 equations. Answer: (B), $8 - 5 + 1$.
+**Typical GATE-style question:** A circuit has 5 nodes (one of them the reference). One voltage source joins a node to the reference and another joins two non-reference nodes. The number of independent nodal equations needed is (A) 4 (B) 3 (C) 2 (D) 1. Answer: (C), $4 - 2 = 2$.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec3-nodal') AND cs.slug = 'main'), 'ec3-nodal-steps', '<svg width="510" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" viewBox="-52.641999999999996 -149.7 443.47399999999993 177.34"><circle cx="0" cy="-57.6" r="18" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="345.6" cy="-57.6" r="18" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><path d="M 0.0,-0.0 L 0,-39.6 L 0,-39.6 M 0,-75.6 L 0,-75.6 L 0,-115.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 3.600000000000003,-48.6 L -3.6,-48.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 3.857637417314163e-15,-63.0 L 0,-70.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 3.600000000000004,-66.60000000000001 L -3.6,-66.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 7.053965563088755e-15,-115.2 L 46.8,-115.2 L 49.8,-124.2 L 55.8,-106.2 L 61.8,-124.2 L 67.8,-106.2 L 73.8,-124.2 L 79.8,-106.2 L 82.8,-115.2 L 129.6,-115.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 129.6,-115.2 L 129.6,-75.6 L 138.6,-72.6 L 120.6,-66.6 L 138.6,-60.6 L 120.6,-54.6 L 138.6,-48.6 L 120.6,-42.6 L 129.6,-39.6 L 129.6,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 129.6,-115.2 L 176.4,-115.2 L 179.4,-124.2 L 185.4,-106.2 L 191.4,-124.2 L 197.4,-106.2 L 203.4,-124.2 L 209.4,-106.2 L 212.4,-115.2 L 259.2,-115.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 259.2,-115.2 L 259.2,-75.6 L 268.2,-72.6 L 250.2,-66.6 L 268.2,-60.6 L 250.2,-54.6 L 268.2,-48.6 L 250.2,-42.6 L 259.2,-39.6 L 259.2,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 259.2,-115.2 L 302.4,-115.2 L 345.6,-115.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 345.59999999999997,-115.2 L 345.6,-75.6 L 345.6,-75.6 M 345.6,-39.6 L 345.6,-39.6 L 345.6,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 345.59999999999997,-57.6 L 345.6,-48.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 345.6 -64.6 L 348.3 -57.6 L 342.9 -57.6 Z" style="stroke:currentColor;fill:currentColor;stroke-linecap:butt;stroke-linejoin:miter;" /><path d="M 0.0,-0.0 L 172.8,-0 L 345.6,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 194.4,-0.0 L 194.4,14.4 L 185.4,14.4 L 203.4,14.4 M 188.1,18.72 L 200.7,18.72 M 192.6,23.04 L 196.2,23.04" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 55.800000000000004,-86.4 L 84.6,-86.4" style="stroke:#e5484d;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 47 -86.4 L 55.8 -90 L 55.8 -82.8 Z" style="stroke:#e5484d;fill:#e5484d;stroke-linecap:butt;stroke-linejoin:miter;" /><path d="M 100.79999999999998,-77.4 L 100.8,-48.6" style="stroke:#e5484d;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 100.8 -39.8 L 97.2 -48.6 L 104.4 -48.6 Z" style="stroke:#e5484d;fill:#e5484d;stroke-linecap:butt;stroke-linejoin:miter;" /><path d="M 174.60000000000002,-86.4 L 203.4,-86.4" style="stroke:#e5484d;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 212.2 -86.4 L 203.4 -82.8 L 203.4 -90 Z" style="stroke:#e5484d;fill:#e5484d;stroke-linecap:butt;stroke-linejoin:miter;" /><text x="-21.599999999999994" y="-70.6" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="-21.599999999999994" dy="13">10 V</tspan></text><text x="64.8" y="-140.8" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="64.8" dy="13">2 Ω</tspan></text><text x="142.2" y="-70.6" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="142.2" dy="13">4 Ω</tspan></text><text x="194.4" y="-140.8" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="194.4" dy="13">4 Ω</tspan></text><text x="271.79999999999995" y="-70.6" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="271.79999999999995" dy="13">4 Ω</tspan></text><text x="367.2" y="-70.6" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="367.2" dy="13">2 A</tspan></text><text x="133.20000000000002" y="-151.6" dominant-baseline="central" fill="#2f6bff" font-size="13" font-family="sans" text-anchor="middle"><tspan x="133.20000000000002" dy="13">V1</tspan></text><text x="262.8" y="-151.6" dominant-baseline="central" fill="#2f6bff" font-size="13" font-family="sans" text-anchor="middle"><tspan x="262.8" dy="13">V2</tspan></text><text x="306.0" y="1.4000000000000004" dominant-baseline="central" fill="#1f9d55" font-size="13" font-family="sans" text-anchor="middle"><tspan x="306.0" dy="13">reference: 0 V</tspan></text><text x="57.6" y="-88.60000000000001" dominant-baseline="central" fill="#e5484d" font-size="13" font-family="sans" text-anchor="middle"><tspan x="57.6" dy="13">(V1 − 10)/2</tspan></text><text x="88.2" y="-49.0" dominant-baseline="central" fill="#e5484d" font-size="13" font-family="sans" text-anchor="middle"><tspan x="88.2" dy="13">V1/4</tspan></text><text x="198.0" y="-86.8" dominant-baseline="central" fill="#e5484d" font-size="13" font-family="sans" text-anchor="middle"><tspan x="198.0" dy="13">(V1 − V2)/4</tspan></text><circle cx="129.6" cy="-115.2" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="259.2" cy="-115.2" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /></svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec3-nodal') AND cs.slug = 'main'), 'ec3-nodal-3node', '<svg width="485" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" viewBox="-45.23199999999999 -149.7 421.66399999999993 177.34"><circle cx="0" cy="-57.6" r="18" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="331.2" cy="-57.6" r="18" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><path d="M 0.0,-0.0 L 0,-39.6 L 0,-39.6 M 0,-75.6 L 0,-75.6 L 0,-115.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 2.9758917219280684e-15,-48.6 L 0,-57.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0 -64.6 L 2.7 -57.6 L -2.7 -57.6 Z" style="stroke:currentColor;fill:currentColor;stroke-linecap:butt;stroke-linejoin:miter;" /><path d="M 7.053965563088755e-15,-115.2 L 28.8,-115.2 L 57.6,-115.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 57.60000000000001,-115.2 L 57.6,-75.6 L 66.6,-72.6 L 48.6,-66.6 L 66.6,-60.6 L 48.6,-54.6 L 66.6,-48.6 L 48.6,-42.6 L 57.6,-39.6 L 57.6,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 57.6,-115.2 L 93.6,-115.2 L 96.6,-124.2 L 102.6,-106.2 L 108.6,-124.2 L 114.6,-106.2 L 120.6,-124.2 L 126.6,-106.2 L 129.6,-115.2 L 165.6,-115.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 165.6,-115.2 L 165.6,-75.6 L 174.6,-72.6 L 156.6,-66.6 L 174.6,-60.6 L 156.6,-54.6 L 174.6,-48.6 L 156.6,-42.6 L 165.6,-39.6 L 165.6,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 165.6,-115.2 L 201.6,-115.2 L 204.6,-124.2 L 210.6,-106.2 L 216.6,-124.2 L 222.6,-106.2 L 228.6,-124.2 L 234.6,-106.2 L 237.6,-115.2 L 273.6,-115.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 273.59999999999997,-115.2 L 273.6,-75.6 L 282.6,-72.6 L 264.6,-66.6 L 282.6,-60.6 L 264.6,-54.6 L 282.6,-48.6 L 264.6,-42.6 L 273.6,-39.6 L 273.6,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 273.59999999999997,-115.2 L 302.4,-115.2 L 331.2,-115.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 331.2,-115.2 L 331.2,-75.6 L 331.2,-75.6 M 331.2,-39.6 L 331.2,-39.6 L 331.2,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 331.2,-57.6 L 331.2,-48.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 331.2 -64.6 L 333.9 -57.6 L 328.5 -57.6 Z" style="stroke:currentColor;fill:currentColor;stroke-linecap:butt;stroke-linejoin:miter;" /><path d="M 0.0,-0.0 L 165.6,-0 L 331.2,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 219.6,-0.0 L 219.6,14.4 L 210.6,14.4 L 228.6,14.4 M 213.3,18.72 L 225.9,18.72 M 217.8,23.04 L 221.4,23.04" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><text x="-21.599999999999994" y="-70.6" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="-21.599999999999994" dy="13">9 A</tspan></text><text x="70.2" y="-70.6" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="70.2" dy="13">1 Ω</tspan></text><text x="111.60000000000001" y="-140.8" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="111.60000000000001" dy="13">2 Ω</tspan></text><text x="178.2" y="-70.6" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="178.2" dy="13">1 Ω</tspan></text><text x="219.6" y="-140.8" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="219.6" dy="13">2 Ω</tspan></text><text x="286.2" y="-70.6" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="286.2" dy="13">1 Ω</tspan></text><text x="352.79999999999995" y="-70.6" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="352.79999999999995" dy="13">6 A</tspan></text><text x="61.2" y="-151.6" dominant-baseline="central" fill="#2f6bff" font-size="13" font-family="sans" text-anchor="middle"><tspan x="61.2" dy="13">V1</tspan></text><text x="169.2" y="-151.6" dominant-baseline="central" fill="#2f6bff" font-size="13" font-family="sans" text-anchor="middle"><tspan x="169.2" dy="13">V2</tspan></text><text x="277.2" y="-151.6" dominant-baseline="central" fill="#2f6bff" font-size="13" font-family="sans" text-anchor="middle"><tspan x="277.2" dy="13">V3</tspan></text><circle cx="57.6" cy="-115.2" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="165.6" cy="-115.2" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="273.6" cy="-115.2" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /></svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec3-nodal') AND cs.slug = 'main'), 'ec3-supernode', '<svg width="320" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" viewBox="-45.23199999999999 -182.10000000000002 278.04799999999994 209.74"><circle cx="0" cy="-57.6" r="18" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><path d="M 0.0,-0.0 L 0,-39.6 L 0,-39.6 M 0,-75.6 L 0,-75.6 L 0,-115.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 2.9758917219280684e-15,-48.6 L 0,-57.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0 -64.6 L 2.7 -57.6 L -2.7 -57.6 Z" style="stroke:currentColor;fill:currentColor;stroke-linecap:butt;stroke-linejoin:miter;" /><path d="M 7.053965563088755e-15,-115.2 L 32.4,-115.2 L 64.8,-115.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 64.80000000000001,-115.2 L 64.8,-75.6 L 73.8,-72.6 L 55.8,-66.6 L 73.8,-60.6 L 55.8,-54.6 L 73.8,-48.6 L 55.8,-42.6 L 64.8,-39.6 L 64.8,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 64.8,-115.2 L 81,-115.2 L 97.2,-115.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 97.2,-115.2 L 126.225,-115.2 M 132.975,-115.2 L 162,-115.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 126.22500000000001,-128.70000000000002 L 126.225,-101.7" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 132.975,-121.95 L 132.975,-108.45" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 162.0,-115.2 L 178.2,-115.2 L 194.4,-115.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 194.4,-115.2 L 194.4,-75.6 L 203.4,-72.6 L 185.4,-66.6 L 203.4,-60.6 L 185.4,-54.6 L 203.4,-48.6 L 185.4,-42.6 L 194.4,-39.6 L 194.4,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,-0.0 L 97.2,-0 L 194.4,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 129.6,-0.0 L 129.6,14.4 L 120.6,14.4 L 138.6,14.4 M 123.3,18.72 L 135.9,18.72 M 127.8,23.04 L 131.4,23.04" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 39.6,-79.2 L 131.4,-79.2 L 223.2,-79.2" style="stroke:#d9822b;fill:none;stroke-width:1.8;stroke-dasharray:7.4,3.2;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 223.20000000000002,-79.2 L 223.2,-120.6 L 223.2,-162" style="stroke:#d9822b;fill:none;stroke-width:1.8;stroke-dasharray:7.4,3.2;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 223.20000000000002,-162.0 L 131.4,-162 L 39.6,-162" style="stroke:#d9822b;fill:none;stroke-width:1.8;stroke-dasharray:7.4,3.2;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 39.6,-162.0 L 39.6,-120.6 L 39.6,-79.2" style="stroke:#d9822b;fill:none;stroke-width:1.8;stroke-dasharray:7.4,3.2;stroke-linecap:round;stroke-linejoin:round;" /><text x="-21.599999999999994" y="-70.6" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="-21.599999999999994" dy="13">6 A</tspan></text><text x="77.39999999999999" y="-70.6" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="77.39999999999999" dy="13">2 Ω</tspan></text><text x="207.0" y="-70.6" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="207.0" dy="13">2 Ω</tspan></text><text x="118.80000000000001" y="-146.20000000000002" dominant-baseline="central" fill="#e5484d" font-size="13" font-family="sans" text-anchor="middle"><tspan x="118.80000000000001" dy="13">+</tspan></text><text x="147.6" y="-146.20000000000002" dominant-baseline="central" fill="#e5484d" font-size="13" font-family="sans" text-anchor="middle"><tspan x="147.6" dy="13">−</tspan></text><text x="133.20000000000002" y="-164.2" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="133.20000000000002" dy="13">4 V</tspan></text><text x="133.20000000000002" y="-112.0" dominant-baseline="central" fill="#e5484d" font-size="13" font-family="sans" text-anchor="middle"><tspan x="133.20000000000002" dy="13">i = ?</tspan></text><text x="55.800000000000004" y="-151.6" dominant-baseline="central" fill="#2f6bff" font-size="13" font-family="sans" text-anchor="middle"><tspan x="55.800000000000004" dy="13">V1</tspan></text><text x="210.6" y="-151.6" dominant-baseline="central" fill="#2f6bff" font-size="13" font-family="sans" text-anchor="middle"><tspan x="210.6" dy="13">V2</tspan></text><text x="133.20000000000002" y="-184.0" dominant-baseline="central" fill="#d9822b" font-size="13" font-family="sans" text-anchor="middle"><tspan x="133.20000000000002" dy="13">supernode (closed surface)</tspan></text><circle cx="64.8" cy="-115.2" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="194.4" cy="-115.2" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /></svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec3-nodal') AND cs.slug = 'main'), 'ec3-nodal-dep', '<svg width="385" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" viewBox="-52.641999999999996 -149.7 334.952 177.34"><circle cx="0" cy="-57.6" r="18" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="122.4" cy="-57.6" r="18" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><path d="M 0.0,-0.0 L 0,-39.6 L 0,-39.6 M 0,-75.6 L 0,-75.6 L 0,-115.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 3.600000000000003,-48.6 L -3.6,-48.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 3.857637417314163e-15,-63.0 L 0,-70.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 3.600000000000004,-66.60000000000001 L -3.6,-66.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 7.053965563088755e-15,-115.2 L 43.2,-115.2 L 46.2,-124.2 L 52.2,-106.2 L 58.2,-124.2 L 64.2,-106.2 L 70.2,-124.2 L 76.2,-106.2 L 79.2,-115.2 L 122.4,-115.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 41.40000000000001,-86.4 L 70.2,-86.4" style="stroke:#e5484d;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 79 -86.4 L 70.2 -82.8 L 70.2 -90 Z" style="stroke:#e5484d;fill:#e5484d;stroke-linecap:butt;stroke-linejoin:miter;" /><path d="M 122.4,-115.2 L 122.4,-75.6 L 122.4,-75.6 M 122.4,-39.6 L 122.4,-39.6 L 122.4,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 122.39999999999999,-57.6 L 122.4,-48.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 122.4 -64.6 L 125.1 -57.6 L 119.7 -57.6 Z" style="stroke:currentColor;fill:currentColor;stroke-linecap:butt;stroke-linejoin:miter;" /><path d="M 122.39999999999999,-115.2 L 165.6,-115.2 L 168.6,-124.2 L 174.6,-106.2 L 180.6,-124.2 L 186.6,-106.2 L 192.6,-124.2 L 198.6,-106.2 L 201.6,-115.2 L 244.8,-115.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 244.8,-115.2 L 244.8,-75.6 M 244.8,-39.6 L 226.8,-57.6 L 244.8,-75.6 L 262.8,-57.6 L 244.8,-39.6 L 244.8,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 248.4,-48.6 L 241.2,-48.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 244.8,-70.2 L 244.8,-63" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 248.4,-66.60000000000001 L 241.2,-66.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0.0,-0.0 L 122.4,-0 L 244.8,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 61.199999999999996,-0.0 L 61.2,14.4 L 52.2,14.4 L 70.2,14.4 M 54.9,18.72 L 67.5,18.72 M 59.4,23.04 L 63,23.04" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><text x="-21.599999999999994" y="-70.6" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="-21.599999999999994" dy="13">12 V</tspan></text><text x="61.20000000000002" y="-140.8" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="61.20000000000002" dy="13">2 Ω</tspan></text><text x="91.80000000000001" y="-104.80000000000001" dominant-baseline="central" fill="#e5484d" font-size="13" font-family="sans" text-anchor="middle"><tspan x="91.80000000000001" dy="13">I</tspan></text><text x="144.0" y="-70.6" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="144.0" dy="13">1 A</tspan></text><text x="183.6" y="-140.8" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="183.6" dy="13">3 Ω</tspan></text><text x="266.40000000000003" y="-70.6" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="266.40000000000003" dy="13">4I</tspan></text><text x="126.0" y="-151.6" dominant-baseline="central" fill="#2f6bff" font-size="13" font-family="sans" text-anchor="middle"><tspan x="126.0" dy="13">X</tspan></text><circle cx="122.4" cy="-115.2" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /></svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec3-mesh'), 1, 'Mesh analysis', '## Why we choose mesh currents as the unknowns
+
+Nodal analysis (lesson 2) made the node voltages the unknowns and wrote KCL. Mesh analysis does the opposite: it makes **currents** the unknowns and writes **KVL**. Each idea is the mirror image of the other, and it pays to see why both work.
+
+Look at a flat (planar) circuit drawing. It is made of **windows**, the small closed openings with no wire inside them. Each window is a **mesh**. Now imagine that each window has its own **conveyor belt** running round its edge, always clockwise. The speed of the belt is the **mesh current**.
+
+- A branch on the **outer edge** belongs to only one window, so only one belt runs through it. Its current **is** that mesh current.
+- A branch **shared** by two windows has two belts running through it, in **opposite** directions (both are clockwise in their own window, so in the shared branch one goes down while the other goes up). The real current is the **difference** of the two mesh currents.
+
+![Two meshes with clockwise mesh currents I1 and I2; the shared 3 Ω carries the difference I1 − I2](fig:ec3-mesh-belts)
+
+Two pleasant surprises come with this choice, just as in nodal analysis.
+
+**1. KCL takes care of itself.** At any node, each mesh current that comes in along one branch goes out along another branch of the same window. Every belt that enters a junction also leaves it. So every KCL equation is satisfied automatically, whatever the mesh currents are.
+
+**2. Only B − N + 1 equations are needed.** Only KVL is left to write. From lesson 1, a planar circuit has exactly $B - N + 1$ meshes, and that is also the number of independent KVL equations. One unknown per mesh, one equation per mesh.
+
+```definition
+- **Mesh:** a loop of a planar circuit with no other branch inside it (a "window" of the drawing).
+- **Mesh current** $I_k$ (ampere): an imaginary current flowing round the edge of mesh $k$, taken **clockwise** for every mesh.
+- **Branch current:** on an outer branch, the mesh current itself; on a branch shared by meshes $j$ and $k$, the **difference** $I_j - I_k$ (in the direction of $I_j$).
+- **Mesh analysis:** take the $B - N + 1$ mesh currents as unknowns and write **KVL** round each mesh. It works only for **planar** circuits.
+```
+
+## Writing KVL round a mesh, step by step
+
+Walk round mesh $k$ in the direction of its own current $I_k$ (clockwise). Use the walking rule of Chapter 2: **sum of voltage drops = sum of voltage rises**.
+
+- **A resistor on the edge of mesh $k$ only:** its current, in your walking direction, is $I_k$, so the drop is $R\,I_k$.
+- **A resistor shared with mesh $j$:** in your walking direction its current is $I_k - I_j$ (your belt forward, the neighbour''s belt backward). The drop is $R(I_k - I_j)$.
+- **A voltage source:** walking from its − to its + terminal is a **rise** (put it on the rise side); from + to − is a drop.
+
+```formula
+**Mesh analysis, the steps**
+1. Check the circuit is planar. Mark a clockwise current $I_1, I_2, \dots$ in every window.
+2. Round each mesh $k$: $\displaystyle\sum R_{\text{own}}\,I_k + \sum R_{\text{shared}}(I_k - I_j) = \sum(\text{source rises met while walking with } I_k)$
+3. Solve the $B - N + 1$ equations. A shared branch carries the difference of its two mesh currents.
+```
+
+```example Two meshes
+:::given
+Mesh 1: a 10 V source (+ at top), 2 Ω, and the shared 3 Ω. Mesh 2: the shared 3 Ω and 6 Ω (figure above).
+:::find
+The mesh currents $\find{I_1}$ and $\find{I_2}$.
+:::step Mesh 1: walking clockwise, up through the source (− to +) is a rise of 10 V; drops in 2 Ω and in the shared 3 Ω
+$10 = 2I_1 + 3(I_1 - I_2)$
+:::step Open the bracket
+$10 = 2I_1 + 3I_1 - 3I_2$
+:::step Collect
+$5I_1 - 3I_2 = 10$ ... (i)
+:::step Mesh 2: no source; drops in the shared 3 Ω and in 6 Ω
+$0 = 3(I_2 - I_1) + 6I_2$
+:::step Collect
+$-3I_1 + 9I_2 = 0$, so $I_1 = 3I_2$
+:::step Put into (i)
+$5\times3I_2 - 3I_2 = 10$
+:::step Collect
+$15I_2 - 3I_2 = 12I_2 = 10$
+:::step Solve
+$I_2 = 10/12 = 0.833$ A
+:::step Then
+$I_1 = 3\times0.833 = 2.5$ A
+:::answer
+$\ans{I_1 = 2.5\ \text{A}}$, $\ans{I_2 = 0.833\ \text{A}}$. The 3 Ω carries $I_1 - I_2 = 1.667$ A downwards.
+Check by reduction: the source sees $2 + (3\parallel6) = 2 + 2 = 4$ Ω, so $10/4 = 2.5$ A ✓. Also $3\times1.667 = 5$ V $= 6\times0.833$ ✓ (the 3 Ω and 6 Ω are in parallel).
+```
+
+## The "by inspection" method: the resistance matrix
+
+Collect the terms of the mesh equation just as we did for nodes. Round mesh $k$:
+
+- every resistor on mesh $k$, shared or not, multiplies $I_k$ (with +);
+- every resistor shared with mesh $j$ also multiplies $I_j$ (with −, because the neighbour''s clockwise current runs backwards through it).
+
+So each equation has the shape
+
+$$\big(\text{sum of all } R \text{ round mesh } k\big)I_k \;-\; \big(R \text{ shared with mesh } j\big)I_j \;-\;\dots \;=\; \text{source rises in mesh } k$$
+
+```formula
+**Mesh equations by inspection** (all mesh currents clockwise, independent sources only):
+- $R_{kk}$ (**self-resistance**) $=$ sum of **all** resistances round mesh $k$. Always positive.
+- $R_{kj}$ (**mutual resistance**) $= -$(resistance **shared** by meshes $k$ and $j$). Zero if they share nothing.
+- $V_k$ $=$ algebraic sum of source voltages round mesh $k$: $+$ if the source pushes **with** $I_k$ (you walk from − to +), $-$ if against.
+$$[R][I] = [V], \qquad R_{kj} = R_{jk}\ \text{(symmetric)}$$
+```
+
+**Why symmetric?** The resistor shared by meshes $k$ and $j$ shows up as $-R$ times $I_j$ in mesh $k$''s equation and as $-R$ times $I_k$ in mesh $j$''s equation: the same number. As with nodes, a **dependent** source breaks this.
+
+For the two-mesh example: $R_{11} = 2 + 3 = 5$, $R_{22} = 3 + 6 = 9$, $R_{12} = -3$, $V_1 = 10$, $V_2 = 0$. That is $5I_1 - 3I_2 = 10$ and $-3I_1 + 9I_2 = 0$, exactly what we wrote by walking ✓.
+
+![Three meshes: the 12 V source helps I1; the 2 V source (+ at the bottom of the right branch) helps I3](fig:ec3-mesh-3)
+
+```example Three meshes by inspection
+:::given
+Mesh 1: 12 V (+ at top) on the left, 2 Ω on top, shared 2 Ω with mesh 2. Mesh 2: 1 Ω on top, shared 2 Ω with mesh 3. Mesh 3: right branch with 4 Ω and a 2 V source whose + is at the bottom (figure above).
+:::find
+$I_1$, $I_2$, $I_3$.
+:::step Self-resistances: mesh 1 (2 + 2), mesh 2 (2 + 1 + 2), mesh 3 (2 + 4)
+$R_{11} = 4,\ R_{22} = 5,\ R_{33} = 6$ Ω
+:::step Mutual: meshes 1-2 share 2 Ω, meshes 2-3 share 2 Ω, meshes 1-3 share nothing
+$R_{12} = R_{23} = -2,\ R_{13} = 0$
+:::step Sources: walking clockwise in mesh 1, up through the 12 V from − to +
+$V_1 = +12$
+:::step In mesh 3, walking clockwise goes **down** the right branch, from the 2 V source''s − (top) to its + (bottom): a rise
+$V_3 = +2$, and $V_2 = 0$
+:::step Write the rows
+$4I_1 - 2I_2 = 12;\quad -2I_1 + 5I_2 - 2I_3 = 0;\quad -2I_2 + 6I_3 = 2$
+:::step Halve rows 1 and 3
+$2I_1 - I_2 = 6;\quad -I_2 + 3I_3 = 1$
+:::step From these
+$I_1 = \dfrac{6 + I_2}{2},\quad I_3 = \dfrac{1 + I_2}{3}$
+:::step Put both into row 2
+$-(6 + I_2) + 5I_2 - \dfrac{2(1 + I_2)}{3} = 0$
+:::step Multiply by 3
+$-18 - 3I_2 + 15I_2 - 2 - 2I_2 = 0$
+:::step Collect
+$10I_2 = 20$, so $I_2 = 2$ A
+:::step Back-substitute
+$I_1 = 8/2 = 4$ A, $\quad I_3 = 3/3 = 1$ A
+:::answer
+$\ans{I_1 = 4\ \text{A},\ I_2 = 2\ \text{A},\ I_3 = 1\ \text{A}}$.
+Check mesh 1 by walking: drops $2\times4 = 8$ V and $2\times(4 - 2) = 4$ V; $8 + 4 = 12$ V = the source ✓.
+Check mesh 3: shared 2 Ω carries $I_3 - I_2 = -1$ A, a drop of $-2$ V; 4 Ω drops $4$ V; total $2$ V = the source rise ✓.
+```
+
+## Current sources in mesh analysis
+
+A voltage source fits mesh analysis perfectly: its voltage goes straight into KVL. A current source is awkward, because it fixes a **current**, and the **voltage across** an ideal current source can be anything the rest of the circuit demands (Chapter 1). This is the exact mirror of the voltage-source problem in nodal analysis. Again there are cases.
+
+**Case 1: a current source on an outer branch (in one mesh only).** Only one belt runs through it, so that mesh current is **known**: $I_k = \pm I_s$ (+ if the source arrow points the same way as the clockwise $I_k$). One unknown is gone. Do **not** write KVL for that mesh (it would bring in the unknown voltage of the source).
+
+```example A mesh current fixed by a source
+:::given
+The two-mesh circuit of the first figure, but the 6 Ω on the right is replaced by a 1 A current source pointing **down** (the same way as the clockwise $I_2$ on that side).
+:::find
+$I_1$.
+:::step Mesh 2 has the source on its outer edge
+$I_2 = 1$ A (no equation needed)
+:::step KVL round mesh 1
+$10 = 2I_1 + 3(I_1 - 1)$
+:::step Open and collect
+$10 = 5I_1 - 3$
+:::step Solve
+$5I_1 = 13$, so $I_1 = 2.6$ A
+:::answer
+$\ans{I_1 = 2.6\ \text{A}}$, from **one** equation. The shared 3 Ω carries $2.6 - 1 = 1.6$ A.
+```
+
+**Case 2: a current source shared by two meshes.** This needs the mirror of the supernode: the **supermesh**.
+
+## The supermesh: why and how
+
+In the circuit below, a 2 A source sits in the branch shared by meshes 1 and 2. Try writing KVL round mesh 1: you must include the voltage across the current source, call it $v$, and $v$ is a **new unknown**. KVL round mesh 2 contains the same $v$.
+
+![A current source shared by two meshes; the supermesh is the outer loop that goes round both meshes and leaves out the source''s branch](fig:ec3-supermesh)
+
+**The trick.** Walking clockwise, mesh 1 goes **down** through the shared branch and mesh 2 goes **up** through it. So $v$ appears in the two equations with **opposite signs**. **Add** the two KVL equations and $v$ cancels. What is left is KVL round the **outer** loop, the path round both meshes that never passes through the current source. That big loop is the **supermesh**.
+
+So we need two equations for the two unknowns:
+1. **KVL round the supermesh** (the outer boundary of both meshes, with each mesh current used in its own part of the path).
+2. **The source equation:** the current source fixes the **difference** of the two mesh currents in its branch.
+
+Think of two roundabouts that share one stretch of road, with a traffic officer on that stretch who lets through exactly 2 cars a minute. You do not know how hard the officer is working (the voltage $v$), but you do know the difference of the two flows on that stretch, and the outer ring road still has to obey the usual rule.
+
+```formula
+**Supermesh** (current source $I_s$ shared by meshes $a$ and $b$):
+1. KVL round the outer loop of meshes $a$ and $b$, leaving out the source''s branch.
+2. Constraint: (mesh current along the source arrow) $-$ (the other mesh current) $= I_s$.
+The source voltage does not appear. Each current source removes one KVL equation.
+```
+
+```example A supermesh
+:::given
+Mesh 1: 20 V (+ at top) on the left and 2 Ω on top. The shared middle branch is a 2 A source pointing **up**. Mesh 2: 3 Ω on top and 1 Ω on the right (figure above).
+:::find
+$I_1$, $I_2$ and the voltage $v$ across the current source.
+:::step In the middle branch, clockwise $I_2$ goes up and clockwise $I_1$ goes down. The source pushes 2 A up
+$I_2 - I_1 = 2$
+:::step KVL round the outside: up through the 20 V (a rise), drops in 2 Ω (carrying $I_1$), 3 Ω and 1 Ω (carrying $I_2$)
+$20 = 2I_1 + 3I_2 + 1\times I_2$
+:::step Collect
+$20 = 2I_1 + 4I_2$
+:::step Put in $I_2 = I_1 + 2$
+$20 = 2I_1 + 4I_1 + 8$
+:::step Collect
+$6I_1 = 12$, so $I_1 = 2$ A
+:::step Then
+$I_2 = 2 + 2 = 4$ A
+:::step Now $v$ (top of the source relative to bottom), from the right-hand path: 3 Ω and 1 Ω carry 4 A
+$v = (3 + 1)\times4 = 16$ V
+:::answer
+$\ans{I_1 = 2\ \text{A},\ I_2 = 4\ \text{A}}$, $v = 16$ V.
+Check from the left-hand path: $20 - 2\times2 = 16$ V ✓ (both paths from the bottom wire to the top of the source must give the same voltage).
+```
+
+```watchout
+- In a supermesh, write KVL round the **outer** loop only. Do not also write the separate KVL of mesh 1 or mesh 2 (each contains the unknown $v$).
+- An element **in series** with the current source (inside the shared branch) does not appear in the supermesh KVL: the loop never passes through that branch.
+- Get the constraint''s sign from the picture: which mesh current runs **along** the source arrow in that branch?
+```
+
+## Dependent sources
+
+The two moves are the same as in nodal analysis: treat the dependent source like an ordinary one while writing KVL, then write its controlling quantity in terms of the mesh currents.
+
+![A dependent voltage source 2Ix, where Ix is the current down the shared 2 Ω](fig:ec3-mesh-dep)
+
+```example Mesh with a dependent voltage source
+:::given
+Mesh 1: 12 V (+ at top) and 2 Ω on top. Shared: 2 Ω, with $I_x$ its current downwards. Mesh 2: 1 Ω on top and, on the right, a dependent source $2I_x$ with its **+ at the bottom** (figure above).
+:::find
+$I_1$, $I_2$ and $I_x$.
+:::step The controlling current in mesh currents: down the shared branch, $I_1$ goes down and $I_2$ goes up
+$I_x = I_1 - I_2$
+:::step Mesh 1
+$12 = 2I_1 + 2(I_1 - I_2)$
+:::step Collect and halve
+$4I_1 - 2I_2 = 12$, so $2I_1 - I_2 = 6$ ... (i)
+:::step Mesh 2, walking clockwise: drop in 1 Ω, then down the right branch from − to + of the dependent source (a rise of $2I_x$), then up the shared 2 Ω
+$1\times I_2 + 2(I_2 - I_1) = 2I_x$
+:::step Put in $I_x = I_1 - I_2$
+$I_2 + 2I_2 - 2I_1 = 2I_1 - 2I_2$
+:::step Collect all terms on the left
+$5I_2 - 4I_1 = 0$, so $I_2 = 0.8I_1$
+:::step Into (i)
+$2I_1 - 0.8I_1 = 1.2I_1 = 6$
+:::step Solve
+$I_1 = 5$ A, $\ I_2 = 0.8\times5 = 4$ A
+:::step The controlling current
+$I_x = 5 - 4 = 1$ A, so the dependent source is $2$ V
+:::answer
+$\ans{I_1 = 5\ \text{A},\ I_2 = 4\ \text{A},\ I_x = 1\ \text{A}}$.
+Check mesh 2: drops $1\times4 + 2\times(4 - 5) = 4 - 2 = 2$ V = rise of the 2 V dependent source ✓.
+In matrix form the rows are $4I_1 - 2I_2 = 12$ and $-4I_1 + 5I_2 = 0$: the off-diagonal entries $-2$ and $-4$ are **not equal**, because the dependent source added $-2I_1$ and $+2I_2$ to row 2 only.
+```
+
+## Nodal or mesh? Count the equations first
+
+Both methods give the same answers; the only question is **which is less work**. From lesson 1, and from what sources do in each method:
+
+```formula
+$$\text{Nodal equations} = (N - 1) - (\text{number of voltage sources})$$
+$$\text{Mesh equations} = (B - N + 1) - (\text{number of current sources})$$
+Count every element, sources included, as a branch. Each voltage source fixes a node voltage or forms a supernode; each current source fixes a mesh current or forms a supermesh. Pick the smaller count.
+```
+
+![Three resistors in parallel after R1: nodal needs one equation, mesh needs three](fig:ec3-choose)
+
+In the circuit above, $N = 3$ (the top-left corner, the top wire, the bottom wire) and $B = 5$ (V, R1, R2, R3, R4). Nodal: $3 - 1 - 1 = 1$ equation, for $V_A$, because the top-left node is fixed by the source. Mesh: $5 - 3 + 1 = 3$ equations. Nodal wins by far.
+
+```example The two-mesh circuit by nodal analysis
+:::given
+The first circuit of this lesson: 10 V, 2 Ω, then 3 Ω and 6 Ω in parallel.
+:::find
+$I_1$ and $I_2$ again, by nodal analysis, and compare the work.
+:::step Count: $N = 3$ (the source top, the middle top node, the bottom), $B = 4$, one voltage source
+nodal: $3 - 1 - 1 = 1$ equation; mesh: $4 - 3 + 1 = 2$ equations
+:::step KCL at the middle top node, voltage $V$, all leaving
+$\dfrac{V - 10}{2} + \dfrac{V}{3} + \dfrac{V}{6} = 0$
+:::step Multiply by 6
+$3V - 30 + 2V + V = 0$
+:::step Collect
+$6V = 30$, so $V = 5$ V
+:::step Mesh currents from the node voltage: $I_1$ flows in the 2 Ω, $I_2$ in the 6 Ω
+$I_1 = \dfrac{10 - 5}{2} = 2.5$ A, $\quad I_2 = \dfrac{5}{6} = 0.833$ A
+:::answer
+The same $\ans{2.5\ \text{A}}$ and $\ans{0.833\ \text{A}}$, with one equation instead of two. Counting first saved half the work.
+```
+
+```example Choosing by counting
+:::given
+A planar circuit has $N = 6$ nodes and $B = 10$ branches, including 2 voltage sources and 1 current source.
+:::find
+How many equations each method needs, and which to use.
+:::step Nodal
+$(6 - 1) - 2 = 5 - 2 = 3$
+:::step Mesh
+$(10 - 6 + 1) - 1 = 5 - 1 = 4$
+:::answer
+Nodal needs $\ans{3}$, mesh needs $\ans{4}$: choose **nodal**.
+```
+
+Some rules of thumb that follow from the counting:
+
+- **Many parallel branches, many current sources, or a non-planar circuit:** nodal.
+- **Long series loops with voltage sources:** mesh.
+- **Asked for a node voltage:** nodal gives it directly. **Asked for a current in a series loop:** mesh gives it directly.
+
+## The two methods are mirror images
+
+Every idea of nodal analysis has a twin in mesh analysis. This pairing is called **duality**. Learn one column and you have learnt the other.
+
+```remember
+| Nodal analysis | Mesh analysis |
+|---|---|
+| Unknowns: node voltages | Unknowns: mesh currents |
+| Writes KCL; KVL is automatic | Writes KVL; KCL is automatic |
+| $N - 1$ equations | $B - N + 1$ equations (planar only) |
+| Conductance matrix: $G_{kk}$ = sum at node, $G_{kj} = -$shared | Resistance matrix: $R_{kk}$ = sum round mesh, $R_{kj} = -$shared |
+| Current source: fits directly | Voltage source: fits directly |
+| Voltage source to reference: node voltage known | Current source on outer edge: mesh current known |
+| Voltage source between two nodes: **supernode** | Current source between two meshes: **supermesh** |
+| Unknown current through the voltage source cancels | Unknown voltage across the current source cancels |
+```
+
+```remember
+- Mesh currents are clockwise; a shared branch carries the difference.
+- Self-resistance = sum round the mesh; mutual resistance = $-$(shared resistance); symmetric without dependent sources.
+- Source term: $+V$ if walking from − to + along the mesh current.
+- Current source on an outer branch fixes that mesh current; shared current source: supermesh = KVL round the outer loop + constraint on the difference of the two mesh currents.
+- Dependent source: write as a normal source, then express its controlling variable in mesh currents.
+- Nodal equations $= (N - 1) - $ voltage sources; mesh equations $= (B - N + 1) - $ current sources. Choose the smaller.
+- Calculator-free: multiply each equation by the LCM first; use Cramer''s rule for two unknowns.
+```
+
+```watchout
+- Mesh analysis works only for **planar** circuits. For a non-planar one, use nodal analysis (or fundamental loops from a tree, lesson 1).
+- A mesh current is not always a real branch current: on a shared branch the real current is the difference.
+- With a current source in a mesh, never write KVL through it without including its unknown voltage; use the known mesh current or a supermesh.
+```
+
+## How the exam asks it
+
+```remember
+- "Number of mesh equations": $B - N + 1$ for a planar circuit, minus one for each current source.
+- "Find a current" in a two- or three-window circuit: clockwise mesh currents, KVL by inspection, solve.
+- "Current source shared by two meshes": supermesh; the constraint is the difference of the mesh currents.
+- "Which method needs fewer equations?": count both, sources included.
+```
+
+**Typical GATE-style question:** A planar circuit has 5 nodes and 8 branches. Mesh analysis needs (A) 3 equations (B) 4 equations (C) 5 equations (D) 8 equations. Answer: (B), $8 - 5 + 1 = 4$.
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec3-mesh') AND cs.slug = 'main'), 'ec3-mesh-belts', '<svg width="452" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" viewBox="-52.641999999999996 -145.40000000000003 393.45799999999997 181.70000000000002"><circle cx="0" cy="-57.6" r="18" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><path d="M 101.05 -38.43 a 29.7 20.7 0 1 1 0 -29.34" style="stroke:#2f6bff;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><path d="M 106.014 -62.833 L 99.148 -65.857 L 102.957 -69.685 Z" style="stroke:#2f6bff;fill:#2f6bff;stroke-linecap:butt;stroke-linejoin:miter;" /><path d="M 251.59 -40.24 a 34.2 25.2 0 1 1 0 -34.72" style="stroke:#1f9d55;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><path d="M 256.413 -69.885 L 249.634 -73.099 L 253.549 -76.819 Z" style="stroke:#1f9d55;fill:#1f9d55;stroke-linecap:butt;stroke-linejoin:miter;" /><path d="M 0.0,-0.0 L 0,-39.6 L 0,-39.6 M 0,-75.6 L 0,-75.6 L 0,-115.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 3.600000000000003,-48.6 L -3.6,-48.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 3.857637417314163e-15,-63.0 L 0,-70.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 3.600000000000004,-66.60000000000001 L -3.6,-66.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 7.053965563088755e-15,-115.2 L 57.6,-115.2 L 60.6,-124.2 L 66.6,-106.2 L 72.6,-124.2 L 78.6,-106.2 L 84.6,-124.2 L 90.6,-106.2 L 93.6,-115.2 L 151.2,-115.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 151.20000000000002,-115.2 L 151.2,-75.6 L 160.2,-72.6 L 142.2,-66.6 L 160.2,-60.6 L 142.2,-54.6 L 160.2,-48.6 L 142.2,-42.6 L 151.2,-39.6 L 151.2,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 151.2,-0.0 L 75.6,-0 L 0,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 151.20000000000002,-115.2 L 226.8,-115.2 L 302.4,-115.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 302.40000000000003,-115.2 L 302.4,-75.6 L 311.4,-72.6 L 293.4,-66.6 L 311.4,-60.6 L 293.4,-54.6 L 311.4,-48.6 L 293.4,-42.6 L 302.4,-39.6 L 302.4,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 302.40000000000003,-0.0 L 226.8,-0 L 151.2,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><text x="-21.599999999999994" y="-70.6" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="-21.599999999999994" dy="13">10 V</tspan></text><text x="75.60000000000001" y="-140.8" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="75.60000000000001" dy="13">2 Ω</tspan></text><text x="163.79999999999998" y="-70.6" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="163.79999999999998" dy="13">3 Ω</tspan></text><text x="315.0" y="-70.6" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="315.0" dy="13">6 Ω</tspan></text><text x="80.10000000000001" y="-66.10000000000002" dominant-baseline="central" fill="#2f6bff" font-size="13" font-family="sans" text-anchor="middle"><tspan x="80.10000000000001" dy="13">I1</tspan></text><text x="226.8" y="-70.60000000000002" dominant-baseline="central" fill="#1f9d55" font-size="13" font-family="sans" text-anchor="middle"><tspan x="226.8" dy="13">I2</tspan></text><text x="147.60000000000002" y="12.2" dominant-baseline="central" fill="#e5484d" font-size="13" font-family="sans" text-anchor="middle"><tspan x="147.60000000000002" dy="13">the shared 3 Ω carries I1 − I2 (downwards)</tspan></text><circle cx="151.2" cy="-115.2" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="151.2" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /></svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec3-mesh') AND cs.slug = 'main'), 'ec3-mesh-3', '<svg width="634" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" viewBox="-52.641999999999996 -145.40000000000003 551.474 152.70000000000002"><circle cx="0" cy="-57.6" r="18" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="453.6" cy="-28.8" r="18" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><path d="M 101.05 -38.43 a 29.7 20.7 0 1 1 0 -29.34" style="stroke:#2f6bff;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><path d="M 106.014 -62.833 L 99.148 -65.857 L 102.957 -69.685 Z" style="stroke:#2f6bff;fill:#2f6bff;stroke-linecap:butt;stroke-linejoin:miter;" /><path d="M 249.17 -37.44 a 34.2 20.7 0 1 1 0 -31.32" style="stroke:#1f9d55;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><path d="M 254.461 -64.183 L 247.4 -66.718 L 250.931 -70.803 Z" style="stroke:#1f9d55;fill:#1f9d55;stroke-linecap:butt;stroke-linejoin:miter;" /><path d="M 396.41 -41.56 a 29.7 25.2 0 1 1 0 -32.08" style="stroke:#8e4ec6;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><path d="M 400.863 -68.241 L 394.325 -71.921 L 398.489 -75.358 Z" style="stroke:#8e4ec6;fill:#8e4ec6;stroke-linecap:butt;stroke-linejoin:miter;" /><path d="M 0.0,-0.0 L 0,-39.6 L 0,-39.6 M 0,-75.6 L 0,-75.6 L 0,-115.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 3.600000000000003,-48.6 L -3.6,-48.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 3.857637417314163e-15,-63.0 L 0,-70.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 3.600000000000004,-66.60000000000001 L -3.6,-66.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 7.053965563088755e-15,-115.2 L 57.6,-115.2 L 60.6,-124.2 L 66.6,-106.2 L 72.6,-124.2 L 78.6,-106.2 L 84.6,-124.2 L 90.6,-106.2 L 93.6,-115.2 L 151.2,-115.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 151.20000000000002,-115.2 L 151.2,-75.6 L 160.2,-72.6 L 142.2,-66.6 L 160.2,-60.6 L 142.2,-54.6 L 160.2,-48.6 L 142.2,-42.6 L 151.2,-39.6 L 151.2,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 151.2,-0.0 L 75.6,-0 L 0,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 151.20000000000002,-115.2 L 208.8,-115.2 L 211.8,-124.2 L 217.8,-106.2 L 223.8,-124.2 L 229.8,-106.2 L 235.8,-124.2 L 241.8,-106.2 L 244.8,-115.2 L 302.4,-115.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 302.40000000000003,-115.2 L 302.4,-75.6 L 311.4,-72.6 L 293.4,-66.6 L 311.4,-60.6 L 293.4,-54.6 L 311.4,-48.6 L 293.4,-42.6 L 302.4,-39.6 L 302.4,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 302.40000000000003,-0.0 L 226.8,-0 L 151.2,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 302.40000000000003,-115.2 L 378,-115.2 L 453.6,-115.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 453.6,-115.2 L 453.6,-104.4 L 462.6,-101.4 L 444.6,-95.4 L 462.6,-89.4 L 444.6,-83.4 L 462.6,-77.4 L 444.6,-71.4 L 453.6,-68.4 L 453.6,-57.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 453.6,-57.6 L 453.6,-46.8 L 453.6,-46.8 M 453.6,-10.8 L 453.6,-10.8 L 453.6,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 450.00000000000006,-37.800000000000004 L 457.2,-37.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 453.6,-23.400000000000002 L 453.6,-16.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 450.00000000000006,-19.8 L 457.2,-19.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 453.6,-0.0 L 378,-0 L 302.4,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><text x="-21.599999999999994" y="-70.6" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="-21.599999999999994" dy="13">12 V</tspan></text><text x="75.60000000000001" y="-140.8" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="75.60000000000001" dy="13">2 Ω</tspan></text><text x="163.79999999999998" y="-70.6" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="163.79999999999998" dy="13">2 Ω</tspan></text><text x="226.8" y="-140.8" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="226.8" dy="13">1 Ω</tspan></text><text x="315.0" y="-70.6" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="315.0" dy="13">2 Ω</tspan></text><text x="466.20000000000005" y="-99.39999999999999" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="466.20000000000005" dy="13">4 Ω</tspan></text><text x="475.20000000000005" y="-41.8" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="475.20000000000005" dy="13">2 V</tspan></text><text x="80.10000000000001" y="-66.10000000000002" dominant-baseline="central" fill="#2f6bff" font-size="13" font-family="sans" text-anchor="middle"><tspan x="80.10000000000001" dy="13">I1</tspan></text><text x="226.8" y="-66.10000000000002" dominant-baseline="central" fill="#1f9d55" font-size="13" font-family="sans" text-anchor="middle"><tspan x="226.8" dy="13">I2</tspan></text><text x="373.5" y="-70.60000000000002" dominant-baseline="central" fill="#8e4ec6" font-size="13" font-family="sans" text-anchor="middle"><tspan x="373.5" dy="13">I3</tspan></text><circle cx="151.2" cy="-115.2" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="302.4" cy="-115.2" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="151.2" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="302.4" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /></svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec3-mesh') AND cs.slug = 'main'), 'ec3-supermesh', '<svg width="565" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" viewBox="-62.2 -167.7 491.6 193.9"><circle cx="0" cy="-57.6" r="18" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="187.2" cy="-57.6" r="18" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><path d="M 118 -36.02 a 43.2 20.7 0 1 1 0 -34.16" style="stroke:#2f6bff;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><path d="M 123.774 -66.23 L 116.472 -67.955 L 119.522 -72.411 Z" style="stroke:#2f6bff;fill:#2f6bff;stroke-linecap:butt;stroke-linejoin:miter;" /><path d="M 310.43 -35.51 a 47.7 20.7 0 1 1 0 -35.18" style="stroke:#1f9d55;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><path d="M 316.378 -67.007 L 309.006 -68.4 L 311.85 -72.99 Z" style="stroke:#1f9d55;fill:#1f9d55;stroke-linecap:butt;stroke-linejoin:miter;" /><path d="M 0.0,-0.0 L 0,-39.6 L 0,-39.6 M 0,-75.6 L 0,-75.6 L 0,-115.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 3.600000000000003,-48.6 L -3.6,-48.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 3.857637417314163e-15,-63.0 L 0,-70.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 3.600000000000004,-66.60000000000001 L -3.6,-66.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 7.053965563088755e-15,-115.2 L 75.6,-115.2 L 78.6,-124.2 L 84.6,-106.2 L 90.6,-124.2 L 96.6,-106.2 L 102.6,-124.2 L 108.6,-106.2 L 111.6,-115.2 L 187.2,-115.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 187.20000000000002,-115.2 L 187.2,-75.6 L 187.2,-75.6 M 187.2,-39.6 L 187.2,-39.6 L 187.2,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 187.20000000000002,-57.6 L 187.2,-48.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 187.2 -64.6 L 189.9 -57.6 L 184.5 -57.6 Z" style="stroke:currentColor;fill:currentColor;stroke-linecap:butt;stroke-linejoin:miter;" /><path d="M 187.2,-0.0 L 93.6,-0 L 0,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 187.20000000000002,-115.2 L 262.8,-115.2 L 265.8,-124.2 L 271.8,-106.2 L 277.8,-124.2 L 283.8,-106.2 L 289.8,-124.2 L 295.8,-106.2 L 298.8,-115.2 L 374.4,-115.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 374.40000000000003,-115.2 L 374.4,-75.6 L 383.4,-72.6 L 365.4,-66.6 L 383.4,-60.6 L 365.4,-54.6 L 383.4,-48.6 L 365.4,-42.6 L 374.4,-39.6 L 374.4,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 374.40000000000003,-0.0 L 280.8,-0 L 187.2,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M -57.6,21.599999999999998 L 183.6,21.6 L 424.8,21.6" style="stroke:#d9822b;fill:none;stroke-width:1.8;stroke-dasharray:7.4,3.2;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 424.8,21.599999999999998 L 424.8,-63 L 424.8,-147.6" style="stroke:#d9822b;fill:none;stroke-width:1.8;stroke-dasharray:7.4,3.2;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 424.8,-147.6 L 183.6,-147.6 L -57.6,-147.6" style="stroke:#d9822b;fill:none;stroke-width:1.8;stroke-dasharray:7.4,3.2;stroke-linecap:round;stroke-linejoin:round;" /><path d="M -57.6,-147.6 L -57.6,-63 L -57.6,21.6" style="stroke:#d9822b;fill:none;stroke-width:1.8;stroke-dasharray:7.4,3.2;stroke-linecap:round;stroke-linejoin:round;" /><text x="-21.599999999999994" y="-70.6" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="-21.599999999999994" dy="13">20 V</tspan></text><text x="93.60000000000001" y="-140.8" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="93.60000000000001" dy="13">2 Ω</tspan></text><text x="208.79999999999998" y="-70.6" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="208.79999999999998" dy="13">2 A</tspan></text><text x="280.8" y="-140.8" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="280.8" dy="13">3 Ω</tspan></text><text x="387.0" y="-70.6" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="387.0" dy="13">1 Ω</tspan></text><text x="93.60000000000001" y="-66.10000000000002" dominant-baseline="central" fill="#2f6bff" font-size="13" font-family="sans" text-anchor="middle"><tspan x="93.60000000000001" dy="13">I1</tspan></text><text x="285.3" y="-66.10000000000002" dominant-baseline="central" fill="#1f9d55" font-size="13" font-family="sans" text-anchor="middle"><tspan x="285.3" dy="13">I2</tspan></text><text x="190.79999999999998" y="-169.60000000000002" dominant-baseline="central" fill="#d9822b" font-size="13" font-family="sans" text-anchor="middle"><tspan x="190.79999999999998" dy="13">supermesh: KVL round the outside; the 2 A branch is left out</tspan></text><circle cx="187.2" cy="-115.2" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="187.2" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /></svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec3-mesh') AND cs.slug = 'main'), 'ec3-mesh-dep', '<svg width="459" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" viewBox="-52.641999999999996 -145.40000000000003 399.182 152.70000000000002"><circle cx="0" cy="-57.6" r="18" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><path d="M 101.05 -38.43 a 29.7 20.7 0 1 1 0 -29.34" style="stroke:#2f6bff;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><path d="M 106.014 -62.833 L 99.148 -65.857 L 102.957 -69.685 Z" style="stroke:#2f6bff;fill:#2f6bff;stroke-linecap:butt;stroke-linejoin:miter;" /><path d="M 243.25 -38.43 a 29.7 20.7 0 1 1 0 -29.34" style="stroke:#1f9d55;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><path d="M 248.214 -62.833 L 241.348 -65.857 L 245.157 -69.685 Z" style="stroke:#1f9d55;fill:#1f9d55;stroke-linecap:butt;stroke-linejoin:miter;" /><path d="M 0.0,-0.0 L 0,-39.6 L 0,-39.6 M 0,-75.6 L 0,-75.6 L 0,-115.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 3.600000000000003,-48.6 L -3.6,-48.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 3.857637417314163e-15,-63.0 L 0,-70.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 3.600000000000004,-66.60000000000001 L -3.6,-66.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 7.053965563088755e-15,-115.2 L 57.6,-115.2 L 60.6,-124.2 L 66.6,-106.2 L 72.6,-124.2 L 78.6,-106.2 L 84.6,-124.2 L 90.6,-106.2 L 93.6,-115.2 L 151.2,-115.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 151.20000000000002,-115.2 L 151.2,-75.6 L 160.2,-72.6 L 142.2,-66.6 L 160.2,-60.6 L 142.2,-54.6 L 160.2,-48.6 L 142.2,-42.6 L 151.2,-39.6 L 151.2,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 126.0,-75.60000000000001 L 126,-50.4" style="stroke:#e5484d;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 126 -41.6 L 122.4 -50.4 L 129.6 -50.4 Z" style="stroke:#e5484d;fill:#e5484d;stroke-linecap:butt;stroke-linejoin:miter;" /><path d="M 151.2,-0.0 L 75.6,-0 L 0,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 151.20000000000002,-115.2 L 208.8,-115.2 L 211.8,-124.2 L 217.8,-106.2 L 223.8,-124.2 L 229.8,-106.2 L 235.8,-124.2 L 241.8,-106.2 L 244.8,-115.2 L 302.4,-115.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 302.40000000000003,-115.2 L 302.4,-75.6 L 320.4,-57.6 L 302.4,-39.6 L 284.4,-57.6 L 302.4,-75.6 M 302.4,-39.6 L 302.4,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 298.8,-66.60000000000001 L 306,-66.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 302.40000000000003,-52.2 L 302.4,-45" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 298.8,-48.6 L 306,-48.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 302.40000000000003,-0.0 L 226.8,-0 L 151.2,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><text x="-21.599999999999994" y="-70.6" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="-21.599999999999994" dy="13">12 V</tspan></text><text x="75.60000000000001" y="-140.8" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="75.60000000000001" dy="13">2 Ω</tspan></text><text x="163.79999999999998" y="-70.6" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="163.79999999999998" dy="13">2 Ω</tspan></text><text x="138.6" y="-99.39999999999999" dominant-baseline="central" fill="#e5484d" font-size="13" font-family="sans" text-anchor="middle"><tspan x="138.6" dy="13">Ix</tspan></text><text x="226.8" y="-140.8" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="226.8" dy="13">1 Ω</tspan></text><text x="324.0" y="-70.6" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="324.0" dy="13">2Ix</tspan></text><text x="80.10000000000001" y="-66.10000000000002" dominant-baseline="central" fill="#2f6bff" font-size="13" font-family="sans" text-anchor="middle"><tspan x="80.10000000000001" dy="13">I1</tspan></text><text x="222.3" y="-66.10000000000002" dominant-baseline="central" fill="#1f9d55" font-size="13" font-family="sans" text-anchor="middle"><tspan x="222.3" dy="13">I2</tspan></text><circle cx="151.2" cy="-115.2" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="151.2" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /></svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec3-mesh') AND cs.slug = 'main'), 'ec3-choose', '<svg width="526" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" viewBox="-34.93599999999999 -145.40000000000003 457.082 215.90000000000003"><circle cx="0" cy="-57.6" r="18" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><path d="M 85.22 -41.95 a 18.9 20.7 0 1 1 0 -22.3" style="stroke:#1f9d55;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><path d="M 88.994 -58.352 L 82.949 -62.796 L 87.499 -65.704 Z" style="stroke:#1f9d55;fill:#1f9d55;stroke-linecap:butt;stroke-linejoin:miter;" /><path d="M 214.02 -43.86 a 23.4 25.2 0 1 1 0 -27.48" style="stroke:#1f9d55;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><path d="M 217.834 -65.468 L 211.754 -69.865 L 216.281 -72.808 Z" style="stroke:#1f9d55;fill:#1f9d55;stroke-linecap:butt;stroke-linejoin:miter;" /><path d="M 343.62 -43.86 a 23.4 25.2 0 1 1 0 -27.48" style="stroke:#1f9d55;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><path d="M 347.434 -65.468 L 341.354 -69.865 L 345.881 -72.808 Z" style="stroke:#1f9d55;fill:#1f9d55;stroke-linecap:butt;stroke-linejoin:miter;" /><path d="M 0.0,-0.0 L 0,-39.6 L 0,-39.6 M 0,-75.6 L 0,-75.6 L 0,-115.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 3.600000000000003,-48.6 L -3.6,-48.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 3.857637417314163e-15,-63.0 L 0,-70.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 3.600000000000004,-66.60000000000001 L -3.6,-66.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 7.053965563088755e-15,-115.2 L 46.8,-115.2 L 49.8,-124.2 L 55.8,-106.2 L 61.8,-124.2 L 67.8,-106.2 L 73.8,-124.2 L 79.8,-106.2 L 82.8,-115.2 L 129.6,-115.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 129.6,-115.2 L 129.6,-75.6 L 138.6,-72.6 L 120.6,-66.6 L 138.6,-60.6 L 120.6,-54.6 L 138.6,-48.6 L 120.6,-42.6 L 129.6,-39.6 L 129.6,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 129.59999999999997,-0.0 L 64.8,-0 L 0,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 129.6,-115.2 L 194.4,-115.2 L 259.2,-115.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 259.2,-115.2 L 259.2,-75.6 L 268.2,-72.6 L 250.2,-66.6 L 268.2,-60.6 L 250.2,-54.6 L 268.2,-48.6 L 250.2,-42.6 L 259.2,-39.6 L 259.2,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 259.2,-0.0 L 194.4,-0 L 129.6,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 259.2,-115.2 L 324,-115.2 L 388.8,-115.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 388.8,-115.2 L 388.8,-75.6 L 397.8,-72.6 L 379.8,-66.6 L 397.8,-60.6 L 379.8,-54.6 L 397.8,-48.6 L 379.8,-42.6 L 388.8,-39.6 L 388.8,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 388.8,-0.0 L 324,-0 L 259.2,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 194.4,-0.0 L 194.4,14.4 L 185.4,14.4 L 203.4,14.4 M 188.1,18.72 L 200.7,18.72 M 192.6,23.04 L 196.2,23.04" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><text x="-21.599999999999994" y="-70.6" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="-21.599999999999994" dy="13">V</tspan></text><text x="64.8" y="-140.8" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="64.8" dy="13">R1</tspan></text><text x="142.2" y="-70.6" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="142.2" dy="13">R2</tspan></text><text x="271.8" y="-70.6" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="271.8" dy="13">R3</tspan></text><text x="401.40000000000003" y="-70.6" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="401.40000000000003" dy="13">R4</tspan></text><text x="69.3" y="-66.10000000000001" dominant-baseline="central" fill="#1f9d55" font-size="13" font-family="sans" text-anchor="middle"><tspan x="69.3" dy="13">I1</tspan></text><text x="194.4" y="-70.60000000000001" dominant-baseline="central" fill="#1f9d55" font-size="13" font-family="sans" text-anchor="middle"><tspan x="194.4" dy="13">I2</tspan></text><text x="324.0" y="-70.60000000000001" dominant-baseline="central" fill="#1f9d55" font-size="13" font-family="sans" text-anchor="middle"><tspan x="324.0" dy="13">I3</tspan></text><text x="190.8" y="-144.4" dominant-baseline="central" fill="#2f6bff" font-size="13" font-family="sans" text-anchor="middle"><tspan x="190.8" dy="13">VA (the whole top wire)</tspan></text><text x="190.8" y="26.6" dominant-baseline="central" fill="#2f6bff" font-size="13" font-family="sans" text-anchor="middle"><tspan x="190.8" dy="13">nodal: 1 unknown (VA)</tspan></text><text x="190.8" y="46.400000000000006" dominant-baseline="central" fill="#1f9d55" font-size="13" font-family="sans" text-anchor="middle"><tspan x="190.8" dy="13">mesh: 3 unknowns (I1, I2, I3)</tspan></text><circle cx="129.6" cy="-115.2" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="259.2" cy="-115.2" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="129.6" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="259.2" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /></svg>
+', 5) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'ec4-superposition'), 1, 'Linearity and superposition', '## Why we need network theorems
 
 With KCL, KVL, nodal and mesh analysis we can solve any circuit. But often we only want **one** current, or we want to know what happens when **one** resistor (the load) is changed again and again. Solving the whole circuit every time is slow. **Network theorems** are short cuts that make such jobs easy. They all rest on one property: **linearity**.

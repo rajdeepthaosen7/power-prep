@@ -46,7 +46,8 @@ chapters:
     dir: 03-node-mesh
     topics:
       - {slug: ec3-graph, name: "Network graph and number of equations", note: 01-graph-theory.md}
-      - {slug: ec3-nodal, name: "Nodal and mesh analysis", note: 02-nodal-mesh.md}
+      - {slug: ec3-nodal, name: "Nodal analysis", note: 02-nodal-mesh.md}
+      - {slug: ec3-mesh, name: "Mesh analysis", note: 03-mesh.md}
     name: Node and mesh analysis
     sort: 3
     description: Nodal and mesh methods, supernode and supermesh, network graph theory.
