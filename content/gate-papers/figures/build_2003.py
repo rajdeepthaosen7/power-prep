@@ -209,6 +209,34 @@ def q88():
     save("q-gate2003-88", svg(430, 160, *g))
 
 
+def q9():
+    """OCC (X) from the origin and full-load zpf curve (Y) starting at a field current; a vertical line at one
+    field current meets Y at Q (1.0 p.u., dashed to the voltage axis) and X at P above it."""
+    ox, oy = 60, 200
+    g = [arrowto(ox, oy, ox, 20, size=7), ln(ox, oy, 340, oy), label(ox + 40, 18, "Voltage (p.u.)", size=12, anchor="start"),
+         label(200, 222, "Field current", size=12),
+         path(f"M {ox} {oy} Q {ox + 20} 50 {ox + 260} 25", w=1.8), label(ox + 272, 22, "X", size=13),
+         path(f"M {ox + 120} {oy} Q {ox + 130} 95 {ox + 230} 70", w=1.8), label(ox + 242, 66, "Y", size=13)]
+    xq = ox + 175
+    g += [ln(xq, oy, xq, 40, w=1.2), ln(ox, 100, xq, 100, w=1, dash=True), label(ox - 8, 100, "1.0", size=12, anchor="end"),
+          dot(xq, 100), label(xq + 12, 112, "Q", size=12), dot(xq, 44), label(xq + 12, 56, "P", size=12)]
+    save("q-gate2003-9", svg(380, 235, *g))
+
+
+def q19():
+    """4-to-1 MUX: inputs I0 to I3 on the left (to be chosen), select S1 = P and S0 = Q, output F = S."""
+    bx, by, bw, bh = 120, 30, 130, 130
+    g = [ln(bx, by, bx + bw, by), ln(bx + bw, by, bx + bw, by + bh), ln(bx + bw, by + bh, bx, by + bh), ln(bx, by + bh, bx, by),
+         label(bx + bw / 2, by - 12, "4 to 1 MUX", size=12)]
+    for k, y in enumerate((50, 75, 100, 125)):
+        g += [ln(bx - 60, y, bx, y), label(bx + 14, y, f"I_{k}", size=12)]
+    g += [label(bx + bw - 16, by + 60, "F", size=12), ln(bx + bw, by + 60, bx + bw + 60, by + 60), label(bx + bw + 70, by + 60, "S", size=13),
+          label(bx + 55, by + bh - 14, "S_1", size=12), label(bx + 90, by + bh - 14, "S_0", size=12),
+          ln(bx + 55, by + bh, bx + 55, by + bh + 35), label(bx + 55, by + bh + 48, "P", size=13),
+          ln(bx + 90, by + bh, bx + 90, by + bh + 35), label(bx + 90, by + bh + 48, "Q", size=13)]
+    save("q-gate2003-19", svg(360, 230, *g))
+
+
 if __name__ == "__main__":
-    for f in [q4, q44, q53, q60, q61, q62, q64, q76, q88]:
+    for f in [q4, q44, q53, q60, q61, q62, q64, q76, q88, q9, q19]:
         f()

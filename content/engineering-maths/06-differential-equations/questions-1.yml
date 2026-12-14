@@ -1,5 +1,5 @@
 # Differential equations PYQs, part 1: naming equations, separable and first-order linear equations (Dec 2026).
-# GATE EE 2010-2026. Exam questions keep their original wording.
+# GATE EE 2005-2026 (GATE 2005 Q12 added Dec 2026). Exam questions keep their original wording.
 # status: OFFICIAL_KEY = agrees with the official key printed in our copy of the paper;
 # UNVERIFIED = solved by us and checked by calculation (no official key in our copy of that paper).
 
@@ -249,3 +249,27 @@
     - (A) $(-2, 2)$ fits. (B) holds both $\pm 9$, (C) holds $-9$, (D) holds $9$. **(A)**.
 
     **Trap:** the widest-looking interval is not the answer; any interval that crosses $t = \pm 9$ fails. Official key: A.
+
+- key: gate-2005-12
+  topic: de-first-order-linear
+  sources: [{code: GATE-2005, q: "12", marks: 1}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The solution of the first order differential equation $\dot{x}(t) = -3x(t)$, $x(0) = x_0$ is:
+  options:
+    - {label: A, md: '$x(t) = x_0 e^{-3t}$', correct: true}
+    - {label: B, md: '$x(t) = x_0 e^{-3}$'}
+    - {label: C, md: '$x(t) = x_0 e^{-t/3}$'}
+    - {label: D, md: '$x(t) = x_0 e^{-t}$'}
+  solution: |
+    **Idea:** separate the variables: $\dfrac{dx}{x} = -3\,dt$.
+
+    **Steps:**
+    - Integrate: $\ln x = -3t + c$, so $x = A e^{-3t}$.
+    - At $t = 0$: $x(0) = A = x_0$. So $x(t) = x_0 e^{-3t}$. **(A)**.
+    - Check: $\dot x = -3x_0 e^{-3t} = -3x$. Correct.
+
+    **Trap:** (B) has no $t$ in it, so it is a constant and cannot satisfy $\dot x = -3x$ unless $x_0 = 0$. (C) has time constant 3 s; here the time constant is $1/3$ s.

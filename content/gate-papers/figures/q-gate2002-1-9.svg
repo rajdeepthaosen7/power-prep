@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" viewBox="0 0 400 250">
+<circle cx="80" cy="130" r="20" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M 69.0 130 q 5.6000000000000005 -11.0 11.0 0 t 11.0 0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="34.0" y="120.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">400 V</text>
+<text x="34.0" y="140.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">50 Hz</text>
+<line x1="80.0" y1="110.0" x2="80.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="80.0" y1="150.0" x2="80.0" y2="200.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="80.0" y1="50.0" x2="220.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="160.0" y1="50.0" x2="160.0" y2="70.0" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 160 70 C 172 72.0, 172 88.0, 160 90.0 C 172 92.0, 172 108.0, 160 110.0 C 172 112.0, 172 128.0, 160 130.0 C 172 132.0, 172 148.0, 160 150.0 " fill="none" stroke="currentColor" stroke-width="1.6"/>
+<line x1="160.0" y1="150.0" x2="160.0" y2="200.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="80.0" y1="200.0" x2="160.0" y2="200.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="186.0" y1="75.0" x2="186.0" y2="160.0" stroke="currentColor" stroke-width="2"/>
+<line x1="191.0" y1="75.0" x2="191.0" y2="160.0" stroke="currentColor" stroke-width="2"/>
+<line x1="220.0" y1="50.0" x2="220.0" y2="70.0" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 220 70 C 232 72.0, 232 88.0, 220 90.0 C 232 92.0, 232 108.0, 220 110.0 C 232 112.0, 232 128.0, 220 130.0 C 232 132.0, 232 148.0, 220 150.0 " fill="none" stroke="currentColor" stroke-width="1.6"/>
+<line x1="220.0" y1="150.0" x2="220.0" y2="195.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="246.0" y1="75.0" x2="246.0" y2="160.0" stroke="currentColor" stroke-width="2"/>
+<line x1="251.0" y1="75.0" x2="251.0" y2="160.0" stroke="currentColor" stroke-width="2"/>
+<line x1="280.0" y1="50.0" x2="280.0" y2="70.0" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 280 70 C 292 72.0, 292 88.0, 280 90.0 C 292 92.0, 292 108.0, 280 110.0 C 292 112.0, 292 128.0, 280 130.0 C 292 132.0, 292 148.0, 280 150.0 " fill="none" stroke="currentColor" stroke-width="1.6"/>
+<line x1="280.0" y1="150.0" x2="280.0" y2="195.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="220.0" y1="195.0" x2="280.0" y2="195.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="280.0" y1="50.0" x2="360.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="360.0" y1="50.0" x2="360.0" y2="112.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="360" cy="130" r="18" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="360.0" y="131.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">V</text>
+<line x1="360.0" y1="148.0" x2="360.0" y2="235.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="360.0" y1="235.0" x2="120.0" y2="235.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="120.0" y1="235.0" x2="120.0" y2="200.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="255.0" y="220.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">400 : 200 : 200</text>
+</svg>
