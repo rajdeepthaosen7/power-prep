@@ -1,0 +1,11 @@
+title: GK lessons built from the 2023 papers
+lines:
+  - Two new General knowledge lessons built from what the 2023 papers asked - everyday science, space and environment (APDCL asked 17 such questions), and abbreviations and who's who, starting with power-sector short forms.
+  - 34 more practice questions and a test for each lesson.
+links:
+  - lesson: general-studies/static-gk/gs-st-everyday-science
+    label: "New lesson: Everyday science, space and environment"
+  - lesson: general-studies/static-gk/gs-st-abbrev
+    label: "New lesson: Abbreviations and who's who"
+prs: []
+web_prs: []
