@@ -2,7 +2,7 @@
 -- Upsert keeps the first deploy time of an entry that gives no `deployed` time.
 DELETE FROM site_update_line;
 DELETE FROM site_update_link;
-DELETE FROM site_update WHERE key NOT IN ('2026-12-12-8085-and-revision-round', '2026-12-12-apdcl-gs-2023', '2026-12-12-assam-current-affairs', '2026-12-12-duplicates-removed', '2026-12-12-gs-fact-fixes', '2026-12-12-maths-book', '2026-12-13-asked-before', '2026-12-13-control-systems-rewrite', '2026-12-13-figures-drawn', '2026-12-13-power-systems-rewrite', '2026-12-13-progress-in-profile-menu', '2026-12-13-signals-systems-rewrite', '2026-12-14-assam-gk-full-notes', '2026-12-14-board-statuses-labels', '2026-12-14-board-weeks-exams', '2026-12-14-card-links', '2026-12-14-electric-circuits-rewrite', '2026-12-14-electrical-machines-rewrite', '2026-12-14-exam-strategy', '2026-12-14-gitlab-menu', '2026-12-14-gs-ei-notes', '2026-12-14-gs-english-notes', '2026-12-14-gs-english-practice', '2026-12-14-gs-page', '2026-12-14-item-numbers', '2026-12-14-new-look', '2026-12-14-progress-tabs', '2026-12-14-question-bank-data', '2026-12-14-search', '2026-12-14-strategy-gate-bhel', '2026-12-14-study-board', '2026-12-14-whats-new');
+DELETE FROM site_update WHERE key NOT IN ('2026-12-12-8085-and-revision-round', '2026-12-12-apdcl-gs-2023', '2026-12-12-assam-current-affairs', '2026-12-12-duplicates-removed', '2026-12-12-gs-fact-fixes', '2026-12-12-maths-book', '2026-12-13-asked-before', '2026-12-13-control-systems-rewrite', '2026-12-13-figures-drawn', '2026-12-13-power-systems-rewrite', '2026-12-13-progress-in-profile-menu', '2026-12-13-signals-systems-rewrite', '2026-12-14-assam-gk-full-notes', '2026-12-14-board-statuses-labels', '2026-12-14-board-weeks-exams', '2026-12-14-card-links', '2026-12-14-electric-circuits-rewrite', '2026-12-14-electrical-machines-rewrite', '2026-12-14-exam-strategy', '2026-12-14-gitlab-menu', '2026-12-14-gs-ei-notes', '2026-12-14-gs-english-notes', '2026-12-14-gs-english-practice', '2026-12-14-gs-page', '2026-12-14-item-numbers', '2026-12-14-new-look', '2026-12-14-progress-tabs', '2026-12-14-question-bank-data', '2026-12-14-question-bank-page', '2026-12-14-search', '2026-12-14-strategy-gate-bhel', '2026-12-14-study-board', '2026-12-14-whats-new');
 INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-12-8085-and-revision-round', COALESCE('2026-12-12 14:10:00+05:30'::timestamptz, now()), 'New 8085 chapter and a Revision round of old GATE questions')
   ON CONFLICT (key) DO UPDATE SET title = EXCLUDED.title, published_at = COALESCE('2026-12-12 14:10:00+05:30'::timestamptz, site_update.published_at);
 INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-12-apdcl-gs-2023', COALESCE('2026-12-12 21:37:00+05:30'::timestamptz, now()), 'Paper II: all 100 APDCL GS 2023 questions')
@@ -58,6 +58,8 @@ INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-14-new-look',
 INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-14-progress-tabs', COALESCE('2026-12-14 13:30:00+05:30'::timestamptz, now()), 'Progress has separate tabs for Paper I and Paper II')
   ON CONFLICT (key) DO UPDATE SET title = EXCLUDED.title, published_at = COALESCE('2026-12-14 13:30:00+05:30'::timestamptz, site_update.published_at);
 INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-14-question-bank-data', COALESCE(NULL, now()), 'GATE paper counts on Progress corrected')
+  ON CONFLICT (key) DO UPDATE SET title = EXCLUDED.title, published_at = COALESCE(NULL, site_update.published_at);
+INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-14-question-bank-page', COALESCE(NULL, now()), 'New Question bank page')
   ON CONFLICT (key) DO UPDATE SET title = EXCLUDED.title, published_at = COALESCE(NULL, site_update.published_at);
 INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-14-search', COALESCE(NULL, now()), 'Search the whole site from the top bar')
   ON CONFLICT (key) DO UPDATE SET title = EXCLUDED.title, published_at = COALESCE(NULL, site_update.published_at);
@@ -131,6 +133,8 @@ INSERT INTO site_update_line(update_key, pos, text) VALUES
   ('2026-12-14-progress-tabs', 2, 'The Paper II tab shows past questions solved in each part, your accuracy, a rough likely score and your GS tests.'),
   ('2026-12-14-question-bank-data', 1, 'Three GATE questions were counted under the wrong paper or marks (GATE 1992 Q6.6, GATE 2004 Q37, GATE 2006 Q14), so the 1-mark gap on Progress now shows the true number.'),
   ('2026-12-14-question-bank-data', 2, 'Every question we have not written yet now carries the reason it was left out, ready for the new Question bank page.'),
+  ('2026-12-14-question-bank-page', 1, 'Every question in the portal and every question of our past papers is in one list, with its ID, tags and source. Search by words or an ID like Q482, and filter by subject, chapter, exam, paper, marks or state.'),
+  ('2026-12-14-question-bank-page', 2, 'A dashboard on top shows how many questions are written, listed or missing, GATE 1-mark, 2-mark and aptitude counts, and where each paper''s copy is kept.'),
   ('2026-12-14-search', 1, 'Type in the box at the top (or press /) to find chapters, topics, notes, past questions, mocks and study board cards as you type.'),
   ('2026-12-14-search', 2, 'Words like GATE 2019, ~Weak, status:Doing or paper:2 become filters, and the box offers subjects and exams while you type.'),
   ('2026-12-14-search', 3, 'Press Enter for the full results page, with tabs for each kind of result.'),
@@ -350,6 +354,9 @@ INSERT INTO site_update_link(update_key, pos, kind, label, context, href) VALUES
   ('2026-12-14-progress-tabs', 6, 'pr', 'Site PR #10', '', 'https://github.com/rajdeepthaosen7/power-prep-web/pull/10'),
   ('2026-12-14-question-bank-data', 1, 'page', 'Progress', '', '/dashboard'),
   ('2026-12-14-question-bank-data', 2, 'pr', 'Content PR #86', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/86'),
+  ('2026-12-14-question-bank-page', 1, 'page', 'Question bank', '', '/bank'),
+  ('2026-12-14-question-bank-page', 2, 'pr', 'Content PR #88', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/88'),
+  ('2026-12-14-question-bank-page', 3, 'pr', 'Site PR #39', '', 'https://github.com/rajdeepthaosen7/power-prep-web/pull/39'),
   ('2026-12-14-search', 1, 'page', 'Try a search', '', '/search?q=transformer'),
   ('2026-12-14-search', 2, 'pr', 'Content PR #85', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/85'),
   ('2026-12-14-search', 3, 'pr', 'Site PR #25', '', 'https://github.com/rajdeepthaosen7/power-prep-web/pull/25'),
