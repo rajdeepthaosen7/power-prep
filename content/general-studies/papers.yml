@@ -1,0 +1,16 @@
+# Whole APSC 2023 Paper II (General Studies) papers as full-paper tests (owner, 14 Dec 2026: "GS should be like a different
+# page like we have for Maths"; the GS page shows these under Past papers).
+# content/tools/build_sql.py makes one test per paper (kind PYQ_PAPER, +1 / -0.25, APSC pace of 72 s a question), with every
+# GS question of that source in the paper's own order. Each question's section is its chapter's part (chapters.yml).
+# A question number we have not written yet is listed in the description, so the test never pretends to be the full 100.
+# APDCL-HR 2023 (Advt. 07/2023) joins when we have its answer key.
+papers:
+  - code: gs-paper-apgcl-2023
+    source: APGCLGS-2023
+    title: APGCL AM 2023, Paper II (GS), full paper
+  - code: gs-paper-apdcl-2023
+    source: APDCLGS-2023
+    title: APDCL AM 2023, Paper II (GS), full paper
+  - code: gs-paper-aegcl-2023
+    source: AEGCLGS-2023
+    title: AEGCL AM 2023, Paper II (GS), full paper

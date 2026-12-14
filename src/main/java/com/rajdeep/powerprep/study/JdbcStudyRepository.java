@@ -17,7 +17,7 @@ class JdbcStudyRepository implements StudyRepository {
     @Override
     public List<ChapterRow> chaptersOf(String subjectSlug) {
         return jdbc.sql("""
-                SELECT c.id, c.slug, c.name, c.description, c.sort_order, s.name AS subject_name
+                SELECT c.id, c.slug, c.name, c.description, c.sort_order, s.name AS subject_name, c.part
                 FROM chapter c JOIN subject s ON s.id = c.subject_id
                 WHERE s.slug = :slug ORDER BY c.sort_order""")
             .param("slug", subjectSlug).query(Rows.of(ChapterRow.class)).list();
@@ -65,7 +65,7 @@ class JdbcStudyRepository implements StudyRepository {
     @Override
     public Optional<ChapterRow> chapter(String subjectSlug, String chapterSlug) {
         return jdbc.sql("""
-                SELECT c.id, c.slug, c.name, c.description, c.sort_order, s.name AS subject_name
+                SELECT c.id, c.slug, c.name, c.description, c.sort_order, s.name AS subject_name, c.part
                 FROM chapter c JOIN subject s ON s.id = c.subject_id WHERE s.slug = :subject AND c.slug = :chapter""")
             .param("subject", subjectSlug).param("chapter", chapterSlug).query(Rows.of(ChapterRow.class)).optional();
     }
