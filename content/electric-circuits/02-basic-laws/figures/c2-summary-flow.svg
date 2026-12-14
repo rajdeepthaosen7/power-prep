@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" viewBox="0 0 640 450">
+<rect x="20.0" y="20.0" width="600.0" height="50.0" rx="8" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.1"/>
+<text x="36.0" y="37.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">1. Name every node</text>
+<text x="36.0" y="56.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">plain wire = one node; a dot joins, a hump does not</text>
+<line x1="320.0" y1="70.0" x2="320.0" y2="79.0" stroke="currentColor" stroke-width="1.6"/><polygon points="320.0,86.0 316.9,79.0 323.1,79.0" fill="currentColor"/>
+<rect x="20.0" y="88.0" width="600.0" height="50.0" rx="8" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.1"/>
+<text x="36.0" y="105.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">2. Delete idle elements</text>
+<text x="36.0" y="124.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">shorted (both ends on one node), dangling (one end free)</text>
+<line x1="320.0" y1="138.0" x2="320.0" y2="147.0" stroke="currentColor" stroke-width="1.6"/><polygon points="320.0,154.0 316.9,147.0 323.1,147.0" fill="currentColor"/>
+<rect x="20.0" y="156.0" width="600.0" height="50.0" rx="8" stroke="#8e4ec6" stroke-width="1.6" fill="#8e4ec6" fill-opacity="0.1"/>
+<text x="36.0" y="173.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6" font-weight="bold">3. Combine series and parallel</text>
+<text x="36.0" y="192.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">series: add R; parallel: add G (product over sum for two)</text>
+<line x1="320.0" y1="206.0" x2="320.0" y2="215.0" stroke="currentColor" stroke-width="1.6"/><polygon points="320.0,222.0 316.9,215.0 323.1,215.0" fill="currentColor"/>
+<rect x="20.0" y="224.0" width="600.0" height="50.0" rx="8" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.1"/>
+<text x="36.0" y="241.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">4. Bridge or symmetry?</text>
+<text x="36.0" y="260.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">PS = QR or equal-potential points: open or short the middle</text>
+<line x1="320.0" y1="274.0" x2="320.0" y2="283.0" stroke="currentColor" stroke-width="1.6"/><polygon points="320.0,290.0 316.9,283.0 323.1,283.0" fill="currentColor"/>
+<rect x="20.0" y="292.0" width="600.0" height="50.0" rx="8" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.1"/>
+<text x="36.0" y="309.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#d9822b" font-weight="bold">5. Still stuck? Star–delta</text>
+<text x="36.0" y="328.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">Δ→Y: product of sides at the node ÷ sum; Y→Δ: sum of products ÷ opposite arm</text>
+<line x1="320.0" y1="342.0" x2="320.0" y2="351.0" stroke="currentColor" stroke-width="1.6"/><polygon points="320.0,358.0 316.9,351.0 323.1,351.0" fill="currentColor"/>
+<rect x="20.0" y="360.0" width="600.0" height="50.0" rx="8" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.1"/>
+<text x="36.0" y="377.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">6. Repeating chain? Ladder</text>
+<text x="36.0" y="396.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">finite: fold from the far end; infinite: R = Rs + Rp || R</text>
+<text x="320.0" y="434.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">Sources inside? Turn E-with-series-R into E/R-with-parallel-R (or use Millman), then go on.</text>
+</svg>

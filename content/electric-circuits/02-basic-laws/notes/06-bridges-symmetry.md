@@ -2,65 +2,271 @@
 
 ![Bridge: four arms P, Q, R, S with a middle branch between C and D](fig:c2-bridge)
 
-Four resistors form a diamond A–C–B–D: $P$ (A–C), $Q$ (C–B), $R$ (A–D), $S$ (D–B). A fifth branch (a resistor or a galvanometer) joins C and D. The supply is connected across A and B.
+Four resistors form a diamond A–C–B–D: $P$ (A–C), $Q$ (C–B), $R$ (A–D), $S$ (D–B). A fifth branch (a resistor, or a galvanometer, which is a sensitive current meter) joins C and D. The supply is connected across A and B.
 
-The middle branch makes the network neither series nor parallel. But in one important case it carries **no current**.
+The middle branch makes the network neither series nor parallel (lesson 5). In general we need star–delta to reduce it. But in one important case the middle branch carries **no current at all**, and the whole problem becomes easy. This lesson finds that case, and then a wider idea behind it: points that **must** be at the same potential.
 
 ## The balance condition
 
-The bridge is **balanced** when C and D are at the same potential. Then no current flows in the middle branch, whatever it is.
+Look at the bridge as **two voltage dividers side by side**. The left path A–C–B ($P$ then $Q$) and the right path A–D–B ($R$ then $S$) both run from the same top potential (A) to the same bottom potential (B). Think of two ramps from the same roof down to the same floor. C is a point part-way down the first ramp, D a point part-way down the second. If C and D are at the same height, a ball placed on a plank between them would not roll. The bridge is **balanced** when C and D are at the same potential; then no current flows in the middle branch, whatever it is.
 
-Find $V_C$ and $V_D$ by the voltage divider (with the middle branch removed). With $V$ across A–B and B as 0 V:
+**Derivation 1: by the voltage divider.** Remove the middle branch for a moment. Take B as 0 V and A as $V$. Each path is a plain divider (lesson 3):
+$$V_C = V\,\frac{Q}{P + Q}, \qquad V_D = V\,\frac{S}{R + S}$$
+Set them equal and cancel $V$:
+$$\frac{Q}{P + Q} = \frac{S}{R + S}$$
+Cross-multiply: $Q(R + S) = S(P + Q)$, that is, $QR + QS = SP + SQ$. The $QS$ on the left cancels the $SQ$ on the right, leaving $QR = PS$.
 
-$$V_C = V\frac{Q}{P + Q},\qquad V_D = V\frac{S}{R + S}$$
+**Derivation 2: by the currents.** Suppose the middle current is zero. Then the same current $I_1$ flows through $P$ and $Q$, and the same current $I_2$ through $R$ and $S$. C and D are at the same potential, so:
+- the drop from A to C equals the drop from A to D: $I_1P = I_2R$;
+- the drop from C to B equals the drop from D to B: $I_1Q = I_2S$.
 
-These are equal when $\dfrac{Q}{P + Q} = \dfrac{S}{R + S}$, which simplifies to
+Divide the first by the second. $I_1$ and $I_2$ cancel: $\dfrac{P}{Q} = \dfrac{R}{S}$. Same result.
 
-$$\boxed{\;\frac{P}{Q} = \frac{R}{S}\quad\text{or}\quad PS = QR\;}$$
+```formula
+**Balanced bridge:**
+$$\frac{P}{Q} = \frac{R}{S} \qquad\Longleftrightarrow\qquad PS = QR$$
+**Products of opposite arms are equal.** ($P$ and $S$ do not touch; $Q$ and $R$ do not touch.)
+The middle branch then carries **zero current**, whatever its value.
+```
 
-**Products of opposite arms are equal.** The same ratio idea works for impedances in AC bridges (Measurements).
+Note what does **not** appear in the condition: the supply voltage and the middle element. Balance depends only on the four arms. The same ratio idea, with impedances in place of resistances, is used in AC bridges (Measurements).
+
+```example Finding the fourth arm for balance
+In a bridge, $P = 4$ Ω (A–C), $Q = 8$ Ω (C–B), $R = 6$ Ω (A–D). Find $S$ (D–B) for no current in the C–D branch.
+:::given
+$\given{P = 4}$, $\given{Q = 8}$, $\given{R = 6}$ Ω.
+:::find
+$\find{S}$.
+:::step Balance: $PS = QR$
+$4S = 8\times6$
+:::step Multiply
+$4S = 48$
+:::step Divide by 4
+$S = \ans{12\ \Omega}$
+:::answer
+12 Ω. Ratio check: $P/Q = 4/8 = 0.5$ and $R/S = 6/12 = 0.5$ ✓.
+```
+
+```example Wheatstone bridge
+A Wheatstone bridge is balanced when $P/Q = R/S$. With $P = 1$ kΩ, $Q = 100$ Ω and $S = 47$ Ω, find the unknown $R$.
+:::given
+$\given{P = 1000}$, $\given{Q = 100}$, $\given{S = 47}$ Ω.
+:::find
+$\find{R}$.
+:::step $R = S\times\dfrac{P}{Q}$
+$47\times\dfrac{1000}{100}$
+:::step The ratio arm gives 10
+$47\times10 = \ans{470\ \Omega}$
+:::answer
+470 Ω. This is how a Wheatstone bridge measures resistance: the ratio arms $P/Q$ multiply the known $S$.
+```
 
 ## What to do with a balanced bridge
 
-Because the middle branch carries no current, you may either:
+Because the middle branch carries no current, you may do either of two things, and both are legal:
 
-- **remove** it (open it): then $R_{AB} = (P + Q) \parallel (R + S)$; or
-- **short** it (join C and D): then $R_{AB} = (P \parallel R) + (Q \parallel S)$.
+- **Remove** it (open it). Reason: it carried zero current, so taking it away changes no KCL equation anywhere. Then $R_{AB} = (P + Q) \parallel (R + S)$.
+- **Short** it (join C and D with a wire). Reason: C and D are already at the same potential, so a wire between them has no voltage to drive a current; every current and voltage stays as it was. Then $R_{AB} = (P \parallel R) + (Q \parallel S)$.
 
-Both give the same answer, and the middle resistor's value does not matter.
+Both give the same answer, and the middle resistor's value does not matter. In an exam, a balanced bridge's middle resistor is a **distractor**.
 
-**Example 1.** All five resistors are 10 Ω. Balanced ($10\times10 = 10\times10$). $R_{AB} = 20 \parallel 20 = 10$ Ω.
+![A balanced bridge (2 × 6 = 4 × 3): opening the middle and shorting it give the same 3.6 Ω](fig:c2-bridge-open-short)
 
-**Example 2.** 1 kΩ in all four arms, 2 kΩ in the middle, 6 V across A–B. Balanced, so the current in the 2 kΩ is **0 mA**.
+```example All five resistors equal
+All five resistors of a bridge are 10 Ω.
+:::given
+$\given{P = Q = R = S = 10}$ Ω, middle $\given{10\ \Omega}$.
+:::find
+$\find{R_{AB}}$.
+:::step Balance: $10\times10 = 10\times10$
+balanced
+:::step Remove the middle: each path $10 + 10$
+$20\ \Omega$
+:::step Two equal paths in parallel: $20 \parallel 20$
+$\ans{10\ \Omega}$
+:::answer
+10 Ω. Check by shorting the middle: $(10 \parallel 10) + (10 \parallel 10) = 5 + 5 = 10$ Ω ✓.
+```
 
-**Example 3.** Arms 2, 4 (top path) and 3, 6 (bottom path), middle 5 Ω. $2\times6 = 4\times3$: balanced. $R_{AB} = 6 \parallel 9 = 3.6$ Ω.
+```example Current in the middle of a balanced bridge (GATE 2009 type)
+A bridge has 1 kΩ in all four arms and 2 kΩ in the middle branch, with 6 V across A–B.
+:::given
+Arms $\given{1}$ kΩ each, middle $\given{2}$ kΩ, $\given{6}$ V.
+:::find
+The current in the $\find{2\text{ k}\Omega}$.
+:::step Balance: $1\times1 = 1\times1$
+balanced
+:::step So C and D are at the same potential; voltage across the middle
+$0$ V
+:::step Current $= 0/2\text{ k}$
+$\ans{0\text{ mA}}$
+:::answer
+0 mA. The 2 kΩ value and the 6 V supply are both distractors.
+```
+
+```example A balanced bridge with unequal arms
+Arms 2 Ω (A–C) and 4 Ω (C–B) on one path, 3 Ω (A–D) and 6 Ω (D–B) on the other, middle 5 Ω.
+:::given
+$\given{P = 2}$, $\given{Q = 4}$, $\given{R = 3}$, $\given{S = 6}$ Ω; middle $\given{5\ \Omega}$.
+:::find
+$\find{R_{AB}}$.
+:::step Products of opposite arms: $2\times6$ and $4\times3$
+$12 = 12$: balanced
+:::step Open the middle: paths $2 + 4$ and $3 + 6$
+$6\ \Omega$ and $9\ \Omega$
+:::step $6 \parallel 9 = 54/15$
+$\ans{3.6\ \Omega}$
+:::step Check by shorting the middle: $2 \parallel 3 = 6/5$ and $4 \parallel 6 = 24/10$
+$1.2 + 2.4 = 3.6\ \Omega$ ✓
+:::answer
+3.6 Ω either way; the 5 Ω does not enter.
+```
 
 ## Voltage between the middle points of an unbalanced bridge
 
-If the bridge is not balanced and the middle branch is **open** (no element, just two terminals A and B to measure), find each side's potential by the divider and subtract.
+If the bridge is not balanced and the middle is **open** (just two terminals to measure between), each path is still a plain divider. Find each mid-point's potential by the divider and subtract.
 
-**Example 4.** 10 V across the bridge. Left path: 10 Ω then 20 Ω; right path: 30 Ω then 40 Ω (from the + end). Taking the − end as 0 V: point on the left $= 10\times\dfrac{20}{30} = 6.67$ V; point on the right $= 10\times\dfrac{40}{70} = 5.71$ V. Difference $\approx 0.95$ V.
+```example Open-circuit voltage between the mid-points (ESE 2024 type)
+10 V across a bridge. From the + end, the left path is 10 Ω then 20 Ω; the right path is 30 Ω then 40 Ω. A and B are the two mid-points, with nothing between them.
+:::given
+$\given{10}$ V; left $\given{10}$, $\given{20}$ Ω; right $\given{30}$, $\given{40}$ Ω.
+:::find
+$\find{V_{AB}}$.
+:::step Take the − end as 0 V. Left mid-point: the 20 Ω below it, $10\times\dfrac{20}{30}$
+$V_A = 6.67$ V
+:::step Right mid-point: the 40 Ω below it, $10\times\dfrac{40}{70}$
+$V_B = 5.71$ V
+:::step Subtract
+$V_{AB} = 6.67 - 5.71 \approx \ans{0.95\text{ V}}$
+:::answer
+About 0.95 V. Without a calculator: $\tfrac23 - \tfrac47 = \tfrac{14 - 12}{21} = \tfrac{2}{21}$, and $10\times\tfrac{2}{21} \approx 0.95$.
+```
 
-If the middle branch has a resistor and the bridge is unbalanced, use star–delta (Topic 5), Thevenin (Chapter 4) or node analysis (Chapter 3).
+If the middle branch has a resistor and the bridge is unbalanced, use star–delta (lesson 5), Thevenin (Chapter 4) or node analysis (Chapter 3).
 
 ## Symmetry: points at the same potential
 
-Balance is a special case of a bigger idea:
+Balance is a special case of a bigger idea.
 
-> **If two points must be at the same potential, any element between them carries no current, and the two points may be joined or separated as you like.**
+```remember
+**If two points must be at the same potential, any element between them carries no current, and the two points may be joined or separated as you like.**
+```
 
-How to spot equal potentials: look for a **mirror line** in the network. If the network looks the same when reflected, with A and B swapped in a matching way, then points that map onto each other across the mirror (or that lie on a line that must sit half-way between the terminals) are at the same potential.
+Why each part is true:
+- **No current:** equal potential means zero voltage across the element, and by Ohm's law zero voltage gives zero current.
+- **May be separated:** removing an element that carries no current changes no KCL equation.
+- **May be joined:** before the wire is added, every current and voltage obeys KCL and KVL. After adding a wire between two equal-potential points, the same set of currents, with zero in the new wire, still obeys every law. A resistive network has only one solution, so nothing changes.
 
-**Example 5 (crossed square).** A 5 V source is on the left side of a square. The top and bottom sides are 1 Ω each, the two diagonals are 1 Ω each, and a 2 Ω resistor is on the right side. Each right corner is joined to **both** left corners by 1 Ω (one straight, one diagonal). By symmetry, each right corner sits exactly half-way between the two left corners: both are at 2.5 V. So the 2 Ω resistor has 0 V across it: **current 0**.
+**How to spot equal potentials.** Look for a **mirror line** in the drawing.
 
-**Example 6 (twelve equal resistors on a cube, between opposite corners).** From corner A, three edges go out to three corners that are all alike: they are at one potential and may be joined. In the same way the three corners next to B are at one potential. So $R = \dfrac{R}{3} + \dfrac{R}{6} + \dfrac{R}{3} = \dfrac{5}{6}R$.
+1. **Mirror line through both terminals** (A and B lie on the line, and the network looks the same when folded about it). Folding changes nothing, so points that land on each other are at the **same potential**. Join them.
+2. **Mirror line half-way between the terminals** (folding swaps A and B, and the network looks the same). Swapping A and B is like swapping the supply's + and −, which turns every potential $v$ into $V - v$ (with B at 0 and A at $V$). A point lying **on** this middle line maps onto itself, so its potential satisfies $v = V - v$, that is, $v = V/2$. **All points on the middle line are at $V/2$**, and may be joined.
+
+```example A crossed square (GATE 2015 type)
+A 5 V source is on the left side of a square (top-left corner + at 5 V, bottom-left at 0 V). The top and bottom sides are 1 Ω each, the two diagonals are 1 Ω each (they cross without joining), and a 2 Ω resistor is on the right side.
+:::given
+Left corners $\given{5}$ V and $\given{0}$ V; sides and diagonals $\given{1\ \Omega}$; right side $\given{2\ \Omega}$.
+:::find
+The current $\find{i}$ in the 2 Ω.
+:::step Top-right corner: joined to the 5 V corner (top side) and to the 0 V corner (a diagonal), each by 1 Ω
+equal pull both ways
+:::step Bottom-right corner: joined to the 0 V corner (bottom side) and to the 5 V corner (the other diagonal), each by 1 Ω
+equal pull both ways
+:::step With the 2 Ω removed, each right corner is the middle of two equal 1 Ω between 5 V and 0 V: $5\times\tfrac12$
+$2.5$ V each
+:::step Voltage across the 2 Ω: $2.5 - 2.5$
+$0$ V
+:::step $i = 0/2$
+$\ans{0}$
+:::answer
+$i = 0$. Both right corners are at 2.5 V, so the 2 Ω has nothing to drive a current, and connecting it changes nothing.
+```
+
+![The crossed square: each right corner is tied by equal resistors to 5 V and 0 V, so both sit at 2.5 V and the 2 Ω carries nothing](fig:c2-crossed-square)
+
+```example Square with both diagonals, between adjacent corners
+Four equal resistors $R$ form the sides of a square ABCD, and two more $R$ form its diagonals (not joined where they cross). Find the resistance between the adjacent corners A and B. Then put $R = 4$ Ω.
+:::given
+Six equal resistors $\given{R}$; every corner joined to every other corner.
+:::find
+$\find{R_{AB}}$.
+:::step C and D are each joined to A by one $R$ and to B by one $R$. Swapping C and D leaves the network unchanged
+$V_C = V_D$
+:::step So the C–D resistor carries nothing: remove it. What is left: A–B direct, A–C–B, A–D–B
+$R$, $2R$, $2R$
+:::step Two equal $2R$ paths in parallel
+$R$
+:::step In parallel with the direct $R$
+$R \parallel R = \ans{R/2}$
+:::step With $R = 4$ Ω
+$\ans{2\ \Omega}$
+:::answer
+$R_{AB} = R/2$, which is 2 Ω for 4 Ω resistors. C and D both sit at $V/2$, half-way between A and B.
+```
+
+![Square with both diagonals: C and D look the same from A and B, so both sit at V/2 and the C–D resistor carries nothing](fig:c2-k4)
+
+### The cube of twelve resistors
+
+Twelve equal resistors $R$ form the edges of a cube. Find the resistance between two **opposite** corners A and B (the ends of the long diagonal through the cube).
+
+**By currents and symmetry.** Push a current $I$ in at A and take it out at B.
+
+1. Three edges leave A. The cube looks the same from each of them (turn the cube about the A–B diagonal by a third of a turn and the three edges swap places). So each carries $I/3$.
+2. Each of these three edges ends at a corner (blue in the picture) from which **two** more edges go on towards B. By the same symmetry they share equally: each carries $I/6$. That makes 6 middle edges with $I/6$ each.
+3. The three corners next to B (orange) each collect two of these: $2\times I/6 = I/3$, and pass it to B along the last three edges.
+
+Now walk from A to B along any path: one first edge, one middle edge, one last edge. KVL:
+$$V_{AB} = R\cdot\frac{I}{3} + R\cdot\frac{I}{6} + R\cdot\frac{I}{3} = \frac{5}{6}IR \quad\Rightarrow\quad R_{AB} = \frac{V_{AB}}{I} = \frac56R$$
+
+**By joining equal potentials.** The same symmetry says the three blue corners are at one potential, and the three orange corners at another. Join each group into a single node. Then A to blue is 3 edges in parallel ($R/3$), blue to orange is 6 edges in parallel ($R/6$), and orange to B is 3 edges in parallel ($R/3$). In series: $R/3 + R/6 + R/3 = 5R/6$. The same answer.
+
+![Cube between opposite corners: the blue corners share one potential and the orange corners another, so the cube folds into R/3 + R/6 + R/3](fig:c2-cube)
+
+```example Cube of 6 Ω resistors
+Twelve 6 Ω resistors form the edges of a cube. Find the resistance between diagonally opposite corners.
+:::given
+Twelve edges of $\given{R = 6\ \Omega}$.
+:::find
+$\find{R_{AB}}$ across the cube's long diagonal.
+:::step A to the three blue corners: 3 edges in parallel, $6/3$
+$2\ \Omega$
+:::step Blue to orange: 6 edges in parallel, $6/6$
+$1\ \Omega$
+:::step Orange to B: 3 edges in parallel, $6/3$
+$2\ \Omega$
+:::step In series: $2 + 1 + 2$
+$\ans{5\ \Omega}$
+:::answer
+5 Ω, which is $\tfrac56\times6$ ✓.
+```
+
+**For interest: other pairs of corners.** Two more cube results are sometimes asked; both come from symmetry.
+- **Along one edge** (adjacent corners): $\tfrac{7}{12}R$. Reason: push $I$ in at A and take $I/8$ out of each of the 8 corners. The $7I/8$ that leaves A splits equally over its 3 edges, so edge A–B carries $7I/24$. Next push $I/8$ into each corner and take $I$ out at B: edge A–B again carries $7I/24$ in the same direction. Add the two cases (all the $I/8$ parts cancel): $I$ in at A, $I$ out at B, and edge A–B carries $7I/12$. So $V_{AB} = R\cdot 7I/12$ and $R_{AB} = 7R/12$.
+- **Across a face diagonal**: $\tfrac34R$. Reason: four corners lie on the middle plane half-way between A and B, so all four are at $V/2$, and the two edges joining them carry nothing. Remove those two edges; what is left is two paths of $2R$ (through the face) and one path of $3R$ (round the back face), all in parallel: $2R \parallel 2R \parallel 3R = R \parallel 3R = \tfrac34R$.
 
 ## Without a calculator
 
 - Always test $PS = QR$ first. If it holds, the middle branch disappears.
 - Look for mirror symmetry before writing any equation.
 - In a balanced bridge the middle element's value is a **distractor**.
+- Unbalanced bridge with the middle open: two dividers, then subtract.
 
 ## How the exam asks it
 
-**Typical GATE-style question:** A Wheatstone bridge has arms 2 Ω, 4 Ω, 3 Ω and 6 Ω in order around the loop, with 10 Ω in the middle branch. The current in the 10 Ω branch is (A) 0 (B) 0.1 A (C) 1 A (D) cannot say. Answer: (A), $2 \times 6 = 4 \times 3$, so the bridge is balanced.
+```remember
+- Bridge P (A–C), Q (C–B), R (A–D), S (D–B): balanced when $PS = QR$ (products of opposite arms); balance does not depend on the supply or the middle element.
+- Balanced: middle current zero; open it, $R_{AB} = (P + Q) \parallel (R + S)$, or short it, $R_{AB} = (P \parallel R) + (Q \parallel S)$; both agree.
+- Unbalanced, middle open: $V_{CD}$ = difference of two divider voltages.
+- Equal-potential points may be joined or separated; an element between them carries nothing.
+- Mirror through both terminals: mirror-image points are at equal potential. Mirror half-way between them: points on the middle line are at $V/2$.
+- Cube of equal $R$: opposite corners $\tfrac56R$, one edge $\tfrac7{12}R$, face diagonal $\tfrac34R$. Square with both diagonals, adjacent corners: $\tfrac12R$.
+```
+
+```watchout
+- Do not compute with the middle resistor of a balanced bridge: it carries nothing.
+- Check balance with **opposite** arms ($P$ with $S$), not neighbouring arms.
+- Symmetry needs the **whole** network (values and connections) to look the same after folding, not just the shape of the drawing.
+```
+
+**Typical GATE-style question:** A Wheatstone bridge has arms $P = 2$ Ω (A–C), $Q = 4$ Ω (C–B), $R = 3$ Ω (A–D) and $S = 6$ Ω (D–B), with 10 Ω in the middle branch C–D. The current in the 10 Ω branch is (A) 0 (B) 0.1 A (C) 1 A (D) cannot say. Answer: (A), $2 \times 6 = 4 \times 3$, so the bridge is balanced.

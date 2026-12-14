@@ -1,50 +1,246 @@
-## Source transformation: the idea
+## One real source, two pictures
 
-Chapter 1 showed that a practical voltage source ($E$ in series with $r$) and a practical current source ($I$ in parallel with $r$) can be the same thing as seen from outside. Here we use this as a **tool to simplify circuits**.
+Connect a lamp to a car battery and measure the battery's terminal voltage. Switch on more lamps, and the terminal voltage drops a little. The more current you draw, the lower it goes. A real source is not an ideal source: some of its voltage is used up inside it.
 
-$$E \text{ in series with } R \quad\Longleftrightarrow\quad I = \frac{E}{R} \text{ in parallel with } R$$
+If you measure carefully you find three things:
 
-Rules:
+- With nothing connected (open circuit, zero current), the terminals show the full voltage. Call it $E$ (volts).
+- With the terminals shorted (zero voltage), a certain largest current flows. Call it $I_{sc}$ (amperes, "short-circuit current").
+- In between, the terminal voltage $V$ falls in a **straight line** as the load current $I$ rises.
 
-- The **same $R$** appears in both forms (series in one, parallel in the other).
-- The current source arrow points towards the terminal that was **+** of the voltage source.
-- Both forms have the same open-circuit voltage ($E = IR$) and the same short-circuit current ($I = E/R$).
-- They are equivalent **only for the outside circuit**. The power lost inside $R$ is not the same in the two forms.
-- An ideal voltage source (no series $R$) or an ideal current source (no parallel $R$) cannot be transformed.
+Chapter 1 showed two circuits that behave exactly like this. Here we prove that they are the same thing seen from outside, and then use that as a **tool to simplify circuits**.
 
-**Example 1.** 15 V in series with 4 Ω becomes 3.75 A in parallel with 4 Ω.
+![The two models of a real source: voltage form (E in series with R) and current form (I in parallel with R)](fig:c2-source-models)
+
+**Voltage form: $E$ in series with $R$.** A load current $I$ flows out of terminal a. KVL from b to a: rise $E$ in the source, drop $RI$ in the resistor. So
+$$V = E - RI$$
+
+**Current form: $I_s$ in parallel with $R$.** The source pushes $I_s$ into the top node. KCL there: part of it, $V/R$, goes down through $R$, and the rest, $I$, goes out to the load. So $I_s = \dfrac{V}{R} + I$. Multiply by $R$ and rearrange:
+$$V = RI_s - RI$$
+
+**When are they the same?** Both are straight lines of $V$ against $I$. Two straight lines are the same line when they have the same slope and the same starting value.
+
+- Same slope: $-R$ in both. So the **same $R$** must appear in both forms (in series in one, in parallel in the other).
+- Same starting value (at $I = 0$): $E = RI_s$, that is, $I_s = E/R$.
+
+![Both forms give the same straight line of terminal voltage against load current: same open-circuit voltage, same short-circuit current](fig:c2-source-line)
+
+```formula
+**Source transformation:**
+$$E \text{ in series with } R \quad\Longleftrightarrow\quad I_s = \frac{E}{R} \text{ in parallel with } R$$
+Both have open-circuit voltage $E = I_sR$ and short-circuit current $I_s = E/R$.
+```
+
+Rules, each with its reason:
+
+- The **same $R$** appears in both forms (series in one, parallel in the other): it sets the slope of the line.
+- The current source arrow points towards the terminal that was **+** of the voltage source. Reason: the voltage form pushes current out of its + terminal into a load; the current form must push it out of the same terminal.
+- Both forms have the same open-circuit voltage ($E = I_sR$) and the same short-circuit current ($I_s = E/R$).
+- They are equivalent **only for the outside circuit**. The power lost inside $R$ is not the same in the two forms. On open circuit, for example, the voltage form carries no current and wastes nothing, while the current form drives all of $I_s$ round through its own $R$.
+- An **ideal** voltage source (no series $R$) cannot be transformed: $I_s = E/0$ would be infinite. An **ideal** current source (no parallel $R$, that is, $R$ infinite) cannot be transformed either: $E = I_s\times\infty$ would be infinite.
+
+```example Voltage form to current form
+Change 15 V in series with 4 Ω into a current source.
+:::given
+$\given{E = 15}$ V, $\given{R = 4\ \Omega}$ in series.
+:::find
+The equivalent $\find{I_s}$ in parallel with $R$.
+:::step $I_s = E/R = 15/4$
+$\ans{3.75\text{ A}}$
+:::step $R$ stays the same, now in parallel
+$4\ \Omega$
+:::answer
+3.75 A in parallel with 4 Ω, arrow towards the old + terminal. Check: a short across either form draws 3.75 A; either form on open circuit shows $3.75\times4 = 15$ V ✓.
+```
+
+```example Current form to voltage form
+Change a 6 A source in parallel with 5 Ω into a voltage source.
+:::given
+$\given{I_s = 6}$ A, $\given{R = 5\ \Omega}$ in parallel.
+:::find
+The equivalent $\find{E}$ in series with $R$.
+:::step $E = I_sR = 6\times5$
+$\ans{30\text{ V}}$
+:::answer
+30 V in series with 5 Ω, with + at the terminal the arrow pointed to.
+```
+
+```example Same outside, different inside
+A 10 V source in series with 2 Ω is replaced by its equivalent 5 A source in parallel with 2 Ω. A 3 Ω load is connected in each case.
+:::given
+Voltage form $\given{10}$ V, $\given{2\ \Omega}$; current form $\given{5}$ A, $\given{2\ \Omega}$; load $\given{3\ \Omega}$.
+:::find
+Load current, and the power lost in the internal 2 Ω, for each form.
+:::step Voltage form: $I = 10/(2 + 3)$
+$2$ A
+:::step Loss inside: $I^2R = 2^2\times2$
+$8$ W
+:::step Current form: current divider, load's share $= 5\times\dfrac{2}{2 + 3}$
+$2$ A (same)
+:::step Internal 2 Ω carries $5 - 2$
+$3$ A
+:::step Loss inside: $3^2\times2$
+$18$ W
+:::answer
+The load gets 2 A (12 W) from both forms, but the internal losses are **8 W** and **18 W**. Equivalent outside, not inside.
+```
 
 ## Why it helps
 
-A string of "source + resistor" branches in parallel becomes a set of current sources in parallel (which simply add) and resistors in parallel (which combine). A long chain becomes one source and one resistor.
+Elements combine easily only in matching pairs: series elements add, parallel elements add. A "source in series with a resistor" sitting in parallel with other branches is awkward. Transform it, and it becomes a current source in parallel with a resistor. Now **current sources in parallel simply add**, and **resistors in parallel combine**. A long chain becomes one source and one resistor.
 
-**Example 2.** A 15 V source with 4 Ω in series feeds a node. From that node to ground: 2 Ω, a 6 A current source feeding the node, and a 3 Ω + 5 Ω path. Find the current in the 5 Ω.
+The rule of thumb:
+- Branches in **parallel** with each other? Use the **current form** (things in parallel add as currents).
+- Elements in **series** in one loop? Use the **voltage form** (things in series add as voltages).
 
-- 15 V and 4 Ω → 3.75 A in parallel with 4 Ω.
-- Current sources into the node: $3.75 + 6 = 9.75$ A.
-- Resistances from node to ground: 4 Ω, 2 Ω and 8 Ω (3 + 5) in parallel.
-- Current divider (Topic 3, Example 5): $I_{8\,\Omega} = \dfrac{39}{28}$ A ≈ 1.39 A.
+![Example: (a) as given; (b) the 15 V and 4 Ω turned into 3.75 A and 4 Ω; (c) the two current sources added](fig:c2-transform-steps)
 
-**Example 3.** A 5 A source in parallel with 4 Ω, then 5 Ω in series, then 6 Ω in parallel with a 10 A source (both current sources feed the top wire). Convert both ends: 20 V with 4 Ω, and 60 V with 6 Ω. Now it is one loop: $I = \dfrac{60 - 20}{4 + 5 + 6} = \dfrac{40}{15} = 2.67$ A through the 5 Ω (from the 10 A side to the 5 A side).
+```example One node fed by two sources
+A 15 V source with 4 Ω in series feeds a node X. From X to ground there are: a 2 Ω resistor, a 6 A current source feeding X, and a 3 Ω + 5 Ω path.
+:::given
+$\given{15}$ V with $\given{4\ \Omega}$; $\given{2\ \Omega}$; $\given{6}$ A into X; $\given{3} + \given{5}$ Ω.
+:::find
+$\find{I_5}$, the current in the 5 Ω.
+:::step Transform 15 V with 4 Ω: $15/4$
+$3.75$ A in parallel with 4 Ω (panel b)
+:::step Current sources in parallel add: $3.75 + 6$
+$9.75$ A into X (panel c)
+:::step The 3 Ω + 5 Ω path in series
+$8\ \Omega$
+:::step Now 9.75 A divides among 4 Ω, 2 Ω, 8 Ω. Conductances in eighths: $2, 4, 1$; total
+$7$ eighths
+:::step Share of the 8 Ω path: $9.75\times\tfrac17$
+$\dfrac{39}{28} \approx \ans{1.39\text{ A}}$
+:::answer
+About 1.39 A through the 5 Ω (it is in series with the 3 Ω, so the 8 Ω path's current is the 5 Ω's current). This is the same divider as in lesson 3.
+```
+
+```example Two current sources become one loop
+A 5 A current source in parallel with 4 Ω forms the left end, and a 10 A source in parallel with 6 Ω forms the right end; both current sources feed the top wire. A 5 Ω resistor joins the two top nodes; the bottom wire is common.
+:::given
+Left: $\given{5}$ A ∥ $\given{4\ \Omega}$; right: $\given{10}$ A ∥ $\given{6\ \Omega}$; middle $\given{5\ \Omega}$.
+:::find
+The current in the $\find{5\ \Omega}$.
+:::step Left end to voltage form: $5\times4$
+$20$ V in series with 4 Ω, + at the top
+:::step Right end: $10\times6$
+$60$ V in series with 6 Ω, + at the top
+:::step Now one loop. Both + ends face the top, so the sources oppose: net push $60 - 20$
+$40$ V
+:::step Total resistance round the loop: $4 + 5 + 6$
+$15\ \Omega$
+:::step $I = 40/15$
+$\ans{2.67\text{ A}}$
+:::answer
+About 2.67 A through the 5 Ω, flowing from the 10 A (stronger) side towards the 5 A side.
+```
 
 ## Millman's theorem: many sources in parallel
 
-When several branches, each "$E_k$ in series with $R_k$", are connected between the **same two nodes**, the voltage between the nodes is
+A common pattern: several branches, each "$E_k$ in series with $R_k$", all connected between the **same two nodes**. (Think of several batteries, each with its own internal resistance, charging one bus.) We want the voltage $V$ between the two nodes.
 
-$$V = \frac{\dfrac{E_1}{R_1} + \dfrac{E_2}{R_2} + \dots}{\dfrac{1}{R_1} + \dfrac{1}{R_2} + \dots} = \frac{\sum E_k G_k}{\sum G_k}$$
+![Several source branches between the same two nodes; each branch sends (E_k − V)/R_k into the top node](fig:c2-millman)
 
-It is just source transformation done for all branches at once: each branch gives $E_k/R_k$ amperes; the currents add; the resistances combine in parallel. A branch that is only a resistor has $E = 0$ (it adds to the bottom, not the top). A current source branch adds its current directly to the top. Signs: take $E_k$ positive when its + side faces the top node.
+**Deriving it with KCL.** Take the bottom node as 0 V and the top node as $V$. Take each $E_k$ with its + towards the top node.
 
-**Example 4.** Four branches, each a battery with a series resistor: 200 V/50 Ω, 160 V/40 Ω, 100 V/25 Ω, 80 V/20 Ω, and a fifth branch of 20 Ω only. Each battery branch gives $E/R = 4$ A. Top: $4\times4 = 16$ A. Bottom: $\tfrac1{50} + \tfrac1{40} + \tfrac1{25} + \tfrac1{20} + \tfrac1{20} = 0.185$ S. $V = 16/0.185 \approx 86.5$ V. Current in the plain 20 Ω $\approx 4.32$ A.
+1. In branch $k$, the resistor $R_k$ has $E_k$ at its lower end and $V$ at its upper end. So the voltage across it is $E_k - V$, and the current it sends **up** into the top node is $\dfrac{E_k - V}{R_k}$.
+2. KCL at the top node: all these currents together (plus any current sources $I_j$ feeding the node) must add to zero:
+$$\sum_k \frac{E_k - V}{R_k} + \sum_j I_j = 0$$
+3. Write $G_k = 1/R_k$ and open the bracket: $\sum E_kG_k - V\sum G_k + \sum I_j = 0$.
+4. Solve for $V$.
 
-**Example 5 (two sources, one middle resistor).** 8 V with 12 Ω, and 2 V with 8 Ω, both + towards node M, and 8 Ω from M to the bottom N. $V_M = \dfrac{8/12 + 2/8}{1/12 + 1/8 + 1/8} = \dfrac{0.667 + 0.25}{0.333} = 2.75$ V. Current in the middle 8 Ω $= 2.75/8 \approx 0.34$ A from M to N.
+```formula
+**Millman's theorem:**
+$$V = \frac{\dfrac{E_1}{R_1} + \dfrac{E_2}{R_2} + \dots + \sum I_j}{\dfrac{1}{R_1} + \dfrac{1}{R_2} + \dots} = \frac{\sum E_kG_k + \sum I_j}{\sum G_k}$$
+$E_k$ positive when its + faces the top node; $I_j$ positive when it feeds the top node.
+```
+
+It is just source transformation done for all branches at once: each branch becomes a current source $E_k/R_k$ in parallel with $R_k$; the current sources add (the top line); the resistors combine in parallel (the bottom line gives $1/R_{parallel}$); and $V = (\text{total current})\times R_{parallel}$.
+
+Special branches:
+- A branch that is **only a resistor** has $E = 0$. It adds to the bottom, not the top.
+- A **current source** branch adds its current directly to the top. It adds nothing to the bottom (an ideal current source has infinite resistance, so zero conductance).
+
+**Sense check.** When every branch has a voltage source and there are no current sources, $V$ is a **weighted average** of the $E_k$ (weights $G_k$). So it must lie between the smallest and the largest $E_k$.
+
+```example Four batteries and a load (Millman)
+Four branches, each a battery with a series resistor: 200 V with 50 Ω, 160 V with 40 Ω, 100 V with 25 Ω, 80 V with 20 Ω; and a fifth branch of 20 Ω only. All + terminals face the top bus.
+:::given
+$\given{200/50}$, $\given{160/40}$, $\given{100/25}$, $\given{80/20}$ (V/Ω), and $\given{20\ \Omega}$ alone.
+:::find
+The bus voltage $\find{V}$ and the current in the plain 20 Ω.
+:::step Each battery branch gives $E/R$: $200/50$, $160/40$, $100/25$, $80/20$
+$4$ A each
+:::step Top: $4\times4$
+$16$ A
+:::step Bottom: $\tfrac1{50} + \tfrac1{40} + \tfrac1{25} + \tfrac1{20} + \tfrac1{20}$
+$0.02 + 0.025 + 0.04 + 0.05 + 0.05$
+:::step Add
+$0.185$ S
+:::step $V = 16/0.185$
+$\approx \ans{86.5\text{ V}}$
+:::step Plain 20 Ω: $86.5/20$
+$\approx \ans{4.32\text{ A}}$
+:::answer
+About 86.5 V on the bus and 4.32 A in the 20 Ω load. (Not a weighted average of the batteries here, because the plain 20 Ω branch pulls the voltage down.)
+```
+
+```example Two sources and one middle resistor
+8 V with 12 Ω and 2 V with 8 Ω, both + towards node M, and an 8 Ω from M to the bottom node N.
+:::given
+$\given{8}$ V, $\given{12\ \Omega}$; $\given{2}$ V, $\given{8\ \Omega}$; $\given{8\ \Omega}$ alone.
+:::find
+$\find{V_M}$ and the current in the middle 8 Ω.
+:::step Work in 24ths: $\tfrac1{12} = \tfrac{2}{24}$, $\tfrac18 = \tfrac{3}{24}$
+unit $= \tfrac1{24}$ S
+:::step Top: $8\times\tfrac{2}{24} + 2\times\tfrac{3}{24}$
+$\tfrac{16}{24} + \tfrac{6}{24} = \tfrac{22}{24}$
+:::step Bottom: $\tfrac{2}{24} + \tfrac{3}{24} + \tfrac{3}{24}$
+$\tfrac{8}{24}$
+:::step $V_M$ = top ÷ bottom (the 24ths cancel)
+$22/8 = \ans{2.75\text{ V}}$
+:::step Middle 8 Ω: $2.75/8$
+$\approx \ans{0.34\text{ A}}$ from M to N
+:::answer
+$V_M = 2.75$ V; about 0.34 A flows down the middle 8 Ω.
+```
+
+```example A quick Millman
+Three branches between the same two nodes: 12 V with 3 Ω, 6 V with 6 Ω (both + towards the top), and a 6 Ω resistor alone.
+:::given
+$\given{12/3}$, $\given{6/6}$ (V/Ω), and $\given{6\ \Omega}$.
+:::find
+$\find{V}$ of the top node.
+:::step Top: $12/3 + 6/6$
+$4 + 1 = 5$ A
+:::step Bottom: $\tfrac13 + \tfrac16 + \tfrac16$ (in sixths: $2 + 1 + 1$)
+$\tfrac46 = \tfrac23$ S
+:::step $V = 5\div\tfrac23 = 5\times\tfrac32$
+$\ans{7.5\text{ V}}$
+:::answer
+7.5 V. Sense check: it lies below the larger source (12 V), and the plain resistor pulls it down, as it should ✓.
+```
 
 ## Without a calculator
 
 - Look for "$E$/$R$" pairs that give equal or round currents (200/50 = 160/40 = 4 A).
-- Work with conductances in a common unit: in Example 5, use $\tfrac1{24}$ as the unit: $\tfrac1{12} = \tfrac{2}{24}$, $\tfrac18 = \tfrac{3}{24}$.
+- Work with conductances in a common unit: for 12 Ω and 8 Ω, use $\tfrac1{24}$ S as the unit.
 - Check the result lies between the smallest and the largest source voltage when every branch has a source (a weighted average must).
+- Parallel branches: current form. One loop: voltage form.
 
 ## How the exam asks it
 
-**Typical GATE-style question:** A 5 A current source in parallel with 4 Ω becomes (A) 20 V in series with 4 Ω (B) 1.25 V in series with 4 Ω (C) 20 V in parallel with 4 Ω (D) 5 V in series with 4 Ω. Answer: (A).
+```remember
+- $E$ in series with $R$ ⇔ $E/R$ in parallel with the **same** $R$; arrow towards the old + terminal.
+- Equivalent only for the outside circuit; the internal losses differ.
+- Ideal sources (no $R$) cannot be transformed.
+- Millman: $V = \dfrac{\sum E_kG_k + \sum I_j}{\sum G_k}$ for branches across the same two nodes; a plain resistor adds only to the bottom, a current source only to the top.
+```
+
+```watchout
+- Do not change $R$ when transforming: series $R$ in one form becomes parallel $R$ in the other, same value.
+- Get the arrow direction from the + terminal; a wrong arrow flips the sign of everything after.
+- Do not use the transformed circuit to find the power **inside** the source.
+```
+
+**Typical GATE-style question:** A 5 A current source in parallel with 4 Ω becomes (A) 20 V in series with 4 Ω (B) 1.25 V in series with 4 Ω (C) 20 V in parallel with 4 Ω (D) 5 V in series with 4 Ω. Answer: (A), $E = I_sR = 5\times4$.
