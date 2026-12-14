@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" viewBox="0 0 840 300">
+<line x1="40.0" y1="165.0" x2="261.0" y2="165.0" stroke="currentColor" stroke-width="2.2"/><polygon points="270.0,165.0 261.0,169.1 261.0,160.9" fill="currentColor"/>
+<text x="130.0" y="181.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">V₂</text>
+<line x1="40.0" y1="165.0" x2="112.4" y2="128.8" stroke="#d9822b" stroke-width="2.0"/><polygon points="120.5,124.7 114.3,132.4 110.6,125.1" fill="#d9822b"/>
+<text x="126.5" y="118.7" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#d9822b" font-style="italic">I</text>
+<polyline points="74.0,165.0 74.0,164.3 74.0,163.7 73.9,163.0 73.9,162.4 73.8,161.7 73.8,161.1 73.7,160.4 73.6,159.8 73.5,159.1 73.4,158.5 73.2,157.8 73.1,157.2 72.9,156.5 72.8,155.9 72.6,155.3 72.4,154.7 72.2,154.0 72.0,153.4 71.7,152.8 71.5,152.2 71.2,151.6 71.0,151.0 70.7,150.4 70.4,149.8" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="84.0" y="151.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">φ</text>
+<line x1="270.0" y1="165.0" x2="297.7" y2="151.1" stroke="#1f9d55" stroke-width="2.0"/><polygon points="305.8,147.1 299.5,154.8 295.9,147.5" fill="#1f9d55"/>
+<line x1="305.8" y1="147.1" x2="274.0" y2="83.6" stroke="#e5484d" stroke-width="2.0"/><polygon points="270.0,75.6 277.6,81.8 270.4,85.4" fill="#e5484d"/>
+<line x1="270.0" y1="165.0" x2="270.0" y2="75.6" stroke="#8e4ec6" stroke-width="1.6" stroke-dasharray="5 3"/>
+<line x1="40.0" y1="165.0" x2="261.6" y2="78.8" stroke="#8e4ec6" stroke-width="2.4"/><polygon points="270.0,75.6 263.1,82.6 260.1,75.0" fill="#8e4ec6"/>
+<text x="276.0" y="67.6" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6" font-style="italic">E₂</text>
+<text x="210.0" y="30.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">(a) zero regulation (leading pf)</text>
+<text x="210.0" y="266.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">IZ at right angles to V₂</text>
+<text x="210.0" y="284.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">tan φ = R/X  →  E₂ ≈ V₂</text>
+<line x1="460.0" y1="165.0" x2="681.0" y2="165.0" stroke="currentColor" stroke-width="2.2"/><polygon points="690.0,165.0 681.0,169.1 681.0,160.9" fill="currentColor"/>
+<text x="550.0" y="181.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">V₂</text>
+<line x1="460.0" y1="165.0" x2="496.2" y2="237.4" stroke="#d9822b" stroke-width="2.0"/><polygon points="500.3,245.5 492.6,239.3 499.9,235.6" fill="#d9822b"/>
+<text x="506.3" y="257.5" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#d9822b" font-style="italic">I</text>
+<polyline points="494.0,165.0 494.0,166.6 493.9,168.1 493.7,169.7 493.4,171.2 493.1,172.8 492.7,174.3 492.2,175.8 491.7,177.3 491.1,178.7 490.4,180.1 489.7,181.5 488.9,182.9 488.1,184.2 487.2,185.5 486.2,186.7 485.2,187.9 484.1,189.0 482.9,190.1 481.8,191.1 480.5,192.1 479.3,193.0 477.9,193.9 476.6,194.7 475.2,195.4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="504.0" y="181.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">φ</text>
+<line x1="690.0" y1="165.0" x2="703.9" y2="192.7" stroke="#1f9d55" stroke-width="2.0"/><polygon points="707.9,200.8 700.2,194.5 707.5,190.9" fill="#1f9d55"/>
+<line x1="707.9" y1="200.8" x2="771.4" y2="169.0" stroke="#e5484d" stroke-width="2.0"/><polygon points="779.4,165.0 773.2,172.6 769.6,165.4" fill="#e5484d"/>
+<line x1="690.0" y1="165.0" x2="779.4" y2="165.0" stroke="#8e4ec6" stroke-width="1.6" stroke-dasharray="5 3"/>
+<line x1="460.0" y1="165.0" x2="770.4" y2="165.0" stroke="#8e4ec6" stroke-width="2.4"/><polygon points="779.4,165.0 770.4,169.0 770.4,160.9" fill="#8e4ec6"/>
+<text x="785.4" y="157.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6" font-style="italic">E₂</text>
+<text x="630.0" y="30.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">(b) maximum regulation (lagging pf)</text>
+<text x="630.0" y="266.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">IZ lies along V₂</text>
+<text x="630.0" y="284.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">φ = θ (tan φ = X/R)  →  drop = IZ</text>
+</svg>

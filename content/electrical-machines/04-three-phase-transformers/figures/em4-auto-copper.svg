@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" viewBox="0 0 800 245">
+<text x="190.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(a) Two-winding transformer</text>
+<rect x="30.0" y="50.0" width="200.0" height="16.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.4"/>
+<text x="240.0" y="58.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">primary: N1 turns × I1</text>
+<text x="240.0" y="74.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">100 × 10 = 1000</text>
+<rect x="30.0" y="110.0" width="160.0" height="20.0" rx="0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.4"/>
+<text x="200.0" y="120.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">secondary: N2 turns × I2</text>
+<text x="200.0" y="136.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">80 × 12.5 = 1000</text>
+<text x="190.0" y="175.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">copper grows as turns × current: total 2000</text>
+<text x="590.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(b) Autotransformer, same job</text>
+<rect x="430.0" y="50.0" width="40.0" height="16.0" rx="0" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.4"/>
+<text x="480.0" y="58.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#d9822b">series part: (N1 − N2) × I1</text>
+<text x="480.0" y="74.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#d9822b">20 × 10 = 200</text>
+<rect x="430.0" y="110.0" width="160.0" height="4.0" rx="0" stroke="#8e4ec6" stroke-width="1.6" fill="#8e4ec6" fill-opacity="0.4"/>
+<text x="600.0" y="112.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">common part: N2 × (I2 − I1)</text>
+<text x="600.0" y="128.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">80 × 2.5 = 200</text>
+<text x="590.0" y="175.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">total 400 = (1 − k) × 2000, with k = 0.8</text>
+<text x="400.0" y="212.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Bar length = turns, bar thickness = current, bar area = copper.</text>
+<text x="400.0" y="230.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Example: 200 V from 250 V (k = 0.8), 2.5 kVA output.</text>
+</svg>

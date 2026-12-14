@@ -4,4 +4,6 @@ lines:
 links:
   - chapter: electrical-machines/magnetic-basics
   - chapter: electrical-machines/dc-machines
-prs: [62, 63]
+  - chapter: electrical-machines/single-phase-transformer
+  - chapter: electrical-machines/three-phase-transformers
+prs: [62, 63, 64, 65]

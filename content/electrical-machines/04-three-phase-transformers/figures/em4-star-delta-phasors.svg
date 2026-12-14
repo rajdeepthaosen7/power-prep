@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" viewBox="0 0 760 335">
+<line x1="190.0" y1="205.0" x2="190.0" y2="124.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="190.0,115.0 194.1,124.0 185.9,124.0" fill="#e5484d"/>
+<text x="190.0" y="99.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">VA</text>
+<line x1="190.0" y1="205.0" x2="260.1" y2="245.5" stroke="#d9822b" stroke-width="2.2"/><polygon points="267.9,250.0 258.1,249.0 262.2,242.0" fill="#d9822b"/>
+<text x="281.8" y="258.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-style="italic">VB</text>
+<line x1="190.0" y1="205.0" x2="119.9" y2="245.5" stroke="#2f6bff" stroke-width="2.2"/><polygon points="112.1,250.0 117.8,242.0 121.9,249.0" fill="#2f6bff"/>
+<text x="98.2" y="258.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-style="italic">VC</text>
+<line x1="190.0" y1="115.0" x2="119.9" y2="74.5" stroke="#d9822b" stroke-width="2.0" stroke-dasharray="6 4"/><polygon points="112.1,70.0 121.9,71.0 117.8,78.0" fill="#d9822b"/>
+<text x="159.0" y="80.5" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-style="italic">−VB</text>
+<line x1="190.0" y1="205.0" x2="116.6" y2="77.8" stroke="#8e4ec6" stroke-width="2.8"/><polygon points="112.1,70.0 120.1,75.8 113.1,79.8" fill="#8e4ec6"/>
+<text x="78.1" y="74.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-style="italic" font-weight="600">VAB</text>
+<polyline points="190.0,163.0 189.3,163.0 188.5,163.0 187.8,163.1 187.1,163.1 186.3,163.2 185.6,163.2 184.9,163.3 184.2,163.4 183.4,163.5 182.7,163.6 182.0,163.8 181.3,163.9 180.6,164.1 179.8,164.2 179.1,164.4 178.4,164.6 177.7,164.8 177.0,165.1 176.3,165.3 175.6,165.5 174.9,165.8 174.3,166.1 173.6,166.3 172.9,166.6 172.3,166.9 171.6,167.3 170.9,167.6 170.3,167.9 169.6,168.3 169.0,168.6" fill="none" stroke="#8e4ec6" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="178.0" y="151.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">30°</text>
+<text x="190.0" y="285.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(a) Star: VAB = VA − VB = VA + (−VB)</text>
+<text x="190.0" y="300.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">two phasors 60° apart: |VAB| = 2V cos 30° = √3 V,</text>
+<text x="190.0" y="315.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">and VAB is 30° ahead of VA</text>
+<line x1="560.0" y1="205.0" x2="560.0" y2="124.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="560.0,115.0 564.0,124.0 556.0,124.0" fill="#e5484d"/>
+<text x="560.0" y="97.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">IAB</text>
+<line x1="560.0" y1="205.0" x2="630.1" y2="245.5" stroke="#d9822b" stroke-width="2.2"/><polygon points="637.9,250.0 628.1,249.0 632.2,242.0" fill="#d9822b"/>
+<text x="653.5" y="259.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-style="italic">IBC</text>
+<line x1="560.0" y1="205.0" x2="489.9" y2="245.5" stroke="#2f6bff" stroke-width="2.2"/><polygon points="482.1,250.0 487.8,242.0 491.9,249.0" fill="#2f6bff"/>
+<text x="466.5" y="259.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-style="italic">ICA</text>
+<line x1="560.0" y1="115.0" x2="630.1" y2="74.5" stroke="#2f6bff" stroke-width="2.0" stroke-dasharray="6 4"/><polygon points="637.9,70.0 632.2,78.0 628.1,71.0" fill="#2f6bff"/>
+<text x="593.0" y="78.5" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-style="italic">−ICA</text>
+<line x1="560.0" y1="205.0" x2="633.4" y2="77.8" stroke="#8e4ec6" stroke-width="2.8"/><polygon points="637.9,70.0 636.9,79.8 629.9,75.8" fill="#8e4ec6"/>
+<text x="659.9" y="74.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-style="italic" font-weight="600">IA</text>
+<polyline points="581.0,168.6 580.4,168.3 579.7,167.9 579.1,167.6 578.4,167.3 577.7,166.9 577.1,166.6 576.4,166.3 575.7,166.1 575.1,165.8 574.4,165.5 573.7,165.3 573.0,165.1 572.3,164.8 571.6,164.6 570.9,164.4 570.2,164.2 569.4,164.1 568.7,163.9 568.0,163.8 567.3,163.6 566.6,163.5 565.8,163.4 565.1,163.3 564.4,163.2 563.7,163.2 562.9,163.1 562.2,163.1 561.5,163.0 560.7,163.0 560.0,163.0" fill="none" stroke="#8e4ec6" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="574.0" y="149.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">30°</text>
+<text x="560.0" y="285.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(b) Delta: line current IA = IAB − ICA</text>
+<text x="560.0" y="300.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">two phasors 60° apart: |IA| = √3 × phase current,</text>
+<text x="560.0" y="315.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">and IA is 30° behind IAB</text>
+</svg>

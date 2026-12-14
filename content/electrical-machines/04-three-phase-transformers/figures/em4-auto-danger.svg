@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" viewBox="0 0 820 275">
+<polyline points="160.0,50.0 151.0,59.7 169.0,69.4 151.0,79.1 169.0,88.8 151.0,98.4 169.0,108.1 151.0,117.8 169.0,127.5 151.0,137.2 169.0,146.9 151.0,156.6 169.0,166.2 151.0,175.9 169.0,185.6 151.0,195.3 160.0,205.0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="160.0,205.0 151.0,215.0 169.0,225.0 151.0,235.0 160.0,245.0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="160.0" cy="205.0" r="3.5" fill="currentColor"/>
+<line x1="160.0" y1="50.0" x2="80.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="160.0" y1="245.0" x2="80.0" y2="245.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="76.0" cy="50.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<circle cx="76.0" cy="245.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="72.0" y="147.5" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">2400 V in</text>
+<line x1="160.0" y1="205.0" x2="300.0" y2="205.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="160.0" y1="245.0" x2="300.0" y2="245.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="304.0" cy="205.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<circle cx="304.0" cy="245.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="310.0" y="225.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="600">240 V load</text>
+<text x="190.0" y="20.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">(a) Healthy: 240 V out</text>
+<polyline points="550.0,50.0 541.0,59.7 559.0,69.4 541.0,79.1 559.0,88.8 541.0,98.4 559.0,108.1 541.0,117.8 559.0,127.5 541.0,137.2 559.0,146.9 541.0,156.6 559.0,166.2 541.0,175.9 559.0,185.6 541.0,195.3 550.0,205.0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="550.0,205.0 541.0,213.5 550.0,222.0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="550.0,232.0 541.0,238.5 550.0,245.0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="568.0" y="227.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="700">break</text>
+<line x1="542.0" y1="221.0" x2="558.0" y2="233.0" stroke="#e5484d" stroke-width="2.4"/>
+<line x1="558.0" y1="221.0" x2="542.0" y2="233.0" stroke="#e5484d" stroke-width="2.4"/>
+<circle cx="550.0" cy="205.0" r="3.5" fill="currentColor"/>
+<line x1="550.0" y1="50.0" x2="470.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="550.0" y1="245.0" x2="470.0" y2="245.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="466.0" cy="50.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<circle cx="466.0" cy="245.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="462.0" y="147.5" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">2400 V in</text>
+<line x1="550.0" y1="205.0" x2="690.0" y2="205.0" stroke="#e5484d" stroke-width="2.0"/>
+<line x1="550.0" y1="245.0" x2="690.0" y2="245.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="694.0" cy="205.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<circle cx="694.0" cy="245.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="700.0" y="225.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="600">≈ 2400 V!</text>
+<text x="580.0" y="20.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">(b) Common part broken: about 2400 V out</text>
+<text x="570.0" y="120.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">no current, no drop:</text>
+<text x="570.0" y="136.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">the tap sits at the top</text>
+<text x="570.0" y="152.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">terminal's potential</text>
+</svg>

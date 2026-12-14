@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" viewBox="0 0 800 370">
+<rect x="15.0" y="15.0" width="248.0" height="162.0" rx="8" stroke="#8a8f98" stroke-width="1" fill="none"/>
+<text x="139.0" y="31.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">Yy0  (0°: in phase)</text>
+<line x1="81.0" y1="107.0" x2="81.0" y2="65.0" stroke="currentColor" stroke-width="2.0"/>
+<line x1="81.0" y1="107.0" x2="117.4" y2="128.0" stroke="currentColor" stroke-width="2.0"/>
+<line x1="81.0" y1="107.0" x2="44.6" y2="128.0" stroke="currentColor" stroke-width="2.0"/>
+<circle cx="81.0" cy="107.0" r="2.5" fill="currentColor"/>
+<text x="81.0" y="53.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">A</text>
+<text x="127.8" y="134.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">B</text>
+<text x="34.2" y="134.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">C</text>
+<line x1="199.0" y1="107.0" x2="199.0" y2="65.0" stroke="#2f6bff" stroke-width="2.0"/>
+<line x1="199.0" y1="107.0" x2="235.4" y2="128.0" stroke="#2f6bff" stroke-width="2.0"/>
+<line x1="199.0" y1="107.0" x2="162.6" y2="128.0" stroke="#2f6bff" stroke-width="2.0"/>
+<circle cx="199.0" cy="107.0" r="2.5" fill="#2f6bff"/>
+<text x="199.0" y="53.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">a</text>
+<text x="245.8" y="134.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">b</text>
+<text x="152.2" y="134.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">c</text>
+<text x="81.0" y="167.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">HV</text>
+<text x="199.0" y="167.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">LV: a at 12 o'clock</text>
+<rect x="277.0" y="15.0" width="248.0" height="162.0" rx="8" stroke="#8a8f98" stroke-width="1" fill="none"/>
+<text x="401.0" y="31.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">Dd0  (0°: in phase)</text>
+<polygon points="343.0,65.0 379.4,128.0 306.6,128.0" stroke="currentColor" stroke-width="2.0" fill="none"/>
+<circle cx="343.0" cy="107.0" r="2.2" fill="#8a8f98"/>
+<line x1="343.0" y1="107.0" x2="343.0" y2="65.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="343.0" y="53.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">A</text>
+<text x="389.8" y="134.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">B</text>
+<text x="296.2" y="134.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">C</text>
+<polygon points="461.0,65.0 497.4,128.0 424.6,128.0" stroke="#2f6bff" stroke-width="2.0" fill="none"/>
+<circle cx="461.0" cy="107.0" r="2.2" fill="#8a8f98"/>
+<line x1="461.0" y1="107.0" x2="461.0" y2="65.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="461.0" y="53.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">a</text>
+<text x="507.8" y="134.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">b</text>
+<text x="414.2" y="134.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">c</text>
+<text x="343.0" y="167.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">HV</text>
+<text x="461.0" y="167.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">LV: a at 12 o'clock</text>
+<rect x="539.0" y="15.0" width="248.0" height="162.0" rx="8" stroke="#8a8f98" stroke-width="1" fill="none"/>
+<text x="663.0" y="31.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">Yd1  (LV lags by 30°)</text>
+<line x1="605.0" y1="107.0" x2="605.0" y2="65.0" stroke="currentColor" stroke-width="2.0"/>
+<line x1="605.0" y1="107.0" x2="641.4" y2="128.0" stroke="currentColor" stroke-width="2.0"/>
+<line x1="605.0" y1="107.0" x2="568.6" y2="128.0" stroke="currentColor" stroke-width="2.0"/>
+<circle cx="605.0" cy="107.0" r="2.5" fill="currentColor"/>
+<text x="605.0" y="53.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">A</text>
+<text x="651.8" y="134.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">B</text>
+<text x="558.2" y="134.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">C</text>
+<polygon points="744.0,70.6 744.0,143.4 681.0,107.0" stroke="#e5484d" stroke-width="2.0" fill="none"/>
+<circle cx="723.0" cy="107.0" r="2.2" fill="#8a8f98"/>
+<line x1="723.0" y1="107.0" x2="744.0" y2="70.6" stroke="#8a8f98" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="750.0" y="60.2" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">a</text>
+<text x="750.0" y="153.8" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">b</text>
+<text x="669.0" y="107.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">c</text>
+<text x="605.0" y="167.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">HV</text>
+<text x="723.0" y="167.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">LV: a at 1 o'clock</text>
+<rect x="15.0" y="190.0" width="248.0" height="162.0" rx="8" stroke="#8a8f98" stroke-width="1" fill="none"/>
+<text x="139.0" y="206.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">Yd11  (LV leads by 30°)</text>
+<line x1="81.0" y1="282.0" x2="81.0" y2="240.0" stroke="currentColor" stroke-width="2.0"/>
+<line x1="81.0" y1="282.0" x2="117.4" y2="303.0" stroke="currentColor" stroke-width="2.0"/>
+<line x1="81.0" y1="282.0" x2="44.6" y2="303.0" stroke="currentColor" stroke-width="2.0"/>
+<circle cx="81.0" cy="282.0" r="2.5" fill="currentColor"/>
+<text x="81.0" y="228.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">A</text>
+<text x="127.8" y="309.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">B</text>
+<text x="34.2" y="309.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">C</text>
+<polygon points="178.0,245.6 241.0,282.0 178.0,318.4" stroke="#1f9d55" stroke-width="2.0" fill="none"/>
+<circle cx="199.0" cy="282.0" r="2.2" fill="#8a8f98"/>
+<line x1="199.0" y1="282.0" x2="178.0" y2="245.6" stroke="#8a8f98" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="172.0" y="235.2" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">a</text>
+<text x="253.0" y="282.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">b</text>
+<text x="172.0" y="328.8" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">c</text>
+<text x="81.0" y="342.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">HV</text>
+<text x="199.0" y="342.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">LV: a at 11 o'clock</text>
+<rect x="277.0" y="190.0" width="248.0" height="162.0" rx="8" stroke="#8a8f98" stroke-width="1" fill="none"/>
+<text x="401.0" y="206.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">Dy1  (LV lags by 30°)</text>
+<polygon points="343.0,240.0 379.4,303.0 306.6,303.0" stroke="currentColor" stroke-width="2.0" fill="none"/>
+<circle cx="343.0" cy="282.0" r="2.2" fill="#8a8f98"/>
+<line x1="343.0" y1="282.0" x2="343.0" y2="240.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="343.0" y="228.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">A</text>
+<text x="389.8" y="309.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">B</text>
+<text x="296.2" y="309.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">C</text>
+<line x1="461.0" y1="282.0" x2="482.0" y2="245.6" stroke="#e5484d" stroke-width="2.0"/>
+<line x1="461.0" y1="282.0" x2="482.0" y2="318.4" stroke="#e5484d" stroke-width="2.0"/>
+<line x1="461.0" y1="282.0" x2="419.0" y2="282.0" stroke="#e5484d" stroke-width="2.0"/>
+<circle cx="461.0" cy="282.0" r="2.5" fill="#e5484d"/>
+<text x="488.0" y="235.2" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">a</text>
+<text x="488.0" y="328.8" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">b</text>
+<text x="407.0" y="282.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">c</text>
+<text x="343.0" y="342.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">HV</text>
+<text x="461.0" y="342.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">LV: a at 1 o'clock</text>
+<rect x="539.0" y="190.0" width="248.0" height="162.0" rx="8" stroke="#8a8f98" stroke-width="1" fill="none"/>
+<text x="663.0" y="206.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">Dy11  (LV leads by 30°)</text>
+<polygon points="605.0,240.0 641.4,303.0 568.6,303.0" stroke="currentColor" stroke-width="2.0" fill="none"/>
+<circle cx="605.0" cy="282.0" r="2.2" fill="#8a8f98"/>
+<line x1="605.0" y1="282.0" x2="605.0" y2="240.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="605.0" y="228.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">A</text>
+<text x="651.8" y="309.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">B</text>
+<text x="558.2" y="309.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">C</text>
+<line x1="723.0" y1="282.0" x2="702.0" y2="245.6" stroke="#1f9d55" stroke-width="2.0"/>
+<line x1="723.0" y1="282.0" x2="765.0" y2="282.0" stroke="#1f9d55" stroke-width="2.0"/>
+<line x1="723.0" y1="282.0" x2="702.0" y2="318.4" stroke="#1f9d55" stroke-width="2.0"/>
+<circle cx="723.0" cy="282.0" r="2.5" fill="#1f9d55"/>
+<text x="696.0" y="235.2" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">a</text>
+<text x="777.0" y="282.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">b</text>
+<text x="696.0" y="328.8" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">c</text>
+<text x="605.0" y="342.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">HV</text>
+<text x="723.0" y="342.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">LV: a at 11 o'clock</text>
+</svg>

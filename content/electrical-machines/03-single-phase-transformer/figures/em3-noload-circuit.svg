@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 250">
+<circle cx="60.0" cy="130.0" r="20.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<path d="M 50 130.0 q 5 -9 10 0 t 10 0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="32.0" y="130.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">V₁</text>
+<line x1="60.0" y1="50.0" x2="60.0" y2="110.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="60.0" y1="150.0" x2="60.0" y2="210.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="60.0" y1="50.0" x2="280.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="60.0" y1="210.0" x2="280.0" y2="210.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="90.0" y1="50.0" x2="123.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/><polygon points="130.0,50.0 123.0,53.1 123.0,46.9" fill="currentColor"/>
+<text x="110.0" y="36.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">I₀</text>
+<line x1="180.0" y1="50.0" x2="180.0" y2="95.0" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="180.0,95.0 186.0,100.8 174.0,106.7 186.0,112.5 174.0,118.3 186.0,124.2 174.0,130.0 186.0,135.8 174.0,141.7 186.0,147.5 174.0,153.3 186.0,159.2 180.0,165.0" fill="none" stroke="#1f9d55" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="180.0" y1="165.0" x2="180.0" y2="210.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="166.0" y="130.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#1f9d55">R₀</text>
+<line x1="196.0" y1="82.0" x2="196.0" y2="102.0" stroke="#1f9d55" stroke-width="1.6"/><polygon points="196.0,108.0 193.3,102.0 198.7,102.0" fill="#1f9d55"/>
+<text x="204.0" y="95.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">Iw</text>
+<line x1="280.0" y1="50.0" x2="280.0" y2="95.0" stroke="currentColor" stroke-width="1.6"/>
+<path d="M 280.0 95.0 a 8.8 8.8 0 0 1 0 17.5 a 8.8 8.8 0 0 1 0 17.5 a 8.8 8.8 0 0 1 0 17.5 a 8.8 8.8 0 0 1 0 17.5 " stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<line x1="280.0" y1="165.0" x2="280.0" y2="210.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="300.0" y="130.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">X₀</text>
+<line x1="266.0" y1="82.0" x2="266.0" y2="102.0" stroke="#2f6bff" stroke-width="1.6"/><polygon points="266.0,108.0 263.3,102.0 268.7,102.0" fill="#2f6bff"/>
+<text x="258.0" y="95.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">Iμ</text>
+<circle cx="180.0" cy="50.0" r="3.5" fill="currentColor"/>
+<circle cx="180.0" cy="210.0" r="3.5" fill="currentColor"/>
+<circle cx="280.0" cy="50.0" r="3.5" fill="currentColor"/>
+<circle cx="280.0" cy="210.0" r="3.5" fill="currentColor"/>
+<text x="180.0" y="232.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">core loss</text>
+<text x="280.0" y="232.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">magnetising</text>
+<text x="530.0" y="26.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">The current triangle</text>
+<line x1="430.0" y1="70.0" x2="601.0" y2="70.0" stroke="#e5484d" stroke-width="1.6" stroke-dasharray="6 4"/><polygon points="610.0,70.0 601.0,74.0 601.0,66.0" fill="#e5484d"/>
+<text x="616.0" y="70.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">V₁ (reference)</text>
+<line x1="430.0" y1="70.0" x2="461.0" y2="70.0" stroke="#1f9d55" stroke-width="3"/><polygon points="470.0,70.0 461.0,74.0 461.0,66.0" fill="#1f9d55"/>
+<text x="452.0" y="57.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">Iw</text>
+<line x1="470.0" y1="70.0" x2="470.0" y2="211.0" stroke="#2f6bff" stroke-width="3"/><polygon points="470.0,220.0 465.9,211.0 474.1,211.0" fill="#2f6bff"/>
+<text x="480.0" y="150.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">Iμ</text>
+<line x1="430.0" y1="70.0" x2="467.7" y2="211.3" stroke="currentColor" stroke-width="2.4"/><polygon points="470.0,220.0 463.8,212.3 471.6,210.3" fill="currentColor"/>
+<text x="424.0" y="160.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">I₀</text>
+<polyline points="470.0,70.0 469.9,72.2 469.8,74.4 469.5,76.5 469.1,78.7 468.5,80.8 467.9,82.9 467.1,84.9 466.2,86.9 465.3,88.9 464.2,90.8 463.0,92.6 461.7,94.4 460.3,96.1 458.9,97.7 457.3,99.2 455.7,100.7 454.0,102.0 452.2,103.3 450.3,104.4 448.4,105.5 446.5,106.5 444.5,107.3 442.4,108.0 440.3,108.6" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="444.0" y="124.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">φ₀</text>
+<text x="550.0" y="190.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Iw = I₀ cos φ₀</text>
+<text x="550.0" y="207.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Iμ = I₀ sin φ₀</text>
+<text x="550.0" y="224.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">I₀² = Iw² + Iμ²</text>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" viewBox="0 0 640 316">
+<line x1="320.0" y1="155.8" x2="580.0" y2="155.8" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="582.0,155.8 576.0,152.8 576.0,158.8" fill="currentColor"/>
+<line x1="320.0" y1="260.0" x2="320.0" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="320.0,30.0 317.0,36.0 323.0,36.0" fill="currentColor"/>
+<text x="326.0" y="32.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">regulation (%)</text>
+<line x1="70.0" y1="155.8" x2="320.0" y2="155.8" stroke="currentColor" stroke-width="1.2"/>
+<polyline points="70.0,248.4 72.8,247.6 75.6,246.7 78.3,245.9 81.1,245.0 83.9,244.0 86.7,243.1 89.4,242.1 92.2,241.1 95.0,240.0 97.8,239.0 100.6,237.9 103.3,236.8 106.1,235.6 108.9,234.5 111.7,233.3 114.4,232.1 117.2,230.8 120.0,229.6 122.8,228.3 125.6,227.0 128.3,225.7 131.1,224.3 133.9,223.0 136.7,221.6 139.4,220.2 142.2,218.7 145.0,217.3 147.8,215.8 150.6,214.4 153.3,212.9 156.1,211.3 158.9,209.8 161.7,208.3 164.4,206.7 167.2,205.1 170.0,203.5 172.8,201.9 175.6,200.3 178.3,198.6 181.1,197.0 183.9,195.3 186.7,193.6 189.4,191.9 192.2,190.2 195.0,188.5 197.8,186.8 200.6,185.1 203.3,183.4 206.1,181.6 208.9,179.9 211.7,178.1 214.4,176.3 217.2,174.5 220.0,172.8 222.8,171.0 225.6,169.2 228.3,167.4 231.1,165.6 233.9,163.8 236.7,162.0 239.4,160.2 242.2,158.4 245.0,156.6 247.8,154.8 250.6,153.0 253.3,151.2 256.1,149.3 258.9,147.5 261.7,145.7 264.4,143.9 267.2,142.2 270.0,140.4 272.8,138.6 275.6,136.8 278.3,135.0 281.1,133.3 283.9,131.5 286.7,129.7 289.4,128.0 292.2,126.3 295.0,124.5 297.8,122.8 300.6,121.1 303.3,119.4 306.1,117.7 308.9,116.0 311.7,114.4 314.4,112.7 317.2,111.1 320.0,109.5 322.8,107.9 325.6,106.3 328.3,104.7 331.1,103.1 333.9,101.6 336.7,100.0 339.4,98.5 342.2,97.0 345.0,95.6 347.8,94.1 350.6,92.6 353.3,91.2 356.1,89.8 358.9,88.4 361.7,87.1 364.4,85.7 367.2,84.4 370.0,83.1 372.8,81.8 375.6,80.6 378.3,79.4 381.1,78.1 383.9,77.0 386.7,75.8 389.4,74.7 392.2,73.6 395.0,72.5 397.8,71.4 400.6,70.4 403.3,69.4 406.1,68.4 408.9,67.4 411.7,66.5 414.4,65.6 417.2,64.7 420.0,63.9 422.8,63.1 425.6,62.3 428.3,61.5 431.1,60.8 433.9,60.1 436.7,59.4 439.4,58.7 442.2,58.1 445.0,57.5 447.8,57.0 450.6,56.5 453.3,56.0 456.1,55.5 458.9,55.1 461.7,54.7 464.4,54.3 467.2,53.9 470.0,53.6 472.8,53.3 475.6,53.1 478.3,52.9 481.1,52.7 483.9,52.5 486.7,52.4 489.4,52.3 492.2,52.3 495.0,52.2 497.8,52.2 500.6,52.3 503.3,52.3 506.1,52.4 508.9,52.6 511.7,52.7 514.4,52.9 517.2,53.1 520.0,53.4 522.8,53.7 525.6,54.0 528.3,54.3 531.1,54.7 533.9,55.1 536.7,55.6 539.4,56.0 542.2,56.5 545.0,57.1 547.8,57.6 550.6,58.2 553.3,58.8 556.1,59.5 558.9,60.2 561.7,60.9 564.4,61.6 567.2,62.4 570.0,63.2" fill="none" stroke="#8e4ec6" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="70.0" y1="152.8" x2="70.0" y2="158.8" stroke="currentColor" stroke-width="1.6"/>
+<text x="70.0" y="276.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">90° lead</text>
+<line x1="195.0" y1="152.8" x2="195.0" y2="158.8" stroke="currentColor" stroke-width="1.6"/>
+<text x="195.0" y="276.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">45°</text>
+<line x1="320.0" y1="152.8" x2="320.0" y2="158.8" stroke="currentColor" stroke-width="1.6"/>
+<text x="320.0" y="276.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">unity pf</text>
+<line x1="445.0" y1="152.8" x2="445.0" y2="158.8" stroke="currentColor" stroke-width="1.6"/>
+<text x="445.0" y="276.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">45°</text>
+<line x1="570.0" y1="152.8" x2="570.0" y2="158.8" stroke="currentColor" stroke-width="1.6"/>
+<text x="570.0" y="276.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">90° lag</text>
+<line x1="67.0" y1="248.4" x2="73.0" y2="248.4" stroke="currentColor" stroke-width="1.6"/>
+<text x="64.0" y="248.4" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">-4</text>
+<line x1="67.0" y1="202.1" x2="73.0" y2="202.1" stroke="currentColor" stroke-width="1.6"/>
+<text x="64.0" y="202.1" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">-2</text>
+<line x1="67.0" y1="109.5" x2="73.0" y2="109.5" stroke="currentColor" stroke-width="1.6"/>
+<text x="64.0" y="109.5" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="67.0" y1="63.2" x2="73.0" y2="63.2" stroke="currentColor" stroke-width="1.6"/>
+<text x="64.0" y="63.2" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">4</text>
+<circle cx="246.2" cy="155.8" r="4.5" fill="#1f9d55"/>
+<text x="238.2" y="139.8" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#1f9d55">zero: 0.894 leading</text>
+<circle cx="496.2" cy="52.2" r="4.5" fill="#e5484d"/>
+<text x="496.2" y="38.2" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">max 4.47 %: 0.447 lagging</text>
+<circle cx="320.0" cy="109.5" r="4" fill="currentColor"/>
+<text x="328.0" y="123.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">2 % = εr</text>
+<text x="320.0" y="300.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Regulation = εr cos φ + εx sin φ for εr = 2 %, εx = 4 %  (φ taken negative when leading)</text>
+<text x="147.8" y="188.2" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">below zero: V₂ rises on load</text>
+</svg>
