@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="650" viewBox="0 0 650 290">
+<text x="100.0" y="26.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Below ω0</text>
+<line x1="30.0" y1="164.0" x2="173.0" y2="164.0" stroke="#2f6bff" stroke-width="1.6"/><polygon points="180.0,164.0 173.0,167.2 173.0,160.8" fill="#2f6bff"/>
+<text x="180.0" y="177.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">V</text>
+<line x1="30.0" y1="150.0" x2="92.0" y2="150.0" stroke="#d9822b" stroke-width="2.2"/><polygon points="100.0,150.0 92.0,153.6 92.0,146.4" fill="#d9822b"/>
+<text x="65.0" y="140.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">I_R</text>
+<line x1="106.0" y1="150.0" x2="106.0" y2="117.0" stroke="#0f9d9a" stroke-width="2.0"/><polygon points="106.0,110.0 109.2,117.0 102.8,117.0" fill="#0f9d9a"/>
+<text x="112.0" y="118.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#0f9d9a">I_C</text>
+<line x1="94.0" y1="150.0" x2="94.0" y2="238.0" stroke="#8e4ec6" stroke-width="2.0"/><polygon points="94.0,245.0 90.8,238.0 97.2,238.0" fill="#8e4ec6"/>
+<text x="88.0" y="239.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#8e4ec6">I_L</text>
+<line x1="30.0" y1="150.0" x2="92.9" y2="199.4" stroke="#1f9d55" stroke-width="2.4"/><polygon points="100.0,205.0 90.4,202.6 95.4,196.3" fill="#1f9d55"/>
+<text x="56.0" y="189.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">I</text>
+<text x="100.0" y="262.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">I_L &gt; I_C: I lags V</text>
+<text x="100.0" y="278.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">inductive</text>
+<text x="315.0" y="26.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">At ω0 (resonance)</text>
+<line x1="245.0" y1="164.0" x2="388.0" y2="164.0" stroke="#2f6bff" stroke-width="1.6"/><polygon points="395.0,164.0 388.0,167.2 388.0,160.8" fill="#2f6bff"/>
+<text x="395.0" y="177.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">V</text>
+<line x1="245.0" y1="150.0" x2="307.0" y2="150.0" stroke="#d9822b" stroke-width="2.2"/><polygon points="315.0,150.0 307.0,153.6 307.0,146.4" fill="#d9822b"/>
+<line x1="321.0" y1="150.0" x2="321.0" y2="62.0" stroke="#0f9d9a" stroke-width="2.0"/><polygon points="321.0,55.0 324.1,62.0 317.9,62.0" fill="#0f9d9a"/>
+<text x="327.0" y="63.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#0f9d9a">I_C</text>
+<line x1="309.0" y1="150.0" x2="309.0" y2="238.0" stroke="#8e4ec6" stroke-width="2.0"/><polygon points="309.0,245.0 305.9,238.0 312.1,238.0" fill="#8e4ec6"/>
+<text x="303.0" y="239.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#8e4ec6">I_L</text>
+<line x1="245.0" y1="148.0" x2="306.0" y2="148.0" stroke="#1f9d55" stroke-width="2.4"/><polygon points="315.0,148.0 306.0,152.1 306.0,143.9" fill="#1f9d55"/>
+<text x="280.0" y="136.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">I = I_R</text>
+<text x="315.0" y="262.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">I_L = I_C cancel: I = I_R, in phase</text>
+<text x="315.0" y="278.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">each is bigger than I!</text>
+<text x="530.0" y="26.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Above ω0</text>
+<line x1="460.0" y1="164.0" x2="603.0" y2="164.0" stroke="#2f6bff" stroke-width="1.6"/><polygon points="610.0,164.0 603.0,167.2 603.0,160.8" fill="#2f6bff"/>
+<text x="610.0" y="177.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">V</text>
+<line x1="460.0" y1="150.0" x2="522.0" y2="150.0" stroke="#d9822b" stroke-width="2.2"/><polygon points="530.0,150.0 522.0,153.6 522.0,146.4" fill="#d9822b"/>
+<text x="495.0" y="140.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">I_R</text>
+<line x1="536.0" y1="150.0" x2="536.0" y2="62.0" stroke="#0f9d9a" stroke-width="2.0"/><polygon points="536.0,55.0 539.1,62.0 532.9,62.0" fill="#0f9d9a"/>
+<text x="542.0" y="63.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#0f9d9a">I_C</text>
+<line x1="524.0" y1="150.0" x2="524.0" y2="183.0" stroke="#8e4ec6" stroke-width="2.0"/><polygon points="524.0,190.0 520.9,183.0 527.1,183.0" fill="#8e4ec6"/>
+<text x="518.0" y="184.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#8e4ec6">I_L</text>
+<line x1="460.0" y1="150.0" x2="522.9" y2="100.6" stroke="#1f9d55" stroke-width="2.4"/><polygon points="530.0,95.0 525.4,103.7 520.4,97.4" fill="#1f9d55"/>
+<text x="486.0" y="112.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">I</text>
+<text x="530.0" y="262.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">I_C &gt; I_L: I leads V</text>
+<text x="530.0" y="278.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">capacitive</text>
+</svg>
