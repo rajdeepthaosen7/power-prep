@@ -1,0 +1,154 @@
+# One FRESH test per current-affairs lesson (our questions only; the count follows coverage),
+# plus one 25-question block at APSC pace across all six lessons.
+- code: gs-ca26-india-fresh
+  title: 'Current affairs test: India: posts, events and Budget 2026-27'
+  variant: FRESH
+  description: 16 questions, one or more on every fact of this lesson. Our own questions in APSC style.
+  questions:
+  - gsca-p-001
+  - gsca-p-002
+  - gsca-p-003
+  - gsca-p-004
+  - gsca-p-005
+  - gsca-p-006
+  - gsca-p-007
+  - gsca-p-008
+  - gsca-p-009
+  - gsca-p-010
+  - gsca-p-011
+  - gsca-p-012
+  - gsca-p-013
+  - gsca-p-014
+  - gsca-p-015
+  - gsca-p-016
+- code: gs-ca26-power-fresh
+  title: 'Current affairs test: Power and energy news 2026'
+  variant: FRESH
+  description: 17 questions, one or more on every fact of this lesson. Our own questions in APSC style.
+  questions:
+  - gsca-p-017
+  - gsca-p-018
+  - gsca-p-019
+  - gsca-p-020
+  - gsca-p-021
+  - gsca-p-022
+  - gsca-p-023
+  - gsca-p-024
+  - gsca-p-025
+  - gsca-p-026
+  - gsca-p-027
+  - gsca-p-028
+  - gsca-p-029
+  - gsca-p-030
+  - gsca-p-031
+  - gsca-p-032
+  - gsca-p-033
+- code: gs-ca26-science-fresh
+  title: 'Current affairs test: Space, science and defence 2026'
+  variant: FRESH
+  description: 14 questions, one or more on every fact of this lesson. Our own questions in APSC style.
+  questions:
+  - gsca-p-034
+  - gsca-p-035
+  - gsca-p-036
+  - gsca-p-037
+  - gsca-p-038
+  - gsca-p-039
+  - gsca-p-040
+  - gsca-p-041
+  - gsca-p-042
+  - gsca-p-043
+  - gsca-p-044
+  - gsca-p-045
+  - gsca-p-046
+  - gsca-p-047
+- code: gs-ca26-world-fresh
+  title: 'Current affairs test: World: summits and leaders 2026'
+  variant: FRESH
+  description: 15 questions, one or more on every fact of this lesson. Our own questions in APSC style.
+  questions:
+  - gsca-p-048
+  - gsca-p-049
+  - gsca-p-050
+  - gsca-p-051
+  - gsca-p-052
+  - gsca-p-053
+  - gsca-p-054
+  - gsca-p-055
+  - gsca-p-056
+  - gsca-p-057
+  - gsca-p-058
+  - gsca-p-059
+  - gsca-p-060
+  - gsca-p-061
+  - gsca-p-062
+- code: gs-ca26-awards-fresh
+  title: 'Current affairs test: Awards and books 2026'
+  variant: FRESH
+  description: 15 questions, one or more on every fact of this lesson. Our own questions in APSC style.
+  questions:
+  - gsca-p-063
+  - gsca-p-064
+  - gsca-p-065
+  - gsca-p-066
+  - gsca-p-067
+  - gsca-p-068
+  - gsca-p-069
+  - gsca-p-070
+  - gsca-p-071
+  - gsca-p-072
+  - gsca-p-073
+  - gsca-p-074
+  - gsca-p-075
+  - gsca-p-076
+  - gsca-p-077
+- code: gs-ca26-sports-fresh
+  title: 'Current affairs test: Sports 2026'
+  variant: FRESH
+  description: 15 questions, one or more on every fact of this lesson. Our own questions in APSC style.
+  questions:
+  - gsca-p-078
+  - gsca-p-079
+  - gsca-p-080
+  - gsca-p-081
+  - gsca-p-082
+  - gsca-p-083
+  - gsca-p-084
+  - gsca-p-085
+  - gsca-p-086
+  - gsca-p-087
+  - gsca-p-088
+  - gsca-p-089
+  - gsca-p-090
+  - gsca-p-091
+  - gsca-p-092
+- code: gs-ca26-mix
+  title: 'Current affairs 2026: 25-question round'
+  variant: MIX
+  description: One 25-question block at APSC pace, from all six lessons, with more power-sector questions as a power exam would ask.
+  questions:
+  - gsca-p-017
+  - gsca-p-019
+  - gsca-p-022
+  - gsca-p-025
+  - gsca-p-028
+  - gsca-p-031
+  - gsca-p-001
+  - gsca-p-004
+  - gsca-p-007
+  - gsca-p-010
+  - gsca-p-013
+  - gsca-p-048
+  - gsca-p-051
+  - gsca-p-055
+  - gsca-p-059
+  - gsca-p-063
+  - gsca-p-066
+  - gsca-p-070
+  - gsca-p-074
+  - gsca-p-078
+  - gsca-p-083
+  - gsca-p-088
+  - gsca-p-034
+  - gsca-p-038
+  - gsca-p-043
