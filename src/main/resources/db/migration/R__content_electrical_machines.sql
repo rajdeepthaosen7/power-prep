@@ -19499,73 +19499,205 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 ', 7) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em9-power-angle'), 1, 'Power angle and synchronous motor', '## Connected to the grid: the infinite bus
 
-A generator in a power station never works alone. It is tied to the grid, where hundreds of other generators hold the voltage and frequency. Compared with one machine, the grid is so big that nothing the machine does can change its voltage or frequency. We call such a supply an **infinite bus**: fixed $V$, fixed $f$.
+A generator in a power station never works alone. It is tied to the grid, where hundreds of other generators hold the voltage and the frequency. Compared with one machine, the grid is so big that nothing the machine does can change the grid''s voltage or frequency. Think of one person jumping on a large ship: the ship does not tilt. We call such a supply an **infinite bus**.
 
-This changes how you must think. On its own, an alternator''s speed sets the frequency. On the grid, the **frequency is fixed** and the machine is held at synchronous speed by the grid itself. So what happens when the turbine pushes harder? The machine cannot speed up. Instead, its rotor **moves a little ahead** of where it was, and power flows out. That small shift is the **load angle**.
+```definition
+**Infinite bus:** a supply so large that its voltage $V$ (volts, per phase) and its frequency $f$ (hertz, 50 Hz in India) stay fixed, whatever one machine connected to it does.
+```
+
+This changes how you must think about the machine. On its own, an alternator''s speed sets the frequency: turn it faster and $f$ goes up. On the grid, the **frequency is fixed** and the grid itself holds the rotor at synchronous speed. Synchronous speed is $N_s = 120f/P$ rpm, where $P$ is the number of poles (only in speed and angle rules like this one; everywhere else in this chapter $P$ means real power); for 50 Hz and 4 poles, $N_s = 120\times50/4 = 1500$ rpm.
+
+So what happens when the turbine pushes harder? The machine cannot speed up, because the grid holds it. Instead, its rotor **moves a little ahead** of where it was, and more power flows out. That small shift is the **load angle**, and this whole lesson is built on it. (How a machine is joined to the grid safely in the first place, synchronising, is in the next lesson.)
 
 ## The load angle
 
+Once on the grid, the machine has two sets of magnetic poles turning at the same speed. The **rotor poles** are made by the DC field current. The **stator poles** are made by the three-phase stator currents, which make a field that turns at synchronous speed, locked to the grid. The two sets of poles are like two magnets that pull on each other. Think of them as joined by a rubber band.
+
+- **No load:** the band is slack. The rotor poles sit right in line with the stator poles.
+- **The turbine pushes the rotor forward** (generator): the rotor moves a little **ahead**. The band stretches and pulls back on the rotor. That backward pull is the electrical load the generator carries; the energy goes out to the grid.
+- **A shaft load holds the rotor back** (motor): the rotor falls a little **behind**. The band now pulls the rotor forward, and power flows in from the grid.
+
+The stretch of the band is measured by an angle. In the phasor diagram the rotor poles are represented by the **excitation emf** $E$ (the voltage the field induces in one stator phase, volts), and the grid side by the terminal voltage $V$.
+
 ```definition
-**Load (torque, power) angle $\delta$:** the angle between the excitation emf $E$ (which belongs to the rotor poles) and the terminal voltage $V$ (which belongs to the stator field, locked to the grid).
+**Load (torque, power) angle $\delta$:** the angle between the excitation emf $E$ (which belongs to the rotor poles) and the terminal voltage $V$ (which belongs to the stator field, locked to the grid). It is the angle between the rotor poles and the stator poles.
 - In a **generator**, the rotor runs **ahead**: $E$ **leads** $V$.
 - In a **motor**, the rotor falls **behind**: $E$ **lags** $V$.
 Electrical angle $= \dfrac{P}{2}\times$ mechanical angle.
 ```
 
-![Phasors of a generator and a motor on the grid](fig:em9-gen-motor)
-
-Think of the rotor and the stator field as two magnets joined by a rubber band. Pull the rotor ahead (turbine torque) and the band stretches: power flows to the grid. Hold the rotor back (shaft load) and the band stretches the other way: power flows in from the grid. The stretch is $\delta$.
+**Why "electrical = (P/2) × mechanical"?** As the rotor turns past one N pole and one S pole, the voltage in a coil goes through one full cycle, which is 360° electrical. A machine with $P$ poles has $P/2$ such N-S pairs round its circle. So one mechanical turn (360° mechanical) gives $P/2$ full cycles ($P/2 \times 360°$ electrical). Every mechanical degree is worth $P/2$ electrical degrees. For a 2-pole machine the two angles are equal.
 
 ## The power–angle equation
 
-From the phasor diagram (with $R_a = 0$), the real power is
+Now we find how much power flows for a given $\delta$. We use one phase of a **cylindrical-rotor** machine (a smooth, round rotor), and we neglect the armature resistance $R_a$, which is tiny in big machines. $X_s$ is the **synchronous reactance** (ohms per phase): the reactance of the stator winding together with the effect of armature reaction.
+
+**Step 1: the voltage equation.** Inside the generator, the field makes $E$. On the way to the terminals, the current $I$ (amperes) flows through $X_s$ and loses a drop $jX_sI$. So
+$$\mathbf E = \mathbf V + jX_s\mathbf I$$
+The "$j$" means the drop $X_sI$ is turned 90° **ahead** of $I$, as in any inductor.
+
+**Step 2: draw it.** Put $V$ along the horizontal. Draw $I$ lagging $V$ by the power-factor angle $\phi$. From the tip of $V$, draw $jX_sI$ at 90° to $I$. The arrow from the origin to its end is $E$, at angle $\delta$ above $V$.
+
+![Phasor diagram of a generator: the height of E''s tip gives P and the orange piece gives Q](fig:em9-pdelta-phasor)
+
+**Step 3: read the height of E''s tip in two ways.** Drop a line from the tip of $E$ straight down to the horizontal (green, dashed).
+- Seen from the origin: the height of a line of length $E$ at angle $\delta$ is $E\sin\delta$.
+- Seen from the tip of $V$: the height is the vertical part of $jX_sI$. Since $jX_sI$ is at 90° to $I$, and $I$ is at $\phi$ below the horizontal, $jX_sI$ is at $\phi$ from the **vertical**. So its vertical part is $X_sI\cos\phi$.
+
+Both are the same height:
+$$E\sin\delta = X_sI\cos\phi \quad\Rightarrow\quad I\cos\phi = \frac{E\sin\delta}{X_s}$$
+
+**Step 4: power.** Real power per phase is $P = VI\cos\phi$. Put in $I\cos\phi$ from step 3:
+$$P = V\cdot\frac{E\sin\delta}{X_s} = \frac{EV}{X_s}\sin\delta$$
+
+**Step 5: reactive power, from the orange piece.** The horizontal distance from the tip of $V$ to the foot of the green line is $E\cos\delta - V$ (the horizontal reach of $E$, less the length of $V$). It is also the horizontal part of $jX_sI$, which is $X_sI\sin\phi$. So $I\sin\phi = (E\cos\delta - V)/X_s$, and the reactive power $Q = VI\sin\phi$ is
+$$Q = V\cdot\frac{E\cos\delta - V}{X_s} = \frac{EV\cos\delta - V^2}{X_s}$$
 
 ```formula
-Cylindrical rotor, per phase:
-$$\fx{P = \frac{EV}{X_s}\sin\delta}$$
+Cylindrical rotor, per phase, $R_a$ neglected:
+$$\fx{P = \frac{EV}{X_s}\sin\delta} \qquad \fx{Q = \frac{EV\cos\delta - V^2}{X_s}}$$
+$Q$ is the reactive power the generator **sends out** (positive when $E\cos\delta > V$).
 For the whole 3-phase machine: multiply by 3, or use line values directly: $P = \dfrac{E_LV_L}{X_s}\sin\delta$.
-$$P_{max} = \frac{EV}{X_s}\quad\text{at}\ \delta = 90°$$
 ```
 
-![Power against load angle](fig:em9-power-angle)
+**Why line values need no 3.** $E_L = \sqrt3E$ and $V_L = \sqrt3V$, so $E_LV_L = 3EV$. The 3 is already inside the line values. Using line values **and** multiplying by 3 counts it twice.
 
-Up to $\delta = 90°$, more turbine power gives a bigger $\delta$ and more electrical output: **stable**. Beyond 90°, a bigger $\delta$ gives *less* output, so the extra turbine power has nowhere to go, the rotor runs further ahead, and the machine **falls out of step** (loses synchronism). $P_{max}$ is the **steady-state stability limit**. Real machines run at about $\delta$ = 20° to 35° to keep a safe margin.
+```example Worked example 1: E and δ from a known load (checks both formulas)
+A generator on an infinite bus ($\given{V = 1.0\ \text{pu}}$) delivers $\given{I = 1.0\ \text{pu}}$ at $\given{0.8\ \text{pf lagging}}$. Its $\given{X_s = 1.2\ \text{pu}}$. Find $E$ and $\delta$, then check $P$ and $Q$ with the new formulas. (pu = per unit: each quantity as a fraction of its base value.)
+:::given $V = 1$, $I = 1$ at $\cos\phi = 0.8$ lag, $X_s = 1.2$
+:::find $E$, $\delta$
+:::step $\sin\phi$ for pf 0.8 (3-4-5 triangle)
+$0.6$
+:::step Current as parts $I\cos\phi$ and $I\sin\phi$ (lagging, so below $V$)
+$\mathbf I = 0.8 - j0.6$
+:::step $jX_s\mathbf I = j1.2 \times (0.8 - j0.6)$
+$j0.96 + 0.72$
+:::step $\fx{\mathbf E = \mathbf V + jX_s\mathbf I}$
+$1 + 0.72 + j0.96 = 1.72 + j0.96$
+:::step $|E| = \sqrt{1.72^2 + 0.96^2}$
+$\sqrt{2.958 + 0.922} = \sqrt{3.880} = 1.970$ pu
+:::step $\delta = \tan^{-1}(0.96/1.72)$
+$\tan^{-1}(0.558) = 29.2°$
+:::step Check $P = EV\sin\delta/X_s$, with $\sin29.2° = 0.488$
+$1.970 \times 1 \times 0.488 \div 1.2 = 0.80$ pu
+:::step Check $Q = (EV\cos\delta - V^2)/X_s$, with $\cos29.2° = 0.873$
+$(1.970 \times 0.873 - 1) \div 1.2 = 0.720 \div 1.2 = 0.60$ pu
+:::answer $\ans{E = 1.97\ \text{pu},\ \delta = 29.2°}$. Both checks agree with the load: $P = VI\cos\phi = 0.8$ and $Q = VI\sin\phi = 0.6$.
+```
+
+## Maximum power and the steady-state stability limit
+
+Plot $P = \dfrac{EV}{X_s}\sin\delta$ against $\delta$, with $E$ and $V$ fixed. It is a sine curve, highest at $\delta = 90°$, where $\sin\delta = 1$.
+
+![Power against load angle: (a) cylindrical rotor, (b) salient pole](fig:em9-power-angle)
+
+```formula
+$$P_{max} = \frac{EV}{X_s}\quad\text{at}\ \delta = 90°\qquad(\text{the steady-state stability limit})$$
+```
+
+**Why is the left half stable and the right half not?** Suppose the machine is working at $\delta = 30°$ and the turbine gives a little more power. The rotor moves ahead, $\delta$ grows, and on the **rising** part of the curve the electrical output also grows. Soon the output matches the new turbine input and the rotor stops moving ahead. It is like a ball at the bottom of a bowl: pushed, it comes back. Now suppose the machine is past 90°. A small push ahead makes $\delta$ grow, but here the curve **falls**, so the output becomes *less*. The extra turbine power has nowhere to go, the rotor runs further ahead, and the machine **falls out of step** (loses synchronism). That is a ball on top of a hill.
+
+So the dividing line is the top of the curve. The steepness of the curve, $dP/d\delta = \dfrac{EV}{X_s}\cos\delta$, is called the **synchronising power coefficient**. It is the stiffness of the rubber band: how hard the band pulls back for each extra degree. It is large at small $\delta$, falls as $\delta$ grows, and is **zero at 90°**, where the band can give no more pull. For example, with $P_{max} = 1$ pu the stiffness is $\cos30° = 0.87$ pu per radian at 30° but only $\cos60° = 0.5$ at 60°: a heavily loaded machine is held more loosely and swings further when disturbed. Real machines run at about $\delta$ = 20° to 35° to keep a safe margin.
 
 ```remember
-To raise $P_{max}$ (more stability margin): raise $E$ (more field current), raise $V$, or reduce $X$. This is why a machine is less stable when **under-excited**, and why high-SCR (low $X_s$) machines are more stable.
+To raise $P_{max}$ (more stability margin): raise $E$ (more field current), raise $V$, or reduce $X$. This is why a machine is less stable when **under-excited** (small $E$), and why high-SCR (low $X_s$) machines are more stable.
 ```
 
-```example Worked example 1: maximum output of an alternator
-An $\given{11\ \text{kV}}$, $\given{5\ \text{MVA}}$ alternator on an infinite bus has $\given{X_s = 10\ \Omega}$ per phase. Its excitation gives $\given{E = 14\ \text{kV}}$ (line). Find the maximum power it can deliver at this excitation.
-:::given $V_L = 11$ kV, $E_L = 14$ kV, $X_s = 10\ \Omega$
-:::find $P_{max}$
+```example Worked example 2: maximum output of an alternator
+A $\given{6.6\ \text{kV}}$, 3-phase alternator on an infinite bus has $\given{X_s = 8\ \Omega}$ per phase. Its excitation gives $\given{E = 8\ \text{kV}}$ (line). Find the maximum power it can deliver at this excitation, and the power at $\given{\delta = 30°}$.
+:::given $V_L = 6.6$ kV, $E_L = 8$ kV, $X_s = 8\ \Omega$
+:::find $P_{max}$; $P$ at 30°
 :::step With line values: $\fx{P_{max} = E_LV_L/X_s}$
-$14 \times 11 \div 10$
+$8 \times 6.6 \div 8$
 :::step Units: kV × kV ÷ Ω gives MW
-$15.4$ MW
-:::answer $\ans{15.4\ \text{MW}}$ at $\delta = 90°$
+$6.6$ MW
+:::step At 30°: $\fx{P = P_{max}\sin\delta}$
+$6.6 \times 0.5 = 3.3$ MW
+:::answer $\ans{P_{max} = 6.6\ \text{MW}}$ at $\delta = 90°$, and 3.3 MW at 30°. Trap: line values multiplied by 3 again would give 19.8 MW, which is wrong.
 ```
 
-```example Worked example 2: load angle for a given output
-A generator delivers $\given{0.5\ \text{pu}}$ power with $\given{E = 1.5\ \text{pu}}$, $\given{V = 1.0\ \text{pu}}$ and $\given{X_s = 1.5\ \text{pu}}$. Find $\delta$ and the margin to the stability limit.
+```example Worked example 3: load angle and margin for a given output
+A generator delivers $\given{0.5\ \text{pu}}$ power with $\given{E = 1.5\ \text{pu}}$, $\given{V = 1.0\ \text{pu}}$ and $\given{X_s = 1.5\ \text{pu}}$. Find $\delta$, the margin to the stability limit, and the reactive power.
 :::given $P = 0.5$, $E = 1.5$, $V = 1$, $X_s = 1.5$
-:::find $\delta$, $P_{max}$
+:::find $\delta$, $P_{max}$, $Q$
 :::step $\fx{P_{max} = EV/X_s}$
 $1.5 \times 1 \div 1.5 = 1.0$ pu
 :::step $\fx{\sin\delta = P/P_{max}}$
 $0.5 \div 1.0 = 0.5$
 :::step $\delta$
 $30°$
-:::answer $\ans{\delta = 30°}$; the machine can take twice its present load before it pulls out.
+:::step $\fx{Q = (EV\cos\delta - V^2)/X_s}$, with $\cos30° = 0.866$
+$(1.5 \times 0.866 - 1) \div 1.5 = 0.299 \div 1.5 = 0.20$ pu
+:::answer $\ans{\delta = 30°}$; the machine can take twice its present load before it pulls out. $Q = +0.2$ pu: it also sends some reactive power out, because $E\cos\delta = 1.3 > V$.
 ```
 
+## Generator or motor: the sign of δ
+
+The same equation covers both actions. Look at the two phasor diagrams below.
+
+![Phasors of a generator and a motor on the grid](fig:em9-gen-motor)
+
+- **Generator:** $E$ leads $V$, so $\delta$ is positive and $P = \dfrac{EV}{X_s}\sin\delta$ is positive: power flows **out** to the grid.
+- **Motor:** $E$ lags $V$. Counting $\delta$ as negative, $\sin\delta$ is negative and $P$ comes out negative: power flows **in** from the grid. In practice we just say "$E$ lags $V$ by $\delta$" and treat $P$ as the power taken in.
+
+The machine does not change. Only the direction of the shaft torque changes, and $\delta$ swings smoothly through zero from one side to the other. At $\delta = 0$ (no load, losses ignored) no power flows either way.
+
 ## Salient-pole machines: the reluctance power
+
+Hydro generators and most synchronous motors have **salient poles**: poles that stick out from the rotor, with wide gaps between them. The air gap is short in line with a pole (the **d-axis**, or direct axis) and long between poles (the **q-axis**, or quadrature axis, 90° electrical away). Flux finds it easier to go along the d-axis, so the reactance on that axis is larger:
+
+```definition
+- $X_d$: **direct-axis synchronous reactance** (ohms), for flux along the pole centre. Short air gap, so it is the **larger** one.
+- $X_q$: **quadrature-axis synchronous reactance** (ohms), for flux between the poles. Long air gap, so $X_q < X_d$. Typical: $X_d = 1.0$ pu, $X_q = 0.6$ pu.
+- Cylindrical rotor: the gap is the same all round, so $X_d = X_q = X_s$.
+```
+
+**A new kind of pull.** Take away the field current completely. A piece of plain iron still lines up with a magnetic field, the way a nail turns towards a magnet. So the bare salient rotor is still pulled into line with the stator field. This pull, from the shape alone, is **reluctance torque**.
+
+![Reluctance torque: the iron bar is pulled into line with the field, hardest at 45°, not at all at 0° and 90°](fig:em9-reluctance-idea)
+
+Why is the pull a **$\sin2\delta$** shape? Iron has no N or S of its own, so it cannot tell one end of the field from the other. Turning the bar by 180° gives exactly the same situation. So the pull pattern must repeat every 180°, not every 360°. At 0° the bar is lined up (no pull). At 90° it is pulled equally both ways (no pull). Halfway, at 45°, the pull is the biggest. A curve that is zero at 0° and 90° and peaks at 45° is $\sin2\delta$.
+
+**Deriving the power.** With two different reactances we cannot use one $X_s$. The trick (the **two-reaction** idea) is to split the current into two parts: $I_q$ in line with $E$ (on the q-axis) and $I_d$ at 90° to $E$ (on the d-axis). Each part sees its own reactance. In the phasor diagram we walk from $V$''s tip to $E$''s tip in two straight steps:
+
+![Salient-pole phasor diagram: from V, step up by Xq Iq to E''s line, then along it by Xd Id](fig:em9-salient-phasor)
+
+Take $E$ along the horizontal and $V$ at angle $\delta$ below it. Then:
+- **The upward step** (drop of $I_q$ in $X_q$) must cancel the height of $V$: $X_qI_q = V\sin\delta$, so $I_q = \dfrac{V\sin\delta}{X_q}$.
+- **The step along $E$** (drop of $I_d$ in $X_d$) covers the rest of the length: $X_dI_d = E - V\cos\delta$, so $I_d = \dfrac{E - V\cos\delta}{X_d}$.
+
+The power is the voltage times the part of the current in line with it, added for both axes. $V$''s part along the q-axis is $V\cos\delta$, and along the d-axis it is $V\sin\delta$, so
+$$P = (V\cos\delta)\,I_q + (V\sin\delta)\,I_d = \frac{V^2\sin\delta\cos\delta}{X_q} + \frac{EV\sin\delta - V^2\sin\delta\cos\delta}{X_d}$$
+Collect the $\sin\delta\cos\delta$ terms and use $\sin\delta\cos\delta = \tfrac12\sin2\delta$:
 
 ```formula
 $$P = \frac{EV}{X_d}\sin\delta + \frac{V^2}{2}\left(\frac{1}{X_q} - \frac{1}{X_d}\right)\sin2\delta$$
 - First term: the **field (excitation)** power, as before.
-- Second term: the **reluctance** power. It exists **even with no field current**, because the salient poles like to line up with the stator field. It peaks at $\delta = 45°$.
+- Second term: the **reluctance** power. It exists **even with no field current** ($E = 0$), because the salient poles like to line up with the stator field. It peaks at $\delta = 45°$.
 - Total power peaks **below 90°**.
+```
+
+**Why the peak moves below 90°.** Find the slope of each part at $\delta = 90°$. The field term''s slope is $\frac{EV}{X_d}\cos90° = 0$: it is flat at its top. The reluctance term''s slope is $V^2\left(\frac1{X_q} - \frac1{X_d}\right)\cos180°$, which is **negative**: it is already falling, as panel (b) of the power-angle figure shows. Add them, and the total is already falling at 90°. So its top must have come earlier, somewhere between 45° and 90°.
+
+```example Worked example 4: where is the peak of a salient-pole machine?
+A salient-pole generator has $\given{E = 1.5}$, $\given{V = 1.0}$, $\given{X_d = 1.0}$, $\given{X_q = 0.6}$ (all pu). Find the load angle of maximum power and $P_{max}$.
+:::given $E = 1.5$, $V = 1$, $X_d = 1$, $X_q = 0.6$
+:::find $\delta$ at the peak, $P_{max}$
+:::step Field-term size $a = EV/X_d$
+$1.5 \times 1 \div 1 = 1.5$
+:::step Reluctance-term size $b = \frac{V^2}{2}(1/X_q - 1/X_d)$
+$0.5 \times (1.667 - 1) = 0.333$
+:::step So $P = 1.5\sin\delta + 0.333\sin2\delta$. Peak where the slope is zero
+$1.5\cos\delta + 0.667\cos2\delta = 0$
+:::step Use $\cos2\delta = 2\cos^2\delta - 1$; write $c = \cos\delta$
+$1.333c^2 + 1.5c - 0.667 = 0$
+:::step Quadratic formula, positive root: $c = \dfrac{-1.5 + \sqrt{1.5^2 + 4 \times 1.333 \times 0.667}}{2 \times 1.333}$
+$\dfrac{-1.5 + \sqrt{2.25 + 3.556}}{2.667} = \dfrac{-1.5 + 2.410}{2.667} = 0.341$
+:::step $\delta = \cos^{-1}(0.341)$
+$70.1°$
+:::step $P_{max} = 1.5\sin70.1° + 0.333\sin140.2°$
+$1.5 \times 0.940 + 0.333 \times 0.640 = 1.410 + 0.213 = 1.62$ pu
+:::answer $\ans{\delta \approx 70°,\ P_{max} \approx 1.62\ \text{pu}}$. Sense check: the peak is between 45° and 90°, and it is higher than the field term''s 1.5 pu alone.
 ```
 
 ```watchout
@@ -19576,39 +19708,91 @@ The reluctance term needs $X_d \ne X_q$. In a **cylindrical** rotor, $X_d = X_q$
 
 Feed the stator of the same machine from the grid, excite the rotor with DC, and it runs as a **synchronous motor**. The power equation is the same; only the direction of power flow changes.
 
+For a motor the grid pushes the current **into** the machine, against $E$. So the grid voltage must cover $E$ plus the drop in $X_s$:
+
 ```formula
 Per-phase equation of a **motor**:
 $$\fx{\mathbf V = \mathbf E + jX_s\mathbf I}\quad\text{or}\quad \mathbf E = \mathbf V - jX_s\mathbf I$$
+Power taken in: $P = \dfrac{EV}{X_s}\sin\delta$, with $E$ lagging $V$ by $\delta$.
 ```
 
-```example Worked example 3: motor at unity power factor (GATE type)
-A star-connected motor works from a $\given{6.6\ \text{kV}}$ grid with $\given{X_s = 30\ \Omega}$ per phase. It draws current at unity power factor with load angle $\given{30°}$. Find the power input.
-:::given $V_L = 6.6$ kV, $X_s = 30\ \Omega$, upf, $\delta = 30°$
+### Why it is not self-starting
+
+At standstill, switch on the stator. Its field starts turning at once at full synchronous speed (1500 rpm for 4 poles, 50 Hz). The heavy rotor is at rest.
+
+![At standstill the rotor is pulled one way, then pushed the other way 10 ms later; damper bars in the pole faces are the cure](fig:em9-not-self-starting)
+
+At one instant a stator S pole is just past the rotor''s N pole and pulls it forward. But only half a cycle later (10 ms at 50 Hz), the stator field has turned 180°: now a stator N pole sits there and pushes the rotor''s N pole **backwards**. The torque swings forward and back 50 times a second. The rotor is far too heavy to follow such fast pushes, so it only shivers. The **average torque is zero**, and the motor does not start.
+
+### How it is started
+
+The rotor needs some other way to get close to synchronous speed. Once it is close, the stator poles move past the rotor poles very slowly, the pull has time to act, and it locks the rotor into step.
+
+- **Damper (amortisseur) winding.** Copper or brass bars are set in slots in the pole faces and joined at both ends by rings. This is a small **squirrel cage**, just as in an induction motor. At start the turning stator field cuts these bars and induces currents in them, and they drive the rotor up like an **induction motor**, to a little below synchronous speed. Then the DC field is switched on, and the rotor poles pull into step.
+- During this start, the field winding is **shorted through a resistor**, not left open. The fast-turning stator field would otherwise induce a dangerously high voltage in its many turns.
+- Other ways: a small **pony motor** on the same shaft brings it up to speed; or a **variable-frequency drive (VFD)** starts the stator frequency near zero and raises it slowly, so the rotor follows from standstill.
+
+```watchout
+**A cylindrical-rotor motor switched on with its field winding shorted on itself** (a GATE question): the shorted field winding acts like a cage and gives induction torque, so the motor **starts**. But it has no DC field and, being cylindrical, no reluctance torque, so nothing can pull it into step. It **runs below synchronous speed**, like an induction motor, and never synchronises.
+```
+
+### Effect of load on δ and current
+
+Keep the field current fixed (so $E$ is fixed) and add shaft load. Since $V = E + jX_sI$ and the grid holds $V$, a bigger load can only be met by $E$ swinging further **behind** $V$.
+
+![Motor at fixed excitation: more load swings E back along an arc; the current grows](fig:em9-motor-load)
+
+The tip of $E$ moves along an arc (its length is fixed). As $\delta$ grows, the gap between the tips of $E$ and $V$ grows, and that gap is $X_sI$. So **the current rises with load**. The speed stays exactly synchronous all the time, right up to the pull-out point at $\delta = 90°$. If the load needs more than $P_{max}$, the motor pulls out of step and stops.
+
+```example Worked example 5: the same motor at light and heavy load
+A motor has $\given{V = 1.0}$, $\given{E = 1.2}$ (fixed field) and $\given{X_s = 0.8}$, all pu. Find $\delta$ and the current at a load of $\given{0.3\ \text{pu}}$ and at $\given{1.2\ \text{pu}}$.
+:::given $V = 1$, $E = 1.2$, $X_s = 0.8$
+:::find $\delta$ and $I$ at both loads
+:::step $\fx{P_{max} = EV/X_s}$
+$1.2 \times 1 \div 0.8 = 1.5$ pu
+:::step Light load: $\sin\delta = 0.3 \div 1.5$
+$0.2$, so $\delta = 11.5°$
+:::step Gap between tips by the cosine rule, $\fx{|V - E| = \sqrt{V^2 + E^2 - 2VE\cos\delta}}$, with $\cos11.5° = 0.980$
+$\sqrt{1 + 1.44 - 2.352} = \sqrt{0.088} = 0.297$
+:::step $\fx{I = |V - E|/X_s}$
+$0.297 \div 0.8 = 0.37$ pu
+:::step Heavy load: $\sin\delta = 1.2 \div 1.5$
+$0.8$, so $\delta = 53.1°$
+:::step Gap, with $\cos53.1° = 0.6$
+$\sqrt{1 + 1.44 - 1.44} = \sqrt{1.0} = 1.0$
+:::step $I$
+$1.0 \div 0.8 = 1.25$ pu
+:::answer $\ans{\delta: 11.5° \to 53.1°;\ I: 0.37 \to 1.25\ \text{pu}}$. Notice in the figure: at light load the current **leads** ($E\cos\delta = 1.18 > V$), at heavy load it **lags** ($E\cos\delta = 0.72 < V$). At fixed field, adding load pulls the power factor towards lagging.
+```
+
+```example Worked example 6: motor at unity power factor
+A star-connected cylindrical-rotor motor works from a $\given{3.3\ \text{kV}}$ grid with $\given{X_s = 5\ \Omega}$ per phase. It draws current at unity power factor with load angle $\given{20°}$. Find the power input.
+:::given $V_L = 3.3$ kV, $X_s = 5\ \Omega$, upf, $\delta = 20°$
 :::find $P$
 :::step Phase voltage
-$6600 \div \sqrt3 = 3810.5$ V
-:::step At unity pf, $I$ is along $V$, so the drop $IX_s$ is at right angles to $V$. In the right triangle: $\fx{IX_s = V\tan\delta}$
-$3810.5 \times 0.5774 = 2200$ V
+$3300 \div 1.732 = 1905.3$ V
+:::step At unity pf, $I$ is along $V$, so the drop $X_sI$ is at right angles to $V$. $V$, $X_sI$ and $E$ make a right triangle with $\delta$ opposite $X_sI$: $\fx{X_sI = V\tan\delta}$, with $\tan20° = 0.364$
+$1905.3 \times 0.364 = 693.5$ V
 :::step Current
-$2200 \div 30 = 73.33$ A
+$693.5 \div 5 = 138.7$ A
 :::step $\fx{P = 3V_{ph}I\cos\phi}$ with $\cos\phi = 1$
-$3 \times 3810.5 \times 73.33 = 838\,300$ W
-:::answer $\ans{838.3\ \text{kW}}$
+$3 \times 1905.3 \times 138.7 = 792\,800$ W
+:::answer $\ans{\approx 793\ \text{kW}}$. Check: $E = V/\cos20° = 2027.6$ V, and $3EV\sin\delta/X_s = 3 \times 2027.6 \times 1905.3 \times 0.342 \div 5 = 792.7$ kW ✓.
 ```
 
-```example Worked example 4: load angle in mechanical degrees (GATE type)
-A $\given{3.3\ \text{kV}}$, $\given{4\text{-pole}}$, star-connected synchronous motor has $E = V$ and in phase at no load. Under load the rotor swings back by $\given{2°\ \text{mechanical}}$. With $\given{X_s = 2\ \Omega}$ per phase, find the armature current.
-:::given $V_L = 3.3$ kV, $P = 4$, swing 2° mech, $X_s = 2\ \Omega$
+```example Worked example 7: load angle given in mechanical degrees
+A $\given{6.6\ \text{kV}}$, $\given{6\text{-pole}}$, star-connected synchronous motor has $E = V$ and in phase at no load. Under load the $E$ phasor swings back by $\given{1.5°\ \text{mechanical}}$. With $\given{X_s = 4\ \Omega}$ per phase, find the armature current.
+:::given $V_L = 6.6$ kV, $P = 6$, swing 1.5° mech, $X_s = 4\ \Omega$
 :::find $I$
 :::step Electrical angle $\fx{= (P/2) \times \text{mechanical}}$
-$2 \times 2° = 4°$
+$3 \times 1.5° = 4.5°$
 :::step Phase voltage
-$3300 \div \sqrt3 = 1905.3$ V
-:::step $E$ and $V$ are equal, $4°$ apart. The gap between their tips: $\fx{|V - E| = 2V\sin(\delta/2)}$
-$2 \times 1905.3 \times \sin2° = 132.98$ V
+$6600 \div 1.732 = 3810.5$ V
+:::step $E$ and $V$ are equal, $4.5°$ apart. The gap between their tips (an isosceles triangle: split it into two right triangles, each half-gap is $V\sin(\delta/2)$): $\fx{|V - E| = 2V\sin(\delta/2)}$, with $\sin2.25° = 0.03926$
+$2 \times 3810.5 \times 0.03926 = 299.2$ V
 :::step $\fx{I = |V - E|/X_s}$
-$132.98 \div 2 = 66.49$ A
-:::answer $\ans{\approx 66.5\ \text{A}}$. The trap is forgetting to turn mechanical degrees into electrical.
+$299.2 \div 4 = 74.8$ A
+:::answer $\ans{\approx 74.8\ \text{A}}$. The trap is forgetting to turn mechanical degrees into electrical: using 1.5° gives about one third of this.
 ```
 
 ```remember
@@ -19616,20 +19800,9 @@ $132.98 \div 2 = 66.49$ A
 - Runs **only at synchronous speed**. The speed does not change with load, right up to pull-out.
 - **Not self-starting.** At standstill the stator field sweeps past the poles at full speed; the torque swings forward and back 50 times a second and averages zero.
 - **Starting methods:** the **damper (amortisseur) winding** in the pole faces starts it as an **induction motor**, then the field is switched on near full speed to pull it into step. Or a small **pony motor**, or a **VFD** that raises the frequency from zero.
+- More load at fixed field: $\delta$ grows, current grows, pf moves towards lagging.
 - If the load exceeds $P_{max}$, the motor **pulls out of step** and stops.
-- Its power factor can be **controlled by the field current**, which is its big advantage (next topic).
-```
-
-## Hunting
-
-![A sudden load change makes the rotor swing about its new angle](fig:em9-hunting)
-
-When the load on a synchronous machine changes suddenly, the rotor must move to a new load angle. But the rotor has inertia, so it **overshoots**, swings back, overshoots again, and oscillates about the new angle. This is **hunting**. It also happens with a fluctuating load, such as a compressor.
-
-```remember
-- **Hunting** = oscillation of the rotor about its steady load angle after a disturbance.
-- It is damped mainly by the **damper (amortisseur) bars**. When the rotor swings, it moves relative to the stator field, so currents are induced in the damper bars. Those currents make an induction-motor-like torque that **opposes the swing**.
-- The same damper bars are used for **starting** a synchronous motor.
+- Its power factor can be **controlled by the field current**, which is its big advantage (next lesson). The same damper bars also damp **hunting** (next lesson).
 ```
 
 ## How the exam asks it
@@ -19637,37 +19810,48 @@ When the load on a synchronous machine changes suddenly, the rotor must move to 
 ```remember
 **One-liners that keep coming:**
 - Infinite bus: $V$ and $f$ fixed.
-- Generator: $E$ **leads** $V$. Motor: $E$ **lags** $V$. Angle between them = load (torque) angle.
-- $P = (EV/X_s)\sin\delta$; $P_{max}$ at $\delta = 90°$ (cylindrical).
+- Generator: $E$ **leads** $V$. Motor: $E$ **lags** $V$. Angle between them = load (torque) angle = angle between rotor and stator poles.
+- $P = (EV/X_s)\sin\delta$; $Q = (EV\cos\delta - V^2)/X_s$; $P_{max}$ at $\delta = 90°$ (cylindrical).
+- With line values, $P = E_LV_L\sin\delta/X_s$: no extra 3.
 - Electrical angle = $(P/2)$ × mechanical angle.
-- Salient pole: reluctance power $\propto \sin2\delta$, peaks at **45°**; total peak below 90°.
+- Salient pole: reluctance power varies as $\sin2\delta$, peaks at **45°**; total peak below 90°; needs $X_d \ne X_q$.
 - Synchronous motor: constant speed, **not self-starting**, started by **damper windings** as an induction motor.
-- Hunting is damped by **damper bars**.
 ```
 
-**Typical GATE-style question:** *"In a salient pole synchronous motor, the reluctance torque is maximum when the load angle is…"* The answer is **45° electrical**.
+```watchout
+- Use **phase** voltages with per-phase $X_s$, or line voltages with no factor 3. Never both.
+- Turn **mechanical** degrees into **electrical** before using $\sin\delta$.
+- 45° is the peak of the **reluctance** term only; 90° is the peak of the **field** term.
+```
+
+**Typical GATE-style question:** *"In a salient pole synchronous motor, the reluctance torque is maximum when the load angle is…"* The answer is **45° electrical**, because the reluctance term goes as $\sin2\delta$.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em9-power-angle') AND cs.slug = 'main'), 'em9-gen-motor', '<svg xmlns="http://www.w3.org/2000/svg" width="840" viewBox="0 0 840 312">
-<line x1="40.0" y1="160.0" x2="261.0" y2="160.0" stroke="currentColor" stroke-width="2.4"/><polygon points="270.0,160.0 261.0,164.1 261.0,155.9" fill="currentColor"/>
-<text x="278.0" y="164.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">V</text>
-<line x1="40.0" y1="160.0" x2="289.2" y2="59.9" stroke="#8e4ec6" stroke-width="2.6"/><polygon points="297.6,56.5 290.8,63.6 287.7,56.1" fill="#8e4ec6"/>
-<text x="305.6" y="56.5" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6" font-style="italic">E</text>
-<line x1="270.0" y1="160.0" x2="295.3" y2="65.2" stroke="#e5484d" stroke-width="1.8"/><polygon points="297.6,56.5 299.2,66.2 291.4,64.2" fill="#e5484d"/>
-<line x1="40.0" y1="160.0" x2="126.2" y2="183.0" stroke="#2f6bff" stroke-width="2.2"/><polygon points="134.9,185.3 125.1,186.9 127.2,179.1" fill="#2f6bff"/>
-<text x="140.9" y="199.3" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-style="italic">I</text>
-<path d="M 110.0 160.0 A 70 70 0 0 0 105.0 133.9" stroke="#d9822b" fill="none" stroke-width="1.8"/>
-<text x="124.4" y="143.7" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-style="italic">δ</text>
-<text x="200.0" y="300.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(a) Generator: E leads V by δ</text>
-<line x1="460.0" y1="160.0" x2="681.0" y2="160.0" stroke="currentColor" stroke-width="2.4"/><polygon points="690.0,160.0 681.0,164.1 681.0,155.9" fill="currentColor"/>
-<text x="698.0" y="164.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">V</text>
-<line x1="460.0" y1="160.0" x2="702.4" y2="260.1" stroke="#8e4ec6" stroke-width="2.6"/><polygon points="710.7,263.5 700.8,263.8 703.9,256.3" fill="#8e4ec6"/>
-<text x="718.7" y="263.5" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6" font-style="italic">E</text>
-<line x1="690.0" y1="160.0" x2="708.9" y2="254.7" stroke="#e5484d" stroke-width="1.8"/><polygon points="710.7,263.5 705.0,255.5 712.9,253.9" fill="#e5484d"/>
-<line x1="460.0" y1="160.0" x2="546.0" y2="142.8" stroke="#2f6bff" stroke-width="2.2"/><polygon points="554.9,141.0 546.8,146.8 545.3,138.8" fill="#2f6bff"/>
-<text x="560.9" y="129.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-style="italic">I</text>
-<path d="M 530.0 160.0 A 70 70 0 0 1 524.7 186.7" stroke="#d9822b" fill="none" stroke-width="1.8"/>
-<text x="544.4" y="176.7" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-style="italic">δ</text>
-<text x="620.0" y="300.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(b) Motor: E lags V by δ</text>
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em9-power-angle') AND cs.slug = 'main'), 'em9-pdelta-phasor', '<svg xmlns="http://www.w3.org/2000/svg" width="760" viewBox="0 0 760 352">
+<line x1="50.0" y1="215.0" x2="445.0" y2="215.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="50.0" y1="215.0" x2="291.0" y2="215.0" stroke="currentColor" stroke-width="2.4"/><polygon points="300.0,215.0 291.0,219.1 291.0,210.9" fill="currentColor"/>
+<text x="286.0" y="203.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">V</text>
+<line x1="50.0" y1="215.0" x2="411.7" y2="58.6" stroke="#8e4ec6" stroke-width="2.6"/><polygon points="420.0,55.0 413.3,62.3 410.1,54.9" fill="#8e4ec6"/>
+<text x="430.0" y="51.0" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6" font-style="italic">E</text>
+<line x1="300.0" y1="215.0" x2="414.6" y2="62.2" stroke="#e5484d" stroke-width="2.2"/><polygon points="420.0,55.0 417.8,64.6 411.4,59.8" fill="#e5484d"/>
+<text x="352.0" y="135.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#e5484d" font-style="italic">jXs I</text>
+<line x1="50.0" y1="215.0" x2="122.8" y2="269.6" stroke="#2f6bff" stroke-width="2.0"/><polygon points="130.0,275.0 120.4,272.8 125.2,266.4" fill="#2f6bff"/>
+<text x="136.0" y="281.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-style="italic">I</text>
+<line x1="420.0" y1="55.0" x2="420.0" y2="215.0" stroke="#1f9d55" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="300.0" y1="215.0" x2="420.0" y2="215.0" stroke="#d9822b" stroke-width="2.6"/>
+<rect x="411.0" y="206.0" width="9.0" height="9.0" rx="0" stroke="currentColor" stroke-width="1" fill="none"/>
+<path d="M 130.0 215.0 A 80 80 0 0 0 123.4 183.2" stroke="#8e4ec6" fill="none" stroke-width="1.8"/>
+<text x="142.0" y="195.9" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-style="italic">δ</text>
+<path d="M 94.0 248.0 A 55 55 0 0 0 105.0 215.0" stroke="#2f6bff" fill="none" stroke-width="1.8"/>
+<text x="114.5" y="236.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-style="italic">φ</text>
+<line x1="300.0" y1="215.0" x2="300.0" y2="95.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="3 3"/>
+<path d="M 300.0 170.0 A 45 45 0 0 1 327.0 179.0" stroke="#2f6bff" fill="none" stroke-width="1.8"/>
+<text x="318.3" y="160.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-style="italic">φ</text>
+<text x="434.0" y="127.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">E sin δ = Xs I cos φ</text>
+<text x="434.0" y="144.0" font-size="11.5" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">(height of E''s tip)</text>
+<text x="360.0" y="237.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">E cos δ − V = Xs I sin φ</text>
+<text x="380.0" y="306.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Generator, lagging current. jXs I is at 90° to I, so it makes angle φ with the vertical.</text>
+<text x="380.0" y="322.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Real power needs I cos φ: read it from the green height.</text>
+<text x="380.0" y="338.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Reactive power needs I sin φ: read it from the orange piece.</text>
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em9-power-angle') AND cs.slug = 'main'), 'em9-power-angle', '<svg xmlns="http://www.w3.org/2000/svg" width="860" viewBox="0 0 860 312">
@@ -19707,35 +19891,182 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <polyline points="470.0,190.5 471.8,188.4 473.5,186.3 475.3,184.2 477.1,182.2 478.9,180.1 480.6,178.0 482.4,176.0 484.2,173.9 485.9,171.9 487.7,169.8 489.5,167.8 491.3,165.7 493.0,163.7 494.8,161.7 496.6,159.7 498.3,157.7 500.1,155.7 501.9,153.7 503.6,151.7 505.4,149.8 507.2,147.8 509.0,145.9 510.7,144.0 512.5,142.1 514.3,140.2 516.0,138.3 517.8,136.5 519.6,134.6 521.4,132.8 523.1,131.0 524.9,129.2 526.7,127.4 528.4,125.7 530.2,124.0 532.0,122.2 533.8,120.6 535.5,118.9 537.3,117.2 539.1,115.6 540.8,114.0 542.6,112.4 544.4,110.9 546.2,109.4 547.9,107.8 549.7,106.4 551.5,104.9 553.2,103.5 555.0,102.1 556.8,100.7 558.6,99.4 560.3,98.0 562.1,96.7 563.9,95.5 565.6,94.2 567.4,93.0 569.2,91.9 571.0,90.7 572.7,89.6 574.5,88.5 576.3,87.5 578.0,86.4 579.8,85.4 581.6,84.5 583.3,83.6 585.1,82.7 586.9,81.8 588.7,81.0 590.4,80.2 592.2,79.4 594.0,78.7 595.7,78.0 597.5,77.3 599.3,76.7 601.1,76.1 602.8,75.6 604.6,75.1 606.4,74.6 608.1,74.1 609.9,73.7 611.7,73.3 613.5,73.0 615.2,72.7 617.0,72.4 618.8,72.2 620.5,72.0 622.3,71.8 624.1,71.7 625.9,71.6 627.6,71.5 629.4,71.5 631.2,71.5 632.9,71.6 634.7,71.7 636.5,71.8 638.2,72.0 640.0,72.2 641.8,72.4 643.6,72.7 645.3,73.0 647.1,73.3 648.9,73.7 650.6,74.1 652.4,74.6 654.2,75.1 656.0,75.6 657.7,76.1 659.5,76.7 661.3,77.3 663.0,78.0 664.8,78.7 666.6,79.4 668.4,80.2 670.1,81.0 671.9,81.8 673.7,82.7 675.4,83.6 677.2,84.5 679.0,85.4 680.8,86.4 682.5,87.5 684.3,88.5 686.1,89.6 687.8,90.7 689.6,91.9 691.4,93.0 693.2,94.2 694.9,95.5 696.7,96.7 698.5,98.0 700.2,99.4 702.0,100.7 703.8,102.1 705.5,103.5 707.3,104.9 709.1,106.4 710.9,107.8 712.6,109.4 714.4,110.9 716.2,112.4 717.9,114.0 719.7,115.6 721.5,117.2 723.3,118.9 725.0,120.6 726.8,122.2 728.6,124.0 730.3,125.7 732.1,127.4 733.9,129.2 735.7,131.0 737.4,132.8 739.2,134.6 741.0,136.5 742.7,138.3 744.5,140.2 746.3,142.1 748.1,144.0 749.8,145.9 751.6,147.8 753.4,149.8 755.1,151.7 756.9,153.7 758.7,155.7 760.5,157.7 762.2,159.7 764.0,161.7 765.8,163.7 767.5,165.7 769.3,167.8 771.1,169.8 772.9,171.9 774.6,173.9 776.4,176.0 778.2,178.0 779.9,180.1 781.7,182.2 783.5,184.2 785.2,186.3 787.0,188.4 788.8,190.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="5 4" opacity="0.75"/>
 <polyline points="470.0,190.5 471.8,189.0 473.5,187.6 475.3,186.1 477.1,184.7 478.9,183.2 480.6,181.8 482.4,180.4 484.2,179.0 485.9,177.6 487.7,176.2 489.5,174.9 491.3,173.5 493.0,172.2 494.8,170.9 496.6,169.7 498.3,168.4 500.1,167.2 501.9,166.0 503.6,164.8 505.4,163.7 507.2,162.6 509.0,161.6 510.7,160.5 512.5,159.5 514.3,158.6 516.0,157.7 517.8,156.8 519.6,156.0 521.4,155.2 523.1,154.4 524.9,153.7 526.7,153.1 528.4,152.4 530.2,151.9 532.0,151.4 533.8,150.9 535.5,150.5 537.3,150.1 539.1,149.8 540.8,149.5 542.6,149.2 544.4,149.1 546.2,148.9 547.9,148.9 549.7,148.8 551.5,148.9 553.2,148.9 555.0,149.1 556.8,149.2 558.6,149.5 560.3,149.8 562.1,150.1 563.9,150.5 565.6,150.9 567.4,151.4 569.2,151.9 571.0,152.4 572.7,153.1 574.5,153.7 576.3,154.4 578.0,155.2 579.8,156.0 581.6,156.8 583.3,157.7 585.1,158.6 586.9,159.5 588.7,160.5 590.4,161.6 592.2,162.6 594.0,163.7 595.7,164.8 597.5,166.0 599.3,167.2 601.1,168.4 602.8,169.7 604.6,170.9 606.4,172.2 608.1,173.5 609.9,174.9 611.7,176.2 613.5,177.6 615.2,179.0 617.0,180.4 618.8,181.8 620.5,183.2 622.3,184.7 624.1,186.1 625.9,187.6 627.6,189.0 629.4,190.5 631.2,191.9 632.9,193.4 634.7,194.8 636.5,196.3 638.2,197.7 640.0,199.1 641.8,200.5 643.6,201.9 645.3,203.3 647.1,204.7 648.9,206.1 650.6,207.4 652.4,208.7 654.2,210.0 656.0,211.3 657.7,212.5 659.5,213.8 661.3,214.9 663.0,216.1 664.8,217.2 666.6,218.3 668.4,219.4 670.1,220.4 671.9,221.4 673.7,222.4 675.4,223.3 677.2,224.2 679.0,225.0 680.8,225.8 682.5,226.5 684.3,227.2 686.1,227.9 687.8,228.5 689.6,229.1 691.4,229.6 693.2,230.1 694.9,230.5 696.7,230.9 698.5,231.2 700.2,231.5 702.0,231.7 703.8,231.9 705.5,232.0 707.3,232.1 709.1,232.1 710.9,232.1 712.6,232.0 714.4,231.9 716.2,231.7 717.9,231.5 719.7,231.2 721.5,230.9 723.3,230.5 725.0,230.1 726.8,229.6 728.6,229.1 730.3,228.5 732.1,227.9 733.9,227.2 735.7,226.5 737.4,225.8 739.2,225.0 741.0,224.2 742.7,223.3 744.5,222.4 746.3,221.4 748.1,220.4 749.8,219.4 751.6,218.3 753.4,217.2 755.1,216.1 756.9,214.9 758.7,213.8 760.5,212.5 762.2,211.3 764.0,210.0 765.8,208.7 767.5,207.4 769.3,206.1 771.1,204.7 772.9,203.3 774.6,201.9 776.4,200.5 778.2,199.1 779.9,197.7 781.7,196.3 783.5,194.8 785.2,193.4 787.0,191.9 788.8,190.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="5 4" opacity="0.75"/>
 <text x="590.4" y="28.7" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">peak below 90° (here 64°)</text>
-<text x="735.7" y="235.7" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">reluctance term, peak at 45°</text>
+<text x="549.7" y="229.7" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">reluctance term, peak at 45°</text>
 <text x="735.7" y="104.8" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">field term</text>
 <text x="220.0" y="300.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(a) Cylindrical rotor</text>
 <text x="640.0" y="300.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(b) Salient pole: field + reluctance</text>
 </svg>
 ', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em9-power-angle') AND cs.slug = 'main'), 'em9-hunting', '<svg xmlns="http://www.w3.org/2000/svg" width="670" viewBox="0 0 670 270">
-<line x1="50.0" y1="234.0" x2="578.0" y2="234.0" stroke="currentColor" stroke-width="1.2"/>
-<polygon points="580.0,234.0 574.0,231.0 574.0,237.0" fill="currentColor"/>
-<line x1="50.0" y1="238.0" x2="50.0" y2="8.0" stroke="currentColor" stroke-width="1.2"/>
-<polygon points="50.0,6.0 47.0,12.0 53.0,12.0" fill="currentColor"/>
-<text x="586.0" y="234.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">time</text>
-<text x="56.0" y="8.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">δ</text>
-<text x="43.0" y="245.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
-<line x1="47.0" y1="176.4" x2="53.0" y2="176.4" stroke="currentColor" stroke-width="1.2"/>
-<text x="44.0" y="176.4" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">δ1</text>
-<line x1="47.0" y1="90.0" x2="53.0" y2="90.0" stroke="currentColor" stroke-width="1.2"/>
-<text x="44.0" y="90.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">δ2</text>
-<line x1="50.0" y1="90.0" x2="551.5" y2="90.0" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3" opacity="0.7"/>
-<line x1="112.7" y1="234.0" x2="112.7" y2="32.4" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3" opacity="0.7"/>
-<polyline points="50.0,176.4 50.6,176.4 51.3,176.4 51.9,176.4 52.5,176.4 53.1,176.4 53.8,176.4 54.4,176.4 55.0,176.4 55.6,176.4 56.3,176.4 56.9,176.4 57.5,176.4 58.1,176.4 58.8,176.4 59.4,176.4 60.0,176.4 60.7,176.4 61.3,176.4 61.9,176.4 62.5,176.4 63.2,176.4 63.8,176.4 64.4,176.4 65.0,176.4 65.7,176.4 66.3,176.4 66.9,176.4 67.6,176.4 68.2,176.4 68.8,176.4 69.4,176.4 70.1,176.4 70.7,176.4 71.3,176.4 71.9,176.4 72.6,176.4 73.2,176.4 73.8,176.4 74.4,176.4 75.1,176.4 75.7,176.4 76.3,176.4 77.0,176.4 77.6,176.4 78.2,176.4 78.8,176.4 79.5,176.4 80.1,176.4 80.7,176.4 81.3,176.4 82.0,176.4 82.6,176.4 83.2,176.4 83.8,176.4 84.5,176.4 85.1,176.4 85.7,176.4 86.4,176.4 87.0,176.4 87.6,176.4 88.2,176.4 88.9,176.4 89.5,176.4 90.1,176.4 90.7,176.4 91.4,176.4 92.0,176.4 92.6,176.4 93.3,176.4 93.9,176.4 94.5,176.4 95.1,176.4 95.8,176.4 96.4,176.4 97.0,176.4 97.6,176.4 98.3,176.4 98.9,176.4 99.5,176.4 100.1,176.4 100.8,176.4 101.4,176.4 102.0,176.4 102.7,176.4 103.3,176.4 103.9,176.4 104.5,176.4 105.2,176.4 105.8,176.4 106.4,176.4 107.0,176.4 107.7,176.4 108.3,176.4 108.9,176.4 109.5,176.4 110.2,176.4 110.8,176.4 111.4,176.4 112.1,176.4 112.7,176.4 113.3,176.0 113.9,175.5 114.6,174.9 115.2,174.2 115.8,173.5 116.4,172.7 117.1,171.9 117.7,171.0 118.3,170.0 119.0,168.9 119.6,167.8 120.2,166.6 120.8,165.4 121.5,164.1 122.1,162.7 122.7,161.3 123.3,159.9 124.0,158.3 124.6,156.8 125.2,155.2 125.8,153.5 126.5,151.8 127.1,150.1 127.7,148.3 128.4,146.5 129.0,144.6 129.6,142.8 130.2,140.8 130.9,138.9 131.5,136.9 132.1,134.9 132.7,132.9 133.4,130.9 134.0,128.8 134.6,126.7 135.2,124.6 135.9,122.5 136.5,120.4 137.1,118.3 137.8,116.2 138.4,114.0 139.0,111.9 139.6,109.7 140.3,107.6 140.9,105.5 141.5,103.3 142.1,101.2 142.8,99.1 143.4,97.0 144.0,94.9 144.7,92.8 145.3,90.7 145.9,88.7 146.5,86.7 147.2,84.7 147.8,82.7 148.4,80.7 149.0,78.8 149.7,76.9 150.3,75.0 150.9,73.2 151.5,71.4 152.2,69.6 152.8,67.8 153.4,66.1 154.1,64.5 154.7,62.8 155.3,61.2 155.9,59.7 156.6,58.2 157.2,56.7 157.8,55.3 158.4,53.9 159.1,52.6 159.7,51.3 160.3,50.0 160.9,48.8 161.6,47.7 162.2,46.6 162.8,45.6 163.5,44.6 164.1,43.6 164.7,42.7 165.3,41.9 166.0,41.1 166.6,40.3 167.2,39.7 167.8,39.0 168.5,38.4 169.1,37.9 169.7,37.4 170.4,37.0 171.0,36.6 171.6,36.3 172.2,36.0 172.9,35.8 173.5,35.7 174.1,35.5 174.7,35.5 175.4,35.5 176.0,35.5 176.6,35.6 177.2,35.7 177.9,35.9 178.5,36.1 179.1,36.4 179.8,36.7 180.4,37.1 181.0,37.5 181.6,38.0 182.3,38.5 182.9,39.0 183.5,39.6 184.1,40.3 184.8,40.9 185.4,41.6 186.0,42.4 186.6,43.2 187.3,44.0 187.9,44.8 188.5,45.7 189.2,46.7 189.8,47.6 190.4,48.6 191.0,49.6 191.7,50.6 192.3,51.7 192.9,52.8 193.5,53.9 194.2,55.1 194.8,56.2 195.4,57.4 196.1,58.6 196.7,59.8 197.3,61.1 197.9,62.3 198.6,63.6 199.2,64.9 199.8,66.1 200.4,67.4 201.1,68.7 201.7,70.1 202.3,71.4 202.9,72.7 203.6,74.0 204.2,75.4 204.8,76.7 205.5,78.1 206.1,79.4 206.7,80.7 207.3,82.1 208.0,83.4 208.6,84.7 209.2,86.0 209.8,87.3 210.5,88.6 211.1,89.9 211.7,91.2 212.3,92.4 213.0,93.7 213.6,94.9 214.2,96.1 214.9,97.3 215.5,98.5 216.1,99.7 216.7,100.8 217.4,101.9 218.0,103.1 218.6,104.1 219.2,105.2 219.9,106.2 220.5,107.2 221.1,108.2 221.8,109.2 222.4,110.1 223.0,111.0 223.6,111.9 224.3,112.8 224.9,113.6 225.5,114.4 226.1,115.2 226.8,115.9 227.4,116.6 228.0,117.3 228.6,117.9 229.3,118.5 229.9,119.1 230.5,119.7 231.2,120.2 231.8,120.7 232.4,121.1 233.0,121.5 233.7,121.9 234.3,122.3 234.9,122.6 235.5,122.9 236.2,123.2 236.8,123.4 237.4,123.6 238.0,123.7 238.7,123.9 239.3,123.9 239.9,124.0 240.6,124.0 241.2,124.0 241.8,124.0 242.4,123.9 243.1,123.9 243.7,123.7 244.3,123.6 244.9,123.4 245.6,123.2 246.2,122.9 246.8,122.7 247.5,122.4 248.1,122.1 248.7,121.7 249.3,121.3 250.0,120.9 250.6,120.5 251.2,120.1 251.8,119.6 252.5,119.1 253.1,118.6 253.7,118.0 254.3,117.5 255.0,116.9 255.6,116.3 256.2,115.7 256.9,115.0 257.5,114.4 258.1,113.7 258.7,113.0 259.4,112.3 260.0,111.6 260.6,110.9 261.2,110.1 261.9,109.4 262.5,108.6 263.1,107.8 263.7,107.1 264.4,106.3 265.0,105.5 265.6,104.7 266.3,103.9 266.9,103.0 267.5,102.2 268.1,101.4 268.8,100.6 269.4,99.7 270.0,98.9 270.6,98.1 271.3,97.2 271.9,96.4 272.5,95.6 273.2,94.7 273.8,93.9 274.4,93.1 275.0,92.3 275.7,91.4 276.3,90.6 276.9,89.8 277.5,89.0 278.2,88.3 278.8,87.5 279.4,86.7 280.0,86.0 280.7,85.2 281.3,84.5 281.9,83.8 282.6,83.0 283.2,82.3 283.8,81.7 284.4,81.0 285.1,80.3 285.7,79.7 286.3,79.1 286.9,78.4 287.6,77.9 288.2,77.3 288.8,76.7 289.4,76.2 290.1,75.6 290.7,75.1 291.3,74.6 292.0,74.2 292.6,73.7 293.2,73.3 293.8,72.9 294.5,72.5 295.1,72.1 295.7,71.7 296.3,71.4 297.0,71.1 297.6,70.8 298.2,70.5 298.9,70.2 299.5,70.0 300.1,69.8 300.7,69.6 301.4,69.4 302.0,69.3 302.6,69.1 303.2,69.0 303.9,68.9 304.5,68.8 305.1,68.8 305.7,68.8 306.4,68.7 307.0,68.8 307.6,68.8 308.3,68.8 308.9,68.9 309.5,69.0 310.1,69.1 310.8,69.2 311.4,69.3 312.0,69.5 312.6,69.7 313.3,69.8 313.9,70.0 314.5,70.3 315.1,70.5 315.8,70.8 316.4,71.0 317.0,71.3 317.7,71.6 318.3,71.9 318.9,72.3 319.5,72.6 320.2,73.0 320.8,73.3 321.4,73.7 322.0,74.1 322.7,74.5 323.3,74.9 323.9,75.3 324.6,75.7 325.2,76.2 325.8,76.6 326.4,77.1 327.1,77.6 327.7,78.0 328.3,78.5 328.9,79.0 329.6,79.5 330.2,80.0 330.8,80.5 331.4,81.0 332.1,81.5 332.7,82.0 333.3,82.5 334.0,83.0 334.6,83.6 335.2,84.1 335.8,84.6 336.5,85.1 337.1,85.6 337.7,86.2 338.3,86.7 339.0,87.2 339.6,87.7 340.2,88.2 340.8,88.7 341.5,89.2 342.1,89.7 342.7,90.2 343.4,90.7 344.0,91.2 344.6,91.7 345.2,92.2 345.9,92.7 346.5,93.1 347.1,93.6 347.7,94.0 348.4,94.5 349.0,94.9 349.6,95.3 350.3,95.7 350.9,96.1 351.5,96.5 352.1,96.9 352.8,97.3 353.4,97.7 354.0,98.0 354.6,98.4 355.3,98.7 355.9,99.1 356.5,99.4 357.1,99.7 357.8,100.0 358.4,100.2 359.0,100.5 359.7,100.8 360.3,101.0 360.9,101.2 361.5,101.5 362.2,101.7 362.8,101.9 363.4,102.1 364.0,102.2 364.7,102.4 365.3,102.5 365.9,102.7 366.5,102.8 367.2,102.9 367.8,103.0 368.4,103.0 369.1,103.1 369.7,103.2 370.3,103.2 370.9,103.2 371.6,103.3 372.2,103.3 372.8,103.3 373.4,103.2 374.1,103.2 374.7,103.2 375.3,103.1 376.0,103.0 376.6,103.0 377.2,102.9 377.8,102.8 378.5,102.7 379.1,102.5 379.7,102.4 380.3,102.3 381.0,102.1 381.6,102.0 382.2,101.8 382.8,101.6 383.5,101.4 384.1,101.2 384.7,101.0 385.4,100.8 386.0,100.6 386.6,100.3 387.2,100.1 387.9,99.9 388.5,99.6 389.1,99.4 389.7,99.1 390.4,98.8 391.0,98.5 391.6,98.3 392.2,98.0 392.9,97.7 393.5,97.4 394.1,97.1 394.8,96.8 395.4,96.5 396.0,96.2 396.6,95.9 397.3,95.5 397.9,95.2 398.5,94.9 399.1,94.6 399.8,94.3 400.4,93.9 401.0,93.6 401.7,93.3 402.3,93.0 402.9,92.6 403.5,92.3 404.2,92.0 404.8,91.7 405.4,91.3 406.0,91.0 406.7,90.7 407.3,90.4 407.9,90.1 408.5,89.8 409.2,89.5 409.8,89.2 410.4,88.9 411.1,88.6 411.7,88.3 412.3,88.0 412.9,87.7 413.6,87.4 414.2,87.1 414.8,86.9 415.4,86.6 416.1,86.3 416.7,86.1 417.3,85.8 417.9,85.6 418.6,85.4 419.2,85.1 419.8,84.9 420.5,84.7 421.1,84.5 421.7,84.3 422.3,84.1 423.0,83.9 423.6,83.7 424.2,83.6 424.8,83.4 425.5,83.2 426.1,83.1 426.7,82.9 427.4,82.8 428.0,82.7 428.6,82.6 429.2,82.4 429.9,82.3 430.5,82.2 431.1,82.2 431.7,82.1 432.4,82.0 433.0,81.9 433.6,81.9 434.2,81.8 434.9,81.8 435.5,81.8 436.1,81.7 436.8,81.7 437.4,81.7 438.0,81.7 438.6,81.7 439.3,81.7 439.9,81.8 440.5,81.8 441.1,81.8 441.8,81.9 442.4,81.9 443.0,82.0 443.6,82.0 444.3,82.1 444.9,82.2 445.5,82.3 446.2,82.4 446.8,82.5 447.4,82.6 448.0,82.7 448.7,82.8 449.3,82.9 449.9,83.0 450.5,83.2 451.2,83.3 451.8,83.4 452.4,83.6 453.1,83.7 453.7,83.9 454.3,84.0 454.9,84.2 455.6,84.4 456.2,84.5 456.8,84.7 457.4,84.9 458.1,85.1 458.7,85.3 459.3,85.4 459.9,85.6 460.6,85.8 461.2,86.0 461.8,86.2 462.5,86.4 463.1,86.6 463.7,86.8 464.3,87.0 465.0,87.2 465.6,87.4 466.2,87.6 466.8,87.8 467.5,88.0 468.1,88.2 468.7,88.4 469.3,88.6 470.0,88.8 470.6,89.0 471.2,89.2 471.9,89.4 472.5,89.6 473.1,89.8 473.7,90.0 474.4,90.2 475.0,90.4 475.6,90.6 476.2,90.8 476.9,91.0 477.5,91.1 478.1,91.3 478.8,91.5 479.4,91.7 480.0,91.8 480.6,92.0 481.3,92.2 481.9,92.3 482.5,92.5 483.1,92.6 483.8,92.8 484.4,92.9 485.0,93.1 485.6,93.2 486.3,93.3 486.9,93.5 487.5,93.6 488.2,93.7 488.8,93.8 489.4,93.9 490.0,94.1 490.7,94.2 491.3,94.3 491.9,94.3 492.5,94.4 493.2,94.5 493.8,94.6 494.4,94.7 495.0,94.7 495.7,94.8 496.3,94.9 496.9,94.9 497.6,95.0 498.2,95.0 498.8,95.0 499.4,95.1 500.1,95.1 500.7,95.1 501.3,95.1 501.9,95.2 502.6,95.2 503.2,95.2 503.8,95.2 504.5,95.2 505.1,95.2 505.7,95.1 506.3,95.1 507.0,95.1 507.6,95.1 508.2,95.0 508.8,95.0 509.5,95.0 510.1,94.9 510.7,94.9 511.3,94.8 512.0,94.8 512.6,94.7 513.2,94.6 513.9,94.6 514.5,94.5 515.1,94.4 515.7,94.3 516.4,94.2 517.0,94.2 517.6,94.1 518.2,94.0 518.9,93.9 519.5,93.8 520.1,93.7 520.7,93.6 521.4,93.5 522.0,93.4 522.6,93.3 523.3,93.2 523.9,93.0 524.5,92.9 525.1,92.8 525.8,92.7 526.4,92.6 527.0,92.5 527.6,92.3 528.3,92.2 528.9,92.1 529.5,92.0 530.2,91.8 530.8,91.7 531.4,91.6 532.0,91.5 532.7,91.3 533.3,91.2 533.9,91.1 534.5,91.0 535.2,90.8 535.8,90.7 536.4,90.6 537.0,90.5 537.7,90.3 538.3,90.2 538.9,90.1 539.6,90.0 540.2,89.8 540.8,89.7 541.4,89.6 542.1,89.5 542.7,89.4 543.3,89.3 543.9,89.1 544.6,89.0 545.2,88.9 545.8,88.8 546.4,88.7 547.1,88.6 547.7,88.5 548.3,88.4 549.0,88.3 549.6,88.2 550.2,88.1 550.8,88.1 551.5,88.0" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
-<text x="115.8" y="29.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">load suddenly increased</text>
-<text x="332.1" y="46.8" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">rotor swings about the new angle;</text>
-<text x="332.1" y="61.2" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">damper bars kill the swing</text>
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em9-power-angle') AND cs.slug = 'main'), 'em9-gen-motor', '<svg xmlns="http://www.w3.org/2000/svg" width="840" viewBox="0 0 840 312">
+<line x1="40.0" y1="160.0" x2="261.0" y2="160.0" stroke="currentColor" stroke-width="2.4"/><polygon points="270.0,160.0 261.0,164.1 261.0,155.9" fill="currentColor"/>
+<text x="278.0" y="164.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">V</text>
+<line x1="40.0" y1="160.0" x2="289.2" y2="59.9" stroke="#8e4ec6" stroke-width="2.6"/><polygon points="297.6,56.5 290.8,63.6 287.7,56.1" fill="#8e4ec6"/>
+<text x="305.6" y="56.5" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6" font-style="italic">E</text>
+<line x1="270.0" y1="160.0" x2="295.3" y2="65.2" stroke="#e5484d" stroke-width="1.8"/><polygon points="297.6,56.5 299.2,66.2 291.4,64.2" fill="#e5484d"/>
+<line x1="40.0" y1="160.0" x2="126.2" y2="183.0" stroke="#2f6bff" stroke-width="2.2"/><polygon points="134.9,185.3 125.1,186.9 127.2,179.1" fill="#2f6bff"/>
+<text x="140.9" y="199.3" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-style="italic">I</text>
+<path d="M 110.0 160.0 A 70 70 0 0 0 105.0 133.9" stroke="#d9822b" fill="none" stroke-width="1.8"/>
+<text x="124.4" y="143.7" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-style="italic">δ</text>
+<text x="200.0" y="300.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(a) Generator: E leads V by δ</text>
+<line x1="460.0" y1="160.0" x2="681.0" y2="160.0" stroke="currentColor" stroke-width="2.4"/><polygon points="690.0,160.0 681.0,164.1 681.0,155.9" fill="currentColor"/>
+<text x="698.0" y="164.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">V</text>
+<line x1="460.0" y1="160.0" x2="702.4" y2="260.1" stroke="#8e4ec6" stroke-width="2.6"/><polygon points="710.7,263.5 700.8,263.8 703.9,256.3" fill="#8e4ec6"/>
+<text x="718.7" y="263.5" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6" font-style="italic">E</text>
+<line x1="690.0" y1="160.0" x2="708.9" y2="254.7" stroke="#e5484d" stroke-width="1.8"/><polygon points="710.7,263.5 705.0,255.5 712.9,253.9" fill="#e5484d"/>
+<line x1="460.0" y1="160.0" x2="546.0" y2="142.8" stroke="#2f6bff" stroke-width="2.2"/><polygon points="554.9,141.0 546.8,146.8 545.3,138.8" fill="#2f6bff"/>
+<text x="560.9" y="129.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-style="italic">I</text>
+<path d="M 530.0 160.0 A 70 70 0 0 1 524.7 186.7" stroke="#d9822b" fill="none" stroke-width="1.8"/>
+<text x="544.4" y="176.7" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-style="italic">δ</text>
+<text x="620.0" y="300.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(b) Motor: E lags V by δ</text>
 </svg>
 ', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em9-power-angle') AND cs.slug = 'main'), 'em9-reluctance-idea', '<svg xmlns="http://www.w3.org/2000/svg" width="820" viewBox="0 0 820 332">
+<circle cx="120.0" cy="150.0" r="82.0" stroke="currentColor" stroke-width="1.4" fill="none"/>
+<text x="24.0" y="150.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">N</text>
+<text x="216.0" y="150.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">S</text>
+<line x1="44.0" y1="110.0" x2="196.0" y2="110.0" stroke="#8a8f98" stroke-width="0.9" stroke-dasharray="3 4"/>
+<line x1="44.0" y1="190.0" x2="196.0" y2="190.0" stroke="#8a8f98" stroke-width="0.9" stroke-dasharray="3 4"/>
+<text x="120.0" y="56.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">stator field →</text>
+<polygon points="182.0,166.0 182.0,134.0 58.0,134.0 58.0,166.0" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.35"/>
+<text x="120.0" y="150.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">iron</text>
+<text x="120.0" y="258.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">δ = 0°</text>
+<text x="120.0" y="276.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">lined up: no pull</text>
+<circle cx="400.0" cy="150.0" r="82.0" stroke="currentColor" stroke-width="1.4" fill="none"/>
+<text x="304.0" y="150.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">N</text>
+<text x="496.0" y="150.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">S</text>
+<line x1="324.0" y1="110.0" x2="476.0" y2="110.0" stroke="#8a8f98" stroke-width="0.9" stroke-dasharray="3 4"/>
+<line x1="324.0" y1="130.0" x2="476.0" y2="130.0" stroke="#8a8f98" stroke-width="0.9" stroke-dasharray="3 4"/>
+<line x1="324.0" y1="150.0" x2="476.0" y2="150.0" stroke="#8a8f98" stroke-width="0.9" stroke-dasharray="3 4"/>
+<line x1="324.0" y1="170.0" x2="476.0" y2="170.0" stroke="#8a8f98" stroke-width="0.9" stroke-dasharray="3 4"/>
+<line x1="324.0" y1="190.0" x2="476.0" y2="190.0" stroke="#8a8f98" stroke-width="0.9" stroke-dasharray="3 4"/>
+<text x="400.0" y="56.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">stator field →</text>
+<polygon points="455.2,117.5 432.5,94.8 344.8,182.5 367.5,205.2" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.35"/>
+<text x="400.0" y="150.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">iron</text>
+<path d="M 455.2 103.7 A 72 72 0 0 1 470.4 135.0" stroke="#d9822b" fill="none" stroke-width="2.2"/>
+<polygon points="470.4,135.0 461.4,128.0 471.4,124.0" fill="#d9822b"/>
+<path d="M 344.8 196.3 A 72 72 0 0 1 329.6 165.0" stroke="#d9822b" fill="none" stroke-width="2.2"/>
+<polygon points="329.6,165.0 338.6,172.0 328.6,176.0" fill="#d9822b"/>
+<text x="400.0" y="258.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">δ = 45°</text>
+<text x="400.0" y="276.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">biggest pull</text>
+<circle cx="680.0" cy="150.0" r="82.0" stroke="currentColor" stroke-width="1.4" fill="none"/>
+<text x="584.0" y="150.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">N</text>
+<text x="776.0" y="150.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">S</text>
+<line x1="604.0" y1="110.0" x2="756.0" y2="110.0" stroke="#8a8f98" stroke-width="0.9" stroke-dasharray="3 4"/>
+<line x1="604.0" y1="130.0" x2="756.0" y2="130.0" stroke="#8a8f98" stroke-width="0.9" stroke-dasharray="3 4"/>
+<line x1="604.0" y1="150.0" x2="756.0" y2="150.0" stroke="#8a8f98" stroke-width="0.9" stroke-dasharray="3 4"/>
+<line x1="604.0" y1="170.0" x2="756.0" y2="170.0" stroke="#8a8f98" stroke-width="0.9" stroke-dasharray="3 4"/>
+<line x1="604.0" y1="190.0" x2="756.0" y2="190.0" stroke="#8a8f98" stroke-width="0.9" stroke-dasharray="3 4"/>
+<text x="680.0" y="56.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">stator field →</text>
+<polygon points="696.0,88.0 664.0,88.0 664.0,212.0 696.0,212.0" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.35"/>
+<text x="680.0" y="150.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">iron</text>
+<text x="680.0" y="258.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">δ = 90°</text>
+<text x="680.0" y="276.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">pulled both ways equally: no pull</text>
+<text x="400.0" y="318.0" font-size="12.5" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Iron cannot tell N from S, so the pattern repeats every 180°: reluctance torque goes as sin 2δ, biggest at 45°.</text>
+</svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em9-power-angle') AND cs.slug = 'main'), 'em9-salient-phasor', '<svg xmlns="http://www.w3.org/2000/svg" width="720" viewBox="0 0 720 345">
+<line x1="40.0" y1="120.0" x2="505.5" y2="120.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="509.5" y="134.0" font-size="11.5" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">q-axis (along E)</text>
+<line x1="60.0" y1="50.0" x2="60.0" y2="330.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="66.0" y="44.0" font-size="11.5" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">d-axis</text>
+<line x1="60.0" y1="120.0" x2="456.0" y2="120.0" stroke="#8e4ec6" stroke-width="2.6"/><polygon points="465.0,120.0 456.0,124.0 456.0,116.0" fill="#8e4ec6"/>
+<text x="473.0" y="122.0" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6" font-style="italic">E</text>
+<line x1="60.0" y1="120.0" x2="273.8" y2="269.7" stroke="currentColor" stroke-width="2.4"/><polygon points="281.2,274.9 271.5,273.0 276.1,266.4" fill="currentColor"/>
+<text x="275.2" y="290.9" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">V</text>
+<line x1="281.2" y1="274.9" x2="281.2" y2="129.0" stroke="#e5484d" stroke-width="2.4"/><polygon points="281.2,120.0 285.2,129.0 277.1,129.0" fill="#e5484d"/>
+<line x1="281.2" y1="113.0" x2="456.0" y2="113.0" stroke="#d9822b" stroke-width="2.4"/><polygon points="465.0,113.0 456.0,117.0 456.0,109.0" fill="#d9822b"/>
+<rect x="281.2" y="120.0" width="9.0" height="9.0" rx="0" stroke="currentColor" stroke-width="1" fill="none"/>
+<text x="293.2" y="189.4" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">Xq Iq = V sin δ</text>
+<text x="293.2" y="206.4" font-size="11.5" text-anchor="start" dominant-baseline="middle" fill="#e5484d">(drop of the q-part of I)</text>
+<text x="373.1" y="96.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">Xd Id = E − V cos δ</text>
+<text x="170.6" y="106.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">V cos δ</text>
+<path d="M 117.3 160.2 A 70 70 0 0 0 130.0 120.0" stroke="#8e4ec6" fill="none" stroke-width="1.8"/>
+<text x="140.3" y="144.6" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-style="italic">δ</text>
+<text x="360.0" y="318.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Walk from V''s tip to E''s tip in two straight steps: first straight up to E''s line, then along it.</text>
+<text x="360.0" y="334.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Each step is a current part times its own reactance: Xq for the q-part, Xd for the d-part.</text>
+</svg>
+', 5) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em9-power-angle') AND cs.slug = 'main'), 'em9-not-self-starting', '<svg xmlns="http://www.w3.org/2000/svg" width="900" viewBox="0 0 900 300">
+<circle cx="110.0" cy="130.0" r="84.0" stroke="currentColor" stroke-width="1.2" fill="none"/>
+<rect x="96.0" y="78.0" width="28.0" height="52.0" rx="4" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.25"/>
+<rect x="96.0" y="130.0" width="28.0" height="52.0" rx="4" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.25"/>
+<text x="110.0" y="98.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">N</text>
+<text x="110.0" y="162.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">S</text>
+<circle cx="167.4" cy="48.1" r="13.0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.15"/>
+<text x="167.4" y="48.1" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">S</text>
+<circle cx="52.6" cy="211.9" r="13.0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.15"/>
+<text x="52.6" y="211.9" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">N</text>
+<path d="M 80.0 78.0 A 60 60 0 0 1 130.5 73.6" stroke="#d9822b" fill="none" stroke-width="2.4"/>
+<polygon points="134.5,79.6 121.5,71.6 128.5,64.6" fill="#d9822b"/>
+<text x="110.0" y="244.0" font-size="12.5" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(a) instant 1</text>
+<text x="110.0" y="260.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">rotor N pulled right</text>
+<circle cx="330.0" cy="130.0" r="84.0" stroke="currentColor" stroke-width="1.2" fill="none"/>
+<rect x="316.0" y="78.0" width="28.0" height="52.0" rx="4" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.25"/>
+<rect x="316.0" y="130.0" width="28.0" height="52.0" rx="4" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.25"/>
+<text x="330.0" y="98.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">N</text>
+<text x="330.0" y="162.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">S</text>
+<circle cx="272.6" cy="211.9" r="13.0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.15"/>
+<text x="272.6" y="211.9" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">S</text>
+<circle cx="387.4" cy="48.1" r="13.0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.15"/>
+<text x="387.4" y="48.1" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">N</text>
+<path d="M 360.0 78.0 A 60 60 0 0 0 309.5 73.6" stroke="#d9822b" fill="none" stroke-width="2.4"/>
+<polygon points="305.5,79.6 318.5,71.6 311.5,64.6" fill="#d9822b"/>
+<text x="330.0" y="244.0" font-size="12.5" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(b) 10 ms later</text>
+<text x="330.0" y="260.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">field has turned 180°: pushed left</text>
+<line x1="470.0" y1="130.0" x2="660.0" y2="130.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="662.0,130.0 656.0,127.0 656.0,133.0" fill="currentColor"/>
+<line x1="470.0" y1="190.0" x2="470.0" y2="64.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="470.0,62.0 467.0,68.0 473.0,68.0" fill="currentColor"/>
+<polyline points="470.0,130.0 471.0,125.0 472.0,120.0 473.0,115.2 474.0,110.5 475.0,106.0 476.0,101.8 477.0,97.9 478.0,94.3 479.0,91.2 480.0,88.4 481.0,86.1 482.0,84.3 483.0,83.0 484.0,82.3 485.0,82.0 486.0,82.3 487.0,83.0 488.0,84.3 489.0,86.1 490.0,88.4 491.0,91.2 492.0,94.3 493.0,97.9 494.0,101.8 495.0,106.0 496.0,110.5 497.0,115.2 498.0,120.0 499.0,125.0 500.0,130.0 501.0,135.0 502.0,140.0 503.0,144.8 504.0,149.5 505.0,154.0 506.0,158.2 507.0,162.1 508.0,165.7 509.0,168.8 510.0,171.6 511.0,173.9 512.0,175.7 513.0,177.0 514.0,177.7 515.0,178.0 516.0,177.7 517.0,177.0 518.0,175.7 519.0,173.9 520.0,171.6 521.0,168.8 522.0,165.7 523.0,162.1 524.0,158.2 525.0,154.0 526.0,149.5 527.0,144.8 528.0,140.0 529.0,135.0 530.0,130.0 531.0,125.0 532.0,120.0 533.0,115.2 534.0,110.5 535.0,106.0 536.0,101.8 537.0,97.9 538.0,94.3 539.0,91.2 540.0,88.4 541.0,86.1 542.0,84.3 543.0,83.0 544.0,82.3 545.0,82.0 546.0,82.3 547.0,83.0 548.0,84.3 549.0,86.1 550.0,88.4 551.0,91.2 552.0,94.3 553.0,97.9 554.0,101.8 555.0,106.0 556.0,110.5 557.0,115.2 558.0,120.0 559.0,125.0 560.0,130.0 561.0,135.0 562.0,140.0 563.0,144.8 564.0,149.5 565.0,154.0 566.0,158.2 567.0,162.1 568.0,165.7 569.0,168.8 570.0,171.6 571.0,173.9 572.0,175.7 573.0,177.0 574.0,177.7 575.0,178.0 576.0,177.7 577.0,177.0 578.0,175.7 579.0,173.9 580.0,171.6 581.0,168.8 582.0,165.7 583.0,162.1 584.0,158.2 585.0,154.0 586.0,149.5 587.0,144.8 588.0,140.0 589.0,135.0 590.0,130.0 591.0,125.0 592.0,120.0 593.0,115.2 594.0,110.5 595.0,106.0 596.0,101.8 597.0,97.9 598.0,94.3 599.0,91.2 600.0,88.4 601.0,86.1 602.0,84.3 603.0,83.0 604.0,82.3 605.0,82.0 606.0,82.3 607.0,83.0 608.0,84.3 609.0,86.1 610.0,88.4 611.0,91.2 612.0,94.3 613.0,97.9 614.0,101.8 615.0,106.0 616.0,110.5 617.0,115.2 618.0,120.0 619.0,125.0 620.0,130.0 621.0,135.0 622.0,140.0 623.0,144.8 624.0,149.5 625.0,154.0 626.0,158.2 627.0,162.1 628.0,165.7 629.0,168.8 630.0,171.6 631.0,173.9 632.0,175.7 633.0,177.0 634.0,177.7 635.0,178.0 636.0,177.7 637.0,177.0 638.0,175.7 639.0,173.9 640.0,171.6 641.0,168.8 642.0,165.7 643.0,162.1 644.0,158.2 645.0,154.0 646.0,149.5 647.0,144.8 648.0,140.0 649.0,135.0 650.0,130.0" fill="none" stroke="#d9822b" stroke-width="2.0" stroke-linejoin="round"/>
+<text x="476.0" y="54.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">torque on rotor</text>
+<text x="666.0" y="144.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="565.0" y="204.0" font-size="12.5" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(c) forward, back, forward ...</text>
+<text x="565.0" y="220.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">average = 0, rotor only shivers</text>
+<path d="M 720 100 Q 790 68 860 100 L 860 116 L 720 116 Z" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.25"/>
+<rect x="760.0" y="116.0" width="60.0" height="74.0" rx="0" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.25"/>
+<rect x="746.0" y="126.0" width="88.0" height="44.0" rx="4" stroke="#8e4ec6" stroke-width="1.6" fill="#8e4ec6" fill-opacity="0.12"/>
+<text x="790.0" y="148.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">field coil</text>
+<circle cx="736.0" cy="105.7" r="4.5" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.8"/>
+<circle cx="754.0" cy="100.3" r="4.5" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.8"/>
+<circle cx="772.0" cy="97.1" r="4.5" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.8"/>
+<circle cx="790.0" cy="96.0" r="4.5" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.8"/>
+<circle cx="808.0" cy="97.1" r="4.5" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.8"/>
+<circle cx="826.0" cy="100.3" r="4.5" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.8"/>
+<circle cx="844.0" cy="105.7" r="4.5" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.8"/>
+<text x="790.0" y="58.0" font-size="11.5" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">damper bars in the pole face</text>
+<text x="790.0" y="72.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">(joined by end rings)</text>
+<text x="790.0" y="216.0" font-size="12.5" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(d) the cure: a small</text>
+<text x="790.0" y="232.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">squirrel cage on the rotor</text>
+</svg>
+', 6) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em9-power-angle') AND cs.slug = 'main'), 'em9-motor-load', '<svg xmlns="http://www.w3.org/2000/svg" width="600" viewBox="0 0 600 330">
+<polyline points="264.0,60.0 264.0,63.6 263.9,67.1 263.7,70.7 263.5,74.2 263.2,77.8 262.9,81.3 262.5,84.9 262.0,88.4 261.5,91.9 260.9,95.4 260.3,98.9 259.5,102.4 258.8,105.9 257.9,109.4 257.0,112.8 256.1,116.2 255.1,119.6 254.0,123.0 252.9,126.4 251.7,129.8 250.5,133.1 249.1,136.4 247.8,139.7 246.4,143.0 244.9,146.2 243.4,149.4 241.8,152.6 240.1,155.8 238.4,158.9 236.7,162.0 234.9,165.1 233.0,168.1 231.1,171.1 229.1,174.1 227.1,177.0 225.0,179.9 222.9,182.8 220.8,185.6 218.5,188.4 216.3,191.1 214.0,193.8 211.6,196.5 209.2,199.1 206.7,201.7 204.2,204.2 201.7,206.7 199.1,209.2 196.5,211.6 193.8,214.0 191.1,216.3 188.4,218.5 185.6,220.8 182.8,222.9 179.9,225.0 177.0,227.1 174.1,229.1 171.1,231.1 168.1,233.0 165.1,234.9 162.0,236.7 158.9,238.4 155.8,240.1 152.6,241.8 149.4,243.4 146.2,244.9 143.0,246.4 139.7,247.8 136.4,249.1 133.1,250.5 129.8,251.7 126.4,252.9 123.0,254.0 119.6,255.1 116.2,256.1 112.8,257.0 109.4,257.9 105.9,258.8 102.4,259.5 98.9,260.3 95.4,260.9 91.9,261.5 88.4,262.0 84.9,262.5 81.3,262.9 77.8,263.2 74.2,263.5 70.7,263.7 67.1,263.9 63.6,264.0 60.0,264.0" fill="none" stroke="#8a8f98" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<text x="245.0" y="172.1" font-size="11.5" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">E''s tip moves on this arc (E fixed)</text>
+<line x1="60.0" y1="60.0" x2="221.0" y2="60.0" stroke="currentColor" stroke-width="2.4"/><polygon points="230.0,60.0 221.0,64.0 221.0,56.0" fill="currentColor"/>
+<text x="228.0" y="48.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">V</text>
+<line x1="60.0" y1="60.0" x2="251.1" y2="99.0" stroke="#1f9d55" stroke-width="2.4"/><polygon points="259.9,100.8 250.3,103.0 251.9,95.0" fill="#1f9d55"/>
+<line x1="259.9" y1="100.8" x2="235.3" y2="67.3" stroke="#1f9d55" stroke-width="1.4" stroke-dasharray="6 4"/><polygon points="230.0,60.0 238.6,64.9 232.0,69.7" fill="#1f9d55"/>
+<line x1="60.0" y1="60.0" x2="88.4" y2="39.2" stroke="#1f9d55" stroke-width="1.8"/><polygon points="95.7,33.9 90.8,42.4 86.0,35.9" fill="#1f9d55"/>
+<text x="101.7" y="25.9" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">I (light load)</text>
+<text x="269.9" y="106.8" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">E, δ = 12°</text>
+<line x1="60.0" y1="60.0" x2="177.0" y2="216.0" stroke="#e5484d" stroke-width="2.4"/><polygon points="182.4,223.2 173.8,218.4 180.2,213.6" fill="#e5484d"/>
+<line x1="182.4" y1="223.2" x2="227.5" y2="68.6" stroke="#e5484d" stroke-width="1.4" stroke-dasharray="6 4"/><polygon points="230.0,60.0 231.4,69.8 223.6,67.5" fill="#e5484d"/>
+<line x1="60.0" y1="60.0" x2="194.2" y2="99.1" stroke="#e5484d" stroke-width="1.8"/><polygon points="202.8,101.7 193.0,103.0 195.3,95.2" fill="#e5484d"/>
+<text x="198.8" y="117.7" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#e5484d">I (heavy load)</text>
+<text x="172.4" y="233.2" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#e5484d">E, δ = 53°</text>
+<text x="300.0" y="300.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Dashed arrows: jXs I, from E''s tip to V''s tip, because V = E + jXs I.</text>
+<text x="300.0" y="316.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">More load: E swings further back (δ grows) and the current grows. Speed does not change.</text>
+</svg>
+', 7) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em9-v-curves'), 1, 'Excitation and V-curves', '## Two knobs, two jobs
 
-A generator on the grid has only two things you can change from the control room: the **turbine steam (or water) valve** and the **field current**. Many students think raising the field current makes the generator deliver more power. It does not. This topic is about which knob does what, and it is asked in almost every paper.
+A generator on the grid has only two things you can change from the control room: the **turbine steam (or water) valve** and the **field current**. Many students think raising the field current makes the generator deliver more power. It does not. This lesson is about which knob does what, and it is asked in almost every paper.
+
+**Why the field cannot change the real power.** Real power is energy per second. The only thing that brings energy into a generator is the turbine. The field current is DC in a winding that does not move relative to its own poles, so it brings almost no energy (only its own small $I^2R$ loss). Energy cannot come from nowhere, so with the steam valve fixed, the power going out to the grid stays fixed, whatever we do to the field.
+
+From lesson 1, the power is $P = \dfrac{EV}{X_s}\sin\delta$, where $E$ is the excitation emf (set by the field current), $V$ the fixed bus voltage, $X_s$ the synchronous reactance and $\delta$ the load angle. If $P$ cannot change but $E$ rises, then $\sin\delta$ must fall by the same factor. The machine simply carries the same load at a smaller angle. Think of the rubber band from lesson 1: a stronger field is a stiffer band, so it stretches less for the same pull.
+
+But the reactive power $Q = \dfrac{EV\cos\delta - V^2}{X_s}$ has no such rule holding it, so it **does** change. That is the field''s real job.
 
 ```remember
 On an infinite bus:
@@ -19745,14 +20076,65 @@ On an infinite bus:
 
 ## What happens when you change the field current
 
-Hold the turbine power constant and slowly raise the field current. The power $P = \dfrac{EV}{X_s}\sin\delta$ cannot change, so $E\sin\delta$ stays constant. In the phasor diagram, the tip of $E$ slides along a **horizontal line**. Real current $I\cos\phi$ also stays constant, so the tip of $I$ slides along a **vertical line**.
+Hold the turbine power constant and slowly raise the field current. Two things stay fixed, and each gives a straight line in the phasor diagram.
+
+1. **$E\sin\delta$ is fixed.** $P = \dfrac{V}{X_s}(E\sin\delta)$ and $V$, $X_s$ are fixed, so $E\sin\delta$ must stay the same. $E\sin\delta$ is the **height** of $E$''s tip above the line of $V$. So the tip of $E$ slides along a **horizontal line**.
+2. **$I\cos\phi$ is fixed.** $P = VI\cos\phi$ ($\phi$ = power-factor angle between $V$ and $I$) and $V$ is fixed, so the "working" part of the current, $I\cos\phi$, stays the same. That is the horizontal reach of $I$. So the tip of $I$ slides along a **vertical line**.
 
 ![Changing excitation at constant power](fig:em9-excitation-locus)
 
 Follow the three colours:
 - **Under-excited** (blue): small $E$, large $\delta$, current **leads** $V$. The generator **absorbs** reactive power from the grid.
-- **Normal excitation** (green): the current is in phase with $V$, **unity pf**, and the current is the smallest it can be.
+- **Normal excitation** (green): the current is in phase with $V$, **unity pf**, and the current is the smallest it can be (only its fixed working part is left).
 - **Over-excited** (red): large $E$, small $\delta$, current **lags** $V$. The generator **supplies** reactive power to the grid.
+
+**Where exactly is the dividing line?** From $Q = \dfrac{V(E\cos\delta - V)}{X_s}$: $Q$ is zero when $E\cos\delta = V$, positive (sent out) when $E\cos\delta > V$, and negative (taken in) when $E\cos\delta < V$. So "normal excitation" means $E\cos\delta = V$. At light load $\delta$ is small and $\cos\delta \approx 1$, so the rough rule is "over-excited means $E > V$".
+
+```definition
+- **Normal excitation:** $E\cos\delta = V$. Unity power factor, least current.
+- **Over-excited:** $E\cos\delta > V$. The machine **supplies** reactive power (VAr) to the grid.
+- **Under-excited:** $E\cos\delta < V$. The machine **absorbs** reactive power from the grid.
+```
+
+```example Worked example 1: one generator, three field settings
+A generator sends $\given{P = 0.8\ \text{pu}}$ to an infinite bus ($\given{V = 1.0\ \text{pu}}$) through $\given{X_s = 1.0\ \text{pu}}$. Find $\delta$, $Q$, the current and the power factor for $\given{E = 1.0}$, $\given{E = 1.28}$ and $\given{E = 1.6\ \text{pu}}$.
+:::given $P = 0.8$, $V = 1$, $X_s = 1$; three values of $E$
+:::find $\delta$, $Q$, $I$, pf for each
+:::step Fixed height: $\fx{E\sin\delta = PX_s/V}$
+$0.8 \times 1 \div 1 = 0.8$
+:::step **E = 1.0:** $\sin\delta = 0.8 \div 1.0 = 0.8$
+$\delta = 53.1°$, $E\cos\delta = 1.0 \times 0.6 = 0.6$
+:::step $\fx{Q = V(E\cos\delta - V)/X_s}$
+$1 \times (0.6 - 1) \div 1 = -0.4$ pu (taken in)
+:::step $\fx{I = \sqrt{P^2 + Q^2}/V}$
+$\sqrt{0.64 + 0.16} = \sqrt{0.80} = 0.894$ pu
+:::step pf $= P/(VI)$
+$0.8 \div 0.894 = 0.894$ leading
+:::step **E = 1.28:** $\sin\delta = 0.8 \div 1.28 = 0.625$
+$\delta = 38.7°$, $E\cos\delta = 1.28 \times 0.781 = 1.0$
+:::step $Q$
+$1 \times (1.0 - 1) = 0$, so $I = 0.8$ pu at unity pf
+:::step **E = 1.6:** $\sin\delta = 0.8 \div 1.6 = 0.5$
+$\delta = 30°$, $E\cos\delta = 1.6 \times 0.866 = 1.386$
+:::step $Q$
+$1 \times (1.386 - 1) = +0.386$ pu (sent out)
+:::step $I = \sqrt{0.64 + 0.149}$
+$\sqrt{0.789} = 0.888$ pu, pf $= 0.8 \div 0.888 = 0.90$ lagging
+:::answer $\ans{\delta: 53° \to 39° \to 30°;\ I: 0.89 \to 0.80 \to 0.89;\ \text{pf: leading} \to 1 \to \text{lagging}}$. The power stayed 0.8 pu all the time. Raising the field from the unity-pf point makes the current **rise**, the pf **lagging** and $\delta$ **smaller**.
+```
+
+## The motor: same knob, opposite current
+
+A synchronous motor works the same way, with one change: its equation is $V = E + jX_sI$ (lesson 1). Keep the shaft load fixed and change the field.
+
+![A synchronous motor at the same load with three field currents](fig:em9-motor-excitation)
+
+Again $E\sin\delta$ is fixed, so $E$''s tip slides on a horizontal line (now **below** $V$, since $E$ lags). The red arrow $jX_sI$ goes from $E$''s tip to $V$''s tip, and $I$ is always 90° **behind** that red arrow.
+- **Under-excited** (a): $E$ is short, the red arrow leans **right**, so $I$ (90° behind it) points **below** $V$. The motor draws a **lagging** current, like an induction motor.
+- **Normal** (b): the red arrow is straight up, so $I$ lies along $V$: unity pf.
+- **Over-excited** (c): $E$ is long, the red arrow leans **left**, so $I$ points **above** $V$. The motor draws a **leading** current, like a capacitor.
+
+So a motor drawing a leading current always has $E\cos\delta > V$: its excitation emf is **higher than** the terminal voltage.
 
 ```remember
 | | Under-excited ($E\cos\delta < V$) | Normal | Over-excited ($E\cos\delta > V$) |
@@ -19761,40 +20143,62 @@ Follow the three colours:
 | **Motor** | draws **lagging** current, absorbs VAr | unity pf | draws **leading** current, supplies VAr |
 ```
 
-A neat way to remember it: **over-excitation always means the machine gives out VArs**, whether it is a generator or a motor. A generator giving out VArs shows a lagging current (like supplying an inductive load); a motor giving out VArs draws a leading current (it looks like a capacitor to the grid).
+A neat way to remember it: **over-excitation always means the machine gives out VArs**, whether it is a generator or a motor. A generator giving out VArs shows a lagging current (like supplying an inductive load); a motor giving out VArs draws a leading current (it looks like a capacitor to the grid). Seen from the grid, an over-excited machine of either kind acts like a capacitor.
 
-```example Worked example 1: raising the field of a generator at unity pf (GATE type)
-A generator delivers $\given{50\ \text{MW}}$ at $\given{unity\ pf}$ to an infinite bus. The field current is increased, with the turbine power unchanged. What happens to the stator current, power factor and load angle?
-:::given $P = 50$ MW constant, upf, field raised
-:::find effect on $I$, pf, $\delta$
-:::step $P$ constant, so $E\sin\delta$ constant. $E$ rises.
-$\delta$ **decreases**
-:::step The machine is now over-excited, so it supplies VAr
-pf becomes **lagging**
-:::step A reactive part is added to the same real current
-stator current **increases**
-:::answer $\ans{\text{Current rises, pf becomes lagging, load angle falls}}$
-```
-
-```example Worked example 2: motor current at 0.5 leading pf (GATE type)
-A synchronous motor draws $\given{200\ \text{A}}$ at unity pf at rated load. The excitation is raised until the pf is $\given{0.5\ \text{leading}}$, with the same load and voltage. Find the new line current.
-:::given $I_1 = 200$ A, $\cos\phi_1 = 1$, $\cos\phi_2 = 0.5$
-:::find $I_2$
-:::step Load and voltage are unchanged, so the real power, and $\fx{I\cos\phi}$, stay the same.
-$200 \times 1 = I_2 \times 0.5$
-:::step Solve
-$I_2 = 200 \div 0.5 = 400$ A
-:::answer $\ans{400\ \text{A}}$, double the current for the same load.
-```
+**The current rule.** At fixed load and voltage, $P = \sqrt3V_LI\cos\phi$ is fixed, so the working current $I\cos\phi$ is fixed. Compare any two field settings:
 
 ```formula
-At constant load and voltage:
+At constant load and voltage, $I_1\cos\phi_1 = I_2\cos\phi_2$, so
 $$\fx{I_2 = I_1\,\frac{\cos\phi_1}{\cos\phi_2}}$$
+```
+
+```example Worked example 2: motor current at three power factors
+A synchronous motor draws $\given{150\ \text{A}}$ at $\given{0.8\ \text{pf lagging}}$. The field is raised, with the same load and voltage, first until the pf is $\given{unity}$ and then until it is $\given{0.6\ \text{leading}}$. Find the line current each time.
+:::given $I_1 = 150$ A, $\cos\phi_1 = 0.8$; then $\cos\phi = 1$, then $0.6$
+:::find the two new currents
+:::step Working current, fixed: $\fx{I\cos\phi}$
+$150 \times 0.8 = 120$ A
+:::step At unity pf
+$I = 120 \div 1 = 120$ A
+:::step At 0.6 leading
+$I = 120 \div 0.6 = 200$ A
+:::answer $\ans{120\ \text{A, then}\ 200\ \text{A}}$. The current first falls (to its least value at unity pf) and then rises again: the shape of a **V**.
 ```
 
 ## V-curves
 
-Plot the armature current of a synchronous motor against its field current, at constant load. The result looks like a **V**.
+Example 2 hints at a pattern. Let us build it properly, from the two straight lines.
+
+For a motor, split the current into its two parts:
+- **Working part** $I\cos\phi = P/V$: fixed, because the load is fixed.
+- **Reactive part** $I\sin\phi$: from the horizontal leg of the phasor diagram, $X_sI\sin\phi = E\cos\delta - V$, so $I\sin\phi = \dfrac{E\cos\delta - V}{X_s}$ (taken as leading when positive).
+
+The two parts are at right angles, so $I = \sqrt{(I\cos\phi)^2 + (I\sin\phi)^2}$. As $E$ grows, $E\cos\delta$ grows too (the tip slides right), so the reactive part goes from negative (lagging) through **zero** to positive (leading). Its size is a "V" with its point at $E\cos\delta = V$. Combine it with the fixed working part, and the total current is a rounded V, lowest where the reactive part is zero: at **unity power factor**.
+
+```example Worked example 3: points of a V-curve
+A motor has $\given{V = 1}$, $\given{X_s = 1}$ and carries $\given{P = 0.5\ \text{pu}}$. Find the current and pf for $\given{E = 0.7}$, $\given{E = 1.118}$ and $\given{E = 1.5\ \text{pu}}$.
+:::given $V = 1$, $X_s = 1$, $P = 0.5$
+:::find $I$ and pf at three values of $E$
+:::step Working current $P/V$ and fixed height $E\sin\delta = PX_s/V$
+$0.5$ and $0.5$
+:::step **E = 0.7:** $E\cos\delta = \sqrt{E^2 - 0.5^2}$
+$\sqrt{0.49 - 0.25} = \sqrt{0.24} = 0.490$
+:::step Reactive part $(E\cos\delta - V)/X_s$
+$0.490 - 1 = -0.510$ (lagging)
+:::step $I = \sqrt{0.5^2 + 0.510^2}$
+$\sqrt{0.25 + 0.260} = 0.714$, pf $= 0.5 \div 0.714 = 0.70$ lagging
+:::step **E = 1.118:** $E\cos\delta = \sqrt{1.25 - 0.25}$
+$1.0$, reactive part $0$, $I = 0.5$, pf $= 1$
+:::step **E = 1.5:** $E\cos\delta = \sqrt{2.25 - 0.25}$
+$\sqrt{2.0} = 1.414$, reactive part $+0.414$ (leading)
+:::step $I = \sqrt{0.25 + 0.171}$
+$\sqrt{0.421} = 0.649$, pf $= 0.5 \div 0.649 = 0.77$ leading
+:::answer $\ans{I = 0.71,\ 0.50,\ 0.65\ \text{pu}}$: down, then up. A V, with its lowest point at unity pf.
+```
+
+![Building the V-curve: a fixed working part and a reactive part that passes through zero; the power factor makes an inverted V](fig:em9-v-derive)
+
+$E$ rises almost in proportion to the field current $I_f$ (before saturation), so plotting against $I_f$ gives the same shape. Do it for several loads and you get the famous family:
 
 ![V-curves of a synchronous motor](fig:em9-v-curves)
 
@@ -19804,6 +20208,12 @@ Plot the armature current of a synchronous motor against its field current, at c
 - Plotting **power factor** against field current gives **inverted-V curves**, with the peak (pf = 1) at the same field current.
 ```
 
+**Why the unity-pf line leans right.** At unity pf, $E\cos\delta = V$ and $E\sin\delta = PX_s/V$. These are the two legs of a right triangle with $E$ as its long side, so $E_{upf} = \sqrt{V^2 + (PX_s/V)^2}$. A bigger $P$ makes the second leg longer, so $E$, and the field current, must be larger. (In example 3: $\sqrt{1 + 0.25} = 1.118$.)
+
+**Why each V stops on the left.** Lowering the field makes $\delta$ larger, since $E\sin\delta$ is fixed. When $\delta$ reaches 90°, $E = PX_s/V$ (0.5 in example 3) and the motor is at its stability limit; any less field and it pulls out of step. So every V-curve ends on the left at a **stability limit**, and a bigger load ends further right.
+
+**Why each V is higher for more load.** The fixed working part $P/V$ is larger, so the whole curve sits higher, and the lowest point (the working current alone) is higher too.
+
 ```watchout
 **A salient-pole motor at no load** (a GATE question): reduce its field current to zero and then increase it in the **reverse** direction. The motor keeps running on its **reluctance torque**, but it becomes more and more under-excited, so the armature current keeps **increasing**. When the reversed field grows too strong for the reluctance torque, the rotor **slips by one pole** (180° electrical). The reversed field now acts like normal excitation again, so the current **falls steeply**. Answer: **first increases, then decreases steeply**.
 ```
@@ -19812,28 +20222,101 @@ Plot the armature current of a synchronous motor against its field current, at c
 
 An **over-excited synchronous motor running with no mechanical load** draws a **leading current** and behaves like a large, adjustable capacitor. This is a **synchronous condenser** (synchronous compensator).
 
+Why "nearly 90° leading"? With no shaft load, the only real power it takes is its own small losses, so the working part $I\cos\phi$ is tiny. Over-excited, the reactive part is large and leading. A large leading part with a tiny working part means a current almost 90° ahead of $V$: exactly what a capacitor draws.
+
+![A synchronous condenser cancels part of a factory''s lagging reactive power](fig:em9-condenser)
+
+**Power-factor correction.** A factory full of induction motors draws lagging reactive power $Q = P\tan\phi$ (VAr). The grid must carry the current for it even though it does no work. A machine that **supplies** VAr locally cancels part of it. The real power $P$ is untouched; only the vertical side of the power triangle shrinks, so the total kVA, and the current in the lines, falls.
+
 ```remember
 - It gives **smooth, continuous** control of reactive power: raise the field to supply more VAr, lower it to absorb VAr (when under-excited it acts like a reactor).
 - Used at **receiving-end substations** to hold the voltage and improve the power factor of long lines.
 - Unlike a capacitor bank, its output does **not** fall with the square of the voltage, and it adds inertia and short-circuit strength to the system.
 ```
 
-```example Worked example 3: sizing a synchronous condenser
+```example Worked example 4: sizing a synchronous condenser
 A factory takes $\given{800\ \text{kW}}$ at $\given{0.8\ \text{pf lagging}}$. A synchronous condenser is to raise the pf to $\given{0.95\ \text{lagging}}$. Find the leading kVAr it must supply (ignore its losses).
 :::given $P = 800$ kW, $\cos\phi_1 = 0.8$, $\cos\phi_2 = 0.95$
 :::find condenser kVAr
-:::step Present reactive power $\fx{Q_1 = P\tan\phi_1}$; $\tan\phi_1 = 0.75$
+:::step Present reactive power $\fx{Q_1 = P\tan\phi_1}$; $\tan\phi_1 = 0.6 \div 0.8 = 0.75$
 $800 \times 0.75 = 600$ kVAr
-:::step Target $\fx{Q_2 = P\tan\phi_2}$; $\tan\phi_2 = 0.329$
+:::step Target $\fx{Q_2 = P\tan\phi_2}$; $\sin\phi_2 = \sqrt{1 - 0.9025} = 0.312$, so $\tan\phi_2 = 0.312 \div 0.95 = 0.329$
 $800 \times 0.329 = 263$ kVAr
 :::step Condenser supplies the difference
 $600 - 263 = 337$ kVAr
-:::answer $\ans{\approx 337\ \text{kVAr}}$ leading
+:::answer $\ans{\approx 337\ \text{kVAr}}$ leading. Sense check: the kVA drawn falls from $800 \div 0.8 = 1000$ to $800 \div 0.95 = 842$, so the line current falls by about 16 %.
+```
+
+```example Worked example 5: a synchronous motor that also corrects the pf
+A factory takes $\given{600\ \text{kW}}$ at $\given{0.75\ \text{pf lagging}}$. A new $\given{200\ \text{kW}}$ synchronous motor (losses ignored) is added, and its field is set so that the whole factory works at $\given{0.95\ \text{pf lagging}}$. Find the kVAr the motor must supply and its own power factor.
+:::given old load 600 kW at 0.75 lag; motor 200 kW; target 0.95 lag
+:::find motor kVAr and pf
+:::step Old reactive power; $\tan\phi = \sqrt{1 - 0.5625} \div 0.75 = 0.661 \div 0.75 = 0.882$
+$600 \times 0.882 = 529$ kVAr
+:::step New total real power
+$600 + 200 = 800$ kW
+:::step Allowed total reactive power at 0.95 ($\tan\phi = 0.329$)
+$800 \times 0.329 = 263$ kVAr
+:::step Motor must supply (leading)
+$529 - 263 = 266$ kVAr
+:::step Motor kVA $= \sqrt{200^2 + 266^2}$
+$\sqrt{40000 + 70756} = \sqrt{110756} = 333$ kVA
+:::step Motor pf
+$200 \div 333 = 0.60$ leading
+:::answer $\ans{266\ \text{kVAr},\ \text{pf} \approx 0.6\ \text{leading}}$. One machine does useful work and corrects the pf at the same time; it must be rated for 333 kVA, not 200.
 ```
 
 ## Connecting a generator to the grid: synchronising
 
-Before the breaker closes, the incoming machine must match the grid exactly. Close it out of step and the voltage difference drives a huge current that can twist the shaft.
+Everything so far assumed the machine is already on the grid. How does it get there? Picture a moving train and a person who wants to jump on. The person must run at the same speed, in the same direction, and jump at the right moment. Any mismatch and there is a crash. Joining a generator to the grid is the same.
+
+When the breaker closes, the incoming generator''s voltage and the grid''s voltage are joined together through only the small reactance of the machine. If the two voltages are not equal at that instant, their **difference** acts across that small reactance and drives a huge current. That current makes a violent jerk of torque that can bend the shaft and trip the protection. So we must make the difference zero before closing. Each condition below removes one way the difference can appear:
+
+1. **Equal voltage (rms).** If the sizes differ, there is a difference even when they are in step. It drives a large reactive current at the instant of closing.
+2. **Equal frequency.** If the frequencies differ, one voltage slowly turns past the other. Even if they are in step at one moment, they drift apart the next.
+3. **Same phase sequence (R-Y-B on both sides).** If two phases are swapped, the R phases may match but the Y and B phases are 120° apart. Some difference is always there. This is a wiring check, done once.
+4. **In phase at the instant of closing.** Equal size and equal frequency are not enough if one voltage is still, say, 20° behind the other.
+
+**How big is the difference for a small angle?** Two voltages of equal size $V$, an angle $\theta$ apart, form an isosceles triangle with the difference as its third side. Split that triangle into two right triangles: each half of the third side is $V\sin(\theta/2)$. So the difference is $2V\sin(\theta/2)$. At $\theta = 0$ it is zero; at $\theta = 180°$ it is $2V$, twice the full voltage.
+
+```example Worked example 6: closing the breaker 10° out of phase
+An $\given{11\ \text{kV}}$ generator, with voltage and frequency already matched, is switched on while it is still $\given{10°}$ out of phase with the grid. The reactance in the path at that first instant is $\given{2\ \Omega}$ per phase. Find the current that rushes in.
+:::given $V_L = 11$ kV, $\theta = 10°$, $X = 2\ \Omega$
+:::find the inrush current
+:::step Phase voltage
+$11000 \div 1.732 = 6351$ V
+:::step Difference $\fx{= 2V\sin(\theta/2)}$, with $\sin5° = 0.0872$
+$2 \times 6351 \times 0.0872 = 1107.6$ V
+:::step Current $\fx{= \text{difference}/X}$
+$1107.6 \div 2 = 553.8$ A
+:::answer $\ans{\approx 554\ \text{A}}$ in each phase, at the instant of closing, from a mistake of only 10°. Sense check: 10° is small, so the difference is only about 17 % of $V$, yet across a small reactance it still drives hundreds of amperes.
+```
+
+### The dark-lamp method
+
+Before modern instruments, engineers watched three lamps. In the **dark-lamp method**, one lamp is connected across each pole of the open breaker: R of the machine to R of the bus, Y to Y, B to B.
+
+![The dark-lamp method: one lamp across each pole of the open breaker; each lamp sees the difference between the machine voltage and the bus voltage](fig:em9-sync-lamps)
+
+Each lamp sees exactly the **difference** voltage $2V\sin(\theta/2)$ found above. If the frequencies differ a little, the machine''s voltage turns slowly past the bus voltage, so $\theta$ goes round from 0° to 360° again and again. The lamps then go dark (at $\theta = 0$), bright (at $\theta = 180°$), dark again, and so on. They flicker once for every turn of $\theta$, so the flicker rate equals the **frequency difference**.
+
+- **All three lamps dark and bright together:** the phase sequence is right. Adjust the speed until they flicker very slowly, and close the breaker in the **middle of the dark period**.
+- **The lamps go dark one after another** (like a rotating light): the **phase sequence is wrong**. Swap two leads of the machine before going further.
+
+In the **bright-lamp** (two-bright-one-dark) method, one lamp is connected straight across and two are cross-connected. The moment to close is when the straight lamp is dark and the other two are equally bright. Many prefer it because a lamp looks dark over a range of small voltages, so "dark" is not an exact moment, while two equally bright lamps are easy to judge.
+
+```example Worked example 7: how fast do the lamps flicker?
+The grid is at $\given{50.0\ \text{Hz}}$ and the incoming machine is running at $\given{50.25\ \text{Hz}}$. How often do the lamps go dark?
+:::given $f_{grid} = 50.0$ Hz, $f_{gen} = 50.25$ Hz
+:::find the time from one dark moment to the next
+:::step The machine voltage gains on the bus voltage by the frequency difference
+$50.25 - 50.0 = 0.25$ turns per second
+:::step One dark moment per turn, so time between dark moments
+$1 \div 0.25 = 4$ s
+:::answer $\ans{\text{once every 4 seconds}}$. Slow enough to close by hand. A difference of 2 Hz would give 2 dark moments every second: far too fast to catch.
+```
+
+**The synchroscope.** Today a **synchroscope** does the lamps'' job better. Its pointer turns at the frequency difference: one way ("fast") if the machine is fast, the other way ("slow") if it is slow, and it points straight up ("12 o''clock") when the two voltages are in phase. Voltmeters on both sides check that the voltages are equal.
 
 ```remember
 **Conditions for synchronising:**
@@ -19843,12 +20326,18 @@ Before the breaker closes, the incoming machine must match the grid exactly. Clo
 4. Voltages **in phase** at the instant the breaker closes.
 The machine ratings do **not** need to be equal.
 
-**Instruments:** voltmeters, frequency meters and a **synchroscope**, or the older **three-lamp method** (dark-lamp or bright-lamp). In the dark-lamp method, all three lamps go dark together when the voltages are in phase; if they flicker one after another, the **phase sequence is wrong**.
+**Instruments:** voltmeters, frequency meters and a **synchroscope**, or the older **three-lamp method** (dark-lamp or bright-lamp). In the dark-lamp method, all three lamps go dark together when the voltages are in phase; if they flicker one after another, the **phase sequence is wrong**. The lamps flicker at the **difference** of the two frequencies.
 ```
 
-In practice the incoming machine is run **very slightly faster** than the grid, so that once connected it picks up a little load instead of motoring.
+In practice the incoming machine is run **very slightly faster** than the grid (synchroscope pointer turning slowly in the "fast" direction). Then, once connected, it picks up a little load at once, instead of being driven by the grid as a motor. After that, its share of the load is set by the two knobs, as the next section shows.
 
 ## Sharing load between parallel machines
+
+When several generators feed the same grid, who carries how much? The answer follows from the two knobs.
+
+- **Real power** comes from the turbines, so each machine''s share is set by its **governor**. A governor opens the steam valve when the speed (frequency) falls. Its **droop** says how much the frequency must fall for it to go from no load to full load: 4 % droop means a 4 % fall (2 Hz at 50 Hz) moves it through its whole rating.
+- When the grid frequency dips, every governor opens a little. All machines see the **same** frequency fall, so each picks up (its rating) × (frequency fall ÷ its droop). A machine with **less droop** reacts more strongly and takes a bigger share.
+- **Reactive power** comes from the fields, so its share is set by the **excitation**, exactly as in this lesson.
 
 ```remember
 - To change the **real power** a machine carries → change its **prime mover** input (the governor setting).
@@ -19856,17 +20345,38 @@ In practice the incoming machine is run **very slightly faster** than the grid, 
 - Machines share real power according to their **governor droop**: the less droop, the bigger the share of any load change.
 ```
 
-```example Worked example 4: governor droop
-A $\given{100\ \text{MW}}$ generator has a governor droop of $\given{4\ \%}$. The grid frequency falls from $\given{50}$ to $\given{49.8\ \text{Hz}}$. How much extra power does the governor make it pick up?
-:::given rating 100 MW, droop 4 %, $\Delta f = 0.2$ Hz
-:::find $\Delta P$
+```example Worked example 8: governor droop
+A $\given{100\ \text{MW}}$ generator has a governor droop of $\given{4\ \%}$, and a $\given{200\ \text{MW}}$ generator has $\given{5\ \%}$. The grid frequency falls from $\given{50}$ to $\given{49.8\ \text{Hz}}$. How much extra power does each pick up?
+:::given 100 MW at 4 %, 200 MW at 5 %, $\Delta f = 0.2$ Hz
+:::find $\Delta P$ for each
 :::step Frequency change as a fraction of rated
 $0.2 \div 50 = 0.004$
-:::step A 4 % droop means full rated power for a 4 % (0.04) fall. Fraction of rated power picked up
+:::step Machine 1: fraction of its rating picked up
 $0.004 \div 0.04 = 0.1$
-:::step Times rating
+:::step Times its rating
 $0.1 \times 100 = 10$ MW
-:::answer $\ans{10\ \text{MW}}$ more output
+:::step Machine 2: fraction of its rating
+$0.004 \div 0.05 = 0.08$
+:::step Times its rating
+$0.08 \times 200 = 16$ MW
+:::answer $\ans{10\ \text{MW and}\ 16\ \text{MW}}$, 26 MW in all. Per MW of rating, the 4 % machine responds more (10 % against 8 %).
+```
+
+## Hunting
+
+![A sudden load change makes the rotor swing about its new angle](fig:em9-hunting)
+
+When the load on a synchronous machine changes suddenly, the rotor must move to a new load angle. But the rotor is a heavy **flywheel**, and the magnetic pull between rotor and stator poles acts like a **spring** (its stiffness is the synchronising power coefficient $dP/d\delta$ from lesson 1). A mass on a spring, given a sudden push, does not just move to its new place: it **overshoots**, swings back, overshoots again, and oscillates about the new position. The rotor does the same about its new angle $\delta_2$. This is **hunting**. It also happens with a fluctuating load, such as a compressor or a rolling mill, and after faults.
+
+Hunting is harmful: the swinging rotor makes the current and power swing too, stresses the shaft, and if a swing carries $\delta$ past the limit, the machine can fall out of step.
+
+**Why damper bars stop it.** While the rotor runs steadily at synchronous speed, it turns exactly with the stator field, so the damper bars see no change of flux: no current flows in them and they do nothing. During a swing, the rotor runs a little faster or slower than the field. Now the bars **slip** relative to the field, just like the cage of an induction motor. Currents are induced in them, and by Lenz''s law these currents make a torque that **opposes the slip**: they pull the rotor back towards synchronous speed. The energy of the swing is used up as $I^2R$ heat in the bars, that is, as **copper loss in the rotor**. That is what damps the oscillation.
+
+```remember
+- **Hunting** = oscillation of the rotor about its steady load angle after a disturbance (rotor inertia + magnetic "spring").
+- It is damped mainly by the **damper (amortisseur) bars**. When the rotor swings, it moves relative to the stator field, so currents are induced in the damper bars. Those currents make an induction-motor-like torque that **opposes the swing**, and the swing energy is lost as **copper loss in the rotor bars**.
+- At steady synchronous speed the damper bars carry no current.
+- The same damper bars are used for **starting** a synchronous motor.
 ```
 
 ## How the exam asks it
@@ -19875,12 +20385,19 @@ $0.1 \times 100 = 10$ MW
 **One-liners that keep coming:**
 - On an infinite bus, the field current changes **reactive power, current, pf and $\delta$**, but **not real power**.
 - Over-excited generator: lagging pf, supplies VAr. Over-excited motor: **leading** pf, $E > V$.
-- Raising field at constant load: $\delta$ falls.
+- Raising field at constant load: $\delta$ falls ($E\sin\delta$ fixed).
 - $I\cos\phi$ constant at constant load: $I_2 = I_1\cos\phi_1/\cos\phi_2$.
-- V-curve minimum = **unity pf**. Inverted V for pf.
-- Synchronous condenser = over-excited motor on no load.
-- Synchronising: equal **V**, equal **f**, same **phase sequence**, **in phase**. Rating need not match. Instrument: **synchroscope**.
+- V-curve minimum = **unity pf**. Inverted V for pf. Unity-pf line leans right with load.
+- Synchronous condenser = over-excited motor on no load (looks like a capacitor).
+- Synchronising: equal **V**, equal **f**, same **phase sequence**, **in phase**. Rating need not match. Instruments: voltmeter + **synchroscope** (or dark lamps).
 - Real power share ← governor; reactive share ← excitation.
+- Hunting is damped by **damper bars** (copper loss in the rotor).
+```
+
+```watchout
+- Do not mix motor and generator conventions: over-excited **generator** = lagging current; over-excited **motor** = leading current. Both are giving out VAr.
+- Unity pf gives the **least** current for a given load, not zero current.
+- A wattmeter or a stroboscope is not needed for synchronising; voltmeters and a synchroscope are.
 ```
 
 **Typical GATE-style question:** *"If the excitation of an alternator on infinite bus-bars is changed, which quantity alters?"* The answer is the **reactive power (and the power factor and current)**, not the real power.
@@ -19905,6 +20422,77 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="300.0" y="350.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(solid arrows E, dashed arrows I, same colour = same field current)</text>
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em9-v-curves') AND cs.slug = 'main'), 'em9-motor-excitation', '<svg xmlns="http://www.w3.org/2000/svg" width="900" viewBox="0 0 900 300">
+<line x1="25.0" y1="180.0" x2="278.8" y2="180.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="25.0" y1="110.0" x2="191.0" y2="110.0" stroke="currentColor" stroke-width="2.2"/><polygon points="200.0,110.0 191.0,114.0 191.0,106.0" fill="currentColor"/>
+<text x="204.0" y="100.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">V</text>
+<line x1="25.0" y1="110.0" x2="143.1" y2="175.6" stroke="#8e4ec6" stroke-width="2.4"/><polygon points="151.0,180.0 141.2,179.2 145.1,172.1" fill="#8e4ec6"/>
+<text x="153.0" y="195.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-style="italic">E</text>
+<line x1="151.0" y1="180.0" x2="194.8" y2="117.4" stroke="#e5484d" stroke-width="1.6"/><polygon points="200.0,110.0 198.2,119.7 191.5,115.1" fill="#e5484d"/>
+<text x="181.5" y="149.0" font-size="11.5" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-style="italic">jXs I</text>
+<line x1="25.0" y1="110.0" x2="105.1" y2="166.1" stroke="#2f6bff" stroke-width="2.0"/><polygon points="112.5,171.2 102.8,169.4 107.4,162.8" fill="#2f6bff"/>
+<text x="106.5" y="182.2" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff" font-style="italic">I</text>
+<text x="155.0" y="230.0" font-size="12.5" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">(a) under-excited</text>
+<text x="155.0" y="247.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">E cos δ &lt; V: I lags</text>
+<line x1="320.0" y1="180.0" x2="573.8" y2="180.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="320.0" y1="110.0" x2="486.0" y2="110.0" stroke="currentColor" stroke-width="2.2"/><polygon points="495.0,110.0 486.0,114.0 486.0,106.0" fill="currentColor"/>
+<text x="499.0" y="100.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">V</text>
+<line x1="320.0" y1="110.0" x2="486.6" y2="176.7" stroke="#8e4ec6" stroke-width="2.4"/><polygon points="495.0,180.0 485.1,180.4 488.1,172.9" fill="#8e4ec6"/>
+<text x="497.0" y="195.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-style="italic">E</text>
+<line x1="495.0" y1="180.0" x2="495.0" y2="119.0" stroke="#e5484d" stroke-width="1.6"/><polygon points="495.0,110.0 499.1,119.0 490.9,119.0" fill="#e5484d"/>
+<text x="501.0" y="149.0" font-size="11.5" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-style="italic">jXs I</text>
+<line x1="320.0" y1="110.0" x2="398.5" y2="110.0" stroke="#2f6bff" stroke-width="2.0"/><polygon points="407.5,110.0 398.5,114.0 398.5,106.0" fill="#2f6bff"/>
+<text x="411.5" y="121.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-style="italic">I</text>
+<text x="450.0" y="230.0" font-size="12.5" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">(b) normal excitation</text>
+<text x="450.0" y="247.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">E cos δ = V: unity pf, least I</text>
+<line x1="615.0" y1="180.0" x2="868.8" y2="180.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="615.0" y1="110.0" x2="781.0" y2="110.0" stroke="currentColor" stroke-width="2.2"/><polygon points="790.0,110.0 781.0,114.0 781.0,106.0" fill="currentColor"/>
+<text x="794.0" y="100.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">V</text>
+<line x1="615.0" y1="110.0" x2="837.4" y2="177.4" stroke="#8e4ec6" stroke-width="2.4"/><polygon points="846.0,180.0 836.2,181.3 838.6,173.5" fill="#8e4ec6"/>
+<text x="848.0" y="195.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-style="italic">E</text>
+<line x1="846.0" y1="180.0" x2="795.6" y2="117.0" stroke="#e5484d" stroke-width="1.6"/><polygon points="790.0,110.0 798.8,114.5 792.5,119.6" fill="#e5484d"/>
+<text x="824.0" y="149.0" font-size="11.5" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-style="italic">jXs I</text>
+<line x1="615.0" y1="110.0" x2="695.5" y2="45.6" stroke="#2f6bff" stroke-width="2.0"/><polygon points="702.5,40.0 698.0,48.8 692.9,42.5" fill="#2f6bff"/>
+<text x="706.5" y="31.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-style="italic">I</text>
+<text x="745.0" y="230.0" font-size="12.5" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">(c) over-excited</text>
+<text x="745.0" y="247.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">E cos δ &gt; V: I leads</text>
+<text x="450.0" y="285.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Same load in all three: I cos φ is the same and E''s tip stays on the grey dashed line (E sin δ fixed).</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em9-v-curves') AND cs.slug = 'main'), 'em9-v-derive', '<svg xmlns="http://www.w3.org/2000/svg" width="900" viewBox="0 0 900 330">
+<line x1="60.0" y1="240.0" x2="400.0" y2="240.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="402.0,240.0 396.0,237.0 396.0,243.0" fill="currentColor"/>
+<line x1="60.0" y1="240.0" x2="60.0" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="60.0,30.0 57.0,36.0 63.0,36.0" fill="currentColor"/>
+<text x="400.0" y="270.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">E (follows field current)</text>
+<text x="66.0" y="32.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">current (per unit)</text>
+<polyline points="138.6,95.7 140.1,107.2 141.7,112.0 143.3,115.6 144.9,118.7 146.4,121.4 148.0,123.9 149.6,126.2 151.1,128.4 152.7,130.4 154.3,132.3 155.9,134.1 157.4,135.9 159.0,137.6 160.6,139.2 162.1,140.7 163.7,142.2 165.3,143.7 166.9,145.1 168.4,146.5 170.0,147.8 171.6,149.1 173.1,150.4 174.7,151.6 176.3,152.8 177.9,154.0 179.4,155.1 181.0,156.2 182.6,157.3 184.1,158.3 185.7,159.3 187.3,160.3 188.9,161.2 190.4,162.2 192.0,163.1 193.6,163.9 195.1,164.7 196.7,165.5 198.3,166.3 199.9,167.1 201.4,167.8 203.0,168.5 204.6,169.1 206.1,169.7 207.7,170.3 209.3,170.9 210.9,171.4 212.4,171.9 214.0,172.4 215.6,172.8 217.1,173.2 218.7,173.6 220.3,173.9 221.9,174.2 223.4,174.5 225.0,174.7 226.6,174.9 228.1,175.1 229.7,175.2 231.3,175.4 232.9,175.4 234.4,175.5 236.0,175.5 237.6,175.5 239.1,175.4 240.7,175.3 242.3,175.2 243.9,175.1 245.4,174.9 247.0,174.7 248.6,174.4 250.1,174.2 251.7,173.9 253.3,173.5 254.9,173.2 256.4,172.8 258.0,172.4 259.6,172.0 261.1,171.5 262.7,171.0 264.3,170.5 265.9,170.0 267.4,169.4 269.0,168.9 270.6,168.3 272.1,167.6 273.7,167.0 275.3,166.3 276.9,165.7 278.4,165.0 280.0,164.2 281.6,163.5 283.1,162.8 284.7,162.0 286.3,161.2 287.9,160.4 289.4,159.6 291.0,158.8 292.6,157.9 294.1,157.1 295.7,156.2 297.3,155.3 298.9,154.5 300.4,153.5 302.0,152.6 303.6,151.7 305.1,150.8 306.7,149.8 308.3,148.9 309.9,147.9 311.4,146.9 313.0,145.9 314.6,145.0 316.1,144.0 317.7,142.9 319.3,141.9 320.9,140.9 322.4,139.9 324.0,138.8 325.6,137.8 327.1,136.7 328.7,135.7 330.3,134.6 331.9,133.6 333.4,132.5 335.0,131.4 336.6,130.3 338.1,129.2 339.7,128.1 341.3,127.0 342.9,125.9 344.4,124.8 346.0,123.7 347.6,122.6 349.1,121.5 350.7,120.3 352.3,119.2 353.9,118.1 355.4,116.9 357.0,115.8 358.6,114.6 360.1,113.5 361.7,112.3 363.3,111.2 364.9,110.0 366.4,108.9 368.0,107.7 369.6,106.5 371.1,105.4 372.7,104.2 374.3,103.0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="138.6,111.0 140.1,123.9 141.7,129.4 143.3,133.6 144.9,137.3 146.4,140.5 148.0,143.5 149.6,146.3 151.1,148.9 152.7,151.4 154.3,153.8 155.9,156.1 157.4,158.3 159.0,160.4 160.6,162.5 162.1,164.6 163.7,166.6 165.3,168.5 166.9,170.4 168.4,172.3 170.0,174.2 171.6,176.0 173.1,177.8 174.7,179.6 176.3,181.4 177.9,183.1 179.4,184.8 181.0,186.5 182.6,188.2 184.1,189.9 185.7,191.5 187.3,193.2 188.9,194.8 190.4,196.5 192.0,198.1 193.6,199.7 195.1,201.3 196.7,202.8 198.3,204.4 199.9,206.0 201.4,207.5 203.0,209.1 204.6,210.6 206.1,212.1 207.7,213.7 209.3,215.2 210.9,216.7 212.4,218.2 214.0,219.7 215.6,221.2 217.1,222.7 218.7,224.2 220.3,225.7 221.9,227.2 223.4,228.6 225.0,230.1 226.6,231.6 228.1,233.0 229.7,234.5 231.3,235.9 232.9,237.4 234.4,238.8 236.0,239.7 237.6,238.3 239.1,236.8 240.7,235.4 242.3,234.0 243.9,232.5 245.4,231.1 247.0,229.7 248.6,228.3 250.1,226.9 251.7,225.4 253.3,224.0 254.9,222.6 256.4,221.2 258.0,219.8 259.6,218.4 261.1,217.0 262.7,215.6 264.3,214.2 265.9,212.8 267.4,211.4 269.0,210.0 270.6,208.6 272.1,207.2 273.7,205.8 275.3,204.5 276.9,203.1 278.4,201.7 280.0,200.3 281.6,198.9 283.1,197.5 284.7,196.2 286.3,194.8 287.9,193.4 289.4,192.0 291.0,190.7 292.6,189.3 294.1,187.9 295.7,186.6 297.3,185.2 298.9,183.8 300.4,182.5 302.0,181.1 303.6,179.7 305.1,178.4 306.7,177.0 308.3,175.6 309.9,174.3 311.4,172.9 313.0,171.6 314.6,170.2 316.1,168.8 317.7,167.5 319.3,166.1 320.9,164.8 322.4,163.4 324.0,162.1 325.6,160.7 327.1,159.4 328.7,158.0 330.3,156.7 331.9,155.3 333.4,154.0 335.0,152.6 336.6,151.3 338.1,149.9 339.7,148.6 341.3,147.3 342.9,145.9 344.4,144.6 346.0,143.2 347.6,141.9 349.1,140.5 350.7,139.2 352.3,137.9 353.9,136.5 355.4,135.2 357.0,133.8 358.6,132.5 360.1,131.2 361.7,129.8 363.3,128.5 364.9,127.2 366.4,125.8 368.0,124.5 369.6,123.2 371.1,121.8 372.7,120.5 374.3,119.2" fill="none" stroke="#d9822b" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<line x1="138.6" y1="175.5" x2="374.3" y2="175.5" stroke="#1f9d55" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="209.3" y="46.5" font-size="11.5" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">green: I cos φ = P/V, fixed</text>
+<text x="209.3" y="59.4" font-size="11.5" text-anchor="start" dominant-baseline="middle" fill="#d9822b">orange: reactive part, crosses 0</text>
+<text x="314.6" y="121.3" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">|I|</text>
+<line x1="235.7" y1="240.0" x2="235.7" y2="175.5" stroke="#8a8f98" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="235.7" y="254.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">E = 1.12</text>
+<line x1="138.6" y1="240.0" x2="138.6" y2="85.2" stroke="#e5484d" stroke-width="1.2" stroke-dasharray="3 3"/>
+<text x="134.6" y="76.1" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">δ = 90°: pull-out</text>
+<text x="225.0" y="292.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(a) V-curve = fixed part combined with a part that crosses zero</text>
+<line x1="500.0" y1="240.0" x2="840.0" y2="240.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="842.0,240.0 836.0,237.0 836.0,243.0" fill="currentColor"/>
+<line x1="500.0" y1="240.0" x2="500.0" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="500.0,30.0 497.0,36.0 503.0,36.0" fill="currentColor"/>
+<text x="840.0" y="270.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">E (follows field current)</text>
+<text x="506.0" y="32.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">power factor</text>
+<polyline points="578.6,162.2 580.1,155.5 581.7,152.4 583.3,149.8 584.9,147.5 586.4,145.4 588.0,143.3 589.6,141.4 591.1,139.5 592.7,137.6 594.3,135.8 595.9,134.0 597.4,132.2 599.0,130.5 600.6,128.7 602.1,127.0 603.7,125.2 605.3,123.5 606.9,121.7 608.4,120.0 610.0,118.3 611.6,116.5 613.1,114.8 614.7,113.0 616.3,111.3 617.9,109.6 619.4,107.8 621.0,106.1 622.6,104.4 624.1,102.7 625.7,100.9 627.3,99.2 628.9,97.5 630.4,95.9 632.0,94.2 633.6,92.5 635.1,90.9 636.7,89.3 638.3,87.7 639.9,86.2 641.4,84.7 643.0,83.2 644.6,81.7 646.1,80.3 647.7,79.0 649.3,77.7 650.9,76.4 652.4,75.2 654.0,74.1 655.6,73.0 657.1,72.0 658.7,71.1 660.3,70.2 661.9,69.4 663.4,68.7 665.0,68.1 666.6,67.6 668.1,67.1 669.7,66.7 671.3,66.4 672.9,66.2 674.4,66.1 676.0,66.1 677.6,66.1 679.1,66.3 680.7,66.5 682.3,66.8 683.9,67.2 685.4,67.7 687.0,68.3 688.6,68.9 690.1,69.6 691.7,70.4 693.3,71.2 694.9,72.1 696.4,73.0 698.0,74.0 699.6,75.1 701.1,76.2 702.7,77.3 704.3,78.5 705.9,79.7 707.4,81.0 709.0,82.3 710.6,83.6 712.1,84.9 713.7,86.3 715.3,87.7 716.9,89.1 718.4,90.5 720.0,91.9 721.6,93.3 723.1,94.7 724.7,96.2 726.3,97.6 727.9,99.0 729.4,100.4 731.0,101.9 732.6,103.3 734.1,104.7 735.7,106.1 737.3,107.5 738.9,108.8 740.4,110.2 742.0,111.6 743.6,112.9 745.1,114.3 746.7,115.6 748.3,116.9 749.9,118.2 751.4,119.4 753.0,120.7 754.6,121.9 756.1,123.2 757.7,124.4 759.3,125.6 760.9,126.8 762.4,127.9 764.0,129.1 765.6,130.2 767.1,131.3 768.7,132.4 770.3,133.5 771.9,134.6 773.4,135.6 775.0,136.7 776.6,137.7 778.1,138.7 779.7,139.7 781.3,140.7 782.9,141.6 784.4,142.6 786.0,143.5 787.6,144.4 789.1,145.4 790.7,146.2 792.3,147.1 793.9,148.0 795.4,148.8 797.0,149.7 798.6,150.5 800.1,151.3 801.7,152.1 803.3,152.9 804.9,153.7 806.4,154.4 808.0,155.2 809.6,155.9 811.1,156.7 812.7,157.4 814.3,158.1" fill="none" stroke="#8e4ec6" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="675.7" y1="240.0" x2="675.7" y2="66.1" stroke="#8a8f98" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="675.7" y="54.1" font-size="11.5" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">pf = 1</text>
+<text x="613.1" y="179.1" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">lagging</text>
+<text x="767.1" y="179.1" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">leading</text>
+<text x="675.7" y="254.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">E = 1.12</text>
+<text x="665.0" y="292.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(b) inverted V: power factor of the same motor</text>
+<text x="450.0" y="316.0" font-size="11.5" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Motor, V = 1, Xs = 1, P = 0.5 per unit (the numbers of the worked table).</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em9-v-curves') AND cs.slug = 'main'), 'em9-v-curves', '<svg xmlns="http://www.w3.org/2000/svg" width="670" viewBox="0 0 670 330">
 <line x1="50.0" y1="294.0" x2="488.0" y2="294.0" stroke="currentColor" stroke-width="1.2"/>
 <polygon points="490.0,294.0 484.0,291.0 484.0,297.0" fill="currentColor"/>
@@ -19917,16 +20505,113 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <polyline points="116.9,100.4 119.2,102.6 121.4,104.8 123.6,107.0 125.9,109.2 128.1,111.3 130.3,113.5 132.6,115.6 134.8,117.8 137.0,119.9 139.3,122.0 141.5,124.1 143.7,126.2 146.0,128.2 148.2,130.3 150.4,132.3 152.7,134.4 154.9,136.4 157.1,138.4 159.3,140.3 161.6,142.3 163.8,144.2 166.0,146.1 168.3,148.0 170.5,149.9 172.7,151.8 175.0,153.6 177.2,155.4 179.4,157.2 181.7,159.0 183.9,160.7 186.1,162.4 188.4,164.1 190.6,165.8 192.8,167.4 195.1,169.0 197.3,170.5 199.5,172.1 201.7,173.6 204.0,175.0 206.2,176.4 208.4,177.8 210.7,179.1 212.9,180.4 215.1,181.7 217.4,182.9 219.6,184.1 221.8,185.2 224.1,186.2 226.3,187.2 228.5,188.2 230.8,189.1 233.0,190.0 235.2,190.7 237.5,191.5 239.7,192.2 241.9,192.8 244.1,193.3 246.4,193.8 248.6,194.2 250.8,194.6 253.1,194.9 255.3,195.1 257.5,195.3 259.8,195.4 262.0,195.4 264.2,195.4 266.5,195.3 268.7,195.1 270.9,194.9 273.2,194.6 275.4,194.2 277.6,193.8 279.9,193.3 282.1,192.8 284.3,192.2 286.5,191.5 288.8,190.7 291.0,190.0 293.2,189.1 295.5,188.2 297.7,187.2 299.9,186.2 302.2,185.2 304.4,184.1 306.6,182.9 308.9,181.7 311.1,180.4 313.3,179.1 315.6,177.8 317.8,176.4 320.0,175.0 322.3,173.6 324.5,172.1 326.7,170.5 328.9,169.0 331.2,167.4 333.4,165.8 335.6,164.1 337.9,162.4 340.1,160.7 342.3,159.0 344.6,157.2 346.8,155.4 349.0,153.6 351.3,151.8 353.5,149.9 355.7,148.0 358.0,146.1 360.2,144.2 362.4,142.3 364.7,140.3 366.9,138.4 369.1,136.4 371.3,134.4 373.6,132.3 375.8,130.3 378.0,128.2 380.3,126.2 382.5,124.1 384.7,122.0 387.0,119.9 389.2,117.8 391.4,115.6 393.7,113.5 395.9,111.3 398.1,109.2 400.4,107.0 402.6,104.8 404.8,102.6 407.1,100.4 409.3,98.2 411.5,96.0 413.7,93.8 416.0,91.5 418.2,89.3 420.4,87.1 422.7,84.8 424.9,82.5 427.1,80.3 429.4,78.0 431.6,75.7 433.8,73.4 436.1,71.1 438.3,68.8 440.5,66.5" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
 <polyline points="116.9,55.1 119.2,57.1 121.4,59.0 123.6,60.9 125.9,62.7 128.1,64.6 130.3,66.5 132.6,68.3 134.8,70.1 137.0,71.9 139.3,73.7 141.5,75.5 143.7,77.3 146.0,79.0 148.2,80.8 150.4,82.5 152.7,84.2 154.9,85.9 157.1,87.5 159.3,89.2 161.6,90.8 163.8,92.4 166.0,94.0 168.3,95.5 170.5,97.1 172.7,98.6 175.0,100.1 177.2,101.6 179.4,103.1 181.7,104.5 183.9,105.9 186.1,107.3 188.4,108.6 190.6,110.0 192.8,111.3 195.1,112.6 197.3,113.8 199.5,115.0 201.7,116.2 204.0,117.4 206.2,118.5 208.4,119.7 210.7,120.7 212.9,121.8 215.1,122.8 217.4,123.8 219.6,124.7 221.8,125.6 224.1,126.5 226.3,127.4 228.5,128.2 230.8,128.9 233.0,129.7 235.2,130.4 237.5,131.0 239.7,131.7 241.9,132.3 244.1,132.8 246.4,133.3 248.6,133.8 250.8,134.2 253.1,134.6 255.3,135.0 257.5,135.3 259.8,135.5 262.0,135.8 264.2,136.0 266.5,136.1 268.7,136.2 270.9,136.3 273.2,136.3 275.4,136.3 277.6,136.2 279.9,136.1 282.1,136.0 284.3,135.8 286.5,135.5 288.8,135.3 291.0,135.0 293.2,134.6 295.5,134.2 297.7,133.8 299.9,133.3 302.2,132.8 304.4,132.3 306.6,131.7 308.9,131.0 311.1,130.4 313.3,129.7 315.6,128.9 317.8,128.2 320.0,127.4 322.3,126.5 324.5,125.6 326.7,124.7 328.9,123.8 331.2,122.8 333.4,121.8 335.6,120.7 337.9,119.7 340.1,118.5 342.3,117.4 344.6,116.2 346.8,115.0 349.0,113.8 351.3,112.6 353.5,111.3 355.7,110.0 358.0,108.6 360.2,107.3 362.4,105.9 364.7,104.5 366.9,103.1 369.1,101.6 371.3,100.1 373.6,98.6 375.8,97.1 378.0,95.5 380.3,94.0 382.5,92.4 384.7,90.8 387.0,89.2 389.2,87.5 391.4,85.9 393.7,84.2 395.9,82.5 398.1,80.8 400.4,79.0 402.6,77.3 404.8,75.5 407.1,73.7 409.3,71.9 411.5,70.1 413.7,68.3 416.0,66.5 418.2,64.6 420.4,62.7 422.7,60.9 424.9,59.0 427.1,57.1 429.4,55.1 431.6,53.2 433.8,51.3 436.1,49.3 438.3,47.3 440.5,45.4" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
 <polyline points="250.8,254.6 262.0,195.4 273.2,136.3 279.9,96.9" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="5 4" opacity="0.75"/>
-<text x="128.1" y="37.7" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">UNDER-EXCITED</text>
-<text x="128.1" y="57.4" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">motor: lagging pf</text>
-<text x="340.1" y="37.7" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">OVER-EXCITED</text>
-<text x="340.1" y="57.4" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">motor: leading pf</text>
-<text x="286.5" y="92.9" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">unity-pf line (lowest points)</text>
-<text x="262.0" y="268.4" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">light load</text>
-<text x="273.2" y="209.2" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">half load</text>
-<text x="284.3" y="150.1" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">full load</text>
+<text x="128.1" y="33.8" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">UNDER-EXCITED</text>
+<text x="128.1" y="51.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">motor: lagging pf</text>
+<text x="317.8" y="33.8" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">OVER-EXCITED</text>
+<text x="317.8" y="51.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">motor: leading pf</text>
+<text x="279.9" y="81.1" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">unity-pf line (lowest points)</text>
+<text x="110.3" y="136.3" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">light load</text>
+<text x="110.3" y="100.8" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">half load</text>
+<text x="110.3" y="57.4" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">full load</text>
 </svg>
-', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em9-v-curves') AND cs.slug = 'main'), 'em9-condenser', '<svg xmlns="http://www.w3.org/2000/svg" width="820" viewBox="0 0 820 315">
+<line x1="60.0" y1="250.0" x2="291.0" y2="250.0" stroke="currentColor" stroke-width="2.4"/><polygon points="300.0,250.0 291.0,254.1 291.0,245.9" fill="currentColor"/>
+<text x="180.0" y="266.0" font-size="12.5" text-anchor="middle" dominant-baseline="middle" fill="currentColor">P = 800 kW</text>
+<line x1="300.0" y1="250.0" x2="300.0" y2="79.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="300.0,70.0 304.1,79.0 295.9,79.0" fill="#e5484d"/>
+<text x="308.0" y="225.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">load Q = 600 kVAr</text>
+<line x1="60.0" y1="250.0" x2="300.0" y2="70.0" stroke="#e5484d" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="130.0" y="130.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#e5484d">S before = 1000 kVA</text>
+<line x1="304.0" y1="70.0" x2="304.0" y2="162.1" stroke="#1f9d55" stroke-width="3"/><polygon points="304.0,171.1 299.9,162.1 308.1,162.1" fill="#1f9d55"/>
+<text x="312.0" y="90.6" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">condenser gives</text>
+<text x="312.0" y="105.6" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">337 kVAr</text>
+<line x1="60.0" y1="250.0" x2="291.5" y2="173.9" stroke="#2f6bff" stroke-width="2.4"/><polygon points="300.0,171.1 292.7,177.8 290.2,170.1" fill="#2f6bff"/>
+<text x="312.0" y="179.1" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">S after = 842 kVA</text>
+<text x="220.0" y="300.0" font-size="12.5" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(a) Power triangles: 0.8 pf before, 0.95 pf after</text>
+<line x1="540.0" y1="160.0" x2="731.0" y2="160.0" stroke="currentColor" stroke-width="2.4"/><polygon points="740.0,160.0 731.0,164.1 731.0,155.9" fill="currentColor"/>
+<text x="746.0" y="160.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">V</text>
+<line x1="540.0" y1="160.0" x2="547.0" y2="59.2" stroke="#1f9d55" stroke-width="2.4"/><polygon points="547.7,50.3 551.1,59.5 543.0,59.0" fill="#1f9d55"/>
+<text x="555.7" y="54.3" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">I leads V by nearly 90°</text>
+<text x="640.0" y="200.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">no shaft load, so I cos φ is only the small</text>
+<text x="640.0" y="215.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">loss current; E is large (over-excited)</text>
+<text x="640.0" y="300.0" font-size="12.5" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(b) Over-excited motor on no load</text>
+</svg>
+', 5) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em9-v-curves') AND cs.slug = 'main'), 'em9-sync-lamps', '<svg xmlns="http://www.w3.org/2000/svg" width="880" viewBox="0 0 880 312">
+<circle cx="70.0" cy="165.0" r="36.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="70.0" y="165.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">G</text>
+<text x="70.0" y="219.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">incoming</text>
+<text x="70.0" y="234.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">generator</text>
+<polyline points="97.6,141.9 130.0,115.0 140.0,115.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="140.0" y1="115.0" x2="220.0" y2="115.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="224.0" cy="115.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<circle cx="266.0" cy="115.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<line x1="270.0" y1="115.0" x2="420.0" y2="115.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="432.0" y="115.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="600">R</text>
+<polyline points="200.0,115.0 200.0,95.0 237.0,95.0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+<polyline points="253.0,95.0 290.0,95.0 290.0,115.0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+<circle cx="245.0" cy="95.0" r="8.0" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.12"/><line x1="239.4" y1="89.4" x2="250.6" y2="100.6" stroke="#d9822b" stroke-width="1.4"/><line x1="239.4" y1="100.6" x2="250.6" y2="89.4" stroke="#d9822b" stroke-width="1.4"/>
+<polyline points="106.0,165.0 130.0,165.0 140.0,165.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="140.0" y1="165.0" x2="220.0" y2="165.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="224.0" cy="165.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<circle cx="266.0" cy="165.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<line x1="270.0" y1="165.0" x2="420.0" y2="165.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="432.0" y="165.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="600">Y</text>
+<polyline points="200.0,165.0 200.0,145.0 237.0,145.0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+<polyline points="253.0,145.0 290.0,145.0 290.0,165.0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+<circle cx="245.0" cy="145.0" r="8.0" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.12"/><line x1="239.4" y1="139.4" x2="250.6" y2="150.6" stroke="#d9822b" stroke-width="1.4"/><line x1="239.4" y1="150.6" x2="250.6" y2="139.4" stroke="#d9822b" stroke-width="1.4"/>
+<polyline points="97.6,188.1 130.0,215.0 140.0,215.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="140.0" y1="215.0" x2="220.0" y2="215.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="224.0" cy="215.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<circle cx="266.0" cy="215.0" r="4.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<line x1="270.0" y1="215.0" x2="420.0" y2="215.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="432.0" y="215.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="600">B</text>
+<polyline points="200.0,215.0 200.0,195.0 237.0,195.0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+<polyline points="253.0,195.0 290.0,195.0 290.0,215.0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+<circle cx="245.0" cy="195.0" r="8.0" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.12"/><line x1="239.4" y1="189.4" x2="250.6" y2="200.6" stroke="#d9822b" stroke-width="1.4"/><line x1="239.4" y1="200.6" x2="250.6" y2="189.4" stroke="#d9822b" stroke-width="1.4"/>
+<rect x="214.0" y="96.0" width="62.0" height="136.0" rx="0" stroke="#8a8f98" stroke-width="1.2" fill="none" stroke-dasharray="4 3"/>
+<text x="245.0" y="250.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">breaker (open)</text>
+<text x="350.0" y="84.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">grid = infinite bus</text>
+<text x="350.0" y="100.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(V and f fixed)</text>
+<text x="175.0" y="72.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">lamp across each pole,</text>
+<text x="175.0" y="87.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">R to R, Y to Y, B to B</text>
+<text x="230.0" y="300.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(a) Dark-lamp connection</text>
+<line x1="520.0" y1="205.0" x2="741.0" y2="205.0" stroke="currentColor" stroke-width="2.4"/><polygon points="750.0,205.0 741.0,209.1 741.0,200.9" fill="currentColor"/>
+<text x="756.0" y="207.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">V bus</text>
+<line x1="520.0" y1="205.0" x2="721.9" y2="115.1" stroke="#2f6bff" stroke-width="2.4"/><polygon points="730.1,111.5 723.5,118.8 720.2,111.4" fill="#2f6bff"/>
+<text x="736.1" y="107.5" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-style="italic">V gen</text>
+<line x1="730.1" y1="111.5" x2="748.1" y2="196.2" stroke="#e5484d" stroke-width="2.0"/><polygon points="750.0,205.0 744.2,197.0 752.1,195.4" fill="#e5484d"/>
+<text x="756.0" y="152.2" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">lamp voltage</text>
+<text x="756.0" y="167.2" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">= difference</text>
+<path d="M 590.0 205.0 A 70 70 0 0 0 583.9 176.5" stroke="#d9822b" fill="none" stroke-width="1.8"/>
+<text x="602.2" y="187.5" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-style="italic">θ</text>
+<text x="660.0" y="238.0" font-size="11.5" text-anchor="middle" dominant-baseline="middle" fill="currentColor">V gen turns slowly past V bus (slightly different f):</text>
+<text x="660.0" y="253.0" font-size="11.5" text-anchor="middle" dominant-baseline="middle" fill="currentColor">θ = 0 → difference 0 → all lamps DARK together → close now</text>
+<text x="660.0" y="268.0" font-size="11.5" text-anchor="middle" dominant-baseline="middle" fill="currentColor">θ = 180° → difference 2V → lamps brightest</text>
+<text x="660.0" y="283.0" font-size="11.5" text-anchor="middle" dominant-baseline="middle" fill="currentColor">lamps dark one after another → wrong phase sequence</text>
+<text x="660.0" y="300.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(b) What a lamp sees</text>
+</svg>
+', 6) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electrical-machines') AND slug = 'em9-v-curves') AND cs.slug = 'main'), 'em9-hunting', '<svg xmlns="http://www.w3.org/2000/svg" width="670" viewBox="0 0 670 270">
+<line x1="50.0" y1="234.0" x2="578.0" y2="234.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="580.0,234.0 574.0,231.0 574.0,237.0" fill="currentColor"/>
+<line x1="50.0" y1="238.0" x2="50.0" y2="8.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="50.0,6.0 47.0,12.0 53.0,12.0" fill="currentColor"/>
+<text x="586.0" y="234.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">time</text>
+<text x="56.0" y="8.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">δ</text>
+<text x="43.0" y="245.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="47.0" y1="176.4" x2="53.0" y2="176.4" stroke="currentColor" stroke-width="1.2"/>
+<text x="44.0" y="176.4" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">δ1</text>
+<line x1="47.0" y1="90.0" x2="53.0" y2="90.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="44.0" y="90.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">δ2</text>
+<line x1="50.0" y1="90.0" x2="551.5" y2="90.0" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3" opacity="0.7"/>
+<line x1="112.7" y1="234.0" x2="112.7" y2="32.4" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3" opacity="0.7"/>
+<polyline points="50.0,176.4 50.6,176.4 51.3,176.4 51.9,176.4 52.5,176.4 53.1,176.4 53.8,176.4 54.4,176.4 55.0,176.4 55.6,176.4 56.3,176.4 56.9,176.4 57.5,176.4 58.1,176.4 58.8,176.4 59.4,176.4 60.0,176.4 60.7,176.4 61.3,176.4 61.9,176.4 62.5,176.4 63.2,176.4 63.8,176.4 64.4,176.4 65.0,176.4 65.7,176.4 66.3,176.4 66.9,176.4 67.6,176.4 68.2,176.4 68.8,176.4 69.4,176.4 70.1,176.4 70.7,176.4 71.3,176.4 71.9,176.4 72.6,176.4 73.2,176.4 73.8,176.4 74.4,176.4 75.1,176.4 75.7,176.4 76.3,176.4 77.0,176.4 77.6,176.4 78.2,176.4 78.8,176.4 79.5,176.4 80.1,176.4 80.7,176.4 81.3,176.4 82.0,176.4 82.6,176.4 83.2,176.4 83.8,176.4 84.5,176.4 85.1,176.4 85.7,176.4 86.4,176.4 87.0,176.4 87.6,176.4 88.2,176.4 88.9,176.4 89.5,176.4 90.1,176.4 90.7,176.4 91.4,176.4 92.0,176.4 92.6,176.4 93.3,176.4 93.9,176.4 94.5,176.4 95.1,176.4 95.8,176.4 96.4,176.4 97.0,176.4 97.6,176.4 98.3,176.4 98.9,176.4 99.5,176.4 100.1,176.4 100.8,176.4 101.4,176.4 102.0,176.4 102.7,176.4 103.3,176.4 103.9,176.4 104.5,176.4 105.2,176.4 105.8,176.4 106.4,176.4 107.0,176.4 107.7,176.4 108.3,176.4 108.9,176.4 109.5,176.4 110.2,176.4 110.8,176.4 111.4,176.4 112.1,176.4 112.7,176.4 113.3,176.0 113.9,175.5 114.6,174.9 115.2,174.2 115.8,173.5 116.4,172.7 117.1,171.9 117.7,171.0 118.3,170.0 119.0,168.9 119.6,167.8 120.2,166.6 120.8,165.4 121.5,164.1 122.1,162.7 122.7,161.3 123.3,159.9 124.0,158.3 124.6,156.8 125.2,155.2 125.8,153.5 126.5,151.8 127.1,150.1 127.7,148.3 128.4,146.5 129.0,144.6 129.6,142.8 130.2,140.8 130.9,138.9 131.5,136.9 132.1,134.9 132.7,132.9 133.4,130.9 134.0,128.8 134.6,126.7 135.2,124.6 135.9,122.5 136.5,120.4 137.1,118.3 137.8,116.2 138.4,114.0 139.0,111.9 139.6,109.7 140.3,107.6 140.9,105.5 141.5,103.3 142.1,101.2 142.8,99.1 143.4,97.0 144.0,94.9 144.7,92.8 145.3,90.7 145.9,88.7 146.5,86.7 147.2,84.7 147.8,82.7 148.4,80.7 149.0,78.8 149.7,76.9 150.3,75.0 150.9,73.2 151.5,71.4 152.2,69.6 152.8,67.8 153.4,66.1 154.1,64.5 154.7,62.8 155.3,61.2 155.9,59.7 156.6,58.2 157.2,56.7 157.8,55.3 158.4,53.9 159.1,52.6 159.7,51.3 160.3,50.0 160.9,48.8 161.6,47.7 162.2,46.6 162.8,45.6 163.5,44.6 164.1,43.6 164.7,42.7 165.3,41.9 166.0,41.1 166.6,40.3 167.2,39.7 167.8,39.0 168.5,38.4 169.1,37.9 169.7,37.4 170.4,37.0 171.0,36.6 171.6,36.3 172.2,36.0 172.9,35.8 173.5,35.7 174.1,35.5 174.7,35.5 175.4,35.5 176.0,35.5 176.6,35.6 177.2,35.7 177.9,35.9 178.5,36.1 179.1,36.4 179.8,36.7 180.4,37.1 181.0,37.5 181.6,38.0 182.3,38.5 182.9,39.0 183.5,39.6 184.1,40.3 184.8,40.9 185.4,41.6 186.0,42.4 186.6,43.2 187.3,44.0 187.9,44.8 188.5,45.7 189.2,46.7 189.8,47.6 190.4,48.6 191.0,49.6 191.7,50.6 192.3,51.7 192.9,52.8 193.5,53.9 194.2,55.1 194.8,56.2 195.4,57.4 196.1,58.6 196.7,59.8 197.3,61.1 197.9,62.3 198.6,63.6 199.2,64.9 199.8,66.1 200.4,67.4 201.1,68.7 201.7,70.1 202.3,71.4 202.9,72.7 203.6,74.0 204.2,75.4 204.8,76.7 205.5,78.1 206.1,79.4 206.7,80.7 207.3,82.1 208.0,83.4 208.6,84.7 209.2,86.0 209.8,87.3 210.5,88.6 211.1,89.9 211.7,91.2 212.3,92.4 213.0,93.7 213.6,94.9 214.2,96.1 214.9,97.3 215.5,98.5 216.1,99.7 216.7,100.8 217.4,101.9 218.0,103.1 218.6,104.1 219.2,105.2 219.9,106.2 220.5,107.2 221.1,108.2 221.8,109.2 222.4,110.1 223.0,111.0 223.6,111.9 224.3,112.8 224.9,113.6 225.5,114.4 226.1,115.2 226.8,115.9 227.4,116.6 228.0,117.3 228.6,117.9 229.3,118.5 229.9,119.1 230.5,119.7 231.2,120.2 231.8,120.7 232.4,121.1 233.0,121.5 233.7,121.9 234.3,122.3 234.9,122.6 235.5,122.9 236.2,123.2 236.8,123.4 237.4,123.6 238.0,123.7 238.7,123.9 239.3,123.9 239.9,124.0 240.6,124.0 241.2,124.0 241.8,124.0 242.4,123.9 243.1,123.9 243.7,123.7 244.3,123.6 244.9,123.4 245.6,123.2 246.2,122.9 246.8,122.7 247.5,122.4 248.1,122.1 248.7,121.7 249.3,121.3 250.0,120.9 250.6,120.5 251.2,120.1 251.8,119.6 252.5,119.1 253.1,118.6 253.7,118.0 254.3,117.5 255.0,116.9 255.6,116.3 256.2,115.7 256.9,115.0 257.5,114.4 258.1,113.7 258.7,113.0 259.4,112.3 260.0,111.6 260.6,110.9 261.2,110.1 261.9,109.4 262.5,108.6 263.1,107.8 263.7,107.1 264.4,106.3 265.0,105.5 265.6,104.7 266.3,103.9 266.9,103.0 267.5,102.2 268.1,101.4 268.8,100.6 269.4,99.7 270.0,98.9 270.6,98.1 271.3,97.2 271.9,96.4 272.5,95.6 273.2,94.7 273.8,93.9 274.4,93.1 275.0,92.3 275.7,91.4 276.3,90.6 276.9,89.8 277.5,89.0 278.2,88.3 278.8,87.5 279.4,86.7 280.0,86.0 280.7,85.2 281.3,84.5 281.9,83.8 282.6,83.0 283.2,82.3 283.8,81.7 284.4,81.0 285.1,80.3 285.7,79.7 286.3,79.1 286.9,78.4 287.6,77.9 288.2,77.3 288.8,76.7 289.4,76.2 290.1,75.6 290.7,75.1 291.3,74.6 292.0,74.2 292.6,73.7 293.2,73.3 293.8,72.9 294.5,72.5 295.1,72.1 295.7,71.7 296.3,71.4 297.0,71.1 297.6,70.8 298.2,70.5 298.9,70.2 299.5,70.0 300.1,69.8 300.7,69.6 301.4,69.4 302.0,69.3 302.6,69.1 303.2,69.0 303.9,68.9 304.5,68.8 305.1,68.8 305.7,68.8 306.4,68.7 307.0,68.8 307.6,68.8 308.3,68.8 308.9,68.9 309.5,69.0 310.1,69.1 310.8,69.2 311.4,69.3 312.0,69.5 312.6,69.7 313.3,69.8 313.9,70.0 314.5,70.3 315.1,70.5 315.8,70.8 316.4,71.0 317.0,71.3 317.7,71.6 318.3,71.9 318.9,72.3 319.5,72.6 320.2,73.0 320.8,73.3 321.4,73.7 322.0,74.1 322.7,74.5 323.3,74.9 323.9,75.3 324.6,75.7 325.2,76.2 325.8,76.6 326.4,77.1 327.1,77.6 327.7,78.0 328.3,78.5 328.9,79.0 329.6,79.5 330.2,80.0 330.8,80.5 331.4,81.0 332.1,81.5 332.7,82.0 333.3,82.5 334.0,83.0 334.6,83.6 335.2,84.1 335.8,84.6 336.5,85.1 337.1,85.6 337.7,86.2 338.3,86.7 339.0,87.2 339.6,87.7 340.2,88.2 340.8,88.7 341.5,89.2 342.1,89.7 342.7,90.2 343.4,90.7 344.0,91.2 344.6,91.7 345.2,92.2 345.9,92.7 346.5,93.1 347.1,93.6 347.7,94.0 348.4,94.5 349.0,94.9 349.6,95.3 350.3,95.7 350.9,96.1 351.5,96.5 352.1,96.9 352.8,97.3 353.4,97.7 354.0,98.0 354.6,98.4 355.3,98.7 355.9,99.1 356.5,99.4 357.1,99.7 357.8,100.0 358.4,100.2 359.0,100.5 359.7,100.8 360.3,101.0 360.9,101.2 361.5,101.5 362.2,101.7 362.8,101.9 363.4,102.1 364.0,102.2 364.7,102.4 365.3,102.5 365.9,102.7 366.5,102.8 367.2,102.9 367.8,103.0 368.4,103.0 369.1,103.1 369.7,103.2 370.3,103.2 370.9,103.2 371.6,103.3 372.2,103.3 372.8,103.3 373.4,103.2 374.1,103.2 374.7,103.2 375.3,103.1 376.0,103.0 376.6,103.0 377.2,102.9 377.8,102.8 378.5,102.7 379.1,102.5 379.7,102.4 380.3,102.3 381.0,102.1 381.6,102.0 382.2,101.8 382.8,101.6 383.5,101.4 384.1,101.2 384.7,101.0 385.4,100.8 386.0,100.6 386.6,100.3 387.2,100.1 387.9,99.9 388.5,99.6 389.1,99.4 389.7,99.1 390.4,98.8 391.0,98.5 391.6,98.3 392.2,98.0 392.9,97.7 393.5,97.4 394.1,97.1 394.8,96.8 395.4,96.5 396.0,96.2 396.6,95.9 397.3,95.5 397.9,95.2 398.5,94.9 399.1,94.6 399.8,94.3 400.4,93.9 401.0,93.6 401.7,93.3 402.3,93.0 402.9,92.6 403.5,92.3 404.2,92.0 404.8,91.7 405.4,91.3 406.0,91.0 406.7,90.7 407.3,90.4 407.9,90.1 408.5,89.8 409.2,89.5 409.8,89.2 410.4,88.9 411.1,88.6 411.7,88.3 412.3,88.0 412.9,87.7 413.6,87.4 414.2,87.1 414.8,86.9 415.4,86.6 416.1,86.3 416.7,86.1 417.3,85.8 417.9,85.6 418.6,85.4 419.2,85.1 419.8,84.9 420.5,84.7 421.1,84.5 421.7,84.3 422.3,84.1 423.0,83.9 423.6,83.7 424.2,83.6 424.8,83.4 425.5,83.2 426.1,83.1 426.7,82.9 427.4,82.8 428.0,82.7 428.6,82.6 429.2,82.4 429.9,82.3 430.5,82.2 431.1,82.2 431.7,82.1 432.4,82.0 433.0,81.9 433.6,81.9 434.2,81.8 434.9,81.8 435.5,81.8 436.1,81.7 436.8,81.7 437.4,81.7 438.0,81.7 438.6,81.7 439.3,81.7 439.9,81.8 440.5,81.8 441.1,81.8 441.8,81.9 442.4,81.9 443.0,82.0 443.6,82.0 444.3,82.1 444.9,82.2 445.5,82.3 446.2,82.4 446.8,82.5 447.4,82.6 448.0,82.7 448.7,82.8 449.3,82.9 449.9,83.0 450.5,83.2 451.2,83.3 451.8,83.4 452.4,83.6 453.1,83.7 453.7,83.9 454.3,84.0 454.9,84.2 455.6,84.4 456.2,84.5 456.8,84.7 457.4,84.9 458.1,85.1 458.7,85.3 459.3,85.4 459.9,85.6 460.6,85.8 461.2,86.0 461.8,86.2 462.5,86.4 463.1,86.6 463.7,86.8 464.3,87.0 465.0,87.2 465.6,87.4 466.2,87.6 466.8,87.8 467.5,88.0 468.1,88.2 468.7,88.4 469.3,88.6 470.0,88.8 470.6,89.0 471.2,89.2 471.9,89.4 472.5,89.6 473.1,89.8 473.7,90.0 474.4,90.2 475.0,90.4 475.6,90.6 476.2,90.8 476.9,91.0 477.5,91.1 478.1,91.3 478.8,91.5 479.4,91.7 480.0,91.8 480.6,92.0 481.3,92.2 481.9,92.3 482.5,92.5 483.1,92.6 483.8,92.8 484.4,92.9 485.0,93.1 485.6,93.2 486.3,93.3 486.9,93.5 487.5,93.6 488.2,93.7 488.8,93.8 489.4,93.9 490.0,94.1 490.7,94.2 491.3,94.3 491.9,94.3 492.5,94.4 493.2,94.5 493.8,94.6 494.4,94.7 495.0,94.7 495.7,94.8 496.3,94.9 496.9,94.9 497.6,95.0 498.2,95.0 498.8,95.0 499.4,95.1 500.1,95.1 500.7,95.1 501.3,95.1 501.9,95.2 502.6,95.2 503.2,95.2 503.8,95.2 504.5,95.2 505.1,95.2 505.7,95.1 506.3,95.1 507.0,95.1 507.6,95.1 508.2,95.0 508.8,95.0 509.5,95.0 510.1,94.9 510.7,94.9 511.3,94.8 512.0,94.8 512.6,94.7 513.2,94.6 513.9,94.6 514.5,94.5 515.1,94.4 515.7,94.3 516.4,94.2 517.0,94.2 517.6,94.1 518.2,94.0 518.9,93.9 519.5,93.8 520.1,93.7 520.7,93.6 521.4,93.5 522.0,93.4 522.6,93.3 523.3,93.2 523.9,93.0 524.5,92.9 525.1,92.8 525.8,92.7 526.4,92.6 527.0,92.5 527.6,92.3 528.3,92.2 528.9,92.1 529.5,92.0 530.2,91.8 530.8,91.7 531.4,91.6 532.0,91.5 532.7,91.3 533.3,91.2 533.9,91.1 534.5,91.0 535.2,90.8 535.8,90.7 536.4,90.6 537.0,90.5 537.7,90.3 538.3,90.2 538.9,90.1 539.6,90.0 540.2,89.8 540.8,89.7 541.4,89.6 542.1,89.5 542.7,89.4 543.3,89.3 543.9,89.1 544.6,89.0 545.2,88.9 545.8,88.8 546.4,88.7 547.1,88.6 547.7,88.5 548.3,88.4 549.0,88.3 549.6,88.2 550.2,88.1 550.8,88.1 551.5,88.0" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
+<text x="115.8" y="29.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">load suddenly increased</text>
+<text x="332.1" y="46.8" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">rotor swings about the new angle;</text>
+<text x="332.1" y="61.2" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">damper bars kill the swing</text>
+</svg>
+', 7) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 -- questions
   SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em1-magnetic-field';

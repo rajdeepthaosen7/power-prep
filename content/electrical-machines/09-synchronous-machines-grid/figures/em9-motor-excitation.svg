@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" viewBox="0 0 900 300">
+<line x1="25.0" y1="180.0" x2="278.8" y2="180.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="25.0" y1="110.0" x2="191.0" y2="110.0" stroke="currentColor" stroke-width="2.2"/><polygon points="200.0,110.0 191.0,114.0 191.0,106.0" fill="currentColor"/>
+<text x="204.0" y="100.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">V</text>
+<line x1="25.0" y1="110.0" x2="143.1" y2="175.6" stroke="#8e4ec6" stroke-width="2.4"/><polygon points="151.0,180.0 141.2,179.2 145.1,172.1" fill="#8e4ec6"/>
+<text x="153.0" y="195.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-style="italic">E</text>
+<line x1="151.0" y1="180.0" x2="194.8" y2="117.4" stroke="#e5484d" stroke-width="1.6"/><polygon points="200.0,110.0 198.2,119.7 191.5,115.1" fill="#e5484d"/>
+<text x="181.5" y="149.0" font-size="11.5" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-style="italic">jXs I</text>
+<line x1="25.0" y1="110.0" x2="105.1" y2="166.1" stroke="#2f6bff" stroke-width="2.0"/><polygon points="112.5,171.2 102.8,169.4 107.4,162.8" fill="#2f6bff"/>
+<text x="106.5" y="182.2" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff" font-style="italic">I</text>
+<text x="155.0" y="230.0" font-size="12.5" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">(a) under-excited</text>
+<text x="155.0" y="247.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">E cos δ &lt; V: I lags</text>
+<line x1="320.0" y1="180.0" x2="573.8" y2="180.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="320.0" y1="110.0" x2="486.0" y2="110.0" stroke="currentColor" stroke-width="2.2"/><polygon points="495.0,110.0 486.0,114.0 486.0,106.0" fill="currentColor"/>
+<text x="499.0" y="100.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">V</text>
+<line x1="320.0" y1="110.0" x2="486.6" y2="176.7" stroke="#8e4ec6" stroke-width="2.4"/><polygon points="495.0,180.0 485.1,180.4 488.1,172.9" fill="#8e4ec6"/>
+<text x="497.0" y="195.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-style="italic">E</text>
+<line x1="495.0" y1="180.0" x2="495.0" y2="119.0" stroke="#e5484d" stroke-width="1.6"/><polygon points="495.0,110.0 499.1,119.0 490.9,119.0" fill="#e5484d"/>
+<text x="501.0" y="149.0" font-size="11.5" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-style="italic">jXs I</text>
+<line x1="320.0" y1="110.0" x2="398.5" y2="110.0" stroke="#2f6bff" stroke-width="2.0"/><polygon points="407.5,110.0 398.5,114.0 398.5,106.0" fill="#2f6bff"/>
+<text x="411.5" y="121.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-style="italic">I</text>
+<text x="450.0" y="230.0" font-size="12.5" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">(b) normal excitation</text>
+<text x="450.0" y="247.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">E cos δ = V: unity pf, least I</text>
+<line x1="615.0" y1="180.0" x2="868.8" y2="180.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="615.0" y1="110.0" x2="781.0" y2="110.0" stroke="currentColor" stroke-width="2.2"/><polygon points="790.0,110.0 781.0,114.0 781.0,106.0" fill="currentColor"/>
+<text x="794.0" y="100.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">V</text>
+<line x1="615.0" y1="110.0" x2="837.4" y2="177.4" stroke="#8e4ec6" stroke-width="2.4"/><polygon points="846.0,180.0 836.2,181.3 838.6,173.5" fill="#8e4ec6"/>
+<text x="848.0" y="195.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-style="italic">E</text>
+<line x1="846.0" y1="180.0" x2="795.6" y2="117.0" stroke="#e5484d" stroke-width="1.6"/><polygon points="790.0,110.0 798.8,114.5 792.5,119.6" fill="#e5484d"/>
+<text x="824.0" y="149.0" font-size="11.5" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-style="italic">jXs I</text>
+<line x1="615.0" y1="110.0" x2="695.5" y2="45.6" stroke="#2f6bff" stroke-width="2.0"/><polygon points="702.5,40.0 698.0,48.8 692.9,42.5" fill="#2f6bff"/>
+<text x="706.5" y="31.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-style="italic">I</text>
+<text x="745.0" y="230.0" font-size="12.5" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">(c) over-excited</text>
+<text x="745.0" y="247.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">E cos δ &gt; V: I leads</text>
+<text x="450.0" y="285.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Same load in all three: I cos φ is the same and E's tip stays on the grey dashed line (E sin δ fixed).</text>
+</svg>
