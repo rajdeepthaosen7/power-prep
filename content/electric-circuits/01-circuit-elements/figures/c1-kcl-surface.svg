@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 285">
+<text x="470.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">KCL for a closed surface: draw a boundary round any part</text>
+<rect x="60.0" y="50.0" width="170.0" height="160.0" rx="10" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.08"/>
+<text x="145.0" y="130.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="700">box A</text>
+<rect x="460.0" y="50.0" width="170.0" height="160.0" rx="10" stroke="#0f9d9a" stroke-width="1.6" fill="#0f9d9a" fill-opacity="0.08"/>
+<text x="545.0" y="130.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#0f9d9a" font-weight="700">box B</text>
+<polyline points="230.0,80.0 460.0,80.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="350.5,80.0 339.5,75.0 339.5,85.0" fill="#e5484d"/>
+<text x="345.0" y="68.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">wire 1: 2 A</text>
+<polyline points="230.0,130.0 460.0,130.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="350.5,130.0 339.5,125.0 339.5,135.0" fill="#e5484d"/>
+<text x="345.0" y="118.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">wire 2: −5 A</text>
+<polyline points="230.0,180.0 460.0,180.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="350.5,180.0 339.5,175.0 339.5,185.0" fill="#e5484d"/>
+<text x="345.0" y="168.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">wire 3: ?</text>
+<ellipse cx="145" cy="130" rx="125" ry="110" stroke="#8e4ec6" stroke-width="1.8" fill="none" stroke-dasharray="7 5"/>
+<text x="145.0" y="262.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">closed surface round box A</text>
+<text x="545.0" y="245.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">total out of the surface = 0:</text>
+<text x="545.0" y="260.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">2 + (−5) + i3 = 0, so i3 = 3 A</text>
+</svg>

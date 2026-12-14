@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 192">
+<line x1="60.0" y1="130.0" x2="330.0" y2="130.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="332.0,130.0 326.0,127.0 326.0,133.0" fill="currentColor"/>
+<line x1="60.0" y1="130.0" x2="60.0" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="60.0,20.0 57.0,26.0 63.0,26.0" fill="currentColor"/>
+<text x="330.0" y="160.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">t (s)</text>
+<text x="66.0" y="22.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">v (V)</text>
+<polygon points="60.0,130.0 60.0,53.1 190.0,53.1 190.0,130.0" stroke="#2f6bff" stroke-width="0" fill="#2f6bff" fill-opacity="0.2"/>
+<polyline points="60.0,53.1 190.0,53.1 190.0,130.0 311.3,130.0" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="190.0" y1="127.0" x2="190.0" y2="133.0" stroke="currentColor" stroke-width="1.2"/><text x="190.0" y="144.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3</text><line x1="57.0" y1="53.1" x2="63.0" y2="53.1" stroke="currentColor" stroke-width="1.2"/><text x="54.0" y="53.1" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">5</text>
+<text x="125.0" y="93.1" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">area 15 V·s</text>
+<text x="190.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">5 V pulse across L = 2 H</text>
+<line x1="410.0" y1="130.0" x2="680.0" y2="130.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="682.0,130.0 676.0,127.0 676.0,133.0" fill="currentColor"/>
+<line x1="410.0" y1="130.0" x2="410.0" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="410.0,20.0 407.0,26.0 413.0,26.0" fill="currentColor"/>
+<text x="680.0" y="160.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">t (s)</text>
+<text x="416.0" y="22.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">i (A)</text>
+<polyline points="410.0,130.0 540.0,51.1 661.3,51.1" fill="none" stroke="#e5484d" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="540.0" y1="127.0" x2="540.0" y2="133.0" stroke="currentColor" stroke-width="1.2"/><text x="540.0" y="144.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3</text><line x1="407.0" y1="51.1" x2="413.0" y2="51.1" stroke="currentColor" stroke-width="1.2"/><text x="404.0" y="51.1" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">7.5</text>
+<text x="457.7" y="66.8" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">slope 5/2</text>
+<text x="605.0" y="42.6" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">stays!</text>
+<text x="540.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">current = area ÷ L</text>
+<text x="345.0" y="178.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">While v = 5 V the current climbs 2.5 A every second. When v = 0, di/dt = 0: the current STAYS at 7.5 A.</text>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 210">
+<line x1="100.0" y1="140.0" x2="310.0" y2="140.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="312.0,140.0 306.0,137.0 306.0,143.0" fill="currentColor"/>
+<line x1="100.0" y1="140.0" x2="100.0" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="100.0,30.0 97.0,36.0 103.0,36.0" fill="currentColor"/>
+<text x="310.0" y="170.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">t</text>
+<text x="106.0" y="32.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">v(t)</text>
+<line x1="100.0" y1="140.0" x2="100.0" y2="55.7" stroke="#2f6bff" stroke-width="2.6"/><polygon points="100.0,46.7 104.0,55.7 96.0,55.7" fill="#2f6bff"/>
+<text x="110.0" y="53.3" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">L·I·δ(t)</text>
+<line x1="100.0" y1="140.0" x2="292.0" y2="140.0" stroke="#2f6bff" stroke-width="2.4"/>
+<text x="212.0" y="120.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">then v = 0</text>
+<text x="180.0" y="18.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">the voltage the source must give</text>
+<line x1="440.0" y1="140.0" x2="650.0" y2="140.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="652.0,140.0 646.0,137.0 646.0,143.0" fill="currentColor"/>
+<line x1="440.0" y1="140.0" x2="440.0" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="440.0,30.0 437.0,36.0 443.0,36.0" fill="currentColor"/>
+<text x="650.0" y="170.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">t</text>
+<text x="446.0" y="32.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">i(t)</text>
+<polyline points="400.0,140.0 440.0,140.0 440.0,73.3 632.0,73.3" fill="none" stroke="#e5484d" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="437.0" y1="73.3" x2="443.0" y2="73.3" stroke="currentColor" stroke-width="1.2"/><text x="434.0" y="73.3" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">I</text>
+<text x="520.0" y="18.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">the constant current in L</text>
+<text x="345.0" y="196.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A jump of current needs an infinite di/dt: one impulse of voltage at t = 0, nothing afterwards.</text>
+</svg>

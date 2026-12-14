@@ -1,48 +1,103 @@
 ## Ohm's law
 
-A resistor opposes the flow of current and turns electrical energy into heat. For a linear resistor (passive sign convention):
+Push water through a long, narrow pipe and the pipe "fights back": you need more pressure to get the same flow. A **resistor** does the same to charge. It opposes the flow of current, and the energy spent in pushing the charge through it turns into heat.
 
-$$v = R\,i$$
+Why heat? In a metal, the free electrons are pushed along by the voltage, but they keep bumping into the vibrating atoms of the metal. Each bump passes some of their energy to the atoms, which vibrate harder: the metal gets hot. Because of these bumps the charge does not speed up without limit; it settles at a steady drift speed. A bigger push (voltage) gives a proportionally bigger drift speed, so a proportionally bigger current. This is what Georg Ohm found by experiment: for a metal at a fixed temperature, the current is proportional to the voltage.
 
-$$i = G\,v, \quad G = \frac{1}{R}$$
+```definition
+**Ohm's law** (passive sign convention):
+$$v = R\,i \qquad\text{or}\qquad i = G\,v,\quad G = \frac{1}{R}$$
+- $R$ = **resistance**, unit ohm (Ω). $1\ \Omega = 1$ V/A.
+- $G$ = **conductance**, unit siemens (S). (Old name: mho, ℧.) It says how **easily** current flows.
+```
 
-- $R$ = resistance, unit ohm (Ω).
-- $G$ = conductance, unit siemens (S). (Old name: mho, ℧.)
+Ohm's law is a law of **experiment**, not a law of nature like conservation of charge. It holds for metals at constant temperature. It fails for a diode, a gas discharge or a hot lamp filament (lesson 3 called these non-linear).
 
-Two extreme cases:
+On a graph of $v$ against $i$, a linear resistor is a straight line through the origin with **slope $R$**. A steeper line is a bigger resistance. Two extreme cases are worth naming:
 
-- **Short circuit:** $R = 0$. Voltage across it is 0 whatever the current.
-- **Open circuit:** $R = \infty$ (or $G = 0$). Current through it is 0 whatever the voltage.
-
-The v–i graph of a linear resistor is a straight line through the origin with slope $R$ (on a $v$ vs $i$ plot).
+```remember
+- **Short circuit:** $R = 0$. Voltage across it is 0 whatever the current. (A perfect wire.)
+- **Open circuit:** $R = \infty$ (or $G = 0$). Current through it is 0 whatever the voltage. (A cut wire.)
+```
 
 ## What decides the resistance
 
-$$R = \rho\,\frac{l}{A}$$
+A resistor's value comes from three things: its **length**, its **thickness** and its **material**. We can find how each one acts by building wires from identical pieces, with no new law at all.
 
-- $l$ = length of the conductor, $A$ = area of cross-section, $\rho$ = resistivity (Ω·m), a property of the material.
+Take one piece of wire, length $l$ and cross-section area $A$. Call its resistance $R$.
+
+- **Two pieces end to end** (length $2l$): the current must go through the first piece and then the second. That is **series**, so the resistances add: $R + R = 2R$. Double the length, double the resistance.
+- **Two pieces side by side** (area $2A$): the current now has two equal paths. That is **parallel**: each path carries half the current for the same voltage, so the resistance is $R/2$. Double the area, half the resistance.
+
+![Two equal pieces end to end make 2R (series); two side by side make R/2 (parallel). So R grows with length and falls with area](fig:c1-wire-rl)
+
+So $R$ goes up in step with $l$ and down in step with $A$. The number that turns "$l/A$" into ohms depends only on the material. It is called the **resistivity** $\rho$:
+
+```formula
+$$R = \rho\,\frac{l}{A}$$
+- $l$ = length (m), $A$ = area of cross-section (m²), $\rho$ = **resistivity** (Ω·m), a property of the material.
 - Longer wire ⇒ more resistance. Thicker wire ⇒ less resistance.
-- Copper $\rho \approx 1.7\times10^{-8}$ Ω·m (good conductor). Insulators have $\rho$ around $10^{10}$ to $10^{16}$ Ω·m.
+- Copper $\rho \approx 1.7\times10^{-8}$ Ω·m (good conductor). Nichrome (heater wire) $\approx 10^{-6}$ Ω·m. Insulators $10^{10}$ to $10^{16}$ Ω·m.
+```
+
+The meaning of $\rho$: it is the resistance of a cube of the material 1 m long with 1 m² cross-section, since then $R = \rho\times1/1 = \rho$.
+
+```example Length of heater wire
+:::given
+Nichrome wire, $\given{\rho = 10^{-6}\ \Omega\text{m}}$, diameter $\given{d = 0.5\ \text{mm}}$. We want $\given{R = 20\ \Omega}$.
+:::find
+The length $l$ needed.
+:::step Area of a circle $= \pi d^2/4$; $d = 0.5\times10^{-3}$ m, so $d^2$
+$0.25\times10^{-6}$ m²
+:::step Multiply by $\pi$
+$3.1416\times0.25\times10^{-6} = 0.7854\times10^{-6}$
+:::step Divide by 4
+$A = 0.1963\times10^{-6}$ m²
+:::step Rearrange $R = \rho l/A$ to $l = RA/\rho$
+$l = \dfrac{20\times0.1963\times10^{-6}}{10^{-6}}$
+:::step The $10^{-6}$ cancels
+$l = 20\times0.1963 = 3.93$ m
+:::answer
+$\ans{l \approx 3.9\ \text{m}}$. Sense check: nichrome has about 60 times the resistivity of copper, which is why a few metres of thin wire already give 20 Ω.
+```
 
 ### Conductor resistance and insulation resistance of a cable
 
-A cable has two very different resistances:
+A cable has two very different resistances, and they behave in **opposite** ways with length.
 
-1. **Conductor resistance**: along the length of the core. It is in **series** along the length, so it **increases** with length ($R \propto l$).
-2. **Insulation resistance**: the leakage path from core to sheath, **across** the insulation (radially). Every small piece of length gives its own leakage path, and all these paths are side by side, i.e. in **parallel**. So a longer cable has **more parallel paths** and **less** insulation resistance ($R_{ins} \propto 1/l$).
+1. **Conductor resistance:** along the length of the copper core. Cut the cable into thin slices along its length. The load current goes through slice after slice: they are in **series**, so this resistance **increases** with length (just like the "end to end" wire above).
+2. **Insulation resistance:** a tiny leakage current goes from the core to the sheath, **across** the insulation (outwards, radially). Every slice of the cable has its own leakage path, and all these paths connect the same two conductors (core and sheath): they are side by side, i.e. in **parallel**. A longer cable has **more parallel paths**, so **less** insulation resistance: $R_{ins}$ falls as $1/l$.
 
-So when two cables are joined end to end:
+![Along a cable the core current passes slices in series, while the leakage goes across the insulation from every slice in parallel](fig:c1-cable-insulation)
 
+```formula
+When two cables are joined end to end:
 - conductor resistances **add** (series): $R_c = R_{c1} + R_{c2}$
 - insulation resistances combine **in parallel**: $R_{ins} = \dfrac{R_{i1}R_{i2}}{R_{i1}+R_{i2}}$
+```
 
-**Example 1.** Two cables: conductor resistances 0.4 Ω and 0.6 Ω, insulation resistances 300 MΩ and 600 MΩ. Joined: $R_c = 1.0$ Ω, $R_{ins} = \dfrac{300\times600}{900} = 200$ MΩ.
+```example Two cables joined
+:::given
+Cable 1: conductor $\given{0.4\ \Omega}$, insulation $\given{300\ \text{M}\Omega}$. Cable 2: conductor $\given{0.6\ \Omega}$, insulation $\given{600\ \text{M}\Omega}$.
+:::find
+The conductor and insulation resistance of the joined cable.
+:::step Conductor: series
+$R_c = 0.4 + 0.6 = 1.0\ \Omega$
+:::step Insulation: parallel, product
+$300\times600 = 180\,000$
+:::step Sum
+$300 + 600 = 900$
+:::step Product over sum
+$R_{ins} = 180\,000\div900 = 200$ MΩ
+:::answer
+$\ans{R_c = 1.0\ \Omega,\ R_{ins} = 200\ \text{M}\Omega}$. Sense check: the joined cable is longer, so its conductor resistance is more than either, and its insulation resistance is **less** than either ✓.
+```
 
 ## Resistance changes with temperature
 
 ### What happens, in plain words
 
-Heat a copper wire and its resistance goes up. Measure it at a few temperatures and plot $R$ against $T$: over the normal working range the points lie on a **straight line**. So the resistance rises by the **same number of ohms for every 1 °C**.
+Heat a copper wire and its resistance goes up: the atoms vibrate harder, so the electrons bump into them more often. Measure it at a few temperatures and plot $R$ against $T$: over the normal working range the points lie on a **straight line**. So the resistance rises by the **same number of ohms for every 1 °C**.
 
 Look at one copper coil:
 
@@ -52,219 +107,379 @@ Look at one copper coil:
 
 Every 1 °C adds **0.04 Ω**. That is the whole idea. Everything below just writes it as a formula.
 
-### The temperature coefficient $\alpha$
+![R against T for the coil: a straight line rising 0.04 ohm per degree; extended downwards it reaches zero at -230 degrees C](fig:c1-rt-line)
 
-We do not quote "0.04 Ω per °C", because that depends on the size of the coil (a coil of 100 Ω would rise 0.4 Ω per °C). Instead we compare the rise with the resistance at a chosen starting (reference) temperature:
+### The temperature coefficient α
 
-$$\alpha_{ref} = \frac{\text{rise in resistance per °C}}{\text{resistance at the reference temperature}}$$
+We do not quote "0.04 Ω per °C", because that depends on the size of the coil: a coil of 100 Ω of the same copper would rise 0.4 Ω per °C. Instead we compare the rise with the resistance at a chosen starting (reference) temperature. This gives a number that depends only on the material:
+
+```definition
+**Temperature coefficient of resistance** at a reference temperature $T_{ref}$:
+$$\alpha_{ref} = \frac{\text{rise in resistance per °C}}{\text{resistance at } T_{ref}} \qquad (\text{unit: per °C})$$
+```
 
 For the coil above, with 20 °C as reference: $\alpha_{20} = \dfrac{0.04}{10} = 0.004$ /°C. In words: **each 1 °C rise adds 0.4 % of the 20 °C resistance**.
 
-Now the formula follows directly. Rise from $T_{ref}$ to $T$ is $(T - T_{ref})$ degrees; each degree adds $\alpha_{ref}R_{ref}$ ohms:
+Now the formula follows directly. From $T_{ref}$ to $T$ the rise is $(T - T_{ref})$ degrees. Each degree adds $\alpha_{ref}R_{ref}$ ohms. So
 
-$$R_T = R_{ref} + \alpha_{ref}R_{ref}(T - T_{ref}) = R_{ref}\,[\,1 + \alpha_{ref}\,(T - T_{ref})\,]$$
+$$R_T = R_{ref} + \alpha_{ref}R_{ref}(T - T_{ref})$$
 
-Check with the table: $R_{70} = 10[1 + 0.004 \times 50] = 10 \times 1.2 = 12$ Ω. ✓
+Take $R_{ref}$ out as a common factor:
 
-Sign of $\alpha$:
+```formula
+$$R_T = R_{ref}\,[\,1 + \alpha_{ref}\,(T - T_{ref})\,]$$
+$R_T$ = resistance at temperature $T$; $R_{ref}$ = resistance at the reference $T_{ref}$; $\alpha_{ref}$ = coefficient **at that reference**.
+```
 
-- Metals: $\alpha > 0$ (copper ≈ 0.0039 /°C at 20 °C).
-- Carbon, semiconductors, electrolytes, insulators: $\alpha < 0$ (resistance falls when hot).
-- Alloys like manganin and constantan: $\alpha \approx 0$. That is why standard resistors are made from them: **high resistivity** (so a small coil gives a big resistance) and **very low temperature coefficient** (so the value stays fixed).
+Check with the table: $R_{70} = 10[1 + 0.004 \times 50] = 10 \times 1.2 = 12$ Ω ✓.
 
-### Why $\alpha$ depends on the reference temperature
+The sign of $\alpha$:
+
+```remember
+- Metals: $\alpha > 0$ (copper ≈ 0.0039 /°C at 20 °C, i.e. $1/\alpha_0 \approx 234.5$).
+- Carbon, semiconductors, electrolytes, insulators: $\alpha < 0$ (resistance **falls** when hot).
+- Alloys like manganin and constantan: $\alpha \approx 0$. That is why standard resistors are made from them: **high resistivity** (a small coil gives a big resistance) and **very low temperature coefficient** (the value stays fixed).
+```
+
+### The coefficient depends on the reference temperature
 
 The rise per °C (0.04 Ω for our coil) is fixed. But $\alpha$ divides it by the resistance **at the reference**, and that resistance is different at different references:
 
-- reference 20 °C: $\alpha_{20} = 0.04/10 = 0.004$
-- reference 70 °C: $\alpha_{70} = 0.04/12 = 0.00333$
+- reference 20 °C: $\alpha_{20} = 0.04/10 = 0.004$ /°C
+- reference 70 °C: $\alpha_{70} = 0.04/12 = 0.00333$ /°C
 
-Same coil, same line, two different $\alpha$s. A higher reference temperature means a bigger resistance underneath, so a **smaller** $\alpha$. So $\alpha$ is always stated **at** a temperature: $\alpha_0$ at 0 °C, $\alpha_{20}$ at 20 °C, and so on. When an exam gives two readings and asks for "the temperature coefficient" without naming a reference, give $\alpha_0$ (at 0 °C).
+Same coil, same straight line, two different $\alpha$s. A higher reference temperature means a bigger resistance underneath, so a **smaller** $\alpha$. So $\alpha$ is always stated **at** a temperature: $\alpha_0$ at 0 °C, $\alpha_{20}$ at 20 °C, and so on. When an exam gives two readings and asks for "the temperature coefficient" without naming a reference, give $\alpha_0$ (at 0 °C).
 
 ### The no-calculator trick: the "zero point" of the line
 
-Extend the straight line downwards. Our coil loses 0.04 Ω per °C going down, so from 10 Ω at 20 °C it reaches **zero** after $10/0.04 = 250$ °C, i.e. at $20 - 250 = -230$ °C. Call this temperature $-T_z$ (here $T_z = 230$).
+Extend the straight line downwards. Our coil loses 0.04 Ω per °C going down, so from 10 Ω at 20 °C it reaches **zero** after $10/0.04 = 250$ degrees, i.e. at $20 - 250 = -230$ °C. Call this temperature $-T_z$ (here $T_z = 230$). (Real copper does not truly reach zero there; the straight line is only a handy picture.)
 
-Now look at $\alpha$ again: $\alpha_{ref}$ = (rise per °C) ÷ (resistance at ref), and (resistance at ref) = (rise per °C) × (degrees from the zero point to ref). So
+Now look at $\alpha$ again. $\alpha_{ref}$ = (rise per °C) ÷ (resistance at ref). And the resistance at ref = (rise per °C) × (number of degrees from the zero point up to ref) $= (\text{rise per °C})\times(T_{ref} + T_z)$. The "rise per °C" cancels:
 
-$$\alpha_{ref} = \frac{1}{T_{ref} + T_z} \qquad\text{or}\qquad \frac{1}{\alpha_{ref}} = T_{ref} + T_z$$
+$$\alpha_{ref} = \frac{1}{T_{ref} + T_z}$$
 
-Check: $1/\alpha_{20} = 20 + 230 = 250$ ⇒ $\alpha_{20} = 1/250 = 0.004$ ✓; $1/\alpha_{70} = 300$ ⇒ $\alpha_{70} = 0.00333$ ✓.
+Check: $1/\alpha_{20} = 20 + 230 = 250$ ⇒ $\alpha_{20} = 0.004$ ✓; $1/\alpha_{70} = 70 + 230 = 300$ ⇒ $\alpha_{70} = 0.00333$ ✓.
 
 So **$1/\alpha$ simply goes up by 1 for every 1 °C you move the reference up**:
 
-$$\frac{1}{\alpha_{T_1}} = \frac{1}{\alpha_0} + T_1$$
-
-(This is the same as the textbook form $\alpha_{T_1} = \dfrac{\alpha_0}{1 + \alpha_0T_1}$, but much easier to use without a calculator.) For copper, $1/\alpha_0 \approx 234.5$, so copper's line hits zero at about −234.5 °C.
+```formula
+$$\frac{1}{\alpha_{T_1}} = \frac{1}{\alpha_0} + T_1 \qquad\text{(same as the textbook form } \alpha_{T_1} = \frac{\alpha_0}{1 + \alpha_0T_1}\text{)}$$
+$1/\alpha$ at any reference = the number of degrees between that reference and the zero point of the line. For copper, $1/\alpha_0 \approx 234.5$.
+```
 
 ### Hot and cold resistance of a lamp
 
-A lamp filament (tungsten) runs at about 2500 °C. Its hot resistance is roughly 10–15 times its cold (room-temperature) resistance. This is why a lamp draws a big current for an instant when switched on.
+A lamp filament (tungsten) runs at about 2500 °C. Its hot resistance is roughly 10–15 times its cold (room-temperature) resistance. This is why a lamp draws a big current for an instant when switched on, and why lamps usually fail at the moment of switching on.
 
-- The rating "60 W, 240 V" tells us the **hot** resistance: $R_{hot} = V^2/P$.
+- The rating "60 W, 240 V" tells us the **hot** resistance, because the rating is what happens when the lamp is glowing: $R_{hot} = V^2/P$ (derived below under *Ratings*).
 - If you know the cold resistance and $\alpha$, you can find the filament temperature from $R_T = R_{ref}[1 + \alpha_{ref}(T - T_{ref})]$.
 
-**Example 2.** A lamp is rated 60 W, 240 V. Its resistance at 20 °C is 80 Ω and $\alpha_{20} = 5\times10^{-3}$ /°C. Find the filament temperature.
+```example Filament temperature
+:::given
+A lamp is rated $\given{60\ \text{W}, 240\ \text{V}}$. Its resistance at 20 °C is $\given{80\ \Omega}$ and $\given{\alpha_{20} = 5\times10^{-3}}$ /°C.
+:::find
+The filament temperature when it glows.
+:::step Hot resistance from the rating: $R_{hot} = V^2/P$; $240^2$
+$57\,600$
+:::step Divide by 60
+$R_{hot} = 57\,600\div60 = 960\ \Omega$
+:::step Put it in $R_T = R_{20}[1 + \alpha_{20}(T - 20)]$
+$960 = 80\,[1 + 0.005(T - 20)]$
+:::step Divide both sides by 80
+$12 = 1 + 0.005(T - 20)$
+:::step Take 1 to the left
+$11 = 0.005(T - 20)$
+:::step Divide by 0.005 (same as multiplying by 200)
+$T - 20 = 11\times200 = 2200$
+:::step Add 20
+$T = 2220$ °C
+:::answer
+$\ans{T \approx 2220\ ^\circ\text{C}}$. Sense check: the resistance became 12 times, i.e. it **rose by 11 times** $R_{20}$. Each °C adds 0.5 % $= 1/200$ of $R_{20}$, so we need $11\times200 = 2200$ °C of rise ✓.
+```
 
-1. Hot resistance from the rating: $R_{hot} = \dfrac{240^2}{60} = \dfrac{57600}{60} = 960$ Ω.
-2. Put it in the formula: $960 = 80\,[1 + 0.005(T - 20)]$.
-3. Divide both sides by 80: $12 = 1 + 0.005(T - 20)$.
-4. Take 1 to the left: $11 = 0.005(T - 20)$.
-5. Divide by 0.005 (same as multiplying by 200): $T - 20 = 11 \times 200 = 2200$.
-6. $T = 2220$ °C.
+```example Temperature coefficient from two readings
+:::given
+A resistor reads $\given{50\ \Omega}$ at 25 °C and $\given{57.2\ \Omega}$ at 70 °C.
+:::find
+Its temperature coefficient (a) at 25 °C, (b) at 0 °C.
+:::step Temperature rise
+$70 - 25 = 45$ °C
+:::step Resistance rise
+$57.2 - 50 = 7.2\ \Omega$
+:::step Rise per °C (no calculator: $7.2/45 = 72/450 = 8/50$)
+$7.2\div45 = 0.16\ \Omega$ per °C
+:::step (a) Divide by the resistance at 25 °C
+$\alpha_{25} = 0.16\div50 = 0.0032 = \dfrac{1}{312.5}$ /°C
+:::step (b) Resistance at 0 °C: go down 25 degrees, each removes 0.16 Ω
+$R_0 = 50 - 25\times0.16 = 50 - 4 = 46\ \Omega$
+:::step Divide the same rise per °C by $R_0$
+$\alpha_0 = 0.16\div46 = \dfrac{16}{4600} = \dfrac{1}{287.5}$ /°C
+:::step Check with the trick $1/\alpha_{25} = 1/\alpha_0 + 25$
+$287.5 + 25 = 312.5$ ✓
+:::answer
+$\ans{\alpha_{25} = 0.0032\ /^\circ\text{C},\ \alpha_0 = 1/287.5 \approx 0.00348\ /^\circ\text{C}}$.
+Why they differ: both use the same 0.16 Ω per °C, but (a) divides by 50 Ω and (b) by 46 Ω. A smaller resistance underneath gives a bigger $\alpha$, so $\alpha_0 > \alpha_{25}$.
+Second check: $R_{70} = 46[1 + 70/287.5] = 46 + 46\times70/287.5 = 46 + 11.2 = 57.2\ \Omega$ ✓.
+```
 
-Quick sense check: the resistance became 12 times, i.e. it **rose by 11 times** $R_{20}$. Each °C adds 0.5 % = 1/200 of $R_{20}$, so we need $11 \times 200 = 2200$ °C of rise.
+**The same answer by the formula only (the way most books show it).** Write both readings with 0 °C as reference: $50 = R_0(1 + 25\alpha_0)$ and $57.2 = R_0(1 + 70\alpha_0)$. Divide the second by the first ($R_0$ cancels): $\dfrac{57.2}{50} = \dfrac{1 + 70\alpha_0}{1 + 25\alpha_0}$. Cross-multiply: $57.2 + 1430\,\alpha_0 = 50 + 3500\,\alpha_0$ (since $57.2\times25 = 1430$ and $50\times70 = 3500$). Collect: $7.2 = 2070\,\alpha_0$, so $\alpha_0 = 7.2/2070 = 1/287.5$. Both ways agree; the "ohms per °C first" way is quicker and safer in the exam.
 
-**Example 3.** A resistor reads 50 Ω at 25 °C and 57.2 Ω at 70 °C. Find its temperature coefficient (a) at 25 °C, (b) at 0 °C.
+### Resistance from field and current density
 
-*Step 1: the rise per °C.* From 25 °C to 70 °C is a 45 °C rise, and the resistance rose by $57.2 - 50 = 7.2$ Ω. So each °C adds
+Some questions describe what happens **inside** the conductor instead of giving $V$ and $I$. Three quantities appear there.
 
-$$\frac{7.2}{45} = 0.16 \text{ Ω per °C}$$
+```definition
+- **Electric field** $E$ (V/m): how much voltage drops **per metre** along the conductor. A 2 m wire with 10 V across it has $E = 10/2 = 5$ V/m. So $V = E\,l$.
+- **Current density** $J$ (A/m²): how much current flows **through each square metre** of the cross-section. A wire of area $2\ \text{mm}^2 = 2\times10^{-6}$ m² carrying 4 A has $J = 4/(2\times10^{-6}) = 2\times10^6$ A/m². So $I = J\,A$.
+- **Conductivity** $\sigma$ (S/m): how easily the material lets current flow; $\sigma = 1/\rho$. Copper: $\sigma \approx 5.8\times10^7$ S/m.
+```
 
-(Without a calculator: $7.2/45 = 72/450 = 8/50 = 0.16$.)
+**Ohm's law at a point.** A stronger field pushes more current through each square metre, and a better conductor carries more. So $J = \sigma E$. This is just Ohm's law written for one tiny cube of the material.
 
-*(a) Reference 25 °C.* Divide the rise per °C by the resistance at 25 °C:
+![A conductor of length l and area A: E = V/l along it, J = I/A through it, and J = sigma E inside](fig:c1-field-density)
 
-$$\alpha_{25} = \frac{0.16}{50} = 0.0032 = \frac{1}{312.5} \text{ /°C}$$
-
-*(b) Reference 0 °C.* First we need the resistance at 0 °C. Going **down** from 25 °C to 0 °C is 25 degrees, and each degree removes 0.16 Ω:
-
-$$R_0 = 50 - 25 \times 0.16 = 50 - 4 = 46 \text{ Ω}$$
-
-Now divide the same rise per °C by this resistance:
-
-$$\alpha_0 = \frac{0.16}{46} = \frac{16}{4600} = \frac{1}{287.5} \text{ /°C}$$
-
-*Check with the trick:* $1/\alpha_{25} = 1/\alpha_0 + 25$ ⇒ $312.5 = 287.5 + 25$ ✓. (Also: $R_{70} = 46[1 + 70/287.5] = 46 + 11.2 = 57.2$ Ω ✓.)
-
-*Why the two answers differ:* both use the same 0.16 Ω per °C, but (a) divides by 50 Ω and (b) by 46 Ω. A smaller resistance underneath gives a bigger $\alpha$, so $\alpha_0 > \alpha_{25}$.
-
-*The same answer by the formula only (the way most books show it).* Write both readings with 0 °C as reference: $50 = R_0(1 + 25\alpha_0)$ and $57.2 = R_0(1 + 70\alpha_0)$. Divide the second by the first ($R_0$ cancels):
-
-$$\frac{57.2}{50} = \frac{1 + 70\alpha_0}{1 + 25\alpha_0}$$
-
-Cross-multiply: $57.2\,(1 + 25\alpha_0) = 50\,(1 + 70\alpha_0)$.
-Open the brackets: $57.2 + 1430\,\alpha_0 = 50 + 3500\,\alpha_0$ (since $57.2 \times 25 = 1430$ and $50 \times 70 = 3500$).
-Collect: $57.2 - 50 = 3500\,\alpha_0 - 1430\,\alpha_0$ ⇒ $7.2 = 2070\,\alpha_0$.
-So $\alpha_0 = \dfrac{7.2}{2070} = \dfrac{1}{287.5}$ (because $2070 \div 7.2 = 287.5$).
-
-Both ways give the same answer; the step-by-step way (find the ohms per °C first) is quicker and safer in the exam.
-
-### Resistance from electric field and current density
-
-Some questions describe what happens **inside** the conductor instead of giving $V$ and $I$. Three new quantities appear there. Here is what each one means.
-
-- **Electric field $E$** (unit V/m): how much voltage drops **per metre** along the conductor. A 2 m wire with 10 V across it has $E = 10/2 = 5$ V/m. So for a wire of length $l$:
-
-$$V = E\,l$$
-
-- **Current density $J$** (unit A/m²): how much current flows **through each square metre** of the cross-section. A wire of area 2 mm² $= 2\times10^{-6}$ m² carrying 4 A has $J = 4/(2\times10^{-6}) = 2\times10^{6}$ A/m². So for a wire of area $A$:
-
-$$I = J\,A$$
-
-- **Conductivity $\sigma$** (unit S/m): how easily the material lets current flow. It is simply the reciprocal of resistivity: $\sigma = 1/\rho$. Copper: $\sigma \approx 5.8\times10^{7}$ S/m.
-
-**Ohm's law at a point.** A stronger field pushes more current through each square metre, and a better conductor carries more. So
-
-$$J = \sigma E$$
-
-This is just Ohm's law ($I = V/R$) written for one tiny piece of the material.
-
-**Putting it together.** Divide $V$ by $I$:
+Now divide $V$ by $I$, one step at a time:
 
 1. $R = \dfrac{V}{I} = \dfrac{E\,l}{J\,A}$
 2. Put $J = \sigma E$: $R = \dfrac{E\,l}{\sigma E\,A}$
 3. $E$ cancels: $R = \dfrac{l}{\sigma A}$
-4. Since $\sigma = 1/\rho$: $R = \rho\,\dfrac{l}{A}$, the same formula we started this section with.
+4. Since $\sigma = 1/\rho$: $R = \rho\,\dfrac{l}{A}$: the same formula we built from pieces of wire.
 
-**Example (field and density).** A wire 4 m long and 1 mm² in area has 2 V across it and carries 10 A.
+```formula
+$$J = \sigma E, \qquad R = \frac{E\,l}{J\,A} = \frac{l}{\sigma A} = \rho\frac{l}{A}$$
+```
 
-1. $E = V/l = 2/4 = 0.5$ V/m.
-2. $J = I/A = 10/(1\times10^{-6}) = 10^{7}$ A/m².
-3. $\sigma = J/E = 10^{7}/0.5 = 2\times10^{7}$ S/m, so $\rho = 1/\sigma = 5\times10^{-8}$ Ω·m.
-4. Check: $R = V/I = 2/10 = 0.2$ Ω, and $\rho l/A = 5\times10^{-8}\times4/10^{-6} = 0.2$ Ω ✓.
+```example Field and density
+:::given
+A wire $\given{4\ \text{m}}$ long and $\given{1\ \text{mm}^2}$ in area has $\given{2\ \text{V}}$ across it and carries $\given{10\ \text{A}}$.
+:::find
+$E$, $J$, $\sigma$ and $\rho$; check $R$.
+:::step $E = V/l$
+$2\div4 = 0.5$ V/m
+:::step $J = I/A$, with $A = 10^{-6}$ m²
+$10\div10^{-6} = 10^7$ A/m²
+:::step $\sigma = J/E$
+$10^7\div0.5 = 2\times10^7$ S/m
+:::step $\rho = 1/\sigma$
+$1\div(2\times10^7) = 5\times10^{-8}\ \Omega$m
+:::step Check: $V/I$
+$2\div10 = 0.2\ \Omega$
+:::step Check: $\rho l/A = 5\times10^{-8}\times4\div10^{-6}$
+$20\times10^{-8}\div10^{-6} = 0.2\ \Omega$ ✓
+:::answer
+$\ans{E = 0.5\ \text{V/m},\ J = 10^7\ \text{A/m}^2,\ \sigma = 2\times10^7\ \text{S/m},\ \rho = 5\times10^{-8}\ \Omega\text{m}}$.
+```
 
 ## Power in a resistor
 
+Start from $p = vi$ (lesson 2) and use Ohm's law to replace one of the two:
+
+- put $v = iR$: $\;p = (iR)\,i = i^2R$
+- put $i = v/R$: $\;p = v\,(v/R) = v^2/R$
+
+```formula
 $$p = v\,i = i^2R = \frac{v^2}{R}$$
-
 All three forms give the same answer. Choose the one that uses what you know:
+- same **current** (series) ⇒ use $i^2R$ ⇒ power grows with $R$
+- same **voltage** (parallel) ⇒ use $v^2/R$ ⇒ power falls as $R$ grows
+```
 
-- same **current** (series) ⇒ use $i^2R$ ⇒ power ∝ $R$
-- same **voltage** (parallel) ⇒ use $v^2/R$ ⇒ power ∝ $1/R$
-
-Since $i^2R \ge 0$ always, a resistor **always absorbs** power. It can never deliver.
+Since $i^2 \ge 0$ and $R > 0$, $i^2R \ge 0$ always: **a resistor always absorbs** power. It can never deliver.
 
 ### Ratings of lamps and heaters
 
-A rating "$P_r$ watts, $V_r$ volts" means: at $V_r$ the device takes $P_r$. So its resistance is
+A rating "$P_r$ watts, $V_r$ volts" means: **at $V_r$ the device takes $P_r$**. Put this into $P = V^2/R$ and solve for $R$:
 
+```formula
 $$R = \frac{V_r^2}{P_r}$$
+Unless told otherwise, take this resistance as constant (ignore its change with temperature).
+**Lower** wattage rating (same voltage) ⇒ **higher** resistance.
+```
 
-Unless told otherwise, we take this resistance as constant (we ignore the change with temperature).
+A 40 W, 230 V lamp has $R = 52\,900/40 = 1322$ Ω; a 100 W, 230 V lamp has $R = 52\,900/100 = 529$ Ω. The "weaker" lamp has the bigger resistance: it lets less current through at the same voltage.
 
-- **Lower** wattage rating ⇒ **higher** resistance. A 40 W, 230 V lamp has $R = 1322$ Ω; a 100 W, 230 V lamp has $R = 529$ Ω.
+### Lamps in series
 
-**Lamps in series** (same current, power $= i^2R$): the lamp with the **higher resistance** (the **lower** wattage rating) gets more power and **glows brighter**. Also, the total power drawn is **less** than either rating, because the total resistance is larger.
+In series both lamps carry the same current, so use $p = i^2R$: the lamp with the **higher resistance**, i.e. the **lower** wattage rating, gets more power and **glows brighter**. Also, the total resistance is larger than either lamp's, so the current is smaller than either lamp's rated current, and the total power drawn is **less** than either rating.
 
-**Lamps in parallel** (same voltage, power $= v^2/R$): each gets its rated voltage, so each gives its rated power; the higher wattage lamp is brighter.
+In parallel each lamp gets its rated voltage, so each gives its rated power: the higher-wattage lamp is brighter, as you would expect.
 
-**Example 4.** A 25 W, 230 V lamp and a 100 W, 230 V lamp are in series across 230 V. $R_1 = 230^2/25 = 2116$ Ω, $R_2 = 230^2/100 = 529$ Ω. Current $= 230/2645 = 0.087$ A. $P_1 = 0.087^2\times2116 = 16$ W, $P_2 = 4$ W. The **25 W lamp glows brighter**. Total $= 20$ W, less than either rating.
+![Two lamps in series: the 25 W lamp (bigger R) gets 16 W and the 100 W lamp only 4 W. In parallel each gets its rated power](fig:c1-lamps-series)
 
-**Example 5.** How many 120 W, 240 V heaters in series take the same total power from 240 V as one 40 W, 240 V heater?
-Equal power from the same supply needs equal total resistance. One 40 W heater: $240^2/40 = 1440$ Ω. Each 120 W heater: $240^2/120 = 480$ Ω. So $n\times480 = 1440$ ⇒ $n = 3$.
+```example Two lamps in series
+:::given
+A $\given{25\ \text{W}, 230\ \text{V}}$ lamp and a $\given{100\ \text{W}, 230\ \text{V}}$ lamp in series across 230 V.
+:::find
+The power in each lamp, and which glows brighter.
+:::step $230^2$
+$52\,900$
+:::step $R_1 = 52\,900\div25$
+$2116\ \Omega$
+:::step $R_2 = 52\,900\div100$
+$529\ \Omega$
+:::step Ratio of resistances
+$2116\div529 = 4$
+:::step Same current, so the 230 V splits in the ratio 4 : 1; one share $= 230\div5$
+$46$ V
+:::step Voltages
+$V_1 = 4\times46 = 184$ V, $V_2 = 46$ V
+:::step $P_1 = V_1^2/R_1 = 184^2\div2116 = 33\,856\div2116$
+$16$ W
+:::step $P_2 = V_2^2/R_2 = 46^2\div529 = 2116\div529$
+$4$ W
+:::answer
+$\ans{P_{25\text{ W lamp}} = 16\ \text{W},\ P_{100\text{ W lamp}} = 4\ \text{W}}$: the **25 W lamp glows brighter**. Total $= 20$ W, less than either rating ✓.
+```
+
+```example How many heaters in series?
+:::given
+Heaters rated $\given{120\ \text{W}, 240\ \text{V}}$, and one heater rated $\given{40\ \text{W}, 240\ \text{V}}$, all on a 240 V supply.
+:::find
+How many 120 W heaters in series take the same total power as one 40 W heater.
+:::step Same supply voltage and same power ⇒ same total resistance (since $P = V^2/R$). One 40 W heater: $240^2\div40$
+$57\,600\div40 = 1440\ \Omega$
+:::step Each 120 W heater: $57\,600\div120$
+$480\ \Omega$
+:::step Series resistances add: $n\times480 = 1440$
+$n = 1440\div480 = 3$
+:::answer
+$\ans{n = 3}$. Sense check: three in series share 240 V, 80 V each; each then takes $(1/3)^2 = 1/9$ of 120 W $= 13.3$ W; three of them $= 40$ W ✓.
+```
 
 ### Power when the current changes with time
 
-The formula $p = i^2R$ works at every instant. If $i = I_m\sin\omega t$:
+The formula $p = i^2R$ works at **every instant**, whatever the shape of the current. If $i = I_m\sin\omega t$ ($I_m$ = peak current, $\omega$ = angular frequency in rad/s):
 
-$$v = R I_m \sin\omega t$$
+$$v = R I_m \sin\omega t, \qquad p = v\,i = R I_m^2 \sin^2\omega t$$
 
-$$p = R I_m^2 \sin^2\omega t$$
+Now use $\sin^2 x = \tfrac12(1 - \cos2x)$:
 
-The power is never negative; it pulses between 0 and $RI_m^2$ at twice the supply frequency. Its average is $\tfrac12 RI_m^2$ (you will see this again as the RMS idea in the AC power chapter).
+$$p = \tfrac12 RI_m^2 - \tfrac12 RI_m^2\cos 2\omega t$$
 
-**Example 6.** $i = 3\sin 100t$ A in a 4 Ω resistor: $v = 12\sin 100t$ V, $p = 36\sin^2 100t$ W.
+Read it: a steady part $\tfrac12RI_m^2$ plus a part that swings at **twice** the frequency and averages to zero.
 
-## Resistors in series and in parallel (only what you need now)
+![For a sine current, the power i squared R pulses between 0 and R Im squared at twice the frequency, with average half R Im squared](fig:c1-sin-power)
 
-You will study network reduction fully in Chapter 2. For now:
+```formula
+For $i = I_m\sin\omega t$ in $R$: $\;p = RI_m^2\sin^2\omega t$, never negative, pulsing between 0 and $RI_m^2$ at **twice** the supply frequency, with **average** $\tfrac12 RI_m^2$.
+(This is the RMS idea of the AC power chapter.)
+```
 
-- **Series** (same current): $R_{eq} = R_1 + R_2 + \dots$
-- **Parallel** (same voltage): $\dfrac{1}{R_{eq}} = \dfrac{1}{R_1} + \dfrac{1}{R_2} + \dots$; for two, $R_{eq} = \dfrac{R_1R_2}{R_1+R_2}$
+```example Voltage and power for a sine current
+:::given
+$\given{i = 3\sin 100t}$ A in a $\given{4\ \Omega}$ resistor.
+:::find
+$v(t)$, $p(t)$ and the average power.
+:::step $v = Ri$
+$v = 4\times3\sin100t = 12\sin100t$ V
+:::step $p = vi$
+$p = 12\times3\sin^2 100t = 36\sin^2100t$ W
+:::step Average of $\sin^2$ is $\tfrac12$
+$P_{avg} = 36\times\tfrac12 = 18$ W
+:::answer
+$\ans{v = 12\sin100t\ \text{V},\ p = 36\sin^2 100t\ \text{W},\ P_{avg} = 18\ \text{W}}$. The power repeats at $200$ rad/s, twice the current's 100 rad/s.
+```
 
-## Non-linear resistors: how to solve
+## Resistors in series and in parallel
 
-A non-linear resistor has a curved v–i rule, for example $V = kI^2$, or a resistance that depends on current, $R = a + bI$. Ohm's law with a fixed $R$ cannot be used. The method:
+You will study network reduction fully in Chapter 2. Here is what you need now, with the reason.
 
-1. Write the equation of the **rest of the circuit**: for a source $E$ with internal resistance $r$, the terminal voltage is $V = E - Ir$ (the **load line**).
+- **Series** (same current $i$): the voltages add, $v = iR_1 + iR_2 + \dots = i(R_1 + R_2 + \dots)$. So the whole string acts as one resistor:
+- **Parallel** (same voltage $v$): the currents add, $i = v/R_1 + v/R_2 + \dots = v(1/R_1 + 1/R_2 + \dots)$. So conductances add.
+
+```formula
+- Series: $R_{eq} = R_1 + R_2 + \dots$
+- Parallel: $\dfrac{1}{R_{eq}} = \dfrac{1}{R_1} + \dfrac{1}{R_2} + \dots$ (i.e. $G_{eq} = G_1 + G_2 + \dots$); for two, $R_{eq} = \dfrac{R_1R_2}{R_1+R_2}$ (product over sum).
+```
+
+## Non-linear resistors
+
+A non-linear resistor has a curved v–i rule, for example $V = kI^2$, or a resistance that depends on its own current, $R = a + bI$. Its ratio $V/I$ changes from point to point, so **Ohm's law with one fixed $R$ cannot be used**. But two facts are still true: the element obeys its own rule, and the rest of the circuit obeys its own rule. The actual current is the one value that satisfies **both** at once.
+
+### Non-linear resistors: how to solve
+
+1. Write the equation of the **rest of the circuit**. For a source $E$ with internal resistance $r$, the terminal voltage is $V = E - Ir$ (the **load line**, lesson 8).
 2. Put the non-linear rule into it.
 3. Solve the equation (often a quadratic).
-4. **Throw away the impossible root**: a passive element must have $V$ and $I$ of the same sign (it absorbs power), and the current cannot exceed what the circuit can drive.
+4. **Throw away the impossible root**: a passive element must have $V$ and $I$ of the same sign (it absorbs power), and the current cannot exceed what the circuit can drive ($E/r$).
 
-**Example 7.** A 6 V source with internal resistance 1 Ω feeds a non-linear resistor with $V = 2I^2$.
-$6 - I\times1 = 2I^2$ ⇒ $2I^2 + I - 6 = 0$ ⇒ $I = \dfrac{-1 \pm \sqrt{1+48}}{4} = \dfrac{-1\pm7}{4}$.
-So $I = 1.5$ A (the other root, $-2$ A, would make the passive element give power: reject).
-$V = 2(1.5)^2 = 4.5$ V, power in the resistor $= 4.5\times1.5 = 6.75$ W.
+**Graphical way:** draw the load line $V = E - Ir$ and the element's curve on the same axes; the crossing point is the answer. This works even when the curve has no formula (only a measured graph).
 
-**Example 8.** A resistor has $R = (10 + I)$ Ω, where $I$ is its current in amperes. It is connected to 24 V.
-$24 = I(10 + I)$ ⇒ $I^2 + 10I - 24 = 0$ ⇒ $(I + 12)(I - 2) = 0$ ⇒ $I = 2$ A (reject $-12$).
+![The source's load line V = 6 - I and the element's curve V = 2I squared cross at I = 1.5 A, V = 4.5 V](fig:c1-nonlinear-loadline)
 
-**Graphical solution:** draw the load line $V = E - Ir$ and the curve of the non-linear element on the same axes; the crossing point is the answer. This works even when the curve has no formula (only a measured graph).
+```example A square-law resistor on a real source
+:::given
+A $\given{6\ \text{V}}$ source with internal resistance $\given{1\ \Omega}$ feeds a non-linear resistor with $\given{V = 2I^2}$.
+:::find
+The current, the voltage and the power in the resistor.
+:::step Rest of the circuit (load line)
+$V = 6 - I\times1$
+:::step Same $V$ in both rules
+$6 - I = 2I^2$
+:::step Bring everything to one side
+$2I^2 + I - 6 = 0$
+:::step Quadratic formula: $I = \dfrac{-1 \pm \sqrt{1 + 4\times2\times6}}{2\times2}$
+$I = \dfrac{-1 \pm \sqrt{49}}{4} = \dfrac{-1 \pm 7}{4}$
+:::step The two roots
+$I = 6/4 = 1.5$ A or $I = -8/4 = -2$ A
+:::step Reject $-2$ A: then $V = 2\times4 = +8$ V with $I < 0$, so $p = VI < 0$ (a passive element would be giving power)
+keep $I = 1.5$ A
+:::step $V = 2\times1.5^2$
+$2\times2.25 = 4.5$ V
+:::step Power $= VI$
+$4.5\times1.5 = 6.75$ W
+:::answer
+$\ans{I = 1.5\ \text{A},\ V = 4.5\ \text{V},\ P = 6.75\ \text{W}}$. Check on the load line: $6 - 1.5 = 4.5$ ✓.
+```
 
-## Summary of this section
+```example A resistance that depends on its current
+:::given
+A resistor has $\given{R = (10 + I)\ \Omega}$, where $I$ is its current in amperes. It is connected to an ideal $\given{24\ \text{V}}$ source.
+:::find
+The current.
+:::step $V = IR$
+$24 = I(10 + I)$
+:::step Open the bracket and bring to one side
+$I^2 + 10I - 24 = 0$
+:::step Factorise: two numbers with product $-24$ and sum $10$ are $12$ and $-2$
+$(I + 12)(I - 2) = 0$
+:::step Roots
+$I = 2$ A or $I = -12$ A
+:::step Reject $-12$ A (it would make $R = 10 - 12 = -2\ \Omega$, impossible)
+$I = 2$ A
+:::answer
+$\ans{I = 2\ \text{A}}$. Check: $R = 12\ \Omega$, and $2\times12 = 24$ V ✓.
+```
 
+## Summary of this lesson
+
+```formula
 | Idea | Formula / fact |
 |---|---|
 | Ohm's law | $v = Ri$, $G = 1/R$ |
-| Resistance | $R = \rho l/A$ |
-| Temperature | $R_T = R_{ref}[1 + \alpha_{ref}(T - T_{ref})]$; $1/\alpha_{T} = 1/\alpha_0 + T$; metals $\alpha>0$ |
+| Resistance | $R = \rho l/A$; $J = \sigma E$, $\sigma = 1/\rho$ |
+| Temperature | $R_T = R_{ref}[1 + \alpha_{ref}(T - T_{ref})]$; $1/\alpha_T = 1/\alpha_0 + T$; metals $\alpha > 0$ |
 | Power | $p = i^2R = v^2/R \ge 0$ (always absorbs) |
 | Rated device | $R = V_r^2/P_r$; lower watts ⇒ higher R |
 | Series lamps | lower-watt lamp glows brighter; total power < each rating |
 | Cable | conductor R adds in series; insulation R combines in parallel |
+| Sine current | $p = RI_m^2\sin^2\omega t$, average $\tfrac12RI_m^2$, at twice the frequency |
 | Non-linear | load line + element rule ⇒ solve; reject the impossible root |
+```
 
 ## How the exam asks it
 
-**Typical GATE-style question:** Two bulbs, 100 W and 60 W, both rated 230 V, are connected in series across 230 V. The brighter one is (A) 100 W (B) 60 W (C) both equal (D) neither glows. Answer: (B), it has the larger resistance and the same current.
+```remember
+- Rated values give the **hot** resistance $V^2/P$.
+- "Ohms per °C first", then divide by the resistance at the reference you want.
+- Series ⇒ $i^2R$ (bigger R, more power); parallel ⇒ $v^2/R$ (smaller R, more power).
+- Equal total power from the same supply ⇔ equal total resistance.
+```
+
+```watchout
+- $\alpha$ must be used with the resistance **at its own reference** temperature.
+- Insulation resistance **falls** with length; conductor resistance **rises**.
+- For a non-linear element never write $I = E/(r + R)$ with a fixed $R$; solve with its own rule.
+```
+
+**Typical GATE-style question:** *Two bulbs, 100 W and 60 W, both rated 230 V, are connected in series across 230 V. The brighter one is (A) 100 W (B) 60 W (C) both equal (D) neither glows.* The 60 W bulb has the larger resistance ($V^2/P$), and in series both carry the same current, so it takes more power ($i^2R$). **Answer: (B).**

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 292">
+<line x1="422.9" y1="220.0" x2="560.0" y2="220.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="562.0,220.0 556.0,217.0 556.0,223.0" fill="currentColor"/>
+<line x1="422.9" y1="220.0" x2="422.9" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="422.9,20.0 419.9,26.0 425.9,26.0" fill="currentColor"/>
+<text x="560.0" y="250.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">T (°C)</text>
+<text x="428.9" y="22.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">R (Ω)</text>
+<polyline points="98.2,220.0 451.2,79.3" fill="none" stroke="#8a8f98" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<polyline points="451.2,79.3 542.9,42.7" fill="none" stroke="#2f6bff" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="451.2" cy="79.3" r="4" fill="#2f6bff"/>
+<circle cx="465.3" cy="73.6" r="4" fill="#2f6bff"/>
+<circle cx="479.4" cy="68.0" r="4" fill="#2f6bff"/>
+<circle cx="521.8" cy="51.1" r="4" fill="#2f6bff"/>
+<line x1="451.2" y1="217.0" x2="451.2" y2="223.0" stroke="currentColor" stroke-width="1.2"/><text x="451.2" y="234.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">20</text><line x1="521.8" y1="217.0" x2="521.8" y2="223.0" stroke="currentColor" stroke-width="1.2"/><text x="521.8" y="234.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">70</text><line x1="98.2" y1="217.0" x2="98.2" y2="223.0" stroke="currentColor" stroke-width="1.2"/><text x="98.2" y="234.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−230</text>
+<circle cx="98.2" cy="220.0" r="5" fill="#e5484d"/>
+<text x="90.2" y="252.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">the line extended hits R = 0 at −230 °C</text>
+<line x1="451.2" y1="79.3" x2="521.8" y2="79.3" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 3"/><line x1="521.8" y1="79.3" x2="521.8" y2="51.1" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="486.5" y="91.3" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">50 °C</text>
+<text x="527.8" y="65.2" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">+2 Ω</text>
+<text x="447.2" y="109.3" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">10 Ω at 20 °C</text>
+<text x="513.8" y="39.1" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">12 Ω at 70 °C</text>
+<text x="600.0" y="70.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">same slope:</text>
+<text x="600.0" y="85.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">0.04 Ω per °C</text>
+<text x="600.0" y="100.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6"></text>
+<text x="600.0" y="115.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">α20 = 0.04 / 10</text>
+<text x="600.0" y="130.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">= 0.004 /°C</text>
+<text x="600.0" y="145.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6"></text>
+<text x="600.0" y="160.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">α70 = 0.04 / 12</text>
+<text x="600.0" y="175.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">= 0.0033 /°C</text>
+<text x="340.0" y="278.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Metals: a straight line over the working range. 1/α at any reference = distance (°C) from −230 °C.</text>
+</svg>

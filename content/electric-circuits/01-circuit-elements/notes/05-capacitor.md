@@ -1,147 +1,396 @@
 ## What a capacitor is
 
-A capacitor is two conductors (plates) separated by an insulator (the **dielectric**). When a voltage $v$ is applied, charge $+q$ collects on one plate and $-q$ on the other. The charge is proportional to the voltage:
+A capacitor is two conductors (called **plates**) separated by an insulator (called the **dielectric**). No charge can pass through the insulator. So what happens when we connect a battery across it?
 
+The battery pulls some electrons off one plate and pushes the same number onto the other plate. One plate becomes positive ($+q$), the other negative ($-q$). The charges cannot cross the gap, so they **stay**, held by their pull on each other across the gap. This is how a capacitor **stores charge**. The battery keeps pushing until the voltage between the plates equals its own voltage; then it stops.
+
+How much charge goes on? Double the voltage and the battery pushes twice as hard, so twice the charge collects. The charge is **proportional** to the voltage. The constant of proportion is the capacitance.
+
+![Left: a battery puts +q on one plate and -q on the other; q = Cv. Right: like a tank, where the water is the charge, the level is the voltage and the floor area is C](fig:c1-cap-plates)
+
+```definition
 $$q = C\,v$$
+- $q$ = charge on the positive plate (C); the other plate has $-q$.
+- $v$ = voltage between the plates (V).
+- $C$ = **capacitance**, unit **farad (F)** $=$ C/V: the charge stored per volt.
+Practical values are small: µF ($10^{-6}$), nF ($10^{-9}$), pF ($10^{-12}$).
+```
 
-$C$ is the **capacitance**, unit farad (F). Practical values are in µF ($10^{-6}$), nF ($10^{-9}$) and pF ($10^{-12}$). For parallel plates, $C = \varepsilon A/d$ (bigger plates, thinner gap, better dielectric ⇒ more $C$). In circuits we just use the value $C$.
+A water tank is a good picture. The **water** in the tank is like the charge $q$. The **water level** is like the voltage $v$. The **floor area** of the tank is like $C$: a wide tank holds a lot of water for a small rise in level. Water = area × level, just as $q = C\times v$.
 
-Symbol: two parallel lines.
+**What decides $C$.** For two flat plates of area $A$ a distance $d$ apart, $C = \varepsilon A/d$, where $\varepsilon$ (permittivity, F/m) is a property of the insulator. The reasons, in words: bigger plates have more room for charge at the same voltage (a wider tank); a thinner gap puts the + and − charges closer, so they hold each other more strongly and more charge can sit there at the same voltage; a better dielectric does the same. In circuits we simply use the value $C$.
+
+The symbol is two parallel lines, the two plates.
 
 ![Capacitor and inductor symbols with passive sign convention](fig:c1-lc-symbols)
 
 ## The current–voltage rule
 
-Current is the rate of change of charge: $i = dq/dt = d(Cv)/dt$. With constant $C$:
+Current is the rate of flow of charge (lesson 1): $i = dq/dt$. The charge on the capacitor is $q = Cv$. If $C$ is constant, the charge can change only when $v$ changes. So:
 
-$$\boxed{\,i = C\,\frac{dv}{dt}\,}$$
+$$i = \frac{dq}{dt} = \frac{d(Cv)}{dt} = C\,\frac{dv}{dt}$$
 
-Read it slowly, it says a lot:
+```formula
+$$i = C\,\frac{dv}{dt}$$
+(passive sign convention: $i$ enters the + plate.)
+```
+
+Wait: no charge goes through the insulator, so how can there be a current "through" a capacitor? The current in the wire on one side brings charge **to** one plate, and the current in the wire on the other side takes the same charge **away** from the other plate. From outside it looks exactly like a current passing through. In the tank picture, water flows into the tank only while the level is rising.
+
+Read the rule slowly; it says a lot:
 
 1. **Current flows only while the voltage is changing.** If $v$ is constant (DC), $dv/dt = 0$ and $i = 0$.
-2. So in **DC steady state, a capacitor behaves as an open circuit.**
+2. So in **DC steady state, a capacitor behaves as an open circuit.** (A full tank takes no more water.)
 3. The current is decided by the **slope** of the voltage graph, not by its height. A big but steady voltage gives zero current; a small but fast-changing voltage gives a large current.
+
+```example Current from a voltage ramp
+:::given
+A $\given{5\ \mu\text{F}}$ capacitor's voltage rises in a straight line from 0 to $\given{20\ \text{V}}$ in $\given{4\ \text{ms}}$, then stays at 20 V.
+:::find
+The current during and after the rise.
+:::step Slope of $v$ during the rise
+$\dfrac{dv}{dt} = \dfrac{20}{0.004} = 5000$ V/s
+:::step $i = C\,dv/dt$
+$i = 5\times10^{-6}\times5000$
+:::step Multiply
+$i = 0.025$ A $= 25$ mA
+:::step After 4 ms the voltage is flat: slope 0
+$i = 0$
+:::answer
+$\ans{25\ \text{mA (constant) during the rise, 0 after}}$. Unit trick: µF × (V/ms) = mA, and $5\times(20/4) = 25$ ✓.
+```
 
 ## Voltage from current (the integral form)
 
-Turn the rule around:
+Now turn the rule around. If we know the current, how does the voltage change? From lesson 1, the charge collected between $t_0$ and $t$ is the area under the current graph. Each coulomb collected raises the voltage by $1/C$ volts (since $v = q/C$). So:
 
-$$\boxed{\,v(t) = v(t_0) + \frac{1}{C}\int_{t_0}^{t} i\,dt\,}$$
+```formula
+$$v(t) = v(t_0) + \frac{1}{C}\int_{t_0}^{t} i\,dt$$
+**Change in capacitor voltage = (area under the current graph) ÷ C**, added to the starting voltage $v(t_0)$.
+```
 
-In words: **change in capacitor voltage = (area under the current graph) / C**, and we must add the starting voltage $v(t_0)$. Because the present voltage depends on all past current, the capacitor has **memory**.
+Because the present voltage depends on **all** the past current, the capacitor has **memory**: it remembers its history through the charge it holds.
 
-**Example 1.** A 5 µF capacitor's voltage rises in a straight line from 0 to 20 V in 4 ms. Slope $= 20/0.004 = 5000$ V/s. Current $= 5\times10^{-6}\times5000 = 25$ mA, constant during the rise, and zero after the voltage stops changing.
+```example Two charging currents one after the other
+:::given
+An uncharged $\given{0.02\ \text{F}}$ capacitor is charged by $\given{3\ \text{mA}}$ for $\given{20\ \text{s}}$ and then by $\given{1\ \text{mA}}$ for $\given{40\ \text{s}}$.
+:::find
+The final voltage.
+:::step First area (charge)
+$3\times10^{-3}\times20 = 0.06$ C
+:::step Second area
+$1\times10^{-3}\times40 = 0.04$ C
+:::step Total charge
+$0.06 + 0.04 = 0.1$ C
+:::step $v = q/C$ (it started at 0 V)
+$v = 0.1\div0.02 = 5$ V
+:::answer
+$\ans{v = 5\ \text{V}}$.
+```
 
-**Example 2.** An uncharged 0.02 F capacitor is charged by 3 mA for 20 s and then by 1 mA for 40 s. Charge $= 3\times10^{-3}\times20 + 1\times10^{-3}\times40 = 0.06 + 0.04 = 0.1$ C. Voltage $= q/C = 0.1/0.02 = 5$ V.
+```example A triangular current pulse
+:::given
+An uncharged $\given{2\ \text{mF}}$ capacitor carries a current that rises in a straight line from 0 to $\given{50\ \text{mA}}$ in $\given{4\ \text{ms}}$.
+:::find
+The voltage at 4 ms.
+:::step Area of the triangle: $\tfrac12\times\text{base}\times\text{height}$
+$\tfrac12\times0.004\times0.05$
+:::step Multiply: $0.004\times0.05 = 0.0002$, half of it
+$1\times10^{-4}$ C
+:::step Divide by $C$
+$v = 10^{-4}\div(2\times10^{-3}) = 0.05$ V
+:::answer
+$\ans{v = 50\ \text{mV}}$. Unit trick: mA × ms = µC, so the area is $\tfrac12\times50\times4 = 100$ µC; µC ÷ mF = mV, so $100\div2 = 50$ mV ✓.
+```
 
-**Example 3.** An uncharged 2 mF capacitor carries a current that rises linearly from 0 to 50 mA in 4 ms. Area (triangle) $= \tfrac12\times0.004\times0.05 = 1\times10^{-4}$ C. So $v = 10^{-4}/(2\times10^{-3}) = 0.05$ V $= 50$ mV at 4 ms.
+### Standard waveform pairs
 
-### Standard waveform pairs (learn these shapes)
+Because $i = C\,dv/dt$, the current graph is just $C$ times the **slope graph** of the voltage graph. A straight piece of $v$ gives a flat piece of $i$. A rising $v$ gives positive $i$; a **falling** $v$ gives **negative** $i$.
 
-Because $i = C\,dv/dt$, the current graph is the **slope graph** of the voltage graph:
+![Top: a voltage ramp then flat gives a constant current then zero. Bottom: a triangular voltage gives a square-wave current; falling voltage gives negative current](fig:c1-cap-slope)
 
+```formula
 | Voltage across C | Current through C |
 |---|---|
 | constant (DC) | zero |
 | ramp (straight line rising) | constant |
 | triangular wave | square wave |
 | step (sudden jump) | impulse (infinite spike) |
-| $V_m\sin\omega t$ | $\omega C V_m\cos\omega t$ (current leads by 90°) |
+| $V_m\sin\omega t$ | $\omega C V_m\cos\omega t$ (current **leads** by 90°) |
+```
 
-**Example 4.** A triangular voltage swings between +5 V and –5 V, taking 2 s to go from top to bottom and 2 s to come back, and it starts at +5 V at $t = 0$. It is applied to a 0.2 F capacitor. Falling part: slope $= -10/2 = -5$ V/s ⇒ $i = 0.2\times(-5) = -1$ A. Rising part: $i = +1$ A. So the current is a square wave: –1 A for 0–2 s, +1 A for 2–4 s, and so on. Notice the **sign**: falling voltage ⇒ negative current.
+The last line: the slope of $\sin\omega t$ is $\omega\cos\omega t$, and $\cos$ reaches its peak a quarter-cycle (90°) before $\sin$ does. So in a capacitor the current peaks first: the current leads the voltage by 90°.
+
+```example Triangular voltage across a capacitor
+:::given
+A triangular voltage swings between $+5$ V and $-5$ V, taking 2 s to go from top to bottom and 2 s to come back. It starts at +5 V at $t = 0$. It is applied to a $\given{0.2\ \text{F}}$ capacitor.
+:::find
+The current.
+:::step Falling part (0 to 2 s): slope $= \dfrac{-5 - 5}{2}$
+$-10\div2 = -5$ V/s
+:::step $i = C\times\text{slope}$
+$0.2\times(-5) = -1$ A
+:::step Rising part (2 to 4 s): slope $= \dfrac{5 - (-5)}{2}$
+$+5$ V/s
+:::step $i$
+$0.2\times5 = +1$ A
+:::answer
+$\ans{\text{a square wave: } -1\ \text{A for 0–2 s, } +1\ \text{A for 2–4 s, and so on}}$. Notice the **sign**: falling voltage ⇒ negative current.
+```
+
+```example Sine voltage
+:::given
+$\given{v = 10\sin100t}$ V across a $\given{20\ \mu\text{F}}$ capacitor.
+:::find
+$i(t)$.
+:::step Slope of $v$: $\dfrac{d}{dt}(10\sin100t)$
+$10\times100\cos100t = 1000\cos100t$ V/s
+:::step Multiply by $C$
+$20\times10^{-6}\times1000\cos100t$
+:::step Simplify
+$i = 0.02\cos100t$ A
+:::answer
+$\ans{i = 20\cos100t\ \text{mA}}$: a cosine, so it leads the sine voltage by 90°. Its peak is $\omega CV_m = 100\times20\times10^{-6}\times10 = 0.02$ A ✓.
+```
 
 ## The capacitor voltage cannot jump
 
-From $i = C\,dv/dt$: to change $v$ by a finite amount in **zero** time, $dv/dt$ would be infinite, so the current would be infinite. In any circuit with finite currents this is impossible. Hence:
+Suppose the voltage of a capacitor tried to change by a finite amount, say 10 V, in **zero** time. The slope $dv/dt$ would be infinite, so the current $i = C\,dv/dt$ would be infinite. In any real circuit currents are finite (there is always some resistance to limit them). So this cannot happen. In the tank picture: you cannot raise the water level suddenly; filling takes time.
 
-> **Rule:** The voltage across a capacitor cannot change instantly: $v_C(0^+) = v_C(0^-)$, as long as the currents are finite.
+```remember
+**Rule:** the voltage across a capacitor cannot change instantly:
+$$v_C(0^+) = v_C(0^-)$$
+as long as the currents are finite. ($0^-$ = just before a switch moves, $0^+$ = just after.) This rule is the starting point of all transient problems (Chapter 5).
+```
 
-This rule is the starting point of all transient problems (Chapter 5).
+**What if the circuit is ideal, with no resistance anywhere?** For example, an ideal voltage source connected directly to an uncharged ideal capacitor by an ideal switch. Now KVL forces the capacitor voltage to equal the source voltage **at the very instant** the switch closes, and nothing limits the current. The voltage does jump, and the current is an **impulse**: a spike of zero width that carries a finite charge $q = C\,\Delta V$.
 
-**What if the circuit is ideal, with no resistance anywhere?** For example, an ideal voltage source connected directly to an uncharged ideal capacitor by an ideal switch. KVL forces the capacitor voltage to equal the source voltage **at the very instant** the switch closes. The voltage does jump, and the current is an **impulse**: a spike of zero width carrying a finite charge $q = C\,\Delta V$. So:
+- An ideal voltage source charges an ideal capacitor **immediately** (instantly), with an impulse of current.
+- Two ideal capacitors at different voltages, joined by an ideal switch, share charge **instantly**, again by an impulse of current.
 
-- an ideal voltage source charges an ideal capacitor **immediately** (instantly), with an impulse of current;
-- two ideal capacitors at different voltages, joined by an ideal switch, share charge **instantly**, again by an impulse of current.
-
-In a real circuit there is always some resistance, so the charging takes a little time (exponential, studied in Chapter 5).
+In a real circuit there is always some resistance, so the charging takes a little time (an exponential curve, studied in Chapter 5).
 
 ## Energy stored in a capacitor
 
-Power into the capacitor: $p = vi = Cv\,\dfrac{dv}{dt}$. Energy stored as the voltage rises from 0 to $V$:
+To charge a capacitor, the source must push each new bit of charge onto the plate **against** the voltage already there. Think of filling a tank from the bottom with a pump: the higher the water already is, the harder the pump must push.
 
-$$w = \int p\,dt = \int_0^V Cv\,dv = \frac12 CV^2$$
+Suppose the capacitor already has voltage $v$. Adding a small extra charge $dq$ costs energy $v\,dq$ (energy = voltage × charge, lesson 1). At the start $v = 0$, so the first bits cost nothing; the last bits cost almost $V$ each. On a graph of $v$ against $q$ this is a straight line $v = q/C$, and the total energy is the area of all the thin strips under it: a **triangle**.
 
-$$\boxed{\,w_C = \tfrac12 C v^2 = \frac{q^2}{2C} = \tfrac12 q v\,}$$
+![On a v-q graph the line v = q/C rises from 0 to V; each thin strip v dq is the energy to add dq, and the triangle's area is half Q V](fig:c1-cap-energy-area)
 
+The same thing with the integral. Put $v = q/C$ and add the strips from $q = 0$ to $q = Q$:
+
+$$w = \int_0^Q v\,dq = \int_0^Q \frac{q}{C}\,dq = \frac{1}{C}\cdot\frac{Q^2}{2} = \frac{Q^2}{2C}$$
+
+Using $Q = CV$ this is also $\dfrac{(CV)^2}{2C} = \tfrac12CV^2$, or $\tfrac12QV$. (The triangle's area $\tfrac12\times Q\times V$ says the same: the voltage climbed from 0 to $V$, so on average each coulomb was pushed against $V/2$.)
+
+```formula
+$$w_C = \tfrac12 C v^2 = \frac{q^2}{2C} = \tfrac12 q v$$
+```
+
+```remember
 - The energy depends only on the **present** voltage, not on how it got there.
-- It is stored in the electric field; an ideal capacitor does not dissipate it.
+- It is stored in the electric field between the plates; an ideal capacitor does not dissipate it.
 - Over one full cycle of AC the capacitor takes energy and gives all of it back: **net energy over a cycle is zero**.
+```
 
-**Example 5.** A 100 µF capacitor at 200 V stores $\tfrac12\times10^{-4}\times200^2 = 2$ J.
+```example Energy in a capacitor
+:::given
+A $\given{100\ \mu\text{F}}$ capacitor at $\given{200\ \text{V}}$.
+:::find
+The stored energy.
+:::step $V^2$
+$200^2 = 40\,000$
+:::step $C\times V^2$
+$100\times10^{-6}\times40\,000 = 4$
+:::step Half of it
+$w = 2$ J
+:::answer
+$\ans{w = 2\ \text{J}}$.
+```
 
 ### Charging a capacitor from a DC source: half the energy is always lost
 
-A DC source $V$ charges an uncharged capacitor $C$ through a resistor $R$ until it is full.
+A DC source $V$ charges an uncharged capacitor $C$ through a resistor $R$ until it is full (until the current stops).
 
-- Charge delivered by the source $= Q = CV$ (it all goes into the capacitor).
-- The source voltage is constant, so **energy given by the source** $= Q\times V = CV^2$.
-- **Energy stored** in the capacitor $= \tfrac12 CV^2$.
-- So **energy lost in the resistor** $= \tfrac12 CV^2$, exactly half, **whatever the value of $R$**.
+- Charge delivered by the source $= Q = CV$ (it all goes onto the capacitor).
+- The source's voltage is $V$ the whole time. So it gives **every** coulomb the full $V$ joules: **energy given by the source** $= Q\times V = CV^2$. On the $v$–$q$ graph this is the whole **rectangle**.
+- **Energy stored** in the capacitor $= \tfrac12CV^2$: only the **triangle**.
+- The other triangle, $\tfrac12CV^2$, is turned into heat in the resistor: **exactly half, whatever the value of $R$**.
 
-**Example 6.** A 10 µF capacitor is charged to 100 V from a 100 V battery through a resistor. Source gives $CV^2 = 0.1$ J; capacitor stores 0.05 J; resistor turns 0.05 J into heat.
+![On the v-q graph the source gives the whole rectangle Q times V; the capacitor keeps the lower triangle and the upper triangle is lost as heat in R](fig:c1-charging-loss)
 
-> **Remember:** "Energy transferred from the source" while charging a capacitor to the source voltage $V$ is $QV = CV^2$, not $\tfrac12CV^2$.
+Why does $R$ not matter? A small $R$ allows a big current for a short time; a big $R$ a small current for a long time. The heat $\int i^2R\,dt$ comes out the same, because the graph argument above never used $R$ at all.
+
+```example Charging from a battery
+:::given
+A $\given{10\ \mu\text{F}}$ capacitor is charged to 100 V from a $\given{100\ \text{V}}$ battery through a resistor.
+:::find
+Energy from the battery, energy stored, energy lost.
+:::step Charge $Q = CV$
+$10\times10^{-6}\times100 = 10^{-3}$ C
+:::step Energy from the battery $= QV$
+$10^{-3}\times100 = 0.1$ J
+:::step Stored $= \tfrac12CV^2 = \tfrac12\times10^{-5}\times10^4$
+$0.05$ J
+:::step Lost $=$ given $-$ stored
+$0.1 - 0.05 = 0.05$ J
+:::answer
+$\ans{0.1\ \text{J given, 0.05 J stored, 0.05 J lost as heat}}$.
+```
+
+```watchout
+"Energy transferred from the source" while charging a capacitor to the source voltage $V$ is $QV = CV^2$, **not** $\tfrac12CV^2$.
+```
 
 ### Charge sharing between two capacitors
 
-A charged capacitor $C_1$ (at $V_1$) is connected across $C_2$ (at $V_2$). Charge moves until both have the same voltage. **Total charge is conserved** (no charge can leave the closed pair):
+A charged capacitor $C_1$ (at $V_1$) is connected across $C_2$ (at $V_2$). Charge flows from the higher-voltage one until both have the **same** voltage $V_f$ (two tanks joined at the bottom settle at one level).
 
-$$V_{final} = \frac{C_1V_1 + C_2V_2}{C_1 + C_2}$$
+Why can we find $V_f$ easily? The pair forms a closed island: no charge can come in or go out. So **the total charge is conserved**: $C_1V_1 + C_2V_2 = (C_1 + C_2)V_f$.
 
-Energy is **not** conserved: some is always lost (in the connecting resistance or as radiation), even when the switch is ideal.
+```formula
+$$V_f = \frac{C_1V_1 + C_2V_2}{C_1 + C_2}, \qquad \text{energy lost} = \frac{C_1C_2}{2(C_1 + C_2)}(V_1 - V_2)^2$$
+```
 
-**Example 7.** A 4 µF capacitor at 50 V is connected to an uncharged 1 µF capacitor. $V = \dfrac{4\times50}{5} = 40$ V. Energy before $= \tfrac12\times4\times10^{-6}\times2500 = 5$ mJ; after $= \tfrac12\times5\times10^{-6}\times1600 = 4$ mJ; lost $= 1$ mJ.
+Where does the loss formula come from? Energy before $= \tfrac12C_1V_1^2 + \tfrac12C_2V_2^2$; after $= \tfrac12(C_1+C_2)V_f^2 = \dfrac{(C_1V_1+C_2V_2)^2}{2(C_1+C_2)}$. Put both over $2(C_1+C_2)$ and subtract. The top becomes $(C_1+C_2)(C_1V_1^2 + C_2V_2^2) - (C_1V_1 + C_2V_2)^2$. Open both brackets: the $C_1^2V_1^2$ and $C_2^2V_2^2$ terms cancel, leaving $C_1C_2V_1^2 + C_1C_2V_2^2 - 2C_1C_2V_1V_2 = C_1C_2(V_1 - V_2)^2$.
+
+This is never negative, so energy is **always lost** unless the voltages were already equal. It is lost as heat in the connecting resistance (or as radiation), and the loss is the same even when the switch is ideal.
+
+![Before: 4 uF at 50 V and 1 uF at 0 V. After closing the switch: both at 40 V; the charge 200 uC is kept but the energy falls from 5 mJ to 4 mJ](fig:c1-charge-sharing)
+
+```example Charge sharing
+:::given
+A $\given{4\ \mu\text{F}}$ capacitor at $\given{50\ \text{V}}$ is connected to an uncharged $\given{1\ \mu\text{F}}$ capacitor.
+:::find
+The final voltage and the energy lost.
+:::step Total charge before
+$4\times50 + 1\times0 = 200\ \mu\text{C}$
+:::step Total capacitance
+$4 + 1 = 5\ \mu\text{F}$
+:::step $V_f$
+$200\div5 = 40$ V
+:::step Energy before $= \tfrac12\times4\,\mu\times50^2$
+$\tfrac12\times4\times2500 = 5000\ \mu\text{J} = 5$ mJ
+:::step Energy after $= \tfrac12\times5\,\mu\times40^2$
+$\tfrac12\times5\times1600 = 4000\ \mu\text{J} = 4$ mJ
+:::step Lost
+$5 - 4 = 1$ mJ
+:::answer
+$\ans{V_f = 40\ \text{V, 1 mJ lost}}$. Check with the formula: $\dfrac{4\times1}{2\times5}\times50^2 = 0.4\times2500 = 1000\ \mu\text{J} = 1$ mJ ✓.
+```
 
 ## Capacitors in parallel and in series
 
-**Parallel:** same voltage on all, charges add: $Q = (C_1 + C_2 + \dots)V$, so
+**Parallel:** all the capacitors are across the same two points, so they have the **same voltage** $V$. Each holds its own charge $C_kV$, and the source must supply all of them: $Q = C_1V + C_2V + \dots = (C_1 + C_2 + \dots)V$. Two tanks side by side, filled to the same level, act like one tank with the total floor area.
 
-$$C_{eq} = C_1 + C_2 + \dots$$
+**Series:** look at the inner plates (the bottom plate of $C_1$ and the top plate of $C_2$, and the wire between them). This "island" is connected to nothing else, and it started neutral. When the source pulls charge $Q$ off the outer plates, the island can only **shift** charge inside itself: $-Q$ on one inner plate, $+Q$ on the other. So the **same charge $Q$** sits on every capacitor. The voltages add: $V = Q/C_1 + Q/C_2 + \dots$
 
-This is like resistors in **series**.
+![Parallel capacitors share one voltage and their charges add; series capacitors carry the same charge because the inner plates form a neutral island, and their voltages add](fig:c1-cap-series-parallel)
 
-**Series:** the same charge $Q$ sits on every capacitor (the inner plates are isolated, so charge only shifts along). Voltages add: $V = Q/C_1 + Q/C_2 + \dots$, so
-
-$$\frac{1}{C_{eq}} = \frac{1}{C_1} + \frac{1}{C_2} + \dots$$
-
-This is like resistors in **parallel**.
-
+```formula
+- **Parallel:** $C_{eq} = C_1 + C_2 + \dots$ (like resistors in **series**)
+- **Series:** $\dfrac{1}{C_{eq}} = \dfrac{1}{C_1} + \dfrac{1}{C_2} + \dots$; for two, $C_{eq} = \dfrac{C_1C_2}{C_1+C_2}$ (like resistors in **parallel**)
 So the rules for capacitors are the **opposite** of the rules for resistors.
-
 In series, each capacitor's voltage is $Q/C$: the **smallest capacitor takes the largest voltage**.
+```
 
-**Example 8.** 3 µF and 6 µF in series across 90 V. $C_{eq} = \dfrac{3\times6}{9} = 2$ µF, $Q = 2\times90 = 180$ µC, $V_{3\mu F} = 180/3 = 60$ V, $V_{6\mu F} = 30$ V.
+Why opposite? For a resistor, $R$ measures how hard it is for current to pass; for a capacitor, $C$ measures how easily it takes charge. They are "upside-down" measures, so their combining rules swap.
+
+```example Two capacitors in series
+:::given
+$\given{3\ \mu\text{F}}$ and $\given{6\ \mu\text{F}}$ in series across $\given{90\ \text{V}}$.
+:::find
+$C_{eq}$, the charge, and each voltage.
+:::step Product over sum
+$C_{eq} = \dfrac{3\times6}{3+6} = \dfrac{18}{9} = 2\ \mu\text{F}$
+:::step Charge $Q = C_{eq}V$
+$2\times90 = 180\ \mu\text{C}$
+:::step Voltage on 3 µF $= Q/C$
+$180\div3 = 60$ V
+:::step Voltage on 6 µF
+$180\div6 = 30$ V
+:::answer
+$\ans{C_{eq} = 2\ \mu\text{F},\ Q = 180\ \mu\text{C},\ 60\ \text{V and } 30\ \text{V}}$. Check: $60 + 30 = 90$ V ✓; the smaller capacitor has the larger voltage ✓.
+```
 
 ### Maximum safe voltage of a capacitor group
 
-Each capacitor has a voltage rating (breakdown voltage). For a **series** group, the common charge must not exceed the **smallest** "maximum charge" $Q_{max} = C\times V_{rated}$ of the capacitors in that series string.
+Each capacitor has a voltage rating: above it the dielectric breaks down. In a **series** string every capacitor carries the same charge, so the limit is set by charge, not by adding ratings. Each capacitor can safely hold at most $Q_{max} = C\times V_{rated}$. The string can carry only the **smallest** of these $Q_{max}$ values.
 
-**Example 9.** 4 µF (rated 20 V) in series with 2 µF (rated 15 V). Maximum charges: $4\times20 = 80$ µC and $2\times15 = 30$ µC. The string can carry only 30 µC. Then $V = 30/4 + 30/2 = 7.5 + 15 = 22.5$ V maximum. (Not $20 + 15 = 35$ V!)
+```example Safe voltage of a series pair
+:::given
+$\given{4\ \mu\text{F}}$ rated 20 V in series with $\given{2\ \mu\text{F}}$ rated 15 V.
+:::find
+The largest voltage the pair can take.
+:::step $Q_{max}$ of the 4 µF
+$4\times20 = 80\ \mu\text{C}$
+:::step $Q_{max}$ of the 2 µF
+$2\times15 = 30\ \mu\text{C}$
+:::step The string can carry only the smaller
+$Q = 30\ \mu\text{C}$
+:::step Voltage on 4 µF
+$30\div4 = 7.5$ V
+:::step Voltage on 2 µF (exactly its rating)
+$30\div2 = 15$ V
+:::step Add
+$7.5 + 15 = 22.5$ V
+:::answer
+$\ans{22.5\ \text{V}}$, not $20 + 15 = 35$ V! At 35 V the 2 µF capacitor would get $35\times\tfrac{4}{6} = 23.3$ V and break down.
+```
 
-If this series string is in parallel with another capacitor, the parallel capacitor also sees this same voltage; check that it is within its own rating, and add its charge to get the total charge.
+If this series string is in parallel with another capacitor, that capacitor sees the same voltage: check that it is within its own rating, and add its charge to get the total charge.
 
 ## Two useful circuit cases
 
-**Capacitor fed by an ideal current source $I$:** the voltage rises in a straight line:
-$$v(t) = v(0) + \frac{I}{C}\,t$$
-**Example 10.** A 0.5 µF capacitor with initial voltage +3 V is fed by an ideal 10 mA source (current entering its + terminal): $v = 3 + \dfrac{0.01}{0.5\times10^{-6}}t = 3 + 20\,000\,t$ V.
+**Capacitor fed by an ideal current source $I$.** The current is constant, so the area under it grows in a straight line: after time $t$ it is $I\,t$. Divide by $C$:
 
-**Capacitor in parallel with a resistor, driven by a voltage $v(t)$:** the source current is the sum of both branch currents:
+```formula
+$$v(t) = v(0) + \frac{I}{C}\,t \qquad\text{(a straight-line rise)}$$
+```
+
+```example Current source into a capacitor
+:::given
+A $\given{0.5\ \mu\text{F}}$ capacitor with initial voltage $\given{+3\ \text{V}}$ is fed by an ideal $\given{10\ \text{mA}}$ source (current entering its + terminal).
+:::find
+$v(t)$.
+:::step Slope $I/C$
+$\dfrac{0.01}{0.5\times10^{-6}} = 20\,000$ V/s
+:::step Add the starting voltage
+$v = 3 + 20\,000\,t$ V
+:::answer
+$\ans{v(t) = 3 + 20\,000\,t\ \text{V}}$: for example 23 V after 1 ms. It keeps rising for as long as the ideal source pushes.
+```
+
+**Capacitor in parallel with a resistor, driven by a voltage $v(t)$.** Both see the same $v$. The source current is the sum of the two branch currents (KCL, lesson 10):
+
+```formula
 $$i = \frac{v}{R} + C\frac{dv}{dt}$$
-For a triangular $v$, the first term is a triangle and the second is a square wave, so the total is a square wave with sloping tops.
+For a triangular $v$: the first term is a triangle (same shape as $v$), the second is a square wave (the slope), so the total is a **square wave with sloping tops**.
+```
 
-## Summary of this section
+```example R and C in parallel with a triangular voltage
+:::given
+$R = \given{2\ \Omega}$ and $C = \given{1\ \text{F}}$ in parallel. $v$ rises in a straight line from $-2$ V to $+2$ V in 2 s.
+:::find
+The source current at the start and the end of this rise.
+:::step Slope of $v$
+$\dfrac{2 - (-2)}{2} = 2$ V/s
+:::step Capacitor current (constant during the rise)
+$1\times2 = 2$ A
+:::step Resistor current at the start, $v = -2$
+$-2\div2 = -1$ A
+:::step Total at the start
+$2 + (-1) = 1$ A
+:::step Resistor current at the end, $v = +2$
+$+1$ A; total $= 2 + 1 = 3$ A
+:::answer
+$\ans{i \text{ rises in a straight line from } 1\ \text{A to } 3\ \text{A}}$ during the rise: a square-wave level (2 A) with a sloping top added by the resistor.
+```
 
+## Summary of this lesson
+
+```formula
 | Idea | Formula / fact |
 |---|---|
 | Charge | $q = Cv$ |
@@ -151,9 +400,25 @@ For a triangular $v$, the first term is a triangle and the second is a square wa
 | Continuity | $v_C$ cannot jump (finite current); ideal source ⇒ impulse current |
 | Energy | $\tfrac12Cv^2 = q^2/2C$; net zero over an AC cycle |
 | Charging from DC | source gives $CV^2$, C stores $\tfrac12CV^2$, half is lost |
+| Charge sharing | $V_f = (C_1V_1 + C_2V_2)/(C_1 + C_2)$; energy always lost |
 | Parallel / series | $C_1 + C_2$ / $\dfrac{C_1C_2}{C_1+C_2}$ (opposite of R) |
-| Series string | same $Q$; smallest $C$ takes most voltage |
+| Series string | same $Q$; smallest $C$ takes most voltage; limit by smallest $CV_{rated}$ |
+```
 
 ## How the exam asks it
 
-**Typical GATE-style question:** A 2 µF capacitor is charged to 100 V from a DC source through a resistor. The energy lost in the resistor is (A) 0 (B) 5 mJ (C) 10 mJ (D) 20 mJ. Answer: (C), half of $CV^2 = 20$ mJ is lost.
+```remember
+- Current = $C$ × slope of the voltage; voltage change = area of the current ÷ $C$.
+- Triangle voltage ⇒ square current; falling voltage ⇒ negative current.
+- Ideal source on ideal C: instant charging by an impulse of current.
+- Source energy $CV^2$, stored $\tfrac12CV^2$, lost $\tfrac12CV^2$ (any $R$).
+- In charge sharing, conserve **charge**, never energy.
+```
+
+```watchout
+- Do not add voltage ratings of series capacitors; use the common charge.
+- Do not forget $v(0)$ in the integral form.
+- Series capacitors combine like parallel resistors, and parallel like series.
+```
+
+**Typical GATE-style question:** *A 2 µF capacitor is charged to 100 V from a DC source through a resistor. The energy lost in the resistor is (A) 0 (B) 5 mJ (C) 10 mJ (D) 20 mJ.* The source gives $CV^2 = 2\times10^{-6}\times10^4 = 20$ mJ; the capacitor keeps half, 10 mJ; the other half is lost. **Answer: (C).**

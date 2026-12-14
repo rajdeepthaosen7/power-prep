@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" viewBox="0 0 720 255">
+<text x="120.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Practical voltage source</text>
+<polyline points="40.0,92.0 40.0,60.0 90.0,60.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="90.0,60.0 95.0,66.0 100.0,54.0 105.0,66.0 110.0,54.0 115.0,66.0 120.0,54.0 125.0,66.0 130.0,54.0 135.0,66.0 140.0,54.0 145.0,66.0 150.0,60.0" fill="none" stroke="#d9822b" stroke-width="1.6" stroke-linejoin="round"/><polyline points="150.0,60.0 200.0,60.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="40.0,128.0 40.0,160.0 200.0,160.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="40.0" cy="110.0" r="18.0" stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<text x="40.0" y="101.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">+</text>
+<text x="40.0" y="119.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="16.0" y="110.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">E</text>
+<text x="120.0" y="44.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">r</text>
+<circle cx="200.0" cy="60.0" r="3.5" stroke="currentColor" stroke-width="1.6" fill="none"/><circle cx="200.0" cy="160.0" r="3.5" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="212.0" y="60.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">a</text><text x="212.0" y="160.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">b</text>
+<text x="120.0" y="186.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">V = E − I r</text>
+<text x="370.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Practical current source</text>
+<polyline points="300.0,92.0 300.0,60.0 440.0,60.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="300.0,128.0 300.0,160.0 440.0,160.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="360.0,60.0 360.0,85.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="360.0,85.0 366.0,89.2 354.0,93.3 366.0,97.5 354.0,101.7 366.0,105.8 354.0,110.0 366.0,114.2 354.0,118.3 366.0,122.5 354.0,126.7 366.0,130.8 360.0,135.0" fill="none" stroke="#d9822b" stroke-width="1.6" stroke-linejoin="round"/><polyline points="360.0,135.0 360.0,160.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="300.0" cy="110.0" r="18.0" stroke="#e5484d" stroke-width="1.6" fill="none"/>
+<line x1="300.0" y1="120.8" x2="300.0" y2="106.2" stroke="#e5484d" stroke-width="1.8"/><polygon points="300.0,99.2 303.1,106.2 296.9,106.2" fill="#e5484d"/>
+<text x="276.0" y="110.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#e5484d">Is</text>
+<text x="372.0" y="110.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#d9822b">r</text>
+<circle cx="440.0" cy="60.0" r="3.5" stroke="currentColor" stroke-width="1.6" fill="none"/><circle cx="440.0" cy="160.0" r="3.5" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="452.0" y="60.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">a</text><text x="452.0" y="160.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">b</text>
+<text x="370.0" y="186.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">I = Is − V / r</text>
+<line x1="510.0" y1="170.0" x2="690.0" y2="170.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="692.0,170.0 686.0,167.0 686.0,173.0" fill="currentColor"/>
+<line x1="510.0" y1="170.0" x2="510.0" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="510.0,30.0 507.0,36.0 513.0,36.0" fill="currentColor"/>
+<text x="690.0" y="200.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">I</text>
+<text x="516.0" y="32.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">V</text>
+<polyline points="510.0,66.0 646.0,170.0" fill="none" stroke="#8e4ec6" stroke-width="2.6" stroke-linejoin="round"/>
+<line x1="507.0" y1="66.0" x2="513.0" y2="66.0" stroke="currentColor" stroke-width="1.2"/><text x="504.0" y="66.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">Voc</text><line x1="646.0" y1="167.0" x2="646.0" y2="173.0" stroke="currentColor" stroke-width="1.2"/><text x="646.0" y="184.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Isc</text>
+<text x="588.2" y="107.6" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">one line</text>
+<text x="250.0" y="225.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">Same open-circuit voltage (E = Is r) and same short-circuit current (E / r = Is):</text>
+<text x="250.0" y="240.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">the two boxes are the same to anything joined at a–b.</text>
+</svg>

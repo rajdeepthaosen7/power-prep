@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 270">
+<text x="330.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Why power = v × i</text>
+<polyline points="60.0,50.0 100.0,50.0 470.0,170.0 600.0,170.0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<text x="80.0" y="36.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">+ end (high)</text>
+<text x="560.0" y="188.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">− end (low)</text>
+<circle cx="137.0" cy="51.0" r="9.0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.18"/>
+<text x="137.0" y="51.0" font-size="9" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">1C</text>
+<circle cx="211.0" cy="75.0" r="9.0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.18"/>
+<text x="211.0" y="75.0" font-size="9" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">1C</text>
+<circle cx="285.0" cy="99.0" r="9.0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.18"/>
+<text x="285.0" y="99.0" font-size="9" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">1C</text>
+<circle cx="359.0" cy="123.0" r="9.0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.18"/>
+<text x="359.0" y="123.0" font-size="9" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">1C</text>
+<circle cx="433.0" cy="147.0" r="9.0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.18"/>
+<text x="433.0" y="147.0" font-size="9" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">1C</text>
+<line x1="610.0" y1="50.0" x2="610.0" y2="161.0" stroke="#2f6bff" stroke-width="1.6"/><polygon points="610.0,170.0 606.0,161.0 614.0,161.0" fill="#2f6bff"/><line x1="610.0" y1="170.0" x2="610.0" y2="59.0" stroke="#2f6bff" stroke-width="1.6"/><polygon points="610.0,50.0 614.0,59.0 606.0,59.0" fill="#2f6bff"/>
+<text x="618.0" y="110.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">v volts</text>
+<text x="330.0" y="218.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">each coulomb that goes down the 'hill' gives up v joules (that is what 1 V means: 1 J per C)</text>
+<text x="330.0" y="235.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">i coulombs go down every second</text>
+<text x="330.0" y="252.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">so the energy given up per second = v × i joules per second = v × i watts</text>
+</svg>

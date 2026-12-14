@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 440">
+<text x="345.0" y="14.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Two ideal sources that demand different things cannot meet</text>
+<polyline points="50.0,82.0 50.0,50.0 170.0,50.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="170.0,50.0 170.0,82.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="170.0,118.0 170.0,150.0 50.0,150.0 50.0,118.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="50.0" cy="100.0" r="17.0" stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<text x="50.0" y="91.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">+</text>
+<text x="50.0" y="108.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="27.0" y="100.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">10 V</text>
+<circle cx="170.0" cy="100.0" r="17.0" stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<text x="170.0" y="91.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">+</text>
+<text x="170.0" y="108.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="193.0" y="100.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">5 V</text>
+<text x="110.0" y="172.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">NOT allowed</text>
+<text x="110.0" y="190.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">10 V and 5 V side by side:</text>
+<text x="110.0" y="205.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">one voltage, two demands</text>
+<polyline points="280.0,82.0 280.0,50.0 400.0,50.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="400.0,50.0 400.0,82.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="400.0,118.0 400.0,150.0 280.0,150.0 280.0,118.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="280.0" cy="100.0" r="17.0" stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<text x="280.0" y="91.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">+</text>
+<text x="280.0" y="108.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="257.0" y="100.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">10 V</text>
+<polyline points="400.0,82.0 400.0,118.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="340.0" y="172.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">NOT allowed</text>
+<text x="340.0" y="190.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">the short demands v = 0,</text>
+<text x="340.0" y="205.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">the source demands 10 V</text>
+<polyline points="510.0,82.0 510.0,50.0 630.0,50.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="630.0,50.0 630.0,82.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="630.0,118.0 630.0,150.0 510.0,150.0 510.0,118.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="510.0" cy="100.0" r="17.0" stroke="#e5484d" stroke-width="1.6" fill="none"/>
+<line x1="510.0" y1="110.2" x2="510.0" y2="96.8" stroke="#e5484d" stroke-width="1.8"/><polygon points="510.0,89.8 513.1,96.8 506.9,96.8" fill="#e5484d"/>
+<text x="487.0" y="100.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#e5484d">2 A</text>
+<circle cx="630.0" cy="100.0" r="17.0" stroke="#e5484d" stroke-width="1.6" fill="none"/>
+<line x1="630.0" y1="89.8" x2="630.0" y2="103.2" stroke="#e5484d" stroke-width="1.8"/><polygon points="630.0,110.2 626.9,103.2 633.1,103.2" fill="#e5484d"/>
+<text x="653.0" y="100.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">3 A</text>
+<text x="570.0" y="172.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">NOT allowed</text>
+<text x="570.0" y="190.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">one loop, so one current:</text>
+<text x="570.0" y="205.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">2 A and 3 A cannot both flow</text>
+<polyline points="50.0,292.0 50.0,260.0 170.0,260.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="170.0,260.0 170.0,292.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="170.0,328.0 170.0,360.0 50.0,360.0 50.0,328.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="50.0" cy="310.0" r="17.0" stroke="#e5484d" stroke-width="1.6" fill="none"/>
+<line x1="50.0" y1="320.2" x2="50.0" y2="306.8" stroke="#e5484d" stroke-width="1.8"/><polygon points="50.0,299.8 53.1,306.8 46.9,306.8" fill="#e5484d"/>
+<text x="27.0" y="310.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#e5484d">2 A</text>
+<circle cx="170.0" cy="292.0" r="3.0" stroke="currentColor" stroke-width="1.6" fill="none"/><circle cx="170.0" cy="328.0" r="3.0" stroke="currentColor" stroke-width="1.6" fill="none"/><text x="180.0" y="310.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">open</text>
+<text x="110.0" y="382.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">NOT allowed</text>
+<text x="110.0" y="400.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">the open end demands i = 0,</text>
+<text x="110.0" y="415.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">the source demands 2 A</text>
+<polyline points="280.0,292.0 280.0,260.0 400.0,260.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="400.0,260.0 400.0,292.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="400.0,328.0 400.0,360.0 280.0,360.0 280.0,328.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="280.0" cy="310.0" r="17.0" stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<text x="280.0" y="301.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">+</text>
+<text x="280.0" y="318.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="257.0" y="310.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">10 V</text>
+<circle cx="400.0" cy="310.0" r="17.0" stroke="#e5484d" stroke-width="1.6" fill="none"/>
+<line x1="400.0" y1="299.8" x2="400.0" y2="313.2" stroke="#e5484d" stroke-width="1.8"/><polygon points="400.0,320.2 396.9,313.2 403.1,313.2" fill="#e5484d"/>
+<text x="423.0" y="310.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">2 A</text>
+<text x="340.0" y="382.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">allowed</text>
+<text x="340.0" y="400.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">V source fixes v, I source fixes i:</text>
+<text x="340.0" y="415.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">no clash</text>
+<polyline points="510.0,292.0 510.0,260.0 552.0,260.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="588.0,260.0 630.0,260.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="570.0" cy="260.0" r="17.0" stroke="#e5484d" stroke-width="1.6" fill="none"/>
+<line x1="559.8" y1="260.0" x2="573.2" y2="260.0" stroke="#e5484d" stroke-width="1.8"/><polygon points="580.2,260.0 573.2,263.1 573.2,256.9" fill="#e5484d"/>
+<polyline points="630.0,260.0 630.0,292.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><polyline points="630.0,328.0 630.0,360.0 510.0,360.0 510.0,328.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="510.0" cy="310.0" r="17.0" stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<text x="510.0" y="301.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">+</text>
+<text x="510.0" y="318.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="487.0" y="310.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">10 V</text>
+<polyline points="630.0,292.0 636.0,295.0 624.0,298.0 636.0,301.0 624.0,304.0 636.0,307.0 624.0,310.0 636.0,313.0 624.0,316.0 636.0,319.0 624.0,322.0 636.0,325.0 630.0,328.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="570.0" y="382.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">allowed</text>
+<text x="570.0" y="400.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">V source, I source, R in series:</text>
+<text x="570.0" y="415.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">the I source fixes the loop current</text>
+<text x="570.0" y="236.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">2 A</text>
+</svg>

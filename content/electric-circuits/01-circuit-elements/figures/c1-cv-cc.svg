@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" viewBox="0 0 740 290">
+<text x="170.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">r much smaller than the load</text>
+<line x1="50.0" y1="200.0" x2="310.0" y2="200.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="312.0,200.0 306.0,197.0 306.0,203.0" fill="currentColor"/>
+<line x1="50.0" y1="200.0" x2="50.0" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="50.0,30.0 47.0,36.0 53.0,36.0" fill="currentColor"/>
+<text x="310.0" y="230.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">I (A)</text>
+<text x="56.0" y="32.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">V (V)</text>
+<polyline points="50.0,66.7 300.0,74.7" fill="none" stroke="#2f6bff" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="50.0,200.0 241.7,46.7" fill="none" stroke="#8a8f98" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="50.0,200.0 145.8,46.7" fill="none" stroke="#8a8f98" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="210.3" cy="71.8" r="4.5" fill="#8e4ec6"/><circle cx="131.7" cy="69.3" r="4.5" fill="#8e4ec6"/>
+<line x1="47.0" y1="66.7" x2="53.0" y2="66.7" stroke="currentColor" stroke-width="1.2"/><text x="44.0" y="66.7" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">10</text>
+<text x="149.8" y="46.7" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">RL = 10 Ω</text>
+<text x="245.7" y="46.7" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">RL = 5 Ω</text>
+<text x="175.0" y="106.7" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">source: 10 V, r = 0.2 Ω</text>
+<text x="175.0" y="240.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">Halving the load doubles I,</text>
+<text x="175.0" y="255.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">but V stays near 10 V:</text>
+<text x="175.0" y="270.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">a CONSTANT-VOLTAGE source</text>
+<text x="525.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">r much larger than the load</text>
+<line x1="410.0" y1="200.0" x2="670.0" y2="200.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="672.0,200.0 666.0,197.0 666.0,203.0" fill="currentColor"/>
+<line x1="410.0" y1="200.0" x2="410.0" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="410.0,30.0 407.0,36.0 413.0,36.0" fill="currentColor"/>
+<text x="670.0" y="230.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">I (A)</text>
+<text x="416.0" y="32.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">V (V)</text>
+<polyline points="410.0,54.5 618.3,200.0" fill="none" stroke="#e5484d" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="410.0,200.0 660.0,182.5" fill="none" stroke="#8a8f98" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="410.0,200.0 660.0,191.3" fill="none" stroke="#8a8f98" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="608.4" cy="193.1" r="4.5" fill="#8e4ec6"/><circle cx="599.4" cy="186.8" r="4.5" fill="#8e4ec6"/>
+<line x1="407.0" y1="54.5" x2="413.0" y2="54.5" stroke="currentColor" stroke-width="1.2"/><text x="404.0" y="54.5" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">20</text><line x1="618.3" y1="197.0" x2="618.3" y2="203.0" stroke="currentColor" stroke-width="1.2"/><text x="618.3" y="214.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<text x="436.0" y="149.1" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">grey lines: loads</text>
+<text x="436.0" y="164.1" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">RL = 1 Ω (upper)</text>
+<text x="436.0" y="179.1" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">and 0.5 Ω (lower)</text>
+<text x="488.1" y="83.6" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">source: 20 V, r = 10 Ω</text>
+<text x="535.0" y="240.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">Doubling the load changes I</text>
+<text x="535.0" y="255.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">only from 1.90 A to 1.82 A:</text>
+<text x="535.0" y="270.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">a CONSTANT-CURRENT source</text>
+</svg>

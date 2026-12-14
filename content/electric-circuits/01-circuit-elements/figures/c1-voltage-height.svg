@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 288">
+<text x="340.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Voltage is a difference in 'height' (potential) between two points</text>
+<line x1="70.0" y1="228.0" x2="70.0" y2="43.2" stroke="#8a8f98" stroke-width="1.2"/>
+<line x1="67.0" y1="228.0" x2="73.0" y2="228.0" stroke="#8a8f98" stroke-width="1"/>
+<text x="62.0" y="228.0" font-size="10" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">-3 V</text>
+<line x1="67.0" y1="206.0" x2="73.0" y2="206.0" stroke="#8a8f98" stroke-width="1"/>
+<text x="62.0" y="206.0" font-size="10" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">-2 V</text>
+<line x1="67.0" y1="184.0" x2="73.0" y2="184.0" stroke="#8a8f98" stroke-width="1"/>
+<text x="62.0" y="184.0" font-size="10" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">-1 V</text>
+<line x1="67.0" y1="162.0" x2="73.0" y2="162.0" stroke="#8a8f98" stroke-width="1"/>
+<text x="62.0" y="162.0" font-size="10" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">0 V</text>
+<line x1="67.0" y1="140.0" x2="73.0" y2="140.0" stroke="#8a8f98" stroke-width="1"/>
+<text x="62.0" y="140.0" font-size="10" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">+1 V</text>
+<line x1="67.0" y1="118.0" x2="73.0" y2="118.0" stroke="#8a8f98" stroke-width="1"/>
+<text x="62.0" y="118.0" font-size="10" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">+2 V</text>
+<line x1="67.0" y1="96.0" x2="73.0" y2="96.0" stroke="#8a8f98" stroke-width="1"/>
+<text x="62.0" y="96.0" font-size="10" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">+3 V</text>
+<line x1="67.0" y1="74.0" x2="73.0" y2="74.0" stroke="#8a8f98" stroke-width="1"/>
+<text x="62.0" y="74.0" font-size="10" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">+4 V</text>
+<line x1="67.0" y1="52.0" x2="73.0" y2="52.0" stroke="#8a8f98" stroke-width="1"/>
+<text x="62.0" y="52.0" font-size="10" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">+5 V</text>
+<line x1="108.0" y1="52.0" x2="152.0" y2="52.0" stroke="#e5484d" stroke-width="3"/>
+<text x="130.0" y="40.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">a: +5 V</text>
+<line x1="178.0" y1="96.0" x2="222.0" y2="96.0" stroke="#d9822b" stroke-width="3"/>
+<text x="200.0" y="84.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">c: +3 V</text>
+<line x1="248.0" y1="162.0" x2="292.0" y2="162.0" stroke="#2f6bff" stroke-width="3"/>
+<text x="270.0" y="150.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">b: 0 V (ground)</text>
+<line x1="70.0" y1="162.0" x2="310.0" y2="162.0" stroke="#1f9d55" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="170.0" y="254.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">ground at b</text>
+<line x1="410.0" y1="228.0" x2="410.0" y2="43.2" stroke="#8a8f98" stroke-width="1.2"/>
+<line x1="407.0" y1="228.0" x2="413.0" y2="228.0" stroke="#8a8f98" stroke-width="1"/>
+<text x="402.0" y="228.0" font-size="10" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">-3 V</text>
+<line x1="407.0" y1="206.0" x2="413.0" y2="206.0" stroke="#8a8f98" stroke-width="1"/>
+<text x="402.0" y="206.0" font-size="10" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">-2 V</text>
+<line x1="407.0" y1="184.0" x2="413.0" y2="184.0" stroke="#8a8f98" stroke-width="1"/>
+<text x="402.0" y="184.0" font-size="10" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">-1 V</text>
+<line x1="407.0" y1="162.0" x2="413.0" y2="162.0" stroke="#8a8f98" stroke-width="1"/>
+<text x="402.0" y="162.0" font-size="10" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">0 V</text>
+<line x1="407.0" y1="140.0" x2="413.0" y2="140.0" stroke="#8a8f98" stroke-width="1"/>
+<text x="402.0" y="140.0" font-size="10" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">+1 V</text>
+<line x1="407.0" y1="118.0" x2="413.0" y2="118.0" stroke="#8a8f98" stroke-width="1"/>
+<text x="402.0" y="118.0" font-size="10" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">+2 V</text>
+<line x1="407.0" y1="96.0" x2="413.0" y2="96.0" stroke="#8a8f98" stroke-width="1"/>
+<text x="402.0" y="96.0" font-size="10" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">+3 V</text>
+<line x1="407.0" y1="74.0" x2="413.0" y2="74.0" stroke="#8a8f98" stroke-width="1"/>
+<text x="402.0" y="74.0" font-size="10" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">+4 V</text>
+<line x1="407.0" y1="52.0" x2="413.0" y2="52.0" stroke="#8a8f98" stroke-width="1"/>
+<text x="402.0" y="52.0" font-size="10" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">+5 V</text>
+<line x1="448.0" y1="118.0" x2="492.0" y2="118.0" stroke="#e5484d" stroke-width="3"/>
+<text x="470.0" y="106.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">a: +2 V</text>
+<line x1="518.0" y1="162.0" x2="562.0" y2="162.0" stroke="#d9822b" stroke-width="3"/>
+<text x="540.0" y="150.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">c: 0 V (ground)</text>
+<line x1="588.0" y1="228.0" x2="632.0" y2="228.0" stroke="#2f6bff" stroke-width="3"/>
+<text x="610.0" y="216.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">b: -3 V</text>
+<line x1="410.0" y1="162.0" x2="650.0" y2="162.0" stroke="#1f9d55" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="510.0" y="254.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">ground at c</text>
+<text x="340.0" y="276.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">Moving the ground moves every number, but a - b is 5 V and a - c is 2 V in both pictures.</text>
+</svg>

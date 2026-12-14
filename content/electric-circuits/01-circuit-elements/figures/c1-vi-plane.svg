@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="710" viewBox="0 0 710 280">
+<line x1="240.0" y1="140.0" x2="420.0" y2="140.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="422.0,140.0 416.0,137.0 416.0,143.0" fill="currentColor"/>
+<line x1="240.0" y1="250.0" x2="240.0" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="240.0,20.0 237.0,26.0 243.0,26.0" fill="currentColor"/>
+<text x="420.0" y="170.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">i</text>
+<text x="246.0" y="22.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">v</text>
+<polyline points="70.0,217.0 410.0,63.0" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="414.2" y="63.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">resistor: v = R i</text>
+<line x1="70.0" y1="140.0" x2="410.0" y2="140.0" stroke="#1f9d55" stroke-width="3.5"/>
+<text x="155.0" y="154.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">short circuit: v = 0</text>
+<line x1="240.0" y1="250.0" x2="240.0" y2="30.0" stroke="#8e4ec6" stroke-width="3.5"/>
+<text x="246.4" y="211.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">open circuit: i = 0</text>
+<line x1="70.0" y1="46.5" x2="410.0" y2="46.5" stroke="#e5484d" stroke-width="2.2" stroke-dasharray="7 4"/>
+<text x="72.1" y="35.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">ideal voltage source: v = Vs</text>
+<line x1="367.5" y1="250.0" x2="367.5" y2="30.0" stroke="#d9822b" stroke-width="2.2" stroke-dasharray="7 4"/>
+<text x="371.8" y="228.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#d9822b">ideal current</text>
+<text x="371.8" y="242.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#d9822b">source: i = Is</text>
+<text x="605.0" y="90.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Each element is ONE rule</text>
+<text x="605.0" y="105.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">between v and i.</text>
+<text x="605.0" y="120.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">On a v-i graph each rule</text>
+<text x="605.0" y="135.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">is a line or a curve.</text>
+<text x="605.0" y="150.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor"></text>
+<text x="605.0" y="165.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">The circuit's job is to find</text>
+<text x="605.0" y="180.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">the one point (v, i) that</text>
+<text x="605.0" y="195.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">obeys every rule at once.</text>
+</svg>

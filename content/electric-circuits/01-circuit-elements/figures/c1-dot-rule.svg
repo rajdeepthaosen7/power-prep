@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" viewBox="0 0 720 200">
+<text x="150.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Dots at the same end</text>
+<polyline points="30.0,60.0 90.0,60.0 90.0,75.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M 90.0 75.0 a 7.5 7.5 0 0 1 0 15.0 a 7.5 7.5 0 0 1 0 15.0 a 7.5 7.5 0 0 1 0 15.0 a 7.5 7.5 0 0 1 0 15.0 " stroke="#d9822b" stroke-width="1.6" fill="none"/><polyline points="90.0,135.0 90.0,150.0 30.0,150.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="270.0,60.0 210.0,60.0 210.0,75.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M 210.0 75 a 7.5 7.5 0 0 0 0 15 a 7.5 7.5 0 0 0 0 15 a 7.5 7.5 0 0 0 0 15 a 7.5 7.5 0 0 0 0 15 " stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<polyline points="210.0,135.0 210.0,150.0 270.0,150.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="106.0" cy="72.0" r="4.5" fill="currentColor"/>
+<circle cx="194.0" cy="72.0" r="4.5" fill="currentColor"/>
+<polygon points="60.5,60.0 49.5,55.0 49.5,65.0" fill="#e5484d"/>
+<text x="55.0" y="46.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">i1 into the dot</text>
+<line x1="124.0" y1="70.0" x2="124.0" y2="140.0" stroke="#8a8f98" stroke-width="3"/><line x1="134.0" y1="70.0" x2="134.0" y2="140.0" stroke="#8a8f98" stroke-width="3"/>
+<text x="270.0" y="76.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">+</text><text x="270.0" y="134.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="285.0" y="105.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">v2 = M di1/dt</text>
+<text x="510.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Dot of coil 2 at the other end</text>
+<polyline points="390.0,60.0 450.0,60.0 450.0,75.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M 450.0 75.0 a 7.5 7.5 0 0 1 0 15.0 a 7.5 7.5 0 0 1 0 15.0 a 7.5 7.5 0 0 1 0 15.0 a 7.5 7.5 0 0 1 0 15.0 " stroke="#d9822b" stroke-width="1.6" fill="none"/><polyline points="450.0,135.0 450.0,150.0 390.0,150.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="630.0,60.0 570.0,60.0 570.0,75.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M 570.0 75 a 7.5 7.5 0 0 0 0 15 a 7.5 7.5 0 0 0 0 15 a 7.5 7.5 0 0 0 0 15 a 7.5 7.5 0 0 0 0 15 " stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<polyline points="570.0,135.0 570.0,150.0 630.0,150.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="466.0" cy="72.0" r="4.5" fill="currentColor"/>
+<circle cx="554.0" cy="138.0" r="4.5" fill="currentColor"/>
+<polygon points="420.5,60.0 409.5,55.0 409.5,65.0" fill="#e5484d"/>
+<text x="415.0" y="46.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">i1 into the dot</text>
+<line x1="484.0" y1="70.0" x2="484.0" y2="140.0" stroke="#8a8f98" stroke-width="3"/><line x1="494.0" y1="70.0" x2="494.0" y2="140.0" stroke="#8a8f98" stroke-width="3"/>
+<text x="630.0" y="76.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text><text x="630.0" y="134.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">+</text>
+<text x="645.0" y="105.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">v2 = M di1/dt</text>
+<text x="350.0" y="185.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="600">Current INTO a dot makes the OTHER coil's dotted end + (while i1 is rising).</text>
+</svg>
