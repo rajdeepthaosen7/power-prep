@@ -52,3 +52,46 @@ Inductor and capacitor are opposites: **L = open at first; C = short at first.**
 - Real purpose: lightning and switching surges travel along lines. A transformer winding looks like an inductor to a surge, and an open breaker is an open end. Either way the voltage **doubles** at that point. That is why insulation is stressed most at the line end, and why **surge arresters are fitted right at the transformer terminals**.
 - APGCL 2023 copied this GATE question word for word, so expect the family: open / short / matched / L / C ends, and "voltage at t = 0 versus after a long time".
 - No calculator needed: it is a 5-second question if you know "L = open at first → 2V".
+
+## 14 Dec 2026: Reflection coefficient of a matched line (Q2719)
+
+**Question** (GATE EE 1998 Q1.4, 1 mark; portal Q2719):
+A transmission line of surge impedance $Z_0 = 300\ \Omega$ is terminated at point P by a load of 300 Ω. The reflection coefficient at P is
+(A) +1 (B) −1 (C) 0 (D) 0.5
+
+**Answer: (C) 0**, unverified (solved by us, no official key for 1998), but certain from the formula.
+
+### 1. Simple picture
+A wave runs down a rope tied to another rope of exactly the same thickness. At the joint nothing changes for the wave,
+so it just carries on; **nothing bounces back**. A reflection happens only where something *changes*
+(a wall, a thinner rope, a loose end). Here the load "looks exactly like more line", so there is no echo.
+
+### 2. Deeper
+- **Surge impedance** $Z_0$ (ohms): the voltage ÷ current ratio a travelling wave keeps on this line (here 300 Ω).
+  It is not a resistor you can touch; it comes from the line's L and C: $Z_0 = \sqrt{L/C}$.
+- **Reflection coefficient** $\Gamma$ (no unit): reflected voltage ÷ arriving voltage at the end.
+  $\Gamma = \dfrac{Z_L - Z_0}{Z_L + Z_0}$, where $Z_L$ is the load at the end.
+- Why the formula looks like this: the end must obey Ohm's law $V/I = Z_L$, but the wave arrives with $V/I = Z_0$.
+  The reflected wave is exactly the "correction" needed. If $Z_L = Z_0$, no correction is needed, so no reflection.
+- Steps: 1. $Z_L - Z_0 = 300 - 300 = 0$. 2. $Z_L + Z_0 = 600$. 3. $\Gamma = 0/600 = 0$.
+- Then the transmitted coefficient $= 1 + \Gamma = 1$: the whole wave goes into the load. This is a **matched** line,
+  and it is the idea behind **surge impedance loading (SIL)**: a line loaded with its own $Z_0$.
+
+### 3. Quick-check table
+| Load at the end | $\Gamma$ | End voltage |
+|---|---|---|
+| Open ($Z_L = \infty$) | +1 | $2V$ |
+| Short ($Z_L = 0$) | −1 | 0 |
+| Matched ($Z_L = Z_0$) | **0** | $V$ |
+| $Z_L = 3Z_0$ | $2Z_0/4Z_0 = +0.5$ | $1.5V$ |
+| $Z_L = Z_0/3$ | $-\tfrac{2}{3}Z_0 \div \tfrac{4}{3}Z_0 = -0.5$ | $0.5V$ |
+
+Sign rule: load **bigger** than $Z_0$, so $\Gamma$ is positive (voltage rises). Load **smaller**, so $\Gamma$ is negative (voltage dips).
+
+### 4. Why the other options are wrong
+- **+1**: open end. **−1**: short end. Both are extremes; a 300 Ω load is neither.
+- **0.5**: would need $Z_L = 3 \times 300 = 900\ \Omega$ (see the table).
+
+### 5. Why it is asked
+A "free mark" one-liner: the examiner checks if you know matched = no reflection. APSC loves this family
+(open / short / matched). No calculator: if the two numbers are equal, the answer is 0. Done in 5 seconds.
