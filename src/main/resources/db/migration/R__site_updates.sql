@@ -377,6 +377,8 @@ INSERT INTO site_update_link(update_key, pos, kind, label, context, href) VALUES
   ('2026-12-14-gs-page', 4, 'pr', 'Site PR #7', '', 'https://github.com/rajdeepthaosen7/power-prep-web/pull/7'),
   ('2026-12-14-gs-static-gk-pyq', 1, 'lesson', 'New lesson: Everyday science, space and environment', 'Paper II: General Studies', '/study/general-studies/c/static-gk?topic=gs-st-everyday-science'),
   ('2026-12-14-gs-static-gk-pyq', 2, 'lesson', 'New lesson: Abbreviations and who''s who', 'Paper II: General Studies', '/study/general-studies/c/static-gk?topic=gs-st-abbrev'),
+  ('2026-12-14-gs-static-gk-pyq', 3, 'pr', 'Content PR #95', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/95'),
+  ('2026-12-14-gs-static-gk-pyq', 4, 'pr', 'Site PR #45', '', 'https://github.com/rajdeepthaosen7/power-prep-web/pull/45'),
   ('2026-12-14-gs-static-gk', 1, 'chapter', 'Ch 7. General knowledge', 'Paper II: General Studies', '/study/general-studies/c/static-gk'),
   ('2026-12-14-gs-static-gk', 2, 'lesson', 'New lesson: Computer basics', 'Paper II: General Studies', '/study/general-studies/c/static-gk?topic=gs-st-computer'),
   ('2026-12-14-gs-static-gk', 3, 'pr', 'Content PR #94', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/94'),

@@ -7,5 +7,5 @@ links:
     label: "New lesson: Everyday science, space and environment"
   - lesson: general-studies/static-gk/gs-st-abbrev
     label: "New lesson: Abbreviations and who's who"
-prs: []
-web_prs: []
+prs: [95]
+web_prs: [45]
