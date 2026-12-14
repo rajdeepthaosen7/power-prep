@@ -1,0 +1,137 @@
+# Chapter mocks (APSC format: 4-option MCQs, +1 / -0.25). The number of questions follows coverage, not a fixed count:
+#   pyq   - every APSC exam question of this chapter in the portal.
+#   fresh - only our own questions (practice file), at least one for every idea of the chapter.
+#   mix   - one 25-question block like the APSC paper's aptitude-and-reasoning part: exam questions and ours, all topics.
+- code: gs-reasoning-mock-pyq
+  title: 'Reasoning: APSC questions'
+  variant: PYQ
+  description: All 32 APSC 2023 GS questions of this chapter in the portal, asked the APSC way.
+  questions:
+  - aegcl-gs-2023-6
+  - aegcl-gs-2023-8
+  - aegcl-gs-2023-9
+  - aegcl-gs-2023-10
+  - aegcl-gs-2023-11
+  - aegcl-gs-2023-12
+  - aegcl-gs-2023-13
+  - aegcl-gs-2023-14
+  - aegcl-gs-2023-16
+  - aegcl-gs-2023-17
+  - aegcl-gs-2023-19
+  - aegcl-gs-2023-20
+  - aegcl-gs-2023-21
+  - aegcl-gs-2023-22
+  - aegcl-gs-2023-23
+  - aegcl-gs-2023-24
+  - aegcl-gs-2023-25
+  - apgcl-gs-2023-31
+  - apgcl-gs-2023-33
+  - apgcl-gs-2023-34
+  - apgcl-gs-2023-35
+  - apgcl-gs-2023-36
+  - apgcl-gs-2023-37
+  - apgcl-gs-2023-38
+  - apgcl-gs-2023-39
+  - apgcl-gs-2023-40
+  - apgcl-gs-2023-41
+  - apgcl-gs-2023-42
+  - apgcl-gs-2023-44
+  - apgcl-gs-2023-45
+  - apgcl-gs-2023-47
+  - apgcl-gs-2023-48
+- code: gs-reasoning-mock-fresh
+  title: 'Reasoning: practice set'
+  variant: FRESH
+  description: 'Our 61 questions: every idea of the chapter at least once, each with a short explanation.'
+  questions:
+  - gsr-p-002
+  - gsr-p-053
+  - gsr-p-035
+  - gsr-p-045
+  - gsr-p-001
+  - gsr-p-054
+  - gsr-p-010
+  - gsr-p-050
+  - gsr-p-047
+  - gsr-p-006
+  - gsr-p-034
+  - gsr-p-030
+  - gsr-p-023
+  - gsr-p-012
+  - gsr-p-027
+  - gsr-p-060
+  - gsr-p-024
+  - gsr-p-005
+  - gsr-p-008
+  - gsr-p-019
+  - gsr-p-025
+  - gsr-p-018
+  - gsr-p-003
+  - gsr-p-061
+  - gsr-p-037
+  - gsr-p-009
+  - gsr-p-022
+  - gsr-p-044
+  - gsr-p-039
+  - gsr-p-036
+  - gsr-p-020
+  - gsr-p-031
+  - gsr-p-026
+  - gsr-p-007
+  - gsr-p-014
+  - gsr-p-028
+  - gsr-p-040
+  - gsr-p-013
+  - gsr-p-049
+  - gsr-p-033
+  - gsr-p-021
+  - gsr-p-048
+  - gsr-p-042
+  - gsr-p-029
+  - gsr-p-046
+  - gsr-p-055
+  - gsr-p-017
+  - gsr-p-015
+  - gsr-p-043
+  - gsr-p-059
+  - gsr-p-004
+  - gsr-p-056
+  - gsr-p-057
+  - gsr-p-032
+  - gsr-p-038
+  - gsr-p-052
+  - gsr-p-011
+  - gsr-p-051
+  - gsr-p-058
+  - gsr-p-041
+  - gsr-p-016
+- code: gs-reasoning-mock-mix
+  title: 'Reasoning: mixed, 25 questions'
+  variant: MIX
+  description: 'One 25-question block, the size of this part in the APSC paper: 12 exam questions and 13 of ours, every topic of the chapter, at APSC pace.'
+  questions:
+  - apgcl-gs-2023-44
+  - aegcl-gs-2023-13
+  - aegcl-gs-2023-21
+  - gsr-p-001
+  - aegcl-gs-2023-16
+  - apgcl-gs-2023-38
+  - gsr-p-034
+  - apgcl-gs-2023-47
+  - aegcl-gs-2023-25
+  - apgcl-gs-2023-34
+  - gsr-p-004
+  - gsr-p-049
+  - aegcl-gs-2023-11
+  - aegcl-gs-2023-6
+  - aegcl-gs-2023-24
+  - apgcl-gs-2023-35
+  - gsr-p-059
+  - gsr-p-060
+  - gsr-p-039
+  - gsr-p-037
+  - gsr-p-009
+  - gsr-p-025
+  - gsr-p-052
+  - gsr-p-041
+  - gsr-p-006

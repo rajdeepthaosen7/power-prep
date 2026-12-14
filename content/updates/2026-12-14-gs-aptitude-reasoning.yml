@@ -1,0 +1,12 @@
+title: GS aptitude and reasoning filled in, with practice and mocks
+lines:
+  - Numerical aptitude now has four full lessons that show why every shortcut works, including new ones on time and work, interest, clocks, calendars and areas.
+  - Reasoning has a new lesson on statement and conclusion, assumptions, syllogisms and verbal deduction, as the 2026 APGCL syllabus lists them.
+  - 126 new practice questions with explanations, and three tests per chapter (APSC questions, practice set, and a 25-question mixed block like the real paper).
+links:
+  - chapter: general-studies/aptitude-arithmetic
+  - chapter: general-studies/reasoning
+  - lesson: general-studies/reasoning/gs-re-logic
+    label: "New lesson: Statements and syllogisms"
+prs: [90]
+web_prs: [41]
