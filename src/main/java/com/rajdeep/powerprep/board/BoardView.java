@@ -1,0 +1,66 @@
+package com.rajdeep.powerprep.board;
+
+import com.rajdeep.powerprep.ref.ItemRef;
+import java.math.BigDecimal;
+import java.time.Instant;
+import java.time.LocalDate;
+import java.util.List;
+import java.util.Map;
+
+/** What the board API returns. Cards are named by their per-user number (#12), never by database id. */
+public final class BoardView {
+    private BoardView() {}
+
+    /** GET /api/board: everything the Board and List views need. week = this week's Monday (India time). */
+    public record Board(LocalDate today, LocalDate week, List<Card> cards, List<Label> labels, List<Milestone> milestones) {}
+
+    /**
+     * One card in a column or a list row. kind: CHAPTER (a chapter's own card, moves by itself), MOCK (a "take this
+     * mock" card, moves to Done when the mock is finished) or null (your own card). blockedBy: numbers of open cards
+     * that block this one.
+     */
+    public record Card(int num, String title, String state, String priority, int weight, LocalDate iteration,
+                       int carriedOver, String milestone, LocalDate dueDate, String itemCode, String kind,
+                       List<Long> labelIds, List<Integer> blockedBy, int comments, Instant doneAt, Instant updatedAt) {}
+
+    public record Label(long id, String name, String color, int openCards) {}
+
+    /** daysLeft is negative after the exam. */
+    public record Milestone(long id, String code, String title, LocalDate dueDate, long daysLeft, boolean closed,
+                            int cards, int doneCards, int weight, int doneWeight) {}
+
+    /** GET /api/board/cards/{num}. refs: every #12, C14, ~label and %milestone written in the body and comments. */
+    public record CardDetail(Card card, String body, ItemRef item, List<LinkedCard> blocks, List<LinkedCard> blockedBy,
+                             List<LinkedCard> related, List<Comment> comments, List<Event> history,
+                             List<Mention> mentionedIn, Map<String, RefInfo> refs) {}
+
+    public record LinkedCard(int num, String title, String state) {}
+
+    public record Comment(long id, String body, Instant createdAt, Instant editedAt) {}
+
+    /** One history line. auto = the site did it by itself (studied, Mixed mock, carried over). */
+    public record Event(Instant at, String kind, String from, String to, boolean auto, String note) {}
+
+    /** A card that mentions this card or item; commentId null when it is in the card's own text. */
+    public record Mention(int num, String title, String state, Long commentId, Instant at) {}
+
+    /**
+     * What a reference in the text points to, for drawing it as a link. kind: CARD, ITEM, LABEL, MILESTONE.
+     * found = false when it names nothing (the text is then shown as written).
+     */
+    public record RefInfo(String kind, boolean found, String title, String state, ItemRef item) {}
+
+    /** GET /api/board/iterations: one row per week, oldest first. planned counts cards carried out of the week too. */
+    public record Week(LocalDate week, int plannedCards, int plannedWeight, int doneCards, int doneWeight,
+                       int carriedOut, boolean current) {}
+
+    /**
+     * GET /api/board/milestones/{code}: progress toward one exam. pace = weight done per week over the last 28 days
+     * (whole board); onTrack = the weight left fits in the weeks left at that pace (null until something is done).
+     * burndown: weight left on the day the first card was made, each Monday after it, today and the exam day, with
+     * the ideal straight line to zero (days after today only have the ideal line).
+     */
+    public record MilestoneReport(Milestone milestone, BigDecimal pace, Boolean onTrack, List<BurnPoint> burndown) {}
+
+    public record BurnPoint(LocalDate day, Integer left, BigDecimal ideal) {}
+}
