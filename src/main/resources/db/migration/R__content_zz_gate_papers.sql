@@ -681,6 +681,134 @@ question uses.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'reactive power $Q$ and phase angle $\delta$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   tid := NULL; subj := NULL; qid := NULL;
+  SELECT id INTO qid FROM question WHERE content_key = 'gate1992-q3.2';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-1992', '3.2')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'em8-regulation' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1992-q3.2: unknown topic em8-regulation'; END IF;
+  IF qid IS NULL THEN
+    IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1992-q3.2: no skeleton row, give a topic'; END IF;
+    INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'The figure depicts the load characteristics of an isolated three-phase alternator, running at constant speed. Match the following sets of operating...', 'The figure depicts the load characteristics of an isolated three-phase alternator, running at constant speed.
+Match the following sets of operating conditions with the given characteristics. Disregard the effects of
+saliency, saturation and stator resistance.
+
+![Per-unit terminal or excitation voltage against per-unit stator current. All four curves start at 1: P is a straight line rising; Q rises to a peak and bends back down; R dips below 1 and then rises; S is a straight line falling to zero a little beyond 1.0 pu current](fig:q-gate1992-q3_2)
+
+(a) Constant excitation and non-zero leading power-factor
+(b) Constant excitation and zero power-factor, leading
+(c) Constant terminal voltage and zero power-factor, leading
+(d) Constant terminal voltage and non-zero leading power-factor
+', '**Idea used:** with resistance neglected, $\vec E = \vec V + jX_s\vec I$. A leading current makes the $jX_s I$
+drop push $V$ above $E$ (or lets $E$ be smaller than $V$).
+
+1. (b) Constant $E$, zero pf leading: $jX_s I$ is exactly in line with $V$, so $V = E + X_s I$. $V$ rises in a
+   straight line: curve **P**.
+2. (c) Constant $V$, zero pf leading: $E = V - X_s I$. The excitation falls in a straight line and reaches zero
+   at $I = V/X_s$: curve **S**.
+3. (a) Constant $E$, non-zero leading pf: $V$ first rises, but only part of $X_s I$ is in line with $V$; as the
+   current grows the other part takes over and $V$ falls again: curve **Q**.
+4. (d) Constant $V$, non-zero leading pf: the excitation first falls below 1 and then has to rise again as the
+   in-phase part of the drop grows: curve **R**.
+
+**Answer: (A).**
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1992-q3.2', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The figure depicts the load characteristics of an isolated three-phase alternator, running at constant speed. Match the following sets of operating...'), stem_md = 'The figure depicts the load characteristics of an isolated three-phase alternator, running at constant speed.
+Match the following sets of operating conditions with the given characteristics. Disregard the effects of
+saliency, saturation and stator resistance.
+
+![Per-unit terminal or excitation voltage against per-unit stator current. All four curves start at 1: P is a straight line rising; Q rises to a peak and bends back down; R dips below 1 and then rises; S is a straight line falling to zero a little beyond 1.0 pu current](fig:q-gate1992-q3_2)
+
+(a) Constant excitation and non-zero leading power-factor
+(b) Constant excitation and zero power-factor, leading
+(c) Constant terminal voltage and zero power-factor, leading
+(d) Constant terminal voltage and non-zero leading power-factor
+', solution_md = '**Idea used:** with resistance neglected, $\vec E = \vec V + jX_s\vec I$. A leading current makes the $jX_s I$
+drop push $V$ above $E$ (or lets $E$ be smaller than $V$).
+
+1. (b) Constant $E$, zero pf leading: $jX_s I$ is exactly in line with $V$, so $V = E + X_s I$. $V$ rises in a
+   straight line: curve **P**.
+2. (c) Constant $V$, zero pf leading: $E = V - X_s I$. The excitation falls in a straight line and reaches zero
+   at $I = V/X_s$: curve **S**.
+3. (a) Constant $E$, non-zero leading pf: $V$ first rises, but only part of $X_s I$ is in line with $V$; as the
+   current grows the other part takes over and $V$ falls again: curve **Q**.
+4. (d) Constant $V$, non-zero leading pf: the excitation first falls below 1 and then has to rise again as the
+   in-phase part of the drop grows: curve **R**.
+
+**Answer: (A).**
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1992-q3.2', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1992'), '3.2', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'a-Q, b-P, c-S, d-R', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'a-P, b-Q, c-R, d-S', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'a-Q, b-P, c-R, d-S', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'a-R, b-S, c-Q, d-P', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  tid := NULL; subj := NULL; qid := NULL;
+  SELECT id INTO qid FROM question WHERE content_key = 'gate1992-q3.3';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-1992', '3.3')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ps15-basics' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1992-q3.3: unknown topic ps15-basics'; END IF;
+  IF qid IS NULL THEN
+    IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1992-q3.3: no skeleton row, give a topic'; END IF;
+    INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'Match the following. | Equipment | Function | |---|---| | (a) Circuit breaker | (P) Voltage control | | (b) Lightning arrester | (Q) Power control | | (c)...', 'Match the following.
+
+| Equipment | Function |
+|---|---|
+| (a) Circuit breaker | (P) Voltage control |
+| (b) Lightning arrester | (Q) Power control |
+| (c) Governor | (R) Over voltage protection |
+| (d) Exciter | (S) Over current protection |
+', '**Idea used:** each piece of equipment looks after one quantity.
+
+1. A circuit breaker opens the circuit on a fault, which shows up as over current: **S**.
+2. A lightning arrester sends surge voltages to earth: over voltage protection, **R**.
+3. A governor sets the steam, water or fuel input to the prime mover, so it controls real power (and frequency):
+   **Q**.
+4. An exciter sets the field current, so it controls the generated voltage (and reactive power): **P**.
+
+**Answer: (A).**
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1992-q3.3', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Match the following. | Equipment | Function | |---|---| | (a) Circuit breaker | (P) Voltage control | | (b) Lightning arrester | (Q) Power control | | (c)...'), stem_md = 'Match the following.
+
+| Equipment | Function |
+|---|---|
+| (a) Circuit breaker | (P) Voltage control |
+| (b) Lightning arrester | (Q) Power control |
+| (c) Governor | (R) Over voltage protection |
+| (d) Exciter | (S) Over current protection |
+', solution_md = '**Idea used:** each piece of equipment looks after one quantity.
+
+1. A circuit breaker opens the circuit on a fault, which shows up as over current: **S**.
+2. A lightning arrester sends surge voltages to earth: over voltage protection, **R**.
+3. A governor sets the steam, water or fuel input to the prime mover, so it controls real power (and frequency):
+   **Q**.
+4. An exciter sets the field current, so it controls the generated voltage (and reactive power): **P**.
+
+**Answer: (A).**
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1992-q3.3', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1992'), '3.3', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'a-S, b-R, c-Q, d-P', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'a-R, b-S, c-P, d-Q', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'a-S, b-R, c-P, d-Q', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'a-Q, b-P, c-S, d-R', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate1993-q6.1';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id

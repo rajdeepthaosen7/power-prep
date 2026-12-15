@@ -71,15 +71,13 @@ INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '1.13', 1, 
 INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '1.16', 1, 'TWO_ANSWERS', 'Two options (integral and point form of Gauss''s law) are both correct.' FROM source WHERE code = 'GATE-1992';
 INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '1.21', 1, 'TWO_ANSWERS', 'Options B and C state the same condition.' FROM source WHERE code = 'GATE-1992';
 INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '1.25', 1, 'FIGURE', 'The figure, transfer function or numbers are hidden by the watermark in our scan.' FROM source WHERE code = 'GATE-1992';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '2.1', 1, 'NOT_IN_COPY', 'Short-answer part Q2 of our 1992 copy: not loaded yet.' FROM source WHERE code = 'GATE-1992';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '2.2', 1, 'NOT_IN_COPY', 'Short-answer part Q2 of our 1992 copy: not loaded yet.' FROM source WHERE code = 'GATE-1992';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '2.4', 1, 'NOT_IN_COPY', 'Short-answer part Q2 of our 1992 copy: not loaded yet.' FROM source WHERE code = 'GATE-1992';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '2.6', 1, 'NOT_IN_COPY', 'Short-answer part Q2 of our 1992 copy: not loaded yet.' FROM source WHERE code = 'GATE-1992';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '2.7', 1, 'NOT_IN_COPY', 'Short-answer part Q2 of our 1992 copy: not loaded yet.' FROM source WHERE code = 'GATE-1992';
+INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '2.1', 1, 'FIGURE', 'Our copy is a low-resolution scan: the figure is too faint or hidden by the watermark to copy.' FROM source WHERE code = 'GATE-1992';
+INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '2.2', 1, 'FIGURE', 'Our copy is a low-resolution scan: the figure is too faint or hidden by the watermark to copy.' FROM source WHERE code = 'GATE-1992';
+INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '2.4', 1, 'FIGURE', 'Our copy is a low-resolution scan: the figure is too faint or hidden by the watermark to copy.' FROM source WHERE code = 'GATE-1992';
+INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '2.6', 1, 'FIGURE', 'The circuit figure is missing from our copy, so the resistor value cannot be read.' FROM source WHERE code = 'GATE-1992';
+INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '2.7', 1, 'FIGURE', 'Our copy is a low-resolution scan: the figure is too faint or hidden by the watermark to copy.' FROM source WHERE code = 'GATE-1992';
 INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '2.12', 1, 'NOT_IN_COPY', 'Short-answer part Q2 of our 1992 copy: not loaded yet.' FROM source WHERE code = 'GATE-1992';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '3.1', 1, 'NOT_IN_COPY', 'Matching set Q3 of our 1992 copy: not loaded yet.' FROM source WHERE code = 'GATE-1992';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '3.2', 1, 'NOT_IN_COPY', 'Matching set Q3 of our 1992 copy: not loaded yet.' FROM source WHERE code = 'GATE-1992';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '3.3', 1, 'NOT_IN_COPY', 'Matching set Q3 of our 1992 copy: not loaded yet.' FROM source WHERE code = 'GATE-1992';
+INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '3.1', 1, 'MISPRINT', 'Item (a) s/(s+1) has the impulse response delta(t) - e^-t, which matches none of the drawn responses.' FROM source WHERE code = 'GATE-1992';
 INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '6.7', 1, 'TWO_ANSWERS', 'More than one answer is correct (the publisher list itself gives two or three).' FROM source WHERE code = 'GATE-1993';
 INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '6.12', 1, 'MISPRINT', 'The correct value, 2.4 mΩ, is not among the printed options.' FROM source WHERE code = 'GATE-1993';
 INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '6.15', 1, 'TWO_ANSWERS', 'More than one answer is correct (the publisher list itself gives two or three).' FROM source WHERE code = 'GATE-1993';
@@ -470,36 +468,6 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Matching: transfer functions with their impulse responses', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Matching: transfer functions with their impulse responses');
-  END IF;
-END $$;
-DO $$ DECLARE qid int; tid int; subj int; BEGIN
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'em8-regulation' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'bank gap GATE-1992 3.2: unknown topic em8-regulation'; END IF;
-  SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-1992' AND qs.q_no = '3.2';
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, summary, status, origin)
-    VALUES (subj, tid, 'Matching: load characteristics of an isolated alternator with excitation and pf conditions', 'TAGGED', 'PYQ') RETURNING id INTO qid;
-    INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary)
-    SELECT id, '3.2', qid, 1, TRUE FROM source WHERE code = 'GATE-1992';
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Matching: load characteristics of an isolated alternator with excitation and pf conditions', updated_at = now()
-    WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
-      AND (topic_id, summary) IS DISTINCT FROM (tid, 'Matching: load characteristics of an isolated alternator with excitation and pf conditions');
-  END IF;
-END $$;
-DO $$ DECLARE qid int; tid int; subj int; BEGIN
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ps15-basics' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'bank gap GATE-1992 3.3: unknown topic ps15-basics'; END IF;
-  SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-1992' AND qs.q_no = '3.3';
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, summary, status, origin)
-    VALUES (subj, tid, 'Matching: circuit breaker, lightning arrester, governor, exciter with their functions', 'TAGGED', 'PYQ') RETURNING id INTO qid;
-    INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary)
-    SELECT id, '3.3', qid, 1, TRUE FROM source WHERE code = 'GATE-1992';
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Matching: circuit breaker, lightning arrester, governor, exciter with their functions', updated_at = now()
-    WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
-      AND (topic_id, summary) IS DISTINCT FROM (tid, 'Matching: circuit breaker, lightning arrester, governor, exciter with their functions');
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -2212,4 +2180,4 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Average output voltage of a voltage-commutated chopper (duty ratio from the figure)');
   END IF;
 END $$;
-DO $$ BEGIN IF (SELECT count(*) FROM bank_paper) <> 59 OR (SELECT count(*) FROM bank_gap) <> 142 THEN RAISE EXCEPTION 'bank.yml names a source code that is not in the source table'; END IF; END $$;
+DO $$ BEGIN IF (SELECT count(*) FROM bank_paper) <> 59 OR (SELECT count(*) FROM bank_gap) <> 140 THEN RAISE EXCEPTION 'bank.yml names a source code that is not in the source table'; END IF; END $$;

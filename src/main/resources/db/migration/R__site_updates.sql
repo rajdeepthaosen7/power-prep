@@ -99,7 +99,7 @@ INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-14-underlined
   ON CONFLICT (key) DO UPDATE SET title = EXCLUDED.title, published_at = COALESCE(NULL, site_update.published_at);
 INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-14-whats-new', COALESCE(NULL, now()), 'A What''s new page and a bell for updates')
   ON CONFLICT (key) DO UPDATE SET title = EXCLUDED.title, published_at = COALESCE(NULL, site_update.published_at);
-INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-15-gate-2007-2025-one-mark', COALESCE(NULL, now()), 'GATE 2007 to 2025 one-mark questions written')
+INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-15-gate-2007-2025-one-mark', COALESCE(NULL, now()), 'GATE one-mark questions from 1992 and 2007 to 2025 written')
   ON CONFLICT (key) DO UPDATE SET title = EXCLUDED.title, published_at = COALESCE(NULL, site_update.published_at);
 INSERT INTO site_update_line(update_key, pos, text) VALUES
   ('2026-12-12-8085-and-revision-round', 1, 'The 8085 microprocessor now has its own chapter in Study, with notes, figures and 28 past questions.'),
@@ -209,8 +209,8 @@ INSERT INTO site_update_line(update_key, pos, text) VALUES
   ('2026-12-14-underlined-english', 1, 'The 4 "Improve the underlined part" questions from APGCL 2023 Paper II (Q5 to Q8) now show that part in bold, so you can see which words the question is about.'),
   ('2026-12-14-whats-new', 1, 'The bell at the top right now shows how many site updates you have not seen yet.'),
   ('2026-12-14-whats-new', 2, 'The What''s new page lists every update, newest first, with links to the chapters and lessons that changed.'),
-  ('2026-12-15-gate-2007-2025-one-mark', 1, '22 more one-mark GATE questions from 2007 to 2025 are written with answers and full working.'),
-  ('2026-12-15-gate-2007-2025-one-mark', 2, '16 of them have their circuit or graph drawn, so every one-mark question from 2007 onwards that can be written is now in the bank.');
+  ('2026-12-15-gate-2007-2025-one-mark', 1, '24 more one-mark GATE questions are written with answers and full working, 22 of them from 2007 to 2025 and 2 matching questions from 1992.'),
+  ('2026-12-15-gate-2007-2025-one-mark', 2, '17 of them have their circuit or graph drawn, so every one-mark GATE question that our copies let us write is now in the bank.');
 INSERT INTO site_update_link(update_key, pos, kind, label, context, href) VALUES
   ('2026-12-12-8085-and-revision-round', 1, 'chapter', 'Ch 1. The 8085 microprocessor', '8085 Microprocessor', '/study/8085-microprocessor/c/the-8085'),
   ('2026-12-12-8085-and-revision-round', 2, 'page', 'Crash course, Revision round', '', '/crash'),
