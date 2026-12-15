@@ -1,0 +1,28 @@
+# GATE EE 2014, Set 3. Source: GATE_EE_2014.pdf in sources-public/gate-ee, with the official answer key printed in it.
+# Only the one-mark questions that no chapter file holds yet are here (the rest are written in the chapters).
+paper: {source: GATE-2014, q_prefix: "S3-Q", key_prefix: gate2014-s3, title: "GATE EE 2014, Set 3"}
+questions:
+  - n: 8
+    marks: 1
+    type: MCQ
+    difficulty: 2
+    stem: |
+      The driving point impedance $Z(s)$ for the circuit shown below is
+
+      ![A ladder seen from the input: series 1 H, shunt 1 F, series 1 H, shunt 1 F](fig:q-gate2014-s3-q8)
+    options:
+      - {label: A, md: '$\dfrac{s^4 + 3s^2 + 1}{s^3 + 2s}$', correct: true}
+      - {label: B, md: '$\dfrac{s^4 + 2s^2 + 4}{s^2 + 2}$'}
+      - {label: C, md: '$\dfrac{s^2 + 1}{s^4 + s^2 + 1}$'}
+      - {label: D, md: '$\dfrac{s^3 + 1}{s^4 + s^2 + 1}$'}
+    solution: |
+      **Idea used:** work a ladder from the far end back to the input, adding series impedances and parallel
+      admittances.
+
+      1. Last shunt 1 F: $Z = \dfrac{1}{s}$. Add the second 1 H in series: $s + \dfrac1s = \dfrac{s^2 + 1}{s}$.
+      2. In parallel with the first 1 F (admittance $s$): $Y = s + \dfrac{s}{s^2 + 1} = \dfrac{s^3 + 2s}{s^2 + 1}$,
+         so $Z = \dfrac{s^2 + 1}{s^3 + 2s}$.
+      3. Add the first 1 H in series: $Z(s) = s + \dfrac{s^2 + 1}{s^3 + 2s} = \dfrac{s^4 + 2s^2 + s^2 + 1}{s^3 + 2s} = \dfrac{s^4 + 3s^2 + 1}{s^3 + 2s}$.
+      4. Quick check: at high $s$ the first inductor dominates, $Z \approx s$; option (A) gives $s^4/s^3 = s$.
+
+      **Answer: (A).**

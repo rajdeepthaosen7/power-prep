@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="340" viewBox="0 0 340 200">
+<circle cx="40.0" cy="40.0" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="40.0" cy="170.0" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="300.0" cy="40.0" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="300.0" cy="170.0" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<line x1="44.0" y1="40.0" x2="78.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="78.0" y1="29.0" x2="78.0" y2="51.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="86.0" y1="29.0" x2="86.0" y2="51.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="86.0" y1="40.0" x2="120.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="120.0" y1="40.0" x2="296.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="44.0" y1="170.0" x2="296.0" y2="170.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="82.0" y="22.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">100 μF</text>
+<text x="30.0" y="58.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="30.0" y="164.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<text x="310.0" y="58.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="310.0" y="164.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<text x="40.0" y="108.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">V₁(s)</text>
+<text x="300.0" y="108.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">V₂(s)</text>
+<circle cx="210.0" cy="40.0" r="3" fill="currentColor"/>
+<circle cx="210.0" cy="170.0" r="3" fill="currentColor"/>
+<polyline points="210.0,40.0 210.0,54.0 205.0,57.5 215.0,64.5 205.0,71.5 215.0,78.5 205.0,85.5 215.0,92.5 210.0,96.0 210.0,110.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="180.0" y="80.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">10 kΩ</text>
+<line x1="210.0" y1="110.0" x2="210.0" y2="136.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="199.0" y1="136.0" x2="221.0" y2="136.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="199.0" y1="144.0" x2="221.0" y2="144.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="210.0" y1="144.0" x2="210.0" y2="170.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="180.0" y="144.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">100 μF</text>
+</svg>

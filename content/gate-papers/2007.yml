@@ -1,0 +1,40 @@
+# GATE EE 2007. Source: GATE_EE_2007.pdf in sources-public/gate-ee (a scan with no answer key, so the answer is
+# solved by us: status UNVERIFIED).
+# Only the one-mark questions that no chapter file holds yet are here (the rest are written in the chapters).
+paper: {source: GATE-2007, q_prefix: "", key_prefix: gate2007, title: "GATE EE 2007"}
+questions:
+  - n: 6
+    marks: 1
+    type: MCQ
+    status: UNVERIFIED
+    difficulty: 2
+    stem: |
+      Consider a bundled conductor of an overhead line, consisting of three identical sub-conductors placed at the
+      corners of an equilateral triangle as shown in the figure. If we neglect the charges on the other phase
+      conductors and ground, and assume that spacing between sub-conductors is much larger than their radius, the
+      maximum electric field intensity is experienced at
+
+      ![Three equal sub-conductors at the corners of an equilateral triangle. Point Y is on the outer (top) surface of the top sub-conductor and point X on its inner (bottom) surface; points Z and W lie inside the triangle](fig:q-gate2007-q6)
+    options:
+      - {label: A, md: 'Point X'}
+      - {label: B, md: 'Point Y', correct: true}
+      - {label: C, md: 'Point Z'}
+      - {label: D, md: 'Point W'}
+    solution: |
+      **Idea used:** all three sub-conductors carry the same sign of charge. At a point on one sub-conductor's surface,
+      its own field adds to the fields of the other two where those fields point the same way, and cancels where they
+      point the opposite way.
+
+      1. Each sub-conductor's own field at its surface is the same everywhere around it, and it is the biggest part
+         (the radius is tiny compared with the spacing).
+      2. The other two sub-conductors are below the top one. Their fields at the top sub-conductor point upward, away
+         from them.
+      3. At X (the inner, lower surface) the top conductor's own field points down, against the field of the other two,
+         so they partly cancel.
+      4. At Y (the outer, upper surface) the own field points up, the same way as the field of the other two, so they
+         add. Y has the largest field.
+      5. Z and W are far from every surface (compared with the radius), so the field there is much smaller.
+
+      This is why corona starts on the outer side of a bundle.
+
+      **Answer: (B).**

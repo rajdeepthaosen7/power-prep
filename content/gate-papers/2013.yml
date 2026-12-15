@@ -1,0 +1,53 @@
+# GATE EE 2013. Source: GATE_EE_2013.pdf in sources-public/gate-ee (no answer key in our copy, so the answers are
+# solved by us: status UNVERIFIED).
+# Only the one-mark questions that no chapter file holds yet are here (the rest are written in the chapters).
+paper: {source: GATE-2013, q_prefix: "", key_prefix: gate2013, title: "GATE EE 2013"}
+questions:
+  - n: 2
+    marks: 1
+    type: MCQ
+    status: UNVERIFIED
+    difficulty: 2
+    stem: |
+      The transfer function $\dfrac{V_2(s)}{V_1(s)}$ of the circuit shown below is
+
+      ![A 100 μF capacitor in series from the input to the output; across the output, a 10 kΩ resistor in series with another 100 μF capacitor](fig:q-gate2013-q2)
+    options:
+      - {label: A, md: '$\dfrac{0.5s + 1}{s + 1}$'}
+      - {label: B, md: '$\dfrac{3s + 6}{s + 2}$'}
+      - {label: C, md: '$\dfrac{s + 2}{s + 1}$'}
+      - {label: D, md: '$\dfrac{s + 1}{s + 2}$', correct: true}
+    solution: |
+      **Idea used:** with no load, the circuit is a voltage divider of impedances in the s-domain.
+
+      1. Output branch: $Z_2 = R + \dfrac{1}{sC}$. Series element: $Z_1 = \dfrac{1}{sC}$.
+      2. $\dfrac{V_2}{V_1} = \dfrac{Z_2}{Z_1 + Z_2} = \dfrac{R + \frac{1}{sC}}{R + \frac{2}{sC}} = \dfrac{sRC + 1}{sRC + 2}$.
+      3. $RC = 10^4 \times 100 \times 10^{-6} = 1$ s, so $\dfrac{V_2}{V_1} = \dfrac{s + 1}{s + 2}$.
+      4. Quick check: at very low frequency the two equal capacitors act like a divider of two equal parts, so the output
+         is half the input; the answer gives $\dfrac{0 + 1}{0 + 2} = \dfrac12$.
+
+      **Answer: (D).**
+  - n: 22
+    marks: 1
+    type: MCQ
+    status: UNVERIFIED
+    difficulty: 1
+    stem: |
+      Three moving iron type voltmeters are connected as shown below. Voltmeter readings are $V$, $V_1$ and $V_2$, as
+      indicated. The correct relation among the voltmeter readings is
+
+      ![A series loop carrying current I through a −j1 Ω capacitor (voltmeter V1 across it) and a j2 Ω inductor (voltmeter V2 across it); voltmeter V across the whole pair](fig:q-gate2013-q22)
+    options:
+      - {label: A, md: '$V = \dfrac{V_1}{\sqrt 2} + \dfrac{V_2}{\sqrt 2}$'}
+      - {label: B, md: '$V = V_1 + V_2$'}
+      - {label: C, md: '$V = V_1 V_2$'}
+      - {label: D, md: '$V = V_2 - V_1$', correct: true}
+    solution: |
+      **Idea used:** a moving iron meter reads the rms value (the size), but the capacitor and inductor voltages are
+      180° apart, so they subtract.
+
+      1. With current $I$: $V_1 = |{-j1}\,I| = I$ and $V_2 = |j2\,I| = 2I$.
+      2. Total voltage $= (-j1 + j2)I = j1\,I$, so $V = I$.
+      3. So $V = 2I - I = V_2 - V_1$.
+
+      **Answer: (D).**

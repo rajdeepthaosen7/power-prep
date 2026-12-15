@@ -1,0 +1,38 @@
+# GATE EE 2023. Source: GATE_EE_2023.pdf in sources-public/gate-ee (no answer key in our copy, so the answer is
+# solved by us: status UNVERIFIED).
+# Only the one-mark questions that no chapter file holds yet are here (the rest are written in the chapters).
+paper: {source: GATE-2023, q_prefix: "", key_prefix: gate2023, title: "GATE EE 2023"}
+questions:
+  - n: 33
+    marks: 1
+    type: NAT
+    status: UNVERIFIED
+    nat: {min: 83.5, max: 83.8}
+    difficulty: 2
+    stem: |
+      A 50 Hz, 275 kV line of length 400 km has the following parameters:
+
+      Resistance, $R = 0.035\ \Omega$/km; Inductance, $L = 1$ mH/km; Capacitance, $C = 0.01\ \mu$F/km.
+
+      The line is represented by the nominal-π model. With the magnitudes of the sending end and the receiving end
+      voltages of the line (denoted by $V_S$ and $V_R$, respectively) maintained at 275 kV, the phase angle difference
+      ($\delta$) between $V_S$ and $V_R$ required for maximum possible active power to be delivered to the receiving
+      end, in degree is _______ (Round off to 2 decimal places).
+    options:
+      - {label: A, md: '45.00'}
+      - {label: B, md: '83.64', correct: true}
+      - {label: C, md: '90.00'}
+      - {label: D, md: '96.36'}
+    solution: |
+      **Idea used:** with ABCD constants, the receiving-end power is
+      $P_R = \dfrac{|V_S||V_R|}{|B|}\cos(\beta - \delta) - \dfrac{|A||V_R|^2}{|B|}\cos(\beta - \alpha)$,
+      where $B = |B|\angle\beta$ and $A = |A|\angle\alpha$. Only the first term depends on $\delta$, and it is largest
+      when $\delta = \beta$.
+
+      1. In the nominal-π model, $B$ is the total series impedance: $B = Z = (R + j\omega L)\,\ell$.
+      2. $R\ell = 0.035 \times 400 = 14\ \Omega$. $\omega L \ell = 2\pi \times 50 \times 10^{-3} \times 400 = 125.66\ \Omega$.
+      3. $\beta = \tan^{-1}\dfrac{125.66}{14} = 83.64^\circ$.
+      4. So $\delta = 83.64^\circ$. (The capacitance changes $A$, but not the angle that gives the maximum.)
+      5. Quick check: for a loss-free line $\beta = 90^\circ$; the small resistance pulls it a little below $90^\circ$.
+
+      **Answer: 83.64°.**

@@ -1,0 +1,81 @@
+# GATE EE 2015, Set 1 (7 Feb, shift 1). Source: GATE_EE_2015.pdf in sources-public/gate-ee (the response-sheet copy,
+# which marks the official correct option and NAT range).
+# Only the one-mark questions that no chapter file holds yet are here (the rest are written in the chapters).
+paper: {source: GATE-2015, q_prefix: "S1-Q", key_prefix: gate2015-s1, title: "GATE EE 2015, Set 1"}
+questions:
+  - n: 23
+    marks: 1
+    type: MCQ
+    difficulty: 3
+    stem: |
+      Consider the circuit shown in the figure. In this circuit $R = 1$ kΩ and $C = 1$ μF. The input voltage is sinusoidal
+      with a frequency of 50 Hz, represented as a phasor with magnitude $V_i$ and phase angle 0 radian as shown in the
+      figure. The output voltage is represented as a phasor with magnitude $V_o$ and phase angle $\delta$ radian. What is
+      the value of the output phase angle $\delta$ (in radian) relative to the phase angle of the input voltage?
+
+      ![Op-amp with a floating input source vi: one terminal through C to the inverting input, the other through C to the non-inverting input; R from the inverting input to the output; R from the non-inverting input to ground](fig:q-gate2015-s1-q23)
+    options:
+      - {label: A, md: '0'}
+      - {label: B, md: '$\pi$'}
+      - {label: C, md: '$\pi/2$'}
+      - {label: D, md: '$-\pi/2$', correct: true}
+    solution: |
+      **Idea used:** an ideal op-amp keeps both inputs at the same voltage $V$, and the floating source pushes the same
+      current out of one terminal that it takes into the other.
+
+      1. Let the source terminals be at $V_a$ (top) and $V_b$ (bottom), with $V_a - V_b = V_i$.
+      2. The two capacitor currents are equal and opposite: $(V_a - V)sC = -(V_b - V)sC$, so $V_a = V + \dfrac{V_i}{2}$
+         and $V_b = V - \dfrac{V_i}{2}$.
+      3. Bottom branch (into $R$ to ground): $-\dfrac{V_i}{2}\,sC = \dfrac{V}{R}$, so $V = -\dfrac{sCR}{2}V_i$.
+      4. Top branch (through the feedback $R$): $\dfrac{V_i}{2}\,sC = \dfrac{V - V_o}{R}$, so
+         $V_o = V - \dfrac{sCR}{2}V_i = -sCR\,V_i$.
+      5. With $s = j\omega$: $\dfrac{V_o}{V_i} = -j\omega CR$, a negative imaginary number, so $\delta = -\dfrac{\pi}{2}$.
+
+      **Answer: (D).**
+  - n: 29
+    marks: 1
+    type: NAT
+    nat: {min: 3.3, max: 3.4}
+    difficulty: 2
+    stem: |
+      For the given circuit, the Thevenin equivalent is to be determined. The Thevenin voltage, $V_{Th}$ (in Volt), seen
+      from terminal AB is _______.
+
+      ![A 2 V source feeds node X through 1 Ω; a 1 Ω resistor from X to the bottom line carries current i downward; a dependent source 20i (plus side towards A) joins X to A; 2 Ω from A to B](fig:q-gate2015-s1-q29)
+    options:
+      - {label: A, md: '0.16'}
+      - {label: B, md: '2'}
+      - {label: C, md: '3.36', correct: true}
+      - {label: D, md: '4.2'}
+    solution: |
+      **Idea used:** find the open-circuit voltage at A by writing one node equation at X.
+
+      1. Let the voltage at X be $V_x$. The current down the 1 Ω is $i = V_x$.
+      2. $V_A = V_x + 20i = 21V_x$, and the 2 Ω carries $\dfrac{V_A}{2} = 10.5V_x$.
+      3. KCL at X: $\dfrac{2 - V_x}{1} = V_x + 10.5V_x$, so $2 = 12.5V_x$ and $V_x = 0.16$ V.
+      4. $V_{Th} = V_A = 21 \times 0.16 = 3.36$ V.
+
+      **Answer: about 3.36 V.**
+  - n: 31
+    marks: 1
+    type: MCQ
+    difficulty: 2
+    stem: |
+      A separately excited DC generator has an armature resistance of 0.1 Ω and negligible armature inductance. At rated
+      field current and rated rotor speed, its open-circuit voltage is 200 V. When this generator is operated at half the
+      rated speed, with half the rated field current, an un-charged 1000 μF capacitor is suddenly connected across the
+      armature terminals. Assume that the speed remains unchanged during the transient. At what time (in microsecond)
+      after the capacitor is connected will the voltage across it reach 25 V?
+    options:
+      - {label: A, md: '62.25'}
+      - {label: B, md: '69.3', correct: true}
+      - {label: C, md: '73.25'}
+      - {label: D, md: '77.3'}
+    solution: |
+      **Idea used:** the generated emf is $E \propto \phi N$, and the capacitor charges through $R_a$ like an RC circuit.
+
+      1. Half speed and half field (flux taken in proportion to field current): $E = 200 \times \dfrac12 \times \dfrac12 = 50$ V.
+      2. $\tau = R_a C = 0.1 \times 1000 \times 10^{-6} = 100$ μs.
+      3. $v_C = 50\left(1 - e^{-t/\tau}\right) = 25$ gives $e^{-t/\tau} = \dfrac12$, so $t = \tau \ln 2 = 100 \times 0.693 = 69.3$ μs.
+
+      **Answer: (B).**

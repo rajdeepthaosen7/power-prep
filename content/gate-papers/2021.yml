@@ -1,0 +1,82 @@
+# GATE EE 2021. Source: GATE_EE_2021.pdf in sources-public/gate-ee, with the official answer key at its end.
+# Only the one-mark questions that no chapter file holds yet are here (the rest are written in the chapters).
+paper: {source: GATE-2021, q_prefix: "", key_prefix: gate2021, title: "GATE EE 2021"}
+questions:
+  - n: 14
+    marks: 1
+    type: NAT
+    nat: {min: 20, max: 20}
+    difficulty: 2
+    stem: |
+      In the given circuit, the value of capacitor C that makes current $I = 0$ is _______ μF.
+
+      ![A 10 V source at ω = 5k rad/s drives current I through 10 Ω and j5 Ω in series; then a shunt j5 Ω, and a last branch of j5 Ω in series with C](fig:q-gate2021-q14)
+    options:
+      - {label: A, md: '5'}
+      - {label: B, md: '10'}
+      - {label: C, md: '20', correct: true}
+      - {label: D, md: '40'}
+    solution: |
+      **Idea used:** the source current can be zero only if the source sees an infinite impedance. Two branches in
+      parallel give infinite impedance when they resonate (their reactances are equal and opposite).
+
+      1. The shunt branch is $j5\ \Omega$. The other branch is $j5 - jX_C$.
+      2. Parallel resonance: $j5 + (j5 - jX_C) = 0$, so $X_C = 10\ \Omega$.
+      3. $C = \dfrac{1}{\omega X_C} = \dfrac{1}{5000 \times 10} = 20 \times 10^{-6}$ F $= 20$ μF.
+      4. Check: the parallel impedance is $\dfrac{(j5)(-j5)}{j5 - j5} = \dfrac{25}{0}$, infinite, so $I = 0$.
+
+      **Answer: 20 μF.**
+  - n: 19
+    marks: 1
+    type: NAT
+    nat: {min: 59, max: 61}
+    difficulty: 1
+    stem: |
+      An alternator with internal voltage of $1\angle\delta_1$ p.u and synchronous reactance of 0.4 p.u is connected by
+      a transmission line of reactance 0.1 p.u to a synchronous motor having synchronous reactance 0.35 p.u and
+      internal voltage of $0.85\angle\delta_2$ p.u. If the real power supplied by the alternator is 0.866 p.u, then
+      $(\delta_1 - \delta_2)$ is _______ degrees. (Round off to 2 decimal places.)
+
+      (Machines are of non-salient type. Neglect resistances.)
+    options:
+      - {label: A, md: '30.00'}
+      - {label: B, md: '45.00'}
+      - {label: C, md: '60.00', correct: true}
+      - {label: D, md: '90.00'}
+    solution: |
+      **Idea used:** power between two internal voltages through a pure reactance:
+      $P = \dfrac{E_1 E_2}{X}\sin(\delta_1 - \delta_2)$, where $X$ is the whole reactance between them.
+
+      1. $X = 0.4 + 0.1 + 0.35 = 0.85$ p.u.
+      2. $0.866 = \dfrac{1 \times 0.85}{0.85}\sin(\delta_1 - \delta_2) = \sin(\delta_1 - \delta_2)$.
+      3. $\delta_1 - \delta_2 = \sin^{-1}(0.866) = 60.00^\circ$.
+
+      **Answer: 60.00°.**
+  - n: 23
+    marks: 1
+    type: NAT
+    nat: {min: 16.7, max: 17.7}
+    difficulty: 2
+    stem: |
+      In the BJT circuit shown, beta of the PNP transistor is 100. Assume $V_{BE} = -0.7$ V. The voltage across $R_C$
+      will be 5 V when $R_2$ is _______ kΩ. (Round off to 2 decimal places.)
+
+      ![A 12 V supply. R1 = 4.7 kΩ from the 12 V line to the base, R2 from the base to ground. PNP transistor: emitter through RE = 1.2 kΩ to the 12 V line, collector through RC = 3.3 kΩ to ground](fig:q-gate2021-q23)
+    options:
+      - {label: A, md: '12.50'}
+      - {label: B, md: '15.20'}
+      - {label: C, md: '17.06', correct: true}
+      - {label: D, md: '19.40'}
+    solution: |
+      **Idea used:** start from the current you know (through $R_C$), work up to the emitter and base voltages, then use
+      KCL at the base node.
+
+      1. $I_C = \dfrac{5}{3.3} = 1.515$ mA. $I_B = \dfrac{I_C}{\beta} = 0.01515$ mA. $I_E = I_C + I_B = 1.530$ mA.
+      2. Emitter voltage: $V_E = 12 - 1.2 \times 1.530 = 10.164$ V.
+      3. Base voltage (PNP, the base is 0.7 V below the emitter): $V_B = 10.164 - 0.7 = 9.464$ V.
+      4. Current down $R_1$: $\dfrac{12 - 9.464}{4.7} = 0.5397$ mA.
+      5. In a PNP transistor the base current flows out of the base, so it joins the $R_1$ current going into $R_2$:
+         $I_{R_2} = 0.5397 + 0.0152 = 0.5548$ mA.
+      6. $R_2 = \dfrac{9.464}{0.5548} = 17.06$ kΩ.
+
+      **Answer: 17.06 kΩ.**
