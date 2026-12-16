@@ -6,6 +6,7 @@ DO $ppimport$
 DECLARE qid int; subj int; tid int;
 BEGIN
 INSERT INTO source(code, kind, exam, year, title) VALUES ('AEPHE-2024', 'STATE', 'AEPHE', 2024, 'APSC Assistant Engineer PHE (Electrical) 2024') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('APGCL-2023', 'STATE', 'APGCL', 2023, 'APSC APGCL Assistant Manager (Electrical) 2023') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('EIPED-2024', 'STATE', 'EIPED', 2024, 'APSC Electrical Inspector, PED 2024') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-1992', 'GATE', 'GATE', 1992, 'GATE EE 1992') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-1993', 'GATE', 'GATE', 1993, 'GATE EE 1993') ON CONFLICT (code) DO NOTHING;
@@ -29926,47 +29927,48 @@ negative-sequence voltages by the same 30° the **other** way. It can never be 6
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2016', 'S1-Q43')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
+      WHERE (s.code, qs.q_no) IN (('GATE-2016', 'S1-Q43'), ('APGCL-2023', '89')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'controlled-rectifiers-output-v-pf-overlap-18' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2016-s1-q43: unknown topic controlled-rectifiers-output-v-pf-overlap-18'; END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'pe3-input-pf' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2016-s1-q43: unknown topic pe3-input-pf'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2016-s1-q43: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A single-phase thyristor-bridge rectifier is fed from a 230 V, 50 Hz, single-phase AC mains. If it is delivering a constant DC current of 10 A, at firing...', 'A single-phase thyristor-bridge rectifier is fed from a 230 V, 50 Hz, single-phase AC mains. If it is delivering a constant DC current
 of 10 A, at firing angle of 30°, then value of the power factor at AC mains is
-', '**Idea used:** with a constant dc current, the ac line current of a full bridge is a square wave of height $I_d$, shifted by the
-firing angle $\alpha$. Power factor = (distortion factor) × (displacement factor).
+', '**Idea used:** see *Input current, harmonics and power factor → Single-phase full converter: square-wave current*, Worked example 5,
+which is this question. With a constant dc current the supply current is a square wave of height $I_d$, delayed by $\alpha$.
 
-1. **Distortion factor** $= \dfrac{I_{1,rms}}{I_{rms}}$. For a square wave: $I_{rms} = I_d$ and $I_{1,rms} = \dfrac{2\sqrt2}{\pi}I_d \approx 0.9\,I_d$.
-   So the distortion factor is $0.9$.
-2. **Displacement factor** $= \cos\alpha = \cos 30^\circ \approx 0.866$.
-3. Power factor $= 0.9 \times 0.866 \approx 0.78$.
+1. **Distortion factor** $= \dfrac{I_{1,rms}}{I_{rms}} = \dfrac{0.9I_d}{I_d} = 0.9$.
+2. **Displacement factor** $= \cos\alpha = \cos 30^\circ = 0.866$.
+3. Power factor $= 0.9 \times 0.866 = 0.78$.
 
-**Without a calculator:** $0.9 \times 0.87 \approx 0.78$. Option A is only $\cos\alpha$ and option B only the distortion factor;
-the 230 V and the 10 A are not needed.
+**Asked before (APSC):** APGCL Assistant Manager 2023 Q89 asks the same question, word for word, with the same options.
+
+**Trap:** option A is only $\cos\alpha$ and option B only the distortion factor; the 230 V and the 10 A are not needed.
 
 **Answer: (C) 0.78.**
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2016-s1-q43', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A single-phase thyristor-bridge rectifier is fed from a 230 V, 50 Hz, single-phase AC mains. If it is delivering a constant DC current of 10 A, at firing...'), stem_md = 'A single-phase thyristor-bridge rectifier is fed from a 230 V, 50 Hz, single-phase AC mains. If it is delivering a constant DC current
 of 10 A, at firing angle of 30°, then value of the power factor at AC mains is
-', solution_md = '**Idea used:** with a constant dc current, the ac line current of a full bridge is a square wave of height $I_d$, shifted by the
-firing angle $\alpha$. Power factor = (distortion factor) × (displacement factor).
+', solution_md = '**Idea used:** see *Input current, harmonics and power factor → Single-phase full converter: square-wave current*, Worked example 5,
+which is this question. With a constant dc current the supply current is a square wave of height $I_d$, delayed by $\alpha$.
 
-1. **Distortion factor** $= \dfrac{I_{1,rms}}{I_{rms}}$. For a square wave: $I_{rms} = I_d$ and $I_{1,rms} = \dfrac{2\sqrt2}{\pi}I_d \approx 0.9\,I_d$.
-   So the distortion factor is $0.9$.
-2. **Displacement factor** $= \cos\alpha = \cos 30^\circ \approx 0.866$.
-3. Power factor $= 0.9 \times 0.866 \approx 0.78$.
+1. **Distortion factor** $= \dfrac{I_{1,rms}}{I_{rms}} = \dfrac{0.9I_d}{I_d} = 0.9$.
+2. **Displacement factor** $= \cos\alpha = \cos 30^\circ = 0.866$.
+3. Power factor $= 0.9 \times 0.866 = 0.78$.
 
-**Without a calculator:** $0.9 \times 0.87 \approx 0.78$. Option A is only $\cos\alpha$ and option B only the distortion factor;
-the 230 V and the 10 A are not needed.
+**Asked before (APSC):** APGCL Assistant Manager 2023 Q89 asks the same question, word for word, with the same options.
+
+**Trap:** option A is only $\cos\alpha$ and option B only the distortion factor; the 230 V and the 10 A are not needed.
 
 **Answer: (C) 0.78.**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s1-q43', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S1-Q43', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '89', qid, 1.5, FALSE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0.87', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '0.9', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -32106,8 +32108,8 @@ Option B is the other connection.
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-2016', 'S2-Q45')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'controlled-rectifiers-output-v-pf-overlap-18' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2016-s2-q45: unknown topic controlled-rectifiers-output-v-pf-overlap-18'; END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'pe3-single-phase' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2016-s2-q45: unknown topic pe3-single-phase'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2016-s2-q45: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -32117,7 +32119,8 @@ voltage $v_m(t) = 200\pi\sin(100\pi t)$ V, R = 20 Ω, E = 800 V. The inductor L 
 smooth dc current. Switches are lossless. The real power fed back to the source, in kW, is __________.
 
 ![Single-phase full thyristor bridge (T1, T4 on the left leg, T3, T2 on the right leg) fed from vm; its output goes through L, R = 20 ohm and a battery E = 800 V whose minus end is at the top; IL flows from the bridge into the load](fig:q-gate2016-s2-q45)
-', '**Idea used:** above $90°$ the bridge works as an **inverter**: its average output voltage turns negative, and the battery
+', '**Idea used:** see *Single-phase full and semi converters → Rectifier and inverter mode*, Worked example 3, which is this question.
+Above $90°$ the bridge works as an **inverter**: its average output voltage turns negative, and the battery
 (connected the other way round) drives current and pushes power back to the ac side.
 
 1. Average output: $V_o = \dfrac{2V_m}{\pi}\cos\alpha = \dfrac{2 \times 200\pi}{\pi}\cos 120° = 400 \times (-0.5) = -200$ V.
@@ -32138,7 +32141,8 @@ voltage $v_m(t) = 200\pi\sin(100\pi t)$ V, R = 20 Ω, E = 800 V. The inductor L 
 smooth dc current. Switches are lossless. The real power fed back to the source, in kW, is __________.
 
 ![Single-phase full thyristor bridge (T1, T4 on the left leg, T3, T2 on the right leg) fed from vm; its output goes through L, R = 20 ohm and a battery E = 800 V whose minus end is at the top; IL flows from the bridge into the load](fig:q-gate2016-s2-q45)
-', solution_md = '**Idea used:** above $90°$ the bridge works as an **inverter**: its average output voltage turns negative, and the battery
+', solution_md = '**Idea used:** see *Single-phase full and semi converters → Rectifier and inverter mode*, Worked example 3, which is this question.
+Above $90°$ the bridge works as an **inverter**: its average output voltage turns negative, and the battery
 (connected the other way round) drives current and pushes power back to the ac side.
 
 1. Average output: $V_o = \dfrac{2V_m}{\pi}\cos\alpha = \dfrac{2 \times 200\pi}{\pi}\cos 120° = 400 \times (-0.5) = -200$ V.
