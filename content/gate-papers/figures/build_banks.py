@@ -1352,6 +1352,12 @@ def g2006_85():
     _vc_chopper("q-gate2006-85", "V = 250 V", "1 μF", "2 mH", motor=True)
 
 
+@fig("pe4-vccircuit", PE4)
+def pe4_vccircuit():
+    """Lesson figure for notes/05-thyristor-choppers.md: the same voltage-commutated chopper with letters only."""
+    _vc_chopper("pe4-vccircuit", "V_s", "C", "L")
+
+
 def _buck(key, src, sw="switch", extra=(), w=520, Llab="L", D="", cap="C", load="R", out=True, h=210):
     """Step-down chopper drawn the usual way: source, switch on the top wire, freewheeling diode, L, C and the load."""
     t, b = 50, h - 20
