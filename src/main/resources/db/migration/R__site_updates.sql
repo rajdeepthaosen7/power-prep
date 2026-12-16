@@ -495,4 +495,5 @@ INSERT INTO site_update_link(update_key, pos, kind, label, context, href) VALUES
   ('2026-12-16-office-questions', 1, 'page', 'Office questions', '', '/office'),
   ('2026-12-16-office-questions', 2, 'pr', 'Content PR #105', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/105'),
   ('2026-12-16-office-questions', 3, 'pr', 'Site PR #49', '', 'https://github.com/rajdeepthaosen7/power-prep-web/pull/49'),
-  ('2026-12-16-pe-ch3-full', 1, 'chapter', 'Ch 3. Controlled rectifiers', 'Power Electronics', '/study/power-electronics/c/controlled-rectifiers');
+  ('2026-12-16-pe-ch3-full', 1, 'chapter', 'Ch 3. Controlled rectifiers', 'Power Electronics', '/study/power-electronics/c/controlled-rectifiers'),
+  ('2026-12-16-pe-ch3-full', 2, 'pr', 'Content PR #108', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/108');
