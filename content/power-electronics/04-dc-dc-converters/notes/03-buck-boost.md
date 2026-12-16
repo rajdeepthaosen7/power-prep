@@ -137,23 +137,35 @@ $C = 168$ **µF**.
 ## When there is no steady state
 <!-- exam: gate -->
 
-Volt-second balance works only when the inductor voltage can change sign. If a circuit puts the **same polarity** across the inductor in both switch states, the current just keeps rising: there is no steady state, and you must follow the current cycle by cycle (or simply integrate $v_L$).
+Volt-second balance is a **result** of steady state, not a law. It holds only if the circuit can reach a steady state. Suppose the output of a buck-boost is not a resistor but a **battery** of fixed voltage $E$. The output can no longer adjust itself, so the duty ratio alone decides what happens:
+
+- Q on for $DT$: $v_L = +V_s$, the current rises by $V_sDT/L$.
+- Q off for $(1 - D)T$: $v_L = -E$, the current falls by $E(1 - D)T/L$.
+
+Only one duty ratio balances the two, the one with $DV_s = (1 - D)E$. With a larger $D$, the current gains a little every cycle and keeps growing (until something burns). With a smaller $D$, it falls to zero in each cycle (discontinuous conduction). In such a question, follow the current cycle by cycle.
+
+```formula
+Net change of inductor current in one cycle: $\Delta i = \dfrac{V_sDT - E(1 - D)T}{L}$
+- $\Delta i = 0$: steady state. $\Delta i > 0$: the current grows every cycle.
+```
 
 ```example Worked example 6: energy after ten cycles
 :::given
-A 50 V source, a 10 mH inductor, a MOSFET Q and a diode feeding a 50 V battery, arranged so that with Q on the inductor sees the source, and with Q off it sees the battery with the same polarity. Q switches at 10 kHz, duty 0.6; the inductor starts at zero current.
+A 50 V source, a 10 mH inductor and a MOSFET Q in a buck-boost cell. With Q off, the inductor current flows through diode D into a 50 V battery, so the inductor then sees −50 V. Q switches at 10 kHz, duty 0.6; the inductor starts at zero current.
 :::find
-The energy in the inductor after 10 cycles (mJ).
+The energy in the inductor at the end of 10 complete cycles (mJ).
+:::step Period and times
+$T = 100\ \mu$s: on for 60 µs, off for 40 µs
 :::step Q on
-$v_L = +50$ V (the source)
+$v_L = +50$ V: rise $= 50 \times 60\times10^{-6}/(10\times10^{-3}) = 0.3$ A
 :::step Q off
-$v_L = +50$ V again (the battery, through the diode, same direction)
-:::step So $v_L = 50$ V all the time
-after 10 cycles ($t = 1$ ms): $i = 50 \times 10^{-3}/(10\times10^{-3}) = 5$ A
+$v_L = -50$ V: fall $= 50 \times 40\times10^{-6}/(10\times10^{-3}) = 0.2$ A
+:::step Net gain per cycle
+$0.3 - 0.2 = 0.1$ A; the current never reaches zero, so after 10 cycles $i = 1$ A
 :::step Energy
-$\dfrac12 \times 10\times10^{-3} \times 5^2 = 0.125$ J
+$\dfrac12 \times 10\times10^{-3} \times 1^2 = 5\times10^{-3}$ J
 :::answer
-**125.00 mJ.** (The duty ratio does not matter.)
+**5.00 mJ.** (Balance would need $D = 0.5$; at $D = 0.6$ the current climbs by 0.1 A every cycle. Reading the battery the wrong way round gives $v_L = +50$ V in both states and 125 mJ.)
 ```
 
 ## How the exam asks it

@@ -1605,14 +1605,14 @@ def g2018_53():
 @fig("q-gate2020-50", PE4)
 def g2020_50():
     """50 V source (+ at the top) on the left. Top wire to node T. A 10 mH inductor from T down to node B. Diode D on the top
-    wire with its cathode at T, its anode towards a 50 V battery (+ at the top) whose bottom goes to B. MOSFET Q from B to the
+    wire with its cathode at T, its anode at the - (top) side of a 50 V battery whose + side (bottom) goes to B. MOSFET Q from B to the
     bottom wire (the source's - side)."""
     t, k, b = 50, 160, 290
     a, p = nmos(204, 215)
     g = [_vbatt(60, 150, 180, "50 V"), ln(60, t, 60, 150), ln(60, 180, 60, b), ln(60, t, 220, t), dot(220, t),
          ln(220, t, 220, 70), coil(220, 70, 140, turns=4, side=1), ln(220, 140, 220, k), _lab(240, 105, "10 mH", anchor="start"),
          diode(330, t, 240, t, size=12), ln(220, t, 240, t), _lab(285, t - 22, "D"), ln(330, t, 380, t), ln(380, t, 380, 90),
-         _vbatt(380, 90, 120, "50 V", left=False), ln(380, 120, 380, k), ln(220, k, 380, k), dot(220, k),
+         _vbatt(380, 90, 120, "50 V", plus_top=False, left=False), ln(380, 120, 380, k), ln(220, k, 380, k), dot(220, k),
          a, ln(220, k, 220, 189), ln(220, 241, 220, b), _lab(240, 222, "Q", anchor="start", italic=True), ln(60, b, 220, b)]
     save("q-gate2020-50", svg(470, 310, *g))
 

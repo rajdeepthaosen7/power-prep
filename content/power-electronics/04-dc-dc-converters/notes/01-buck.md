@@ -139,7 +139,7 @@ $V_o = 0.25 \times 48 = 12$ V (smooth, because of the L and C)
 :::step Power
 $12^2/24 = 6$ W
 :::answer
-**6 W.** (Here $V_o$ is smooth, so $V_o^2/R$ is right; that is different from a bare resistive load.)
+**6 W.** (Here $V_o$ is smooth, so $V_o^2/R$ is right. With a bare resistor and no filter the load would take $DV_s^2/R = 24$ W; the official GATE 2019 key accepts either 6 W or 24 W, because the question does not show the circuit.)
 ```
 
 ## Feeding a battery or a motor

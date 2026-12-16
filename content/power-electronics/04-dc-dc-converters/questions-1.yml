@@ -1,0 +1,396 @@
+# Power Electronics Chapter 4 PYQs, part 1: chopper basics and the step-down (buck) chopper.
+# Exam questions keep their original wording. "status": OFFICIAL_KEY | TWO_SOURCES | UNVERIFIED (solved by us).
+
+- key: apgcl-2023-90
+  topic: pe4-buck
+  sources:
+    - {code: APGCL-2023, q: "90", marks: 1.5, primary: true}
+    - {code: GATE-2002, q: "1.25", marks: 1}
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    A step-down chopper is operated in the continuous conduction mode in steady state with a constant duty ratio $D$. If $V_o$ is the DC output voltage and $V_s$ is the DC input voltage, the ratio $V_o/V_s$ is
+  options:
+    - {label: A, md: "$D$", correct: true}
+    - {label: B, md: "$1 - D$"}
+    - {label: C, md: "$\\dfrac{1}{1 - D}$"}
+    - {label: D, md: "$\\dfrac{D}{1 - D}$"}
+  solution: |
+    **Idea used:** see *Chopper basics and the step-down (buck) chopper → The step-down chopper with a resistive load*, Worked example 1, which is this question.
+
+    1. The load voltage is a pulse train: $V_s$ for $DT$, 0 for $(1 - D)T$.
+    2. Its average is $V_o = DV_s$, so $V_o/V_s = D$.
+
+    **Asked before:** GATE 2002 Q1.25 is the same question, word for word.
+
+    **Trap:** $1/(1 - D)$ is the boost ratio and $D/(1 - D)$ the buck-boost ratio.
+
+    **Answer: (A) $D$.** *(APGCL 2023 key.)*
+
+- key: aephe-2024-51
+  topic: pe4-buck
+  sources: [{code: AEPHE-2024, q: "51"}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A DC chopper has a resistive load of 10 Ω and an input voltage of 220 V. When the chopper is ON, its voltage drop is 2 V and the chopping frequency is 1 kHz. If the duty cycle is 50%, the average output voltage will be
+  options:
+    - {label: A, md: "100 V"}
+    - {label: B, md: "103 V"}
+    - {label: C, md: "106 V"}
+    - {label: D, md: "109 V", correct: true}
+  solution: |
+    **Idea used:** see *Chopper basics and the step-down (buck) chopper → The step-down chopper with a resistive load*, Worked example 2, which is this question.
+
+    1. While the chopper is on, the load gets $220 - 2 = 218$ V.
+    2. $V_o = D \times 218 = 0.5 \times 218 = 109$ V.
+
+    **Trap:** the 10 Ω and the 1 kHz do not change the average; they are there to distract.
+
+    **Answer: (D) 109 V.** *(Our solution.)*
+
+- key: gate-2010-23
+  topic: pe4-buck
+  sources: [{code: GATE-2010, q: "23", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The power electronic converter shown in the figure has a single-pole double-throw switch. The pole P of the switch is connected alternately to throws A and B. The converter shown is a
+
+    ![A dc source V_IN; throw A goes to its + side and throw B to its − side. The pole P feeds an inductor L in series with a resistor, across which V_OUT is taken.](fig:q-gate2010-23)
+  options:
+    - {label: A, md: "step-down chopper (buck converter)", correct: true}
+    - {label: B, md: "half-wave rectifier"}
+    - {label: C, md: "step-up chopper (boost converter)"}
+    - {label: D, md: "full-wave rectifier"}
+  solution: |
+    **Idea used:** see *Chopper basics and the step-down (buck) chopper → The step-down chopper with a resistive load*, Worked example 3, which is this question.
+
+    1. The pole voltage is $V_{IN}$ while P is on A and 0 while it is on B: a pulse train.
+    2. The inductor has no average voltage, so the resistor gets the average, $DV_{IN} \le V_{IN}$.
+    3. Throw A plays the transistor and throw B the freewheeling diode of a real buck.
+
+    **Trap:** a boost has its inductor on the **input** side, before the switch.
+
+    **Answer: (A).** *(Our solution.)*
+
+- key: gate-2019-37
+  topic: pe4-buck
+  sources: [{code: GATE-2019, q: "37", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    A DC-DC buck converter operates in continuous conduction mode. It has 48 V input voltage, and it feeds a resistive load of 24 Ω. The switching frequency of the converter is 250 Hz. If switch-on duration is 1 ms, the load power is
+  options:
+    - {label: A, md: "6 W", correct: true}
+    - {label: B, md: "12 W"}
+    - {label: C, md: "24 W"}
+    - {label: D, md: "48 W"}
+  solution: |
+    **Idea used:** see *Chopper basics and the step-down (buck) chopper → The buck converter with L and C*, Worked example 5, which is this question.
+
+    1. $T = 1/250 = 4$ ms, so $D = 1/4$.
+    2. $V_o = 0.25 \times 48 = 12$ V, smooth because of the filter.
+    3. $P = 12^2/24 = 6$ W.
+
+    **Note:** the official key accepts (A) or (C). 24 W is $DV_s^2/R$, the power a bare resistor would take with no filter. A buck converter has its L and C, so 6 W is the answer to learn.
+
+    **Answer: (A) 6 W.** *(Official GATE 2019 key: A or C.)*
+
+- key: gate-2015-s1-18
+  topic: pe4-buck
+  sources: [{code: GATE-2015, q: "S1-Q18", marks: 1}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    In the following chopper, the duty ratio of switch S is 0.4. If the inductor and capacitor are sufficiently large to ensure continuous inductor current and ripple free capacitor voltage, the charging current (in Ampere) of the 5 V battery, under steady-state, is______.
+
+    ![A 20 V source feeds switch S on the top wire, then a freewheeling diode, a series inductor L and a capacitor C. Across C, a 3 Ω resistor in series with a 5 V battery (+ at the top).](fig:q-gate2015-s1-18)
+  nat: {min: 1, max: 1}
+  options:
+    - {label: A, md: "0.5"}
+    - {label: B, md: "1", correct: true}
+    - {label: C, md: "1.67"}
+    - {label: D, md: "2.67"}
+  solution: |
+    **Idea used:** see *Chopper basics and the step-down (buck) chopper → Feeding a battery or a motor*, Worked example 6, which is this question.
+
+    1. Capacitor voltage $= DV_s = 0.4 \times 20 = 8$ V.
+    2. Charging current $= (8 - 5)/3 = 1$ A.
+
+    **Trap:** $8/3 = 2.67$ A forgets the battery's emf.
+
+    **Answer: 1.** *(Official GATE 2015 key.)*
+
+- key: gate-2015-s1-41
+  topic: pe4-buck
+  sources: [{code: GATE-2015, q: "S1-Q41", marks: 2}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    The circuit shown is meant to supply a resistive load $R_L$ from two separate DC voltage sources. The switches S1 and S2 are controlled so that only one of them is ON at any instant. S1 is turned on for 0.2 ms and S2 is turned on for 0.3 ms in a 0.5 ms switching cycle time period. Assuming continuous conduction of the inductor current and negligible ripple on the capacitor voltage, the output voltage $V_o$ (in Volt) across $R_L$ is ______.
+
+    ![A 10 V source and a 5 V source share a common bottom wire. S1 with a series diode connects the 10 V source to a node; S2 with a series diode connects the 5 V source to the same node. From the node, an inductor L leads to a capacitor C and the load R_L, across which V_o is taken.](fig:q-gate2015-s1-41)
+  nat: {min: 7, max: 7}
+  options:
+    - {label: A, md: "5"}
+    - {label: B, md: "7", correct: true}
+    - {label: C, md: "7.5"}
+    - {label: D, md: "10"}
+  solution: |
+    **Idea used:** see *Chopper basics and the step-down (buck) chopper → Feeding a battery or a motor*, Worked example 7, which is this question.
+
+    1. The node before the inductor is at 10 V for 0.2 ms and at 5 V for 0.3 ms.
+    2. Its average is $(10 \times 0.2 + 5 \times 0.3)/0.5 = 7$ V.
+    3. The inductor has no average voltage, so $V_o = 7$ V.
+
+    **Trap:** the node never drops to 0, so do not write $0.4 \times 10 = 4$ V.
+
+    **Answer: 7.** *(Official GATE 2015 key.)*
+
+- key: gate-2018-50
+  topic: pe4-buck
+  sources: [{code: GATE-2018, q: "50", marks: 2}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    The figure shows two buck converters connected in parallel. The common input dc voltage for the converters has a value of 100 V. The converters have inductors of identical value. The load resistance is 1 Ω. The capacitor voltage has negligible ripple. Both converters operate in the continuous conduction mode. The switching frequency is 1 kHz, and the switch control signals are as shown. The circuit operates in the steady state. Assuming that the converters share the load equally, the average value of $i_{S1}$, the current of switch S1 (in Ampere), is _____ (up to 2 decimal places).
+
+    ![Two buck converters fed from 100 V: S1 (current i_S1) with its diode and inductor L, and S2 with its own diode and inductor L, both feeding one capacitor C and a 1 Ω load. Switch control signals: S1 is on from 0 to 0.5 ms and S2 from 0.5 ms to 1 ms, repeating.](fig:q-gate2018-50)
+  nat: {min: 11.50, max: 13.50}
+  options:
+    - {label: A, md: "6.25"}
+    - {label: B, md: "12.50", correct: true}
+    - {label: C, md: "25.00"}
+    - {label: D, md: "50.00"}
+  solution: |
+    **Idea used:** see *Chopper basics and the step-down (buck) chopper → Feeding a battery or a motor*, Worked example 8, which is this question.
+
+    1. Each converter has $D = 0.5$, so $V_o = 50$ V and the load takes $50/1 = 50$ A.
+    2. Equal sharing: each inductor carries 25 A on average.
+    3. S1 carries its inductor current only while on: $0.5 \times 25 = 12.5$ A.
+
+    **Trap:** 25 A is the inductor current, not the switch current.
+
+    **Answer: 12.50.** *(Official GATE 2018 key: 11.50 to 13.50.)*
+
+- key: gate-2012-35
+  topic: pe4-buck
+  sources: [{code: GATE-2012, q: "35", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    In the circuit shown, an ideal switch S is operated at 100 kHz with a duty ratio of 50 %. Given that $\Delta i_c$ is 1.6 A peak-to-peak and $I_0$ is 5 A dc, the peak current in S is
+
+    ![A 24 V source, switch S, freewheeling diode D, a series inductor L, a capacitor C (ripple current Δi_c) and the load R (current I_0, voltage v_0).](fig:q-gate2012-35)
+  options:
+    - {label: A, md: "6.6 A"}
+    - {label: B, md: "5.0 A"}
+    - {label: C, md: "5.8 A", correct: true}
+    - {label: D, md: "4.2 A"}
+  solution: |
+    **Idea used:** see *Chopper basics and the step-down (buck) chopper → Currents in the switch and the diode*, Worked example 10, which is this question.
+
+    1. The whole ripple of the inductor current goes into the capacitor, so $\Delta i_L = \Delta i_c = 1.6$ A.
+    2. The average inductor current is the load current, 5 A.
+    3. Peak switch current = peak inductor current $= 5 + 1.6/2 = 5.8$ A.
+
+    **Trap:** $5 + 1.6 = 6.6$ A adds the whole ripple instead of half.
+
+    **Answer: (C) 5.8 A.** *(Official GATE 2012 key.)*
+
+- key: gate-2014-s1-54
+  topic: pe4-buck
+  sources: [{code: GATE-2014, q: "S1-Q54", marks: 2}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    Figure (i) shows the circuit diagram of a chopper. The switch S in the circuit in figure (i) is switched such that the voltage $v_D$ across the diode has the wave shape as shown in figure (ii). The capacitance C is large so that the voltage across it is constant. If switch S and the diode are ideal, the peak to peak ripple (in A) in the inductor current is ______
+
+    ![Figure (i): a 100 V source, switch S, a diode (voltage v_D), a 1 mH inductor, a capacitor C and a load. Figure (ii): v_D is 100 V from 0 to 0.05 ms and 0 from 0.05 ms to 0.1 ms, repeating every 0.1 ms.](fig:q-gate2014-s1-54)
+  nat: {min: 2.49, max: 2.51}
+  options:
+    - {label: A, md: "1.25"}
+    - {label: B, md: "2.5", correct: true}
+    - {label: C, md: "5"}
+    - {label: D, md: "10"}
+  solution: |
+    **Idea used:** see *Chopper basics and the step-down (buck) chopper → Ripple in the inductor current*, Worked example 11, which is this question.
+
+    1. $v_D$ is 100 V for 0.05 ms of a 0.1 ms period: $D = 0.5$, so $V_o = 50$ V.
+    2. While S is on, $v_L = 100 - 50 = 50$ V for 0.05 ms.
+    3. $\Delta i = 50 \times 0.05\times10^{-3}/(1\times10^{-3}) = 2.5$ A.
+
+    **Trap:** using the full 100 V across the inductor gives 5 A.
+
+    **Answer: 2.5.** *(Official GATE 2014 key: 2.49 to 2.51.)*
+
+- key: gate-2025-60
+  topic: pe4-buck
+  sources: [{code: GATE-2025, q: "60", marks: 2}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    The steady state capacitor current of a conventional DC-DC buck converter, working in CCM, is shown in one switching cycle. If the input voltage is 30 V, the value of the inductor used, in mH, is _____________ (round off to one decimal place).
+
+    ![Capacitor current (A) against time (μs): −0.1 A at 0, rising in a straight line through 0 at 15 μs to +0.1 A at 30 μs, then falling through 0 at 40 μs to −0.1 A at 50 μs.](fig:q-gate2025-60)
+  nat: {min: 1.8, max: 1.8}
+  options:
+    - {label: A, md: "1.2"}
+    - {label: B, md: "1.8", correct: true}
+    - {label: C, md: "2.7"}
+    - {label: D, md: "3.6"}
+  solution: |
+    **Idea used:** see *Chopper basics and the step-down (buck) chopper → Ripple in the output voltage*, Worked example 13, which is this question.
+
+    1. The capacitor current is the inductor current minus the steady load current, so it has the same ripple: $\Delta i_L = 0.2$ A.
+    2. It rises for 30 μs of 50 μs: $D = 0.6$, so $V_o = 0.6 \times 30 = 18$ V.
+    3. While rising, $v_L = 30 - 18 = 12$ V: $L = 12 \times 30\times10^{-6}/0.2 = 1.8$ mH.
+
+    **Trap:** reading the ripple as 0.1 A (the peak) doubles $L$ to 3.6 mH.
+
+    **Answer: 1.8.** *(Our solution.)*
+
+- key: gate-2015-s2-41
+  topic: pe4-buck
+  sources: [{code: GATE-2015, q: "S2-Q41", marks: 2}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    A buck converter feeding a variable resistive load is shown in the figure. The switching frequency of the switch S is 100 kHz and the duty ratio is 0.6. The output voltage $V_o$ is 36 V. Assume that all the components are ideal, and that the output voltage is ripple-free. The value of R (in Ohm) that will make the inductor current ($i_L$) just continuous is ______.
+
+    ![A 60 V source, switch S, inductor current i_L, freewheeling diode, a 5 mH inductor, a capacitor at 36 V and a variable resistor R (output V_o).](fig:q-gate2015-s2-41)
+  nat: {min: 2480, max: 2520}
+  options:
+    - {label: A, md: "1250"}
+    - {label: B, md: "2500", correct: true}
+    - {label: C, md: "3600"}
+    - {label: D, md: "5000"}
+  solution: |
+    **Idea used:** see *Chopper basics and the step-down (buck) chopper → The edge of continuous conduction*, Worked example 14, which is this question.
+
+    1. Ripple: $\Delta i = V_o(1 - D)T/L = 36 \times 0.4 \times 10^{-5}/(5\times10^{-3}) = 2.88$ mA.
+    2. Just continuous: $I_o = \Delta i/2 = 1.44$ mA.
+    3. $R = 36/1.44\times10^{-3} = 2500$ Ω.
+
+    **Trap:** setting $I_o = \Delta i$ (not half) gives 1250 Ω.
+
+    **Answer: 2500.** *(Official GATE 2015 key: 2480 to 2520.)*
+
+- key: gate-2002-2-22
+  topic: pe4-buck
+  sources: [{code: GATE-2002, q: "2.22", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    In the chopper circuit shown in Fig.2.22 the input dc voltage has a constant value $V_s$. the output voltage $V_o$ is assumed ripple-free. The switch S is operated with a switching time period T and a duty ratio D. what is the value of D at the boundary of continuous and discontinuous conduction of the inductor current $i_L$?
+
+    ![A buck converter: a source V_s, transistor S on the top wire, a freewheeling diode, inductor L (current i_L), capacitor C and resistor R, with output V_o.](fig:q-gate2002-2-22)
+  options:
+    - {label: A, md: "$D = 1 - \\dfrac{V_s}{V_o}$"}
+    - {label: B, md: "$D = \\dfrac{2L}{RT}$"}
+    - {label: C, md: "$D = 1 - \\dfrac{2L}{RT}$", correct: true}
+    - {label: D, md: "$D = \\dfrac{RT}{L}$"}
+  solution: |
+    **Idea used:** see *Chopper basics and the step-down (buck) chopper → The edge of continuous conduction*, Worked example 15, which is this question.
+
+    1. At the boundary, the average current is half the ripple: $\dfrac{V_o}{R} = \dfrac12 \cdot \dfrac{V_o(1 - D)T}{L}$.
+    2. Cancel $V_o$: $1 - D = \dfrac{2L}{RT}$, so $D = 1 - \dfrac{2L}{RT}$.
+
+    **Trap:** (B) is $1 - D$, not $D$.
+
+    **Answer: (C).** *(Our solution; GATE 2002 has no official key.)*
+
+- key: apdcl-2023-20
+  topic: pe4-buck
+  sources: [{code: APDCL-2023, q: "20", marks: 1, primary: true}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    In a d.c.-to-d.c. converter chopper, for eliminating 3rd harmonic from the output voltage wave, the duty cycle should be equal to
+  options:
+    - {label: A, md: "$\\dfrac15$"}
+    - {label: B, md: "$\\dfrac14$"}
+    - {label: C, md: "$\\dfrac13$", correct: true}
+    - {label: D, md: "$\\dfrac12$"}
+  solution: |
+    **Idea used:** see *Chopper basics and the step-down (buck) chopper → Harmonics in the output*, Worked example 16, which is this question.
+
+    1. The output is a pulse train of height $V_s$ and duty $D$. Its nth harmonic has amplitude $\dfrac{2V_s}{n\pi}\sin(n\pi D)$.
+    2. For n = 3 it is zero when $\sin(3\pi D) = 0$: $D = 1/3$ (or 2/3). Only 1/3 is offered.
+
+    **Trap:** D = 1/2 removes the **even** harmonics, not the 3rd.
+
+    **Answer: (C) 1/3.** *(APDCL 2023 key.)*
+
+- key: apdcl-2023-24
+  topic: pe4-buck
+  sources: [{code: APDCL-2023, q: "24", marks: 1.5, primary: true}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    When a buck converter is used in an application like regulated d.c. power supply, then
+  options:
+    - {label: A, md: "input voltage remains essentially constant and output voltage is controlled by adjusting the converter duty ratio"}
+    - {label: B, md: "input voltage may fluctuate but output voltage is kept constant by adjusting the duty ratio", correct: true}
+    - {label: C, md: "both input voltage and output voltage are varied by adjusting the converter duty ratio"}
+    - {label: D, md: "both input voltage and output voltage are maintained constant by adjusting the converter duty ratio"}
+  solution: |
+    **Idea used:** see *Chopper basics and the step-down (buck) chopper → A regulated supply (SMPS)*, Worked example 17, which is this question.
+
+    A regulated supply must hold $V_o$ fixed whatever the input does. The controller measures $V_o$ and changes $D = V_o/V_s$ as $V_s$ moves.
+
+    **Trap:** (A) describes a variable-voltage dc drive, not a regulated supply.
+
+    **Answer: (B).** *(APDCL 2023 key.)*
+
+- key: jmaegcl-2023-98
+  topic: pe4-buck
+  sources: [{code: JMAEGCL-2023, q: "98"}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    SMPS is used for
+  options:
+    - {label: A, md: "obtaining controlled AC power supply"}
+    - {label: B, md: "obtaining controlled DC power supply", correct: true}
+    - {label: C, md: "storage of DC power"}
+    - {label: D, md: "None of the above"}
+  solution: |
+    **Idea used:** see *Chopper basics and the step-down (buck) chopper → A regulated supply (SMPS)*, Worked example 18, which is this question.
+
+    A switched-mode power supply is a dc-dc converter (buck, boost and so on) with feedback control. It gives a **controlled, regulated dc** output.
+
+    **Trap:** "storage" is the job of a battery or a UPS, not of an SMPS.
+
+    **Answer: (B).** *(Our solution.)*
