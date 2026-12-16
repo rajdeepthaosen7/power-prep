@@ -1,0 +1,168 @@
+# Power Electronics Chapter 4 PYQs, part 5: thyristor choppers and their commutation.
+# Exam questions keep their original wording. "status": OFFICIAL_KEY | TWO_SOURCES | UNVERIFIED (solved by us).
+
+- key: gate-1996-1-31
+  topic: pe4-commutation
+  sources: [{code: GATE-1996, q: "1.31", marks: 1}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    In a thyristor dc chopper, which type of commutation results in best performance?
+  options:
+    - {label: A, md: "voltage commutation"}
+    - {label: B, md: "current commutation", correct: true}
+    - {label: C, md: "load communication"}
+    - {label: D, md: "supply commutation"}
+  solution: |
+    **Idea used:** see *Thyristor choppers and their commutation → Why a thyristor chopper needs commutation*, Worked example 1, which is this question.
+
+    1. Supply commutation needs an ac supply; a dc chopper has none.
+    2. Voltage commutation works, but it slams a large reverse voltage on the thyristor, puts up to $2V_s$ on the load, and its turn-off time falls as the load current rises.
+    3. Current commutation brings the thyristor's current to zero with a resonant pulse; the thyristor sees only a diode drop in reverse and the load sees no spike.
+
+    **Note:** option (C) is printed "load communication" in the paper; it means load commutation.
+
+    **Answer: (B).** *(Our solution; GATE 1996 has no official key.)*
+
+- key: gate-2024-35
+  topic: pe4-commutation
+  sources: [{code: GATE-2024, q: "35", marks: 1}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    A forced commutated thyristorized step-down chopper is shown in the figure. Neglect the ON-state drop across the power devices. Assume that the capacitor is initially charged to 50 V with the polarity shown in the figure. The load current ($I_L$) can be assumed to be constant at 10 A. Initially, $Th_M$ is ON and $Th_A$ is OFF. The turn-off time available to $Th_M$ in microseconds, when $Th_A$ is triggered, is_________ (rounded off to the nearest integer).
+
+    ![A 50 V source. Th_M on the top wire to the load node. A 10 μF capacitor (+ at the top) from the load node down to node N. From N, a diode and an inductor L back to the + side of the supply, and Th_A from the + side to N. A freewheeling diode and a constant current load I_L = 10 A.](fig:q-gate2024-35)
+  nat: {min: 50, max: 50}
+  options:
+    - {label: A, md: "5"}
+    - {label: B, md: "25"}
+    - {label: C, md: "50", correct: true}
+    - {label: D, md: "100"}
+  solution: |
+    **Idea used:** see *Thyristor choppers and their commutation → Turn-off time of voltage commutation*, Worked example 3, which is this question.
+
+    1. When $Th_A$ fires, the charged capacitor sits across $Th_M$ in reverse and $Th_M$'s current drops to zero at once.
+    2. The constant 10 A load current now flows through the capacitor and discharges it in a straight line.
+    3. $Th_M$ stays reverse biased until the capacitor voltage reaches zero: $t_c = CV/I = 10\times10^{-6} \times 50/10 = 50$ µs.
+
+    **Trap:** $CV/2I = 25$ µs.
+
+    **Answer: 50.** *(Our solution.)*
+
+- key: gate-2009-45
+  topic: pe4-commutation
+  sources: [{code: GATE-2009, q: "45", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    In the chopper circuit shown, the main thyristor ($T_M$) is operated at a duty ratio of 0.8 which is much larger the commutation interval. If the maximum allowable reapplied dv/dt on $T_M$ is 50 V/µs, what should be the theoretical minimum value of $C_1$ ? Assume current ripple through $L_0$ to be negligible.
+
+    ![A +100 V rail; T_M from the rail down to node X; L1 from the rail to X; capacitor C1 between the rail and node N; T_A from N to X; diode D1 from X back to N; then L0 from X to the load, a freewheeling diode D0, capacitor C0 and an 8 Ω load.](fig:q-gate2009-45)
+  options:
+    - {label: A, md: "0.2 µF", correct: true}
+    - {label: B, md: "0.02 µF"}
+    - {label: C, md: "2 µF"}
+    - {label: D, md: "20 µF"}
+  solution: |
+    **Idea used:** see *Thyristor choppers and their commutation → The reapplied dv/dt*, Worked example 4, which is this question.
+
+    1. $V_o = 0.8 \times 100 = 80$ V, so the steady load current is $80/8 = 10$ A.
+    2. After commutation, the forward voltage across $T_M$ rises at $I_o/C_1$.
+    3. $C_1 = 10/(50\times10^6) = 0.2$ µF.
+
+    **Trap:** mixing V/µs and V/s gives the 0.02 µF or 2 µF options.
+
+    **Answer: (A) 0.2 µF.** *(Our solution.)*
+
+- key: gate-2011-36
+  topic: pe4-commutation
+  sources: [{code: GATE-2011, q: "36", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    A voltage commutated chopper circuit, operated at 500Hz, is shown below.
+
+    ![A voltage-commutated chopper from 200 V: main thyristor M (current i_M) on the top wire, a 0.1 μF capacitor, auxiliary thyristor A (current i_A), a 1 mH inductor with its diode, a freewheeling diode and the load (current i_L = 10 A).](fig:q-gate2011-36)
+
+    If the maximum value of load current is 10 A, then the maximum current through the main (M) and auxiliary (A) thyristors will be
+  options:
+    - {label: A, md: "$i_{M\\max} = 12$ A and $i_{A\\max} = 10$ A", correct: true}
+    - {label: B, md: "$i_{M\\max} = 12$ A and $i_{A\\max} = 2$ A"}
+    - {label: C, md: "$i_{M\\max} = 10$ A and $i_{A\\max} = 12$ A"}
+    - {label: D, md: "$i_{M\\max} = 10$ A and $i_{A\\max} = 8$ A"}
+  solution: |
+    **Idea used:** see *Thyristor choppers and their commutation → Minimum on time and peak thyristor currents*, Worked example 6, which is this question.
+
+    1. Ringing peak: $I_p = V_s\sqrt{C/L} = 200\sqrt{0.1\times10^{-6}/10^{-3}} = 2$ A.
+    2. M carries the load current plus the ringing current: $10 + 2 = 12$ A.
+    3. A carries only the load current while the capacitor recharges: 10 A.
+
+    **Trap:** giving A the ringing current (2 A); the ring flows through M, the inductor and its diode, not through A.
+
+    **Answer: (A).** *(Our solution.)*
+
+- key: gate-2006-85
+  topic: pe4-commutation
+  sources: [{code: GATE-2006, q: "85", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 3
+  status: UNVERIFIED
+  stem: |
+    A voltage commutated chopper operating at 1 kHz is used to control the speed of dc motor as shown in figure. The load current is assumed to be constant at 10 A.
+
+    ![A voltage-commutated chopper from V = 250 V: main thyristor M on the top wire, a 1 μF capacitor, auxiliary thyristor A, a 2 mH inductor with its diode, a freewheeling diode, then a smoothing inductor and the dc motor (current i_L).](fig:q-gate2006-85)
+
+    The average output voltage of the chopper will be
+  options:
+    - {label: A, md: "70 V"}
+    - {label: B, md: "47.5 V", correct: true}
+    - {label: C, md: "35 V"}
+    - {label: D, md: "0 V"}
+  solution: |
+    **Idea used:** see *Thyristor choppers and their commutation → Output voltage with the commutation interval*, Worked example 8, which is this question. (Its first part, Q84, asks the minimum on time: $\pi\sqrt{LC} = 140$ µs.)
+
+    1. With M on for its minimum 140 µs: area $= 250 \times 140\times10^{-6} = 35$ mV·s.
+    2. Commutation: the load voltage jumps to $2 \times 250 = 500$ V and falls to 0 in $2CV_s/I_o = 50$ µs: area $= \tfrac12 \times 500 \times 50\times10^{-6} = 12.5$ mV·s.
+    3. Average over 1 ms $= (35 + 12.5)\times10^{-3}/10^{-3} = 47.5$ V.
+
+    **Trap:** 35 V forgets the commutation interval.
+
+    **Answer: (B) 47.5 V.** *(Our solution.)*
+
+- key: gate-2007-60
+  topic: pe4-commutation
+  sources: [{code: GATE-2007, q: "60", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 3
+  status: UNVERIFIED
+  stem: |
+    The circuit in the figure is a current commutated dc – dc chopper where, $Th_M$ is the main SCR and $Th_{AUX}$ is the auxiliary SCR. The load current is constant at 10 A. $Th_M$ is ON. $Th_{AUX}$ is triggered at t = 0. $Th_M$ is turned OFF between
+
+    ![A current-commutated chopper from 230 V: Th_M on the top wire; a diode from the Th_M anode down to a middle node; Th_Aux from the middle node to the Th_M cathode side; a 10 μF capacitor and a 25.28 μH inductor in series from below the middle node to the same side; a freewheeling diode and the LOAD.](fig:q-gate2007-60)
+  options:
+    - {label: A, md: "0 µs < t ≤ 25 µs"}
+    - {label: B, md: "25 µs < t ≤ 50 µs"}
+    - {label: C, md: "50 µs < t ≤ 75 µs", correct: true}
+    - {label: D, md: "75 µs < t ≤ 100 µs"}
+  solution: |
+    **Idea used:** see *Thyristor choppers and their commutation → Current commutation*, Worked example 9, which is this question.
+
+    1. Half cycle of the L-C ring: $\pi\sqrt{25.28\times10^{-6} \times 10\times10^{-6}} = \pi \times 15.9 = 50$ µs.
+    2. 0 to 50 µs: the ring flows through $Th_{AUX}$ and reverses the capacitor; $Th_M$ still carries 10 A.
+    3. After 50 µs the ring current (peak $230\sqrt{10/25.28} = 145$ A) flows back through $Th_M$; it cancels the 10 A after only about 1.1 µs.
+    4. So $Th_M$ turns off at about 51 µs.
+
+    **Trap:** (A) assumes the first half cycle already flows through $Th_M$.
+
+    **Answer: (C).** *(Our solution.)*

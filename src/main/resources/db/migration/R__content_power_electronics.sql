@@ -21,6 +21,7 @@ INSERT INTO source(code, kind, exam, year, title) VALUES ('ESE-2026', 'ESE', 'ES
 INSERT INTO source(code, kind, exam, year, title) VALUES ('FOREST-2025', 'STATE', 'FOREST', 2025, 'APSC Forest Ranger (Electrical) 2025') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-1994', 'GATE', 'GATE', 1994, 'GATE EE 1994') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-1995', 'GATE', 'GATE', 1995, 'GATE EE 1995') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-1996', 'GATE', 'GATE', 1996, 'GATE EE 1996') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-1997', 'GATE', 'GATE', 1997, 'GATE EE 1997') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-1998', 'GATE', 'GATE', 1998, 'GATE EE 1998') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2000', 'GATE', 'GATE', 2000, 'GATE EE 2000') ON CONFLICT (code) DO NOTHING;
@@ -29,6 +30,7 @@ INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2002', 'GATE', '
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2003', 'GATE', 'GATE', 2003, 'GATE EE 2003') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2004', 'GATE', 'GATE', 2004, 'GATE EE 2004') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2005', 'GATE', 'GATE', 2005, 'GATE EE 2005') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2006', 'GATE', 'GATE', 2006, 'GATE EE 2006') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2007', 'GATE', 'GATE', 2007, 'GATE EE 2007') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2008', 'GATE', 'GATE', 2008, 'GATE EE 2008') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2009', 'GATE', 'GATE', 2009, 'GATE EE 2009') ON CONFLICT (code) DO NOTHING;
@@ -16097,6 +16099,52 @@ The PEAK-TO-PEAK source current ripple in Amps is
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe4-quadrants');
   SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe4-commutation';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-1996-1-31';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-1996', '1.31')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'In a thyristor dc chopper, which type of commutation results in best performance?', 'In a thyristor dc chopper, which type of commutation results in best performance?
+', '**Idea used:** see *Thyristor choppers and their commutation → Why a thyristor chopper needs commutation*, Worked example 1, which is this question.
+
+1. Supply commutation needs an ac supply; a dc chopper has none.
+2. Voltage commutation works, but it slams a large reverse voltage on the thyristor, puts up to $2V_s$ on the load, and its turn-off time falls as the load current rises.
+3. Current commutation brings the thyristor''s current to zero with a resonant pulse; the thyristor sees only a diode drop in reverse and the load sees no spike.
+
+**Note:** option (C) is printed "load communication" in the paper; it means load commutation.
+
+**Answer: (B).** *(Our solution; GATE 1996 has no official key.)*
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-1996-1-31', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In a thyristor dc chopper, which type of commutation results in best performance?'), stem_md = 'In a thyristor dc chopper, which type of commutation results in best performance?
+', solution_md = '**Idea used:** see *Thyristor choppers and their commutation → Why a thyristor chopper needs commutation*, Worked example 1, which is this question.
+
+1. Supply commutation needs an ac supply; a dc chopper has none.
+2. Voltage commutation works, but it slams a large reverse voltage on the thyristor, puts up to $2V_s$ on the load, and its turn-off time falls as the load current rises.
+3. Current commutation brings the thyristor''s current to zero with a resonant pulse; the thyristor sees only a diode drop in reverse and the load sees no spike.
+
+**Note:** option (C) is printed "load communication" in the paper; it means load commutation.
+
+**Answer: (B).** *(Our solution; GATE 1996 has no official key.)*
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1996-1-31', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1996'), '1.31', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('1.31');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'voltage commutation', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'current commutation', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'load communication', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'supply commutation', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe4-commutation');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe4-commutation';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2024-35';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -16107,25 +16155,33 @@ The PEAK-TO-PEAK source current ripple in Amps is
   IF qid IS NULL THEN
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'NUMERICAL', 'A forced-commutated thyristor step-down chopper uses a 10 µF commutating capacitor initially charged to 50 V. The load current is constant at 10 A. When the...', 'A forced-commutated thyristor step-down chopper uses a 10 µF commutating capacitor initially charged to 50 V. The load current is constant at 10 A. When the auxiliary thyristor is triggered, the capacitor reverse-biases the main thyristor. The turn-off time available to the main thyristor, in microseconds, is
-', '**Idea:** The constant load current discharges the capacitor linearly; the main SCR stays reverse biased until the capacitor voltage reaches zero.
+    VALUES (subj, tid, 'NUMERICAL', 'A forced commutated thyristorized step-down chopper is shown in the figure. Neglect the ON-state drop across the power devices. Assume that the capacitor is...', 'A forced commutated thyristorized step-down chopper is shown in the figure. Neglect the ON-state drop across the power devices. Assume that the capacitor is initially charged to 50 V with the polarity shown in the figure. The load current ($I_L$) can be assumed to be constant at 10 A. Initially, $Th_M$ is ON and $Th_A$ is OFF. The turn-off time available to $Th_M$ in microseconds, when $Th_A$ is triggered, is_________ (rounded off to the nearest integer).
 
-**Steps:** $t = \dfrac{CV}{I} = \dfrac{10\times10^{-6}\times50}{10} = 50\ \mu$s.
+![A 50 V source. Th_M on the top wire to the load node. A 10 μF capacitor (+ at the top) from the load node down to node N. From N, a diode and an inductor L back to the + side of the supply, and Th_A from the + side to N. A freewheeling diode and a constant current load I_L = 10 A.](fig:q-gate2024-35)
+', '**Idea used:** see *Thyristor choppers and their commutation → Turn-off time of voltage commutation*, Worked example 3, which is this question.
 
-**Trap:** Using $CV/2I$.
+1. When $Th_A$ fires, the charged capacitor sits across $Th_M$ in reverse and $Th_M$''s current drops to zero at once.
+2. The constant 10 A load current now flows through the capacitor and discharges it in a straight line.
+3. $Th_M$ stays reverse biased until the capacitor voltage reaches zero: $t_c = CV/I = 10\times10^{-6} \times 50/10 = 50$ µs.
 
-**Also remember:** circuit turn-off time must exceed the SCR''s $t_q$.
-', 'READY', 'NAT', 50, 50, 1, 'UNVERIFIED', 'gate-2024-35', 'PYQ') RETURNING id INTO qid;
+**Trap:** $CV/2I = 25$ µs.
+
+**Answer: 50.** *(Our solution.)*
+', 'READY', 'NAT', 50, 50, 2, 'UNVERIFIED', 'gate-2024-35', 'PYQ') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A forced-commutated thyristor step-down chopper uses a 10 µF commutating capacitor initially charged to 50 V. The load current is constant at 10 A. When the...'), stem_md = 'A forced-commutated thyristor step-down chopper uses a 10 µF commutating capacitor initially charged to 50 V. The load current is constant at 10 A. When the auxiliary thyristor is triggered, the capacitor reverse-biases the main thyristor. The turn-off time available to the main thyristor, in microseconds, is
-', solution_md = '**Idea:** The constant load current discharges the capacitor linearly; the main SCR stays reverse biased until the capacitor voltage reaches zero.
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A forced commutated thyristorized step-down chopper is shown in the figure. Neglect the ON-state drop across the power devices. Assume that the capacitor is...'), stem_md = 'A forced commutated thyristorized step-down chopper is shown in the figure. Neglect the ON-state drop across the power devices. Assume that the capacitor is initially charged to 50 V with the polarity shown in the figure. The load current ($I_L$) can be assumed to be constant at 10 A. Initially, $Th_M$ is ON and $Th_A$ is OFF. The turn-off time available to $Th_M$ in microseconds, when $Th_A$ is triggered, is_________ (rounded off to the nearest integer).
 
-**Steps:** $t = \dfrac{CV}{I} = \dfrac{10\times10^{-6}\times50}{10} = 50\ \mu$s.
+![A 50 V source. Th_M on the top wire to the load node. A 10 μF capacitor (+ at the top) from the load node down to node N. From N, a diode and an inductor L back to the + side of the supply, and Th_A from the + side to N. A freewheeling diode and a constant current load I_L = 10 A.](fig:q-gate2024-35)
+', solution_md = '**Idea used:** see *Thyristor choppers and their commutation → Turn-off time of voltage commutation*, Worked example 3, which is this question.
 
-**Trap:** Using $CV/2I$.
+1. When $Th_A$ fires, the charged capacitor sits across $Th_M$ in reverse and $Th_M$''s current drops to zero at once.
+2. The constant 10 A load current now flows through the capacitor and discharges it in a straight line.
+3. $Th_M$ stays reverse biased until the capacitor voltage reaches zero: $t_c = CV/I = 10\times10^{-6} \times 50/10 = 50$ µs.
 
-**Also remember:** circuit turn-off time must exceed the SCR''s $t_q$.
-', status = 'READY', answer_type = 'NAT', nat_min = 50, nat_max = 50, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2024-35', origin = 'PYQ', updated_at = now() WHERE id = qid;
+**Trap:** $CV/2I = 25$ µs.
+
+**Answer: 50.** *(Our solution.)*
+', status = 'READY', answer_type = 'NAT', nat_min = 50, nat_max = 50, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2024-35', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2024'), '35', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('35');
@@ -16135,6 +16191,514 @@ The PEAK-TO-PEAK source current ripple in Amps is
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '50', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '100', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2024-35', '<svg xmlns="http://www.w3.org/2000/svg" width="570" viewBox="0 0 570 270">
+<line x1="60.0" y1="140.0" x2="60.0" y2="151.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="60.0" y1="159.0" x2="60.0" y2="170.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="47.0" y1="151.0" x2="73.0" y2="151.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="53.0" y1="159.0" x2="67.0" y2="159.0" stroke="currentColor" stroke-width="3"/>
+<text x="80.0" y="143.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="80.0" y="169.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<text x="38.0" y="155.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">50 V</text>
+<line x1="60.0" y1="50.0" x2="60.0" y2="140.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="60.0" y1="170.0" x2="60.0" y2="250.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="60.0" y1="50.0" x2="140.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="140.0" cy="50.0" r="3" fill="currentColor"/>
+<line x1="140.0" y1="50.0" x2="207.2" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="222.8" y1="50.0" x2="290.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="207.2,59.1 207.2,40.9 222.8,50.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="222.8" y1="59.1" x2="222.8" y2="40.9" stroke="currentColor" stroke-width="1.8"/><line x1="222.8" y1="59.1" x2="228.8" y2="65.1" stroke="currentColor" stroke-width="1.5"/>
+<text x="204.5" y="24.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">Th<tspan baseline-shift="sub" font-size="10">M</tspan></text>
+<line x1="290.0" y1="50.0" x2="470.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="340.0" cy="50.0" r="3" fill="currentColor"/>
+<line x1="340.0" y1="50.0" x2="340.0" y2="83.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="329.0" y1="83.5" x2="351.0" y2="83.5" stroke="currentColor" stroke-width="1.8"/>
+<line x1="329.0" y1="91.5" x2="351.0" y2="91.5" stroke="currentColor" stroke-width="1.8"/>
+<line x1="340.0" y1="91.5" x2="340.0" y2="125.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="326.0" y="70.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="326.0" y="100.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<text x="358.0" y="88.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">10 μF</text>
+<circle cx="340.0" cy="125.0" r="3" fill="currentColor"/>
+<line x1="140.0" y1="50.0" x2="140.0" y2="180.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="140.0" cy="125.0" r="3" fill="currentColor"/>
+<line x1="140.0" y1="125.0" x2="170.0" y2="125.0" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 170 125 c 1.5 -9, 13.5 -9, 15.0 0 c 1.5 -9, 13.5 -9, 15.0 0 c 1.5 -9, 13.5 -9, 15.0 0 c 1.5 -9, 13.5 -9, 15.0 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="200.0" y="103.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">L</text>
+<line x1="230.0" y1="125.0" x2="260.0" y2="125.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="320.0" y1="125.0" x2="297.2" y2="125.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="282.8" y1="125.0" x2="260.0" y2="125.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="297.2,116.6 297.2,133.4 282.8,125.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="282.8" y1="116.6" x2="282.8" y2="133.4" stroke="currentColor" stroke-width="1.8"/>
+<line x1="320.0" y1="125.0" x2="340.0" y2="125.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="340.0" y1="125.0" x2="340.0" y2="180.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="140.0" y1="180.0" x2="232.2" y2="180.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="247.8" y1="180.0" x2="340.0" y2="180.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="232.2,189.1 232.2,170.9 247.8,180.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="247.8" y1="189.1" x2="247.8" y2="170.9" stroke="currentColor" stroke-width="1.8"/><line x1="247.8" y1="189.1" x2="253.8" y2="195.1" stroke="currentColor" stroke-width="1.5"/>
+<text x="229.5" y="206.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">Th<tspan baseline-shift="sub" font-size="10">A</tspan></text>
+<circle cx="400.0" cy="50.0" r="3" fill="currentColor"/>
+<line x1="400.0" y1="250.0" x2="400.0" y2="157.8" stroke="currentColor" stroke-width="1.5"/>
+<line x1="400.0" y1="142.2" x2="400.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="409.1,157.8 390.9,157.8 400.0,142.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="409.1" y1="142.2" x2="390.9" y2="142.2" stroke="currentColor" stroke-width="1.8"/>
+<circle cx="400.0" cy="250.0" r="3" fill="currentColor"/>
+<line x1="430.0" y1="36.0" x2="456.0" y2="36.0" stroke="currentColor" stroke-width="1.3"/><polygon points="456.0,36.0 450.5,38.4 450.5,33.6" fill="currentColor"/><text x="441.2" y="20.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">I<tspan baseline-shift="sub" font-size="9">L</tspan> = 10 A</text>
+<line x1="470.0" y1="50.0" x2="470.0" y2="110.0" stroke="currentColor" stroke-width="1.5"/>
+<rect x="458.0" y="110.0" width="24.0" height="80.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<line x1="470.0" y1="190.0" x2="470.0" y2="250.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="490.0" y="130.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">Constant</text>
+<text x="490.0" y="150.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">Current</text>
+<text x="490.0" y="170.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">Load</text>
+<line x1="60.0" y1="250.0" x2="470.0" y2="250.0" stroke="currentColor" stroke-width="1.5"/>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe4-commutation');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe4-commutation';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2009-45';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2009', '45')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'In the chopper circuit shown, the main thyristor ($TM$) is operated at a duty ratio of 0.8 which is much larger the commutation interval. If the maximum...', 'In the chopper circuit shown, the main thyristor ($T_M$) is operated at a duty ratio of 0.8 which is much larger the commutation interval. If the maximum allowable reapplied dv/dt on $T_M$ is 50 V/µs, what should be the theoretical minimum value of $C_1$ ? Assume current ripple through $L_0$ to be negligible.
+
+![A +100 V rail; T_M from the rail down to node X; L1 from the rail to X; capacitor C1 between the rail and node N; T_A from N to X; diode D1 from X back to N; then L0 from X to the load, a freewheeling diode D0, capacitor C0 and an 8 Ω load.](fig:q-gate2009-45)
+', '**Idea used:** see *Thyristor choppers and their commutation → The reapplied dv/dt*, Worked example 4, which is this question.
+
+1. $V_o = 0.8 \times 100 = 80$ V, so the steady load current is $80/8 = 10$ A.
+2. After commutation, the forward voltage across $T_M$ rises at $I_o/C_1$.
+3. $C_1 = 10/(50\times10^6) = 0.2$ µF.
+
+**Trap:** mixing V/µs and V/s gives the 0.02 µF or 2 µF options.
+
+**Answer: (A) 0.2 µF.** *(Our solution.)*
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2009-45', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In the chopper circuit shown, the main thyristor ($TM$) is operated at a duty ratio of 0.8 which is much larger the commutation interval. If the maximum...'), stem_md = 'In the chopper circuit shown, the main thyristor ($T_M$) is operated at a duty ratio of 0.8 which is much larger the commutation interval. If the maximum allowable reapplied dv/dt on $T_M$ is 50 V/µs, what should be the theoretical minimum value of $C_1$ ? Assume current ripple through $L_0$ to be negligible.
+
+![A +100 V rail; T_M from the rail down to node X; L1 from the rail to X; capacitor C1 between the rail and node N; T_A from N to X; diode D1 from X back to N; then L0 from X to the load, a freewheeling diode D0, capacitor C0 and an 8 Ω load.](fig:q-gate2009-45)
+', solution_md = '**Idea used:** see *Thyristor choppers and their commutation → The reapplied dv/dt*, Worked example 4, which is this question.
+
+1. $V_o = 0.8 \times 100 = 80$ V, so the steady load current is $80/8 = 10$ A.
+2. After commutation, the forward voltage across $T_M$ rises at $I_o/C_1$.
+3. $C_1 = 10/(50\times10^6) = 0.2$ µF.
+
+**Trap:** mixing V/µs and V/s gives the 0.02 µF or 2 µF options.
+
+**Answer: (A) 0.2 µF.** *(Our solution.)*
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2009-45', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2009'), '45', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('45');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0.2 µF', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '0.02 µF', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '2 µF', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '20 µF', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2009-45', '<svg xmlns="http://www.w3.org/2000/svg" width="630" viewBox="0 0 630 300">
+<circle cx="40.0" cy="40.0" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="40.0" cy="280.0" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="56.0" y="56.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="56.0" y="264.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<text x="40.0" y="160.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">100 V</text>
+<line x1="44.0" y1="40.0" x2="300.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="120.0" cy="40.0" r="3" fill="currentColor"/>
+<line x1="120.0" y1="40.0" x2="120.0" y2="100.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="120.0" cy="100.0" r="3" fill="currentColor"/>
+<line x1="120.0" y1="100.0" x2="120.0" y2="160.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="300.0" y1="40.0" x2="300.0" y2="77.2" stroke="currentColor" stroke-width="1.5"/>
+<line x1="300.0" y1="92.8" x2="300.0" y2="130.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="290.9,77.2 309.1,77.2 300.0,92.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="290.9" y1="92.8" x2="309.1" y2="92.8" stroke="currentColor" stroke-width="1.8"/><line x1="309.1" y1="92.8" x2="315.1" y2="98.8" stroke="currentColor" stroke-width="1.5"/>
+<text x="322.0" y="82.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">T<tspan baseline-shift="sub" font-size="10">M</tspan></text>
+<line x1="300.0" y1="130.0" x2="300.0" y2="215.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="120.0" y1="100.0" x2="170.0" y2="100.0" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 170 100 c 1.8 -9, 15.8 -9, 17.5 0 c 1.8 -9, 15.8 -9, 17.5 0 c 1.8 -9, 15.8 -9, 17.5 0 c 1.8 -9, 15.8 -9, 17.5 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="240.0" y1="100.0" x2="300.0" y2="100.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="300.0" cy="100.0" r="3" fill="currentColor"/>
+<text x="198.0" y="78.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">L<tspan baseline-shift="sub" font-size="10">1</tspan></text>
+<line x1="120.0" y1="160.0" x2="146.0" y2="160.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="146.0" y1="149.0" x2="146.0" y2="171.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="154.0" y1="149.0" x2="154.0" y2="171.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="154.0" y1="160.0" x2="180.0" y2="160.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="133.0" y="134.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">C<tspan baseline-shift="sub" font-size="10">1</tspan></text>
+<text x="160.0" y="144.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="132.0" y="178.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<circle cx="180.0" cy="160.0" r="3" fill="currentColor"/>
+<line x1="180.0" y1="160.0" x2="232.8" y2="160.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="247.2" y1="160.0" x2="300.0" y2="160.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="232.8,168.4 232.8,151.6 247.2,160.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="247.2" y1="168.4" x2="247.2" y2="151.6" stroke="currentColor" stroke-width="1.8"/><line x1="247.2" y1="168.4" x2="253.2" y2="174.4" stroke="currentColor" stroke-width="1.5"/>
+<text x="233.0" y="136.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">T<tspan baseline-shift="sub" font-size="10">A</tspan></text>
+<circle cx="300.0" cy="160.0" r="3" fill="currentColor"/>
+<line x1="180.0" y1="160.0" x2="180.0" y2="215.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="300.0" y1="215.0" x2="247.2" y2="215.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="232.8" y1="215.0" x2="180.0" y2="215.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="247.2,206.6 247.2,223.4 232.8,215.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="232.8" y1="206.6" x2="232.8" y2="223.4" stroke="currentColor" stroke-width="1.8"/>
+<text x="233.0" y="240.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">D<tspan baseline-shift="sub" font-size="10">1</tspan></text>
+<line x1="300.0" y1="160.0" x2="420.0" y2="160.0" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 420 160 c 1.8 -9, 15.8 -9, 17.5 0 c 1.8 -9, 15.8 -9, 17.5 0 c 1.8 -9, 15.8 -9, 17.5 0 c 1.8 -9, 15.8 -9, 17.5 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="448.0" y="138.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">L<tspan baseline-shift="sub" font-size="10">0</tspan></text>
+<line x1="490.0" y1="160.0" x2="570.0" y2="160.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="370.0" cy="160.0" r="3" fill="currentColor"/>
+<line x1="370.0" y1="280.0" x2="370.0" y2="227.2" stroke="currentColor" stroke-width="1.5"/>
+<line x1="370.0" y1="212.8" x2="370.0" y2="160.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="378.4,227.2 361.6,227.2 370.0,212.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="378.4" y1="212.8" x2="361.6" y2="212.8" stroke="currentColor" stroke-width="1.8"/>
+<text x="388.0" y="220.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">D<tspan baseline-shift="sub" font-size="10">0</tspan></text>
+<circle cx="370.0" cy="280.0" r="3" fill="currentColor"/>
+<circle cx="510.0" cy="160.0" r="3" fill="currentColor"/>
+<line x1="510.0" y1="160.0" x2="510.0" y2="216.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="499.0" y1="216.0" x2="521.0" y2="216.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="499.0" y1="224.0" x2="521.0" y2="224.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="510.0" y1="224.0" x2="510.0" y2="280.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="528.0" y="228.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">C<tspan baseline-shift="sub" font-size="10">0</tspan></text>
+<circle cx="510.0" cy="280.0" r="3" fill="currentColor"/>
+<polyline points="570.0,160.0 570.0,190.0 565.0,195.0 575.0,205.0 565.0,215.0 575.0,225.0 565.0,235.0 575.0,245.0 570.0,250.0 570.0,280.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="586.0" y="210.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">8 Ω</text>
+<line x1="44.0" y1="280.0" x2="570.0" y2="280.0" stroke="currentColor" stroke-width="1.5"/>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe4-commutation');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe4-commutation';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2011-36';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2011', '36')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A voltage commutated chopper circuit, operated at 500Hz, is shown below. If the maximum value of load current is 10 A, then the maximum current through the...', 'A voltage commutated chopper circuit, operated at 500Hz, is shown below.
+
+![A voltage-commutated chopper from 200 V: main thyristor M (current i_M) on the top wire, a 0.1 μF capacitor, auxiliary thyristor A (current i_A), a 1 mH inductor with its diode, a freewheeling diode and the load (current i_L = 10 A).](fig:q-gate2011-36)
+
+If the maximum value of load current is 10 A, then the maximum current through the main (M) and auxiliary (A) thyristors will be
+', '**Idea used:** see *Thyristor choppers and their commutation → Minimum on time and peak thyristor currents*, Worked example 6, which is this question.
+
+1. Ringing peak: $I_p = V_s\sqrt{C/L} = 200\sqrt{0.1\times10^{-6}/10^{-3}} = 2$ A.
+2. M carries the load current plus the ringing current: $10 + 2 = 12$ A.
+3. A carries only the load current while the capacitor recharges: 10 A.
+
+**Trap:** giving A the ringing current (2 A); the ring flows through M, the inductor and its diode, not through A.
+
+**Answer: (A).** *(Our solution.)*
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2011-36', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A voltage commutated chopper circuit, operated at 500Hz, is shown below. If the maximum value of load current is 10 A, then the maximum current through the...'), stem_md = 'A voltage commutated chopper circuit, operated at 500Hz, is shown below.
+
+![A voltage-commutated chopper from 200 V: main thyristor M (current i_M) on the top wire, a 0.1 μF capacitor, auxiliary thyristor A (current i_A), a 1 mH inductor with its diode, a freewheeling diode and the load (current i_L = 10 A).](fig:q-gate2011-36)
+
+If the maximum value of load current is 10 A, then the maximum current through the main (M) and auxiliary (A) thyristors will be
+', solution_md = '**Idea used:** see *Thyristor choppers and their commutation → Minimum on time and peak thyristor currents*, Worked example 6, which is this question.
+
+1. Ringing peak: $I_p = V_s\sqrt{C/L} = 200\sqrt{0.1\times10^{-6}/10^{-3}} = 2$ A.
+2. M carries the load current plus the ringing current: $10 + 2 = 12$ A.
+3. A carries only the load current while the capacitor recharges: 10 A.
+
+**Trap:** giving A the ringing current (2 A); the ring flows through M, the inductor and its diode, not through A.
+
+**Answer: (A).** *(Our solution.)*
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2011-36', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2011'), '36', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('36');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$i_{M\max} = 12$ A and $i_{A\max} = 10$ A', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$i_{M\max} = 12$ A and $i_{A\max} = 2$ A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$i_{M\max} = 10$ A and $i_{A\max} = 12$ A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$i_{M\max} = 10$ A and $i_{A\max} = 8$ A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2011-36', '<svg xmlns="http://www.w3.org/2000/svg" width="570" viewBox="0 0 570 300">
+<circle cx="40.0" cy="50.0" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="40.0" cy="280.0" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="26.0" y="50.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="26.0" y="280.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<line x1="40.0" y1="120.0" x2="40.0" y2="58.0" stroke="currentColor" stroke-width="1.3"/><polygon points="40.0,58.0 42.4,63.5 37.6,63.5" fill="currentColor"/>
+<line x1="40.0" y1="190.0" x2="40.0" y2="272.0" stroke="currentColor" stroke-width="1.3"/><polygon points="40.0,272.0 37.6,266.5 42.4,266.5" fill="currentColor"/>
+<text x="40.0" y="155.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">200 V</text>
+<line x1="44.0" y1="50.0" x2="150.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="150.0" cy="50.0" r="3" fill="currentColor"/>
+<line x1="150.0" y1="50.0" x2="197.8" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="212.2" y1="50.0" x2="260.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="197.8,58.4 197.8,41.6 212.2,50.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="212.2" y1="58.4" x2="212.2" y2="41.6" stroke="currentColor" stroke-width="1.8"/><line x1="212.2" y1="58.4" x2="218.2" y2="64.4" stroke="currentColor" stroke-width="1.5"/>
+<text x="205.0" y="24.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">M</text>
+<line x1="260.0" y1="50.0" x2="320.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="320.0" cy="50.0" r="3" fill="currentColor"/>
+<line x1="150.0" y1="50.0" x2="150.0" y2="83.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="139.0" y1="83.5" x2="161.0" y2="83.5" stroke="currentColor" stroke-width="1.8"/>
+<line x1="139.0" y1="91.5" x2="161.0" y2="91.5" stroke="currentColor" stroke-width="1.8"/>
+<line x1="150.0" y1="91.5" x2="150.0" y2="125.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="132.0" y="88.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">0.1 μF</text>
+<circle cx="150.0" cy="125.0" r="3" fill="currentColor"/>
+<line x1="150.0" y1="125.0" x2="197.8" y2="125.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="212.2" y1="125.0" x2="260.0" y2="125.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="197.8,133.4 197.8,116.6 212.2,125.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="212.2" y1="133.4" x2="212.2" y2="116.6" stroke="currentColor" stroke-width="1.8"/><line x1="212.2" y1="133.4" x2="218.2" y2="139.4" stroke="currentColor" stroke-width="1.5"/>
+<text x="205.0" y="99.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A</text>
+<line x1="260.0" y1="125.0" x2="320.0" y2="125.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="320.0" cy="125.0" r="3" fill="currentColor"/>
+<line x1="320.0" y1="50.0" x2="320.0" y2="205.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="150.0" y1="125.0" x2="150.0" y2="205.0" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 160 205 c 1.6 -9, 14.6 -9, 16.2 0 c 1.6 -9, 14.6 -9, 16.2 0 c 1.6 -9, 14.6 -9, 16.2 0 c 1.6 -9, 14.6 -9, 16.2 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="150.0" y1="205.0" x2="160.0" y2="205.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="192.0" y="227.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1 mH</text>
+<line x1="225.0" y1="205.0" x2="250.0" y2="205.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="320.0" y1="205.0" x2="292.2" y2="205.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="277.8" y1="205.0" x2="250.0" y2="205.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="292.2,196.6 292.2,213.4 277.8,205.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="277.8" y1="196.6" x2="277.8" y2="213.4" stroke="currentColor" stroke-width="1.8"/>
+<line x1="268.0" y1="66.0" x2="298.0" y2="66.0" stroke="currentColor" stroke-width="1.3"/><polygon points="298.0,66.0 292.5,68.4 292.5,63.6" fill="currentColor"/><text x="276.6" y="82.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">i<tspan baseline-shift="sub" font-size="9">M</tspan></text>
+<line x1="268.0" y1="141.0" x2="298.0" y2="141.0" stroke="currentColor" stroke-width="1.3"/><polygon points="298.0,141.0 292.5,143.4 292.5,138.6" fill="currentColor"/><text x="276.6" y="157.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">i<tspan baseline-shift="sub" font-size="9">A</tspan></text>
+<line x1="420.0" y1="62.0" x2="450.0" y2="62.0" stroke="currentColor" stroke-width="1.3"/><polygon points="450.0,62.0 444.5,64.4 444.5,59.6" fill="currentColor"/><text x="406.2" y="36.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">i<tspan baseline-shift="sub" font-size="9">L</tspan> = 10 A</text>
+<line x1="320.0" y1="50.0" x2="470.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="400.0" cy="50.0" r="3" fill="currentColor"/>
+<line x1="400.0" y1="280.0" x2="400.0" y2="172.2" stroke="currentColor" stroke-width="1.5"/>
+<line x1="400.0" y1="157.8" x2="400.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="408.4,172.2 391.6,172.2 400.0,157.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="408.4" y1="157.8" x2="391.6" y2="157.8" stroke="currentColor" stroke-width="1.8"/>
+<circle cx="400.0" cy="280.0" r="3" fill="currentColor"/>
+<line x1="470.0" y1="50.0" x2="470.0" y2="115.0" stroke="currentColor" stroke-width="1.5"/>
+<rect x="456.0" y="115.0" width="28.0" height="100.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<line x1="470.0" y1="215.0" x2="470.0" y2="280.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="500.0" y="165.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">LOAD</text>
+<line x1="44.0" y1="280.0" x2="470.0" y2="280.0" stroke="currentColor" stroke-width="1.5"/>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe4-commutation');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe4-commutation';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2006-85';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2006', '85')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A voltage commutated chopper operating at 1 kHz is used to control the speed of dc motor as shown in figure. The load current is assumed to be constant at...', 'A voltage commutated chopper operating at 1 kHz is used to control the speed of dc motor as shown in figure. The load current is assumed to be constant at 10 A.
+
+![A voltage-commutated chopper from V = 250 V: main thyristor M on the top wire, a 1 μF capacitor, auxiliary thyristor A, a 2 mH inductor with its diode, a freewheeling diode, then a smoothing inductor and the dc motor (current i_L).](fig:q-gate2006-85)
+
+The average output voltage of the chopper will be
+', '**Idea used:** see *Thyristor choppers and their commutation → Output voltage with the commutation interval*, Worked example 8, which is this question. (Its first part, Q84, asks the minimum on time: $\pi\sqrt{LC} = 140$ µs.)
+
+1. With M on for its minimum 140 µs: area $= 250 \times 140\times10^{-6} = 35$ mV·s.
+2. Commutation: the load voltage jumps to $2 \times 250 = 500$ V and falls to 0 in $2CV_s/I_o = 50$ µs: area $= \tfrac12 \times 500 \times 50\times10^{-6} = 12.5$ mV·s.
+3. Average over 1 ms $= (35 + 12.5)\times10^{-3}/10^{-3} = 47.5$ V.
+
+**Trap:** 35 V forgets the commutation interval.
+
+**Answer: (B) 47.5 V.** *(Our solution.)*
+', 'READY', 'MCQ', NULL, NULL, 3, 'UNVERIFIED', 'gate-2006-85', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A voltage commutated chopper operating at 1 kHz is used to control the speed of dc motor as shown in figure. The load current is assumed to be constant at...'), stem_md = 'A voltage commutated chopper operating at 1 kHz is used to control the speed of dc motor as shown in figure. The load current is assumed to be constant at 10 A.
+
+![A voltage-commutated chopper from V = 250 V: main thyristor M on the top wire, a 1 μF capacitor, auxiliary thyristor A, a 2 mH inductor with its diode, a freewheeling diode, then a smoothing inductor and the dc motor (current i_L).](fig:q-gate2006-85)
+
+The average output voltage of the chopper will be
+', solution_md = '**Idea used:** see *Thyristor choppers and their commutation → Output voltage with the commutation interval*, Worked example 8, which is this question. (Its first part, Q84, asks the minimum on time: $\pi\sqrt{LC} = 140$ µs.)
+
+1. With M on for its minimum 140 µs: area $= 250 \times 140\times10^{-6} = 35$ mV·s.
+2. Commutation: the load voltage jumps to $2 \times 250 = 500$ V and falls to 0 in $2CV_s/I_o = 50$ µs: area $= \tfrac12 \times 500 \times 50\times10^{-6} = 12.5$ mV·s.
+3. Average over 1 ms $= (35 + 12.5)\times10^{-3}/10^{-3} = 47.5$ V.
+
+**Trap:** 35 V forgets the commutation interval.
+
+**Answer: (B) 47.5 V.** *(Our solution.)*
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'gate-2006-85', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2006'), '85', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('85');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '70 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '47.5 V', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '35 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2006-85', '<svg xmlns="http://www.w3.org/2000/svg" width="560" viewBox="0 0 560 300">
+<circle cx="40.0" cy="50.0" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="40.0" cy="280.0" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="26.0" y="50.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="26.0" y="280.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<line x1="40.0" y1="120.0" x2="40.0" y2="58.0" stroke="currentColor" stroke-width="1.3"/><polygon points="40.0,58.0 42.4,63.5 37.6,63.5" fill="currentColor"/>
+<line x1="40.0" y1="190.0" x2="40.0" y2="272.0" stroke="currentColor" stroke-width="1.3"/><polygon points="40.0,272.0 37.6,266.5 42.4,266.5" fill="currentColor"/>
+<text x="40.0" y="155.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">V = 250 V</text>
+<line x1="44.0" y1="50.0" x2="150.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="150.0" cy="50.0" r="3" fill="currentColor"/>
+<line x1="150.0" y1="50.0" x2="197.8" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="212.2" y1="50.0" x2="260.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="197.8,58.4 197.8,41.6 212.2,50.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="212.2" y1="58.4" x2="212.2" y2="41.6" stroke="currentColor" stroke-width="1.8"/><line x1="212.2" y1="58.4" x2="218.2" y2="64.4" stroke="currentColor" stroke-width="1.5"/>
+<text x="205.0" y="24.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">M</text>
+<line x1="260.0" y1="50.0" x2="320.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="320.0" cy="50.0" r="3" fill="currentColor"/>
+<line x1="150.0" y1="50.0" x2="150.0" y2="83.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="139.0" y1="83.5" x2="161.0" y2="83.5" stroke="currentColor" stroke-width="1.8"/>
+<line x1="139.0" y1="91.5" x2="161.0" y2="91.5" stroke="currentColor" stroke-width="1.8"/>
+<line x1="150.0" y1="91.5" x2="150.0" y2="125.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="132.0" y="88.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">1 μF</text>
+<circle cx="150.0" cy="125.0" r="3" fill="currentColor"/>
+<line x1="150.0" y1="125.0" x2="197.8" y2="125.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="212.2" y1="125.0" x2="260.0" y2="125.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="197.8,133.4 197.8,116.6 212.2,125.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="212.2" y1="133.4" x2="212.2" y2="116.6" stroke="currentColor" stroke-width="1.8"/><line x1="212.2" y1="133.4" x2="218.2" y2="139.4" stroke="currentColor" stroke-width="1.5"/>
+<text x="205.0" y="99.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A</text>
+<line x1="260.0" y1="125.0" x2="320.0" y2="125.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="320.0" cy="125.0" r="3" fill="currentColor"/>
+<line x1="320.0" y1="50.0" x2="320.0" y2="205.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="150.0" y1="125.0" x2="150.0" y2="205.0" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 160 205 c 1.6 -9, 14.6 -9, 16.2 0 c 1.6 -9, 14.6 -9, 16.2 0 c 1.6 -9, 14.6 -9, 16.2 0 c 1.6 -9, 14.6 -9, 16.2 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="150.0" y1="205.0" x2="160.0" y2="205.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="192.0" y="227.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2 mH</text>
+<line x1="225.0" y1="205.0" x2="250.0" y2="205.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="320.0" y1="205.0" x2="292.2" y2="205.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="277.8" y1="205.0" x2="250.0" y2="205.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="292.2,196.6 292.2,213.4 277.8,205.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="277.8" y1="196.6" x2="277.8" y2="213.4" stroke="currentColor" stroke-width="1.8"/>
+<line x1="320.0" y1="50.0" x2="380.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="380.0" cy="50.0" r="3" fill="currentColor"/>
+<line x1="380.0" y1="280.0" x2="380.0" y2="172.2" stroke="currentColor" stroke-width="1.5"/>
+<line x1="380.0" y1="157.8" x2="380.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="388.4,172.2 371.6,172.2 380.0,157.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="388.4" y1="157.8" x2="371.6" y2="157.8" stroke="currentColor" stroke-width="1.8"/>
+<circle cx="380.0" cy="280.0" r="3" fill="currentColor"/>
+<line x1="380.0" y1="50.0" x2="420.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 420 50 c 1.5 -9, 13.5 -9, 15.0 0 c 1.5 -9, 13.5 -9, 15.0 0 c 1.5 -9, 13.5 -9, 15.0 0 c 1.5 -9, 13.5 -9, 15.0 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="480.0" y1="50.0" x2="500.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="500.0" y1="50.0" x2="500.0" y2="140.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="512.0" y1="75.0" x2="512.0" y2="105.0" stroke="currentColor" stroke-width="1.3"/><polygon points="512.0,105.0 509.6,99.5 514.4,99.5" fill="currentColor"/>
+<text x="522.0" y="90.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">i<tspan baseline-shift="sub" font-size="10">L</tspan></text>
+<circle cx="500" cy="165" r="20" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<rect x="494.0" y="137.0" width="12.0" height="6.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<rect x="494.0" y="187.0" width="12.0" height="6.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<line x1="500.0" y1="193.0" x2="500.0" y2="280.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="44.0" y1="280.0" x2="500.0" y2="280.0" stroke="currentColor" stroke-width="1.5"/>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe4-commutation');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe4-commutation';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2007-60';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2007', '60')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The circuit in the figure is a current commutated dc – dc chopper where, $ThM$ is the main SCR and $Th{AUX}$ is the auxiliary SCR. The load current is...', 'The circuit in the figure is a current commutated dc – dc chopper where, $Th_M$ is the main SCR and $Th_{AUX}$ is the auxiliary SCR. The load current is constant at 10 A. $Th_M$ is ON. $Th_{AUX}$ is triggered at t = 0. $Th_M$ is turned OFF between
+
+![A current-commutated chopper from 230 V: Th_M on the top wire; a diode from the Th_M anode down to a middle node; Th_Aux from the middle node to the Th_M cathode side; a 10 μF capacitor and a 25.28 μH inductor in series from below the middle node to the same side; a freewheeling diode and the LOAD.](fig:q-gate2007-60)
+', '**Idea used:** see *Thyristor choppers and their commutation → Current commutation*, Worked example 9, which is this question.
+
+1. Half cycle of the L-C ring: $\pi\sqrt{25.28\times10^{-6} \times 10\times10^{-6}} = \pi \times 15.9 = 50$ µs.
+2. 0 to 50 µs: the ring flows through $Th_{AUX}$ and reverses the capacitor; $Th_M$ still carries 10 A.
+3. After 50 µs the ring current (peak $230\sqrt{10/25.28} = 145$ A) flows back through $Th_M$; it cancels the 10 A after only about 1.1 µs.
+4. So $Th_M$ turns off at about 51 µs.
+
+**Trap:** (A) assumes the first half cycle already flows through $Th_M$.
+
+**Answer: (C).** *(Our solution.)*
+', 'READY', 'MCQ', NULL, NULL, 3, 'UNVERIFIED', 'gate-2007-60', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The circuit in the figure is a current commutated dc – dc chopper where, $ThM$ is the main SCR and $Th{AUX}$ is the auxiliary SCR. The load current is...'), stem_md = 'The circuit in the figure is a current commutated dc – dc chopper where, $Th_M$ is the main SCR and $Th_{AUX}$ is the auxiliary SCR. The load current is constant at 10 A. $Th_M$ is ON. $Th_{AUX}$ is triggered at t = 0. $Th_M$ is turned OFF between
+
+![A current-commutated chopper from 230 V: Th_M on the top wire; a diode from the Th_M anode down to a middle node; Th_Aux from the middle node to the Th_M cathode side; a 10 μF capacitor and a 25.28 μH inductor in series from below the middle node to the same side; a freewheeling diode and the LOAD.](fig:q-gate2007-60)
+', solution_md = '**Idea used:** see *Thyristor choppers and their commutation → Current commutation*, Worked example 9, which is this question.
+
+1. Half cycle of the L-C ring: $\pi\sqrt{25.28\times10^{-6} \times 10\times10^{-6}} = \pi \times 15.9 = 50$ µs.
+2. 0 to 50 µs: the ring flows through $Th_{AUX}$ and reverses the capacitor; $Th_M$ still carries 10 A.
+3. After 50 µs the ring current (peak $230\sqrt{10/25.28} = 145$ A) flows back through $Th_M$; it cancels the 10 A after only about 1.1 µs.
+4. So $Th_M$ turns off at about 51 µs.
+
+**Trap:** (A) assumes the first half cycle already flows through $Th_M$.
+
+**Answer: (C).** *(Our solution.)*
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'gate-2007-60', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '60', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('60');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0 µs < t ≤ 25 µs', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '25 µs < t ≤ 50 µs', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '50 µs < t ≤ 75 µs', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '75 µs < t ≤ 100 µs', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2007-60', '<svg xmlns="http://www.w3.org/2000/svg" width="550" viewBox="0 0 550 270">
+<g transform="translate(20,0)"><line x1="50.0" y1="135.0" x2="50.0" y2="146.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="50.0" y1="154.0" x2="50.0" y2="165.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="37.0" y1="146.0" x2="63.0" y2="146.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="43.0" y1="154.0" x2="57.0" y2="154.0" stroke="currentColor" stroke-width="3"/>
+<text x="70.0" y="138.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="70.0" y="164.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<text x="28.0" y="150.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">230 V</text>
+<line x1="50.0" y1="50.0" x2="50.0" y2="135.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="50.0" y1="165.0" x2="50.0" y2="250.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="50.0" y1="50.0" x2="130.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="130.0" cy="50.0" r="3" fill="currentColor"/>
+<line x1="130.0" y1="50.0" x2="182.8" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="197.2" y1="50.0" x2="250.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="182.8,58.4 182.8,41.6 197.2,50.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="197.2" y1="58.4" x2="197.2" y2="41.6" stroke="currentColor" stroke-width="1.8"/><line x1="197.2" y1="58.4" x2="203.2" y2="64.4" stroke="currentColor" stroke-width="1.5"/>
+<text x="179.5" y="24.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">Th<tspan baseline-shift="sub" font-size="10">M</tspan></text>
+<line x1="250.0" y1="50.0" x2="300.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="300.0" cy="50.0" r="3" fill="currentColor"/>
+<line x1="130.0" y1="50.0" x2="130.0" y2="78.4" stroke="currentColor" stroke-width="1.5"/>
+<line x1="130.0" y1="91.6" x2="130.0" y2="120.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="122.3,78.4 137.7,78.4 130.0,91.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="122.3" y1="91.6" x2="137.7" y2="91.6" stroke="currentColor" stroke-width="1.8"/>
+<circle cx="130.0" cy="120.0" r="3" fill="currentColor"/>
+<line x1="130.0" y1="120.0" x2="182.8" y2="120.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="197.2" y1="120.0" x2="250.0" y2="120.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="182.8,128.4 182.8,111.6 197.2,120.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="197.2" y1="128.4" x2="197.2" y2="111.6" stroke="currentColor" stroke-width="1.8"/><line x1="197.2" y1="128.4" x2="203.2" y2="134.4" stroke="currentColor" stroke-width="1.5"/>
+<text x="172.4" y="98.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">Th<tspan baseline-shift="sub" font-size="10">Aux</tspan></text>
+<line x1="250.0" y1="120.0" x2="300.0" y2="120.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="300.0" cy="120.0" r="3" fill="currentColor"/>
+<line x1="300.0" y1="50.0" x2="300.0" y2="185.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="130.0" y1="120.0" x2="130.0" y2="185.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="130.0" y1="185.0" x2="151.0" y2="185.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="151.0" y1="174.0" x2="151.0" y2="196.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="159.0" y1="174.0" x2="159.0" y2="196.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="159.0" y1="185.0" x2="180.0" y2="185.0" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 195 185 c 1.5 -9, 13.5 -9, 15.0 0 c 1.5 -9, 13.5 -9, 15.0 0 c 1.5 -9, 13.5 -9, 15.0 0 c 1.5 -9, 13.5 -9, 15.0 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="180.0" y1="185.0" x2="195.0" y2="185.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="255.0" y1="185.0" x2="300.0" y2="185.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="155.0" y="210.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">10 μF</text>
+<text x="228.0" y="210.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">25.28 μH</text>
+<line x1="300.0" y1="50.0" x2="440.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="370.0" cy="50.0" r="3" fill="currentColor"/>
+<line x1="370.0" y1="250.0" x2="370.0" y2="157.2" stroke="currentColor" stroke-width="1.5"/>
+<line x1="370.0" y1="142.8" x2="370.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="378.4,157.2 361.6,157.2 370.0,142.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="378.4" y1="142.8" x2="361.6" y2="142.8" stroke="currentColor" stroke-width="1.8"/>
+<circle cx="370.0" cy="250.0" r="3" fill="currentColor"/>
+<line x1="440.0" y1="50.0" x2="440.0" y2="110.0" stroke="currentColor" stroke-width="1.5"/>
+<rect x="427.0" y="110.0" width="26.0" height="80.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<line x1="440.0" y1="190.0" x2="440.0" y2="250.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="470.0" y="150.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">LOAD</text>
+<line x1="50.0" y1="250.0" x2="440.0" y2="250.0" stroke="currentColor" stroke-width="1.5"/></g>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe4-commutation');
   SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
