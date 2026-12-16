@@ -3,7 +3,7 @@
 
 - key: jmapgcl-2023-87
   topic: pe2-three-phase
-  sources: [{code: JMAPGCL-2023, q: "88"}]
+  sources: [{code: JMAPGCL-2023, q: "88"}, {code: AEPHE-2024, q: "33", marks: 1}]
   type: MCQ
   nature: THEORY
   difficulty: 1
@@ -19,5 +19,7 @@
     **Idea used:** see *Three-phase diode rectifiers → Pulse number*. A 3-phase full (bridge) converter is a 6-pulse converter, so its output ripple is $6\times50 = 300$ Hz.
 
     **Trap:** 150 Hz is the 3-pulse (half-wave) value.
+
+    **Asked before (APSC):** Assistant Engineer (PHE) 2024 Q33 asks the same: "A 3-phase full converter operates in 50 Hz. The ripple frequency in the output voltage is", with options 50, 100, 150 and 300 Hz.
 
     **Answer: (D) 300 Hz.** *(Our solution.)* The same question was also asked in ISRO VSSC TA 2016.

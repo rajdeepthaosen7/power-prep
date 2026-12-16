@@ -790,7 +790,8 @@ questions:
     marks: 2
     type: MCQ
     difficulty: 2
-    topic: controlled-rectifiers-output-v-pf-overlap-18
+    topic: pe3-input-pf
+    also: [{code: APGCL-2023, q: "89", marks: 1.5}]
     stem: |
       A single-phase thyristor-bridge rectifier is fed from a 230 V, 50 Hz, single-phase AC mains. If it is delivering a constant DC current
       of 10 A, at firing angle of 30°, then value of the power factor at AC mains is
@@ -800,16 +801,16 @@ questions:
       - {label: C, md: "0.78", correct: true}
       - {label: D, md: "0.45"}
     solution: |
-      **Idea used:** with a constant dc current, the ac line current of a full bridge is a square wave of height $I_d$, shifted by the
-      firing angle $\alpha$. Power factor = (distortion factor) × (displacement factor).
+      **Idea used:** see *Input current, harmonics and power factor → Single-phase full converter: square-wave current*, Worked example 5,
+      which is this question. With a constant dc current the supply current is a square wave of height $I_d$, delayed by $\alpha$.
 
-      1. **Distortion factor** $= \dfrac{I_{1,rms}}{I_{rms}}$. For a square wave: $I_{rms} = I_d$ and $I_{1,rms} = \dfrac{2\sqrt2}{\pi}I_d \approx 0.9\,I_d$.
-         So the distortion factor is $0.9$.
-      2. **Displacement factor** $= \cos\alpha = \cos 30^\circ \approx 0.866$.
-      3. Power factor $= 0.9 \times 0.866 \approx 0.78$.
+      1. **Distortion factor** $= \dfrac{I_{1,rms}}{I_{rms}} = \dfrac{0.9I_d}{I_d} = 0.9$.
+      2. **Displacement factor** $= \cos\alpha = \cos 30^\circ = 0.866$.
+      3. Power factor $= 0.9 \times 0.866 = 0.78$.
 
-      **Without a calculator:** $0.9 \times 0.87 \approx 0.78$. Option A is only $\cos\alpha$ and option B only the distortion factor;
-      the 230 V and the 10 A are not needed.
+      **Asked before (APSC):** APGCL Assistant Manager 2023 Q89 asks the same question, word for word, with the same options.
+
+      **Trap:** option A is only $\cos\alpha$ and option B only the distortion factor; the 230 V and the 10 A are not needed.
 
       **Answer: (C) 0.78.**
   - n: 44

@@ -2,7 +2,7 @@
 # no answer key). Here: Q1 (one-mark MCQ, Part A), the Q2 short answers 2.8 to 2.11 (no options were given: the four
 # options are ours, and number answers are NAT) and the matching items 3.2 and 3.3 (the combined options are ours). The file also carries pages of the 1993 and 1994 papers (used for those years).
 # Left out of Q2: 2.1, 2.2, 2.4, 2.7 (figure too faint or under the watermark), 2.6 (figure missing from our copy);
-# 2.12 is power electronics (its chapter). Left out of Q3: 3.1 (item (a) matches none of the drawn responses).
+# 2.12 is power electronics: written in Power Electronics Ch3 (questions-1.yml). Left out of Q3: 3.1 (item (a) matches none of the drawn responses).
 # IIT did not publish an answer key for GATE 1992, so every answer here was solved by us (status REVIEWED).
 # The SFG question once labelled "GATE 1992 Q6.6" in a chapter file is really GATE 1993 Q6.6 and was relabelled.
 # Left out: 1.1, 1.2, 1.4, 1.5, 1.6, 1.7, 1.13, 1.25 (the figure, the transfer function or the numbers are hidden by the

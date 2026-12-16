@@ -1,112 +1,269 @@
-## The supply side of a converter
+A converter is a load on the ac mains, and not a nice one. With a large inductor on the dc side, the current it draws is a set of **rectangular blocks**, not a sine. Two things follow. The current carries **harmonics** (multiples of 50 Hz), which disturb other users of the supply. And the **power factor** is lower than the $\cos\phi$ you would expect, because the harmonics add to the rms current but carry no power. This note shows how to find the power factor, the fundamental and the harmonics of each converter's input current.
 
-So far we looked at the DC side. Now look at the AC side. A converter with a large inductive load draws a current that is **not sinusoidal**: it is a flat-topped block (square or quasi-square). Such a current contains a **fundamental** plus **harmonics**. This matters because:
-- harmonics heat transformers and cables and disturb other loads;
-- the power factor becomes worse than $\cos\alpha$.
+## Power factor when the current is not a sine
 
-## Power when only the current has harmonics
+The supply voltage is a pure sine, $v_s = \sqrt2V_s\sin\omega t$. The current is $i_s = \sqrt2I_1\sin(\omega t - \phi_1) + \sqrt2I_3\sin(3\omega t - \phi_3) + \ldots$
 
-Let the supply voltage be a pure sine $v = V_m\sin\omega t$, and the current $i = I_{1m}\sin(\omega t - \phi_1) + I_{3m}\sin(3\omega t - \phi_3) + \dots$
+Real power is the average of $v_si_s$. A product of two sines of **different** frequencies averages to zero over a cycle. So only the fundamental of the current, which has the same frequency as the voltage, gives power:
 
-The average of a product of two sines of **different** frequencies is zero. So only the fundamental current makes average power:
+$$P = V_sI_1\cos\phi_1$$
 
-```formula
-$$P = V\,I_1\cos\phi_1 \qquad(\text{rms values})$$
-$$I = \sqrt{I_1^2 + I_3^2 + I_5^2 + \cdots} \qquad(\text{harmonics add to the rms current})$$
-```
+The apparent power uses the **total** rms current, $I = \sqrt{I_1^2 + I_3^2 + I_5^2 + \ldots}$:
 
-The power factor is real power divided by apparent power $VI$:
+$$\text{pf} = \frac{P}{V_sI} = \frac{I_1}{I}\cos\phi_1$$
 
 ```formula
-$$\text{pf} = \frac{VI_1\cos\phi_1}{VI} = \underbrace{\frac{I_1}{I}}_{\text{distortion factor}}\times\underbrace{\cos\phi_1}_{\text{displacement factor}}$$
-$$\text{THD} = \frac{\sqrt{I^2 - I_1^2}}{I_1}, \qquad \text{distortion factor} = \frac{1}{\sqrt{1 + \text{THD}^2}}$$
+$$\text{Power factor} = \underbrace{\frac{I_1}{I}}_{\text{distortion factor}}\times\underbrace{\cos\phi_1}_{\text{displacement factor}}$$
+- **Distortion factor** $I_1/I$: how close the current is to a sine (1 for a pure sine).
+- **Displacement factor** $\cos\phi_1$: the angle between the voltage and the **fundamental** of the current.
+- **Total harmonic distortion** $\text{THD} = \dfrac{\sqrt{I^2 - I_1^2}}{I_1}$, so the distortion factor $= \dfrac{1}{\sqrt{1 + \text{THD}^2}}$.
+Peak values may be used instead of rms values in the ratio, as long as all of them are peak.
 ```
 
-```remember
-- **Displacement factor** $\cos\phi_1$: the phase shift of the fundamental (depends on $\alpha$).
-- **Distortion factor** $I_1/I$: how much of the current is useful fundamental (depends on the waveshape).
-- Peak or rms values both work in the ratio $I_1/I$, as long as you use the same kind for all terms.
-```
-
-```example Fundamental + 3rd harmonic
+```example Worked example 1: power factor from a current with harmonics
 :::given
-$v = 325\sin\omega t$; $i = 12\sin\omega t + 9\sin3\omega t$.
+$v(t) = 230\sqrt2\sin\omega t$; $i(t) = 10\sin(\omega t - \pi/3) + 4\sin(3\omega t - \pi/6) + 3\sin(5\omega t - \pi/3)$.
 :::find
-Power factor.
-:::step Displacement: fundamental in phase
-$\cos\phi_1 = 1$
-:::step $I_1/I$ with peak values: $\sqrt{12^2 + 9^2}$
-$\sqrt{144 + 81} = 15$
-:::step Distortion factor
-$12/15 = 0.8$
-:::answer
-pf = 0.80.
-```
-
-```example Three harmonics, lagging fundamental
-:::given
-$v = 230\sqrt2\sin\omega t$; $i = 10\sin(\omega t - 60^\circ) + 4\sin(3\omega t - 30^\circ) + 3\sin(5\omega t - 60^\circ)$.
-:::find
-Power factor.
-:::step $\sqrt{10^2 + 4^2 + 3^2} = \sqrt{125}$
-$11.18$
-:::step Distortion factor $10/11.18$
-$0.894$
-:::step Displacement factor $\cos60^\circ$
-$0.5$
+Input power factor.
+:::step Distortion factor (peaks)
+$\dfrac{10}{\sqrt{10^2 + 4^2 + 3^2}} = \dfrac{10}{11.18} = 0.894$
+:::step Displacement factor
+$\cos60° = 0.5$ (lagging)
 :::step Multiply
 $0.894\times0.5 = 0.447$
 :::answer
-pf ≈ 0.45 lagging. (0.5 is only the displacement factor.)
+**0.45 lag.** 0.5 is only the displacement factor.
 ```
 
-```remember
-If the **voltage** also has harmonics, each same-order pair adds power: $P = \sum V_nI_n\cos\phi_n$ (as in the wattmeter topic of Measurements).
+```example Worked example 2: a second one, with a 30° shift
+:::given
+$v(t) = 300\sin\omega t$ V; $i(t) = 10\sin(\omega t - \pi/6) + 2\sin(3\omega t + \pi/6) + \sin(5\omega t + \pi/2)$ A.
+:::find
+Input power factor.
+:::step Distortion factor
+$\dfrac{10}{\sqrt{100 + 4 + 1}} = 0.976$
+:::step Displacement factor
+$\cos30° = 0.866$
+:::answer
+**0.845.** The phase angles of the 3rd and 5th harmonics do not matter.
 ```
 
-## Square and quasi-square currents
+```example Worked example 3: fundamental in phase, but pf below 1
+:::given
+$v_s = 325\sin(2\pi50t)$ V; $i = 12\sin(2\pi50t) + 9\sin(2\pi150t)$ A.
+:::find
+Load power factor.
+:::step Displacement factor
+the fundamental is in phase: $\cos0 = 1$
+:::step Distortion factor
+$\dfrac{12}{\sqrt{12^2 + 9^2}} = \dfrac{12}{15} = 0.80$
+:::answer
+**0.80.** "In phase" does not mean unity power factor when harmonics flow.
+```
+
+```example Worked example 4: power factor and active power
+:::given
+$v_i = 100\sqrt2\sin(100\pi t)$ V; $i_i = 10\sqrt2\sin(100\pi t - \pi/3) + 5\sqrt2\sin(300\pi t + \pi/4) + 2\sqrt2\sin(500\pi t - \pi/6)$ A.
+:::find
+(i) Input power factor; (ii) active power drawn.
+:::step rms values
+$V = 100$ V; $I_1 = 10$ A; $I = \sqrt{100 + 25 + 4} = 11.36$ A
+:::step Power factor
+$\dfrac{10}{11.36}\times\cos60° = 0.880\times0.5 = 0.44$
+:::step Active power (fundamental only)
+$P = 100\times10\times\cos60° = 500$ W
+:::answer
+**(i) 0.44; (ii) 500 W.** The 3rd and 5th harmonic currents carry no power, because the voltage has no 3rd or 5th harmonic.
+```
+
+## Single-phase full converter: square-wave current
+<!-- exam: apsc -->
+
+With a constant $I_d$, the supply current is $+I_d$ while T1, T2 conduct ($\alpha$ to $\pi + \alpha$) and $-I_d$ while T3, T4 conduct. It is a **square wave** of height $I_d$, delayed by $\alpha$.
+
+Fourier series of a square wave of height $I_d$: only odd harmonics, peak $\dfrac{4I_d}{n\pi}$. So:
 
 ```formula
-| Input current | Harmonics | Fundamental rms | Distortion factor |
-|---|---|---|---|
-| Square wave $\pm I_0$ (1-ph full converter, constant $I_d$) | all odd: 3, 5, 7… | $\dfrac{2\sqrt2}{\pi}I_0 = 0.9I_0$ | $0.9$ |
-| Quasi-square, width $\pi - \alpha$ (1-ph semi) | odd | $0.9I_0\cos\dfrac{\alpha}{2}$ | |
-| 120° quasi-square (3-ph 6-pulse bridge line current) | $6k \pm 1$: **5, 7, 11, 13…** (no 3rd, no even) | $\dfrac{\sqrt6}{\pi}I_d = 0.78I_d$ | $\dfrac{3}{\pi} = 0.955$ |
+- Total rms: $I = I_d$.
+- Fundamental rms: $I_1 = \dfrac{4I_d}{\pi\sqrt2} = \dfrac{2\sqrt2}{\pi}I_d = 0.9I_d$; the $n$th harmonic is $I_1/n$.
+- Distortion factor $= 0.9$; displacement factor $= \cos\alpha$ (the square wave is delayed by $\alpha$).
+$$\text{pf} = 0.9\cos\alpha$$
+THD $= \sqrt{1/0.9^2 - 1} = 48.3\,\%$.
 ```
 
-```remember
-- In a square wave the $n$th harmonic is $1/n$ of the fundamental (5th = 20 %, 7th = 14.3 %).
-- A **six-pulse** bridge draws **no triplen** harmonics: the lowest is the **5th** (250 Hz on 50 Hz), then 7th (350 Hz).
-- Displacement factor: full converter $\cos\alpha$; semi-converter $\cos(\alpha/2)$ — the semi-converter's block of current is centred later, but only by $\alpha/2$.
-```
-
-```example Semi-converter fundamental
+```example Worked example 5: power factor at 30°
 :::given
-Quasi-square current of height $I_0 = 20$ A, positive from 30° to 180° (semi-converter, $\alpha = 30^\circ$).
+Single-phase fully controlled (thyristor) bridge on 230 V, 50 Hz, delivering a constant, ripple-free 10 A at a firing angle of 30°.
 :::find
-Rms of the fundamental.
-:::step Square-wave fundamental $0.9\times20$
-$18$ A
-:::step Width factor $\cos(\alpha/2) = \cos15^\circ$
-$0.966$
+Power factor at the ac mains.
+:::step Distortion factor of a square wave
+$0.9$
+:::step Displacement factor
+$\cos30° = 0.866$
 :::step Multiply
-$18\times0.966 = 17.39$ A
+$0.9\times0.866 = 0.78$
 :::answer
-17.39 A. Displacement factor $= \cos15^\circ = 0.966$ (block centred at 105°, 15° after the voltage peak).
+**0.78.** 0.87 is only $\cos\alpha$ and 0.9 only the distortion factor; the 230 V and 10 A are not needed.
+```
+
+```example Worked example 6: power factor from the output
+:::given
+Single-phase fully controlled converter on 230 V, 50 Hz, giving 180 V average at a constant 10 A. No source impedance.
+:::find
+Power factor of the ac mains.
+:::step dc power
+$180\times10 = 1800$ W
+:::step Apparent power (supply rms current = $I_d$ = 10 A)
+$230\times10 = 2300$ VA
+:::step pf $= P/S$
+$1800/2300 = 0.783$
+:::answer
+**0.78.** The same as $0.9\cos\alpha$ with $\cos\alpha = 180/207 = 0.870$.
+```
+
+## Single-phase semi-converter: quasi-square current
+
+In a semi-converter the load free-wheels from $0$ to $\alpha$ in each half, and the supply gives **no** current then. So the supply current is $+I_d$ from $\alpha$ to $\pi$, zero to $\pi + \alpha$, $-I_d$ to $2\pi$: a **quasi-square wave** of width $\pi - \alpha$ (see the semi-converter figure in *Single-phase full and semi converters*).
+
+Its fundamental. The wave has half-wave symmetry, so use one half and double:
+
+$$a_1 = \frac{2}{\pi}\int_\alpha^\pi I_d\cos\theta\,d\theta = -\frac{2I_d}{\pi}\sin\alpha, \qquad b_1 = \frac{2}{\pi}\int_\alpha^\pi I_d\sin\theta\,d\theta = \frac{2I_d}{\pi}(1 + \cos\alpha)$$
+
+$$\text{Peak} = \frac{2I_d}{\pi}\sqrt{\sin^2\alpha + (1 + \cos\alpha)^2} = \frac{2I_d}{\pi}\sqrt{2 + 2\cos\alpha} = \frac{2I_d}{\pi}\cdot2\cos\frac{\alpha}{2}$$
+
+and its phase lag is $\tan^{-1}\dfrac{\sin\alpha}{1 + \cos\alpha} = \dfrac{\alpha}{2}$: the middle of the block.
+
+```formula
+- Fundamental: peak $\dfrac{4I_d}{\pi}\cos\dfrac{\alpha}{2}$, rms $I_1 = \dfrac{2\sqrt2}{\pi}I_d\cos\dfrac{\alpha}{2} = 0.9I_d\cos\dfrac{\alpha}{2}$.
+- Total rms: $I = I_d\sqrt{\dfrac{\pi - \alpha}{\pi}}$ (the current is on for a fraction $(\pi - \alpha)/\pi$ of the time).
+- Displacement factor $= \cos\dfrac{\alpha}{2}$: better than a full converter's $\cos\alpha$.
+$$\text{pf} = \frac{I_1}{I}\cos\frac{\alpha}{2} = \frac{\sqrt2(1 + \cos\alpha)}{\sqrt{\pi(\pi - \alpha)}}$$
+```
+
+```example Worked example 7: fundamental of a semi-converter's current
+:::given
+Supply current of a semi-converter: quasi-square, height $I_0 = 20$ A, on from $30°$ to $180°$ (and $-20$ A from $210°$ to $360°$).
+:::find
+rms value of its fundamental.
+:::step $I_1 = 0.9003I_0\cos(\alpha/2)$
+$0.9003\times20\times\cos15°$
+:::step Numbers
+$18.006\times0.9659 = 17.39$ A
+:::answer
+**17.39 A.** Using $\cos\alpha$ instead of $\cos(\alpha/2)$ gives 15.59 A.
+```
+
+```example Worked example 8: amplitude of the fundamental
+:::given
+Single-phase semi-converter (two thyristors and two diodes), ripple-free $I_{dc} = 15$ A, delay angle $45°$.
+:::find
+Amplitude (peak) of the fundamental of the source current.
+:::step Peak $= \dfrac{4I_d}{\pi}\cos\dfrac{\alpha}{2}$
+$\dfrac{4\times15}{\pi}\cos22.5° = 19.10\times0.9239$
+:::answer
+**17.64 A.** The rms value would be 12.48 A; read "amplitude" as peak.
+```
+
+```example Worked example 9: fundamental rms over total rms
+:::given
+Single-phase half-controlled bridge, ripple-free load current, $\alpha = 60°$.
+:::find
+Ratio of the rms fundamental to the total rms input current.
+:::step Fundamental
+$I_1 = 0.9003I_d\cos30° = 0.7797I_d$
+:::step Total rms
+$I = I_d\sqrt{(180 - 60)/180} = 0.8165I_d$
+:::step Ratio
+$0.7797/0.8165 = 0.955$
+:::answer
+**0.955.** (At $60°$ the block is $120°$ wide, the same shape as a 3-phase line current, which also gives $3/\pi = 0.955$.)
+```
+
+## Three-phase full converter: six-step current
+<!-- exam: gate -->
+
+Each line current is $+I_d$ for $120°$, zero for $60°$, $-I_d$ for $120°$, zero for $60°$, delayed by $\alpha$. Using the quasi-square result with a block width of $120°$ (that is, the "$\alpha$" of that formula $= 60°$):
+
+```formula
+- Fundamental rms: $I_1 = 0.9I_d\cos30° = \dfrac{\sqrt6}{\pi}I_d = 0.78I_d$.
+- Total rms: $I = \sqrt{\tfrac23}I_d = 0.816I_d$.
+- Distortion factor $= \dfrac{3}{\pi} = 0.955$; THD $= \sqrt{(0.816/0.78)^2 - 1} = 31\,\%$.
+- Displacement factor $= \cos\alpha$; $\text{pf} = 0.955\cos\alpha$.
+- Harmonics: no even ones and **no triplens**. Orders $n = 6k \pm 1$: 5, 7, 11, 13, ...; size $I_1/n$.
+- In general a $p$-pulse converter has input harmonics of order $kp \pm 1$: a 12-pulse converter starts at the 11th.
+```
+
+```example Worked example 10: THD and fundamental of a 3-phase converter
+:::given
+3-phase fully controlled bridge, constant ripple-free load current 10 A, $\alpha = 30°$.
+:::find
+%THD and the rms fundamental of the input current.
+:::step Fundamental
+$I_1 = 0.78\times10 = 7.80$ A
+:::step Total rms
+$I = 0.816\times10 = 8.16$ A
+:::step THD
+$\dfrac{\sqrt{8.165^2 - 7.797^2}}{7.797} = \dfrac{2.42}{7.80} = 0.31$
+:::answer
+**31 % and 7.8 A.** $\alpha$ does not change either: it only shifts the current.
+```
+
+```example Worked example 11: lowest harmonic of a six-pulse converter
+:::given
+Six-pulse thyristor bridge on a balanced 3-phase, 50 Hz source; constant dc current.
+:::find
+Lowest harmonic in the ac input current.
+:::step Orders $6k \pm 1$
+5, 7, 11, 13, ...
+:::step Lowest
+$5\times50 = 250$ Hz
+:::answer
+**250 Hz.** 300 Hz is the lowest ripple in the **output voltage**, not in the input current.
+```
+
+### Converter fed through a star-delta transformer
+
+When the bridge is fed from the **delta** winding of a transformer, the line currents of the delta ($\pm I_o$ blocks of $120°$) are not the winding currents. In a delta, a line current is the difference of two winding currents, and the three winding currents add to zero. Solving gives the winding current $i_{ab} = (i_a - i_b)/3$. It is a **stepped** wave with levels $\pm\tfrac13I_o$ and $\pm\tfrac23I_o$, changing every $60°$.
+
+The star primary carries the winding current scaled by the turns ratio. For a ratio $1:K$ (primary : secondary turns), the primary current is $K$ times the secondary winding current.
+
+```example Worked example 12: input current through a star-delta transformer
+:::given
+3-phase full converter fed through a star-delta transformer, ratio $1:K$; $\alpha = 30°$; load current constant at 1 p.u.; ideal transformer.
+:::find
+Shape of the input phase current $I_R$.
+:::step Delta winding current
+steps of $\tfrac13$ and $\tfrac23$ p.u., six steps per cycle
+:::step Primary (ratio $1:K$)
+multiply by $K$: steps of $K/3$ and $2K/3$
+:::answer
+**A stepped wave with levels K/3 and 2K/3** (positive $K/3$, $2K/3$, $K/3$ in one half and the same negative in the other). A plain $120°$ block of $2K/3$ would be the line current with no delta winding.
+```
+
+```watchout
+- pf $\ne$ displacement factor when the current has harmonics: multiply by $I_1/I$.
+- Semi-converter: $\cos(\alpha/2)$ for the displacement, and the total rms falls as $\sqrt{(\pi - \alpha)/\pi}$.
+- "Amplitude" means peak: $\sqrt2$ times the rms.
+- Input current harmonics of a 6-pulse bridge: 5th and 7th first; output voltage ripple: 6th.
 ```
 
 ## How the exam asks it
 
+### What APSC asks
+<!-- exam: apsc -->
+
 ```remember
-- Pure-sine voltage: only fundamental current gives power.
-- pf = $(I_1/I)\times\cos\phi_1$ = distortion × displacement.
-- Square wave: $I_1 = 0.9I_0$. 6-pulse: lowest harmonic 5th (250 Hz).
-- Full converter DF $\cos\alpha$; semi $\cos(\alpha/2)$.
+- pf $=$ distortion factor $\times$ displacement factor.
+- 1-phase full converter: pf $= 0.9\cos\alpha$ (0.78 at $30°$).
+- 3-phase full converter: harmonics 5, 7, 11, 13; pf $= 0.955\cos\alpha$.
 ```
 
-```watchout
-- Add currents in squares for rms: $\sqrt{I_1^2 + I_3^2 + \dots}$, never $I_1 + I_3 + \dots$
-- Do not stop at the displacement factor when harmonics are present.
-```
+### What GATE asks
+<!-- exam: gate -->
 
-**Typical GATE-style question:** For a single-phase full converter with a constant (ripple-free) load current, the input displacement factor is (A) cos α (B) sin α (C) 0.9 (D) 1. Answer: (A)
+```remember
+- From a Fourier series: pf $= \dfrac{I_1}{\sqrt{\sum I_n^2}}\cos\phi_1$; power only from the fundamental.
+- Semi-converter: $I_1 = 0.9I_d\cos(\alpha/2)$, $I = I_d\sqrt{(\pi - \alpha)/\pi}$.
+- 3-phase: $I_1 = 0.78I_d$, $I = 0.816I_d$, THD 31 %.
+- Star-delta feed: stepped current $K/3$, $2K/3$.
+```

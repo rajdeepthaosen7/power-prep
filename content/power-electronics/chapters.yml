@@ -50,8 +50,9 @@ chapters:
     name: Controlled rectifiers
     sort: 3
     description: Single-phase and three-phase phase-controlled converters, inversion, overlap, input power factor and harmonics, dual converters.
-    legacy_topics: [controlled-rectifiers-output-v-pf-overlap-18, harmonics-input-power-factor-234,
-                    input-power-factor-with-harmonics-distortion-factor-339, dual-converter-four-quadrant-20]
+    # these earlier topics are fully replaced by the topics above; their questions are re-tagged by the content files
+    retire_legacy_topics: [controlled-rectifiers-output-v-pf-overlap-18, harmonics-input-power-factor-234,
+                           input-power-factor-with-harmonics-distortion-factor-339, dual-converter-four-quadrant-20]
 
   - slug: dc-dc-converters
     dir: 04-dc-dc-converters

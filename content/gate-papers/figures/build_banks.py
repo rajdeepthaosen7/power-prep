@@ -1190,6 +1190,295 @@ def g2023_44():
     save("q-gate2023-44", svg(490, 240, *g))
 
 
+# ---------------------------------------------------------------- Power Electronics Chapter 3: controlled rectifiers
+PE3 = "power-electronics/03-controlled-rectifiers"
+
+
+def _dev(kind, x1, y1, x2, y2):
+    return scr(x1, y1, x2, y2, size=11) if kind == "T" else diode(x1, y1, x2, y2, size=11)
+
+
+def _bridge(kinds, x1=230, x2=310, top=50, bot=250, ya=150, yb=150, names=None, src_x=80, src_label=None, plus=True, hop=True):
+    """Single-phase bridge. kinds = (left top, left bottom, right top, right bottom), "T" thyristor or "D" diode, all
+    conducting up to the top rail. The source sits on the left between the two leg midpoints; its lower lead hops over the
+    left leg to reach the right leg."""
+    lt, lb, rt, rb = kinds
+    g = [ln(x1, top, x2, top), ln(x1, bot, x2, bot), dot(x1, ya), dot(x2, yb),
+         _dev(lt, x1, ya, x1, top), _dev(lb, x1, bot, x1, ya), _dev(rt, x2, yb, x2, top), _dev(rb, x2, bot, x2, yb)]
+    if names:
+        a, b, c, d = names
+        g += [label(x1 - 16, (top + ya) / 2, a, anchor="end"), label(x1 - 16, (ya + bot) / 2, b, anchor="end"),
+              label(x2 + 16, (top + yb) / 2, c, anchor="start"), label(x2 + 16, (yb + bot) / 2, d, anchor="start")]
+    yl = ya - 40 if hop else ya
+    m = (yl + bot - 30) / 2
+    g += [ln(src_x, ya, x1, ya), ln(src_x, ya, src_x, m - 16), vsrc(src_x, m, r=16), ln(src_x, m + 16, src_x, bot - 30)]
+    yh = bot - 30
+    g += [ln(src_x, yh, x1 - 8, yh), path(f"M {x1 - 8} {yh} A 8 8 0 0 1 {x1 + 8} {yh}", w=1.5), ln(x1 + 8, yh, x2, yh),
+          ln(x2, yh, x2, yb)] if yh != yb else []
+    if plus:
+        g += [label(src_x + 14, m - 26, "+", size=12)]
+    if src_label:
+        g += [label(src_x - 24, m, src_label, anchor="end")]
+    return g, m
+
+
+def _rl_right(x, top, bot, rl="R", ll="L"):
+    m = (top + bot) / 2
+    return [ln(x, top, x, top + 15), zig(x, top + 15, x, m - 5), coil(x, m + 5, bot - 15, turns=4, side=1),
+            ln(x, m - 5, x, m + 5), ln(x, bot - 15, x, bot), label(x + 16, (top + m) / 2, rl, anchor="start"),
+            label(x + 20, (m + bot) / 2, ll, anchor="start")]
+
+
+@fig("q-gate2008-56", PE3)
+def g2008_56():
+    """Half-controlled bridge: SCRs on top (common cathode), diodes below; source between the leg midpoints; R-L load with vo."""
+    g, m = _bridge("TDTD", ya=150, yb=200, src_label="v_s")
+    g += [ln(310, 50, 420, 50), ln(310, 250, 420, 250)] + _rl_right(420, 50, 250, "R", "L")
+    g += [arrowto(375, 230, 375, 70, size=6), arrowto(375, 70, 375, 230, size=6), label(362, 150, "v_o", anchor="end", italic=True)]
+    save("q-gate2008-56", svg(480, 270, *g))
+
+
+@fig("q-gate2022-59", PE3)
+def g2022_59():
+    """Semi-converter: two thyristors on top, two diodes below; source + at the top; R over L on the right, Idc downwards."""
+    g, m = _bridge("TDTD", ya=150, yb=200)
+    g += [ln(310, 50, 420, 50), ln(310, 250, 420, 250)] + _rl_right(420, 50, 250, "R", "L")
+    g += [arrowto(390, 120, 390, 165, size=6), label(384, 142, "I_dc", anchor="end", italic=True)]
+    save("q-gate2022-59", svg(470, 270, *g))
+
+
+@fig("q-gate2003-86", PE3)
+def g2003_86():
+    """Half-controlled bridge (thyristors on top, diodes below) fed from Vac, alpha = 30 deg; constant current source Idc as the load."""
+    g, m = _bridge("TDTD", ya=150, yb=200, src_label="V_ac", plus=False)
+    g += [label(150, 30, "α = 30°"), ln(310, 50, 420, 50), ln(310, 250, 420, 250), ln(420, 50, 420, 134), csrc(420, 150, r=16, up=False),
+          ln(420, 166, 420, 250), label(444, 150, "I_dc", anchor="start", italic=True),
+          arrowto(370, 235, 370, 65, size=6), label(360, 150, "V_dc", anchor="end", italic=True)]
+    save("q-gate2003-86", svg(490, 270, *g))
+
+
+@fig("q-gate2006-69", PE3)
+def g2006_69():
+    """Single-phase bridge of four SCRs (SCR1, SCR2 on top, SCR3, SCR4 below) fed from 230 V, 50 Hz; a 200 V battery
+    (+ at the top) in series with its internal resistance across the output."""
+    g, m = _bridge("TTTT", ya=150, yb=200, names=("SCR_1", "SCR_3", "SCR_2", "SCR_4"), src_label="230 V, 50 Hz", plus=False)
+    x = 440
+    g += [ln(310, 50, x, 50), ln(310, 250, x, 250), ln(x, 50, x, 110), battery_v(x, 110, 140), ln(x, 140, x, 160),
+          zig(x, 160, x, 230), ln(x, 230, x, 250), label(x + 20, 125, "200 V", anchor="start"),
+          label(x + 20, 195, "internal resistance", anchor="start", size=12)]
+    save("q-gate2006-69", svg(620, 270, '<g transform="translate(20,0)">' + "\n".join(g) + "</g>"))
+
+
+@fig("q-gate2014-s2-53", PE3)
+def g2014_s2_53():
+    """Single-phase bridge of four thyristors fed from vs (current is); the output goes through an inductor to the Load."""
+    g, m = _bridge("TTTT", ya=150, yb=200, src_label="v_s")
+    g += [arrowto(120, 150, 150, 150, size=6), label(135, 136, "i_s", italic=True),
+          ln(310, 50, 340, 50), bumps(340, 50, 410, n=4), ln(410, 50, 440, 50), ln(440, 50, 440, 120), box(440, 150, 28, 60),
+          label(462, 150, "Load", anchor="start"), ln(440, 180, 440, 250), ln(310, 250, 440, 250)]
+    save("q-gate2014-s2-53", svg(510, 270, *g))
+
+
+@fig("q-gate2015-s2-43", PE3)
+def g2015_s2_43():
+    """Bridge: T1 top left, D3 top right, D4 bottom left, D2 bottom right, all pointing up; Vs (+ at the left) between the leg
+    midpoints, drawn in the middle; R across the rails with Vo (+ at the top)."""
+    x1, x2, top, bot, y = 100, 260, 40, 240, 140
+    g = [ln(x1, top, x2, top), ln(x1, bot, x2, bot), dot(x1, y), dot(x2, y),
+         scr(x1, y, x1, top, size=11), diode(x1, bot, x1, y, size=11), diode(x2, y, x2, top, size=11), diode(x2, bot, x2, y, size=11),
+         label(x1 - 16, 90, "T_1", anchor="end"), label(x1 - 16, 190, "D_4", anchor="end"),
+         label(x2 + 14, 90, "D_3", anchor="start"), label(x2 + 14, 190, "D_2", anchor="start"),
+         ln(x1, y, 164, y), vsrc(180, y, r=16), ln(196, y, x2, y), label(180, y - 28, "V_s"), label(150, y - 12, "+", size=12),
+         ln(x2, top, 360, top), ln(x2, bot, 360, bot), zig(360, top, 360, bot), label(376, 140, "R", anchor="start"),
+         label(400, 60, "+", size=13), label(400, 140, "V_o", anchor="start"), label(400, 220, "−", size=13)]
+    save("q-gate2015-s2-43", svg(450, 260, *g))
+
+
+@fig("q-gate2023-58", PE3)
+def g2023_58():
+    """Left leg T1 over T2, right leg D1 over T3, all pointing up; Vin = 100 sin(100 pi t) V (+ to the left leg); a 10 A
+    current source (arrow down) from the top rail to the bottom rail; VO with + at the top."""
+    g, m = _bridge("TTDT", ya=150, yb=200, names=("T_1", "T_2", "D_1", "T_3"), src_label="V_in = 100 sin(100πt) V")
+    x = 420
+    g += [ln(310, 50, x, 50), ln(310, 250, x, 250), ln(x, 50, x, 134), csrc(x, 150, r=16, up=False), ln(x, 166, x, 250),
+          label(x - 22, 150, "10 A", anchor="end"), label(x + 40, 62, "+", size=13), label(x + 40, 150, "V_O", anchor="start"),
+          label(x + 40, 238, "−", size=13)]
+    save("q-gate2023-58", svg(670, 270, '<g transform="translate(180,0)">' + "\n".join(g) + "</g>"))
+
+
+def _conv_box(cx, cy, w=60, h=110):
+    return [box(cx, cy, w, h), scr(cx, cy + 22, cx, cy - 22, size=12)]
+
+
+@fig("q-gate2018-49", PE3)
+def g2018_49():
+    """Vm sin(wt) source feeding a rectifier box; its output Vo (+ at the top) feeds 2 ohm, 10 mH and an 80 V battery in series."""
+    top, bot, bx = 50, 230, 210
+    g = [ln(70, 100, 70, 124), vsrc(70, 140, r=16), ln(70, 156, 70, 180), ln(70, 100, bx - 30, 100), ln(70, 180, bx - 30, 180),
+         label(46, 140, "V_m sin(ωt)", anchor="end")] + _conv_box(bx, 140, 60, 180)
+    x = 330
+    g += [ln(bx + 30, top, x, top), ln(bx + 30, bot, x, bot), zig(x, top, x, 105), label(x + 16, 78, "2 Ω", anchor="start"),
+          coil(x, 110, 160, turns=4, side=1), ln(x, 105, x, 110), label(x + 20, 135, "10 mH", anchor="start"),
+          ln(x, 160, x, 180), battery_v(x, 180, 210), ln(x, 210, x, bot), label(x + 20, 195, "80 V battery", anchor="start"),
+          label(280, 62, "+", size=13), label(280, 140, "V_o"), label(280, 218, "−", size=13)]
+    save("q-gate2018-49", svg(560, 250, '<g transform="translate(60,0)">' + "\n".join(g) + "</g>"))
+
+
+@fig("q-gate2025-48", PE3)
+def g2025_48():
+    """Star-connected three-phase source (three sine sources joined at a neutral) feeding a converter box; its output Vo
+    (+ at the top) feeds 1 ohm, 100 mH and a 500 V battery in series."""
+    bx, top, bot = 250, 50, 230
+    n = (90, 160)
+    g = [dot(*n)]
+    ends = [(90, 90), (40, 200), (140, 200)]
+    for (ex, ey) in ends:
+        mx, my = (n[0] + ex) / 2, (n[1] + ey) / 2
+        g += [ln(n[0], n[1], ex, ey)]
+    g = [dot(*n), ln(90, 160, 90, 128), vsrc(90, 112, r=14), ln(90, 98, 90, 80),
+         ln(90, 160, 66, 178), vsrc(54, 187, r=14), ln(42, 196, 30, 205),
+         ln(90, 160, 114, 178), vsrc(126, 187, r=14), ln(138, 196, 150, 205)]
+    g += [ln(90, 80, bx - 30, 80), ln(30, 205, 30, 230), ln(30, 230, 170, 230), ln(170, 230, 170, 140), ln(170, 140, bx - 30, 140),
+          ln(150, 205, 160, 205), ln(160, 205, 160, 190), ln(160, 190, bx - 30, 190)]
+    g = [s for s in g if s != ln(30, 230, 170, 230) and s != ln(170, 230, 170, 140) and s != ln(170, 140, bx - 30, 140)]
+    g += [ln(30, 205, 30, 250), ln(30, 250, 175, 250), ln(175, 250, 175, 140), ln(175, 140, bx - 30, 140)]
+    g += _conv_box(bx, 140, 60, 180)
+    x = 380
+    g += [ln(bx + 30, top, x, top), ln(bx + 30, bot, x, bot), zig(x, top, x, 105), label(x + 16, 78, "1 Ω", anchor="start"),
+          coil(x, 110, 160, turns=4, side=1), ln(x, 105, x, 110), label(x + 20, 135, "100 mH", anchor="start"),
+          ln(x, 160, x, 180), battery_v(x, 180, 210), ln(x, 210, x, bot), label(x + 20, 195, "500 V", anchor="start"),
+          label(325, 62, "+", size=13), label(325, 140, "V_o"), label(325, 218, "−", size=13)]
+    save("q-gate2025-48", svg(470, 270, *g))
+
+
+@fig("q-gate2014-s1-53", PE3)
+def g2014_s1_53():
+    """Source 325 sin(314t) V (+ at the top); thyristor in the top wire; a diode across the load (cathode at the top); the Load."""
+    t, b = 50, 200
+    g = [ln(60, t, 60, 109), vsrc(60, 125, r=16), ln(60, 141, 60, b), label(36, 125, "325 sin(314t) V", anchor="end"),
+         label(74, 100, "+", size=12), label(74, 152, "−", size=12),
+         ln(60, t, 110, t), scr(110, t, 180, t, size=12, gate_side=-1), ln(180, t, 330, t), dot(240, t), dot(240, b),
+         diode(240, b, 240, t, size=12), ln(330, t, 330, 95), box(330, 125, 28, 60), label(352, 125, "Load", anchor="start"),
+         ln(330, 155, 330, b), ln(60, b, 330, b)]
+    save("q-gate2014-s1-53", svg(530, 220, '<g transform="translate(130,0)">' + "\n".join(g) + "</g>"))
+
+
+@fig("q-gate1992-2-12", PE3)
+def g1992_2_12():
+    """e(t) = sqrt2 * 200 sin 314t (+ at the top); thyristor in the top wire; free-wheeling diode from the bottom wire up to the
+    thyristor's cathode; then 0.2 ohm, a large L and a 20 V battery (+ at the top) in series; current i."""
+    t, b = 50, 230
+    g = [ln(60, t, 60, 124), vsrc(60, 140, r=16), ln(60, 156, 60, b), label(36, 140, "e(t) = √2·200 sin 314t", anchor="end"),
+         label(74, 115, "+", size=12), label(74, 167, "−", size=12),
+         ln(60, t, 100, t), scr(100, t, 170, t, size=12, gate_side=-1), ln(170, t, 210, t), dot(210, t), dot(210, b),
+         diode(210, b, 210, t, size=12), ln(210, t, 250, t), zig(250, t, 330, t), label(290, t - 22, "0.2 Ω"),
+         arrowto(232, t + 14, 248, t + 14, size=5), label(226, t + 14, "i", anchor="end", italic=True),
+         ln(330, t, 360, t), ln(360, t, 360, 75), coil(360, 75, 145, turns=4, side=1), label(382, 110, "L", anchor="start", italic=True),
+         ln(360, 145, 360, 170), battery_v(360, 170, 200), ln(360, 200, 360, b), label(382, 185, "20 V", anchor="start"),
+         ln(60, b, 360, b)]
+    save("q-gate1992-2-12", svg(600, 250, '<g transform="translate(190,0)">' + "\n".join(g) + "</g>"))
+
+
+@fig("q-gate2011-54", PE3)
+def g2011_54():
+    """AC source, three-phase lines (///), a three-phase transformer, three-phase lines, a converter box with a thyristor; on its
+    dc side the filter choke (inductor and resistor) in the top wire and the battery."""
+    y = 110
+    g = [vsrc(50, y, r=24), ln(74, y, 130, y), ln(96, y + 8, 106, y - 8), ln(101, y + 8, 111, y - 8), ln(106, y + 8, 116, y - 8),
+         coil(140, 70, 150, turns=5, side=-1), coil(160, 70, 150, turns=5, side=1), ln(146, 66, 146, 154, w=1.2), ln(154, 66, 154, 154, w=1.2),
+         ln(130, y, 140, y), ln(160, y, 220, y), ln(181, y + 8, 191, y - 8), ln(186, y + 8, 196, y - 8), ln(191, y + 8, 201, y - 8),
+         box(255, y, 70, 80), scr(255, y + 22, 255, y - 22, size=12),
+         ln(290, 80, 330, 80), bumps(330, 80, 390, n=4), zig(390, 80, 440, 80), ln(440, 80, 470, 80), label(400, 52, "Filter choke"),
+         ln(470, 80, 470, 98), box(470, 112, 14, 28), ln(470, 126, 470, 145), ln(290, 145, 470, 145),
+         label(486, 112, "Battery", anchor="start"), label(150, 172, "400 V/400 V")]
+    save("q-gate2011-54", svg(560, 190, *g))
+
+
+@fig("q-gate2014-s3-53", PE3)
+def g2014_s3_53():
+    """Lines R, Y, B (current IR in R) into the star primary of a 1:K transformer; delta secondary into a three-phase thyristor
+    bridge (box); constant current Io into an R-L load."""
+    ys = [60, 100, 140]
+    g = []
+    for yy, nm in zip(ys, ["R", "Y", "B"]):
+        g += [label(30, yy, nm, anchor="end"), ln(36, yy, 120, yy)]
+    g += [arrowto(60, 46, 90, 46, size=5), label(75, 32, "I_R", italic=True),
+          box(175, 100, 110, 110, dash=True), label(175, 30, "1:K")]
+    # star symbol
+    cx, cy = 150, 100
+    g += [ln(120, 60, cx, cy), ln(120, 100, cx, cy), ln(120, 140, cx, cy), dot(cx, cy), label(cx, cy + 34, "star", size=11)]
+    # delta symbol
+    g += [poly([(190, 75), (220, 125), (160 + 50, 75)], close=False), poly([(188, 125), (222, 125), (205, 72)], close=True),
+          label(205, 140, "delta", size=11)]
+    g = [s for s in g if s != poly([(190, 75), (220, 125), (160 + 50, 75)], close=False)]
+    for yy in ys:
+        g += [ln(230, yy, 300, yy)]
+    g += [box(330, 100, 60, 110), scr(330, 122, 330, 78, size=12), ln(360, 60, 440, 60), ln(360, 140, 440, 140),
+          arrowto(395, 48, 425, 48, size=5), label(410, 34, "I_o", italic=True)] + _rl_right(440, 60, 140, "R", "L")
+    save("q-gate2014-s3-53", svg(500, 170, *g))
+
+
+def _axes(ox, oy, w, h, lab):
+    return [arrowto(ox, oy, ox + w, oy, size=5), arrowto(ox, oy + h, ox, oy - h, size=5), label(ox - 30, oy - h + 6, lab),
+            label(ox + w + 6, oy, "ωt", anchor="start", italic=True)]
+
+
+@fig("q-gate1995-3-5", PE3)
+def g1995_3_5():
+    """Five output waveforms (a) to (e) for the matching question, drawn from the paper."""
+    import math
+    g = []
+    W, H = 300, 40          # pi = 120 px
+    def X(ox, th):
+        return ox + th / math.pi * 120
+    # (a) stepped phase voltage
+    ox, oy = 60, 70
+    g += _axes(ox, oy, W, H, "(a)")
+    lv = [1, 2, 1, -1, -2, -1]
+    pts = []
+    for k, v in enumerate(lv):
+        pts += [(X(ox, k * math.pi / 3), oy - v * 15), (X(ox, (k + 1) * math.pi / 3), oy - v * 15)]
+    g += [poly(pts, w=2), label(ox - 6, oy - 15, "E/3", anchor="end", size=11), label(ox - 6, oy - 30, "2E/3", anchor="end", size=11),
+          label(X(ox, math.pi), oy + 14, "π", size=11), label(X(ox, 2 * math.pi), oy + 14, "2π", size=11)]
+    # (b) quasi-square line voltage
+    ox, oy = 460, 70
+    g += _axes(ox, oy, W, H, "(b)")
+    p = [(0, 1), (2 / 3, 1), (2 / 3, 0), (1, 0), (1, -1), (5 / 3, -1), (5 / 3, 0), (2, 0)]
+    pts = [(ox + a * 120, oy - v * 28) for a, v in p]
+    g += [poly([(ox, oy)] + pts, w=2), label(ox - 6, oy - 28, "E", anchor="end", size=11), label(ox - 6, oy + 28, "−E", anchor="end", size=11),
+          label(ox + 80, oy + 14, "2π/3", size=11), label(ox + 200, oy - 14, "5π/3", size=11)]
+    # (c) full converter
+    ox, oy = 60, 190
+    g += _axes(ox, oy, W, H, "(c)")
+    a = math.pi / 3
+    pts = []
+    for i in range(0, 241):
+        th = i / 240 * 2 * math.pi
+        v = -math.sin(th) if th < a else (math.sin(th) if th < math.pi + a else -math.sin(th))
+        pts.append((X(ox, th), oy - v * 32))
+    g += [poly(pts, w=2), label(X(ox, a), oy + 14, "α", size=11), label(X(ox, math.pi + a), oy + 14, "π+α", size=11),
+          label(ox - 6, oy - 32, "E_m", anchor="end", size=11)]
+    # (d) six-pulse
+    ox, oy = 460, 190
+    g += _axes(ox, oy, W, H, "(d)")
+    pts = []
+    for i in range(0, 241):
+        th = i / 240 * 2 * math.pi
+        ph = (th % (math.pi / 3)) - math.pi / 6
+        pts.append((X(ox, th), oy - 34 * math.cos(ph)))
+    g += [poly(pts, w=2), label(ox - 6, oy - 34, "V_m", anchor="end", size=11)]
+    # (e) voltage-commutated chopper
+    ox, oy = 260, 300
+    g += _axes(ox, oy, W, H, "(e)")
+    pts = [(ox, oy - 15)]
+    for k in range(3):
+        s = ox + k * 100
+        pts += [(s, oy - 15), (s + 50, oy - 15), (s + 62, oy - 30), (s + 66, oy), (s + 100, oy), (s + 100, oy - 15)]
+    g += [poly(pts[:-1], w=2), label(ox - 6, oy - 15, "E", anchor="end", size=11), label(ox - 6, oy - 30, "2E", anchor="end", size=11),
+          label(ox + 100, oy + 14, "T", size=11), label(ox + 200, oy + 14, "2T", size=11)]
+    save("q-gate1995-3-5", svg(840, 350, *g))
+
+
 if __name__ == "__main__":
     keys = sys.argv[1:] or list(FIGS)
     for k in keys:

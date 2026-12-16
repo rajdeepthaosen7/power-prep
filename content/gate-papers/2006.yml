@@ -12,7 +12,7 @@
 #   misprinted in our copies; each solution says what we read and why.
 # Left out:
 #   Q22, Q76, Q77 (engineering mathematics: no option is correct as printed in any copy we have);
-#   Q68, Q69, Q85 (power electronics: written with the power electronics chapter).
+#   Q85 (power electronics: written with the power electronics chapter). Q68 and Q69 are written in Power Electronics Ch3.
 # 8085 questions are in the 8085 chapter (content/8085-microprocessor), so not here: Q63, Q64.
 # Also written in chapter files (from APSC papers or another GATE item), so removed here as repeats: Q37.
 paper: {source: GATE-2006, q_prefix: "", key_prefix: gate2006, title: "GATE EE 2006"}
