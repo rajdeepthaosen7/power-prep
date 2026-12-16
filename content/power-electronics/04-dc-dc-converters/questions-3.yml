@@ -1,0 +1,144 @@
+# Power Electronics Chapter 4 PYQs, part 3: the buck-boost converter.
+# Exam questions keep their original wording. "status": OFFICIAL_KEY | TWO_SOURCES | UNVERIFIED (solved by us).
+
+- key: gate-2017-1-38
+  topic: pe4-buck-boost
+  sources: [{code: GATE-2017_1, q: "38", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    The input voltage $V_{DC}$ of the buck-boost converter shown below varies from 32 V to 72 V. Assume that all components are ideal, inductor current is continuous, and output voltage is ripple free. The range of duty ratio D of the converter for which the magnitude of the steady-state output voltage remains constant at 48 V is
+
+    ![A buck-boost converter: source V_DC, switch S_1 on the top wire, inductor L from the switch node to the bottom rail, a diode pointing back towards the switch node, capacitor C and load R; the output V_O is + at the bottom.](fig:q-gate2017-1-38)
+  options:
+    - {label: A, md: "$\\dfrac25 \\le D \\le \\dfrac35$", correct: true}
+    - {label: B, md: "$\\dfrac23 \\le D \\le \\dfrac34$"}
+    - {label: C, md: "$0 \\le D \\le 1$"}
+    - {label: D, md: "$\\dfrac13 \\le D \\le \\dfrac23$"}
+  solution: |
+    **Idea used:** see *Buck-boost converter → How the buck-boost converter works*, Worked example 1, which is this question.
+
+    1. $|V_o| = \dfrac{D}{1 - D}V_{DC}$, so $D = \dfrac{|V_o|}{|V_o| + V_{DC}}$.
+    2. $V_{DC} = 32$ V: $D = 48/80 = 3/5$. $V_{DC} = 72$ V: $D = 48/120 = 2/5$.
+
+    **Trap:** the lowest input needs the **largest** duty ratio.
+
+    **Answer: (A).** *(Official GATE 2017 key.)*
+
+- key: gate-2021-54
+  topic: pe4-buck-boost
+  sources: [{code: GATE-2021, q: "54", marks: 2}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    Consider the buck-boost converter shown. Switch Q is operating at 25 kHz and 0.75 duty-cycle. Assume diode and switch to be ideal. Under steady-state condition, the average current flowing through the inductor is ______ A.
+
+    ![A buck-boost converter: a 20 V source (input current I_in), transistor Q on the top wire, a 1 mH inductor from the switch node to the bottom rail, a diode, a 100 μF capacitor and a 10 Ω load (current I_o).](fig:q-gate2021-54)
+  nat: {min: 24, max: 24}
+  options:
+    - {label: A, md: "6"}
+    - {label: B, md: "18"}
+    - {label: C, md: "24", correct: true}
+    - {label: D, md: "32"}
+  solution: |
+    **Idea used:** see *Buck-boost converter → Currents and voltage stress*, Worked example 2, which is this question.
+
+    1. $|V_o| = \dfrac{0.75}{0.25} \times 20 = 60$ V, so $I_o = 60/10 = 6$ A.
+    2. The load gets its current only through the diode, while Q is off: $I_L(1 - D) = I_o$.
+    3. $I_L = 6/0.25 = 24$ A. (Check: $I_{in} = DI_L = 18$ A, and $20 \times 18 = 360$ W $= 60 \times 6$.)
+
+    **Trap:** 18 A is the source current, not the inductor current.
+
+    **Answer: 24.** *(Official GATE 2021 key.)*
+
+- key: gate-2017-2-50
+  topic: pe4-buck-boost
+  sources: [{code: GATE-2017_2, q: "50", marks: 2}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    In the circuit shown all elements are ideal and the switch S is operated at 10 kHz and 60% duty ratio. The capacitor is large enough so that the ripple across it is negligible and at steady state acquires a voltage as shown. The peak current in amperes drawn from the 50 V DC source is ______. (Give the answer up to one decimal place.)
+
+    ![A buck-boost converter: a 50 V battery, switch S on the top wire, a 0.6 mH inductor from the switch node to the bottom rail, a diode, a capacitor charged to 75 V (− at the top, + at the bottom) and a 5 Ω load.](fig:q-gate2017-2-50)
+  nat: {min: 39, max: 41}
+  options:
+    - {label: A, md: "35.0"}
+    - {label: B, md: "37.5"}
+    - {label: C, md: "40.0", correct: true}
+    - {label: D, md: "42.5"}
+  solution: |
+    **Idea used:** see *Buck-boost converter → Currents and voltage stress*, Worked example 4, which is this question.
+
+    1. Check: $\dfrac{0.6}{0.4} \times 50 = 75$ V, as shown. $I_o = 75/5 = 15$ A.
+    2. $I_L = I_o/(1 - D) = 15/0.4 = 37.5$ A.
+    3. Ripple: $\Delta i = 50 \times 60\times10^{-6}/(0.6\times10^{-3}) = 5$ A.
+    4. The source current is the inductor current while S is on; its peak is $37.5 + 2.5 = 40$ A.
+
+    **Trap:** 37.5 A is the average, and the average source current is only $0.6 \times 37.5 = 22.5$ A.
+
+    **Answer: 40.0.** *(Official GATE 2017 key: 39 to 41.)*
+
+- key: gate-2022-61
+  topic: pe4-buck-boost
+  sources: [{code: GATE-2022, q: "61", marks: 2}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    The steady state current flowing through the inductor of a DC-DC buck boost converter is given in the figure below. If the peak-to-peak ripple in the output voltage of the converter is 1 V, then the value of the output capacitor, in µF, is _______________. (round off to nearest integer)
+
+    ![Inductor current (A) against time (μs): it rises from 12 A to 16 A in 20 μs, falls back to 12 A in the next 30 μs, and repeats.](fig:q-gate2022-61)
+  nat: {min: 168, max: 168}
+  options:
+    - {label: A, md: "112"}
+    - {label: B, md: "140"}
+    - {label: C, md: "168", correct: true}
+    - {label: D, md: "280"}
+  solution: |
+    **Idea used:** see *Buck-boost converter → Output voltage ripple*, Worked example 5, which is this question.
+
+    1. Rising part = switch on: $D = 20/50 = 0.4$. Average inductor current $= 14$ A.
+    2. Load current = average diode current $= (1 - D)I_L = 0.6 \times 14 = 8.4$ A.
+    3. While the switch is on, the capacitor alone feeds the load: $\Delta V = I_oDT/C$.
+    4. $C = 8.4 \times 20\times10^{-6}/1 = 168$ µF.
+
+    **Trap:** using the whole inductor current, 14 A, in place of the load current.
+
+    **Answer: 168.** *(Our solution.)*
+
+- key: gate-2020-50
+  topic: pe4-buck-boost
+  sources: [{code: GATE-2020, q: "50", marks: 2}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 3
+  status: OFFICIAL_KEY
+  stem: |
+    In the dc-dc converter circuit shown, switch Q is switched at a frequency of 10 kHz with a duty ratio of 0.6. All components of the circuit are ideal, and the initial current in the inductor is zero. Energy stored in the inductor in mJ (rounded off to 2 decimal places) at the end of 10 complete switching cycles is ________.
+
+    ![A 50 V source (+ at the top) feeds a node T on the top wire. A 10 mH inductor runs from T down to node B, and MOSFET Q from B to the bottom wire. Diode D on the top wire has its cathode at T and its anode at the − (top) side of a second 50 V battery, whose + side (bottom) goes to B.](fig:q-gate2020-50)
+  nat: {min: 4.95, max: 5.05}
+  options:
+    - {label: A, md: "1.25"}
+    - {label: B, md: "5.00", correct: true}
+    - {label: C, md: "45.00"}
+    - {label: D, md: "125.00"}
+  solution: |
+    **Idea used:** see *Buck-boost converter → When there is no steady state*, Worked example 6, which is this question.
+
+    1. $T = 100$ µs: Q is on for 60 µs and off for 40 µs.
+    2. Q on: the inductor is across the source, $v_L = +50$ V; the current rises by $50 \times 60\times10^{-6}/(10\times10^{-3}) = 0.3$ A.
+    3. Q off: the current flows through D into the battery's − terminal, so $v_L = -50$ V; it falls by $50 \times 40\times10^{-6}/(10\times10^{-3}) = 0.2$ A.
+    4. Net gain 0.1 A per cycle and the current never reaches zero, so after 10 cycles $i = 1$ A.
+    5. Energy $= \tfrac12 \times 10\times10^{-3} \times 1^2 = 5$ mJ.
+
+    **Trap:** reading the second battery as + at the top puts +50 V across the inductor all the time and gives 125 mJ. Look at which plate is longer.
+
+    **Answer: 5.00.** *(Official GATE 2020 key: 4.95 to 5.05.)*

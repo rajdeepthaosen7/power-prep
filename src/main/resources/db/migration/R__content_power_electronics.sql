@@ -15554,6 +15554,548 @@ The PEAK-TO-PEAK source current ripple in Amps is
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe4-boost');
   SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe4-buck-boost';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2017-1-38';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2017_1', '38')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The input voltage $V{DC}$ of the buck-boost converter shown below varies from 32 V to 72 V. Assume that all components are ideal, inductor current is...', 'The input voltage $V_{DC}$ of the buck-boost converter shown below varies from 32 V to 72 V. Assume that all components are ideal, inductor current is continuous, and output voltage is ripple free. The range of duty ratio D of the converter for which the magnitude of the steady-state output voltage remains constant at 48 V is
+
+![A buck-boost converter: source V_DC, switch S_1 on the top wire, inductor L from the switch node to the bottom rail, a diode pointing back towards the switch node, capacitor C and load R; the output V_O is + at the bottom.](fig:q-gate2017-1-38)
+', '**Idea used:** see *Buck-boost converter → How the buck-boost converter works*, Worked example 1, which is this question.
+
+1. $|V_o| = \dfrac{D}{1 - D}V_{DC}$, so $D = \dfrac{|V_o|}{|V_o| + V_{DC}}$.
+2. $V_{DC} = 32$ V: $D = 48/80 = 3/5$. $V_{DC} = 72$ V: $D = 48/120 = 2/5$.
+
+**Trap:** the lowest input needs the **largest** duty ratio.
+
+**Answer: (A).** *(Official GATE 2017 key.)*
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2017-1-38', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The input voltage $V{DC}$ of the buck-boost converter shown below varies from 32 V to 72 V. Assume that all components are ideal, inductor current is...'), stem_md = 'The input voltage $V_{DC}$ of the buck-boost converter shown below varies from 32 V to 72 V. Assume that all components are ideal, inductor current is continuous, and output voltage is ripple free. The range of duty ratio D of the converter for which the magnitude of the steady-state output voltage remains constant at 48 V is
+
+![A buck-boost converter: source V_DC, switch S_1 on the top wire, inductor L from the switch node to the bottom rail, a diode pointing back towards the switch node, capacitor C and load R; the output V_O is + at the bottom.](fig:q-gate2017-1-38)
+', solution_md = '**Idea used:** see *Buck-boost converter → How the buck-boost converter works*, Worked example 1, which is this question.
+
+1. $|V_o| = \dfrac{D}{1 - D}V_{DC}$, so $D = \dfrac{|V_o|}{|V_o| + V_{DC}}$.
+2. $V_{DC} = 32$ V: $D = 48/80 = 3/5$. $V_{DC} = 72$ V: $D = 48/120 = 2/5$.
+
+**Trap:** the lowest input needs the **largest** duty ratio.
+
+**Answer: (A).** *(Official GATE 2017 key.)*
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2017-1-38', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_1'), '38', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('38');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\dfrac25 \le D \le \dfrac35$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\dfrac23 \le D \le \dfrac34$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$0 \le D \le 1$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\dfrac13 \le D \le \dfrac23$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2017-1-38', '<svg xmlns="http://www.w3.org/2000/svg" width="520" viewBox="0 0 520 210">
+<line x1="60.0" y1="50.0" x2="60.0" y2="104.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="60" cy="120.0" r="16" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="60.0" y="113.3" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text><text x="60.0" y="128.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<line x1="60.0" y1="136.0" x2="60.0" y2="190.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="14.2" y="120.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">V<tspan baseline-shift="sub" font-size="10">DC</tspan></text>
+<line x1="60.0" y1="50.0" x2="120.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="120.0" cy="50.0" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="170.0" cy="50.0" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<line x1="123.0" y1="50.0" x2="166.0" y2="62.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="138.0" y="22.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">S<tspan baseline-shift="sub" font-size="10">1</tspan></text>
+<line x1="173.0" y1="50.0" x2="220.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="220.0" cy="50.0" r="3" fill="currentColor"/>
+<path d="M 220 80 C 232 82.0, 232 98.0, 220 100.0 C 232 102.0, 232 118.0, 220 120.0 C 232 122.0, 232 138.0, 220 140.0 C 232 142.0, 232 158.0, 220 160.0 " fill="none" stroke="currentColor" stroke-width="1.6"/>
+<line x1="220.0" y1="50.0" x2="220.0" y2="80.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="220.0" y1="160.0" x2="220.0" y2="190.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="220.0" cy="190.0" r="3" fill="currentColor"/>
+<text x="240.0" y="120.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">L</text>
+<line x1="330.0" y1="50.0" x2="302.2" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="287.8" y1="50.0" x2="260.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="302.2,41.6 302.2,58.4 287.8,50.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="287.8" y1="41.6" x2="287.8" y2="58.4" stroke="currentColor" stroke-width="1.8"/>
+<line x1="220.0" y1="50.0" x2="260.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="330.0" y1="50.0" x2="440.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="360.0" cy="50.0" r="3" fill="currentColor"/>
+<line x1="360.0" y1="50.0" x2="360.0" y2="116.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="349.0" y1="116.0" x2="371.0" y2="116.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="349.0" y1="124.0" x2="371.0" y2="124.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="360.0" y1="124.0" x2="360.0" y2="190.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="360.0" cy="190.0" r="3" fill="currentColor"/>
+<polyline points="440.0,50.0 440.0,85.0 435.0,90.8 445.0,102.5 435.0,114.2 445.0,125.8 435.0,137.5 445.0,149.2 440.0,155.0 440.0,190.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="60.0" y1="190.0" x2="440.0" y2="190.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="376.0" y="120.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">C</text>
+<text x="456.0" y="120.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">R</text>
+<text x="490.0" y="92.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<text x="483.0" y="120.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">V<tspan baseline-shift="sub" font-size="10">O</tspan></text>
+<text x="490.0" y="150.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe4-buck-boost');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe4-buck-boost';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2021-54';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2021', '54')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Consider the buck-boost converter shown. Switch Q is operating at 25 kHz and 0.75 duty-cycle. Assume diode and switch to be ideal. Under steady-state...', 'Consider the buck-boost converter shown. Switch Q is operating at 25 kHz and 0.75 duty-cycle. Assume diode and switch to be ideal. Under steady-state condition, the average current flowing through the inductor is ______ A.
+
+![A buck-boost converter: a 20 V source (input current I_in), transistor Q on the top wire, a 1 mH inductor from the switch node to the bottom rail, a diode, a 100 μF capacitor and a 10 Ω load (current I_o).](fig:q-gate2021-54)
+', '**Idea used:** see *Buck-boost converter → Currents and voltage stress*, Worked example 2, which is this question.
+
+1. $|V_o| = \dfrac{0.75}{0.25} \times 20 = 60$ V, so $I_o = 60/10 = 6$ A.
+2. The load gets its current only through the diode, while Q is off: $I_L(1 - D) = I_o$.
+3. $I_L = 6/0.25 = 24$ A. (Check: $I_{in} = DI_L = 18$ A, and $20 \times 18 = 360$ W $= 60 \times 6$.)
+
+**Trap:** 18 A is the source current, not the inductor current.
+
+**Answer: 24.** *(Official GATE 2021 key.)*
+', 'READY', 'NAT', 24, 24, 2, 'OFFICIAL_KEY', 'gate-2021-54', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Consider the buck-boost converter shown. Switch Q is operating at 25 kHz and 0.75 duty-cycle. Assume diode and switch to be ideal. Under steady-state...'), stem_md = 'Consider the buck-boost converter shown. Switch Q is operating at 25 kHz and 0.75 duty-cycle. Assume diode and switch to be ideal. Under steady-state condition, the average current flowing through the inductor is ______ A.
+
+![A buck-boost converter: a 20 V source (input current I_in), transistor Q on the top wire, a 1 mH inductor from the switch node to the bottom rail, a diode, a 100 μF capacitor and a 10 Ω load (current I_o).](fig:q-gate2021-54)
+', solution_md = '**Idea used:** see *Buck-boost converter → Currents and voltage stress*, Worked example 2, which is this question.
+
+1. $|V_o| = \dfrac{0.75}{0.25} \times 20 = 60$ V, so $I_o = 60/10 = 6$ A.
+2. The load gets its current only through the diode, while Q is off: $I_L(1 - D) = I_o$.
+3. $I_L = 6/0.25 = 24$ A. (Check: $I_{in} = DI_L = 18$ A, and $20 \times 18 = 360$ W $= 60 \times 6$.)
+
+**Trap:** 18 A is the source current, not the inductor current.
+
+**Answer: 24.** *(Official GATE 2021 key.)*
+', status = 'READY', answer_type = 'NAT', nat_min = 24, nat_max = 24, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2021-54', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2021'), '54', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('54');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '6', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '18', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '24', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '32', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2021-54', '<svg xmlns="http://www.w3.org/2000/svg" width="520" viewBox="0 0 520 210">
+<line x1="60.0" y1="50.0" x2="60.0" y2="104.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="60" cy="120.0" r="16" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="60.0" y="113.3" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text><text x="60.0" y="128.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<line x1="60.0" y1="136.0" x2="60.0" y2="190.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="36.0" y="120.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">20 V</text>
+<line x1="60.0" y1="50.0" x2="110.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<g transform="rotate(-90 138 50)"><line x1="122.0" y1="37.0" x2="122.0" y2="63.0" stroke="currentColor" stroke-width="2.2"/>
+<line x1="122.0" y1="50.0" x2="102.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="122.0" y1="44.0" x2="138.0" y2="34.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="138.0" y1="34.0" x2="138.0" y2="22.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="122.0" y1="56.0" x2="138.0" y2="66.0" stroke="currentColor" stroke-width="1.3"/><polygon points="138.0,66.0 132.1,65.2 134.7,61.0" fill="currentColor"/>
+<line x1="138.0" y1="66.0" x2="138.0" y2="78.0" stroke="currentColor" stroke-width="1.5"/></g>
+<line x1="166.0" y1="50.0" x2="220.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="138.0" y="24.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">Q</text>
+<circle cx="220.0" cy="50.0" r="3" fill="currentColor"/>
+<path d="M 220 80 C 232 82.0, 232 98.0, 220 100.0 C 232 102.0, 232 118.0, 220 120.0 C 232 122.0, 232 138.0, 220 140.0 C 232 142.0, 232 158.0, 220 160.0 " fill="none" stroke="currentColor" stroke-width="1.6"/>
+<line x1="220.0" y1="50.0" x2="220.0" y2="80.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="220.0" y1="160.0" x2="220.0" y2="190.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="220.0" cy="190.0" r="3" fill="currentColor"/>
+<text x="240.0" y="120.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">1 mH</text>
+<line x1="330.0" y1="50.0" x2="302.2" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="287.8" y1="50.0" x2="260.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="302.2,41.6 302.2,58.4 287.8,50.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="287.8" y1="41.6" x2="287.8" y2="58.4" stroke="currentColor" stroke-width="1.8"/>
+<line x1="220.0" y1="50.0" x2="260.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="330.0" y1="50.0" x2="440.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="360.0" cy="50.0" r="3" fill="currentColor"/>
+<line x1="360.0" y1="50.0" x2="360.0" y2="116.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="349.0" y1="116.0" x2="371.0" y2="116.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="349.0" y1="124.0" x2="371.0" y2="124.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="360.0" y1="124.0" x2="360.0" y2="190.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="360.0" cy="190.0" r="3" fill="currentColor"/>
+<polyline points="440.0,50.0 440.0,85.0 435.0,90.8 445.0,102.5 435.0,114.2 445.0,125.8 435.0,137.5 445.0,149.2 440.0,155.0 440.0,190.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="60.0" y1="190.0" x2="440.0" y2="190.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="72.0" y1="36.0" x2="102.0" y2="36.0" stroke="currentColor" stroke-width="1.3"/><polygon points="102.0,36.0 96.5,38.4 96.5,33.6" fill="currentColor"/><text x="77.4" y="22.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">I<tspan baseline-shift="sub" font-size="9">in</tspan></text>
+<text x="346.0" y="120.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">100 μF</text>
+<text x="456.0" y="120.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">10 Ω</text>
+<line x1="452.0" y1="70.0" x2="452.0" y2="40.0" stroke="currentColor" stroke-width="1.3"/><polygon points="452.0,40.0 454.4,45.5 449.6,45.5" fill="currentColor"/>
+<text x="462.0" y="40.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">I<tspan baseline-shift="sub" font-size="10">o</tspan></text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe4-buck-boost');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe4-buck-boost';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2017-2-50';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2017_2', '50')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'In the circuit shown all elements are ideal and the switch S is operated at 10 kHz and 60% duty ratio. The capacitor is large enough so that the ripple...', 'In the circuit shown all elements are ideal and the switch S is operated at 10 kHz and 60% duty ratio. The capacitor is large enough so that the ripple across it is negligible and at steady state acquires a voltage as shown. The peak current in amperes drawn from the 50 V DC source is ______. (Give the answer up to one decimal place.)
+
+![A buck-boost converter: a 50 V battery, switch S on the top wire, a 0.6 mH inductor from the switch node to the bottom rail, a diode, a capacitor charged to 75 V (− at the top, + at the bottom) and a 5 Ω load.](fig:q-gate2017-2-50)
+', '**Idea used:** see *Buck-boost converter → Currents and voltage stress*, Worked example 4, which is this question.
+
+1. Check: $\dfrac{0.6}{0.4} \times 50 = 75$ V, as shown. $I_o = 75/5 = 15$ A.
+2. $I_L = I_o/(1 - D) = 15/0.4 = 37.5$ A.
+3. Ripple: $\Delta i = 50 \times 60\times10^{-6}/(0.6\times10^{-3}) = 5$ A.
+4. The source current is the inductor current while S is on; its peak is $37.5 + 2.5 = 40$ A.
+
+**Trap:** 37.5 A is the average, and the average source current is only $0.6 \times 37.5 = 22.5$ A.
+
+**Answer: 40.0.** *(Official GATE 2017 key: 39 to 41.)*
+', 'READY', 'NAT', 39, 41, 2, 'OFFICIAL_KEY', 'gate-2017-2-50', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In the circuit shown all elements are ideal and the switch S is operated at 10 kHz and 60% duty ratio. The capacitor is large enough so that the ripple...'), stem_md = 'In the circuit shown all elements are ideal and the switch S is operated at 10 kHz and 60% duty ratio. The capacitor is large enough so that the ripple across it is negligible and at steady state acquires a voltage as shown. The peak current in amperes drawn from the 50 V DC source is ______. (Give the answer up to one decimal place.)
+
+![A buck-boost converter: a 50 V battery, switch S on the top wire, a 0.6 mH inductor from the switch node to the bottom rail, a diode, a capacitor charged to 75 V (− at the top, + at the bottom) and a 5 Ω load.](fig:q-gate2017-2-50)
+', solution_md = '**Idea used:** see *Buck-boost converter → Currents and voltage stress*, Worked example 4, which is this question.
+
+1. Check: $\dfrac{0.6}{0.4} \times 50 = 75$ V, as shown. $I_o = 75/5 = 15$ A.
+2. $I_L = I_o/(1 - D) = 15/0.4 = 37.5$ A.
+3. Ripple: $\Delta i = 50 \times 60\times10^{-6}/(0.6\times10^{-3}) = 5$ A.
+4. The source current is the inductor current while S is on; its peak is $37.5 + 2.5 = 40$ A.
+
+**Trap:** 37.5 A is the average, and the average source current is only $0.6 \times 37.5 = 22.5$ A.
+
+**Answer: 40.0.** *(Official GATE 2017 key: 39 to 41.)*
+', status = 'READY', answer_type = 'NAT', nat_min = 39, nat_max = 41, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2017-2-50', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_2'), '50', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('50');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '35.0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '37.5', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '40.0', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '42.5', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2017-2-50', '<svg xmlns="http://www.w3.org/2000/svg" width="520" viewBox="0 0 520 210">
+<line x1="60.0" y1="105.0" x2="60.0" y2="116.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="60.0" y1="124.0" x2="60.0" y2="135.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="47.0" y1="116.0" x2="73.0" y2="116.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="53.0" y1="124.0" x2="67.0" y2="124.0" stroke="currentColor" stroke-width="3"/>
+<text x="80.0" y="108.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="80.0" y="134.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<text x="38.0" y="120.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">50 V</text>
+<line x1="60.0" y1="50.0" x2="60.0" y2="105.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="60.0" y1="135.0" x2="60.0" y2="190.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="60.0" y1="50.0" x2="120.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="120.0" cy="50.0" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="170.0" cy="50.0" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<line x1="123.0" y1="50.0" x2="166.0" y2="62.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="145.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">S</text>
+<line x1="173.0" y1="50.0" x2="220.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="220.0" cy="50.0" r="3" fill="currentColor"/>
+<path d="M 220 80 C 232 82.0, 232 98.0, 220 100.0 C 232 102.0, 232 118.0, 220 120.0 C 232 122.0, 232 138.0, 220 140.0 C 232 142.0, 232 158.0, 220 160.0 " fill="none" stroke="currentColor" stroke-width="1.6"/>
+<line x1="220.0" y1="50.0" x2="220.0" y2="80.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="220.0" y1="160.0" x2="220.0" y2="190.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="220.0" cy="190.0" r="3" fill="currentColor"/>
+<text x="240.0" y="120.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">0.6 mH</text>
+<line x1="330.0" y1="50.0" x2="302.2" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="287.8" y1="50.0" x2="260.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="302.2,41.6 302.2,58.4 287.8,50.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="287.8" y1="41.6" x2="287.8" y2="58.4" stroke="currentColor" stroke-width="1.8"/>
+<line x1="220.0" y1="50.0" x2="260.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="330.0" y1="50.0" x2="440.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="360.0" cy="50.0" r="3" fill="currentColor"/>
+<line x1="360.0" y1="50.0" x2="360.0" y2="116.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="349.0" y1="116.0" x2="371.0" y2="116.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="349.0" y1="124.0" x2="371.0" y2="124.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="360.0" y1="124.0" x2="360.0" y2="190.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="360.0" cy="190.0" r="3" fill="currentColor"/>
+<polyline points="440.0,50.0 440.0,85.0 435.0,90.8 445.0,102.5 435.0,114.2 445.0,125.8 435.0,137.5 445.0,149.2 440.0,155.0 440.0,190.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="60.0" y1="190.0" x2="440.0" y2="190.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="374.0" y="88.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<text x="378.0" y="120.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">75 V</text>
+<text x="374.0" y="152.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="456.0" y="120.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">5 Ω</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe4-buck-boost');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe4-buck-boost';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2022-61';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2022', '61')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The steady state current flowing through the inductor of a DC-DC buck boost converter is given in the figure below. If the peak-to-peak ripple in the output...', 'The steady state current flowing through the inductor of a DC-DC buck boost converter is given in the figure below. If the peak-to-peak ripple in the output voltage of the converter is 1 V, then the value of the output capacitor, in µF, is _______________. (round off to nearest integer)
+
+![Inductor current (A) against time (μs): it rises from 12 A to 16 A in 20 μs, falls back to 12 A in the next 30 μs, and repeats.](fig:q-gate2022-61)
+', '**Idea used:** see *Buck-boost converter → Output voltage ripple*, Worked example 5, which is this question.
+
+1. Rising part = switch on: $D = 20/50 = 0.4$. Average inductor current $= 14$ A.
+2. Load current = average diode current $= (1 - D)I_L = 0.6 \times 14 = 8.4$ A.
+3. While the switch is on, the capacitor alone feeds the load: $\Delta V = I_oDT/C$.
+4. $C = 8.4 \times 20\times10^{-6}/1 = 168$ µF.
+
+**Trap:** using the whole inductor current, 14 A, in place of the load current.
+
+**Answer: 168.** *(Our solution.)*
+', 'READY', 'NAT', 168, 168, 2, 'UNVERIFIED', 'gate-2022-61', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The steady state current flowing through the inductor of a DC-DC buck boost converter is given in the figure below. If the peak-to-peak ripple in the output...'), stem_md = 'The steady state current flowing through the inductor of a DC-DC buck boost converter is given in the figure below. If the peak-to-peak ripple in the output voltage of the converter is 1 V, then the value of the output capacitor, in µF, is _______________. (round off to nearest integer)
+
+![Inductor current (A) against time (μs): it rises from 12 A to 16 A in 20 μs, falls back to 12 A in the next 30 μs, and repeats.](fig:q-gate2022-61)
+', solution_md = '**Idea used:** see *Buck-boost converter → Output voltage ripple*, Worked example 5, which is this question.
+
+1. Rising part = switch on: $D = 20/50 = 0.4$. Average inductor current $= 14$ A.
+2. Load current = average diode current $= (1 - D)I_L = 0.6 \times 14 = 8.4$ A.
+3. While the switch is on, the capacitor alone feeds the load: $\Delta V = I_oDT/C$.
+4. $C = 8.4 \times 20\times10^{-6}/1 = 168$ µF.
+
+**Trap:** using the whole inductor current, 14 A, in place of the load current.
+
+**Answer: 168.** *(Our solution.)*
+', status = 'READY', answer_type = 'NAT', nat_min = 168, nat_max = 168, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2022-61', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2022'), '61', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('61');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '112', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '140', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '168', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '280', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2022-61', '<svg xmlns="http://www.w3.org/2000/svg" width="600" viewBox="0 0 600 240">
+<line x1="60.0" y1="190.0" x2="480.0" y2="190.0" stroke="currentColor" stroke-width="1.3"/><polygon points="480.0,190.0 473.6,192.9 473.6,187.1" fill="currentColor"/>
+<line x1="60.0" y1="196.0" x2="60.0" y2="15.0" stroke="currentColor" stroke-width="1.3"/><polygon points="60.0,15.0 62.9,21.4 57.1,21.4" fill="currentColor"/>
+<text x="486.0" y="190.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">Time (μs)</text>
+<text x="66.0" y="11.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">Inductor current (A)</text>
+<polyline points="70.0,105.4 100.0,118.0 220.0,46.0 400.0,118.0 430.0,105.4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="60.0" y1="46.0" x2="220.0" y2="46.0" stroke="currentColor" stroke-width="1.0" stroke-dasharray="5 4"/>
+<line x1="60.0" y1="118.0" x2="100.0" y2="118.0" stroke="currentColor" stroke-width="1.0" stroke-dasharray="5 4"/>
+<text x="52.0" y="46.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">16</text>
+<text x="52.0" y="118.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">12</text>
+<line x1="100.0" y1="118.0" x2="100.0" y2="212.0" stroke="currentColor" stroke-width="1.0" stroke-dasharray="5 4"/>
+<line x1="220.0" y1="46.0" x2="220.0" y2="212.0" stroke="currentColor" stroke-width="1.0" stroke-dasharray="5 4"/>
+<line x1="400.0" y1="118.0" x2="400.0" y2="212.0" stroke="currentColor" stroke-width="1.0" stroke-dasharray="5 4"/>
+<line x1="160.0" y1="206.0" x2="100.0" y2="206.0" stroke="currentColor" stroke-width="1.3"/><polygon points="100.0,206.0 104.6,204.0 104.6,208.0" fill="currentColor"/>
+<line x1="160.0" y1="206.0" x2="220.0" y2="206.0" stroke="currentColor" stroke-width="1.3"/><polygon points="220.0,206.0 215.4,208.0 215.4,204.0" fill="currentColor"/>
+<text x="160.0" y="220.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">20</text>
+<line x1="310.0" y1="206.0" x2="220.0" y2="206.0" stroke="currentColor" stroke-width="1.3"/><polygon points="220.0,206.0 224.6,204.0 224.6,208.0" fill="currentColor"/>
+<line x1="310.0" y1="206.0" x2="400.0" y2="206.0" stroke="currentColor" stroke-width="1.3"/><polygon points="400.0,206.0 395.4,208.0 395.4,204.0" fill="currentColor"/>
+<text x="310.0" y="220.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">30</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe4-buck-boost');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe4-buck-boost';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2020-50';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2020', '50')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'In the dc-dc converter circuit shown, switch Q is switched at a frequency of 10 kHz with a duty ratio of 0.6. All components of the circuit are ideal, and...', 'In the dc-dc converter circuit shown, switch Q is switched at a frequency of 10 kHz with a duty ratio of 0.6. All components of the circuit are ideal, and the initial current in the inductor is zero. Energy stored in the inductor in mJ (rounded off to 2 decimal places) at the end of 10 complete switching cycles is ________.
+
+![A 50 V source (+ at the top) feeds a node T on the top wire. A 10 mH inductor runs from T down to node B, and MOSFET Q from B to the bottom wire. Diode D on the top wire has its cathode at T and its anode at the − (top) side of a second 50 V battery, whose + side (bottom) goes to B.](fig:q-gate2020-50)
+', '**Idea used:** see *Buck-boost converter → When there is no steady state*, Worked example 6, which is this question.
+
+1. $T = 100$ µs: Q is on for 60 µs and off for 40 µs.
+2. Q on: the inductor is across the source, $v_L = +50$ V; the current rises by $50 \times 60\times10^{-6}/(10\times10^{-3}) = 0.3$ A.
+3. Q off: the current flows through D into the battery''s − terminal, so $v_L = -50$ V; it falls by $50 \times 40\times10^{-6}/(10\times10^{-3}) = 0.2$ A.
+4. Net gain 0.1 A per cycle and the current never reaches zero, so after 10 cycles $i = 1$ A.
+5. Energy $= \tfrac12 \times 10\times10^{-3} \times 1^2 = 5$ mJ.
+
+**Trap:** reading the second battery as + at the top puts +50 V across the inductor all the time and gives 125 mJ. Look at which plate is longer.
+
+**Answer: 5.00.** *(Official GATE 2020 key: 4.95 to 5.05.)*
+', 'READY', 'NAT', 4.95, 5.05, 3, 'OFFICIAL_KEY', 'gate-2020-50', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In the dc-dc converter circuit shown, switch Q is switched at a frequency of 10 kHz with a duty ratio of 0.6. All components of the circuit are ideal, and...'), stem_md = 'In the dc-dc converter circuit shown, switch Q is switched at a frequency of 10 kHz with a duty ratio of 0.6. All components of the circuit are ideal, and the initial current in the inductor is zero. Energy stored in the inductor in mJ (rounded off to 2 decimal places) at the end of 10 complete switching cycles is ________.
+
+![A 50 V source (+ at the top) feeds a node T on the top wire. A 10 mH inductor runs from T down to node B, and MOSFET Q from B to the bottom wire. Diode D on the top wire has its cathode at T and its anode at the − (top) side of a second 50 V battery, whose + side (bottom) goes to B.](fig:q-gate2020-50)
+', solution_md = '**Idea used:** see *Buck-boost converter → When there is no steady state*, Worked example 6, which is this question.
+
+1. $T = 100$ µs: Q is on for 60 µs and off for 40 µs.
+2. Q on: the inductor is across the source, $v_L = +50$ V; the current rises by $50 \times 60\times10^{-6}/(10\times10^{-3}) = 0.3$ A.
+3. Q off: the current flows through D into the battery''s − terminal, so $v_L = -50$ V; it falls by $50 \times 40\times10^{-6}/(10\times10^{-3}) = 0.2$ A.
+4. Net gain 0.1 A per cycle and the current never reaches zero, so after 10 cycles $i = 1$ A.
+5. Energy $= \tfrac12 \times 10\times10^{-3} \times 1^2 = 5$ mJ.
+
+**Trap:** reading the second battery as + at the top puts +50 V across the inductor all the time and gives 125 mJ. Look at which plate is longer.
+
+**Answer: 5.00.** *(Official GATE 2020 key: 4.95 to 5.05.)*
+', status = 'READY', answer_type = 'NAT', nat_min = 4.95, nat_max = 5.05, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2020-50', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2020'), '50', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('50');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '1.25', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '5.00', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '45.00', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '125.00', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2020-50', '<svg xmlns="http://www.w3.org/2000/svg" width="470" viewBox="0 0 470 310">
+<line x1="60.0" y1="150.0" x2="60.0" y2="161.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="60.0" y1="169.0" x2="60.0" y2="180.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="47.0" y1="161.0" x2="73.0" y2="161.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="53.0" y1="169.0" x2="67.0" y2="169.0" stroke="currentColor" stroke-width="3"/>
+<text x="80.0" y="153.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="80.0" y="179.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<text x="38.0" y="165.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">50 V</text>
+<line x1="60.0" y1="50.0" x2="60.0" y2="150.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="60.0" y1="180.0" x2="60.0" y2="290.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="60.0" y1="50.0" x2="220.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="220.0" cy="50.0" r="3" fill="currentColor"/>
+<line x1="220.0" y1="50.0" x2="220.0" y2="70.0" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 220 70 C 232 71.8, 232 85.8, 220 87.5 C 232 89.2, 232 103.2, 220 105.0 C 232 106.8, 232 120.8, 220 122.5 C 232 124.2, 232 138.2, 220 140.0 " fill="none" stroke="currentColor" stroke-width="1.6"/>
+<line x1="220.0" y1="140.0" x2="220.0" y2="160.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="240.0" y="105.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">10 mH</text>
+<line x1="330.0" y1="50.0" x2="292.2" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="277.8" y1="50.0" x2="240.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="292.2,41.6 292.2,58.4 277.8,50.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="277.8" y1="41.6" x2="277.8" y2="58.4" stroke="currentColor" stroke-width="1.8"/>
+<line x1="220.0" y1="50.0" x2="240.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="285.0" y="28.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">D</text>
+<line x1="330.0" y1="50.0" x2="380.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="380.0" y1="50.0" x2="380.0" y2="90.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="380.0" y1="90.0" x2="380.0" y2="101.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="380.0" y1="109.0" x2="380.0" y2="120.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="367.0" y1="109.0" x2="393.0" y2="109.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="373.0" y1="101.0" x2="387.0" y2="101.0" stroke="currentColor" stroke-width="3"/>
+<text x="400.0" y="93.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<text x="400.0" y="119.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="412.0" y="105.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">50 V</text>
+<line x1="380.0" y1="120.0" x2="380.0" y2="160.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="220.0" y1="160.0" x2="380.0" y2="160.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="220.0" cy="160.0" r="3" fill="currentColor"/>
+<line x1="204.0" y1="200.0" x2="204.0" y2="230.0" stroke="currentColor" stroke-width="2"/>
+<line x1="198.0" y1="203.0" x2="198.0" y2="227.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="198.0" y1="215.0" x2="178.0" y2="215.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="204.0" y1="205.0" x2="220.0" y2="205.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="220.0" y1="205.0" x2="220.0" y2="189.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="220.0" y1="225.0" x2="220.0" y2="241.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="220.0" y1="225.0" x2="206.0" y2="225.0" stroke="currentColor" stroke-width="1.3"/><polygon points="206.0,225.0 210.6,223.0 210.6,227.0" fill="currentColor"/>
+<line x1="220.0" y1="160.0" x2="220.0" y2="189.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="220.0" y1="241.0" x2="220.0" y2="290.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="240.0" y="222.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">Q</text>
+<line x1="60.0" y1="290.0" x2="220.0" y2="290.0" stroke="currentColor" stroke-width="1.5"/>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe4-buck-boost');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe4-quadrants';
+  SELECT id INTO qid FROM question WHERE content_key = 'jmapgcl-2023-84';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('JMAPGCL-2023', '84')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'In which of the following choppers, do the voltage and current remain negative?', 'In which of the following choppers, do the voltage and current remain negative?
+', '**Idea used:** see *Chopper classes (quadrants) → The five chopper classes*, Worked example 1, which is this question.
+
+1. Both negative is the third quadrant.
+2. Type A works in quadrant 1, type B in 2, type C in 1 and 2, type D in 1 and 4. Only type E (four quadrants) reaches quadrant 3.
+
+**Trap:** type D gives negative voltage, but its current stays positive.
+
+**Answer: (B) Type E.** *(Our solution.)*
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmapgcl-2023-84', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In which of the following choppers, do the voltage and current remain negative?'), stem_md = 'In which of the following choppers, do the voltage and current remain negative?
+', solution_md = '**Idea used:** see *Chopper classes (quadrants) → The five chopper classes*, Worked example 1, which is this question.
+
+1. Both negative is the third quadrant.
+2. Type A works in quadrant 1, type B in 2, type C in 1 and 2, type D in 1 and 4. Only type E (four quadrants) reaches quadrant 3.
+
+**Trap:** type D gives negative voltage, but its current stays positive.
+
+**Answer: (B) Type E.** *(Our solution.)*
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmapgcl-2023-84', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '84', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('84');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Type A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Type E', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Type C', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Type D', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe4-quadrants');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe4-quadrants';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2023-23';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2023', '23')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The chopper circuit shown in figure (i) feeds power to a 5 A DC constant current source. The switching frequency of the chopper is 100 kHz. All the...', 'The chopper circuit shown in figure (i) feeds power to a 5 A DC constant current source. The switching frequency of the chopper is 100 kHz. All the components can be assumed to be ideal. The gate signals of switches $S_1$ and $S_2$ are shown in figure (ii). Average voltage across the 5 A current source is
+
+![Figure (i): a 20 V source feeds a leg of two switches: S1 (with anti-parallel diode D1) from the + rail to the middle point, and S2 (with anti-parallel diode D2) from the middle point to the − rail. The 5 A source is connected from the middle point to the − rail, its current flowing out of the middle point. Figure (ii): in each 10 μs period, S1 is gated on from 0 to 3 μs and S2 from 5 to 8 μs.](fig:q-gate2023-23)
+', '**Idea used:** see *Chopper classes (quadrants) → Reading a two-switch leg*, Worked example 2, which is this question.
+
+1. The 5 A must leave the middle point, so only $S_1$ (from the + rail) or $D_2$ (from the − rail, upward) can carry it. $S_2$ would carry current the other way, so it never conducts.
+2. 0 to 3 µs: $S_1$ on, the source sees 20 V.
+3. 3 to 10 µs: the current freewheels through $D_2$, the source sees 0 V.
+4. Average $= 20 \times 3/10 = 6$ V.
+
+**Trap:** counting the $S_2$ pulse; a gated switch that the current cannot use carries nothing.
+
+**Answer: (B) 6 V.** *(Our solution.)*
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2023-23', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The chopper circuit shown in figure (i) feeds power to a 5 A DC constant current source. The switching frequency of the chopper is 100 kHz. All the...'), stem_md = 'The chopper circuit shown in figure (i) feeds power to a 5 A DC constant current source. The switching frequency of the chopper is 100 kHz. All the components can be assumed to be ideal. The gate signals of switches $S_1$ and $S_2$ are shown in figure (ii). Average voltage across the 5 A current source is
+
+![Figure (i): a 20 V source feeds a leg of two switches: S1 (with anti-parallel diode D1) from the + rail to the middle point, and S2 (with anti-parallel diode D2) from the middle point to the − rail. The 5 A source is connected from the middle point to the − rail, its current flowing out of the middle point. Figure (ii): in each 10 μs period, S1 is gated on from 0 to 3 μs and S2 from 5 to 8 μs.](fig:q-gate2023-23)
+', solution_md = '**Idea used:** see *Chopper classes (quadrants) → Reading a two-switch leg*, Worked example 2, which is this question.
+
+1. The 5 A must leave the middle point, so only $S_1$ (from the + rail) or $D_2$ (from the − rail, upward) can carry it. $S_2$ would carry current the other way, so it never conducts.
+2. 0 to 3 µs: $S_1$ on, the source sees 20 V.
+3. 3 to 10 µs: the current freewheels through $D_2$, the source sees 0 V.
+4. Average $= 20 \times 3/10 = 6$ V.
+
+**Trap:** counting the $S_2$ pulse; a gated switch that the current cannot use carries nothing.
+
+**Answer: (B) 6 V.** *(Our solution.)*
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2023-23', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2023'), '23', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('23');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '10 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '6 V', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '12 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '20 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2023-23', '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 520 177" width="520" height="177" class="scan"><image width="520" height="177" href="data:image/png;base64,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"/></svg>', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe4-quadrants');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe4-commutation';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2024-35';
   IF qid IS NULL THEN
@@ -15595,65 +16137,6 @@ The PEAK-TO-PEAK source current ripple in Amps is
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe4-commutation');
-  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe4-buck-boost';
-  SELECT id INTO qid FROM question WHERE content_key = 'gate-2023-23';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2023', '23')) AND x.content_key IS NULL
-      ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'NUMERICAL', 'The chopper circuit shown in figure (i) feeds power to a 5 A DC constant current source. The switching frequency of the chopper is 100 kHz. All the...', 'The chopper circuit shown in figure (i) feeds power to a 5 A DC constant current source. The switching frequency of the chopper is 100 kHz. All the components can be assumed to be ideal. The gate signals of switches $S_1$ and $S_2$ are shown in figure (ii). Average voltage across the 5 A current source is
-
-![Figure](fig:q-gate2023-23)
-
-In words: a 20 V source feeds a leg of two switches: $S_1$ (with anti-parallel diode $D_1$) from the + rail to the middle point, and $S_2$ (with anti-parallel diode $D_2$) from the middle point to the − rail. The 5 A source is connected from the middle point to the − rail; its current flows from the middle point down to the − rail. In each 10 µs period, $S_1$ is gated ON from 0 to 3 µs and $S_2$ is gated ON from 5 to 8 µs.
-', '**Idea:** First find which devices **can** carry the load current. The 5 A must leave the middle point towards the load, so only $S_1$ (from the + rail) or $D_2$ (from the − rail, upward) can supply it.
-
-**Steps:**
-1. $S_2$ can only carry current downward from the middle point; the load current flows the other way, so $S_2$ never conducts even when gated.
-2. 0–3 µs: $S_1$ ON → load voltage = 20 V.
-3. 3–10 µs: $S_1$ OFF → the current freewheels through $D_2$ → load voltage = 0.
-4. Average $= 20\times\dfrac{3}{10} = $ **6 V**.
-
-**Trap:** Counting the $S_2$ pulse (5–8 µs) as a change; a gated switch that is reverse-biased for the current carries nothing.
-
-**Also remember:** a buck (step-down) chopper: $V_o = D\,V_s$ with $D = T_{on}/T$.
-', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2023-23', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The chopper circuit shown in figure (i) feeds power to a 5 A DC constant current source. The switching frequency of the chopper is 100 kHz. All the...'), stem_md = 'The chopper circuit shown in figure (i) feeds power to a 5 A DC constant current source. The switching frequency of the chopper is 100 kHz. All the components can be assumed to be ideal. The gate signals of switches $S_1$ and $S_2$ are shown in figure (ii). Average voltage across the 5 A current source is
-
-![Figure](fig:q-gate2023-23)
-
-In words: a 20 V source feeds a leg of two switches: $S_1$ (with anti-parallel diode $D_1$) from the + rail to the middle point, and $S_2$ (with anti-parallel diode $D_2$) from the middle point to the − rail. The 5 A source is connected from the middle point to the − rail; its current flows from the middle point down to the − rail. In each 10 µs period, $S_1$ is gated ON from 0 to 3 µs and $S_2$ is gated ON from 5 to 8 µs.
-', solution_md = '**Idea:** First find which devices **can** carry the load current. The 5 A must leave the middle point towards the load, so only $S_1$ (from the + rail) or $D_2$ (from the − rail, upward) can supply it.
-
-**Steps:**
-1. $S_2$ can only carry current downward from the middle point; the load current flows the other way, so $S_2$ never conducts even when gated.
-2. 0–3 µs: $S_1$ ON → load voltage = 20 V.
-3. 3–10 µs: $S_1$ OFF → the current freewheels through $D_2$ → load voltage = 0.
-4. Average $= 20\times\dfrac{3}{10} = $ **6 V**.
-
-**Trap:** Counting the $S_2$ pulse (5–8 µs) as a change; a gated switch that is reverse-biased for the current carries nothing.
-
-**Also remember:** a buck (step-down) chopper: $V_o = D\,V_s$ with $D = T_{on}/T$.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2023-23', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2023'), '23', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('23');
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '10 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '6 V', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '12 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '20 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2023-23', '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 520 177" width="520" height="177" class="scan"><image width="520" height="177" href="data:image/png;base64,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"/></svg>', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-  DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe4-buck-boost');
   SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe5-single-phase';
   SELECT id INTO qid FROM question WHERE content_key = 'apdcl-2023-23';
