@@ -9,7 +9,10 @@ import java.util.Optional;
 /** Read access to questions shared by Study, Tests and the mistake log. */
 public interface QuestionBank {
 
-    /** Answer key of a ready question the user may attempt: an exam question, or one of ours they have already seen. */
+    /**
+     * Answer key of a ready question the user may attempt: an exam question, one of ours they have already seen, or one
+     * of our General Studies questions (the Office tab serves those one by one, outside mocks).
+     */
     Optional<AnswerKey> answerKeyForAttempt(int questionId, long userId);
 
     /** Options of the given questions, by question id, in label order. */

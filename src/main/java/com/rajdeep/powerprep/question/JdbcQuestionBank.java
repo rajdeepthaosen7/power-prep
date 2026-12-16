@@ -30,7 +30,8 @@ class JdbcQuestionBank implements QuestionBank {
     public Optional<AnswerKey> answerKeyForAttempt(int questionId, long userId) {
         return jdbc.sql("""
                 SELECT answer_type, nat_min, nat_max FROM question q WHERE q.id = :id AND q.status = 'READY'
-                  AND (q.origin = 'PYQ' OR EXISTS (SELECT 1 FROM attempt a WHERE a.question_id = q.id AND a.user_id = :uid))""")
+                  AND (q.origin = 'PYQ' OR EXISTS (SELECT 1 FROM attempt a WHERE a.question_id = q.id AND a.user_id = :uid)
+                       OR q.subject_id = (SELECT id FROM subject WHERE slug = 'general-studies'))""")
             .param("id", questionId).param("uid", userId)
             .query(Rows.of(KeyRow.class)).optional()
             .map(k -> {
