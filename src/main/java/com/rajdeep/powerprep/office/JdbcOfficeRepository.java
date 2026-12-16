@@ -11,7 +11,7 @@ import org.springframework.stereotype.Repository;
 @Repository
 class JdbcOfficeRepository implements OfficeRepository {
     /**
-     * The Office pool: every written past question of Paper I (engineering maths left out, as in the APSC syllabus)
+     * The Office pool: every written APSC or GATE past question of Paper I (ESE-only ones and engineering maths left out)
      * and of Paper II, plus our own General Studies questions (Paper II has few past papers). MSQ is left out
      * (APSC asks single-answer MCQs). {@code kind} follows {@link OfficeKind}.
      */
@@ -36,7 +36,8 @@ class JdbcOfficeRepository implements OfficeRepository {
               LEFT JOIN src ON src.question_id = q.id
               WHERE q.status = 'READY' AND q.topic_id IS NOT NULL AND q.answer_type IN ('MCQ', 'NAT')
                 AND sub.slug <> 'engineering-maths'
-                AND (q.origin = 'PYQ' OR (q.origin = 'PRACTICE' AND sub.slug = 'general-studies'))),
+                AND ((q.origin = 'PYQ' AND (src.apsc OR src.gate))
+                     OR (q.origin = 'PRACTICE' AND sub.slug = 'general-studies'))),
             pool AS (
               SELECT b.*,
                      CASE WHEN b.gate_marks >= 2 THEN 'HARD'

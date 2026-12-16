@@ -1,0 +1,7 @@
+title: Office questions now only from APSC and GATE papers
+lines:
+  - ESE-only questions are left out, so every question is from an APSC or GATE paper.
+links:
+  - page: /office
+    label: Office questions
+prs: []
