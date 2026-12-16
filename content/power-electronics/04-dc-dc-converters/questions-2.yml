@@ -1,0 +1,409 @@
+# Power Electronics Chapter 4 PYQs, part 2: the step-up (boost) chopper.
+# Exam questions keep their original wording. "status": OFFICIAL_KEY | TWO_SOURCES | UNVERIFIED (solved by us).
+
+- key: aephe-2024-38
+  topic: pe4-boost
+  sources: [{code: AEPHE-2024, q: "38"}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A boost converter is operated in the continuous conduction mode in steady state with a constant duty ratio D. If $V_o$ is the magnitude of the DC output voltage and $V_s$ is the magnitude of the DC input voltage, then the ratio $V_o/V_s$ is given by
+  options:
+    - {label: A, md: "$D$"}
+    - {label: B, md: "$\\dfrac{1}{D}$"}
+    - {label: C, md: "$\\dfrac{1}{1 - D}$", correct: true}
+    - {label: D, md: "$\\dfrac{D}{1 - D}$"}
+  solution: |
+    **Idea used:** see *Step-up (boost) chopper → How the boost chopper works*, Worked example 1, which is this question.
+
+    1. Switch on: $v_L = V_s$ for $DT$. Switch off: $v_L = V_s - V_o$ for $(1 - D)T$.
+    2. Volt-second balance: $V_sD + (V_s - V_o)(1 - D) = 0$, so $V_o = V_s/(1 - D)$.
+
+    **Note:** options (B) and (D) are hard to read in our copy of the paper; we have written the usual ones. The answer, $1/(1 - D)$, is clear.
+
+    **Trap:** $D$ is the buck ratio and $D/(1 - D)$ the buck-boost ratio.
+
+    **Answer: (C).** *(Our solution.)*
+
+- key: gate-2014-s2-24
+  topic: pe4-boost
+  sources: [{code: GATE-2014, q: "S2-Q24", marks: 1}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    A step-up chopper is used to feed a load at 400 V dc from a 250 V dc source. The inductor current is continuous. If the 'off' time of the switch is 20 µs, the switching frequency of the chopper in kHz is ____________.
+  nat: {min: 31.0, max: 31.5}
+  options:
+    - {label: A, md: "12.5"}
+    - {label: B, md: "31.25", correct: true}
+    - {label: C, md: "50"}
+    - {label: D, md: "62.5"}
+  solution: |
+    **Idea used:** see *Step-up (boost) chopper → How the boost chopper works*, Worked example 2, which is this question.
+
+    1. $V_o/V_s = 1/(1 - D) = T/T_{off}$.
+    2. $T = 20 \times 400/250 = 32$ µs, so $f = 1/32\ \mu\text{s} = 31.25$ kHz.
+
+    **Trap:** using $T/T_{on}$ (the buck idea) gives a wrong period.
+
+    **Answer: 31.25.** *(Official GATE 2014 key: 31.0 to 31.5.)*
+
+- key: aephe-2024-52
+  topic: pe4-boost
+  sources: [{code: AEPHE-2024, q: "52"}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A step-up chopper has input voltage of 100 V and output voltage of 300 V. If the non-conducting time of thyristor chopper is 100 µs, the pulse width of the output voltage is
+  options:
+    - {label: A, md: "200 µs", correct: true}
+    - {label: B, md: "100 µs"}
+    - {label: C, md: "300 µs"}
+    - {label: D, md: "50 µs"}
+  solution: |
+    **Idea used:** see *Step-up (boost) chopper → How the boost chopper works*, Worked example 3, which is this question.
+
+    1. $V_o/V_s = T/T_{off}$: $T = 100 \times 300/100 = 300$ µs.
+    2. Pulse width (on time) $= 300 - 100 = 200$ µs.
+
+    **Trap:** 300 µs is the whole period, not the pulse width.
+
+    **Answer: (A) 200 µs.** *(Our solution.)*
+
+- key: aegcl-2023-71
+  topic: pe4-boost
+  sources: [{code: AEGCL-2023, q: "71", marks: 1.5, primary: true}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    A step-up chopper is fed with 200 V. The conduction time of the thyristor is 200 µs and the required output is 600 V. If the frequency of operation is kept constant and the pulse width is halved, what will be the new output voltage?
+  options:
+    - {label: A, md: "600 V"}
+    - {label: B, md: "300 V", correct: true}
+    - {label: C, md: "400 V"}
+    - {label: D, md: "200 V"}
+  solution: |
+    **Idea used:** see *Step-up (boost) chopper → How the boost chopper works*, Worked example 4, which is this question.
+
+    1. $600 = 200/(1 - D)$, so $D = 2/3$ and $T = 200/(2/3) = 300$ µs.
+    2. Halved pulse width: $T_{on} = 100$ µs, $D = 1/3$.
+    3. $V_o = 200/(2/3) = 300$ V.
+
+    **Asked before:** DFCCIL Junior Executive (Electrical) 2021 asked the same question.
+
+    **Trap:** 400 V assumes the output falls in proportion to the pulse width; a boost does not work that way.
+
+    **Answer: (B) 300 V.** *(AEGCL 2023 key.)*
+
+- key: gate-2015-s2-42
+  topic: pe4-boost
+  sources: [{code: GATE-2015, q: "S2-Q42", marks: 2}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    For the switching converter shown in the following figure, assume steady-state operation. Also assume that the components are ideal, the inductor current is always positive and continuous and switching period is $T_s$. If the voltage $V_L$ is as shown, the duty cycle of the switch S is ______.
+
+    ![Left: a boost converter (source V_in, inductor L with voltage V_L, diode, MOSFET S to the bottom rail, capacitor C, load R, output V_o). Right: V_L is +15 V for the first part of each period T_s and −45 V for the rest.](fig:q-gate2015-s2-42)
+  nat: {min: 0.75, max: 0.75}
+  options:
+    - {label: A, md: "0.25"}
+    - {label: B, md: "0.33"}
+    - {label: C, md: "0.75", correct: true}
+    - {label: D, md: "0.8"}
+  solution: |
+    **Idea used:** see *Step-up (boost) chopper → How the boost chopper works*, Worked example 5, which is this question.
+
+    1. Volt-second balance on L: $15D = 45(1 - D)$.
+    2. $60D = 45$, so $D = 0.75$.
+    3. Check: $V_{in} = 15$ V and $V_o = 15 + 45 = 60$ V $= 15/(1 - 0.75)$.
+
+    **Trap:** $15/60 = 0.25$ is $1 - D$, not $D$.
+
+    **Answer: 0.75.** *(Official GATE 2015 key.)*
+
+- key: gate-2015-s1-42
+  topic: pe4-boost
+  sources: [{code: GATE-2015, q: "S1-Q42", marks: 2}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    A self commutating switch SW, operated at duty cycle $\delta$ is used to control the load voltage as shown in the figure. Under steady state operating conditions, the average voltage across the inductor and the capacitor respectively, are
+
+    ![A boost converter: battery V_dc, inductor L (voltage V_L), switch SW at duty δ to the bottom rail, diode D, capacitor C (voltage V_C) and load R_L.](fig:q-gate2015-s1-42)
+  options:
+    - {label: A, md: "$V_L = 0$ and $V_C = \\dfrac{1}{1 - \\delta}V_{dc}$", correct: true}
+    - {label: B, md: "$V_L = \\dfrac{\\delta}{2}V_{dc}$ and $V_C = \\dfrac{1}{1 - \\delta}V_{dc}$"}
+    - {label: C, md: "$V_L = 0$ and $V_C = \\dfrac{\\delta}{1 - \\delta}V_{dc}$"}
+    - {label: D, md: "$V_L = \\dfrac{\\delta}{2}V_{dc}$ and $V_C = \\dfrac{\\delta}{1 - \\delta}V_{dc}$"}
+  solution: |
+    **Idea used:** see *Step-up (boost) chopper → How the boost chopper works*, Worked example 6, which is this question.
+
+    1. In steady state the average voltage across any inductor is 0.
+    2. The capacitor sits across the output of a boost: $V_C = V_{dc}/(1 - \delta)$.
+
+    **Trap:** $\delta/(1 - \delta)$ is the buck-boost ratio.
+
+    **Answer: (A).** *(Official GATE 2015 key.)*
+
+- key: gate-2008-63
+  topic: pe4-boost
+  sources: [{code: GATE-2008, q: "63", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    In the circuit shown in the figure, the switch is operated at a duty cycle of 0.5. A large capacitor is connected across the load. The inductor current is assumed to be continuous.
+
+    ![A boost converter: a 20 V battery, inductor L carrying I_L = 4 A on the top wire, switch S from the node to the bottom rail, diode D (current I_D) to the output, a large capacitor (voltage V_o) and the load.](fig:q-gate2008-63)
+
+    The average voltage across the load and the average current through the diode will respectively be
+  options:
+    - {label: A, md: "10 V, 2 A"}
+    - {label: B, md: "10 V, 8 A"}
+    - {label: C, md: "40 V, 2 A", correct: true}
+    - {label: D, md: "40 V, 8 A"}
+  solution: |
+    **Idea used:** see *Step-up (boost) chopper → Currents in a boost chopper*, Worked example 7, which is this question.
+
+    1. Boost: $V_o = 20/(1 - 0.5) = 40$ V.
+    2. The diode carries the 4 A inductor current only while the switch is off: $0.5 \times 4 = 2$ A.
+
+    **Trap:** 10 V treats the circuit as a buck.
+
+    **Answer: (C).** *(Our solution.)*
+
+- key: gate-2013-48
+  topic: pe4-boost
+  sources: [{code: GATE-2013, q: "48", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    In the figure shown below, the chopper feeds a resistive load from a battery source. MOSFET Q is switched at 250 kHz, with a duty ratio of 0.4. All elements of the circuit are assumed to be ideal.
+
+    ![A boost converter: a 12 V battery, a 100 μH inductor on the top wire, MOSFET Q to the bottom rail, a diode, a 470 μF capacitor and a 20 Ω load.](fig:q-gate2013-48)
+
+    The average source current in Amps in steady-state is
+  options:
+    - {label: A, md: "3/2"}
+    - {label: B, md: "5/3", correct: true}
+    - {label: C, md: "5/2"}
+    - {label: D, md: "15/4"}
+  solution: |
+    **Idea used:** see *Step-up (boost) chopper → Currents in a boost chopper*, Worked example 8, which is this question.
+
+    1. $V_o = 12/(1 - 0.4) = 20$ V, so the load takes $20/20 = 1$ A.
+    2. Source current = inductor current $= I_o/(1 - D) = 1/0.6 = 5/3$ A.
+    3. Check by power: $12 \times 5/3 = 20$ W $= 20 \times 1$.
+
+    **Trap:** $I_o(1 - D)$ divides the wrong way.
+
+    **Answer: (B) 5/3.** *(Our solution.)*
+
+- key: gate-2021-53
+  topic: pe4-boost
+  sources: [{code: GATE-2021, q: "53", marks: 2}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    Consider the boost converter shown. Switch Q is operating at 25 kHz with a duty cycle of 0.6. Assume the diode and switch to be ideal. Under steady-state condition, the average resistance $R_{in}$ as seen by the source is ______ Ω. (Round off to 2 decimal places.)
+
+    ![A boost converter: a 15 V source, a 1 mH inductor, transistor Q to the bottom rail, a diode, a 100 μF capacitor and a 10 Ω load. An arrow marks R_in, the resistance seen by the source.](fig:q-gate2021-53)
+  nat: {min: 1.55, max: 1.65}
+  options:
+    - {label: A, md: "1.60", correct: true}
+    - {label: B, md: "4.00"}
+    - {label: C, md: "6.00"}
+    - {label: D, md: "62.50"}
+  solution: |
+    **Idea used:** see *Step-up (boost) chopper → Currents in a boost chopper*, Worked example 9, which is this question.
+
+    1. $V_o = V_s/(1 - D)$ and $I_s = I_o/(1 - D)$.
+    2. $R_{in} = V_s/I_s = (1 - D)^2 R = 0.4^2 \times 10 = 1.6$ Ω.
+
+    **Trap:** $(1 - D)R = 4$ Ω uses the factor once instead of twice.
+
+    **Answer: 1.60.** *(Official GATE 2021 key: 1.55 to 1.65.)*
+
+- key: gate-2025-34
+  topic: pe4-boost
+  sources: [{code: GATE-2025, q: "34", marks: 1}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    In the circuit with ideal devices, the power MOSFET is operated with a duty cycle of 0.4 in a switching cycle with I = 10 A and V = 15 V. The power delivered by the current source, in W, is ____________ (round off to the nearest integer).
+
+    ![A current source I on the left; a power MOSFET with its body diode across it; a diode on the top wire, pointing right, to a battery V (+ at the top) on the right.](fig:q-gate2025-34)
+  nat: {min: 90, max: 90}
+  options:
+    - {label: A, md: "60"}
+    - {label: B, md: "90", correct: true}
+    - {label: C, md: "150"}
+    - {label: D, md: "240"}
+  solution: |
+    **Idea used:** see *Step-up (boost) chopper → Currents in a boost chopper*, Worked example 11, which is this question.
+
+    1. MOSFET on (0.4 of the time): it shorts the current source, which then sees 0 V.
+    2. MOSFET off (0.6 of the time): the 10 A flows through the diode into the battery, so the source sees 15 V.
+    3. Average voltage $= 0.6 \times 15 = 9$ V; power $= 9 \times 10 = 90$ W, all of it into the battery.
+
+    **Trap:** using $D$ instead of $1 - D$ gives 60 W.
+
+    **Answer: 90.** *(Our solution.)*
+
+- key: gate-2013-49
+  topic: pe4-boost
+  sources: [{code: GATE-2013, q: "49", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    In the figure shown below, the chopper feeds a resistive load from a battery source. MOSFET Q is switched at 250 kHz, with a duty ratio of 0.4. All elements of the circuit are assumed to be ideal.
+
+    ![A boost converter: a 12 V battery, a 100 μH inductor on the top wire, MOSFET Q to the bottom rail, a diode, a 470 μF capacitor and a 20 Ω load.](fig:q-gate2013-48)
+
+    The PEAK-TO-PEAK source current ripple in Amps is
+  options:
+    - {label: A, md: "0.96"}
+    - {label: B, md: "0.144"}
+    - {label: C, md: "0.192", correct: true}
+    - {label: D, md: "0.288"}
+  solution: |
+    **Idea used:** see *Step-up (boost) chopper → Ripple and peak current*, Worked example 12, which is this question.
+
+    1. The source current is the inductor current. While Q is on, $v_L = 12$ V for $DT = 0.4 \times 4 = 1.6$ µs.
+    2. $\Delta i = 12 \times 1.6\times10^{-6}/(100\times10^{-6}) = 0.192$ A.
+
+    **Trap:** using the off time with the wrong voltage; check that $(20 - 12) \times 2.4$ µs gives the same 19.2 V·µs.
+
+    **Answer: (C) 0.192.** *(Our solution.)*
+
+- key: gate-2024-64
+  topic: pe4-boost
+  sources: [{code: GATE-2024, q: "64", marks: 2}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    In the DC-DC converter shown in the figure, the current through the inductor is continuous. The switching frequency is 500 Hz. The voltage ($V_o$) across the load is assumed to be constant and ripple free. The peak inductor current in amperes is _________ (rounded off to the nearest integer).
+
+    ![A boost converter: V_i = 20 V, L = 2 mH (input current I_i), switch S to the bottom rail, a diode, a capacitor at V_o = 40 V and a 10 Ω load (current I_o).](fig:q-gate2024-64)
+  nat: {min: 13, max: 13}
+  options:
+    - {label: A, md: "8"}
+    - {label: B, md: "10"}
+    - {label: C, md: "13", correct: true}
+    - {label: D, md: "18"}
+  solution: |
+    **Idea used:** see *Step-up (boost) chopper → Ripple and peak current*, Worked example 13, which is this question.
+
+    1. $40 = 20/(1 - D)$, so $D = 0.5$; $T = 2$ ms, on for 1 ms.
+    2. $I_o = 40/10 = 4$ A, so $I_L = 4/0.5 = 8$ A.
+    3. $\Delta i = 20 \times 1\times10^{-3}/(2\times10^{-3}) = 10$ A.
+    4. Peak $= 8 + 10/2 = 13$ A.
+
+    **Trap:** 18 A adds the whole ripple.
+
+    **Answer: 13.** *(Our solution.)*
+
+- key: gate-2019-53
+  topic: pe4-boost
+  sources: [{code: GATE-2019, q: "53", marks: 2}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    In a DC-DC boost converter, the duty ratio is controlled to regulate the output voltage at 48 V. The input DC voltage is 24 V. The output power is 120 W. The switching frequency is 50 kHz. Assume ideal components and a very large output filter capacitor. The converter operates at the boundary between continuous and discontinuous conduction modes. The value of the boost inductor (in µH) is _______.
+  nat: {min: 24, max: 24}
+  options:
+    - {label: A, md: "12"}
+    - {label: B, md: "24", correct: true}
+    - {label: C, md: "48"}
+    - {label: D, md: "96"}
+  solution: |
+    **Idea used:** see *Step-up (boost) chopper → The edge of continuous conduction (boost)*, Worked example 14, which is this question.
+
+    1. $48 = 24/(1 - D)$, so $D = 0.5$; $T = 20$ µs.
+    2. Input current $= 120/24 = 5$ A. At the boundary the ripple is twice the average: $\Delta i = 10$ A.
+    3. $L = V_sDT/\Delta i = 24 \times 10\times10^{-6}/10 = 24$ µH.
+
+    **Trap:** setting $\Delta i = 5$ A gives 48 µH.
+
+    **Answer: 24.** *(Official GATE 2019 key.)*
+
+- key: gate-2026-48
+  topic: pe4-boost
+  sources: [{code: GATE-2026, q: "48", marks: 2}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    Consider the boost converter circuit shown. Assume that the semiconductor devices are ideal. In steady state, the inductor current rises linearly from 0 A to 6 A in the first 10 µs and then falls linearly from 6 A to 0 A in the next 10 µs of every switching cycle as shown. The load resistance R is 10 Ω and the capacitance C is 500 µF. Neglect the ripple in the output voltage. What is the input voltage $V_{dc}$?
+
+    ![Left: a boost converter with source V_dc, inductor current i_L through L, diode D, MOSFET S (with its body diode) to the bottom rail, capacitor C and load R. Right: i_L rises from 0 to 6 A in 10 μs, falls to 0 at 20 μs, and repeats.](fig:q-gate2026-48)
+  options:
+    - {label: A, md: "10.0 V"}
+    - {label: B, md: "15.0 V"}
+    - {label: C, md: "7.5 V", correct: true}
+    - {label: D, md: "12.5 V"}
+  solution: |
+    **Idea used:** see *Step-up (boost) chopper → The edge of continuous conduction (boost)*, Worked example 15, which is this question.
+
+    1. The current just touches zero: boundary, with $D = 10/20 = 0.5$, so $V_o = 2V_{dc}$.
+    2. The diode carries the falling triangle: average $= \tfrac12 \times 6 \times 10/20 = 1.5$ A $= I_o$.
+    3. $V_o = 1.5 \times 10 = 15$ V, so $V_{dc} = 7.5$ V.
+
+    **Trap:** 15 V is the output, not the input.
+
+    **Answer: (C) 7.5 V.** *(Our solution.)*
+
+- key: gate-2018-53
+  topic: pe4-boost
+  sources: [{code: GATE-2018, q: "53", marks: 2}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 3
+  status: OFFICIAL_KEY
+  stem: |
+    A dc to dc converter shown in the figure is charging a battery bank, B2 whose voltage is constant at 150 V. B1 is another battery bank whose voltage is constant at 50 V. The value of the inductor, L is 5 mH and the ideal switch, S is operated with a switching frequency of 5 kHz with a duty ratio of 0.4. Once the circuit has attained steady state and assuming the diode D to be ideal, the power transferred from B1 to B2 (in Watt) is ___________ (up to 2 decimal places).
+
+    ![A boost cell: battery B1 = 50 V, inductor L = 5 mH (current i_L) on the top wire, switch S from the node to the bottom rail, diode D to battery B2 = 150 V.](fig:q-gate2018-53)
+  nat: {min: 12.0, max: 12.0}
+  options:
+    - {label: A, md: "8.00"}
+    - {label: B, md: "12.00", correct: true}
+    - {label: C, md: "20.00"}
+    - {label: D, md: "40.00"}
+  solution: |
+    **Idea used:** see *Step-up (boost) chopper → Discontinuous conduction into a battery*, Worked example 16, which is this question.
+
+    1. $T = 200$ µs, on for 80 µs: the current rises to $50 \times 80\times10^{-6}/(5\times10^{-3}) = 0.8$ A.
+    2. Off: $v_L = 50 - 150 = -100$ V, so it falls to zero in $0.8 \times 5\times10^{-3}/100 = 40$ µs, well before the period ends (discontinuous).
+    3. B1 supplies a triangle of 0.8 A over 120 µs: average $= \tfrac12 \times 0.8 \times 120/200 = 0.24$ A.
+    4. Power $= 50 \times 0.24 = 12$ W.
+
+    **Trap:** $50/(1 - 0.4) = 83.3$ V ≠ 150 V, so the continuous-mode formula cannot hold here.
+
+    **Answer: 12.00.** *(Official GATE 2018 key.)*
