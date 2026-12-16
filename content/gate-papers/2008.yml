@@ -1,0 +1,57 @@
+# GATE EE 2008. Source: GATE_EE_2008.pdf in sources-public/gate-ee (a scan with no answer key, so the answers are
+# solved by us: status UNVERIFIED).
+# Only the one-mark questions that no chapter file holds yet are here (the rest are written in the chapters).
+paper: {source: GATE-2008, q_prefix: "", key_prefix: gate2008, title: "GATE EE 2008"}
+questions:
+  - n: 13
+    marks: 1
+    type: MCQ
+    status: UNVERIFIED
+    difficulty: 1
+    stem: |
+      In a stepper motor, the detent torque means
+    options:
+      - {label: A, md: 'minimum of the static torque with the phase winding excited.'}
+      - {label: B, md: 'maximum of the static torque with the phase winding excited.'}
+      - {label: C, md: 'minimum of the static torque with the phase winding unexcited.'}
+      - {label: D, md: 'maximum of the static torque with the phase winding unexcited.', correct: true}
+    solution: |
+      **Idea used:** a permanent magnet (or hybrid) stepper motor holds its rotor even with no current, because the
+      magnet pulls the rotor teeth towards the stator teeth.
+
+      1. Holding torque is the largest static torque the motor gives with a winding excited.
+      2. Detent torque is the largest static torque with no winding excited. It comes only from the magnet.
+      3. So detent torque is the maximum static torque with the phase winding unexcited.
+
+      **Answer: (D).**
+  - n: 14
+    marks: 1
+    type: MCQ
+    status: UNVERIFIED
+    difficulty: 2
+    stem: |
+      A two machine power system is shown below. Transmission line XY has positive sequence impedance of $Z_1\ \Omega$
+      and zero sequence impedance of $Z_0\ \Omega$.
+
+      ![A machine at bus X and a machine at bus Y, joined by line XY; a fault F at the middle of the line](fig:q-gate2008-q14)
+
+      An 'a' phase to ground fault with zero fault impedance occurs at the centre of the transmission line. Bus voltage
+      at X and line current from X to F for the phase 'a', are given by $V_a$ Volts and $I_a$ Amperes, respectively.
+      Then, the impedance measured by the ground distance relay located at the terminal X of line XY will be given by
+    options:
+      - {label: A, md: '$Z_1/2\ \Omega$'}
+      - {label: B, md: '$Z_0/2\ \Omega$'}
+      - {label: C, md: '$(Z_0 + Z_1)/2\ \Omega$'}
+      - {label: D, md: '$V_a/I_a\ \Omega$', correct: true}
+    solution: |
+      **Idea used:** a distance relay measures the ratio of the voltage and current that reach it. It does not know
+      the line impedances; it only sees $V$ and $I$.
+
+      1. The relay at X is fed the phase-a bus voltage $V_a$ and the phase-a line current $I_a$.
+      2. So the impedance it measures is $Z = V_a / I_a$.
+      3. Why not simply $Z_1/2$: for a ground fault the phase current also holds zero sequence current, and the line's
+         zero sequence impedance $Z_0$ is different from $Z_1$. Also, both machines feed the fault, so current from Y
+         changes the voltage at F. A plain ratio $V_a/I_a$ equals $Z_1/2$ only after residual (zero sequence)
+         compensation, which the question does not mention.
+
+      **Answer: (D).**

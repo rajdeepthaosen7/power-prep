@@ -1,0 +1,27 @@
+# GATE EE 2020. Source: GATE_EE_2020.pdf in sources-public/gate-ee, with the official answer key at its end.
+# Only the one-mark questions that no chapter file holds yet are here (the rest are written in the chapters).
+paper: {source: GATE-2020, q_prefix: "", key_prefix: gate2020, title: "GATE EE 2020"}
+questions:
+  - n: 18
+    marks: 1
+    type: NAT
+    nat: {min: 1.7, max: 1.75}
+    difficulty: 1
+    stem: |
+      Currents through ammeters A2 and A3 in the figure are $1\angle 10^\circ$ and $1\angle 70^\circ$, respectively.
+      The reading of the ammeter A1 (rounded off to 3 decimal places) is _______ A.
+
+      ![Current I1 through ammeter A1 reaches a node and splits into I2 through ammeter A2 and I3 through ammeter A3](fig:q-gate2020-q18)
+    options:
+      - {label: A, md: '1.000'}
+      - {label: B, md: '1.414'}
+      - {label: C, md: '1.732', correct: true}
+      - {label: D, md: '2.000'}
+    solution: |
+      **Idea used:** KCL holds for phasors, so the currents add as vectors, not as plain numbers.
+
+      1. $I_1 = 1\angle 10^\circ + 1\angle 70^\circ$.
+      2. Two equal phasors $60^\circ$ apart add to $2\cos 30^\circ$ along the middle direction $40^\circ$.
+      3. $|I_1| = 2 \times 0.866 = 1.732$ A.
+
+      **Answer: 1.732 A.**

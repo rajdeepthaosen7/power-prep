@@ -1,0 +1,32 @@
+# GATE EE 2012. Source: GATE_EE_2012.pdf in sources-public/gate-ee (no answer key in our copy, so the answer is
+# solved by us: status UNVERIFIED).
+# Only the one-mark questions that no chapter file holds yet are here (the rest are written in the chapters).
+paper: {source: GATE-2012, q_prefix: "", key_prefix: gate2012, title: "GATE EE 2012"}
+questions:
+  - n: 4
+    marks: 1
+    type: MCQ
+    status: UNVERIFIED
+    difficulty: 2
+    stem: |
+      In the circuit shown below, the current through the inductor is
+
+      ![Four outer nodes: left, top, right and bottom, and a centre node. Left to top 1 Ω; top to right j1 Ω carrying current I from top to right; left to bottom −j1 Ω; bottom to right 1 Ω. From the centre to the left node and to the right node: a 1∠0° V source each, plus side at the centre. From the centre up to the top node, and from the bottom node up to the centre: a 1∠0° A source each](fig:q-gate2012-q4)
+    options:
+      - {label: A, md: '$\dfrac{2}{1 + j}$ A'}
+      - {label: B, md: '$\dfrac{-1}{1 + j}$ A'}
+      - {label: C, md: '$\dfrac{1}{1 + j}$ A', correct: true}
+      - {label: D, md: '0 A'}
+    solution: |
+      **Idea used:** nodal analysis. Take the centre node as the reference (0 V); the voltage sources then fix the left
+      and right nodes straight away.
+
+      1. Each voltage source has its + side at the centre, so $V_L = -1$ V and $V_R = -1$ V.
+      2. KCL at the top node $T$: the current source pushes 1 A into $T$. It leaves through 1 Ω (to $L$) and
+         $j1\ \Omega$ (to $R$):
+         $\dfrac{V_T - (-1)}{1} + \dfrac{V_T - (-1)}{j1} = 1$.
+      3. So $(V_T + 1)\left(1 + \dfrac{1}{j}\right) = (V_T + 1)(1 - j) = 1$, giving $V_T + 1 = \dfrac{1}{1 - j}$.
+      4. Inductor current from $T$ to $R$: $I = \dfrac{V_T + 1}{j} = \dfrac{1}{j(1 - j)} = \dfrac{1}{1 + j}$ A.
+      5. The bottom node does not matter here; it is a separate loop through the other sources.
+
+      **Answer: (C).**

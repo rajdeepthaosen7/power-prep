@@ -1,0 +1,31 @@
+# GATE EE 2014, Set 2. Source: GATE_EE_2014.pdf in sources-public/gate-ee, with the official answer key printed in it.
+# Only the one-mark questions that no chapter file holds yet are here (the rest are written in the chapters).
+paper: {source: GATE-2014, q_prefix: "S2-Q", key_prefix: gate2014-s2, title: "GATE EE 2014, Set 2"}
+questions:
+  - n: 12
+    marks: 1
+    type: NAT
+    nat: {min: 545, max: 555}
+    difficulty: 2
+    stem: |
+      A single phase, 50 kVA, 1000 V/100 V two winding transformer is connected as an autotransformer as shown in the
+      figure. The kVA rating of the autotransformer is _______.
+
+      ![The 100 V winding is joined in series above the 1000 V winding so that the voltages add (dots at the top of both). 1000 V is applied across the lower winding and 1100 V is taken across both](fig:q-gate2014-s2-q12)
+    options:
+      - {label: A, md: '50'}
+      - {label: B, md: '500'}
+      - {label: C, md: '550', correct: true}
+      - {label: D, md: '1100'}
+    solution: |
+      **Idea used:** in an autotransformer each winding still carries its own rated current. The output current is the
+      rated current of the series (100 V) winding.
+
+      1. Rated current of the 100 V winding: $I = \dfrac{50\,000}{100} = 500$ A.
+      2. This winding is in series with the load, so the load current is 500 A.
+      3. Output voltage $= 1000 + 100 = 1100$ V (the windings add).
+      4. kVA rating $= 1100 \times 500 = 550\,000$ VA $= 550$ kVA.
+      5. Quick check: only 50 kVA passes by transformer action; the other 500 kVA is passed straight through by
+         conduction.
+
+      **Answer: 550 kVA.**

@@ -1,0 +1,32 @@
+# GATE EE 2017, Set 2. Source: GATE_EE_2017_Set-2.pdf in sources-public/gate-ee (the question-paper copy; it marks
+# no correct option, so the answer is solved by us: status UNVERIFIED).
+# Only the one-mark questions that no chapter file holds yet are here (the rest are written in the chapters).
+paper: {source: GATE-2017_2, q_prefix: "", key_prefix: gate2017-s2, title: "GATE EE 2017, Set 2"}
+questions:
+  - n: 3
+    marks: 1
+    type: MCQ
+    status: UNVERIFIED
+    difficulty: 1
+    stem: |
+      The figures show diagramatic representations of vector fields $\vec X$, $\vec Y$, and $\vec Z$, respectively.
+      Which one of the following choices is true?
+
+      ![Three panels. X: arrows pointing straight out from a centre in all directions. Y: arrows going round closed loops. Z: curved arms that swirl out from a centre](fig:q-gate2017-2-q3)
+    options:
+      - {label: A, md: '$\nabla\cdot\vec X = 0,\ \nabla\times\vec Y \ne 0,\ \nabla\times\vec Z = 0$'}
+      - {label: B, md: '$\nabla\cdot\vec X \ne 0,\ \nabla\times\vec Y = 0,\ \nabla\times\vec Z \ne 0$'}
+      - {label: C, md: '$\nabla\cdot\vec X \ne 0,\ \nabla\times\vec Y \ne 0,\ \nabla\times\vec Z \ne 0$', correct: true}
+      - {label: D, md: '$\nabla\cdot\vec X = 0,\ \nabla\times\vec Y = 0,\ \nabla\times\vec Z = 0$'}
+    solution: |
+      **Idea used:** divergence measures how much a field spreads out from a point (a source); curl measures how much it
+      turns round a point.
+
+      1. $\vec X$: arrows only spread outward from the centre, like the field of a point charge. There is a source, so
+         $\nabla\cdot\vec X \ne 0$.
+      2. $\vec Y$: arrows go round closed loops. A small paddle wheel placed in it would turn, so $\nabla\times\vec Y \ne 0$.
+      3. $\vec Z$: arrows swirl out along curved arms, so the field both spreads and turns. Its turning part gives
+         $\nabla\times\vec Z \ne 0$.
+      4. Only (C) has all three as "not zero".
+
+      **Answer: (C).**

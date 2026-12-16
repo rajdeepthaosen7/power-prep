@@ -1,0 +1,77 @@
+# GATE EE 2015, Set 2 (7 Feb, shift 2). Source: GATE_EE_2015.pdf in sources-public/gate-ee (the response-sheet copy,
+# which marks the official correct option and NAT range).
+# Only the one-mark questions that no chapter file holds yet are here (the rest are written in the chapters).
+paper: {source: GATE-2015, q_prefix: "S2-Q", key_prefix: gate2015-s2, title: "GATE EE 2015, Set 2"}
+questions:
+  - n: 31
+    marks: 1
+    type: NAT
+    nat: {min: 177, max: 183}
+    difficulty: 2
+    stem: |
+      A shunt-connected DC motor operates at its rated terminal voltage. Its no-load speed is 200 radian/second. At its
+      rated torque of 500 Nm, its speed is 180 radian/second. The motor is used to directly drive a load whose load torque
+      $T_L$ depends on its rotational speed $\omega_r$ (in radian/second), such that $T_L = 2.78 \times \omega_r$. Neglecting
+      rotational losses, the steady-state speed (in radian/second) of the motor, when it drives this load, is _______.
+    options:
+      - {label: A, md: '160'}
+      - {label: B, md: '170'}
+      - {label: C, md: '180', correct: true}
+      - {label: D, md: '190'}
+    solution: |
+      **Idea used:** a shunt motor's speed falls in a straight line with torque; the steady speed is where the motor
+      line meets the load line.
+
+      1. Motor line: the speed falls 20 rad/s for 500 Nm, so $\omega = 200 - 0.04\,T$.
+      2. Put $T = 2.78\,\omega$: $\omega = 200 - 0.1112\,\omega$, so $\omega = \dfrac{200}{1.1112} \approx 180$ rad/s.
+
+      **Answer: about 180 rad/s.**
+  - n: 32
+    marks: 1
+    type: NAT
+    nat: {min: 400, max: 403}
+    difficulty: 2
+    stem: |
+      The figure shows the per-phase equivalent circuit of a two-pole three-phase induction motor operating at 50 Hz. The
+      "air-gap" voltage, $V_g$, across the magnetizing inductance, is 210 V rms, and the slip, $s$, is 0.05. The torque (in
+      Nm) produced by the motor is _______.
+
+      ![Per-phase circuit: 0.04 Ω and j0.22 Ω in series from the supply, j6.28 Ω magnetizing branch with Vg across it, then j0.22 Ω and 0.05/s Ω in the rotor branch](fig:q-gate2015-s2-q32)
+    options:
+      - {label: A, md: '134'}
+      - {label: B, md: '210'}
+      - {label: C, md: '402', correct: true}
+      - {label: D, md: '421'}
+    solution: |
+      **Idea used:** torque $= \dfrac{P_{ag}}{\omega_s}$, and the air-gap power is the power in $R_2/s$ for all 3 phases.
+
+      1. $\dfrac{R_2}{s} = \dfrac{0.05}{0.05} = 1$ Ω, so the rotor branch is $1 + j0.22$ Ω, with $|Z| = 1.024$ Ω.
+      2. Rotor current: $I_2 = \dfrac{210}{1.024} = 205.1$ A.
+      3. $P_{ag} = 3 I_2^2 \dfrac{R_2}{s} = 3 \times 205.1^2 \times 1 \approx 126.2$ kW.
+      4. Two poles at 50 Hz: $\omega_s = 2\pi \times 50 = 314.16$ rad/s, so $T = \dfrac{126.2 \times 10^3}{314.16} \approx 402$ Nm.
+      5. Forgetting the factor 3 gives about 134 Nm, which is the trap.
+
+      **Answer: about 402 Nm.**
+  - n: 33
+    marks: 1
+    type: MCQ
+    difficulty: 2
+    stem: |
+      A 4-pole, separately excited, wave wound DC machine with negligible armature resistance is rated for 230 V and 5 kW
+      at a speed of 1200 rpm. If the same armature coils are reconnected to form a lap winding, what is the rated voltage
+      (in volts) and power (in kW) respectively at 1200 rpm of the reconnected machine if the field circuit is left
+      unchanged?
+    options:
+      - {label: A, md: '230 and 5'}
+      - {label: B, md: '115 and 5', correct: true}
+      - {label: C, md: '115 and 2.5'}
+      - {label: D, md: '230 and 2.5'}
+    solution: |
+      **Idea used:** $E = \dfrac{\phi Z N P}{60A}$. Wave winding has $A = 2$ parallel paths; lap winding has $A = P = 4$.
+
+      1. Going from 2 paths to 4 paths halves the emf: $230/2 = 115$ V.
+      2. Each conductor still carries its rated current, but there are now twice as many paths, so the armature current
+         doubles.
+      3. Power $= \dfrac{V}{2} \times 2I$ stays 5 kW.
+
+      **Answer: (B).**

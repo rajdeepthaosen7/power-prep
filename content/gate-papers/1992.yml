@@ -1,7 +1,8 @@
 # GATE EE 1992. Source: GATE-Electrical-Engineering-1992.pdf in the owner's dump (an examrace.com scan with a heavy watermark,
-# no answer key). Here: Q1 (one-mark MCQ, Part A) and the Q2 short answers 2.8 to 2.11 (no options were given: the four
-# options are ours, and number answers are NAT). The file also carries pages of the 1993 and 1994 papers (used for those years).
-# Q2 parts not here yet: 2.1, 2.2, 2.4, 2.6, 2.7 (they need their figures drawn); 2.12 is power electronics (its chapter).
+# no answer key). Here: Q1 (one-mark MCQ, Part A), the Q2 short answers 2.8 to 2.11 (no options were given: the four
+# options are ours, and number answers are NAT) and the matching items 3.2 and 3.3 (the combined options are ours). The file also carries pages of the 1993 and 1994 papers (used for those years).
+# Left out of Q2: 2.1, 2.2, 2.4, 2.7 (figure too faint or under the watermark), 2.6 (figure missing from our copy);
+# 2.12 is power electronics (its chapter). Left out of Q3: 3.1 (item (a) matches none of the drawn responses).
 # IIT did not publish an answer key for GATE 1992, so every answer here was solved by us (status REVIEWED).
 # The SFG question once labelled "GATE 1992 Q6.6" in a chapter file is really GATE 1993 Q6.6 and was relabelled.
 # Left out: 1.1, 1.2, 1.4, 1.5, 1.6, 1.7, 1.13, 1.25 (the figure, the transfer function or the numbers are hidden by the
@@ -337,3 +338,69 @@ questions:
       3. The slack bus has $|V|$ and $\delta$ given (option B).
 
       **Answer: (C).**
+  - n: "3.2"
+    marks: 1
+    type: MCQ
+    difficulty: 2
+    topic: em8-regulation
+    status: REVIEWED
+    stem: |
+      The figure depicts the load characteristics of an isolated three-phase alternator, running at constant speed.
+      Match the following sets of operating conditions with the given characteristics. Disregard the effects of
+      saliency, saturation and stator resistance.
+
+      ![Per-unit terminal or excitation voltage against per-unit stator current. All four curves start at 1: P is a straight line rising; Q rises to a peak and bends back down; R dips below 1 and then rises; S is a straight line falling to zero a little beyond 1.0 pu current](fig:q-gate1992-q3_2)
+
+      (a) Constant excitation and non-zero leading power-factor
+      (b) Constant excitation and zero power-factor, leading
+      (c) Constant terminal voltage and zero power-factor, leading
+      (d) Constant terminal voltage and non-zero leading power-factor
+    options:
+      - {label: A, md: 'a-Q, b-P, c-S, d-R', correct: true}
+      - {label: B, md: 'a-P, b-Q, c-R, d-S'}
+      - {label: C, md: 'a-Q, b-P, c-R, d-S'}
+      - {label: D, md: 'a-R, b-S, c-Q, d-P'}
+    solution: |
+      **Idea used:** with resistance neglected, $\vec E = \vec V + jX_s\vec I$. A leading current makes the $jX_s I$
+      drop push $V$ above $E$ (or lets $E$ be smaller than $V$).
+
+      1. (b) Constant $E$, zero pf leading: $jX_s I$ is exactly in line with $V$, so $V = E + X_s I$. $V$ rises in a
+         straight line: curve **P**.
+      2. (c) Constant $V$, zero pf leading: $E = V - X_s I$. The excitation falls in a straight line and reaches zero
+         at $I = V/X_s$: curve **S**.
+      3. (a) Constant $E$, non-zero leading pf: $V$ first rises, but only part of $X_s I$ is in line with $V$; as the
+         current grows the other part takes over and $V$ falls again: curve **Q**.
+      4. (d) Constant $V$, non-zero leading pf: the excitation first falls below 1 and then has to rise again as the
+         in-phase part of the drop grows: curve **R**.
+
+      **Answer: (A).**
+  - n: "3.3"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: ps15-basics
+    status: REVIEWED
+    stem: |
+      Match the following.
+
+      | Equipment | Function |
+      |---|---|
+      | (a) Circuit breaker | (P) Voltage control |
+      | (b) Lightning arrester | (Q) Power control |
+      | (c) Governor | (R) Over voltage protection |
+      | (d) Exciter | (S) Over current protection |
+    options:
+      - {label: A, md: 'a-S, b-R, c-Q, d-P', correct: true}
+      - {label: B, md: 'a-R, b-S, c-P, d-Q'}
+      - {label: C, md: 'a-S, b-R, c-P, d-Q'}
+      - {label: D, md: 'a-Q, b-P, c-S, d-R'}
+    solution: |
+      **Idea used:** each piece of equipment looks after one quantity.
+
+      1. A circuit breaker opens the circuit on a fault, which shows up as over current: **S**.
+      2. A lightning arrester sends surge voltages to earth: over voltage protection, **R**.
+      3. A governor sets the steam, water or fuel input to the prime mover, so it controls real power (and frequency):
+         **Q**.
+      4. An exciter sets the field current, so it controls the generated voltage (and reactive power): **P**.
+
+      **Answer: (A).**

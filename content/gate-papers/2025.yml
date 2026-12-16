@@ -1,0 +1,33 @@
+# GATE EE 2025. Source: GATE_EE_2025.pdf in sources-public/gate-ee (no answer key in our copy, so the answer is
+# solved by us: status UNVERIFIED).
+# Only the one-mark questions that no chapter file holds yet are here (the rest are written in the chapters).
+paper: {source: GATE-2025, q_prefix: "", key_prefix: gate2025, title: "GATE EE 2025"}
+questions:
+  - n: 25
+    marks: 1
+    type: MCQ
+    status: UNVERIFIED
+    difficulty: 2
+    stem: |
+      Which one of the following figures represents the radial electric field distribution $E_R$ caused by a spherical
+      cloud of electrons with a volume charge density, $\rho = -3\rho_0$ for $0 \le R \le a$ (both $\rho_0$, $a$ are
+      positive and $R$ is the radial distance) and $\rho = 0$ for $R > a$?
+
+      ![Four sketches of E_R against R. Each is a straight line from zero up to R = a and then falls off towards zero. Fig. (i) rises to ρ₀a/ε₀; Fig. (ii) rises to 2ρ₀a/ε₀; Fig. (iii) falls to −ρ₀a/ε₀; Fig. (iv) falls to −2ρ₀a/ε₀](fig:q-gate2025-q25)
+    options:
+      - {label: A, md: 'Fig. (i)'}
+      - {label: B, md: 'Fig. (ii)'}
+      - {label: C, md: 'Fig. (iii)', correct: true}
+      - {label: D, md: 'Fig. (iv)'}
+    solution: |
+      **Idea used:** Gauss's law on a sphere of radius $R$: $E_R \cdot 4\pi R^2 = \dfrac{Q_{enc}}{\varepsilon_0}$.
+
+      1. Inside ($R \le a$): $Q_{enc} = \rho \cdot \dfrac43\pi R^3 = -3\rho_0 \cdot \dfrac43\pi R^3 = -4\pi\rho_0 R^3$.
+      2. $E_R = \dfrac{-4\pi\rho_0 R^3}{4\pi\varepsilon_0 R^2} = -\dfrac{\rho_0 R}{\varepsilon_0}$. It is a straight line,
+         negative (the charge is negative, so the field points inward).
+      3. At $R = a$: $E_R = -\dfrac{\rho_0 a}{\varepsilon_0}$.
+      4. Outside ($R > a$): all the charge is enclosed, so $E_R = -\dfrac{\rho_0 a^3}{\varepsilon_0 R^2}$. It falls off as
+         $1/R^2$ back towards zero.
+      5. This is the shape of Fig. (iii).
+
+      **Answer: (C).**

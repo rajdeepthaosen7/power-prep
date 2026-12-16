@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" viewBox="0 0 300 220">
+<circle cx="150" cy="50" r="11" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="70" cy="190" r="11" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="230" cy="190" r="11" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="150.0" cy="39.0" r="2.5" fill="currentColor"/>
+<circle cx="150.0" cy="61.0" r="2.5" fill="currentColor"/>
+<text x="150.0" y="24.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Y</text>
+<text x="150.0" y="75.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">X</text>
+<circle cx="130.0" cy="112.0" r="2.5" fill="currentColor"/>
+<text x="118.0" y="108.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Z</text>
+<circle cx="175.0" cy="118.0" r="2.5" fill="currentColor"/>
+<text x="188.0" y="120.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">W</text>
+</svg>

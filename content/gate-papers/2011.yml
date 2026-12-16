@@ -1,0 +1,30 @@
+# GATE EE 2011. Source: GATE_EE_2011.pdf in sources-public/gate-ee (a scan with no answer key, so the answer is
+# solved by us: status UNVERIFIED).
+# Only the one-mark questions that no chapter file holds yet are here (the rest are written in the chapters).
+paper: {source: GATE-2011, q_prefix: "", key_prefix: gate2011, title: "GATE EE 2011"}
+questions:
+  - n: 3
+    marks: 1
+    type: MCQ
+    status: UNVERIFIED
+    difficulty: 1
+    stem: |
+      The r.m.s value of the current $i(t)$ in the circuit shown below is
+
+      ![The source 1.0 sin t V in series with 1 Ω drives current i(t) into two branches in parallel: 1 F in series with 1 H, and 1 Ω](fig:q-gate2011-q3)
+    options:
+      - {label: A, md: '$\dfrac{1}{2}$ A'}
+      - {label: B, md: '$\dfrac{1}{\sqrt 2}$ A', correct: true}
+      - {label: C, md: '1 A'}
+      - {label: D, md: '$\sqrt 2$ A'}
+    solution: |
+      **Idea used:** at the frequency where $\omega L = \dfrac{1}{\omega C}$, a series L and C branch has zero impedance,
+      so it shorts anything in parallel with it.
+
+      1. The source is $\sin t$, so $\omega = 1$ rad/s.
+      2. Top branch: $j\omega L + \dfrac{1}{j\omega C} = j1 - j1 = 0$. It is a short circuit.
+      3. The short puts the middle 1 Ω out of the circuit. Only the 1 Ω in series with the source is left.
+      4. $i(t) = \dfrac{\sin t}{1} = \sin t$ A, with peak 1 A.
+      5. r.m.s. value $= \dfrac{1}{\sqrt 2}$ A.
+
+      **Answer: (B).**
