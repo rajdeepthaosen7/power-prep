@@ -484,4 +484,5 @@ INSERT INTO site_update_link(update_key, pos, kind, label, context, href) VALUES
   ('2026-12-14-whats-new', 3, 'pr', 'Site PR #5', '', 'https://github.com/rajdeepthaosen7/power-prep-web/pull/5'),
   ('2026-12-15-gate-2007-2025-one-mark', 1, 'page', 'Question bank', '', '/bank'),
   ('2026-12-16-office-questions', 1, 'page', 'Office questions', '', '/office'),
-  ('2026-12-16-office-questions', 2, 'pr', 'Site PR #49', '', 'https://github.com/rajdeepthaosen7/power-prep-web/pull/49');
+  ('2026-12-16-office-questions', 2, 'pr', 'Content PR #105', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/105'),
+  ('2026-12-16-office-questions', 3, 'pr', 'Site PR #49', '', 'https://github.com/rajdeepthaosen7/power-prep-web/pull/49');
