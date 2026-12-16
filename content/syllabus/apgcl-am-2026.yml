@@ -566,6 +566,7 @@ sections:
     topics:
     - controlled-rectifiers-output-v-pf-overlap-18
     - dual-converter-four-quadrant-20
+    - pe4-commutation
     - drives-converter-fed-dc-motor-135
     - drives-motor-load-dynamics-132
     - ac-voltage-controllers-202

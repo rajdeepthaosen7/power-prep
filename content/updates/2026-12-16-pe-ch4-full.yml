@@ -1,0 +1,7 @@
+title: "Power Electronics Chapter 4 rewritten: DC-DC converters (choppers)"
+lines:
+  - DC-DC converters is now written step by step in five parts (buck, boost, buck-boost, chopper classes, thyristor choppers and their commutation), with 51 worked examples.
+  - Every APSC and GATE question on the chapter is in it, including 33 questions that were missing, with 35 new figures.
+links:
+  - chapter: power-electronics/dc-dc-converters
+prs: []
