@@ -1190,6 +1190,545 @@ def g2023_44():
     save("q-gate2023-44", svg(490, 240, *g))
 
 
+# ---------------------------------------------------------------- Power Electronics Chapter 4: dc-dc converters (choppers)
+PE4 = "power-electronics/04-dc-dc-converters"
+
+
+def _lab(x, y, s, size=13, anchor="middle", italic=False):
+    """label(), but a centred label with a subscript is centred by hand (some renderers misplace the subscript otherwise)."""
+    if anchor in ("middle", "end") and "_" in s:
+        x, anchor = x - (0.27 if anchor == "middle" else 0.56) * size * len(s.replace("_", "")), "start"
+    return label(x, y, s, size=size, anchor=anchor, italic=italic)
+
+
+def _rot(s, deg, cx, cy):
+    return f'<g transform="rotate({deg} {cx} {cy})">{s}</g>'
+
+
+def _hsw_mos(cx, y):
+    """n-MOSFET lying on a horizontal wire: drain on the left at (cx - 26, y), source on the right at (cx + 26, y), gate below."""
+    a, _ = nmos(cx - 16, y)
+    return _rot(a, -90, cx, y)
+
+
+def _hsw_npn(cx, y):
+    """npn transistor lying on a horizontal wire: collector on the left (cx - 28, y), emitter on the right (cx + 28, y), base below."""
+    a, _ = npn(cx - 16, y)
+    return _rot(a, -90, cx, y)
+
+
+def _hop_v(x, y1, y2, yc, r=6):
+    """Vertical wire from y1 down to y2 that hops (a small half circle to the right) over a horizontal wire at yc."""
+    return ln(x, y1, x, yc - r) + path(f"M {x} {yc - r} A {r} {r} 0 0 1 {x} {yc + r}", w=1.5) + ln(x, yc + r, x, y2)
+
+
+def _cur(x1, y1, x2, y2, s=None, lx=None, ly=None, anchor="middle"):
+    """A short current arrow beside a wire, with an optional label."""
+    g = arrowto(x1, y1, x2, y2, size=6)
+    if s:
+        x = lx if lx is not None else (x1 + x2) / 2
+        if anchor == "middle":  # centre by hand: a subscript inside a centred label is placed badly by some renderers
+            x, anchor = x - 3.2 * len(s.replace("_", "")), "start"
+        g += _lab(x, ly if ly is not None else min(y1, y2) - 12, s, size=12, anchor=anchor, italic=True)
+    return g
+
+
+def _vbatt(x, y1, y2, txt=None, plus_top=True, left=True, signs=True):
+    """Vertical battery from y1 to y2 with a label to the left (or right) and + / − marks."""
+    m = (y1 + y2) / 2
+    g = [battery_v(x, y1, y2, plus_top)]
+    if signs:
+        g += [_lab(x + 20, m - 12, "+" if plus_top else "−", size=12), _lab(x + 20, m + 14, "−" if plus_top else "+", size=12)]
+    if txt:
+        g += [_lab(x - 22, m, txt, anchor="end") if left else _lab(x + 32, m, txt, anchor="start")]
+    return "\n".join(g)
+
+
+def _axes(ox, oy, w, h, xl="t", yl=""):
+    g = [arrowto(ox, oy, ox + w, oy, size=7), arrowto(ox, oy + 6, ox, oy - h, size=7),
+         _lab(ox + w + 6, oy, xl, size=12, anchor="start", italic=True)]
+    if yl:
+        g.append(_lab(ox + 6, oy - h - 4, yl, size=12, anchor="start", italic=True))
+    return g
+
+
+@fig("q-gate2007-60", PE4)
+def g2007_60():
+    """230 V; Th_M on the top wire; a diode from the Th_M anode node down to a middle node; Th_Aux from the middle node to
+    the Th_M cathode side; 10 uF and 25.28 uH in series from below the middle node across to the same right side;
+    freewheeling diode and LOAD."""
+    t, b = 50, 250
+    g = [_vbatt(50, 135, 165, "230 V"), ln(50, t, 50, 135), ln(50, 165, 50, b),
+         ln(50, t, 130, t), dot(130, t), scr(130, t, 250, t, size=12), _lab(190, t - 26, "Th_M", italic=True), ln(250, t, 300, t), dot(300, t),
+         diode(130, t, 130, 120, size=11), dot(130, 120), scr(130, 120, 250, 120, size=12), _lab(190, 98, "Th_Aux", italic=True),
+         ln(250, 120, 300, 120), dot(300, 120), ln(300, t, 300, 185),
+         ln(130, 120, 130, 185), cap_h(130, 180, 185), bumps(195, 185, 255, n=4), ln(180, 185, 195, 185), ln(255, 185, 300, 185),
+         _lab(155, 210, "10 μF", size=12), _lab(228, 210, "25.28 μH", size=12),
+         ln(300, t, 440, t), dot(370, t), diode(370, b, 370, t, size=12), dot(370, b),
+         ln(440, t, 440, 110), box(440, 150, 26, 80), ln(440, 190, 440, b), _lab(470, 150, "LOAD", anchor="start"),
+         ln(50, b, 440, b)]
+    save("q-gate2007-60", svg(550, 270, '<g transform="translate(20,0)">' + "\n".join(g) + "</g>"))
+
+
+@fig("q-gate2008-63", PE4)
+def g2008_63():
+    """Boost: 20 V battery, I_L = 4 A through L on the top wire, switch S from the node to the bottom rail, diode D (current
+    I_D) to the output, a capacitor (V_o) and the load."""
+    t, b = 50, 200
+    g = [_vbatt(60, 110, 140, "20 V"), ln(60, t, 60, 110), ln(60, 140, 60, b),
+         ln(60, t, 130, t), bumps(130, t, 200, n=4), _lab(165, t - 22, "L", italic=True), _cur(80, t + 14, 115, t + 14, "I_L = 4 A", 98, t - 14),
+         ln(200, t, 240, t), dot(240, t), ln(240, t, 240, 100), switch(240, 100, 240, 150), ln(240, 150, 240, b), _lab(262, 125, "'S'", anchor="start"),
+         _cur(262, t + 14, 297, t + 14, "I_D", 280, t - 14), ln(240, t, 310, t), diode(310, t, 360, t, size=12), _lab(335, t - 22, "D", italic=True),
+         ln(360, t, 470, t), dot(400, t), cap_v(400, t, b), arrowto(375, 150, 375, 95, size=6), _lab(372, 165, "V_o", anchor="end", italic=True),
+         ln(470, t, 470, 85), box(470, 125, 24, 80), ln(470, 165, 470, b), _lab(492, 125, "Load", anchor="start"),
+         dot(400, b), dot(240, b), ln(60, b, 470, b)]
+    save("q-gate2008-63", svg(540, 220, *g))
+
+
+@fig("q-gate2009-45", PE4)
+def g2009_45():
+    """+100 V rail; T_M from the rail down to node X; L1 from the rail to X; C1 (- on the rail side, + at node N); T_A from N
+    to X; D1 from X back to N; L0 from X to the load; D0 freewheeling; C0 and 8 ohm."""
+    t, m, b = 40, 160, 280
+    g = [odot(40, t), odot(40, b), _lab(56, t + 16, "+", size=13), _lab(56, b - 16, "−", size=13), _lab(40, m, "100 V", anchor="start"),
+         ln(44, t, 300, t), dot(120, t), ln(120, t, 120, 100), dot(120, 100), ln(120, 100, 120, m),
+         scr(300, t, 300, 130, size=13, gate_side=-1), _lab(322, 82, "T_M", anchor="start", italic=True), ln(300, 130, 300, 215),
+         ln(120, 100, 170, 100), bumps(170, 100, 240, n=4), ln(240, 100, 300, 100), dot(300, 100), _lab(205, 78, "L_1", italic=True),
+         cap_h(120, 180, m), _lab(140, m - 26, "C_1", italic=True), _lab(160, m - 16, "+", size=12), _lab(132, m + 18, "−", size=12),
+         dot(180, m), scr(180, m, 300, m, size=12), _lab(240, m - 24, "T_A", italic=True), dot(300, m),
+         ln(180, m, 180, 215), diode(300, 215, 180, 215, size=12), _lab(240, 240, "D_1", italic=True),
+         ln(300, m, 420, m), bumps(420, m, 490, n=4), _lab(455, m - 22, "L_0", italic=True), ln(490, m, 570, m),
+         dot(370, m), diode(370, b, 370, m, size=12), _lab(388, 220, "D_0", anchor="start", italic=True), dot(370, b),
+         dot(510, m), cap_v(510, m, b), _lab(528, 228, "C_0", anchor="start", italic=True), dot(510, b),
+         zig(570, m, 570, b), _lab(586, 210, "8 Ω", anchor="start"), ln(44, b, 570, b)]
+    save("q-gate2009-45", svg(630, 300, *g))
+
+
+@fig("q-gate2010-23", PE4)
+def g2010_23():
+    """V_IN battery; throw A to its + side; throw B to the bottom wire; pole P to an inductor L and a resistor (V_OUT, + at the top)."""
+    t, b = 50, 180
+    g = [_vbatt(60, 100, 130, "V_IN", signs=False), ln(60, t, 60, 100), ln(60, 130, 60, b), ln(60, t, 166, t), odot(170, t),
+         _lab(170, t - 18, "A"), odot(220, 64), _lab(226, 46, "P"), ln(217, 62, 173, t + 2),
+         odot(170, 92), _lab(176, 112, "B", anchor="start"), ln(166, 92, 145, 92), ln(145, 92, 145, b),
+         ln(224, 64, 270, 64), bumps(270, 64, 340, n=4), _lab(305, 42, "L"), ln(340, 64, 420, 64), zig(420, 64, 420, b),
+         _lab(440, 100, "+", size=13), _lab(436, 125, "V_OUT", anchor="start"), _lab(440, 152, "−", size=13), ln(60, b, 420, b)]
+    save("q-gate2010-23", svg(520, 200, *g))
+
+
+def _vc_chopper(key, V, C, L, extra_labels=(), motor=False):
+    """Voltage-commutated chopper of GATE 2011 Q36 and GATE 2006 Q84-85: M on the top wire; C from the + rail down to node N;
+    A from N to the M cathode side; L in series with a diode (pointing back towards L) from that side to N; freewheeling diode."""
+    t, n, k, b = 50, 125, 205, 280
+    g = [odot(40, t), odot(40, b), _lab(26, t, "+", size=14), _lab(26, b, "−", size=14),
+         arrowto(40, 120, 40, t + 8, size=6), arrowto(40, 190, 40, b - 8, size=6), _lab(40, 155, V),
+         ln(44, t, 150, t), dot(150, t), scr(150, t, 260, t, size=12), _lab(205, t - 26, "M"), ln(260, t, 320, t), dot(320, t),
+         cap_v(150, t, n), _lab(132, 88, C, anchor="end"), dot(150, n), scr(150, n, 260, n, size=12), _lab(205, n - 26, "A"),
+         ln(260, n, 320, n), dot(320, n), ln(320, t, 320, k), ln(150, n, 150, k), bumps(160, k, 225, n=4), ln(150, k, 160, k),
+         _lab(192, k + 22, L, size=12), ln(225, k, 250, k), diode(320, k, 250, k, size=12)]
+    g += list(extra_labels)
+    if not motor:
+        g += [ln(320, t, 470, t), dot(400, t), diode(400, b, 400, t, size=12), dot(400, b),
+              ln(470, t, 470, 115), box(470, 165, 28, 100), ln(470, 215, 470, b), _lab(500, 165, "LOAD", anchor="start"),
+              ln(44, b, 470, b)]
+        w = 570
+    else:
+        g += [ln(320, t, 380, t), dot(380, t), diode(380, b, 380, t, size=12), dot(380, b), ln(380, t, 420, t), bumps(420, t, 480, n=4),
+              ln(480, t, 500, t), ln(500, t, 500, 140), arrowto(512, 75, 512, 105, size=6), _lab(522, 90, "i_L", anchor="start", italic=True),
+              circ(500, 165, 20), box(500, 140, 12, 6), box(500, 190, 12, 6), ln(500, 193, 500, b), ln(44, b, 500, b)]
+        w = 560
+    save(key, svg(w, 300, *g))
+
+
+@fig("q-gate2011-36", PE4)
+def g2011_36():
+    _vc_chopper("q-gate2011-36", "200 V", "0.1 μF", "1 mH",
+                [_cur(268, 66, 298, 66, "i_M", 283, 66 + 16), _cur(268, 141, 298, 141, "i_A", 283, 141 + 16),
+                 _cur(420, 62, 450, 62, "i_L = 10 A", 435, 36)])
+
+
+@fig("q-gate2006-85", PE4)
+def g2006_85():
+    _vc_chopper("q-gate2006-85", "V = 250 V", "1 μF", "2 mH", motor=True)
+
+
+def _buck(key, src, sw="switch", extra=(), w=520, Llab="L", D="", cap="C", load="R", out=True, h=210):
+    """Step-down chopper drawn the usual way: source, switch on the top wire, freewheeling diode, L, C and the load."""
+    t, b = 50, h - 20
+    m = (t + b) / 2
+    g = [ln(60, t, 60, m - 15), ln(60, m + 15, 60, b)]
+    g += [_vbatt(60, m - 15, m + 15, src)] if src else []
+    if sw == "switch":
+        g += [ln(60, t, 120, t), switch(120, t, 170, t), _lab(145, t - 28, "S", italic=True), ln(173, t, 210, t)]
+    elif sw == "mos":
+        g += [ln(60, t, 112, t), _hsw_mos(138, t), ln(164, t, 210, t), _lab(138, t - 26, "S", italic=True)]
+    elif sw == "npn":
+        g += [ln(60, t, 110, t), _hsw_npn(138, t), ln(166, t, 210, t), _lab(138, t - 26, "S", italic=True)]
+    g += [dot(210, t), diode(210, b, 210, t, size=12), dot(210, b), _lab(226, m, D, anchor="start", italic=True),
+          ln(210, t, 250, t), bumps(250, t, 320, n=4), _lab(285, t - 22, Llab, italic=len(Llab) == 1), ln(320, t, 440, t),
+          dot(360, t), cap_v(360, t, b), _lab(380, m, cap, anchor="start", italic=True), dot(360, b)]
+    if load == "R":
+        g += [zig(440, t, 440, b), _lab(456, m, "R", anchor="start", italic=True)]
+    elif load == "box":
+        g += [ln(440, t, 440, m - 35), box(440, m, 24, 70), ln(440, m + 35, 440, b), _lab(460, m, "Load", anchor="start")]
+    g += [ln(60, b, 440, b)] + list(extra)
+    save(key, svg(w, h, *g))
+
+
+@fig("q-gate2012-35", PE4)
+def g2012_35():
+    """24 V (+ at the top), switch S, diode D, L, capacitor C (ripple current delta i_c), load R (current I_0), output v_0."""
+    _buck("q-gate2012-35", "24 V", D="D", extra=[_cur(80, 36, 110, 36), _cur(372, 70, 372, 100, "Δi_c", 384, 85, "start"),
+                                                  _cur(452, 62, 452, 92, "I_0", 462, 70, "start"),
+                                                  _lab(490, 62, "+", size=13), _lab(490, 115, "v_0", italic=True), _lab(490, 168, "−", size=13)],
+          w=530)
+
+
+@fig("q-gate2014-s1-54", PE4)
+def g2014_s1_54():
+    """Figure (i): 100 V, switch S, diode (voltage v_D, + at the top), 1 mH, C and a load. Figure (ii): v_D is 100 V from 0 to 0.05 ms,
+    0 from 0.05 to 0.1 ms, and repeats with period 0.1 ms."""
+    t, b = 40, 160
+    g = [_vbatt(60, 85, 115, "100 V"), ln(60, t, 60, 85), ln(60, 115, 60, b), ln(60, t, 120, t), switch(120, t, 170, t),
+         _lab(145, t - 26, "S", italic=True), ln(173, t, 210, t), dot(210, t), diode(210, b, 210, t, size=12), dot(210, b),
+         _lab(196, 70, "+", size=12), _lab(188, 100, "v_D", anchor="end", italic=True), _lab(196, 132, "−", size=12),
+         ln(210, t, 260, t), bumps(260, t, 330, n=4), _lab(295, t - 20, "1 mH"), ln(330, t, 440, t), dot(370, t), cap_v(370, t, b),
+         _lab(388, 100, "C", anchor="start", italic=True), dot(370, b), ln(440, t, 440, 75), box(440, 100, 20, 50), ln(440, 125, 440, b),
+         _lab(456, 100, "Load", anchor="start"), ln(60, b, 440, b), _lab(250, 185, "Figure (i)")]
+    ox, oy, sx = 70, 340, 1800
+    g += _axes(ox, oy, 400, 130, "t (ms)", "v_D")
+    pts = [(0, 100), (0.05, 100), (0.05, 0), (0.1, 0), (0.1, 100), (0.15, 100), (0.15, 0), (0.2, 0), (0.2, 100), (0.21, 100)]
+    g += [poly([(ox + a * sx, oy - v) for a, v in pts], w=2.4), _lab(ox - 6, oy - 100, "100 V", size=12, anchor="end"),
+          _lab(ox - 6, oy + 12, "0", size=12, anchor="end")]
+    g += [_lab(ox + a * sx, oy + 16, s, size=12) for a, s in [(0.05, "0.05"), (0.1, "0.1"), (0.15, "0.15"), (0.2, "0.2")]]
+    g += [_lab(250, 385, "Figure (ii)")]
+    save("q-gate2014-s1-54", svg(520, 400, *g))
+
+
+@fig("q-gate2015-s1-18", PE4)
+def g2015_s1_18():
+    """20 V source, MOSFET S on the top wire, diode, L, C, and a 3 ohm resistor in series with a 5 V battery (+ at the top)."""
+    t, b = 50, 210
+    g = [ln(60, t, 60, 114), dcsrc(60, 130, r=16), ln(60, 146, 60, b), _lab(36, 130, "20 V", anchor="end"),
+         ln(60, t, 112, t), _hsw_mos(138, t), ln(164, t, 210, t), _lab(138, t - 28, "S", italic=True),
+         dot(210, t), diode(210, b, 210, t, size=12), dot(210, b), ln(210, t, 250, t), bumps(250, t, 320, n=4), _lab(285, t - 22, "L", italic=True),
+         ln(320, t, 430, t), dot(360, t), cap_v(360, t, b), _lab(380, 130, "C", anchor="start", italic=True), dot(360, b),
+         zig(430, t, 430, 125), _lab(446, 88, "3 Ω", anchor="start"), _vbatt(430, 150, 180, "5 V", left=False, signs=False),
+         _lab(416, 143, "+", size=12), ln(430, 125, 430, 150), ln(430, 180, 430, b), ln(60, b, 430, b)]
+    save("q-gate2015-s1-18", svg(520, 230, *g))
+
+
+@fig("q-gate2015-s1-41", PE4)
+def g2015_s1_41():
+    """10 V and 5 V sources (+ at the top), common bottom. S1 (a transistor) and a series diode connect the 10 V source to node X;
+    S2 and a series diode connect the 5 V source to X. From X: an inductor L to the output, capacitor C, load R_L (V_o)."""
+    t, u, b = 40, 110, 250
+    g = [ln(50, t, 50, 154), dcsrc(50, 170, r=16), ln(50, 186, 50, b), _lab(26, 170, "10 V", anchor="end"),
+         ln(130, u, 130, 154), dcsrc(130, 170, r=16), ln(130, 186, 130, b), _lab(154, 170, "5 V", anchor="start"),
+         ln(50, t, 202, t), _hsw_npn(230, t), _lab(230, t - 24, "S1"), ln(258, t, 290, t), diode(290, t, 340, t, size=12), ln(340, t, 400, t),
+         ln(130, u, 262, u), _hsw_npn(290, u), _lab(290, u - 24, "S2"), ln(318, u, 340, u), diode(340, u, 380, u, size=12), ln(380, u, 400, u),
+         dot(400, t), ln(400, t, 400, u), ln(400, t, 440, t), bumps(440, t, 500, n=4), _lab(470, t - 20, "L", italic=True), ln(500, t, 600, t),
+         dot(540, t), cap_v(540, t, b), _lab(524, 150, "C", anchor="end", italic=True), dot(540, b), zig(600, t, 600, b),
+         _lab(616, 150, "R_L", anchor="start", italic=True), _lab(650, 120, "+", size=13), _lab(650, 150, "V_o", italic=True),
+         _lab(650, 180, "−", size=13), dot(130, b), ln(50, b, 600, b)]
+    save("q-gate2015-s1-41", svg(710, 270, '<g transform="translate(20,0)">' + "\n".join(g) + "</g>"))
+
+
+def _boost(key, src, sw="switch", extra=(), w=520, Llab="L", D="D", cap="C", load="R", h=210, srcbatt=True, swlab="S", rlab="R", dx=0):
+    """Step-up chopper: source, L on the top wire, switch from the node to the bottom rail, diode, C and the load."""
+    t, b = 50, h - 20
+    m = (t + b) / 2
+    if srcbatt:
+        g = [_vbatt(60, m - 15, m + 15, src), ln(60, t, 60, m - 15), ln(60, m + 15, 60, b)]
+    else:
+        g = [ln(60, t, 60, m - 16), dcsrc(60, m, r=16), ln(60, m + 16, 60, b), _lab(36, m, src, anchor="end")]
+    g += [ln(60, t, 120, t), bumps(120, t, 190, n=4), _lab(155, t - 22, Llab, italic=len(Llab) == 1), ln(190, t, 240, t), dot(240, t)]
+    if sw == "switch":
+        g += [ln(240, t, 240, m - 25), switch(240, m - 25, 240, m + 25), ln(240, m + 25, 240, b), _lab(260, m, swlab, anchor="start", italic=True)]
+    elif sw == "mos":
+        a, p = nmos(224, m)
+        g += [a, ln(240, t, 240, m - 26), ln(240, m + 26, 240, b), _lab(258, m + 4, swlab, anchor="start", italic=True)]
+    elif sw == "mosbd":
+        a, p = mosfet_bd(224, m)
+        g += [a, ln(240, t, 240, m - 26), ln(240, m + 26, 240, b), _lab(205, m - 14, swlab, anchor="end", italic=True)]
+    elif sw == "npn":
+        a, p = npn(224, m)
+        g += [a, ln(240, t, 240, m - 28), ln(240, m + 28, 240, b), _lab(258, m - 10, swlab, anchor="start", italic=True)]
+    g += [ln(240, t, 290, t), diode(290, t, 340, t, size=12), _lab(315, t - 22, D, italic=True), ln(340, t, 450, t),
+          dot(380, t), cap_v(380, t, b), _lab(398, m, cap, anchor="start", italic=True), dot(380, b), dot(240, b)]
+    if load == "R":
+        g += [zig(450, t, 450, b), _lab(466, m, rlab, anchor="start", italic=rlab in ("R", "R_L"))]
+    elif load == "box":
+        g += [ln(450, t, 450, m - 35), box(450, m, 24, 70), ln(450, m + 35, 450, b), _lab(470, m, "Load", anchor="start")]
+    g += [ln(60, b, 450, b)] + list(extra)
+    save(key, svg(w + dx, h, '<g transform="translate(%d,0)">' % dx + "\n".join(g) + "</g>"))
+
+
+@fig("q-gate2013-48", PE4)
+def g2013_48():
+    """Boost: 12 V source, 100 uH on the top wire, MOSFET Q to the bottom rail, a diode, 470 uF and 20 ohm."""
+    _boost("q-gate2013-48", "12 V", sw="mos", Llab="100 μH", D="", cap="470 μF", load="R", srcbatt=False, swlab="Q", rlab="20 Ω", w=540)
+
+
+@fig("q-gate2015-s1-42", PE4)
+def g2015_s1_42():
+    """Boost: V_dc battery, L (voltage V_L marked with an arrow to the left), switch SW (duty delta) to the bottom, diode D,
+    capacitor C (V_C), load R_L."""
+    _boost("q-gate2015-s1-42", "V_dc", sw="switch", swlab="SW, δ", D="D", load="R", Llab="",
+           extra=[_lab(155, 72, "L", italic=True), arrowto(185, 22, 125, 22, size=6), _lab(155, 10, "V_L", size=12, italic=True),
+                  arrowto(410, 150, 410, 95, size=6), _lab(416, 160, "V_C", size=12, anchor="start", italic=True),
+                  ], rlab="R_L", w=540)
+
+
+@fig("q-gate2015-s2-41", PE4)
+def g2015_s2_41():
+    """Buck: 60 V (+ at the top), switch S, i_L, diode, 5 mH, capacitor at 36 V (+ at the top), V_o, variable resistor R."""
+    t = 50
+    _buck("q-gate2015-s2-41", "60 V", Llab="5 mH", cap="", load="R",
+          extra=[_cur(224, 64, 248, 64, "i_L", 236, 80), _lab(346, 92, "+", size=12), _lab(344, 120, "36 V", anchor="end"),
+                 arrowto(400, 150, 400, 95, size=6), _lab(408, 122, "V_o", anchor="start", size=12, italic=True),
+                 arrowto(425, 165, 462, 70, size=7)], w=520)
+
+
+@fig("q-gate2015-s2-42", PE4)
+def g2015_s2_42():
+    """Left: boost converter (V_in, L with V_L marked + on the left, diode, MOSFET S to the bottom, C, R, output V_o).
+    Right: V_L is +15 V for the first part of the period T_s and -45 V for the rest."""
+    t, b = 50, 190
+    a, p = nmos(204, 120)
+    g = [ln(50, t, 50, 104), dcsrc(50, 120, r=16), ln(50, 136, 50, b), _lab(26, 120, "V_in", anchor="end", italic=True),
+         ln(50, t, 90, t), bumps(90, t, 150, n=4), _lab(120, t + 18, "L", italic=True), _lab(86, 26, "+", size=12),
+         _lab(120, 22, "V_L", italic=True), _lab(156, 26, "−", size=12), ln(150, t, 220, t), dot(220, t), a,
+         ln(220, t, 220, 94), ln(220, 146, 220, b), _lab(238, 124, "S", anchor="start", italic=True),
+         diode(220, t, 280, t, size=11), ln(280, t, 360, t), _lab(300, t - 20, "V_o", italic=True), dot(310, t), cap_v(310, t, b),
+         _lab(296, 128, "C", anchor="end", italic=True), _lab(324, 104, "+", size=12), dot(310, b), zig(360, t, 360, b),
+         _lab(374, 120, "R", anchor="start", italic=True), ln(50, b, 360, b)]
+    ox, oy = 440, 120
+    g += [arrowto(ox, oy + 80, ox, oy - 80, size=7), _lab(ox + 8, oy - 80, "V_L", size=12, anchor="start", italic=True),
+          ln(ox, oy, ox + 230, oy, w=1.0, dash=True), arrowto(ox + 230, oy, ox + 240, oy, size=6), _lab(ox + 246, oy, "t", size=12, anchor="start", italic=True)]
+    g += [poly([(ox + 10, oy - 30), (ox + 130, oy - 30), (ox + 130, oy + 60), (ox + 170, oy + 60), (ox + 170, oy - 30), (ox + 210, oy - 30)], w=2.2),
+          _lab(ox + 70, oy - 44, "15 V", size=12), _lab(ox + 150, oy + 78, "− 45 V", size=12),
+          arrowto(ox + 90, oy + 28, ox + 10, oy + 28, size=5), arrowto(ox + 90, oy + 28, ox + 170, oy + 28, size=5), _lab(ox + 70, oy + 42, "T_s", size=12, italic=True)]
+    save("q-gate2015-s2-42", svg(700, 210, *g))
+
+
+def _buckboost(key, src, sw="switch", extra=(), w=520, Llab="L", cap="C", h=210, srcbatt=False, swlab="S", vo=True, caplab_side="left"):
+    """Buck-boost: source, switch on the top wire, L from the switch node to the bottom rail, a diode from the output node
+    pointing back towards the switch node, C and R. The output is + at the bottom."""
+    t, b = 50, h - 20
+    m = (t + b) / 2
+    if srcbatt:
+        g = [_vbatt(60, m - 15, m + 15, src), ln(60, t, 60, m - 15), ln(60, m + 15, 60, b)]
+    else:
+        g = [ln(60, t, 60, m - 16), dcsrc(60, m, r=16), ln(60, m + 16, 60, b), _lab(36, m, src, anchor="end")]
+    if sw == "switch":
+        g += [ln(60, t, 120, t), switch(120, t, 170, t), _lab(145, t - 28, swlab, italic=True), ln(173, t, 220, t)]
+    elif sw == "npn":
+        g += [ln(60, t, 110, t), _hsw_npn(138, t), ln(166, t, 220, t), _lab(138, t - 26, swlab, italic=True)]
+    g += [dot(220, t), coil(220, t + 30, b - 30, turns=4, side=1), ln(220, t, 220, t + 30), ln(220, b - 30, 220, b), dot(220, b),
+          _lab(240, m, Llab, anchor="start"), diode(330, t, 260, t, size=12), ln(220, t, 260, t), ln(330, t, 440, t),
+          dot(360, t), cap_v(360, t, b), dot(360, b), zig(440, t, 440, b), ln(60, b, 440, b)]
+    g += list(extra)
+    save(key, svg(w, h, *g))
+
+
+@fig("q-gate2017-1-38", PE4)
+def g2017_1_38():
+    _buckboost("q-gate2017-1-38", "V_DC", swlab="S_1",
+               extra=[_lab(376, 120, "C", anchor="start", italic=True), _lab(456, 120, "R", anchor="start", italic=True),
+                      _lab(490, 92, "−", size=14), _lab(490, 120, "V_O"), _lab(490, 150, "+", size=14)])
+
+
+@fig("q-gate2017-2-50", PE4)
+def g2017_2_50():
+    _buckboost("q-gate2017-2-50", "50 V", Llab="0.6 mH", srcbatt=True,
+               extra=[_lab(374, 88, "−", size=13), _lab(378, 120, "75 V", anchor="start"), _lab(374, 152, "+", size=13),
+                      _lab(456, 120, "5 Ω", anchor="start")])
+
+
+@fig("q-gate2021-54", PE4)
+def g2021_54():
+    _buckboost("q-gate2021-54", "20 V", sw="npn", swlab="Q", Llab="1 mH",
+               extra=[_cur(72, 36, 102, 36, "I_in", 87, 22), _lab(346, 120, "100 μF", anchor="end"), _lab(456, 120, "10 Ω", anchor="start"),
+                      arrowto(452, 70, 452, 40, size=6), _lab(462, 40, "I_o", anchor="start", italic=True)], w=520)
+
+
+@fig("q-gate2018-50", PE4)
+def g2018_50():
+    """Two buck converters in parallel from 100 V: S1 (current i_S1) feeds diode and L to the output node; S2 feeds its own
+    diode and L to the same node; capacitor C and 1 ohm load. Right: S1 is on from 0 to 0.5 ms, S2 from 0.5 to 1 ms, repeating."""
+    t, m, u, b = 40, 120, 190, 250
+    g = [ln(50, t, 50, 64), dcsrc(50, 80, r=16), ln(50, 96, 50, m), _lab(26, 80, "100 V", anchor="end"),
+         ln(50, t, 130, t), switch(130, t, 180, t), _lab(155, t + 18, "S1"), _cur(140, t - 18, 170, t - 18, "i_S1", 155, t - 30),
+         ln(183, t, 210, t), dot(210, t), diode(210, m, 210, t, size=11), dot(210, m), ln(210, t, 240, t), bumps(240, t, 300, n=4),
+         _lab(270, t + 18, "L", italic=True), ln(300, t, 420, t), dot(350, t), cap_v(350, t, m), _lab(336, 80, "C", anchor="end", italic=True),
+         dot(350, m), zig(420, t, 420, m), _lab(436, 80, "1 Ω", anchor="start"), ln(50, m, 420, m),
+         dot(100, t), _hop_v(100, t, u, m), ln(100, u, 130, u), switch(130, u, 180, u), _lab(155, u + 18, "S2"), ln(183, u, 210, u),
+         dot(210, u), diode(210, b, 210, u, size=11), ln(210, u, 240, u), bumps(240, u, 300, n=4), _lab(270, u + 18, "L", italic=True),
+         ln(300, u, 390, u), _hop_v(390, t, u, m), dot(390, t),
+         dot(30, m), ln(30, m, 50, m), ln(30, m, 30, b), ln(30, b, 210, b)]
+    ox = 520
+    g += [_lab(ox + 80, 20, "Switch control signals", size=12)]
+    for name, y0, ons in [("S1", 100, [(0, 0.5), (1.0, 1.5)]), ("S2", 190, [(0.5, 1.0), (1.5, 2.0)])]:
+        sx = 120
+        pts = [(ox, y0)]
+        for a, c in ons:
+            pts += [(ox + a * sx, y0), (ox + a * sx, y0 - 40), (ox + c * sx, y0 - 40), (ox + c * sx, y0)]
+        pts.append((ox + 2.1 * sx, y0))
+        g += [poly(pts, w=2.0), _lab(ox - 10, y0 - 20, name, size=12, anchor="end"), arrowto(ox + 2.1 * sx, y0, ox + 2.25 * sx, y0, size=6),
+              _lab(ox + 2.3 * sx, y0, "t", size=12, anchor="start", italic=True)]
+    g += [ln(ox, 40, ox, 200, w=1.0, dash=True), _lab(ox, 214, "0", size=12), _lab(ox + 60, 214, "0.5 ms", size=12),
+          _lab(ox + 120, 214, "1 ms", size=12), ln(ox + 60, 200, ox + 60, 206, w=1.0), ln(ox + 120, 200, ox + 120, 206, w=1.0)]
+    save("q-gate2018-50", svg(850, 270, '<g transform="translate(30,0)">' + "\n".join(g) + "</g>"))
+
+
+@fig("q-gate2018-53", PE4)
+def g2018_53():
+    """B1 = 50 V (+ at the top), i_L through L = 5 mH on the top wire, switch S from the node to the bottom, diode D to
+    B2 = 150 V (+ at the top)."""
+    t, b = 50, 190
+    g = [_vbatt(60, 105, 135, "50 V"), _lab(96, 120, "B1", anchor="start"), ln(60, t, 60, 105), ln(60, 135, 60, b),
+         ln(60, t, 130, t), bumps(130, t, 200, n=4), _lab(165, t - 22, "L = 5 mH"), _cur(84, t - 14, 112, t - 14, "i_L", 98, t - 26),
+         ln(200, t, 250, t), dot(250, t), ln(250, t, 250, 95), switch(250, 95, 250, 145), ln(250, 145, 250, b),
+         _lab(270, 120, "S", anchor="start", italic=True), dot(250, b), diode(250, t, 330, t, size=12), _lab(290, t - 22, "D", italic=True),
+         ln(330, t, 380, t), _vbatt(380, 105, 135, "150 V", left=False), _lab(344, 120, "B2", anchor="end"), ln(380, t, 380, 105), ln(380, 135, 380, b),
+         ln(60, b, 380, b)]
+    save("q-gate2018-53", svg(480, 210, *g))
+
+
+@fig("q-gate2020-50", PE4)
+def g2020_50():
+    """50 V source (+ at the top) on the left. Top wire to node T. A 10 mH inductor from T down to node B. Diode D on the top
+    wire with its cathode at T, its anode towards a 50 V battery (+ at the top) whose bottom goes to B. MOSFET Q from B to the
+    bottom wire (the source's - side)."""
+    t, k, b = 50, 160, 290
+    a, p = nmos(204, 215)
+    g = [_vbatt(60, 150, 180, "50 V"), ln(60, t, 60, 150), ln(60, 180, 60, b), ln(60, t, 220, t), dot(220, t),
+         ln(220, t, 220, 70), coil(220, 70, 140, turns=4, side=1), ln(220, 140, 220, k), _lab(240, 105, "10 mH", anchor="start"),
+         diode(330, t, 240, t, size=12), ln(220, t, 240, t), _lab(285, t - 22, "D"), ln(330, t, 380, t), ln(380, t, 380, 90),
+         _vbatt(380, 90, 120, "50 V", left=False), ln(380, 120, 380, k), ln(220, k, 380, k), dot(220, k),
+         a, ln(220, k, 220, 189), ln(220, 241, 220, b), _lab(240, 222, "Q", anchor="start", italic=True), ln(60, b, 220, b)]
+    save("q-gate2020-50", svg(470, 310, *g))
+
+
+@fig("q-gate2021-53", PE4)
+def g2021_53():
+    """Boost: 15 V source, 1 mH on the top wire, transistor Q (pulsed base) to the bottom, a diode, 100 uF and 10 ohm. An arrow
+    marks R_in, the resistance seen by the source."""
+    _boost("q-gate2021-53", "15V", sw="npn", Llab="1 mH", D="", cap="100 μF", load="R", srcbatt=False, swlab="Q",
+           rlab="10 Ω", extra=[ln(95, 270, 95, 140), arrowto(95, 140, 125, 140, size=6),
+                  _lab(95, 274, "R_in", italic=True)], h=280, w=540)
+
+
+@fig("q-gate2022-61", PE4)
+def g2022_61():
+    """Inductor current against time (us): rises from 12 A to 16 A in 20 us, then falls back to 12 A in the next 30 us, and repeats."""
+    ox, oy, sx, sy = 60, 190, 6.0, 18.0
+    Y = lambda i: oy - (i - 8) * sy
+    g = _axes(ox, oy, 420, 175, "Time (μs)", "Inductor current (A)")
+    pts = [(-5, 12.7), (0, 12), (20, 16), (50, 12), (55, 12.7)]
+    g += [poly([(ox + 40 + a * sx, Y(i)) for a, i in pts], w=2.4),
+          ln(ox, Y(16), ox + 40 + 20 * sx, Y(16), w=1.0, dash=True), ln(ox, Y(12), ox + 40, Y(12), w=1.0, dash=True),
+          _lab(ox - 8, Y(16), "16", size=12, anchor="end"), _lab(ox - 8, Y(12), "12", size=12, anchor="end")]
+    for a in (0, 20, 50):
+        g.append(ln(ox + 40 + a * sx, Y(12) if a != 20 else Y(16), ox + 40 + a * sx, oy + 22, w=1.0, dash=True))
+    x0, x1, x2 = ox + 40, ox + 40 + 20 * sx, ox + 40 + 50 * sx
+    g += [arrowto((x0 + x1) / 2, oy + 16, x0, oy + 16, size=5), arrowto((x0 + x1) / 2, oy + 16, x1, oy + 16, size=5),
+          _lab((x0 + x1) / 2, oy + 30, "20", size=12), arrowto((x1 + x2) / 2, oy + 16, x1, oy + 16, size=5),
+          arrowto((x1 + x2) / 2, oy + 16, x2, oy + 16, size=5), _lab((x1 + x2) / 2, oy + 30, "30", size=12)]
+    save("q-gate2022-61", svg(600, 240, *g))
+
+
+@fig("q-gate2024-35", PE4)
+def g2024_35():
+    """50 V (+ at the top). Th_M on the top wire to the load node. A 10 uF capacitor (+ at the top) from the load node down to
+    node N. From N, a diode (pointing left) and an inductor L back to the left vertical, which is the + side of the supply.
+    Th_A from that left vertical to N. Freewheeling diode and a constant current load I_L = 10 A."""
+    t, n, a2, b = 50, 125, 180, 250
+    g = [_vbatt(60, 140, 170, "50 V"), ln(60, t, 60, 140), ln(60, 170, 60, b), ln(60, t, 140, t), dot(140, t),
+         scr(140, t, 290, t, size=13), _lab(215, t - 26, "Th_M", italic=True), ln(290, t, 470, t), dot(340, t),
+         cap_v(340, t, n), _lab(326, 70, "+", size=12), _lab(326, 100, "−", size=12), _lab(358, 88, "10 μF", anchor="start"), dot(340, n),
+         ln(140, t, 140, a2), dot(140, n), ln(140, n, 170, n), bumps(170, n, 230, n=4), _lab(200, n - 22, "L", italic=True),
+         ln(230, n, 260, n), diode(320, n, 260, n, size=12), ln(320, n, 340, n), ln(340, n, 340, a2),
+         scr(140, a2, 340, a2, size=13), _lab(240, a2 + 26, "Th_A", italic=True),
+         dot(400, t), diode(400, b, 400, t, size=13), dot(400, b), _cur(430, t - 14, 456, t - 14, "I_L = 10 A", 470, t - 30),
+         ln(470, t, 470, 110), box(470, 150, 24, 80), ln(470, 190, 470, b), _lab(490, 130, "Constant", anchor="start"),
+         _lab(490, 150, "Current", anchor="start"), _lab(490, 170, "Load", anchor="start"), ln(60, b, 470, b)]
+    save("q-gate2024-35", svg(570, 270, *g))
+
+
+@fig("q-gate2024-64", PE4)
+def g2024_64():
+    """Boost: V_i = 20 V battery, L = 2 mH (current I_i), switch S to the bottom, diode, capacitor V_o = 40 V (+ at the top),
+    10 ohm load (current I_o)."""
+    _boost("q-gate2024-64", "V_i = 20 V", sw="switch", Llab="L = 2 mH", D="", cap="", load="R",
+           extra=[_cur(70, 64, 100, 64, "I_i", 85, 80), _lab(366, 105, "V_o = 40 V", anchor="end"), _lab(392, 98, "+", size=12),
+                  _cur(404, 36, 430, 36, "I_o", 417, 24)], rlab="10 Ω", w=530, dx=50)
+
+
+@fig("q-gate2025-34", PE4)
+def g2025_34():
+    """Current source I (arrow up) on the left; a power MOSFET with its body diode across the middle; a diode on the top wire
+    (pointing right) to a battery V (+ at the top) on the right."""
+    t, b = 50, 210
+    a, p = mosfet_bd(204, 130)
+    g = [ln(60, t, 60, 112), csrc(60, 130, r=18), ln(60, 148, 60, b), _lab(32, 130, "I", size=16, anchor="end"),
+         ln(60, t, 300, t), dot(220, t), a, ln(220, t, 220, 104), ln(220, 156, 220, b), dot(220, b),
+         ln(220, t, 280, t), diode(280, t, 340, t, size=13), ln(340, t, 380, t), ln(380, t, 380, 115),
+         _vbatt(380, 115, 145, None, signs=False), _lab(400, 106, "+", size=14), _lab(400, 150, "V", size=16, anchor="start"),
+         ln(380, 145, 380, b), ln(60, b, 380, b)]
+    g = [x for x in g if x]
+    save("q-gate2025-34", svg(450, 230, *g))
+
+
+@fig("q-gate2025-60", PE4)
+def g2025_60():
+    """Capacitor current (A) against time (us): -0.1 at 0, rising in a straight line through 0 at 15 us to +0.1 at 30 us, then
+    falling through 0 at 40 us to -0.1 at 50 us."""
+    ox, oy, sx, sy = 70, 120, 7.0, 700.0
+    Y = lambda i: oy - i * sy
+    g = [arrowto(ox, oy + 90, ox, oy - 100, size=7), _lab(ox + 8, oy - 104, "Capacitor current (A)", size=12, anchor="start"),
+         arrowto(ox, oy, ox + 420, oy, size=7), _lab(ox + 426, oy, "time (μs)", size=12, anchor="start")]
+    pts = [(-3, -0.08), (0, -0.1), (30, 0.1), (50, -0.1), (53, -0.08)]
+    g += [poly([(ox + 20 + a * sx, Y(i)) for a, i in pts], w=2.4), ln(ox, Y(0.1), ox + 20 + 30 * sx, Y(0.1), w=1.0, dash=True),
+          ln(ox + 20 + 50 * sx, Y(-0.1), ox + 20 + 50 * sx, oy - 14, w=1.0, dash=True),
+          _lab(ox - 8, Y(0.1), "0.1", size=12, anchor="end"), _lab(ox - 8, oy, "0", size=12, anchor="end"),
+          _lab(ox - 8, Y(-0.1), "−0.1", size=12, anchor="end")]
+    g += [_lab(ox + 20 + a * sx, oy - 14, s, size=12) for a, s in [(15, "15"), (40, "40"), (50, "50")]]
+    save("q-gate2025-60", svg(560, 220, *g))
+
+
+@fig("q-gate2026-48", PE4)
+def g2026_48():
+    """Left: boost with V_dc, i_L through L, diode D, MOSFET S (with body diode) to the bottom, C and R. Right: i_L rises from 0 to
+    6 A in 10 us, falls to 0 at 20 us, rises to 6 A at 30 us, falls to 0 at 40 us, and so on."""
+    t, b = 50, 190
+    a, p = mosfet_bd(204, 120)
+    g = [ln(50, t, 50, 104), dcsrc(50, 120, r=16), ln(50, 136, 50, b), _lab(26, 120, "V_dc", anchor="end", italic=True),
+         _cur(66, 34, 96, 34, "i_L", 81, 20), ln(50, t, 110, t), bumps(110, t, 170, n=4), _lab(140, t - 20, "L", italic=True),
+         ln(170, t, 220, t), dot(220, t), a, ln(220, t, 220, 94), ln(220, 146, 220, b), _lab(192, 106, "S", anchor="end", italic=True),
+         dot(220, b), diode(220, t, 280, t, size=11), _lab(250, t - 20, "D", italic=True), ln(280, t, 360, t),
+         dot(310, t), cap_v(310, t, b), _lab(326, 120, "C", anchor="start", italic=True), dot(310, b), zig(360, t, 360, b),
+         _lab(376, 120, "R", anchor="start", italic=True), ln(50, b, 360, b), _lab(200, 218, "R = 10 Ω,  C = 500 μF")]
+    ox, oy, sx, sy = 470, 190, 6.0, 22.0
+    g += [arrowto(ox, oy, ox + 290, oy, size=7), arrowto(ox, oy, ox, oy - 170, size=7), _lab(ox + 8, oy - 170, "i_L (A)", size=12, anchor="start"),
+          _lab(ox + 296, oy, "t (μs)", size=12, anchor="start")]
+    pts = [(0, 0), (10, 6), (20, 0), (30, 6), (40, 0), (44, 2.4)]
+    g += [poly([(ox + a * sx, oy - i * sy) for a, i in pts], w=2.4), ln(ox, oy - 6 * sy, ox + 260, oy - 6 * sy, w=1.0, dash=True),
+          _lab(ox - 8, oy - 6 * sy, "6", size=12, anchor="end")]
+    g += [_lab(ox + a * sx, oy + 16, str(a), size=12) for a in (0, 10, 20, 30, 40)]
+    save("q-gate2026-48", svg(800, 240, *g))
+
+
+@fig("q-gate2002-2-22", PE4)
+def g2002_2_22():
+    """Buck: V1 battery (+ at the top), transistor S on the top wire, freewheeling diode, L (current i_L), capacitor C (+ at
+    the top), resistor R and the output V_o (+ at the top)."""
+    _buck("q-gate2002-2-22", "V_1", sw="npn", cap="C", load="R",
+          extra=[_cur(268, 66, 300, 66, "i_L", 284, 82), _lab(374, 72, "+", size=12), arrowto(490, 160, 490, 70, size=6),
+                 _lab(490, 58, "+", size=13), _lab(500, 115, "V_o", anchor="start", italic=True), _lab(490, 176, "−", size=13)], w=540)
+
+
 if __name__ == "__main__":
     keys = sys.argv[1:] or list(FIGS)
     for k in keys:

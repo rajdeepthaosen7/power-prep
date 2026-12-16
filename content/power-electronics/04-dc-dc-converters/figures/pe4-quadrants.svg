@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" viewBox="0 0 660 236">
+<rect x="70.0" y="62.0" width="48" height="48" fill="#2f6bff" opacity="0.28"/>
+<line x1="16.0" y1="110.0" x2="119.0" y2="110.0" stroke="currentColor" stroke-width="1.4"/><polygon points="126.0,110.0 119.0,113.2 119.0,106.8" fill="currentColor"/>
+<line x1="70.0" y1="164.0" x2="70.0" y2="61.0" stroke="currentColor" stroke-width="1.4"/><polygon points="70.0,54.0 73.2,61.0 66.8,61.0" fill="currentColor"/>
+<text x="124.0" y="122.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">Io</text>
+<text x="82.0" y="54.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">Vo</text>
+<text x="70.0" y="24.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">class A</text>
+<rect x="152.0" y="62.0" width="48" height="48" fill="#2f6bff" opacity="0.28"/>
+<line x1="146.0" y1="110.0" x2="249.0" y2="110.0" stroke="currentColor" stroke-width="1.4"/><polygon points="256.0,110.0 249.0,113.2 249.0,106.8" fill="currentColor"/>
+<line x1="200.0" y1="164.0" x2="200.0" y2="61.0" stroke="currentColor" stroke-width="1.4"/><polygon points="200.0,54.0 203.2,61.0 196.8,61.0" fill="currentColor"/>
+<text x="254.0" y="122.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">Io</text>
+<text x="212.0" y="54.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">Vo</text>
+<text x="200.0" y="24.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">class B</text>
+<rect x="330.0" y="62.0" width="48" height="48" fill="#2f6bff" opacity="0.28"/>
+<rect x="282.0" y="62.0" width="48" height="48" fill="#2f6bff" opacity="0.28"/>
+<line x1="276.0" y1="110.0" x2="379.0" y2="110.0" stroke="currentColor" stroke-width="1.4"/><polygon points="386.0,110.0 379.0,113.2 379.0,106.8" fill="currentColor"/>
+<line x1="330.0" y1="164.0" x2="330.0" y2="61.0" stroke="currentColor" stroke-width="1.4"/><polygon points="330.0,54.0 333.1,61.0 326.9,61.0" fill="currentColor"/>
+<text x="384.0" y="122.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">Io</text>
+<text x="342.0" y="54.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">Vo</text>
+<text x="330.0" y="24.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">class C</text>
+<rect x="460.0" y="62.0" width="48" height="48" fill="#2f6bff" opacity="0.28"/>
+<rect x="460.0" y="110.0" width="48" height="48" fill="#2f6bff" opacity="0.28"/>
+<line x1="406.0" y1="110.0" x2="509.0" y2="110.0" stroke="currentColor" stroke-width="1.4"/><polygon points="516.0,110.0 509.0,113.2 509.0,106.8" fill="currentColor"/>
+<line x1="460.0" y1="164.0" x2="460.0" y2="61.0" stroke="currentColor" stroke-width="1.4"/><polygon points="460.0,54.0 463.1,61.0 456.9,61.0" fill="currentColor"/>
+<text x="514.0" y="122.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">Io</text>
+<text x="472.0" y="54.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">Vo</text>
+<text x="460.0" y="24.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">class D</text>
+<rect x="590.0" y="62.0" width="48" height="48" fill="#2f6bff" opacity="0.28"/>
+<rect x="542.0" y="62.0" width="48" height="48" fill="#2f6bff" opacity="0.28"/>
+<rect x="542.0" y="110.0" width="48" height="48" fill="#2f6bff" opacity="0.28"/>
+<rect x="590.0" y="110.0" width="48" height="48" fill="#2f6bff" opacity="0.28"/>
+<line x1="536.0" y1="110.0" x2="639.0" y2="110.0" stroke="currentColor" stroke-width="1.4"/><polygon points="646.0,110.0 639.0,113.2 639.0,106.8" fill="currentColor"/>
+<line x1="590.0" y1="164.0" x2="590.0" y2="61.0" stroke="currentColor" stroke-width="1.4"/><polygon points="590.0,54.0 593.1,61.0 586.9,61.0" fill="currentColor"/>
+<text x="644.0" y="122.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">Io</text>
+<text x="602.0" y="54.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">Vo</text>
+<text x="590.0" y="24.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">class E</text>
+<text x="330.0" y="190.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">shaded: the quadrants each class can work in.</text>
+<text x="330.0" y="206.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">I = motoring forward, II = braking forward (power back to the source),</text>
+<text x="330.0" y="222.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">III = motoring in reverse, IV = braking in reverse.</text>
+</svg>

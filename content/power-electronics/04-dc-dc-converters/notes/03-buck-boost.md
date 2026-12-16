@@ -1,0 +1,184 @@
+The buck only steps down and the boost only steps up. The **buck-boost converter** does both with one switch, one inductor and one diode. The price: its output is **reversed** (negative with respect to the common rail), and every part works harder. The trick is that the inductor is never connected to the source and the load at the same time. It fills from the source while S is on and empties into the load while S is off.
+
+## How the buck-boost converter works
+
+![The buck, boost and buck-boost choppers drawn with the same parts](fig:pe4-circuits)
+
+In the third circuit the switch S is in series with the source, the inductor $L$ goes from the switch node down to the common rail, and the diode points **from the output back to the switch node**.
+
+- **S on** (for $DT$): the inductor is across the source, $v_L = V_s$, and its current rises (flowing down through L). The diode is reverse biased. The capacitor alone feeds the load.
+- **S off** (for $(1 - D)T$): the inductor current keeps flowing down through L. Its only path is up through the load and the capacitor and back through the diode. So the current flows **up** through the load: the bottom of the load is positive, the top negative. $v_L = -|V_o|$.
+
+Volt-second balance:
+
+$$V_s\,DT - |V_o|(1 - D)T = 0 \;\Rightarrow\; |V_o| = \frac{D}{1 - D}V_s$$
+
+$D/(1 - D)$ is less than 1 for $D < 0.5$ (buck), equal to 1 at $D = 0.5$, and more than 1 for $D > 0.5$ (boost).
+
+![Output-to-input ratio against duty ratio for the three basic choppers](fig:pe4-gain)
+
+```formula
+$$|V_o| = \frac{D}{1 - D}V_s \qquad \text{output reversed}$$
+- Inductor voltage: $+V_s$ for $DT$, $-|V_o|$ for $(1 - D)T$.
+- Steps down for $D < 0.5$, up for $D > 0.5$.
+- $D = \dfrac{|V_o|}{V_s + |V_o|}$.
+```
+
+```remember
+The **Ćuk** converter has the same ratio $D/(1 - D)$ and also reverses the output, but uses a capacitor to move energy, so its input and output currents are both smooth.
+```
+
+```example Worked example 1: duty range for a fixed output
+:::given
+A buck-boost converter must hold $|V_o| = 48$ V while its input $V_{DC}$ varies from 32 V to 72 V. Ideal parts, continuous current.
+:::find
+The range of duty ratio.
+:::step $D = |V_o|/(V_s + |V_o|)$ at 32 V
+$48/80 = 3/5$
+:::step At 72 V
+$48/120 = 2/5$
+:::answer
+$2/5 \le D \le 3/5$. (A higher input needs a smaller $D$.)
+```
+
+## Currents and voltage stress
+
+The load gets current only from the diode, during $(1 - D)T$; the capacitor has no average current. So
+
+$$I_o = (1 - D)I_L \;\Rightarrow\; I_L = \frac{I_o}{1 - D}$$
+
+The source gets current only through the switch, during $DT$, so $I_s = DI_L$. Add them: $I_s + I_o = I_L$. The inductor carries **both** the input and the output current, which is why it is bigger than in a buck or a boost.
+
+**Voltage across the switch.** With S off, the diode conducts and the switch node is clamped to the output's top, which is at $-|V_o|$. The other end of S is at $+V_s$. So S blocks
+
+$$V_s - (-|V_o|) = V_s + |V_o|$$
+
+The diode, when S is on, blocks the same $V_s + |V_o|$.
+
+```formula
+$$I_L = \frac{I_o}{1 - D} = I_s + I_o \qquad I_s = DI_L \qquad V_{sw,max} = V_{D,max} = V_s + |V_o|$$
+- Peak current in S, D and L: $I_L + \Delta I/2$ with $\Delta I = V_sDT/L$.
+```
+
+```example Worked example 2: average inductor current
+:::given
+A buck-boost from 20 V: 1 mH, switch at 25 kHz with duty 0.75, capacitor 100 µF, load 10 Ω.
+:::find
+The average inductor current.
+:::step Output
+$|V_o| = 20 \times 0.75/0.25 = 60$ V
+:::step Load current
+$60/10 = 6$ A
+:::step Inductor current
+$6/(1 - 0.75)$
+:::answer
+**24 A.** (Check: $I_s = 0.75 \times 24 = 18$ A, $20 \times 18 = 360$ W $= 60 \times 6$.)
+```
+
+```example Worked example 3: peak voltage across the switch
+:::given
+A buck-boost converts 24 V to 36 V for a 72 W load at 20 kHz with 2 mH and 1000 µF.
+:::find
+The peak voltage across the switch.
+:::step Switch off
+the switch node sits at $-36$ V, the source side at $+24$ V
+:::step Blocking voltage
+$24 + 36$
+:::step Is the ripple big enough to matter?
+$I_o = 2$ A, $D = 36/60 = 0.6$, $\Delta V = 2 \times 0.6/(20\,000 \times 10^{-3}) = 0.06$ V: no
+:::answer
+**60 V.**
+```
+
+```example Worked example 4: peak current from the source
+:::given
+A buck-boost from 50 V: $L = 0.6$ mH, switch at 10 kHz with duty 0.6, capacitor at 75 V (large), load 5 Ω.
+:::find
+The peak current drawn from the 50 V source.
+:::step Check the output
+$50 \times 0.6/0.4 = 75$ V, as shown
+:::step Average inductor current
+$I_o = 75/5 = 15$ A; $I_L = 15/0.4 = 37.5$ A
+:::step Ripple
+$\Delta I = 50 \times 0.6 \times 10^{-4}/(0.6\times10^{-3}) = 5$ A
+:::step The source carries $i_L$ while S is on; its peak is the inductor's peak
+$37.5 + 2.5$
+:::answer
+**40.0 A.**
+```
+
+## Output voltage ripple
+
+While S is on, the diode is off and the capacitor alone carries the load current $I_o$ for the whole of $DT$. Its voltage falls by
+
+$$\Delta V_o = \frac{\Delta Q}{C} = \frac{I_o\,DT}{C}$$
+
+(The same holds for a boost. It is **not** the buck's $\Delta I/(8fC)$, because here the capacitor current jumps, it does not ripple smoothly.)
+
+```formula
+$$\Delta V_o = \frac{I_oD}{fC} = \frac{I_o\,T_{on}}{C}$$
+```
+
+```example Worked example 5: capacitor from the current waveform
+:::given
+A buck-boost inductor current rises from 12 A to 16 A in 20 µs and falls back to 12 A in the next 30 µs, repeating. The output ripple is 1 V peak to peak.
+:::find
+The output capacitor (µF).
+:::step Read the graph
+$T_{on} = 20$ µs, $T = 50$ µs, $D = 0.4$; average $I_L = 14$ A
+:::step Load current
+$I_o = (1 - D)I_L = 0.6 \times 14 = 8.4$ A
+:::step The capacitor alone carries $I_o$ for $T_{on}$
+$C = I_oT_{on}/\Delta V_o = 8.4 \times 20\times10^{-6}/1$
+:::answer
+$C = 168$ **µF**.
+```
+
+## When there is no steady state
+<!-- exam: gate -->
+
+Volt-second balance works only when the inductor voltage can change sign. If a circuit puts the **same polarity** across the inductor in both switch states, the current just keeps rising: there is no steady state, and you must follow the current cycle by cycle (or simply integrate $v_L$).
+
+```example Worked example 6: energy after ten cycles
+:::given
+A 50 V source, a 10 mH inductor, a MOSFET Q and a diode feeding a 50 V battery, arranged so that with Q on the inductor sees the source, and with Q off it sees the battery with the same polarity. Q switches at 10 kHz, duty 0.6; the inductor starts at zero current.
+:::find
+The energy in the inductor after 10 cycles (mJ).
+:::step Q on
+$v_L = +50$ V (the source)
+:::step Q off
+$v_L = +50$ V again (the battery, through the diode, same direction)
+:::step So $v_L = 50$ V all the time
+after 10 cycles ($t = 1$ ms): $i = 50 \times 10^{-3}/(10\times10^{-3}) = 5$ A
+:::step Energy
+$\dfrac12 \times 10\times10^{-3} \times 5^2 = 0.125$ J
+:::answer
+**125.00 mJ.** (The duty ratio does not matter.)
+```
+
+## How the exam asks it
+
+### What APSC asks
+<!-- exam: apsc -->
+
+APSC has asked the buck-boost only through its ratio, alongside the buck and boost: $|V_o| = DV_s/(1 - D)$, with the output **reversed**. Learn the three ratios together.
+
+```remember
+- Buck $D$; boost $1/(1 - D)$; buck-boost $D/(1 - D)$ (inverted).
+- Buck-boost steps down for $D < 0.5$ and up for $D > 0.5$.
+```
+
+### What GATE asks
+<!-- exam: gate -->
+
+GATE asks:
+- the duty range for a fixed output from a varying input;
+- the inductor current $I_o/(1 - D)$ and the switch's blocking voltage $V_s + |V_o|$;
+- the peak source current $I_L + \Delta I/2$;
+- the output ripple $I_oDT/C$;
+- odd circuits where the inductor voltage never reverses (integrate instead).
+
+```remember
+- $I_L = I_s + I_o$; $V_{sw} = V_s + |V_o|$.
+- Output ripple: $\Delta V_o = I_oT_{on}/C$.
+```

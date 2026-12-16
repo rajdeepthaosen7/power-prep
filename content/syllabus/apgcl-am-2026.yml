@@ -552,7 +552,11 @@ sections:
     - pe2-l-battery
   - text: 'DC to DC conversion: Buck, Boost and Buck-Boost Converters'
     topics:
-    - dc-dc-choppers-buck-boost-19
+    - pe4-buck
+    - pe4-boost
+    - pe4-buck-boost
+    - pe4-quadrants
+    - pe4-commutation
   - text: Single and three phase configuration of uncontrolled rectifiers
     topics:
     - pe2-single-phase

@@ -184,7 +184,7 @@ questions:
     marks: 1
     type: MCQ
     difficulty: 1
-    topic: pe4-buck-boost
+    topic: pe4-buck
     status: REVIEWED
     stem: |
       A dc to dc transistor chopper supplied from a fixed voltage dc source feeds a fixed resistive-inductive load and a

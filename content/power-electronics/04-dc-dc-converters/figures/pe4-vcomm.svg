@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="870" viewBox="0 0 870 225">
+<line x1="50.0" y1="103.3" x2="410.5" y2="103.3" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="412.5,103.3 406.5,100.3 406.5,106.3" fill="currentColor"/>
+<line x1="50.0" y1="168.0" x2="50.0" y2="28.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="50.0,26.0 47.0,32.0 53.0,32.0" fill="currentColor"/>
+<text x="418.5" y="103.3" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<line x1="111.1" y1="100.3" x2="111.1" y2="106.3" stroke="currentColor" stroke-width="1.2"/>
+<text x="111.1" y="116.3" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="213.1" y1="100.3" x2="213.1" y2="106.3" stroke="currentColor" stroke-width="1.2"/>
+<text x="213.1" y="116.3" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">tc</text>
+<line x1="315.0" y1="100.3" x2="315.0" y2="106.3" stroke="currentColor" stroke-width="1.2"/>
+<text x="315.0" y="116.3" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2tc</text>
+<line x1="47.0" y1="56.7" x2="53.0" y2="56.7" stroke="currentColor" stroke-width="1.2"/>
+<text x="44.0" y="56.7" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">Vs</text>
+<line x1="47.0" y1="150.0" x2="53.0" y2="150.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="44.0" y="150.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">−Vs</text>
+<polyline points="50.0,56.7 111.1,56.7 315.0,150.0 376.1,150.0" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="480.0" y1="164.0" x2="840.5" y2="164.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="842.5,164.0 836.5,161.0 836.5,167.0" fill="currentColor"/>
+<line x1="480.0" y1="168.0" x2="480.0" y2="28.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="480.0,26.0 477.0,32.0 483.0,32.0" fill="currentColor"/>
+<text x="848.5" y="164.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<line x1="541.1" y1="161.0" x2="541.1" y2="167.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="541.1" y="177.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="643.1" y1="161.0" x2="643.1" y2="167.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="643.1" y="177.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">tc</text>
+<line x1="745.0" y1="161.0" x2="745.0" y2="167.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="745.0" y="177.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2tc</text>
+<line x1="477.0" y1="109.2" x2="483.0" y2="109.2" stroke="currentColor" stroke-width="1.2"/>
+<text x="474.0" y="109.2" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">Vs</text>
+<line x1="477.0" y1="54.4" x2="483.0" y2="54.4" stroke="currentColor" stroke-width="1.2"/>
+<text x="474.0" y="54.4" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">2Vs</text>
+<polyline points="480.0,109.2 541.1,109.2 541.1,54.4 745.0,164.0 806.1,164.0" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="220.0" y="14.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">capacitor voltage (main thyristor reverse biased while &gt; 0)</text>
+<text x="650.0" y="14.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">load voltage</text>
+<text x="430.0" y="212.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">auxiliary thyristor fired at t = 0; the constant load current I discharges C at the rate I / C</text>
+</svg>

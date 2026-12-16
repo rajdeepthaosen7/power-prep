@@ -1,10 +1,10 @@
 # GATE EE 1996. Source: the scanned GATE 1996 EE paper in the owner's dump (prepp.in copy, no answer key); read page by page.
 # IIT did not publish an answer key for GATE 1996, so every answer here was solved by us (status REVIEWED).
 # Only Section A objective parts are here: Q1 (one-mark MCQ) and Q2 (two-mark MCQ). Q3 (matching) and Section B are not.
-# Already in chapter files, so not here: 1.10, 1.13, 1.36.
+# Already in chapter files, so not here: 1.10, 1.13, 1.36, 1.31 (Power Electronics Chapter 4, thyristor choppers).
 # Left out: 1.19, 1.45, 1.47, 1.48 (the figure cannot be read safely in our scan); 1.15 (two options can be
 #   argued: Dy and Yd banks of the same vector group can also run in parallel); 1.16 (pole pitch in slots or in coil sides
-#   gives different options); 1.31 and 1.33 (more than one option can be argued);
+#   gives different options); 1.33 (more than one option can be argued);
 #   1.41 ("across the supply" and "across the load" are both used for the pressure coil); 2.4 (an item is missing from the
 #   list in our copy); Q3 (matching sets).
 # Also written in chapter files (from APSC papers or another GATE item), so removed here as repeats: 1.4, 1.17.

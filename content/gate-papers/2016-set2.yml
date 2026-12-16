@@ -342,7 +342,7 @@ questions:
     type: NAT
     nat: {min: 59.5, max: 60.5}
     difficulty: 2
-    topic: dc-dc-choppers-buck-boost-19
+    topic: pe4-buck-boost
     stem: |
       A buck-boost DC-DC converter, shown in the figure below, is used to convert 24 V battery voltage to 36 V DC voltage to feed a load
       of 72 W. It is operated at 20 kHz with an inductor of 2 mH and output capacitor of 1000 µF. All devices are considered to be ideal.
@@ -863,7 +863,7 @@ questions:
     type: NAT
     nat: {min: 3.0, max: 4.0}
     difficulty: 2
-    topic: dc-dc-choppers-buck-boost-19
+    topic: pe4-boost
     stem: |
       A DC-DC boost converter, as shown in the figure below, is used to boost 360 V to 400 V, at a power of 4 kW. All devices are ideal.
       Considering continuous inductor current, the rms current in the solid state switch (S), in ampere, is _________.

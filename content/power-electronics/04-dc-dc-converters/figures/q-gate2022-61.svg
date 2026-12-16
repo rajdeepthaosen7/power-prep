@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" viewBox="0 0 600 240">
+<line x1="60.0" y1="190.0" x2="480.0" y2="190.0" stroke="currentColor" stroke-width="1.3"/><polygon points="480.0,190.0 473.6,192.9 473.6,187.1" fill="currentColor"/>
+<line x1="60.0" y1="196.0" x2="60.0" y2="15.0" stroke="currentColor" stroke-width="1.3"/><polygon points="60.0,15.0 62.9,21.4 57.1,21.4" fill="currentColor"/>
+<text x="486.0" y="190.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">Time (μs)</text>
+<text x="66.0" y="11.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">Inductor current (A)</text>
+<polyline points="70.0,105.4 100.0,118.0 220.0,46.0 400.0,118.0 430.0,105.4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="60.0" y1="46.0" x2="220.0" y2="46.0" stroke="currentColor" stroke-width="1.0" stroke-dasharray="5 4"/>
+<line x1="60.0" y1="118.0" x2="100.0" y2="118.0" stroke="currentColor" stroke-width="1.0" stroke-dasharray="5 4"/>
+<text x="52.0" y="46.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">16</text>
+<text x="52.0" y="118.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">12</text>
+<line x1="100.0" y1="118.0" x2="100.0" y2="212.0" stroke="currentColor" stroke-width="1.0" stroke-dasharray="5 4"/>
+<line x1="220.0" y1="46.0" x2="220.0" y2="212.0" stroke="currentColor" stroke-width="1.0" stroke-dasharray="5 4"/>
+<line x1="400.0" y1="118.0" x2="400.0" y2="212.0" stroke="currentColor" stroke-width="1.0" stroke-dasharray="5 4"/>
+<line x1="160.0" y1="206.0" x2="100.0" y2="206.0" stroke="currentColor" stroke-width="1.3"/><polygon points="100.0,206.0 104.6,204.0 104.6,208.0" fill="currentColor"/>
+<line x1="160.0" y1="206.0" x2="220.0" y2="206.0" stroke="currentColor" stroke-width="1.3"/><polygon points="220.0,206.0 215.4,208.0 215.4,204.0" fill="currentColor"/>
+<text x="160.0" y="220.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">20</text>
+<line x1="310.0" y1="206.0" x2="220.0" y2="206.0" stroke="currentColor" stroke-width="1.3"/><polygon points="220.0,206.0 224.6,204.0 224.6,208.0" fill="currentColor"/>
+<line x1="310.0" y1="206.0" x2="400.0" y2="206.0" stroke="currentColor" stroke-width="1.3"/><polygon points="400.0,206.0 395.4,208.0 395.4,204.0" fill="currentColor"/>
+<text x="310.0" y="220.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">30</text>
+</svg>
