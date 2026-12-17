@@ -1,0 +1,161 @@
+# Power Electronics Chapter 3 PYQs, part 4: source inductance (overlap), power flow and the dual converter.
+# Exam questions keep their original wording. "status": OFFICIAL_KEY | TWO_SOURCES | UNVERIFIED (solved by us).
+
+- key: gate-2020-51
+  topic: pe3-converters
+  sources: [{code: GATE-2020, q: "51", marks: 2, primary: true}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 3
+  status: OFFICIAL_KEY
+  stem: |
+    A single-phase, full-bridge, fully controlled thyristor rectifier feeds a load comprising a 10 Ω resistance in series with a very large inductance. The rectifier is fed from an ideal 230 V, 50 Hz sinusoidal source through cables which have negligible internal resistance and a total inductance of 2.28 mH. If the thyristors are triggered at an angle α = 45°, the commutation overlap angle in degree (rounded off to 2 decimal places) is ________.
+  nat: {min: 4.51, max: 5.10}
+  options:
+    - {label: A, md: "4.80", correct: true}
+    - {label: B, md: "2.40"}
+    - {label: C, md: "9.60"}
+    - {label: D, md: "0.00"}
+  solution: |
+    **Idea used:** see *Source inductance (overlap) and dual converter → Solving for the overlap angle*, Worked example 1, which is this question.
+
+    1. dc loop: $\dfrac{2V_m}{\pi}\cos45° - \dfrac{2\omega L_s}{\pi}I_d = 10I_d$, with $\dfrac{2V_m}{\pi}\cos45° = 146.4$ V and $\dfrac{2\omega L_s}{\pi} = 0.456$ Ω.
+    2. $I_d = 146.4/10.456 = 14.0$ A.
+    3. $\cos(45° + \mu) = \cos45° - \dfrac{2\omega L_sI_d}{V_m} = 0.7071 - \dfrac{2\times0.7163\times14.0}{325.3} = 0.6454$.
+    4. $45° + \mu = 49.80°$, so $\mu = 4.80°$.
+
+    **Answer: 4.80.** *(Official GATE 2020 key: 4.51 to 5.10.)*
+
+- key: gate-2007-13
+  topic: pe3-converters
+  sources:
+    - {code: GATE-2007, q: "13", marks: 1, primary: true}
+    - {code: APGCL-2023, q: "86", marks: 1.5}
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    A single-phase fully controlled thyristor bridge ac-dc converter is operating at a firing angle of 25° and an overlap angle of 10° with constant dc output current of 20 A. The fundamental power factor (displacement factor) at input ac mains is
+  options:
+    - {label: A, md: "0.78"}
+    - {label: B, md: "0.827"}
+    - {label: C, md: "0.866", correct: true}
+    - {label: D, md: "0.9"}
+  solution: |
+    **Idea used:** see *Source inductance (overlap) and dual converter → Displacement factor with overlap*, Worked example 2, which is this question.
+
+    1. With overlap, displacement factor $\approx \cos(\alpha + \mu/2)$.
+    2. $\cos(25° + 5°) = \cos30° = 0.866$.
+
+    **Asked before (APSC):** APGCL Assistant Manager 2023 Q86, the same question.
+
+    **Trap:** $\cos25° = 0.906$ ignores the overlap.
+
+    **Answer: (C) 0.866.** *(Official GATE 2007 key.)*
+
+- key: apdcl-2023-19
+  topic: pe3-converters
+  sources: [{code: APDCL-2023, q: "19", marks: 1.5, primary: true}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    In a 3-phase full converter, the output voltage during overlap is equal to
+  options:
+    - {label: A, md: "zero"}
+    - {label: B, md: "source voltage"}
+    - {label: C, md: "source voltage minus the inductance drop"}
+    - {label: D, md: "average value of the conducting-phase voltages", correct: true}
+  solution: |
+    **Idea used:** see *Source inductance (overlap) and dual converter → Output voltage during overlap*, Worked example 3, which is this question.
+
+    1. During overlap two phases conduct together through equal source inductances.
+    2. The output terminal sits half way between them: the average of the two conducting phase voltages.
+
+    **Trap:** zero is the single-phase bridge, where the whole supply is shorted during overlap.
+
+    **Official key:** APSC's provisional key gives (B) source voltage. Standard books (P.S. Bimbhra, M.H. Rashid) say the output during overlap is the average of the two conducting phase voltages, so we keep (D).
+
+    **Answer: (D).** *(Our solution.)*
+
+- key: gate-1993-6-24
+  topic: pe3-converters
+  sources: [{code: GATE-1993, q: "6.24", marks: 1, primary: true}]
+  type: MSQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    When a line commutated converter operates in the inverter mode
+  options:
+    - {label: A, md: "it draws both real and reactive power from the A.C. supply"}
+    - {label: B, md: "it delivers both real and reactive power to the A.C. supply"}
+    - {label: C, md: "it delivers real power to the A.C. supply", correct: true}
+    - {label: D, md: "it draws reactive power from the A.C. supply", correct: true}
+  mcq_options:
+    - {label: A, md: "(C) only"}
+    - {label: B, md: "(D) only"}
+    - {label: C, md: "(C) and (D) only", correct: true}
+    - {label: D, md: "(B) and (D) only"}
+  solution: |
+    **Idea used:** see *Source inductance (overlap) and dual converter → Real and reactive power of a converter*, Worked example 4, which is this question.
+
+    1. In inverter mode $\alpha > 90°$, so $V_{dc}I_d < 0$: real power goes **to** the ac supply. (C) is true.
+    2. The fundamental of the supply current still lags the voltage by $\alpha$, so the converter **draws** reactive power. (D) is true.
+    3. (A) and (B) each get one of the two flows wrong.
+
+    **Note:** the answer list in our copy gives (c) alone, but (d) is also true; the paper is a multiple-choice question where more than one option can be argued.
+
+    **Answer: (C) and (D).** *(Our solution.)*
+
+- key: gate-1997-1-11
+  topic: pe3-converters
+  sources: [{code: GATE-1997, q: "1.11", marks: 1, primary: true}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    In a dual converter, the circulating current
+  options:
+    - {label: A, md: "allows smooth reversal of load current, but increases the response time"}
+    - {label: B, md: "does not allow smooth reversal of load current, but reduces the response time"}
+    - {label: C, md: "allows smooth reversal of load current with improved speed of response", correct: true}
+    - {label: D, md: "flows only if there is no interconnecting inductor"}
+  solution: |
+    **Idea used:** see *Source inductance (overlap) and dual converter → Circulating and non-circulating modes*, Worked example 5, which is this question.
+
+    1. With circulating current both converters conduct all the time.
+    2. No dead time is needed, so the load current reverses smoothly and at once.
+
+    **Trap:** the interconnecting reactor limits the circulating current; it does not stop it (D is wrong).
+
+    **Answer: (C).** *(Our solution.)*
+
+- key: gate-2008-58
+  topic: pe3-converters
+  sources: [{code: GATE-2008, q: "58", marks: 2, primary: true}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    A 220 V, 1400 rpm, 40 A separately excited dc motor has an armature resistance of 0.4 Ω. The motor is fed from a single phase circulating current dual converter with an input ac line voltage of 220 V (rms). The approximate firing angles of the dual converter for motoring operation at 50% of rated torque and 1000 rpm will be
+  options:
+    - {label: A, md: "43°, 137°"}
+    - {label: B, md: "43°, 47°"}
+    - {label: C, md: "39°, 141°", correct: true}
+    - {label: D, md: "39°, 51°"}
+  solution: |
+    **Idea used:** see *Source inductance (overlap) and dual converter → Circulating and non-circulating modes*, Worked example 6, which is this question.
+
+    1. Rated back emf: $220 - 40\times0.4 = 204$ V; at 1000 rpm: $204\times1000/1400 = 145.7$ V.
+    2. Half torque, same field: $I_a = 20$ A; $V = 145.7 + 8 = 153.7$ V.
+    3. $198\cos\alpha_1 = 153.7$: $\alpha_1 = 39.1°$.
+    4. $\alpha_2 = 180° - 39.1° = 140.9°$.
+
+    **Trap:** (B) and (D) add the two angles to $90°$; they must add to $180°$.
+
+    **Answer: (C) 39°, 141°.** *(Our solution.)*

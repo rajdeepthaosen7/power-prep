@@ -1,0 +1,286 @@
+# Power Electronics Chapter 3 PYQs, part 3: three-phase converters.
+# Exam questions keep their original wording. "status": OFFICIAL_KEY | TWO_SOURCES | UNVERIFIED (solved by us).
+
+- key: gate-2003-30
+  topic: pe3-three-phase
+  sources: [{code: GATE-2003, q: "30", marks: 1, primary: true}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    A fully controlled natural commutated 3-phase bridge rectifier is operating with a firing angle $\alpha = 30^\circ$. The peak to peak voltage ripple expressed as a ratio of the peak output dc voltage at the output of the converter bridge is
+  options:
+    - {label: A, md: "0.5", correct: true}
+    - {label: B, md: "$\\dfrac{\\sqrt3}{2}$"}
+    - {label: C, md: "$1 - \\dfrac{\\sqrt3}{2}$"}
+    - {label: D, md: "$\\sqrt3 - 1$"}
+  solution: |
+    **Idea used:** see *Three-phase converters → Ripple in the output*, Worked example 1, which is this question.
+
+    1. Each output slice runs from $60° + \alpha$ to $120° + \alpha$ of a line voltage: here $90°$ to $150°$.
+    2. Highest: $V_{ml}\sin90° = V_{ml}$; lowest: $V_{ml}\sin150° = 0.5V_{ml}$.
+    3. Ripple / peak $= 0.5V_{ml}/V_{ml} = 0.5$.
+
+    **Trap:** $1 - \sqrt3/2$ is the value at $\alpha = 0$.
+
+    **Answer: (A) 0.5.** *(Our solution.)*
+
+- key: gate-2007-14
+  topic: pe3-three-phase
+  sources: [{code: GATE-2007, q: "14", marks: 1, primary: true}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    A three-phase, fully-controlled thyristor bridge converter is used as a line commutated inverter to feed 50 kW power at 420 V dc to a three-phase, 415 V (line), 50 Hz ac mains. Consider dc link current to be constant. The rms current of the thyristor is
+  options:
+    - {label: A, md: "119.05 A"}
+    - {label: B, md: "79.37 A"}
+    - {label: C, md: "68.73 A", correct: true}
+    - {label: D, md: "39.68 A"}
+  solution: |
+    **Idea used:** see *Three-phase converters → Thyristor and line currents*, Worked example 2, which is this question.
+
+    1. $I_d = 50000/420 = 119.05$ A.
+    2. Each thyristor carries $I_d$ for one third of the time: rms $= I_d/\sqrt3 = 68.73$ A.
+
+    **Trap:** 39.68 A is the average ($I_d/3$); 119.05 A is the dc current itself.
+
+    **Answer: (C) 68.73 A.** *(Our solution.)*
+
+- key: gate-2000-1-18
+  topic: pe3-three-phase
+  sources: [{code: GATE-2000, q: "1.18", marks: 1, primary: true}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A thyristorised, three phase, fully controlled converter feeds a dc load that draws a constant current. Then the input ac line current to the converter has
+  options:
+    - {label: A, md: "an rms value equal to the dc load current"}
+    - {label: B, md: "an average value equal to the dc load current"}
+    - {label: C, md: "a peak value equal to the dc load current", correct: true}
+    - {label: D, md: "a fundamental frequency component whose rms value is equal to the dc load current"}
+  solution: |
+    **Idea used:** see *Three-phase converters → Thyristor and line currents*, Worked example 3, which is this question.
+
+    1. The line current is $+I_d$ for $120°$, zero for $60°$, $-I_d$ for $120°$, zero for $60°$.
+    2. So its peak is $I_d$; its average is 0, its rms $0.816I_d$ and its fundamental rms $0.78I_d$.
+
+    **Answer: (C).** *(Our solution.)*
+
+- key: gate-2019-54
+  topic: pe3-three-phase
+  sources: [{code: GATE-2019, q: "54", marks: 2, primary: true}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    A fully-controlled three-phase bridge converter is working from a 415 V, 50 Hz AC supply. It is supplying constant current of 100 A at 400 V to a DC load. Assume large inductive smoothing and neglect overlap. The rms value of the AC line current in amperes (round off to two decimal places) is ________.
+  nat: {min: 81, max: 82}
+  options:
+    - {label: A, md: "81.65", correct: true}
+    - {label: B, md: "57.74"}
+    - {label: C, md: "77.97"}
+    - {label: D, md: "100.00"}
+  solution: |
+    **Idea used:** see *Three-phase converters → Thyristor and line currents*, Worked example 4, which is this question.
+
+    1. The line current is $\pm100$ A blocks of $120°$.
+    2. rms $= \sqrt{2/3}\times100 = 81.65$ A.
+
+    **Trap:** 57.74 A is a thyristor's rms; 77.97 A is the fundamental. The voltages only fix $\alpha$.
+
+    **Answer: 81.65.** *(Official GATE 2019 key: 81.00 to 82.00.)*
+
+- key: gate-2006-68
+  topic: pe3-three-phase
+  sources: [{code: GATE-2006, q: "68", marks: 2, primary: true}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 3
+  status: UNVERIFIED
+  stem: |
+    A solar cell of 350 V is feeding power to an ac supply of 440 V, 50 Hz through a 3-phase fully controlled bridge converter. A large inductance is connected in the dc circuit to maintain the dc current at 20 A. If the solar cell resistance is 0.5 Ω, then each thyristor will be reverse biased for a period of
+  options:
+    - {label: A, md: "125°"}
+    - {label: B, md: "120°"}
+    - {label: C, md: "60°"}
+    - {label: D, md: "55°", correct: true}
+  solution: |
+    **Idea used:** see *Three-phase converters → Inverter mode in a three-phase bridge*, Worked example 5, which is this question.
+
+    1. The bridge takes $350 - 20\times0.5 = 340$ V from the dc side: $V_{dc} = -340$ V.
+    2. $\cos\alpha = -340/(1.35\times440) = -0.572$, so $\alpha = 124.9°$.
+    3. Each thyristor is reverse biased for $180° - \alpha = 55.1°$.
+
+    **Trap:** 125° is $\alpha$ itself.
+
+    **Answer: (D) 55°.** *(Our solution.)*
+
+- key: gate-2011-54
+  topic: pe3-three-phase
+  sources: [{code: GATE-2011, q: "54", marks: 2, primary: true}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 3
+  status: UNVERIFIED
+  stem: |
+    A solar energy installation utilizes a three-phase bridge converter to feed energy into power system through a transformer of 400 V/400 V, as shown below.
+
+    ![The power system (ac source) feeds a 400 V/400 V three-phase transformer, then a three-phase thyristor bridge; on its dc side a filter choke (an inductor with a resistance) connects it to a battery.](fig:q-gate2011-54)
+
+    The energy is collected in a bank of 400 V battery and is connected to converter through a large filter choke of resistance 10 Ω.
+
+    The maximum current through the battery will be
+  options:
+    - {label: A, md: "14 A"}
+    - {label: B, md: "40 A", correct: true}
+    - {label: C, md: "80 A"}
+    - {label: D, md: "94 A"}
+  solution: |
+    **Idea used:** see *Three-phase converters → Inverter mode in a three-phase bridge*, Worked example 6, which is this question.
+
+    1. The bridge voltage is $1.35\times400\cos\alpha = 540\cos\alpha$.
+    2. To feed energy into the power system the bridge must invert ($\alpha \ge 90°$): $I = \dfrac{400 + 540\cos\alpha}{10}$.
+    3. This is largest at $\alpha = 90°$: $I = 400/10 = 40$ A.
+
+    **Trap:** 94 A comes from $\alpha = 0$, but then the bridge rectifies and takes energy from the power system.
+
+    **Answer: (B) 40 A.** *(Our solution.)*
+
+- key: gate-2011-55
+  topic: pe3-three-phase
+  sources: [{code: GATE-2011, q: "55", marks: 2, primary: true}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 3
+  status: UNVERIFIED
+  stem: |
+    A solar energy installation utilizes a three-phase bridge converter to feed energy into power system through a transformer of 400 V/400 V, as shown below.
+
+    ![The power system (ac source) feeds a 400 V/400 V three-phase transformer, then a three-phase thyristor bridge; on its dc side a filter choke (an inductor with a resistance) connects it to a battery.](fig:q-gate2011-54)
+
+    The energy is collected in a bank of 400 V battery and is connected to converter through a large filter choke of resistance 10 Ω.
+
+    The kVA rating of the input transformer is
+  options:
+    - {label: A, md: "53.2 kVA"}
+    - {label: B, md: "46.0 kVA"}
+    - {label: C, md: "22.6 kVA", correct: true}
+    - {label: D, md: "19.6 kVA"}
+  solution: |
+    **Idea used:** see *Three-phase converters → Inverter mode in a three-phase bridge*, Worked example 6, which is this question.
+
+    1. The largest dc current is 40 A (the question before this one).
+    2. Line rms current $= \sqrt{2/3}\times40 = 32.66$ A.
+    3. kVA $= \sqrt3\times400\times32.66 = 22.6$ kVA.
+
+    **Trap:** 53.2 kVA uses the 94 A of a bridge rectifying at $\alpha = 0$.
+
+    **Answer: (C) 22.6 kVA.** *(Our solution.)*
+
+- key: gate-2004-30
+  topic: pe3-three-phase
+  sources: [{code: GATE-2004, q: "30", marks: 1, primary: true}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A 3-phase half-wave rectifier is fed from a symmetrical 3-phase four-wire system with line-to-line voltage 100 V and supply frequency 400 Hz. The ripple frequency at the output is
+  options:
+    - {label: A, md: "400 Hz"}
+    - {label: B, md: "800 Hz"}
+    - {label: C, md: "1200 Hz", correct: true}
+    - {label: D, md: "2400 Hz"}
+  solution: |
+    **Idea used:** see *Three-phase converters → Pulse number and ripple frequency*, Worked example 7, which is this question.
+
+    1. A 3-phase half-wave rectifier is 3-pulse.
+    2. Ripple $= 3\times400 = 1200$ Hz.
+
+    **Trap:** the 100 V is extra data; 2400 Hz would be a 6-pulse bridge.
+
+    **Answer: (C) 1200 Hz.** *(Our solution.)*
+
+- key: gate-2025-48
+  topic: pe3-three-phase
+  sources: [{code: GATE-2025, q: "48", marks: 2, primary: true}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    In the following circuit, the average voltage $V_o = 400\left(1 + \dfrac{\cos\alpha}{3}\right)$ V, where $\alpha$ is the firing angle. If the power dissipated in the resistor is 64 W, then the closest value of $\alpha$ in degrees is
+
+    ![A star-connected three-phase source feeds a converter box (thyristor symbol). Its output Vo (+ at the top) feeds 1 Ω, 100 mH and a 500 V battery (+ at the top) in series.](fig:q-gate2025-48)
+  options:
+    - {label: A, md: "35.9", correct: true}
+    - {label: B, md: "46.4"}
+    - {label: C, md: "41.4"}
+    - {label: D, md: "0"}
+  solution: |
+    **Idea used:** see *Three-phase converters → Converter feeding a battery or a dc motor*, Worked example 8, which is this question.
+
+    1. $I^2\times1 = 64$, so $I = 8$ A.
+    2. $V_o = 500 + 8\times1 = 508$ V (the inductor has no average voltage).
+    3. $400(1 + \cos\alpha/3) = 508$: $\cos\alpha = 0.81$, $\alpha = 35.9°$.
+
+    **Answer: (A) 35.9.** *(Our solution.)*
+
+- key: gate-2000-1-17
+  topic: pe3-three-phase
+  sources:
+    - {code: GATE-2000, q: "1.17", marks: 1, primary: true}
+    - {code: APGCL-2023, q: "99", marks: 1.5}
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A three phase semi-converter feeds the armature of a separately excited dc motor, supplying a non-zero torque. For steady state operation, the motor armature current is found to drop to zero at certain instances of time. At such instances, the voltage across the motor armature assumes a value that is
+  options:
+    - {label: A, md: "equal to the instantaneous value of the ac phase voltage"}
+    - {label: B, md: "equal to the instantaneous value of the motor back emf", correct: true}
+    - {label: C, md: "arbitrary"}
+    - {label: D, md: "zero"}
+  solution: |
+    **Idea used:** see *Three-phase converters → Discontinuous current and the back emf*, Worked example 9, which is this question.
+
+    1. With zero current there is no $IR$ drop and no $L\,di/dt$.
+    2. The armature terminals show only the induced voltage: the back emf.
+
+    **Asked before (APSC):** APGCL Assistant Manager 2023 Q99, the same question with the options in another order (zero, arbitrary, phase voltage, back emf).
+
+    **Trap:** "zero" would be a free-wheeling interval, when current does flow through the diode.
+
+    **Answer: (B).** *(Our solution.)*
+
+- key: eiped-2024-70
+  topic: pe3-three-phase
+  sources: [{code: EIPED-2024, q: "70", marks: 1, primary: true}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A converter which can operate both in 3-pulse and 6-pulse mode is a
+  options:
+    - {label: A, md: "1-phase full-converter"}
+    - {label: B, md: "3-phase half-wave converter"}
+    - {label: C, md: "3-phase semi-converter", correct: true}
+    - {label: D, md: "3-phase full-converter"}
+  solution: |
+    **Idea used:** see *Three-phase converters → Three-phase semi-converter*, Worked example 10, which is this question.
+
+    1. A 3-phase semi-converter has three SCRs and three diodes.
+    2. Below $\alpha = 60°$ its output has six pieces per cycle; above $60°$ the load free-wheels and only three humps remain.
+
+    **Trap:** a full converter is always 6-pulse, a half-wave converter always 3-pulse.
+
+    **Answer: (C) 3-phase semi-converter.** *(Our solution.)*

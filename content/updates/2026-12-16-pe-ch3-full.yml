@@ -1,0 +1,7 @@
+title: "Power Electronics Chapter 3 rewritten: controlled rectifiers"
+lines:
+  - Controlled rectifiers is now written step by step in five parts (half-wave, single-phase full and semi converters, three-phase converters, overlap and dual converters, input power factor), with 48 worked examples.
+  - Every APSC and GATE question on the chapter is in it, including 26 that were missing, with new figures.
+links:
+  - chapter: power-electronics/controlled-rectifiers
+prs: [108]

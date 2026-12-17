@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="450" viewBox="0 0 450 260">
+<line x1="100.0" y1="40.0" x2="260.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="100.0" y1="240.0" x2="260.0" y2="240.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="100.0" cy="140.0" r="3" fill="currentColor"/>
+<circle cx="260.0" cy="140.0" r="3" fill="currentColor"/>
+<line x1="100.0" y1="140.0" x2="100.0" y2="96.6" stroke="currentColor" stroke-width="1.5"/>
+<line x1="100.0" y1="83.4" x2="100.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="107.7,96.6 92.3,96.6 100.0,83.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="107.7" y1="83.4" x2="92.3" y2="83.4" stroke="currentColor" stroke-width="1.8"/><line x1="107.7" y1="83.4" x2="113.7" y2="77.4" stroke="currentColor" stroke-width="1.5"/>
+<line x1="100.0" y1="240.0" x2="100.0" y2="196.6" stroke="currentColor" stroke-width="1.5"/>
+<line x1="100.0" y1="183.4" x2="100.0" y2="140.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="107.7,196.6 92.3,196.6 100.0,183.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="107.7" y1="183.4" x2="92.3" y2="183.4" stroke="currentColor" stroke-width="1.8"/>
+<line x1="260.0" y1="140.0" x2="260.0" y2="96.6" stroke="currentColor" stroke-width="1.5"/>
+<line x1="260.0" y1="83.4" x2="260.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="267.7,96.6 252.3,96.6 260.0,83.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="267.7" y1="83.4" x2="252.3" y2="83.4" stroke="currentColor" stroke-width="1.8"/>
+<line x1="260.0" y1="240.0" x2="260.0" y2="196.6" stroke="currentColor" stroke-width="1.5"/>
+<line x1="260.0" y1="183.4" x2="260.0" y2="140.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="267.7,196.6 252.3,196.6 260.0,183.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="267.7" y1="183.4" x2="252.3" y2="183.4" stroke="currentColor" stroke-width="1.8"/>
+<text x="84.0" y="90.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">T<tspan baseline-shift="sub" font-size="10">1</tspan></text>
+<text x="84.0" y="190.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">D<tspan baseline-shift="sub" font-size="10">4</tspan></text>
+<text x="274.0" y="90.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">D<tspan baseline-shift="sub" font-size="10">3</tspan></text>
+<text x="274.0" y="190.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">D<tspan baseline-shift="sub" font-size="10">2</tspan></text>
+<line x1="100.0" y1="140.0" x2="164.0" y2="140.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="180" cy="140" r="16" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M 171.2 140 q 4.48 -8.8 8.8 0 t 8.8 0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="196.0" y1="140.0" x2="260.0" y2="140.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="180.0" y="112.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">V<tspan baseline-shift="sub" font-size="10">s</tspan></text>
+<text x="150.0" y="128.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<line x1="260.0" y1="40.0" x2="360.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="260.0" y1="240.0" x2="360.0" y2="240.0" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="360.0,40.0 360.0,90.0 355.0,98.3 365.0,115.0 355.0,131.7 365.0,148.3 355.0,165.0 365.0,181.7 360.0,190.0 360.0,240.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="376.0" y="140.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">R</text>
+<text x="400.0" y="60.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="400.0" y="140.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">V<tspan baseline-shift="sub" font-size="10">o</tspan></text>
+<text x="400.0" y="220.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+</svg>

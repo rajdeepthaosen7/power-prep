@@ -113,7 +113,65 @@ def pe3():
     write("pe3-full", svg(620, 310, "\n".join(o)))
 
 
-FIGS = {"pe3-full": pe3}
+def pe3_half_rl():
+    """Half-wave converter on an R-L load at alpha = 60 deg: without and with a free-wheeling diode."""
+    a, b = 1 / 3, 1.25
+    xs = rng(0, 2, 400)
+    sup = [(x, math.sin(PI * x)) for x in xs]
+    v1 = [(x, math.sin(PI * x) if a <= x <= b else 0) for x in xs]
+    v2 = [(x, math.sin(PI * x) if a <= x <= 1 else 0) for x in xs]
+    g1, X1, Y1 = cplot([(sup, "currentColor", True), (v1, BLUE, False)], xmax=2, ymin=-1.2, ymax=1.3, w=330, h=190,
+                       ox=0, oy=30, xlabel="ωt", label_origin=False, xticks=[(a, "α"), (1, "π"), (b, "β"), (2, "2π")])
+    g2, X2, Y2 = cplot([(sup, "currentColor", True), (v2, GREEN, False)], xmax=2, ymin=-1.2, ymax=1.3, w=330, h=190,
+                       ox=345, oy=30, xlabel="ωt", label_origin=False, xticks=[(a, "α"), (1, "π"), (2, "2π")])
+    o = [g1, g2,
+         ctext(165, 16, "(a) R-L load, no diode: output negative from π to β", BLUE, 12, italic=False),
+         ctext(510, 16, "(b) with a free-wheeling diode: output stops at π", GREEN, 12, italic=False),
+         ctext(337, 236, "dashed: supply vs = Vm sin ωt; solid: load voltage vo", "currentColor", 12, italic=False)]
+    write("pe3-half-rl", svg(680, 250, "\n".join(o)))
+
+
+def pe3_semi():
+    """Single-phase semi-converter at alpha = 60 deg, constant load current: output voltage and supply current."""
+    a = 1 / 3
+    xs = rng(0, 2, 400)
+    sup = [(x, math.sin(PI * x)) for x in xs]
+    vo = [(x, abs(math.sin(PI * x)) if (a <= x <= 1 or 1 + a <= x <= 2) else 0) for x in xs]
+    g1, X1, Y1 = cplot([(sup, "currentColor", True), (vo, BLUE, False)], xmax=2, ymin=-1.2, ymax=1.3, w=330, h=190,
+                       ox=0, oy=30, xlabel="ωt", label_origin=False, xticks=[(a, "α"), (1, "π"), (1 + a, "π+α"), (2, "2π")])
+    cur = [(0, 0), (a, 0), (a, 0.8), (1, 0.8), (1, 0), (1 + a, 0), (1 + a, -0.8), (2, -0.8), (2, 0)]
+    g2, X2, Y2 = cplot([(sup, "currentColor", True), (cur, RED, False)], xmax=2, ymin=-1.2, ymax=1.3, w=330, h=190,
+                       ox=345, oy=30, xlabel="ωt", label_origin=False, xticks=[(a, "α"), (1, "π"), (1 + a, "π+α"), (2, "2π")])
+    o = [g1, g2,
+         ctext(165, 16, "(a) output voltage: zero while the load free-wheels", BLUE, 12, italic=False),
+         ctext(510, 16, "(b) supply current: +Id from α to π, −Id from π+α to 2π", RED, 12, italic=False),
+         ctext(337, 236, "single-phase semi-converter, α = 60°, constant load current Id", "currentColor", 12, italic=False)]
+    write("pe3-semi", svg(680, 250, "\n".join(o)))
+
+
+def pe3_3ph():
+    """Three-phase full converter at alpha = 30 deg: the six line voltages and the output."""
+    a = 30
+    xs = [i for i in range(0, 361, 2)]
+    lines = []
+    for k in range(6):
+        ph = k * 60
+        lines.append(([(x, math.sin(math.radians(x + 60 - ph))) for x in xs], "currentColor", True))
+    def vo(x):
+        # alpha is counted from the natural commutation point (x = 0 here); each line voltage is kept 60 deg longer
+        k = math.floor((x - a) / 60)
+        return math.sin(math.radians(x - 60 * k + 60))
+    out = [(x, vo(x)) for x in xs]
+    g, X, Y = cplot(lines + [(out, BLUE, False)], xmax=360, ymin=-1.15, ymax=1.3, w=620, h=230, ox=0, oy=30,
+                    xlabel="ωt", label_origin=False, xticks=[(30, "α"), (90, "α+60°"), (150, "α+120°"), (360, "360°")],
+                    guides=[((0, 0.827), (360, 0.827))])
+    o = [g, ctext(320, 16, "3-phase full converter, α = 30°: the output (blue) is a 60° slice of a line voltage, six per cycle",
+                  "currentColor", 12, italic=False),
+         ctext(320, 280, "each slice runs from 60° + α to 120° + α of its own line voltage; dashed level: Vdc = 0.827 Vml", BLUE, 12, italic=False)]
+    write("pe3-3ph", svg(660, 295, "\n".join(o)))
+
+
+FIGS = {"pe3-full": pe3, "pe3-half-rl": pe3_half_rl, "pe3-semi": pe3_semi, "pe3-3ph": pe3_3ph}
 
 
 if __name__ == "__main__":
