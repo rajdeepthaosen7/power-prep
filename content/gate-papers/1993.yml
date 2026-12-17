@@ -5,8 +5,9 @@
 # Marks: our copy prints none for Q6; examside.com gives +1 for these questions, so each is 1 mark (fixed 11 Dec 2026, was 2).
 # Already in a chapter file, so not here: 6.6 (it was labelled GATE 1992 there; examside.com and our copy both put it in 1993,
 #   so the label was corrected).
-# Left out: 6.7, 6.15, 6.17 (more than one answer is correct: the publisher list itself gives two or three); 6.19, 6.21,
-#   6.24 (two options are true or can be argued); 6.12 (the correct value, 2.4 mΩ, is not among
+# 6.24 (two options are true) is written in Power Electronics Ch3 (questions-4.yml) as a multiple-select question.
+# Left out: 6.7, 6.15, 6.17 (more than one answer is correct: the publisher list itself gives two or three); 6.19, 6.21
+#   (two options are true or can be argued); 6.12 (the correct value, 2.4 mΩ, is not among
 #   the printed options).
 # 8085 questions are in the 8085 chapter (content/8085-microprocessor), so not here: 6.9.
 # Also written in chapter files (from APSC papers or another GATE item), so removed here as repeats: 6.14.

@@ -564,8 +564,10 @@ sections:
     - pe2-three-phase
   - text: Voltage and Current commutated Thyristor based converters
     topics:
-    - controlled-rectifiers-output-v-pf-overlap-18
-    - dual-converter-four-quadrant-20
+    - pe3-half-wave
+    - pe3-single-phase
+    - pe3-three-phase
+    - pe3-converters
     - pe4-commutation
     - drives-converter-fed-dc-motor-135
     - drives-motor-load-dynamics-132
@@ -575,10 +577,11 @@ sections:
     - static-var-compensation-tcr-tsc-22
   - text: Magnitude and Phase of line current harmonics for uncontrolled and thyristor based converters
     topics:
-    - harmonics-input-power-factor-234
+    - pe3-input-pf
+    - pe2-three-phase
   - text: Power factor and Distortion Factor of AC to DC converters
     topics:
-    - input-power-factor-with-harmonics-distortion-factor-339
+    - pe3-input-pf
     - pe2-single-phase
   - text: Single-phase and three-phase voltage and current source inverters, sinusoidal pulse width modulation
     topics:

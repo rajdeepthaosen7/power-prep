@@ -802,7 +802,7 @@ questions:
     type: NAT
     nat: {min: 5.9, max: 6.1}
     difficulty: 3
-    topic: controlled-rectifiers-output-v-pf-overlap-18
+    topic: pe3-single-phase
     stem: |
       A full-bridge converter supplying an RLE load is shown in figure. The firing angle of the bridge converter is 120°. The supply
       voltage $v_m(t) = 200\pi\sin(100\pi t)$ V, R = 20 Ω, E = 800 V. The inductor L is large enough to make the output current I$_L$ a
@@ -815,7 +815,8 @@ questions:
       - {label: C, md: "24"}
       - {label: D, md: "3.5"}
     solution: |
-      **Idea used:** above $90°$ the bridge works as an **inverter**: its average output voltage turns negative, and the battery
+      **Idea used:** see *Single-phase full and semi converters → Rectifier and inverter mode*, Worked example 3, which is this question.
+      Above $90°$ the bridge works as an **inverter**: its average output voltage turns negative, and the battery
       (connected the other way round) drives current and pushes power back to the ac side.
 
       1. Average output: $V_o = \dfrac{2V_m}{\pi}\cos\alpha = \dfrac{2 \times 200\pi}{\pi}\cos 120° = 400 \times (-0.5) = -200$ V.

@@ -7,7 +7,8 @@
 # Already in chapter files, so not here: 1.1, 1.2, 1.3, 1.5, 1.6, 1.11, 1.12, 1.14, 1.15, 1.16, 1.17, 1.18, 2.17.
 # Left out: 1.10 (the angle symbols are garbled in our copy); 1.25 (mathematics: it is in the GATE maths book, Engineering Maths Ch1); 2.6 (C
 #   printed as "100 mF", which gives an odd Q; likely 100 μF, cannot check); 2.21 (a "figure 8" gives 500 Hz upright and
-#   2 kHz on its side, and the paper shows no drawing); 2.25 and 3.5 (power electronics: left for the PE chapters);
+#   2 kHz on its side, and the paper shows no drawing); 2.25 (power electronics: left for the PE chapters);
+#   3.5 is written in Power Electronics Ch3 (questions-2.yml);
 #   3.2 (matching with drawings that are muddled in our copy); 3.4 (two items can be argued for "Anderson bridge").
 # 2.12 and 2.20 are written from the standard wording, with a note on each (our copy is garbled there).
 # 8085 questions are in the 8085 chapter (content/8085-microprocessor), so not here: 1.20 (as a second source of APGCL 2023 Q84).

@@ -1,0 +1,182 @@
+# Power Electronics Chapter 3 PYQs, part 1: phase control, half-wave converter, free-wheeling diode.
+# Exam questions keep their original wording. "status": OFFICIAL_KEY | TWO_SOURCES | UNVERIFIED (solved by us).
+
+- key: aegcl-2023-73
+  topic: pe3-half-wave
+  sources: [{code: AEGCL-2023, q: "73", marks: 1.5, primary: true}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    An SCR is used for converting a.c. to d.c. (single-phase half-wave). The anode supply is 230 V, 50 Hz and the firing angle is adjusted to 60°. The d.c. output voltage is
+  options:
+    - {label: A, md: "230 V"}
+    - {label: B, md: "162.6 V"}
+    - {label: C, md: "78 V", correct: true}
+    - {label: D, md: "115 V"}
+  solution: |
+    **Idea used:** see *Phase control, half-wave converter, free-wheeling diode → Average output voltage*, Worked example 1, which is this question.
+
+    1. $V_m = \sqrt2\times230 = 325.3$ V.
+    2. $V_{dc} = \dfrac{V_m}{2\pi}(1 + \cos60°) = 51.8\times1.5 = 77.7$ V.
+
+    **Trap:** the full-wave formula $V_m/\pi$ doubles it.
+
+    **Answer: (C) 78 V.** *(AEGCL 2023 key.)*
+
+- key: eiped-2024-65
+  topic: pe3-half-wave
+  sources: [{code: EIPED-2024, q: "65", marks: 1, primary: true}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    A 1-ϕ half-wave rectifier is used to supply to a load of impedance 8 Ω from 220 V, 50 Hz AC supply at a firing angle of 60°. The effective value of voltage is
+  options:
+    - {label: A, md: "160 V"}
+    - {label: B, md: "172 V"}
+    - {label: C, md: "140 V", correct: true}
+    - {label: D, md: "120 V"}
+  solution: |
+    **Idea used:** see *Phase control, half-wave converter, free-wheeling diode → rms output voltage*, Worked example 2, which is this question.
+
+    1. $V_m = 311.1$ V, so $\dfrac{V_m}{2\sqrt\pi} = 87.8$ V.
+    2. Bracket: $(\pi - \tfrac{\pi}{3}) + \tfrac12\sin120° = 2.094 + 0.433 = 2.527$.
+    3. $V_{rms} = 87.8\times\sqrt{2.527} = 87.8\times1.590 = 139.6$ V.
+
+    **Trap:** the 8 Ω is not needed for the voltage.
+
+    **Answer: (C) 140 V.** *(Our solution.)*
+
+- key: aephe-2024-50
+  topic: pe3-half-wave
+  sources: [{code: AEPHE-2024, q: "50", marks: 1, primary: true}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    In a thyristor converter, a free-wheeling diode is used to
+  options:
+    - {label: A, md: "add to the conduction current of the thyristor"}
+    - {label: B, md: "oppose the thyristor conduction"}
+    - {label: C, md: "conduct the load current during the OFF period of the thyristors", correct: true}
+    - {label: D, md: "turn on the thyristors"}
+  solution: |
+    **Idea used:** see *Phase control, half-wave converter, free-wheeling diode → Free-wheeling diode*, Worked example 3, which is this question.
+
+    1. While the thyristors conduct, the load voltage is positive and the diode is reverse biased.
+    2. When they are off, the load inductance keeps the current going, and the diode gives it a path.
+
+    **Answer: (C).** *(Our solution.)* It also lets the thyristors turn off and improves the input power factor.
+
+- key: gate-2014-s1-53
+  topic: pe3-half-wave
+  sources: [{code: GATE-2014, q: S1-Q53, marks: 2, primary: true}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    The figure shows the circuit diagram of a rectifier. The load consists of a resistance 10 Ω and an inductance 0.05 H connected in series. Assuming ideal thyristor and ideal diode, the thyristor firing angle (in degree) needed to obtain an average load voltage of 70 V is ______
+
+    ![A source 325 sin(314t) V (+ at the top) feeds the load through a thyristor in the top wire. A diode is connected across the load with its cathode at the + end (a free-wheeling diode).](fig:q-gate2014-s1-53)
+  nat: {min: 69, max: 70}
+  options:
+    - {label: A, md: "69.3", correct: true}
+    - {label: B, md: "45.0"}
+    - {label: C, md: "90.0"}
+    - {label: D, md: "110.7"}
+  solution: |
+    **Idea used:** see *Phase control, half-wave converter, free-wheeling diode → Free-wheeling diode*, Worked example 4, which is this question.
+
+    1. The diode across the load stops the output from going negative: $V_o = \dfrac{V_m}{2\pi}(1 + \cos\alpha)$.
+    2. $70 = \dfrac{325}{2\pi}(1 + \cos\alpha) = 51.73(1 + \cos\alpha)$, so $\cos\alpha = 0.353$.
+    3. $\alpha = 69.3°$.
+
+    **Trap:** the 10 Ω and 0.05 H are not needed.
+
+    **Answer: 69.3.** *(Official GATE 2014 key: 69 to 70.)*
+
+- key: gate-2017-s2-16
+  topic: pe3-half-wave
+  sources: [{code: GATE-2017_2, q: "16", marks: 1, primary: true}]
+  type: NAT
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The figure shows a controlled rectifier supplied from a 230 V, 50 Hz, 1-phase voltage source and a 10:1 ideal transformer, feeding a resistive load R. Assume that all devices are ideal. The firing angles of the thyristors T1 and T2 are 90° and 270° respectively. The RMS value of the current through diode D3 in amperes is
+
+    ![A 230 V, 50 Hz source feeds a 10:1 transformer. Its secondary feeds a bridge of thyristors T1, T2 on top and diodes D1, D2 below. Diode D3 (current iD3 upward) and the resistor R are both across the bridge output.](fig:q-gate2017s2-16)
+  nat: {min: 0, max: 0}
+  options:
+    - {label: A, md: "0", correct: true}
+    - {label: B, md: "1.15"}
+    - {label: C, md: "2.30"}
+    - {label: D, md: "3.25"}
+  solution: |
+    **Idea used:** see *Phase control, half-wave converter, free-wheeling diode → A diode across a purely resistive load*, Worked example 5, which is this question.
+
+    1. With a pure R load, the load current is $v_o/R$; it reaches zero together with the voltage.
+    2. Nothing keeps a current flowing, so D3 never conducts.
+
+    **Trap:** working out a free-wheeling current as if the load were inductive.
+
+    **Answer: 0.** *(Our solution.)*
+
+- key: gate-2018-3
+  topic: pe3-half-wave
+  sources: [{code: GATE-2018, q: "3", marks: 1, primary: true}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    A single phase fully controlled rectifier is supplying a load with an anti-parallel diode as shown in the figure. All switches and diodes are ideal. Which one of the following is true for instantaneous load voltage and current?
+
+    ![A single-phase bridge of four thyristors fed from an ac source; a diode is connected across the bridge output, anti-parallel to the load; load current io flows down through the load, load voltage vo with + at the top.](fig:q-gate2018-03)
+  options:
+    - {label: A, md: "$v_o \\ge 0$ & $i_o < 0$"}
+    - {label: B, md: "$v_o < 0$ & $i_o < 0$"}
+    - {label: C, md: "$v_o \\ge 0$ & $i_o \\ge 0$", correct: true}
+    - {label: D, md: "$v_o < 0$ & $i_o \\ge 0$"}
+  solution: |
+    **Idea used:** see *Phase control, half-wave converter, free-wheeling diode → A diode across a full converter's load*, Worked example 6, which is this question.
+
+    1. The diode turns on whenever $v_o$ tries to go negative, so $v_o \ge 0$.
+    2. Thyristors pass current only one way, so $i_o \ge 0$.
+
+    **Trap:** without the diode a full converter can give $v_o < 0$ with $i_o > 0$ (option D).
+
+    **Answer: (C).** *(Official GATE 2018 key.)*
+
+- key: gate-1992-2-12
+  topic: pe3-half-wave
+  sources: [{code: GATE-1992, q: "2.12", marks: 1, primary: true}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    In the circuit shown in Figure, L is large and the average value of 'i' is 100 A. The thyristor is gated in the ________ half cycle of 'e' at a delay angle α equal to ________.
+
+    ![A source e(t) = √2·200 sin 314t (+ at the top) feeds, through a thyristor in the top wire, a load branch of a 0.2 Ω resistor, a large inductor L and a 20 V battery (+ at the top) in series; current i flows into the load. A free-wheeling diode is connected across the load branch.](fig:q-gate1992-2-12)
+  options:
+    - {label: A, md: "positive, 96.4°", correct: true}
+    - {label: B, md: "negative, 96.4°"}
+    - {label: C, md: "positive, 83.6°"}
+    - {label: D, md: "positive, 66.4°"}
+  solution: |
+    **Idea used:** see *Phase control, half-wave converter, free-wheeling diode → Battery charging with a thyristor*, Worked example 7, which is this question.
+
+    1. The inductor has no average voltage, so the average load voltage is $E + IR = 20 + 100\times0.2 = 40$ V.
+    2. With the free-wheeling diode the output is $\dfrac{V_m}{2\pi}(1 + \cos\alpha)$, $V_m = 282.8$ V: $45.0(1 + \cos\alpha) = 40$.
+    3. $\cos\alpha = -0.111$, so $\alpha = 96.4°$.
+    4. The thyristor conducts only with its anode positive: the **positive** half cycle.
+
+    **Note:** this is a fill-in-the-blank question in the paper; we have written our own four options. The resistor's value is blurred in our copy; we read it as 0.2 Ω.
+
+    **Answer: (A) positive half cycle, 96.4°.** *(Our solution.)*

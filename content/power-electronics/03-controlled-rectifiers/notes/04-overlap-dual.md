@@ -1,99 +1,210 @@
-## Source inductance: current cannot switch instantly
+So far we assumed that when a new SCR is fired, it takes the whole load current from the old one in an instant. A real supply has **inductance** (transformer leakage, cables), and current through an inductance cannot jump. So the hand-over takes a short time, the **overlap**, and the output loses a little voltage. This note also covers what power a converter takes from the ac side, and the **dual converter**, two full converters back to back that let a dc motor run in all four quadrants.
 
-So far we assumed the supply is ideal. A real supply (transformer, line) has **inductance** $L_s$. When the next thyristor is fired, the current $I_d$ must move from the outgoing thyristor to the incoming one. Through an inductance, current cannot jump, so this takes a short time.
+## Source inductance and overlap
 
 ```definition
-- **Commutation overlap**: the interval during which **both** the outgoing and the incoming thyristors conduct together.
-- **Overlap angle $\mu$**: its length in electrical degrees.
+- **Commutation:** the hand-over of the load current from the outgoing SCR to the incoming one.
+- **Overlap angle $\mu$:** the angle the hand-over takes. During it, the outgoing and incoming SCRs **both** conduct.
+- **Source inductance $L_s$:** the inductance in series with each supply line.
 ```
 
-### What the output does during overlap
+What happens during the overlap:
 
-During overlap the two conducting devices connect two supply voltages together through their inductances. The output takes the **average of the two**:
+- **Single-phase bridge:** for $\mu$ degrees all four SCRs conduct. The bridge output is short-circuited, so $v_o = 0$. The supply drives its full voltage across $L_s$ and the supply current swings from $-I_d$ to $+I_d$.
+- **Three-phase bridge:** two phases conduct together through their source inductances. The output terminal sits half way between them: at the **average of the two conducting phase voltages**.
 
-- In a **single-phase bridge**, the two "phases" are $+v_s$ and $-v_s$; their average is **zero**, so the output is **0** during overlap (the bridge shorts the supply for a moment).
-- In a **3-phase full converter** (or half-wave), the output during overlap equals the **average of the two phase voltages** that are commutating.
+### Overlap in a single-phase full converter
+<!-- exam: gate -->
 
-Either way, a piece of output voltage is lost every commutation, so the average DC voltage **falls**:
+During the overlap the supply voltage sits wholly across $L_s$:
+
+$$L_s\frac{di_s}{dt} = V_m\sin\omega t \quad\Rightarrow\quad \omega L_s\,di_s = V_m\sin\theta\,d\theta$$
+
+The supply current changes by $2I_d$ (from $-I_d$ to $+I_d$) while $\theta$ goes from $\alpha$ to $\alpha + \mu$:
+
+$$\omega L_s(2I_d) = \int_\alpha^{\alpha+\mu}V_m\sin\theta\,d\theta = V_m\big[\cos\alpha - \cos(\alpha + \mu)\big]$$
+
+The output was zero during that time, instead of following the sine. The lost area per half cycle is exactly this integral, $2\omega L_sI_d$. Averaged over $\pi$:
 
 ```formula
-$$\text{1-phase full: } V_{dc} = \frac{2V_m}{\pi}\cos\alpha - \frac{2\omega L_s}{\pi}I_d = \frac{V_m}{\pi}[\cos\alpha + \cos(\alpha+\mu)]$$
-$$\text{3-phase full: } V_{dc} = \frac{3V_{mL}}{\pi}\cos\alpha - \frac{3\omega L_s}{\pi}I_d$$
+$$\cos\alpha - \cos(\alpha + \mu) = \frac{2\omega L_sI_d}{V_m}$$
+$$V_{dc} = \frac{2V_m}{\pi}\cos\alpha - \frac{2\omega L_s}{\pi}I_d = \frac{V_m}{\pi}\big[\cos\alpha + \cos(\alpha + \mu)\big]$$
+The drop $\dfrac{2\omega L_s}{\pi}I_d = 4fL_sI_d$ acts like a resistance $4fL_s$ in series with the output, but it uses no power.
 ```
 
-```remember
-- The drop $\dfrac{p\,\omega L_s}{2\pi}I_d$ (with $p$ = pulse number) behaves like a **resistance** in series with the output, but it dissipates **no** power.
-- Overlap grows with load current and with $L_s$; it shrinks when $\alpha$ is near 90°.
-- The input current now rises and falls with sloping edges; its fundamental lags the voltage by about $\alpha + \mu/2$.
-```
+### Overlap in a three-phase bridge
+
+Here each commutation moves $I_d$ (not $2I_d$) from one line to another, and the loop contains two source inductances driven by a line voltage. The same steps give:
 
 ```formula
-$$\text{Displacement factor (with overlap)} \approx \cos\left(\alpha + \frac{\mu}{2}\right)$$
+$$\cos\alpha - \cos(\alpha + \mu) = \frac{2\omega L_sI_d}{V_{ml}}, \qquad V_{dc} = \frac{3V_{ml}}{\pi}\cos\alpha - \frac{3\omega L_s}{\pi}I_d = \frac{3V_{ml}}{2\pi}\big[\cos\alpha + \cos(\alpha + \mu)\big]$$
+Drop $= \dfrac{3\omega L_s}{\pi}I_d = 6fL_sI_d$.
 ```
 
-```example Displacement factor with overlap
+### Solving for the overlap angle
+
+A numerical question usually gives the load (say a resistance $R$ with a large inductor) and asks for $\mu$. Do it in two steps: first the current from the dc loop, then $\mu$ from the commutation equation.
+
+```example Worked example 1: overlap angle of a single-phase bridge
 :::given
-Single-phase full bridge; $\alpha = 25^\circ$, $\mu = 10^\circ$.
+Single-phase full thyristor bridge, 230 V, 50 Hz; load 10 Ω with a very large inductance; cable inductance 2.28 mH (no resistance); $\alpha = 45°$.
 :::find
-Displacement factor.
+Overlap angle $\mu$.
+:::step dc loop: $\dfrac{2V_m}{\pi}\cos\alpha - \dfrac{2\omega L_s}{\pi}I_d = I_dR$
+$207.1\times0.7071 = 146.4$ V; $\dfrac{2\omega L_s}{\pi} = \dfrac{2\times314.16\times0.00228}{\pi} = 0.456$ Ω
+:::step Current
+$I_d = \dfrac{146.4}{10 + 0.456} = 14.0$ A
+:::step Commutation equation
+$\cos(45° + \mu) = 0.7071 - \dfrac{2\times0.7163\times14.0}{325.3} = 0.7071 - 0.0617 = 0.6454$
+:::step Angle
+$45° + \mu = 49.80°$
+:::answer
+**$\mu \approx 4.80°$.**
+```
+
+### Displacement factor with overlap
+
+The supply current is no longer a sharp square wave: it rises during the overlap. Its fundamental lags the voltage by about the middle of the rise, so
+
+```formula
+$$\text{Displacement factor} = \cos\phi_1 \approx \cos\left(\alpha + \frac{\mu}{2}\right)$$
+Overlap makes the input power factor a little **worse**.
+```
+
+```example Worked example 2: displacement factor with overlap
+:::given
+Single-phase full thyristor bridge; $\alpha = 25°$, $\mu = 10°$, constant 20 A dc.
+:::find
+Fundamental power factor (displacement factor) at the ac mains.
 :::step $\alpha + \mu/2$
-$25 + 5 = 30^\circ$
+$25° + 5° = 30°$
 :::step Cosine
-$\cos30^\circ = 0.866$
+$\cos30° = 0.866$
 :::answer
-0.866. ($\cos25^\circ = 0.906$ would ignore the overlap.)
+**0.866.** $\cos25° = 0.906$ ignores the overlap.
 ```
 
-```example Output voltage with overlap
+### Output voltage during overlap
+
+```example Worked example 3: output of a 3-phase full converter during overlap
 :::given
-1-phase full bridge: $V_m = 325$ V, $\alpha = 30^\circ$, $\mu = 30^\circ$.
+3-phase full converter; overlap in progress.
 :::find
-$V_{dc}$.
-:::step $\cos30^\circ + \cos60^\circ$
-$0.866 + 0.5 = 1.366$
-:::step $V_m/\pi$
-$325/3.1416 = 103.5$ V
-:::step Multiply
-$103.5\times1.366 = 141.4$ V
+Output voltage during the overlap.
+:::step Two phases conduct together through equal source inductances
+the common terminal sits half way between them
 :::answer
-141 V (without overlap it would be $207\times0.866 = 179$ V).
+**The average of the two conducting phase voltages.** (In a single-phase bridge, where both supply terminals are shorted together, it is zero.)
 ```
 
-## The dual converter
+## Real and reactive power of a converter
+<!-- exam: gate -->
 
-A single full converter gives two quadrants: voltage either sign, current one direction only. A DC motor that must run and brake in **both directions** needs **four** quadrants.
+Think of the converter as a load on the ac mains.
 
-```definition
-A **dual converter** is two full converters connected **back to back** (anti-parallel) across the same DC load. Converter 1 carries positive load current; converter 2 carries negative load current. Together they give **four-quadrant** operation.
-```
-
-Their firing angles are kept so that their **average** voltages are equal and opposite (one rectifying, one inverting):
-
-```formula
-$$\alpha_1 + \alpha_2 = 180^\circ$$
-```
-
-### Circulating current
-
-Even when the average voltages match, the **instantaneous** voltages of the two converters are not equal at every instant. The difference drives a **circulating current** round the loop formed by the two converters (not through the load).
+- **Real power** is $P = V_{dc}I_d$. It is positive for $\alpha < 90°$ (rectifier: the converter **takes** power) and negative for $\alpha > 90°$ (inverter: the converter **gives** power to the ac side).
+- **Reactive power.** The fundamental of the supply current lags the voltage by $\alpha$, whatever $\alpha$ is. A current that lags means the converter **draws** reactive power, $Q = V_sI_1\sin\alpha$. For $0 < \alpha < 180°$, $\sin\alpha > 0$: the converter **always draws** reactive power, in both modes.
 
 ```remember
-- In the **circulating-current mode**, both converters are kept on and a **reactor (inductor)** is put between them to limit the circulating current. Advantage: the load current can reverse **smoothly and quickly**, because both converters are always ready. Disadvantage: the reactor is bulky and costly, and the circulating current adds losses.
-- In the **circulating-current-free mode**, only one converter is fired at a time. No reactor, but a small **dead time** is needed when changing over.
+| Mode | Real power | Reactive power |
+|---|---|---|
+| Rectifier ($\alpha < 90°$) | drawn from the ac side | drawn |
+| Inverter ($\alpha > 90°$) | delivered to the ac side | still drawn |
+A line-commutated converter can never deliver reactive power. That is why HVDC stations need large capacitor banks.
+```
+
+```example Worked example 4: inverter mode, P and Q
+:::given
+A line-commutated converter working in inverter mode.
+:::find
+Which way do real and reactive power flow?
+:::step Real power
+$\alpha > 90°$: $V_{dc}I_d < 0$, so it **delivers** real power to the ac supply
+:::step Reactive power
+the current still lags by $\alpha$: it **draws** reactive power
+:::answer
+**It delivers real power to the ac supply and draws reactive power from it.** "Delivers both" is the classic slip.
+```
+
+## Dual converter
+<!-- exam: gate -->
+
+A full converter gives current only one way. To reverse a dc motor (or brake it while running backwards), the armature current must reverse too. A **dual converter** is two full converters connected back to back (anti-parallel) across the load:
+
+- Converter 1 supplies positive current (forward motoring, or forward braking when it inverts).
+- Converter 2 supplies negative current.
+- Together they cover all **four quadrants** of the $V$-$I$ plane.
+
+Both converters must give the **same** average voltage at the load. Converter 2 is connected the other way round, so its own output must be the negative of converter 1's:
+
+$$V_{d0}\cos\alpha_1 = -V_{d0}\cos\alpha_2 \quad\Rightarrow\quad \cos\alpha_2 = -\cos\alpha_1 = \cos(180° - \alpha_1)$$
+
+```formula
+$$\alpha_1 + \alpha_2 = 180°$$
+When converter 1 rectifies ($\alpha_1 < 90°$), converter 2 inverts ($\alpha_2 > 90°$), and the other way round.
+```
+
+### Circulating and non-circulating modes
+
+The **average** voltages match, but the **instantaneous** voltages of the two converters do not. Their difference drives a current round the loop formed by the two converters: the **circulating current**.
+
+```remember
+- **Circulating-current mode:** both converters are fired all the time; a **reactor** between them limits (does not stop) the circulating current. Either converter is always ready, so the load current reverses **smoothly and at once**: fast response. Cost: the reactor, and extra losses.
+- **Non-circulating mode:** only one converter is fired at a time. Before the other is started, the current must reach zero and a short **dead time** is allowed. No reactor is needed, but the reversal is slower.
+```
+
+```example Worked example 5: what the circulating current gives
+:::given
+A dual converter working with circulating current.
+:::find
+Its effect on current reversal.
+:::step Both converters conduct all the time
+no waiting for the current to die out
+:::answer
+**It allows smooth reversal of load current with improved speed of response.** The reactor limits the circulating current; it does not stop it.
+```
+
+```example Worked example 6: firing angles of a dual converter for a motor
+:::given
+220 V, 1400 rpm, 40 A separately excited dc motor, $R_a = 0.4$ Ω; single-phase circulating-current dual converter on 220 V ac. Motoring at 50 % rated torque and 1000 rpm.
+:::find
+Firing angles of the two converters.
+:::step Back emf at rated speed
+$E = 220 - 40\times0.4 = 204$ V
+:::step At 1000 rpm (same field)
+$E = 204\times\dfrac{1000}{1400} = 145.7$ V
+:::step Half torque means half current
+$I_a = 20$ A; $V = 145.7 + 20\times0.4 = 153.7$ V
+:::step Converter 1
+$0.9\times220\cos\alpha_1 = 198\cos\alpha_1 = 153.7$, so $\cos\alpha_1 = 0.776$ and $\alpha_1 = 39.1°$
+:::step Converter 2
+$\alpha_2 = 180° - 39.1° = 140.9°$
+:::answer
+**About 39° and 141°.**
+```
+
+```watchout
+- Overlap lowers $V_{dc}$ and lowers the displacement factor ($\cos(\alpha + \mu/2)$).
+- Single-phase overlap equation has $2\omega L_sI_d$ on the right with $V_m$; three-phase has $2\omega L_sI_d$ with $V_{ml}$, but the voltage drop is $3\omega L_sI_d/\pi$.
+- Dual converter: $\alpha_1 + \alpha_2 = 180°$, not $90°$.
 ```
 
 ## How the exam asks it
 
+### What APSC asks
+<!-- exam: apsc -->
+
 ```remember
-- Overlap: both thyristors conduct; output = average of the commutating voltages (zero in a 1-ph bridge).
-- $V_{dc}$ falls by $\frac{p\omega L_s}{2\pi}I_d$; displacement factor ≈ $\cos(\alpha + \mu/2)$.
-- Dual converter: two full converters back to back; four quadrants; $\alpha_1 + \alpha_2 = 180^\circ$.
-- Circulating current: limited by a reactor; allows smooth current reversal.
+- Output during overlap: single-phase 0; three-phase the average of the two conducting phases.
+- Dual converter: $\alpha_1 + \alpha_2 = 180°$; circulating mode gives fast, smooth reversal.
+- A line-commutated converter always draws reactive power.
 ```
 
-```watchout
-- During overlap in a 3-phase converter the output is **not** zero; it is the average of the two conducting phases.
-- The circulating current flows between the converters, not through the load.
-```
+### What GATE asks
+<!-- exam: gate -->
 
-**Typical GATE-style question:** Source inductance in a controlled rectifier (A) raises the average output (B) lowers the average output because of overlap (C) has no effect (D) makes α larger than 180°. Answer: (B)
+```remember
+- $\cos\alpha - \cos(\alpha + \mu) = \dfrac{2\omega L_sI_d}{V_m}$ (single-phase); $V_{dc} = \dfrac{2V_m}{\pi}\cos\alpha - 4fL_sI_d$.
+- Displacement factor $\approx \cos(\alpha + \mu/2)$.
+- Dual converter with a motor: find $E$ and $I_a$ first, then $\alpha_1$; $\alpha_2 = 180° - \alpha_1$.
+```
