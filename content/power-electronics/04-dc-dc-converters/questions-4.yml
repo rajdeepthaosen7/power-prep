@@ -1,0 +1,54 @@
+# Power Electronics Chapter 4 PYQs, part 4: chopper classes (quadrants).
+# Exam questions keep their original wording. "status": OFFICIAL_KEY | TWO_SOURCES | UNVERIFIED (solved by us).
+
+- key: jmapgcl-2023-84
+  topic: pe4-quadrants
+  sources: [{code: JMAPGCL-2023, q: "84"}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    In which of the following choppers, do the voltage and current remain negative?
+  options:
+    - {label: A, md: "Type A"}
+    - {label: B, md: "Type E", correct: true}
+    - {label: C, md: "Type C"}
+    - {label: D, md: "Type D"}
+  solution: |
+    **Idea used:** see *Chopper classes (quadrants) → The five chopper classes*, Worked example 1, which is this question.
+
+    1. Both negative is the third quadrant.
+    2. Type A works in quadrant 1, type B in 2, type C in 1 and 2, type D in 1 and 4. Only type E (four quadrants) reaches quadrant 3.
+
+    **Trap:** type D gives negative voltage, but its current stays positive.
+
+    **Answer: (B) Type E.** *(Our solution.)*
+
+- key: gate-2023-23
+  topic: pe4-quadrants
+  sources: [{code: GATE-2023, q: "23", marks: 1, primary: true}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    The chopper circuit shown in figure (i) feeds power to a 5 A DC constant current source. The switching frequency of the chopper is 100 kHz. All the components can be assumed to be ideal. The gate signals of switches $S_1$ and $S_2$ are shown in figure (ii). Average voltage across the 5 A current source is
+
+    ![Figure (i): a 20 V source feeds a leg of two switches: S1 (with anti-parallel diode D1) from the + rail to the middle point, and S2 (with anti-parallel diode D2) from the middle point to the − rail. The 5 A source is connected from the middle point to the − rail, its current flowing out of the middle point. Figure (ii): in each 10 μs period, S1 is gated on from 0 to 3 μs and S2 from 5 to 8 μs.](fig:q-gate2023-23)
+  options:
+    - {label: A, md: "10 V"}
+    - {label: B, md: "6 V", correct: true}
+    - {label: C, md: "12 V"}
+    - {label: D, md: "20 V"}
+  solution: |
+    **Idea used:** see *Chopper classes (quadrants) → Reading a two-switch leg*, Worked example 2, which is this question.
+
+    1. The 5 A must leave the middle point, so only $S_1$ (from the + rail) or $D_2$ (from the − rail, upward) can carry it. $S_2$ would carry current the other way, so it never conducts.
+    2. 0 to 3 µs: $S_1$ on, the source sees 20 V.
+    3. 3 to 10 µs: the current freewheels through $D_2$, the source sees 0 V.
+    4. Average $= 20 \times 3/10 = 6$ V.
+
+    **Trap:** counting the $S_2$ pulse; a gated switch that the current cannot use carries nothing.
+
+    **Answer: (B) 6 V.** *(Our solution.)*

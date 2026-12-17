@@ -318,7 +318,7 @@ questions:
     marks: 1
     type: MCQ
     difficulty: 2
-    topic: pe4-buck-boost
+    topic: pe4-buck
     status: REVIEWED
     stem: |
       A chopper operating at a fixed frequency is feeding an R-L load. As the duty ratio of the chopper is increased from

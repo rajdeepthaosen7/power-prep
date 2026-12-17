@@ -1366,7 +1366,7 @@ questions:
     marks: 2
     type: MCQ
     difficulty: 1
-    topic: pe4-buck-boost
+    topic: pe4-buck
     status: REVIEWED
     stem: |
       The figure shows a chopper operating from a 100 V dc input. The duty ratio of the main switch S is 0.8. The load is

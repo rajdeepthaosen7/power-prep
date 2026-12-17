@@ -1128,7 +1128,7 @@ questions:
     marks: 2
     type: MCQ
     difficulty: 1
-    topic: pe4-buck-boost
+    topic: pe4-buck
     status: REVIEWED
     stem: |
       A chopper charges a 12 V battery through L = 20 mH; the charging current is 5 A. The chopper output is 60 V for 200 μs

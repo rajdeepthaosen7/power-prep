@@ -344,7 +344,7 @@ questions:
     type: NAT
     nat: {min: 0.39, max: 0.41}
     difficulty: 1
-    topic: dc-dc-choppers-buck-boost-19
+    topic: pe4-buck
     stem: |
       A buck converter, as shown in Figure (a) below, is working in steady state. The output voltage and the inductor current can be
       assumed to be ripple free. Figure (b) shows the inductor voltage $v_L$ during a complete switching interval. Assuming all devices

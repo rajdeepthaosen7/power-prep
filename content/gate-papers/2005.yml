@@ -1195,7 +1195,7 @@ questions:
     marks: 2
     type: MCQ
     difficulty: 2
-    topic: pe4-buck-boost
+    topic: pe4-buck
     status: REVIEWED
     stem: |
       A step-down chopper from 100 V is switched at 1 kHz with a duty ratio D = 0.5. The load is 200 mH in series with

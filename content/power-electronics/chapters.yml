@@ -57,12 +57,16 @@ chapters:
   - slug: dc-dc-converters
     dir: 04-dc-dc-converters
     topics:
-      - {slug: pe4-buck-boost, name: "Buck, boost and buck-boost choppers", note: 01-buck-boost.md}
-      - {slug: pe4-commutation, name: "Chopper loads and thyristor commutation", note: 02-current-commutation.md}
+      - {slug: pe4-buck, name: "Chopper basics and the step-down (buck) chopper", note: 01-buck.md}
+      - {slug: pe4-boost, name: "Step-up (boost) chopper", note: 02-boost.md}
+      - {slug: pe4-buck-boost, name: "Buck-boost converter", note: 03-buck-boost.md}
+      - {slug: pe4-quadrants, name: "Chopper classes (quadrants)", note: 04-quadrants.md}
+      - {slug: pe4-commutation, name: "Thyristor choppers and their commutation", note: 05-thyristor-choppers.md}
     name: DC-DC converters (choppers)
     sort: 4
-    description: Buck, boost and buck-boost converters, chopper classes, thyristor choppers and their commutation.
-    legacy_topics: [dc-dc-choppers-buck-boost-19]
+    description: Buck, boost and buck-boost converters, ripple and the boundary of continuous conduction, chopper classes, thyristor choppers and their commutation.
+    # this earlier topic is fully replaced by the topics above; its questions are re-tagged by the content files
+    retire_legacy_topics: [dc-dc-choppers-buck-boost-19]
 
   - slug: inverters
     dir: 05-inverters
@@ -93,10 +97,3 @@ chapters:
     sort: 7
     description: Motor-load dynamics and stability, converter-fed dc drives, induction motor drives.
     legacy_topics: [drives-motor-load-dynamics-132, drives-converter-fed-dc-motor-135]
-
-# one-off re-tagging of questions left in the retired topics
-fixes:
-  # thyristor choppers with forced commutation: taught with the choppers
-  - {source: GATE-2007, q: "60", topic: dc-dc-choppers-buck-boost-19}
-  - {source: GATE-2009, q: "45", topic: dc-dc-choppers-buck-boost-19}
-  - {source: GATE-2024, q: "35", topic: dc-dc-choppers-buck-boost-19}

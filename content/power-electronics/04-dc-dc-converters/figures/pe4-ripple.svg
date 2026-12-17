@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" viewBox="0 0 940 250">
+<line x1="50.0" y1="174.0" x2="290.5" y2="174.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="292.5,174.0 286.5,171.0 286.5,177.0" fill="currentColor"/>
+<line x1="50.0" y1="178.0" x2="50.0" y2="38.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="50.0,36.0 47.0,42.0 53.0,42.0" fill="currentColor"/>
+<text x="298.5" y="174.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<line x1="93.1" y1="171.0" x2="93.1" y2="177.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="93.1" y="187.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">DT</text>
+<line x1="157.9" y1="171.0" x2="157.9" y2="177.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="157.9" y="187.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">T</text>
+<polyline points="50.0,104.0 93.1,62.0 157.9,104.0 201.0,62.0 265.7,104.0" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="160.0" y="20.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">continuous (CCM)</text>
+<line x1="50.0" y1="83.0" x2="265.7" y2="83.0" stroke="currentColor" stroke-width="1.2" stroke-dasharray="5 4"/>
+<line x1="360.0" y1="174.0" x2="600.5" y2="174.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="602.5,174.0 596.5,171.0 596.5,177.0" fill="currentColor"/>
+<line x1="360.0" y1="178.0" x2="360.0" y2="38.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="360.0,36.0 357.0,42.0 363.0,42.0" fill="currentColor"/>
+<text x="608.5" y="174.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<line x1="403.1" y1="171.0" x2="403.1" y2="177.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="403.1" y="187.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">DT</text>
+<line x1="467.9" y1="171.0" x2="467.9" y2="177.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="467.9" y="187.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">T</text>
+<polyline points="360.0,174.0 403.1,132.0 467.9,174.0 511.0,132.0 575.7,174.0" fill="none" stroke="#d9822b" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="470.0" y="20.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">boundary: Io = ΔI / 2</text>
+<line x1="360.0" y1="153.0" x2="575.7" y2="153.0" stroke="currentColor" stroke-width="1.2" stroke-dasharray="5 4"/>
+<line x1="670.0" y1="174.0" x2="910.5" y2="174.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="912.5,174.0 906.5,171.0 906.5,177.0" fill="currentColor"/>
+<line x1="670.0" y1="178.0" x2="670.0" y2="38.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="670.0,36.0 667.0,42.0 673.0,42.0" fill="currentColor"/>
+<text x="918.5" y="174.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<line x1="713.1" y1="171.0" x2="713.1" y2="177.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="713.1" y="187.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">DT</text>
+<line x1="777.9" y1="171.0" x2="777.9" y2="177.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="777.9" y="187.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">T</text>
+<polyline points="670.0,174.0 713.1,142.5 745.5,174.0 777.9,174.0 777.9,174.0 821.0,142.5 853.4,174.0 885.7,174.0" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="780.0" y="20.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">discontinuous (DCM)</text>
+<line x1="670.0" y1="163.0" x2="885.7" y2="163.0" stroke="currentColor" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="470.0" y="220.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">dashed: the average (load) current. As the load current falls, the bottom of the ripple touches zero;</text>
+<text x="470.0" y="236.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">below that the current stays at zero for part of each period and Vo is no longer D·Vs.</text>
+</svg>
