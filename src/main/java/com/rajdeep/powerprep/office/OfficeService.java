@@ -30,15 +30,16 @@ public class OfficeService {
     }
 
     public OfficeSummary summary(CurrentUser user) {
-        return new OfficeSummary(office.summary(user.idOr(NO_USER)));
+        long uid = user.idOr(NO_USER);
+        return new OfficeSummary(office.summary(uid), office.chapters(uid));
     }
 
-    public OfficeQuestion next(CurrentUser user, OfficePaper paper, OfficeKind kind, OfficeFrom from, List<Integer> skip) {
+    public OfficeQuestion next(CurrentUser user, OfficeFilter filter, List<Integer> skip) {
         long uid = user.idOr(NO_USER);
         Collection<Integer> recent = skip.size() > MAX_SKIP ? skip.subList(skip.size() - MAX_SKIP, skip.size()) : skip;
-        Optional<OfficeRepository.Picked> picked = office.pick(uid, paper, kind, from, recent);
+        Optional<OfficeRepository.Picked> picked = office.pick(uid, filter, recent);
         // a small choice can be all "recent": start the round again rather than show nothing
-        if (picked.isEmpty() && !recent.isEmpty()) picked = office.pick(uid, paper, kind, from, List.of());
+        if (picked.isEmpty() && !recent.isEmpty()) picked = office.pick(uid, filter, List.of());
         if (picked.isEmpty()) return new OfficeQuestion(null, null, null, java.util.Map.of(), 0, 0);
         OfficeRepository.Picked p = picked.get();
         QuestionRow q = p.question();

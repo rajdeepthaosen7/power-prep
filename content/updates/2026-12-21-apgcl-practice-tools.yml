@@ -1,0 +1,14 @@
+title: "For APGCL: Office filters, attempted questions, mock from studied chapters"
+lines:
+  - "Office questions: pick the papers (GATE, APGCL, APDCL or AEGCL 2023), the years (one tap for 1992–2006), subject, chapter, and not tried, tried or wrong last time."
+  - "New Attempted page: every question you answered, with your answer and the solution; try any of them again."
+  - "Mock from your studied chapters (on Mocks and Office): wrong ones first, then untried, any length. On the study board a pasted portal link now shows the chapter or topic name."
+links:
+  - page: /office
+    label: Office questions
+  - page: /attempted
+    label: Attempted questions
+  - page: /tests
+    label: Mocks
+prs: [112]
+web_prs: [51, 50]

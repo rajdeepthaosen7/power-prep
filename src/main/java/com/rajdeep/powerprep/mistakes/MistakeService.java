@@ -25,8 +25,19 @@ public class MistakeService {
         this.bank = bank;
     }
 
+    /** The "attempted" list holds at most this many questions (newest first), so the answer stays small enough. */
+    static final int MAX_ATTEMPTED = 3000;
+
     public MistakeLog log(long userId) {
-        List<MistakeRow> rows = mistakes.log(userId);
+        return logOf(mistakes.log(userId));
+    }
+
+    /** Every question the user has answered, in any tab, with the latest answer: to look back at any of them. */
+    public MistakeLog attempted(long userId) {
+        return logOf(mistakes.attempted(userId, MAX_ATTEMPTED));
+    }
+
+    private MistakeLog logOf(List<MistakeRow> rows) {
         List<Integer> ids = rows.stream().map(MistakeRow::id).toList();
         Map<Integer, List<OptionRow>> options = bank.options(ids);
         Map<Integer, List<SourceView>> sources = bank.sources(ids);

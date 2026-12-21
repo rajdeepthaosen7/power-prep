@@ -21,5 +21,22 @@ class OfficeServiceTest {
         assertThrows(BadRequestException.class, () -> OfficeKind.parseOrAny("tough"));
         assertThrows(BadRequestException.class, () -> OfficePaper.parse("III"));
         assertThrows(BadRequestException.class, () -> OfficeFrom.parse("ESE"));
+        assertEquals(OfficeFrom.APGCL, OfficeFrom.parse("apgcl"));
+        assertEquals(OfficeStatus.ANY, OfficeStatus.parse(null));
+        assertEquals(OfficeStatus.WRONG, OfficeStatus.parse("wrong"));
+        assertThrows(BadRequestException.class, () -> OfficeStatus.parse("maybe"));
+    }
+
+    @Test
+    void filterChecksSlugsAndYears() {
+        OfficeFilter f = new OfficeFilter(null, null, null, "all", " power-systems ", 1992, 2006, null);
+        assertEquals(OfficePaper.EE, f.paper());
+        assertNull(f.subject());
+        assertEquals("power-systems", f.chapter());
+        assertEquals(true, f.bySource());
+        assertEquals(false, OfficeFilter.of(OfficePaper.GS, null, OfficeFrom.ALL).bySource());
+        assertEquals(true, OfficeFilter.of(OfficePaper.EE, null, OfficeFrom.GATE).bySource());
+        assertThrows(BadRequestException.class, () -> new OfficeFilter(null, null, null, "x'; drop", null, null, null, null));
+        assertThrows(BadRequestException.class, () -> new OfficeFilter(null, null, null, null, null, 2006, 1992, null));
     }
 }

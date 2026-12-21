@@ -20,6 +20,12 @@ public class MistakeController {
         return mistakes.log(user.requireId());
     }
 
+    /** Every question the user answered (latest first), in the same shape as the log. */
+    @GetMapping("/attempted")
+    public MistakeLog attempted(CurrentUser user) {
+        return mistakes.attempted(user.requireId());
+    }
+
     public record ReasonRequest(String reason) {}
 
     @PostMapping("/{questionId}/reason")
