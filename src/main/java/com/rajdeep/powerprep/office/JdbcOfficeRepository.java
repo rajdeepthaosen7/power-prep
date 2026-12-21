@@ -23,7 +23,8 @@ class JdbcOfficeRepository implements OfficeRepository {
               WHERE qs.q_no NOT LIKE '~%' GROUP BY qs.question_id),
             base AS (
               SELECT q.id, q.num, q.topic_id, q.content_key AS key, q.stem_md, q.answer_type, q.nature, q.difficulty,
-                     q.answer_status,
+                     q.answer_status, sub.slug AS subject_slug, sub.name AS subject_name, sub.sort_order AS subject_sort,
+                     c.slug AS chapter_slug, c.name AS chapter_name, c.sort_order AS chapter_sort,
                      CASE WHEN sub.slug = 'general-studies' THEN 'GS' ELSE 'EE' END AS paper,
                      coalesce(src.apsc, FALSE) AS apsc, coalesce(src.gate, FALSE) AS gate, src.gate_marks,
                      CASE WHEN q.nature IS NOT NULL THEN q.nature = 'NUMERICAL'
@@ -33,6 +34,7 @@ class JdbcOfficeRepository implements OfficeRepository {
                                  FROM question_option o WHERE o.question_id = q.id))
                      END AS numerical
               FROM question q JOIN subject sub ON sub.id = q.subject_id
+              JOIN topic tp ON tp.id = q.topic_id LEFT JOIN chapter c ON c.id = tp.chapter_id
               LEFT JOIN src ON src.question_id = q.id
               WHERE q.status = 'READY' AND q.topic_id IS NOT NULL AND q.answer_type IN ('MCQ', 'NAT')
                 AND sub.slug <> 'engineering-maths'
@@ -44,14 +46,36 @@ class JdbcOfficeRepository implements OfficeRepository {
                           WHEN NOT b.numerical THEN 'ONE_LINER'
                           WHEN b.gate_marks IS NULL AND b.difficulty = 3 THEN 'HARD'
                           ELSE 'EASY_SUM' END AS kind,
-                     EXISTS (SELECT 1 FROM attempt a WHERE a.question_id = b.id AND a.user_id = :uid) AS done
+                     EXISTS (SELECT 1 FROM attempt a WHERE a.question_id = b.id AND a.user_id = :uid) AS done,
+                     (SELECT a.is_correct FROM attempt a WHERE a.question_id = b.id AND a.user_id = :uid
+                      ORDER BY a.attempted_at DESC, a.id DESC LIMIT 1) AS last_correct
               FROM base b)
             """;
 
-    private static final String CHOICE = """
-             WHERE p.paper = :paper
-               AND (CAST(:kind AS text) IS NULL OR p.kind = :kind)
-               AND (:from = 'ALL' OR (:from = 'APSC' AND p.apsc) OR (:from = 'GATE' AND p.gate))""";
+    /** The WHERE of one choice (every value is a parameter, or fixed text from an enum). */
+    private static String choice(OfficeFilter f) {
+        StringBuilder w = new StringBuilder(" WHERE p.paper = :paper AND (CAST(:kind AS text) IS NULL OR p.kind = :kind)");
+        if (f.bySource()) w.append(" AND EXISTS (SELECT 1 FROM question_source qs JOIN source s ON s.id = qs.source_id")
+            .append(" WHERE qs.question_id = p.id AND qs.q_no NOT LIKE '~%' AND ").append(f.from().sql())
+            .append(" AND s.year BETWEEN :yf AND :yt)");
+        if (f.subject() != null) w.append(" AND p.subject_slug = :subject");
+        if (f.chapter() != null) w.append(" AND p.chapter_slug = :chapter");
+        switch (f.status()) {
+            case UNTRIED -> w.append(" AND NOT p.done");
+            case TRIED -> w.append(" AND p.done");
+            case WRONG -> w.append(" AND p.last_correct = FALSE");
+            case ANY -> { }
+        }
+        return w.toString();
+    }
+
+    private static JdbcClient.StatementSpec bind(JdbcClient.StatementSpec st, long userId, OfficeFilter f) {
+        st = st.param("uid", userId).param("paper", f.paper().name()).param("kind", f.kind() == null ? null : f.kind().name());
+        if (f.bySource()) st = st.param("yf", f.fromYear()).param("yt", f.toYear());
+        if (f.subject() != null) st = st.param("subject", f.subject());
+        if (f.chapter() != null) st = st.param("chapter", f.chapter());
+        return st;
+    }
 
     private final JdbcClient jdbc;
 
@@ -69,9 +93,21 @@ class JdbcOfficeRepository implements OfficeRepository {
     }
 
     @Override
-    public Optional<Picked> pick(long userId, OfficePaper paper, OfficeKind kind, OfficeFrom from, Collection<Integer> skip) {
+    public List<OfficeSummary.ChapterRow> chapters(long userId) {
         return jdbc.sql(POOL + """
-                , choice AS (SELECT p.* FROM pool p""" + " " + CHOICE + """
+                SELECT p.paper, p.subject_slug, p.subject_name, p.chapter_slug, p.chapter_name,
+                       count(*) AS total, count(*) FILTER (WHERE p.done) AS done,
+                       count(*) FILTER (WHERE p.last_correct = FALSE) AS wrong
+                FROM pool p
+                GROUP BY p.paper, p.subject_slug, p.subject_name, p.subject_sort, p.chapter_slug, p.chapter_name, p.chapter_sort
+                ORDER BY p.paper, p.subject_sort, p.subject_slug, p.chapter_sort NULLS LAST, p.chapter_slug""")
+            .param("uid", userId).query(Rows.of(OfficeSummary.ChapterRow.class)).list();
+    }
+
+    @Override
+    public Optional<Picked> pick(long userId, OfficeFilter f, Collection<Integer> skip) {
+        return bind(jdbc.sql(POOL + """
+                , choice AS (SELECT p.* FROM pool p""" + choice(f) + """
                 )
                 SELECT c.id, c.num, c.topic_id, c.key, c.stem_md, c.answer_type, c.nature, c.difficulty, c.answer_status,
                        c.kind, (SELECT count(*) FROM choice x WHERE NOT x.done) AS left_count,
@@ -79,9 +115,8 @@ class JdbcOfficeRepository implements OfficeRepository {
                 FROM choice c
                 WHERE NOT (c.id = ANY (CAST(:skip AS int[])))
                 ORDER BY c.done, random()
-                LIMIT 1""")
-            .param("uid", userId).param("paper", paper.name()).param("kind", kind == null ? null : kind.name())
-            .param("from", from.name()).param("skip", skip.toArray(Integer[]::new))
+                LIMIT 1"""), userId, f)
+            .param("skip", skip.toArray(Integer[]::new))
             .query(Rows.of(PickRow.class)).optional()
             .map(r -> new Picked(new QuestionRow(r.id(), r.num(), r.topicId(), r.key(), r.stemMd(), r.answerType(),
                     r.nature(), r.difficulty(), r.answerStatus()), r.kind(), r.leftCount(), r.total()));
