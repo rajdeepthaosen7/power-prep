@@ -54,13 +54,13 @@ class JdbcStudiedMockRepository implements StudiedMockRepository {
     @Override
     public List<StudiedMockSummary.Mock> mocks(long userId) {
         return jdbc.sql("""
-                SELECT ta.id AS attempt_id, t.id AS test_id, t.title, ta.status, ta.mode, ta.style, ta.started_at, ta.submitted_at,
+                SELECT ta.id AS attempt_id, t.id AS test_id, upper(split_part(t.code, ':', 3)) AS kind, t.title, ta.status, ta.mode, ta.style, ta.started_at, ta.submitted_at,
                        ta.score, ta.max_score, ta.n_correct, ta.n_wrong, ta.n_unattempted AS n_skipped,
                        (SELECT count(*) FROM test_question tq WHERE tq.test_id = t.id)::int AS questions
                 FROM test_attempt ta JOIN test t ON t.id = ta.test_id
                 WHERE ta.user_id = :uid AND t.owner_user_id = :uid AND t.code LIKE :prefix
-                ORDER BY ta.started_at DESC LIMIT 30""")
-            .param("uid", userId).param("prefix", CODE_PREFIX + userId + ":studied:%")
+                ORDER BY ta.started_at DESC LIMIT 60""")
+            .param("uid", userId).param("prefix", CODE_PREFIX + userId + ":%")
             .query(Rows.of(StudiedMockSummary.Mock.class)).list();
     }
 
@@ -76,6 +76,66 @@ class JdbcStudiedMockRepository implements StudiedMockRepository {
                 SELECT id FROM ranked ORDER BY rn, random() LIMIT :length""")
             .param("uid", userId).param("chapters", chapterIds).param("pyqOnly", pyqOnly).param("length", length)
             .query(Integer.class).list();
+    }
+
+    /** Paper I subjects (no maths, no GS) and a written question with a GATE or state-exam source (not ESE-only). */
+    private static final String PAPER_ONE_PYQ = """
+            q.status = 'READY' AND q.stem_md IS NOT NULL AND q.origin = 'PYQ' AND q.topic_id IS NOT NULL
+            AND sb.slug NOT IN ('engineering-maths', 'general-studies')
+            AND EXISTS (SELECT 1 FROM question_source qs JOIN source s ON s.id = qs.source_id
+                        WHERE qs.question_id = q.id AND qs.q_no NOT LIKE '~%' AND s.kind IN ('GATE', 'STATE'))""";
+
+    /** The retest list (view retest_state, RetestRule: not yet right and sure on two days) for Paper I. */
+    private static final String WRONG = """
+            WITH w AS (
+              SELECT q.id, (SELECT a.is_correct FROM attempt a WHERE a.question_id = q.id AND a.user_id = :uid
+                            ORDER BY a.attempted_at DESC, a.id DESC LIMIT 1) AS last_correct
+              FROM retest_state rs JOIN question q ON q.id = rs.question_id JOIN subject sb ON sb.id = q.subject_id
+              WHERE rs.user_id = :uid AND rs.sure_days < 2 AND q.status = 'READY' AND q.stem_md IS NOT NULL
+                AND sb.slug NOT IN ('engineering-maths', 'general-studies'))
+            """;
+
+    @Override
+    public List<Integer> pickWrong(long userId, int length) {
+        return jdbc.sql(WRONG + "SELECT id FROM w ORDER BY last_correct NULLS FIRST, random() LIMIT :length")
+            .param("uid", userId).param("length", length).query(Integer.class).list();
+    }
+
+    @Override
+    public long wrongOpen(long userId) {
+        return jdbc.sql(WRONG + "SELECT count(*) FROM w").param("uid", userId).query(Long.class).single();
+    }
+
+    @Override
+    public List<Integer> pickSubject(long userId, String subjectSlug, int count, Collection<Integer> exclude) {
+        return jdbc.sql("""
+                SELECT q.id FROM question q JOIN subject sb ON sb.id = q.subject_id
+                LEFT JOIN LATERAL (SELECT a.is_correct FROM attempt a WHERE a.question_id = q.id AND a.user_id = :uid
+                                   ORDER BY a.attempted_at DESC, a.id DESC LIMIT 1) la ON TRUE
+                WHERE sb.slug = :subject AND NOT (q.id = ANY (CAST(:exclude AS int[]))) AND\s""" + PAPER_ONE_PYQ + """
+                ORDER BY CASE WHEN la.is_correct IS NULL THEN 0 WHEN NOT la.is_correct THEN 1 ELSE 2 END, random()
+                LIMIT :count""")
+            .param("uid", userId).param("subject", subjectSlug).param("count", count)
+            .param("exclude", exclude.toArray(Integer[]::new)).query(Integer.class).list();
+    }
+
+    @Override
+    public List<StudiedMockSummary.OldGate> oldGate(long userId) {
+        return jdbc.sql("""
+                WITH old AS (
+                  SELECT DISTINCT q.id, sb.slug, sb.name, sb.sort_order
+                  FROM question q JOIN subject sb ON sb.id = q.subject_id
+                  JOIN question_source qs ON qs.question_id = q.id JOIN source s ON s.id = qs.source_id
+                  WHERE q.status = 'READY' AND q.stem_md IS NOT NULL AND s.kind = 'GATE' AND s.year BETWEEN 1992 AND 2006
+                    AND qs.q_no NOT LIKE '~%' AND sb.slug NOT IN ('engineering-maths', 'general-studies')),
+                last AS (
+                  SELECT DISTINCT ON (a.question_id) a.question_id, a.is_correct FROM attempt a
+                  WHERE a.user_id = :uid ORDER BY a.question_id, a.attempted_at DESC, a.id DESC)
+                SELECT o.slug AS subject_slug, o.name AS subject_name, count(*) AS total,
+                       count(l.question_id) AS tried, count(*) FILTER (WHERE l.is_correct = FALSE) AS wrong
+                FROM old o LEFT JOIN last l ON l.question_id = o.id
+                GROUP BY o.slug, o.name, o.sort_order ORDER BY o.sort_order""")
+            .param("uid", userId).query(Rows.of(StudiedMockSummary.OldGate.class)).list();
     }
 
     @Override

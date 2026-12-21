@@ -1,0 +1,14 @@
+title: "For APGCL: full mock, wrong-answers sprint, formula sheets, old GATE countdown"
+lines:
+  - "Mocks page: an APGCL-pattern full mock (100 questions, subjects as APGCL 2023 asked them) and a wrong-answers sprint of your retest list."
+  - "Formula sheets: every formula, remember and watch-out box of a subject on one page, ready to print."
+  - "Today shows how many GATE 1992–2006 questions are left in each subject, with the day the plan gives it."
+links:
+  - page: /tests
+    label: Mocks
+  - page: /sheets
+    label: Formula sheets
+  - page: /today
+    label: Today
+prs: [113]
+web_prs: [52]

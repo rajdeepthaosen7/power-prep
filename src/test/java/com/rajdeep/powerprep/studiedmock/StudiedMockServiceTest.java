@@ -24,6 +24,12 @@ class StudiedMockServiceTest {
     }
 
     @Test
+    void apgclPatternIsAHundredQuestions() {
+        assertEquals(100, StudiedMockService.APGCL_2023.values().stream().mapToInt(Integer::intValue).sum());
+        assertEquals(17, StudiedMockService.APGCL_2023.get("power-systems"));
+    }
+
+    @Test
     void titleNamesUpToFourChapters() {
         assertEquals("Studied-chapters mock (20 Q): A, B", StudiedMockService.titleOf(List.of("A", "B"), 20));
         assertEquals("Studied-chapters mock (50 Q): A, B, C, D and 2 more",
